@@ -18,12 +18,12 @@
   ],
   "servicos_logica": [
    "src/services (114)",
-   "src/utils (48)",
+   "src/utils (47)",
    "src/schemas (31)"
   ],
   "testes": [
-   "co-localizado (__tests__) (921)",
-   "co-localizado (*.test) (134)",
+   "co-localizado (__tests__) (920)",
+   "co-localizado (*.test) (135)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)",
+   "feat: resgata o trabalho de 8 agentes no front e nas edge functions (#1376)",
    "fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)",
    "fix: qualifica extensions.digest nas funções de token de admissão (#1373)",
-   "fix: torna idempotente a limpeza de policies de currículos (#1370)",
-   "fix: remove entrada órfã da lista fechada que abortava o apply de migrations (#1369)",
-   "infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)"
+   "fix: torna idempotente a limpeza de policies de currículos (#1370)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

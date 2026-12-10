@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d4c879238bfdfaff8550fca89df236e8df3ecda0",
+  "commit": "0431bb1df1c62fa98d905d3d0c1a0b8daaa338db",
   "branch": "main",
-  "data_commit": "2026-12-10T19:31:03-03:00",
+  "data_commit": "2026-12-10T20:12:19-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0431bb1",
+    "data": "2026-12-10",
+    "assunto": "fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)"
+   },
+   {
+    "sha": "957d2ea",
+    "data": "2026-12-10",
+    "assunto": "feat: resgata o trabalho de 8 agentes no front e nas edge functions (#1376)"
+   },
    {
     "sha": "d4c8792",
     "data": "2026-12-10",
@@ -121,31 +131,21 @@
     "sha": "401df13",
     "data": "2026-12-09",
     "assunto": "fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)"
-   },
-   {
-    "sha": "054bade",
-    "data": "2026-12-09",
-    "assunto": "fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)"
-   },
-   {
-    "sha": "586c2a9",
-    "data": "2026-12-09",
-    "assunto": "fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)"
    }
   ],
-  "arquivos_mudados_7d": 1485,
+  "arquivos_mudados_7d": 1490,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 479
+    "mudancas": 478
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 161
+    "mudancas": 163
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 136
+    "mudancas": 135
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 47
+    "mudancas": 49
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "package.json",
@@ -250,7 +250,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/canonical-invariants.sql",
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 8
    },
    {
@@ -258,7 +262,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/services/pontoOfflineService.ts",
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 8
    },
    {
@@ -266,15 +270,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/DashboardPage.tsx",
+    "arquivo": "scripts/canonical-invariants.sql",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/RubricasPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/services/pontoOfflineService.ts",
     "mudancas": 7
    },
    {
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "supabase/functions/alertas-dp/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5090,
   "arquivos_codigo": 2947,
-  "linhas_codigo": 573106,
+  "linhas_codigo": 573368,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1304,7 +1304,7 @@
   },
   "src/components": {
    "arquivos": 1309,
-   "linhas": 252874
+   "linhas": 252858
   },
   "src/constants": {
    "arquivos": 7,
@@ -1312,7 +1312,7 @@
   },
   "src/contexts": {
    "arquivos": 7,
-   "linhas": 1104
+   "linhas": 1109
   },
   "src/errors": {
    "arquivos": 4,
@@ -1324,7 +1324,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28161
+   "linhas": 28166
   },
   "src/lib": {
    "arquivos": 43,
@@ -1340,7 +1340,7 @@
   },
   "src/pages": {
    "arquivos": 183,
-   "linhas": 64040
+   "linhas": 64142
   },
   "src/providers": {
    "arquivos": 6,
@@ -1352,7 +1352,7 @@
   },
   "src/services": {
    "arquivos": 238,
-   "linhas": 49945
+   "linhas": 50082
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1371,8 +1371,8 @@
    "linhas": 1108
   },
   "src/utils": {
-   "arquivos": 95,
-   "linhas": 11609
+   "arquivos": 93,
+   "linhas": 11469
   },
   "src/validators": {
    "arquivos": 1,
@@ -1383,8 +1383,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 305,
-   "linhas": 38402
+   "arquivos": 307,
+   "linhas": 38571
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1523,7 +1523,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 35,
-  "arquivos_acima_500_linhas": 162
+  "arquivos_acima_500_linhas": 163
  },
  "todos": [
   {

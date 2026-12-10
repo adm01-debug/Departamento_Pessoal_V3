@@ -4120,7 +4120,7 @@
     "ESocialLogsTabProps"
    ],
    "export_default": null,
-   "linhas": 601,
+   "linhas": 576,
    "dominio": "components/esocial",
    "hooks_locais": [],
    "tabelas": [],
@@ -4526,7 +4526,7 @@
     "CalculoFolhaWizard"
    ],
    "export_default": null,
-   "linhas": 456,
+   "linhas": 462,
    "dominio": "components/folha",
    "hooks_locais": [
     "useCalculoFolha",
@@ -5536,7 +5536,7 @@
     "MetabaseEmbed"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 468,
    "dominio": "components/metabase",
    "hooks_locais": [],
    "tabelas": [],
@@ -10258,7 +10258,7 @@
     "User"
    ],
    "export_default": null,
-   "linhas": 471,
+   "linhas": 476,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth"
@@ -11182,7 +11182,7 @@
     "Pendencia"
    ],
    "export_default": "DashboardPage",
-   "linhas": 695,
+   "linhas": 698,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11493,7 +11493,7 @@
     "FinanceiroBancarioPage"
    ],
    "export_default": "FinanceiroBancarioPage",
-   "linhas": 573,
+   "linhas": 579,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -11528,7 +11528,7 @@
     "FolhaPagamentoPage"
    ],
    "export_default": "FolhaPagamentoPage",
-   "linhas": 325,
+   "linhas": 332,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",
@@ -12222,7 +12222,7 @@
     "RelatoriosPage"
    ],
    "export_default": "RelatoriosPage",
-   "linhas": 566,
+   "linhas": 652,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -12234,6 +12234,7 @@
     "admissoes",
     "desligamentos",
     "ferias",
+    "folha_itens",
     "folhas_pagamento",
     "v_colaboradores_pii_projetada"
    ],

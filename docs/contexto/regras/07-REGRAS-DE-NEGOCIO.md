@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4c879238b` · branch `main` · 2026-12-10 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0431bb1df1` · branch `main` · 2026-12-10 23:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1534,9 +1534,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `Periódico` | escreve | `src/mocks/colaboradoresMock.ts` |
 | `tipo` | `Readmissão` | escreve | `src/mocks/colaboradoresMock.ts` |
 | `tipo` | `S-1000` | compara | `src/utils/esocialXmlGenerator.ts`<br>`supabase/functions/enviar-esocial/index.ts` |
-| `tipo` | `S-1200` | escreve | `src/mocks/gestaoMock/dados.ts`<br>`src/utils/esocialEventosPeriodicos.ts` |
-| `tipo` | `S-1210` | escreve | `src/utils/esocialEventosPeriodicos.ts` |
-| `tipo` | `S-1280` | escreve | `src/mocks/gestaoMock/dados.ts`<br>`src/utils/esocialEventosPeriodicos.ts` |
+| `tipo` | `S-1200` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `S-1280` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `S-2200` | compara, escreve | `src/mocks/gestaoMock/dados.ts`<br>`src/utils/esocialXmlGenerator.ts`<br>`supabase/functions/enviar-esocial/index.ts` |
 | `tipo` | `S-2230` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `S-2299` | compara, escreve | `src/mocks/gestaoMock/dados.ts`<br>`supabase/functions/enviar-esocial/index.ts` |
@@ -1727,7 +1726,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `remoto` | compara, escreve | `src/components/recrutamento/CandidatoTimeline.tsx`<br>`src/mocks/recrutamentoMock.ts` |
 | `tipo` | `retorno_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`supabase/functions/processar-ponto-offline/index.ts` |
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| … +338 linhas — lista completa em `context.json` | | | |
+| `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| … +337 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2665,7 +2665,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/upload-certificado/index.ts`, z.object):
   ```ts
-  { empresaId: z.string().uuid(), nome: z.string().min(1).max(200), cnpj: z.string().max(18).optional(), issuer: z.string().min(1).max(200), validFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), validTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), arquivoBase64: z.string().min(64).max(8_000_000), senha: z.string().min(1).max(200), }
+  { empresaId: z.string().uuid(), nome: z.string().min(1).max(200), cnpj: z.string().max(18).optional(), issuer: z.string().max(200).optional(), validFrom: z.string().optional(), validTo: z.string().optional(), arquivoBase64: z.string().min(64).max(8_000_000), senha: z.string().min(1).max(200), }
   ```
 - **BiometriaBody** (`supabase/functions/validar-biometria/index.ts`, z.object):
   ```ts
@@ -2745,9 +2745,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `desl-aviso-previo` | type=date | `src/components/desligamentos/NovoDesligamentoDialog.tsx` |
 | `file` | accept=.pfx,.p12, required | `src/components/esocial/tabs.tsx` |
 | `password` | type=password, required | `src/components/esocial/tabs.tsx` |
-| `issuer` | required | `src/components/esocial/tabs.tsx` |
-| `valid_from` | type=date, required | `src/components/esocial/tabs.tsx` |
-| `valid_to` | type=date, required | `src/components/esocial/tabs.tsx` |
 | `subject` | required | `src/components/esocial/tabs.tsx` |
 | `exame-data-do-exame` | type=date | `src/components/exames/ExameFormDialog.tsx` |
 | `exame-validade` | type=date | `src/components/exames/ExameFormDialog.tsx` |
@@ -3969,7 +3966,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **generateCNAB()** — `src/pages/FinanceiroBancarioPage.tsx`
   ```
-  if (!selectedFolha) { toast.warning('Selecione uma folha de pagamento'); return; } if (!config) { toast.error('Configure os dados bancários primeiro'); setConfigDialogOpen(true); return; } try { setGenerating(true); const content = await cnabService.generateCNAB240(empresaAtual!.id, selectedFolha); // Download file const blob = new Blob([content], { type: 'text/plain' }); const url = window.URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `REMESSA_${co …
+  if (!selectedFolha) { toast.warning('Selecione uma folha de pagamento'); return; } if (!config) { toast.error('Configure os dados bancários primeiro'); setConfigDialogOpen(true); return; } try { setGenerating(true); // Etapa 071: mesmo gate de PagamentoBancarioWizard.tsx — com a flag // ligada, a remessa passa pela edge (que não expõe dado bancário no // navegador). Download e trilha LGPD seguem iguais nos dois caminhos. const content = import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true' ? await …
   ```
 - **generatePix()** — `src/pages/FinanceiroBancarioPage.tsx`
   ```
@@ -4361,7 +4358,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **gerarEventosPeriodo(empresaId: string, competencia: string)** — `src/services/esocialService.ts`
   ```
-  try { const { data: itens, error: iError } = await supabase .from('folha_itens') .select('*, colaboradores(*), folhas_pagamento!inner(*)') .eq('folhas_pagamento.empresa_id', empresaId) .eq('folhas_pagamento.competencia', competencia); if (iError) throw iError; const resultados = { criados: 0, pulados: 0, erros: 0 }; for (const item of itens || []) { try { const colaborador = Array.isArray(item.colaboradores) ? item.colaboradores[0] : item.colaboradores; if (!colaborador) continue; const { data: …
+  try { // esocial-fi-0595: nrInsc exige o CNPJ real do empregador (mesma // informação que criarEvento já busca para gerar o XML) — um pedaço do // UUID da empresa não é inscrição válida no eSocial. const { data: empresa, error: empresaError } = await supabase .from('empresas') .select('cnpj') .eq('id', empresaId) .maybeSingle(); if (empresaError) throw empresaError; const cnpjLimpo = (empresa?.cnpj ?? '').replace(/\D/g, ''); if (!cnpjLimpo) { throw new Error('Empresa sem CNPJ cadastrado — não é …
   ```
 - **validateExportData(data: Record<string, unknown>[])** — `src/services/exportService.ts`
   ```
@@ -4454,10 +4451,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **gerarComunicadoSindicato(input: ComunicadoColetivasInput)** — `src/utils/comunicadoFeriasColetivasPDF.ts`
   ```
   const { coletiva, empresa, sindicato, totalColaboradores } = input; const doc = baseDoc(); cabecalhoEmpresa(doc, empresa); const cidade = empresa.cidade || '__________'; const uf = empresa.uf || '__'; doc.setFont('helvetica', 'bold').setFontSize(12); doc.text('COMUNICADO DE FÉRIAS COLETIVAS — SINDICATO', 105, 45, { align: 'center' }); doc.setFont('helvetica', 'normal').setFontSize(9); doc.text('Fundamento legal: CLT art. 139, §2º', 105, 50, { align: 'center' }); doc.setFontSize(10); doc.text(`${ …
-  ```
-- **gerarEventosMensais(empresaId: string, competencia: string)** — `src/utils/esocialEventosPeriodicos.ts`
-  ```
-  const eventos = [ { tipo: 'S-1200', descricao: 'Remuneração' }, { tipo: 'S-1210', descricao: 'Pagamentos' }, { tipo: 'S-1280', descricao: 'Informações Complementares' }, ]; const results = []; for (const evt of eventos) { results.push( await criarEvento({ empresa_id: empresaId, tipo_evento: evt.tipo, competencia, dados: {}, // Em um cenário real, buscaria dados da folha }) ); } return results;
   ```
 - **gerarEventosSST(empresaId: string, dados: { acidente?: PayloadEvento; exame?: PayloadEvento; riscos?: PayloadEvento })** — `src/utils/esocialEventosSST.ts`
   ```
@@ -6068,7 +6061,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAFDDialog.tsx` |
 | Falha ao gerar AFD:  | `src/components/ponto/GerarAFDDialog.tsx` |
 | Informe o período completo | `src/components/ponto/GerarAFDDialog.tsx` |
-| … +900 linhas — lista completa em `context.json` | |
+| … +906 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6152,7 +6145,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12309 testes em 1073 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12303 testes em 1073 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6162,7 +6155,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/tabelasReferenciaService.test.ts` | 80 | listarNacionalidades · returns records · queries nacionalidades table · returns empty array when data is null … |
 | `src/utils/__tests__/rescisaoCalc.test.ts` | 80 | calcINSS — Tabela Progressiva 2026 · edge cases · salary = 0 → INSS = 0 · salary = -100 → INSS = 0 … |
 | `src/components/__tests__/FeedbackAcoesRodape.test.tsx` | 76 | modo demonstração — experiência atual preservada · registro FICTÍCIO (mock-*) não renderiza NENHUM controle e não chama o serviço · registro REAL mostra as ações da etapa mesmo com a flag de modo real DESLIGADA · ações visíveis por STATUS — etapa  … |
-| `src/services/__tests__/esocialService.test.ts` | 74 | getEventoDescricao · returns known event description for S-1000 · returns description for S-2200 · returns description for S-1200 … |
+| `src/services/__tests__/esocialService.test.ts` | 76 | getEventoDescricao · returns known event description for S-1000 · returns description for S-2200 · returns description for S-1200 … |
 | `src/hooks/__tests__/useNovasTabelas.test.ts` | 73 | useBatidasPonto · is disabled and returns empty when no colaboradorId · calls batidasPontoService.listar with colaboradorId · returns batidas data … |
 | `src/services/__tests__/workflowService.test.ts` | 72 | workflowService.listarDefinicoes · returns definitions without empresa filter · returns empty array when data is null · applies empresa_id filter when provided … |
 | `src/lib/__tests__/masks.test.ts` | 71 | formatarCpfDigitacao · formats 11 digits as 000.000.000-00 · strips non-digits before formatting · slices at 14 characters … |
@@ -6174,9 +6167,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/calculators/__tests__/scenarios.test.ts` | 55 | Simulação — INSS (progressivo 2026, teto R$ 8.475,55) · zero e negativos retornam 0 · NaN não propaga (robustez) · piso (salário mínimo 1518) => 113,85 … |
 | `src/hooks/__tests__/useTabelasReferencia.test.ts` | 54 | useNacionalidades · calls listarNacionalidades · useTiposDesligamento · calls listarTiposDesligamento and returns data … |
 | `src/services/__tests__/avaliacaoService.test.ts` | 52 | avaliacaoService.listarCiclos · returns ciclos without empresa filter · filters by empresa_id when provided · returns empty array when data is null … |
+| `src/services/__tests__/feriasService.test.ts` | 52 | feriasService.listSolicitacoes · returns data and count from supabase · returns empty data when supabase returns null · filters by empresa_id when provided … |
 | `src/components/__tests__/InlineTabs.test.tsx` | 51 | PreferenciasTab · renders Preferências de Interface title · renders Modo Escuro switch label · renders Salvar Alterações button … |
 | `src/services/__tests__/premiacoesService.test.ts` | 50 | premiacoesService.listarCampanhas · returns campanhas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
-| `src/services/__tests__/feriasService.test.ts` | 49 | feriasService.listSolicitacoes · returns data and count from supabase · returns empty data when supabase returns null · filters by empresa_id when provided … |
 | `src/components/__tests__/NineBoxConsolidacao.test.tsx` | 48 | consolidação — escala e validação das notas · aceita apenas notas dentro da escala 1–5 e isola o resto · nota fora da escala não classifica e é contada como problema de dado · consolidação — cenários de avaliação por colaborador … |
 | `src/components/__tests__/OrganogramaNode.test.tsx` | 48 | OrganogramaNode · renders department name · shows colaborador count · pluralizes colaborador count correctly … |
 | `src/components/horas-extras/__tests__/horasExtrasComum.test.ts` | 45 | horasExtrasComum — horas · formata horas decimais como h/min (2.5 → 2h30) · aceita string com vírgula (o formulário digita 3,5) · devolve travessão para valor ausente ou inválido … |
@@ -6329,7 +6322,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/baseService.test.ts` | 18 | BaseService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · queries page 2 with correct range offset … |
 | `src/services/__tests__/documentUploadService.test.ts` | 18 | documentUploadService · uploadDocumentFile · valida, envia o arquivo pro bucket e devolve o storage_path/meta · o primeiro segmento do path é sempre a empresa … |
 | `src/services/trainingImages/__tests__/briefing.test.ts` | 18 | briefing por assunto · panificação → padaria, fermentação e pães · segurança do trabalho → proteção e ambiente sinalizado · programação/tecnologia → software e ambiente técnico … |
-| `src/utils/__tests__/esocialEventos.test.ts` | 18 | gerarEventosMensais · creates exactly 3 events (S-1200, S-1210, S-1280) · creates S-1200 (Remuneração) event · creates S-1210 (Pagamentos) event … |
 | `src/utils/__tests__/pontoDuracao.test.ts` | 18 | pontoDuracao · minutosDeDuracao · converte HH:MM em minutos · ignora os segundos de HH:MM:SS (formato gravado pela edge function) … |
 | `scripts/tests/inventario-banco.test.mjs` | 17 | banco.sql tem as secoes esperadas e cada uma devolve a coluna j · banco.sql so le: nenhum comando de escrita e nada do command do cron · banco.sql: nome de tabela entra escapado na regex de citada_no_banco · banco.sql: count(*) exato so sem RLS no caminho (tabela sem RLS ou papel que ignora RLS) … |
 | `src/components/__tests__/ESocialAlteracaoComponents.test.tsx` | 17 | S2205AlteracaoCadastral · renders trabalhador name · renders CPF · renders data de alteração … |
@@ -6456,6 +6448,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useCalcular13Salario.test.tsx` | 12 | useCalcular13Salario · initial state: loading=false, resultado=null · exposes calcular function · sets loading=true while calculating … |
 | `src/hooks/__tests__/useDocumentOCR.test.ts` | 12 | useDocumentOCR · starts with isProcessing false · returns processDocument function · sets isProcessing true during processing … |
 | `src/hooks/__tests__/useGenericCrud.test.ts` | 12 | useGenericCrud · passes queryKey and queryFn to useQuery · exposes items from query data · exposes total from query data … |
+| `src/hooks/__tests__/useMediaQuery.test.ts` | 12 | useMediaQuery · returns initial match state · returns false when query does not match · updates when media query changes … |
 | … +773 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -6834,4 +6827,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1458 linhas — lista completa em `context.json` | |
+| … +1464 linhas — lista completa em `context.json` | |

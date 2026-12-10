@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d4c879238bfdfaff8550fca89df236e8df3ecda0` (2026-12-10T19:31:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0431bb1df1c62fa98d905d3d0c1a0b8daaa338db` (2026-12-10T20:12:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5090 |
 | arquivos_codigo | 2947 |
-| linhas_codigo | 573106 |
+| linhas_codigo | 573368 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (117), src/components (1)
 - componentes: src/components (640), src/pages (118), src/contexts (3)
 - hooks: src/hooks (133), src/components (13), src/contexts (4)
-- servicos_logica: src/services (114), src/utils (48), src/schemas (31)
-- testes: co-localizado (__tests__) (921), co-localizado (*.test) (134), e2e/ (37)
+- servicos_logica: src/services (114), src/utils (47), src/schemas (31)
+- testes: co-localizado (__tests__) (920), co-localizado (*.test) (135), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -117,7 +117,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | services/tabelas | 0 | 0 | 8 | 0 | 1 | 48 |
 | services/trainingImages | 0 | 0 | 10 | 0 | 1 | 2 |
 | types | 0 | 0 | 15 | 0 | 0 | 0 |
-| utils | 0 | 0 | 39 | 0 | 3 | 8 |
+| utils | 0 | 0 | 38 | 0 | 3 | 8 |
 | utils/importacao | 0 | 0 | 6 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -421,14 +421,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35546 nós · 81047 arestas · 3256 comunidades · grafo do commit `d4c87923`
-- comunidades maiores: lucide-react (586), ref_node_fs (515), Button (493), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (433), vitest (336), contract.ts (304), services/index.ts (280), useEmpresas (275), @tanstack/react-query (271), react (267)
+- 35549 nós · 81058 arestas · 3207 comunidades · grafo do commit `0431bb1d`
+- comunidades maiores: @tanstack/react-query (790), lucide-react (590), button.tsx (547), 20260831_corrected_public.sql (492), canonical_schema.sql (480), App.tsx (458), vitest (404), cn (382), ref_node_fs (374), contract.ts (302), react (299), ref_node_path (222)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (58)
-- .github/workflows/canonical-migrations.yml (26)
+- .github/workflows/canonical-migrations.yml (25)
 - package.json (22)
 - package-lock.json (17)
 - src/services/edgeFunctionsService.ts (12)
@@ -440,8 +440,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (10)
 - src/schemas/tableColumns.ts (10)
 - supabase/functions/ingest-ponto-rep/index.ts (9)
-- scripts/canonical-invariants.sql (8)
-- src/pages/LGPDPage.tsx (8)
+- inventario/estado/rotas.json (8)
+- src/pages/DashboardPage.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -698,6 +698,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-10 `0431bb1` fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)
+- 2026-12-10 `957d2ea` feat: resgata o trabalho de 8 agentes no front e nas edge functions (#1376)
 - 2026-12-10 `d4c8792` fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)
 - 2026-12-10 `d651719` fix: qualifica extensions.digest nas funções de token de admissão (#1373)
 - 2026-12-10 `1a6268a` fix: torna idempotente a limpeza de policies de currículos (#1370)
@@ -711,8 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `2b4a1fc` chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)
 - 2026-12-09 `ce49ce0` docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)
 - 2026-12-09 `c20d754` fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)
-- 2026-12-09 `884514e` feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)
-- 2026-12-09 `7c53979` chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

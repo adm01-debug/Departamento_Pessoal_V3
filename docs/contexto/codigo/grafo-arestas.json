@@ -10020,9 +10020,6 @@
    "src/utils/dateLocal.ts",
    "src/utils/importacao/excelDownload.ts"
   ],
-  "src/utils/esocialEventosPeriodicos.ts": [
-   "src/services/esocialService.ts"
-  ],
   "src/utils/esocialEventosSST.ts": [
    "src/services/esocialService.ts"
   ],
@@ -10400,6 +10397,7 @@
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/dctfweb/index.ts": [
+   "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
@@ -10511,6 +10509,7 @@
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/fgts-digital/index.ts": [
+   "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
@@ -10528,6 +10527,7 @@
    "supabase/functions/folha-metrics/auditActions.ts"
   ],
   "supabase/functions/gerar-aej/index.ts": [
+   "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/arquivoPeriodo.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/clientIp.ts",
@@ -10538,6 +10538,7 @@
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/gerar-afd/index.ts": [
+   "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/arquivoPeriodo.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/clientIp.ts",
@@ -10826,6 +10827,7 @@
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/upload-certificado/certParser.ts",
    "supabase/functions/upload-certificado/certRow.ts",
    "supabase/functions/upload-certificado/duplicata.ts"
   ],

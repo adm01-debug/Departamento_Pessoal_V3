@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d4c879238bfdfaff8550fca89df236e8df3ecda0",
+  "sha": "0431bb1df1c62fa98d905d3d0c1a0b8daaa338db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-10 23:11 UTC",
+  "generated_at": "2026-12-10 23:19 UTC",
   "files_total": 5106,
   "code_files": 4403,
-  "code_lines": 655806
+  "code_lines": 656068
  },
  "version": "1.3.2",
- "facts_hash": "84e58a189c04aa1c",
+ "facts_hash": "286d0394fd12e59f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -108544,7 +108544,7 @@
   {
    "module": "src/components",
    "files": 1309,
-   "lines": 252874,
+   "lines": 252858,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108814,7 +108814,7 @@
   {
    "module": "src/contexts",
    "files": 7,
-   "lines": 1104,
+   "lines": 1109,
    "tables": [
     "empresas",
     "v_colaboradores_pii_projetada"
@@ -109104,7 +109104,7 @@
   {
    "module": "src/integrations",
    "files": 11,
-   "lines": 1482,
+   "lines": 1487,
    "tables": [
     "colaboradores",
     "empresas",
@@ -109331,7 +109331,7 @@
   {
    "module": "src/pages",
    "files": 183,
-   "lines": 64040,
+   "lines": 64142,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -109728,7 +109728,7 @@
   {
    "module": "src/services",
    "files": 238,
-   "lines": 49945,
+   "lines": 50082,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -110241,8 +110241,8 @@
   },
   {
    "module": "src/utils",
-   "files": 95,
-   "lines": 11609,
+   "files": 93,
+   "lines": 11469,
    "tables": [
     "folha_itens",
     "rubricas_folha"
@@ -110259,7 +110259,6 @@
     "dateLocal.ts: formatDateLocalISO, todayLocalISO, parseDateLocalISO, addDaysLocal, formatCompetenciaLocal, currentCompetenciaLocal",
     "desligamentoExcel.ts: exportarDesligamentosExcel",
     "documentFileType.ts: DocFileKind, DOC_KIND_STYLE, getUrlExtension, getDocumentFileType",
-    "esocialEventosPeriodicos.ts: gerarEventosMensais",
     "esocialEventosSST.ts: gerarEventosSST",
     "esocialXmlGenerator.ts: ESocialDados, ESocialXmlParams, gerarXmlESocial",
     "evaluationPDF.ts: gerarPDIPDF",
@@ -110287,7 +110286,8 @@
     "secureJson.ts: secureJsonParse",
     "toError.ts: toError, toErrorMessage",
     "uploadValidation.ts: validateUploadFile, sanitizeFileName",
-    "mensagensFechamento.ts: CodigoFechamento, mensagemFechamento, codigoDoErro"
+    "mensagensFechamento.ts: CodigoFechamento, mensagemFechamento, codigoDoErro",
+    "pontoIntegracaoUtils.ts: pontoIntegracaoUtils"
    ],
    "docs": [
     "cofreLocal.ts: Criptografia AES da fila local de ponto, sem `crypto-js`. O formato é byte a byte o mesmo do `CryptoJS.AES.encrypt(texto, senha)`, então filas já gravadas no navegador continuam legíveis e nada precisa ser migrado: `OpenSSL` + `Salted__` + 8 bytes de sal + corpo `AES-256-CBC`. A chave sai de EVP_Byt …",
@@ -110330,7 +110330,6 @@
     "src/utils/dateLocal.ts",
     "src/utils/desligamentoExcel.ts",
     "src/utils/documentFileType.ts",
-    "src/utils/esocialEventosPeriodicos.ts",
     "src/utils/esocialEventosSST.ts",
     "src/utils/esocialXmlGenerator.ts",
     "src/utils/evaluationPDF.ts",
@@ -110371,7 +110370,6 @@
     "src/utils/__tests__/dateLocal.test.ts",
     "src/utils/__tests__/desligamentoExcel.test.ts",
     "src/utils/__tests__/esocialEventos.test.ts",
-    "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
     "src/utils/__tests__/esocialEventosSST.test.ts",
     "src/utils/__tests__/esocialXmlGenerator.test.ts",
     "src/utils/__tests__/evaluationPDF.test.ts",
@@ -110398,7 +110396,9 @@
     "src/utils/__tests__/toError.test.ts",
     "src/utils/__tests__/uploadValidation.test.ts",
     "src/utils/folha/mensagensFechamento.ts",
-    "src/utils/folha/pontoIntegracaoUtils.ts"
+    "src/utils/folha/pontoIntegracaoUtils.ts",
+    "src/utils/folha/validadorFolha.ts",
+    "src/utils/folha/__tests__/pontoIntegracaoUtils.test.ts"
    ]
   },
   {
@@ -110455,8 +110455,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 305,
-   "lines": 38402,
+   "files": 307,
+   "lines": 38571,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -110629,6 +110629,7 @@
     "https:",
     "jsr:@std",
     "npm:@supabase",
+    "npm:node-forge@1.3.1",
     "npm:pdf-lib@1.17.1",
     "npm:zod@3.23.8"
    ],
@@ -111594,6 +111595,7 @@
      "src/services/admissaoService.ts",
      "src/services/cnabService.ts",
      "src/services/consignadoService.ts",
+     "src/services/feriasService.ts",
      "src/services/onboardingJornadaService.ts",
      "src/services/pontoService.ts",
      "supabase/functions/adiantamento-salarial/index.ts",
@@ -112587,6 +112589,7 @@
      "src/hooks/useExecutiveDashboard.ts",
      "src/integrations/supabase/__tests__/idempotency.test.ts",
      "src/pages/HoleritesPage.tsx",
+     "src/pages/RelatoriosPage.tsx",
      "src/services/cnabService.ts",
      "src/services/esocialService.ts",
      "src/services/folha/calculoLoteService.ts",
@@ -112790,6 +112793,7 @@
      "src/services/colaboradorDetalhesService.ts",
      "src/services/folhaPagamentoService.ts",
      "supabase/functions/_shared/folhaIntegrity.ts",
+     "supabase/functions/calcular-folha/index.ts",
      "supabase/functions/distribuir-holerites/index.ts",
      "supabase/functions/gerar-holerite/index.ts"
     ],
@@ -116597,10 +116601,13 @@
     "src/components/avaliacao/nineBoxModo.ts",
     "src/components/avaliacao/pdiProgressoMock.ts",
     "src/components/desligamentos/TurnoverChart.tsx",
+    "src/components/metabase/MetabaseEmbed.tsx",
     "src/components/treinamentos/InscricoesPainel.tsx",
+    "src/contexts/AuthContext.tsx",
     "src/errors/ErrorBoundary.tsx",
     "src/hooks/useDataAccessLog.ts",
     "src/hooks/useRealTimeSubscription.ts",
+    "src/integrations/supabase/client.ts",
     "src/lib/__tests__/e2eBypassMfa.test.ts",
     "src/lib/detectorReactDuplicado.ts",
     "src/lib/e2eBypassMfa.ts",
@@ -116626,7 +116633,9 @@
     "src/mocks/premiacoesMock.ts",
     "src/mocks/recrutamentoMock.ts",
     "src/mocks/treinamentosMock.ts",
+    "src/pages/DashboardPage.tsx",
     "src/pages/NineBoxPreviewPage.tsx",
+    "src/services/assistenteIAService.ts",
     "src/services/loggerService.ts",
     "src/services/premiacoesService.ts"
    ],
@@ -117467,7 +117476,9 @@
    ],
    "VITE_PAGAMENTO_VIA_EDGE": [
     "src/components/folha/CNABDialog.tsx",
-    "src/components/folha/PagamentoBancarioWizard.tsx"
+    "src/components/folha/CalculoFolhaWizard.tsx",
+    "src/components/folha/PagamentoBancarioWizard.tsx",
+    "src/pages/FinanceiroBancarioPage.tsx"
    ],
    "VITE_PDI_MOCK": [
     "src/components/avaliacao/pdiProgressoMock.ts"
@@ -120523,7 +120534,7 @@
     "file": "supabase/functions/upload-certificado/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ empresaId: z.string().uuid(), nome: z.string().min(1).max(200), cnpj: z.string().max(18).optional(), issuer: z.string().min(1).max(200), validFrom: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), validTo: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), arquivoBase64: z.string().min(64).max(8_000_000), senha: z.string().min(1).max(200), }",
+    "body": "{ empresaId: z.string().uuid(), nome: z.string().min(1).max(200), cnpj: z.string().max(18).optional(), issuer: z.string().max(200).optional(), validFrom: z.string().optional(), validTo: z.string().optional(), arquivoBase64: z.string().min(64).max(8_000_000), senha: z.string().min(1).max(200), }",
     "refines": [],
     "chain": []
    },
@@ -120833,21 +120844,6 @@
     "file": "src/components/esocial/tabs.tsx",
     "field": "password",
     "rules": "type=password, required"
-   },
-   {
-    "file": "src/components/esocial/tabs.tsx",
-    "field": "issuer",
-    "rules": "required"
-   },
-   {
-    "file": "src/components/esocial/tabs.tsx",
-    "field": "valid_from",
-    "rules": "type=date, required"
-   },
-   {
-    "file": "src/components/esocial/tabs.tsx",
-    "field": "valid_to",
-    "rules": "type=date, required"
    },
    {
     "file": "src/components/esocial/tabs.tsx",
@@ -126210,6 +126206,10 @@
    },
    {
     "file": "src/services/esocialService.ts",
+    "msg": "Empresa sem CNPJ cadastrado — não é possível gerar evento S-1200 sem inscrição válida."
+   },
+   {
+    "file": "src/services/esocialService.ts",
     "msg": "Evento eSocial não encontrado ou acesso não autorizado para esta empresa."
    },
    {
@@ -126263,6 +126263,14 @@
    {
     "file": "src/services/feriadoService.ts",
     "msg": "empresa_id obrigatório para isolamento de tenant"
+   },
+   {
+    "file": "src/services/feriasService.ts",
+    "msg": "Colaborador desligado: não é possível agendar, aprovar ou calcular férias para ele."
+   },
+   {
+    "file": "src/services/feriasService.ts",
+    "msg": "Colaborador não encontrado."
    },
    {
     "file": "src/services/feriasService.ts",
@@ -127335,6 +127343,18 @@
    {
     "file": "supabase/functions/sincronizar-bitrix/index.ts",
     "msg": "Bitrix API error: ${resp.status}"
+   },
+   {
+    "file": "supabase/functions/upload-certificado/certParser.ts",
+    "msg": "ARQUIVO_INVALIDO"
+   },
+   {
+    "file": "supabase/functions/upload-certificado/certParser.ts",
+    "msg": "CERTIFICADO_AUSENTE"
+   },
+   {
+    "file": "supabase/functions/upload-certificado/certParser.ts",
+    "msg": "SENHA_INVALIDA"
    },
    {
     "file": "tools/coletor-ponto-atecsoft/coletor.py",
@@ -130189,10 +130209,6 @@
     "text": "Nenhuma lógica alterada — apenas movimentação estrutural."
    },
    {
-    "file": "src/components/esocial/tabs.tsx",
-    "text": "`required` do HTML não alcança os campos de data: viraram"
-   },
-   {
     "file": "src/components/exames/ExameFormDialog.tsx",
     "text": "* `onSaved` deve ser chamado só após salvar com sucesso: fecha e limpa o formulário. */"
    },
@@ -132909,6 +132925,10 @@
     "text": "Indicador operacional: somente recibos persistidos como `enviado`"
    },
    {
+    "file": "src/services/esocialService.ts",
+    "text": "próprio .pfx/.p12 (quem informa a senha certa não pode forjá-los)."
+   },
+   {
     "file": "src/services/exportService.ts",
     "text": "ponto-jorn-0454: o PDF não pode afirmar sozinho que o relatório é"
    },
@@ -132919,6 +132939,10 @@
    {
     "file": "src/services/feriadoService.ts",
     "text": "nacional\" — duas cópias da mesma regra, que é o que define o DSR do mês."
+   },
+   {
+    "file": "src/services/feriasService.ts",
+    "text": "* Etapa 138: colaborador desligado não pode ter férias agendadas, aprovadas"
    },
    {
     "file": "src/services/feriasService.ts",
@@ -134049,6 +134073,10 @@
     "text": "Eventos variáveis lançados (comissão, bônus, adicionais por"
    },
    {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "text": "Etapa folha-paga-0692: eventos variáveis de tipo 'desconto' (rubrica"
+   },
+   {
     "file": "supabase/functions/calcular-provisoes/index.ts",
     "text": "src/calculators/tabelas.ts::aliquotaEncargosProvisao (edge não pode importar"
    },
@@ -134171,6 +134199,10 @@
    {
     "file": "supabase/functions/criptografia/index.ts",
     "text": "Item edge-funct-0107: `String.fromCharCode(...bytes)` estoura o limite de"
+   },
+   {
+    "file": "supabase/functions/dctfweb/index.ts",
+    "text": "mesmo step-up AAL2 de calcular-folha/cnab-remessa, antes do rate limit"
    },
    {
     "file": "supabase/functions/dctfweb/index.ts",
@@ -134462,6 +134494,10 @@
    },
    {
     "file": "supabase/functions/fgts-digital/index.ts",
+    "text": "rate limit e da autorização, para não gastar claim em requisição recusada."
+   },
+   {
+    "file": "supabase/functions/fgts-digital/index.ts",
     "text": "Papel, não apenas vínculo: o padrão anterior (`!belongs && !isAdmin`)"
    },
    {
@@ -134498,6 +134534,10 @@
    },
    {
     "file": "supabase/functions/gerar-aej/index.ts",
+    "text": "rate limit e da autorização."
+   },
+   {
+    "file": "supabase/functions/gerar-aej/index.ts",
     "text": "papel RH/admin NAQUELA empresa (pode_gerir_rh_para, a mesma regra das"
    },
    {
@@ -134507,6 +134547,10 @@
    {
     "file": "supabase/functions/gerar-afd/index.ts",
     "text": "o limite da instância retornaria página curta e o loop `length < LOTE`"
+   },
+   {
+    "file": "supabase/functions/gerar-afd/index.ts",
+    "text": "antes do rate limit e da autorização."
    },
    {
     "file": "supabase/functions/gerar-afd/index.ts",
@@ -176636,6 +176680,12 @@
    {
     "file": "src/services/feriasService.ts",
     "field": "status",
+    "value": "desligado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/feriasService.ts",
+    "field": "status",
     "value": "all",
     "kind": "compara"
    },
@@ -177099,24 +177149,6 @@
     "file": "src/types/entities.ts",
     "field": "status",
     "value": "ativo",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/esocialEventosPeriodicos.ts",
-    "field": "tipo",
-    "value": "S-1200",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/esocialEventosPeriodicos.ts",
-    "field": "tipo",
-    "value": "S-1210",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/esocialEventosPeriodicos.ts",
-    "field": "tipo",
-    "value": "S-1280",
     "kind": "escreve"
    },
    {
@@ -178062,6 +178094,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/calcular-ferias/index.ts",
+    "field": "status",
+    "value": "desligado",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/calcular-folha/index.ts",
     "field": "status",
     "value": "calculada",
@@ -178209,6 +178247,12 @@
     "file": "supabase/functions/calcular-folha/index.ts",
     "field": "tipo",
     "value": "provento",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
     "kind": "compara"
    },
    {
@@ -181451,7 +181495,7 @@
     "file": "src/pages/FinanceiroBancarioPage.tsx",
     "name": "generateCNAB",
     "params": "",
-    "body": "if (!selectedFolha) { toast.warning('Selecione uma folha de pagamento'); return; } if (!config) { toast.error('Configure os dados bancários primeiro'); setConfigDialogOpen(true); return; } try { setGenerating(true); const content = await cnabService.generateCNAB240(empresaAtual!.id, selectedFolha); // Download file const blob = new Blob([content], { type: 'text/plain' }); const url = window.URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `REMESSA_${co …"
+    "body": "if (!selectedFolha) { toast.warning('Selecione uma folha de pagamento'); return; } if (!config) { toast.error('Configure os dados bancários primeiro'); setConfigDialogOpen(true); return; } try { setGenerating(true); // Etapa 071: mesmo gate de PagamentoBancarioWizard.tsx — com a flag // ligada, a remessa passa pela edge (que não expõe dado bancário no // navegador). Download e trilha LGPD seguem iguais nos dois caminhos. const content = import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true' ? await …"
    },
    {
     "file": "src/pages/FinanceiroBancarioPage.tsx",
@@ -182039,7 +182083,7 @@
     "file": "src/services/esocialService.ts",
     "name": "gerarEventosPeriodo",
     "params": "empresaId: string, competencia: string",
-    "body": "try { const { data: itens, error: iError } = await supabase .from('folha_itens') .select('*, colaboradores(*), folhas_pagamento!inner(*)') .eq('folhas_pagamento.empresa_id', empresaId) .eq('folhas_pagamento.competencia', competencia); if (iError) throw iError; const resultados = { criados: 0, pulados: 0, erros: 0 }; for (const item of itens || []) { try { const colaborador = Array.isArray(item.colaboradores) ? item.colaboradores[0] : item.colaboradores; if (!colaborador) continue; const { data: …"
+    "body": "try { // esocial-fi-0595: nrInsc exige o CNPJ real do empregador (mesma // informação que criarEvento já busca para gerar o XML) — um pedaço do // UUID da empresa não é inscrição válida no eSocial. const { data: empresa, error: empresaError } = await supabase .from('empresas') .select('cnpj') .eq('id', empresaId) .maybeSingle(); if (empresaError) throw empresaError; const cnpjLimpo = (empresa?.cnpj ?? '').replace(/\\D/g, ''); if (!cnpjLimpo) { throw new Error('Empresa sem CNPJ cadastrado — não é …"
    },
    {
     "file": "src/services/exportService.ts",
@@ -182178,12 +182222,6 @@
     "name": "gerarComunicadoSindicato",
     "params": "input: ComunicadoColetivasInput",
     "body": "const { coletiva, empresa, sindicato, totalColaboradores } = input; const doc = baseDoc(); cabecalhoEmpresa(doc, empresa); const cidade = empresa.cidade || '__________'; const uf = empresa.uf || '__'; doc.setFont('helvetica', 'bold').setFontSize(12); doc.text('COMUNICADO DE FÉRIAS COLETIVAS — SINDICATO', 105, 45, { align: 'center' }); doc.setFont('helvetica', 'normal').setFontSize(9); doc.text('Fundamento legal: CLT art. 139, §2º', 105, 50, { align: 'center' }); doc.setFontSize(10); doc.text(`${ …"
-   },
-   {
-    "file": "src/utils/esocialEventosPeriodicos.ts",
-    "name": "gerarEventosMensais",
-    "params": "empresaId: string, competencia: string",
-    "body": "const eventos = [ { tipo: 'S-1200', descricao: 'Remuneração' }, { tipo: 'S-1210', descricao: 'Pagamentos' }, { tipo: 'S-1280', descricao: 'Informações Complementares' }, ]; const results = []; for (const evt of eventos) { results.push( await criarEvento({ empresa_id: empresaId, tipo_evento: evt.tipo, competencia, dados: {}, // Em um cenário real, buscaria dados da folha }) ); } return results;"
    },
    {
     "file": "src/utils/esocialEventosSST.ts",
@@ -224219,6 +224257,14 @@
    },
    {
     "file": "src/services/__tests__/esocialService.test.ts",
+    "name": "esocial-fi-0595: usa o CNPJ real da empresa como nrInsc, não um pedaço do UUID"
+   },
+   {
+    "file": "src/services/__tests__/esocialService.test.ts",
+    "name": "empresa sem CNPJ cadastrado aborta com erro claro"
+   },
+   {
+    "file": "src/services/__tests__/esocialService.test.ts",
     "name": "configurações, certificados e logs"
    },
    {
@@ -224567,6 +224613,10 @@
    },
    {
     "file": "src/services/__tests__/feriasService.test.ts",
+    "name": "recusa quando o colaborador está desligado, sem gravar nada"
+   },
+   {
+    "file": "src/services/__tests__/feriasService.test.ts",
     "name": "feriasService.rejeitar"
    },
    {
@@ -224604,6 +224654,10 @@
    {
     "file": "src/services/__tests__/feriasService.test.ts",
     "name": "throws on DB error"
+   },
+   {
+    "file": "src/services/__tests__/feriasService.test.ts",
+    "name": "recusa quando o colaborador está desligado, sem gravar nada"
    },
    {
     "file": "src/services/__tests__/feriasService.test.ts",
@@ -224696,6 +224750,10 @@
    {
     "file": "src/services/__tests__/feriasService.test.ts",
     "name": "falha na engine de workflow não derruba a criação da solicitação"
+   },
+   {
+    "file": "src/services/__tests__/feriasService.test.ts",
+    "name": "recusa quando o colaborador está desligado, sem criar nada"
    },
    {
     "file": "src/services/__tests__/folhaPagamentoService.test.ts",
@@ -230387,38 +230445,6 @@
    },
    {
     "file": "src/utils/__tests__/esocialEventos.test.ts",
-    "name": "gerarEventosMensais"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventos.test.ts",
-    "name": "creates exactly 3 events (S-1200, S-1210, S-1280)"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventos.test.ts",
-    "name": "creates S-1200 (Remuneração) event"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventos.test.ts",
-    "name": "creates S-1210 (Pagamentos) event"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventos.test.ts",
-    "name": "creates S-1280 (Informações Complementares) event"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventos.test.ts",
-    "name": "returns array of 3 results"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventos.test.ts",
-    "name": "passes empresaId to all criarEvento calls"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventos.test.ts",
-    "name": "passes competencia to all criarEvento calls"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventos.test.ts",
     "name": "gerarEventosSST"
    },
    {
@@ -230456,30 +230482,6 @@
    {
     "file": "src/utils/__tests__/esocialEventos.test.ts",
     "name": "returns array of created events"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-    "name": "gerarEventosMensais"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-    "name": "creates three monthly events in correct order"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-    "name": "calls criarEvento with S-1200 for remuneracao"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-    "name": "calls criarEvento with S-1210 for pagamentos"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-    "name": "calls criarEvento with S-1280 for informacoes complementares"
-   },
-   {
-    "file": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-    "name": "returns all event results"
    },
    {
     "file": "src/utils/__tests__/esocialEventosSST.test.ts",
@@ -234744,6 +234746,18 @@
    {
     "file": "supabase/functions/reabrir-folha/guardas.test.ts",
     "name": "reabertura: data de fechamento corrompida não vira passe livre"
+   },
+   {
+    "file": "supabase/functions/upload-certificado/certParser.test.ts",
+    "name": "extrairDadosCertificado: lê emissor e validade de um .pfx real, não o que o chamador afirma"
+   },
+   {
+    "file": "supabase/functions/upload-certificado/certParser.test.ts",
+    "name": "extrairDadosCertificado: senha errada falha antes de gravar qualquer coisa"
+   },
+   {
+    "file": "supabase/functions/upload-certificado/certParser.test.ts",
+    "name": "extrairDadosCertificado: base64 que não é PKCS12 falha com código próprio"
    },
    {
     "file": "supabase/functions/upload-certificado/certRow.test.ts",
@@ -266008,12 +266022,10 @@
       "escreve:src/mocks/gestaoMock/dados.ts"
      ],
      "S-1200": [
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/utils/esocialEventosPeriodicos.ts"
+      "escreve:src/mocks/gestaoMock/dados.ts"
      ],
      "S-1280": [
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/utils/esocialEventosPeriodicos.ts"
+      "escreve:src/mocks/gestaoMock/dados.ts"
      ],
      "S-2230": [
       "escreve:src/mocks/gestaoMock/dados.ts"
@@ -266211,9 +266223,6 @@
      "certificate": [
       "compara:src/services/trainingImages/briefing.ts",
       "compara:supabase/functions/_shared/trainingImages/briefing.ts"
-     ],
-     "S-1210": [
-      "escreve:src/utils/esocialEventosPeriodicos.ts"
      ],
      "S-1000": [
       "compara:src/utils/esocialXmlGenerator.ts",
@@ -266823,6 +266832,8 @@
       "compara:src/pages/ColaboradorDetalhesPage.tsx",
       "compara:src/pages/DashboardExecutivoPage.tsx",
       "compara:src/services/colaboradorService.ts",
+      "compara:src/services/feriasService.ts",
+      "compara:supabase/functions/calcular-ferias/index.ts",
       "compara:supabase/functions/metricas/index.ts",
       "escreve:src/mocks/colaboradoresMock.ts",
       "filtra:src/services/colaboradorService.ts",
@@ -322879,7 +322890,7 @@
   },
   "src/components/esocial/tabs.tsx": {
    "path": "src/components/esocial/tabs.tsx",
-   "lines": 601,
+   "lines": 576,
    "exports": [
     "interface ESocialLogItem",
     "interface ESocialLogsTabProps",
@@ -322900,18 +322911,6 @@
      "rules": "type=password, required"
     },
     {
-     "field": "issuer",
-     "rules": "required"
-    },
-    {
-     "field": "valid_from",
-     "rules": "type=date, required"
-    },
-    {
-     "field": "valid_to",
-     "rules": "type=date, required"
-    },
-    {
      "field": "subject",
      "rules": "required"
     }
@@ -322929,8 +322928,7 @@
     }
    ],
    "rule_comments": [
-    "Nenhuma lógica alterada — apenas movimentação estrutural.",
-    "`required` do HTML não alcança os campos de data: viraram"
+    "Nenhuma lógica alterada — apenas movimentação estrutural."
    ]
   },
   "src/components/esocial/__tests__/ESocialConfigTab.certificados.test.tsx": {
@@ -323562,7 +323560,7 @@
   },
   "src/components/folha/CalculoFolhaWizard.tsx": {
    "path": "src/components/folha/CalculoFolhaWizard.tsx",
-   "lines": 456,
+   "lines": 462,
    "exports": [
     "function CalculoFolhaWizard"
    ],
@@ -323587,6 +323585,9 @@
      "empresa_id"
     ]
    },
+   "env": [
+    "VITE_PAGAMENTO_VIA_EDGE"
+   ],
    "errors": [
     "Existem ${rubricasInvalidas.length} rubricas com divergências eSocial. Corrija-as antes de calcular."
    ],
@@ -325737,12 +325738,13 @@
   },
   "src/components/metabase/MetabaseEmbed.tsx": {
    "path": "src/components/metabase/MetabaseEmbed.tsx",
-   "lines": 465,
+   "lines": 468,
    "exports": [
     "interface DadosFallback",
     "function MetabaseEmbed"
    ],
    "env": [
+    "DEV",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -336794,7 +336796,7 @@
   },
   "src/contexts/AuthContext.tsx": {
    "path": "src/contexts/AuthContext.tsx",
-   "lines": 471,
+   "lines": 476,
    "exports": [
     "type AppRole",
     "interface User",
@@ -336834,6 +336836,7 @@
     "get_user_roles"
    ],
    "env": [
+    "DEV",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -343683,7 +343686,7 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 566,
+   "lines": 571,
    "exports": [
     "const supabaseBase",
     "function fetchWithRetry",
@@ -343694,6 +343697,7 @@
    ],
    "dyn_from": 2,
    "env": [
+    "DEV",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -351908,7 +351912,7 @@
   },
   "src/pages/DashboardPage.tsx": {
    "path": "src/pages/DashboardPage.tsx",
-   "lines": 695,
+   "lines": 698,
    "exports": [
     "interface Pendencia",
     "function DashboardPage"
@@ -352034,6 +352038,7 @@
     ]
    },
    "env": [
+    "DEV",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -352661,9 +352666,12 @@
   },
   "src/pages/FinanceiroBancarioPage.tsx": {
    "path": "src/pages/FinanceiroBancarioPage.tsx",
-   "lines": 573,
+   "lines": 579,
    "exports": [
     "function FinanceiroBancarioPage"
+   ],
+   "env": [
+    "VITE_PAGAMENTO_VIA_EDGE"
    ],
    "errors": [
     "Configure os dados bancários primeiro",
@@ -352705,7 +352713,7 @@
     {
      "name": "generateCNAB",
      "params": "",
-     "body": "if (!selectedFolha) { toast.warning('Selecione uma folha de pagamento'); return; } if (!config) { toast.error('Configure os dados bancários primeiro'); setConfigDialogOpen(true); return; } try { setGenerating(true); const content = await cnabService.generateCNAB240(empresaAtual!.id, selectedFolha); // Download file const blob = new Blob([content], { type: 'text/plain' }); const url = window.URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `REMESSA_${co …"
+     "body": "if (!selectedFolha) { toast.warning('Selecione uma folha de pagamento'); return; } if (!config) { toast.error('Configure os dados bancários primeiro'); setConfigDialogOpen(true); return; } try { setGenerating(true); // Etapa 071: mesmo gate de PagamentoBancarioWizard.tsx — com a flag // ligada, a remessa passa pela edge (que não expõe dado bancário no // navegador). Download e trilha LGPD seguem iguais nos dois caminhos. const content = import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true' ? await …"
     },
     {
      "name": "generatePix",
@@ -352749,7 +352757,7 @@
   },
   "src/pages/FolhaPagamentoPage.tsx": {
    "path": "src/pages/FolhaPagamentoPage.tsx",
-   "lines": 325,
+   "lines": 332,
    "exports": [
     "function FolhaPagamentoPage"
    ],
@@ -354731,7 +354739,7 @@
   },
   "src/pages/RelatoriosPage.tsx": {
    "path": "src/pages/RelatoriosPage.tsx",
-   "lines": 566,
+   "lines": 652,
    "exports": [
     "function RelatoriosPage"
    ],
@@ -354742,6 +354750,14 @@
     },
     {
      "table": "folhas_pagamento",
+     "op": "select"
+    },
+    {
+     "table": "folhas_pagamento",
+     "op": "select"
+    },
+    {
+     "table": "folha_itens",
      "op": "select"
     },
     {
@@ -354797,9 +354813,17 @@
     "folhas_pagamento": [
      "competencia",
      "empresa_id",
+     "id",
      "total_fgts",
      "total_inss_patronal",
      "total_liquido"
+    ],
+    "folha_itens": [
+     "detalhes",
+     "fgts_mes",
+     "folha_id",
+     "inss_mes",
+     "irrf_mes"
     ],
     "ferias": [
      "data_inicio",
@@ -358845,7 +358869,7 @@
   },
   "src/services/assistenteIAService.ts": {
    "path": "src/services/assistenteIAService.ts",
-   "lines": 278,
+   "lines": 277,
    "exports": [
     "interface ChatMessage",
     "interface AssistentIARequest",
@@ -358855,6 +358879,7 @@
     "const assistenteIAService"
    ],
    "env": [
+    "DEV",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -361849,7 +361874,7 @@
   },
   "src/services/esocialService.ts": {
    "path": "src/services/esocialService.ts",
-   "lines": 491,
+   "lines": 501,
    "exports": [
     "interface ESocialEvento",
     "function getEventoDescricao",
@@ -361899,6 +361924,10 @@
      "op": "select"
     },
     {
+     "table": "empresas",
+     "op": "select"
+    },
+    {
      "table": "folha_itens",
      "op": "select"
     },
@@ -361936,6 +361965,7 @@
      "tipo_evento"
     ],
     "empresas": [
+     "cnpj",
      "id"
     ],
     "configuracoes_esocial": [
@@ -361959,6 +361989,7 @@
     "upload-certificado"
    ],
    "errors": [
+    "Empresa sem CNPJ cadastrado — não é possível gerar evento S-1200 sem inscrição válida.",
     "Evento eSocial não encontrado ou acesso não autorizado para esta empresa.",
     "Falha ao gerar eventos do período",
     "Falha ao processar estatísticas do eSocial",
@@ -362014,7 +362045,8 @@
    ],
    "rule_comments": [
     "').order('created_at', { ascending: false }).limit(50);",
-    "Indicador operacional: somente recibos persistidos como `enviado`"
+    "Indicador operacional: somente recibos persistidos como `enviado`",
+    "próprio .pfx/.p12 (quem informa a senha certa não pode forjá-los)."
    ],
    "calc_fns": [
     {
@@ -362025,7 +362057,7 @@
     {
      "name": "gerarEventosPeriodo",
      "params": "empresaId: string, competencia: string",
-     "body": "try { const { data: itens, error: iError } = await supabase .from('folha_itens') .select('*, colaboradores(*), folhas_pagamento!inner(*)') .eq('folhas_pagamento.empresa_id', empresaId) .eq('folhas_pagamento.competencia', competencia); if (iError) throw iError; const resultados = { criados: 0, pulados: 0, erros: 0 }; for (const item of itens || []) { try { const colaborador = Array.isArray(item.colaboradores) ? item.colaboradores[0] : item.colaboradores; if (!colaborador) continue; const { data: …"
+     "body": "try { // esocial-fi-0595: nrInsc exige o CNPJ real do empregador (mesma // informação que criarEvento já busca para gerar o XML) — um pedaço do // UUID da empresa não é inscrição válida no eSocial. const { data: empresa, error: empresaError } = await supabase .from('empresas') .select('cnpj') .eq('id', empresaId) .maybeSingle(); if (empresaError) throw empresaError; const cnpjLimpo = (empresa?.cnpj ?? '').replace(/\\D/g, ''); if (!cnpjLimpo) { throw new Error('Empresa sem CNPJ cadastrado — não é …"
     }
    ],
    "side_effects": [
@@ -362141,11 +362173,15 @@
   },
   "src/services/feriasService.ts": {
    "path": "src/services/feriasService.ts",
-   "lines": 297,
+   "lines": 340,
    "exports": [
     "const feriasService"
    ],
    "tables": [
+    {
+     "table": "colaboradores",
+     "op": "select"
+    },
     {
      "table": "ferias_aprovacoes_log",
      "op": "select"
@@ -362172,11 +362208,18 @@
     }
    ],
    "table_cols": {
+    "colaboradores": [
+     "empresa_id",
+     "id",
+     "status"
+    ],
     "ferias_aprovacoes_log": [
      "ferias_id"
     ]
    },
    "errors": [
+    "Colaborador desligado: não é possível agendar, aprovar ou calcular férias para ele.",
+    "Colaborador não encontrado.",
     "Falta a aprovação do gestor: as férias precisam ser aprovadas pelo gestor antes da aprovação final do RH.",
     "Solicitação de férias não encontrada.",
     "empresa_id obrigatório para isolamento de tenant"
@@ -362204,11 +362247,17 @@
     },
     {
      "field": "status",
+     "value": "desligado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "all",
      "kind": "compara"
     }
    ],
    "rule_comments": [
+    "* Etapa 138: colaborador desligado não pode ter férias agendadas, aprovadas",
     "Best-effort: falha na engine não pode derrubar a solicitação já criada.",
     "@param params.limit - Quantidade de registros por página (default: 20)"
    ],
@@ -366510,7 +366559,7 @@
   },
   "src/services/__tests__/esocialService.test.ts": {
    "path": "src/services/__tests__/esocialService.test.ts",
-   "lines": 606,
+   "lines": 637,
    "is_test": true,
    "rule_comments": [
     "* Chain canônico: aceita qualquer encadeamento (`select → order → limit → eq`,"
@@ -366582,6 +366631,8 @@
     "item sem colaborador é ignorado",
     "itens com colaboradores em array funciona",
     "erro na query de folha_itens embrulha",
+    "esocial-fi-0595: usa o CNPJ real da empresa como nrInsc, não um pedaço do UUID",
+    "empresa sem CNPJ cadastrado aborta com erro claro",
     "configurações, certificados e logs",
     "getConfig retorna config com join de certificado",
     "getConfig propaga erro",
@@ -366688,8 +366739,13 @@
   },
   "src/services/__tests__/feriasService.test.ts": {
    "path": "src/services/__tests__/feriasService.test.ts",
-   "lines": 541,
+   "lines": 595,
    "is_test": true,
+   "rule_comments": [
+    "Etapa 138: colaborador desligado não pode ter férias aprovadas.",
+    "Etapa 138: colaborador desligado não pode ter a aprovação do gestor.",
+    "Etapa 138: colaborador desligado não pode ter férias agendadas."
+   ],
    "tests": [
     "feriasService.listSolicitacoes",
     "returns data and count from supabase",
@@ -366707,6 +366763,7 @@
     "feriasService.aprovar",
     "calls update with status aprovada and eq on id",
     "throws on DB error",
+    "recusa quando o colaborador está desligado, sem gravar nada",
     "feriasService.rejeitar",
     "calls update with status rejeitada",
     "throws on DB error",
@@ -366717,6 +366774,7 @@
     "feriasService.aprovarGestor",
     "calls update with aprovado_gestor=true and userId",
     "throws on DB error",
+    "recusa quando o colaborador está desligado, sem gravar nada",
     "feriasService.aprovarRH",
     "calls update with aprovado_rh=true and status aprovada",
     "recusa quando o gestor ainda não aprovou, sem gravar nada",
@@ -366739,7 +366797,8 @@
     "feriasService.criar — gatilho de workflow",
     "com definição ativa do tipo ferias → cria execução na primeira etapa",
     "sem definição ativa → cria a solicitação normalmente e nenhuma execução",
-    "falha na engine de workflow não derruba a criação da solicitação"
+    "falha na engine de workflow não derruba a criação da solicitação",
+    "recusa quando o colaborador está desligado, sem criar nada"
    ]
   },
   "src/services/__tests__/folhaPagamentoService.test.ts": {
@@ -371019,37 +371078,6 @@
     "Fallback usado apenas quando não há extensão identificável (nem por URL,"
    ]
   },
-  "src/utils/esocialEventosPeriodicos.ts": {
-   "path": "src/utils/esocialEventosPeriodicos.ts",
-   "lines": 23,
-   "exports": [
-    "function gerarEventosMensais"
-   ],
-   "status_values": [
-    {
-     "field": "tipo",
-     "value": "S-1200",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "S-1210",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "S-1280",
-     "kind": "escreve"
-    }
-   ],
-   "calc_fns": [
-    {
-     "name": "gerarEventosMensais",
-     "params": "empresaId: string, competencia: string",
-     "body": "const eventos = [ { tipo: 'S-1200', descricao: 'Remuneração' }, { tipo: 'S-1210', descricao: 'Pagamentos' }, { tipo: 'S-1280', descricao: 'Informações Complementares' }, ]; const results = []; for (const evt of eventos) { results.push( await criarEvento({ empresa_id: empresaId, tipo_evento: evt.tipo, competencia, dados: {}, // Em um cenário real, buscaria dados da folha }) ); } return results;"
-    }
-   ]
-  },
   "src/utils/esocialEventosSST.ts": {
    "path": "src/utils/esocialEventosSST.ts",
    "lines": 44,
@@ -372190,17 +372218,9 @@
   },
   "src/utils/__tests__/esocialEventos.test.ts": {
    "path": "src/utils/__tests__/esocialEventos.test.ts",
-   "lines": 147,
+   "lines": 94,
    "is_test": true,
    "tests": [
-    "gerarEventosMensais",
-    "creates exactly 3 events (S-1200, S-1210, S-1280)",
-    "creates S-1200 (Remuneração) event",
-    "creates S-1210 (Pagamentos) event",
-    "creates S-1280 (Informações Complementares) event",
-    "returns array of 3 results",
-    "passes empresaId to all criarEvento calls",
-    "passes competencia to all criarEvento calls",
     "gerarEventosSST",
     "creates no events when dados is empty",
     "creates S-2210 (acidente) when dados.acidente is set",
@@ -372211,19 +372231,6 @@
     "does NOT create S-2240 when dados.riscos is absent",
     "creates all three events when all dados keys are present",
     "returns array of created events"
-   ]
-  },
-  "src/utils/__tests__/esocialEventosPeriodicos.test.ts": {
-   "path": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-   "lines": 64,
-   "is_test": true,
-   "tests": [
-    "gerarEventosMensais",
-    "creates three monthly events in correct order",
-    "calls criarEvento with S-1200 for remuneracao",
-    "calls criarEvento with S-1210 for pagamentos",
-    "calls criarEvento with S-1280 for informacoes complementares",
-    "returns all event results"
    ]
   },
   "src/utils/__tests__/esocialEventosSST.test.ts": {
@@ -377250,7 +377257,7 @@
   },
   "supabase/functions/calcular-ferias/index.ts": {
    "path": "supabase/functions/calcular-ferias/index.ts",
-   "lines": 231,
+   "lines": 242,
    "tables": [
     {
      "table": "colaboradores",
@@ -377276,7 +377283,8 @@
    "table_cols": {
     "colaboradores": [
      "empresa_id",
-     "id"
+     "id",
+     "status"
     ],
     "periodos_aquisitivos": [
      "colaborador_id",
@@ -377314,6 +377322,13 @@
      "chain": [
       "refine"
      ]
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -377386,7 +377401,7 @@
   },
   "supabase/functions/calcular-folha/index.ts": {
    "path": "supabase/functions/calcular-folha/index.ts",
-   "lines": 901,
+   "lines": 925,
    "tables": [
     {
      "table": "audit_log",
@@ -377463,6 +377478,10 @@
     {
      "table": "folha_itens",
      "op": "upsert"
+    },
+    {
+     "table": "holerites",
+     "op": "select"
     },
     {
      "table": "holerites",
@@ -377565,6 +377584,11 @@
      "empresa_id",
      "status",
      "valor_solicitado"
+    ],
+    "holerites": [
+     "assinado",
+     "colaborador_id",
+     "folha_id"
     ],
     "folha_itens": [
      "colaborador_id",
@@ -377729,6 +377753,11 @@
      "kind": "compara"
     },
     {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "compara"
+    },
+    {
      "field": "status",
      "value": "ativo",
      "kind": "filtra"
@@ -377755,7 +377784,8 @@
     "Papel, não apenas vínculo: o padrão anterior (`!belongs && !isAdmin`)",
     "era um OU — pertencer à empresa já bastava, e o is_admin apenas somava",
     "Benefícios ativos (VT / coparticipação) — mesma regra do lote do",
-    "Eventos variáveis lançados (comissão, bônus, adicionais por"
+    "Eventos variáveis lançados (comissão, bônus, adicionais por",
+    "Etapa folha-paga-0692: eventos variáveis de tipo 'desconto' (rubrica"
    ],
    "doc": "Onda 25 — Hardening crítico do motor de folha: • JWT obrigatório + CSRF fail-closed • Tenant scope estrito (user_belongs_to_empresa + is_admin fallback) • Bloqueio de recálculo de folha FECHADA • Chunking (batches de 500 colaboradores) para evitar OOM • Precisão financeira via helper round2 + banker …",
    "calc_fns": [
@@ -378598,7 +378628,7 @@
   },
   "supabase/functions/dctfweb/index.ts": {
    "path": "supabase/functions/dctfweb/index.ts",
-   "lines": 206,
+   "lines": 213,
    "tables": [
     {
      "table": "dctfweb_declaracoes",
@@ -378654,6 +378684,7 @@
     }
    ],
    "rule_comments": [
+    "mesmo step-up AAL2 de calcular-folha/cnab-remessa, antes do rate limit",
     "Papel, não apenas vínculo: o padrão anterior (`!belongs && !isAdmin`)",
     "era um OU — pertencer à empresa já bastava, e o is_admin apenas somava"
    ],
@@ -380376,7 +380407,7 @@
   },
   "supabase/functions/fgts-digital/index.ts": {
    "path": "supabase/functions/fgts-digital/index.ts",
-   "lines": 235,
+   "lines": 242,
    "tables": [
     {
      "table": "guias_fgts_digital",
@@ -380432,6 +380463,7 @@
    ],
    "rule_comments": [
     "- Vencimento obrigatório e ≥ hoje",
+    "rate limit e da autorização, para não gastar claim em requisição recusada.",
     "Papel, não apenas vínculo: o padrão anterior (`!belongs && !isAdmin`)",
     "era um OU — pertencer à empresa já bastava, e o is_admin apenas somava",
     "vencimento não pode ser retroativo",
@@ -380538,7 +380570,7 @@
   },
   "supabase/functions/gerar-aej/index.ts": {
    "path": "supabase/functions/gerar-aej/index.ts",
-   "lines": 318,
+   "lines": 325,
    "tables": [
     {
      "table": "pii_access_logs",
@@ -380631,6 +380663,7 @@
    ],
    "rule_comments": [
     "o limite da instância retornaria página curta e o loop `length < LOTE`",
+    "rate limit e da autorização.",
     "papel RH/admin NAQUELA empresa (pode_gerir_rh_para, a mesma regra das",
     "Trilha LGPD — export massivo de PIS/jornada deve ficar registrado."
    ],
@@ -380639,7 +380672,7 @@
   },
   "supabase/functions/gerar-afd/index.ts": {
    "path": "supabase/functions/gerar-afd/index.ts",
-   "lines": 286,
+   "lines": 293,
    "tables": [
     {
      "table": "pii_access_logs",
@@ -380717,6 +380750,7 @@
    ],
    "rule_comments": [
     "o limite da instância retornaria página curta e o loop `length < LOTE`",
+    "antes do rate limit e da autorização.",
     "papel RH/admin NAQUELA empresa (pode_gerir_rh_para, a mesma regra das",
     "Trilha LGPD — export massivo de PIS/jornada deve ficar registrado."
    ],
@@ -384971,6 +385005,31 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/upload-certificado/certParser.test.ts": {
+   "path": "supabase/functions/upload-certificado/certParser.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "doc": "Etapa 211: prova real contra um .pfx gerado com openssl (autoassinado, só para teste — não é certificado ICP-Brasil), senha \"senha123\", emitido com `subj \"/C=BR/O=AC Teste Certificadora/CN=AC Teste Certificadora v5\"`, validade de 365 dias a partir da geração.",
+   "tests": [
+    "extrairDadosCertificado: lê emissor e validade de um .pfx real, não o que o chamador afirma",
+    "extrairDadosCertificado: senha errada falha antes de gravar qualquer coisa",
+    "extrairDadosCertificado: base64 que não é PKCS12 falha com código próprio"
+   ]
+  },
+  "supabase/functions/upload-certificado/certParser.ts": {
+   "path": "supabase/functions/upload-certificado/certParser.ts",
+   "lines": 43,
+   "exports": [
+    "interface DadosCertificado",
+    "function extrairDadosCertificado"
+   ],
+   "errors": [
+    "ARQUIVO_INVALIDO",
+    "CERTIFICADO_AUSENTE",
+    "SENHA_INVALIDA"
+   ],
+   "doc": "Etapa 211: lê emissor e validade de verdade do .pfx/.p12 — nunca aceitar o que o cliente afirma sobre o próprio certificado que está enviando. `node-forge` decifra o PKCS#12 com a mesma senha que o usuário informou (a MAC falha com senha errada — é a própria prova de que a senha abre o arquivo, ante …"
+  },
   "supabase/functions/upload-certificado/certRow.test.ts": {
    "path": "supabase/functions/upload-certificado/certRow.test.ts",
    "lines": 24,
@@ -385047,7 +385106,7 @@
   },
   "supabase/functions/upload-certificado/index.ts": {
    "path": "supabase/functions/upload-certificado/index.ts",
-   "lines": 165,
+   "lines": 199,
    "tables": [
     {
      "table": "certificados_digitais",
@@ -385079,7 +385138,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ empresaId: z.string().uuid(), nome: z.string().min(1).max(200), cnpj: z.string().max(18).optional(), issuer: z.string().min(1).max(200), validFrom: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), validTo: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), arquivoBase64: z.string().min(64).max(8_000_000), senha: z.string().min(1).max(200), }",
+     "body": "{ empresaId: z.string().uuid(), nome: z.string().min(1).max(200), cnpj: z.string().max(18).optional(), issuer: z.string().max(200).optional(), validFrom: z.string().optional(), validTo: z.string().optional(), arquivoBase64: z.string().min(64).max(8_000_000), senha: z.string().min(1).max(200), }",
      "refines": [],
      "chain": []
     }
@@ -392011,10 +392070,55 @@
   }
  },
  "git": {
-  "sha": "d4c879238bfdfaff8550fca89df236e8df3ecda0",
+  "sha": "0431bb1df1c62fa98d905d3d0c1a0b8daaa338db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0431bb1",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)",
+    "files": [
+     "deno.lock",
+     "src/components/esocial/tabs.tsx",
+     "src/services/esocialService.ts",
+     "supabase/functions/upload-certificado/certParser.test.ts",
+     "supabase/functions/upload-certificado/certParser.ts",
+     "supabase/functions/upload-certificado/index.ts"
+    ]
+   },
+   {
+    "sha": "957d2ea",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat: resgata o trabalho de 8 agentes no front e nas edge functions (#1376)",
+    "files": [
+     "inventario/estado/rotas.json",
+     "src/components/folha/CalculoFolhaWizard.tsx",
+     "src/components/metabase/MetabaseEmbed.tsx",
+     "src/contexts/AuthContext.tsx",
+     "src/integrations/supabase/client.ts",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/FinanceiroBancarioPage.tsx",
+     "src/pages/FolhaPagamentoPage.tsx",
+     "src/pages/RelatoriosPage.tsx",
+     "src/services/__tests__/esocialService.test.ts",
+     "src/services/__tests__/feriasService.test.ts",
+     "src/services/assistenteIAService.ts",
+     "src/services/esocialService.ts",
+     "src/services/feriasService.ts",
+     "src/utils/__tests__/esocialEventos.test.ts",
+     "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
+     "src/utils/esocialEventosPeriodicos.ts",
+     "supabase/functions/calcular-ferias/index.ts",
+     "supabase/functions/calcular-folha/index.ts",
+     "supabase/functions/dctfweb/index.ts",
+     "supabase/functions/fgts-digital/index.ts",
+     "supabase/functions/gerar-aej/index.ts",
+     "supabase/functions/gerar-afd/index.ts"
+    ]
+   },
    {
     "sha": "d4c8792",
     "date": "2026-12-10",
@@ -392377,29 +392481,6 @@
      "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
      "supabase/functions/processar-agendamentos/tentativasEntrega.ts"
     ]
-   },
-   {
-    "sha": "9f6332b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "refactor(ingest-ponto-rep): usa o paginar canonico de _shared (#1310)",
-    "files": [
-     "supabase/functions/ingest-ponto-rep/index.ts"
-    ]
-   },
-   {
-    "sha": "52b6352",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)",
-    "files": [
-     "src/components/integracoes/ConfigPanels.tsx",
-     "src/components/settings/InlineTabs.tsx",
-     "src/components/settings/SystemHealthTab.tsx",
-     "src/services/__tests__/edgeFunctionsService.test.ts",
-     "src/services/edgeFunctionsService.ts",
-     "supabase/functions/sincronizar-bitrix/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -392428,6 +392509,14 @@
     3
    ],
    [
+    "src/services/esocialService.ts",
+    2
+   ],
+   [
+    "inventario/estado/rotas.json",
+    2
+   ],
+   [
     "scripts/automation.config.json",
     2
    ],
@@ -392440,10 +392529,6 @@
     2
    ],
    [
-    "src/services/edgeFunctionsService.ts",
-    2
-   ],
-   [
     "scripts/audit-security-config.mjs",
     2
    ],
@@ -392452,35 +392537,31 @@
     2
    ],
    [
-    "inventario/estado/rotas.json",
+    "deno.lock",
     1
    ],
    [
-    "scripts/.bundle-budget.json",
+    "src/components/esocial/tabs.tsx",
     1
    ],
    [
-    "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql",
+    "supabase/functions/upload-certificado/certParser.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.sql",
+    "supabase/functions/upload-certificado/certParser.ts",
     1
    ],
    [
-    "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "supabase/functions/upload-certificado/index.ts",
     1
    ],
    [
-    "src/App.tsx",
+    "src/components/folha/CalculoFolhaWizard.tsx",
     1
    ],
    [
-    "src/components/layout/AppSidebar.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAcessoBancarioAuditoria.ts",
+    "src/components/metabase/MetabaseEmbed.tsx",
     1
    ]
   ]

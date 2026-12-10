@@ -15,11 +15,11 @@
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 921
+   "arquivos": 920
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 134
+   "arquivos": 135
   },
   {
    "padrao": "e2e/",
@@ -8304,11 +8304,11 @@
   {
    "arquivo": "src/services/__tests__/esocialService.test.ts",
    "tipo": "unit",
-   "linhas": 606,
+   "linhas": 637,
    "testa": [
     "src/services/esocialService.ts"
    ],
-   "casos": 60
+   "casos": 62
   },
   {
    "arquivo": "src/services/__tests__/espelhosAssinadosService.test.ts",
@@ -8350,11 +8350,11 @@
   {
    "arquivo": "src/services/__tests__/feriasService.test.ts",
    "tipo": "unit",
-   "linhas": 541,
+   "linhas": 595,
    "testa": [
     "src/services/feriasService.ts"
    ],
-   "casos": 37
+   "casos": 40
   },
   {
    "arquivo": "src/services/__tests__/folhaPagamentoService.test.ts",
@@ -9197,21 +9197,11 @@
   {
    "arquivo": "src/utils/__tests__/esocialEventos.test.ts",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 94,
    "testa": [
-    "src/utils/esocialEventosPeriodicos.ts",
     "src/utils/esocialEventosSST.ts"
    ],
-   "casos": 16
-  },
-  {
-   "arquivo": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-   "tipo": "unit",
-   "linhas": 64,
-   "testa": [
-    "src/utils/esocialEventosPeriodicos.ts"
-   ],
-   "casos": 5
+   "casos": 9
   },
   {
    "arquivo": "src/utils/__tests__/esocialEventosSST.test.ts",
@@ -10334,6 +10324,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/upload-certificado/certParser.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "supabase/functions/upload-certificado/certParser.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/upload-certificado/certRow.test.ts",
    "tipo": "unit",
    "linhas": 24,
@@ -11285,7 +11284,6 @@
   "src/utils/cursorPagination.ts": 1,
   "src/utils/dateLocal.ts": 12,
   "src/utils/desligamentoExcel.ts": 1,
-  "src/utils/esocialEventosPeriodicos.ts": 2,
   "src/utils/esocialEventosSST.ts": 2,
   "src/utils/esocialXmlGenerator.ts": 1,
   "src/utils/evaluationPDF.ts": 1,
@@ -11411,6 +11409,7 @@
   "supabase/functions/processar-ponto/fatiamento.ts": 1,
   "supabase/functions/processar-ponto/logica.ts": 2,
   "supabase/functions/reabrir-folha/guardaReabertura.ts": 1,
+  "supabase/functions/upload-certificado/certParser.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1,
   "supabase/functions/upload-certificado/duplicata.ts": 1,
   "supabase/functions/validar-biometria/decisaoBiometria.ts": 1

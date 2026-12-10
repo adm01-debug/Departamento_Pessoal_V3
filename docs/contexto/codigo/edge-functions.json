@@ -706,7 +706,7 @@
    "nome": "calcular-ferias",
    "entrada": "supabase/functions/calcular-ferias/index.ts",
    "arquivos": 2,
-   "linhas": 248,
+   "linhas": 259,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -750,7 +750,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 918,
+   "linhas": 942,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1081,7 +1081,7 @@
    "nome": "dctfweb",
    "entrada": "supabase/functions/dctfweb/index.ts",
    "arquivos": 1,
-   "linhas": 206,
+   "linhas": 213,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1100,6 +1100,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "aal2.ts",
     "authz.ts",
     "contract.ts",
     "csrf.ts",
@@ -1506,7 +1507,7 @@
    "nome": "fgts-digital",
    "entrada": "supabase/functions/fgts-digital/index.ts",
    "arquivos": 1,
-   "linhas": 235,
+   "linhas": 242,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1526,6 +1527,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "aal2.ts",
     "authz.ts",
     "contract.ts",
     "csrf.ts",
@@ -1586,7 +1588,7 @@
    "nome": "gerar-aej",
    "entrada": "supabase/functions/gerar-aej/index.ts",
    "arquivos": 1,
-   "linhas": 318,
+   "linhas": 325,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1608,6 +1610,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "aal2.ts",
     "arquivoPeriodo.ts",
     "authz.ts",
     "clientIp.ts",
@@ -1629,7 +1632,7 @@
    "nome": "gerar-afd",
    "entrada": "supabase/functions/gerar-afd/index.ts",
    "arquivos": 1,
-   "linhas": 286,
+   "linhas": 293,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1650,6 +1653,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "aal2.ts",
     "arquivoPeriodo.ts",
     "authz.ts",
     "clientIp.ts",
@@ -2913,8 +2917,8 @@
   {
    "nome": "upload-certificado",
    "entrada": "supabase/functions/upload-certificado/index.ts",
-   "arquivos": 3,
-   "linhas": 250,
+   "arquivos": 4,
+   "linhas": 327,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2949,7 +2953,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "validar-biometria",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 234,
+ "total": 233,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -10,7 +10,7 @@
   "python": 5,
   "schemas": 31,
   "services": 114,
-  "utils": 48,
+  "utils": 47,
   "validators": 1
  },
  "arquivos": [
@@ -338,11 +338,12 @@
     "supabaseBase"
    ],
    "export_default": null,
-   "linhas": 566,
+   "linhas": 571,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [
+    "DEV",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2469,11 +2470,12 @@
     "assistenteIAService"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 277,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [
+    "DEV",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -3808,7 +3810,7 @@
     "validarAnteDeEnviar"
    ],
    "export_default": null,
-   "linhas": 491,
+   "linhas": 501,
    "tabelas": [
     "certificados_digitais",
     "configuracoes_esocial",
@@ -3831,7 +3833,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/esocial",
     "components/folha",
@@ -3944,8 +3946,9 @@
     "feriasService"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 340,
    "tabelas": [
+    "colaboradores",
     "ferias",
     "ferias_aprovacoes_log",
     "periodos_aquisitivos"
@@ -6613,27 +6616,6 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
-  },
-  {
-   "arquivo": "src/utils/esocialEventosPeriodicos.ts",
-   "camada": "utils",
-   "exports": [
-    "gerarEventosMensais"
-   ],
-   "export_default": null,
-   "linhas": 23,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 2,
-   "orfao": true
   },
   {
    "arquivo": "src/utils/esocialEventosSST.ts",

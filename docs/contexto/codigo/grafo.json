@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1828,
- "arestas": 8249,
+ "arestas": 8253,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -250,7 +250,6 @@
   "src/services/folha/provisoesService.ts",
   "src/setupTests.ts",
   "src/utils/cursorPagination.ts",
-  "src/utils/esocialEventosPeriodicos.ts",
   "src/utils/esocialEventosSST.ts",
   "src/validators/esocialValidators.ts",
   "supabase/functions/admissao-publica/contract_test.ts",
