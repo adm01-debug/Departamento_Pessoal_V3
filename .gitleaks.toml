@@ -1,0 +1,10 @@
+# Configuração do gitleaks: regras padrão + 1 exceção por caminho.
+# O .gitleaksignore só aceita fingerprints (commit:arquivo:regra:linha); a linha
+# ".promo-tarefas.lock" que está nele (#1201) não tem efeito, e o commit muda no
+# squash. Por isso a exceção do manifesto fica aqui, por caminho.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Manifesto do promo-tarefas: só SHA-256 (64 hex) dos arquivos copiados, sem credencial"
+paths = ['''^\.promo-tarefas\.lock$''']
