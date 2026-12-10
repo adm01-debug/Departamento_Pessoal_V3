@@ -447,6 +447,35 @@ jobs:
           #   treinamento_certificados fica com 5 policies: a leitura do proprio
           #   colaborador ('Colaboradores veem seus proprios certificados') e
           #   PRESERVADA -- derrubar cegaria o Portal do Colaborador.
+          #
+          # LOTE 10/12/2026: 8 migrations que já existiam em supabase/migrations/
+          # mas nunca entraram nesta lista fechada (achado do EX-24/EX-23 do
+          # anexo ANDAMENTO-EXECUCAO.md) — por isso continuavam pendentes mesmo
+          # com o restante do lote anterior já disparado. Nenhuma delas tem
+          # dependência cruzada entre si; cada uma corrige um achado isolado:
+          #  - 20261129140000_fecha_escalada_role_display_lockout: fecha
+          #    escalonamento de privilégio via profiles.role_display sem
+          #    WITH CHECK e falta de lockout de sessão (auditoria 28/11/2026).
+          #  - 20261203100000_adiantamento_status_cancelado: acrescenta
+          #    'cancelado' ao CHECK de status do adiantamento, sem afrouxar os
+          #    demais valores (QA 174 / UI-20).
+          #  - 20261204100000_cron_desduplicacao: remove 2 jobs pg_cron
+          #    duplicados medidos via Management API em 04/12/2026 (etapa 188).
+          #  - 20261204101000_empresa_id_backfill: preenche empresa_id em 18
+          #    linhas órfãs de 4 tabelas, com derivação inequívoca via
+          #    colaborador_id (etapa 148 / DB-02).
+          #  - 20261204102000_guias_unique_competencia: UNIQUE contra guia
+          #    FGTS/DCTFWeb duplicada por corrida TOCTOU nas edge functions
+          #    fgts-digital e dctfweb (QA 141).
+          #  - 20261205092000_audit_log_acao_envio_ia: acrescenta 'ENVIO_IA' ao
+          #    audit_log_acao_check — a trilha de LGPD do envio de documento
+          #    pessoal à IA estava sendo rejeitada pelo CHECK (gate E-077).
+          #  - 20261206230000_banco_horas_config_empresa_unica: dedup +
+          #    UNIQUE(empresa_id) em banco_horas_config; upsert concorrente
+          #    de duas abas quebrava a tela (ponto-jorn-0271).
+          #  - 20261207120000_calendario_dias_e_horas_uteis: RB-005 (DEC-02
+          #    aprovada pelo dono em 06/12/2026) — DP V3 como fonte única de
+          #    calendário/horas úteis para prazos e SLAs do ecossistema.
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -484,7 +513,15 @@ jobs:
                       20261124090000_pagar_desligamento_etapa_concluido.sql \
                       20261204090000_admin_remove_user_role.sql \
                       20261205090000_pdi_progresso.sql \
-                      20261205091000_medida_ciencia_ip_do_gateway.sql
+                      20261205091000_medida_ciencia_ip_do_gateway.sql \
+                      20261129140000_fecha_escalada_role_display_lockout.sql \
+                      20261203100000_adiantamento_status_cancelado.sql \
+                      20261204100000_cron_desduplicacao.sql \
+                      20261204101000_empresa_id_backfill.sql \
+                      20261204102000_guias_unique_competencia.sql \
+                      20261205092000_audit_log_acao_envio_ia.sql \
+                      20261206230000_banco_horas_config_empresa_unica.sql \
+                      20261207120000_calendario_dias_e_horas_uteis.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
