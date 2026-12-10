@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8776d5d8ee05797b9014f9b9995405a829dc89bd",
+  "commit": "bfd5cacad3d07296bc2647121dead070ddd11e08",
   "branch": "main",
-  "data_commit": "2026-12-10T11:44:08-03:00",
+  "data_commit": "2026-12-10T18:31:49-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "bfd5cac",
+    "data": "2026-12-10",
+    "assunto": "infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)"
+   },
    {
     "sha": "8776d5d",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "9f6332b",
     "data": "2026-12-09",
     "assunto": "refactor(ingest-ponto-rep): usa o paginar canonico de _shared (#1310)"
-   },
-   {
-    "sha": "52b6352",
-    "data": "2026-12-09",
-    "assunto": "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)"
    }
   ],
-  "arquivos_mudados_7d": 1498,
+  "arquivos_mudados_7d": 1485,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 103
+    "mudancas": 102
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "package.json",

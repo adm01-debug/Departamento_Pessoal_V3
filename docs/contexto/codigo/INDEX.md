@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8776d5d8ee05797b9014f9b9995405a829dc89bd` (2026-12-10T11:44:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bfd5cacad3d07296bc2647121dead070ddd11e08` (2026-12-10T18:31:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -421,14 +421,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35546 nós · 81046 arestas · 3287 comunidades · grafo do commit `8776d5d8`
+- 35546 nós · 81046 arestas · 3287 comunidades · grafo do commit `bfd5caca`
 - comunidades maiores: lucide-react (586), Button (493), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (433), ref_node_fs (382), vitest (347), contract.ts (304), useEmpresas (284), services/index.ts (280), @tanstack/react-query (271), react (267)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (58)
-- .github/workflows/canonical-migrations.yml (25)
+- .github/workflows/canonical-migrations.yml (26)
 - package.json (22)
 - package-lock.json (17)
 - src/services/edgeFunctionsService.ts (12)
@@ -698,6 +698,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-10 `bfd5cac` infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)
 - 2026-12-10 `8776d5d` fix(seguranca): adiciona 8 tabelas de governanca/observabilidade + v_audit_events_unified ao TABLE_ALLOWLIST da bridge (
 - 2026-12-10 `63eef5a` fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)
 - 2026-12-09 `efe3700` feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)
@@ -712,7 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `04e4b3f` feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)
 - 2026-12-09 `4e2c530` feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)
 - 2026-12-09 `b958570` feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)
-- 2026-12-09 `c424227` test(hooks): restaura cobertura do useLocalStorage (resgate da #1090) (#1320)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

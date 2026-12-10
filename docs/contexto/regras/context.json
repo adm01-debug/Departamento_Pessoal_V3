@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8776d5d8ee05797b9014f9b9995405a829dc89bd",
+  "sha": "bfd5cacad3d07296bc2647121dead070ddd11e08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-10 14:57 UTC",
+  "generated_at": "2026-12-10 21:34 UTC",
   "files_total": 5106,
   "code_files": 4403,
   "code_lines": 655722
@@ -392011,10 +392011,19 @@
   }
  },
  "git": {
-  "sha": "8776d5d8ee05797b9014f9b9995405a829dc89bd",
+  "sha": "bfd5cacad3d07296bc2647121dead070ddd11e08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "bfd5cac",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml"
+    ]
+   },
    {
     "sha": "8776d5d",
     "date": "2026-12-10",
@@ -392391,20 +392400,6 @@
     "files": [
      "supabase/functions/gerar-holerite/index.ts"
     ]
-   },
-   {
-    "sha": "ba9cd07",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)",
-    "files": [
-     "src/services/pontoOfflineService.ts",
-     "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
-     "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
-     "supabase/functions/processar-ponto-offline/index.ts",
-     "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
-     "supabase/functions/processar-ponto-offline/schemaBatida.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -392449,6 +392444,10 @@
     2
    ],
    [
+    ".github/workflows/canonical-migrations.yml",
+    1
+   ],
+   [
     "supabase/functions/external-db-bridge/tableCatalog.ts",
     1
    ],
@@ -392482,10 +392481,6 @@
    ],
    [
     "src/hooks/useEnvironments.ts",
-    1
-   ],
-   [
-    "src/hooks/useManutencaoRotinas.ts",
     1
    ]
   ]
