@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)",
    "feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)",
    "chore(qa): diagnostico repo x lote x ledger das migrations (etapa 289) (#1330)",
    "chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)",
-   "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)",
-   "docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)"
+   "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

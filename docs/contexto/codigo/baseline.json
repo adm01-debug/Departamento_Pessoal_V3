@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "efe3700ee9dcfbbfe62252dfd4036e4eb7f29d01",
+  "commit": "63eef5a0b1086410a68351c51526c95ea7d3c219",
   "branch": "main",
-  "data_commit": "2026-12-09T18:13:42-03:00",
+  "data_commit": "2026-12-10T11:43:32-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "63eef5a",
+    "data": "2026-12-10",
+    "assunto": "fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)"
+   },
    {
     "sha": "efe3700",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "0da7527",
     "data": "2026-12-09",
     "assunto": "chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)"
-   },
-   {
-    "sha": "6392e6e",
-    "data": "2026-12-09",
-    "assunto": "fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)"
    }
   ],
-  "arquivos_mudados_7d": 1550,
+  "arquivos_mudados_7d": 1498,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/processar-ponto/index.ts",
     "mudancas": 7
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5090,
   "arquivos_codigo": 2947,
-  "linhas_codigo": 573008,
+  "linhas_codigo": 573017,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1384,7 +1384,7 @@
   },
   "supabase/functions": {
    "arquivos": 305,
-   "linhas": 38374
+   "linhas": 38383
   },
   "supabase/tests": {
    "arquivos": 3,

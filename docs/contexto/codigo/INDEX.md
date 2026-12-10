@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `efe3700ee9dcfbbfe62252dfd4036e4eb7f29d01` (2026-12-09T18:13:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `63eef5a0b1086410a68351c51526c95ea7d3c219` (2026-12-10T11:43:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5090 |
 | arquivos_codigo | 2947 |
-| linhas_codigo | 573008 |
+| linhas_codigo | 573017 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -421,7 +421,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35546 nós · 81046 arestas · 3287 comunidades · grafo do commit `efe3700e`
+- 35546 nós · 81046 arestas · 3287 comunidades · grafo do commit `63eef5a0`
 - comunidades maiores: lucide-react (586), Button (493), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (433), ref_node_fs (382), vitest (347), contract.ts (304), useEmpresas (284), services/index.ts (280), @tanstack/react-query (271), react (267)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -431,7 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/canonical-migrations.yml (25)
 - package.json (22)
 - package-lock.json (17)
-- src/integrations/supabase/types.ts (13)
+- src/integrations/supabase/types.ts (12)
 - src/pages/PontoPage.tsx (12)
 - src/services/edgeFunctionsService.ts (12)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (11)
@@ -698,6 +698,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-10 `63eef5a` fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)
 - 2026-12-09 `efe3700` feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)
 - 2026-12-09 `339bef8` chore(qa): diagnostico repo x lote x ledger das migrations (etapa 289) (#1330)
 - 2026-12-09 `831f447` chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)
@@ -712,7 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `b958570` feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)
 - 2026-12-09 `c424227` test(hooks): restaura cobertura do useLocalStorage (resgate da #1090) (#1320)
 - 2026-12-09 `b49c149` fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)
-- 2026-12-09 `fa7195e` fix(healthcheck): preflight da bridge com o Origin do app vira canario (W97) (#1318)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "efe3700ee9dcfbbfe62252dfd4036e4eb7f29d01",
+  "sha": "63eef5a0b1086410a68351c51526c95ea7d3c219",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 21:17 UTC",
+  "generated_at": "2026-12-10 14:52 UTC",
   "files_total": 5106,
   "code_files": 4403,
-  "code_lines": 655704
+  "code_lines": 655713
  },
  "version": "1.3.2",
- "facts_hash": "ba866ef765487585",
+ "facts_hash": "e1a9f27ae821a6a1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -110456,7 +110456,7 @@
   {
    "module": "supabase/functions",
    "files": 305,
-   "lines": 38374,
+   "lines": 38383,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -380197,7 +380197,7 @@
   },
   "supabase/functions/external-db-bridge/validation.ts": {
    "path": "supabase/functions/external-db-bridge/validation.ts",
-   "lines": 444,
+   "lines": 453,
    "exports": [
     "const IDENTIFIER_RE",
     "const COLUMNS_RE",
@@ -392011,10 +392011,19 @@
   }
  },
  "git": {
-  "sha": "efe3700ee9dcfbbfe62252dfd4036e4eb7f29d01",
+  "sha": "63eef5a0b1086410a68351c51526c95ea7d3c219",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "63eef5a",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)",
+    "files": [
+     "supabase/functions/external-db-bridge/validation.ts"
+    ]
+   },
    {
     "sha": "efe3700",
     "date": "2026-12-09",
@@ -392398,15 +392407,6 @@
      "supabase/functions/_shared/originSecurity.test.ts",
      "supabase/functions/admissao-publica/contract_test.ts"
     ]
-   },
-   {
-    "sha": "88fb6b3",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)",
-    "files": [
-     "deno.lock"
-    ]
    }
   ],
   "hot_files": [
@@ -392425,6 +392425,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.ts",
+    2
    ],
    [
     "src/services/edgeFunctionsService.ts",
@@ -392484,10 +392488,6 @@
    ],
    [
     "src/hooks/useManutencaoRotinas.ts",
-    1
-   ],
-   [
-    "src/hooks/useMcpConfig.ts",
     1
    ]
   ]
