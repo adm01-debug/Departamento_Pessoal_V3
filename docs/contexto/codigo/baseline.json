@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bfd5cacad3d07296bc2647121dead070ddd11e08",
+  "commit": "eec6e01b92ec314afcacc4db206427da242e03ae",
   "branch": "main",
-  "data_commit": "2026-12-10T18:31:49-03:00",
+  "data_commit": "2026-12-10T18:37:47-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "eec6e01",
+    "data": "2026-12-10",
+    "assunto": "fix: remove entrada órfã da lista fechada que abortava o apply de migrations (#1369)"
+   },
    {
     "sha": "bfd5cac",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "b181c58",
     "data": "2026-12-09",
     "assunto": "fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)"
-   },
-   {
-    "sha": "9f6332b",
-    "data": "2026-12-09",
-    "assunto": "refactor(ingest-ponto-rep): usa o paginar canonico de _shared (#1310)"
    }
   ],
   "arquivos_mudados_7d": 1485,
@@ -242,10 +242,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 9
    },
@@ -256,6 +252,10 @@
    {
     "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "scripts/canonical-invariants.sql",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/LGPDPage.tsx",

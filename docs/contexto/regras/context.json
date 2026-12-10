@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bfd5cacad3d07296bc2647121dead070ddd11e08",
+  "sha": "eec6e01b92ec314afcacc4db206427da242e03ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-10 21:34 UTC",
+  "generated_at": "2026-12-10 21:38 UTC",
   "files_total": 5106,
   "code_files": 4403,
   "code_lines": 655722
@@ -392011,10 +392011,19 @@
   }
  },
  "git": {
-  "sha": "bfd5cacad3d07296bc2647121dead070ddd11e08",
+  "sha": "eec6e01b92ec314afcacc4db206427da242e03ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "eec6e01",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix: remove entrada órfã da lista fechada que abortava o apply de migrations (#1369)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml"
+    ]
+   },
    {
     "sha": "bfd5cac",
     "date": "2026-12-10",
@@ -392391,15 +392400,6 @@
     "files": [
      "supabase/functions/ingest-ponto-rep/index.ts"
     ]
-   },
-   {
-    "sha": "226d352",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(holerite): documento lê o resultado gravado da folha em vez de recalcular (#1305)",
-    "files": [
-     "supabase/functions/gerar-holerite/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -392418,6 +392418,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    ".github/workflows/canonical-migrations.yml",
+    2
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
@@ -392442,10 +392446,6 @@
    [
     "supabase/functions/ingest-ponto-rep/index.ts",
     2
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
-    1
    ],
    [
     "supabase/functions/external-db-bridge/tableCatalog.ts",
