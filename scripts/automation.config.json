@@ -112,6 +112,38 @@
       "reason": "Hook original preservado; acionado pelo Git conforme hooksPath local. Registro manual limita apenas o dispatcher novo, que encadeia o original pela ponte."
     },
     {
+      "id": "audit-alvo",
+      "kind": "helper",
+      "files": ["scripts/lib/audit-alvo.mjs"],
+      "manual": ["node", "scripts/lib/audit-alvo.mjs"],
+      "triggers": ["manual", "PR", "pushmain"],
+      "callers": [
+        "scripts/audit-secdef-authz.mjs",
+        "scripts/audit-db-search-path.mjs",
+        "scripts/audit-rls-least-privilege.mjs",
+        "scripts/audit-schema-drift.mjs",
+        "scripts/audit-rls-pii.mjs",
+        "scripts/audit-embed-hints.mjs",
+        "scripts/audit-rls-tenant-open.mjs"
+      ]
+    },
+    {
+      "id": "legacy-deploy-token-pat",
+      "kind": "legacy",
+      "files": ["scripts/tests/deploy-token-pat.test.sh"],
+      "manual": ["bash", "scripts/tests/deploy-token-pat.test.sh"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts (test:deploy-pat). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-healthcheck-bridge-cors",
+      "kind": "legacy",
+      "files": ["scripts/tests/healthcheck-bridge-cors.test.mjs"],
+      "manual": ["node", "--test", "scripts/tests/healthcheck-bridge-cors.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-cac78e0a4578fcbb",
       "kind": "legacy",
       "files": ["scripts/ai-context/cenarios.mjs"],
@@ -1234,16 +1266,9 @@
     {
       "id": "legacy-calendario-horas-uteis",
       "kind": "legacy",
-      "files": [
-        "scripts/tests/migrations-p1-calendario-horas-uteis.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/tests/migrations-p1-calendario-horas-uteis.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
+      "files": ["scripts/tests/migrations-p1-calendario-horas-uteis.sh"],
+      "manual": ["bash", "scripts/tests/migrations-p1-calendario-horas-uteis.sh"],
+      "triggers": ["manual"],
       "reason": "Teste em PostgreSQL descartável das funções de calendário (RB-005, migration 20261207120000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher não executa esta operação."
     },
     {
