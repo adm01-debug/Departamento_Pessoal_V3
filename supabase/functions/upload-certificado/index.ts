@@ -7,6 +7,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
+import { extrairDadosCertificado } from './certParser.ts';
 import {
   createErrorResponse,
   enforceOrigin,
@@ -30,13 +31,18 @@ import {
 } from '../_shared/idempotency.ts';
 import { buscarCertificadoDuplicado, CODIGO_DUPLICADO, mensagemDuplicado } from './duplicata.ts';
 
+// Etapa 211: issuer/validFrom/validTo não são mais aceitos do cliente — quem
+// manda são eles (ver extrairDadosCertificado) é o próprio arquivo .pfx/.p12,
+// que ninguém pode forjar sem a senha correta. Campos continuam opcionais no
+// schema só para não quebrar um chamador antigo que ainda os envie; são
+// sempre ignorados.
 const BodySchema = z.object({
   empresaId: z.string().uuid(),
   nome: z.string().min(1).max(200),
   cnpj: z.string().max(18).optional(),
-  issuer: z.string().min(1).max(200),
-  validFrom: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  validTo: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  issuer: z.string().max(200).optional(),
+  validFrom: z.string().optional(),
+  validTo: z.string().optional(),
   arquivoBase64: z.string().min(64).max(8_000_000),
   senha: z.string().min(1).max(200),
 });
@@ -99,13 +105,35 @@ serve(async (req: Request): Promise<Response> => {
     const authz = await requireRh(admin, user.id, body.empresaId, req);
     if (authz.denied) return authz.denied;
 
+    // Etapa 211: emissor e validade vêm do próprio arquivo, nunca do que o
+    // cliente afirma. A tentativa de decifrar com a senha informada também
+    // prova, antes de qualquer gravação, que a senha abre o arquivo.
+    let dadosCertificado;
+    try {
+      dadosCertificado = extrairDadosCertificado(body.arquivoBase64, body.senha);
+    } catch (erro) {
+      const codigo = erro instanceof Error ? erro.message : 'ARQUIVO_INVALIDO';
+      const mensagens: Record<string, string> = {
+        SENHA_INVALIDA: 'Senha incorreta para este certificado.',
+        CERTIFICADO_AUSENTE: 'Arquivo não contém um certificado (.pfx/.p12 válido).',
+        ARQUIVO_INVALIDO: 'Arquivo não é um .pfx/.p12 válido.',
+      };
+      return createErrorResponse(
+        mensagens[codigo] ?? mensagens.ARQUIVO_INVALIDO,
+        400,
+        codigo in mensagens ? codigo : 'ARQUIVO_INVALIDO',
+        undefined,
+        req,
+      );
+    }
+
     // Etapa 201 (ER-30): duplo clique gravava dois certificados para a mesma
     // empresa. Duplicata lógica e chave de idempotência são checadas antes de
     // cifrar o .pfx — recusa não deve queimar a chave nem gastar CPU.
     const duplicado = await buscarCertificadoDuplicado(admin, {
       empresaId: body.empresaId,
       subject: body.nome,
-      validTo: body.validTo,
+      validTo: dadosCertificado.validTo,
     });
     if (duplicado) {
       return createErrorResponse(mensagemDuplicado(duplicado), 409, CODIGO_DUPLICADO, undefined, req);
@@ -116,8 +144,8 @@ serve(async (req: Request): Promise<Response> => {
       endpoint: 'upload-certificado',
       key: idemKey,
       requestBody: {
-        empresaId: body.empresaId, nome: body.nome, issuer: body.issuer,
-        validFrom: body.validFrom, validTo: body.validTo,
+        empresaId: body.empresaId, nome: body.nome, issuer: dadosCertificado.issuer,
+        validFrom: dadosCertificado.validFrom, validTo: dadosCertificado.validTo,
       },
       empresaId: body.empresaId,
       userId: user.id,
@@ -140,7 +168,13 @@ serve(async (req: Request): Promise<Response> => {
 
     const { data: cert, error: insErr } = await admin
       .from('certificados_digitais')
-      .insert(linhaCertificado(body, senhaEnc as string, arquivoEnc as string))
+      .insert(
+        linhaCertificado(
+          { ...body, issuer: dadosCertificado.issuer, validFrom: dadosCertificado.validFrom, validTo: dadosCertificado.validTo },
+          senhaEnc as string,
+          arquivoEnc as string,
+        ),
+      )
       .select('id, empresa_id, subject, cnpj_cpf, issuer, valid_from, valid_to, ativo, created_at')
       .single();
     if (insErr || !cert) {
