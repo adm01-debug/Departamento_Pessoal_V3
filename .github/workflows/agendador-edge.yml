@@ -1,0 +1,58 @@
+name: Agendador Edge
+
+# QA 094 (IN-16): o consumidor da fila de notificações e dos relatórios
+# periódicos (`processar-agendamentos`) existia pronto para ser acionado por
+# segredo, mas o agendamento não estava versionado em lugar nenhum — nada
+# chamava a função, então e-mails da fila e relatórios agendados nunca saíam.
+#
+# Por que GitHub Actions e não pg_cron: pg_cron precisaria de DDL + segredo
+# dentro do banco para chamar HTTP (pg_net), mudança de arquitetura maior. O
+# workflow é versionado, auditável e revertível por PR. Medido antes de criar:
+# `SELECT jobname, schedule FROM cron.job` (42 jobs ativos) — nenhum chama
+# `processar-agendamentos`.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: agendador-edge
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  processar-agendamentos:
+    name: Acionar processar-agendamentos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Acionar a fila
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            echo "::error::SUPABASE_URL (vars.VITE_SUPABASE_URL) ou CRON_SECRET (secrets) ausente — agendador não pode acionar a fila"
+            exit 1
+          fi
+          # O segredo vai por arquivo de config do curl (-K), nunca pela linha de
+          # comando: `ps` do runner mostraria o header inteiro.
+          cfg="$(mktemp)"
+          trap 'rm -f "$cfg" "$resp"' EXIT
+          printf 'header = "X-Cron-Secret: %s"\n' "$CRON_SECRET" > "$cfg"
+          resp="$(mktemp)"
+          code=$(curl -sS --retry 2 --retry-connrefused --max-time 60 \
+            -o "$resp" -w '%{http_code}' \
+            -X POST -K "$cfg" \
+            -H 'Content-Type: application/json' \
+            --data '{}' \
+            "$SUPABASE_URL/functions/v1/processar-agendamentos")
+          echo "HTTP $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "::error::processar-agendamentos respondeu HTTP $code"
+            head -c 800 "$resp" || true
+            exit 1
+          fi
