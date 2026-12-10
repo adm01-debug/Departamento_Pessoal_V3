@@ -5,7 +5,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { paginar } from '../_shared/paginar.ts';
-import { type ColaboradorChave, type FuncionarioEnvio, classificaErroVinculo, codigosRemovidos, diasAlterados, paresRemovidos, podeReconciliar, envioSchema, sha256Hex, tokenPlausivel, trazCatalogo, vincular } from './logica.ts';
+import { type ColaboradorChave, type FuncionarioEnvio, type Vinculo, codigosRemovidos, diasAlterados, paresRemovidos, podeReconciliar, envioSchema, sha256Hex, tokenPlausivel, trazCatalogo, vincular } from './logica.ts';
 
 /**
  * ingest-ponto-rep — recebe o envio do coletor do Ponto AtecSoft (um por
@@ -168,19 +168,21 @@ serve(async (req: Request): Promise<Response> => {
             .select('id, cpf, pis_pasep, matricula').eq('empresa_id', empresaId).order('id').range(inicio, fim),
           'colaboradores',
         );
-        for (const { id, ...func } of semVinculo) {
-          const achado = vincular(func, colaboradores);
-          if (!achado) continue;
-          const { error } = await admin.from('ponto_rep_funcionarios')
-            .update({ colaborador_id: achado.colaborador_id, vinculo_metodo: achado.metodo, vinculado_em: agora })
-            .eq('id', id).is('colaborador_id', null);
-          // 23505 = colaborador já vinculado a outro funcionario_codigo
-          // (ux_ponto_rep_funcionarios_colaborador_por_empresa, dentro do
-          // próprio lote ou de um anterior): fica pendente, não aborta o
-          // lote -- é ambiguidade real (código reaproveitado), não erro.
-          if (classificaErroVinculo(error) === 'ambiguidade') continue;
+        // Etapa 243 (parte 2): vincular() continua em TS (regra de negócio
+        // pura), mas a gravação passa de N updates individuais para 1 chamada
+        // à RPC ponto_rep_vincular_lote, que faz o loop e a guarda
+        // colaborador_id IS NULL dentro do banco. ambiguidade (23505 de
+        // ux_ponto_rep_funcionarios_colaborador_por_empresa: código
+        // reaproveitado) fica pendente sem abortar os demais; qualquer outro
+        // erro aborta a função inteira, igual ao `throw` de antes.
+        const vinculos = semVinculo
+          .map(({ id, ...func }) => ({ id, achado: vincular(func, colaboradores) }))
+          .filter((v): v is { id: string; achado: NonNullable<Vinculo> } => v.achado !== null)
+          .map(({ id, achado }) => ({ id, colaborador_id: achado.colaborador_id, vinculo_metodo: achado.metodo }));
+        if (vinculos.length > 0) {
+          const { data: resultado, error } = await admin.rpc('ponto_rep_vincular_lote', { _vinculos: vinculos });
           if (error) throw new Error(`vinculo: ${error.code ?? 'erro'}`);
-          pendentesVinculo -= 1;
+          pendentesVinculo -= (resultado as { vinculados: number }[] | null)?.[0]?.vinculados ?? 0;
         }
       }
 
