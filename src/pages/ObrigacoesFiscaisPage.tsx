@@ -31,6 +31,13 @@ function formatCurrency(v: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
 
+/**
+ * As guias geradas pelo sistema são cálculos internos de RH: nada é enviado
+ * ao governo. O texto evita que o usuário interprete "gerada" como transmitida.
+ */
+const AVISO_NAO_TRANSMITIDA =
+  'Este é um lançamento interno de RH; nada foi transmitido ao governo — a emissão oficial é feita por você no portal do órgão.';
+
 function gerarCompetencias(): string[] {
   const items: string[] = [];
   const hoje = new Date();
@@ -266,7 +273,7 @@ export default function ObrigacoesFiscaisPage() {
 
   /**
    * Emite uma guia FGTS Digital de verdade pela edge `fgts-digital` (tabela
-   * `guias_fgts_digital` + `fgts_digital_logs`, com protocolo GFD e hash
+   * `guias_fgts_digital` + `fgts_digital_logs`, com identificador interno e hash
    * SHA-256 para auditoria). Distinto de `gerarGuiasServidor`, que calcula
    * guias em `guias_fgts`/`guias_inss` — aquela rota não grava a guia GFD.
    *
@@ -294,7 +301,7 @@ export default function ObrigacoesFiscaisPage() {
       });
       qc.invalidateQueries({ queryKey: ['guias-fgts-digital'] });
       toast.success(
-        `Guia FGTS Digital registrada — protocolo ${r?.protocolo ?? 'registrado'}. Este é o lançamento interno de RH; a guia pagável é emitida por você no portal FGTS Digital.`
+        `Guia FGTS Digital registrada — identificador interno ${r?.protocolo ?? 'registrado'}. Este é o lançamento interno de RH; a guia pagável é emitida por você no portal FGTS Digital.`
       );
       setOpenFgtsDigital(false);
     } catch (err) {
@@ -327,7 +334,9 @@ export default function ObrigacoesFiscaisPage() {
       const duplicadas = r?.duplicatas_bloqueadas ?? [];
       if (geradas > 0) {
         toast.success(
-          `${geradas} guia(s) gerada(s)` + (duplicadas.length ? `. Já existiam: ${duplicadas.join(', ')}` : '')
+          `${geradas} guia(s) gerada(s)` +
+            (duplicadas.length ? `. Já existiam: ${duplicadas.join(', ')}` : '') +
+            `. ${AVISO_NAO_TRANSMITIDA}`
         );
       } else {
         toast.info(
@@ -518,8 +527,9 @@ export default function ObrigacoesFiscaisPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <p className="text-sm font-body text-muted-foreground">
-                    Guia FGTS Digital (GFD) emitida pela edge <code className="font-mono">fgts-digital</code>, com
-                    protocolo e hash SHA-256 para auditoria.
+                    Guia FGTS Digital (GFD) registrada pela edge <code className="font-mono">fgts-digital</code>, com
+                    identificador interno e hash SHA-256 para auditoria. Este é o lançamento interno de RH; a guia
+                    pagável é emitida por você no portal FGTS Digital.
                   </p>
                   <Dialog open={openFgtsDigital} onOpenChange={setOpenFgtsDigital}>
                     <DialogTrigger asChild>
