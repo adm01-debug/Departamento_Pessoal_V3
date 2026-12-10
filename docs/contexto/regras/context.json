@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eec6e01b92ec314afcacc4db206427da242e03ae",
+  "sha": "1a6268a31f3ebfe8688cf2370f128cfca5ca71e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-10 21:38 UTC",
+  "generated_at": "2026-12-10 22:44 UTC",
   "files_total": 5106,
   "code_files": 4403,
-  "code_lines": 655722
+  "code_lines": 655726
  },
  "version": "1.3.2",
- "facts_hash": "62b2033fb9ed811f",
+ "facts_hash": "20a9b6bcde99e273",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -110721,7 +110721,7 @@
   {
    "module": "supabase/migrations",
    "files": 1381,
-   "lines": 96566,
+   "lines": 96570,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -391301,7 +391301,7 @@
   },
   "supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.sql": {
    "path": "supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.sql",
-   "lines": 153,
+   "lines": 157,
    "storage": [
     "contratacao"
    ]
@@ -392011,10 +392011,19 @@
   }
  },
  "git": {
-  "sha": "eec6e01b92ec314afcacc4db206427da242e03ae",
+  "sha": "1a6268a31f3ebfe8688cf2370f128cfca5ca71e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1a6268a",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix: torna idempotente a limpeza de policies de currículos (#1370)",
+    "files": [
+     "supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.sql"
+    ]
+   },
    {
     "sha": "eec6e01",
     "date": "2026-12-10",
@@ -392391,15 +392400,6 @@
      "src/utils/folhaCalc.ts",
      "supabase/functions/calcular-folha/index.ts"
     ]
-   },
-   {
-    "sha": "7c6fd1d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)",
-    "files": [
-     "supabase/functions/ingest-ponto-rep/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -392444,8 +392444,8 @@
     2
    ],
    [
-    "supabase/functions/ingest-ponto-rep/index.ts",
-    2
+    "supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.sql",
+    1
    ],
    [
     "supabase/functions/external-db-bridge/tableCatalog.ts",

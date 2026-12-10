@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: torna idempotente a limpeza de policies de currículos (#1370)",
    "fix: remove entrada órfã da lista fechada que abortava o apply de migrations (#1369)",
    "infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)",
    "fix(seguranca): adiciona 8 tabelas de governanca/observabilidade + v_audit_events_unified ao TABLE_ALLOWLIST da bridge (#1341)",
-   "fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)",
-   "feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)"
+   "fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

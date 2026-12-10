@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eec6e01b92ec314afcacc4db206427da242e03ae",
+  "commit": "1a6268a31f3ebfe8688cf2370f128cfca5ca71e6",
   "branch": "main",
-  "data_commit": "2026-12-10T18:37:47-03:00",
+  "data_commit": "2026-12-10T19:04:36-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1a6268a",
+    "data": "2026-12-10",
+    "assunto": "fix: torna idempotente a limpeza de policies de currículos (#1370)"
+   },
    {
     "sha": "eec6e01",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "b27c686",
     "data": "2026-12-09",
     "assunto": "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)"
-   },
-   {
-    "sha": "b181c58",
-    "data": "2026-12-09",
-    "assunto": "fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)"
    }
   ],
   "arquivos_mudados_7d": 1485,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 102
+    "mudancas": 101
    },
    {
     "pasta": "supabase/functions/_shared",
