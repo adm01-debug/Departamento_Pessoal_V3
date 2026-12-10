@@ -176,6 +176,15 @@ export const RPC_ALLOWLIST = new Set<string>([
   "medida_gerar_link_ciencia", "medida_enviar_aprovacao", "medida_aprovar",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
+  // SECURITY DEFINER com checagem de empresa_id do chamador por dentro
+  // (get_user_empresas), verificada contra o corpo real em
+  // supabase/baseline/20260831_canonical/canonical_schema.sql:3127. Sem
+  // esta entrada o botão "Enviar ao eSocial" de medidasDisciplinaresService
+  // (linha 276) recebia 403 da bridge — feature integrada na UI mas
+  // quebrada ponta a ponta. NÃO adicionar medidas_analytics_reincidencia
+  // aqui ainda: tem leak cross-tenant corrigido só na migration da PR
+  // #1355, que precisa estar aplicada em produção antes.
+  "enfileirar_esocial_medida_disciplinar",
   // plano de cargos e salários
   "pcs_gerar_grades", "pcs_grades_mercado", "pcs_enquadramento",
   "pcs_simular_impacto",
