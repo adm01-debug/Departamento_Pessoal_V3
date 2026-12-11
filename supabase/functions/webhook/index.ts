@@ -55,7 +55,72 @@ function redactHeaders(headers: Headers): Record<string, string> {
   return out;
 }
 
-serve(async (req: Request): Promise<Response> => {
+// Etapa 275 — as guardas de borda do webhook saem numa função pura, sem banco e
+// sem rede, no mesmo padrão que a etapa 057 aplicou em `_shared/contract.ts`.
+// Sem isso o contrato só poderia ser testado com o servidor de funções no ar.
+export type VereditoGuardaWebhook =
+  | { ok: true }
+  | { ok: false; status: number; code: string; message: string };
+
+export async function avaliarGuardaWebhook(p: {
+  secret: string | undefined;
+  timestampHeader: string | null;
+  signature: string | null;
+  payloadText: string;
+  exigirTimestamp: boolean;
+  janelaSegundos: number;
+  agoraSegundos: number;
+}): Promise<VereditoGuardaWebhook> {
+  // Payload cap — evita DoS por corpo gigante
+  if (p.payloadText.length > MAX_PAYLOAD_BYTES) {
+    return { ok: false, status: 413, code: 'PAYLOAD_TOO_LARGE', message: 'Payload muito grande' };
+  }
+
+  // Fail-closed: sem secret configurado, recusa TODAS as requisições (503).
+  if (!p.secret) {
+    return {
+      ok: false,
+      status: 503,
+      code: 'WEBHOOK_NOT_CONFIGURED',
+      message: 'Webhook não configurado no servidor',
+    };
+  }
+
+  // Replay TTL: timestamp obrigatório por default (fail-closed contra replay).
+  if (!p.timestampHeader) {
+    if (p.exigirTimestamp) {
+      return {
+        ok: false,
+        status: 401,
+        code: 'TIMESTAMP_REQUIRED',
+        message: 'Timestamp obrigatório (x-webhook-timestamp)',
+      };
+    }
+  } else {
+    const ts = Number(p.timestampHeader);
+    if (!Number.isFinite(ts)) {
+      return { ok: false, status: 401, code: 'INVALID_TIMESTAMP', message: 'Timestamp inválido' };
+    }
+    if (Math.abs(p.agoraSegundos - ts) > p.janelaSegundos) {
+      return { ok: false, status: 401, code: 'TIMESTAMP_EXPIRED', message: 'Timestamp fora da janela' };
+    }
+  }
+
+  // Assinatura ausente ou inválida => 401. (crypto.subtle.verify é timing-safe.)
+  // Se timestamp presente, assina "<timestamp>.<body>" para bloquear replay com novo ts.
+  const signedPayload = p.timestampHeader ? `${p.timestampHeader}.${p.payloadText}` : p.payloadText;
+  if (!(await verifySignature(signedPayload, p.signature, p.secret))) {
+    return { ok: false, status: 401, code: 'INVALID_SIGNATURE', message: 'Assinatura inválida' };
+  }
+
+  return { ok: true };
+}
+
+// Etapa 275: o handler é exportado e só sobe servidor quando o arquivo é o
+// entrypoint (`import.meta.main`), o mesmo padrão de `admissao-publica/index.ts`
+// (etapa 277). Sem isso o contrato HTTP não pode ser testado: importar o módulo
+// abriria um listener e o teste nunca teria como exercitar as guardas.
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
@@ -66,48 +131,24 @@ serve(async (req: Request): Promise<Response> => {
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
     const secret = Deno.env.get('WEBHOOK_SECRET');
-    const signature = req.headers.get('x-hub-signature-256');
     const timestampHeader = req.headers.get('x-webhook-timestamp');
     const payloadText = await req.clone().text();
 
-    // Payload cap — evita DoS por corpo gigante
-    if (payloadText.length > MAX_PAYLOAD_BYTES) {
-      return createErrorResponse('Payload muito grande', 413, 'PAYLOAD_TOO_LARGE');
-    }
-
-    // Fail-closed: sem secret configurado, recusa TODAS as requisições (503).
-    if (!secret) {
-      console.error('WEBHOOK_SECRET não configurado — recusando webhook (fail-closed)');
-      return createErrorResponse(
-        'Webhook não configurado no servidor',
-        503,
-        'WEBHOOK_NOT_CONFIGURED'
-      );
-    }
-
-    // Replay TTL: timestamp obrigatório por default (fail-closed contra replay).
-    if (!timestampHeader) {
-      if (REQUIRE_TIMESTAMP) {
-        return createErrorResponse('Timestamp obrigatório (x-webhook-timestamp)', 401, 'TIMESTAMP_REQUIRED');
+    const guarda = await avaliarGuardaWebhook({
+      secret,
+      timestampHeader,
+      signature: req.headers.get('x-hub-signature-256'),
+      payloadText,
+      exigirTimestamp: REQUIRE_TIMESTAMP,
+      janelaSegundos: REPLAY_TTL_SECONDS,
+      agoraSegundos: Date.now() / 1000,
+    });
+    if (!guarda.ok) {
+      if (guarda.code === 'WEBHOOK_NOT_CONFIGURED') {
+        console.error('WEBHOOK_SECRET não configurado — recusando webhook (fail-closed)');
       }
-    } else {
-      const ts = Number(timestampHeader);
-      if (!Number.isFinite(ts)) {
-        return createErrorResponse('Timestamp inválido', 401, 'INVALID_TIMESTAMP');
-      }
-      const skewSec = Math.abs(Date.now() / 1000 - ts);
-      if (skewSec > REPLAY_TTL_SECONDS) {
-        return createErrorResponse('Timestamp fora da janela', 401, 'TIMESTAMP_EXPIRED');
-      }
+      return createErrorResponse(guarda.message, guarda.status, guarda.code);
     }
-
-    // Assinatura ausente ou inválida => 401. (crypto.subtle.verify é timing-safe.)
-    // Se timestamp presente, assina "<timestamp>.<body>" para bloquear replay com novo ts.
-    const signedPayload = timestampHeader ? `${timestampHeader}.${payloadText}` : payloadText;
-    if (!(await verifySignature(signedPayload, signature, secret))) {
-      return createErrorResponse('Assinatura inválida', 401, 'INVALID_SIGNATURE');
-    }
-
 
     const { data, errorResponse } = await validateRequest(req, webhookSchema);
     if (errorResponse) return errorResponse;
@@ -196,7 +237,9 @@ serve(async (req: Request): Promise<Response> => {
       }
     );
   });
-});
+}
+
+if (import.meta.main) serve(handler);
 
 
 
