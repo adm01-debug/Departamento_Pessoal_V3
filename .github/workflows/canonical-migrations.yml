@@ -551,9 +551,12 @@ jobs:
                       20261207105000_retencao_logs_ampliar_config.sql \
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209130000_indices_fks_sem_indice.sql \
+                      20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209130100_drop_indices_duplicados.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
+                      20261210010000_rls_dropa_policies_legadas_sem_escopo.sql \
                       20261210020000_drop_indices_duplicados_de_unique.sql \
+                      20261210030000_grant_authenticated_policy_sem_privilegio.sql \
                       20261210060000_medidas_analytics_reincidencia_tenant_scope.sql \
                       20261210233000_mcp_query_sql_somente_leitura.sql \
                       20261211080000_ferias_exigir_vinculo_ativo.sql \
