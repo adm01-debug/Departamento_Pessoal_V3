@@ -500,7 +500,6 @@ jobs:
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
-                      20261203160000_admissao_documento_upload_rh.sql \
                       20261203170000_storage_ponto_biometria_escopo.sql \
                       20261203180000_storage_reconciliar_policies_documentos.sql \
                       20261203190000_storage_contratacao_curriculos_escopo.sql \
@@ -553,9 +552,11 @@ jobs:
                       20261207104000_fix_purge_old_records_row_count.sql \
                       20261207105000_retencao_logs_ampliar_config.sql \
                       20261207130200_calendario_feriado_eventos.sql \
+                      20261209080000_folha_itens_bloquear_escrita_paga.sql \
                       20261209130000_indices_fks_sem_indice.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209130100_drop_indices_duplicados.sql \
+                      20261209140000_rubricas_catalogo_canonico.sql \
                       20261209141000_drop_indices_duplicados_complemento.sql \
                       20261209210000_dp_autorizacao_por_papel.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
@@ -566,6 +567,7 @@ jobs:
                       20261210020000_drop_indices_duplicados_de_unique.sql \
                       20261210030000_grant_authenticated_policy_sem_privilegio.sql \
                       20261210060000_medidas_analytics_reincidencia_tenant_scope.sql \
+                      20261210090000_banco_horas_percentual_adicional.sql \
                       20261210233000_mcp_query_sql_somente_leitura.sql \
                       20261211080000_ferias_exigir_vinculo_ativo.sql \
                       20261211100000_ferias_regulariza_status_pendente_legado.sql \
