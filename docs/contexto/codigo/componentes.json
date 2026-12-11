@@ -10762,7 +10762,7 @@
     "AvaliacaoPage"
    ],
    "export_default": "AvaliacaoPage",
-   "linhas": 1620,
+   "linhas": 1623,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

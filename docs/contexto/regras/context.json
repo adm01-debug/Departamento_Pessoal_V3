@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "04ed7c74b5b4f238f95e49e3a3a3b2daa294306f",
+  "sha": "0980916a254db3c2ed56cdc6e1a734686a936df2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-10 23:49 UTC",
+  "generated_at": "2026-12-11 00:04 UTC",
   "files_total": 5106,
   "code_files": 4403,
-  "code_lines": 656078
+  "code_lines": 656081
  },
  "version": "1.3.2",
- "facts_hash": "3749d1617d092727",
+ "facts_hash": "4f18b6cc98e282ca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -109331,7 +109331,7 @@
   {
    "module": "src/pages",
    "files": 183,
-   "lines": 64142,
+   "lines": 64145,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -350832,7 +350832,7 @@
   },
   "src/pages/AvaliacaoPage.tsx": {
    "path": "src/pages/AvaliacaoPage.tsx",
-   "lines": 1620,
+   "lines": 1623,
    "exports": [
     "function AvaliacaoPage"
    ],
@@ -392070,10 +392070,19 @@
   }
  },
  "git": {
-  "sha": "04ed7c74b5b4f238f95e49e3a3a3b2daa294306f",
+  "sha": "0980916a254db3c2ed56cdc6e1a734686a936df2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0980916",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix: tira o polling de 30s das permissoes de aprovacao da Avaliacao (#1382)",
+    "files": [
+     "src/pages/AvaliacaoPage.tsx"
+    ]
+   },
    {
     "sha": "04ed7c7",
     "date": "2026-12-10",
@@ -392467,15 +392476,6 @@
      "src/integrations/supabase/types.ts",
      "src/schemas/tableColumns.ts"
     ]
-   },
-   {
-    "sha": "c150736",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "test(avaliacao): cobre o painel de ciclo ativo (#1314)",
-    "files": [
-     "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -392532,6 +392532,10 @@
     2
    ],
    [
+    "src/pages/AvaliacaoPage.tsx",
+    1
+   ],
+   [
     "supabase/migrations/20261203330000_colaboradores_projecao_pii_por_papel.sql",
     1
    ],
@@ -392553,10 +392557,6 @@
    ],
    [
     "supabase/functions/upload-certificado/index.ts",
-    1
-   ],
-   [
-    "src/components/folha/CalculoFolhaWizard.tsx",
     1
    ]
   ]

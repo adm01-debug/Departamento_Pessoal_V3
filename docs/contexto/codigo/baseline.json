@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "04ed7c74b5b4f238f95e49e3a3a3b2daa294306f",
+  "commit": "0980916a254db3c2ed56cdc6e1a734686a936df2",
   "branch": "main",
-  "data_commit": "2026-12-10T20:36:20-03:00",
+  "data_commit": "2026-12-10T21:02:32-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0980916",
+    "data": "2026-12-10",
+    "assunto": "fix: tira o polling de 30s das permissoes de aprovacao da Avaliacao (#1382)"
+   },
    {
     "sha": "04ed7c7",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "c424227",
     "data": "2026-12-09",
     "assunto": "test(hooks): restaura cobertura do useLocalStorage (resgate da #1090) (#1320)"
-   },
-   {
-    "sha": "b49c149",
-    "data": "2026-12-09",
-    "assunto": "fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)"
    }
   ],
   "arquivos_mudados_7d": 1490,
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5090,
   "arquivos_codigo": 2947,
-  "linhas_codigo": 573368,
+  "linhas_codigo": 573371,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1340,7 +1340,7 @@
   },
   "src/pages": {
    "arquivos": 183,
-   "linhas": 64142
+   "linhas": 64145
   },
   "src/providers": {
    "arquivos": 6,
@@ -1454,7 +1454,7 @@
   },
   {
    "arquivo": "src/pages/AvaliacaoPage.tsx",
-   "linhas": 1620
+   "linhas": 1623
   },
   {
    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
