@@ -1,5 +1,7 @@
 -- Etapa 316: public.pagar_desligamento passa a gravar TRCT e GRRF nas
--- tabelas próprias (criadas em 20261210010000), não só como jsonb dentro de
+-- tabelas próprias (criadas em 20261211210000_trct_grrf_criar_tabelas.sql,
+-- renomeada de 20261210010000 para evitar colisão de timestamp com
+-- 20261210010000_rls_dropa_policies_legadas_sem_escopo.sql já em main), não só como jsonb dentro de
 -- audit_log. Cópia literal do corpo de 20261124090000_pagar_desligamento_etapa_concluido.sql
 -- com UMA troca: a seção "Obrigações documentais" vira dois INSERTs reais.
 --
@@ -10,7 +12,7 @@
 -- ON CONFLICT (desligamento_id) DO NOTHING nos dois: a RPC já é fail-closed
 -- contra chamada repetida (o CHECK de status 'homologado' acima aborta a
 -- segunda chamada antes de chegar aqui), o ON CONFLICT é só defesa em
--- profundidade contra o índice único criado em 20261210010000.
+-- profundidade contra o índice único criado em 20261211210000_trct_grrf_criar_tabelas.sql.
 --
 -- Reverter: nova migration com CREATE OR REPLACE do corpo de
 -- 20261124090000 (guardado integralmente lá).
