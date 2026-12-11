@@ -613,6 +613,28 @@ export const avaliacaoService = {
     return data === true;
   },
 
+  /**
+   * Versão em LOTE de `podeAprovarColaborador` (etapa 248/HK-06).
+   *
+   * Resolve a lista inteira de colaboradores numa única viagem ao servidor via
+   * `pode_aprovar_colaboradores` (RPC em lote), que delega cada id para a
+   * função individual — mesma fonte única de autorização, sem duplicar regra.
+   * Substitui o polling N+1 (uma RPC por avaliado a cada 30s).
+   */
+  async podeAprovarColaboradores(colaboradorIds: string[]) {
+    const ids = [...new Set((colaboradorIds || []).map((id) => String(id ?? '').trim()).filter(Boolean))];
+    if (ids.length === 0) return {} as Record<string, boolean>;
+    const { data, error } = await (supabase as any).rpc('pode_aprovar_colaboradores', {
+      p_colaborador_ids: ids,
+    });
+    if (error) throw error;
+    const resultado: Record<string, boolean> = {};
+    for (const linha of data || []) {
+      resultado[String(linha.colaborador_id)] = linha.permitido === true;
+    }
+    return resultado;
+  },
+
   // === Competências ===
   async listarCompetencias(empresaId: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
