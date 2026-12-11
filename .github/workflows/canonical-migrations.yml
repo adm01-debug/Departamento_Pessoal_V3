@@ -470,6 +470,10 @@ jobs:
           #  - 20261205092000_audit_log_acao_envio_ia: acrescenta 'ENVIO_IA' ao
           #    audit_log_acao_check — a trilha de LGPD do envio de documento
           #    pessoal à IA estava sendo rejeitada pelo CHECK (gate E-077).
+          #  - 20261206050000_admin_list_pii_access: RPC SECURITY DEFINER para
+          #    a tela "Trilha de acesso" da LGPDPage ler pii_access_logs (que
+          #    está na TABLE_DENYLIST do bridge) sem expor a tabela direto;
+          #    autorização replica a policy pii_access_logs_select_admin.
           #  - 20261206230000_banco_horas_config_empresa_unica: dedup +
           #    UNIQUE(empresa_id) em banco_horas_config; upsert concorrente
           #    de duas abas quebrava a tela (ponto-jorn-0271).
@@ -536,6 +540,7 @@ jobs:
                       20261204101000_empresa_id_backfill.sql \
                       20261204102000_guias_unique_competencia.sql \
                       20261205092000_audit_log_acao_envio_ia.sql \
+                      20261206050000_admin_list_pii_access.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261207130000_promo_eventos_kit.sql \
