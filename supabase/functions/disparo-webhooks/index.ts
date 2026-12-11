@@ -6,8 +6,11 @@
 // não implementado", e o único webhook existente era o de ENTRADA (function
 // `webhook`). Aqui o cadastro passa a ter efeito: para cada webhook ativo da
 // empresa cuja lista `eventos` casa com o evento (ou contém '*'), fazemos um
-// POST assinado com HMAC-SHA256 no header `x-webhook-signature`, registramos
-// o desfecho em `webhooks_logs` e atualizamos `ultimo_envio`/`ultimo_status`.
+// POST assinado no envelope v2 do kit promo-tarefas — `x-timestamp` mais
+// `x-webhook-signature: sha256=HMAC("${x-timestamp}.${corpo}")`, janela de
+// 5 min —, registramos o desfecho em `webhooks_logs` e atualizamos
+// `ultimo_envio`/`ultimo_status`. `ENVELOPE_V1_COMPAT=true` volta a assinar
+// no formato antigo (só o corpo) em paralelo; ver assinatura-envio.ts.
 //
 // Contrato:
 //   POST /functions/v1/disparo-webhooks
@@ -29,6 +32,7 @@ import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.1
 import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { sanitizarErro } from '../_shared/outboundDelivery.ts';
+import { cabecalhosDeEntrega, compatV1Ligado } from './assinatura-envio.ts';
 
 const MAX_PAYLOAD_BYTES = 1_048_576; // 1 MiB — mesmo teto do webhook de entrada
 const TIMEOUT_MS = 10_000;
@@ -67,19 +71,6 @@ function chaveConfere(recebida: string | null, esperada: string): boolean {
   return diff === 0;
 }
 
-async function assinar(corpo: string, secret: string): Promise<string> {
-  const key = await crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
-  );
-  const assinatura = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(corpo));
-  const hex = Array.from(new Uint8Array(assinatura)).map((b) => b.toString(16).padStart(2, '0')).join('');
-  return `sha256=${hex}`;
-}
-
 /** Um evento casa quando a lista tem o nome exato ou o curinga '*'. */
 function eventoInteressa(eventos: string[] | null, evento: string): boolean {
   if (!Array.isArray(eventos) || eventos.length === 0) return false;
@@ -93,13 +84,13 @@ async function entregar(
   envelope: { event_id: string; event: string; data: unknown; timestamp: string },
   corpo: string,
 ): Promise<{ webhook_id: string; status_code: number | null; ok: boolean }> {
-  const headers: Record<string, string> = {
-    'Content-Type': 'application/json',
-    'X-Webhook-Event': evento,
-    'X-Webhook-Event-Id': envelope.event_id,
-    'User-Agent': 'DP-Core-Webhooks/1.0',
-  };
-  if (webhook.secret) headers['X-Webhook-Signature'] = await assinar(corpo, webhook.secret);
+  const headers = await cabecalhosDeEntrega({
+    evento,
+    eventId: envelope.event_id,
+    corpo,
+    segredo: webhook.secret,
+    compatV1: compatV1Ligado(Deno.env.get('ENVELOPE_V1_COMPAT')),
+  });
 
   let statusCode: number | null = null;
   let resposta: string | null = null;
