@@ -21,3 +21,12 @@
 /nginx.conf @adm01-debug
 /vercel.json @adm01-debug
 /.npmrc @adm01-debug
+
+# Supply chain: dependência nova e exceção do scanner de segredos
+# Com `required_approving_review_count: 0`, o code owner é a única revisão que
+# existe. Sem estas linhas, uma PR que só acrescenta uma dependência — ou uma
+# linha que silencia o detector de segredos — entra em main com zero humano.
+/package.json @adm01-debug
+/package-lock.json @adm01-debug
+/.gitleaksignore @adm01-debug
+/.gitleaks.toml @adm01-debug
