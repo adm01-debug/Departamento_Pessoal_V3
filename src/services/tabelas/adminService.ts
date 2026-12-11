@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-import type { Tables, Insertable } from '@/integrations/supabase/database.types';
+import type { Tables, Insertable, Updatable } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
 
 export const logEnvioRelatoriosService = {
@@ -64,6 +64,30 @@ export const savedFiltersService = {
     const { error } = await supabase
       .from('saved_filters')
       .insert(validateTablePayload('saved_filters', d, 'adminService:saved_filters'));
+    if (error) throw error;
+  },
+  atualizar: async (id: string, userId: string, d: Updatable<'saved_filters'>) => {
+    if (!userId) throw new Error('user_id obrigatório para isolamento de tenant');
+    const { error } = await supabase
+      .from('saved_filters')
+      .update(validateTablePayload('saved_filters', d, 'adminService:saved_filters'))
+      .eq('id', id)
+      .eq('user_id', userId);
+    if (error) throw error;
+  },
+  // UM update só, de propósito: `trigger_single_default_filter` (etapa 237,
+  // 20261211230000) derruba o padrão anterior do mesmo (user_id, entity_type)
+  // antes de a linha pousar, e `ux_saved_filters_um_padrao_por_entidade`
+  // garante o invariante até para escrita que não passe pelo gatilho. Limpar
+  // os irmãos aqui, em dois comandos, deixaria a tela sem padrão nenhum se o
+  // segundo falhasse.
+  definirPadrao: async (id: string, userId: string) => {
+    if (!userId) throw new Error('user_id obrigatório para isolamento de tenant');
+    const { error } = await supabase
+      .from('saved_filters')
+      .update({ is_default: true })
+      .eq('id', id)
+      .eq('user_id', userId);
     if (error) throw error;
   },
   excluir: async (id: string, userId: string) => {
