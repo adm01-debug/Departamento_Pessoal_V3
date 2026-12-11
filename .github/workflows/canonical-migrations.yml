@@ -605,7 +605,15 @@ jobs:
             echo 'ROLLBACK;'
           } | psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -t -A
           if [ "${#sidecars[@]}" -gt 0 ]; then
-            non_empty="$(grep -vE "^[[:space:]]*$" "$sidecar_out" || true)"
+            # O command tag `DO` de um bloco DO $$...$$ nao e uma assercao: com
+            # `\o`, o psql manda o tag para o arquivo junto do resultado dos
+            # SELECTs, e o contrato (toda linha nao-vazia == 'ok') reprovava o
+            # lote inteiro por isso. Aconteceu no run 48674063571 (10/12/2026),
+            # o primeiro em que TODAS as migrations passaram e os sidecars
+            # chegaram a rodar: 11 dos 43 sidecars usam bloco DO. O tag sai
+            # antes da checagem de "nenhuma assercao", de proposito: um sidecar
+            # que tenha SO o bloco DO continua reprovando por saida vazia.
+            non_empty="$(grep -vE "^[[:space:]]*$" "$sidecar_out" | grep -vx 'DO' || true)"
             if [ -z "$non_empty" ]; then
               echo '::error::Os sidecars do lote nao produziram nenhuma assercao no dry-run.'
               exit 1
@@ -831,7 +839,15 @@ jobs:
               }
               # Codex (P2, PR #242-followup): rejeitar sidecar sem nenhuma asserção
               # (arquivo vazio ou só de comentários passaria sem checar nada).
-              non_empty="$(printf '%s\n' "$sidecar_output" | grep -v '^[[:space:]]*$')"
+              # O command tag `DO` de um bloco DO $$...$$ nao e uma assercao: com
+              # `\o`, o psql manda o tag para o arquivo junto do resultado dos
+              # SELECTs, e o contrato (toda linha nao-vazia == 'ok') reprovava o
+              # lote inteiro por isso. Aconteceu no run 48674063571 (10/12/2026),
+              # o primeiro em que TODAS as migrations passaram e os sidecars
+              # chegaram a rodar: 11 dos 43 sidecars usam bloco DO. O tag sai
+              # antes da checagem de "nenhuma assercao", de proposito: um sidecar
+              # que tenha SO o bloco DO continua reprovando por saida vazia.
+              non_empty="$(printf '%s\n' "$sidecar_output" | grep -v '^[[:space:]]*$' | grep -vx 'DO' || true)"
               if [ -z "$non_empty" ]; then
                 echo "::error::Sidecar não produziu nenhuma asserção (saída vazia): $sidecar"
                 sidecar_errors=$((sidecar_errors + 1))
@@ -912,7 +928,15 @@ jobs:
               continue
             }
             # Codex (P2, PR #242-followup): rejeitar sidecar sem nenhuma asserção.
-            non_empty="$(printf '%s\n' "$sidecar_output" | grep -v '^[[:space:]]*$' || true)"
+            # O command tag `DO` de um bloco DO $$...$$ nao e uma assercao: com
+            # `\o`, o psql manda o tag para o arquivo junto do resultado dos
+            # SELECTs, e o contrato (toda linha nao-vazia == 'ok') reprovava o
+            # lote inteiro por isso. Aconteceu no run 48674063571 (10/12/2026),
+            # o primeiro em que TODAS as migrations passaram e os sidecars
+            # chegaram a rodar: 11 dos 43 sidecars usam bloco DO. O tag sai
+            # antes da checagem de "nenhuma assercao", de proposito: um sidecar
+            # que tenha SO o bloco DO continua reprovando por saida vazia.
+            non_empty="$(printf '%s\n' "$sidecar_output" | grep -v '^[[:space:]]*$' | grep -vx 'DO' || true)"
             if [ -z "$non_empty" ]; then
               echo "::error::Sidecar não produziu nenhuma asserção (saída vazia): $sidecar"
               verify_errors=$((verify_errors + 1))
