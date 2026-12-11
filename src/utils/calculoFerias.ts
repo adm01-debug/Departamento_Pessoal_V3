@@ -23,11 +23,33 @@ export const calculoFerias = {
     salarioBase,
     diasFerias,
     diasAbono = 0,
-    dependentesIrrf = 0
+    dependentesIrrf = 0,
   }: CalculoFeriasParams): CalculoFeriasResult => {
     // Abono pecuniário no máximo 10 dias
     const diasAbonoEfetivo = Math.min(diasAbono, 10);
     return coreCalcularFerias(salarioBase, diasFerias, diasAbonoEfetivo, dependentesIrrf) as CalculoFeriasResult;
-  }
+  },
 };
 
+export interface FeriasCalcView {
+  ferias_brutas?: number;
+  terco_constitucional?: number;
+  abono_pecuniario?: number;
+  inss?: number;
+  irrf?: number;
+  liquido?: number;
+}
+
+/**
+ * Normaliza os dois formatos de retorno do cálculo de férias (camelCase do
+ * `calculoFerias.calcular` local, snake_case da edge `calcular-ferias`) para
+ * as chaves que o card de resultado da tela realmente lê.
+ */
+export const toFeriasCalcView = (r: Record<string, unknown>): FeriasCalcView => ({
+  ferias_brutas: (r.valor_ferias ?? r.valorFerias) as number | undefined,
+  terco_constitucional: (r.terco_constitucional ?? r.tercoConstitucional) as number | undefined,
+  abono_pecuniario: (r.valor_abono ?? r.valorAbono) as number | undefined,
+  inss: r.inss as number | undefined,
+  irrf: r.irrf as number | undefined,
+  liquido: r.liquido as number | undefined,
+});

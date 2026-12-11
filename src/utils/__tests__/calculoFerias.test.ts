@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculoFerias } from '../calculoFerias';
+import { calculoFerias, toFeriasCalcView } from '../calculoFerias';
 
 describe('calculoFerias', () => {
   it('deve calcular férias simples (30 dias) sem abono', () => {
@@ -114,5 +114,43 @@ describe('calculoFerias', () => {
     const result = calculoFerias.calcular({ salarioBase: 1320, diasFerias: 30 });
     // Bruto = 1320 + 440 = 1760 — abaixo da faixa tributável
     expect(result.irrf).toBe(0);
+  });
+});
+
+describe('toFeriasCalcView', () => {
+  it('lê o formato camelCase do cálculo local (calculoFerias.calcular)', () => {
+    const instant = calculoFerias.calcular({ salarioBase: 3000, diasFerias: 30 });
+    const view = toFeriasCalcView(instant as unknown as Record<string, unknown>);
+    expect(view.ferias_brutas).toBe(instant.valorFerias);
+    expect(view.terco_constitucional).toBe(instant.tercoConstitucional);
+    expect(view.liquido).toBe(instant.liquido);
+  });
+
+  it('lê o formato snake_case devolvido pela edge calcular-ferias', () => {
+    const edgeResponse = {
+      success: true,
+      valor_ferias: 3000,
+      terco_constitucional: 1000,
+      valor_abono: 0,
+      inss: 300,
+      irrf: 50,
+      liquido: 3650,
+    };
+    const view = toFeriasCalcView(edgeResponse);
+    expect(view).toEqual({
+      ferias_brutas: 3000,
+      terco_constitucional: 1000,
+      abono_pecuniario: 0,
+      inss: 300,
+      irrf: 50,
+      liquido: 3650,
+    });
+  });
+
+  it('não confunde as chaves erradas que o card usava antes (ferias_brutas/abono_pecuniario)', () => {
+    const edgeResponse = { valor_ferias: 1500, valor_abono: 200, inss: 0, irrf: 0, liquido: 1700 };
+    const view = toFeriasCalcView(edgeResponse);
+    expect(view.ferias_brutas).toBe(1500);
+    expect(view.abono_pecuniario).toBe(200);
   });
 });
