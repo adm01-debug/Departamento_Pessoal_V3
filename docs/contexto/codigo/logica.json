@@ -6385,10 +6385,12 @@
    "exports": [
     "CalculoFeriasParams",
     "CalculoFeriasResult",
-    "calculoFerias"
+    "FeriasCalcView",
+    "calculoFerias",
+    "toFeriasCalcView"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 56,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

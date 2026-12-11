@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0980916a254db3c2ed56cdc6e1a734686a936df2",
+  "commit": "cd72f0581ae95f62ddaed7d6893e7fbe1be69e61",
   "branch": "main",
-  "data_commit": "2026-12-10T21:02:32-03:00",
+  "data_commit": "2026-12-11T07:44:07-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "cd72f05",
+    "data": "2026-12-11",
+    "assunto": "fix: corrige card de calculo de ferias que nao exibia valores do servidor (#1384)"
+   },
    {
     "sha": "0980916",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "b958570",
     "data": "2026-12-09",
     "assunto": "feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)"
-   },
-   {
-    "sha": "c424227",
-    "data": "2026-12-09",
-    "assunto": "test(hooks): restaura cobertura do useLocalStorage (resgate da #1090) (#1320)"
    }
   ],
-  "arquivos_mudados_7d": 1490,
+  "arquivos_mudados_7d": 1491,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 49
+    "mudancas": 50
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -242,14 +242,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 8
    },
@@ -268,6 +260,14 @@
    {
     "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5090,
   "arquivos_codigo": 2947,
-  "linhas_codigo": 573371,
+  "linhas_codigo": 573434,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1340,7 +1340,7 @@
   },
   "src/pages": {
    "arquivos": 183,
-   "linhas": 64145
+   "linhas": 64148
   },
   "src/providers": {
    "arquivos": 6,
@@ -1372,7 +1372,7 @@
   },
   "src/utils": {
    "arquivos": 93,
-   "linhas": 11469
+   "linhas": 11529
   },
   "src/validators": {
    "arquivos": 1,

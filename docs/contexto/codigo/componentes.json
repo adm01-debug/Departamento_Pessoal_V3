@@ -11454,7 +11454,7 @@
     "FeriasPage"
    ],
    "export_default": "FeriasPage",
-   "linhas": 525,
+   "linhas": 528,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -9125,11 +9125,11 @@
   {
    "arquivo": "src/utils/__tests__/calculoFerias.test.ts",
    "tipo": "unit",
-   "linhas": 119,
+   "linhas": 157,
    "testa": [
     "src/utils/calculoFerias.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "src/utils/__tests__/cofreLocal.test.ts",

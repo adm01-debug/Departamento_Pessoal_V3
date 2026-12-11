@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0980916a254db3c2ed56cdc6e1a734686a936df2",
+  "sha": "cd72f0581ae95f62ddaed7d6893e7fbe1be69e61",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 00:04 UTC",
+  "generated_at": "2026-12-11 10:56 UTC",
   "files_total": 5106,
   "code_files": 4403,
-  "code_lines": 656081
+  "code_lines": 656144
  },
  "version": "1.3.2",
- "facts_hash": "4f18b6cc98e282ca",
+ "facts_hash": "27526ccb634e4516",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -109331,7 +109331,7 @@
   {
    "module": "src/pages",
    "files": 183,
-   "lines": 64145,
+   "lines": 64148,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -110242,7 +110242,7 @@
   {
    "module": "src/utils",
    "files": 93,
-   "lines": 11469,
+   "lines": 11529,
    "tables": [
     "folha_itens",
     "rubricas_folha"
@@ -110251,7 +110251,7 @@
     "afastamentoPDF.ts: gerarAfastamentosPDF",
     "auditLogger.ts: auditLogger",
     "avisoFeriasPDF.ts: AvisoFeriasInput, AvisoFeriasResult, gerarAvisoFeriasPDF",
-    "calculoFerias.ts: CalculoFeriasParams, CalculoFeriasResult, calculoFerias",
+    "calculoFerias.ts: CalculoFeriasParams, CalculoFeriasResult, calculoFerias, FeriasCalcView, toFeriasCalcView",
     "cofreLocal.ts: cifrarCompativel, decifrarCompativel, TAMANHO_DO_BLOCO",
     "comunicadoFeriasColetivasPDF.ts: ComunicadoColetivasInput, ComunicadoResult, gerarComunicadoMTE, gerarComunicadoSindicato",
     "csv.ts: csvSafeValue, csvEscapeCell, toCsv",
@@ -230150,6 +230150,22 @@
    {
     "file": "src/utils/__tests__/calculoFerias.test.ts",
     "name": "isenção de IRRF para salário muito baixo"
+   },
+   {
+    "file": "src/utils/__tests__/calculoFerias.test.ts",
+    "name": "toFeriasCalcView"
+   },
+   {
+    "file": "src/utils/__tests__/calculoFerias.test.ts",
+    "name": "lê o formato camelCase do cálculo local (calculoFerias.calcular)"
+   },
+   {
+    "file": "src/utils/__tests__/calculoFerias.test.ts",
+    "name": "lê o formato snake_case devolvido pela edge calcular-ferias"
+   },
+   {
+    "file": "src/utils/__tests__/calculoFerias.test.ts",
+    "name": "não confunde as chaves erradas que o card usava antes (ferias_brutas/abono_pecuniario)"
    },
    {
     "file": "src/utils/__tests__/cofreLocal.test.ts",
@@ -352586,7 +352602,7 @@
   },
   "src/pages/FeriasPage.tsx": {
    "path": "src/pages/FeriasPage.tsx",
-   "lines": 525,
+   "lines": 528,
    "exports": [
     "function FeriasPage"
    ],
@@ -370947,11 +370963,13 @@
   },
   "src/utils/calculoFerias.ts": {
    "path": "src/utils/calculoFerias.ts",
-   "lines": 34,
+   "lines": 56,
    "exports": [
     "interface CalculoFeriasParams",
     "interface CalculoFeriasResult",
-    "const calculoFerias"
+    "const calculoFerias",
+    "interface FeriasCalcView",
+    "const toFeriasCalcView"
    ],
    "rule_comments": [
     "Abono pecuniário no máximo 10 dias"
@@ -372066,7 +372084,7 @@
   },
   "src/utils/__tests__/calculoFerias.test.ts": {
    "path": "src/utils/__tests__/calculoFerias.test.ts",
-   "lines": 119,
+   "lines": 157,
    "is_test": true,
    "rule_comments": [
     "Limite é 10 dias",
@@ -372082,7 +372100,11 @@
     "retorna estrutura correta com todas as propriedades",
     "líquido = bruto - inss - irrf (balanço contábil)",
     "alto salário — incide alíquota máxima de INSS e IRRF",
-    "isenção de IRRF para salário muito baixo"
+    "isenção de IRRF para salário muito baixo",
+    "toFeriasCalcView",
+    "lê o formato camelCase do cálculo local (calculoFerias.calcular)",
+    "lê o formato snake_case devolvido pela edge calcular-ferias",
+    "não confunde as chaves erradas que o card usava antes (ferias_brutas/abono_pecuniario)"
    ]
   },
   "src/utils/__tests__/cofreLocal.test.ts": {
@@ -392070,10 +392092,21 @@
   }
  },
  "git": {
-  "sha": "0980916a254db3c2ed56cdc6e1a734686a936df2",
+  "sha": "cd72f0581ae95f62ddaed7d6893e7fbe1be69e61",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "cd72f05",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix: corrige card de calculo de ferias que nao exibia valores do servidor (#1384)",
+    "files": [
+     "src/pages/FeriasPage.tsx",
+     "src/utils/__tests__/calculoFerias.test.ts",
+     "src/utils/calculoFerias.ts"
+    ]
+   },
    {
     "sha": "0980916",
     "date": "2026-12-10",
@@ -392463,40 +392496,15 @@
      "supabase/functions/_shared/contract.ts",
      "supabase/functions/_shared/originSecurity.test.ts"
     ]
-   },
-   {
-    "sha": "586c2a9",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/.types-drift-baseline.json",
-     "src/integrations/supabase/types.ts",
-     "src/schemas/tableColumns.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
-   ],
-   [
-    "src/schemas/tableColumns.ts",
-    3
+    10
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
-    3
-   ],
-   [
-    "scripts/.types-drift-baseline.json",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     3
    ],
    [
@@ -392520,7 +392528,19 @@
     2
    ],
    [
+    "src/schemas/tableColumns.ts",
+    2
+   ],
+   [
     ".github/workflows/canonical-migrations.yml",
+    2
+   ],
+   [
+    "scripts/.types-drift-baseline.json",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -392530,6 +392550,18 @@
    [
     "supabase/config.toml",
     2
+   ],
+   [
+    "src/pages/FeriasPage.tsx",
+    1
+   ],
+   [
+    "src/utils/__tests__/calculoFerias.test.ts",
+    1
+   ],
+   [
+    "src/utils/calculoFerias.ts",
+    1
    ],
    [
     "src/pages/AvaliacaoPage.tsx",
@@ -392545,18 +392577,6 @@
    ],
    [
     "src/components/esocial/tabs.tsx",
-    1
-   ],
-   [
-    "supabase/functions/upload-certificado/certParser.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/upload-certificado/certParser.ts",
-    1
-   ],
-   [
-    "supabase/functions/upload-certificado/index.ts",
     1
    ]
   ]
