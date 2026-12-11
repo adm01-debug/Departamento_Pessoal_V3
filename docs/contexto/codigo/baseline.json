@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cd72f0581ae95f62ddaed7d6893e7fbe1be69e61",
+  "commit": "5e9e755b7d704dd5a7ada922ef27ae30cde9f695",
   "branch": "main",
-  "data_commit": "2026-12-11T07:44:07-03:00",
+  "data_commit": "2026-12-11T07:58:43-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5e9e755",
+    "data": "2026-12-11",
+    "assunto": "infra: trava mcp_query_sql em somente-leitura e versiona a função órfã (#1379)"
+   },
    {
     "sha": "cd72f05",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "4e2c530",
     "data": "2026-12-09",
     "assunto": "feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)"
-   },
-   {
-    "sha": "b958570",
-    "data": "2026-12-09",
-    "assunto": "feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)"
    }
   ],
-  "arquivos_mudados_7d": 1491,
+  "arquivos_mudados_7d": 1492,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "package.json",
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": ".env.example",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5090,
+  "arquivos_total": 5091,
   "arquivos_codigo": 2947,
   "linhas_codigo": 573434,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 157,
   "edge_functions": 74,
   "tabelas": 447,
-  "migrations": 1381,
+  "migrations": 1382,
   "cron_jobs": 43,
   "testes": 1121,
   "workflows": 21,

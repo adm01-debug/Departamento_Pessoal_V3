@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cd72f0581ae95f62ddaed7d6893e7fbe1be69e61",
+  "sha": "5e9e755b7d704dd5a7ada922ef27ae30cde9f695",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 10:56 UTC",
-  "files_total": 5106,
-  "code_files": 4403,
-  "code_lines": 656144
+  "generated_at": "2026-12-11 11:11 UTC",
+  "files_total": 5107,
+  "code_files": 4404,
+  "code_lines": 656214
  },
  "version": "1.3.2",
- "facts_hash": "27526ccb634e4516",
+ "facts_hash": "8558c83a657179e4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -392,7 +392,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1458,
+   ".sql": 1459,
    ".ts": 1335,
    ".tsx": 1301,
    ".mjs": 277,
@@ -75492,6 +75492,7 @@
    "supabase/migrations/20261206230000_banco_horas_config_empresa_unica.verify.sql",
    "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
    "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
+   "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
@@ -110721,8 +110722,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1381,
-   "lines": 96580,
+   "files": 1382,
+   "lines": 96650,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -275948,6 +275949,7 @@
    "supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.verify.sql",
    "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
    "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
+   "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
    "supabase/rebaseline/20260902_secdef_authz_remediation.sql",
@@ -391693,6 +391695,11 @@
    "lines": 45,
    "uses_service_role": true
   },
+  "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql": {
+   "path": "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
+   "lines": 70,
+   "uses_service_role": true
+  },
   "supabase/rebaseline/20260831_security_remediation.sql": {
    "path": "supabase/rebaseline/20260831_security_remediation.sql",
    "lines": 656,
@@ -392092,10 +392099,20 @@
   }
  },
  "git": {
-  "sha": "cd72f0581ae95f62ddaed7d6893e7fbe1be69e61",
+  "sha": "5e9e755b7d704dd5a7ada922ef27ae30cde9f695",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "5e9e755",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "infra: trava mcp_query_sql em somente-leitura e versiona a função órfã (#1379)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql"
+    ]
+   },
    {
     "sha": "cd72f05",
     "date": "2026-12-11",
@@ -392483,25 +392500,16 @@
      "scripts/tests/audit-schema-drift-warn-only.test.mjs",
      "scripts/tests/db-audit-fail-closed.sh"
     ]
-   },
-   {
-    "sha": "054bade",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/audit-security-config.mjs",
-     "supabase/config.toml",
-     "supabase/functions/_shared/contract.ts",
-     "supabase/functions/_shared/originSecurity.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    9
+   ],
+   [
+    ".github/workflows/canonical-migrations.yml",
+    3
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
@@ -392532,10 +392540,6 @@
     2
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
-    2
-   ],
-   [
     "scripts/.types-drift-baseline.json",
     2
    ],
@@ -392544,12 +392548,8 @@
     2
    ],
    [
-    "scripts/audit-security-config.mjs",
-    2
-   ],
-   [
-    "supabase/config.toml",
-    2
+    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
+    1
    ],
    [
     "src/pages/FeriasPage.tsx",
@@ -392577,6 +392577,10 @@
    ],
    [
     "src/components/esocial/tabs.tsx",
+    1
+   ],
+   [
+    "supabase/functions/upload-certificado/certParser.test.ts",
     1
    ]
   ]

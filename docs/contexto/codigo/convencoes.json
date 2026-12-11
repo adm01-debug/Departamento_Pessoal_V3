@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "infra: trava mcp_query_sql em somente-leitura e versiona a função órfã (#1379)",
    "fix: corrige card de calculo de ferias que nao exibia valores do servidor (#1384)",
    "fix: tira o polling de 30s das permissoes de aprovacao da Avaliacao (#1382)",
    "fix: guarda o COMMENT ON POLICY da 20261203330000 com IF EXISTS (#1375)",
-   "docs(qa): marca no progresso as etapas ja entregues na main (#1378)",
-   "fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)"
+   "docs(qa): marca no progresso as etapas ja entregues na main (#1378)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
