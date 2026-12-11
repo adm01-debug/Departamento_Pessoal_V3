@@ -503,6 +503,7 @@ jobs:
                       20261203170000_storage_ponto_biometria_escopo.sql \
                       20261203180000_storage_reconciliar_policies_documentos.sql \
                       20261203190000_storage_contratacao_curriculos_escopo.sql \
+                      20261126085900_storage_buckets_do_sistema.sql \
                       20261203200000_storage_higiene_buckets.sql \
                       20261203210000_esocial_transmissao_logs_rls_por_empresa.sql \
                       20261203210100_fgts_digital_logs_rls_por_empresa.sql \
@@ -553,6 +554,7 @@ jobs:
                       20261207105000_retencao_logs_ampliar_config.sql \
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209080000_folha_itens_bloquear_escrita_paga.sql \
+                      20261209120000_reparo_documentos_afastamento_validacao.sql \
                       20261209130000_indices_fks_sem_indice.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209130100_drop_indices_duplicados.sql \
@@ -566,6 +568,7 @@ jobs:
                       20261210010000_rls_dropa_policies_legadas_sem_escopo.sql \
                       20261210020000_drop_indices_duplicados_de_unique.sql \
                       20261210030000_grant_authenticated_policy_sem_privilegio.sql \
+                      20261210040000_telemetria_rpc_admin.sql \
                       20261210060000_medidas_analytics_reincidencia_tenant_scope.sql \
                       20261210090000_banco_horas_percentual_adicional.sql \
                       20261210233000_mcp_query_sql_somente_leitura.sql \
