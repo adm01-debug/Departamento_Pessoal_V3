@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "727116eb177397dc436bce9988a0906207dc45c8",
+  "commit": "1a1ec02ad937527297d85b2d6e2d3589ae1f2fa7",
   "branch": "main",
-  "data_commit": "2026-12-11T09:54:01-03:00",
+  "data_commit": "2026-12-11T11:01:59-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1a1ec02",
+    "data": "2026-12-11",
+    "assunto": "chore(ci): registra indices_fks_sem_indice e drop_indices_duplicados na lista fechada (#1394)"
+   },
    {
     "sha": "727116e",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "bfd5cac",
     "data": "2026-12-10",
     "assunto": "infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)"
-   },
-   {
-    "sha": "8776d5d",
-    "data": "2026-12-10",
-    "assunto": "fix(seguranca): adiciona 8 tabelas de governanca/observabilidade + v_audit_events_unified ao TABLE_ALLOWLIST da bridge ("
    }
   ],
   "arquivos_mudados_7d": 1504,

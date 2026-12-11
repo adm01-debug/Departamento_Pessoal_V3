@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "727116eb177397dc436bce9988a0906207dc45c8",
+  "sha": "1a1ec02ad937527297d85b2d6e2d3589ae1f2fa7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 13:16 UTC",
+  "generated_at": "2026-12-11 14:52 UTC",
   "files_total": 5118,
   "code_files": 4415,
   "code_lines": 657208
@@ -392608,10 +392608,19 @@
   }
  },
  "git": {
-  "sha": "727116eb177397dc436bce9988a0906207dc45c8",
+  "sha": "1a1ec02ad937527297d85b2d6e2d3589ae1f2fa7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1a1ec02",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(ci): registra indices_fks_sem_indice e drop_indices_duplicados na lista fechada (#1394)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml"
+    ]
+   },
    {
     "sha": "727116e",
     "date": "2026-12-11",
@@ -392963,27 +392972,16 @@
      "scripts/.types-drift-baseline.json",
      "scripts/audit-types-drift.mjs"
     ]
-   },
-   {
-    "sha": "2b4a1fc",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/test/securityHeadersParity.test.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    7
+    8
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    6
+    5
    ],
    [
     "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
