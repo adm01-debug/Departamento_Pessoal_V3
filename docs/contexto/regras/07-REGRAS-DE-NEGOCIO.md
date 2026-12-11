@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `424ca09069` · branch `main` · 2026-12-11 16:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95182bff36` · branch `main` · 2026-12-11 17:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -936,9 +936,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `documento_registrar` | empresa_id não identificado para o contexto informado | `supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql` |
 | `documento_registrar` | Acesso negado para a empresa informada | `supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql` |
 | `documento_listar` | Acesso negado para a empresa informada | `supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql` |
-| `edge_rate_limit_check` | p_key must contain between 1 and 512 characters | `supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql` |
-| `edge_rate_limit_check` | p_limit must be between 1 and 10000 | `supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql` |
-| `edge_rate_limit_check` | p_window_sec must be between 1 and 86400 seconds | `supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql` |
 | `dp_mig_set_search_path` | requires routine % | `supabase/migrations/20260912150000_p0_secdef_search_path.sql` |
 | `claim_due_report_schedules` | invalid report schedule claim arguments | `supabase/migrations/20260912192000_p0_report_schedule_claims.sql` |
 | `enforce_report_schedule_authorship` | report dispatch lease is service-owned | `supabase/migrations/20260912194000_p1_report_schedule_authorship.sql` |
@@ -1097,11 +1094,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `prevent_empty_empresa_id` | empresa_id cannot be an empty string | `supabase/migrations/20261125200000_fix_prevent_empty_empresa_id_uuid_cast.sql` |
 | `get_indicadores_pessoal` | Indicadores de pessoal exigem usuário autenticado | `supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql` |
 | `get_indicadores_pessoal` | Sem acesso aos indicadores da empresa % | `supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql` |
-| `admissao_anexar_documento_rh` | sessao obrigatoria | `supabase/migrations/20261203160000_admissao_documento_upload_rh.sql` |
-| `admissao_anexar_documento_rh` | tipo de documento invalido | `supabase/migrations/20261203160000_admissao_documento_upload_rh.sql` |
-| `admissao_anexar_documento_rh` | admissao inexistente | `supabase/migrations/20261203160000_admissao_documento_upload_rh.sql` |
-| `admissao_anexar_documento_rh` | sem acesso a admissao | `supabase/migrations/20261203160000_admissao_documento_upload_rh.sql` |
-| `admissao_anexar_documento_rh` | path de documento fora do escopo da admissao | `supabase/migrations/20261203160000_admissao_documento_upload_rh.sql` |
 | `ponto_rep_processar_dias` | empresa obrigatoria: ha pendencia de mais de uma empresa | `supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql` |
 | `admissao_salvar_dados` | token invalido ou expirado | `supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql` |
 | `admissao_marcar_documentos` | token invalido ou expirado | `supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql` |
@@ -1144,6 +1136,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ferias_exigir_vinculo_ativo` | Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas | `supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql` |
 | `rpc_colaboradores_rh` | SEM_SESSAO | `supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql` |
 | `rpc_colaboradores_rh` | SEM_ACESSO_AO_RH | `supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql` |
+| `edge_rate_limit_check` | p_key must be non-empty | `supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql` |
+| `edge_rate_limit_check` | p_limit must be >= 1 | `supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql` |
+| `edge_rate_limit_check` | p_window_sec must be >= 1 | `supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql` |
+| `admissao_anexar_documento_rh` | sessao obrigatoria | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |
+| `admissao_anexar_documento_rh` | tipo de documento invalido | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |
+| `admissao_anexar_documento_rh` | admissao inexistente | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |
+| `admissao_anexar_documento_rh` | sem acesso a admissao | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |
+| `admissao_anexar_documento_rh` | path de documento fora do escopo da admissao | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |
 | `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |

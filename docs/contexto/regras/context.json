@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "424ca09069f7e67a1232ca0de9c5788370028b75",
+  "sha": "95182bff362b587d927df3f8c125d06c0d9e15ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 16:09 UTC",
-  "files_total": 5198,
-  "code_files": 4493,
-  "code_lines": 666015
+  "generated_at": "2026-12-11 17:01 UTC",
+  "files_total": 5202,
+  "code_files": 4497,
+  "code_lines": 666201
  },
  "version": "1.3.2",
- "facts_hash": "5c008f8197d23455",
+ "facts_hash": "5a1c432c1a40d216",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -392,7 +392,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1527,
+   ".sql": 1531,
    ".ts": 1353,
    ".tsx": 1303,
    ".mjs": 278,
@@ -65707,22 +65707,21 @@
     "tables": []
    },
    "edge_rate_limit_check": {
-    "args": "p_key text, p_limit integer, p_window_sec integer, p_now bigint DEFAULT NULL",
+    "args": "p_key TEXT, p_limit INT, p_window_sec INT, p_now BIGINT",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_now bigint := coalesce(p_now, extract(epoch FROM now())::bigint); v_window_start bigint; v_current integer; v_oldest bigint; v_allowed boolean; BEGIN IF p_key IS NULL OR length(p_key) = 0 OR length(p_key) > 512 THEN RAISE EXCEPTION 'p_key must contain between 1 and 512 characters'; END IF; IF p_limit IS NULL OR p_limit < 1 OR p_limit > 10000 THEN RAISE EXCEPTION 'p_limit must be between 1 and 10000'; END IF; IF p_window_sec IS NULL OR p_window_sec < 1 OR p_window_sec > 86400 THEN RAISE EXCEPTION 'p_window_sec must be between 1 and 86400 seconds'; END IF; v_window_start := v_now - p_window_sec; PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('edge_rate_limit:' || p_key) …",
+    "body": "DECLARE v_window_start BIGINT; v_count BIGINT; BEGIN IF p_key IS NULL OR length(p_key) = 0 THEN RAISE EXCEPTION 'p_key must be non-empty'; END IF; IF p_limit < 1 THEN RAISE EXCEPTION 'p_limit must be >= 1'; END IF; IF p_window_sec < 1 THEN RAISE EXCEPTION 'p_window_sec must be >= 1'; END IF; v_window_start := p_now - p_window_sec; PERFORM pg_advisory_xact_lock(hashtext('rl:' || p_key)::bigint); DELETE FROM public.rate_limits WHERE key = p_key AND timestamp < v_window_start; SELECT COUNT(*) INTO v_count FROM public.rate_limits WHERE key = p_key AND timestamp >= v_window_start; IF v_count < p_limit THEN INSERT INTO public.rate_limits (key, timestamp) VALUES (p_key, p_now); RETURN jsonb_build_o …",
     "raises": [
-     "p_key must contain between 1 and 512 characters",
-     "p_limit must be between 1 and 10000",
-     "p_window_sec must be between 1 and 86400 seconds"
+     "p_key must be non-empty",
+     "p_limit must be >= 1",
+     "p_window_sec must be >= 1"
     ],
     "tables": [
-     "now",
      "rate_limits",
-     "v_current"
+     "v_count"
     ]
    },
    "purge_old_records": {
@@ -67871,7 +67870,7 @@
     "args": "_admissao_id uuid, _tipo text, _nome_arquivo text, _url text, _tamanho_bytes bigint DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_empresa uuid; v_id uuid; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '42501'; END IF; IF _tipo IS NULL OR _tipo !~ '^[a-zA-Z0-9_]{1,40}$' THEN RAISE EXCEPTION 'tipo de documento invalido' USING ERRCODE = '22023'; END IF; SELECT a.empresa_id INTO v_empresa FROM public.admissoes a WHERE a.id = _admissao_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'admissao inexistente' USING ERRCODE = 'P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), v_empresa) THEN RAISE EXCEPTION 'sem acesso a admissao' USING ERRCODE = '42501'; END IF; IF _url IS NULL OR _url NOT LIKE v_empresa::text || '/admissao/' || _admissao_id::text || '/%' THEN RAIS …",
@@ -74929,7 +74928,7 @@
     "columns": "user_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_colaboradores_pin_updated_by_fk",
@@ -74937,7 +74936,7 @@
     "columns": "updated_by",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contrato_assinatura_tokens_created_by_fk",
@@ -74945,7 +74944,7 @@
     "columns": "created_by",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contrato_assinatura_tokens_empresa_id_fk",
@@ -74953,7 +74952,7 @@
     "columns": "empresa_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contrato_assinatura_tokens_revogado_por_fk",
@@ -74961,7 +74960,7 @@
     "columns": "revogado_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contrato_templates_created_by_fk",
@@ -74969,7 +74968,7 @@
     "columns": "created_by",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contrato_templates_departamento_id_fk",
@@ -74977,7 +74976,7 @@
     "columns": "departamento_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contrato_token_eventos_ator_id_fk",
@@ -74985,7 +74984,7 @@
     "columns": "ator_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contratos_gerados_contrato_anterior_id_fk",
@@ -74993,7 +74992,7 @@
     "columns": "contrato_anterior_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contratos_gerados_gerado_por_fk",
@@ -75001,7 +75000,7 @@
     "columns": "gerado_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_contratos_gerados_template_id_fk",
@@ -75009,7 +75008,7 @@
     "columns": "template_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_dp_user_roles_granted_by_fk",
@@ -75017,7 +75016,7 @@
     "columns": "granted_by",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_feedbacks_360_aprovacoes_gestor_consolidacao_id_fk",
@@ -75025,7 +75024,7 @@
     "columns": "consolidacao_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_feedbacks_360_aprovacoes_gestor_feedback_id_fk",
@@ -75033,7 +75032,7 @@
     "columns": "feedback_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_feedbacks_360_operacoes_feedback_id_fk",
@@ -75041,7 +75040,7 @@
     "columns": "feedback_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_ferias_pagamento_confirmado_por_fk",
@@ -75049,7 +75048,7 @@
     "columns": "pagamento_confirmado_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_ferias_coletivas_comunicado_gerado_por_fk",
@@ -75057,7 +75056,7 @@
     "columns": "comunicado_gerado_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_ferias_programacao_aprovado_gestor_por_fk",
@@ -75065,7 +75064,7 @@
     "columns": "aprovado_gestor_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_ferias_programacao_aprovado_rh_por_fk",
@@ -75073,7 +75072,7 @@
     "columns": "aprovado_rh_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_ferias_programacao_criado_por_fk",
@@ -75081,7 +75080,7 @@
     "columns": "criado_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_ferias_programacao_periodo_aquisitivo_id_fk",
@@ -75089,7 +75088,7 @@
     "columns": "periodo_aquisitivo_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_ferias_programacao_rejeitado_por_fk",
@@ -75097,7 +75096,7 @@
     "columns": "rejeitado_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_medidas_disciplinares_aprovado_gestor_por_fk",
@@ -75105,7 +75104,7 @@
     "columns": "aprovado_gestor_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_medidas_disciplinares_aprovado_juridico_por_fk",
@@ -75113,7 +75112,7 @@
     "columns": "aprovado_juridico_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_medidas_disciplinares_aprovado_rh_por_fk",
@@ -75121,7 +75120,7 @@
     "columns": "aprovado_rh_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_medidas_disciplinares_arquivado_por_fk",
@@ -75129,7 +75128,7 @@
     "columns": "arquivado_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_medidas_disciplinares_rejeitado_por_fk",
@@ -75137,7 +75136,7 @@
     "columns": "rejeitado_por",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_medidas_disciplinares_integracao_colaborador_id_fk",
@@ -75145,7 +75144,7 @@
     "columns": "colaborador_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_medidas_disciplinares_workflow_log_ator_id_fk",
@@ -75153,7 +75152,7 @@
     "columns": "ator_id",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_recibos_ferias_created_by_fk",
@@ -75161,7 +75160,7 @@
     "columns": "created_by",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "idx_recibos_ferias_updated_by_fk",
@@ -75169,7 +75168,7 @@
     "columns": "updated_by",
     "unique": false,
     "where": "",
-    "src": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql"
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
     "name": "ux_rubricas_folha_codigo_global",
@@ -77258,12 +77257,12 @@
    "supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.verify.sql",
    "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.sql",
    "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.verify.sql",
-   "supabase/migrations/20261209130000_indices_fks_sem_indice.sql",
-   "supabase/migrations/20261209130000_indices_fks_sem_indice.verify.sql",
    "supabase/migrations/20261209130000_rls_roles_public_para_authenticated.sql",
    "supabase/migrations/20261209130000_rls_roles_public_para_authenticated.verify.sql",
    "supabase/migrations/20261209130100_drop_indices_duplicados.sql",
    "supabase/migrations/20261209130100_drop_indices_duplicados.verify.sql",
+   "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
+   "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
    "supabase/migrations/20261209140000_rubricas_catalogo_canonico.sql",
    "supabase/migrations/20261209140000_rubricas_catalogo_canonico.verify.sql",
    "supabase/migrations/20261209141000_drop_indices_duplicados_complemento.sql",
@@ -77297,6 +77296,10 @@
    "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.verify.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql",
+   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+   "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
+   "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
@@ -90951,6 +90954,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "edge_rate_limit_check",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edge_rate_limit_check",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admissao_anexar_documento_rh",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admissao_anexar_documento_rh",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -91994,21 +92029,6 @@
     "src": "supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql"
    },
    {
-    "function": "edge_rate_limit_check",
-    "msg": "p_key must contain between 1 and 512 characters",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_limit must be between 1 and 10000",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_window_sec must be between 1 and 86400 seconds",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
     "function": "dp_mig_set_search_path",
     "msg": "requires routine %",
     "src": "supabase/migrations/20260912150000_p0_secdef_search_path.sql"
@@ -92799,31 +92819,6 @@
     "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql"
    },
    {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "sessao obrigatoria",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "tipo de documento invalido",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "admissao inexistente",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "sem acesso a admissao",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "path de documento fora do escopo da admissao",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
     "function": "ponto_rep_processar_dias",
     "msg": "empresa obrigatoria: ha pendencia de mais de uma empresa",
     "src": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql"
@@ -93032,6 +93027,46 @@
     "function": "rpc_colaboradores_rh",
     "msg": "SEM_ACESSO_AO_RH",
     "src": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_key must be non-empty",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_limit must be >= 1",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_window_sec must be >= 1",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "sessao obrigatoria",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "tipo de documento invalido",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "admissao inexistente",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "sem acesso a admissao",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "path de documento fora do escopo da admissao",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -94987,7 +95022,8 @@
    "column:pdi_plano_desenvolvimento.progresso": "Percentual de execucao (0-100) informado pelo gestor. NULL = nao acompanhado; nunca derivado do status.",
    "column:config_retencao.familia": "TR-22: agrupamento usado para explicar o prazo (auditoria_rh, log_tecnico, ...).",
    "column:config_retencao.base_legal": "TR-22: norma que justifica o prazo. Preenchido na ampliacao da etapa 236.",
-   "column:banco_horas.percentual_adicional": "Adicional da hora creditada: 50 = dia util, 100 = domingo/feriado. NULL = credito legado (anterior a etapa 124 do QA)."
+   "column:banco_horas.percentual_adicional": "Adicional da hora creditada: 50 = dia util, 100 = domingo/feriado. NULL = credito legado (anterior a etapa 124 do QA).",
+   "function:admissao_anexar_documento_rh": "RH anexa documento de admissao recebido fora do portal. "
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -113462,8 +113498,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1448,
-   "lines": 103185,
+   "files": 1452,
+   "lines": 103371,
    "tables": [
     "pii_access_logs",
     "profiles",
@@ -137985,7 +138021,7 @@
     "text": "INTO v_config FROM public.configuracoes_ponto WHERE empresa_id = NEW.empresa_id LIMIT 1;"
    },
    {
-    "file": "supabase/migrations/20261209130000_indices_fks_sem_indice.verify.sql",
+    "file": "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
     "text": "1084 nao pode"
    },
    {
@@ -260560,22 +260596,21 @@
     "tables": []
    },
    "edge_rate_limit_check": {
-    "args": "p_key text, p_limit integer, p_window_sec integer, p_now bigint DEFAULT NULL",
+    "args": "p_key TEXT, p_limit INT, p_window_sec INT, p_now BIGINT",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_now bigint := coalesce(p_now, extract(epoch FROM now())::bigint); v_window_start bigint; v_current integer; v_oldest bigint; v_allowed boolean; BEGIN IF p_key IS NULL OR length(p_key) = 0 OR length(p_key) > 512 THEN RAISE EXCEPTION 'p_key must contain between 1 and 512 characters'; END IF; IF p_limit IS NULL OR p_limit < 1 OR p_limit > 10000 THEN RAISE EXCEPTION 'p_limit must be between 1 and 10000'; END IF; IF p_window_sec IS NULL OR p_window_sec < 1 OR p_window_sec > 86400 THEN RAISE EXCEPTION 'p_window_sec must be between 1 and 86400 seconds'; END IF; v_window_start := v_now - p_window_sec; PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('edge_rate_limit:' || p_key) …",
+    "body": "DECLARE v_window_start BIGINT; v_count BIGINT; BEGIN IF p_key IS NULL OR length(p_key) = 0 THEN RAISE EXCEPTION 'p_key must be non-empty'; END IF; IF p_limit < 1 THEN RAISE EXCEPTION 'p_limit must be >= 1'; END IF; IF p_window_sec < 1 THEN RAISE EXCEPTION 'p_window_sec must be >= 1'; END IF; v_window_start := p_now - p_window_sec; PERFORM pg_advisory_xact_lock(hashtext('rl:' || p_key)::bigint); DELETE FROM public.rate_limits WHERE key = p_key AND timestamp < v_window_start; SELECT COUNT(*) INTO v_count FROM public.rate_limits WHERE key = p_key AND timestamp >= v_window_start; IF v_count < p_limit THEN INSERT INTO public.rate_limits (key, timestamp) VALUES (p_key, p_now); RETURN jsonb_build_o …",
     "raises": [
-     "p_key must contain between 1 and 512 characters",
-     "p_limit must be between 1 and 10000",
-     "p_window_sec must be between 1 and 86400 seconds"
+     "p_key must be non-empty",
+     "p_limit must be >= 1",
+     "p_window_sec must be >= 1"
     ],
     "tables": [
-     "now",
      "rate_limits",
-     "v_current"
+     "v_count"
     ]
    },
    "purge_old_records": {
@@ -262724,7 +262759,7 @@
     "args": "_admissao_id uuid, _tipo text, _nome_arquivo text, _url text, _tamanho_bytes bigint DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_empresa uuid; v_id uuid; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '42501'; END IF; IF _tipo IS NULL OR _tipo !~ '^[a-zA-Z0-9_]{1,40}$' THEN RAISE EXCEPTION 'tipo de documento invalido' USING ERRCODE = '22023'; END IF; SELECT a.empresa_id INTO v_empresa FROM public.admissoes a WHERE a.id = _admissao_id; IF v_empresa IS NULL THEN RAISE EXCEPTION 'admissao inexistente' USING ERRCODE = 'P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), v_empresa) THEN RAISE EXCEPTION 'sem acesso a admissao' USING ERRCODE = '42501'; END IF; IF _url IS NULL OR _url NOT LIKE v_empresa::text || '/admissao/' || _admissao_id::text || '/%' THEN RAIS …",
@@ -263812,21 +263847,6 @@
     "src": "supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql"
    },
    {
-    "function": "edge_rate_limit_check",
-    "msg": "p_key must contain between 1 and 512 characters",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_limit must be between 1 and 10000",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_window_sec must be between 1 and 86400 seconds",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
     "function": "dp_mig_set_search_path",
     "msg": "requires routine %",
     "src": "supabase/migrations/20260912150000_p0_secdef_search_path.sql"
@@ -264617,31 +264637,6 @@
     "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql"
    },
    {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "sessao obrigatoria",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "tipo de documento invalido",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "admissao inexistente",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "sem acesso a admissao",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
-    "function": "admissao_anexar_documento_rh",
-    "msg": "path de documento fora do escopo da admissao",
-    "src": "supabase/migrations/20261203160000_admissao_documento_upload_rh.sql"
-   },
-   {
     "function": "ponto_rep_processar_dias",
     "msg": "empresa obrigatoria: ha pendencia de mais de uma empresa",
     "src": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql"
@@ -264850,6 +264845,46 @@
     "function": "rpc_colaboradores_rh",
     "msg": "SEM_ACESSO_AO_RH",
     "src": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_key must be non-empty",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_limit must be >= 1",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_window_sec must be >= 1",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "sessao obrigatoria",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "tipo de documento invalido",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "admissao inexistente",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "sem acesso a admissao",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "admissao_anexar_documento_rh",
+    "msg": "path de documento fora do escopo da admissao",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -279993,6 +280028,8 @@
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
+   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
@@ -293510,6 +293547,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edge_rate_limit_check",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edge_rate_limit_check",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "admissao_anexar_documento_rh",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admissao_anexar_documento_rh",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
    },
    {
     "kind": "revoke",
@@ -397125,17 +397194,6 @@
    "path": "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.verify.sql",
    "lines": 36
   },
-  "supabase/migrations/20261209130000_indices_fks_sem_indice.sql": {
-   "path": "supabase/migrations/20261209130000_indices_fks_sem_indice.sql",
-   "lines": 72
-  },
-  "supabase/migrations/20261209130000_indices_fks_sem_indice.verify.sql": {
-   "path": "supabase/migrations/20261209130000_indices_fks_sem_indice.verify.sql",
-   "lines": 79,
-   "rule_comments": [
-    "1084 nao pode"
-   ]
-  },
   "supabase/migrations/20261209130000_rls_roles_public_para_authenticated.sql": {
    "path": "supabase/migrations/20261209130000_rls_roles_public_para_authenticated.sql",
    "lines": 84
@@ -397151,6 +397209,17 @@
   "supabase/migrations/20261209130100_drop_indices_duplicados.verify.sql": {
    "path": "supabase/migrations/20261209130100_drop_indices_duplicados.verify.sql",
    "lines": 56
+  },
+  "supabase/migrations/20261209131500_indices_fks_sem_indice.sql": {
+   "path": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
+   "lines": 72
+  },
+  "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql": {
+   "path": "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
+   "lines": 79,
+   "rule_comments": [
+    "1084 nao pode"
+   ]
   },
   "supabase/migrations/20261209140000_rubricas_catalogo_canonico.sql": {
    "path": "supabase/migrations/20261209140000_rubricas_catalogo_canonico.sql",
@@ -397323,6 +397392,24 @@
   "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql": {
    "path": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql",
    "lines": 36
+  },
+  "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql": {
+   "path": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+   "lines": 83,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql": {
+   "path": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+   "lines": 19,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql": {
+   "path": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
+   "lines": 66
+  },
+  "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql": {
+   "path": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
+   "lines": 18
   },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -397740,10 +397827,25 @@
   }
  },
  "git": {
-  "sha": "424ca09069f7e67a1232ca0de9c5788370028b75",
+  "sha": "95182bff362b587d927df3f8c125d06c0d9e15ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "95182bf",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(db): corrige colisao de versao no ledger + 2 migrations fantasma nunca aplicadas (rate limit RPC, upload RH de admissao) (#1408)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
+     "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
+     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+     "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
+     "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql"
+    ]
+   },
    {
     "sha": "424ca09",
     "date": "2026-12-11",
@@ -398113,23 +398215,12 @@
      ".github/workflows/canonical-migrations.yml",
      "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql"
     ]
-   },
-   {
-    "sha": "cd72f05",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: corrige card de calculo de ferias que nao exibia valores do servidor (#1384)",
-    "files": [
-     "src/pages/FeriasPage.tsx",
-     "src/utils/__tests__/calculoFerias.test.ts",
-     "src/utils/calculoFerias.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    18
+    19
    ],
    [
     ".gitleaks.toml",
@@ -398140,12 +398231,32 @@
     2
    ],
    [
-    "src/utils/calculoFerias.ts",
+    "docs/qa/05-PROGRESSO.md",
     2
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    2
+    "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
+    1
    ],
    [
     "src/pages/AdminTelemetriaPage.tsx",
@@ -398185,26 +398296,6 @@
    ],
    [
     "supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261209140000_rubricas_catalogo_canonico.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261209140000_rubricas_catalogo_canonico.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210090000_banco_horas_percentual_adicional.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210090000_banco_horas_percentual_adicional.verify.sql",
     1
    ]
   ]

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(db): corrige colisao de versao no ledger + 2 migrations fantasma nunca aplicadas (rate limit RPC, upload RH de admissao) (#1408)",
    "fix(dp): repara afastamento/telemetria/buckets ausentes apesar do ledger (resgate #1334) (#1405)",
    "fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no workflow (#1402)",
    "infra(db): indices sem FK e duplicados - familias ponto/folha/cadastro/sistema (etapas 232/233) (#1401)",
-   "fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)",
-   "fix(seguranca): RLS legado sem escopo - 4 correcoes (etapas 052x/231/232/235) (#1399)"
+   "fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

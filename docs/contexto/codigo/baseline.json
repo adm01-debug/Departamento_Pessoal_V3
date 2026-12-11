@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "424ca09069f7e67a1232ca0de9c5788370028b75",
+  "commit": "95182bff362b587d927df3f8c125d06c0d9e15ba",
   "branch": "main",
-  "data_commit": "2026-12-11T12:07:26-03:00",
+  "data_commit": "2026-12-11T13:59:37-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "95182bf",
+    "data": "2026-12-11",
+    "assunto": "fix(db): corrige colisao de versao no ledger + 2 migrations fantasma nunca aplicadas (rate limit RPC, upload RH de admis"
+   },
    {
     "sha": "424ca09",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "47cfb03",
     "data": "2026-12-11",
     "assunto": "feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)"
-   },
-   {
-    "sha": "ff167eb",
-    "data": "2026-12-11",
-    "assunto": "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)"
    }
   ],
-  "arquivos_mudados_7d": 1587,
+  "arquivos_mudados_7d": 1593,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "package.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5181,
+  "arquivos_total": 5185,
   "arquivos_codigo": 2968,
   "linhas_codigo": 575678,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 157,
   "edge_functions": 76,
   "tabelas": 451,
-  "migrations": 1448,
+  "migrations": 1452,
   "cron_jobs": 44,
   "testes": 1127,
   "workflows": 21,
