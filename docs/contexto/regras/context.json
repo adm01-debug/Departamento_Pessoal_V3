@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95182bff362b587d927df3f8c125d06c0d9e15ba",
+  "sha": "43cdd6c216d39e80b83ecee4bfd07ad06d38f8d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 17:01 UTC",
-  "files_total": 5202,
-  "code_files": 4497,
-  "code_lines": 666201
+  "generated_at": "2026-12-11 17:32 UTC",
+  "files_total": 5226,
+  "code_files": 4520,
+  "code_lines": 669157
  },
  "version": "1.3.2",
- "facts_hash": "5a1c432c1a40d216",
+ "facts_hash": "78ba5ab7012e4c7f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -222,6 +222,14 @@
   ],
   "ci": [
    {
+    "file": ".github/workflows/agendador-edge.yml",
+    "name": "Agendador Edge",
+    "triggers": [
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/automation-local.yml",
     "name": "Automação local",
     "triggers": [
@@ -392,10 +400,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1531,
-   ".ts": 1353,
-   ".tsx": 1303,
-   ".mjs": 278,
+   ".sql": 1543,
+   ".ts": 1360,
+   ".tsx": 1305,
+   ".mjs": 280,
    ".js": 15,
    ".cjs": 12,
    ".py": 8
@@ -38077,198 +38085,168 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "empresa_id",
-      "type": "UUID REFERENCES public.empresas(id) ON DELETE CASCADE",
+      "type": "uuid NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE",
       "fk": "empresas.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "colaborador_id",
-      "type": "UUID REFERENCES public.colaboradores(id) ON DELETE CASCADE",
+      "type": "uuid NOT NULL REFERENCES public.colaboradores(id) ON DELETE CASCADE",
       "fk": "colaboradores.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
-      "name": "numero",
-      "type": "VARCHAR(100)",
-      "fk": "",
+      "name": "desligamento_id",
+      "type": "uuid NOT NULL REFERENCES public.desligamentos(id) ON DELETE CASCADE",
+      "fk": "desligamentos.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
-     },
-     {
-      "name": "descricao",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "valor",
-      "type": "DECIMAL(15,2)",
+      "type": "numeric(15,2) NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
-     },
-     {
-      "name": "data_emissao",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
-     },
-     {
-      "name": "data_vencimento",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "status",
-      "type": "VARCHAR(50) DEFAULT 'pendente'",
+      "type": "text NOT NULL DEFAULT 'pendente'",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
-      "name": "arquivo_url",
-      "type": "TEXT",
+      "name": "data_emissao",
+      "type": "date NOT NULL DEFAULT CURRENT_DATE",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "observacoes",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMPTZ DEFAULT NOW()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "updated_at",
-      "type": "TIMESTAMPTZ DEFAULT NOW()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813135918_create_grrf.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      }
     ],
-    "constraints": [],
-    "src": "supabase/migrations/2025122813135918_create_grrf.sql",
-    "comment": "",
+    "constraints": [
+     "CONSTRAINT grrf_valor_positivo CHECK (valor > 0)",
+     "CONSTRAINT grrf_status_valido CHECK (status IN ('pendente', 'recolhido', 'cancelado'))"
+    ],
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+    "comment": "GRRF (Guia de Recolhimento Rescisório do FGTS). Criado por public.pagar_desligamento só quando há multa de FGTS a recolher (etapa 316).",
     "origin": "migration"
    },
    "trct": {
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "empresa_id",
-      "type": "UUID REFERENCES public.empresas(id) ON DELETE CASCADE",
+      "type": "uuid NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE",
       "fk": "empresas.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "colaborador_id",
-      "type": "UUID REFERENCES public.colaboradores(id) ON DELETE CASCADE",
+      "type": "uuid NOT NULL REFERENCES public.colaboradores(id) ON DELETE CASCADE",
       "fk": "colaboradores.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+     },
+     {
+      "name": "desligamento_id",
+      "type": "uuid NOT NULL REFERENCES public.desligamentos(id) ON DELETE CASCADE",
+      "fk": "desligamentos.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "numero",
-      "type": "VARCHAR(100)",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
-     },
-     {
-      "name": "descricao",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "valor",
-      "type": "DECIMAL(15,2)",
+      "type": "numeric(15,2) NOT NULL DEFAULT 0",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
-     },
-     {
-      "name": "data_emissao",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
-     },
-     {
-      "name": "data_vencimento",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "status",
-      "type": "VARCHAR(50) DEFAULT 'pendente'",
+      "type": "text NOT NULL DEFAULT 'emitido'",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
-      "name": "arquivo_url",
-      "type": "TEXT",
+      "name": "data_emissao",
+      "type": "date NOT NULL DEFAULT CURRENT_DATE",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "observacoes",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMPTZ DEFAULT NOW()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      },
      {
       "name": "updated_at",
-      "type": "TIMESTAMPTZ DEFAULT NOW()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/2025122813140019_create_trct.sql"
+      "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
      }
     ],
-    "constraints": [],
-    "src": "supabase/migrations/2025122813140019_create_trct.sql",
-    "comment": "",
+    "constraints": [
+     "CONSTRAINT trct_status_valido CHECK (status IN ('emitido', 'retificado', 'cancelado'))"
+    ],
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+    "comment": "TRCT (Termo de Rescisão do Contrato de Trabalho). Emitido por public.pagar_desligamento no pagamento da rescisão (etapa 316).",
     "origin": "migration"
    },
    "homologacoes": {
@@ -56125,24 +56103,6 @@
     "src": "supabase/migrations/20240101000000_crud_improvements.sql"
    },
    {
-    "name": "trigger_saved_filters_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "saved_filters",
-    "function": "update_saved_filters_updated_at",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20241231000000_saved_filters.sql"
-   },
-   {
-    "name": "trigger_single_default_filter",
-    "when": "BEFORE INSERT OR UPDATE OF IS_DEFAULT",
-    "table": "saved_filters",
-    "function": "ensure_single_default_filter",
-    "condition": "NEW.is_default = true",
-    "each": "row",
-    "src": "supabase/migrations/20241231000000_saved_filters.sql"
-   },
-   {
     "name": "colaboradores_updated_at",
     "when": "BEFORE UPDATE",
     "table": "colaboradores",
@@ -57005,6 +56965,60 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
+   },
+   {
+    "name": "trg_trct_validar",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "trct",
+    "function": "trct_grrf_validar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "trg_trct_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "trct",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "trg_grrf_validar",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "grrf",
+    "function": "trct_grrf_validar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "trg_grrf_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "grrf",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "trigger_saved_filters_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "saved_filters",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
+   },
+   {
+    "name": "trigger_single_default_filter",
+    "when": "BEFORE INSERT OR UPDATE OF IS_DEFAULT, ENTITY_TYPE",
+    "table": "saved_filters",
+    "function": "ensure_single_default_filter",
+    "condition": "NEW.is_default IS TRUE",
+    "each": "row",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -65018,12 +65032,12 @@
    },
    "ensure_single_default_filter": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20241231000000_saved_filters.sql",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN IF NEW.is_default = true THEN UPDATE public.saved_filters SET is_default = false WHERE user_id = NEW.user_id AND entity_type = NEW.entity_type AND id != NEW.id AND is_default = true; END IF; RETURN NEW; END;",
+    "search_path": true,
+    "body": "BEGIN UPDATE public.saved_filters SET is_default = false WHERE user_id = NEW.user_id AND entity_type = NEW.entity_type AND is_default IS TRUE AND id <> NEW.id; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "saved_filters"
@@ -67787,26 +67801,6 @@
      "vault"
     ]
    },
-   "pagar_desligamento": {
-    "args": "\"_desligamento_id\" \"uuid\", \"_comprovante_url\" \"text\" DEFAULT NULL::\"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
-    "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_row public.desligamentos%ROWTYPE; BEGIN IF NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'Apenas administradores podem registrar pagamento de rescisao' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.desligamentos WHERE id = _desligamento_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Desligamento nao encontrado' USING ERRCODE = 'P0002'; END IF; IF v_row.status IS DISTINCT FROM 'homologado' THEN RAISE EXCEPTION 'Rescisao so pode ser paga apos homologacao (status atual: %)', v_row.status USING ERRCODE = 'check_violation'; END IF; IF NOT COALESCE(v_row.assinado_empresa, false) OR NOT COALESCE(v_row.assinado_colaborador, false) THEN RAISE EXCEPTION 'Rescisao …",
-    "raises": [
-     "Apenas administradores podem registrar pagamento de rescisao",
-     "Desligamento nao encontrado",
-     "Rescisao so pode ser paga apos homologacao (status atual: %)",
-     "Rescisao precisa da assinatura da empresa e do colaborador antes do pagamento"
-    ],
-    "tables": [
-     "audit_log",
-     "desligamentos",
-     "v_row"
-    ]
-   },
    "storage_path_admissao_id": {
     "args": "p_name text",
     "returns": "uuid",
@@ -68313,6 +68307,26 @@
     "raises": [],
     "tables": []
    },
+   "pagar_desligamento": {
+    "args": "\"_desligamento_id\" \"uuid\", \"_comprovante_url\" \"text\" DEFAULT NULL::\"text\"",
+    "returns": "?",
+    "lang": "",
+    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "security_definer": true,
+    "search_path": false,
+    "body": "DECLARE v_row public.desligamentos%ROWTYPE; BEGIN IF NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'Apenas administradores podem registrar pagamento de rescisao' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.desligamentos WHERE id = _desligamento_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Desligamento nao encontrado' USING ERRCODE = 'P0002'; END IF; IF v_row.status IS DISTINCT FROM 'homologado' THEN RAISE EXCEPTION 'Rescisao so pode ser paga apos homologacao (status atual: %)', v_row.status USING ERRCODE = 'check_violation'; END IF; IF NOT COALESCE(v_row.assinado_empresa, false) OR NOT COALESCE(v_row.assinado_colaborador, false) THEN RAISE EXCEPTION 'Rescisao …",
+    "raises": [
+     "Apenas administradores podem registrar pagamento de rescisao",
+     "Desligamento nao encontrado",
+     "Rescisao so pode ser paga apos homologacao (status atual: %)",
+     "Rescisao precisa da assinatura da empresa e do colaborador antes do pagamento"
+    ],
+    "tables": [
+     "audit_log",
+     "desligamentos",
+     "v_row"
+    ]
+   },
    "dp_telemetria_listar": {
     "args": "_de timestamptz, _ate timestamptz, _severidade text DEFAULT NULL, _limite integer DEFAULT 500",
     "returns": "TABLE (\n  id uuid,\n  operation text,\n  table_name text,\n  rpc_name text,\n  duration_ms integer,\n  record_count integer,\n  query_limit integer,\n  query_offset integer,\n  count_mode text,\n  severity text,\n  error_message text,\n  user_id uuid,\n  created_at timestamptz,\n  trace_id text\n)",
@@ -68359,6 +68373,23 @@
     "tables": [
      "colaboradores",
      "v_status"
+    ]
+   },
+   "trct_grrf_validar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = NEW.colaborador_id AND c.empresa_id = NEW.empresa_id ) THEN RAISE EXCEPTION 'colaborador % não pertence à empresa %', NEW.colaborador_id, NEW.empresa_id USING ERRCODE = '42501'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.desligamentos d WHERE d.id = NEW.desligamento_id AND d.empresa_id = NEW.empresa_id AND d.colaborador_id = NEW.colaborador_id ) THEN RAISE EXCEPTION 'desligamento % não corresponde ao colaborador/empresa informados', NEW.desligamento_id USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "colaborador % não pertence à empresa %",
+     "desligamento % não corresponde ao colaborador/empresa informados"
+    ],
+    "tables": [
+     "colaboradores",
+     "desligamentos"
     ]
    },
    "tarefas_meu_colaborador_id": {
@@ -75187,6 +75218,54 @@
     "src": "supabase/migrations/20261210090000_banco_horas_percentual_adicional.sql"
    },
    {
+    "name": "idx_trct_empresa",
+    "table": "trct",
+    "columns": "empresa_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "idx_trct_colaborador",
+    "table": "trct",
+    "columns": "colaborador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "idx_grrf_empresa",
+    "table": "grrf",
+    "columns": "empresa_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "idx_grrf_colaborador",
+    "table": "grrf",
+    "columns": "colaborador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "ux_saved_filters_um_padrao_por_entidade",
+    "table": "saved_filters",
+    "columns": "user_id, entity_type",
+    "unique": true,
+    "where": "WHERE is_default IS TRUE",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
+   },
+   {
+    "name": "idx_saved_filters_user_entity",
+    "table": "saved_filters",
+    "columns": "user_id, entity_type",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -75831,6 +75910,14 @@
    "dp_mcp_config_safe": {
     "body": "SELECT c.config_key, c.description, c.updated_at, public.dp_mcp_config_chave_sensivel(c.config_key) AS sensivel, (c.config_val IS NOT NULL AND btrim(c.config_val) <> '') AS valor_definido, length(c.config_val) AS tamanho_valor, CASE WHEN public.dp_mcp_config_chave_sensivel(c.config_key) THEN NULL::text ELSE c.config_val END AS config_val FROM public.dp_mcp_config c WHERE public.dp_has_role('admin'::public.dp_user_role) OR public.dp_has_role('rh'::public.dp_user_role) OR public.dp_has_role('auditoria'::public.dp_user_role)",
     "src": "supabase/migrations/20261210003000_dp_mcp_config_view_segura.sql"
+   },
+   "auditoria_ci.cron_jobs": {
+    "body": "SELECT j.jobid, j.jobname, j.schedule, j.active, j.username, (SELECT coalesce(jsonb_agg(DISTINCT m[1] ORDER BY m[1]), '[]'::jsonb) FROM regexp_matches(j.command, '((?:public|net|cron)\\.[a-z_0-9]+)\\s*\\(', 'g') AS m) AS funcoes FROM cron.job j",
+    "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
+   },
+   "auditoria_ci.cron_job_run_details": {
+    "body": "SELECT d.jobid, d.runid, d.status, d.start_time, d.end_time, d.username, d.database FROM cron.job_run_details d",
+    "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
    }
   },
   "sources": [
@@ -77279,12 +77366,18 @@
    "supabase/migrations/20261210003000_dp_mcp_config_view_segura.verify.sql",
    "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.sql",
    "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.verify.sql",
+   "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql",
+   "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.verify.sql",
    "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
    "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.verify.sql",
    "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql",
    "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.verify.sql",
    "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
    "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql",
+   "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
+   "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.verify.sql",
+   "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
+   "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql",
    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql",
    "supabase/migrations/20261210090000_banco_horas_percentual_adicional.sql",
@@ -77300,6 +77393,12 @@
    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
+   "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
+   "supabase/migrations/20261211200000_ci_auditor_leitura_cron.verify.sql",
+   "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+   "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.verify.sql",
+   "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
+   "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
@@ -90866,6 +90965,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pagar_desligamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pagar_desligamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "dp_telemetria_listar",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -90982,6 +91097,86 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "auditoria_ci.cron_jobs",
+    "objkind": "table",
+    "roles": "ci_auditor",
+    "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "auditoria_ci.cron_job_run_details",
+    "objkind": "table",
+    "roles": "ci_auditor",
+    "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trct_grrf_validar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trct",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "grrf",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "trct",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "grrf",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "trct",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "grrf",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saved_filters",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
    },
    {
     "kind": "revoke",
@@ -93069,6 +93264,16 @@
     "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
    },
    {
+    "function": "trct_grrf_validar",
+    "msg": "colaborador % não pertence à empresa %",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "function": "trct_grrf_validar",
+    "msg": "desligamento % não corresponde ao colaborador/empresa informados",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
     "function": "tarefas_antes_de_gravar",
     "msg": "tarefa % só conclui pelo evento %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -94899,7 +95104,7 @@
    "table:saved_filters": "Filtros salvos por usuários para diferentes entidades",
    "column:saved_filters.entity_type": "Tipo de entidade (ex: produtos, pedidos, colaboradores)",
    "column:saved_filters.filters": "Configuração do filtro em JSON",
-   "column:saved_filters.is_default": "Se true, este filtro é aplicado automaticamente ao abrir a página",
+   "column:saved_filters.is_default": "Filtro aplicado ao abrir a tela. No maximo um por (user_id, entity_type): trigger_single_default_filter + ux_saved_filters_um_padrao_por_entidade (etapa 237).",
    "table:entity_versions": "Histórico de versões de registros para auditoria e recuperação",
    "column:entity_versions.entity_type": "Nome da tabela/entidade versionada",
    "column:entity_versions.data": "Snapshot completo dos dados no momento da versão",
@@ -95023,7 +95228,9 @@
    "column:config_retencao.familia": "TR-22: agrupamento usado para explicar o prazo (auditoria_rh, log_tecnico, ...).",
    "column:config_retencao.base_legal": "TR-22: norma que justifica o prazo. Preenchido na ampliacao da etapa 236.",
    "column:banco_horas.percentual_adicional": "Adicional da hora creditada: 50 = dia util, 100 = domingo/feriado. NULL = credito legado (anterior a etapa 124 do QA).",
-   "function:admissao_anexar_documento_rh": "RH anexa documento de admissao recebido fora do portal. "
+   "function:admissao_anexar_documento_rh": "RH anexa documento de admissao recebido fora do portal. ",
+   "table:trct": "TRCT (Termo de Rescisão do Contrato de Trabalho). Emitido por public.pagar_desligamento no pagamento da rescisão (etapa 316).",
+   "table:grrf": "GRRF (Guia de Recolhimento Rescisório do FGTS). Criado por public.pagar_desligamento só quando há multa de FGTS a recolher (etapa 316)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -97621,8 +97828,13 @@
     "file": "src/pages/ColaboradoresPage.tsx",
     "component": "ColaboradoresPage",
     "tables_transitive": [
+     "bitrix24_config",
+     "bitrix24_sync_logs",
      "empresas",
+     "log_envio_relatorios",
      "push_subscriptions",
+     "relatorios_agendados",
+     "saved_filters",
      "v_colaboradores_pii_projetada",
      "versao_banco"
     ],
@@ -97641,7 +97853,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 109
+    "deps_count": 114
    },
    {
     "path": "",
@@ -107210,13 +107422,10 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_log",
-     "beneficios_colaborador",
      "colaboradores",
-     "dependentes",
      "folha_itens",
      "folhas_pagamento",
-     "holerites",
-     "registros_ponto"
+     "holerites"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -109364,6 +109573,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "*/15 * * * *",
+    "file": ".github/workflows/agendador-edge.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "56 7 * * 1",
     "file": ".github/workflows/branch-hygiene-audit.yml"
    },
@@ -109418,7 +109632,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1311,
+  "components_count": 1313,
   "hooks": [
    {
     "name": "useContacts",
@@ -110357,6 +110571,10 @@
     "file": "src/hooks/useSSTColaborador.ts"
    },
    {
+    "name": "useSavedFilters",
+    "file": "src/hooks/useSavedFilters.ts"
+   },
+   {
     "name": "useSecureVisibility",
     "file": "src/hooks/useSecureVisibility.ts"
    },
@@ -110982,8 +111200,8 @@
   },
   {
    "module": "scripts",
-   "files": 324,
-   "lines": 56487,
+   "files": 326,
+   "lines": 56789,
    "tables": [
     "a",
     "anexos",
@@ -111027,6 +111245,7 @@
     "vagas"
    ],
    "exports": [
+    "audit-cron-jobs.mjs: SECOES, avaliar",
     "audit-migrations-ledger.mjs: carimboDe, lerMigrationsDoRepo, lerLoteDoWorkflow, lerLedger, comparar",
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
     "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir",
@@ -111065,8 +111284,7 @@
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
     "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql",
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
-    "test_generate.py: CurrentSqlSourcesTests",
-    "snapshot.py: log, record_error, jsonable, dumps, sha, md_cell"
+    "test_generate.py: CurrentSqlSourcesTests"
    ],
    "docs": [
     "_medir-cards.mjs: TEMPORÁRIO — mede a altura real dos três cards analíticos da Gestão de Desempenho. Uso: node scripts/_medir-cards.mjs",
@@ -111319,8 +111537,8 @@
   },
   {
    "module": "src/components",
-   "files": 1311,
-   "lines": 253343,
+   "files": 1313,
+   "lines": 253737,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -111659,8 +111877,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 249,
-   "lines": 29758,
+   "files": 251,
+   "lines": 30053,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112107,7 +112325,7 @@
   {
    "module": "src/pages",
    "files": 183,
-   "lines": 64146,
+   "lines": 64185,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -112503,7 +112721,7 @@
   {
    "module": "src/services",
    "files": 242,
-   "lines": 50558,
+   "lines": 50703,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113232,8 +113450,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 320,
-   "lines": 39661,
+   "files": 325,
+   "lines": 40352,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113379,6 +113597,7 @@
     "ocr.ts: OCR_DOC_TYPES, OcrDocType, OCR_FALLBACK_ERROR, OCR_CIRCUIT_ERROR, resetarBreakerOcr, estadoBreakerOcr",
     "outboundDelivery.ts: normalizarTelefone, emailEntregavel, emailsEntregaveis, ResendResult, remetenteEmail, sendEmailResend",
     "paginar.ts: PAGINA_LEITURA, paginar",
+    "pgInterval.ts: parsePgIntervalToHours",
     "rateLimit.ts: RateLimitOptions, RateLimitResult, RateLimitRpcClient, checkRateLimit, exigirBancoDePie, rateLimitResponse",
     "registroIa.ts: EnvioIa, provedorIa, registrarEnvioIa",
     "resendDelivery.ts: resendDeliveryId",
@@ -113391,8 +113610,7 @@
     "trace.ts: TraceContext, getOrCreateTraceId, getTraceContext",
     "webPush.ts: RS_RECORD, b64uParaBytes, bytesParaB64u, VapidConfig, vapidDoAmbiente, gerarParVapid",
     "api.ts: criarHandlerApi",
-    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, ResultadoAssinatura",
-    "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro"
+    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, ResultadoAssinatura"
    ],
    "docs": [
     "index.ts: Remediação de auditoria (achado E3 / CRÍTICO): • JWT obrigatório (antes: sem autenticação alguma, service_role exposto) • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket) • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao host do projeto Supabase + `/s …",
@@ -113462,6 +113680,7 @@
     "supabase/functions/_shared/outboundDelivery.ts",
     "supabase/functions/_shared/paginar.test.ts",
     "supabase/functions/_shared/paginar.ts",
+    "supabase/functions/_shared/pgInterval.ts",
     "supabase/functions/_shared/rateLimit.test.ts",
     "supabase/functions/_shared/rateLimit.ts",
     "supabase/functions/_shared/registroIa.test.ts",
@@ -113492,15 +113711,15 @@
     "supabase/functions/_shared/trainingImages/allowlist.ts",
     "supabase/functions/_shared/trainingImages/briefing.ts",
     "supabase/functions/_shared/trainingImages/estadoCapa.ts",
-    "supabase/functions/_shared/trainingImages/hash.ts",
-    "supabase/functions/_shared/trainingImages/imageValidation.ts"
+    "supabase/functions/_shared/trainingImages/hash.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 1452,
-   "lines": 103371,
+   "files": 1464,
+   "lines": 104461,
    "tables": [
+    "documentos",
     "pii_access_logs",
     "profiles",
     "query_telemetry",
@@ -114074,8 +114293,7 @@
      "src/services/beneficioService.ts",
      "src/services/calculoBeneficiosService.ts",
      "src/services/folha/calculoLoteService.ts",
-     "supabase/functions/calcular-folha/index.ts",
-     "supabase/functions/gerar-holerite/index.ts"
+     "supabase/functions/calcular-folha/index.ts"
     ],
     "insert": [
      "src/hooks/useBeneficiosColaborador.ts",
@@ -114767,8 +114985,7 @@
      "src/services/calculoBeneficiosService.ts",
      "src/services/colaboradorDetalhesService.ts",
      "src/services/rescisaoService.ts",
-     "supabase/functions/calcular-folha/index.ts",
-     "supabase/functions/gerar-holerite/index.ts"
+     "supabase/functions/calcular-folha/index.ts"
     ],
     "insert": [
      "src/services/colaboradorDetalhesService.ts"
@@ -114849,6 +115066,9 @@
     ],
     "update": [
      "src/hooks/useDocumentos.ts"
+    ],
+    "ref": [
+     "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql"
     ]
    },
    "documentos_admissao": {
@@ -116554,7 +116774,6 @@
      "supabase/functions/calcular-ferias/index.ts",
      "supabase/functions/calcular-folha/index.ts",
      "supabase/functions/gerar-aej/index.ts",
-     "supabase/functions/gerar-holerite/index.ts",
      "supabase/functions/processar-ponto/index.ts",
      "supabase/functions/relatorio/index.ts"
     ],
@@ -116638,6 +116857,9 @@
      "src/services/tabelas/adminService.ts"
     ],
     "insert": [
+     "src/services/tabelas/adminService.ts"
+    ],
+    "update": [
      "src/services/tabelas/adminService.ts"
     ],
     "delete": [
@@ -117625,13 +117847,15 @@
     "horas",
     "id",
     "motivo",
+    "percentual_adicional",
     "tipo"
    ],
    "banco_horas_config": [
     "acordo_tipo",
     "compensacao_automatica",
     "empresa_id",
-    "prazo_meses"
+    "prazo_meses",
+    "saldo_maximo_horas"
    ],
    "batidas_ponto": [
     "colaborador_id",
@@ -118341,8 +118565,12 @@
    ],
    "holerites": [
     "assinado",
+    "base_fgts",
+    "base_inss",
+    "base_irrf",
     "colaborador_cargo",
     "colaborador_cpf",
+    "colaborador_departamento",
     "colaborador_id",
     "colaborador_nome",
     "created_at",
@@ -119375,6 +119603,7 @@
     "supabase/functions/_shared/csrf.ts"
    ],
    "DATABASE_URL": [
+    "scripts/audit-cron-jobs.mjs",
     "scripts/audit-db-search-path.mjs",
     "scripts/audit-embed-hints.mjs",
     "scripts/audit-rls-least-privilege.mjs",
@@ -119978,6 +120207,7 @@
     "scripts/inventario/gerar-banco.mjs"
    ],
    "SUPABASE_DB_URL": [
+    "scripts/audit-cron-jobs.mjs",
     "scripts/audit-db-search-path.mjs",
     "scripts/audit-embed-hints.mjs",
     "scripts/audit-rls-least-privilege.mjs",
@@ -121404,6 +121634,8 @@
     "desligamentos",
     "homologacoes_rescisao",
     "verbas_rescisorias",
+    "grrf",
+    "trct",
     "ferias",
     "eventos_variaveis",
     "ferias_aprovacoes",
@@ -121508,8 +121740,6 @@
     "recibos_ferias",
     "recibos_rescisao",
     "darfs",
-    "grrf",
-    "trct",
     "homologacoes",
     "exames_medicos",
     "cas",
@@ -121750,7 +121980,9 @@
    ],
    "desligamentos": [
     "homologacoes_rescisao",
-    "verbas_rescisorias"
+    "verbas_rescisorias",
+    "grrf",
+    "trct"
    ],
    "jornadas": [
     "jornadas_horarios"
@@ -122695,7 +122927,7 @@
     "file": "src/services/bancoHorasService.ts",
     "name": "esquemaLancamentoBancoHoras",
     "kind": "object",
-    "body": "{ empresa_id: z.string().min(1, 'empresa_id obrigatório'), colaborador_id: z.string().min(1, 'colaborador_id obrigatório'), data: z .string() .regex(/^\\d{4}-\\d{2}-\\d{2}$/, 'data deve estar no formato AAAA-MM-DD') .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), 'data inválida'), tipo: z.enum(['credito', 'debito'], { message: 'tipo deve ser credito ou debito' }), horas: z .string() .regex(/^\\d{1,2}:\\d{2}(:\\d{2})?$/, 'horas deve estar no formato HH:MM') .refine((v) => { const [h, m] = v.split(':').map(Number); return h < 24 && m < 60 && h * 60 + m > 0; }, 'horas deve ser maior que zero e menor que 24h'), }",
+    "body": "{ empresa_id: z.string().min(1, 'empresa_id obrigatório'), colaborador_id: z.string().min(1, 'colaborador_id obrigatório'), data: z .string() .regex(/^\\d{4}-\\d{2}-\\d{2}$/, 'data deve estar no formato AAAA-MM-DD') .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), 'data inválida'), tipo: z.enum(['credito', 'debito'], { message: 'tipo deve ser credito ou debito' }), horas: z .string() .regex(/^\\d{1,2}:\\d{2}(:\\d{2})?$/, 'horas deve estar no formato HH:MM') .refine((v) => { const [h, m] = v.split(':').map(Number); return h < 24 && m < 60 && h * 60 + m > 0; }, 'horas deve ser maior que zero e menor que 24h'), /** * Etapa 124 do QA: natureza do crédito (50 = dia útil, 100 = domingo/feriado). * `null`/ausente = crédito legado, gravado antes da separação. */ percentual_adicional: z .union …",
     "refines": [
      "data inválida",
      "horas deve ser maior que zero e menor que 24h"
@@ -127615,6 +127847,26 @@
    {
     "file": "src/hooks/useSSTColaborador.ts",
     "msg": "empresa_id obrigatório para isolamento de tenant"
+   },
+   {
+    "file": "src/hooks/useSavedFilters.ts",
+    "msg": "Erro ao atualizar filtro: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useSavedFilters.ts",
+    "msg": "Erro ao definir padrão: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useSavedFilters.ts",
+    "msg": "Erro ao remover filtro: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useSavedFilters.ts",
+    "msg": "Erro ao tirar o padrão: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useSavedFilters.ts",
+    "msg": "Usuário não autenticado"
    },
    {
     "file": "src/hooks/useServerValidation.ts",
@@ -134529,6 +134781,10 @@
     "text": "REGRA DE CACHE DESTE ARQUIVO: a leitura vive DENTRO da família que o writer"
    },
    {
+    "file": "src/hooks/useSavedFilters.ts",
+    "text": "(`savedFiltersService`) e com a regra do padrão no banco (etapa 237,"
+   },
+   {
     "file": "src/hooks/useSecurityMonitor.ts",
     "text": "(GPS e foto de rosto): em aparelho compartilhado o dado nao pode ficar."
    },
@@ -136609,6 +136865,10 @@
     "text": "* A consulta DEVE ser ordenada por coluna estável (`id`) junto com o `.range()`,"
    },
    {
+    "file": "supabase/functions/_shared/pgInterval.ts",
+    "text": "* Espelho Deno de `src/utils/pgInterval.ts` (mesmo conteúdo, mesma regra)."
+   },
+   {
     "file": "supabase/functions/_shared/rateLimit.ts",
     "text": "Helper de rate limit atômico para edge functions sensíveis."
    },
@@ -137526,7 +137786,11 @@
    },
    {
     "file": "supabase/functions/gerar-holerite/index.ts",
-    "text": "fallback (competência antiga sem `detalheEventos`) monta o mínimo que a"
+    "text": "documento histórico e não pode mudar porque o cadastro mudou depois."
+   },
+   {
+    "file": "supabase/functions/gerar-holerite/montar.ts",
+    "text": "O FGTS não é desconto do colaborador: vem do resultado gravado, nunca da"
    },
    {
     "file": "supabase/functions/healthcheck/index.ts",
@@ -137746,6 +138010,10 @@
    },
    {
     "file": "supabase/functions/processar-ponto/index.ts",
+    "text": "vem antes do cálculo porque o saldo vigente (etapa 125) não pode contar"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/index.ts",
     "text": "período com batidas. Limite defensivo de 31 dias por chamada."
    },
    {
@@ -137759,6 +138027,30 @@
    {
     "file": "supabase/functions/processar-ponto/logica.ts",
     "text": "0 quando não há obrigação ou o praticado alcança o mínimo."
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "text": "* A tela apura o saldo (vencimento + teto) em"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "text": "`src/components/banco-horas/bancoHorasComum.ts`. Aqui está a MESMA regra do"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "text": "horas — fica como hora extra a pagar na folha. Sem isso o teto era apenas"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "text": "informativo e o passivo crescia sem limite."
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "text": "• `prazo_meses` ausente = 6 meses; crédito não compensado no prazo vence e"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "text": "* Prazo legal quando a empresa não configura: 6 meses (art. 59 §2º). */"
    },
    {
     "file": "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
@@ -159590,12 +159882,22 @@
    {
     "table": "grrf",
     "column": "empresa_id",
-    "rule": "FK → empresas.id ON DELETE CASCADE"
+    "rule": "obrigatório; FK → empresas.id ON DELETE CASCADE"
    },
    {
     "table": "grrf",
     "column": "colaborador_id",
-    "rule": "FK → colaboradores.id ON DELETE CASCADE"
+    "rule": "obrigatório; FK → colaboradores.id ON DELETE CASCADE"
+   },
+   {
+    "table": "grrf",
+    "column": "desligamento_id",
+    "rule": "obrigatório; FK → desligamentos.id ON DELETE CASCADE"
+   },
+   {
+    "table": "grrf",
+    "column": "valor",
+    "rule": "obrigatório"
    },
    {
     "table": "grrf",
@@ -159604,13 +159906,28 @@
    },
    {
     "table": "grrf",
+    "column": "data_emissao",
+    "rule": "default CURRENT_DATE"
+   },
+   {
+    "table": "grrf",
     "column": "created_at",
-    "rule": "default NOW()"
+    "rule": "default now()"
    },
    {
     "table": "grrf",
     "column": "updated_at",
-    "rule": "default NOW()"
+    "rule": "default now()"
+   },
+   {
+    "table": "grrf",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT grrf_valor_positivo CHECK (valor > 0)"
+   },
+   {
+    "table": "grrf",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT grrf_status_valido CHECK (status IN ('pendente', 'recolhido', 'cancelado'))"
    },
    {
     "table": "trct",
@@ -159620,27 +159937,52 @@
    {
     "table": "trct",
     "column": "empresa_id",
-    "rule": "FK → empresas.id ON DELETE CASCADE"
+    "rule": "obrigatório; FK → empresas.id ON DELETE CASCADE"
    },
    {
     "table": "trct",
     "column": "colaborador_id",
-    "rule": "FK → colaboradores.id ON DELETE CASCADE"
+    "rule": "obrigatório; FK → colaboradores.id ON DELETE CASCADE"
+   },
+   {
+    "table": "trct",
+    "column": "desligamento_id",
+    "rule": "obrigatório; FK → desligamentos.id ON DELETE CASCADE"
+   },
+   {
+    "table": "trct",
+    "column": "numero",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "trct",
+    "column": "valor",
+    "rule": "default 0"
    },
    {
     "table": "trct",
     "column": "status",
-    "rule": "default 'pendente'"
+    "rule": "default 'emitido'"
+   },
+   {
+    "table": "trct",
+    "column": "data_emissao",
+    "rule": "default CURRENT_DATE"
    },
    {
     "table": "trct",
     "column": "created_at",
-    "rule": "default NOW()"
+    "rule": "default now()"
    },
    {
     "table": "trct",
     "column": "updated_at",
-    "rule": "default NOW()"
+    "rule": "default now()"
+   },
+   {
+    "table": "trct",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT trct_status_valido CHECK (status IN ('emitido', 'retificado', 'cancelado'))"
    },
    {
     "table": "homologacoes",
@@ -165675,6 +166017,21 @@
     "value": "1000"
    },
    {
+    "file": "supabase/functions/_shared/pgInterval.ts",
+    "name": "HOURS_PER_DAY",
+    "value": "24"
+   },
+   {
+    "file": "supabase/functions/_shared/pgInterval.ts",
+    "name": "DAYS_PER_MONTH",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/_shared/pgInterval.ts",
+    "name": "MONTHS_PER_YEAR",
+    "value": "12"
+   },
+   {
     "file": "supabase/functions/_shared/rateLimit.ts",
     "name": "MEM_LIMIT_FRACTION",
     "value": "0.5"
@@ -166368,6 +166725,11 @@
     "file": "supabase/functions/processar-ponto/logica.ts",
     "name": "INTERJORNADA_MIN",
     "value": "11"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "name": "PRAZO_PADRAO_MESES",
+    "value": "6"
    },
    {
     "file": "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
@@ -179751,6 +180113,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/services/bancoHorasService.ts",
+    "field": "tipo",
+    "value": "credito",
+    "kind": "compara"
+   },
+   {
     "file": "src/services/batidasPontoService.ts",
     "field": "status",
     "value": "fechado",
@@ -182537,29 +182905,29 @@
    {
     "file": "supabase/functions/gerar-holerite/index.ts",
     "field": "tipo",
+    "value": "mensal",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/gerar-holerite/montar.ts",
+    "field": "tipo",
     "value": "provento",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/gerar-holerite/index.ts",
+    "file": "supabase/functions/gerar-holerite/montar.ts",
     "field": "tipo",
     "value": "provento",
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/gerar-holerite/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/gerar-holerite/index.ts",
+    "file": "supabase/functions/gerar-holerite/montar.ts",
     "field": "tipo",
     "value": "provento",
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/gerar-holerite/index.ts",
+    "file": "supabase/functions/gerar-holerite/montar.ts",
     "field": "tipo",
     "value": "desconto",
     "kind": "compara"
@@ -183258,6 +183626,12 @@
     "file": "supabase/functions/processar-ponto/logica.ts",
     "field": "tipo",
     "value": "entrada",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "field": "tipo",
+    "value": "credito",
     "kind": "compara"
    },
    {
@@ -184253,6 +184627,12 @@
     "body": "if (s?.cancelado || s?.pagamento_confirmado_em) return null; const inicio = s?.data_inicio ? new Date(s.data_inicio) : null; if (!inicio || Number.isNaN(inicio.getTime())) return null; const dias = differenceInCalendarDays(inicio, new Date()); if (dias < 0) return null; if (dias <= 2) return { label: `Pgto D-${dias} (crítico)`, className: 'bg-destructive text-destructive-foreground border-destructive', }; if (dias <= 5) return { label: `Pgto D-${dias}`, className: 'bg-orange-500/15 text-orange-6 …"
    },
    {
+    "file": "src/components/filtros/SavedFiltersDropdown.tsx",
+    "name": "temValor",
+    "params": "v: unknown",
+    "body": "v !== undefined && v !== null && v !== '' && v !== 'all';"
+   },
+   {
     "file": "src/components/folha/CalculoFolhaWizard.tsx",
     "name": "CalculoFolhaWizard",
     "params": "{ competencia }: { competencia: string }",
@@ -184851,6 +185231,12 @@
     "name": "invalidarNotificacoes",
     "params": "queryClient: QueryClient",
     "body": "queryClient.invalidateQueries({ queryKey: ['notificacoes'] }); queryClient.invalidateQueries({ queryKey: ['notificacoes-db'] });"
+   },
+   {
+    "file": "src/hooks/useSavedFilters.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey });"
    },
    {
     "file": "src/hooks/useSecurityMonitor.ts",
@@ -186197,10 +186583,10 @@
     "body": "data: string; alertaDiaUtil: boolean"
    },
    {
-    "file": "supabase/functions/gerar-holerite/index.ts",
-    "name": "beneficioDesconto",
-    "params": "b: any",
-    "body": "if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), num(colaborador.salario_base) * 0.06); return Number(b.desconto ?? 0);"
+    "file": "supabase/functions/gerar-holerite/montar.ts",
+    "name": "arredondar2",
+    "params": "valor: number",
+    "body": "return Number(valor.toFixed(2));"
    },
    {
     "file": "supabase/functions/gerar-ltcat-os/index.ts",
@@ -188881,6 +189267,10 @@
     "line": "// (regime, RAT, FAP, terceiros) em vez dos 27,8% fixos de antes."
    },
    {
+    "file": "src/services/bancoHorasService.ts",
+    "line": "* 50% e 100% com o adicional certo (etapa 126)."
+   },
+   {
     "file": "src/services/calculoBeneficiosService.ts",
     "line": "* Calcula o custo de VT considerando o limite de 6% do salário base (Lei 7.418/85)"
    },
@@ -189205,16 +189595,12 @@
     "line": "// em vez das constantes 20%/3%/5,8%. Ver `aliquotasPatronais.ts`."
    },
    {
-    "file": "supabase/functions/gerar-holerite/index.ts",
-    "line": "// é `trunc2(baseTributavel * 0.08)`, não `toFixed(2)` do salário-base."
-   },
-   {
-    "file": "supabase/functions/gerar-holerite/index.ts",
-    "line": "if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), num(colaborador.salario_base) * 0.06);"
-   },
-   {
     "file": "supabase/functions/metrics/index.ts",
     "line": "* - bridge_error_rate > 1% por 1min"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/index.ts",
+    "line": "// (50% em dia útil, 100% em domingo/feriado). Etapa 125: o teto"
    },
    {
     "file": "supabase/functions/processar-ponto/index.ts",
@@ -189235,6 +189621,22 @@
    {
     "file": "supabase/functions/processar-ponto/logica.ts",
     "line": "folga?: boolean; // grade marca o dia como não trabalhado → tudo é HE 100%"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "line": "/** Minutos de HE 100% pagos agora (não couberam no teto). */"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "line": "/** Minutos de HE 100% que vão para o banco de horas. */"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "line": "/** Minutos de HE 50% pagos agora (não couberam no teto). */"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+    "line": "/** Minutos de HE 50% que vão para o banco de horas. */"
    }
   ],
   "tests": [
@@ -189863,6 +190265,30 @@
     "name": "baseline do bridge usa apenas separador posix"
    },
    {
+    "file": "scripts/tests/audit-cron-jobs.test.mjs",
+    "name": "sem a view de auditoria, o gate avisa e nao reprova por divida conhecida"
+   },
+   {
+    "file": "scripts/tests/audit-cron-jobs.test.mjs",
+    "name": "view no ar e zero jobs e leitura cega: reprova"
+   },
+   {
+    "file": "scripts/tests/audit-cron-jobs.test.mjs",
+    "name": "view responde mas a secao de jobs falhou: reprova citando o motivo"
+   },
+   {
+    "file": "scripts/tests/audit-cron-jobs.test.mjs",
+    "name": "rotina desativada reprova nomeando o job"
+   },
+   {
+    "file": "scripts/tests/audit-cron-jobs.test.mjs",
+    "name": "tudo ativo passa com o total medido"
+   },
+   {
+    "file": "scripts/tests/audit-cron-jobs.test.mjs",
+    "name": "as duas secoes devolvem a coluna j e so leem"
+   },
+   {
     "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
     "name": "claim app_metadata.empresa_id correlaciona com o solicitante"
    },
@@ -190165,6 +190591,14 @@
    {
     "file": "scripts/tests/inventario-banco.test.mjs",
     "name": "contarUsoNoCodigo conta .from() de verdade no DP (src e edges) e ignora storage.from"
+   },
+   {
+    "file": "scripts/tests/inventario-banco.test.mjs",
+    "name": "banco.sql: secoes de cron leem a view de auditoria, nunca a tabela com RLS"
+   },
+   {
+    "file": "scripts/tests/inventario-banco.test.mjs",
+    "name": "migration 290: as views de auditoria nao expoem command nem return_message"
    },
    {
     "file": "scripts/tests/inventario-layout-protegido.test.mjs",
@@ -209455,6 +209889,46 @@
     "name": "nenhum filtro de ferias no app usa grafias que o CHECK recusa"
    },
    {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "SavedFiltersDropdown"
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "lista os filtros salvos e aplica o escolhido"
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "trata "
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "abre o dialogo e salva o filtro atual com o nome digitado"
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "a estrela liga o padrao em quem nao e, e desliga em quem e"
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "sobrescreve o filtro salvo com os filtros atuais da tela"
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "nao deixa sobrescrever quando a tela esta sem filtro"
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "exclui o filtro escolhido"
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "mostra carregando e, sem filtro salvo, o estado vazio"
+   },
+   {
+    "file": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+    "name": "o contador no gatilho mostra quantos filtros existem"
+   },
+   {
     "file": "src/components/folha/__tests__/ReabrirFolhaDialog.test.tsx",
     "name": "ReabrirFolhaDialog (folha-paga-0003)"
    },
@@ -217939,6 +218413,34 @@
     "name": "is disabled when no colaboradorId"
    },
    {
+    "file": "src/hooks/__tests__/useSavedFilters.test.ts",
+    "name": "useSavedFilters"
+   },
+   {
+    "file": "src/hooks/__tests__/useSavedFilters.test.ts",
+    "name": "sem usuario logado nao chama o servico"
+   },
+   {
+    "file": "src/hooks/__tests__/useSavedFilters.test.ts",
+    "name": "filtra pela entidade da tela e normaliza filters nulo"
+   },
+   {
+    "file": "src/hooks/__tests__/useSavedFilters.test.ts",
+    "name": "a outra tela ve o padrao dela, nao o de colaboradores"
+   },
+   {
+    "file": "src/hooks/__tests__/useSavedFilters.test.ts",
+    "name": "traduz 23505 (nome repetido) em mensagem de tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useSavedFilters.test.ts",
+    "name": "definirPadrao delega ao servico com id e usuario"
+   },
+   {
+    "file": "src/hooks/__tests__/useSavedFilters.test.ts",
+    "name": "salvar manda user_id e entity_type da tela"
+   },
+   {
     "file": "src/hooks/__tests__/useSecureVisibility.test.ts",
     "name": "useSecureVisibility"
    },
@@ -224476,7 +224978,7 @@
    },
    {
     "file": "src/services/__tests__/bancoHorasService.test.ts",
-    "name": "selects tipo and horas columns (not quantidade_horas)"
+    "name": "selects tipo, horas and percentual_adicional columns"
    },
    {
     "file": "src/services/__tests__/bancoHorasService.test.ts",
@@ -224521,6 +225023,26 @@
    {
     "file": "src/services/__tests__/bancoHorasService.test.ts",
     "name": "throws when supabase returns error"
+   },
+   {
+    "file": "src/services/__tests__/bancoHorasService.test.ts",
+    "name": "getSaldoPorNatureza"
+   },
+   {
+    "file": "src/services/__tests__/bancoHorasService.test.ts",
+    "name": "abre o saldo por natureza sem mudar o total"
+   },
+   {
+    "file": "src/services/__tests__/bancoHorasService.test.ts",
+    "name": "credito sem natureza (legado) vai para a parcela legado"
+   },
+   {
+    "file": "src/services/__tests__/bancoHorasService.test.ts",
+    "name": "debito nao entra na abertura por percentual mas abate o total"
+   },
+   {
+    "file": "src/services/__tests__/bancoHorasService.test.ts",
+    "name": "exige empresa_id para isolamento de tenant"
    },
    {
     "file": "src/services/__tests__/bancoHorasService.test.ts",
@@ -232416,6 +232938,22 @@
    },
    {
     "file": "src/services/tabelas/__tests__/adminService.test.ts",
+    "name": "atualizar manda update filtrando por id E por user_id"
+   },
+   {
+    "file": "src/services/tabelas/__tests__/adminService.test.ts",
+    "name": "definirPadrao manda UM update com is_default true (a regra de exclusividade e do banco)"
+   },
+   {
+    "file": "src/services/tabelas/__tests__/adminService.test.ts",
+    "name": "atualizar e definirPadrao recusam user_id vazio (isolamento de tenant)"
+   },
+   {
+    "file": "src/services/tabelas/__tests__/adminService.test.ts",
+    "name": "atualizar propaga o erro do PostgREST (23505 de nome repetido)"
+   },
+   {
+    "file": "src/services/tabelas/__tests__/adminService.test.ts",
     "name": "bitrix24Service"
    },
    {
@@ -238083,6 +238621,26 @@
     "name": "INSS fails closed for a competence without a homologated table"
    },
    {
+    "file": "supabase/functions/gerar-holerite/montar.test.ts",
+    "name": "holerite reproduces the persisted folha events, not a recalculation"
+   },
+   {
+    "file": "supabase/functions/gerar-holerite/montar.test.ts",
+    "name": "holerite without persisted events falls back to the item totals"
+   },
+   {
+    "file": "supabase/functions/gerar-holerite/montar.test.ts",
+    "name": "holerite ignores zeroed and negative events and keeps totals consistent"
+   },
+   {
+    "file": "supabase/functions/gerar-holerite/montar.test.ts",
+    "name": "holerite prefers the canonical holerites mirror bases over the item"
+   },
+   {
+    "file": "supabase/functions/gerar-holerite/montar.test.ts",
+    "name": "holerite falls back to the item when the mirror row is absent"
+   },
+   {
     "file": "supabase/functions/importacao/parserTeto.test.ts",
     "name": "aborta ao passar de 5000 linhas (teto padrão)"
    },
@@ -238411,6 +238969,34 @@
     "name": "as três escritas de banco_horas passam por mustWrite"
    },
    {
+    "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
+    "name": "escritasDoDia separa dia util (50) de domingo (100)"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
+    "name": "escritasDoDia so grava a natureza que existe"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
+    "name": "escritasDoDia reprocessa por percentual, sem duplicar"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
+    "name": "escritasDoDia reaproveita o credito legado sem natureza"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
+    "name": "escritasDoDia converte o legado na natureza que sobrou"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
+    "name": "escritasDoDia mantem o legado e insere o 100 que faltava"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
+    "name": "escritasDoDia remove o credito quando o acordo sai do ar ou o extra zera"
+   },
+   {
     "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
     "name": "filaDoDia devolve tudo quando não é dia de retomada"
    },
@@ -238501,6 +239087,42 @@
    {
     "file": "supabase/functions/processar-ponto/logica.test.ts",
     "name": "etapa 70 — dia corrente com zero batidas nao vira falta pelo calculo"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "somarMeses respeita o último dia do mês"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "sem teto configurado, todo o extra vai para o banco"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "teto 10h e nenhum saldo: 8h de extra cabem inteiras"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "teto 10h com 8h já acumuladas: só 2h entram, 4h são pagas"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "saldo já acima do teto: nada entra no banco e tudo é pago"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "crédito vencido pelo prazo_meses não ocupa o teto"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "débito consome o crédito MAIS ANTIGO (FIFO)"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "o crédito do dia recalculado é ignorado (reprocesso idempotente)"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+    "name": "corte do teto preserva a proporção entre 50% e 100%"
    },
    {
     "file": "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
@@ -251014,24 +251636,6 @@
     "src": "supabase/migrations/20240101000000_crud_improvements.sql"
    },
    {
-    "name": "trigger_saved_filters_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "saved_filters",
-    "function": "update_saved_filters_updated_at",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20241231000000_saved_filters.sql"
-   },
-   {
-    "name": "trigger_single_default_filter",
-    "when": "BEFORE INSERT OR UPDATE OF IS_DEFAULT",
-    "table": "saved_filters",
-    "function": "ensure_single_default_filter",
-    "condition": "NEW.is_default = true",
-    "each": "row",
-    "src": "supabase/migrations/20241231000000_saved_filters.sql"
-   },
-   {
     "name": "colaboradores_updated_at",
     "when": "BEFORE UPDATE",
     "table": "colaboradores",
@@ -251894,6 +252498,60 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
+   },
+   {
+    "name": "trg_trct_validar",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "trct",
+    "function": "trct_grrf_validar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "trg_trct_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "trct",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "trg_grrf_validar",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "grrf",
+    "function": "trct_grrf_validar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "trg_grrf_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "grrf",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "name": "trigger_saved_filters_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "saved_filters",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
+   },
+   {
+    "name": "trigger_single_default_filter",
+    "when": "BEFORE INSERT OR UPDATE OF IS_DEFAULT, ENTITY_TYPE",
+    "table": "saved_filters",
+    "function": "ensure_single_default_filter",
+    "condition": "NEW.is_default IS TRUE",
+    "each": "row",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -259907,12 +260565,12 @@
    },
    "ensure_single_default_filter": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20241231000000_saved_filters.sql",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
     "security_definer": false,
-    "search_path": false,
-    "body": "BEGIN IF NEW.is_default = true THEN UPDATE public.saved_filters SET is_default = false WHERE user_id = NEW.user_id AND entity_type = NEW.entity_type AND id != NEW.id AND is_default = true; END IF; RETURN NEW; END;",
+    "search_path": true,
+    "body": "BEGIN UPDATE public.saved_filters SET is_default = false WHERE user_id = NEW.user_id AND entity_type = NEW.entity_type AND is_default IS TRUE AND id <> NEW.id; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "saved_filters"
@@ -262676,26 +263334,6 @@
      "vault"
     ]
    },
-   "pagar_desligamento": {
-    "args": "\"_desligamento_id\" \"uuid\", \"_comprovante_url\" \"text\" DEFAULT NULL::\"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
-    "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_row public.desligamentos%ROWTYPE; BEGIN IF NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'Apenas administradores podem registrar pagamento de rescisao' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.desligamentos WHERE id = _desligamento_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Desligamento nao encontrado' USING ERRCODE = 'P0002'; END IF; IF v_row.status IS DISTINCT FROM 'homologado' THEN RAISE EXCEPTION 'Rescisao so pode ser paga apos homologacao (status atual: %)', v_row.status USING ERRCODE = 'check_violation'; END IF; IF NOT COALESCE(v_row.assinado_empresa, false) OR NOT COALESCE(v_row.assinado_colaborador, false) THEN RAISE EXCEPTION 'Rescisao …",
-    "raises": [
-     "Apenas administradores podem registrar pagamento de rescisao",
-     "Desligamento nao encontrado",
-     "Rescisao so pode ser paga apos homologacao (status atual: %)",
-     "Rescisao precisa da assinatura da empresa e do colaborador antes do pagamento"
-    ],
-    "tables": [
-     "audit_log",
-     "desligamentos",
-     "v_row"
-    ]
-   },
    "storage_path_admissao_id": {
     "args": "p_name text",
     "returns": "uuid",
@@ -263202,6 +263840,26 @@
     "raises": [],
     "tables": []
    },
+   "pagar_desligamento": {
+    "args": "\"_desligamento_id\" \"uuid\", \"_comprovante_url\" \"text\" DEFAULT NULL::\"text\"",
+    "returns": "?",
+    "lang": "",
+    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "security_definer": true,
+    "search_path": false,
+    "body": "DECLARE v_row public.desligamentos%ROWTYPE; BEGIN IF NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'Apenas administradores podem registrar pagamento de rescisao' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.desligamentos WHERE id = _desligamento_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Desligamento nao encontrado' USING ERRCODE = 'P0002'; END IF; IF v_row.status IS DISTINCT FROM 'homologado' THEN RAISE EXCEPTION 'Rescisao so pode ser paga apos homologacao (status atual: %)', v_row.status USING ERRCODE = 'check_violation'; END IF; IF NOT COALESCE(v_row.assinado_empresa, false) OR NOT COALESCE(v_row.assinado_colaborador, false) THEN RAISE EXCEPTION 'Rescisao …",
+    "raises": [
+     "Apenas administradores podem registrar pagamento de rescisao",
+     "Desligamento nao encontrado",
+     "Rescisao so pode ser paga apos homologacao (status atual: %)",
+     "Rescisao precisa da assinatura da empresa e do colaborador antes do pagamento"
+    ],
+    "tables": [
+     "audit_log",
+     "desligamentos",
+     "v_row"
+    ]
+   },
    "dp_telemetria_listar": {
     "args": "_de timestamptz, _ate timestamptz, _severidade text DEFAULT NULL, _limite integer DEFAULT 500",
     "returns": "TABLE (\n  id uuid,\n  operation text,\n  table_name text,\n  rpc_name text,\n  duration_ms integer,\n  record_count integer,\n  query_limit integer,\n  query_offset integer,\n  count_mode text,\n  severity text,\n  error_message text,\n  user_id uuid,\n  created_at timestamptz,\n  trace_id text\n)",
@@ -263248,6 +263906,23 @@
     "tables": [
      "colaboradores",
      "v_status"
+    ]
+   },
+   "trct_grrf_validar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = NEW.colaborador_id AND c.empresa_id = NEW.empresa_id ) THEN RAISE EXCEPTION 'colaborador % não pertence à empresa %', NEW.colaborador_id, NEW.empresa_id USING ERRCODE = '42501'; END IF; IF NOT EXISTS ( SELECT 1 FROM public.desligamentos d WHERE d.id = NEW.desligamento_id AND d.empresa_id = NEW.empresa_id AND d.colaborador_id = NEW.colaborador_id ) THEN RAISE EXCEPTION 'desligamento % não corresponde ao colaborador/empresa informados', NEW.desligamento_id USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "colaborador % não pertence à empresa %",
+     "desligamento % não corresponde ao colaborador/empresa informados"
+    ],
+    "tables": [
+     "colaboradores",
+     "desligamentos"
     ]
    },
    "tarefas_meu_colaborador_id": {
@@ -264885,6 +265560,16 @@
     "function": "admissao_anexar_documento_rh",
     "msg": "path de documento fora do escopo da admissao",
     "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "function": "trct_grrf_validar",
+    "msg": "colaborador % não pertence à empresa %",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "function": "trct_grrf_validar",
+    "msg": "desligamento % não corresponde ao colaborador/empresa informados",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -266817,6 +267502,14 @@
    "dp_mcp_config_safe": {
     "body": "SELECT c.config_key, c.description, c.updated_at, public.dp_mcp_config_chave_sensivel(c.config_key) AS sensivel, (c.config_val IS NOT NULL AND btrim(c.config_val) <> '') AS valor_definido, length(c.config_val) AS tamanho_valor, CASE WHEN public.dp_mcp_config_chave_sensivel(c.config_key) THEN NULL::text ELSE c.config_val END AS config_val FROM public.dp_mcp_config c WHERE public.dp_has_role('admin'::public.dp_user_role) OR public.dp_has_role('rh'::public.dp_user_role) OR public.dp_has_role('auditoria'::public.dp_user_role)",
     "src": "supabase/migrations/20261210003000_dp_mcp_config_view_segura.sql"
+   },
+   "auditoria_ci.cron_jobs": {
+    "body": "SELECT j.jobid, j.jobname, j.schedule, j.active, j.username, (SELECT coalesce(jsonb_agg(DISTINCT m[1] ORDER BY m[1]), '[]'::jsonb) FROM regexp_matches(j.command, '((?:public|net|cron)\\.[a-z_0-9]+)\\s*\\(', 'g') AS m) AS funcoes FROM cron.job j",
+    "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
+   },
+   "auditoria_ci.cron_job_run_details": {
+    "body": "SELECT d.jobid, d.runid, d.status, d.start_time, d.end_time, d.username, d.database FROM cron.job_run_details d",
+    "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
    }
   },
   "pagination": [
@@ -267222,10 +267915,6 @@
    },
    {
     "file": "supabase/functions/gerar-guias/index.ts",
-    "limit": "1"
-   },
-   {
-    "file": "supabase/functions/gerar-holerite/index.ts",
     "limit": "1"
    },
    {
@@ -268807,17 +269496,25 @@
      "table": "grrf",
      "column": "status",
      "enum": "",
-     "allowed": [],
+     "allowed": [
+      "cancelado",
+      "pendente",
+      "recolhido"
+     ],
      "default": "pendente",
-     "type": "VARCHAR(50) DEFAULT 'pendente'"
+     "type": "text NOT NULL DEFAULT 'pendente'"
     },
     {
      "table": "trct",
      "column": "status",
      "enum": "",
-     "allowed": [],
-     "default": "pendente",
-     "type": "VARCHAR(50) DEFAULT 'pendente'"
+     "allowed": [
+      "cancelado",
+      "emitido",
+      "retificado"
+     ],
+     "default": "emitido",
+     "type": "text NOT NULL DEFAULT 'emitido'"
     },
     {
      "table": "homologacoes",
@@ -269376,7 +270073,7 @@
       "compara:src/services/folhaPagamentoService.ts",
       "compara:src/utils/folhaCalc.ts",
       "compara:supabase/functions/calcular-folha/index.ts",
-      "compara:supabase/functions/gerar-holerite/index.ts",
+      "compara:supabase/functions/gerar-holerite/montar.ts",
       "escreve:src/calculators/folhaCompleta.ts",
       "escreve:src/components/folha/RubricasDialog.tsx",
       "escreve:src/constants/rubricas.ts",
@@ -269388,7 +270085,7 @@
       "escreve:src/utils/folhaCalc.ts",
       "escreve:src/utils/rescisaoVerbas.ts",
       "escreve:supabase/functions/calcular-folha/index.ts",
-      "escreve:supabase/functions/gerar-holerite/index.ts"
+      "escreve:supabase/functions/gerar-holerite/montar.ts"
      ],
      "desconto": [
       "compara:src/components/desligamentos/DesligamentoDetailSheet.tsx",
@@ -269398,7 +270095,7 @@
       "compara:src/services/rescisaoService.ts",
       "compara:src/utils/folhaCalc.ts",
       "compara:supabase/functions/calcular-folha/index.ts",
-      "compara:supabase/functions/gerar-holerite/index.ts",
+      "compara:supabase/functions/gerar-holerite/montar.ts",
       "escreve:src/calculators/folhaCompleta.ts",
       "escreve:src/constants/rubricas.ts",
       "escreve:src/mocks/gestaoMock/dados.ts",
@@ -269464,6 +270161,7 @@
       "compara:src/pages/DashboardPage.tsx",
       "compara:src/pages/PontoPage.tsx",
       "compara:src/services/bancoHorasService.ts",
+      "compara:supabase/functions/processar-ponto/tetoBancoHoras.ts",
       "escreve:src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
       "escreve:src/components/ponto/PontoBancoHorasCard.tsx",
       "escreve:src/mocks/layoutMock/dados.ts",
@@ -269626,6 +270324,7 @@
       "escreve:src/components/folha/FGTSDigitalDashboard.tsx"
      ],
      "mensal": [
+      "compara:supabase/functions/gerar-holerite/index.ts",
       "escreve:src/hooks/useCalculoFolha.ts",
       "escreve:src/mocks/gestaoMock/dados.ts",
       "escreve:src/pages/ObrigacoesFiscaisPage.tsx",
@@ -280022,14 +280721,19 @@
    "supabase/migrations/20261209235000_dp_governanca_dados_escrita_dpo.sql",
    "supabase/migrations/20261210003000_dp_mcp_config_view_segura.sql",
    "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.sql",
+   "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql",
+   "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.verify.sql",
    "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql",
    "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
+   "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+   "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+   "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
@@ -280372,6 +281076,7 @@
    "tarefas_processar_evento",
    "tarefas_registrar_evento",
    "training_images_track_outcomes",
+   "trct_grrf_validar",
    "trg_audit_status_change",
    "trg_contab_msg_bump_thread",
    "trg_contrato_token_auditar",
@@ -293463,6 +294168,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pagar_desligamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pagar_desligamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "dp_telemetria_listar",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -293579,6 +294300,86 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "auditoria_ci.cron_jobs",
+    "objkind": "table",
+    "roles": "ci_auditor",
+    "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "auditoria_ci.cron_job_run_details",
+    "objkind": "table",
+    "roles": "ci_auditor",
+    "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trct_grrf_validar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trct",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "grrf",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "trct",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "grrf",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "trct",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "grrf",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saved_filters",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
    },
    {
     "kind": "revoke",
@@ -298390,12 +299191,12 @@
    [
     "grrf",
     "valor",
-    "DECIMAL(15,2)"
+    "numeric(15,2)"
    ],
    [
     "trct",
     "valor",
-    "DECIMAL(15,2)"
+    "numeric(15,2)"
    ],
    [
     "homologacoes",
@@ -298898,13 +299699,6 @@
     "where": [
      "compara:src/components/desligamentos/TurnoverChart.tsx",
      "escreve:src/components/avaliacao/PerformanceAuditTimeline.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `recolhido` para `fase` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/avaliacao/PerformanceAuditTimeline.tsx"
     ]
    },
    {
@@ -300874,14 +301668,14 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `pagar_desligamento` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
+    "msg": "função `get_admissao_por_token` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
     ]
    },
    {
     "kind": "segurança",
-    "msg": "função `get_admissao_por_token` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
+    "msg": "função `pagar_desligamento` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
     ]
@@ -301039,8 +301833,6 @@
    "`folha_pagamento.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`recibos_rescisao.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`darfs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`grrf.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`trct.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`homologacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`exames_medicos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`cas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -301051,7 +301843,7 @@
    "`ponto_rep_funcionarios.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "415/495 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
+   "413/495 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
   ]
  },
  "manual": [],
@@ -304593,6 +305385,19 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/audit-cron-jobs.mjs": {
+   "path": "scripts/audit-cron-jobs.mjs",
+   "lines": 104,
+   "exports": [
+    "const SECOES",
+    "function avaliar"
+   ],
+   "env": [
+    "DATABASE_URL",
+    "SUPABASE_DB_URL"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/audit-db-search-path.mjs": {
    "path": "scripts/audit-db-search-path.mjs",
    "lines": 143,
@@ -306828,10 +307633,10 @@
   },
   "scripts/inventario/banco.sql": {
    "path": "scripts/inventario/banco.sql",
-   "lines": 175,
+   "lines": 176,
    "temporal": [
-    "'mais_de_7_dias', (SELECT count(*) FROM cron.job_run_details WHERE start_time <= now() - interval '7 days'),",
-    "FROM cron.job_run_details d WHERE d.start_time > now() - interval '7 days'",
+    "'mais_de_7_dias', (SELECT count(*) FROM auditoria_ci.cron_job_run_details WHERE start_time <= now() - interval '7 days'),",
+    "FROM auditoria_ci.cron_job_run_details d WHERE d.start_time > now() - interval '7 days'",
     "count(*) FILTER (WHERE e.start_time > now() - interval '24 hours' AND e.status = 'failed')::int AS falhas_24h,",
     "count(*) FILTER (WHERE e.start_time > now() - interval '24 hours')::int AS exec_24h,"
    ]
@@ -307829,6 +308634,20 @@
     "baseline do bridge usa apenas separador posix"
    ]
   },
+  "scripts/tests/audit-cron-jobs.test.mjs": {
+   "path": "scripts/tests/audit-cron-jobs.test.mjs",
+   "lines": 45,
+   "is_test": true,
+   "doc": "Contrato do gate do pg_cron (etapa 290, achado DB-15): a diferenca entre \"nenhuma rotina agendada\" e \"nao consigo ver as rotinas\" tem de cair para lados opostos do veredito.",
+   "tests": [
+    "sem a view de auditoria, o gate avisa e nao reprova por divida conhecida",
+    "view no ar e zero jobs e leitura cega: reprova",
+    "view responde mas a secao de jobs falhou: reprova citando o motivo",
+    "rotina desativada reprova nomeando o job",
+    "tudo ativo passa com o total medido",
+    "as duas secoes devolvem a coluna j e so leem"
+   ]
+  },
   "scripts/tests/audit-edge-audit-log-contract.test.mjs": {
    "path": "scripts/tests/audit-edge-audit-log-contract.test.mjs",
    "lines": 92,
@@ -308101,7 +308920,7 @@
   },
   "scripts/tests/inventario-banco.test.mjs": {
    "path": "scripts/tests/inventario-banco.test.mjs",
-   "lines": 204,
+   "lines": 356,
    "is_test": true,
    "errors": [
     "spawnSync psql ENOENT"
@@ -308128,7 +308947,9 @@
     "edges: publicadas x repo, e sem token fica explicito que nao foi consultado",
     "trava de credencial reconhece Bearer, JWT, sb_secret_ e DSN com senha",
     "consultarViaPsql: secao que falha vira motivo limpo, as outras seguem",
-    "contarUsoNoCodigo conta .from() de verdade no DP (src e edges) e ignora storage.from"
+    "contarUsoNoCodigo conta .from() de verdade no DP (src e edges) e ignora storage.from",
+    "banco.sql: secoes de cron leem a view de auditoria, nunca a tabela com RLS",
+    "migration 290: as views de auditoria nao expoem command nem return_message"
    ]
   },
   "scripts/tests/inventario-layout-protegido.test.mjs": {
@@ -328481,6 +329302,38 @@
     "function RejeitarDialog"
    ]
   },
+  "src/components/filtros/SavedFiltersDropdown.tsx": {
+   "path": "src/components/filtros/SavedFiltersDropdown.tsx",
+   "lines": 226,
+   "exports": [
+    "interface SavedFiltersDropdownProps",
+    "const SavedFiltersDropdown"
+   ],
+   "calc_fns": [
+    {
+     "name": "temValor",
+     "params": "v: unknown",
+     "body": "v !== undefined && v !== null && v !== '' && v !== 'all';"
+    }
+   ]
+  },
+  "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx": {
+   "path": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+   "lines": 168,
+   "is_test": true,
+   "tests": [
+    "SavedFiltersDropdown",
+    "lista os filtros salvos e aplica o escolhido",
+    "trata ",
+    "abre o dialogo e salva o filtro atual com o nome digitado",
+    "a estrela liga o padrao em quem nao e, e desliga em quem e",
+    "sobrescreve o filtro salvo com os filtros atuais da tela",
+    "nao deixa sobrescrever quando a tela esta sem filtro",
+    "exclui o filtro escolhido",
+    "mostra carregando e, sem filtro salvo, o estado vazio",
+    "o contador no gatilho mostra quantos filtros existem"
+   ]
+  },
   "src/components/folha/CNABDialog.tsx": {
    "path": "src/components/folha/CNABDialog.tsx",
    "lines": 528,
@@ -345685,6 +346538,35 @@
     "useRiscosColaborador"
    ]
   },
+  "src/hooks/useSavedFilters.ts": {
+   "path": "src/hooks/useSavedFilters.ts",
+   "lines": 149,
+   "exports": [
+    "type FiltroSalvo",
+    "interface NovoFiltroSalvo",
+    "function useSavedFilters"
+   ],
+   "errors": [
+    "Erro ao atualizar filtro: ${e.message}",
+    "Erro ao definir padrão: ${e.message}",
+    "Erro ao remover filtro: ${e.message}",
+    "Erro ao tirar o padrão: ${e.message}",
+    "Usuário não autenticado"
+   ],
+   "rule_comments": [
+    "(`savedFiltersService`) e com a regra do padrão no banco (etapa 237,"
+   ],
+   "hooks": [
+    "useSavedFilters"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey });"
+    }
+   ]
+  },
   "src/hooks/useSecureVisibility.ts": {
    "path": "src/hooks/useSecureVisibility.ts",
    "lines": 25,
@@ -348001,6 +348883,21 @@
     "useRiscosColaborador",
     "queries sst_exposicao_riscos scoped by colaborador_id only (no empresa_id column)",
     "is disabled when no colaboradorId"
+   ]
+  },
+  "src/hooks/__tests__/useSavedFilters.test.ts": {
+   "path": "src/hooks/__tests__/useSavedFilters.test.ts",
+   "lines": 146,
+   "is_test": true,
+   "doc": "Testes do hook de filtros salvos (etapa 237). Cobre o que o hook garante acima do servico: 1. sem usuario logado nao consulta nada (a tabela e por user_id); 2. filtra por `entity_type` — o servico lista todos os filtros do usuario, de todas as telas; 3. `filtroPadrao` e o unico com is_default, e `fi …",
+   "tests": [
+    "useSavedFilters",
+    "sem usuario logado nao chama o servico",
+    "filtra pela entidade da tela e normaliza filters nulo",
+    "a outra tela ve o padrao dela, nao o de colaboradores",
+    "traduz 23505 (nome repetido) em mensagem de tela",
+    "definirPadrao delega ao servico com id e usuario",
+    "salvar manda user_id e entity_type da tela"
    ]
   },
   "src/hooks/__tests__/useSecureVisibility.test.ts": {
@@ -356387,7 +357284,7 @@
   },
   "src/pages/ColaboradoresPage.tsx": {
    "path": "src/pages/ColaboradoresPage.tsx",
-   "lines": 404,
+   "lines": 443,
    "exports": [
     "function ColaboradoresPage"
    ],
@@ -364309,7 +365206,7 @@
   },
   "src/services/bancoHorasService.ts": {
    "path": "src/services/bancoHorasService.ts",
-   "lines": 109,
+   "lines": 137,
    "exports": [
     "type RegistroBancoHorasDaEmpresa",
     "const esquemaLancamentoBancoHoras",
@@ -364338,6 +365235,7 @@
      "colaborador_id",
      "empresa_id",
      "horas",
+     "percentual_adicional",
      "tipo"
     ]
    },
@@ -364349,7 +365247,7 @@
     {
      "name": "esquemaLancamentoBancoHoras",
      "kind": "object",
-     "body": "{ empresa_id: z.string().min(1, 'empresa_id obrigatório'), colaborador_id: z.string().min(1, 'colaborador_id obrigatório'), data: z .string() .regex(/^\\d{4}-\\d{2}-\\d{2}$/, 'data deve estar no formato AAAA-MM-DD') .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), 'data inválida'), tipo: z.enum(['credito', 'debito'], { message: 'tipo deve ser credito ou debito' }), horas: z .string() .regex(/^\\d{1,2}:\\d{2}(:\\d{2})?$/, 'horas deve estar no formato HH:MM') .refine((v) => { const [h, m] = v.split(':').map(Number); return h < 24 && m < 60 && h * 60 + m > 0; }, 'horas deve ser maior que zero e menor que 24h'), }",
+     "body": "{ empresa_id: z.string().min(1, 'empresa_id obrigatório'), colaborador_id: z.string().min(1, 'colaborador_id obrigatório'), data: z .string() .regex(/^\\d{4}-\\d{2}-\\d{2}$/, 'data deve estar no formato AAAA-MM-DD') .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), 'data inválida'), tipo: z.enum(['credito', 'debito'], { message: 'tipo deve ser credito ou debito' }), horas: z .string() .regex(/^\\d{1,2}:\\d{2}(:\\d{2})?$/, 'horas deve estar no formato HH:MM') .refine((v) => { const [h, m] = v.split(':').map(Number); return h < 24 && m < 60 && h * 60 + m > 0; }, 'horas deve ser maior que zero e menor que 24h'), /** * Etapa 124 do QA: natureza do crédito (50 = dia útil, 100 = domingo/feriado). * `null`/ausente = crédito legado, gravado antes da separação. */ percentual_adicional: z .union …",
      "refines": [
       "data inválida",
       "horas deve ser maior que zero e menor que 24h"
@@ -364362,10 +365260,18 @@
      "field": "tipo",
      "value": "credito",
      "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "credito",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
     "agregados da tela de Banco de Horas. `limite` é teto de segurança da"
+   ],
+   "percents": [
+    "* 50% e 100% com o adicional certo (etapa 126)."
    ]
   },
   "src/services/baseService.ts": {
@@ -370409,7 +371315,7 @@
   },
   "src/services/__tests__/bancoHorasService.test.ts": {
    "path": "src/services/__tests__/bancoHorasService.test.ts",
-   "lines": 301,
+   "lines": 350,
    "is_test": true,
    "tests": [
     "bancoHorasService",
@@ -370419,7 +371325,7 @@
     "returns empty array when data is null",
     "throws when supabase returns error",
     "getSaldo",
-    "selects tipo and horas columns (not quantidade_horas)",
+    "selects tipo, horas and percentual_adicional columns",
     "returns 0 when no records exist (null)",
     "returns 0 when data is empty array",
     "accumulates credito as positive",
@@ -370431,6 +371337,11 @@
     "handles PostgreSQL interval with day component (e.g. ",
     "handles PostgreSQL interval with days only (e.g. ",
     "throws when supabase returns error",
+    "getSaldoPorNatureza",
+    "abre o saldo por natureza sem mudar o total",
+    "credito sem natureza (legado) vai para a parcela legado",
+    "debito nao entra na abertura por percentual mas abate o total",
+    "exige empresa_id para isolamento de tenant",
     "registrar",
     "calls insert and returns data",
     "rejeita lançamento com %s antes de tocar no banco",
@@ -374102,7 +375013,7 @@
   },
   "src/services/tabelas/adminService.ts": {
    "path": "src/services/tabelas/adminService.ts",
-   "lines": 98,
+   "lines": 122,
    "exports": [
     "const logEnvioRelatoriosService",
     "const relatoriosAgendadosService",
@@ -374137,6 +375048,14 @@
     {
      "table": "saved_filters",
      "op": "insert"
+    },
+    {
+     "table": "saved_filters",
+     "op": "update"
+    },
+    {
+     "table": "saved_filters",
+     "op": "update"
     },
     {
      "table": "saved_filters",
@@ -374670,7 +375589,7 @@
   },
   "src/services/tabelas/__tests__/adminService.test.ts": {
    "path": "src/services/tabelas/__tests__/adminService.test.ts",
-   "lines": 194,
+   "lines": 238,
    "is_test": true,
    "tests": [
     "logEnvioRelatoriosService",
@@ -374686,6 +375605,10 @@
     "listar queries saved_filters by user_id",
     "criar calls insert on saved_filters",
     "excluir calls delete on saved_filters",
+    "atualizar manda update filtrando por id E por user_id",
+    "definirPadrao manda UM update com is_default true (a regra de exclusividade e do banco)",
+    "atualizar e definirPadrao recusam user_id vazio (isolamento de tenant)",
+    "atualizar propaga o erro do PostgREST (23505 de nome repetido)",
     "bitrix24Service",
     "getConfig queries bitrix24_config with limit/maybeSingle",
     "saveConfig calls upsert on bitrix24_config",
@@ -379824,6 +380747,30 @@
    ],
    "rule_comments": [
     "* A consulta DEVE ser ordenada por coluna estável (`id`) junto com o `.range()`,"
+   ]
+  },
+  "supabase/functions/_shared/pgInterval.ts": {
+   "path": "supabase/functions/_shared/pgInterval.ts",
+   "lines": 109,
+   "exports": [
+    "function parsePgIntervalToHours"
+   ],
+   "params": [
+    {
+     "name": "HOURS_PER_DAY",
+     "value": "24"
+    },
+    {
+     "name": "DAYS_PER_MONTH",
+     "value": "30"
+    },
+    {
+     "name": "MONTHS_PER_YEAR",
+     "value": "12"
+    }
+   ],
+   "rule_comments": [
+    "* Espelho Deno de `src/utils/pgInterval.ts` (mesmo conteúdo, mesma regra)."
    ]
   },
   "supabase/functions/_shared/rateLimit.test.ts": {
@@ -386486,7 +387433,7 @@
   },
   "supabase/functions/gerar-holerite/index.ts": {
    "path": "supabase/functions/gerar-holerite/index.ts",
-   "lines": 258,
+   "lines": 168,
    "tables": [
     {
      "table": "colaboradores",
@@ -386497,19 +387444,7 @@
      "op": "insert"
     },
     {
-     "table": "registros_ponto",
-     "op": "select"
-    },
-    {
-     "table": "dependentes",
-     "op": "select"
-    },
-    {
      "table": "folhas_pagamento",
-     "op": "select"
-    },
-    {
-     "table": "holerites",
      "op": "select"
     },
     {
@@ -386517,7 +387452,7 @@
      "op": "select"
     },
     {
-     "table": "beneficios_colaborador",
+     "table": "holerites",
      "op": "select"
     }
    ],
@@ -386536,24 +387471,12 @@
      "salario_base",
      "user_id"
     ],
-    "registros_ponto": [
-     "colaborador_id",
-     "data"
-    ],
-    "dependentes": [
-     "colaborador_id",
-     "id",
-     "para_irrf"
-    ],
     "folhas_pagamento": [
      "competencia",
      "empresa_id",
      "id",
-     "status"
-    ],
-    "holerites": [
-     "colaborador_id",
-     "folha_id"
+     "status",
+     "tipo"
     ],
     "folha_itens": [
      "colaborador_id",
@@ -386567,9 +387490,23 @@
      "total_liquido",
      "total_proventos"
     ],
-    "beneficios_colaborador": [
-     "ativo",
-     "colaborador_id"
+    "holerites": [
+     "base_fgts",
+     "base_inss",
+     "base_irrf",
+     "colaborador_cargo",
+     "colaborador_cpf",
+     "colaborador_departamento",
+     "colaborador_id",
+     "colaborador_nome",
+     "folha_id",
+     "liquido",
+     "salario_base",
+     "total_descontos",
+     "total_proventos",
+     "valor_fgts",
+     "valor_inss",
+     "valor_irrf"
     ]
    },
    "env": [
@@ -386580,48 +387517,14 @@
    "status_values": [
     {
      "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
+     "value": "mensal",
      "kind": "compara"
     }
    ],
    "rule_comments": [
     "// A regra anterior aceitava `user_belongs_to_empresa`, que é verdadeiro",
     "pré-requisito, não permissão.",
-    "fallback (competência antiga sem `detalheEventos`) monta o mínimo que a"
-   ],
-   "calc_fns": [
-    {
-     "name": "beneficioDesconto",
-     "params": "b: any",
-     "body": "if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), num(colaborador.salario_base) * 0.06); return Number(b.desconto ?? 0);"
-    }
-   ],
-   "percents": [
-    "// é `trunc2(baseTributavel * 0.08)`, não `toFixed(2)` do salário-base.",
-    "if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), num(colaborador.salario_base) * 0.06);"
-   ],
-   "pagination": [
-    "1"
+    "documento histórico e não pode mudar porque o cadastro mudou depois."
    ],
    "uses_service_role": true
   },
@@ -386639,6 +387542,68 @@
    "path": "supabase/functions/gerar-holerite/inss.ts",
    "lines": 6,
    "doc": "Delega ao canônico _shared/inss.ts — cálculo em centavos inteiros com truncamento único (IN RFB 2110/2022). A cópia local acumulava faixas em float e arredondava, divergindo 1 centavo do canônico em bases na fronteira (ex.: 1.700,50 → 128,73 e não 128,72)."
+  },
+  "supabase/functions/gerar-holerite/montar.test.ts": {
+   "path": "supabase/functions/gerar-holerite/montar.test.ts",
+   "lines": 129,
+   "is_test": true,
+   "rule_comments": [
+    "FGTS é informativo (8% do empregador), nunca desconto do colaborador."
+   ],
+   "tests": [
+    "holerite reproduces the persisted folha events, not a recalculation",
+    "holerite without persisted events falls back to the item totals",
+    "holerite ignores zeroed and negative events and keeps totals consistent",
+    "holerite prefers the canonical holerites mirror bases over the item",
+    "holerite falls back to the item when the mirror row is absent"
+   ]
+  },
+  "supabase/functions/gerar-holerite/montar.ts": {
+   "path": "supabase/functions/gerar-holerite/montar.ts",
+   "lines": 126,
+   "exports": [
+    "type EventoPersistido",
+    "type ItemFolhaPersistido",
+    "type EspelhoHolerite",
+    "function arredondar2",
+    "type LinhaHolerite",
+    "type DocumentoHolerite",
+    "function montarHolerite",
+    "function montarHoleriteDoItem"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "O FGTS não é desconto do colaborador: vem do resultado gravado, nunca da"
+   ],
+   "doc": "Monta o documento do holerite a partir do que a folha JÁ GRAVOU: `folha_itens` (+ `detalhes.detalheEventos`) e, quando existir, o espelho `holerites` escrito pelo motor em `supabase/functions/calcular-folha`. O holerite é documento entregue ao colaborador: tem de reproduzir o que a folha calculou e …",
+   "calc_fns": [
+    {
+     "name": "arredondar2",
+     "params": "valor: number",
+     "body": "return Number(valor.toFixed(2));"
+    }
+   ]
   },
   "supabase/functions/gerar-ltcat-os/index.ts": {
    "path": "supabase/functions/gerar-ltcat-os/index.ts",
@@ -389132,7 +390097,7 @@
   },
   "supabase/functions/processar-ponto/banco-horas.test.ts": {
    "path": "supabase/functions/processar-ponto/banco-horas.test.ts",
-   "lines": 37,
+   "lines": 96,
    "is_test": true,
    "doc": "Etapa 194 do QA (ER-17): se o crédito no banco de horas falhar, o dia não pode parecer processado por completo.",
    "tests": [
@@ -389141,16 +390106,29 @@
     "reprocesso que zerou o extra remove o crédito anterior",
     "sem extra e sem crédito anterior não escreve nada",
     "o erro de banco de horas tem código próprio",
-    "as três escritas de banco_horas passam por mustWrite"
+    "as três escritas de banco_horas passam por mustWrite",
+    "escritasDoDia separa dia util (50) de domingo (100)",
+    "escritasDoDia so grava a natureza que existe",
+    "escritasDoDia reprocessa por percentual, sem duplicar",
+    "escritasDoDia reaproveita o credito legado sem natureza",
+    "escritasDoDia converte o legado na natureza que sobrou",
+    "escritasDoDia mantem o legado e insere o 100 que faltava",
+    "escritasDoDia remove o credito quando o acordo sai do ar ou o extra zera"
    ]
   },
   "supabase/functions/processar-ponto/banco-horas.ts": {
    "path": "supabase/functions/processar-ponto/banco-horas.ts",
-   "lines": 26,
+   "lines": 112,
    "exports": [
     "type AcaoBancoHoras",
     "function acaoBancoHoras",
-    "class ErroBancoHoras"
+    "class ErroBancoHoras",
+    "type PercentualAdicional",
+    "interface CreditoNatureza",
+    "interface LancamentoCredito",
+    "type EscritaBancoHoras",
+    "function escritasDoDia",
+    "function minutosAoBanco"
    ],
    "enums": [
     {
@@ -389220,7 +390198,7 @@
   },
   "supabase/functions/processar-ponto/index.ts": {
    "path": "supabase/functions/processar-ponto/index.ts",
-   "lines": 687,
+   "lines": 716,
    "tables": [
     {
      "table": "escalas_trabalho",
@@ -389263,12 +390241,16 @@
      "op": "select"
     },
     {
-     "table": "registros_ponto",
-     "op": "select,upsert"
+     "table": "banco_horas",
+     "op": "select"
     },
     {
      "table": "banco_horas",
      "op": "select"
+    },
+    {
+     "table": "registros_ponto",
+     "op": "select,upsert"
     },
     {
      "table": "banco_horas",
@@ -389320,7 +390302,8 @@
      "acordo_tipo",
      "compensacao_automatica",
      "empresa_id",
-     "prazo_meses"
+     "prazo_meses",
+     "saldo_maximo_horas"
     ],
     "configuracoes_ponto": [
      "empresa_id",
@@ -389336,15 +390319,17 @@
      "ordem",
      "tipo"
     ],
-    "registros_ponto": [
-     "id"
-    ],
     "banco_horas": [
      "colaborador_id",
      "data",
+     "horas",
      "id",
      "motivo",
+     "percentual_adicional",
      "tipo"
+    ],
+    "registros_ponto": [
+     "id"
     ]
    },
    "env": [
@@ -389431,9 +390416,11 @@
     "Replay do pareamento de ontem com a MESMA regra de apurarDia (par",
     "contar entrada/saída separadamente não reproduz a regra.",
     "Erro de consulta não pode virar colab=null silencioso — apurar com",
+    "vem antes do cálculo porque o saldo vigente (etapa 125) não pode contar",
     "período com batidas. Limite defensivo de 31 dias por chamada."
    ],
    "percents": [
+    "// (50% em dia útil, 100% em domingo/feriado). Etapa 125: o teto",
     "// folga de jornada ALHEIA não pode virar HE 100% de quem tem escala",
     "// virava 'falta' em vez de HE 100%."
    ],
@@ -389535,6 +390522,71 @@
     "// Domingo/feriado/folga trabalhado: tudo é HE 100% (DSR); sem falta/atraso.",
     "// desconsiderada por inteiro; acima dela conta-se tudo), HE 100% em",
     "folga?: boolean; // grade marca o dia como não trabalhado → tudo é HE 100%"
+   ]
+  },
+  "supabase/functions/processar-ponto/tetoBancoHoras.test.ts": {
+   "path": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "params": [
+    {
+     "name": "HOJE",
+     "value": "\"2026-12-10\""
+    }
+   ],
+   "rule_comments": [
+    "CLT art. 59 §2º e §3º: o que não foi compensado no prazo é hora extra."
+   ],
+   "doc": "Teto `saldo_maximo_horas` no crédito do banco de horas (etapa 125 / RN-23). Testa o módulo puro `tetoBancoHoras.ts` — importar `index.ts` subiria o `serve()` do Deno e o runner da CI recusa abrir o listener. CLT art. 59 §2º e §3º: o que não foi compensado no prazo é hora extra.",
+   "tests": [
+    "somarMeses respeita o último dia do mês",
+    "sem teto configurado, todo o extra vai para o banco",
+    "teto 10h e nenhum saldo: 8h de extra cabem inteiras",
+    "teto 10h com 8h já acumuladas: só 2h entram, 4h são pagas",
+    "saldo já acima do teto: nada entra no banco e tudo é pago",
+    "crédito vencido pelo prazo_meses não ocupa o teto",
+    "débito consome o crédito MAIS ANTIGO (FIFO)",
+    "o crédito do dia recalculado é ignorado (reprocesso idempotente)",
+    "corte do teto preserva a proporção entre 50% e 100%"
+   ]
+  },
+  "supabase/functions/processar-ponto/tetoBancoHoras.ts": {
+   "path": "supabase/functions/processar-ponto/tetoBancoHoras.ts",
+   "lines": 168,
+   "exports": [
+    "const PRAZO_PADRAO_MESES",
+    "interface LancamentoBancoHoras",
+    "interface ConfigTetoBancoHoras",
+    "interface DivisaoCreditoNoTeto",
+    "function somarMeses",
+    "function dividirCreditoNoTeto"
+   ],
+   "params": [
+    {
+     "name": "PRAZO_PADRAO_MESES",
+     "value": "6"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "credito",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* A tela apura o saldo (vencimento + teto) em",
+    "`src/components/banco-horas/bancoHorasComum.ts`. Aqui está a MESMA regra do",
+    "horas — fica como hora extra a pagar na folha. Sem isso o teto era apenas",
+    "informativo e o passivo crescia sem limite.",
+    "• `prazo_meses` ausente = 6 meses; crédito não compensado no prazo vence e",
+    "* Prazo legal quando a empresa não configura: 6 meses (art. 59 §2º). */"
+   ],
+   "percents": [
+    "/** Minutos de HE 100% pagos agora (não couberam no teto). */",
+    "/** Minutos de HE 100% que vão para o banco de horas. */",
+    "/** Minutos de HE 50% pagos agora (não couberam no teto). */",
+    "/** Minutos de HE 50% que vão para o banco de horas. */"
    ]
   },
   "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts": {
@@ -397297,6 +398349,16 @@
    "path": "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.verify.sql",
    "lines": 134
   },
+  "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql": {
+   "path": "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql",
+   "lines": 114,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.verify.sql": {
+   "path": "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.verify.sql",
+   "lines": 23,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql": {
    "path": "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
    "lines": 87
@@ -397340,6 +398402,29 @@
   "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql": {
    "path": "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql",
    "lines": 54
+  },
+  "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql": {
+   "path": "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
+   "lines": 98,
+   "tables": [
+    {
+     "table": "documentos",
+     "op": "ref"
+    }
+   ]
+  },
+  "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.verify.sql": {
+   "path": "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.verify.sql",
+   "lines": 26
+  },
+  "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql": {
+   "path": "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
+   "lines": 56,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql": {
+   "path": "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql",
+   "lines": 17
   },
   "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql": {
    "path": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
@@ -397410,6 +398495,32 @@
   "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql": {
    "path": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
    "lines": 18
+  },
+  "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql": {
+   "path": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
+   "lines": 68
+  },
+  "supabase/migrations/20261211200000_ci_auditor_leitura_cron.verify.sql": {
+   "path": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.verify.sql",
+   "lines": 29
+  },
+  "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql": {
+   "path": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+   "lines": 228,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.verify.sql": {
+   "path": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.verify.sql",
+   "lines": 84
+  },
+  "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql": {
+   "path": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
+   "lines": 217,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.verify.sql": {
+   "path": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.verify.sql",
+   "lines": 130
   },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -397827,10 +398938,123 @@
   }
  },
  "git": {
-  "sha": "95182bff362b587d927df3f8c125d06c0d9e15ba",
+  "sha": "43cdd6c216d39e80b83ecee4bfd07ad06d38f8d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "43cdd6c",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)",
+    "files": [
+     ".github/workflows/e2e.yml",
+     ".github/workflows/post-deploy-smoke.yml"
+    ]
+   },
+   {
+    "sha": "0f37ed8",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "infra: resgata agendador-edge.yml da PR #1213 (etapa 094) — fila de notificações nunca disparava (#1363)",
+    "files": [
+     ".github/workflows/agendador-edge.yml",
+     "docs/agentes/arquitetura.md"
+    ]
+   },
+   {
+    "sha": "1a3672d",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix: corrige 5 achados zizmor artipacked e documenta dispensa restante (etapa 294) (#1346)",
+    "files": [
+     ".github/workflows/gitleaks.yml",
+     ".github/workflows/notifica-falha-main.yml",
+     ".github/workflows/security.yml",
+     ".github/workflows/settings-guard.yml",
+     ".github/workflows/workflow-lint.yml",
+     ".github/workflows/workflows-report.yml"
+    ]
+   },
+   {
+    "sha": "f3be7d1",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(db): resgata etapa 290 da PR #1151 — pg_cron visível ao ci_auditor por view (#1362)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     ".github/workflows/ci.yml",
+     "scripts/audit-cron-jobs.mjs",
+     "scripts/automation.config.json",
+     "scripts/inventario/banco.sql",
+     "scripts/tests/audit-cron-jobs.test.mjs",
+     "scripts/tests/inventario-banco.test.mjs",
+     "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
+     "supabase/migrations/20261211200000_ci_auditor_leitura_cron.verify.sql"
+    ]
+   },
+   {
+    "sha": "412a383",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(filtros): resgata filtros salvos e regra do padrão ao banco (etapa 237) (#1364)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "scripts/.bundle-budget.json",
+     "src/components/filtros/SavedFiltersDropdown.tsx",
+     "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+     "src/hooks/__tests__/useSavedFilters.test.ts",
+     "src/hooks/useSavedFilters.ts",
+     "src/pages/ColaboradoresPage.tsx",
+     "src/services/tabelas/__tests__/adminService.test.ts",
+     "src/services/tabelas/adminService.ts",
+     "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
+     "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.verify.sql"
+    ]
+   },
+   {
+    "sha": "d888dcf",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(banco-horas): teto com expiração legal + crédito por natureza (etapas 124/125) (#1358)",
+    "files": [
+     "src/services/__tests__/bancoHorasService.test.ts",
+     "src/services/bancoHorasService.ts",
+     "supabase/functions/_shared/pgInterval.ts",
+     "supabase/functions/gerar-holerite/index.ts",
+     "supabase/functions/gerar-holerite/montar.test.ts",
+     "supabase/functions/gerar-holerite/montar.ts",
+     "supabase/functions/processar-ponto/banco-horas.test.ts",
+     "supabase/functions/processar-ponto/banco-horas.ts",
+     "supabase/functions/processar-ponto/index.ts",
+     "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+     "supabase/functions/processar-ponto/tetoBancoHoras.ts"
+    ]
+   },
+   {
+    "sha": "0877542",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(banco): resolve 8 funções órfãs e 3 tabelas sem RLS/grant explícito (#1349)",
+    "files": [
+     "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
+     "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.verify.sql",
+     "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
+     "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql"
+    ]
+   },
+   {
+    "sha": "109b76f",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(rescisao): cria trct e grrf com RLS por empresa e liga no pagamento (etapa 316) (#1343)",
+    "files": [
+     "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql",
+     "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.verify.sql",
+     "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+     "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.verify.sql"
+    ]
+   },
    {
     "sha": "95182bf",
     "date": "2026-12-11",
@@ -398128,174 +399352,87 @@
     "files": [
      "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql"
     ]
-   },
-   {
-    "sha": "9b08045",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: 3 sidecars do lote canonico passam a obedecer o contrato de saida (#1387)",
-    "files": [
-     "supabase/migrations/20261203270000_esocial_eventos_check_tipo.verify.sql",
-     "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.verify.sql",
-     "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.verify.sql"
-    ]
-   },
-   {
-    "sha": "14afab0",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: corrige contrato do gate de sidecar e regulariza ferias.status legado (#1388)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
-     "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.verify.sql"
-    ]
-   },
-   {
-    "sha": "47cfb03",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)",
-    "files": [
-     "src/calculators/__tests__/ferias-dobra-137.test.ts",
-     "src/calculators/beneficios.ts",
-     "src/components/ferias/FeriasForm.tsx",
-     "src/utils/calculoFerias.ts",
-     "supabase/functions/calcular-ferias/index.ts"
-    ]
-   },
-   {
-    "sha": "ff167eb",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
-     "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql"
-    ]
-   },
-   {
-    "sha": "d9bb235",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "🔒 CRÍTICO: corrige leak cross-tenant em medidas_analytics_reincidencia (#1355)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
-     "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql"
-    ]
-   },
-   {
-    "sha": "89ee050",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: gate de sidecar nao trata o command tag DO como assercao (#1380)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml"
-    ]
-   },
-   {
-    "sha": "bea7238",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: grava vinculo de ingest-ponto-rep em lote via upsert em vez de um UPDATE por linha (#1386)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/ingest-ponto-rep/index.ts"
-    ]
-   },
-   {
-    "sha": "5e9e755",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "infra: trava mcp_query_sql em somente-leitura e versiona a função órfã (#1379)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    19
+    15
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     ".gitleaks.toml",
     2
    ],
    [
-    "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
-    2
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    2
-   ],
-   [
-    "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
+    ".github/workflows/e2e.yml",
     1
    ],
    [
-    "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
+    ".github/workflows/post-deploy-smoke.yml",
     1
    ],
    [
-    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+    ".github/workflows/agendador-edge.yml",
     1
    ],
    [
-    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+    "docs/agentes/arquitetura.md",
     1
    ],
    [
-    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
+    ".github/workflows/gitleaks.yml",
     1
    ],
    [
-    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
+    ".github/workflows/notifica-falha-main.yml",
     1
    ],
    [
-    "src/pages/AdminTelemetriaPage.tsx",
+    ".github/workflows/security.yml",
     1
    ],
    [
-    "src/services/__tests__/telemetriaService.test.ts",
+    ".github/workflows/settings-guard.yml",
     1
    ],
    [
-    "src/services/telemetriaService.ts",
+    ".github/workflows/workflow-lint.yml",
     1
    ],
    [
-    "supabase/migrations/20261126085900_storage_buckets_do_sistema.sql",
+    ".github/workflows/workflows-report.yml",
     1
    ],
    [
-    "supabase/migrations/20261126085900_storage_buckets_do_sistema.verify.sql",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.sql",
+    "scripts/audit-cron-jobs.mjs",
     1
    ],
    [
-    "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.verify.sql",
+    "scripts/inventario/banco.sql",
     1
    ],
    [
-    "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
+    "scripts/tests/audit-cron-jobs.test.mjs",
     1
    ],
    [
-    "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql",
+    "scripts/tests/inventario-banco.test.mjs",
     1
    ],
    [
-    "supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql",
+    "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211200000_ci_auditor_leitura_cron.verify.sql",
     1
    ]
   ]

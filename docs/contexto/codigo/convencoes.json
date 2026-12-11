@@ -7,12 +7,12 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (641)",
+   "src/components (642)",
    "src/pages (118)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (133)",
+   "src/hooks (134)",
    "src/components (13)",
    "src/contexts (4)"
   ],
@@ -22,8 +22,8 @@
    "src/schemas (31)"
   ],
   "testes": [
-   "co-localizado (__tests__) (924)",
-   "co-localizado (*.test) (137)",
+   "co-localizado (__tests__) (926)",
+   "co-localizado (*.test) (140)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (767)"
+  ".tsx (768)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix(db): corrige colisao de versao no ledger + 2 migrations fantasma nunca aplicadas (rate limit RPC, upload RH de admissao) (#1408)",
-   "fix(dp): repara afastamento/telemetria/buckets ausentes apesar do ledger (resgate #1334) (#1405)",
-   "fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no workflow (#1402)",
-   "infra(db): indices sem FK e duplicados - familias ponto/folha/cadastro/sistema (etapas 232/233) (#1401)",
-   "fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)"
+   "fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)",
+   "infra: resgata agendador-edge.yml da PR #1213 (etapa 094) — fila de notificações nunca disparava (#1363)",
+   "fix: corrige 5 achados zizmor artipacked e documenta dispensa restante (etapa 294) (#1346)",
+   "feat(db): resgata etapa 290 da PR #1151 — pg_cron visível ao ci_auditor por view (#1362)",
+   "feat(filtros): resgata filtros salvos e regra do padrão ao banco (etapa 237) (#1364)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

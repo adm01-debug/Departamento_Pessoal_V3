@@ -63,6 +63,7 @@
   "supabase/functions/_shared/outboundDelivery.ts",
   "supabase/functions/_shared/paginar.test.ts",
   "supabase/functions/_shared/paginar.ts",
+  "supabase/functions/_shared/pgInterval.ts",
   "supabase/functions/_shared/promo-tarefas/api.ts",
   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
   "supabase/functions/_shared/promo-tarefas/banco.ts",
@@ -1825,19 +1826,16 @@
   {
    "nome": "gerar-holerite",
    "entrada": "supabase/functions/gerar-holerite/index.ts",
-   "arquivos": 4,
-   "linhas": 294,
+   "arquivos": 5,
+   "linhas": 330,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
     "audit_log",
-    "beneficios_colaborador",
     "colaboradores",
-    "dependentes",
     "folha_itens",
     "folhas_pagamento",
-    "holerites",
-    "registros_ponto"
+    "holerites"
    ],
    "rpcs": [],
    "env": [
@@ -1863,7 +1861,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "gerar-ltcat-os",
@@ -2594,8 +2592,8 @@
   {
    "nome": "processar-ponto",
    "entrada": "supabase/functions/processar-ponto/index.ts",
-   "arquivos": 5,
-   "linhas": 982,
+   "arquivos": 6,
+   "linhas": 1265,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2630,6 +2628,7 @@
     "idempotency.ts",
     "integrityHash.ts",
     "paginar.ts",
+    "pgInterval.ts",
     "rateLimit.ts",
     "sentry.ts",
     "timestamp.ts"
@@ -2640,7 +2639,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 5
+   "testes": 6
   },
   {
    "nome": "processar-ponto-offline",

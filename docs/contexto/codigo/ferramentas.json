@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2656)",
-   "SQL (1531)",
+   "TypeScript (2665)",
+   "SQL (1543)",
    "Markdown (444)",
-   "JavaScript (305)",
+   "JavaScript (307)",
    "JSON (64)",
    "Shell (64)",
-   "YAML (56)",
+   "YAML (57)",
    "Python (8)"
   ],
   "linguagem_principal": "TypeScript",
@@ -196,6 +196,30 @@
   "vitest.config.ts"
  ],
  "workflows": [
+  {
+   "arquivo": ".github/workflows/agendador-edge.yml",
+   "nome": "Agendador Edge",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "*/15 * * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "processar-agendamentos"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "CRON_SECRET"
+   ],
+   "actions": []
+  },
   {
    "arquivo": ".github/workflows/automation-local.yml",
    "nome": "Automação local",
@@ -412,6 +436,7 @@
    "scripts_usados": [
     "scripts/audit-bridge-frontend-contract.mjs",
     "scripts/audit-canonical-project.mjs",
+    "scripts/audit-cron-jobs.mjs",
     "scripts/audit-db-search-path.mjs",
     "scripts/audit-embed-hints.mjs",
     "scripts/audit-migration-style.mjs",
@@ -1881,6 +1906,7 @@
    "SUPABASE_URL"
   ],
   "secrets_em_workflows": [
+   "CRON_SECRET",
    "E2E_NON_ADMIN_EMAIL",
    "E2E_NON_ADMIN_PASSWORD",
    "E2E_TOTP_SECRET",
@@ -2414,12 +2440,12 @@
     "ocorrencias": 8
    },
    {
-    "papel": "rowgroup",
+    "papel": "menuitem",
     "ocorrencias": 7
    },
    {
-    "papel": "menuitem",
-    "ocorrencias": 6
+    "papel": "rowgroup",
+    "ocorrencias": 7
    },
    {
     "papel": "option",

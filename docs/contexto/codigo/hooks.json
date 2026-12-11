@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 157,
+ "total": 158,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1152,7 +1152,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "usado_por_arquivos": [
     "src/components/AdminRoute.tsx",
     "src/components/MfaGate.tsx",
@@ -1180,10 +1180,10 @@
     "src/hooks/useObservabilidadeDp.ts",
     "src/hooks/usePcs.ts",
     "src/hooks/usePermissions.ts",
+    "src/hooks/useSavedFilters.ts",
     "src/hooks/useTrilhaAuditoriaUnificada.ts",
     "src/pages/AdminAsoWorkflowPage.tsx",
-    "src/pages/AmbientesDrPage.tsx",
-    "src/pages/AvaliacaoPage.tsx"
+    "src/pages/AmbientesDrPage.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -3604,6 +3604,31 @@
     "src/pages/DashboardExecutivoPage.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSavedFilters.ts",
+   "hooks_exportados": [
+    "useSavedFilters"
+   ],
+   "linhas": 149,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/filtros/SavedFiltersDropdown.tsx",
+    "src/pages/ColaboradoresPage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSecureVisibility.ts",

@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1127,
+ "total": 1132,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1079
+  "unit": 1084
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 924
+   "arquivos": 926
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 137
+   "arquivos": 140
   },
   {
    "padrao": "e2e/",
@@ -477,6 +477,15 @@
    "casos": 6
   },
   {
+   "arquivo": "scripts/tests/audit-cron-jobs.test.mjs",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "scripts/audit-cron-jobs.mjs"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "scripts/tests/audit-edge-audit-log-contract.test.mjs",
    "tipo": "contrato",
    "linhas": 92,
@@ -579,11 +588,11 @@
   {
    "arquivo": "scripts/tests/inventario-banco.test.mjs",
    "tipo": "unit",
-   "linhas": 204,
+   "linhas": 356,
    "testa": [
     "scripts/inventario/gerar-banco.mjs"
    ],
-   "casos": 18
+   "casos": 21
   },
   {
    "arquivo": "scripts/tests/inventario-layout-protegido.test.mjs",
@@ -4718,6 +4727,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
+   "tipo": "unit",
+   "linhas": 168,
+   "testa": [
+    "src/components/filtros/SavedFiltersDropdown.tsx"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/components/folha/__tests__/folhaDashboardData.test.ts",
    "tipo": "unit",
    "linhas": 36,
@@ -6695,6 +6713,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/hooks/__tests__/useSavedFilters.test.ts",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "src/hooks/useSavedFilters.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/hooks/__tests__/useSecureVisibility.test.ts",
    "tipo": "unit",
    "linhas": 76,
@@ -7982,12 +8009,12 @@
   {
    "arquivo": "src/services/__tests__/bancoHorasService.test.ts",
    "tipo": "unit",
-   "linhas": 301,
+   "linhas": 350,
    "testa": [
     "src/services/bancoHorasConfigService.ts",
     "src/services/bancoHorasService.ts"
    ],
-   "casos": 24
+   "casos": 28
   },
   {
    "arquivo": "src/services/__tests__/baseService.test.ts",
@@ -8888,11 +8915,11 @@
   {
    "arquivo": "src/services/tabelas/__tests__/adminService.test.ts",
    "tipo": "unit",
-   "linhas": 194,
+   "linhas": 238,
    "testa": [
     "src/services/tabelas/adminService.ts"
    ],
-   "casos": 13
+   "casos": 17
   },
   {
    "arquivo": "src/services/tabelas/__tests__/beneficiosService.test.ts",
@@ -10163,6 +10190,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/gerar-holerite/montar.test.ts",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [
+    "supabase/functions/gerar-holerite/montar.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/importacao/parserTeto.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -10325,11 +10361,11 @@
   {
    "arquivo": "supabase/functions/processar-ponto/banco-horas.test.ts",
    "tipo": "unit",
-   "linhas": 37,
+   "linhas": 96,
    "testa": [
     "supabase/functions/processar-ponto/banco-horas.ts"
    ],
-   "casos": 6
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/processar-ponto/e2e_idempotencia.test.ts",
@@ -10364,6 +10400,15 @@
     "supabase/functions/processar-ponto/logica.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "supabase/functions/processar-ponto/tetoBancoHoras.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/reabrir-folha/e2e_concorrencia.test.ts",
@@ -10458,6 +10503,7 @@
   "supabase/tests/plano100/20_asserts.sql"
  ],
  "cobertura_por_arquivo": {
+  "scripts/audit-cron-jobs.mjs": 1,
   "scripts/audit-migrations-ledger.mjs": 1,
   "scripts/audit-rls-tenant-open.mjs": 1,
   "scripts/autofix/lib.mjs": 1,
@@ -10736,6 +10782,7 @@
   "src/components/ferias/programacao/CardProgramacao.tsx": 1,
   "src/components/ferias/programacao/NovaProgramacaoDialog.tsx": 1,
   "src/components/ferias/programacao/RejeitarDialog.tsx": 1,
+  "src/components/filtros/SavedFiltersDropdown.tsx": 1,
   "src/components/folha/CNABDialog.tsx": 1,
   "src/components/folha/CalculoFolhaWizard.tsx": 1,
   "src/components/folha/DistribuirHoleritesButton.tsx": 1,
@@ -11107,6 +11154,7 @@
   "src/hooks/useRealTimeSubscription.ts": 1,
   "src/hooks/useRealtimeDashboard.ts": 1,
   "src/hooks/useSSTColaborador.ts": 3,
+  "src/hooks/useSavedFilters.ts": 1,
   "src/hooks/useSecureVisibility.ts": 1,
   "src/hooks/useSecurityMonitor.ts": 1,
   "src/hooks/useServerValidation.ts": 1,
@@ -11453,6 +11501,7 @@
   "supabase/functions/gerar-guias/baseDarf.ts": 1,
   "supabase/functions/gerar-holerite/diasTrabalhados.ts": 1,
   "supabase/functions/gerar-holerite/inss.ts": 1,
+  "supabase/functions/gerar-holerite/montar.ts": 1,
   "supabase/functions/importacao/index.ts": 1,
   "supabase/functions/importacao/resultado.ts": 1,
   "supabase/functions/ingest-ponto-rep/logica.ts": 1,
@@ -11472,6 +11521,7 @@
   "supabase/functions/processar-ponto/banco-horas.ts": 1,
   "supabase/functions/processar-ponto/fatiamento.ts": 1,
   "supabase/functions/processar-ponto/logica.ts": 2,
+  "supabase/functions/processar-ponto/tetoBancoHoras.ts": 1,
   "supabase/functions/reabrir-folha/guardaReabertura.ts": 1,
   "supabase/functions/upload-certificado/certParser.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1,

@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1452,
+ "migrations": 1464,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "233 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "235 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -155,6 +155,7 @@
  },
  "views": [
   "admin",
+  "auditoria_ci",
   "contas_bancarias_decrypted",
   "dp_audit_log_rh",
   "dp_data_catalog_public",
@@ -228,7 +229,6 @@
   "_admissao_consumir_token",
   "_admissao_token_row",
   "_admissao_tokens_set_hash",
-  "_classify_migration_name",
   "_is_admin_bypass",
   "_mask_cpf",
   "_purge_audit_log_internal",
@@ -292,10 +292,7 @@
   "claim_due_report_schedules",
   "claim_training_image",
   "claim_training_image_requests",
-  "cleanup_expired_login_attempts",
-  "cleanup_expired_rate_limit_logs",
   "cleanup_expired_rate_limits",
-  "cleanup_old_login_attempts",
   "cleanup_security_logs",
   "clinicas_proximas",
   "colaborador_contrato",
@@ -333,8 +330,6 @@
   "desvincular_funcionario_relogio",
   "detectar_fraude_ponto",
   "distancia_haversine",
-  "documento_listar",
-  "documento_registrar",
   "documentos_admissao_marcar_anteriores",
   "documentos_sync_empresa_id",
   "dp_assert_rls",
@@ -616,7 +611,6 @@
   "replace_monthly_provisions",
   "report_destination_is_allowed",
   "reprocessar_ponto_relogio",
-  "reset_account_lockout",
   "reset_login_attempts",
   "resolve_security_alert",
   "resolver_divergencia_afdt",
@@ -659,6 +653,7 @@
   "tg_catalogo_infracoes_updated_at",
   "tg_feedbacks_360_revisao",
   "training_images_track_outcomes",
+  "trct_grrf_validar",
   "trg_ajuste_ponto_status_transition",
   "trg_audit_status_change",
   "trg_ciclos_status_transition",
@@ -2187,6 +2182,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_grrf_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "grrf",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_grrf_validar",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "grrf",
+   "funcao": "trct_grrf_validar"
+  },
+  {
    "nome": "update_historico_contratos_updated_at",
    "quando": "before",
    "evento": "update",
@@ -2779,14 +2788,7 @@
    "quando": "before",
    "evento": "update",
    "tabela": "saved_filters",
-   "funcao": "update_saved_filters_updated_at"
-  },
-  {
-   "nome": "trigger_single_default_filter",
-   "quando": "before",
-   "evento": "insert or update of is_default",
-   "tabela": "saved_filters",
-   "funcao": "ensure_single_default_filter"
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "ajuste_ponto_status_transition",
@@ -2948,6 +2950,20 @@
    "evento": "update",
    "tabela": "training_images",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_trct_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "trct",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_trct_validar",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "trct",
+   "funcao": "trct_grrf_validar"
   },
   {
    "nome": "set_timestamp_instancias",
@@ -10162,8 +10178,7 @@
    },
    "usada_no_front": 4,
    "usada_em_edges": [
-    "calcular-folha",
-    "gerar-holerite"
+    "calcular-folha"
    ],
    "triggers": [
     "audit_beneficios_colaborador",
@@ -21450,8 +21465,7 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [
-    "calcular-folha",
-    "gerar-holerite"
+    "calcular-folha"
    ],
    "triggers": [
     "trigger_dependentes_updated_at",
@@ -33472,23 +33486,23 @@
     },
     "colaborador_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": "colaboradores"
     },
     "created_at": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": "NOW()",
+     "default": "now()",
      "ref": null
     },
     "data_emissao": {
      "tipo": "date",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "CURRENT_DATE",
      "ref": null
     },
     "data_vencimento": {
@@ -33505,9 +33519,16 @@
      "default": null,
      "ref": null
     },
+    "desligamento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "desligamentos"
+    },
     "empresa_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": "empresas"
@@ -33534,22 +33555,22 @@
      "ref": null
     },
     "status": {
-     "tipo": "varchar(50)",
-     "nn": false,
+     "tipo": "text",
+     "nn": true,
      "pk": false,
      "default": "'pendente'",
      "ref": null
     },
     "updated_at": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": "NOW()",
+     "default": "now()",
      "ref": null
     },
     "valor": {
-     "tipo": "decimal(15,2)",
-     "nn": false,
+     "tipo": "numeric(15,2)",
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -33557,6 +33578,30 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "grrf_rh_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "grrf_rh_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "grrf_rh_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "grrf_rh_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "grrf_tenant",
      "comando": "all",
@@ -33578,12 +33623,16 @@
    ],
    "fks": [
     "colaborador_id->colaboradores",
+    "desligamento_id->desligamentos",
     "empresa_id->empresas"
    ],
    "criada_em": "2025122813135918_create_grrf.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_grrf_updated_at",
+    "trg_grrf_validar"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -53308,7 +53357,6 @@
     "calcular-ferias",
     "calcular-folha",
     "gerar-aej",
-    "gerar-holerite",
     "processar-ponto",
     "relatorio"
    ],
@@ -54388,7 +54436,7 @@
     },
     "filters": {
      "tipo": "jsonb",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "'{}'::jsonb",
      "ref": null
@@ -54402,7 +54450,7 @@
     },
     "is_default": {
      "tipo": "boolean",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "false",
      "ref": null
@@ -54498,6 +54546,11 @@
      "nome": "idx_saved_filters_user_id",
      "colunas": "user_id",
      "unico": false
+    },
+    {
+     "nome": "ux_saved_filters_um_padrao_por_entidade",
+     "colunas": "user_id, entity_type",
+     "unico": true
     }
    ],
    "fks": [
@@ -54522,8 +54575,7 @@
    "usada_em_edges": [],
    "triggers": [
     "saved_filters_updated_at",
-    "trigger_saved_filters_updated_at",
-    "trigger_single_default_filter"
+    "trigger_saved_filters_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -60780,23 +60832,23 @@
     },
     "colaborador_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": "colaboradores"
     },
     "created_at": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": "NOW()",
+     "default": "now()",
      "ref": null
     },
     "data_emissao": {
      "tipo": "date",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "CURRENT_DATE",
      "ref": null
     },
     "data_vencimento": {
@@ -60813,9 +60865,16 @@
      "default": null,
      "ref": null
     },
+    "desligamento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "desligamentos"
+    },
     "empresa_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": "empresas"
@@ -60828,8 +60887,8 @@
      "ref": null
     },
     "numero": {
-     "tipo": "varchar(100)",
-     "nn": false,
+     "tipo": "text",
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -60842,29 +60901,53 @@
      "ref": null
     },
     "status": {
-     "tipo": "varchar(50)",
-     "nn": false,
+     "tipo": "text",
+     "nn": true,
      "pk": false,
-     "default": "'pendente'",
+     "default": "'emitido'",
      "ref": null
     },
     "updated_at": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": "NOW()",
+     "default": "now()",
      "ref": null
     },
     "valor": {
-     "tipo": "decimal(15,2)",
-     "nn": false,
+     "tipo": "numeric(15,2)",
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "0",
      "ref": null
     }
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "trct_rh_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "trct_rh_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "trct_rh_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "trct_rh_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "trct_tenant",
      "comando": "all",
@@ -60886,12 +60969,16 @@
    ],
    "fks": [
     "colaborador_id->colaboradores",
+    "desligamento_id->desligamentos",
     "empresa_id->empresas"
    ],
    "criada_em": "2025122813140019_create_trct.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_trct_updated_at",
+    "trg_trct_validar"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },

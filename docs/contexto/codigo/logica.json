@@ -436,7 +436,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 83,
+   "usado_por": 84,
    "usado_por_modulos": [
     "components/admissoes",
     "components/colaborador-detalhes",
@@ -1321,7 +1321,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 347,
+   "usado_por": 348,
    "usado_por_modulos": [
     "components/admissao",
     "components/admissoes",
@@ -1336,6 +1336,7 @@
     "components/desligamentos",
     "components/esocial",
     "components/ferias",
+    "components/filtros",
     "components/folha",
     "components/forms",
     "components/horas-extras",
@@ -2726,7 +2727,7 @@
     "esquemaLancamentoBancoHoras"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 137,
    "tabelas": [
     "banco_horas"
    ],
@@ -5440,7 +5441,7 @@
     "savedFiltersService"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 122,
    "tabelas": [
     "bitrix24_config",
     "bitrix24_sync_logs",
@@ -5455,8 +5456,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "hooks",
     "services/tabelas"
    ],
    "coberto_por_testes": 1,

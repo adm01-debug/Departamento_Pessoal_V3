@@ -3456,6 +3456,69 @@
    ]
   },
   {
+   "modulo": "components/filtros",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 226,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useSavedFilters"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "processar-ponto-offline",
+    "webpush-key"
+   ],
+   "tabelas": [
+    "bitrix24_config",
+    "bitrix24_sync_logs",
+    "empresas",
+    "log_envio_relatorios",
+    "ponto_auditoria",
+    "push_subscriptions",
+    "relatorios_agendados",
+    "saved_filters",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [
+    "get_user_roles",
+    "log_frontend_error"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "flags": [],
+   "papeis": [
+    "user"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
    "modulo": "components/folha",
    "arquivos": 23,
    "testes": 2,
@@ -8386,6 +8449,7 @@
     "components/esocial",
     "components/exames",
     "components/ferias",
+    "components/filtros",
     "components/folha",
     "components/forms",
     "components/horas-extras",
@@ -8781,9 +8845,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 129,
+   "arquivos": 130,
    "testes": 0,
-   "linhas": 13695,
+   "linhas": 13844,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9009,6 +9073,7 @@
     "useSalvarGradeHorarios",
     "useSalvarPeriodoExperiencia",
     "useSalvarValorCampoCustomizado",
+    "useSavedFilters",
     "useSecureVisibility",
     "useSecurityMonitor",
     "useServerValidation",
@@ -9408,6 +9473,7 @@
     "useRealtimeDashboard",
     "useRealTimeSubscription",
     "useResumoComplianceESocial",
+    "useSavedFilters",
     "useSecureVisibility",
     "useSecurityMonitor",
     "useServerValidation",
@@ -9534,6 +9600,8 @@
     "beneficiarios_plano",
     "beneficios",
     "beneficios_colaborador",
+    "bitrix24_config",
+    "bitrix24_sync_logs",
     "campos_customizados",
     "canal_etica",
     "catalogo_cursos",
@@ -9620,6 +9688,7 @@
     "lgpd_solicitacoes",
     "linhas_transporte",
     "locais_trabalho",
+    "log_envio_relatorios",
     "lotacoes",
     "medidas_disciplinares",
     "medidas_disciplinares_contestacao_anexos",
@@ -9665,6 +9734,8 @@
     "push_subscriptions",
     "recargas_vale",
     "registros_ponto",
+    "relatorios_agendados",
+    "saved_filters",
     "solicitacoes_ajuste_ponto",
     "solicitacoes_hora_extra",
     "sst_cat",
@@ -9879,6 +9950,7 @@
     "components/empresa",
     "components/esocial",
     "components/ferias",
+    "components/filtros",
     "components/folha",
     "components/i18n",
     "components/integracoes",
@@ -9937,7 +10009,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 108,
+   "testes": 109,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10276,6 +10348,7 @@
     "components/desligamentos",
     "components/esocial",
     "components/ferias",
+    "components/filtros",
     "components/folha",
     "components/forms",
     "components/horas-extras",
@@ -10418,7 +10491,7 @@
    "modulo": "pages",
    "arquivos": 123,
    "testes": 0,
-   "linhas": 54512,
+   "linhas": 54551,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10890,6 +10963,7 @@
     "useSalvarGradeHorarios",
     "useSalvarPeriodoExperiencia",
     "useSalvarValorCampoCustomizado",
+    "useSavedFilters",
     "useServerValidation",
     "useSignedUrl",
     "useSolicitacoesAjustePontoPendentes",
@@ -11633,6 +11707,7 @@
     "components/esocial",
     "components/exames",
     "components/ferias",
+    "components/filtros",
     "components/folha",
     "components/forms",
     "components/horas-extras",
@@ -11936,7 +12011,7 @@
    "modulo": "services",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 18193,
+   "linhas": 18221,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13011,7 +13086,7 @@
    "modulo": "services/tabelas",
    "arquivos": 8,
    "testes": 7,
-   "linhas": 934,
+   "linhas": 958,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

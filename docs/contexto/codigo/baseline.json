@@ -2,11 +2,51 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95182bff362b587d927df3f8c125d06c0d9e15ba",
+  "commit": "43cdd6c216d39e80b83ecee4bfd07ad06d38f8d4",
   "branch": "main",
-  "data_commit": "2026-12-11T13:59:37-03:00",
+  "data_commit": "2026-12-11T14:14:22-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "43cdd6c",
+    "data": "2026-12-11",
+    "assunto": "fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)"
+   },
+   {
+    "sha": "0f37ed8",
+    "data": "2026-12-11",
+    "assunto": "infra: resgata agendador-edge.yml da PR #1213 (etapa 094) — fila de notificações nunca disparava (#1363)"
+   },
+   {
+    "sha": "1a3672d",
+    "data": "2026-12-11",
+    "assunto": "fix: corrige 5 achados zizmor artipacked e documenta dispensa restante (etapa 294) (#1346)"
+   },
+   {
+    "sha": "f3be7d1",
+    "data": "2026-12-11",
+    "assunto": "feat(db): resgata etapa 290 da PR #1151 — pg_cron visível ao ci_auditor por view (#1362)"
+   },
+   {
+    "sha": "412a383",
+    "data": "2026-12-11",
+    "assunto": "feat(filtros): resgata filtros salvos e regra do padrão ao banco (etapa 237) (#1364)"
+   },
+   {
+    "sha": "d888dcf",
+    "data": "2026-12-11",
+    "assunto": "feat(banco-horas): teto com expiração legal + crédito por natureza (etapas 124/125) (#1358)"
+   },
+   {
+    "sha": "0877542",
+    "data": "2026-12-11",
+    "assunto": "fix(banco): resolve 8 funções órfãs e 3 tabelas sem RLS/grant explícito (#1349)"
+   },
+   {
+    "sha": "109b76f",
+    "data": "2026-12-11",
+    "assunto": "feat(rescisao): cria trct e grrf com RLS por empresa e liga no pagamento (etapa 316) (#1343)"
+   },
    {
     "sha": "95182bf",
     "data": "2026-12-11",
@@ -91,49 +131,9 @@
     "sha": "1a1ec02",
     "data": "2026-12-11",
     "assunto": "chore(ci): registra indices_fks_sem_indice e drop_indices_duplicados na lista fechada (#1394)"
-   },
-   {
-    "sha": "727116e",
-    "data": "2026-12-11",
-    "assunto": "feat(db): resgata índices de FK (etapa 232) e remoção de duplicados (etapa 233) da PR #1291 (#1357)"
-   },
-   {
-    "sha": "fed3a7b",
-    "data": "2026-12-11",
-    "assunto": "fix(sidecars): sst_incidentes_extintores obedece contrato de saida do apply (#1393)"
-   },
-   {
-    "sha": "5dafb33",
-    "data": "2026-12-11",
-    "assunto": "fix(sidecars): certificados espera 4 policies, nao 5 (#1389)"
-   },
-   {
-    "sha": "96206cf",
-    "data": "2026-12-11",
-    "assunto": "fix(scripts): testes removem o banco junto com o container (#1390)"
-   },
-   {
-    "sha": "9d657d3",
-    "data": "2026-12-11",
-    "assunto": "fix: desabilita trigger de transicao de status durante regularizacao do ferias.pendente (#1391)"
-   },
-   {
-    "sha": "9b08045",
-    "data": "2026-12-11",
-    "assunto": "fix: 3 sidecars do lote canonico passam a obedecer o contrato de saida (#1387)"
-   },
-   {
-    "sha": "14afab0",
-    "data": "2026-12-11",
-    "assunto": "fix: corrige contrato do gate de sidecar e regulariza ferias.status legado (#1388)"
-   },
-   {
-    "sha": "47cfb03",
-    "data": "2026-12-11",
-    "assunto": "feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)"
    }
   ],
-  "arquivos_mudados_7d": 1593,
+  "arquivos_mudados_7d": 1629,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "pasta": "src/components/ponto",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "package.json",
-    "mudancas": 23
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 17
+    "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
@@ -227,11 +227,11 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -274,7 +274,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "supabase/functions/processar-ponto/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/agentes/arquitetura.md",
     "mudancas": 6
    },
    {
@@ -292,20 +296,16 @@
    {
     "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/esocial/tabs.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5185,
-  "arquivos_codigo": 2968,
-  "linhas_codigo": 575678,
+  "arquivos_total": 5209,
+  "arquivos_codigo": 2979,
+  "linhas_codigo": 577543,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 110,
-  "modulos": 98,
-  "componentes": 767,
-  "hooks": 157,
+  "modulos": 99,
+  "componentes": 768,
+  "hooks": 158,
   "edge_functions": 76,
   "tabelas": 451,
-  "migrations": 1452,
+  "migrations": 1464,
   "cron_jobs": 44,
-  "testes": 1127,
-  "workflows": 21,
-  "scripts": 301,
+  "testes": 1132,
+  "workflows": 22,
+  "scripts": 302,
   "docs_md": 444
  },
  "por_pasta": {
@@ -1022,6 +1022,10 @@
    "arquivos": 1,
    "linhas": 120
   },
+  "scripts/audit-cron-jobs.mjs": {
+   "arquivos": 1,
+   "linhas": 104
+  },
   "scripts/audit-db-search-path.mjs": {
    "arquivos": 1,
    "linhas": 143
@@ -1259,8 +1263,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 25,
-   "linhas": 2651
+   "arquivos": 26,
+   "linhas": 2848
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1307,8 +1311,8 @@
    "linhas": 2827
   },
   "src/components": {
-   "arquivos": 1311,
-   "linhas": 253343
+   "arquivos": 1313,
+   "linhas": 253737
   },
   "src/constants": {
    "arquivos": 7,
@@ -1323,8 +1327,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 249,
-   "linhas": 29758
+   "arquivos": 251,
+   "linhas": 30053
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1344,7 +1348,7 @@
   },
   "src/pages": {
    "arquivos": 183,
-   "linhas": 64146
+   "linhas": 64185
   },
   "src/providers": {
    "arquivos": 6,
@@ -1356,7 +1360,7 @@
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 50558
+   "linhas": 50703
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1387,8 +1391,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 320,
-   "linhas": 39661
+   "arquivos": 325,
+   "linhas": 40352
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1522,8 +1526,8 @@
   }
  ],
  "qualidade": {
-  "any": 294,
-  "console_log": 714,
+  "any": 292,
+  "console_log": 715,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 35,

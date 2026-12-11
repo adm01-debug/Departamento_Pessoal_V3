@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 767,
+ "total": 768,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -4515,6 +4515,23 @@
    "linhas": 52,
    "dominio": "components/ferias",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/filtros/SavedFiltersDropdown.tsx",
+   "exports": [
+    "SavedFiltersDropdown",
+    "SavedFiltersDropdownProps"
+   ],
+   "export_default": "SavedFiltersDropdown",
+   "linhas": 226,
+   "dominio": "components/filtros",
+   "hooks_locais": [
+    "useSavedFilters"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -9161,7 +9178,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 453,
+   "usado_por": 454,
    "orfao": false
   },
   {
@@ -9445,7 +9462,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 188,
+   "usado_por": 189,
    "orfao": false
   },
   {
@@ -9471,7 +9488,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -9602,7 +9619,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 213,
+   "usado_por": 214,
    "orfao": false
   },
   {
@@ -9616,7 +9633,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 192,
+   "usado_por": 193,
    "orfao": false
   },
   {
@@ -10989,7 +11006,7 @@
     "ColaboradoresPage"
    ],
    "export_default": "ColaboradoresPage",
-   "linhas": 404,
+   "linhas": 443,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -10998,6 +11015,7 @@
     "useExcelExport",
     "usePDFExport",
     "usePiiMask",
+    "useSavedFilters",
     "useVinculosResumo"
    ],
    "tabelas": [],

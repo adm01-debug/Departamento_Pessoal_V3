@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1843,
- "arestas": 8285,
+ "nos": 1849,
+ "arestas": 8300,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 454
+   "importado_por": 455
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 348
+   "importado_por": 349
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -26,15 +26,15 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 213
+   "importado_por": 214
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 192
+   "importado_por": 193
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 188
+   "importado_por": 189
   },
   {
    "arquivo": "src/utils/safeError.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/database.types.ts",
-   "importado_por": 96
+   "importado_por": 97
   },
   {
    "arquivo": "src/components/PageTitle.tsx",
@@ -142,7 +142,7 @@
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "arquivo": "src/lib/motionMode.ts",
@@ -266,6 +266,7 @@
   "supabase/functions/external-db-bridge/debug-test.ts",
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",
+  "supabase/functions/gerar-holerite/diasTrabalhados.ts",
   "supabase/functions/gerar-holerite/inss.ts",
   "supabase/functions/integracao/erro_259_test.ts",
   "supabase/functions/integracao/sync_093_test.ts",
@@ -285,13 +286,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 65,
+   "depende_de": 66,
    "importado_por": 1
   },
   {
    "modulo": "components/ui",
    "depende_de": 7,
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "modulo": "utils",
@@ -306,7 +307,7 @@
   {
    "modulo": "hooks",
    "depende_de": 19,
-   "importado_por": 36
+   "importado_por": 37
   },
   {
    "modulo": "integrations/supabase",
@@ -316,7 +317,7 @@
   {
    "modulo": "lib",
    "depende_de": 2,
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "modulo": "schemas",

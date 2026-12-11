@@ -6823,6 +6823,7 @@
     "useRecontratarColaborador",
     "useReducedMotion",
     "useRef",
+    "useSavedFilters",
     "useState",
     "useSystemHealth",
     "useTheme",
@@ -6849,6 +6850,7 @@
     "usePWA",
     "usePiiMask",
     "useRecontratarColaborador",
+    "useSavedFilters",
     "useSystemHealth",
     "useTheme",
     "useTranslation",
@@ -6856,12 +6858,17 @@
     "useVinculosResumo"
    ],
    "tabelas": [
+    "bitrix24_config",
+    "bitrix24_sync_logs",
     "empresas",
     "ferias",
+    "log_envio_relatorios",
     "notificacoes",
     "periodos_aquisitivos",
     "ponto_auditoria",
     "push_subscriptions",
+    "relatorios_agendados",
+    "saved_filters",
     "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
@@ -6930,7 +6937,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 132
+   "arquivos_puxados": 136
   },
   {
    "protegida": true,
