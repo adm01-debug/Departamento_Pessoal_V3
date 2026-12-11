@@ -555,8 +555,8 @@ jobs:
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209080000_folha_itens_bloquear_escrita_paga.sql \
                       20261209120000_reparo_documentos_afastamento_validacao.sql \
-                      20261209130000_indices_fks_sem_indice.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
+                      20261209131500_indices_fks_sem_indice.sql \
                       20261209130100_drop_indices_duplicados.sql \
                       20261209140000_rubricas_catalogo_canonico.sql \
                       20261209141000_drop_indices_duplicados_complemento.sql \
@@ -574,7 +574,9 @@ jobs:
                       20261210233000_mcp_query_sql_somente_leitura.sql \
                       20261211080000_ferias_exigir_vinculo_ativo.sql \
                       20261211100000_ferias_regulariza_status_pendente_legado.sql \
-                      20261211160000_fix_rpc_colaboradores_rh_volatile.sql
+                      20261211160000_fix_rpc_colaboradores_rh_volatile.sql \
+                      20261211190000_replay_atomic_rate_limit_rpc.sql \
+                      20261211190500_replay_admissao_documento_upload_rh.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
