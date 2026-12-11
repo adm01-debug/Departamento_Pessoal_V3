@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bea72380b7716a2d9edd5db30612452bbc3194f4",
+  "commit": "47cfb03045e2f85063cf1ac6760f045281e9fcb0",
   "branch": "main",
-  "data_commit": "2026-12-11T08:06:47-03:00",
+  "data_commit": "2026-12-11T08:20:45-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "47cfb03",
+    "data": "2026-12-11",
+    "assunto": "feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)"
+   },
+   {
+    "sha": "ff167eb",
+    "data": "2026-12-11",
+    "assunto": "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)"
+   },
+   {
+    "sha": "d9bb235",
+    "data": "2026-12-11",
+    "assunto": "🔒 CRÍTICO: corrige leak cross-tenant em medidas_analytics_reincidencia (#1355)"
+   },
+   {
+    "sha": "89ee050",
+    "data": "2026-12-11",
+    "assunto": "fix: gate de sidecar nao trata o command tag DO como assercao (#1380)"
+   },
    {
     "sha": "bea7238",
     "data": "2026-12-11",
@@ -111,29 +131,9 @@
     "sha": "c20d754",
     "data": "2026-12-09",
     "assunto": "fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)"
-   },
-   {
-    "sha": "884514e",
-    "data": "2026-12-09",
-    "assunto": "feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)"
-   },
-   {
-    "sha": "7c53979",
-    "data": "2026-12-09",
-    "assunto": "chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)"
-   },
-   {
-    "sha": "56290a1",
-    "data": "2026-12-09",
-    "assunto": "feat(ponto): liga a aba de espelhos de ponto assinados (resgate #1273, origem #1011) (#1324)"
-   },
-   {
-    "sha": "04e4b3f",
-    "data": "2026-12-09",
-    "assunto": "feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)"
    }
   ],
-  "arquivos_mudados_7d": 1492,
+  "arquivos_mudados_7d": 1497,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 163
+    "mudancas": 162
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "src/components/layout",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 26
+    "mudancas": 29
    },
    {
     "arquivo": "package.json",
@@ -212,10 +212,6 @@
    {
     "arquivo": "package-lock.json",
     "mudancas": 17
-   },
-   {
-    "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
@@ -231,6 +227,10 @@
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5091,
-  "arquivos_codigo": 2947,
-  "linhas_codigo": 573475,
+  "arquivos_total": 5096,
+  "arquivos_codigo": 2948,
+  "linhas_codigo": 573599,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 157,
   "edge_functions": 74,
   "tabelas": 447,
-  "migrations": 1382,
+  "migrations": 1386,
   "cron_jobs": 43,
-  "testes": 1121,
+  "testes": 1122,
   "workflows": 21,
   "scripts": 300,
   "docs_md": 444
@@ -1299,12 +1299,12 @@
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 27,
-   "linhas": 2739
+   "arquivos": 28,
+   "linhas": 2827
   },
   "src/components": {
    "arquivos": 1309,
-   "linhas": 252858
+   "linhas": 252865
   },
   "src/constants": {
    "arquivos": 7,
@@ -1372,7 +1372,7 @@
   },
   "src/utils": {
    "arquivos": 93,
-   "linhas": 11529
+   "linhas": 11543
   },
   "src/validators": {
    "arquivos": 1,
@@ -1384,7 +1384,7 @@
   },
   "supabase/functions": {
    "arquivos": 307,
-   "linhas": 38612
+   "linhas": 38627
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1870,7 +1870,6 @@
    "drenar_fila_limpeza_lgpd",
    "enfileirar_esocial_medida_disciplinar",
    "fail_admission_esocial_event",
-   "medidas_analytics_reincidencia",
    "purgar_ferias_reconciliacao_logs_antigos"
   ],
   "componentes_orfaos": [

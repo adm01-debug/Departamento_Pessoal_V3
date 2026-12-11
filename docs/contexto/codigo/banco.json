@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1382,
+ "migrations": 1386,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -381,6 +381,7 @@
   "ensure_single_default_filter",
   "enviar_avaliacao_ao_gestor",
   "ferias_bloquear_aprovacao_rh_sem_rh",
+  "ferias_exigir_vinculo_ativo",
   "fill_recrutamento_child_empresa",
   "fill_treinamento_certificados_empresa",
   "fill_treinamento_instancias_empresa",
@@ -496,6 +497,7 @@
   "medida_rejeitar",
   "medida_responder_contestacao",
   "medida_verificar_ciencia_hash",
+  "medidas_analytics_reincidencia",
   "mv_refresh_all",
   "next_cnab_sequencial",
   "notificar_divergencias_afdt",
@@ -1889,6 +1891,13 @@
    "evento": "update",
    "tabela": "ferias",
    "funcao": "ferias_bloquear_aprovacao_rh_sem_rh"
+  },
+  {
+   "nome": "trg_ferias_exigir_vinculo_ativo",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "ferias",
+   "funcao": "ferias_exigir_vinculo_ativo"
   },
   {
    "nome": "trg_impedir_alteracao_ferias_concluidas",
@@ -29343,6 +29352,7 @@
     "tr_update_ferias_status",
     "trg_enforce_ferias_hash",
     "trg_ferias_bloquear_aprovacao_rh_sem_rh",
+    "trg_ferias_exigir_vinculo_ativo",
     "trg_impedir_alteracao_ferias_concluidas",
     "trg_proibir_delete_ferias_concluidas",
     "update_ferias_updated_at"
@@ -66004,7 +66014,7 @@
   },
   {
    "nome": "medidas_analytics_reincidencia",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {

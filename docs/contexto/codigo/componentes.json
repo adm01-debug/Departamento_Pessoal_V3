@@ -4310,7 +4310,7 @@
     "FeriasForm"
    ],
    "export_default": null,
-   "linhas": 342,
+   "linhas": 349,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useColaboradores",

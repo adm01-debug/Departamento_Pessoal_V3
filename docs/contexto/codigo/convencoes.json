@@ -22,7 +22,7 @@
    "src/schemas (31)"
   ],
   "testes": [
-   "co-localizado (__tests__) (920)",
+   "co-localizado (__tests__) (921)",
    "co-localizado (*.test) (135)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix: grava vinculo de ingest-ponto-rep em lote via upsert em vez de um UPDATE por linha (#1386)",
-   "infra: trava mcp_query_sql em somente-leitura e versiona a função órfã (#1379)",
-   "fix: corrige card de calculo de ferias que nao exibia valores do servidor (#1384)",
-   "fix: tira o polling de 30s das permissoes de aprovacao da Avaliacao (#1382)",
-   "fix: guarda o COMMENT ON POLICY da 20261203330000 com IF EXISTS (#1375)"
+   "feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)",
+   "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)",
+   "🔒 CRÍTICO: corrige leak cross-tenant em medidas_analytics_reincidencia (#1355)",
+   "fix: gate de sidecar nao trata o command tag DO como assercao (#1380)",
+   "fix: grava vinculo de ingest-ponto-rep em lote via upsert em vez de um UPDATE por linha (#1386)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -706,7 +706,7 @@
    "nome": "calcular-ferias",
    "entrada": "supabase/functions/calcular-ferias/index.ts",
    "arquivos": 2,
-   "linhas": 259,
+   "linhas": 274,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

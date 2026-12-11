@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bea72380b7716a2d9edd5db30612452bbc3194f4",
+  "sha": "47cfb03045e2f85063cf1ac6760f045281e9fcb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 11:18 UTC",
-  "files_total": 5107,
-  "code_files": 4404,
-  "code_lines": 656255
+  "generated_at": "2026-12-11 11:41 UTC",
+  "files_total": 5112,
+  "code_files": 4409,
+  "code_lines": 656723
  },
  "version": "1.3.2",
- "facts_hash": "d6620fc3df6650e0",
+ "facts_hash": "756c8a83a5ff902b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -392,8 +392,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1459,
-   ".ts": 1335,
+   ".sql": 1463,
+   ".ts": 1336,
    ".tsx": 1301,
    ".mjs": 277,
    ".js": 15,
@@ -56166,6 +56166,15 @@
     "src": "supabase/migrations/20261203300000_auditoria_logs_mascarar_pii.sql"
    },
    {
+    "name": "trg_ferias_exigir_vinculo_ativo",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "ferias",
+    "function": "ferias_exigir_vinculo_ativo",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
+   },
+   {
     "name": "ajuste_ponto_status_transition",
     "when": "BEFORE UPDATE OF \"STATUS\"",
     "table": "solicitacoes_ajuste_ponto",
@@ -67213,6 +67222,22 @@
      "v_total"
     ]
    },
+   "ferias_exigir_vinculo_ativo": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_status text; BEGIN IF NEW.cancelado IS TRUE OR NEW.status = 'cancelada' THEN RETURN NEW; END IF; SELECT c.status::text INTO v_status FROM public.colaboradores c WHERE c.id = NEW.colaborador_id; IF v_status = 'desligado' THEN RAISE EXCEPTION 'Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas' USING ERRCODE = 'check_violation'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas"
+    ],
+    "tables": [
+     "colaboradores",
+     "v_status"
+    ]
+   },
    "fn_trigger_whatsapp_on_event": {
     "args": "",
     "returns": "?",
@@ -75492,7 +75517,11 @@
    "supabase/migrations/20261206230000_banco_horas_config_empresa_unica.verify.sql",
    "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
    "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
+   "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
+   "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql",
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
+   "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
+   "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
@@ -88649,6 +88678,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "medidas_analytics_reincidencia",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "medidas_analytics_reincidencia",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ferias_exigir_vinculo_ativo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "user_belongs_to_empresa",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -90415,6 +90468,11 @@
     "function": "calendario_horas_uteis_entre",
     "msg": "calendario_horas_uteis_entre: intervalo passa de 10 anos",
     "src": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql"
+   },
+   {
+    "function": "ferias_exigir_vinculo_ativo",
+    "msg": "Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas",
+    "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
    },
    {
     "function": "_purge_audit_log_internal",
@@ -108481,8 +108539,8 @@
   },
   {
    "module": "src/calculators",
-   "files": 27,
-   "lines": 2739,
+   "files": 28,
+   "lines": 2827,
    "tables": [],
    "exports": [
     "adicionalNoturno.ts: HORA_NOTURNA_INICIO_MIN, HORA_NOTURNA_FIM_MIN, FATOR_HORA_REDUZIDA, horaParaMinutos, minutosNoturnos, ResultadoAdicionalNoturno",
@@ -108529,6 +108587,7 @@
     "src/calculators/__tests__/beneficios.test.ts",
     "src/calculators/__tests__/calculatorExtra.test.ts",
     "src/calculators/__tests__/dsr-unificado-346.test.ts",
+    "src/calculators/__tests__/ferias-dobra-137.test.ts",
     "src/calculators/__tests__/ferias-paridade-115.test.ts",
     "src/calculators/__tests__/folhaCompleta.test.ts",
     "src/calculators/__tests__/impostos-falha-fechada-111.test.ts",
@@ -108545,7 +108604,7 @@
   {
    "module": "src/components",
    "files": 1309,
-   "lines": 252858,
+   "lines": 252865,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -110243,7 +110302,7 @@
   {
    "module": "src/utils",
    "files": 93,
-   "lines": 11529,
+   "lines": 11543,
    "tables": [
     "folha_itens",
     "rubricas_folha"
@@ -110457,7 +110516,7 @@
   {
    "module": "supabase/functions",
    "files": 307,
-   "lines": 38612,
+   "lines": 38627,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -110722,8 +110781,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1382,
-   "lines": 96650,
+   "files": 1386,
+   "lines": 96994,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -115780,6 +115839,7 @@
     "data_fim",
     "data_inicio",
     "dias_direito",
+    "em_dobra",
     "faltas_periodo",
     "status"
    ],
@@ -128033,6 +128093,14 @@
    {
     "file": "supabase/migrations/20261121220000_ponto_rep_coletores_admin.sql",
     "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
+    "value": "rh"
    },
    {
     "file": "supabase/rebaseline/20260831_storage_remediation.sql",
@@ -180017,8 +180085,8 @@
    {
     "file": "src/calculators/beneficios.ts",
     "name": "calcularFerias",
-    "params": "salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0",
-    "body": "const valorDiario = salarioBase / 30; const valorFerias = roundCents(valorDiario * diasFerias); const tercoConstitucional = roundCents(valorFerias / 3); const valorAbono = roundCents(valorDiario * diasAbono); const tercoAbono = roundCents(valorAbono / 3); const bruto = somaCents(valorFerias, tercoConstitucional, valorAbono, tercoAbono); // Férias têm tributação separada (exclusiva na fonte); o abono não incide const baseTributavel = somaCents(valorFerias, tercoConstitucional); const inss = calcu …"
+    "params": "salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0, emDobra = false",
+    "body": "const valorDiario = salarioBase / 30; const valorFerias = roundCents(valorDiario * diasFerias); const tercoConstitucional = roundCents(valorFerias / 3); const valorAbono = roundCents(valorDiario * diasAbono); const tercoAbono = roundCents(valorAbono / 3); const dobraFerias = emDobra ? valorFerias : 0; const dobraTerco = emDobra ? tercoConstitucional : 0; const bruto = somaCents(valorFerias, tercoConstitucional, dobraFerias, dobraTerco, valorAbono, tercoAbono); // Férias têm tributação separada ( …"
    },
    {
     "file": "src/calculators/beneficios.ts",
@@ -187139,6 +187207,34 @@
    {
     "file": "src/calculators/__tests__/dsr-unificado-346.test.ts",
     "name": "beneficios tambem devolve 0 para total negativo"
+   },
+   {
+    "file": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+    "name": "férias em dobra — art. 137 da CLT"
+   },
+   {
+    "file": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+    "name": "sem a flag o resultado é o de sempre (dobra zero)"
+   },
+   {
+    "file": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+    "name": "com a flag, férias e 1/3 dobram e o bruto vira 8.000"
+   },
+   {
+    "file": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+    "name": "INSS e IRRF incidem sobre a base dobrada"
+   },
+   {
+    "file": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+    "name": "o abono pecuniário não dobra"
+   },
+   {
+    "file": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+    "name": "o wrapper da tela repassa a flag do período aquisitivo"
+   },
+   {
+    "file": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+    "name": "o valor pago é o que fecha com a fórmula da edge"
    },
    {
     "file": "src/calculators/__tests__/ferias-paridade-115.test.ts",
@@ -248444,6 +248540,15 @@
     "src": "supabase/migrations/20261203300000_auditoria_logs_mascarar_pii.sql"
    },
    {
+    "name": "trg_ferias_exigir_vinculo_ativo",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "ferias",
+    "function": "ferias_exigir_vinculo_ativo",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
+   },
+   {
     "name": "ajuste_ponto_status_transition",
     "when": "BEFORE UPDATE OF \"STATUS\"",
     "table": "solicitacoes_ajuste_ponto",
@@ -259491,6 +259596,22 @@
      "v_total"
     ]
    },
+   "ferias_exigir_vinculo_ativo": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_status text; BEGIN IF NEW.cancelado IS TRUE OR NEW.status = 'cancelada' THEN RETURN NEW; END IF; SELECT c.status::text INTO v_status FROM public.colaboradores c WHERE c.id = NEW.colaborador_id; IF v_status = 'desligado' THEN RAISE EXCEPTION 'Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas' USING ERRCODE = 'check_violation'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas"
+    ],
+    "tables": [
+     "colaboradores",
+     "v_status"
+    ]
+   },
    "fn_trigger_whatsapp_on_event": {
     "args": "",
     "returns": "?",
@@ -260914,6 +261035,11 @@
     "function": "calendario_horas_uteis_entre",
     "msg": "calendario_horas_uteis_entre: intervalo passa de 10 anos",
     "src": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql"
+   },
+   {
+    "function": "ferias_exigir_vinculo_ativo",
+    "msg": "Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas",
+    "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
    },
    {
     "function": "_purge_audit_log_internal",
@@ -275965,7 +276091,9 @@
    "supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.verify.sql",
    "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
    "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
+   "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
+   "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
    "supabase/rebaseline/20260902_secdef_authz_remediation.sql",
@@ -288980,6 +289108,30 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "medidas_analytics_reincidencia",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "medidas_analytics_reincidencia",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ferias_exigir_vinculo_ativo",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql"
    },
    {
     "kind": "revoke",
@@ -304625,7 +304777,7 @@
   },
   "src/calculators/beneficios.ts": {
    "path": "src/calculators/beneficios.ts",
-   "lines": 219,
+   "lines": 232,
    "exports": [
     "interface ParamsDecimo13",
     "function calcularDecimo13",
@@ -304671,8 +304823,8 @@
     },
     {
      "name": "calcularFerias",
-     "params": "salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0",
-     "body": "const valorDiario = salarioBase / 30; const valorFerias = roundCents(valorDiario * diasFerias); const tercoConstitucional = roundCents(valorFerias / 3); const valorAbono = roundCents(valorDiario * diasAbono); const tercoAbono = roundCents(valorAbono / 3); const bruto = somaCents(valorFerias, tercoConstitucional, valorAbono, tercoAbono); // Férias têm tributação separada (exclusiva na fonte); o abono não incide const baseTributavel = somaCents(valorFerias, tercoConstitucional); const inss = calcu …"
+     "params": "salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0, emDobra = false",
+     "body": "const valorDiario = salarioBase / 30; const valorFerias = roundCents(valorDiario * diasFerias); const tercoConstitucional = roundCents(valorFerias / 3); const valorAbono = roundCents(valorDiario * diasAbono); const tercoAbono = roundCents(valorAbono / 3); const dobraFerias = emDobra ? valorFerias : 0; const dobraTerco = emDobra ? tercoConstitucional : 0; const bruto = somaCents(valorFerias, tercoConstitucional, dobraFerias, dobraTerco, valorAbono, tercoAbono); // Férias têm tributação separada ( …"
     },
     {
      "name": "calcularHorasExtrasComDsr",
@@ -305255,6 +305407,28 @@
     "calcularDSR unificado (Passo 46)",
     "mesma fórmula para total=%s diasUteis=%s domingos=%s",
     "beneficios tambem devolve 0 para total negativo"
+   ]
+  },
+  "src/calculators/__tests__/ferias-dobra-137.test.ts": {
+   "path": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "doc": "Etapa 128 do QA (RN-22 / art. 137 CLT): período aquisitivo em dobra paga o dobro das férias e do 1/3; o abono pecuniário (art. 143) não entra na dobra.",
+   "calc_fns": [
+    {
+     "name": "round2",
+     "params": "n: number",
+     "body": "Math.round((n + Number.EPSILON) * 100) / 100;"
+    }
+   ],
+   "tests": [
+    "férias em dobra — art. 137 da CLT",
+    "sem a flag o resultado é o de sempre (dobra zero)",
+    "com a flag, férias e 1/3 dobram e o bruto vira 8.000",
+    "INSS e IRRF incidem sobre a base dobrada",
+    "o abono pecuniário não dobra",
+    "o wrapper da tela repassa a flag do período aquisitivo",
+    "o valor pago é o que fecha com a fórmula da edge"
    ]
   },
   "src/calculators/__tests__/ferias-paridade-115.test.ts": {
@@ -323212,7 +323386,7 @@
   },
   "src/components/ferias/FeriasForm.tsx": {
    "path": "src/components/ferias/FeriasForm.tsx",
-   "lines": 342,
+   "lines": 349,
    "exports": [
     "function FeriasForm"
    ],
@@ -370981,7 +371155,7 @@
   },
   "src/utils/calculoFerias.ts": {
    "path": "src/utils/calculoFerias.ts",
-   "lines": 56,
+   "lines": 70,
    "exports": [
     "interface CalculoFeriasParams",
     "interface CalculoFeriasResult",
@@ -377297,7 +377471,7 @@
   },
   "supabase/functions/calcular-ferias/index.ts": {
    "path": "supabase/functions/calcular-ferias/index.ts",
-   "lines": 242,
+   "lines": 257,
    "tables": [
     {
      "table": "colaboradores",
@@ -377331,6 +377505,7 @@
      "data_fim",
      "data_inicio",
      "dias_direito",
+     "em_dobra",
      "faltas_periodo"
     ],
     "registros_ponto": [
@@ -391722,10 +391897,32 @@
    "lines": 45,
    "uses_service_role": true
   },
+  "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql": {
+   "path": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
+   "lines": 171,
+   "role_checks": [
+    "admin",
+    "rh"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql": {
+   "path": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql",
+   "lines": 20
+  },
   "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql": {
    "path": "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
    "lines": 70,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql": {
+   "path": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
+   "lines": 94,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql": {
+   "path": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql",
+   "lines": 59
   },
   "supabase/rebaseline/20260831_security_remediation.sql": {
    "path": "supabase/rebaseline/20260831_security_remediation.sql",
@@ -392126,10 +392323,55 @@
   }
  },
  "git": {
-  "sha": "bea72380b7716a2d9edd5db30612452bbc3194f4",
+  "sha": "47cfb03045e2f85063cf1ac6760f045281e9fcb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "47cfb03",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)",
+    "files": [
+     "src/calculators/__tests__/ferias-dobra-137.test.ts",
+     "src/calculators/beneficios.ts",
+     "src/components/ferias/FeriasForm.tsx",
+     "src/utils/calculoFerias.ts",
+     "supabase/functions/calcular-ferias/index.ts"
+    ]
+   },
+   {
+    "sha": "ff167eb",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
+     "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql"
+    ]
+   },
+   {
+    "sha": "d9bb235",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "🔒 CRÍTICO: corrige leak cross-tenant em medidas_analytics_reincidencia (#1355)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
+     "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql"
+    ]
+   },
+   {
+    "sha": "89ee050",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix: gate de sidecar nao trata o command tag DO como assercao (#1380)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml"
+    ]
+   },
    {
     "sha": "bea7238",
     "date": "2026-12-11",
@@ -392472,64 +392714,28 @@
      "src/hooks/useESocialPendencias.ts",
      "src/pages/ESocialPage.tsx"
     ]
-   },
-   {
-    "sha": "b958570",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)",
-    "files": [
-     "docs/ANALISE_FUNCIONALIDADES_PENDENTES.md",
-     "scripts/audit-security-config.mjs",
-     "src/services/__tests__/pushNotificationService.test.ts",
-     "src/services/pushNotificationService.ts",
-     "supabase/config.toml",
-     "supabase/functions/webpush-key/index.ts"
-    ]
-   },
-   {
-    "sha": "c424227",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "test(hooks): restaura cobertura do useLocalStorage (resgate da #1090) (#1320)",
-    "files": [
-     "src/hooks/__tests__/useLocalStorage.test.ts"
-    ]
-   },
-   {
-    "sha": "b49c149",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)",
-    "files": [
-     "package.json",
-     "scripts/deploy-functions-novo-projeto.sh",
-     "scripts/tests/deploy-token-pat.test.sh"
-    ]
-   },
-   {
-    "sha": "fa7195e",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(healthcheck): preflight da bridge com o Origin do app vira canario (W97) (#1318)",
-    "files": [
-     "scripts/healthcheck.sh",
-     "scripts/tests/healthcheck-bridge-cors.test.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    10
    ],
    [
     ".github/workflows/canonical-migrations.yml",
-    3
+    6
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
     3
+   ],
+   [
+    "src/utils/calculoFerias.ts",
+    2
+   ],
+   [
+    "supabase/functions/calcular-ferias/index.ts",
+    2
    ],
    [
     "src/services/esocialService.ts",
@@ -392560,43 +392766,35 @@
     2
    ],
    [
-    "package.json",
-    2
+    "src/calculators/__tests__/ferias-dobra-137.test.ts",
+    1
+   ],
+   [
+    "src/calculators/beneficios.ts",
+    1
+   ],
+   [
+    "src/components/ferias/FeriasForm.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql",
+    1
    ],
    [
     "supabase/functions/ingest-ponto-rep/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
-    1
-   ],
-   [
-    "src/pages/FeriasPage.tsx",
-    1
-   ],
-   [
-    "src/utils/__tests__/calculoFerias.test.ts",
-    1
-   ],
-   [
-    "src/utils/calculoFerias.ts",
-    1
-   ],
-   [
-    "src/pages/AvaliacaoPage.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261203330000_colaboradores_projecao_pii_por_papel.sql",
-    1
-   ],
-   [
-    "deno.lock",
-    1
-   ],
-   [
-    "src/components/esocial/tabs.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bea72380b7` · branch `main` · 2026-12-11 11:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47cfb03045` · branch `main` · 2026-12-11 11:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -722,6 +722,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | admissao_tokens_set_hash | BEFORE INSERT OR UPDATE OF TOKEN | `admissao_tokens` | `_admissao_tokens_set_hash` |  |
 | whatsapp_config_protege_segredo | BEFORE INSERT OR UPDATE | `whatsapp_config` | `whatsapp_config_protege_segredo` |  |
 | trg_auditoria_logs_mask_sensitive | BEFORE INSERT | `auditoria_logs` | `mask_sensitive_audit_data` |  |
+| trg_ferias_exigir_vinculo_ativo | BEFORE INSERT OR UPDATE | `ferias` | `ferias_exigir_vinculo_ativo` |  |
 | ajuste_ponto_status_transition | BEFORE UPDATE OF "STATUS" | `solicitacoes_ajuste_ponto` | `trg_ajuste_ponto_status_transition` |  |
 | audit_admissoes | AFTER INSERT OR DELETE OR UPDATE | `admissoes` | `log_audit_change` |  |
 | audit_afastamentos | AFTER INSERT OR DELETE OR UPDATE | `afastamentos` | `log_audit_change` |  |
@@ -922,8 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_folha_assinaturas_no_delete | BEFORE DELETE | `folha_assinaturas` | `audit_log_append_only` |  |
 | trg_folha_assinaturas_no_update | BEFORE UPDATE | `folha_assinaturas` | `audit_log_append_only` |  |
 | trg_folha_auditoria_append_only | BEFORE DELETE OR UPDATE | `folha_auditoria` | `audit_log_append_only` |  |
-| trg_folha_auditoria_no_delete | BEFORE DELETE | `folha_auditoria` | `audit_log_append_only` |  |
-| … +177 linhas — lista completa em `context.json` | | | | |
+| … +178 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1129,6 +1129,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: prazo passa de 10 anos | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `calendario_horas_uteis_entre` | calendario_horas_uteis_entre: expediente inválido (% a %) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `calendario_horas_uteis_entre` | calendario_horas_uteis_entre: intervalo passa de 10 anos | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
+| `ferias_exigir_vinculo_ativo` | Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas | `supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql` |
 | `_purge_audit_log_internal` | Retenção mínima de 30 dias | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `admin_list_security_definer_rpcs` | access denied | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `admin_list_user_roles` | Apenas administradores podem listar papéis de usuário | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -1228,8 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `impedir_alteracao_desligamento_homologado` | Desligamento homologado/pago imutavel. | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `impedir_alteracao_documento_assinado` | Documento assinado digitalmente é imutável (MP 2.200-2/2001 - ICP-Brasil). Cancele oficialmente e emita novo documento. | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `impedir_alteracao_documento_assinado` | Transição inválida em documento assinado. Permitido apenas: cancelado. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_epi_entrega_assinada` | Entrega de EPI assinada é imutável (NR-6). Registre nova entrega/devolução em vez de alterar. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +219 linhas — lista completa em `context.json` | | |
+| … +220 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2968,9 +2968,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   bruto: number; inss: number; irrf: number; fgts: number; liquido: number; mensagem?: string;
   ```
-- **calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0)** — `src/calculators/beneficios.ts`
+- **calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0, emDobra = false)** — `src/calculators/beneficios.ts`
   ```
-  const valorDiario = salarioBase / 30; const valorFerias = roundCents(valorDiario * diasFerias); const tercoConstitucional = roundCents(valorFerias / 3); const valorAbono = roundCents(valorDiario * diasAbono); const tercoAbono = roundCents(valorAbono / 3); const bruto = somaCents(valorFerias, tercoConstitucional, valorAbono, tercoAbono); // Férias têm tributação separada (exclusiva na fonte); o abono não incide const baseTributavel = somaCents(valorFerias, tercoConstitucional); const inss = calcu …
+  const valorDiario = salarioBase / 30; const valorFerias = roundCents(valorDiario * diasFerias); const tercoConstitucional = roundCents(valorFerias / 3); const valorAbono = roundCents(valorDiario * diasAbono); const tercoAbono = roundCents(valorAbono / 3); const dobraFerias = emDobra ? valorFerias : 0; const dobraTerco = emDobra ? tercoConstitucional : 0; const bruto = somaCents(valorFerias, tercoConstitucional, dobraFerias, dobraTerco, valorAbono, tercoAbono); // Férias têm tributação separada ( …
   ```
 - **calcularHorasExtrasComDsr(salarioBase: number, horasExtras50 = 0, horasExtras100 = 0, jornadaMensal = 220, diasUteis = 26, domingosEFeriados = 4)** — `src/calculators/beneficios.ts`
   ```
@@ -6141,11 +6141,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/migrations/20261113000000_remediate_rv04_missing_rpcs.sql` |
 | `rh` | `supabase/migrations/20261113000000_remediate_rv04_missing_rpcs.sql` |
 | `admin` | `supabase/migrations/20261121220000_ponto_rep_coletores_admin.sql` |
+| `admin` | `supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql` |
+| `rh` | `supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql` |
 | `admin` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12307 testes em 1073 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12314 testes em 1074 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6449,7 +6451,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useCalcular13Salario.test.tsx` | 12 | useCalcular13Salario · initial state: loading=false, resultado=null · exposes calcular function · sets loading=true while calculating … |
 | `src/hooks/__tests__/useDocumentOCR.test.ts` | 12 | useDocumentOCR · starts with isProcessing false · returns processDocument function · sets isProcessing true during processing … |
 | `src/hooks/__tests__/useGenericCrud.test.ts` | 12 | useGenericCrud · passes queryKey and queryFn to useQuery · exposes items from query data · exposes total from query data … |
-| … +773 linhas — lista completa em `context.json` | | |
+| … +774 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

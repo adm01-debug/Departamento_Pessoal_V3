@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1121,
+ "total": 1122,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1073
+  "unit": 1074
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 920
+   "arquivos": 921
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -718,6 +718,16 @@
     "src/calculators/trabalhistas.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/calculators/__tests__/ferias-dobra-137.test.ts",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/calculators/beneficios.ts",
+    "src/utils/calculoFerias.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/calculators/__tests__/ferias-paridade-115.test.ts",
@@ -10421,7 +10431,7 @@
   "scripts/validate-canonical-db-url.mjs": 1,
   "src/calculators/adicionalNoturno.ts": 1,
   "src/calculators/auditHelper.ts": 1,
-  "src/calculators/beneficios.ts": 6,
+  "src/calculators/beneficios.ts": 7,
   "src/calculators/folhaCompleta.ts": 1,
   "src/calculators/impostos.ts": 5,
   "src/calculators/index.ts": 1,
@@ -11277,7 +11287,7 @@
   "src/utils/afastamentoPDF.ts": 1,
   "src/utils/auditLogger.ts": 2,
   "src/utils/avisoFeriasPDF.ts": 1,
-  "src/utils/calculoFerias.ts": 1,
+  "src/utils/calculoFerias.ts": 2,
   "src/utils/cofreLocal.ts": 1,
   "src/utils/comunicadoFeriasColetivasPDF.ts": 1,
   "src/utils/csv.ts": 1,
