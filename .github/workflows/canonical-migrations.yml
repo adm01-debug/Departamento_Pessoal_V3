@@ -476,6 +476,14 @@ jobs:
           #  - 20261207120000_calendario_dias_e_horas_uteis: RB-005 (DEC-02
           #    aprovada pelo dono em 06/12/2026) — DP V3 como fonte única de
           #    calendário/horas úteis para prazos e SLAs do ecossistema.
+          #
+          # LOTE 11/12/2026: etapa 138 do QA (docs/qa/04-PLANO.md) — RN-21.
+          #  - 20261211080000_ferias_exigir_vinculo_ativo: gatilho BEFORE
+          #    INSERT OR UPDATE em public.ferias que bloqueia qualquer
+          #    escrita (aprovação, agendamento, cálculo) para colaborador
+          #    desligado, com exceção explícita de cancelamento. Fecha em
+          #    banco o que feriasService.exigirVinculoAtivo já garante no
+          #    serviço (aprovar/aprovarGestor/aprovarRH).
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -522,7 +530,8 @@ jobs:
                       20261206230000_banco_horas_config_empresa_unica.sql \
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261210060000_medidas_analytics_reincidencia_tenant_scope.sql \
-                      20261210233000_mcp_query_sql_somente_leitura.sql
+                      20261210233000_mcp_query_sql_somente_leitura.sql \
+                      20261211080000_ferias_exigir_vinculo_ativo.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
