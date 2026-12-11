@@ -545,6 +545,8 @@ jobs:
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261207130000_promo_eventos_kit.sql \
                       20261207130100_colaborador_eventos_e_leitura.sql \
+                      20261207104000_fix_purge_old_records_row_count.sql \
+                      20261207105000_retencao_logs_ampliar_config.sql \
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209130000_indices_fks_sem_indice.sql \
                       20261209130100_drop_indices_duplicados.sql \
