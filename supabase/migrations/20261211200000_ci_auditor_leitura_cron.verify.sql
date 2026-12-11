@@ -1,4 +1,5 @@
--- Sidecar de verificacao da 20261207120000.
+-- Sidecar de verificacao da 20261211200000 (renomeada de 20261207120000 para
+-- evitar colisao de versao no ledger com 20261207120000_calendario_dias_e_horas_uteis.sql).
 -- Roda no fim da transacao do apply/verify, com o mesmo role admin: as funcoes
 -- has_*_privilege e os catalogos respondem mesmo que este role nao seja o dono
 -- das views.
