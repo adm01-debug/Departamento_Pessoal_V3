@@ -155,9 +155,9 @@ serve(async (req: Request): Promise<Response> => {
       // Etapa 243: leitura paginada (`.order('id')` é obrigatório para o range
       // não repetir nem pular linhas). Sem isso, acima de 1000 funcionários do
       // coletor ou 1000 colaboradores o vínculo ficava incompleto sem aviso.
-      const semVinculo = await paginar<{ id: string } & FuncionarioEnvio>(
+      const semVinculo = await paginar<{ id: string; empresa_id: string; dispositivo_id: string } & FuncionarioEnvio>(
         (inicio, fim) => admin.from('ponto_rep_funcionarios')
-          .select('id, codigo, nome, matricula, cpf, pis, situacao, empresa_codigo, horario_codigo, data_admissao, data_desligamento')
+          .select('id, empresa_id, dispositivo_id, codigo, nome, matricula, cpf, pis, situacao, empresa_codigo, horario_codigo, data_admissao, data_desligamento')
           .eq('dispositivo_id', dispositivoId).is('colaborador_id', null).order('id').range(inicio, fim),
         'pendentes de vinculo',
       );
@@ -168,19 +168,60 @@ serve(async (req: Request): Promise<Response> => {
             .select('id, cpf, pis_pasep, matricula').eq('empresa_id', empresaId).order('id').range(inicio, fim),
           'colaboradores',
         );
+        // Etapa 243: um UPDATE por funcionário virava uma viagem de rede por
+        // linha. O array é montado no laço e gravado de 500 em 500 por
+        // upsert(onConflict: 'id'). `empresa_id`/`dispositivo_id`/`codigo` vão
+        // junto porque são NOT NULL sem default -- se o id tiver sumido no
+        // meio do lote, o upsert recai num INSERT, não pode faltar coluna.
+        const vinculos: Array<{
+          id: string;
+          empresa_id: string;
+          dispositivo_id: string;
+          codigo: number;
+          colaborador_id: string;
+          vinculo_metodo: string;
+          vinculado_em: string;
+        }> = [];
         for (const { id, ...func } of semVinculo) {
           const achado = vincular(func, colaboradores);
           if (!achado) continue;
-          const { error } = await admin.from('ponto_rep_funcionarios')
-            .update({ colaborador_id: achado.colaborador_id, vinculo_metodo: achado.metodo, vinculado_em: agora })
-            .eq('id', id).is('colaborador_id', null);
+          vinculos.push({
+            id,
+            empresa_id: func.empresa_id,
+            dispositivo_id: func.dispositivo_id,
+            codigo: func.codigo,
+            colaborador_id: achado.colaborador_id,
+            vinculo_metodo: achado.metodo,
+            vinculado_em: agora,
+          });
+        }
+        const LOTE_VINCULO = 500;
+        for (let inicio = 0; inicio < vinculos.length; inicio += LOTE_VINCULO) {
+          const lote = vinculos.slice(inicio, inicio + LOTE_VINCULO);
+          const { error } = await admin.from('ponto_rep_funcionarios').upsert(lote, { onConflict: 'id' });
           // 23505 = colaborador já vinculado a outro funcionario_codigo
           // (ux_ponto_rep_funcionarios_colaborador_por_empresa, dentro do
-          // próprio lote ou de um anterior): fica pendente, não aborta o
-          // lote -- é ambiguidade real (código reaproveitado), não erro.
-          if (classificaErroVinculo(error) === 'ambiguidade') continue;
+          // próprio lote ou de um anterior): é ambiguidade real (código
+          // reaproveitado), não erro. Em lote o conflito derruba o lote
+          // inteiro, então este pedaço volta a ser gravado linha por linha
+          // para que só os ambíguos fiquem pendentes.
+          if (classificaErroVinculo(error) === 'ambiguidade') {
+            for (const linha of lote) {
+              const { error: erroLinha } = await admin.from('ponto_rep_funcionarios')
+                .update({
+                  colaborador_id: linha.colaborador_id,
+                  vinculo_metodo: linha.vinculo_metodo,
+                  vinculado_em: linha.vinculado_em,
+                })
+                .eq('id', linha.id).is('colaborador_id', null);
+              if (classificaErroVinculo(erroLinha) === 'ambiguidade') continue;
+              if (erroLinha) throw new Error(`vinculo: ${erroLinha.code ?? 'erro'}`);
+              pendentesVinculo -= 1;
+            }
+            continue;
+          }
           if (error) throw new Error(`vinculo: ${error.code ?? 'erro'}`);
-          pendentesVinculo -= 1;
+          pendentesVinculo -= lote.length;
         }
       }
 

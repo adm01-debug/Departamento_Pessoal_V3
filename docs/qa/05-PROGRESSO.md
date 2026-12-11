@@ -918,7 +918,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência: verificada na `main` em 09/12/2026 (commit `1a95d96487`, PR #1123) — `supabase/functions/backup-automatico/index.ts:14` importa `buildPart, deveParar` de `backupParts.ts`; a leitura passou a ser paginada por tabela (`.limit(BACKUP_PAGE_SIZE)`, `:206`), o laço corta pelo teto de bytes (`deveParar(bytesTotal)`, `:191`) e cada tabela é gravada como parte própria via `buildPart` (`:216`), sem montar o snapshot inteiro em memória. `backupParts.ts` define o teto (`BACKUP_MAX_BYTES`, `:15`). Teste Deno `backupParts.test.ts` → 11 passed, 0 failed.
-- [ ] **243** — Paginar o vínculo automático de ingest-ponto-rep e trocar o UPDATE por iteração por gravação em lote — onda 6 — média — merge direto — depende de: 237, 238
+- [x] **243** — Paginar o vínculo automático de ingest-ponto-rep e trocar o UPDATE por iteração por gravação em lote — onda 6 — média — merge direto — depende de: 237, 238
   - evidência:
 - [x] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
   - evidência: verificada na `main` em 09/12/2026 (commit `e641606ec1`, PR #1095) — `supabase/functions/folha-metrics/index.ts:109`, `:120` e `:143` usam `.select('id', { count: 'exact', head: true })` em paralelo, então auditoria, idempotência e as demais agregações voltam como `count` do Postgres: nenhuma linha é baixada para contar em JavaScript. A solução ficou no caminho sem DDL do plano (função/view de contagem não foi necessária).
