@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5dafb337acab6e5edad3e4b516f7d110e6f8f695",
+  "commit": "fed3a7bc6f312004a9ab863e605bdae5a8c08092",
   "branch": "main",
-  "data_commit": "2026-12-11T09:27:09-03:00",
+  "data_commit": "2026-12-11T09:47:31-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "fed3a7b",
+    "data": "2026-12-11",
+    "assunto": "fix(sidecars): sst_incidentes_extintores obedece contrato de saida do apply (#1393)"
+   },
    {
     "sha": "5dafb33",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "63eef5a",
     "data": "2026-12-10",
     "assunto": "fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)"
-   },
-   {
-    "sha": "efe3700",
-    "data": "2026-12-09",
-    "assunto": "feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)"
    }
   ],
   "arquivos_mudados_7d": 1500,
@@ -242,10 +242,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 8
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
     "mudancas": 8
    },
    {

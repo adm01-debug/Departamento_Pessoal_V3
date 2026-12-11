@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5dafb337acab6e5edad3e4b516f7d110e6f8f695` (2026-12-11T09:27:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fed3a7bc6f312004a9ab863e605bdae5a8c08092` (2026-12-11T09:47:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -421,7 +421,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35564 nós · 81073 arestas · 3286 comunidades · grafo do commit `5dafb337`
+- 35564 nós · 81073 arestas · 3286 comunidades · grafo do commit `fed3a7bc`
 - comunidades maiores: @tanstack/react-query (803), lucide-react (634), button.tsx (550), vitest (495), 20260831_corrected_public.sql (492), cn (481), canonical_schema.sql (480), ref_node_fs (378), contract.ts (309), react (189), TreinamentosPage.tsx (185), entradaCard (171)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -438,10 +438,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (10)
 - .github/workflows/ci.yml (9)
 - src/schemas/tableColumns.ts (9)
-- supabase/functions/ingest-ponto-rep/index.ts (9)
 - src/pages/DashboardPage.tsx (8)
 - src/pages/LGPDPage.tsx (8)
 - supabase/functions/calcular-folha/index.ts (8)
+- supabase/functions/external-db-bridge/validation.ts (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -698,6 +698,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `fed3a7b` fix(sidecars): sst_incidentes_extintores obedece contrato de saida do apply (#1393)
 - 2026-12-11 `5dafb33` fix(sidecars): certificados espera 4 policies, nao 5 (#1389)
 - 2026-12-11 `96206cf` fix(scripts): testes removem o banco junto com o container (#1390)
 - 2026-12-11 `9d657d3` fix: desabilita trigger de transicao de status durante regularizacao do ferias.pendente (#1391)
@@ -712,7 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `cd72f05` fix: corrige card de calculo de ferias que nao exibia valores do servidor (#1384)
 - 2026-12-10 `0980916` fix: tira o polling de 30s das permissoes de aprovacao da Avaliacao (#1382)
 - 2026-12-10 `04ed7c7` fix: guarda o COMMENT ON POLICY da 20261203330000 com IF EXISTS (#1375)
-- 2026-12-10 `8b05eaa` docs(qa): marca no progresso as etapas ja entregues na main (#1378)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
