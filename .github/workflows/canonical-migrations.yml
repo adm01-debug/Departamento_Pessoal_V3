@@ -560,7 +560,8 @@ jobs:
                       20261210060000_medidas_analytics_reincidencia_tenant_scope.sql \
                       20261210233000_mcp_query_sql_somente_leitura.sql \
                       20261211080000_ferias_exigir_vinculo_ativo.sql \
-                      20261211100000_ferias_regulariza_status_pendente_legado.sql
+                      20261211100000_ferias_regulariza_status_pendente_legado.sql \
+                      20261211160000_fix_rpc_colaboradores_rh_volatile.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
