@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "47cfb03045e2f85063cf1ac6760f045281e9fcb0",
+  "commit": "9b080456069710f3a54d6b1daa52d53d313ee09e",
   "branch": "main",
-  "data_commit": "2026-12-11T08:20:45-03:00",
+  "data_commit": "2026-12-11T08:42:23-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9b08045",
+    "data": "2026-12-11",
+    "assunto": "fix: 3 sidecars do lote canonico passam a obedecer o contrato de saida (#1387)"
+   },
+   {
+    "sha": "14afab0",
+    "data": "2026-12-11",
+    "assunto": "fix: corrige contrato do gate de sidecar e regulariza ferias.status legado (#1388)"
+   },
    {
     "sha": "47cfb03",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "2b4a1fc",
     "data": "2026-12-09",
     "assunto": "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)"
-   },
-   {
-    "sha": "ce49ce0",
-    "data": "2026-12-09",
-    "assunto": "docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)"
-   },
-   {
-    "sha": "c20d754",
-    "data": "2026-12-09",
-    "assunto": "fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)"
    }
   ],
-  "arquivos_mudados_7d": 1497,
+  "arquivos_mudados_7d": 1499,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "package.json",
@@ -215,10 +215,6 @@
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -234,12 +230,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 10
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5096,
+  "arquivos_total": 5098,
   "arquivos_codigo": 2948,
   "linhas_codigo": 573599,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 157,
   "edge_functions": 74,
   "tabelas": 447,
-  "migrations": 1386,
+  "migrations": 1388,
   "cron_jobs": 43,
   "testes": 1122,
   "workflows": 21,

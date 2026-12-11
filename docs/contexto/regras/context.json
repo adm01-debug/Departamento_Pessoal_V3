@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "47cfb03045e2f85063cf1ac6760f045281e9fcb0",
+  "sha": "9b080456069710f3a54d6b1daa52d53d313ee09e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 11:41 UTC",
-  "files_total": 5112,
-  "code_files": 4409,
-  "code_lines": 656723
+  "generated_at": "2026-12-11 11:48 UTC",
+  "files_total": 5114,
+  "code_files": 4411,
+  "code_lines": 656873
  },
  "version": "1.3.2",
- "facts_hash": "756c8a83a5ff902b",
+ "facts_hash": "be580b0a604e50e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -392,7 +392,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1463,
+   ".sql": 1465,
    ".ts": 1336,
    ".tsx": 1301,
    ".mjs": 277,
@@ -75522,6 +75522,8 @@
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql",
+   "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
+   "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.verify.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
@@ -110781,8 +110783,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1386,
-   "lines": 96994,
+   "files": 1388,
+   "lines": 97144,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -391747,7 +391749,7 @@
   },
   "supabase/migrations/20261203270000_esocial_eventos_check_tipo.verify.sql": {
    "path": "supabase/migrations/20261203270000_esocial_eventos_check_tipo.verify.sql",
-   "lines": 26
+   "lines": 51
   },
   "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql": {
    "path": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql",
@@ -391756,7 +391758,7 @@
   },
   "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.verify.sql": {
    "path": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.verify.sql",
-   "lines": 46
+   "lines": 63
   },
   "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql": {
    "path": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
@@ -391765,7 +391767,7 @@
   },
   "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.verify.sql": {
    "path": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.verify.sql",
-   "lines": 24
+   "lines": 57
   },
   "supabase/migrations/20261203300000_auditoria_logs_mascarar_pii.sql": {
    "path": "supabase/migrations/20261203300000_auditoria_logs_mascarar_pii.sql",
@@ -391923,6 +391925,14 @@
   "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql": {
    "path": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql",
    "lines": 59
+  },
+  "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql": {
+   "path": "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
+   "lines": 48
+  },
+  "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.verify.sql": {
+   "path": "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.verify.sql",
+   "lines": 27
   },
   "supabase/rebaseline/20260831_security_remediation.sql": {
    "path": "supabase/rebaseline/20260831_security_remediation.sql",
@@ -392323,10 +392333,32 @@
   }
  },
  "git": {
-  "sha": "47cfb03045e2f85063cf1ac6760f045281e9fcb0",
+  "sha": "9b080456069710f3a54d6b1daa52d53d313ee09e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9b08045",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix: 3 sidecars do lote canonico passam a obedecer o contrato de saida (#1387)",
+    "files": [
+     "supabase/migrations/20261203270000_esocial_eventos_check_tipo.verify.sql",
+     "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.verify.sql",
+     "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.verify.sql"
+    ]
+   },
+   {
+    "sha": "14afab0",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix: corrige contrato do gate de sidecar e regulariza ferias.status legado (#1388)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
+     "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.verify.sql"
+    ]
+   },
    {
     "sha": "47cfb03",
     "date": "2026-12-11",
@@ -392678,42 +392710,6 @@
      "src/services/ponto/espelhosAssinadosService.ts",
      "supabase/functions/external-db-bridge/validation.ts"
     ]
-   },
-   {
-    "sha": "04e4b3f",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)",
-    "files": [
-     "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
-     "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
-     "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
-     "src/components/medidas-disciplinares/MedidaFormFields.tsx",
-     "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
-     "src/components/medidas-disciplinares/MedidaIntegracoesDialog.tsx",
-     "src/components/medidas-disciplinares/MedidasKanban.tsx",
-     "src/components/medidas-disciplinares/MedidasTable.tsx",
-     "src/components/medidas-disciplinares/index.ts",
-     "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
-     "src/hooks/useMedidaIntegracoes.ts",
-     "src/pages/MedidasDisciplinaresPage.tsx",
-     "src/pages/__tests__/MedidasAbrirDocumento.test.tsx",
-     "src/schemas/medidasIntegracao.ts",
-     "src/services/medidasDisciplinaresService.ts",
-     "src/types/medidasDisciplinares.ts"
-    ]
-   },
-   {
-    "sha": "4e2c530",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)",
-    "files": [
-     "src/components/__tests__/ESocialPendenciasCard.test.tsx",
-     "src/components/esocial/ESocialPendenciasCard.tsx",
-     "src/hooks/useESocialPendencias.ts",
-     "src/pages/ESocialPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -392723,7 +392719,7 @@
    ],
    [
     ".github/workflows/canonical-migrations.yml",
-    6
+    7
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
@@ -392750,10 +392746,6 @@
     2
    ],
    [
-    "src/components/__tests__/ESocialPendenciasCard.test.tsx",
-    2
-   ],
-   [
     "src/schemas/tableColumns.ts",
     2
    ],
@@ -392764,6 +392756,26 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261203270000_esocial_eventos_check_tipo.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.verify.sql",
+    1
    ],
    [
     "src/calculators/__tests__/ferias-dobra-137.test.ts",
@@ -392779,22 +392791,6 @@
    ],
    [
     "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql",
-    1
-   ],
-   [
-    "supabase/functions/ingest-ponto-rep/index.ts",
     1
    ]
   ]
