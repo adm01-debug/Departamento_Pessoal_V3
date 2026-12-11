@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "43cdd6c216d39e80b83ecee4bfd07ad06d38f8d4",
+  "sha": "53d08050c170e82a4602c039996a0b67ae8303dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 17:32 UTC",
+  "generated_at": "2026-12-11 17:41 UTC",
   "files_total": 5226,
   "code_files": 4520,
   "code_lines": 669157
@@ -398938,10 +398938,29 @@
   }
  },
  "git": {
-  "sha": "43cdd6c216d39e80b83ecee4bfd07ad06d38f8d4",
+  "sha": "53d08050c170e82a4602c039996a0b67ae8303dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "53d0805",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "sha": "99cec24",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)",
+    "files": [
+     ".github/workflows/canonical-probes.yml",
+     ".github/workflows/canonical-sql-diag.yml"
+    ]
+   },
    {
     "sha": "43cdd6c",
     "date": "2026-12-11",
@@ -399334,24 +399353,6 @@
     "files": [
      "supabase/migrations/20261203210700_treinamento_certificados_rls_por_empresa.verify.sql"
     ]
-   },
-   {
-    "sha": "96206cf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(scripts): testes removem o banco junto com o container (#1390)",
-    "files": [
-     "scripts/tests/migrations-p1-rotinas-agendadas.sh"
-    ]
-   },
-   {
-    "sha": "9d657d3",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: desabilita trigger de transicao de status durante regularizacao do ferias.pendente (#1391)",
-    "files": [
-     "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -399360,12 +399361,24 @@
     15
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
     "scripts/automation.config.json",
     2
    ],
    [
     ".gitleaks.toml",
     2
+   ],
+   [
+    ".github/workflows/canonical-probes.yml",
+    1
+   ],
+   [
+    ".github/workflows/canonical-sql-diag.yml",
+    1
    ],
    [
     ".github/workflows/e2e.yml",
@@ -399408,10 +399421,6 @@
     1
    ],
    [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
     "scripts/audit-cron-jobs.mjs",
     1
    ],
@@ -399425,14 +399434,6 @@
    ],
    [
     "scripts/tests/inventario-banco.test.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261211200000_ci_auditor_leitura_cron.verify.sql",
     1
    ]
   ]

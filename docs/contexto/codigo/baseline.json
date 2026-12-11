@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "43cdd6c216d39e80b83ecee4bfd07ad06d38f8d4",
+  "commit": "53d08050c170e82a4602c039996a0b67ae8303dc",
   "branch": "main",
-  "data_commit": "2026-12-11T14:14:22-03:00",
+  "data_commit": "2026-12-11T14:29:00-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "53d0805",
+    "data": "2026-12-11",
+    "assunto": "chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)"
+   },
+   {
+    "sha": "99cec24",
+    "data": "2026-12-11",
+    "assunto": "fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)"
+   },
    {
     "sha": "43cdd6c",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "1a87558",
     "data": "2026-12-11",
     "assunto": "ci(banco): inclui as 3 migrations do RB-006 no lote do canônico (#1372)"
-   },
-   {
-    "sha": "a00fdba",
-    "data": "2026-12-11",
-    "assunto": "feat(eventos): DP avisa quando colaborador entra, muda ou sai e passa a ser lido sem chave de administrador (RB-006) — l"
-   },
-   {
-    "sha": "1a1ec02",
-    "data": "2026-12-11",
-    "assunto": "chore(ci): registra indices_fks_sem_indice e drop_indices_duplicados na lista fechada (#1394)"
    }
   ],
-  "arquivos_mudados_7d": 1629,
+  "arquivos_mudados_7d": 1630,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "package.json",
@@ -212,6 +212,10 @@
    {
     "arquivo": "package-lock.json",
     "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
@@ -224,10 +228,6 @@
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",

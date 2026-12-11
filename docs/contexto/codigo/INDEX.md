@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `43cdd6c216d39e80b83ecee4bfd07ad06d38f8d4` (2026-12-11T14:14:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `53d08050c170e82a4602c039996a0b67ae8303dc` (2026-12-11T14:29:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -424,20 +424,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36016 nós · 81793 arestas · 3286 comunidades · grafo do commit `43cdd6c2`
+- 36016 nós · 81793 arestas · 3286 comunidades · grafo do commit `53d08050`
 - comunidades maiores: cn (631), lucide-react (566), button.tsx (529), 20260831_corrected_public.sql (492), useEmpresas (482), canonical_schema.sql (480), vitest (434), @tanstack/react-query (375), ref_node_fs (367), contract.ts (328), framer-motion (257), Plano Exaustivo de Correções e Melhorias — 100 Etapas (248)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (61)
-- .github/workflows/canonical-migrations.yml (40)
+- .github/workflows/canonical-migrations.yml (39)
 - package.json (19)
 - package-lock.json (13)
+- .github/workflows/ci.yml (11)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
 - src/pages/PontoPage.tsx (11)
 - src/services/edgeFunctionsService.ts (11)
-- .github/workflows/ci.yml (10)
 - scripts/automation.config.json (10)
 - src/integrations/supabase/types.ts (9)
 - src/pages/LGPDPage.tsx (9)
@@ -702,6 +702,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `53d0805` chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)
+- 2026-12-11 `99cec24` fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)
 - 2026-12-11 `43cdd6c` fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)
 - 2026-12-11 `0f37ed8` infra: resgata agendador-edge.yml da PR #1213 (etapa 094) — fila de notificações nunca disparava (#1363)
 - 2026-12-11 `1a3672d` fix: corrige 5 achados zizmor artipacked e documenta dispensa restante (etapa 294) (#1346)
@@ -715,8 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `431e9d6` fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no 
 - 2026-12-11 `8d34aa9` infra(db): indices sem FK e duplicados - familias ponto/folha/cadastro/sistema (etapas 232/233) (#1401)
 - 2026-12-11 `8cb89f1` fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)
-- 2026-12-11 `72397ad` fix(seguranca): RLS legado sem escopo - 4 correcoes (etapas 052x/231/232/235) (#1399)
-- 2026-12-11 `83c090a` fix(seguranca): revoga TRUNCATE de anon e authenticated em todas as tabelas de public (#1398)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
