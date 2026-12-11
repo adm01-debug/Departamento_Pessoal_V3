@@ -20,6 +20,8 @@ function setupListChain<T = unknown>(data: T[] | null, error: PostgrestErrorLike
   const chain: Record<string, unknown> = {};
   chain.eq = vi.fn().mockReturnValue(chain);
   chain.order = vi.fn().mockReturnValue(chain);
+  // Leitura paginada (etapa 248): o serviço agora chama .range(inicio, fim).
+  chain.range = vi.fn().mockReturnValue(chain);
   chain.then = (fn: (value: typeof response) => unknown) => Promise.resolve(response).then(fn);
   chain.catch = (fn: (reason: unknown) => unknown) => Promise.resolve(response).catch(fn);
   chain.finally = (fn: () => unknown) => Promise.resolve(response).finally(fn);
@@ -312,6 +314,51 @@ describe('avaliacaoService.listarFeedbacks', () => {
     const { chain } = setupListChain([]);
     await avaliacaoService.listarFeedbacks(EMPRESA_ID, 'col-1');
     expect(chain.eq).toHaveBeenCalledWith('avaliado_id', 'col-1');
+  });
+});
+
+describe('avaliacaoService.podeAprovarColaboradores (etapa 248)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('faz uma única RPC para todos os ids, sem repetir duplicados', async () => {
+    mockRpc.mockResolvedValue({
+      data: [
+        { colaborador_id: 'a', permitido: true },
+        { colaborador_id: 'b', permitido: false },
+      ],
+      error: null,
+    });
+
+    const mapa = await avaliacaoService.podeAprovarColaboradores(['b', 'a', 'b', ' ']);
+
+    expect(mockRpc).toHaveBeenCalledTimes(1);
+    expect(mockRpc).toHaveBeenCalledWith('pode_aprovar_colaboradores', { p_colaborador_ids: ['a', 'b'] });
+    expect(mapa).toEqual({ a: true, b: false });
+  });
+
+  it('id que a RPC não devolveu conta como não permitido', async () => {
+    mockRpc.mockResolvedValue({ data: [{ colaborador_id: 'a', permitido: true }], error: null });
+
+    const mapa = await avaliacaoService.podeAprovarColaboradores(['a', 'sumiu']);
+
+    expect(mapa).toEqual({ a: true, sumiu: false });
+  });
+
+  it('lista vazia não chama o banco', async () => {
+    const mapa = await avaliacaoService.podeAprovarColaboradores([]);
+
+    expect(mapa).toEqual({});
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('propaga erro da RPC', async () => {
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'permission denied' } });
+
+    await expect(avaliacaoService.podeAprovarColaboradores(['a'])).rejects.toMatchObject({
+      message: 'permission denied',
+    });
   });
 });
 
