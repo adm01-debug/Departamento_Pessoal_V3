@@ -3509,6 +3509,20 @@
    "src/services/lgpdService.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/lgpd/TrilhaAcessoPiiTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useEmpresas.ts",
+   "src/services/lgpd/trilhaAcessoPiiService.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/components/login/LockoutMessage.tsx": [
    "src/hooks/useSyncedState.ts"
   ],
@@ -7152,7 +7166,7 @@
    "src/components/admin/telemetry/TelemetryTable.tsx",
    "src/components/admin/telemetry/TelemetryTopOffenders.tsx",
    "src/components/ui/button.tsx",
-   "src/integrations/supabase/client.ts",
+   "src/services/telemetriaService.ts",
    "src/utils/csv.ts"
   ],
   "src/pages/AdministracaoPapeisPage.tsx": [
@@ -8321,6 +8335,7 @@
    "src/components/layout/index.ts",
    "src/components/lgpd/AlertasPiiPanel.tsx",
    "src/components/lgpd/RetencaoLogsPanel.tsx",
+   "src/components/lgpd/TrilhaAcessoPiiTab.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9690,6 +9705,11 @@
    "src/integrations/supabase/types.ts",
    "src/schemas/validate.ts"
   ],
+  "src/services/lgpd/trilhaAcessoPiiService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/utils/csv.ts"
+  ],
   "src/services/lgpdService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
@@ -9902,6 +9922,9 @@
    "src/integrations/supabase/database.types.ts",
    "src/schemas/referencias.ts",
    "src/schemas/validate.ts"
+  ],
+  "src/services/telemetriaService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/timelineService.ts": [
    "src/integrations/supabase/client.ts"
@@ -10116,6 +10139,25 @@
    "supabase/functions/_shared/resendDelivery.ts",
    "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sanitize.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/api.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/http.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
   ],
   "supabase/functions/_shared/rateLimit.ts": [
    "supabase/functions/_shared/contract.ts"
@@ -10371,6 +10413,13 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
+  "supabase/functions/colaboradores-api/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/colaboradores-api/logica.ts"
+  ],
+  "supabase/functions/colaboradores-api/logica.ts": [
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
   "supabase/functions/consultarCEP/index.ts": [
    "supabase/functions/_shared/cache.ts",
    "supabase/functions/_shared/contract.ts",
@@ -10406,10 +10455,14 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
+  "supabase/functions/disparo-webhooks/assinatura-envio.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+  ],
   "supabase/functions/disparo-webhooks/index.ts": [
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/outboundDelivery.ts",
-   "supabase/functions/_shared/safe-fetch.ts"
+   "supabase/functions/_shared/safe-fetch.ts",
+   "supabase/functions/disparo-webhooks/assinatura-envio.ts"
   ],
   "supabase/functions/distribuir-holerites/index.ts": [
    "supabase/functions/_shared/authz.ts",
@@ -10472,6 +10525,9 @@
    "supabase/functions/enviar-relatorio/dispatchPayload.ts",
    "supabase/functions/enviar-relatorio/internalDispatch.ts",
    "supabase/functions/enviar-relatorio/reportContent.ts"
+  ],
+  "supabase/functions/eventos-despachante/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
   ],
   "supabase/functions/exportacao/index.ts": [
    "supabase/functions/_shared/aal2.ts",

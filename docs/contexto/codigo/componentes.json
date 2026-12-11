@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 766,
+ "total": 767,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5334,6 +5334,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lgpd/TrilhaAcessoPiiTab.tsx",
+   "exports": [
+    "TrilhaAcessoPiiTab"
+   ],
+   "export_default": null,
+   "linhas": 345,
+   "dominio": "components/lgpd",
+   "hooks_locais": [
+    "useEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/login/LockoutMessage.tsx",
    "exports": [
     "LockoutMessage"
@@ -9130,7 +9146,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 271,
+   "usado_por": 272,
    "orfao": false
   },
   {
@@ -9145,7 +9161,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 452,
+   "usado_por": 453,
    "orfao": false
   },
   {
@@ -9180,7 +9196,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 329,
+   "usado_por": 330,
    "orfao": false
   },
   {
@@ -9502,7 +9518,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -9586,7 +9602,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 212,
+   "usado_por": 213,
    "orfao": false
   },
   {
@@ -9600,7 +9616,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 191,
+   "usado_por": 192,
    "orfao": false
   },
   {
@@ -9809,7 +9825,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 164,
+   "usado_por": 165,
    "orfao": false
   },
   {
@@ -9973,7 +9989,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 138,
+   "usado_por": 139,
    "orfao": false
   },
   {
@@ -10051,7 +10067,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 138,
+   "usado_por": 139,
    "orfao": false
   },
   {
@@ -10607,12 +10623,10 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 283,
+   "linhas": 278,
    "dominio": "pages",
    "hooks_locais": [],
-   "tabelas": [
-    "query_telemetry"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 2,
    "orfao": false
@@ -10762,7 +10776,7 @@
     "AvaliacaoPage"
    ],
    "export_default": "AvaliacaoPage",
-   "linhas": 1623,
+   "linhas": 1615,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11707,7 +11721,7 @@
     "LGPDPage"
    ],
    "export_default": "LGPDPage",
-   "linhas": 775,
+   "linhas": 786,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

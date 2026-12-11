@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 300,
+ "total": 301,
  "scripts": [
   {
    "arquivo": "scripts/_medir-cards.mjs",
@@ -1648,7 +1648,7 @@
   {
    "arquivo": "scripts/audit-security-config.mjs",
    "descricao": "* E-077 · Gate estático de configuração de segurança (sem acesso a banco).",
-   "linhas": 248,
+   "linhas": 252,
    "env": [
     "EXTRA_ALLOWED_LOCAL_PORTS"
    ],
@@ -1858,6 +1858,17 @@
    "env": [],
    "npm_scripts": [
     "build"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.mjs",
+   "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
+   "linhas": 89,
+   "env": [],
+   "npm_scripts": [
+    "lint:edge"
    ],
    "workflows": [],
    "orfao": false

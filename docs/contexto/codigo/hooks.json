@@ -2052,7 +2052,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 145,
+   "usado_por": 146,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",

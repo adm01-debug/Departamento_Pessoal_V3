@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a1ec02ad9` · branch `main` · 2026-12-11 14:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `424ca09069` · branch `main` · 2026-12-11 16:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -8,6 +8,7 @@
 | Termo | Significado / valores | Tamanho | Origem |
 |---|---|---|---|
 | `_test_ctx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `adiantamentos_salariais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `adicionais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `admissao_tokens` | [P0-004] Acesso anon corrigido — portador só vê seu próprio token via header. | 18 colunas | migration |
@@ -115,7 +116,7 @@
 | `condicoes_ingresso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `config_afastamentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `config_alertas_indicadores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `config_retencao` | P3-065: Política de retenção por tabela. legal_hold=true bloqueia purge. | 8 colunas | migration |
+| `config_retencao` | P3-065: politica de retencao por tabela. legal_hold=true bloqueia purge. | 11 colunas | migration |
 | `configuracoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `configuracoes_alertas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `configuracoes_esocial` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -188,6 +189,8 @@
 | `esocial_retornos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `esocial_transmissao_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `etnias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `eventos_rh` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `eventos_variaveis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `exames` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -265,7 +268,7 @@
 | `lgpd_consentimentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `lgpd_fila_limpeza` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `lgpd_politicas_retencao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `lgpd_purge_log` | P3-065: Log de execução do purge LGPD. Retido por 60 dias. | 8 colunas | migration |
+| `lgpd_purge_log` | P3-065: log de execucao do purge LGPD. Retido por 60 dias. | 8 colunas | migration |
 | `lgpd_retencao_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `lgpd_solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `linhas_transporte` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -300,14 +303,11 @@
 | `onboarding_tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `onboarding_template_tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `onboarding_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `paises` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `parametros_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `parametros_sistema` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `password_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `password_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `password_reset_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| … +508 linhas — lista completa em `context.json` | | | |
+| … +522 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -435,7 +435,6 @@
 | status | valor `encrypt_arquivo` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/upload-certificado/index.ts` |
 | coluna | coluna `metadata` usada no código não existe no schema de `colaboradores` |  |
 | coluna | coluna `empresa_id` usada no código não existe no schema de `bitrix24_config` |  |
-| tabela | tabela `dp_mcp_config_safe` usada no código não existe nas migrations/types do repo | `src/hooks/useMcpConfig.ts` |
 | rls | `config_afastamentos`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/tabelas/rhService.ts` |
 | rls | `config_alertas_indicadores`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/InlineTabs.tsx` |
 | rls | `configuracoes`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/ConfiguracoesGeraisTab.tsx` |
@@ -454,7 +453,6 @@
 | rls | `ponto_rep_justificativas`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/vinculosService.ts` |
 | rls | `ponto_rep_lotes`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/coletoresService.ts` |
 | rls | `provisoes_competencia_tributaria`: RLS ligado sem nenhuma política → só service_role acessa |  |
-| rls | `query_telemetry`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/pages/AdminTelemetriaPage.tsx` |
 | rls | `report_dispatch_attempts`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rpc | RPC `editar_feedback_seguro` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
 | rpc | RPC `enviar_avaliacao_ao_gestor` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
@@ -647,7 +645,9 @@
 | segurança | função `sst_regimento_notificar_pendentes` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_regimento_pendentes_lista` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_regimento_publicar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +52 linhas — lista completa em `context.json` | | |
+| segurança | função `sugerir_proxima_medida` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `trg_audit_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| … +50 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -763,9 +763,9 @@
 - `health_checks.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `afd_geracoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ponto_rep_funcionarios.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 401/481 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
-- Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
+- 415/495 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
 
 ## Regras manuais presentes
 

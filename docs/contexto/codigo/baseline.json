@@ -2,11 +2,86 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a1ec02ad937527297d85b2d6e2d3589ae1f2fa7",
+  "commit": "424ca09069f7e67a1232ca0de9c5788370028b75",
   "branch": "main",
-  "data_commit": "2026-12-11T11:01:59-03:00",
+  "data_commit": "2026-12-11T12:07:26-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "424ca09",
+    "data": "2026-12-11",
+    "assunto": "fix(dp): repara afastamento/telemetria/buckets ausentes apesar do ledger (resgate #1334) (#1405)"
+   },
+   {
+    "sha": "431e9d6",
+    "data": "2026-12-11",
+    "assunto": "fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no "
+   },
+   {
+    "sha": "8d34aa9",
+    "data": "2026-12-11",
+    "assunto": "infra(db): indices sem FK e duplicados - familias ponto/folha/cadastro/sistema (etapas 232/233) (#1401)"
+   },
+   {
+    "sha": "8cb89f1",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)"
+   },
+   {
+    "sha": "72397ad",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): RLS legado sem escopo - 4 correcoes (etapas 052x/231/232/235) (#1399)"
+   },
+   {
+    "sha": "83c090a",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): revoga TRUNCATE de anon e authenticated em todas as tabelas de public (#1398)"
+   },
+   {
+    "sha": "d39a031",
+    "data": "2026-12-11",
+    "assunto": "fix(lgpd): rpc_colaboradores_rh registra o acesso a PII no servidor (QA-056a) (#1406)"
+   },
+   {
+    "sha": "37ec52f",
+    "data": "2026-12-11",
+    "assunto": "﻿perf(avaliacao): resolve aprovacao de avaliadores via RPC em lote (HK-06, etapa 248) (#1404)"
+   },
+   {
+    "sha": "c068bc5",
+    "data": "2026-12-11",
+    "assunto": "fix(lgpd): recria config_retencao/lgpd_purge_log/purge_old_records que o ledger diz aplicados mas nao existem (TR-16/QA-"
+   },
+   {
+    "sha": "1254671",
+    "data": "2026-12-11",
+    "assunto": "infra(migrations): remove indices comuns duplicados de UNIQUE (etapa 234) (#1397)"
+   },
+   {
+    "sha": "41c2cf9",
+    "data": "2026-12-11",
+    "assunto": "feat(lgpd): tela de trilha de acesso a PII (art. 37) - resgate das PRs #1232/#1334 (#1396)"
+   },
+   {
+    "sha": "1a56aeb",
+    "data": "2026-12-11",
+    "assunto": "chore(gates): resgata .gitleaks.toml da PR #1286 (allowlist por caminho) (#1361)"
+   },
+   {
+    "sha": "1432131",
+    "data": "2026-12-11",
+    "assunto": "fix: disparo-webhooks assina no envelope v2 (x-timestamp + HMAC do ts.corpo) (#1383)"
+   },
+   {
+    "sha": "1a87558",
+    "data": "2026-12-11",
+    "assunto": "ci(banco): inclui as 3 migrations do RB-006 no lote do canônico (#1372)"
+   },
+   {
+    "sha": "a00fdba",
+    "data": "2026-12-11",
+    "assunto": "feat(eventos): DP avisa quando colaborador entra, muda ou sai e passa a ser lido sem chave de administrador (RB-006) — l"
+   },
    {
     "sha": "1a1ec02",
     "data": "2026-12-11",
@@ -56,92 +131,17 @@
     "sha": "ff167eb",
     "data": "2026-12-11",
     "assunto": "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)"
-   },
-   {
-    "sha": "d9bb235",
-    "data": "2026-12-11",
-    "assunto": "🔒 CRÍTICO: corrige leak cross-tenant em medidas_analytics_reincidencia (#1355)"
-   },
-   {
-    "sha": "89ee050",
-    "data": "2026-12-11",
-    "assunto": "fix: gate de sidecar nao trata o command tag DO como assercao (#1380)"
-   },
-   {
-    "sha": "bea7238",
-    "data": "2026-12-11",
-    "assunto": "fix: grava vinculo de ingest-ponto-rep em lote via upsert em vez de um UPDATE por linha (#1386)"
-   },
-   {
-    "sha": "5e9e755",
-    "data": "2026-12-11",
-    "assunto": "infra: trava mcp_query_sql em somente-leitura e versiona a função órfã (#1379)"
-   },
-   {
-    "sha": "cd72f05",
-    "data": "2026-12-11",
-    "assunto": "fix: corrige card de calculo de ferias que nao exibia valores do servidor (#1384)"
-   },
-   {
-    "sha": "0980916",
-    "data": "2026-12-10",
-    "assunto": "fix: tira o polling de 30s das permissoes de aprovacao da Avaliacao (#1382)"
-   },
-   {
-    "sha": "04ed7c7",
-    "data": "2026-12-10",
-    "assunto": "fix: guarda o COMMENT ON POLICY da 20261203330000 com IF EXISTS (#1375)"
-   },
-   {
-    "sha": "8b05eaa",
-    "data": "2026-12-10",
-    "assunto": "docs(qa): marca no progresso as etapas ja entregues na main (#1378)"
-   },
-   {
-    "sha": "0431bb1",
-    "data": "2026-12-10",
-    "assunto": "fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)"
-   },
-   {
-    "sha": "957d2ea",
-    "data": "2026-12-10",
-    "assunto": "feat: resgata o trabalho de 8 agentes no front e nas edge functions (#1376)"
-   },
-   {
-    "sha": "d4c8792",
-    "data": "2026-12-10",
-    "assunto": "fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)"
-   },
-   {
-    "sha": "d651719",
-    "data": "2026-12-10",
-    "assunto": "fix: qualifica extensions.digest nas funções de token de admissão (#1373)"
-   },
-   {
-    "sha": "1a6268a",
-    "data": "2026-12-10",
-    "assunto": "fix: torna idempotente a limpeza de policies de currículos (#1370)"
-   },
-   {
-    "sha": "eec6e01",
-    "data": "2026-12-10",
-    "assunto": "fix: remove entrada órfã da lista fechada que abortava o apply de migrations (#1369)"
-   },
-   {
-    "sha": "bfd5cac",
-    "data": "2026-12-10",
-    "assunto": "infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)"
    }
   ],
-  "arquivos_mudados_7d": 1504,
+  "arquivos_mudados_7d": 1587,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 477
+    "mudancas": 475
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 161
+    "mudancas": 162
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -160,12 +160,12 @@
     "mudancas": 112
    },
    {
-    "pasta": "src/components/ponto",
-    "mudancas": 99
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 101
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 94
+    "pasta": "src/components/ponto",
+    "mudancas": 99
    },
    {
     "pasta": "src/components/recrutamento",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 29
+    "mudancas": 38
    },
    {
     "arquivo": "package.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "package-lock.json",
@@ -226,19 +226,23 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/LGPDPage.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 9
    },
    {
@@ -246,7 +250,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/LGPDPage.tsx",
+    "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
@@ -254,19 +262,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/canonical-invariants.sql",
+    "arquivo": "src/pages/AvaliacaoPage.tsx",
     "mudancas": 7
    },
    {
@@ -278,30 +274,34 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/alertas-dp/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/processar-ponto/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".env.example",
     "mudancas": 6
    },
    {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/audit-security-config.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/canonical-invariants.sql",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/esocial/tabs.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 286
    },
    {
     "autor": "dependabot[bot]",
@@ -309,28 +309,28 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5102,
-  "arquivos_codigo": 2948,
-  "linhas_codigo": 573599,
+  "arquivos_total": 5181,
+  "arquivos_codigo": 2968,
+  "linhas_codigo": 575678,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 110,
-  "modulos": 97,
-  "componentes": 766,
+  "modulos": 98,
+  "componentes": 767,
   "hooks": 157,
-  "edge_functions": 74,
-  "tabelas": 447,
-  "migrations": 1392,
-  "cron_jobs": 43,
-  "testes": 1122,
+  "edge_functions": 76,
+  "tabelas": 451,
+  "migrations": 1448,
+  "cron_jobs": 44,
+  "testes": 1127,
   "workflows": 21,
-  "scripts": 300,
+  "scripts": 301,
   "docs_md": 444
  },
  "por_pasta": {
@@ -1080,7 +1080,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 248
+   "linhas": 252
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
@@ -1113,6 +1113,10 @@
   "scripts/check-dependencies.js": {
    "arquivos": 1,
    "linhas": 143
+  },
+  "scripts/check-promo-tarefas.mjs": {
+   "arquivos": 1,
+   "linhas": 89
   },
   "scripts/ci": {
    "arquivos": 17,
@@ -1303,8 +1307,8 @@
    "linhas": 2827
   },
   "src/components": {
-   "arquivos": 1309,
-   "linhas": 252865
+   "arquivos": 1311,
+   "linhas": 253343
   },
   "src/constants": {
    "arquivos": 7,
@@ -1340,7 +1344,7 @@
   },
   "src/pages": {
    "arquivos": 183,
-   "linhas": 64148
+   "linhas": 64146
   },
   "src/providers": {
    "arquivos": 6,
@@ -1351,8 +1355,8 @@
    "linhas": 10606
   },
   "src/services": {
-   "arquivos": 238,
-   "linhas": 50082
+   "arquivos": 242,
+   "linhas": 50558
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1383,8 +1387,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 307,
-   "linhas": 38627
+   "arquivos": 320,
+   "linhas": 39661
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1454,7 +1458,7 @@
   },
   {
    "arquivo": "src/pages/AvaliacaoPage.tsx",
-   "linhas": 1623
+   "linhas": 1615
   },
   {
    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -1518,8 +1522,8 @@
   }
  ],
  "qualidade": {
-  "any": 287,
-  "console_log": 713,
+  "any": 294,
+  "console_log": 714,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 35,
@@ -1758,12 +1762,10 @@
   "tabelas_sem_rls": [
    "cbo",
    "cnae",
-   "config_retencao",
    "curriculos_arquivos",
    "faixas_inss",
    "faixas_irrf",
    "ferias_legacy_003",
-   "lgpd_purge_log",
    "medidas_ciencia_tokens",
    "migration_naming_audit",
    "mv_refresh_log",
@@ -1773,7 +1775,6 @@
    "vaga_etapas"
   ],
   "tabelas_usadas_sem_definicao": [
-   "dp_mcp_config_safe",
    "dp_security_advisors",
    "dp_slow_queries",
    "v_audit_events_unified"
@@ -1791,7 +1792,6 @@
    "auth_gov_br_sessions",
    "automacao_logs",
    "backup_logs",
-   "banco_horas",
    "beneficios",
    "blocked_ips",
    "cargos",
@@ -1870,7 +1870,10 @@
    "drenar_fila_limpeza_lgpd",
    "enfileirar_esocial_medida_disciplinar",
    "fail_admission_esocial_event",
-   "purgar_ferias_reconciliacao_logs_antigos"
+   "purgar_ferias_reconciliacao_logs_antigos",
+   "tarefas_api_atualizar",
+   "tarefas_api_listar",
+   "tarefas_processar_evento"
   ],
   "componentes_orfaos": [
    "src/components/admissoes/ChipFiltroAuditoria.tsx",

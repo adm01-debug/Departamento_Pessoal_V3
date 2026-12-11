@@ -760,6 +760,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -1050,6 +1051,7 @@
     "listar_historico_feedback",
     "log_frontend_error",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "validar_potencial_avaliacao"
    ],
@@ -1843,6 +1845,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -3371,6 +3374,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "programacao_ferias_aprovar_gestor",
     "programacao_ferias_aprovar_rh",
@@ -3842,6 +3846,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -4355,15 +4360,17 @@
   },
   {
    "modulo": "components/lgpd",
-   "arquivos": 3,
-   "testes": 2,
-   "linhas": 440,
+   "arquivos": 4,
+   "testes": 3,
+   "linhas": 785,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useEmpresaStore",
+    "useEmpresas"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -4409,12 +4416,18 @@
     "lgpd_solicitacoes",
     "ponto_auditoria",
     "push_subscriptions",
-    "v_colaboradores_pii_projetada"
+    "v_colaboradores_pii_projetada",
+    "v_pii_access_suspeitos"
    ],
    "rpcs": [
+    "admin_associar_usuario_empresa",
+    "admin_list_pii_access",
+    "admin_list_profiles",
+    "get_my_user_empresas",
     "get_user_roles",
     "log_frontend_error",
-    "registrar_auditoria"
+    "registrar_auditoria",
+    "set_own_default_empresa"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -4441,7 +4454,9 @@
    "depende_de_modulos": [
     "components/ui",
     "contexts",
+    "hooks",
     "services",
+    "services/lgpd",
     "utils"
    ],
    "pacotes_externos": [
@@ -4862,6 +4877,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -5488,6 +5504,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -5954,6 +5971,7 @@
     "next_cnab_sequencial",
     "notificar_divergencias_afdt",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "processar_ajuste_aprovado",
     "reconciliar_afdt",
@@ -6237,6 +6255,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -6684,6 +6703,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -7377,6 +7397,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -7737,6 +7758,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -8183,6 +8205,7 @@
     "medida_responder_contestacao",
     "next_cnab_sequencial",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -9724,6 +9747,7 @@
     "pcs_grades_mercado",
     "pcs_simular_impacto",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -9859,6 +9883,7 @@
     "components/i18n",
     "components/integracoes",
     "components/layout",
+    "components/lgpd",
     "components/login",
     "components/medidas-disciplinares",
     "components/notifications",
@@ -10168,6 +10193,7 @@
     "schemas",
     "services",
     "services/folha",
+    "services/lgpd",
     "services/ponto",
     "services/relogio",
     "services/seguranca",
@@ -10392,7 +10418,7 @@
    "modulo": "pages",
    "arquivos": 123,
    "testes": 0,
-   "linhas": 54514,
+   "linhas": 54512,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11169,7 +11195,6 @@
     "provisao_logs",
     "provisoes_mensais",
     "push_subscriptions",
-    "query_telemetry",
     "rate_limit_logs",
     "recargas_vale",
     "recibos_ferias",
@@ -11227,6 +11252,7 @@
     "v_contratos_vencendo",
     "v_ferias_alerta_pagamento_d2",
     "v_ferias_folha_reconciliacao",
+    "v_pii_access_suspeitos",
     "vagas",
     "vales_alimentacao",
     "vales_transporte",
@@ -11265,6 +11291,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "admin_definir_pin_quiosque",
+    "admin_list_pii_access",
     "admin_list_profiles",
     "admin_list_user_roles",
     "admin_remove_user_role",
@@ -11297,6 +11324,8 @@
     "decidir_aprovacao_gestor",
     "definir_tipo_dia_justificativa_relogio",
     "desvincular_funcionario_relogio",
+    "dp_telemetria_listar",
+    "dp_telemetria_purgar",
     "editar_feedback_seguro",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
@@ -11336,6 +11365,7 @@
     "pcs_grades_mercado",
     "pcs_simular_impacto",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "processar_ajuste_aprovado",
     "programacao_ferias_aprovar_gestor",
@@ -11510,7 +11540,6 @@
      "promocoes",
      "provisao_logs",
      "provisoes_mensais",
-     "query_telemetry",
      "recargas_vale",
      "registros_ponto",
      "rubricas_folha",
@@ -11905,9 +11934,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 87,
+   "arquivos": 88,
    "testes": 0,
-   "linhas": 18102,
+   "linhas": 18193,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12181,6 +12210,8 @@
     "contrato_revogar_token",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
+    "dp_telemetria_listar",
+    "dp_telemetria_purgar",
     "editar_feedback_seguro",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
@@ -12203,6 +12234,7 @@
     "pcs_grades_mercado",
     "pcs_simular_impacto",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "record_pii_access",
     "registrar_auditoria",
@@ -12464,6 +12496,8 @@
      "contrato_revogar_token",
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
+     "dp_telemetria_listar",
+     "dp_telemetria_purgar",
      "editar_feedback_seguro",
      "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
@@ -12486,6 +12520,7 @@
      "pcs_grades_mercado",
      "pcs_simular_impacto",
      "pode_aprovar_colaborador",
+     "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
      "record_pii_access",
      "registrar_auditoria",
@@ -12573,7 +12608,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 104,
+   "testes": 106,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12685,6 +12720,58 @@
    "pacotes_externos": [
     "sonner"
    ]
+  },
+  {
+   "modulo": "services/lgpd",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 120,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria",
+    "v_pii_access_suspeitos"
+   ],
+   "rpcs": [
+    "admin_list_pii_access",
+    "admin_list_profiles",
+    "log_frontend_error"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "v_pii_access_suspeitos"
+    ],
+    "rpcs": [
+     "admin_list_pii_access",
+     "admin_list_profiles"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components/lgpd"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase",
+    "utils"
+   ],
+   "pacotes_externos": []
   },
   {
    "modulo": "services/ponto",
@@ -13327,6 +13414,7 @@
     "schemas",
     "services",
     "services/folha",
+    "services/lgpd",
     "services/relogio",
     "services/seguranca",
     "services/tabelas",

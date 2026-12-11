@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (640)",
+   "src/components (641)",
    "src/pages (118)",
    "src/contexts (3)"
   ],
@@ -17,13 +17,13 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/services (114)",
+   "src/services (116)",
    "src/utils (47)",
    "src/schemas (31)"
   ],
   "testes": [
-   "co-localizado (__tests__) (921)",
-   "co-localizado (*.test) (135)",
+   "co-localizado (__tests__) (924)",
+   "co-localizado (*.test) (137)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -43,12 +43,12 @@
   "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (98%)",
-  "edge_functions": "kebab-case (73%)",
+  "edge_functions": "kebab-case (74%)",
   "tabelas": "snake_case (85%)"
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (766)"
+  ".tsx (767)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "chore(ci): registra indices_fks_sem_indice e drop_indices_duplicados na lista fechada (#1394)",
-   "feat(db): resgata índices de FK (etapa 232) e remoção de duplicados (etapa 233) da PR #1291 (#1357)",
-   "fix(sidecars): sst_incidentes_extintores obedece contrato de saida do apply (#1393)",
-   "fix(sidecars): certificados espera 4 policies, nao 5 (#1389)",
-   "fix(scripts): testes removem o banco junto com o container (#1390)"
+   "fix(dp): repara afastamento/telemetria/buckets ausentes apesar do ledger (resgate #1334) (#1405)",
+   "fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no workflow (#1402)",
+   "infra(db): indices sem FK e duplicados - familias ponto/folha/cadastro/sistema (etapas 232/233) (#1401)",
+   "fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)",
+   "fix(seguranca): RLS legado sem escopo - 4 correcoes (etapas 052x/231/232/235) (#1399)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

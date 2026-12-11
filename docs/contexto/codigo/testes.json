@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1122,
+ "total": 1127,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1074
+  "unit": 1079
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 921
+   "arquivos": 924
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 135
+   "arquivos": 137
   },
   {
    "padrao": "e2e/",
@@ -4933,6 +4933,16 @@
    "casos": 13
   },
   {
+   "arquivo": "src/components/lgpd/__tests__/TrilhaAcessoPiiTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "src/components/lgpd/TrilhaAcessoPiiTab.tsx",
+    "src/services/lgpd/trilhaAcessoPiiService.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/medidas-disciplinares/__tests__/medidaEdicao.test.ts",
    "tipo": "unit",
    "linhas": 76,
@@ -8767,6 +8777,15 @@
    "casos": 73
   },
   {
+   "arquivo": "src/services/__tests__/telemetriaService.test.ts",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "src/services/telemetriaService.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/services/__tests__/timelineService.test.ts",
    "tipo": "unit",
    "linhas": 140,
@@ -8774,6 +8793,15 @@
     "src/services/timelineService.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/services/__tests__/trilhaAcessoPiiService.test.ts",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "src/services/lgpd/trilhaAcessoPiiService.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/services/__tests__/turnoService.test.ts",
@@ -9910,6 +9938,26 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/colaboradores-api/logica.test.ts",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/colaboradores-api/logica.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/disparo-webhooks/assinatura-envio.test.ts",
+   "tipo": "unit",
+   "linhas": 136,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/disparo-webhooks/assinatura-envio.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "supabase/functions/distribuir-holerites/claim.test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -10736,6 +10784,7 @@
   "src/components/layout/index.ts": 1,
   "src/components/lgpd/AlertasPiiPanel.tsx": 1,
   "src/components/lgpd/RetencaoLogsPanel.tsx": 1,
+  "src/components/lgpd/TrilhaAcessoPiiTab.tsx": 1,
   "src/components/lgpd/retencaoRegra.ts": 1,
   "src/components/login/LockoutMessage.tsx": 1,
   "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx": 1,
@@ -11235,6 +11284,7 @@
   "src/services/integracaoService.ts": 1,
   "src/services/intervaloService.ts": 1,
   "src/services/jornadaHorariosService.ts": 1,
+  "src/services/lgpd/trilhaAcessoPiiService.ts": 2,
   "src/services/lgpdService.ts": 2,
   "src/services/localTrabalhoService.ts": 2,
   "src/services/loggerService.ts": 6,
@@ -11269,6 +11319,7 @@
   "src/services/tabelas/rhService.ts": 1,
   "src/services/tabelas/viewsService.ts": 1,
   "src/services/tabelasReferenciaService.ts": 1,
+  "src/services/telemetriaService.ts": 1,
   "src/services/timelineService.ts": 1,
   "src/services/trainingImages/index.ts": 4,
   "src/services/turnoService.ts": 3,
@@ -11350,6 +11401,7 @@
   "supabase/functions/_shared/ocr.ts": 1,
   "supabase/functions/_shared/outboundDelivery.ts": 1,
   "supabase/functions/_shared/paginar.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 2,
   "supabase/functions/_shared/rateLimit.ts": 1,
   "supabase/functions/_shared/registroIa.ts": 1,
   "supabase/functions/_shared/resendDelivery.ts": 1,
@@ -11378,6 +11430,8 @@
   "supabase/functions/calcular-provisoes/fecharLog.ts": 1,
   "supabase/functions/calcular-rescisao/motor.ts": 1,
   "supabase/functions/calendario-api/logica.ts": 1,
+  "supabase/functions/colaboradores-api/logica.ts": 1,
+  "supabase/functions/disparo-webhooks/assinatura-envio.ts": 1,
   "supabase/functions/distribuir-holerites/claim.ts": 1,
   "supabase/functions/distribuir-holerites/distribuicao.ts": 1,
   "supabase/functions/distribuir-holerites/lote.ts": 1,
@@ -11541,8 +11595,8 @@
    "consultarCEP",
    "consultarCNPJ",
    "criptografia",
-   "disparo-webhooks",
    "emprestimo-consignado",
+   "eventos-despachante",
    "exportacao",
    "fgts-digital",
    "gerar-aej",

@@ -2,13 +2,15 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 74,
+ "total": 76,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
   "auth-login",
   "calendario-api",
+  "colaboradores-api",
   "disparo-webhooks",
+  "eventos-despachante",
   "healthcheck",
   "ingest-ponto-rep",
   "metrics",
@@ -61,6 +63,13 @@
   "supabase/functions/_shared/outboundDelivery.ts",
   "supabase/functions/_shared/paginar.test.ts",
   "supabase/functions/_shared/paginar.ts",
+  "supabase/functions/_shared/promo-tarefas/api.ts",
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+  "supabase/functions/_shared/promo-tarefas/banco.ts",
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+  "supabase/functions/_shared/promo-tarefas/eventos.ts",
+  "supabase/functions/_shared/promo-tarefas/http.ts",
+  "supabase/functions/_shared/promo-tarefas/inbox.ts",
   "supabase/functions/_shared/rateLimit.test.ts",
   "supabase/functions/_shared/rateLimit.ts",
   "supabase/functions/_shared/registroIa.test.ts",
@@ -965,6 +974,33 @@
    "testes": 0
   },
   {
+   "nome": "colaboradores-api",
+   "entrada": "supabase/functions/colaboradores-api/index.ts",
+   "arquivos": 2,
+   "linhas": 159,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "DP_COLABORADORES_API_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "assinatura.ts",
+    "http.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
    "nome": "consultarCEP",
    "entrada": "supabase/functions/consultarCEP/index.ts",
    "arquivos": 1,
@@ -1120,8 +1156,8 @@
   {
    "nome": "disparo-webhooks",
    "entrada": "supabase/functions/disparo-webhooks/index.ts",
-   "arquivos": 1,
-   "linhas": 216,
+   "arquivos": 2,
+   "linhas": 274,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1133,6 +1169,7 @@
    ],
    "rpcs": [],
    "env": [
+    "ENVELOPE_V1_COMPAT",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
     "WEBHOOK_DISPATCH_KEY"
@@ -1141,6 +1178,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "assinatura.ts",
     "contract.ts",
     "outboundDelivery.ts",
     "safe-fetch.ts"
@@ -1149,7 +1187,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "distribuir-holerites",
@@ -1375,6 +1413,32 @@
    "testes": 4
   },
   {
+   "nome": "eventos-despachante",
+   "entrada": "supabase/functions/eventos-despachante/index.ts",
+   "arquivos": 1,
+   "linhas": 20,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "eventos.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
    "nome": "exportacao",
    "entrada": "supabase/functions/exportacao/index.ts",
    "arquivos": 1,
@@ -1421,7 +1485,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1637,
+   "linhas": 1650,
    "verify_jwt": true,
    "metodos": [
     "POST"

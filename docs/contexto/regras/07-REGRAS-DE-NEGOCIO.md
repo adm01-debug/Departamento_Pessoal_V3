@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a1ec02ad9` · branch `main` · 2026-12-11 14:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `424ca09069` · branch `main` · 2026-12-11 16:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -42,22 +42,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `storage.objects` | tenant_select_sst_programas | SELECT | authenticated | permissive | `(("bucket_id" = 'sst-programas'::"text") AND "public"."user_belongs_to_empresa"("auth"."uid"(), "public"."storage_path_empresa_id"("name")))` |  |
 | `storage.objects` | tenant_update_comprovantes_despesas | UPDATE | authenticated | permissive | `(("bucket_id" = 'comprovantes-despesas'::"text") AND "public"."user_belongs_to_empresa"("auth"."uid"(), "public"."storage_path_empresa_id"("name")) AND (("owner" = "auth"."uid"()) OR "public"."user_can_manage_tenant_storage"("auth"."uid"(), "public"."storage_path_empresa_id"("name"))))` | `(("bucket_id" = 'comprovantes-despesas'::"text") AND "public"."user_belongs_to_empresa"("auth"."uid"(), "public"."storage_path_empresa_id"("name")) AND (("owner" = "auth"."uid"()) OR "public"."user_can_manage_tenant_storage"("auth"."uid"(), "public"."storage_path_empresa_id"("name"))))` |
 | `storage.objects` | tenant_update_contabilidade_anexos | UPDATE | authenticated | permissive | `(("bucket_id" = 'contabilidade-anexos'::"text") AND "public"."user_belongs_to_empresa"("auth"."uid"(), "public"."storage_path_empresa_id"("name")) AND (("owner" = "auth"."uid"()) OR "public"."user_can_manage_tenant_storage"("auth"."uid"(), "public"."storage_path_empresa_id"("name"))))` | `(("bucket_id" = 'contabilidade-anexos'::"text") AND "public"."user_belongs_to_empresa"("auth"."uid"(), "public"."storage_path_empresa_id"("name")) AND (("owner" = "auth"."uid"()) OR "public"."user_can_manage_tenant_storage"("auth"."uid"(), "public"."storage_path_empresa_id"("name"))))` |
-| `empresas` | empresa_select | SELECT | public | permissive | `id = public.user_empresa_id() OR auth.jwt() ->> 'role' = 'super_admin'` |  |
-| `empresas` | empresa_insert | INSERT | public | permissive |  | `auth.jwt() ->> 'role' = 'super_admin'` |
-| `empresas` | empresa_update | UPDATE | public | permissive | `id = public.user_empresa_id() AND auth.jwt() ->> 'role' IN ('admin', 'super_admin')` |  |
-| `empresas` | empresa_delete | DELETE | public | permissive | `auth.jwt() ->> 'role' = 'super_admin'` |  |
 | `colaboradores` | colab_select | SELECT | public | permissive | `empresa_id = public.user_empresa_id()` |  |
-| `colaboradores` | colab_insert | INSERT | public | permissive |  | `empresa_id = public.user_empresa_id() AND auth.jwt() ->> 'role' IN ('admin', 'rh')` |
-| `colaboradores` | colab_update | UPDATE | public | permissive | `empresa_id = public.user_empresa_id() AND auth.jwt() ->> 'role' IN ('admin', 'rh')` |  |
-| `colaboradores` | colab_delete | DELETE | public | permissive | `empresa_id = public.user_empresa_id() AND auth.jwt() ->> 'role' = 'admin'` |  |
 | `departamentos` | depto_select | SELECT | public | permissive | `empresa_id = public.user_empresa_id()` |  |
 | `departamentos` | depto_all | ALL | public | permissive | `empresa_id = public.user_empresa_id() AND auth.jwt() ->> 'role' IN ('admin', 'rh')` |  |
-| `cargos` | cargos_select | SELECT | public | permissive | `empresa_id = public.user_empresa_id()` |  |
-| `cargos` | cargos_all | ALL | public | permissive | `empresa_id = public.user_empresa_id() AND auth.jwt() ->> 'role' IN ('admin', 'rh')` |  |
 | `folha_pagamento` | folha_select | SELECT | public | permissive | `empresa_id = public.user_empresa_id()` |  |
 | `folha_pagamento` | folha_all | ALL | public | permissive | `empresa_id = public.user_empresa_id() AND auth.jwt() ->> 'role' IN ('admin', 'rh', 'financeiro')` |  |
-| `ferias` | ferias_select | SELECT | public | permissive | `colaborador_id IN (SELECT id FROM colaboradores WHERE empresa_id = public.user_empresa_id())` |  |
-| `ferias` | ferias_all | ALL | public | permissive | `colaborador_id IN (SELECT id FROM colaboradores WHERE empresa_id = public.user_empresa_id()) AND auth.jwt() ->> 'role' IN ('admin', 'rh')` |  |
 | `ponto_registros` | ponto_select | SELECT | public | permissive | `colaborador_id IN (SELECT id FROM colaboradores WHERE empresa_id = public.user_empresa_id())` |  |
 | `ponto_registros` | ponto_all | ALL | public | permissive | `colaborador_id IN (SELECT id FROM colaboradores WHERE empresa_id = public.user_empresa_id()) AND auth.jwt() ->> 'role' IN ('admin', 'rh')` |  |
 | `auditoria` | audit_select | SELECT | public | permissive | `empresa_id = public.user_empresa_id() AND auth.jwt() ->> 'role' = 'admin'` |  |
@@ -72,11 +61,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `storage.objects` | Public can upload signatures via token | INSERT | public | permissive |  | `bucket_id = 'assinaturas'` |
 | `storage.objects` | Public can view signatures via token | SELECT | public | permissive | `bucket_id = 'assinaturas'` |  |
 | `jornadas` | jornadas_select | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `jornadas` | jornadas_insert | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
 | `jornadas` | jornadas_update | UPDATE | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `jornadas` | jornadas_delete | DELETE | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `turnos` | turnos_select | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `turnos` | turnos_insert | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
 | `turnos` | turnos_update | UPDATE | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `turnos` | turnos_delete | DELETE | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `atrasos` | atrasos_select | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
@@ -91,16 +78,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `gratificacoes` | gratificacoes_insert | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
 | `gratificacoes` | gratificacoes_update | UPDATE | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `gratificacoes` | gratificacoes_delete | DELETE | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `pensoes` | pensoes_select | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `pensoes` | pensoes_insert | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
-| `pensoes` | pensoes_update | UPDATE | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `pensoes` | pensoes_delete | DELETE | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `holerites` | holerites_select | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `holerites` | holerites_insert | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
-| `holerites` | holerites_update | UPDATE | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `holerites` | holerites_delete | DELETE | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `asos` | asos_all | ALL | public | permissive | `auth.uid() IS NOT NULL` | `auth.uid() IS NOT NULL` |
-| `treinamentos` | treinamentos_all | ALL | public | permissive | `auth.uid() IS NOT NULL` | `auth.uid() IS NOT NULL` |
 | `colaboradores_historico` | colaboradores_historico_select | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `colaboradores_historico` | colaboradores_historico_insert | INSERT | public | permissive |  | `auth.role() = 'authenticated'` |
 | `colaboradores_historico` | colaboradores_historico_update | UPDATE | public | permissive | `auth.role() = 'authenticated'` |  |
@@ -140,9 +117,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `beneficios_movimentacoes` | beneficios_movimentacoes_select | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `beneficios_movimentacoes` | beneficios_movimentacoes_insert | INSERT | public | permissive |  | `auth.role() = 'authenticated'` |
 | `beneficios_movimentacoes` | beneficios_movimentacoes_update | UPDATE | public | permissive | `auth.role() = 'authenticated'` |  |
-| `esocial_lotes` | esocial_lotes_select | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
-| `esocial_lotes` | esocial_lotes_insert | INSERT | public | permissive |  | `auth.role() = 'authenticated'` |
-| `esocial_lotes` | esocial_lotes_update | UPDATE | public | permissive | `auth.role() = 'authenticated'` |  |
 | `esocial_retornos` | esocial_retornos_select | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `esocial_retornos` | esocial_retornos_insert | INSERT | public | permissive |  | `auth.role() = 'authenticated'` |
 | `esocial_retornos` | esocial_retornos_update | UPDATE | public | permissive | `auth.role() = 'authenticated'` |  |
@@ -164,8 +138,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sst_epis` | sst_epis_select | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `sst_epis` | sst_epis_insert | INSERT | public | permissive |  | `auth.role() = 'authenticated'` |
 | `sst_epis` | sst_epis_update | UPDATE | public | permissive | `auth.role() = 'authenticated'` |  |
-| `auditoria_logs` | auditoria_logs_select | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
-| `auditoria_logs` | auditoria_logs_update | UPDATE | public | permissive | `auth.role() = 'authenticated'` |  |
 | `notificacoes_templates` | notificacoes_templates_select | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `notificacoes_templates` | notificacoes_templates_insert | INSERT | public | permissive |  | `auth.role() = 'authenticated'` |
 | `notificacoes_templates` | notificacoes_templates_update | UPDATE | public | permissive | `auth.role() = 'authenticated'` |  |
@@ -311,7 +283,35 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `historico_ferias` | tenant_historico_ferias | ALL | authenticated | permissive | `ferias_id IN (SELECT id FROM public.ferias WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))` | `ferias_id IN (SELECT id FROM public.ferias WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))` |
 | `dependentes_beneficios` | tenant_dependentes_beneficios | ALL | authenticated | permissive | `dependente_id IN (SELECT id FROM public.dependentes WHERE colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid()))))` | `dependente_id IN (SELECT id FROM public.dependentes WHERE colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid()))))` |
 | `linhas_transporte` | tenant_linhas_transporte | ALL | authenticated | permissive | `vale_transporte_id IN (SELECT id FROM public.vales_transporte WHERE colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid()))))` | `vale_transporte_id IN (SELECT id FROM public.vales_transporte WHERE colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid()))))` |
-| … +942 linhas — lista completa em `context.json` | | | | | | |
+| `webhook_logs` | tenant_webhook_logs | ALL | authenticated | permissive | `webhook_id IN (SELECT id FROM public.webhooks WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))` | `webhook_id IN (SELECT id FROM public.webhooks WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))` |
+| `webhooks_logs` | tenant_webhooks_logs | ALL | authenticated | permissive | `webhook_id IN (SELECT id FROM public.webhooks_config WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))` | `webhook_id IN (SELECT id FROM public.webhooks_config WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))` |
+| `faltas` | faltas_select | SELECT | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `faltas` | faltas_insert | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `faltas` | faltas_update | UPDATE | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `faltas` | faltas_delete | DELETE | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `epis_entregas` | epis_entregas_select | SELECT | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `epis_entregas` | epis_entregas_insert | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `epis_entregas` | epis_entregas_update | UPDATE | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `epis_entregas` | epis_entregas_delete | DELETE | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `banco_horas_config` | banco_horas_config_select | SELECT | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `banco_horas_config` | banco_horas_config_modify | ALL | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `batidas_ponto` | bp_sel | SELECT | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `batidas_ponto` | bp_ins | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `batidas_ponto` | bp_upd | UPDATE | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `batidas_ponto` | bp_del | DELETE | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `admissoes` | tenant_admissoes_select | SELECT | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `admissoes` | tenant_admissoes_insert | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `admissoes` | tenant_admissoes_update | UPDATE | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `admissoes` | tenant_admissoes_delete | DELETE | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `documento_templates` | tenant_documento_templates | ALL | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `documentos_assinatura` | tenant_documentos_assinatura | ALL | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `onboarding_templates` | tenant_onboarding_templates | ALL | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `relatorios_agendados` | tenant_relatorios_agendados | ALL | authenticated | permissive | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` | `empresa_id IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `auditoria` | tenant_auditoria_select | SELECT | authenticated | permissive | `empresa_id::uuid IN (SELECT public.get_user_empresas(auth.uid()))` |  |
+| `auditoria` | tenant_auditoria_insert | INSERT | authenticated | permissive |  | `empresa_id::uuid IN (SELECT public.get_user_empresas(auth.uid()))` |
+| `bitrix24_sync_logs` | bitrix24_sync_logs_insert | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
+| `auditoria_logs` | Usuários autenticados podem ver auditoria_logs | SELECT | authenticated | permissive | `user_id = auth.uid() OR public.is_admin(auth.uid())` |  |
+| … +901 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4514 linhas — lista completa em `context.json` | | |
+| … +4625 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -683,7 +683,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | on_auth_user_created_role | AFTER INSERT | `auth.users` | `handle_new_user_role` |  |
 | trg_audit_log_mask_sensitive | BEFORE INSERT | `audit_log` | `mask_sensitive_audit_data` |  |
 | trg_audit_default_source | BEFORE INSERT | `audit_log_unified` | `audit_log_unified_default_source` |  |
-| trg_documentos_afastamento_validacao | BEFORE UPDATE OF VALIDADO | `documentos_afastamento` | `fn_documentos_afastamento_validacao` |  |
 | trg_colaborador_sync_cargo_texto | BEFORE INSERT OR UPDATE OF CARGO_ID | `colaboradores` | `fn_colaborador_sync_cargo_texto` |  |
 | tr_set_provisoes_folha_total | BEFORE INSERT OR UPDATE OF VALOR_13_SALARIO, VALOR_FERIAS, ENCARGOS_PROVISAO, VALOR_TOTAL | `provisoes_folha` | `set_provisoes_folha_total` |  |
 | tr_enforce_report_schedule_authorship | BEFORE INSERT OR UPDATE | `relatorios_agendados` | `enforce_report_schedule_authorship` |  |
@@ -722,7 +721,14 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | admissao_tokens_set_hash | BEFORE INSERT OR UPDATE OF TOKEN | `admissao_tokens` | `_admissao_tokens_set_hash` |  |
 | whatsapp_config_protege_segredo | BEFORE INSERT OR UPDATE | `whatsapp_config` | `whatsapp_config_protege_segredo` |  |
 | trg_auditoria_logs_mask_sensitive | BEFORE INSERT | `auditoria_logs` | `mask_sensitive_audit_data` |  |
+| trg_colaboradores_publicar_evento | AFTER INSERT OR UPDATE OR DELETE | `colaboradores` | `colaboradores_publicar_evento` |  |
+| trg_feriados_publicar_evento | AFTER INSERT OR UPDATE OR DELETE | `feriados` | `feriados_publicar_evento` |  |
+| trg_folha_itens_bloquear_pos_pagamento | BEFORE INSERT OR UPDATE OR DELETE | `folha_itens` | `fn_folha_itens_bloquear_pos_pagamento` |  |
+| trg_documentos_afastamento_validacao | BEFORE UPDATE OF VALIDADO | `documentos_afastamento` | `fn_documentos_afastamento_validacao` |  |
 | trg_ferias_exigir_vinculo_ativo | BEFORE INSERT OR UPDATE | `ferias` | `ferias_exigir_vinculo_ativo` |  |
+| tarefas_antes_de_gravar | BEFORE UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
+| tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
+| tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
 | ajuste_ponto_status_transition | BEFORE UPDATE OF "STATUS" | `solicitacoes_ajuste_ponto` | `trg_ajuste_ponto_status_transition` |  |
 | audit_admissoes | AFTER INSERT OR DELETE OR UPDATE | `admissoes` | `log_audit_change` |  |
 | audit_afastamentos | AFTER INSERT OR DELETE OR UPDATE | `afastamentos` | `log_audit_change` |  |
@@ -917,13 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_fila_dlq_check | BEFORE UPDATE | `fila_processamento` | `fn_fila_dlq_check` |  |
 | trg_fill_rec_anotacoes_empresa | BEFORE INSERT OR UPDATE | `recrutamento_anotacoes` | `fill_recrutamento_child_empresa` |  |
 | trg_fill_rec_entrevistas_empresa | BEFORE INSERT OR UPDATE | `recrutamento_entrevistas` | `fill_recrutamento_child_empresa` |  |
-| trg_fill_rec_testes_empresa | BEFORE INSERT OR UPDATE | `recrutamento_testes` | `fill_recrutamento_child_empresa` |  |
-| trg_fill_treinamento_certificados_empresa | BEFORE INSERT OR UPDATE | `treinamento_certificados` | `fill_treinamento_certificados_empresa` |  |
-| trg_fill_treinamento_instancias_empresa | BEFORE INSERT OR UPDATE | `treinamento_instancias` | `fill_treinamento_instancias_empresa` |  |
-| trg_folha_assinaturas_no_delete | BEFORE DELETE | `folha_assinaturas` | `audit_log_append_only` |  |
-| trg_folha_assinaturas_no_update | BEFORE UPDATE | `folha_assinaturas` | `audit_log_append_only` |  |
-| trg_folha_auditoria_append_only | BEFORE DELETE OR UPDATE | `folha_auditoria` | `audit_log_append_only` |  |
-| … +178 linhas — lista completa em `context.json` | | | | |
+| … +184 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1118,18 +1118,36 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `verificar_pin_quiosque` | SEM_ACESSO_AO_COLABORADOR | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
 | `verificar_pin_quiosque` | PIN_BLOQUEADO | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
 | `verificar_pin_quiosque` | PIN_BLOQUEADO | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
-| `rpc_colaboradores_rh` | SEM_SESSAO | `supabase/migrations/20261203330000_colaboradores_projecao_pii_por_papel.sql` |
-| `rpc_colaboradores_rh` | SEM_ACESSO_AO_RH | `supabase/migrations/20261203330000_colaboradores_projecao_pii_por_papel.sql` |
 | `admin_remove_user_role` | Apenas administradores podem gerenciar papéis de usuário | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
 | `admin_remove_user_role` | Um administrador não pode remover o próprio perfil de administrador | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
 | `admin_remove_user_role` | O sistema precisa de pelo menos um administrador; conceda o perfil a outra pessoa antes de remover | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
 | `admin_remove_user_role` | O usuário não possui o perfil % | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
+| `admin_list_pii_access` | AUTH_REQUIRED | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
+| `admin_list_pii_access` | TENANT_REQUIRED | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
+| `admin_list_pii_access` | TENANT_FORBIDDEN | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
+| `admin_list_pii_access` | INVALID_ACTION | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
+| `admin_list_pii_access` | INVALID_TABLE | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
 | `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: horas fora da faixa 0..20000 (%) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: expediente inválido (% a %) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: prazo passa de 10 anos | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `calendario_horas_uteis_entre` | calendario_horas_uteis_entre: expediente inválido (% a %) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `calendario_horas_uteis_entre` | calendario_horas_uteis_entre: intervalo passa de 10 anos | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
+| `fn_folha_itens_bloquear_pos_pagamento` | Item de folha ja pago nao pode ser excluido (folha_id=%, item_id=%) | `supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql` |
+| `fn_folha_itens_bloquear_pos_pagamento` | Item de folha ja pago e imutavel; reabra o pagamento antes de alterar valores (item_id=%) | `supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql` |
+| `fn_folha_itens_bloquear_pos_pagamento` | Folha % e imutavel: nao se altera item de folha fechada ou paga. Reabra a folha antes (folha_id=%). | `supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql` |
+| `dp_mcp_config_recusa_segredo_claro` | dp_mcp_config.% recusada: valor de % chars parece segredo em texto claro. | `supabase/migrations/20261209230000_dp_mcp_config_segredo_no_vault.sql` |
+| `dp_mcp_config_recusa_segredo_claro` | dp_mcp_config.% recusada: o valor embute uma sequencia alfanumerica de 32+ | `supabase/migrations/20261209230000_dp_mcp_config_segredo_no_vault.sql` |
+| `dp_telemetria_listar` | telemetria: somente admin | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
+| `dp_telemetria_listar` | telemetria: intervalo invalido | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
+| `dp_telemetria_purgar` | telemetria: somente admin | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
+| `dp_telemetria_purgar` | telemetria: o corte da purga precisa ser anterior a 24h | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
 | `ferias_exigir_vinculo_ativo` | Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas | `supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql` |
+| `rpc_colaboradores_rh` | SEM_SESSAO | `supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql` |
+| `rpc_colaboradores_rh` | SEM_ACESSO_AO_RH | `supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql` |
+| `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `tarefas_processar_evento` | evento sem evento_id ou tipo | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `_purge_audit_log_internal` | Retenção mínima de 30 dias | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `admin_list_security_definer_rpcs` | access denied | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `admin_list_user_roles` | Apenas administradores podem listar papéis de usuário | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -1211,25 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dp_audit_log_prevent_future` | dp_audit_log: actor_role=colaborador exige actor_user_id | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `dp_decrypt_pii` | dp_decrypt_pii: Unauthorized. Requires service_role. | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `dp_encrypt_pii` | dp_encrypt_pii: Unauthorized. Requires service_role. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `dp_require_role` | Acesso negado: role % necessario. User: % | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `dp_run_retention` | dp_run_retention: Unauthorized. Requires service_role. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `dp_run_retention` | Policy not found: % | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `fn_candidatura_set_empresa` | Vaga % inexistente ou sem empresa vinculada | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `fn_folha_optimistic_lock` | Conflito de concorrência em folha_pagamento (id=%): versão esperada %, versão atual %. Recarregue e tente novamente. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `fn_validar_medida_disciplinar_clt` | Medida disciplinar prescrita: fato ocorrido há % dias (limite CLT: 60 dias sem punição = perdão tácito) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `fn_validar_medida_disciplinar_clt` | Princípio da imediatidade violado: empresa teve ciência há % dias (limite recomendado: 30 dias) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `fn_validar_medida_disciplinar_clt` | Dupla punição (non bis in idem): já existe medida disciplinar aplicada para este colaborador na data % | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_afastamento_encerrado` | Afastamento encerrado/aprovado é imutável (eSocial S-2230). Registre novo evento ou prorrogação oficial. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_afastamento_encerrado` | Transição de status inválida em afastamento encerrado/aprovado. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_aso_emitido` | ASO emitido é imutável (NR-7/PCMSO). Emita um novo ASO retificador. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_batida_em_periodo_fechado` | Batida de ponto em período fechado não pode ser deletada (Portaria 671 MTP). | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_batida_em_periodo_fechado` | Batida de ponto em período fechado é imutável. Use ajuste oficial com aprovação e trilha de auditoria. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_cat_transmitida` | CAT transmitida ao eSocial (S-2210) é imutável. Emita CAT de reabertura/retificação via evento oficial. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_cnab_transmitida` | Remessa CNAB transmitida é imutável. Gere uma nova remessa de estorno/complementar. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_desligamento_homologado` | Desligamento homologado/pago imutavel. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_documento_assinado` | Documento assinado digitalmente é imutável (MP 2.200-2/2001 - ICP-Brasil). Cancele oficialmente e emita novo documento. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_documento_assinado` | Transição inválida em documento assinado. Permitido apenas: cancelado. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +220 linhas — lista completa em `context.json` | | |
+| … +238 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1406,6 +1406,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `afd_geracoes` | `status` | **livre (sem enum/CHECK)** | `gerado` |
 | `ponto_rep_lotes` | `status` | `erro`, `parcial`, `processado`, `recebido` | `recebido` |
 | `ponto_rep_funcionarios` | `situacao` | **livre (sem enum/CHECK)** |  |
+| `outbox_entregas` | `status` | `entregue`, `enviando`, `morto`, `pendente` | `pendente` |
+| `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
+| `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
+| `tarefas` | `status_mudou_em` | **livre (sem enum/CHECK)** | `now` |
 | `feedbacks_360_consolidacoes` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1727,7 +1731,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `retorno_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`supabase/functions/processar-ponto-offline/index.ts` |
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts` |
-| … +337 linhas — lista completa em `context.json` | | | |
+| … +338 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2775,6 +2779,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `whatsapp-api-key` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
 | `regra-dias` | type=number, min=1, max=DIAS_MAXIMO | `src/components/lgpd/RetencaoLogsPanel.tsx` |
 | `regra-observacao` | max | `src/components/lgpd/RetencaoLogsPanel.tsx` |
+| `trilha-de` | type=date | `src/components/lgpd/TrilhaAcessoPiiTab.tsx` |
+| `trilha-ate` | type=date | `src/components/lgpd/TrilhaAcessoPiiTab.tsx` |
 | `medidas-data-ocorrencia` | type=date | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
 | `medidas-data-conhecimento` | type=date | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
 | `medidas-dias-suspensao` | type=number, min=1, max=DIAS_SUSPENSAO_MAX | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
@@ -2945,6 +2951,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `contas_bancarias_decrypted` | `SELECT id, colaborador_id, empresa_id, banco_nome, banco_codigo, public.decrypt_dados_bancarios_tenant(agencia_encrypted, empresa_id) AS agencia, public.decrypt_dados_bancarios_tenant(conta_encrypted, empresa_id) AS conta, public.decrypt_dados_bancarios_tenant(digito_encrypted, empresa_id) AS digito …` |
 | `vw_feedbacks_360_versao` | `select f.id as feedback_id, f.empresa_id, f.ciclo_id, f.avaliado_id, f.avaliador_id, f.tipo, f.status, f.potencial, f.updated_at, public.versao_avaliacao_feedback(f.id) as versao_avaliacao from public.feedbacks_360 f` |
 | `v_colaboradores_pii_projetada` | `SELECT c."agencia" AS agencia, c."aposentado" AS aposentado, c."bairro" AS bairro, c."banco_codigo" AS banco_codigo, c."banco_nome" AS banco_nome, c."bitrix_id" AS bitrix_id, c."bitrix_sync_status" AS bitrix_sync_status, c."bitrix_ultima_sync" AS bitrix_ultima_sync, c."cargo" AS cargo, c."cargo_conf …` |
+| `dp_mcp_config_safe` | `SELECT c.config_key, c.description, c.updated_at, public.dp_mcp_config_chave_sensivel(c.config_key) AS sensivel, (c.config_val IS NOT NULL AND btrim(c.config_val) <> '') AS valor_definido, length(c.config_val) AS tamanho_valor, CASE WHEN public.dp_mcp_config_chave_sensivel(c.config_key) THEN NULL::t …` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -4264,6 +4271,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const id = String(colaboradorId ?? '').trim(); if (!id) return false; const { data, error } = await (supabase as any).rpc('pode_aprovar_colaborador', { p_colaborador_id: id, }); if (error) throw error; return data === true;
   ```
+- **podeAprovarColaboradores(colaboradorIds: string[])** — `src/services/avaliacaoService.ts`
+  ```
+  const ids = [...new Set((colaboradorIds || []).map((id) => String(id ?? '').trim()).filter(Boolean))]; if (ids.length === 0) return {} as Record<string, boolean>; const { data, error } = await (supabase as any).rpc('pode_aprovar_colaboradores', { p_colaborador_ids: ids, }); if (error) throw error; const resultado: Record<string, boolean> = {}; for (const linha of data || []) { resultado[String(linha.colaborador_id)] = linha.permitido === true; } return resultado;
+  ```
 - **calcularCustoMensal(colaboradorId: string, diasUteis = 22)** — `src/services/calculoBeneficiosService.ts`
   ```
   // O limite de 6% so fecha com o salario REAL: a view devolveria NULL // para quem nao gere o RH. A RPC recusa sem permissao. const empresaId = (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()).data ?.empresa_id || ''; const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: empresaId, }); const colab = rh?.find((c) => c.id === colaboradorId) ?? null; if (colabError) throw colabError; const salari …
@@ -4595,6 +4606,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **gerarParVapid()** — `supabase/functions/_shared/webPush.ts`
   ```
   publicKey: string; privateKey: string
+  ```
+- **iguaisEmTempoConstante(a: string, b: string)** — `supabase/functions/_shared/promo-tarefas/assinatura.ts`
+  ```
+  if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;
   ```
 - **validarAllowlist(entrada: EntradaAllowlist, config: ConfigAllowlist)** — `supabase/functions/_shared/trainingImages/allowlist.ts`
   ```
@@ -5287,6 +5302,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `PASSO_COLUNA_MS` | `180` | `src/components/kanban/entradaKanban.ts` |
 | `MAX_CARDS_ESCALONADOS` | `8` | `src/components/kanban/entradaKanban.ts` |
 | `PASSO_COLUNA_REDUZIDO_MS` | `80` | `src/components/kanban/entradaKanban.ts` |
+| `TODOS` | `'__todos__'` | `src/components/lgpd/TrilhaAcessoPiiTab.tsx` |
 | `DIAS_MAXIMO` | `3650` | `src/components/lgpd/retencaoRegra.ts` |
 | `CASCADE_STEP` | `0.1` | `src/components/organograma/organogramaCascade.ts` |
 | `CASCADE_DURATION` | `0.7` | `src/components/organograma/organogramaCascade.ts` |
@@ -5380,8 +5396,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ESCALA_TRIAGEM_INICIAL` | `0.65` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +447 linhas — lista completa em `context.json` | | |
+| … +458 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5631,6 +5646,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `THEN now() + interval '5 minutes' ELSE NULL END` | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
 | `THEN now() + interval '5 minutes' ELSE NULL END,` | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
 | `FROM generate_series(p_de, p_ate, interval '1 day') AS g` | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
+| `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/migrations/20261207130000_promo_eventos_kit.sql` |
+| `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261207130000_promo_eventos_kit.sql` |
+| `IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN` | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
+| `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/rebaseline/20260902_secdef_authz_remediation.sql` |
 
 ### H.3 Limites de paginação
@@ -5679,7 +5700,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 500 | `src/pages/AdminPontoDivergenciasPage.tsx` |
 | 50 | `src/pages/AdminRegimentoInternoPage.tsx` |
 | 200 | `src/pages/AdminSecurityPage.tsx` |
-| 500 | `src/pages/AdminTelemetriaPage.tsx` |
 | 10 | `src/pages/CalculadoraRescisaoPage.tsx` |
 | 500 | `src/pages/ContratosGeradosPage.tsx` |
 | 1 | `src/pages/DashboardPage.tsx` |
@@ -6033,6 +6053,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | URL do webhook inválida. | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook não pode apontar para host local. | `src/components/integracoes/ConfigPanels.tsx` |
 |  className= | `src/components/lgpd/RetencaoLogsPanel.tsx` |
+| Nada para exportar neste filtro. | `src/components/lgpd/TrilhaAcessoPiiTab.tsx` |
 | ; import { Copy, Check, ShieldCheck, Loader2 } from  | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
 | Não foi possível copiar automaticamente. Selecione e copie o link. | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
 | Não foi possível gerar o link. | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
@@ -6060,8 +6081,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Selecione uma empresa | `src/components/ponto/GerarAEJDialog.tsx` |
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAFDDialog.tsx` |
 | Falha ao gerar AFD:  | `src/components/ponto/GerarAFDDialog.tsx` |
-| Informe o período completo | `src/components/ponto/GerarAFDDialog.tsx` |
-| … +907 linhas — lista completa em `context.json` | |
+| … +909 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6141,13 +6161,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/migrations/20261113000000_remediate_rv04_missing_rpcs.sql` |
 | `rh` | `supabase/migrations/20261113000000_remediate_rv04_missing_rpcs.sql` |
 | `admin` | `supabase/migrations/20261121220000_ponto_rep_coletores_admin.sql` |
+| `admin` | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
 | `admin` | `supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql` |
 | `rh` | `supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql` |
 | `admin` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12314 testes em 1074 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12366 testes em 1079 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6399,6 +6420,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx` | 14 | CalculadoraRescisaoPage — importar colaborador · o seletor é um combobox com busca, não uma lista de rolagem · a busca filtra a lista pelo nome digitado · a busca aceita a matrícula e separa homônimos … |
 | `src/services/__tests__/documentoService.test.ts` | 14 | documentoService.listarDocumentos · returns documents without filters · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/timelineService.test.ts` | 14 | listarHistoricoCargoTimeline · queries historico_cargo by colaborador_id only, ordered by data_alteracao · propaga o erro do PostgREST em vez de devolver lista vazia · devolve [] quando data vem nulo … |
+| `src/services/__tests__/trilhaAcessoPiiService.test.ts` | 14 | trilhaAcessoPiiService · lê a trilha pela RPC dedicada, com empresa e teto de linhas · traduz o período para o intervalo fechado do dia · aplica ação, tabela e operador quando informados … |
 | `src/services/trainingImages/__tests__/allowlist.test.ts` | 14 | allowlist temporária de geração de imagem · aceita empresa e curso exatamente autorizados · aceita o UUID de seed do curso (sem bits de variante RFC) · normaliza espaços e caixa … |
 | `src/utils/__tests__/calculoFerias.test.ts` | 14 | calculoFerias · deve calcular férias simples (30 dias) sem abono · deve calcular férias com abono pecuniário (20 dias férias + 10 dias abono) · deve limitar o abono pecuniário a no máximo 10 dias … |
 | `src/utils/__tests__/comunicadoFeriasColetivasPDF.test.ts` | 14 | gerarComunicadoMTE · returns a Blob · returns Uint8Array bytes · returns a hash string … |
@@ -6450,8 +6472,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/treinamentos/__tests__/MaisTurmasCard.test.tsx` | 12 | MaisTurmasCard · renderiza ícone de grupo, título e descrição da referência · usa borda tracejada, raio de 12px e altura da referência (sem largura fixa) · não apresenta botão quando não existe fluxo real de criação … |
 | `src/hooks/__tests__/useCalcular13Salario.test.tsx` | 12 | useCalcular13Salario · initial state: loading=false, resultado=null · exposes calcular function · sets loading=true while calculating … |
 | `src/hooks/__tests__/useDocumentOCR.test.ts` | 12 | useDocumentOCR · starts with isProcessing false · returns processDocument function · sets isProcessing true during processing … |
-| `src/hooks/__tests__/useGenericCrud.test.ts` | 12 | useGenericCrud · passes queryKey and queryFn to useQuery · exposes items from query data · exposes total from query data … |
-| … +774 linhas — lista completa em `context.json` | | |
+| … +779 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6829,4 +6850,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1466 linhas — lista completa em `context.json` | |
+| … +1475 linhas — lista completa em `context.json` | |

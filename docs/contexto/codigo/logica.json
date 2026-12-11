@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 233,
+ "total": 235,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 31,
-  "services": 114,
+  "services": 116,
   "utils": 47,
   "validators": 1
  },
@@ -355,7 +355,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 287,
+   "usado_por": 288,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -393,6 +393,7 @@
     "pages",
     "services",
     "services/folha",
+    "services/lgpd",
     "services/ponto",
     "services/relogio",
     "services/seguranca",
@@ -521,7 +522,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -542,6 +543,7 @@
     "schemas",
     "services",
     "services/folha",
+    "services/lgpd",
     "services/ponto",
     "services/relogio",
     "services/seguranca",
@@ -2622,7 +2624,7 @@
     "avaliacaoService"
    ],
    "export_default": null,
-   "linhas": 660,
+   "linhas": 682,
    "tabelas": [
     "ciclos_avaliacao",
     "competencias_config",
@@ -2643,6 +2645,7 @@
     "finalizar_feedback",
     "listar_historico_feedback",
     "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "validar_potencial_avaliacao"
    ],
@@ -4370,6 +4373,44 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/lgpd/trilhaAcessoPiiService.ts",
+   "camada": "services",
+   "exports": [
+    "AcessoPii",
+    "FiltroTrilhaPii",
+    "LIMITE_TRILHA",
+    "OperadorTrilha",
+    "ROTULO_ACAO",
+    "SuspeitoPii",
+    "acaoEhSaidaDeDados",
+    "listarAcessosPii",
+    "listarOperadores",
+    "listarSuspeitosPii",
+    "trilhaParaCsv"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "tabelas": [
+    "v_pii_access_suspeitos"
+   ],
+   "rpcs": [
+    "admin_list_pii_access",
+    "admin_list_profiles"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lgpd"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/lgpdService.ts",
    "camada": "services",
    "exports": [
@@ -5775,6 +5816,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/telemetriaService.ts",
+   "camada": "services",
+   "exports": [
+    "FiltroTelemetria",
+    "HORAS_MINIMAS_PURGA",
+    "LinhaTelemetria",
+    "TETO_LINHAS_TELEMETRIA",
+    "telemetriaService"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [
+    "dp_telemetria_listar",
+    "dp_telemetria_purgar"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/timelineService.ts",
    "camada": "services",
    "exports": [
@@ -6481,10 +6552,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "pages",
     "services",
+    "services/lgpd",
     "services/seguranca"
    ],
    "coberto_por_testes": 1,
@@ -7499,7 +7571,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 183,
+   "usado_por": 184,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",

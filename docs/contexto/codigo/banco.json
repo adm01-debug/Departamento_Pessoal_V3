@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1392,
+ "migrations": 1448,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "229 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "233 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -156,6 +156,9 @@
  "views": [
   "admin",
   "contas_bancarias_decrypted",
+  "dp_audit_log_rh",
+  "dp_data_catalog_public",
+  "dp_mcp_config_safe",
   "excecoes_ponto",
   "mv_absenteismo_mensal",
   "mv_afastamento_summary",
@@ -234,6 +237,7 @@
   "admin",
   "admin_associar_usuario_empresa",
   "admin_definir_pin_quiosque",
+  "admin_list_pii_access",
   "admin_list_profiles",
   "admin_list_security_definer_rpcs",
   "admin_list_user_roles",
@@ -275,7 +279,9 @@
   "calendario_feriados",
   "calendario_horas_uteis_entre",
   "calendario_somar_horas_uteis",
+  "calendario_versao_lista",
   "candidatura_na_minha_empresa",
+  "cargos_leitura",
   "check_account_lockout",
   "check_brute_force",
   "check_idempotency_anomalies",
@@ -292,10 +298,13 @@
   "cleanup_old_login_attempts",
   "cleanup_security_logs",
   "clinicas_proximas",
+  "colaborador_contrato",
   "colaborador_id_do_usuario",
   "colaborador_lotacoes_valida_tenant",
   "colaborador_usa_relogio",
   "colaborador_usa_relogio_por_id",
+  "colaboradores_leitura",
+  "colaboradores_publicar_evento",
   "consumir_pendencias_medida_no_holerite",
   "contrato_assinar_por_token",
   "contrato_consultar_por_token",
@@ -320,6 +329,7 @@
   "decrypt_dados_bancarios_tenant",
   "decrypt_pii",
   "definir_tipo_dia_justificativa_relogio",
+  "departamentos_leitura",
   "desvincular_funcionario_relogio",
   "detectar_fraude_ponto",
   "distancia_haversine",
@@ -339,6 +349,8 @@
   "dp_encrypt_pii",
   "dp_has_role",
   "dp_hash_pii",
+  "dp_mcp_config_chave_sensivel",
+  "dp_mcp_config_recusa_segredo_claro",
   "dp_mig_set_search_path",
   "dp_missing_indexes",
   "dp_post_migration_check",
@@ -349,6 +361,8 @@
   "dp_soft_delete_trigger",
   "dp_sync_empresa_from_colaborador",
   "dp_table_template",
+  "dp_telemetria_listar",
+  "dp_telemetria_purgar",
   "dp_track_pii_access",
   "edge_rate_limit_check",
   "edge_rate_limit_check_dual",
@@ -380,6 +394,11 @@
   "enqueue_training_image_request",
   "ensure_single_default_filter",
   "enviar_avaliacao_ao_gestor",
+  "eventos_finalizar",
+  "eventos_publicar",
+  "eventos_receber",
+  "eventos_reservar_lote",
+  "feriados_publicar_evento",
   "ferias_bloquear_aprovacao_rh_sem_rh",
   "ferias_exigir_vinculo_ativo",
   "fill_recrutamento_child_empresa",
@@ -405,6 +424,7 @@
   "fn_enqueue_notification",
   "fn_faltas_sync_faltas_periodo",
   "fn_fila_dlq_check",
+  "fn_folha_itens_bloquear_pos_pagamento",
   "fn_folha_optimistic_lock",
   "fn_link_gov_br_account",
   "fn_pensoes_set_empresa",
@@ -517,6 +537,7 @@
   "pcs_validate_factor",
   "pertence_a_empresa",
   "pode_aprovar_colaborador",
+  "pode_aprovar_colaboradores",
   "pode_editar_colaborador",
   "pode_editar_feedback",
   "pode_finalizar_feedback",
@@ -1361,6 +1382,13 @@
    "funcao": "fn_colaborador_sync_cargo_texto"
   },
   {
+   "nome": "trg_colaboradores_publicar_evento",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "colaboradores",
+   "funcao": "colaboradores_publicar_evento"
+  },
+  {
    "nome": "trigger_lgpd_limpeza_desligamento",
    "quando": "after",
    "evento": "update",
@@ -1669,6 +1697,13 @@
    "funcao": "dp_audit_log_immutable"
   },
   {
+   "nome": "dp_mcp_config_recusa_segredo_claro",
+   "quando": "before",
+   "evento": "insert or update of config_val",
+   "tabela": "dp_mcp_config",
+   "funcao": "dp_mcp_config_recusa_segredo_claro"
+  },
+  {
    "nome": "trg_auto_vincular_admins",
    "quando": "after",
    "evento": "insert",
@@ -1851,6 +1886,13 @@
    "funcao": "tg_feedbacks_360_revisao"
   },
   {
+   "nome": "trg_feriados_publicar_evento",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "feriados",
+   "funcao": "feriados_publicar_evento"
+  },
+  {
    "nome": "audit_ferias",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -2017,6 +2059,13 @@
    "evento": "update",
    "tabela": "folha_competencias",
    "funcao": "update_folha_competencias_updated_at"
+  },
+  {
+   "nome": "trg_folha_itens_bloquear_pos_pagamento",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "folha_itens",
+   "funcao": "fn_folha_itens_bloquear_pos_pagamento"
   },
   {
    "nome": "trg_folha_lock_conflicts_ao",
@@ -3059,6 +3108,11 @@
    "migration": "20261123180000_dreno_fila_notificacoes_cron.sql"
   },
   {
+   "nome": "eventos-despachante-1min",
+   "agenda": "* * * * *",
+   "migration": "20261207130100_colaborador_eventos_e_leitura.sql"
+  },
+  {
    "nome": "ferias_reconciliacao_sla_alert_daily",
    "agenda": "15 11 * * *",
    "migration": "20260723123724_8ddc1fd5-3f13-4300-a3b0-7252e47bd6a7.sql"
@@ -3409,12 +3463,6 @@
     },
     {
      "nome": "adiantamentos_salariais_rh_manage",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "adiantamentos_salariais_tenant",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
@@ -4091,12 +4139,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "admissoes_tenant_all",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "admissoes_tenant_select",
      "comando": "select",
      "para": "authenticated",
@@ -4684,12 +4726,6 @@
     },
     {
      "nome": "afastamentos_tenant",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "afastamentos_tenant_all",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
@@ -5645,12 +5681,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "anotacoes_colaborador_tenant",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "anotacoes_gestao_manage",
      "comando": "all",
      "para": "authenticated",
@@ -5961,12 +5991,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "asos_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "asos_rh_manage",
      "comando": "all",
@@ -6432,12 +6456,6 @@
      "nome": "Admins podem ver todo audit_log",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "audit_log_all",
-     "comando": "all",
-     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -7681,27 +7699,9 @@
      "tipo": "permissive"
     },
     {
-     "nome": "auditoria_logs_empresa_isolation",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "auditoria_logs_insert",
      "comando": "insert",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "auditoria_logs_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "auditoria_logs_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -8336,8 +8336,8 @@
      "tipo": "permissive"
     },
     {
-     "nome": "backup_logs_tenant_all",
-     "comando": "all",
+     "nome": "backup_logs_tenant_select",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -8449,6 +8449,13 @@
      "default": null,
      "ref": null
     },
+    "percentual_adicional": {
+     "tipo": "numeric(5,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "registro_ponto_id": {
      "tipo": "uuid",
      "nn": false,
@@ -8510,6 +8517,11 @@
      "nome": "idx_banco_horas_colaborador_data",
      "colunas": "colaborador_id, data DESC",
      "unico": false
+    },
+    {
+     "nome": "uq_banco_horas_credito_auto_por_natureza",
+     "colunas": "colaborador_id, data, tipo, motivo, percentual_adicional",
+     "unico": true
     }
    ],
    "fks": [
@@ -8535,9 +8547,7 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": [
-     "percentual_adicional"
-    ]
+    "so_no_types": []
    },
    "usada_no_front": 3,
    "usada_em_edges": [
@@ -9146,12 +9156,6 @@
     {
      "nome": "beneficiarios_plano_self_read",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "beneficiarios_plano_tenant",
-     "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -10775,11 +10779,6 @@
      "nome": "idx_blocked_ips_expires",
      "colunas": "expires_at",
      "unico": false
-    },
-    {
-     "nome": "idx_blocked_ips_ip",
-     "colunas": "ip_address",
-     "unico": false
     }
    ],
    "fks": [
@@ -11714,25 +11713,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "cargos_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "cargos_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "cargos_tenant",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "cargos_tenant_all",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
@@ -15485,26 +15466,8 @@
    "rls": true,
    "policies": [
     {
-     "nome": "colab_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "colab_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "colab_select",
      "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "colab_update",
-     "comando": "update",
      "para": "public",
      "tipo": "permissive"
     },
@@ -15533,18 +15496,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "colaboradores_tenant_delete",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "colaboradores_tenant_insert",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "colaboradores_tenant_read",
      "comando": "select",
      "para": "authenticated",
@@ -15553,12 +15504,6 @@
     {
      "nome": "colaboradores_tenant_select",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "colaboradores_tenant_update",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -15952,6 +15897,7 @@
     "trg_audit_colaboradores",
     "trg_colab_cpf_hash",
     "trg_colaborador_sync_cargo_texto",
+    "trg_colaboradores_publicar_evento",
     "trigger_lgpd_limpeza_desligamento",
     "update_colaboradores_updated_at"
    ],
@@ -17021,11 +16967,25 @@
   },
   "config_retencao": {
    "colunas": {
+    "aprovado_por": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "ativo": {
      "tipo": "boolean",
      "nn": true,
      "pk": false,
      "default": "true",
+     "ref": null
+    },
+    "base_legal": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "batch_size": {
@@ -17036,7 +16996,7 @@
      "ref": null
     },
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -17047,6 +17007,13 @@
      "nn": true,
      "pk": false,
      "default": "365",
+     "ref": null
+    },
+    "familia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "id": {
@@ -17071,15 +17038,22 @@
      "ref": null
     },
     "updated_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "config_retencao_empresa_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_config_retencao_tabela",
@@ -17092,7 +17066,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "configuracoes": {
@@ -21374,18 +21348,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "dependentes_tenant_select",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "dependentes_tenant_write",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -21984,21 +21946,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "desligamentos_delete_by_empresa",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "desligamentos_gestor_read",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "desligamentos_insert_by_empresa",
-     "comando": "insert",
-     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -22026,21 +21976,9 @@
      "tipo": "permissive"
     },
     {
-     "nome": "desligamentos_select_by_empresa",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "desligamentos_self_read",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "desligamentos_update_by_empresa",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -23537,12 +23475,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Tenant isolation documentos_colaborador",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -23909,7 +23841,26 @@
   "dp_audit_config": {
    "colunas": {},
    "rls": false,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "dpo_admin_insert_audit_config",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "dpo_admin_update_audit_config",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "governanca_readonly",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": null,
@@ -24127,7 +24078,38 @@
   "dp_data_catalog": {
    "colunas": {},
    "rls": false,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "dpo_admin_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "dpo_admin_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "dpo_admin_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "dpo_readonly",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "rh_readonly",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": null,
@@ -24193,7 +24175,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "dp_mcp_config_recusa_segredo_claro"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -24304,7 +24288,14 @@
   "dp_user_roles": {
    "colunas": {},
    "rls": false,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "admin_full",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_dp_user_roles_granted_by_fk",
@@ -24657,30 +24648,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "empresa_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "empresa_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "empresa_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "empresa_update",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Usuários podem ver suas empresas",
      "comando": "select",
      "para": "authenticated",
@@ -24932,18 +24899,6 @@
    "policies": [
     {
      "nome": "emprestimos_consignados_rh_manage",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "emprestimos_consignados_tenant",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "emprestimos_consignados_tenant_all",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
@@ -26651,12 +26606,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "esocial_eventos_tenant_all",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "esocial_eventos_tenant_select",
      "comando": "select",
      "para": "authenticated",
@@ -26862,27 +26811,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "esocial_lotes_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "esocial_lotes_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "esocial_lotes_tenant_all",
      "comando": "all",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "esocial_lotes_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -27177,6 +27108,145 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "evento_destinos": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "max_tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "8",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "segredo_env": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipos": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "url": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261207130000_promo_eventos_kit.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_inbox": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "processado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_inbox_tipo_idx",
+     "colunas": "tipo, recebido_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261207130000_promo_eventos_kit.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "eventos_rh": {
    "colunas": {
@@ -27538,12 +27608,6 @@
     {
      "nome": "exames_self_read",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "exames_tenant",
-     "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -29225,7 +29289,9 @@
     "calcular-folha",
     "processar-ponto"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_feriados_publicar_evento"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -31893,7 +31959,9 @@
     "gerar-holerite",
     "reabrir-folha"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_folha_itens_bloquear_pos_pagamento"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -32604,12 +32672,6 @@
     },
     {
      "nome": "folhas_pagamento_tenant",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "folhas_pagamento_tenant_all",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
@@ -35608,51 +35670,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "holerites_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "holerites_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "holerites_rh_manage",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "holerites_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "holerites_self_read",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "holerites_tenant",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "holerites_tenant_all",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "holerites_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -36749,13 +36775,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_ip_whitelist_ip",
-     "colunas": "ip_address",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "added_by->auth"
    ],
@@ -37027,12 +37047,6 @@
     {
      "nome": "jornadas_delete",
      "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "jornadas_insert",
-     "comando": "insert",
      "para": "public",
      "tipo": "permissive"
     },
@@ -37483,18 +37497,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "lancamentos_folha_tenant",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "lancamentos_folha_tenant_all",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [],
@@ -37834,7 +37836,7 @@
      "ref": null
     },
     "cursor_date": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": null,
@@ -37848,7 +37850,7 @@
      "ref": null
     },
     "executed_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -37872,7 +37874,7 @@
      "tipo": "text",
      "nn": true,
      "pk": false,
-     "default": "'success'",
+     "default": "'success' CONSTRAINT lgpd_purge_log_status_check",
      "ref": null
     },
     "tabela": {
@@ -37883,8 +37885,15 @@
      "ref": null
     }
    },
-   "rls": false,
-   "policies": [],
+   "rls": true,
+   "policies": [
+    {
+     "nome": "lgpd_purge_log_empresa_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_lgpd_purge_log_executed_at",
@@ -37902,7 +37911,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
-   "sem_rls": true,
+   "sem_rls": false,
    "nao_usada": true
   },
   "lgpd_retencao_logs": {
@@ -38101,12 +38110,6 @@
     },
     {
      "nome": "lgpd_solicitacoes_rh_manage",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "lgpd_solicitacoes_tenant",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
@@ -38812,11 +38815,6 @@
     }
    ],
    "indices": [
-    {
-     "nome": "idx_login_rate_limits_identifier",
-     "colunas": "identifier, identifier_type",
-     "unico": false
-    },
     {
      "nome": "idx_login_rate_limits_locked_until",
      "colunas": "locked_until",
@@ -42124,6 +42122,161 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "outbox": {
+   "colunas": {
+    "chave_unica": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "outbox_tipo_idx",
+     "colunas": "tipo, ocorrido_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261207130000_promo_eventos_kit.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "outbox_entregas": {
+   "colunas": {
+    "destino": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "evento_destinos"
+    },
+    "entregue_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "outbox"
+    },
+    "proxima_tentativa_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "reservado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "tentativas": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "ultimo_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "outbox_entregas_vez_idx",
+     "colunas": "proxima_tentativa_em",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "destino->evento_destinos",
+    "evento_id->outbox"
+   ],
+   "criada_em": "20261207130000_promo_eventos_kit.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "paises": {
    "colunas": {
     "codigo_iso": {
@@ -43036,13 +43189,7 @@
    },
    "rls": true,
    "policies": [],
-   "indices": [
-    {
-     "nome": "idx_pcs_fatores_plano",
-     "colunas": "plano_id, ordem",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "plano_id->pcs_planos"
    ],
@@ -43152,13 +43299,7 @@
    },
    "rls": true,
    "policies": [],
-   "indices": [
-    {
-     "nome": "idx_pcs_grades_plano",
-     "colunas": "plano_id, ordem",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "plano_id->pcs_planos"
    ],
@@ -44089,18 +44230,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "pensoes_delete",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "pensoes_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "pensoes_rh_delete",
      "comando": "delete",
      "para": "authenticated",
@@ -44119,19 +44248,7 @@
      "tipo": "permissive"
     },
     {
-     "nome": "pensoes_select",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "pensoes_tenant",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "pensoes_tenant_all",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
@@ -44140,12 +44257,6 @@
      "nome": "pensoes_tenant_select",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "pensoes_update",
-     "comando": "update",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -51410,7 +51521,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [
     "external-db-bridge",
     "healthcheck",
@@ -53118,11 +53229,6 @@
    ],
    "indices": [
     {
-     "nome": "idx_registros_ponto_colab_data",
-     "colunas": "colaborador_id, data",
-     "unico": false
-    },
-    {
      "nome": "idx_registros_ponto_colab_data_sw",
      "colunas": "colaborador_id, data DESC",
      "unico": false
@@ -53135,11 +53241,6 @@
     {
      "nome": "idx_registros_ponto_empresa_colab_data",
      "colunas": "empresa_id, colaborador_id, data DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_registros_ponto_sem_batida",
-     "colunas": "empresa_id, data DESC",
      "unico": false
     }
    ],
@@ -54206,7 +54307,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "ux_rubricas_folha_codigo_global",
+     "colunas": "codigo",
+     "unico": true
+    }
+   ],
    "fks": [
     "empresa_id->empresas"
    ],
@@ -61470,12 +61577,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "treinamentos_all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "treinamentos_tenant_all",
      "comando": "all",
      "para": "authenticated",
@@ -62262,12 +62363,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "turnos_insert",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "turnos_select",
      "comando": "select",
      "para": "public",
@@ -62553,13 +62648,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_user_mfa_user",
-     "colunas": "user_id",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "user_id->auth"
    ],
@@ -62788,11 +62877,6 @@
     }
    ],
    "indices": [
-    {
-     "nome": "idx_user_sessions_token",
-     "colunas": "session_token",
-     "unico": false
-    },
     {
      "nome": "idx_user_sessions_user",
      "colunas": "user_id, is_active",
@@ -63712,13 +63796,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_verification_tokens_token",
-     "colunas": "token",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "user_id->auth"
    ],
@@ -64094,11 +64172,6 @@
     }
    ],
    "indices": [
-    {
-     "nome": "idx_webauthn_credentials_credential_id",
-     "colunas": "credential_id",
-     "unico": false
-    },
     {
      "nome": "idx_webauthn_credentials_user_id",
      "colunas": "user_id",
@@ -65644,7 +65717,6 @@
   }
  },
  "tabelas_usadas_no_codigo_sem_definicao": [
-  "dp_mcp_config_safe",
   "dp_security_advisors",
   "dp_slow_queries",
   "v_audit_events_unified"
@@ -65661,9 +65733,14 @@
    "usada_em": 1
   },
   {
-   "nome": "admin_list_profiles",
+   "nome": "admin_list_pii_access",
    "definida": true,
    "usada_em": 1
+  },
+  {
+   "nome": "admin_list_profiles",
+   "definida": true,
+   "usada_em": 2
   },
   {
    "nome": "admin_list_user_roles",
@@ -65886,6 +65963,16 @@
    "usada_em": 1
   },
   {
+   "nome": "dp_telemetria_listar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "dp_telemetria_purgar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "drenar_fila_limpeza_lgpd",
    "definida": false,
    "usada_em": 1
@@ -65922,6 +66009,21 @@
   },
   {
    "nome": "enviar_avaliacao_ao_gestor",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_finalizar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_receber",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_reservar_lote",
    "definida": true,
    "usada_em": 1
   },
@@ -66136,6 +66238,11 @@
    "usada_em": 1
   },
   {
+   "nome": "pode_aprovar_colaboradores",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "pode_gerir_avaliacoes",
    "definida": true,
    "usada_em": 1
@@ -66333,6 +66440,21 @@
   {
    "nome": "sugerir_proxima_medida",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_api_atualizar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_api_listar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_processar_evento",
+   "definida": false,
    "usada_em": 1
   },
   {
