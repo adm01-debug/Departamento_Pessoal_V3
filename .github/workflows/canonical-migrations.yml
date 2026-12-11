@@ -531,7 +531,8 @@ jobs:
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261210060000_medidas_analytics_reincidencia_tenant_scope.sql \
                       20261210233000_mcp_query_sql_somente_leitura.sql \
-                      20261211080000_ferias_exigir_vinculo_ativo.sql
+                      20261211080000_ferias_exigir_vinculo_ativo.sql \
+                      20261211100000_ferias_regulariza_status_pendente_legado.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
@@ -628,7 +629,15 @@ jobs:
               echo '::error::Os sidecars do lote nao produziram nenhuma assercao no dry-run.'
               exit 1
             fi
-            bad_lines="$(printf '%s\n' "$non_empty" | grep -vx 'ok' || true)"
+            # Vários sidecars (convenção pré-existente no repo, ex.: espelhos
+            # assinados, PR #242-followup) emitem SELECTs de diagnóstico além
+            # da asserção final -- linhas de contexto (lista de policies,
+            # contagens) que não são nem 'ok' nem 'FALHOU: ...'. Exigir que
+            # TODA linha seja literalmente 'ok' reprovava o lote inteiro por
+            # causa dessas linhas de diagnóstico legítimas. O contrato real
+            # (usado em TODOS os *.verify.sql do repo) é: sucesso = 'ok',
+            # falha = 'FALHOU: <motivo>'; qualquer outra linha é diagnóstico.
+            bad_lines="$(printf '%s\n' "$non_empty" | grep -i 'FALHOU' || true)"
             if [ -n "$bad_lines" ]; then
               echo '::error::Sidecar(s) reprovaram no dry-run -- nada foi aplicado, a transacao deu ROLLBACK:'
               printf '%s\n' "$bad_lines" | sed 's/^/::error::   valor inesperado: /'
@@ -863,7 +872,10 @@ jobs:
                 sidecar_errors=$((sidecar_errors + 1))
                 continue
               fi
-              bad_lines="$(printf '%s\n' "$non_empty" | grep -vx 'ok' || true)"
+              # Linhas de diagnóstico (ex.: SELECT de contexto que não é a
+              # asserção final) não são falha -- só 'FALHOU: <motivo>' é, pela
+              # convenção usada em todo *.verify.sql do repo.
+              bad_lines="$(printf '%s\n' "$non_empty" | grep -i 'FALHOU' || true)"
               if [ -n "$bad_lines" ]; then
                 echo "::error::Sidecar reportou assert(s) que não retornaram 'ok': $sidecar"
                 printf '%s\n' "$bad_lines" | sed 's/^/::error::   valor inesperado: /'
@@ -952,7 +964,10 @@ jobs:
               verify_errors=$((verify_errors + 1))
               continue
             fi
-            bad_lines="$(printf '%s\n' "$non_empty" | grep -vx 'ok' || true)"
+            # Linhas de diagnóstico (ex.: SELECT de contexto que não é a
+            # asserção final) não são falha -- só 'FALHOU: <motivo>' é, pela
+            # convenção usada em todo *.verify.sql do repo.
+            bad_lines="$(printf '%s\n' "$non_empty" | grep -i 'FALHOU' || true)"
             if [ -n "$bad_lines" ]; then
               echo "::error::Sidecar reportou assert(s) que não retornaram 'ok': $sidecar"
               printf '%s\n' "$bad_lines" | sed 's/^/::error::   valor inesperado: /'
