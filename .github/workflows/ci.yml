@@ -605,6 +605,14 @@ jobs:
         # acusado na criação da função — só explode em produção, na primeira
         # gravação selada por hash.
         run: node scripts/audit-db-search-path.mjs --require-db
+      - name: Rotinas agendadas do pg_cron visíveis e ativas
+        if: steps.db-access.outputs.skip_live != 'true'
+        # Etapa 290 do QA / achado DB-15: cron.job e cron.job_run_details têm RLS
+        # `username = CURRENT_USER` e o role de leitura do CI vê lista vazia SEM erro —
+        # "nenhuma rotina agendada" e "não consigo ver as rotinas" chegavam iguais. As views
+        # auditoria_ci.* (migration 20261207120000) atravessam o RLS; zero job visível com a
+        # view no ar reprova, porque voltou a ser cegueira, nunca banco sem rotina.
+        run: node scripts/audit-cron-jobs.mjs
       - name: Smoke test dos selos de integridade
         if: steps.db-access.outputs.skip_live != 'true'
         # Verifica que todo gatilho enforce_*_hash está acoplado, é BEFORE
