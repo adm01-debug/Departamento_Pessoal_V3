@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { exigirEscritaOperacional } from '@/components/avaliacao/escritaOperacional';
 import { validateTablePayload } from '@/schemas/validate';
 import type { Insertable } from '@/integrations/supabase/database.types';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 
 /** Payload de cadastro de competência (`competencias_config`). */
 export type CompetenciaNova = Insertable<'competencias_config'>;
@@ -172,21 +173,24 @@ export const avaliacaoService = {
   // avaliador — é o que o Dossiê do avaliado precisa mostrar.
   async listarFeedbacks(empresaId: string, avaliadoId?: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    let q = supabase
-      .from('feedbacks_360')
-      .select(
-        `
+    // Paginado (etapa 248/HK-06): sem range a lista parava no teto do
+    // PostgREST (1000) sem erro. `id` desempata — created_at não é único.
+    return lerTodasAsPaginas<Record<string, unknown>>((inicio, fim) => {
+      let q = supabase
+        .from('feedbacks_360')
+        .select(
+          `
       *,
       avaliado:colaboradores!feedbacks_360_avaliado_id_fkey(nome_completo),
       avaliador:colaboradores!feedbacks_360_avaliador_id_fkey(nome_completo)
     `
-      )
-      .order('created_at', { ascending: false });
-    q = q.eq('empresa_id', empresaId);
-    if (avaliadoId) q = q.eq('avaliado_id', avaliadoId);
-    const { data, error } = await q;
-    if (error) throw error;
-    return data || [];
+        )
+        .eq('empresa_id', empresaId);
+      if (avaliadoId) q = q.eq('avaliado_id', avaliadoId);
+      return q.order('created_at', { ascending: false }).order('id').range(inicio, fim) as unknown as PromiseLike<
+        RespostaPagina<Record<string, unknown>>
+      >;
+    }, 'feedbacks 360') as Promise<any[]>;
   },
   /**
    * HISTÓRICO AUTORIZADO DE UM FEEDBACK.
@@ -614,25 +618,29 @@ export const avaliacaoService = {
   },
 
   /**
-   * Versão em LOTE de `podeAprovarColaborador` (etapa 248/HK-06).
+   * Versão em lote de `podeAprovarColaborador` (etapa 248/HK-06).
    *
-   * Resolve a lista inteira de colaboradores numa única viagem ao servidor via
-   * `pode_aprovar_colaboradores` (RPC em lote), que delega cada id para a
-   * função individual — mesma fonte única de autorização, sem duplicar regra.
-   * Substitui o polling N+1 (uma RPC por avaliado a cada 30s).
+   * A tela de Avaliação perguntava um colaborador por vez a cada 30 s — com 80
+   * avaliados eram 80 RPCs por ciclo. Esta faz uma chamada só. A regra não
+   * existe duas vezes: a RPC em lote delega cada id à função individual.
+   *
+   * Ids duplicados são removidos aqui e o array é ordenado, para a chave de
+   * cache ficar estável independentemente da ordem do feed.
    */
-  async podeAprovarColaboradores(colaboradorIds: string[]) {
-    const ids = [...new Set((colaboradorIds || []).map((id) => String(id ?? '').trim()).filter(Boolean))];
-    if (ids.length === 0) return {} as Record<string, boolean>;
+  async podeAprovarColaboradores(colaboradorIds: string[]): Promise<Record<string, boolean>> {
+    const ids = [...new Set(colaboradorIds.map((id) => String(id ?? '').trim()).filter(Boolean))].sort();
+    if (!ids.length) return {};
     const { data, error } = await (supabase as any).rpc('pode_aprovar_colaboradores', {
       p_colaborador_ids: ids,
     });
     if (error) throw error;
-    const resultado: Record<string, boolean> = {};
-    for (const linha of data || []) {
-      resultado[String(linha.colaborador_id)] = linha.permitido === true;
+    const mapa: Record<string, boolean> = {};
+    for (const linha of (data ?? []) as { colaborador_id: string; permitido: boolean }[]) {
+      mapa[linha.colaborador_id] = linha.permitido === true;
     }
-    return resultado;
+    // A RPC só devolve id existente; quem não voltou não tem permissão.
+    for (const id of ids) if (!(id in mapa)) mapa[id] = false;
+    return mapa;
   },
 
   // === Competências ===
