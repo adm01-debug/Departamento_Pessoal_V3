@@ -9403,6 +9403,7 @@
    "src/components/avaliacao/escritaOperacional.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
+   "src/lib/paginacao.ts",
    "src/schemas/validate.ts"
   ],
   "src/services/backupService.ts": [

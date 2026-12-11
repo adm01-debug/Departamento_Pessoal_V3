@@ -7981,11 +7981,11 @@
   {
    "arquivo": "src/services/__tests__/avaliacaoService.test.ts",
    "tipo": "unit",
-   "linhas": 416,
+   "linhas": 463,
    "testa": [
     "src/services/avaliacaoService.ts"
    ],
-   "casos": 36
+   "casos": 40
   },
   {
    "arquivo": "src/services/__tests__/backupService.test.ts",

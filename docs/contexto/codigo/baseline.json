@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9bf5bfcf706f935c2462de6fb62fba70d36ca69",
+  "commit": "73a2a9ded65e5fb09475fca7d18d260ff095d014",
   "branch": "main",
-  "data_commit": "2026-12-11T19:20:33-03:00",
+  "data_commit": "2026-12-11T19:31:25-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "73a2a9d",
+    "data": "2026-12-11",
+    "assunto": "fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)"
+   },
    {
     "sha": "a9bf5bf",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "41c2cf9",
     "data": "2026-12-11",
     "assunto": "feat(lgpd): tela de trilha de acesso a PII (art. 37) - resgate das PRs #1232/#1334 (#1396)"
-   },
-   {
-    "sha": "1a56aeb",
-    "data": "2026-12-11",
-    "assunto": "chore(gates): resgata .gitleaks.toml da PR #1286 (allowlist por caminho) (#1361)"
    }
   ],
   "arquivos_mudados_7d": 1632,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 162
+    "mudancas": 163
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5211,
   "arquivos_codigo": 2981,
-  "linhas_codigo": 577845,
+  "linhas_codigo": 577900,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1360,7 +1360,7 @@
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 50703
+   "linhas": 50758
   },
   "src/setupTests.ts": {
    "arquivos": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9bf5bfcf7` · branch `main` · 2026-12-11 22:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73a2a9ded6` · branch `main` · 2026-12-11 22:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4281,10 +4281,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const id = String(colaboradorId ?? '').trim(); if (!id) return false; const { data, error } = await (supabase as any).rpc('pode_aprovar_colaborador', { p_colaborador_id: id, }); if (error) throw error; return data === true;
   ```
-- **podeAprovarColaboradores(colaboradorIds: string[])** — `src/services/avaliacaoService.ts`
-  ```
-  const ids = [...new Set((colaboradorIds || []).map((id) => String(id ?? '').trim()).filter(Boolean))]; if (ids.length === 0) return {} as Record<string, boolean>; const { data, error } = await (supabase as any).rpc('pode_aprovar_colaboradores', { p_colaborador_ids: ids, }); if (error) throw error; const resultado: Record<string, boolean> = {}; for (const linha of data || []) { resultado[String(linha.colaborador_id)] = linha.permitido === true; } return resultado;
-  ```
 - **calcularCustoMensal(colaboradorId: string, diasUteis = 22)** — `src/services/calculoBeneficiosService.ts`
   ```
   // O limite de 6% so fecha com o salario REAL: a view devolveria NULL // para quem nao gere o RH. A RPC recusa sem permissao. const empresaId = (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()).data ?.empresa_id || ''; const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: empresaId, }); const colab = rh?.find((c) => c.id === colaboradorId) ?? null; if (colabError) throw colabError; const salari …
@@ -6177,7 +6173,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12421 testes em 1084 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12426 testes em 1084 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6195,10 +6191,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/afastamentoService.test.ts` | 62 | afastamentoService.listar · returns data and total from supabase · returns empty data when supabase returns null · filters by empresa_id from options.empresaId … |
 | `src/components/__tests__/trilhaDerivacoes.test.ts` | 61 | normalizarEvento · lê a linha crua do audit_log (payload achatado) · lê o registro do RPC com o payload aninhado · não quebra com linha vazia e recusa payload que não é objeto … |
 | `src/calculators/__tests__/beneficios.test.ts` | 57 | calcularDecimo13 · parcela 1 returns half the proportional value with no deductions · parcela 2 deducts INSS and IRRF · proportional: 6 months = 50% of salary … |
+| `src/services/__tests__/avaliacaoService.test.ts` | 57 | avaliacaoService.listarCiclos · returns ciclos without empresa filter · filters by empresa_id when provided · returns empty array when data is null … |
 | `src/services/__tests__/cnabService.test.ts` | 57 | cnabService.getConfig · returns config when found · returns null when config not found · throws on DB error … |
 | `src/calculators/__tests__/scenarios.test.ts` | 55 | Simulação — INSS (progressivo 2026, teto R$ 8.475,55) · zero e negativos retornam 0 · NaN não propaga (robustez) · piso (salário mínimo 1518) => 113,85 … |
 | `src/hooks/__tests__/useTabelasReferencia.test.ts` | 54 | useNacionalidades · calls listarNacionalidades · useTiposDesligamento · calls listarTiposDesligamento and returns data … |
-| `src/services/__tests__/avaliacaoService.test.ts` | 52 | avaliacaoService.listarCiclos · returns ciclos without empresa filter · filters by empresa_id when provided · returns empty array when data is null … |
 | `src/services/__tests__/feriasService.test.ts` | 52 | feriasService.listSolicitacoes · returns data and count from supabase · returns empty data when supabase returns null · filters by empresa_id when provided … |
 | `src/components/__tests__/InlineTabs.test.tsx` | 51 | PreferenciasTab · renders Preferências de Interface title · renders Modo Escuro switch label · renders Salvar Alterações button … |
 | `src/services/__tests__/premiacoesService.test.ts` | 50 | premiacoesService.listarCampanhas · returns campanhas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
@@ -6859,4 +6855,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1486 linhas — lista completa em `context.json` | |
+| … +1487 linhas — lista completa em `context.json` | |

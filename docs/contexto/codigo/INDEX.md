@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9bf5bfcf706f935c2462de6fb62fba70d36ca69` (2026-12-11T19:20:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `73a2a9ded65e5fb09475fca7d18d260ff095d014` (2026-12-11T19:31:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5211 |
 | arquivos_codigo | 2981 |
-| linhas_codigo | 577845 |
+| linhas_codigo | 577900 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -424,8 +424,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36022 nós · 81822 arestas · 3353 comunidades · grafo do commit `a9bf5bfc`
-- comunidades maiores: @tanstack/react-query (565), lucide-react (565), button.tsx (547), ref_node_fs (519), 20260831_corrected_public.sql (492), vitest (486), canonical_schema.sql (480), client.ts (458), cn (432), contract.ts (252), AvaliacaoPage.tsx (215), react (187)
+- 36022 nós · 81825 arestas · 3355 comunidades · grafo do commit `73a2a9de`
+- comunidades maiores: cn (760), ref_node_fs (519), @tanstack/react-query (505), 20260831_corrected_public.sql (492), useEmpresas (487), vitest (486), canonical_schema.sql (480), sonner (472), react (380), contract.ts (252), hooks/index.ts (176), "public"."colaboradores" (168)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `73a2a9d` fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)
 - 2026-12-11 `a9bf5bf` feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)
 - 2026-12-11 `1a6c7a8` fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)
 - 2026-12-11 `53d0805` chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `109b76f` feat(rescisao): cria trct e grrf com RLS por empresa e liga no pagamento (etapa 316) (#1343)
 - 2026-12-11 `95182bf` fix(db): corrige colisao de versao no ledger + 2 migrations fantasma nunca aplicadas (rate limit RPC, upload RH de admis
 - 2026-12-11 `424ca09` fix(dp): repara afastamento/telemetria/buckets ausentes apesar do ledger (resgate #1334) (#1405)
-- 2026-12-11 `431e9d6` fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no 
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

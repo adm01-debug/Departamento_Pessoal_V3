@@ -1041,7 +1041,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "hooks",
     "pages",
@@ -2625,7 +2625,7 @@
     "avaliacaoService"
    ],
    "export_default": null,
-   "linhas": 682,
+   "linhas": 690,
    "tabelas": [
     "ciclos_avaliacao",
     "competencias_config",

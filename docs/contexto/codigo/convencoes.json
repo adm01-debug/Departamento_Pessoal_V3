@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)",
    "feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)",
    "fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)",
    "chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)",
-   "fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)",
-   "fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)"
+   "fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

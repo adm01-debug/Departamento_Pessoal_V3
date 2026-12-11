@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9bf5bfcf706f935c2462de6fb62fba70d36ca69",
+  "sha": "73a2a9ded65e5fb09475fca7d18d260ff095d014",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 22:26 UTC",
+  "generated_at": "2026-12-11 22:43 UTC",
   "files_total": 5228,
   "code_files": 4522,
-  "code_lines": 669459
+  "code_lines": 669514
  },
  "version": "1.3.2",
- "facts_hash": "d3f22bd542d53b54",
+ "facts_hash": "3b887aee997acaa1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -96572,7 +96572,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 252
+    "deps_count": 253
    },
    {
     "path": "",
@@ -97016,7 +97016,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 213
+    "deps_count": 214
    },
    {
     "path": "",
@@ -97208,7 +97208,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 207
+    "deps_count": 208
    },
    {
     "path": "",
@@ -97426,7 +97426,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -98045,7 +98045,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 212
+    "deps_count": 213
    },
    {
     "path": "",
@@ -99133,7 +99133,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "",
@@ -100109,7 +100109,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -101770,7 +101770,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 208
+    "deps_count": 209
    },
    {
     "path": "",
@@ -102224,7 +102224,7 @@
      "pode_gerir_avaliacoes",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "",
@@ -102452,7 +102452,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "",
@@ -103223,7 +103223,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 219
+    "deps_count": 220
    },
    {
     "path": "",
@@ -103794,7 +103794,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 265
+    "deps_count": 266
    },
    {
     "path": "",
@@ -103987,7 +103987,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 210
+    "deps_count": 211
    },
    {
     "path": "",
@@ -104325,7 +104325,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 277
+    "deps_count": 278
    },
    {
     "path": "",
@@ -104551,7 +104551,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 211
+    "deps_count": 212
    },
    {
     "path": "",
@@ -105044,7 +105044,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 208
+    "deps_count": 209
    },
    {
     "path": "",
@@ -105236,7 +105236,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 210
+    "deps_count": 211
    },
    {
     "path": "",
@@ -105811,7 +105811,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 210
+    "deps_count": 211
    },
    {
     "path": "",
@@ -106042,7 +106042,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -112721,7 +112721,7 @@
   {
    "module": "src/services",
    "files": 242,
-   "lines": 50703,
+   "lines": 50758,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -135886,7 +135886,11 @@
    },
    {
     "file": "src/services/avaliacaoService.ts",
-    "text": "função individual — mesma fonte única de autorização, sem duplicar regra."
+    "text": "avaliados eram 80 RPCs por ciclo. Esta faz uma chamada só. A regra não"
+   },
+   {
+    "file": "src/services/avaliacaoService.ts",
+    "text": "A RPC só devolve id existente; quem não voltou não tem permissão."
    },
    {
     "file": "src/services/backupService.ts",
@@ -185903,12 +185907,6 @@
     "body": "const id = String(colaboradorId ?? '').trim(); if (!id) return false; const { data, error } = await (supabase as any).rpc('pode_aprovar_colaborador', { p_colaborador_id: id, }); if (error) throw error; return data === true;"
    },
    {
-    "file": "src/services/avaliacaoService.ts",
-    "name": "podeAprovarColaboradores",
-    "params": "colaboradorIds: string[]",
-    "body": "const ids = [...new Set((colaboradorIds || []).map((id) => String(id ?? '').trim()).filter(Boolean))]; if (ids.length === 0) return {} as Record<string, boolean>; const { data, error } = await (supabase as any).rpc('pode_aprovar_colaboradores', { p_colaborador_ids: ids, }); if (error) throw error; const resultado: Record<string, boolean> = {}; for (const linha of data || []) { resultado[String(linha.colaborador_id)] = linha.permitido === true; } return resultado;"
-   },
-   {
     "file": "src/services/calculoBeneficiosService.ts",
     "name": "calcularCustoMensal",
     "params": "colaboradorId: string, diasUteis = 22",
@@ -224787,6 +224785,26 @@
    {
     "file": "src/services/__tests__/avaliacaoService.test.ts",
     "name": "filters by avaliado_id (not avaliador_id) when provided (PARTE G)"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoService.test.ts",
+    "name": "avaliacaoService.podeAprovarColaboradores (etapa 248)"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoService.test.ts",
+    "name": "faz uma única RPC para todos os ids, sem repetir duplicados"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoService.test.ts",
+    "name": "id que a RPC não devolveu conta como não permitido"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoService.test.ts",
+    "name": "lista vazia não chama o banco"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoService.test.ts",
+    "name": "propaga erro da RPC"
    },
    {
     "file": "src/services/__tests__/avaliacaoService.test.ts",
@@ -364969,7 +364987,7 @@
   },
   "src/services/avaliacaoService.ts": {
    "path": "src/services/avaliacaoService.ts",
-   "lines": 682,
+   "lines": 690,
    "exports": [
     "type CompetenciaNova",
     "const avaliacaoService"
@@ -365069,6 +365087,9 @@
      "empresa_id",
      "id"
     ],
+    "feedbacks_360": [
+     "empresa_id"
+    ],
     "vw_feedbacks_360_versao": [
      "ciclo_id",
      "empresa_id",
@@ -365122,7 +365143,8 @@
     "sucesso sem permissão e mantém a UI e o serviço com a mesma regra.",
     "(reaproveitado apenas em retentativa).",
     "remove o privilégio e a policy de DELETE em `feedbacks_360`: a regra oficial",
-    "função individual — mesma fonte única de autorização, sem duplicar regra."
+    "avaliados eram 80 RPCs por ciclo. Esta faz uma chamada só. A regra não",
+    "A RPC só devolve id existente; quem não voltou não tem permissão."
    ],
    "calc_fns": [
     {
@@ -365134,11 +365156,6 @@
      "name": "podeAprovarColaborador",
      "params": "colaboradorId: string",
      "body": "const id = String(colaboradorId ?? '').trim(); if (!id) return false; const { data, error } = await (supabase as any).rpc('pode_aprovar_colaborador', { p_colaborador_id: id, }); if (error) throw error; return data === true;"
-    },
-    {
-     "name": "podeAprovarColaboradores",
-     "params": "colaboradorIds: string[]",
-     "body": "const ids = [...new Set((colaboradorIds || []).map((id) => String(id ?? '').trim()).filter(Boolean))]; if (ids.length === 0) return {} as Record<string, boolean>; const { data, error } = await (supabase as any).rpc('pode_aprovar_colaboradores', { p_colaborador_ids: ids, }); if (error) throw error; const resultado: Record<string, boolean> = {}; for (const linha of data || []) { resultado[String(linha.colaborador_id)] = linha.permitido === true; } return resultado;"
     }
    ]
   },
@@ -371220,7 +371237,7 @@
   },
   "src/services/__tests__/avaliacaoService.test.ts": {
    "path": "src/services/__tests__/avaliacaoService.test.ts",
-   "lines": 416,
+   "lines": 463,
    "is_test": true,
    "tests": [
     "avaliacaoService.listarCiclos",
@@ -371261,6 +371278,11 @@
     "returns feedbacks with avaliado/avaliador joins",
     "filters by empresa_id when provided",
     "filters by avaliado_id (not avaliador_id) when provided (PARTE G)",
+    "avaliacaoService.podeAprovarColaboradores (etapa 248)",
+    "faz uma única RPC para todos os ids, sem repetir duplicados",
+    "id que a RPC não devolveu conta como não permitido",
+    "lista vazia não chama o banco",
+    "propaga erro da RPC",
     "avaliacaoService.criarFeedback",
     "inserts and returns new feedback",
     "avaliacaoService.excluirFeedback",
@@ -398961,10 +398983,20 @@
   }
  },
  "git": {
-  "sha": "a9bf5bfcf706f935c2462de6fb62fba70d36ca69",
+  "sha": "73a2a9ded65e5fb09475fca7d18d260ff095d014",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "73a2a9d",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)",
+    "files": [
+     "src/services/__tests__/avaliacaoService.test.ts",
+     "src/services/avaliacaoService.ts"
+    ]
+   },
    {
     "sha": "a9bf5bf",
     "date": "2026-12-11",
@@ -399367,24 +399399,16 @@
     "files": [
      ".github/workflows/canonical-migrations.yml"
     ]
-   },
-   {
-    "sha": "727116e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(db): resgata índices de FK (etapa 232) e remoção de duplicados (etapa 233) da PR #1291 (#1357)",
-    "files": [
-     "supabase/migrations/20261209130000_indices_fks_sem_indice.sql",
-     "supabase/migrations/20261209130000_indices_fks_sem_indice.verify.sql",
-     "supabase/migrations/20261209130100_drop_indices_duplicados.sql",
-     "supabase/migrations/20261209130100_drop_indices_duplicados.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
     15
+   ],
+   [
+    "src/services/avaliacaoService.ts",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -399397,6 +399421,10 @@
    [
     ".gitleaks.toml",
     2
+   ],
+   [
+    "src/services/__tests__/avaliacaoService.test.ts",
+    1
    ],
    [
     "supabase/functions/manutencao-observabilidade/handler_test.ts",
@@ -399452,14 +399480,6 @@
    ],
    [
     ".github/workflows/security.yml",
-    1
-   ],
-   [
-    ".github/workflows/settings-guard.yml",
-    1
-   ],
-   [
-    ".github/workflows/workflow-lint.yml",
     1
    ]
   ]
