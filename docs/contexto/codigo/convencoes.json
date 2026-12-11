@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(sidecars): certificados espera 4 policies, nao 5 (#1389)",
+   "fix(scripts): testes removem o banco junto com o container (#1390)",
    "fix: desabilita trigger de transicao de status durante regularizacao do ferias.pendente (#1391)",
    "fix: 3 sidecars do lote canonico passam a obedecer o contrato de saida (#1387)",
-   "fix: corrige contrato do gate de sidecar e regulariza ferias.status legado (#1388)",
-   "feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)",
-   "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)"
+   "fix: corrige contrato do gate de sidecar e regulariza ferias.status legado (#1388)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

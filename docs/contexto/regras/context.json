@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9d657d3e624efdc97d98f0e753aa0aee2338bef3",
+  "sha": "5dafb337acab6e5edad3e4b516f7d110e6f8f695",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 12:03 UTC",
+  "generated_at": "2026-12-11 12:45 UTC",
   "files_total": 5114,
   "code_files": 4411,
-  "code_lines": 656886
+  "code_lines": 656883
  },
  "version": "1.3.2",
- "facts_hash": "179a9e20553d4612",
+ "facts_hash": "e64cac54c5cff05e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -110784,7 +110784,7 @@
   {
    "module": "supabase/migrations",
    "files": 1388,
-   "lines": 97157,
+   "lines": 97154,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -391679,7 +391679,7 @@
   },
   "supabase/migrations/20261203210700_treinamento_certificados_rls_por_empresa.verify.sql": {
    "path": "supabase/migrations/20261203210700_treinamento_certificados_rls_por_empresa.verify.sql",
-   "lines": 44
+   "lines": 41
   },
   "supabase/migrations/20261203220000_sst_incidentes_extintores_rls_por_empresa.sql": {
    "path": "supabase/migrations/20261203220000_sst_incidentes_extintores_rls_por_empresa.sql",
@@ -392333,10 +392333,28 @@
   }
  },
  "git": {
-  "sha": "9d657d3e624efdc97d98f0e753aa0aee2338bef3",
+  "sha": "5dafb337acab6e5edad3e4b516f7d110e6f8f695",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "5dafb33",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(sidecars): certificados espera 4 policies, nao 5 (#1389)",
+    "files": [
+     "supabase/migrations/20261203210700_treinamento_certificados_rls_por_empresa.verify.sql"
+    ]
+   },
+   {
+    "sha": "96206cf",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(scripts): testes removem o banco junto com o container (#1390)",
+    "files": [
+     "scripts/tests/migrations-p1-rotinas-agendadas.sh"
+    ]
+   },
    {
     "sha": "9d657d3",
     "date": "2026-12-11",
@@ -392680,35 +392698,12 @@
      "src/components/__tests__/InlineTabs.test.tsx",
      "supabase/migrations/20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql"
     ]
-   },
-   {
-    "sha": "884514e",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/__tests__/ColaboradorTable.test.tsx",
-     "src/components/colaboradores/ColaboradorTable.tsx",
-     "src/pages/ColaboradoresPage.tsx",
-     "src/pages/__tests__/ColaboradoresPage.test.tsx",
-     "src/services/colaboradorService.ts"
-    ]
-   },
-   {
-    "sha": "7c53979",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    8
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -392747,6 +392742,14 @@
     2
    ],
    [
+    "supabase/migrations/20261203210700_treinamento_certificados_rls_por_empresa.verify.sql",
+    1
+   ],
+   [
+    "scripts/tests/migrations-p1-rotinas-agendadas.sh",
+    1
+   ],
+   [
     "supabase/migrations/20261203270000_esocial_eventos_check_tipo.verify.sql",
     1
    ],
@@ -392776,14 +392779,6 @@
    ],
    [
     "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
     1
    ]
   ]

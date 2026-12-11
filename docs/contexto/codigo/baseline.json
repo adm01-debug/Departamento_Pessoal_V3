@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9d657d3e624efdc97d98f0e753aa0aee2338bef3",
+  "commit": "5dafb337acab6e5edad3e4b516f7d110e6f8f695",
   "branch": "main",
-  "data_commit": "2026-12-11T08:48:18-03:00",
+  "data_commit": "2026-12-11T09:27:09-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5dafb33",
+    "data": "2026-12-11",
+    "assunto": "fix(sidecars): certificados espera 4 policies, nao 5 (#1389)"
+   },
+   {
+    "sha": "96206cf",
+    "data": "2026-12-11",
+    "assunto": "fix(scripts): testes removem o banco junto com o container (#1390)"
+   },
    {
     "sha": "9d657d3",
     "data": "2026-12-11",
@@ -121,23 +131,13 @@
     "sha": "efe3700",
     "data": "2026-12-09",
     "assunto": "feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)"
-   },
-   {
-    "sha": "339bef8",
-    "data": "2026-12-09",
-    "assunto": "chore(qa): diagnostico repo x lote x ledger das migrations (etapa 289) (#1330)"
-   },
-   {
-    "sha": "831f447",
-    "data": "2026-12-09",
-    "assunto": "chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)"
    }
   ],
-  "arquivos_mudados_7d": 1499,
+  "arquivos_mudados_7d": 1500,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 478
+    "mudancas": 477
    },
    {
     "pasta": "src/services/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 100
+    "mudancas": 99
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -218,10 +218,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 11
    },
@@ -234,11 +230,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 9
    },
    {
