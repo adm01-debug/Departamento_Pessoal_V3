@@ -547,12 +547,16 @@ jobs:
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261207130000_promo_eventos_kit.sql \
                       20261207130100_colaborador_eventos_e_leitura.sql \
+                      20261207101000_drop_indices_duplicados_ponto_folha.sql \
+                      20261207102000_drop_indices_duplicados_cadastro.sql \
+                      20261207103000_drop_indices_duplicados_sistema.sql \
                       20261207104000_fix_purge_old_records_row_count.sql \
                       20261207105000_retencao_logs_ampliar_config.sql \
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209130000_indices_fks_sem_indice.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209130100_drop_indices_duplicados.sql \
+                      20261209141000_drop_indices_duplicados_complemento.sql \
                       20261209210000_dp_autorizacao_por_papel.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
                       20261209230000_dp_mcp_config_segredo_no_vault.sql \
