@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b080456069710f3a54d6b1daa52d53d313ee09e",
+  "commit": "9d657d3e624efdc97d98f0e753aa0aee2338bef3",
   "branch": "main",
-  "data_commit": "2026-12-11T08:42:23-03:00",
+  "data_commit": "2026-12-11T08:48:18-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9d657d3",
+    "data": "2026-12-11",
+    "assunto": "fix: desabilita trigger de transicao de status durante regularizacao do ferias.pendente (#1391)"
+   },
    {
     "sha": "9b08045",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "831f447",
     "data": "2026-12-09",
     "assunto": "chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)"
-   },
-   {
-    "sha": "2b4a1fc",
-    "data": "2026-12-09",
-    "assunto": "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)"
    }
   ],
   "arquivos_mudados_7d": 1499,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 162
+    "mudancas": 161
    },
    {
     "pasta": "src/hooks/__tests__",

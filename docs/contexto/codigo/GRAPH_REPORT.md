@@ -1,7 +1,7 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-11)
 
 ## Corpus Check
-- 4990 files · ~5,717,140 words
+- 4990 files · ~5,717,246 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 17, .toml 5, .csv 5)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9b080456`
+- Built from commit: `9d657d3e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

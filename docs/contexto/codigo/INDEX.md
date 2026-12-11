@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b080456069710f3a54d6b1daa52d53d313ee09e` (2026-12-11T08:42:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9d657d3e624efdc97d98f0e753aa0aee2338bef3` (2026-12-11T08:48:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -421,7 +421,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35564 nós · 81073 arestas · 3286 comunidades · grafo do commit `9b080456`
+- 35564 nós · 81073 arestas · 3286 comunidades · grafo do commit `9d657d3e`
 - comunidades maiores: @tanstack/react-query (803), lucide-react (634), button.tsx (550), vitest (495), 20260831_corrected_public.sql (492), cn (481), canonical_schema.sql (480), ref_node_fs (378), contract.ts (309), react (189), TreinamentosPage.tsx (185), entradaCard (171)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -698,6 +698,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `9d657d3` fix: desabilita trigger de transicao de status durante regularizacao do ferias.pendente (#1391)
 - 2026-12-11 `9b08045` fix: 3 sidecars do lote canonico passam a obedecer o contrato de saida (#1387)
 - 2026-12-11 `14afab0` fix: corrige contrato do gate de sidecar e regulariza ferias.status legado (#1388)
 - 2026-12-11 `47cfb03` feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)
@@ -712,7 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `8b05eaa` docs(qa): marca no progresso as etapas ja entregues na main (#1378)
 - 2026-12-10 `0431bb1` fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)
 - 2026-12-10 `957d2ea` feat: resgata o trabalho de 8 agentes no front e nas edge functions (#1376)
-- 2026-12-10 `d4c8792` fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

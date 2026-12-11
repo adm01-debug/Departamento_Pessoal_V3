@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: desabilita trigger de transicao de status durante regularizacao do ferias.pendente (#1391)",
    "fix: 3 sidecars do lote canonico passam a obedecer o contrato de saida (#1387)",
    "fix: corrige contrato do gate de sidecar e regulariza ferias.status legado (#1388)",
    "feat: paga em dobro as ferias vencidas do art. 137 da CLT (#1381)",
-   "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)",
-   "🔒 CRÍTICO: corrige leak cross-tenant em medidas_analytics_reincidencia (#1355)"
+   "feat: trava de banco para exigir vinculo ativo em ferias (etapa 138, RN-21) (#1385)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
