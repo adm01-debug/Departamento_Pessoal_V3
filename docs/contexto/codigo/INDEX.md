@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5e9e755b7d704dd5a7ada922ef27ae30cde9f695` (2026-12-11T07:58:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bea72380b7716a2d9edd5db30612452bbc3194f4` (2026-12-11T08:06:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5091 |
 | arquivos_codigo | 2947 |
-| linhas_codigo | 573434 |
+| linhas_codigo | 573475 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -421,13 +421,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35553 nós · 81065 arestas · 3166 comunidades · grafo do commit `5e9e755b`
+- 35553 nós · 81065 arestas · 3166 comunidades · grafo do commit `bea72380`
 - comunidades maiores: lucide-react (624), useEmpresas (521), ref_node_fs (521), 20260831_corrected_public.sql (492), canonical_schema.sql (480), vitest (474), badge.tsx (373), button.tsx (370), contract.ts (324), react (312), cn (262), services/index.ts (246)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (59)
+- docs/qa/05-PROGRESSO.md (60)
 - .github/workflows/canonical-migrations.yml (26)
 - package.json (22)
 - package-lock.json (17)
@@ -438,10 +438,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/PontoPage.tsx (11)
 - .github/workflows/ci.yml (10)
 - src/schemas/tableColumns.ts (10)
+- supabase/functions/ingest-ponto-rep/index.ts (9)
 - src/pages/DashboardPage.tsx (8)
 - src/pages/LGPDPage.tsx (8)
 - supabase/functions/calcular-folha/index.ts (8)
-- supabase/functions/external-db-bridge/validation.ts (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -698,6 +698,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `bea7238` fix: grava vinculo de ingest-ponto-rep em lote via upsert em vez de um UPDATE por linha (#1386)
 - 2026-12-11 `5e9e755` infra: trava mcp_query_sql em somente-leitura e versiona a função órfã (#1379)
 - 2026-12-11 `cd72f05` fix: corrige card de calculo de ferias que nao exibia valores do servidor (#1384)
 - 2026-12-10 `0980916` fix: tira o polling de 30s das permissoes de aprovacao da Avaliacao (#1382)
@@ -712,7 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `bfd5cac` infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)
 - 2026-12-10 `8776d5d` fix(seguranca): adiciona 8 tabelas de governanca/observabilidade + v_audit_events_unified ao TABLE_ALLOWLIST da bridge (
 - 2026-12-10 `63eef5a` fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)
-- 2026-12-09 `efe3700` feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5e9e755b7d` · branch `main` · 2026-12-11 11:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bea72380b7` · branch `main` · 2026-12-11 11:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5381,7 +5381,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +446 linhas — lista completa em `context.json` | | |
+| … +447 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6061,7 +6061,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAFDDialog.tsx` |
 | Falha ao gerar AFD:  | `src/components/ponto/GerarAFDDialog.tsx` |
 | Informe o período completo | `src/components/ponto/GerarAFDDialog.tsx` |
-| … +906 linhas — lista completa em `context.json` | |
+| … +907 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6827,4 +6827,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1464 linhas — lista completa em `context.json` | |
+| … +1465 linhas — lista completa em `context.json` | |

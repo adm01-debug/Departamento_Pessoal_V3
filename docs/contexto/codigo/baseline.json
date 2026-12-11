@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5e9e755b7d704dd5a7ada922ef27ae30cde9f695",
+  "commit": "bea72380b7716a2d9edd5db30612452bbc3194f4",
   "branch": "main",
-  "data_commit": "2026-12-11T07:58:43-03:00",
+  "data_commit": "2026-12-11T08:06:47-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "bea7238",
+    "data": "2026-12-11",
+    "assunto": "fix: grava vinculo de ingest-ponto-rep em lote via upsert em vez de um UPDATE por linha (#1386)"
+   },
    {
     "sha": "5e9e755",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "04e4b3f",
     "data": "2026-12-09",
     "assunto": "feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)"
-   },
-   {
-    "sha": "4e2c530",
-    "data": "2026-12-09",
-    "assunto": "feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)"
    }
   ],
   "arquivos_mudados_7d": 1492,
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -242,6 +242,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 8
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
     "mudancas": 8
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5091,
   "arquivos_codigo": 2947,
-  "linhas_codigo": 573434,
+  "linhas_codigo": 573475,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1384,7 +1384,7 @@
   },
   "supabase/functions": {
    "arquivos": 307,
-   "linhas": 38571
+   "linhas": 38612
   },
   "supabase/tests": {
    "arquivos": 3,

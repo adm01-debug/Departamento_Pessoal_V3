@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5e9e755b7d704dd5a7ada922ef27ae30cde9f695",
+  "sha": "bea72380b7716a2d9edd5db30612452bbc3194f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 11:11 UTC",
+  "generated_at": "2026-12-11 11:18 UTC",
   "files_total": 5107,
   "code_files": 4404,
-  "code_lines": 656214
+  "code_lines": 656255
  },
  "version": "1.3.2",
- "facts_hash": "8558c83a657179e4",
+ "facts_hash": "d6620fc3df6650e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -110457,7 +110457,7 @@
   {
    "module": "supabase/functions",
    "files": 307,
-   "lines": 38571,
+   "lines": 38612,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113471,6 +113471,9 @@
      "supabase/functions/ingest-ponto-rep/index.ts"
     ],
     "ref": [
+     "supabase/functions/ingest-ponto-rep/index.ts"
+    ],
+    "upsert": [
      "supabase/functions/ingest-ponto-rep/index.ts"
     ],
     "update": [
@@ -127291,6 +127294,10 @@
    },
    {
     "file": "supabase/functions/ingest-ponto-rep/index.ts",
+    "msg": "vinculo: ${erroLinha.code ?? "
+   },
+   {
+    "file": "supabase/functions/ingest-ponto-rep/index.ts",
     "msg": "vinculo: ${error.code ?? "
    },
    {
@@ -134612,6 +134619,10 @@
    {
     "file": "supabase/functions/ingest-ponto-rep/index.ts",
     "text": "1.0.0 nao envia estas chaves, e o lote dele nao pode depender das colunas"
+   },
+   {
+    "file": "supabase/functions/ingest-ponto-rep/index.ts",
+    "text": "meio do lote, o upsert recai num INSERT, não pode faltar coluna."
    },
    {
     "file": "supabase/functions/integracao/erro_259_test.ts",
@@ -162650,6 +162661,11 @@
     "file": "supabase/functions/ingest-ponto-rep/index.ts",
     "name": "MAX_BYTES",
     "value": "4"
+   },
+   {
+    "file": "supabase/functions/ingest-ponto-rep/index.ts",
+    "name": "LOTE_VINCULO",
+    "value": "500"
    },
    {
     "file": "supabase/functions/limpeza/triagem.ts",
@@ -381778,7 +381794,7 @@
   },
   "supabase/functions/ingest-ponto-rep/index.ts": {
    "path": "supabase/functions/ingest-ponto-rep/index.ts",
-   "lines": 277,
+   "lines": 318,
    "tables": [
     {
      "table": "ponto_rep_dispositivos",
@@ -381827,6 +381843,10 @@
     {
      "table": "colaboradores",
      "op": "select"
+    },
+    {
+     "table": "ponto_rep_funcionarios",
+     "op": "upsert"
     },
     {
      "table": "ponto_rep_funcionarios",
@@ -381885,6 +381905,7 @@
      "data_desligamento",
      "dispositivo_id",
      "empresa_codigo",
+     "empresa_id",
      "horario_codigo",
      "id",
      "matricula",
@@ -381926,12 +381947,17 @@
     "justificativas: ${error.code ?? ",
     "lote: ${erroLote?.code ?? ",
     "sinal de vida: ${erroVivo.code ?? ",
+    "vinculo: ${erroLinha.code ?? ",
     "vinculo: ${error.code ?? "
    ],
    "params": [
     {
      "name": "MAX_BYTES",
      "value": "4"
+    },
+    {
+     "name": "LOTE_VINCULO",
+     "value": "500"
     }
    ],
    "status_values": [
@@ -381947,7 +381973,8 @@
     }
    ],
    "rule_comments": [
-    "1.0.0 nao envia estas chaves, e o lote dele nao pode depender das colunas"
+    "1.0.0 nao envia estas chaves, e o lote dele nao pode depender das colunas",
+    "meio do lote, o upsert recai num INSERT, não pode faltar coluna."
    ],
    "pagination": [
     "20000"
@@ -392099,10 +392126,20 @@
   }
  },
  "git": {
-  "sha": "5e9e755b7d704dd5a7ada922ef27ae30cde9f695",
+  "sha": "bea72380b7716a2d9edd5db30612452bbc3194f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "bea7238",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix: grava vinculo de ingest-ponto-rep em lote via upsert em vez de um UPDATE por linha (#1386)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/ingest-ponto-rep/index.ts"
+    ]
+   },
    {
     "sha": "5e9e755",
     "date": "2026-12-11",
@@ -392479,27 +392516,6 @@
      "scripts/healthcheck.sh",
      "scripts/tests/healthcheck-bridge-cors.test.mjs"
     ]
-   },
-   {
-    "sha": "401df13",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "package.json",
-     "scripts/audit-db-search-path.mjs",
-     "scripts/audit-embed-hints.mjs",
-     "scripts/audit-rls-least-privilege.mjs",
-     "scripts/audit-rls-pii.mjs",
-     "scripts/audit-rls-tenant-open.mjs",
-     "scripts/audit-schema-drift.mjs",
-     "scripts/audit-secdef-authz.mjs",
-     "scripts/lib/audit-alvo.mjs",
-     "scripts/tests/audit-schema-drift-warn-only.test.mjs",
-     "scripts/tests/db-audit-fail-closed.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -392513,10 +392529,6 @@
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
-    3
-   ],
-   [
-    "package.json",
     3
    ],
    [
@@ -392548,6 +392560,14 @@
     2
    ],
    [
+    "package.json",
+    2
+   ],
+   [
+    "supabase/functions/ingest-ponto-rep/index.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
     1
    ],
@@ -392577,10 +392597,6 @@
    ],
    [
     "src/components/esocial/tabs.tsx",
-    1
-   ],
-   [
-    "supabase/functions/upload-certificado/certParser.test.ts",
     1
    ]
   ]
