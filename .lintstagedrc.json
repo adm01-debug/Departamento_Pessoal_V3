@@ -1,5 +1,0 @@
-{
-  "*.{ts,tsx}": ["eslint --fix", "prettier --write"],
-  "*.{json,md,css}": ["prettier --write"],
-  "*.{test,spec}.{ts,tsx}": ["vitest related --run"]
-}
