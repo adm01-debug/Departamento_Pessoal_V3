@@ -41,6 +41,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
+          # zizmor (artipacked): este job precisa da credencial persistida —
+          # "Criar/atualizar branch e abrir PR" abaixo faz `git push --force
+          # origin "$BRANCH"` usando o remoto já configurado pelo checkout,
+          # sem token próprio. Exceção revisada, não omissão.
+          persist-credentials: true
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:

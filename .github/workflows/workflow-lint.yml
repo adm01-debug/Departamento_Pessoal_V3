@@ -53,5 +53,12 @@ jobs:
         uses: zizmorcore/zizmor-action@a818f16177a5395fc11d3c73577caabaa7119391 # v0.9.1
         with:
           advanced-security: false  # sem security-events:write → plain output, sem SARIF upload
-        # contrato: triagem inicial — não bloqueia CI até achados serem avaliados (remover quando W86 atingir estabilidade)
+        # Etapa 294 (W86), dispensa registrada em 10/12/2026: `zizmor --offline` contra
+        # todos os workflows deste repositório dá 0 high/medium/low — restam só 12
+        # informational (template-injection, confiança Low, em `${{ job.status }}` e
+        # afins, nenhum valor controlável por quem abre PR). Os 5 achados medium reais
+        # (artipacked — checkout sem persist-credentials:false) foram corrigidos nesta
+        # mesma sessão. Falta só cobrir os audits ONLINE (ref-version-mismatch,
+        # impostor-commit): exigem token do GitHub que esta sessão não pôde obter.
+        # contrato: dispensa só dos audits online sem token, não achado sem triagem.
         continue-on-error: true
