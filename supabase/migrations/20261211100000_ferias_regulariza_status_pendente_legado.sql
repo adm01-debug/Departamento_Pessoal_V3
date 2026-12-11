@@ -19,6 +19,15 @@
 -- Nao apaga linha, nao muda outra coluna. Idempotente: se as linhas ja tiverem
 -- sido regularizadas por outra via, o UPDATE afeta 0 e o VALIDATE so roda se
 -- o CHECK ainda estiver NOT VALID.
+--
+-- O trigger "ferias_status_transition" (public.trg_ferias_status_transition)
+-- valida toda UPDATE de status contra o mapa de transicoes permitidas, e
+-- 'pendente' nao e uma chave reconhecida nesse mapa (e exatamente por isso que
+-- e uma grafia fantasma) -- um UPDATE comum seria rejeitado com "Transicao de
+-- status invalida em ferias: pendente -> solicitada (permitidas: [])". Por ser
+-- uma correcao de dado legado anterior ao ciclo de vida atual, nao uma
+-- transicao de negocio real, o trigger e desabilitado so para este UPDATE e
+-- reabilitado em seguida, na mesma transacao.
 -- ============================================================================
 
 DO $mig$
@@ -30,9 +39,13 @@ BEGIN
     RETURN;
   END IF;
 
+  ALTER TABLE public.ferias DISABLE TRIGGER ferias_status_transition;
+
   UPDATE public.ferias
      SET status = 'solicitada'
    WHERE status = 'pendente';
+
+  ALTER TABLE public.ferias ENABLE TRIGGER ferias_status_transition;
 
   SELECT NOT convalidated INTO v_check_invalido
     FROM pg_constraint
