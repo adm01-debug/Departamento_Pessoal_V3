@@ -657,7 +657,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **137** — Fazer os dois motores de folha pagarem insalubridade e periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 129, 130, 136
   - evidência: verificada na `main` em 09/12/2026 — `src/calculators/folhaCompleta.ts:57` aplica `calcularInsalubridade(insalubridade)` e devolve em `:118`; o parâmetro entra em `:20`/`:38`. Coberto por `folhaCompleta.test.ts` e `scenarios.test.ts`.
   - evidência:
-- [ ] **138** — Exigir vínculo ativo para aprovar, agendar ou calcular férias — onda 3 — média — APROVAÇÃO DO DONO — depende de: —
+- [~] **138** — Exigir vínculo ativo para aprovar, agendar ou calcular férias _(trava de serviço já em `feriasService.ts`; trava de banco em PR aguardando aprovação)_ — onda 3 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [x] **139** — Validar dígito verificador de CPF e PIS no cadastro, com um único validador — onda 3 — média — merge direto — depende de: —
   - evidência: `src/lib/documentos.ts` (novo) — `validarCPF`, `validarPIS` (peso 3..2, módulo 11), `normalizarCPF`, `somenteDigitos`. Apontam para ele: `src/utils/importacao/validators.ts` (reexporta), `src/schemas/esocial/helpers.ts` (`cpfValido`), `src/services/cnabService.ts` (`validarCpfFavorecido`) e os schemas `colaborador.ts`/`admissao.ts` via `.refine()`. **Causa:** quatro implementações de dígito e o PIS sem validação nenhuma; documento inválido só era recusado no CNAB/eSocial meses depois. `src/hooks/validators.ts` **não removido**: tem re-export vivo em `useActionStateHelper.ts:44` (o plano supunha morto). Testes `documentos.test.ts` 38/38 (com os herdados) e `documentos-139.test.ts` 5/5.
