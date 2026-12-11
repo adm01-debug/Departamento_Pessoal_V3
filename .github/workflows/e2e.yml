@@ -37,7 +37,10 @@ jobs:
       github.event_name == 'pull_request' ||
       (github.event_name == 'workflow_dispatch' &&
        (inputs.project == 'public' || inputs.project == 'all'))
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest=26.04 (resolute) não tem os pacotes de fonte que
+    # `playwright install-deps` (@playwright/test 1.65.1) pede — apt falha com
+    # "Unable to locate package fonts-unifont" e similares (run 48480355283,
+    # 10/12/2026). Mesma causa já documentada em canonical-migrations.yml.
     timeout-minutes: 20
     env:
       # URL e publishable key são identificadores públicos do frontend, não
@@ -116,7 +119,7 @@ jobs:
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && inputs.project != 'public')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ver playwright-public acima: ubuntu-latest=26.04 falta pacotes de fonte
     # W65: timeout reduzido de 30 para 20 min (suite atual termina em ~12 min).
     # Sharding (matrix: shard [1,2]) foi avaliado mas descartado: auth state
     # (e2e/.auth/user.json, user-mobile.json, user-non-admin.json) é escrito

@@ -14,7 +14,7 @@ permissions:
 jobs:
   smoke:
     name: Smoke pós-deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # ubuntu-latest=26.04 falta pacotes de fonte do `playwright install-deps`
     timeout-minutes: 15
     if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
     steps:
