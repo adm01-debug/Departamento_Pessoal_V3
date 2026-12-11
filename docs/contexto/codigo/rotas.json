@@ -3943,6 +3943,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -8799,6 +8800,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -11685,6 +11687,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -12844,6 +12847,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -13618,6 +13622,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -15700,6 +15705,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -16446,6 +16452,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -17624,6 +17631,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -19923,6 +19931,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -20066,6 +20075,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -20488,6 +20498,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -20702,6 +20713,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -22303,6 +22315,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -23050,6 +23063,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -24815,6 +24829,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -26136,6 +26151,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -27722,6 +27738,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -29960,6 +29977,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -30845,6 +30863,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -31469,6 +31488,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -33411,6 +33431,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -34154,6 +34175,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -34819,6 +34841,7 @@
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",

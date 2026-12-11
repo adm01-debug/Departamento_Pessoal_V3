@@ -110,7 +110,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 617,
+   "linhas": 787,
    "dominio": null,
    "hooks_locais": [
     "useEmpresaTabSync",

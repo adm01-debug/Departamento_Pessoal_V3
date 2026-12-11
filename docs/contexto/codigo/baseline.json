@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "53d08050c170e82a4602c039996a0b67ae8303dc",
+  "commit": "1a6c7a879b1e8c81f88f27bde6ed9166d15bea37",
   "branch": "main",
-  "data_commit": "2026-12-11T14:29:00-03:00",
+  "data_commit": "2026-12-11T19:14:03-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1a6c7a8",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)"
+   },
    {
     "sha": "53d0805",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "1432131",
     "data": "2026-12-11",
     "assunto": "fix: disparo-webhooks assina no envelope v2 (x-timestamp + HMAC do ts.corpo) (#1383)"
-   },
-   {
-    "sha": "1a87558",
-    "data": "2026-12-11",
-    "assunto": "ci(banco): inclui as 3 migrations do RB-006 no lote do canônico (#1372)"
    }
   ],
   "arquivos_mudados_7d": 1630,
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5209,
   "arquivos_codigo": 2979,
-  "linhas_codigo": 577543,
+  "linhas_codigo": 577713,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1300,7 +1300,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 617
+   "linhas": 787
   },
   "src/assets": {
    "arquivos": 1,
