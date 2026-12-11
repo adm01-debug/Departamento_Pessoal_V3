@@ -917,8 +917,11 @@ export default function AvaliacaoPage() {
     enabled: !!empresaAtual?.id && colaboradoresReaisAprovacao.length > 0,
     retry: false,
     staleTime: 30_000,
-    // Expiração/revogação da exceção reflete sem F5 (e a RPC revalida na gravação).
-    refetchInterval: 30_000,
+    // Etapa 248 do QA (HK-06): o polling de 30s multiplicava o N+1 de permissões
+    // (uma RPC por avaliado a cada 30 segundos, por usuário com a tela aberta).
+    // A exceção de aprovação não muda nesse ritmo e a RPC de decisão revalida na
+    // gravação — a atualização passa a vir do foco da janela, não do relógio.
+    refetchOnWindowFocus: true,
   });
 
   /* ── VÍNCULOS PARA A APROVAÇÃO (`id`, `user_id`, `supervisor_id`) ──────────
