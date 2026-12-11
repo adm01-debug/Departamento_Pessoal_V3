@@ -59,16 +59,22 @@ export function calcularDecimo13(params: ParamsDecimo13): {
 // (supabase/functions/calcular-ferias) — cada verba arredonda UMA vez, em
 // centavos inteiros, e a soma é feita sobre os centavos (ver docs/agentes/arredondamento.md).
 // Antes o front truncava por verba e a edge arredondava: o recibo divergia em centavos.
-export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0) {
+// Etapa 128 do QA (RN-22, art. 137 da CLT): período aquisitivo em dobra paga o
+// dobro das férias e do 1/3. A fonte da verdade é `periodos_aquisitivos.em_dobra`,
+// mantida por `fn_recalcular_dobra_e_alertas` — aqui a flag chega pronta e a data
+// nunca é recalculada. O abono pecuniário (art. 143) não entra na dobra.
+export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0, emDobra = false) {
   const valorDiario = salarioBase / 30;
   const valorFerias = roundCents(valorDiario * diasFerias);
   const tercoConstitucional = roundCents(valorFerias / 3);
   const valorAbono = roundCents(valorDiario * diasAbono);
   const tercoAbono = roundCents(valorAbono / 3);
-  const bruto = somaCents(valorFerias, tercoConstitucional, valorAbono, tercoAbono);
+  const dobraFerias = emDobra ? valorFerias : 0;
+  const dobraTerco = emDobra ? tercoConstitucional : 0;
+  const bruto = somaCents(valorFerias, tercoConstitucional, dobraFerias, dobraTerco, valorAbono, tercoAbono);
 
   // Férias têm tributação separada (exclusiva na fonte); o abono não incide
-  const baseTributavel = somaCents(valorFerias, tercoConstitucional);
+  const baseTributavel = somaCents(valorFerias, tercoConstitucional, dobraFerias, dobraTerco);
   const inss = calcularINSS(baseTributavel);
   const irrf = calcularIRRF(baseTributavel, dependentes);
 
@@ -79,6 +85,13 @@ export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono =
     tercoConstitucional,
     valorAbono,
     tercoAbono,
+    emDobra,
+    dobraFerias,
+    dobraTerco,
+    // O que é efetivamente pago vai para a linha `ferias`; a dobra fica separada
+    // na resposta para o recibo poder exibi-la como linha própria.
+    feriasPagas: somaCents(valorFerias, dobraFerias),
+    tercoPago: somaCents(tercoConstitucional, dobraTerco),
     bruto,
     inss,
     irrf,
