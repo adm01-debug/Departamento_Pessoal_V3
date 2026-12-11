@@ -113,10 +113,10 @@ PostgREST devolve no máximo 1000 linhas e **não dá erro** — só sinaliza no
 
 Medição em produção (`frjbfeamybqsejlvmqbl`), 2026-12-07, via `GET /rest/v1/<tabela>?select=id` sem `limit`:
 
-| Tabela | Linhas reais | Linhas retornadas | `Content-Range` |
-|---|---|---|---|
-| `audit_log_unified` | 26.359 | **1000** | `0-999/26359` |
-| `audit_log` | 1.260 | **1000** | `0-999/1260` |
+| Tabela              | Linhas reais | Linhas retornadas | `Content-Range` |
+| ------------------- | ------------ | ----------------- | --------------- |
+| `audit_log_unified` | 26.359       | **1000**          | `0-999/26359`   |
+| `audit_log`         | 1.260        | **1000**          | `0-999/1260`    |
 
 O parâmetro `pgrst.db_max_rows` **não existe no banco** (`SHOW` retorna `42704: unrecognized configuration
 parameter`; `pg_settings` e `pg_db_role_setting` não têm nenhuma linha `pgrst*`). O teto é aplicado pela
@@ -137,8 +137,8 @@ bug de paginação em vez de corrigi-lo.
   `src/pages/DocumentosPage.tsx:111`) pega **exatamente o teto**, sem folga: se o teto da instância cair
   para 999, a página volta curta e o loop termina antes do fim.
 - `LOTE_BATIDAS = 1000` em `supabase/functions/gerar-afd/index.ts:17` já documenta essa armadilha no
-  comentário do código: *"Um lote maior que o limite da instância retornaria página curta e o loop
-  `length < LOTE` terminaria cedo, omitindo marcações do AEJ."*
+  comentário do código: _"Um lote maior que o limite da instância retornaria página curta e o loop
+  `length < LOTE` terminaria cedo, omitindo marcações do AEJ."_
 - Para provar que uma resposta está completa, compare `quantidade_recebida` com o total de `Content-Range`
   (`0-999/26359` → faltam 25.359). Sem isso, não há como distinguir "acabou" de "foi cortado".
 
@@ -165,6 +165,21 @@ comm -23 \
 
 Saída vazia = documentação em dia. Qualquer nome listado ali é uma variável de produção que
 ninguém documentou.
+
+## Agendamento de tarefas periódicas
+
+Há dois mecanismos, e a escolha entre eles é deliberada:
+
+- **`pg_cron` no banco** (42 jobs ativos) — usado quando a tarefa é SQL puro, sem HTTP: expurgo,
+  recálculo, alertas que só escrevem tabela. Ex.: job `alertar-coletores-ponto-parados` a cada 15 min.
+- **GitHub Actions chamando a edge function** — usado quando a tarefa precisa da edge (regra de negócio
+  em TypeScript, envio de e-mail, chamada a API externa) e o segredo já existe no repositório.
+  Ex.: `.github/workflows/agendador-edge.yml` aciona `processar-agendamentos` a cada 15 min com
+  `X-Cron-Secret`.
+
+Regra: antes de criar um `cron.job` novo, confira `SELECT jobname, schedule FROM cron.job` — agendamento
+não versionado (job criado à mão no painel) não aparece em revisão e se perde no próximo restore. O
+caminho suportado é a migration para SQL e o workflow para edge.
 
 ## Rótulo de campo acessível
 
