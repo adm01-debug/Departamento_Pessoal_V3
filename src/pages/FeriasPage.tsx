@@ -50,7 +50,7 @@ import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
-import { calculoFerias } from '@/utils/calculoFerias';
+import { calculoFerias, toFeriasCalcView } from '@/utils/calculoFerias';
 import type { UiRecord } from '@/types/uiRecord';
 const statusOptions = [
   { value: 'pendente', label: 'Pendente' },
@@ -122,7 +122,7 @@ export default function FeriasPage() {
       diasFerias: parseInt(calcForm.diasFerias) || 30,
       diasAbono: parseInt(calcForm.diasAbono) || 0,
     });
-    setCalcResult(instant);
+    setCalcResult(toFeriasCalcView(instant as unknown as Record<string, unknown>) as UiRecord);
 
     try {
       // Refresh with authoritative backend calculation
@@ -131,7 +131,10 @@ export default function FeriasPage() {
         dias_ferias: parseInt(calcForm.diasFerias) || 30,
         dias_abono: parseInt(calcForm.diasAbono) || 0,
       });
-      setCalcResult(result as UiRecord);
+      // `retryWithIdempotency` envolve a resposta da edge em `{ data, attempts, ... }`:
+      // sem desembrulhar `.data` o card nunca enxergava os valores calculados no servidor.
+      const payload = (result as { data?: unknown })?.data ?? result;
+      setCalcResult(toFeriasCalcView(payload as Record<string, unknown>) as UiRecord);
       toast.success('Cálculo validado pelo servidor');
     } catch (err) {
       void loggerService.error(
