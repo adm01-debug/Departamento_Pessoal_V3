@@ -905,15 +905,7 @@ export default function AvaliacaoPage() {
 
   const { data: autorizacoesAprovacao = {} } = useQuery<Record<string, boolean>>({
     queryKey: ['pode_aprovar_colaborador', empresaAtual?.id, cicloSelecionado?.id, colaboradoresReaisAprovacao],
-    queryFn: async () => {
-      const pares = await Promise.all(
-        colaboradoresReaisAprovacao.map(async (id) => {
-          const permitido = await avaliacaoService.podeAprovarColaborador(id);
-          return [id, permitido] as const;
-        })
-      );
-      return Object.fromEntries(pares);
-    },
+    queryFn: () => avaliacaoService.podeAprovarColaboradores(colaboradoresReaisAprovacao),
     enabled: !!empresaAtual?.id && colaboradoresReaisAprovacao.length > 0,
     retry: false,
     staleTime: 30_000,

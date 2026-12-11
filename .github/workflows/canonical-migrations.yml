@@ -542,6 +542,7 @@ jobs:
                       20261205092000_audit_log_acao_envio_ia.sql \
                       20261206050000_admin_list_pii_access.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
+                      20261207090000_rpc_pode_aprovar_colaboradores_lote.sql \
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261207130000_promo_eventos_kit.sql \
                       20261207130100_colaborador_eventos_e_leitura.sql \
