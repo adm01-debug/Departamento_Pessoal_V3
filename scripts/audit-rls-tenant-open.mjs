@@ -62,6 +62,14 @@ const SEM_CORRELACAO = [
   /^\(?\s*auth\.uid\s*\(\s*\)\s+is\s+not\s+null\s*\)?$/i,
   /^\(?\s*auth\.uid\s*\(\s*\)\s*<>\s*null\s*\)?$/i,
   /^\(?\s*auth\.role\s*\(\s*\)\s*=\s*'authenticated'(::text)?\s*\)?$/i,
+  // Mesmo furo, agora para os dois helpers de tenant-por-tabela: "existe
+  // vinculo?" nao e "o vinculo e DESTA linha". `USING (user_empresa_id() IS NOT
+  // NULL)` concede toda a tabela a qualquer usuario que tenha pelo menos uma
+  // linha em `user_empresas` -- e a forma EXATA do incidente de
+  // premiacoes_pagamentos, trocando `auth.uid()` pelo helper. Provado em clone:
+  // usuario vinculado so a empresa A lia a linha da empresa B.
+  /^\(?\s*(?:public\.)?user_empresa_id\s*\(\s*\)\s+is\s+not\s+null\s*\)?$/i,
+  /^\(?\s*exists\s*\(\s*select\s+1\s+from\s+(?:public\.)?get_user_empresa_ids\s*\(\s*\)[^)]*\)\s*\)?$/i,
   /^\(?\s*\(\s*auth\.jwt\s*\(\s*\)\s*->>\s*'role'(::text)?\s*\)\s*=\s*'authenticated'(::text)?\s*\)?$/i,
 ];
 
@@ -101,7 +109,9 @@ const CORRELACIONADORES = [
   // INSERT de `logs_sistema` (migration 20260803000000) so por ela nao usar o
   // helper. `user_metadata` NAO casa aqui: aquela e editavel pelo usuario e
   // continua reprovada.
-  /'app_metadata'[\s\S]{0,60}->>\s*'empresa_id'/i,
+  // (movido para CORRELACIONADOR_EM_STRING: e o unico padrao desta auditoria
+  // que precisa do CONTEUDO de um literal de string, e por isso e testado no
+  // predicado original, antes da remocao de strings.)
   // Helpers de tabela-filha: recebem a FK do pai e resolvem o tenant lá dentro,
   // sempre amarrando em auth.uid(). Verificados um a um em pg_get_functiondef.
   /\bpcs_pode_ver_plano\b/i,
@@ -110,7 +120,34 @@ const CORRELACIONADORES = [
   // 20261112010000: pertence_a_empresa(empresa) AND papel supervisor/coordenador
   // do próprio auth.uid() — os dois já correlacionadores.
   /\bpode_gerir_config_ponto\b/i,
+  // Tenant resolvido por TABELA do banco, nao por claim do token. Conferido em
+  // pg_get_functiondef no schema reconstruido (09/12/2026): as duas sao
+  // `LANGUAGE sql STABLE SECURITY DEFINER` com `search_path` fixo
+  // (`pg_catalog, public, pg_temp` na primeira, `public` na segunda) e resolvem
+  // `public.user_empresas` por `auth.uid()` -- `user_empresa_id()` devolve uma
+  // empresa (`ORDER BY COALESCE(is_default,false) DESC, created_at, id LIMIT 1`)
+  // e `get_user_empresa_ids()` devolve o conjunto (`SETOF uuid`). Nao recebem
+  // nenhum argumento do chamador, portanto correlacionam MAIS forte que
+  // `get_auth_empresa_id()`, que esta lista ja aceita e que depende de uma claim
+  // do JWT. Sem os dois padroes o gate reprova a policy canonica de INSERT de
+  // `logs_sistema` que a migration 20261203230000 (lote pendente) recria com
+  // `WITH CHECK (empresa_id = public.user_empresa_id())` -- uma policy CORRETA
+  // reprovada no dia em que o lote for aplicado em producao.
+  // Os dois padroes sao necessarios: `\buser_empresa_id\b` nao casa dentro de
+  // `get_user_empresa_ids` (o `_` antes e o `s` depois nao sao fronteira).
+  /\buser_empresa_id\b/i,
+  /\bget_user_empresa_ids\b/i,
 ];
+
+/**
+ * Único correlacionador cujo padrão depende do CONTEÚDO de um literal de
+ * string: a forma literal da claim que `get_auth_empresa_id()` lê. Fica
+ * separado porque `irrestrito()` testa os demais correlacionadores num
+ * predicado com os literais ESVAZIADOS -- sem essa separação, a policy
+ * canônica de INSERT de `logs_sistema` (migration 20260803000000) voltaria a
+ * ser reprovada. `user_metadata` continua fora: é editável pelo usuário.
+ */
+const CORRELACIONADOR_EM_STRING = /'app_metadata'[\s\S]{0,60}->>\s*'empresa_id'/i;
 
 /**
  * Isenções, com justificativa obrigatória.
@@ -145,6 +182,38 @@ const POLICY_EXCEPTIONS = new Map([
       motivo:
         'Portal de admissão: candidato sem login (anon) vê só a linha cujo token_hash é o SHA-256 do token do link ' +
         '(uso único, migration 20261203280000); sem o token o predicado é falso.',
+    },
+  ],
+  // Conteudo institucional, igual para toda empresa, compartilhado de proposito.
+  // So entram na amostra porque o schema reconstruido ganhou `empresa_id` nessas
+  // duas tabelas; em producao nenhuma das duas esta no escopo deste gate, e e por
+  // isso que o CI passa la e reprovava aqui. Medido em 09/12/2026: `sindicatos`
+  // existe em producao com ESTA mesma policy `USING (true)` e 8 colunas, NENHUMA
+  // delas `empresa_id` (no reconstruido tem 14, incluindo `empresa_id`);
+  // `feriados_brasileiros` NAO EXISTE em producao (5 colunas, so no reconstruido),
+  // logo o achado nunca foi exposicao real de dado de tenant.
+  // Excecao por POLICY e presa a cmd + predicado: a escrita de `sindicatos`
+  // (is_admin) e qualquer policy nova nessas tabelas seguem auditadas, e se o
+  // predicado mudar a excecao deixa de valer.
+  [
+    'sindicatos.Authenticated can read sindicatos',
+    {
+      cmd: 'SELECT',
+      predicado: 'true',
+      motivo:
+        'Cadastro de sindicatos (CNPJ, codigo sindical, data-base, contribuicao): catalogo de referencia ' +
+        'compartilhado entre tenants, como o cabecalho deste gate ja declara. Producao: 8 colunas, sem ' +
+        'empresa_id, fora do escopo; reconstruido: 14 colunas, com empresa_id, dentro do escopo.',
+    },
+  ],
+  [
+    'feriados_brasileiros.authenticated_read_feriados_brasileiros',
+    {
+      cmd: 'SELECT',
+      predicado: 'true',
+      motivo:
+        'Calendario de feriados nacionais (data, nome, tipo): mesmo conteudo para toda empresa. Tabela nao ' +
+        'existe em producao -- existe apenas no schema reconstruido, com 5 colunas, uma delas empresa_id.',
     },
   ],
 ]);
@@ -228,14 +297,69 @@ function runQuery(sql) {
 const SO_AUTENTICACAO = [
   /(?:\(\s*select\s+)?auth\.uid\s*\(\s*\)(?:\s+as\s+\w+\s*\))?\s+is\s+not\s+null/gi,
   /(?:\(\s*select\s+)?auth\.jwt\s*\(\s*\)(?:\s+as\s+\w+\s*\))?\s*->>\s*'role'(?:::text)?\s*\)?\s*=\s*'authenticated'/gi,
+  // Pelo mesmo motivo do `auth.uid() IS NOT NULL`: "tem vinculo" composto com
+  // outro termo que nao isola (`user_empresa_id() IS NOT NULL AND empresa_id IS
+  // NOT NULL`) passava como correlacionado so por conter o nome do helper.
+  /(?:\(\s*select\s+)?(?:public\.)?user_empresa_id\s*\(\s*\)(?:\s+as\s+\w+\s*\))?\s+is\s+not\s+null/gi,
+  /exists\s*\(\s*select\s+1\s+from\s+(?:public\.)?get_user_empresa_ids\s*\(\s*\)[^)]*\)/gi,
 ];
+
+/**
+ * Remove so o parentese que envolve a expressao INTEIRA: `((false))` -> `false`,
+ * mas `(a) AND (b)` fica intacto, porque o primeiro `(` fecha antes do fim.
+ */
+function semParentesesExternos(pred) {
+  let p = normalizaPredicado(pred);
+  while (p.startsWith('(') && p.endsWith(')')) {
+    let nivel = 0;
+    let envolveTudo = true;
+    for (let i = 0; i < p.length; i += 1) {
+      if (p[i] === '(') nivel += 1;
+      else if (p[i] === ')') {
+        nivel -= 1;
+        if (nivel === 0 && i < p.length - 1) {
+          envolveTudo = false;
+          break;
+        }
+      }
+    }
+    if (!envolveTudo) break;
+    p = p.slice(1, -1).trim();
+  }
+  return p;
+}
 
 /** Um predicado vazio em política PERMISSIVA equivale a `true`. */
 function irrestrito(pred) {
   const p = (pred ?? '').trim();
   if (p === '') return true;
+  // `false` nao concede nada: a policy e FECHADA, nao irrestrita. Medido no
+  // schema reconstruido (09/12/2026): `auditoria.no_direct_insert`
+  // (INSERT, WITH CHECK false) era 1 dos 61 achados deste gate e o unico dessa
+  // forma -- ruido que ensina o time a ignorar a saida. A comparacao e com o
+  // predicado INTEIRO depois de normalizar espacos e descascar o parentese
+  // externo: `COALESCE(x, false)`, `(empresa_id IS NULL) OR false` e qualquer
+  // predicado que apenas CONTENHA a palavra seguem auditados.
+  if (/^false$/i.test(semParentesesExternos(p))) return false;
   if (SEM_CORRELACAO.some((r) => r.test(p))) return true;
-  const semLogin = SO_AUTENTICACAO.reduce((s, r) => s.replace(r, ''), p);
+
+  // TAUTOLOGIA: `OR true` em qualquer posição anula o correlacionador que
+  // estiver do outro lado. Sem este teste, `USING (true OR (empresa_id =
+  // user_empresa_id()))` e `USING ((empresa_id = user_empresa_id()) OR true)`
+  // passavam como correlacionados -- concedendo a tabela inteira. Postgres
+  // guarda a árvore de parse da policy e não faz constant-folding no deparse,
+  // então o `true` reaparece literal em `pg_policies.qual`: a detecção é
+  // exata. As strings são esvaziadas ANTES para que `descricao = 'OR true'`
+  // não dispare.
+  const semStrings = p.replace(/'(?:[^']|'')*'/g, "''");
+  if (/(^|\bor\s+)true\b/i.test(semStrings) || /\btrue\s+or\b/i.test(semStrings)) return true;
+
+  // NOME DENTRO DE STRING não correlaciona: `(empresa_id IS NOT NULL) OR
+  // (descricao = 'user_empresa_id')` passava só por conter o nome do helper
+  // num literal. Valia para TODOS os correlacionadores (`is_admin`,
+  // `has_role`, `pertence_a_empresa`), não só para os novos.
+  if (CORRELACIONADOR_EM_STRING.test(p)) return false;
+  const semLogin = SO_AUTENTICACAO.reduce((s, r) => s.replace(r, ''), semStrings);
   return !CORRELACIONADORES.some((r) => r.test(semLogin));
 }
 
@@ -286,11 +410,29 @@ function main() {
     const excecao = POLICY_EXCEPTIONS.get(`${tabela}.${politica}`);
     if (excecao && excecao.cmd === cmd && normalizaPredicado(qual) === excecao.predicado) continue;
 
-    // INSERT usa with_check; os demais usam qual. Para UPDATE/ALL sem
+    // INSERT usa with_check; os demais usam qual. Para UPDATE/ALL SEM
     // with_check o Postgres reaproveita o qual como check, então avaliar o
     // qual já cobre o caso.
-    const pred = cmd === 'INSERT' ? withCheck : qual;
-    if (irrestrito(pred)) {
+    //
+    // EXCEÇÃO MEDIDA, policy `ALL`: ela governa também o INSERT, e no INSERT
+    // não existe `USING` -- só o `WITH CHECK` decide. Então
+    // `FOR ALL USING (false) WITH CHECK (true)` é INSERT irrestrito com cara
+    // de policy fechada, e escapava quando só o `qual` era olhado (provado em
+    // clone: INSERT em empresa alheia aceito, ver `rev_probe.b4`). Por isso o
+    // `with_check` de uma policy `ALL` é avaliado por conta própria.
+    //
+    // Por que NÃO vale para UPDATE/DELETE: lá o `USING` já limita QUAIS linhas
+    // podem ser afetadas, então um `WITH CHECK` largo não alcança linha de
+    // outro tenant. Medido: `notificacoes.notificacoes_update_policy`
+    // (`USING (user_id = auth.uid())`, `WITH CHECK (lida IS NOT NULL)`) só
+    // deixa o dono mexer na própria notificação -- avaliar o `with_check` dela
+    // produziria achado falso. `wc === ''` também não é tratado como
+    // irrestrito: nesse caso o Postgres reusa o `qual`, já avaliado.
+    const wc = (withCheck ?? '').trim();
+    const abreLeitura = irrestrito(cmd === 'INSERT' ? withCheck : qual);
+    const abreEscrita = cmd === 'ALL' && wc !== '' && irrestrito(wc);
+    const pred = abreEscrita && !abreLeitura ? wc : (cmd === 'INSERT' ? withCheck : qual);
+    if (abreLeitura || abreEscrita) {
       violacoes.push({
         tabela,
         politica,
@@ -332,7 +474,7 @@ function main() {
   return 1;
 }
 
-export { irrestrito };
+export { irrestrito, POLICY_EXCEPTIONS };
 
 const SELF = fileURLToPath(import.meta.url);
 if (process.argv[1] && resolve(process.argv[1]) === SELF) {
