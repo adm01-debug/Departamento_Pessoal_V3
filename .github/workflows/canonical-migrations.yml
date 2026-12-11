@@ -553,7 +553,11 @@ jobs:
                       20261209130000_indices_fks_sem_indice.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209130100_drop_indices_duplicados.sql \
+                      20261209210000_dp_autorizacao_por_papel.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
+                      20261209230000_dp_mcp_config_segredo_no_vault.sql \
+                      20261209235000_dp_governanca_dados_escrita_dpo.sql \
+                      20261210003000_dp_mcp_config_view_segura.sql \
                       20261210010000_rls_dropa_policies_legadas_sem_escopo.sql \
                       20261210020000_drop_indices_duplicados_de_unique.sql \
                       20261210030000_grant_authenticated_policy_sem_privilegio.sql \
