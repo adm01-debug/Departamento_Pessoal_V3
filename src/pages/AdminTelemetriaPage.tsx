@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { telemetriaService, type LinhaTelemetria } from '@/services/telemetriaService';
 import { Activity, RefreshCw, Trash2, Download, FileText } from 'lucide-react';
 import { TelemetryCharts } from '@/components/admin/telemetry/TelemetryCharts';
 import { TelemetryStatsCards } from '@/components/admin/telemetry/TelemetryStatsCards';
@@ -13,21 +13,13 @@ import { TelemetryFilters } from '@/components/admin/telemetry/TelemetryFilters'
 import { toast } from 'sonner';
 import { csvEscapeCell } from '@/utils/csv';
 
-interface TelemetryRow {
-  id: string;
-  operation: string;
-  table_name: string | null;
-  rpc_name: string | null;
-  duration_ms: number;
-  record_count: number | null;
-  query_limit: number | null;
-  query_offset: number | null;
-  count_mode: string | null;
-  severity: string;
-  error_message: string | null;
-  user_id: string | null;
-  created_at: string;
-}
+/**
+ * A linha vem da RPC `dp_telemetria_listar`, nao de um SELECT na tabela:
+ * `public.query_telemetry` e service-role por decisao da migration
+ * 20260912209000, e a RPC (migration 20261210040000) e que aplica
+ * is_admin(auth.uid()) e o filtro por empresa no servidor.
+ */
+type TelemetryRow = LinhaTelemetria;
 
 type SeverityFilter = 'all' | 'slow' | 'very_slow' | 'error';
 type TimeFilter = '1h' | '6h' | '24h' | '7d' | 'custom';
@@ -67,14 +59,12 @@ export default function AdminTelemetriaPage() {
     ],
     queryFn: async () => {
       const { from, to } = getTimeThreshold();
-      const { data, error } = await supabase.rpc('dp_telemetria_listar', {
-        _de: from,
-        _ate: to,
-        _severidade: severityFilter === 'all' ? null : severityFilter,
-        _limite: 500,
+      return telemetriaService.listar({
+        de: from,
+        ate: to,
+        severidade: severityFilter === 'all' ? null : severityFilter,
+        limite: 500,
       });
-      if (error) throw error;
-      return (data as unknown as TelemetryRow[]) || [];
     },
     refetchInterval: 30000,
     staleTime: 10000,
@@ -95,11 +85,19 @@ export default function AdminTelemetriaPage() {
 
   const handleCleanup = async () => {
     const threshold = new Date(Date.now() - 604800000).toISOString();
-    const { error } = await supabase.rpc('dp_telemetria_purgar', { _antes: threshold });
-    if (error) toast.error('Erro ao limpar dados antigos');
-    else {
-      toast.success('Dados com mais de 7 dias removidos');
+    try {
+      const removidas = await telemetriaService.purgar(threshold);
+      toast.success(
+        removidas === 0
+          ? 'Nenhum registro com mais de 7 dias para remover'
+          : `${removidas} registro(s) com mais de 7 dias removido(s)`
+      );
       refetch();
+    } catch (erro) {
+      // A RPC recusa corte mais novo que 24h e quem nao e admin, e devolve o
+      // motivo na mensagem: mostrar o motivo e mais util que "erro ao limpar".
+      const motivo = erro instanceof Error ? erro.message : String(erro);
+      toast.error(`Erro ao limpar dados antigos: ${motivo}`);
     }
   };
 
