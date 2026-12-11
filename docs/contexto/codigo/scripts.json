@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 302,
+ "total": 305,
  "scripts": [
   {
    "arquivo": "scripts/_medir-cards.mjs",
@@ -1541,6 +1541,18 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/audit-migration-sidecar.mjs",
+   "descricao": "Etapa 288 (DB-16) -- nenhuma migration nova sem o par `.verify.sql`. Hoje \"a migration rodou\" e tudo que se sabe: o workflow so COPIA o sidecar",
+   "linhas": 123,
+   "env": [
+    "GITHUB_BASE_REF",
+    "SIDECAR_DESDE"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/audit-migration-style.mjs",
    "descricao": "* Gate estático (sem DATABASE_URL): reprova migration nova com",
    "linhas": 546,
@@ -1613,7 +1625,7 @@
   {
    "arquivo": "scripts/audit-rls-tenant-open.mjs",
    "descricao": "* Gate de regressão: política PERMISSIVA irrestrita sobre tabela multi-tenant.",
-   "linhas": 341,
+   "linhas": 483,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1929,6 +1941,18 @@
    "workflows": [
     "branch-hygiene-audit.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/canario-silencio.mjs",
+   "descricao": "Etapa 272 -- o canario pos-deploy nao pode parar em silencio. `post-deploy-smoke.yml` depende de um rotulo de ambiente controlado pela",
+   "linhas": 75,
+   "env": [
+    "LIMITE_HORAS",
+    "REPO"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -2441,6 +2465,15 @@
     "ci.yml"
    ],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/ratchet-edge-tests.mjs",
+   "descricao": "* Edge Function nova não pode nascer sem teste — o número de funções sem",
+   "linhas": 108,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/ratchet-lint-warnings.mjs",

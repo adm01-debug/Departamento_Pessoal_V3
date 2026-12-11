@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1132,
+ "total": 1134,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1084
+  "unit": 1086
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 140
+   "arquivos": 141
   },
   {
    "padrao": "e2e/",
@@ -27,7 +27,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 27
+   "arquivos": 28
   }
  ],
  "arquivos": [
@@ -300,6 +300,15 @@
    "casos": 28
   },
   {
+   "arquivo": "scripts/audit-migration-sidecar.test.mjs",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "scripts/audit-migration-sidecar.mjs"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "scripts/audit-migrations-ledger.test.mjs",
    "tipo": "unit",
    "linhas": 52,
@@ -363,6 +372,15 @@
     "scripts/ci/workflow-test-support.mjs"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "scripts/ci/canario-silencio.unit.mjs",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "scripts/ci/canario-silencio.mjs"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "scripts/ci/github-settings-guard.unit.mjs",
@@ -509,11 +527,11 @@
   {
    "arquivo": "scripts/tests/audit-rls-tenant-open.test.mjs",
    "tipo": "unit",
-   "linhas": 38,
+   "linhas": 159,
    "testa": [
     "scripts/audit-rls-tenant-open.mjs"
    ],
-   "casos": 5
+   "casos": 14
   },
   {
    "arquivo": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
@@ -10504,6 +10522,7 @@
  ],
  "cobertura_por_arquivo": {
   "scripts/audit-cron-jobs.mjs": 1,
+  "scripts/audit-migration-sidecar.mjs": 1,
   "scripts/audit-migrations-ledger.mjs": 1,
   "scripts/audit-rls-tenant-open.mjs": 1,
   "scripts/autofix/lib.mjs": 1,
@@ -10511,6 +10530,7 @@
   "scripts/automation.mjs": 1,
   "scripts/ci/actions-kpi.mjs": 1,
   "scripts/ci/branch-podaveis.mjs": 1,
+  "scripts/ci/canario-silencio.mjs": 1,
   "scripts/ci/github-settings-guard.mjs": 1,
   "scripts/ci/issue-rotativa.mjs": 1,
   "scripts/ci/resumo-testes.mjs": 1,

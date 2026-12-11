@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73a2a9ded6` · branch `main` · 2026-12-11 22:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f2bcdaa4d4` · branch `main` · 2026-12-11 23:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1731,7 +1731,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `retorno_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`supabase/functions/processar-ponto-offline/index.ts` |
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts` |
-| … +338 linhas — lista completa em `context.json` | | | |
+| … +337 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5402,7 +5402,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ESCALA_TRIAGEM_INICIAL` | `0.65` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +462 linhas — lista completa em `context.json` | | |
+| … +463 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6173,7 +6173,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12426 testes em 1084 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12442 testes em 1085 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6431,6 +6431,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/comunicadoFeriasColetivasPDF.test.ts` | 14 | gerarComunicadoMTE · returns a Blob · returns Uint8Array bytes · returns a hash string … |
 | `src/utils/folha/__tests__/pontoIntegracaoUtils.test.ts` | 14 | pontoIntegracaoUtils.intervalToDecimal · returns 0 for null · returns 0 for undefined · returns 0 for empty string … |
 | `supabase/functions/_shared/originSecurity.test.ts` | 14 | origin gate permite somente a origem canônica explícita · origin gate bloqueia prefixo/sufixo malicioso e aceita server-to-server · CORS ecoa a origem canônica e nega preflight legado · CSRF permite origem canônica e bloqueia domínio legado/preview … |
+| `scripts/tests/audit-rls-tenant-open.test.mjs` | 13 | claim app_metadata.empresa_id correlaciona com o solicitante · forma literal do template JWT tambem correla · claim user_metadata continua reprovada (editavel pelo usuario) · predicados que nao isolam continuam reprovados … |
 | `src/components/__tests__/ArquivosAdmissaoLista.test.tsx` | 13 | ArquivosAdmissaoLista · avisa quando o candidato ainda não enviou nada · lista o anexo com rótulo humano e nome do arquivo · abre o anexo em aba criada no clique, com URL assinada … |
 | `src/components/__tests__/AuditoriaFeedback.test.tsx` | 13 | auditoria — diff de campos · detecta somente os campos que mudaram · ignora campos de ruído (updated_at) e ordena o resultado · campo criado do zero também aparece … |
 | `src/components/__tests__/ColaboradorTable.test.tsx` | 13 | ColaboradorTable — máscara de PII · sem permissão de ver PII, não imprime o e-mail real · sem permissão de ver PII, não imprime o CPF real · com permissão, mostra e-mail e CPF completos … |
@@ -6476,8 +6477,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/SSTNRsTab.test.tsx` | 12 | SSTNRsTab · renderiza as NRs do catálogo com a descrição · marca NR-15 como aplicável quando há risco físico cadastrado · marca NR-16 como aplicável quando há risco de acidente cadastrado … |
 | `src/components/colaborador-detalhes/__tests__/CamposCustomizadosTab.test.tsx` | 12 | CamposCustomizadosTab · mostra carregando enquanto as consultas não respondem · mostra falha de consulta sem inventar ausência de dados · mostra estado vazio honesto quando a empresa não definiu campos … |
 | `src/components/treinamentos/__tests__/MaisTurmasCard.test.tsx` | 12 | MaisTurmasCard · renderiza ícone de grupo, título e descrição da referência · usa borda tracejada, raio de 12px e altura da referência (sem largura fixa) · não apresenta botão quando não existe fluxo real de criação … |
-| `src/hooks/__tests__/useCalcular13Salario.test.tsx` | 12 | useCalcular13Salario · initial state: loading=false, resultado=null · exposes calcular function · sets loading=true while calculating … |
-| … +784 linhas — lista completa em `context.json` | | |
+| … +785 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6855,4 +6855,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1487 linhas — lista completa em `context.json` | |
+| … +1488 linhas — lista completa em `context.json` | |

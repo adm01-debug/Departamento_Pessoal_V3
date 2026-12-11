@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73a2a9ded65e5fb09475fca7d18d260ff095d014",
+  "commit": "f2bcdaa4d4d6b9845b495d96647662f4d5352ed9",
   "branch": "main",
-  "data_commit": "2026-12-11T19:31:25-03:00",
+  "data_commit": "2026-12-11T19:47:38-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f2bcdaa",
+    "data": "2026-12-11",
+    "assunto": "fix(webhook): contrato de borda passa a rodar de verdade (etapa 275 da #1334) (#1418)"
+   },
+   {
+    "sha": "7b0530c",
+    "data": "2026-12-11",
+    "assunto": "chore(ci): resgata gates de sidecar, ratchet de testes de edge e canario de silencio da #1334 (#1416)"
+   },
+   {
+    "sha": "79b7f74",
+    "data": "2026-12-11",
+    "assunto": "fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)"
+   },
    {
     "sha": "73a2a9d",
     "data": "2026-12-11",
@@ -116,24 +131,9 @@
     "sha": "37ec52f",
     "data": "2026-12-11",
     "assunto": "﻿perf(avaliacao): resolve aprovacao de avaliadores via RPC em lote (HK-06, etapa 248) (#1404)"
-   },
-   {
-    "sha": "c068bc5",
-    "data": "2026-12-11",
-    "assunto": "fix(lgpd): recria config_retencao/lgpd_purge_log/purge_old_records que o ledger diz aplicados mas nao existem (TR-16/QA-"
-   },
-   {
-    "sha": "1254671",
-    "data": "2026-12-11",
-    "assunto": "infra(migrations): remove indices comuns duplicados de UNIQUE (etapa 234) (#1397)"
-   },
-   {
-    "sha": "41c2cf9",
-    "data": "2026-12-11",
-    "assunto": "feat(lgpd): tela de trilha de acesso a PII (art. 37) - resgate das PRs #1232/#1334 (#1396)"
    }
   ],
-  "arquivos_mudados_7d": 1632,
+  "arquivos_mudados_7d": 1633,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5211,
-  "arquivos_codigo": 2981,
-  "linhas_codigo": 577900,
+  "arquivos_total": 5216,
+  "arquivos_codigo": 2986,
+  "linhas_codigo": 578653,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 451,
   "migrations": 1464,
   "cron_jobs": 44,
-  "testes": 1132,
+  "testes": 1134,
   "workflows": 22,
-  "scripts": 302,
+  "scripts": 305,
   "docs_md": 444
  },
  "por_pasta": {
@@ -1046,6 +1046,14 @@
    "arquivos": 1,
    "linhas": 199
   },
+  "scripts/audit-migration-sidecar.mjs": {
+   "arquivos": 1,
+   "linhas": 123
+  },
+  "scripts/audit-migration-sidecar.test.mjs": {
+   "arquivos": 1,
+   "linhas": 68
+  },
   "scripts/audit-migration-style.mjs": {
    "arquivos": 1,
    "linhas": 546
@@ -1072,7 +1080,7 @@
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "arquivos": 1,
-   "linhas": 341
+   "linhas": 483
   },
   "scripts/audit-schema-drift.mjs": {
    "arquivos": 1,
@@ -1123,8 +1131,8 @@
    "linhas": 89
   },
   "scripts/ci": {
-   "arquivos": 17,
-   "linhas": 3386
+   "arquivos": 19,
+   "linhas": 3519
   },
   "scripts/db": {
    "arquivos": 2,
@@ -1230,6 +1238,10 @@
    "arquivos": 1,
    "linhas": 107
   },
+  "scripts/ratchet-edge-tests.mjs": {
+   "arquivos": 1,
+   "linhas": 108
+  },
   "scripts/ratchet-lint-warnings.mjs": {
    "arquivos": 1,
    "linhas": 120
@@ -1264,7 +1276,7 @@
   },
   "scripts/tests": {
    "arquivos": 26,
-   "linhas": 2848
+   "linhas": 2969
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1392,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 327,
-   "linhas": 40484
+   "linhas": 40542
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1527,7 +1539,7 @@
  ],
  "qualidade": {
   "any": 292,
-  "console_log": 715,
+  "console_log": 723,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 35,
@@ -1928,7 +1940,9 @@
    "ToastProvider",
    "Toaster"
   ],
-  "scripts_orfaos": [],
+  "scripts_orfaos": [
+   "scripts/ratchet-edge-tests.mjs"
+  ],
   "env_usadas_nao_declaradas": [
    "CI",
    "DEV",

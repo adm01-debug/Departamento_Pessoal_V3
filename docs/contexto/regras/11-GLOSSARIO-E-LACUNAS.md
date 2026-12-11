@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73a2a9ded6` · branch `main` · 2026-12-11 22:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f2bcdaa4d4` · branch `main` · 2026-12-11 23:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -397,7 +397,6 @@
 | status | valor `received` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/integracao/sync_093_test.ts`<br>`escreve:supabase/functions/webhook/index.ts` |
 | status | valor `erro_permanente` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/processar-agendamentos/scheduleContract.ts` |
 | status | valor `sem_registro` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/processar-ponto/index.ts`<br>`escreve:supabase/functions/processar-ponto/index.ts` |
-| status | valor `active` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/contract_test.ts` |
 | status | valor `recebido_nao_processado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/index.ts` |
 | status | valor `Etapa` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts` |
 | status | valor `banco` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
@@ -647,7 +646,8 @@
 | segurança | função `sugerir_proxima_medida` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_audit_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_contab_msg_bump_thread` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +49 linhas — lista completa em `context.json` | | |
+| segurança | função `trg_contrato_token_auditar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| … +48 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

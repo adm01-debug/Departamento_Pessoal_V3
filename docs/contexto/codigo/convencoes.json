@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (926)",
-   "co-localizado (*.test) (140)",
+   "co-localizado (*.test) (141)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -31,7 +31,7 @@
   "scripts": [
    "scripts/simulacao (13)",
    "scripts/training-images-local (13)",
-   "scripts/autofix (10)"
+   "scripts/ci (11)"
   ],
   "docs": [
    "docs (110)",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(webhook): contrato de borda passa a rodar de verdade (etapa 275 da #1334) (#1418)",
+   "chore(ci): resgata gates de sidecar, ratchet de testes de edge e canario de silencio da #1334 (#1416)",
+   "fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)",
    "fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)",
-   "feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)",
-   "fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)",
-   "chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)",
-   "fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)"
+   "feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

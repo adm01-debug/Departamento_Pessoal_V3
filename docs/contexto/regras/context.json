@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "73a2a9ded65e5fb09475fca7d18d260ff095d014",
+  "sha": "f2bcdaa4d4d6b9845b495d96647662f4d5352ed9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 22:43 UTC",
-  "files_total": 5228,
-  "code_files": 4522,
-  "code_lines": 669514
+  "generated_at": "2026-12-11 23:11 UTC",
+  "files_total": 5234,
+  "code_files": 4527,
+  "code_lines": 670267
  },
  "version": "1.3.2",
- "facts_hash": "3b887aee997acaa1",
+ "facts_hash": "3040d9c6f7be02eb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -403,7 +403,7 @@
    ".sql": 1543,
    ".ts": 1362,
    ".tsx": 1305,
-   ".mjs": 280,
+   ".mjs": 285,
    ".js": 15,
    ".cjs": 12,
    ".py": 8
@@ -111200,8 +111200,8 @@
   },
   {
    "module": "scripts",
-   "files": 326,
-   "lines": 56789,
+   "files": 331,
+   "lines": 57484,
    "tables": [
     "a",
     "anexos",
@@ -111246,6 +111246,7 @@
    ],
    "exports": [
     "audit-cron-jobs.mjs: SECOES, avaliar",
+    "audit-migration-sidecar.mjs: CORTE_PADRAO, carimboDe, ehMigration, sidecarDe, migrationsSemSidecar, adicionadasNoDiff",
     "audit-migrations-ledger.mjs: carimboDe, lerMigrationsDoRepo, lerLoteDoWorkflow, lerLedger, comparar",
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
     "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir",
@@ -111268,6 +111269,7 @@
     "referencia.mjs: TABELAS, refINSS, refIRRFTabela, refIRRF, refFGTS, refDiasAviso",
     "actions-kpi.mjs: textoSeguro, duracaoMinutos, runsNaJanela, agregar, paginaTemMais, maisLentos",
     "branch-podaveis.mjs: DIAS_MINIMOS, SEMPRE_FORA, motivoNomeInseguro, nomeVisivel, selecionarPodaveis, relatorio",
+    "canario-silencio.mjs: LIMITE_HORAS_PADRAO, deveAlertar",
     "github-settings-guard.mjs: assinaturaDe",
     "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta",
     "resumo-testes.mjs: limparAnsi, lerResumoDeno, lerResumoVitest, lerIgnoradosDeno, lerCoberturaLinhas, montarTabela",
@@ -111282,9 +111284,7 @@
     "bridge-load.k6.js: options, function",
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
-    "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql",
-    "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
-    "test_generate.py: CurrentSqlSourcesTests"
+    "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql"
    ],
    "docs": [
     "_medir-cards.mjs: TEMPORÁRIO — mede a altura real dos três cards analíticos da Gestão de Desempenho. Uso: node scripts/_medir-cards.mjs",
@@ -113451,7 +113451,7 @@
   {
    "module": "supabase/functions",
    "files": 327,
-   "lines": 40484,
+   "lines": 40542,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -119874,6 +119874,9 @@
    "GITHUB_API_URL": [
     "scripts/ci/actions-kpi.mjs"
    ],
+   "GITHUB_BASE_REF": [
+    "scripts/audit-migration-sidecar.mjs"
+   ],
    "GITHUB_HEAD_REF": [
     "src/tests/rpc-permissions.test.ts"
    ],
@@ -119941,6 +119944,9 @@
    ],
    "JANELA_DIAS": [
     "scripts/ci/actions-kpi.mjs"
+   ],
+   "LIMITE_HORAS": [
+    "scripts/ci/canario-silencio.mjs"
    ],
    "MAILOSAUR_API_KEY": [
     "e2e/public/reset-password-callback.spec.ts"
@@ -120061,6 +120067,7 @@
     "scripts/ai-context/cenarios.mjs"
    ],
    "REPO": [
+    "scripts/ci/canario-silencio.mjs",
     "scripts/ci/notifica-falha.mjs"
    ],
    "REPORT_SCHEDULER_SECRET": [
@@ -120086,8 +120093,7 @@
     "src/tests/rpc-permissions.test.ts"
    ],
    "RUN_LOCAL_EDGE_TESTS": [
-    "supabase/functions/calcular-folha/index.test.ts",
-    "supabase/functions/webhook/contract_test.ts"
+    "supabase/functions/calcular-folha/index.test.ts"
    ],
    "SCRIPT_ONLY": [
     "scripts/ai-context/cenarios.mjs"
@@ -120112,6 +120118,9 @@
    ],
    "SETTINGS_GUARD_AUTOR": [
     "scripts/ci/github-settings-guard.mjs"
+   ],
+   "SIDECAR_DESDE": [
+    "scripts/audit-migration-sidecar.mjs"
    ],
    "SLACK_WEBHOOK_URL": [
     "supabase/functions/folha-metrics/index.ts"
@@ -138203,6 +138212,10 @@
    {
     "file": "supabase/functions/validar-biometria/decisaoBiometria.ts",
     "text": "Etapa 208 / IN-09: a ausência de resposta do verificador não pode ser lida"
+   },
+   {
+    "file": "supabase/functions/webhook/index.ts",
+    "text": "(etapa 277). Sem isso o contrato HTTP não pode ser testado: importar o módulo"
    },
    {
     "file": "supabase/functions/webhook/index.ts",
@@ -166810,6 +166823,11 @@
     "value": "'CERTIFICADO_DUPLICADO'"
    },
    {
+    "file": "supabase/functions/webhook/contract_test.ts",
+    "name": "AGORA",
+    "value": "1"
+   },
+   {
     "file": "supabase/functions/webhook/index.ts",
     "name": "MAX_PAYLOAD_BYTES",
     "value": "1"
@@ -183811,12 +183829,6 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/webhook/contract_test.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "escreve"
-   },
-   {
     "file": "supabase/functions/webhook/index.ts",
     "field": "status",
     "value": "received",
@@ -190143,6 +190155,38 @@
     "name": "permite voltar ao login após solicitar recuperação"
    },
    {
+    "file": "scripts/audit-migration-sidecar.test.mjs",
+    "name": "ehMigration ignora o proprio sidecar"
+   },
+   {
+    "file": "scripts/audit-migration-sidecar.test.mjs",
+    "name": "sidecarDe troca a extensao .sql pelo par"
+   },
+   {
+    "file": "scripts/audit-migration-sidecar.test.mjs",
+    "name": "carimboDe le os 14 digitos iniciais"
+   },
+   {
+    "file": "scripts/audit-migration-sidecar.test.mjs",
+    "name": "migration no diff da PR sem sidecar e cobrada"
+   },
+   {
+    "file": "scripts/audit-migration-sidecar.test.mjs",
+    "name": "migration no diff da PR com sidecar passa"
+   },
+   {
+    "file": "scripts/audit-migration-sidecar.test.mjs",
+    "name": "o corte poupa o passivo antigo mesmo sem diff"
+   },
+   {
+    "file": "scripts/audit-migration-sidecar.test.mjs",
+    "name": "republicar uma migration antiga na PR nao passa pelo corte"
+   },
+   {
+    "file": "scripts/audit-migration-sidecar.test.mjs",
+    "name": "desde null cobra todas -- usado no relatorio de passivo"
+   },
+   {
     "file": "scripts/audit-migrations-ledger.test.mjs",
     "name": "carimboDe extrai o prefixo numérico e ignora nome sem carimbo"
    },
@@ -190309,6 +190353,38 @@
    {
     "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
     "name": "helpers canonicos continuam reconhecidos"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "helper de tenant por tabela correlaciona (user_empresa_id)"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "helper de tenant por tabela correlaciona (get_user_empresa_ids)"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "predicado false nao concede nada, logo nao e irrestrito"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "predicado que apenas CONTEM false continua reprovado"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "isencoes institucionais estao presas ao cmd e ao predicado medidos"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "nenhuma isencao entra sem justificativa escrita"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "tautologia anula o correlacionador (OR true em qualquer posicao)"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "nome de helper dentro de literal de string nao correlaciona"
    },
    {
     "file": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
@@ -272334,9 +272410,6 @@
      "done": [
       "escreve:supabase/functions/training-image-dispatch/index.ts"
      ],
-     "active": [
-      "escreve:supabase/functions/webhook/contract_test.ts"
-     ],
      "recebido_nao_processado": [
       "escreve:supabase/functions/webhook/index.ts"
      ]
@@ -299675,13 +299748,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `active` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/webhook/contract_test.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `recebido_nao_processado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/webhook/index.ts"
@@ -305484,6 +305550,48 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/audit-migration-sidecar.mjs": {
+   "path": "scripts/audit-migration-sidecar.mjs",
+   "lines": 123,
+   "exports": [
+    "const CORTE_PADRAO",
+    "function carimboDe",
+    "function ehMigration",
+    "function sidecarDe",
+    "function migrationsSemSidecar",
+    "function adicionadasNoDiff"
+   ],
+   "env": [
+    "GITHUB_BASE_REF",
+    "SIDECAR_DESDE"
+   ],
+   "params": [
+    {
+     "name": "CORTE_PADRAO",
+     "value": "'20261208000000'"
+    }
+   ],
+   "rule_comments": [
+    "// Regra daqui para frente, nao para tras: o passivo (1091 migrations antigas",
+    "apenas o que a PR adicionou (uma migration antiga reeditada nao entra)"
+   ],
+   "doc": "!/usr/bin/env node Etapa 288 (DB-16) -- nenhuma migration nova sem o par `.verify.sql`. Hoje \"a migration rodou\" e tudo que se sabe: o workflow so COPIA o sidecar quando ele existe (canonical-migrations.yml, `if [ -f ... ]`) e segue adiante quando nao existe. Sem sidecar nao ha prova de que o objeto …"
+  },
+  "scripts/audit-migration-sidecar.test.mjs": {
+   "path": "scripts/audit-migration-sidecar.test.mjs",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "ehMigration ignora o proprio sidecar",
+    "sidecarDe troca a extensao .sql pelo par",
+    "carimboDe le os 14 digitos iniciais",
+    "migration no diff da PR sem sidecar e cobrada",
+    "migration no diff da PR com sidecar passa",
+    "o corte poupa o passivo antigo mesmo sem diff",
+    "republicar uma migration antiga na PR nao passa pelo corte",
+    "desde null cobra todas -- usado no relatorio de passivo"
+   ]
+  },
   "scripts/audit-migration-style.mjs": {
    "path": "scripts/audit-migration-style.mjs",
    "lines": 546,
@@ -305600,7 +305708,7 @@
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "path": "scripts/audit-rls-tenant-open.mjs",
-   "lines": 341,
+   "lines": 483,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -305611,6 +305719,8 @@
     "apenas por `service_role`, portanto não forjável pelo titular do token).",
     "Este gate mede APENAS ausência de correlação. A discussão sobre a robustez",
     "deriva o tenant direto de `app_metadata.empresa_id` (gravavel apenas por",
+    "empresa (`ORDER BY COALESCE(is_default,false) DESC, created_at, id LIMIT 1`)",
+    "predicado que apenas CONTENHA a palavra seguem auditados.",
     "ao menos uma política. 0 linhas indica schema vazio ou permissão ausente."
    ],
    "doc": "!/usr/bin/env node",
@@ -306086,6 +306196,15 @@
      "name": "RULE",
      "value": "'@typescript-eslint/no-explicit-any'"
     }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/ratchet-edge-tests.mjs": {
+   "path": "scripts/ratchet-edge-tests.mjs",
+   "lines": 108,
+   "rule_comments": [
+    "* Edge Function nova não pode nascer sem teste — o número de funções sem",
+    "baseline versionado. Regra do script é \"existe arquivo de teste\": a"
    ],
    "doc": "!/usr/bin/env node"
   },
@@ -307056,6 +307175,37 @@
      "body": "const lp = semver(local).split('.').map((x) => parseInt(x, 10) || 0); const rp = semver(remota).split('.').map((x) => parseInt(x, 10) || 0); for (let i = 0; i < Math.max(lp.length, rp.length); i++) { const l = lp[i] ?? 0; const r = rp[i] ?? 0; if (r > l) return true; if (l > r) return false; } return false;"
     }
    ]
+  },
+  "scripts/ci/canario-silencio.mjs": {
+   "path": "scripts/ci/canario-silencio.mjs",
+   "lines": 75,
+   "exports": [
+    "const LIMITE_HORAS_PADRAO",
+    "function deveAlertar"
+   ],
+   "env": [
+    "LIMITE_HORAS",
+    "REPO"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_HORAS_PADRAO",
+     "value": "72"
+    },
+    {
+     "name": "MS_POR_HORA",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "Etapa 272 -- o canario pos-deploy nao pode parar em silencio.",
+    "* Prazo tolerado entre um deploy de producao e o canario que o verifica. */"
+   ],
+   "doc": "!/usr/bin/env node Etapa 272 -- o canario pos-deploy nao pode parar em silencio. `post-deploy-smoke.yml` depende de um rotulo de ambiente controlado pela Vercel. Quando o rotulo nao casa, o job e pulado e NADA avisa: o notificador so reagia a run que falhou, nao a run que nao existiu. Este script e …"
+  },
+  "scripts/ci/canario-silencio.unit.mjs": {
+   "path": "scripts/ci/canario-silencio.unit.mjs",
+   "lines": 58
   },
   "scripts/ci/check-claude-md-integrity.mjs": {
    "path": "scripts/ci/check-claude-md-integrity.mjs",
@@ -308749,7 +308899,7 @@
   },
   "scripts/tests/audit-rls-tenant-open.test.mjs": {
    "path": "scripts/tests/audit-rls-tenant-open.test.mjs",
-   "lines": 38,
+   "lines": 159,
    "is_test": true,
    "params": [
     {
@@ -308757,12 +308907,24 @@
      "value": "\"((empresa_id = (((current_setting('"
     }
    ],
+   "rule_comments": [
+    "e parentese que NAO envolve tudo nao pode ser descascado",
+    "usuario vinculado apenas a empresa A leu a linha da empresa B."
+   ],
    "tests": [
     "claim app_metadata.empresa_id correlaciona com o solicitante",
     "forma literal do template JWT tambem correla",
     "claim user_metadata continua reprovada (editavel pelo usuario)",
     "predicados que nao isolam continuam reprovados",
-    "helpers canonicos continuam reconhecidos"
+    "helpers canonicos continuam reconhecidos",
+    "helper de tenant por tabela correlaciona (user_empresa_id)",
+    "helper de tenant por tabela correlaciona (get_user_empresa_ids)",
+    "predicado false nao concede nada, logo nao e irrestrito",
+    "predicado que apenas CONTEM false continua reprovado",
+    "isencoes institucionais estao presas ao cmd e ao predicado medidos",
+    "nenhuma isencao entra sem justificativa escrita",
+    "tautologia anula o correlacionador (OR true em qualquer posicao)",
+    "nome de helper dentro de literal de string nao correlaciona"
    ]
   },
   "scripts/tests/audit-schema-drift-warn-only.test.mjs": {
@@ -391740,17 +391902,14 @@
   },
   "supabase/functions/webhook/contract_test.ts": {
    "path": "supabase/functions/webhook/contract_test.ts",
-   "lines": 114,
-   "env": [
-    "RUN_LOCAL_EDGE_TESTS"
-   ],
-   "status_values": [
+   "lines": 129,
+   "params": [
     {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
+     "name": "AGORA",
+     "value": "1"
     }
-   ]
+   ],
+   "doc": "Etapa 275 do QA: este arquivo era um teste de contrato via `fetch` contra `localhost:54321`, protegido por `RUN_LOCAL_EDGE_TESTS`. Como nenhum workflow define essa variável e o `supabase start` não existe neste repo, os 6 testes nunca rodaram — e por isso nunca acusaram que as expectativas estavam d …"
   },
   "supabase/functions/webhook/desfecho_083_085_test.ts": {
    "path": "supabase/functions/webhook/desfecho_083_085_test.ts",
@@ -391778,8 +391937,11 @@
   },
   "supabase/functions/webhook/index.ts": {
    "path": "supabase/functions/webhook/index.ts",
-   "lines": 273,
+   "lines": 316,
    "exports": [
+    "type VereditoGuardaWebhook",
+    "function avaliarGuardaWebhook",
+    "function handler",
     "function registrarDesfecho",
     "function processWebhookV1",
     "function processWebhookV2"
@@ -391845,6 +392007,7 @@
     }
    ],
    "rule_comments": [
+    "(etapa 277). Sem isso o contrato HTTP não pode ser testado: importar o módulo",
     "Etapa 085: nada de negócio é processado por esta função hoje. Responder 200",
     "* Sem PII: `dados_novos` carrega apenas identificadores e a mensagem de erro.",
     "Falha ao escrever a trilha não pode ser silenciosa, mas também não pode",
@@ -398983,10 +399146,44 @@
   }
  },
  "git": {
-  "sha": "73a2a9ded65e5fb09475fca7d18d260ff095d014",
+  "sha": "f2bcdaa4d4d6b9845b495d96647662f4d5352ed9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f2bcdaa",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(webhook): contrato de borda passa a rodar de verdade (etapa 275 da #1334) (#1418)",
+    "files": [
+     "supabase/functions/webhook/contract_test.ts",
+     "supabase/functions/webhook/index.ts"
+    ]
+   },
+   {
+    "sha": "7b0530c",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(ci): resgata gates de sidecar, ratchet de testes de edge e canario de silencio da #1334 (#1416)",
+    "files": [
+     "scripts/.edge-tests-baseline.json",
+     "scripts/audit-migration-sidecar.mjs",
+     "scripts/audit-migration-sidecar.test.mjs",
+     "scripts/ci/canario-silencio.mjs",
+     "scripts/ci/canario-silencio.unit.mjs",
+     "scripts/ratchet-edge-tests.mjs"
+    ]
+   },
+   {
+    "sha": "79b7f74",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)",
+    "files": [
+     "scripts/audit-rls-tenant-open.mjs",
+     "scripts/tests/audit-rls-tenant-open.test.mjs"
+    ]
+   },
    {
     "sha": "73a2a9d",
     "date": "2026-12-11",
@@ -399345,66 +399542,12 @@
      "supabase/functions/disparo-webhooks/assinatura-envio.ts",
      "supabase/functions/disparo-webhooks/index.ts"
     ]
-   },
-   {
-    "sha": "1a87558",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "ci(banco): inclui as 3 migrations do RB-006 no lote do canônico (#1372)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml"
-    ]
-   },
-   {
-    "sha": "a00fdba",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): DP avisa quando colaborador entra, muda ou sai e passa a ser lido sem chave de administrador (RB-006) — lote DP onda 0 (#1371)",
-    "files": [
-     ".gitleaks.toml",
-     ".promo-tarefas.lock",
-     "package.json",
-     "scripts/.types-drift-baseline.json",
-     "scripts/audit-security-config.mjs",
-     "scripts/automation.config.json",
-     "scripts/check-promo-tarefas.mjs",
-     "scripts/tests/migrations-p1-colaborador-eventos.sh",
-     "supabase/config.toml",
-     "supabase/functions/_shared/promo-tarefas/api.ts",
-     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-     "supabase/functions/_shared/promo-tarefas/banco.ts",
-     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/_shared/promo-tarefas/http.ts",
-     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-     "supabase/functions/colaboradores-api/index.ts",
-     "supabase/functions/colaboradores-api/logica.test.ts",
-     "supabase/functions/colaboradores-api/logica.ts",
-     "supabase/functions/eventos-despachante/index.ts",
-     "supabase/migrations/20261207130000_promo_eventos_kit.sql",
-     "supabase/migrations/20261207130000_promo_eventos_kit.verify.sql",
-     "supabase/migrations/20261207130100_colaborador_eventos_e_leitura.sql",
-     "supabase/migrations/20261207130100_colaborador_eventos_e_leitura.verify.sql",
-     "supabase/migrations/20261207130200_calendario_feriado_eventos.sql",
-     "supabase/migrations/20261207130200_calendario_feriado_eventos.verify.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql"
-    ]
-   },
-   {
-    "sha": "1a1ec02",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(ci): registra indices_fks_sem_indice e drop_indices_duplicados na lista fechada (#1394)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    15
+    13
    ],
    [
     "src/services/avaliacaoService.ts",
@@ -399415,12 +399558,44 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "supabase/functions/webhook/contract_test.ts",
+    1
    ],
    [
-    ".gitleaks.toml",
-    2
+    "supabase/functions/webhook/index.ts",
+    1
+   ],
+   [
+    "scripts/.edge-tests-baseline.json",
+    1
+   ],
+   [
+    "scripts/audit-migration-sidecar.mjs",
+    1
+   ],
+   [
+    "scripts/audit-migration-sidecar.test.mjs",
+    1
+   ],
+   [
+    "scripts/ci/canario-silencio.mjs",
+    1
+   ],
+   [
+    "scripts/ci/canario-silencio.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ratchet-edge-tests.mjs",
+    1
+   ],
+   [
+    "scripts/audit-rls-tenant-open.mjs",
+    1
+   ],
+   [
+    "scripts/tests/audit-rls-tenant-open.test.mjs",
+    1
    ],
    [
     "src/services/__tests__/avaliacaoService.test.ts",
@@ -399448,38 +399623,6 @@
    ],
    [
     ".github/workflows/canonical-probes.yml",
-    1
-   ],
-   [
-    ".github/workflows/canonical-sql-diag.yml",
-    1
-   ],
-   [
-    ".github/workflows/e2e.yml",
-    1
-   ],
-   [
-    ".github/workflows/post-deploy-smoke.yml",
-    1
-   ],
-   [
-    ".github/workflows/agendador-edge.yml",
-    1
-   ],
-   [
-    "docs/agentes/arquitetura.md",
-    1
-   ],
-   [
-    ".github/workflows/gitleaks.yml",
-    1
-   ],
-   [
-    ".github/workflows/notifica-falha-main.yml",
-    1
-   ],
-   [
-    ".github/workflows/security.yml",
     1
    ]
   ]

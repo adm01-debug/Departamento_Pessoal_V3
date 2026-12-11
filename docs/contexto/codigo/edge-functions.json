@@ -3062,7 +3062,7 @@
    "nome": "webhook",
    "entrada": "supabase/functions/webhook/index.ts",
    "arquivos": 4,
-   "linhas": 507,
+   "linhas": 565,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3073,7 +3073,6 @@
    ],
    "rpcs": [],
    "env": [
-    "RUN_LOCAL_EDGE_TESTS",
     "WEBHOOK_REQUIRE_TIMESTAMP",
     "WEBHOOK_SECRET"
    ],

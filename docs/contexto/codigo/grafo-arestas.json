@@ -10922,6 +10922,10 @@
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/validar-biometria/decisaoBiometria.ts"
   ],
+  "supabase/functions/webhook/contract_test.ts": [
+   "supabase/functions/_shared/schemas/common.ts",
+   "supabase/functions/webhook/index.ts"
+  ],
   "supabase/functions/webhook/desfecho_083_085_test.ts": [
    "supabase/functions/webhook/index.ts"
   ],
