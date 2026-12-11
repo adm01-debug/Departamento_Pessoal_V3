@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fed3a7bc6f` · branch `main` · 2026-12-11 12:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `727116eb17` · branch `main` · 2026-12-11 13:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6829,4 +6829,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1465 linhas — lista completa em `context.json` | |
+| … +1466 linhas — lista completa em `context.json` | |

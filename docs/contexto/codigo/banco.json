@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1388,
+ "migrations": 1392,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -5657,13 +5657,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_anotacoes_col",
-     "colunas": "colaborador_id",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "colaborador_id->colaboradores"
    ],
@@ -6001,11 +5995,6 @@
     {
      "nome": "idx_asos_clinica_partner",
      "colunas": "clinica_partner_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_asos_col",
-     "colunas": "colaborador_id",
      "unico": false
     },
     {
@@ -7387,7 +7376,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_auditoria_acesso_bancario_user_id_fk",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
    "fks": [
     "user_id->auth"
    ],
@@ -8971,11 +8966,6 @@
    ],
    "indices": [
     {
-     "nome": "idx_batidas_ponto_colab_data",
-     "colunas": "colaborador_id, data",
-     "unico": false
-    },
-    {
      "nome": "idx_batidas_ponto_colaborador_data",
      "colunas": "colaborador_id, data",
      "unico": false
@@ -10129,11 +10119,6 @@
     {
      "nome": "idx_beneficios_colaborador_ativo",
      "colunas": "ativo",
-     "unico": false
-    },
-    {
-     "nome": "idx_beneficios_colaborador_colaborador",
-     "colunas": "colaborador_id",
      "unico": false
     },
     {
@@ -16082,7 +16067,13 @@
    },
    "rls": true,
    "policies": [],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_colaboradores_pin_updated_by_fk",
+     "colunas": "updated_by",
+     "unico": false
+    }
+   ],
    "fks": [
     "colaborador_id->colaboradores",
     "updated_by->auth"
@@ -18548,13 +18539,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_contatos_emergencia_col",
-     "colunas": "colaborador_id",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "colaborador_id->colaboradores",
     "relacionamento_id->relacionamentos_contato_emergencia"
@@ -18748,12 +18733,27 @@
      "unico": false
     },
     {
+     "nome": "idx_contrato_assinatura_tokens_created_by_fk",
+     "colunas": "created_by",
+     "unico": false
+    },
+    {
      "nome": "idx_contrato_assinatura_tokens_empresa_id",
      "colunas": "empresa_id",
      "unico": false
     },
     {
+     "nome": "idx_contrato_assinatura_tokens_empresa_id_fk",
+     "colunas": "empresa_id",
+     "unico": false
+    },
+    {
      "nome": "idx_contrato_assinatura_tokens_revogado_por",
+     "colunas": "revogado_por",
+     "unico": false
+    },
+    {
+     "nome": "idx_contrato_assinatura_tokens_revogado_por_fk",
      "colunas": "revogado_por",
      "unico": false
     },
@@ -18955,7 +18955,17 @@
      "unico": false
     },
     {
+     "nome": "idx_contrato_templates_created_by_fk",
+     "colunas": "created_by",
+     "unico": false
+    },
+    {
      "nome": "idx_contrato_templates_departamento_id",
+     "colunas": "departamento_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_contrato_templates_departamento_id_fk",
      "colunas": "departamento_id",
      "unico": false
     },
@@ -19093,6 +19103,11 @@
    "indices": [
     {
      "nome": "idx_contrato_token_eventos_ator_id",
+     "colunas": "ator_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_contrato_token_eventos_ator_id_fk",
      "colunas": "ator_id",
      "unico": false
     },
@@ -19451,6 +19466,11 @@
      "unico": false
     },
     {
+     "nome": "idx_contratos_gerados_contrato_anterior_id_fk",
+     "colunas": "contrato_anterior_id",
+     "unico": false
+    },
+    {
      "nome": "idx_contratos_gerados_empresa",
      "colunas": "empresa_id",
      "unico": false
@@ -19461,12 +19481,22 @@
      "unico": false
     },
     {
+     "nome": "idx_contratos_gerados_gerado_por_fk",
+     "colunas": "gerado_por",
+     "unico": false
+    },
+    {
      "nome": "idx_contratos_gerados_hash",
      "colunas": "sha256",
      "unico": false
     },
     {
      "nome": "idx_contratos_gerados_template_id",
+     "colunas": "template_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_contratos_gerados_template_id_fk",
      "colunas": "template_id",
      "unico": false
     },
@@ -22259,11 +22289,6 @@
    ],
    "indices": [
     {
-     "nome": "idx_despesas_colaborador",
-     "colunas": "colaborador_id",
-     "unico": false
-    },
-    {
      "nome": "idx_despesas_empresa_status",
      "colunas": "empresa_id, status",
      "unico": false
@@ -24280,7 +24305,13 @@
    "colunas": {},
    "rls": false,
    "policies": [],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_dp_user_roles_granted_by_fk",
+     "colunas": "granted_by",
+     "unico": false
+    }
+   ],
    "fks": [],
    "criada_em": null,
    "colunas_types": {
@@ -28624,6 +28655,16 @@
      "nome": "idx_fb360_aprov_gestor",
      "colunas": "empresa_id, ciclo_id, colaborador_id, decidido_em desc",
      "unico": false
+    },
+    {
+     "nome": "idx_feedbacks_360_aprovacoes_gestor_consolidacao_id_fk",
+     "colunas": "consolidacao_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_feedbacks_360_aprovacoes_gestor_feedback_id_fk",
+     "colunas": "feedback_id",
+     "unico": false
     }
    ],
    "fks": [
@@ -28920,7 +28961,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_feedbacks_360_operacoes_feedback_id_fk",
+     "colunas": "feedback_id",
+     "unico": false
+    }
+   ],
    "fks": [
     "feedback_id->feedbacks_360"
    ],
@@ -29267,7 +29314,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_ferias_pagamento_confirmado_por_fk",
+     "colunas": "pagamento_confirmado_por",
+     "unico": false
+    }
+   ],
    "fks": [],
    "criada_em": null,
    "colunas_types": {
@@ -29975,6 +30028,11 @@
      "nome": "idx_ferias_coletivas_comunicado_gerado_por",
      "colunas": "comunicado_gerado_por",
      "unico": false
+    },
+    {
+     "nome": "idx_ferias_coletivas_comunicado_gerado_por_fk",
+     "colunas": "comunicado_gerado_por",
+     "unico": false
     }
    ],
    "fks": [
@@ -30403,7 +30461,17 @@
      "unico": false
     },
     {
+     "nome": "idx_ferias_programacao_aprovado_gestor_por_fk",
+     "colunas": "aprovado_gestor_por",
+     "unico": false
+    },
+    {
      "nome": "idx_ferias_programacao_aprovado_rh_por",
+     "colunas": "aprovado_rh_por",
+     "unico": false
+    },
+    {
+     "nome": "idx_ferias_programacao_aprovado_rh_por_fk",
      "colunas": "aprovado_rh_por",
      "unico": false
     },
@@ -30413,12 +30481,27 @@
      "unico": false
     },
     {
+     "nome": "idx_ferias_programacao_criado_por_fk",
+     "colunas": "criado_por",
+     "unico": false
+    },
+    {
      "nome": "idx_ferias_programacao_periodo_aquisitivo_id",
      "colunas": "periodo_aquisitivo_id",
      "unico": false
     },
     {
+     "nome": "idx_ferias_programacao_periodo_aquisitivo_id_fk",
+     "colunas": "periodo_aquisitivo_id",
+     "unico": false
+    },
+    {
      "nome": "idx_ferias_programacao_rejeitado_por",
+     "colunas": "rejeitado_por",
+     "unico": false
+    },
+    {
+     "nome": "idx_ferias_programacao_rejeitado_por_fk",
      "colunas": "rejeitado_por",
      "unico": false
     },
@@ -32744,13 +32827,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_formacoes_col",
-     "colunas": "colaborador_id",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "colaborador_id->colaboradores"
    ],
@@ -35080,13 +35157,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_historico_salarial_col",
-     "colunas": "colaborador_id",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "colaborador_id->colaboradores",
     "empresa_id->empresas"
@@ -35619,11 +35690,6 @@
     {
      "nome": "idx_holerites_empresa_status",
      "colunas": "empresa_id, status",
-     "unico": false
-    },
-    {
-     "nome": "idx_holerites_folha",
-     "colunas": "folha_id, colaborador_id",
      "unico": false
     },
     {
@@ -38529,11 +38595,6 @@
      "unico": false
     },
     {
-     "nome": "idx_login_attempts_email_hour",
-     "colunas": "email, created_at DESC",
-     "unico": false
-    },
-    {
      "nome": "idx_login_attempts_email_ip",
      "colunas": "email, ip_address, created_at",
      "unico": false
@@ -39833,7 +39894,17 @@
      "unico": false
     },
     {
+     "nome": "idx_medidas_disciplinares_aprovado_gestor_por_fk",
+     "colunas": "aprovado_gestor_por",
+     "unico": false
+    },
+    {
      "nome": "idx_medidas_disciplinares_aprovado_juridico_por",
+     "colunas": "aprovado_juridico_por",
+     "unico": false
+    },
+    {
+     "nome": "idx_medidas_disciplinares_aprovado_juridico_por_fk",
      "colunas": "aprovado_juridico_por",
      "unico": false
     },
@@ -39843,12 +39914,27 @@
      "unico": false
     },
     {
+     "nome": "idx_medidas_disciplinares_aprovado_rh_por_fk",
+     "colunas": "aprovado_rh_por",
+     "unico": false
+    },
+    {
      "nome": "idx_medidas_disciplinares_arquivado_por",
      "colunas": "arquivado_por",
      "unico": false
     },
     {
+     "nome": "idx_medidas_disciplinares_arquivado_por_fk",
+     "colunas": "arquivado_por",
+     "unico": false
+    },
+    {
      "nome": "idx_medidas_disciplinares_rejeitado_por",
+     "colunas": "rejeitado_por",
+     "unico": false
+    },
+    {
+     "nome": "idx_medidas_disciplinares_rejeitado_por_fk",
      "colunas": "rejeitado_por",
      "unico": false
     },
@@ -40301,6 +40387,11 @@
      "nome": "idx_medidas_disc_integracao_colaborador_id",
      "colunas": "colaborador_id",
      "unico": false
+    },
+    {
+     "nome": "idx_medidas_disciplinares_integracao_colaborador_id_fk",
+     "colunas": "colaborador_id",
+     "unico": false
     }
    ],
    "fks": [],
@@ -40408,6 +40499,11 @@
    "indices": [
     {
      "nome": "idx_medidas_disc_workflow_log_ator_id",
+     "colunas": "ator_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_medidas_disciplinares_workflow_log_ator_id_fk",
      "colunas": "ator_id",
      "unico": false
     },
@@ -40680,13 +40776,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_metricas_processamento_timestamp",
-     "colunas": "timestamp DESC",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [],
    "criada_em": "20260522151147_134aa53d-d186-4e54-9baf-19e0ee352af6.sql",
    "colunas_types": {
@@ -41128,11 +41218,6 @@
      "unico": false
     },
     {
-     "nome": "idx_notificacoes_empresa_created",
-     "colunas": "empresa_id, created_at DESC",
-     "unico": false
-    },
-    {
      "nome": "idx_notificacoes_lida",
      "colunas": "lida",
      "unico": false
@@ -41465,13 +41550,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_onboarding_colab",
-     "colunas": "colaborador_id",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "colaborador_id->colaboradores",
     "created_by->auth",
@@ -44433,13 +44512,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_periodos_experiencia_col",
-     "colunas": "colaborador_id",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "colaborador_id->colaboradores"
    ],
@@ -51853,6 +51926,11 @@
      "unico": false
     },
     {
+     "nome": "idx_recibos_ferias_created_by_fk",
+     "colunas": "created_by",
+     "unico": false
+    },
+    {
      "nome": "idx_recibos_ferias_empresa",
      "colunas": "empresa_id",
      "unico": false
@@ -51865,6 +51943,11 @@
     {
      "nome": "idx_recibos_ferias_status",
      "colunas": "status",
+     "unico": false
+    },
+    {
+     "nome": "idx_recibos_ferias_updated_by_fk",
+     "colunas": "updated_by",
      "unico": false
     }
    ],
@@ -53042,11 +53125,6 @@
     {
      "nome": "idx_registros_ponto_colab_data_sw",
      "colunas": "colaborador_id, data DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_registros_ponto_colaborador_data",
-     "colunas": "colaborador_id, data",
      "unico": false
     },
     {
