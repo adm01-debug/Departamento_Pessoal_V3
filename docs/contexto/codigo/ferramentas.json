@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2665)",
+   "TypeScript (2667)",
    "SQL (1543)",
    "Markdown (444)",
    "JavaScript (307)",
@@ -2290,6 +2290,10 @@
    },
    {
     "host": "sistema-dp.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "site-estranho.example",
     "arquivos": 1
    },
    {

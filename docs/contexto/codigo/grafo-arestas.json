@@ -10713,6 +10713,9 @@
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/limpeza/triagem.ts"
   ],
+  "supabase/functions/manutencao-observabilidade/handler_test.ts": [
+   "supabase/functions/manutencao-observabilidade/index.ts"
+  ],
   "supabase/functions/manutencao-observabilidade/index.ts": [
    "src/integrations/supabase/types.ts",
    "supabase/functions/_shared/authz.ts",
@@ -10927,6 +10930,9 @@
    "supabase/functions/_shared/monitor.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts"
+  ],
+  "supabase/functions/webpush-key/handler_test.ts": [
+   "supabase/functions/webpush-key/index.ts"
   ],
   "supabase/functions/webpush-key/index.ts": [
    "supabase/functions/_shared/contract.ts",

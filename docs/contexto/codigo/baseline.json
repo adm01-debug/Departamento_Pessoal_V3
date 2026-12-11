@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a6c7a879b1e8c81f88f27bde6ed9166d15bea37",
+  "commit": "a9bf5bfcf706f935c2462de6fb62fba70d36ca69",
   "branch": "main",
-  "data_commit": "2026-12-11T19:14:03-03:00",
+  "data_commit": "2026-12-11T19:20:33-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a9bf5bf",
+    "data": "2026-12-11",
+    "assunto": "feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)"
+   },
    {
     "sha": "1a6c7a8",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "1a56aeb",
     "data": "2026-12-11",
     "assunto": "chore(gates): resgata .gitleaks.toml da PR #1286 (allowlist por caminho) (#1361)"
-   },
-   {
-    "sha": "1432131",
-    "data": "2026-12-11",
-    "assunto": "fix: disparo-webhooks assina no envelope v2 (x-timestamp + HMAC do ts.corpo) (#1383)"
    }
   ],
-  "arquivos_mudados_7d": 1630,
+  "arquivos_mudados_7d": 1632,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5209,
-  "arquivos_codigo": 2979,
-  "linhas_codigo": 577713,
+  "arquivos_total": 5211,
+  "arquivos_codigo": 2981,
+  "linhas_codigo": 577845,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1391,8 +1391,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 325,
-   "linhas": 40352
+   "arquivos": 327,
+   "linhas": 40484
   },
   "supabase/tests": {
    "arquivos": 3,

@@ -2185,8 +2185,8 @@
   {
    "nome": "manutencao-observabilidade",
    "entrada": "supabase/functions/manutencao-observabilidade/index.ts",
-   "arquivos": 1,
-   "linhas": 358,
+   "arquivos": 2,
+   "linhas": 424,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2208,7 +2208,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "site-estranho.example"
+   ],
    "usa_shared": [
     "authz.ts",
     "clientIp.ts",
@@ -3094,8 +3096,8 @@
   {
    "nome": "webpush-key",
    "entrada": "supabase/functions/webpush-key/index.ts",
-   "arquivos": 1,
-   "linhas": 44,
+   "arquivos": 2,
+   "linhas": 110,
    "verify_jwt": false,
    "metodos": [
     "GET"

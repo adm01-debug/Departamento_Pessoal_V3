@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1849,
- "arestas": 8300,
+ "nos": 1851,
+ "arestas": 8302,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -270,6 +270,7 @@
   "supabase/functions/gerar-holerite/inss.ts",
   "supabase/functions/integracao/erro_259_test.ts",
   "supabase/functions/integracao/sync_093_test.ts",
+  "supabase/functions/manutencao-observabilidade/handler_test.ts",
   "supabase/functions/metabase-embed/contract_test.ts",
   "supabase/functions/metricas/contract_test.ts",
   "supabase/functions/notificacao/fila_098_test.ts",
@@ -280,6 +281,7 @@
   "supabase/functions/webhook/contract_test.ts",
   "supabase/functions/webhook/desfecho_083_085_test.ts",
   "supabase/functions/webhook/webhook_test.ts",
+  "supabase/functions/webpush-key/handler_test.ts",
   "tools/coletor-ponto-atecsoft/coletor.py",
   "tools/coletor-ponto-atecsoft/fb15_client.py"
  ],
