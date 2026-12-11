@@ -76,7 +76,7 @@ export const savedFiltersService = {
     if (error) throw error;
   },
   // UM update só, de propósito: `trigger_single_default_filter` (etapa 237,
-  // 20261210050000) derruba o padrão anterior do mesmo (user_id, entity_type)
+  // 20261211230000) derruba o padrão anterior do mesmo (user_id, entity_type)
   // antes de a linha pousar, e `ux_saved_filters_um_padrao_por_entidade`
   // garante o invariante até para escrita que não passe pelo gatilho. Limpar
   // os irmãos aqui, em dois comandos, deixaria a tela sem padrão nenhum se o

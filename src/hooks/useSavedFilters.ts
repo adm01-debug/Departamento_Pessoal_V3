@@ -15,7 +15,7 @@ import type { Tables } from '@/integrations/supabase/database.types';
  * migration que a criou em produção anota, na linha 54, "usada em
  * useSavedFilters.ts". Aqui ele volta falando com o serviço que já existia
  * (`savedFiltersService`) e com a regra do padrão no banco (etapa 237,
- * 20261210050000): um padrão por (user_id, entity_type), garantido por gatilho
+ * 20261211230000): um padrão por (user_id, entity_type), garantido por gatilho
  * e por índice único parcial.
  */
 export type FiltroSalvo = Omit<Tables<'saved_filters'>, 'filters'> & {
