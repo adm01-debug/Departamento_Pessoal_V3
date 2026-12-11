@@ -490,6 +490,22 @@ jobs:
           #  - 20261207130200_calendario_feriado_eventos: evento de feriado.
           #  Só acrescenta objetos; nenhum dado existente é alterado ou apagado.
           #
+          # LOTE 11/12/2026 (resgate da #1334): versiona as orfas do canônico.
+          #  - 20261203200500_versiona_colunas_orfas: 37 colunas de 13 tabelas
+          #    que só existem no canônico. Três migrations já listadas
+          #    (20261203210700, 20261203330000, 20261207130100) abortam em banco
+          #    novo sem elas — então esta vem ANTES das três.
+          #  - 20260912141000_versiona_orfas_dp_tabelas_views: 6 tabelas + 6 views
+          #    dp_* + particões de dp_audit_log. 20261209131500 falha em banco
+          #    novo com 'relation public.dp_user_roles does not exist', logo esta
+          #    vem antes dela. Também REVOGA o ALL que `anon` tem nas 6 tabelas
+          #    no canônico: TRUNCATE não passa por RLS, e dp_mcp_config guarda
+          #    credencial. Aditiva: nenhum DROP, nenhum dado de negócio.
+          #  - 20261209200000_versiona_funcoes_orfas: 9 funções + 2 triggers
+          #    do canônico, antes de 20261209220000 (que só faz REVOKE).
+          #    Usa CREATE OR REPLACE: no canônico o corpo volta ao de produção,
+          #    que é o que 20261210060000 já entrega como correto.
+
           # LOTE 11/12/2026: etapa 138 do QA (docs/qa/04-PLANO.md) — RN-21.
           #  - 20261211080000_ferias_exigir_vinculo_ativo: gatilho BEFORE
           #    INSERT OR UPDATE em public.ferias que bloqueia qualquer
@@ -505,6 +521,7 @@ jobs:
                       20261203190000_storage_contratacao_curriculos_escopo.sql \
                       20261126085900_storage_buckets_do_sistema.sql \
                       20261203200000_storage_higiene_buckets.sql \
+                      20261203200500_versiona_colunas_orfas.sql \
                       20261203210000_esocial_transmissao_logs_rls_por_empresa.sql \
                       20261203210100_fgts_digital_logs_rls_por_empresa.sql \
                       20261203210200_recrutamento_agendamentos_rls_por_empresa.sql \
@@ -555,12 +572,14 @@ jobs:
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209080000_folha_itens_bloquear_escrita_paga.sql \
                       20261209120000_reparo_documentos_afastamento_validacao.sql \
+                      20260912141000_versiona_orfas_dp_tabelas_views.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209131500_indices_fks_sem_indice.sql \
                       20261209130100_drop_indices_duplicados.sql \
                       20261209140000_rubricas_catalogo_canonico.sql \
                       20261209141000_drop_indices_duplicados_complemento.sql \
                       20261209210000_dp_autorizacao_por_papel.sql \
+                      20261209200000_versiona_funcoes_orfas.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
                       20261209230000_dp_mcp_config_segredo_no_vault.sql \
                       20261209235000_dp_governanca_dados_escrita_dpo.sql \
