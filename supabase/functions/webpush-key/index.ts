@@ -12,7 +12,7 @@ import { vapidDoAmbiente } from '../_shared/webPush.ts';
 //
 // Pública por natureza: é a metade que vai no bundle de qualquer app Web Push.
 // A privada (`VAPID_PRIVATE_KEY`) nunca aparece nesta resposta.
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   const preflight = handlePreflight(req);
   if (preflight) return preflight;
   if (req.method !== 'GET') {
@@ -40,4 +40,7 @@ serve(async (req: Request): Promise<Response> => {
       'Cache-Control': 'public, max-age=300',
     },
   });
-});
+}
+
+// Só sobe o servidor quando executado como função (não durante os testes).
+if (import.meta.main) serve(handler);

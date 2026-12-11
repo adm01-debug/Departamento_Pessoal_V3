@@ -83,7 +83,7 @@ function json(corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), { status, headers: { 'Content-Type': 'application/json' } });
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   const preflight = handlePreflight(req);
   if (preflight) return preflight;
   const forbidden = enforceOrigin(req);
@@ -155,7 +155,10 @@ serve(async (req: Request): Promise<Response> => {
     console.error('[manutencao-observabilidade] erro:', err instanceof Error ? err.message : 'desconhecido');
     return createErrorResponse('Erro interno', 500, 'INTERNAL_ERROR', undefined, req);
   }
-});
+}
+
+// Só sobe o servidor quando executado como função (não durante os testes).
+if (import.meta.main) serve(handler);
 
 interface UltimaExecucaoManual {
   quando: string;
