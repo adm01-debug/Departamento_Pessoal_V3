@@ -1443,3 +1443,25 @@ assinatura fora da URL — ja esta fechada e commitada.
 **058 (gate) e 059(b).** O codigo da 058 esta pronto e provado (o bundle de producao inlina `DEV`
 como `!1`), falta o gate que **falha o deploy**; a 059(b) exige reescrita de historico com
 `filter-repo` e force-push. Os dois param merge ou alteram historico — nao decido isso sozinho.
+
+### Banco — replay da RPC de rate limit retirado (12/12/2026)
+
+**`20261211190000_replay_atomic_rate_limit_rpc.sql` bloqueava o pipeline inteiro.** O arquivo dizia
+reaplicar uma RPC que "nunca rodou em produção". A premissa era falsa, provado ao vivo:
+
+- o ledger canônico tem `20260724120001_atomic_rate_limit_rpc`;
+- `public.edge_rate_limit_check(text,integer,integer,bigint)` existe em produção **com** o corpo atômico
+  (`pg_advisory_xact_lock`, pos. 1077 do `pg_get_functiondef`), `SECURITY DEFINER`,
+  `search_path = pg_catalog, public, pg_temp` e grants corretos (`anon`/`authenticated` = false,
+  `service_role` = true);
+- logo o replay era no-op — e no-op **errado**: redefinia a mesma assinatura **sem** o
+  `DEFAULT NULL` de `p_now`, e `CREATE OR REPLACE` não pode remover default de função existente.
+
+Resultado: o dry-run do `canonical-migrations.yml` morria em
+`psql:/tmp/.../20261211190000_replay_atomic_rate_limit_rpc.sql:74: ERROR: cannot remove parameter defaults
+from existing function` e, como o lote é uma transação só, **nenhuma** das migrations enfileiradas
+aplicava. Migration e sidecar retirados do repositório e da lista fechada; o conteúdo continua
+recuperável em `814b2ec173`.
+
+Regra que fica para quem escrever replay de função já existente: preservar assinatura **e** defaults
+(`DEFAULT NULL` inclusive), senão o replay vira bloqueio de todo o lote.
