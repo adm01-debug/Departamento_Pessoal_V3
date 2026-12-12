@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { buildZappConversaUrl } from '@/lib/zappWeb';
 import { auditLogger } from '@/utils/auditLogger';
 import type { Database } from '@/integrations/supabase/types';
 import type { Tables } from '@/integrations/supabase/database.types';
@@ -259,7 +260,15 @@ export const contratacaoService = {
           });
         }
       } catch (e) {
-        window.open(`https://wa.me/55${telefone.replace(/\D/g, '')}?text=${mensagem}`, '_blank', 'noopener');
+        // Plano B do envio automatico: abre a conversa no Zapp (numero da
+        // empresa, atendimento registrado) em vez do `wa.me`, que jogava o link
+        // e o codigo de acesso do candidato no WhatsApp pessoal de quem estava
+        // na tela. O texto e o mesmo de antes.
+        const url = buildZappConversaUrl(telefone, {
+          texto: decodeURIComponent(mensagem),
+          ref: admissaoId,
+        });
+        if (url) window.open(url, '_blank', 'noopener,noreferrer');
       }
 
       await supabase.from('notificacoes_admissao').insert(
