@@ -8,7 +8,7 @@ Plano completo: `docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md` (Fase 4).
 
 ## Estado
 
-- Pronto e testado: leitura, conversão, divisão em envios, repetição em falha de rede (17 testes).
+- Pronto e testado: leitura, conversão, divisão em envios, repetição em falha de rede (28 testes).
 - A função receptora **existe**: `supabase/functions/ingest-ponto-rep/index.ts` (286 linhas), registrada em
   `supabase/config.toml` (`[functions.ingest-ponto-rep]`), chamada máquina-a-máquina pelo coletor. É ela que
   recebe os envios descritos neste README.
@@ -40,6 +40,20 @@ sem sessão, edite a tarefa no Agendador e marque "Executar estando o usuário c
 | `python coletor.py`               | Lê e envia a janela. É o que a tarefa agendada chama             |
 | `python coletor.py --configurar`  | Regrava URL, banco, usuário, senha e token                       |
 | `python coletor.py --diagnostico` | Testa Python 32 bits, DLL, banco, token e servidor, um por linha |
+
+## Códigos de saída
+
+O agendador do Windows e qualquer monitoramento usam o código de saída para saber o tipo de falha sem ler o log:
+
+| Código | Significado                                                                   |
+| ------ | ----------------------------------------------------------------------------- |
+| `0`    | Janela enviada (ou outra execução em andamento, que também não é erro)         |
+| `1`    | Falha local: `config.json`, DPAPI, Firebird, conversão ou escrita do estado   |
+| `2`    | Servidor recusou o envio (HTTP 4xx menos 429): token errado ou unidade errada  |
+| `3`    | Servidor não respondeu depois de todas as tentativas (rede, DNS, timeout)     |
+
+`2` pede alguém: repetir não resolve, o token precisa ser regerado no DP V3. `3` costuma ser internet ou DP V3 fora
+do ar e se resolve na rodada seguinte. O estado fica em `estado.json`, na mesma pasta do `config.json`.
 
 ## Onde ficam os segredos
 
@@ -129,8 +143,11 @@ vazio, que serve de sinal de vida.
 
 ## Decisões de desenho
 
-- **Sem estado local.** Toda execução reenvia a janela inteira; o servidor compara o `hash` de cada dia e ignora o que
-  não mudou. Correção tardia no AtecSoft chega sozinha, e uma queda de internet menor que a janela não perde nada.
+- **Sem estado de envio, com estado de saúde.** Toda execução reenvia a janela inteira; o servidor compara o `hash` de
+  cada dia e ignora o que não mudou. Correção tardia no AtecSoft chega sozinha, e uma queda de internet menor que a
+  janela não perde nada. O que fica gravado em `estado.json` é só a saúde da execução (`ultimo_sucesso`,
+  `ultimo_erro`, `tentativas`): nunca token, senha, nome, CPF nem PIS. Se o servidor recusar o token (HTTP 401/403),
+  `tentativas` cresce a cada rodada e o erro fica visível sem ninguém precisar abrir o log no PC.
 - **O coletor não interpreta.** Não decide falta, atraso nem entrada/saída, e envia `00:00:00` como veio do banco. O
   protótipo anterior tratava `00:00:00` como "vazio"; isso só pode ser confirmado com o banco real (etapa 11 do plano).
 - **Funcionário do dia = `CP.IDENT`**, tratado como `FUNCIONARIO.CODIGO`, como no protótipo anterior. NÃO VERIFICADO
