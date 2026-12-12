@@ -24,6 +24,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { semAlvo } from './lib/audit-alvo.mjs';
 
 function hasDatabase() {
   return Boolean(process.env.PGHOST || process.env.DATABASE_URL || process.env.SUPABASE_DB_URL);
@@ -61,8 +62,8 @@ function searchPathOf(config) {
 
 function main() {
   if (!hasDatabase()) {
-    console.warn('[selos] Banco indisponível neste ambiente — smoke test ignorado.');
-    return 0;
+    // Etapa 031/296: sem alvo, `--require-db` reprova em vez de aprovar vazio.
+    return semAlvo('smoke-hash-triggers');
   }
 
   let raw;

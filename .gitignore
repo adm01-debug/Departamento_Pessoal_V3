@@ -54,6 +54,16 @@ graphify-out/*
 # Regenerado a cada build; versioná-lo só produz diffs binários sem sinal (E51-008).
 AUDIT_REPORT.pdf
 
+# PDFs na RAIZ do repo sao lixo de execucao de teste, nao fonte: os testes de
+# src/hooks/usePDFExport.ts e src/services/exportService.ts chamam jsPDF
+# `.save()`, que escreve no diretorio de trabalho. Rodar `npm test` deixava ~17
+# arquivos (`PDI_*.pdf`, `TRCT_*.pdf`, `relatorio-*.pdf`, `title.pdf`...) soltos
+# no `git status`, com risco de entrarem num commit por descuido. Nenhum PDF e
+# versionado neste repo (`git ls-files '*.pdf'` = 0), e a regra e so da raiz
+# (`/*.pdf`), nao recursiva: um PDF que algum dia precise ser versionado dentro
+# de `docs/` ou `public/` continua visivel.
+/*.pdf
+
 # Lighthouse CI artifacts
 .lighthouseci/
 assertion-results.json
