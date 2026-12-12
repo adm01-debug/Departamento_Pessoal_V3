@@ -144,6 +144,16 @@ const ISENCOES = new Map([
       'colaboradores_rh_manage.',
   ],
   [
+    'colaboradores:dp_reader_select',
+    'Leitor de servico (role `dp_reader`, login proprio, sem `bypassrls`, sem membros `anon`/`authenticated`): ' +
+      'sem JWT nao existe papel a distinguir dentro do tenant, e a leitura tenant-wide e o proposito da role. ' +
+      'A separacao de papeis vale para as policies de `authenticated` na mesma tabela, que seguem auditadas.',
+  ],
+  [
+    'cargos:dp_reader_select',
+    'Mesmo caso de colaboradores:dp_reader_select — leitor de servico sem JWT, policy exclusiva da role.',
+  ],
+  [
     'canal_etica:canal_etica_reportar',
     'Canal de ética é anônimo por design (coluna `anonimo`, sem colaborador_id) ' +
       '— autoatendimento de denúncia precisa ficar aberto a qualquer colaborador ' +
