@@ -578,6 +578,9 @@ jobs:
                       20261211190000_replay_atomic_rate_limit_rpc.sql \
                       20261211190500_replay_admissao_documento_upload_rh.sql \
                       20261211200000_ci_auditor_leitura_cron.sql \
+                      20261211210000_trct_grrf_criar_tabelas.sql \
+                      20261210011000_pagar_desligamento_grava_trct_grrf.sql \
+                      20261211230000_filtros_salvos_regra_do_padrao.sql \
                       20261212021500_revoke_execute_trigger_profiles.sql
           do
             version="${migration%%_*}"
