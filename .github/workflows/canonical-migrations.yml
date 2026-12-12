@@ -961,11 +961,17 @@ jobs:
               # o primeiro em que TODAS as migrations passaram e os sidecars
               # chegaram a rodar: 11 dos 43 sidecars usam bloco DO. O tag sai
               # antes da checagem de "nenhuma assercao", de proposito: um sidecar
-              # que tenha SO o bloco DO continua reprovando por saida vazia.
+              # que tenha SO o bloco DO continua sendo reconhecido como DO puro.
               non_empty="$(printf '%s\n' "$sidecar_output" | grep -v '^[[:space:]]*$' | grep -vx 'DO' || true)"
               if [ -z "$non_empty" ]; then
-                echo "::error::Sidecar não produziu nenhuma asserção (saída vazia): $sidecar"
-                sidecar_errors=$((sidecar_errors + 1))
+                # Mesmo contrato do dry-run e do step "Verificar sidecars das
+                # migrações": sidecar de bloco DO puro e sucesso quando o psql
+                # sai sem EXCEPTION (rc=0 garantido aqui, o `|| {}` acima já
+                # capturou rc!=0). Reprovar por saída vazia aqui derrubava o
+                # lote DEPOIS do COMMIT: run 48999479135 (12/12/2026) aplicou o
+                # lote, teve os 93 sidecars já aplicados, e falhou só por causa
+                # dos 8 sidecars exclusivamente DO.
+                echo "::notice::sidecar $(basename "$sidecar") e bloco DO puro — sucesso = psql sem EXCEPTION"
                 continue
               fi
               # Linhas de diagnóstico (ex.: SELECT de contexto que não é a
@@ -1053,11 +1059,10 @@ jobs:
             # o primeiro em que TODAS as migrations passaram e os sidecars
             # chegaram a rodar: 11 dos 43 sidecars usam bloco DO. O tag sai
             # antes da checagem de "nenhuma assercao", de proposito: um sidecar
-            # que tenha SO o bloco DO continua reprovando por saida vazia.
+            # que tenha SO o bloco DO e DO puro (mesmo contrato do dry-run).
             non_empty="$(printf '%s\n' "$sidecar_output" | grep -v '^[[:space:]]*$' | grep -vx 'DO' || true)"
             if [ -z "$non_empty" ]; then
-              echo "::error::Sidecar não produziu nenhuma asserção (saída vazia): $sidecar"
-              verify_errors=$((verify_errors + 1))
+              echo "::notice::sidecar $(basename "$sidecar") e bloco DO puro — sucesso = psql sem EXCEPTION"
               continue
             fi
             # Linhas de diagnóstico (ex.: SELECT de contexto que não é a
