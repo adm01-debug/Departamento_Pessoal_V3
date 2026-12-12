@@ -149,6 +149,10 @@ jobs:
         # baseline por diretório (scripts/.weak-assertions-baseline.json):
         # nenhum diretório pode subir a contagem.
         run: npm run audit:ratchet-weak
+      - name: Ratchet de Edge Functions sem teste
+        # Edge Function nova não pode nascer sem teste: baseline em
+        # scripts/.edge-tests-baseline.json, e o número só pode diminuir.
+        run: npm run audit:edge-tests-ratchet
       - name: Drift de tipos × migrations
         # Tabela criada por migration sem entrada em types.ts abre janela para
         # queries untyped. Ratchet: baseline lista divergências conhecidas,
