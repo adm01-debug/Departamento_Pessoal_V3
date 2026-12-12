@@ -47,32 +47,6 @@ jobs:
         with:
           category: '/language:javascript-typescript'
 
-  scorecard:
-    name: OSSF Scorecard
-    # W44: skip em PRs de forks (sem permissão de escrita para code-scanning)
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      security-events: write
-      id-token: write
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Run OSSF Scorecard
-        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
-        with:
-          results_file: scorecard-results.sarif
-          results_format: sarif
-          publish_results: true
-      - name: Upload SARIF para code-scanning
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
-        with:
-          sarif_file: scorecard-results.sarif
-          category: ossf-scorecard
-
   sbom:
     name: SBOM (Syft) + upload
     runs-on: ubuntu-latest
