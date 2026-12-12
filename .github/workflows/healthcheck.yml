@@ -15,6 +15,8 @@ concurrency:
 permissions:
   contents: read
   issues: write
+  actions: read
+  deployments: read
 
 jobs:
   healthcheck:
@@ -25,6 +27,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
 
       - name: Rodar healthcheck
         id: hc
@@ -43,6 +49,18 @@ jobs:
           E2E_NON_ADMIN_PASSWORD: ${{ secrets.E2E_NON_ADMIN_PASSWORD }}
           REQUIRE_LOGIN: '1'
         run: bash scripts/healthcheck.sh
+
+      - name: Alarme de canario pos-deploy em silencio (E-272)
+        # `post-deploy-smoke.yml` depende do rotulo de ambiente do deploy: quando
+        # nao casa, o job e SKIPPED e nada avisa (o notificador so reage a run
+        # que falhou). Este passo e o alarme de ausencia: compara o ultimo deploy
+        # de producao com o ultimo smoke bem-sucedido e reprova quando o canario
+        # ficou para tras do prazo (72h).
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          LIMITE_HORAS: '72'
+        run: node scripts/ci/canario-silencio.mjs
 
       - name: Abrir issue em caso de falha
         if: failure()
