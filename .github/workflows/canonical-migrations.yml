@@ -597,6 +597,7 @@ jobs:
                       20261211210000_trct_grrf_criar_tabelas.sql \
                       20261210011000_pagar_desligamento_grava_trct_grrf.sql \
                       20261211230000_filtros_salvos_regra_do_padrao.sql \
+                      20261210051000_trigger_detectar_fraude_ponto.sql \
                       20261212021500_revoke_execute_trigger_profiles.sql
           do
             version="${migration%%_*}"
