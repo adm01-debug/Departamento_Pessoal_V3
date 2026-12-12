@@ -66,7 +66,6 @@
 -- `REVOKE SELECT, INSERT, UPDATE ON public.colaborador_lotacoes FROM authenticated;`
 -- e recriar backup_logs_tenant_all com FOR ALL.
 
-BEGIN;
 
 DO $etapa235$
 DECLARE
@@ -110,4 +109,3 @@ BEGIN
 END
 $etapa235$;
 
-COMMIT;

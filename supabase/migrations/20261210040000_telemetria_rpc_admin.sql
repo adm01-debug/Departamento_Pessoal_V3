@@ -49,7 +49,6 @@
 -- REVERSAO. DROP FUNCTION public.dp_telemetria_listar(timestamptz, timestamptz, text, integer);
 --           DROP FUNCTION public.dp_telemetria_purgar(timestamptz);
 
-BEGIN;
 
 DO $preflight$
 BEGIN
@@ -167,4 +166,3 @@ COMMENT ON FUNCTION public.dp_telemetria_listar(timestamptz, timestamptz, text, 
 COMMENT ON FUNCTION public.dp_telemetria_purgar(timestamptz) IS
   'Etapa 236: purga por tenant de public.query_telemetry. Exige is_admin(auth.uid()) e corte anterior a 24h; devolve o numero de linhas removidas.';
 
-COMMIT;

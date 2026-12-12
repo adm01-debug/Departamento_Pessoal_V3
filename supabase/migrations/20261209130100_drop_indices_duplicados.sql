@@ -46,7 +46,6 @@
 -- REVERSAO. Cada DROP vem com o indexdef do indice que fica; o que sai tem a
 -- mesma chave, entao recriar e copiar esse indexdef trocando o nome.
 
-BEGIN;
 
 -- par 1  anotacoes_colaborador (colaborador_id)                  — fica idx_anotacoes_colaborador_colaborador_id (0 x 0 scans)
 DROP INDEX IF EXISTS public.idx_anotacoes_col;
@@ -93,4 +92,3 @@ DROP INDEX IF EXISTS public.idx_registros_ponto_colaborador_data;
 -- par 22 registros_ponto (empresa_id, data DESC)                 — fica idx_registros_ponto_sem_batida (356 scans x 0)
 DROP INDEX IF EXISTS public.idx_registros_ponto_empresa_data;
 
-COMMIT;

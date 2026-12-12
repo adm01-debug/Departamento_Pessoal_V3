@@ -23,7 +23,6 @@
 -- para a tabela do eSocial (S-1010) é decisão de negócio, não deve ser
 -- inventado aqui.
 
-BEGIN;
 
 WITH ranqueadas AS (
   SELECT id,
@@ -58,4 +57,3 @@ VALUES
   ('5099', 'Descontos Diversos',           'desconto', false, false, false, false, true, NULL, NULL)
 ON CONFLICT (codigo) WHERE empresa_id IS NULL DO NOTHING;
 
-COMMIT;
