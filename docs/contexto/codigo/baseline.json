@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cc63218d5e46099f06b31e9f58caef1e6dbca1d7",
+  "commit": "dd9714676474768cfbcd140079e07bb68a432efc",
   "branch": "main",
-  "data_commit": "2026-12-12T15:29:48-03:00",
+  "data_commit": "2026-12-12T15:46:41-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dd97146",
+    "data": "2026-12-12",
+    "assunto": "fix(sidecar): documentos nao acusa allowlist de mime de mudanca posterior (#1481)"
+   },
+   {
+    "sha": "63f59f9",
+    "data": "2026-12-12",
+    "assunto": "fix(sidecar): backup_logs valida o contrato de tenant, nao o nome da policy (#1480)"
+   },
    {
     "sha": "cc63218",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "81dbdd2",
     "data": "2026-12-12",
     "assunto": "fix(migrations): destrava o lote canônico — replay obsoleto removido e transação interna que quebrava a atomicidade (#14"
-   },
-   {
-    "sha": "1a4bc1a",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): sidecar de verificacao do mcp_query_sql somente-leitura (#1451)"
-   },
-   {
-    "sha": "dbeaa73",
-    "data": "2026-12-12",
-    "assunto": "feat(eventos): expoe o recebedor da malha no DP (eventos-inbox) (#1431)"
    }
   ],
-  "arquivos_mudados_7d": 947,
+  "arquivos_mudados_7d": 939,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "src/utils/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "package.json",
@@ -238,19 +238,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/audit-security-config.mjs",
-    "mudancas": 7
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "scripts/audit-security-config.mjs",
     "mudancas": 7
    },
    {
@@ -274,15 +270,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/audit-rls-tenant-open.mjs",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 6
    },
    {
@@ -295,6 +283,18 @@
    },
    {
     "arquivo": "src/components/integracoes/ConfigPanels.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 6
    }
   ],

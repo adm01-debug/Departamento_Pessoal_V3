@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(sidecar): documentos nao acusa allowlist de mime de mudanca posterior (#1481)",
+   "fix(sidecar): backup_logs valida o contrato de tenant, nao o nome da policy (#1480)",
    "fix(migrations): reconhece rotulo QA-### como falha de sidecar (#1479)",
    "fix(invariantes): ferias_chk_wide passa a exigir o vocabulario canonico (#1478)",
-   "fix(migrations): tolera sidecar de bloco DO puro no pos-commit do lote (#1472)",
-   "infra(containers): resgata Dockerfile.dev, corrige imagem de producao e CI de seguranca (#1468)",
-   "feat(automacao): resgata o teste orfao da edge eventos-inbox (supera #1455) (#1467)"
+   "fix(migrations): tolera sidecar de bloco DO puro no pos-commit do lote (#1472)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
