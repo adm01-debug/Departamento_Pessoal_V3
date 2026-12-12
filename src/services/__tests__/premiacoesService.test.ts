@@ -374,6 +374,34 @@ describe('premiacoesService.listarAuditoria', () => {
     expect(campanhasChain.eq).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
   });
 
+  it('inclui evento de regra quando a campanha da regra é da empresa', async () => {
+    mockFrom.mockReturnValueOnce(
+      makeChain({
+        data: [
+          { id: 'a1', acao: 'INSERT', entidade_tipo: 'premiacoes_regras', entidade_id: 'reg-minha' },
+          { id: 'a2', acao: 'INSERT', entidade_tipo: 'premiacoes_regras', entidade_id: 'reg-outra' },
+        ],
+        error: null,
+      })
+    );
+    mockFrom.mockReturnValueOnce(makeChain({ data: [], error: null }));
+    mockFrom.mockReturnValueOnce(
+      makeChain({
+        data: [
+          { id: 'reg-minha', campanha_id: 'camp-minha' },
+          { id: 'reg-outra', campanha_id: 'camp-outra' },
+        ],
+        error: null,
+      })
+    );
+    const campanhasChain = makeChain({ data: [{ id: 'camp-minha' }], error: null });
+    mockFrom.mockReturnValueOnce(campanhasChain);
+    const result = await premiacoesService.listarAuditoria(undefined, EMPRESA_ID);
+    expect(result).toEqual([{ id: 'a1', acao: 'criacao', entidade_tipo: 'regra', entidade_id: 'reg-minha' }]);
+    expect(campanhasChain.eq).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
+    expect(campanhasChain.in).toHaveBeenCalledWith('id', ['camp-minha', 'camp-outra']);
+  });
+
   it('descarta evento de tabela não mapeada na trilha', async () => {
     mockFrom.mockReturnValueOnce(
       makeChain({
