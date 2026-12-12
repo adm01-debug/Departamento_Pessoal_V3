@@ -1,34 +1,57 @@
-import { assert, assertEquals } from "https://deno.land/std@0.208.0/assert/mod.ts";
+// Etapa 275 do QA: este arquivo era um teste via `fetch` contra
+// `localhost:54321`, protegido por `RUN_LOCAL_EDGE_TESTS`. Como nenhum workflow
+// define essa variável, os 2 testes nunca rodaram — e nunca acusaram que a
+// expectativa estava errada: esperava 400 "obrigatórios" numa requisição sem
+// `Authorization`, que o handler recusa antes com 401 UNAUTHORIZED.
+//
+// Agora o teste importa o `handler` real (padrão da etapa 277) e exercita só as
+// guardas que decidem ANTES de qualquer chamada ao Supabase — sem rede, sem banco.
+import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { handler } from "./index.ts";
 
-const EDGE_FUNCTION_URL = "http://localhost:54321/functions/v1/calcular-folha";
-const RUN_LOCAL_EDGE_TESTS = Deno.env.get("RUN_LOCAL_EDGE_TESTS") === "1";
+const ORIGIN = "https://departamento-pessoal-v3.vercel.app";
 
-function localEdgeTest(name: string, fn: () => void | Promise<void>): void {
-  Deno.test({ name, ignore: !RUN_LOCAL_EDGE_TESTS, fn });
+function post(body: unknown, headers: Record<string, string> = {}): Request {
+  return new Request("http://localhost/calcular-folha", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: ORIGIN, ...headers },
+    body: JSON.stringify(body),
+  });
 }
 
-localEdgeTest("calcular-folha: deve retornar erro 400 se parâmetros estiverem faltando", async () => {
-  const res = await fetch(EDGE_FUNCTION_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({}),
-  });
-  
-  const data = await res.json();
-  assertEquals(res.status, 400);
-  assert(data.error.includes("obrigatórios"));
+Deno.test("calcular-folha: OPTIONS responde pré-flight com CORS", async () => {
+  const res = await handler(new Request("http://localhost/calcular-folha", { method: "OPTIONS" }));
+  assertEquals(res.status, 200);
+  assert(res.headers.get("access-control-allow-origin") !== null);
 });
 
-localEdgeTest("calcular-folha: deve retornar 404 se não houver colaboradores", async () => {
-  // Simula um UUID que provavelmente não existe
-  const res = await fetch(EDGE_FUNCTION_URL, {
+Deno.test("calcular-folha: sem Bearer responde 401 UNAUTHORIZED", async () => {
+  const res = await handler(post({ empresa_id: "00000000-0000-0000-0000-000000000000", competencia: "2024-01" }));
+  assertEquals(res.status, 401);
+  const body = await res.json();
+  assertEquals(body.error.code, "UNAUTHORIZED");
+});
+
+Deno.test("calcular-folha: Origin fora da allowlist responde 403 (CSRF)", async () => {
+  const res = await handler(
+    post(
+      { empresa_id: "00000000-0000-0000-0000-000000000000", competencia: "2024-01" },
+      { Origin: "https://site-malicioso.example", Authorization: "Bearer token-qualquer" },
+    ),
+  );
+  assertEquals(res.status, 403);
+  const body = await res.json();
+  assert(String(body.error).includes("origin not allowed"));
+});
+
+Deno.test("calcular-folha: sem Origin/Referer responde 403 (CSRF fail-closed)", async () => {
+  const req = new Request("http://localhost/calcular-folha", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Authorization: "Bearer token-qualquer" },
     body: JSON.stringify({ empresa_id: "00000000-0000-0000-0000-000000000000", competencia: "2024-01" }),
   });
-  
-  const data = await res.json();
-  // No ambiente real, dependerá do mock do Supabase se estivermos rodando localmente
-  // Mas validamos que o status code é tratado
-  assert(res.status === 404 || res.status === 500);
+  const res = await handler(req);
+  assertEquals(res.status, 403);
+  const body = await res.json();
+  assert(String(body.error).includes("missing Origin/Referer"));
 });

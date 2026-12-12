@@ -53,7 +53,8 @@ const intervalParaHoras = (v: unknown): number => {
 
 
 
-Deno.serve(async (req) => {
+// Handler exportado para teste de contrato (etapa 275); servidor so no entrypoint.
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   let idempotencyId: string | undefined;
@@ -921,4 +922,6 @@ Deno.serve(async (req) => {
     }
     return createErrorResponse('Erro interno no cálculo de folha', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);
