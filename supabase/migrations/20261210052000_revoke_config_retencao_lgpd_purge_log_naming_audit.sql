@@ -33,7 +33,6 @@
 --
 -- Idempotente: REVOKE é idempotente por natureza.
 
-BEGIN;
 
 DO $revoke_lacuna$
 DECLARE
@@ -52,4 +51,3 @@ BEGIN
 END;
 $revoke_lacuna$;
 
-COMMIT;

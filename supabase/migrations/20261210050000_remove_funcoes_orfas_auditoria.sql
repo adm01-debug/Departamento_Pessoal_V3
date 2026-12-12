@@ -39,7 +39,6 @@
 --
 -- Fail-closed: se o bloco DO não puder aplicar, a migration aborta.
 
-BEGIN;
 
 DO $remove_orfas$
 BEGIN
@@ -94,4 +93,3 @@ BEGIN
 END;
 $remove_orfas$;
 
-COMMIT;
