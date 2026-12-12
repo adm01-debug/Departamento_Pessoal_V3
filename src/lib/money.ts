@@ -31,9 +31,14 @@ export function roundCents(valorReais: number): number {
   return centavos(valorReais) / 100;
 }
 
-/** Soma em centavos inteiros e devolve reais — nunca acumula float verba a verba. */
-export function somaCents(...valoresReais: number[]): number {
+/**
+ * Soma em centavos inteiros e devolve reais ? nunca acumula float verba a verba.
+ * Recebe uma LISTA (n?o varargs) para que o motor possa somar um array de
+ * eventos com `somaCents(itens.map(...))`; a vers?o varargs obrigava o
+ * chamador a abrir m?o do tipo do array (etapa 116).
+ */
+export function somaCents(valores: readonly number[]): number {
   let total = 0;
-  for (const v of valoresReais) total += centavos(v);
+  for (const v of valores) total += centavos(v);
   return total / 100;
 }
