@@ -1,17 +1,17 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-12)
 
 ## Corpus Check
-- 5124 files · ~5,804,734 words
+- 5127 files · ~5,805,149 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 44 file(s) not represented in the graph (top: (none) 17, .toml 6, .csv 5)
 
 ## Summary
-- 36189 nodes · 82236 edges · 3349 communities (1641 shown, 1708 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 3071 edges (avg confidence: 0.93)
+- 36192 nodes · 82237 edges · 3352 communities (1641 shown, 1711 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 3072 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b4001134`
+- Built from commit: `f5250119`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -100,8 +100,8 @@
 - "public"."folhas_pagamento"
 - "public"."audit_log_append_only"
 - anon
+- Integrações externas, webhooks e coletor de ponto · 30 achados (0C / 9A / 16M / 5B)
 - status
-- Onda 5 — Robustez: erros, estados e concorrência
 - tabelasReferenciaService.ts
 - "public"."folhas_pagamento"
 - beneficios.ts
@@ -114,7 +114,6 @@
 - automation.mjs
 - TreinamentosPage.tsx
 - ingest-ponto-rep/logica.ts
-- distribuir-holerites/index.ts
 - onboardingDerivacoes.ts
 - package.json
 - "public"."audit_log_append_only"
@@ -143,6 +142,7 @@
 - afastamentoService.ts
 - statusFeedback.ts
 - Onda 3 — Integridade de dados e regras de negócio
+- distribuir-holerites/index.ts
 - premiacoes/auditoriaComum.ts
 - AnalyticsRecrutamento.tsx
 - AUDITORIA MASTER - RELATÓRIO COMPLETO DO SISTEMA
@@ -183,6 +183,7 @@
 - 📋 Auditoria Completa do Sistema — Departamento Pessoal
 - useOnMount
 - PontoHorasSemanaCard.tsx
+- Onda 5 — Robustez: erros, estados e concorrência
 - Resgate do trabalho do agente Muri — 2026-11-25
 - contagens
 - pipeline.ts
@@ -233,7 +234,6 @@
 - 🔴 FASE 1: TESTES DE COMPONENTES FALTANTES (147 itens)
 - 📅 CRONOGRAMA SUGERIDO
 - 📋 PLANO COMPLETO DE MELHORIAS - DEPARTAMENTO PESSOAL V2
-- integracao
 - Fase 3B — preparação final (relatório)
 - resumo-testes.mjs
 - github-settings-guard.mjs
@@ -2384,7 +2384,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3349 total, 1708 thin omitted)
+## Communities (3352 total, 1711 thin omitted)
 
 ### Community 0 - "cn"
 Cohesion: 0.01
@@ -2741,13 +2741,13 @@ Nodes (71): dp_user_roles_active_idx, dp_user_roles_user_idx, idx_ciencia_rate_l
 Cohesion: 0.04
 Nodes (68): 2. Resumo por documento, D-01 · `AUDIT_REPORT.md` — Auditoria Enterprise (14/05/2026), D-02 · `CONTRACT_AUDIT_REPORT.md` — Auditoria de Contratos (23/05/2026), D-03 · `SECURITY_AUDIT_REPORT.md` — Auditoria de Segurança (2025-06), D-04 · `QA_SIMULATION_REPORT.md` — QA Report (14/06/2026), D-05 · `CODE_REVIEW.md` — Code Review Cline (28/05/2026), D-06 · `AUDITORIA.md` — Auditoria Total (30/08/2026), D-07 · `PLANO_100.md` — Plano de 100 Etapas (30/08/2026) (+60 more)
 
-### Community 84 - "status"
+### Community 84 - "Integrações externas, webhooks e coletor de ponto · 30 achados (0C / 9A / 16M / 5B)"
+Cohesion: 0.03
+Nodes (63): Desligamento do Bitrix24 (fora das notas), Achados de Parte 2/3 (itens abertos relevantes) — formato padrão, Métricas, PARTE 3 — CICLO E51 (PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md + SIMULACAO_E_EXECUCAO_E51_2026-09-13.md), ACHADOS (agrupados por módulo), Cobertura (final, rodadas 1+2; HEAD bb6756cb5, produção consultada em 12/10/2026), CONTINUAÇÃO (rodada 2, HEAD bb6756cb5, 12/10/2026) — funções restantes, bridge, agendamento, tabela-resumo, Contrato front x edge quebrado (chamadas que falham de verdade) (+55 more)
+
+### Community 85 - "status"
 Cohesion: 0.07
 Nodes (63): 10 subetapas, Checkpoints de conclusão, E-035 — Validar CHECK, NOT NULL e UNIQUE críticos, 1. Entidades, 2. Ciclo de vida, 3. Propriedades de segurança (alvo × atual), 4. E-044 — desenho da verificação criptográfica (a implementar), Modelo lógico — Contratos e assinatura (E-072) (+55 more)
-
-### Community 85 - "Onda 5 — Robustez: erros, estados e concorrência"
-Cohesion: 0.04
-Nodes (49): Etapa 189 — Criar o helper de escrita obrigatória das Edge Functions e aplicá-lo às cinco auditorias "bloqueantes" que ignoram o erro do insert, Etapa 190 — Dar tratamento de erro padrão às mutations do front criando o `onError` global do MutationCache, Etapa 192 — Limitar a concorrência e paginar a leitura de holerites em distribuir-holerites, Etapa 193 — Impedir reenvio de holerite por WhatsApp fazendo o claim da linha antes de chamar o provedor, Etapa 196 — Verificar o resultado das compensações manuais antes de afirmar que a operação foi revertida, Etapa 197 — Aguardar e checar a auditoria de calcular-ferias e calcular-rescisao, Etapa 199 — Fechar o log de execução de calcular-provisoes no erro, em vez de deixá-lo em PROCESSANDO, Etapa 203 — Desabilitar durante o envio os botões cujo clique duplo cria registro (+41 more)
 
 ### Community 86 - "tabelasReferenciaService.ts"
 Cohesion: 0.05
@@ -2797,121 +2797,121 @@ Nodes (60): Descartado nesta área, G0 — Núcleo compartilhado da área (deriv
 Cohesion: 0.04
 Nodes (56): `HK-01` — Dois QueryClients: o logout limpa o cache errado — dados do usuario anterior continuam na tela, `HK-02` — Fila de ponto offline perde batidas registradas durante a sincronizacao, `HK-03` — Falha ao descriptografar apaga a fila de ponto offline em silencio, `HK-04` — Aprovacao de ajuste de ponto sem trava de duplo clique nem guarda de status no servidor, `HK-05` — 'Marcar como pago' de despesa sem guarda de status: tela desatualizada paga despesa ja rejeitada, `HK-06` — N+1 no cliente repetido a cada 30 segundos na tela de Avaliacao, `HK-07` — Exclusao que falha nao mostra nada: mutations de delete sem onError e chamadas sem try/catch, `HK-08` — queryKey e consulta sem empresa_id em telas multiempresa — dados de empresas diferentes no mesmo cache (+48 more)
 
-### Community 98 - "distribuir-holerites/index.ts"
-Cohesion: 0.05
-Nodes (52): `IN-01` — OCR aceita bucket+filePath de qualquer empresa e devolve o texto extraído (IDOR cross-tenant), `IN-02` — pix-lote e cnab-remessa (MFA, dupla aprovação, segregação de funções, tetos) nunca são chamadas: o pagamento sai do navegador, `IN-03` — Token do webhook Bitrix24 vaza na resposta HTTP e no log do banco, `IN-04` — Webhook nunca registra o desfecho: webhook_logs é append-only e o UPDATE de status falha em silêncio, `IN-05` — O webhook valida tudo e não faz nada: processWebhookV1/V2 são corpos vazios, `IN-06` — Webhooks de saída: tela de cadastro completa, nenhum despachante, `IN-07` — Salvar a tela de WhatsApp apaga a api_key da Evolution API, `IN-08` — api_key da Evolution API em texto claro no banco e entregue ao navegador (+44 more)
-
-### Community 99 - "onboardingDerivacoes.ts"
+### Community 98 - "onboardingDerivacoes.ts"
 Cohesion: 0.06
 Nodes (60): AdmissaoLike, checklistDaAdmissao(), dataValida(), DIA_MS, diasAteHoje(), inicioDoDia(), percentual(), progressoDaAdmissao() (+52 more)
 
-### Community 100 - "package.json"
+### Community 99 - "package.json"
 Cohesion: 0.03
 Nodes (60): engines, node, npm, homepage, name, packageManager, private, type (+52 more)
 
-### Community 101 - ""public"."audit_log_append_only""
+### Community 100 - ""public"."audit_log_append_only""
 Cohesion: 0.04
 Nodes (64): medidas_disciplinares, dp_user_roles_active_idx, dp_user_roles_user_idx, idx_ciencia_rate_limits_verif_contrato, idx_ciencia_rl_created, idx_ciencia_rl_ip_time, idx_folha_lock_conflicts_folha, idx_idempotency_expires (+56 more)
 
-### Community 102 - "dependencies"
+### Community 101 - "dependencies"
 Cohesion: 0.03
 Nodes (63): dependencies, class-variance-authority, clsx, cmdk, crypto-js, date-fns, decimal.js, @dnd-kit/core (+55 more)
 
-### Community 103 - "workflow-status.ts"
+### Community 102 - "workflow-status.ts"
 Cohesion: 0.04
 Nodes (43): Diálogo de recontratação de colaborador, AJUSTE_PONTO_STATUS, AjustePontoStatus, CICLO_AVALIACAO_STATUS, CICLO_AVALIACAO_TIPO, CicloAvaliacaoStatus, CicloAvaliacaoTipo, DESLIGAMENTO_ETAPA (+35 more)
 
-### Community 104 - "parseJsonBody"
+### Community 103 - "parseJsonBody"
 Cohesion: 0.07
 Nodes (42): ref_npm_zod_3_23_8, BodySchema, BodyAssistenteIA, BodySchema, HistoricoItem, LIMITE_MENSAGEM, MAX_HISTORY, AdminLike (+34 more)
 
-### Community 105 - "PerformanceAuditTimeline.tsx"
+### Community 104 - "PerformanceAuditTimeline.tsx"
 Cohesion: 0.06
 Nodes (55): agruparPorDia(), aplicarFiltros(), comoObjeto(), comoTexto(), contarPorModulo(), derivarEvento(), EventoAuditoria, EventoDerivado (+47 more)
 
-### Community 106 - "entradaCard"
+### Community 105 - "entradaCard"
 Cohesion: 0.05
 Nodes (50): FeedbacksFocoBanner(), FeedbacksFocoBannerProps, CabecalhoBancoHoras(), CLASSES_EXPORTAR, Secao(), MetaCard(), SecaoCard(), CabecalhoSolicitacoes() (+42 more)
 
-### Community 107 - "desligamentosDerivacoes.ts"
+### Community 106 - "desligamentosDerivacoes.ts"
 Cohesion: 0.05
 Nodes (50): Migration incremental preparada, 9. Cancelamento e auditoria, 2. Bloco L1 — T1 a T10 (lógica · SQL Editor), 4. Bloco L2 — T11 (lógica · SQL Editor), 9. Proposta de fonte única oficial, 5. ETAPA 5 — integração com o Nine-Box (sem ativar nada agora), Etapa 063 — Trocar `etapa = 'finalizado'` por `'concluido'` na RPC `pagar_desligamento`, Etapa 064 — Alinhar `ORDEM_ETAPAS` do serviço de rescisão ao vocabulário do banco (+42 more)
 
-### Community 108 - "vagasComum.ts"
+### Community 107 - "vagasComum.ts"
 Cohesion: 0.06
 Nodes (51): CandidatosPainelProps, TabelaCandidatosProps, BASE, REF, BASE, VAGAS, VagaCard(), VagaCardProps (+43 more)
 
-### Community 109 - "gestaoMock/dados.ts"
+### Community 108 - "gestaoMock/dados.ts"
 Cohesion: 0.09
 Nodes (58): arredondar(), ATIVOS, BENEFICIOS, BRINDES, brl(), calcularItens(), CalculoItem, CARGOS (+50 more)
 
-### Community 110 - "maintenance/lib.mjs"
+### Community 109 - "maintenance/lib.mjs"
 Cohesion: 0.11
 Nodes (54): ref_node_events, ref_node_string_decoder, acquire(), activeChildren, checked(), commitWithHooks(), dependencyFingerprint(), digest() (+46 more)
 
-### Community 111 - "NovaVagaDialog.tsx"
+### Community 110 - "NovaVagaDialog.tsx"
 Cohesion: 0.07
 Nodes (52): CampoLista(), CampoMoeda(), CampoQuantidade(), CAMPOS_ETAPA_1, ETAPAS, ICONE_MODALIDADE, NovaVagaDialog(), avancar() (+44 more)
 
-### Community 112 - "cnabService.ts"
+### Community 111 - "cnabService.ts"
 Cohesion: 0.05
 Nodes (41): QA-069 — Remessa CNAB pela edge `cnab-remessa`, atrás de flag (etapa 069), QA-070 — Lote PIX pela edge `pix-lote` (criação e aprovação separadas), QA-163 — Selo das NRs derivado do dado da empresa, QA-164 — RPC `admin_remove_user_role` para retirar perfil de usuário, testState, cnabLayoutService, claimRemessa(), CNABConfig (+33 more)
 
-### Community 113 - "P1 — restauração dos fluxos e controles condicionados"
+### Community 112 - "P1 — restauração dos fluxos e controles condicionados"
 Cohesion: 0.03
 Nodes (58): E-027 · [P1] · Storage — congelar inventário de buckets e consumidores, E-028 · [P1] · banco/Storage — criar buckets privados ausentes, E-029 · [P1] · banco/Storage — criar policies por empresa, usuário e path, E-030 · [P1] · frontend — alinhar uploads ao manifesto e testar os cinco fluxos, E-031 · [P1] · cliente — reutilizar uma única chave de idempotência por operação, E-032 · [P1] · testes — validar replay idempotente no bridge e nos endpoints financeiros, E-033 · [P1] · autorização — versionar matriz de papéis por entidade/comando, E-034 · [P1] · banco — adicionar policies restritivas por papel para seis entidades (+50 more)
 
-### Community 114 - "certificadosDerivacoes.ts"
+### Community 113 - "certificadosDerivacoes.ts"
 Cohesion: 0.07
 Nodes (47): CertificadoRegistro, certificadosBaseDosContadores(), classificarValidade(), ColaboradorCertificado, compararColaborador(), compararCurso(), contarSituacoesCertificado(), CursoCertificado (+39 more)
 
-### Community 115 - "postgrest.ts"
+### Community 114 - "postgrest.ts"
 Cohesion: 0.07
 Nodes (50): isGestaoMockEnabled(), rotaNoEscopoDoGestaoMock(), ROTAS_GESTAO_EXCLUIDAS, ROTAS_GESTAO_MOCK, avisarBloqueio(), bloquear(), FUNCOES_SONDA, gestaoMockFetch() (+42 more)
+
+### Community 115 - ""public"."contratos_gerados""
+Cohesion: 0.04
+Nodes (57): idx_admissao_tokens_admissao_id, idx_admissoes_created_by, idx_admissoes_empresa, idx_admissoes_empresa_created, idx_contrato_templates_cargo, idx_contrato_templates_empresa, idx_contrato_tokens_ativo, idx_contrato_tokens_contrato (+49 more)
 
 ### Community 116 - ""public"."contratos_gerados""
 Cohesion: 0.04
 Nodes (57): idx_admissao_tokens_admissao_id, idx_admissoes_created_by, idx_admissoes_empresa, idx_admissoes_empresa_created, idx_contrato_templates_cargo, idx_contrato_templates_empresa, idx_contrato_tokens_ativo, idx_contrato_tokens_contrato (+49 more)
 
-### Community 117 - ""public"."contratos_gerados""
-Cohesion: 0.04
-Nodes (57): idx_admissao_tokens_admissao_id, idx_admissoes_created_by, idx_admissoes_empresa, idx_admissoes_empresa_created, idx_contrato_templates_cargo, idx_contrato_templates_empresa, idx_contrato_tokens_ativo, idx_contrato_tokens_contrato (+49 more)
-
-### Community 118 - "autofix/run.mjs"
+### Community 117 - "autofix/run.mjs"
 Cohesion: 0.08
 Nodes (50): Achados consolidados do Plano 100 (somente itens NÃO concluídos; um por bloco lógico), B2 — Planos de 50 etapas (09-10, 09-13/E51), Plano 100 Workflows, Falhas/Gaps, Matriz E2E, Master e Estado 16/08, Cobertura, Confirmação da lista do CLAUDE.md (feitos: E01,E02,E03,E08,E09,E21,E31,E32,E33,E35,E44,E48,E53,E54,E62-E64,E66,E87,E88,E89,E91,E93,E96), Documentação a corrigir (DOC_DESATUALIZADA) — Plano 100 / CLAUDE.md, PARTE 1 — PLANO 100 WORKFLOWS (PLANO_100_WORKFLOWS_2026-09-27.md) — tabela E01..E100, PARTE 2 — PLANO 50 ETAPAS (E50, 10/09/2026) — `PLANO_MELHORIAS_50_ETAPAS_2026-09-10.md`, Tabela das 50 etapas (estado em bb6756cb5) (+42 more)
 
-### Community 119 - "dados.mjs"
+### Community 118 - "dados.mjs"
 Cohesion: 0.06
 Nodes (39): ADMISSOES, regras, AVISO_REPLAY, corpoParenteses(), dividirStatements(), fkey(), nomeDe(), norm() (+31 more)
 
-### Community 120 - "admissoesDashboardModais.tsx"
+### Community 119 - "admissoesDashboardModais.tsx"
 Cohesion: 0.05
 Nodes (49): CampoChecklist, CHECKLIST_ADMISSAO, ETAPA_FLUXO, ETAPA_LABELS, ETAPA_PROXIMA_ACAO, proximaAcaoDaEtapa(), Tone, TONE_BADGE (+41 more)
 
-### Community 121 - "OrganogramaNode.test.tsx"
+### Community 120 - "OrganogramaNode.test.tsx"
 Cohesion: 0.08
 Nodes (47): atrasoDoGrupo(), coordenarTrilhaPorGrupo(), TRILHA_EASE, TRILHA_EVENTO_DURACAO, TRILHA_EVENTO_PASSO, TRILHA_PASSO, TRILHA_PASSOS_MAX, TRILHA_SAIDA_DURACAO (+39 more)
 
-### Community 122 - "queryClient.ts"
+### Community 121 - "queryClient.ts"
 Cohesion: 0.06
 Nodes (42): QA-054 — Fila offline do ponto: validade máxima, limpeza em todo logout e o que sobrou da chave, DetalhesAdmissaoDialog redesenhado (painel unico), G1 — Logout nao-destrutivo e sessao sincronizada entre abas, Camada 3/14 — Hooks (`inv-hooks.md` §5-§6), `FA-06` — Logout por inatividade e por anomalia de sessao deixam PII no dispositivo; so o logout manual limpa, `FA-08` — Troca de empresa invalida (nao remove) o cache; chaves sem empresa_id seguem mostrando dados da empresa anterior, Etapa 005 — Unificar os dois `QueryClient` em uma única instância, Etapa 006 — Garantir que sair do sistema apague de fato o cache da sessão anterior (+34 more)
 
-### Community 123 - "pagamentosComum.ts"
+### Community 122 - "pagamentosComum.ts"
 Cohesion: 0.09
 Nodes (50): Aba Pagamentos completa (fluxo, KPIs financeiros, tabela, lateral, dialogos) — substitui o quadro RewardsApprovalHub, acaoPrincipalPagamento, casaBusca(), chaveMes(), contarEtapasPagamento(), dataDePagamento(), DefinicaoEtapa, divergenciaDoPagamento() (+42 more)
 
-### Community 124 - "afastamentoService.ts"
+### Community 123 - "afastamentoService.ts"
 Cohesion: 0.07
 Nodes (30): Adendo — Encaminhamentos executados na sequência (30/08/2026), Etapa 222 — Cancelar a busca de histórico de afastamento ao trocar de colaborador, afastamentoService, sel(), COLUNAS_BUSCA, COLUNAS_BUSCA_TERMO_LONGO, { mockFrom, mockUpload, mockSignedUrl }, queueTables() (+22 more)
 
-### Community 125 - "statusFeedback.ts"
+### Community 124 - "statusFeedback.ts"
 Cohesion: 0.06
 Nodes (50): 0. Estado atual (verificado por leitura de código e migrations), 10. Correção aplicada nesta rodada (Prioridade 2), 13. PROGRESSO DA IMPLEMENTAÇÃO OPERACIONAL (rodada atual), 2. ETAPA 2 — fluxo de finalização (especificação; UI intacta), 3. ETAPA 3 — especificação da RPC `finalizar_feedback`, 6. ETAPA 6 — testes previstos (matriz), 7. Decisões que dependem de aprovação, 9. Revisão de segurança da RPC (Prioridade 3) — achados e correções à proposta (+42 more)
 
-### Community 126 - "Onda 3 — Integridade de dados e regras de negócio"
+### Community 125 - "Onda 3 — Integridade de dados e regras de negócio"
 Cohesion: 0.04
 Nodes (54): 04 — Plano de correção: 318 etapas, Como ler uma etapa, Etapa 107 — Calcular a DARF a partir de `folha_itens` da competência, não do salário cadastrado, Etapa 108 — Fazer `calcular-ferias` importar o IRRF compartilhado em vez da tabela de 2025 local, Etapa 110 — Corrigir os avos do 13º na edge: fração de 15 dias ou mais conta o mês inteiro, Etapa 111 — Fazer o motor do front falhar fechado quando o ano não tem tabela de INSS/IRRF homologada, Etapa 112 — Dar ano às constantes fiscais: salário mínimo da rescisão e a tabela `parametros_fiscais` de 2024, Etapa 113 — Criar o teste que proíbe qualquer tabela de imposto fora dos módulos canônicos (+46 more)
+
+### Community 126 - "distribuir-holerites/index.ts"
+Cohesion: 0.06
+Nodes (32): Onda 5 — Robustez: erros, estados e concorrência · 44 etapas · 0C / 5A / 29M / 10B · 11 com aprovação do dono, ref_jsr_std, ref_npm_node_forge_1_3_1, LEASE_MINUTOS, limiteLease(), LinhaClaimavel, podeReivindicar(), AGORA (+24 more)
 
 ### Community 127 - "premiacoes/auditoriaComum.ts"
 Cohesion: 0.07
@@ -3087,210 +3087,210 @@ Nodes (27): 🪝 HOOKS CUSTOMIZADOS, Hooks de Acessibilidade, Hooks de Mídia, H
 Cohesion: 0.08
 Nodes (35): Movimento (réguas do sistema), Dica ancorada na coluna — `Distribuição por Distância` (Geofencing), ACOES_CARDS_PONTO, calcularIndicadoresPonto(), DIAS_NA_SEMANA, RegistroIndicador, minutosPrevistos(), PontoBancoHorasCard() (+27 more)
 
-### Community 167 - "Resgate do trabalho do agente Muri — 2026-11-25"
+### Community 167 - "Onda 5 — Robustez: erros, estados e concorrência"
+Cohesion: 0.07
+Nodes (38): Etapa 189 — Criar o helper de escrita obrigatória das Edge Functions e aplicá-lo às cinco auditorias "bloqueantes" que ignoram o erro do insert, Etapa 190 — Dar tratamento de erro padrão às mutations do front criando o `onError` global do MutationCache, Etapa 192 — Limitar a concorrência e paginar a leitura de holerites em distribuir-holerites, Etapa 193 — Impedir reenvio de holerite por WhatsApp fazendo o claim da linha antes de chamar o provedor, Etapa 196 — Verificar o resultado das compensações manuais antes de afirmar que a operação foi revertida, Etapa 197 — Aguardar e checar a auditoria de calcular-ferias e calcular-rescisao, Etapa 199 — Fechar o log de execução de calcular-provisoes no erro, em vez de deixá-lo em PROCESSANDO, Etapa 203 — Desabilitar durante o envio os botões cujo clique duplo cria registro (+30 more)
+
+### Community 168 - "Resgate do trabalho do agente Muri — 2026-11-25"
 Cohesion: 0.05
 Nodes (44): 12.2 PRs fechadas sem merge, 12.4 Prova, 12.5 Fora de `src/` — as fatias que ainda não tinham sido cruzadas, 12.6 Branches de preservação (sem PR), 12. Re-auditoria exaustiva do port e dos resgates (26/11/2026), 13.1 Sintoma, 13.2 Causa raiz, com reprodução, 13.3 Correção aplicada (+36 more)
 
-### Community 168 - "contagens"
+### Community 169 - "contagens"
 Cohesion: 0.04
 Nodes (44): arquivos, banco.json, baseline.json, componentes.json, convencoes.json, edge-functions.json, ferramentas.json, grafo-arestas.json (+36 more)
 
-### Community 169 - "pipeline.ts"
+### Community 170 - "pipeline.ts"
 Cohesion: 0.09
 Nodes (38): CONTEUDO, ENTRADA, LinhaFake, BriefingVisual, cenaPorTipo(), DESCRICAO_MAX, EntradaBriefing, identificarTema() (+30 more)
 
-### Community 170 - "As dez migrations órfãs da branch `muri` — classificação com evidência"
+### Community 171 - "As dez migrations órfãs da branch `muri` — classificação com evidência"
 Cohesion: 0.05
 Nodes (42): 10. `20261026090000_ciclos_exclusao_autorizada` — já está em produção, 11. Eixo que faltava: repo x ledger de produção (medido em 2026-11-18), 12. RETRATAÇÃO da §11: as 52 NÃO estão todas aplicadas (medido 2026-11-18), 13. Triagem das 26 restantes, em lotes de decisão (2026-11-18), 15. Dos 3 casos sem veredito da §13: um cai, um é o maior risco aberto (2026-11-18), 16. RETRATAÇÃO da §15: a policy `public` é inerte, não permissiva (medido 2026-11-18), 17. Item 2 do bloco: a lição da §16 achou um defeito real em `public.faltas`, 1. `20260819000000_p0_fix_user_empresa_id_rls` — obsoleta e perigosa (+34 more)
 
-### Community 171 - "6. Etapas"
+### Community 172 - "6. Etapas"
 Cohesion: 0.05
 Nodes (41): 1. O que foi analisado e como reproduzir, 2. Estrutura global — o que o banco **não** tem, 3. Inventário completo das 51 tabelas, 4.1 `CP` — o cartão ponto (103 colunas), 4.2 `CP_T` — a cópia sem tratamento (51 colunas), 4.3 `FUNCIONARIO` (42 colunas), 4.4 `UPD_FUNC` (14 colunas) — a fila para o relógio, 4.5 `EQUIP` (32 colunas) — os relógios (+33 more)
 
-### Community 172 - "analyticsComum.ts"
+### Community 173 - "analyticsComum.ts"
 Cohesion: 0.12
 Nodes (41): Entregas do resgate (25/11, todas em `main` ou em PR), arredondar(), construirAnalytics(), construirConversoes(), construirDesempenhoVagas(), construirDetalheVagas(), construirEvolucao(), construirFunil() (+33 more)
 
-### Community 173 - "contexto-publicacao.test.mjs"
+### Community 174 - "contexto-publicacao.test.mjs"
 Cohesion: 0.05
 Nodes (34): ref_node_vm, DOWNLOADS, fixture(), run(), GIT, GIT_ENV, isTrue(), property() (+26 more)
 
-### Community 174 - "ref_npm_supabase"
+### Community 175 - "ref_npm_supabase"
 Cohesion: 0.09
 Nodes (34): ref_npm_supabase, alertarColetoresParados(), ResultadoColetores, RpcCliente, Chamada, ProcessResult, addDays(), asBusinessInstant() (+26 more)
 
-### Community 175 - "AuditoriaPage.tsx"
+### Community 176 - "AuditoriaPage.tsx"
 Cohesion: 0.07
 Nodes (29): AuditoriaPage, ContratoTokenTimelineDialog(), EVENTO_META, formatDetalhes(), Props, DadosAuditoriaFerias, dadosDe(), FeriasAuditTimeline() (+21 more)
 
-### Community 176 - "Cenários — defeitos que só aparecem percorrendo a jornada inteira · 41 achados (2C / 12A / 19M / 8B)"
+### Community 177 - "Cenários — defeitos que só aparecem percorrendo a jornada inteira · 41 achados (2C / 12A / 19M / 8B)"
 Cohesion: 0.05
 Nodes (42): `CEN-01` — LoginPage so reconhece bloqueio por substring 'bloqueada'; o 503 cai no else, chama recordFailedAttempt e exibe 'Email ou senha invalidos.' - conta um, `CEN-02` — O Supabase Auth JA emitiu access_token+refresh_token, mas a edge descarta e devolve 503; a sessao emitida fica viva no servidor sem nunca chegar ao cl, `CEN-03` — auth-gov-br modo login resolve a conta pelo CPF e emite magiclink sem consultar check_account_lockout; o unico freio e o rate limit por IP/usuario, `CEN-04` — usuariosPorCpf busca colaboradores por cpf_hash/cpf em TODAS as empresas com .limit(5) e resolverLogin decide; o filtro por empresa nao existe nessa c, `CEN-05` — nivel e so registrado em profiles.govbr_nivel_autenticacao; nenhuma policy nem edge le esse campo para decidir acesso, `CEN-06` — MAX_FILE_BYTES 10 MB verificado depois de req.formData() ja ter materializado o arquivo na memoria do isolate, `CEN-07` — upsert:false faz o segundo upload falhar por caminho existente apenas se o nome coincidir; o nome usa Date.now(), entao dois cliques no mesmo milisseg, `CEN-08` — O duplo-envio e OPCIONAL: so e verificado se o cliente ENVIAR x-csrf-token. Omitir o cabecalho pula a verificacao por completo, em todas as funcoes qu (+34 more)
 
-### Community 177 - "analyticsComum.test.ts"
+### Community 178 - "analyticsComum.test.ts"
 Cohesion: 0.09
 Nodes (32): papaparse, AnalyticsRecrutamento, baixarRelatorioCsv(), BLOCO, csvDoRelatorio(), LinhaRelatorio, linhasDoRelatorio(), nomeArquivoRelatorio() (+24 more)
 
-### Community 178 - "📋 PLANO DE MELHORIAS EXAUSTIVO - DEPARTAMENTO PESSOAL"
+### Community 179 - "📋 PLANO DE MELHORIAS EXAUSTIVO - DEPARTAMENTO PESSOAL"
 Cohesion: 0.05
 Nodes (40): 1.1 Services Stubs/Vazios (14 itens) - 56h, 1.2 Pages Vazias (2 itens) - 8h, 1.3 Integrações Vazias/Críticas (12 itens) - 48h, 2.1 UI-Advanced Components Stubs (76 itens) - 152h, 2.2 Schemas Zod Stubs (24 itens) - 48h, 3.1 Hooks Stubs (77 itens) - 154h, 3.2 Types Parciais (52 itens) - 104h, 4.1 Contexts Parciais (28 itens) - 56h (+32 more)
 
-### Community 179 - "backupService.ts"
+### Community 180 - "backupService.ts"
 Cohesion: 0.09
 Nodes (29): 4.4 [ALTO] O backup omite a folha de pagamento em silêncio, 7. [ALTA] Backup silenciosamente omite a folha de pagamento e reporta sucesso, baixarCsv(), RegressoesRlsPanel(), rotuloMotivo(), BACKUP_TABLES, BackupRecord, BackupRow (+21 more)
 
-### Community 180 - "useAssinaturas.ts"
+### Community 181 - "useAssinaturas.ts"
 Cohesion: 0.05
 Nodes (24): 1. Cobertura, 2. Tabela de funcionalidades, 4. Lacunas (o que NÃO consegui verificar), Lógica — Services (parte 2/2: `src/services/`, arquivos g–z), #10 — BAIXO · `useFeriados` vs. query inline (duplicação de fonte da verdade), CICLOS, MATIZ, SOLIDOS (+16 more)
 
-### Community 181 - "20260912140000_replay_backfill_canonical_routines.sql"
+### Community 182 - "20260912140000_replay_backfill_canonical_routines.sql"
 Cohesion: 0.05
 Nodes (26): dp_mcp_config, public.contrato_assinar_por_token(), "public"."dp_assert_rls"(), "public"."dp_check_rls_index_coverage"(), "public"."dp_connection_health"(), "public"."dp_has_role"(), "public"."dp_missing_indexes"(), "public"."dp_post_migration_check"() (+18 more)
 
-### Community 182 - "tabelas.ts"
+### Community 183 - "tabelas.ts"
 Cohesion: 0.09
 Nodes (31): decimal.js, src_calculators_index_calcular13salario, src_calculators_index_calculardsr, src_calculators_index_calcularhorasextras, ALIQUOTA_ENCARGOS_PROVISAO, ALIQUOTA_FGTS, aliquotaEncargosProvisao(), DEDUCAO_DEPENDENTE_IRRF (+23 more)
 
-### Community 183 - "DashboardEntrada.test.ts"
+### Community 184 - "DashboardEntrada.test.ts"
 Cohesion: 0.08
 Nodes (35): animarCardNaCascata(), atrasoEntradaDashboard(), ATTR_CARD_CASCATA, ATTR_GRUPO_ENTRADA, chaveDoGrupo(), coletarCardsPendentes(), ENTRADA_DASHBOARD, entradaCardDashboard() (+27 more)
 
-### Community 184 - "useNotificacoes"
+### Community 185 - "useNotificacoes"
 Cohesion: 0.07
 Nodes (25): NotificacoesHook, NotificationContext, NotificationContextType, NotificationProvider(), useNotification(), useNotifications, { mockToastSuccess, mockToastError, mockToastWarning, mockToastInfo,
   mockMarcarComoLida, mockMarcarTodasComoLidas }, wrapper() (+17 more)
 
-### Community 185 - "openaiProvider.ts"
+### Community 186 - "openaiProvider.ts"
 Cohesion: 0.09
 Nodes (36): erroCom(), erroDe(), PEDIDO, respostaJson(), criarAmbiente(), montarPromptDeImagem(), bytesComecamCom(), decodificarBase64() (+28 more)
 
-### Community 186 - "canonical_storage_schema.sql"
+### Community 187 - "canonical_storage_schema.sql"
 Cohesion: 0.07
 Nodes (24): "storage"."enforce_bucket_name_length", "storage"."protect_delete", "storage"."update_updated_at_column", bname, bucketid_objname, buckets_analytics_unique_name_idx, "enforce_bucket_name_length_trigger", idx_multipart_uploads_list (+16 more)
 
-### Community 187 - ""public"."medidas_disciplinares""
+### Community 188 - ""public"."medidas_disciplinares""
 Cohesion: 0.05
 Nodes (41): idx_med_integ_medida, idx_med_integ_pendentes, idx_medida_contest_anexos_empresa, idx_medida_contest_anexos_medida, idx_medidas_aprovador, idx_medidas_ciencia_tokens_ativos, idx_medidas_ciencia_tokens_empresa, idx_medidas_ciencia_tokens_medida (+33 more)
 
-### Community 188 - "🎯 PLANO V6 - DEPARTAMENTO PESSOAL (747 ITENS)"
+### Community 189 - "🎯 PLANO V6 - DEPARTAMENTO PESSOAL (747 ITENS)"
 Cohesion: 0.05
 Nodes (39): 1.1 Componentes sem Testes (250), 1.2 Utils sem Testes (58), 1.3 Schemas sem Testes (41), 1.4 Constants sem Testes (41), 1.5 Types sem Testes (38), 1.6 E2E Pages (27), 2.1 Arquivos por Integração (45), 2.2 Edge Functions (24) (+31 more)
 
-### Community 189 - "queryWrapper.tsx"
+### Community 190 - "queryWrapper.tsx"
 Cohesion: 0.06
 Nodes (24): #5 — ALTO · `useColaboradorVinculo` está quebrado nas **duas** camadas (Portal do Colaborador), ESCALA_EXISTENTE, renderizar(), TURNOS, WebhookConfigPanel(), WhatsAppConfigPanel(), auth, svc (+16 more)
 
-### Community 190 - "validarCPF"
+### Community 191 - "validarCPF"
 Cohesion: 0.12
 Nodes (28): NovaAdmissaoDialog: modo controlado e edicao, Etapa 139 — Validar dígito verificador de CPF e PIS no cadastro, com um único validador, SALARIO_MINIMO_2026, formDe(), NovaAdmissaoDialog(), normalizarCPF(), somenteDigitos(), validarCPF() (+20 more)
 
-### Community 191 - "O resultado que importa: os 15 vêm de UM único ref"
+### Community 192 - "O resultado que importa: os 15 vêm de UM único ref"
 Cohesion: 0.07
 Nodes (28): 10.2 Vivos — onde a `main` já entrega a mesma coisa, Descartados, com a razão, O resultado que importa: os 15 vêm de UM único ref, App(), AlertasProximasCard(), DepartmentsCard(), EvolucaoPonto, HeadcountOverviewCard() (+20 more)
 
-### Community 192 - "feriasService"
+### Community 193 - "feriasService"
 Cohesion: 0.08
 Nodes (19): Fluxo, Etapa 070 — Passar o lote PIX pela edge `pix-lote`, com criação e aprovação separadas, Etapa 172 — Permitir corrigir uma medida disciplinar ainda em rascunho, Etapa 202 — Decidir o destino de pix-lote (função sem chamador) antes de ligar a dupla aprovação, Etapa 315 — Exigir a aprovação do gestor antes de o RH aprovar as férias, Props, FeriasActionsProps, FeriasDashboardProps (+11 more)
 
-### Community 193 - "gerar-banco.mjs"
+### Community 194 - "gerar-banco.mjs"
 Cohesion: 0.10
 Nodes (35): avaliar(), main(), SECOES, CAMPO_TODO, compararEdges(), conferirOrigem(), conferirUrl(), consultarViaPsql() (+27 more)
 
-### Community 194 - "esocial/index.ts"
+### Community 195 - "esocial/index.ts"
 Cohesion: 0.22
 Nodes (31): cnpjValido(), cpfValido(), enumValido(), ESocialData, maxLen(), required(), ValidationError, ValidationWarning (+23 more)
 
-### Community 195 - "🎯 PLANO DE IMPLEMENTAÇÃO V19 - ANÁLISE EXAUSTIVA COMPLETA"
+### Community 196 - "🎯 PLANO DE IMPLEMENTAÇÃO V19 - ANÁLISE EXAUSTIVA COMPLETA"
 Cohesion: 0.05
 Nodes (38): 1.1 Testes E2E Pendentes (10 arquivos), 1.2 Services Pequenos (<500 bytes) - Precisam Expansão, 1.3 Testes de Services (111 pendentes dos 128), 1.4 Testes de Hooks (72 pendentes dos 74), 1.5 Testes de Utils (97 pendentes dos 98), 2.1 Testes de Validadores Pendentes (43 de 80), 2.2 Hooks Pequenos (<500 bytes) - Precisam Expansão, 2.3 Services Médios (500-1000 bytes) - Podem Melhorar (+30 more)
 
-### Community 196 - "6. Pendências por módulo de negócio"
+### Community 197 - "6. Pendências por módulo de negócio"
 Cohesion: 0.05
 Nodes (39): 10. Documentação que diz o contrário do código, 11. Ordem recomendada de ataque, 12.1 Anexos (evidência completa, arquivo:linha), 12.2 O que foi verificado, 12.3 Não verificado / limitações, 12. Anexos, cobertura e limitações, 1. Veredito, 2. Legenda e método (+31 more)
 
-### Community 197 - "FASE 2 — Camada de Services (Etapas 4-12)"
+### Community 198 - "FASE 2 — Camada de Services (Etapas 4-12)"
 Cohesion: 0.05
 Nodes (37): 📋 As 20 etapas, 📊 Diagnóstico inicial, 🗂️ Estrutura de execução, Etapa 10 — Demais services principais **[PUSH AQUI]**, Etapa 11 — Services restantes, Etapa 12 — Tipar services/__tests__, Etapa 13 — useNovasTabelas + useTabelasReferencia, Etapa 14 — Demais hooks (+29 more)
 
-### Community 198 - "promo_tarefas_modelo.sql"
+### Community 199 - "promo_tarefas_modelo.sql"
 Cohesion: 0.09
 Nodes (29): public.tarefas_conferir_checklist, acesso_usuario_chefe_idx, acesso_usuario_departamento_idx, public.acesso_usuario, public.regras_tarefa, public.tarefa_anexos, public.tarefa_checklist, public.tarefa_colunas (+21 more)
 
-### Community 199 - "🔐 Relatório de Auditoria de Segurança e Backend"
+### Community 200 - "🔐 Relatório de Auditoria de Segurança e Backend"
 Cohesion: 0.05
 Nodes (38): 🟠 Alta Prioridade (Próximas 2 Semanas), CATEGORIA 1 — RLS Policies Inseguras 🔴 CRÍTICO, CATEGORIA 2 — SECURITY DEFINER sem SET search_path 🟠 ALTO, CATEGORIA 3 — Views sem security_invoker 🟡 MÉDIO, CATEGORIA 4 — Chave Anônima Hardcoded no Client 🟠 ALTO, CATEGORIA 5 — Arquitetura do Bridge Proxy 🟠 ALTO, CATEGORIA 6 — Integridade de Dados 🟡 MÉDIO, CATEGORIA 7 — Performance 🟡 MÉDIO (+30 more)
 
-### Community 200 - "useBackupRunbook.ts"
+### Community 201 - "useBackupRunbook.ts"
 Cohesion: 0.09
 Nodes (34): AuditRow, { mockRpc, mockUpdate, mockEq, estado }, PRODUCAO, STAGING, ACAO_ENSAIO, agruparPorFase(), AutorEnsaio, ContextoMarcacao (+26 more)
 
-### Community 201 - "data"
+### Community 202 - "data"
 Cohesion: 0.07
 Nodes (17): 4. Contrato da Edge Function `external-db-bridge`, Requisição (POST), Resposta, `ER-15` — limpeza ignora o erro dos cinco DELETE e reporta '0 limpos' como sucesso, `ER-23` — calcular-provisoes deixa provisao_logs preso em PROCESSANDO quando a execução falha, `UI-11` — Portal do colaborador nao mostra carregando nem erro — so zeros, `UI-12` — Tela de ponto tem 8 consultas e nenhum estado de carregando ou erro, Etapa 125 — Fazer o saldo do banco de horas vencer pelo `prazo_meses` e respeitar o teto configurado (+9 more)
 
-### Community 202 - "gerar-rotas.mjs"
+### Community 203 - "gerar-rotas.mjs"
 Cohesion: 0.10
 Nodes (35): graphify reference: GitHub clone and cross-repo merge, Step 0 - Clone GitHub repo(s) (only if a GitHub URL was given), caminhoProprio(), casaRota(), constantesDeString(), dentroDeString(), ehTeste(), emDia() (+27 more)
 
-### Community 203 - "1.1 Componentes Sem Testes (300 itens)"
+### Community 204 - "1.1 Componentes Sem Testes (300 itens)"
 Cohesion: 0.05
 Nodes (37): 1.1 Componentes Sem Testes (300 itens), 1.2 Hooks Sem Testes (90 itens), 1.3 Services Sem Testes (10 itens), 1.4 Pages Sem Testes (44 itens), 1.5 Contexts Sem Testes (17 itens), 2.1 Schemas Zod Faltantes (26 itens), 2.2 Constants Faltantes (31 itens), 2.3 Utils/Helpers Faltantes (44 itens) (+29 more)
 
-### Community 204 - "enviar-email-admissao/index.ts"
+### Community 205 - "enviar-email-admissao/index.ts"
 Cohesion: 0.08
 Nodes (28): Etapa 263 — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions, montarLinkAdmissao(), normalizarEmail(), agora, tok, TokenRow, validarToken(), bodySchema (+20 more)
 
-### Community 205 - "FeriasResumoTab.tsx"
+### Community 206 - "FeriasResumoTab.tsx"
 Cohesion: 0.07
 Nodes (32): AfastamentoLite, CATEGORIA_CLASSE, DIA_SEMANA, EventoFerias, EventoItem(), EventoTone, FeriasResumoTab(), FeriasRow (+24 more)
 
-### Community 206 - "🚀 Plano de Implementação V16 - Sistema Departamento Pessoal"
+### Community 207 - "🚀 Plano de Implementação V16 - Sistema Departamento Pessoal"
 Cohesion: 0.05
 Nodes (36): 1.1.1 Configuração do Supabase, 1.1.2 Refatoração dos Services, 1. DADOS MOCKADOS (25 arquivos), 2. COBERTURA DE TESTES INSUFICIENTE, 3. INTEGRAÇÃO SUPABASE INCOMPLETA, 4. PWA INCOMPLETO, 5. INTERNACIONALIZAÇÃO BÁSICA, 📋 ANÁLISE EXAUSTIVA DO REPOSITÓRIO (+28 more)
 
-### Community 207 - "PLANO_MASTER_V17_COMPLETO.md"
+### Community 208 - "PLANO_MASTER_V17_COMPLETO.md"
 Cohesion: 0.05
 Nodes (36): 1.1 SERVICES CRÍTICOS DE NEGÓCIO (20 itens), 1.2 SERVICES DE FOLHA DE PAGAMENTO (15 itens), 1.3 SERVICES DE INTEGRAÇÃO GOVERNAMENTAL (15 itens), 1.4 SERVICES DE RELATÓRIOS (10 itens), 1.5 SERVICES DE SEGURANÇA (10 itens), 1.6 SERVICES DE COMUNICAÇÃO (10 itens), 1.7 SERVICES AUXILIARES (41 itens), 3.1 Eventos de Tabelas (+28 more)
 
-### Community 208 - "calculoFerias.ts"
+### Community 209 - "calculoFerias.ts"
 Cohesion: 0.06
 Nodes (29): Férias e afastamentos, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, MÓDULO: Férias, Caminhos citados pelo código e ausentes da main, `claude/feat-lote-aditivo-observabilidade-261124-1215` (+21 more)
 
-### Community 209 - "ColaboradorFormPage.test.tsx"
+### Community 210 - "ColaboradorFormPage.test.tsx"
 Cohesion: 0.06
 Nodes (32): Antes (ERROS):, CHANGELOG - Análise QA V8.1, 🔧 Componentes UI (ALTO), Correções Aplicadas - 29/12/2025, 🔧 Cálculos Trabalhistas (CRÍTICO), Depois (CORRETO):, Impacto das Correções, Problemas Identificados e Corrigidos (+24 more)
 
-### Community 210 - "devDependencies"
+### Community 211 - "devDependencies"
 Cohesion: 0.05
 Nodes (37): devDependencies, autoprefixer, babel-plugin-react-compiler, eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals (+29 more)
 
-### Community 211 - "20260722150821_90068dd3-c560-41f1-bd55-09da10f2a0d3.sql"
+### Community 212 - "20260722150821_90068dd3-c560-41f1-bd55-09da10f2a0d3.sql"
 Cohesion: 0.06
 Nodes (36): public.aej_geracoes, public.contabilidade_mensagens, public.contabilidade_threads, public.epis_fichas, public.epis_fichas_itens, public.holerite_distribuicoes, public.sst_cat_anexos, public.sst_ltcat_laudos (+28 more)
 
-### Community 212 - "SnapshotPartialPermissionTests"
+### Community 213 - "SnapshotPartialPermissionTests"
 Cohesion: 0.08
 Nodes (9): OfflineConnection, DP V3: o ci_auditor não enxerga cron.job (RLS do pg_cron); lista vazia não pode…, Coletas parciais do papel somente-leitura não podem apagar o que foi lido nem…, Catálogo e resultados sintéticos; nenhum driver, socket ou banco real., SnapshotCronVisibilityTests, q(), SnapshotDBStatsTests, query() (+1 more)
 
-### Community 213 - ""public"."candidaturas""
+### Community 214 - ""public"."candidaturas""
 Cohesion: 0.06
 Nodes (37): idx_candidaturas_candidato_id, idx_candidaturas_empresa_id, idx_candidaturas_vaga, idx_candidaturas_vaga_id, idx_rec_anotacoes_candidatura_id, idx_rec_entrevistas_candidatura_id, idx_rec_testes_candidatura_id, idx_recr_anotacoes_candidatura (+29 more)
 
-### Community 214 - "🔴 FASE 1: TESTES DE COMPONENTES FALTANTES (147 itens)"
+### Community 215 - "🔴 FASE 1: TESTES DE COMPONENTES FALTANTES (147 itens)"
 Cohesion: 0.06
 Nodes (36): 1.10 Componentes Date (1 item), 1.11 Componentes Feedback (1 item), 1.12 Componentes File (1 item), 1.13 Componentes Form (5 itens), 1.14 Componentes Grid (3 itens), 1.15 Componentes Heading (2 itens), 1.16 Componentes Keyboard (2 itens), 1.17 Componentes Layout (3 itens) (+28 more)
 
-### Community 215 - "📅 CRONOGRAMA SUGERIDO"
+### Community 216 - "📅 CRONOGRAMA SUGERIDO"
 Cohesion: 0.06
 Nodes (35): 10.1 Testes de Componentes, 10.2 Testes de Páginas, 10.3 Testes E2E, 10. TESTES (Meta: 80% cobertura), 11. DOCUMENTAÇÃO (15 itens), 12. ACESSIBILIDADE (10 itens), 1.1 Services Críticos de Negócio, 1.2 Services de Cálculo (+27 more)
 
-### Community 216 - "📋 PLANO COMPLETO DE MELHORIAS - DEPARTAMENTO PESSOAL V2"
+### Community 217 - "📋 PLANO COMPLETO DE MELHORIAS - DEPARTAMENTO PESSOAL V2"
 Cohesion: 0.06
 Nodes (35): 1.1.1 Componentes A-B (50 itens), 1.1.2 Componentes C-D (60 itens), 1.1.3 Componentes E-I (80 itens), 1.1.4 Componentes J-O (80 itens), 1.1.5 Componentes P-Z (160 itens), 1.1 Componentes Sem Testes (430 itens), 1.2 Hooks Sem Testes (153 itens), 1.3 Services Sem Testes (25 itens) (+27 more)
-
-### Community 217 - "integracao"
-Cohesion: 0.06
-Nodes (32): Desligamento do Bitrix24 (fora das notas), Achados de Parte 2/3 (itens abertos relevantes) — formato padrão, Métricas, PARTE 3 — CICLO E51 (PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md + SIMULACAO_E_EXECUCAO_E51_2026-09-13.md), ACHADOS (agrupados por módulo), Cobertura (final, rodadas 1+2; HEAD bb6756cb5, produção consultada em 12/10/2026), CONTINUAÇÃO (rodada 2, HEAD bb6756cb5, 12/10/2026) — funções restantes, bridge, agendamento, tabela-resumo, Contrato front x edge quebrado (chamadas que falham de verdade) (+24 more)
 
 ### Community 218 - "Fase 3B — preparação final (relatório)"
 Cohesion: 0.06
@@ -9005,17 +9005,17 @@ Nodes (3): "public"."sst_regimento_ass_imutavel", "trg_regimento_ass_no_delete",
 
 ## Knowledge Gaps
 - **10519 isolated node(s):** `session-start.sh script`, `PATH`, `capacitorConfig`, `nodeModulesDir`, `AUTH_FILE` (+10514 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 16170 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1708 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 16173 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1711 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `cn`, `AssinarContratoPage`, `@tanstack/react-query`, `Revisão de implementação — 50 etapas, código, GitHub e canônico`, `lucide-react`, `App.tsx`, `BackupHealthSection.test.tsx`, `ResultadosPesquisa.tsx`, `ref_node_path`, `react`, `useAuth`, `@testing-library/user-event`, `useEmpresas`, `feriasPDF.ts`, `MetricCard.tsx`, `LoginPageAjustesVisuais.test.ts`, `services/index.ts`, `PremiacoesPage.tsx`, `PontoInconsistencyPanel.test.tsx`, `RubricasDialog.test.tsx`, `OnboardingPage.tsx`, `TurnosConteudo.tsx`, `useStepUpMfa.test.tsx`, `2. Tabela de funcionalidades`, `nineBoxComum.ts`, `bancoHorasComum.ts`, `FeedbackAcoesRodape.tsx`, `safe-fetch.ts`, `passwordPolicy.ts`, `EdgeFunctionInvokeError`, `useColaboradorDetalhes.ts`, `hooks/index.ts`, `makeChain`, `centralAuditoria.ts`, `HistoricoSolicitacoes.tsx`, `useMovimentoReduzido`, `feedbackCanonico.ts`, `client.ts`, `ref_node_fs`, `validateTablePayload`, `turmasDerivacoes.ts`, `deepChain.ts`, `AvaliacaoPage.tsx`, `supabaseMock.ts`, `CalculadoraRescisaoPage.tsx`, `treinamentosDerivacoes.ts`, `useGenericCrud`, `supabase/types.ts`, `TrilhaAuditoriaDesligamentos.tsx`, `Onda 1 — Segurança e risco de perda de dado`, `useNow`, `SSTPage.tsx`, `colaboradoresMock.ts`, `AnaliticosDesempenho.tsx`, `src/schemas/common.ts`, `nineBoxConsolidacao.ts`, `gerar-guias/index.ts`, `Monitoramento e Alertas de Performance`, `pontoOfflineService.ts`, `sanitizeHtml.ts`, `premiacoesService.ts`, `pontoGeofencing.ts`, `feedbacksComum.ts`, `pdiComum.ts`, `tabelas/index.ts`, `parseDateLocalISO`, `formatDateLocalISO`, `RetencaoLogsPanel.test.tsx`, `decisaoAjuste.ts`, `animacaoDetalheVaga.ts`, `beneficioService`, `ordenarEtapas.test.ts`, `admissoesMock.ts`, `tabelasReferenciaService.ts`, `despesaService.ts`, `beneficios.ts`, `trainingImages/index.ts`, `InscricoesPainel.tsx`, `useHistoricoColaborador.ts`, `supabase`, `metasComum.ts`, `pipelineEtapas.ts`, `TurnosConteudo.test.tsx`, `TreinamentosPage.tsx`, `papeisDevOverride.ts`, `onboardingDerivacoes.ts`, `package.json`, `SEÇÃO 3: FALHAS MEDIUM (82 achados)`, `workflow-status.ts`, `PerformanceAuditTimeline.tsx`, `MorningBriefing`, `desligamentosDerivacoes.ts`, `vagasComum.ts`, `NovaVagaDialog.tsx`, `cnabService.ts`, `certificadosDerivacoes.ts`, `postgrest.ts`, `pontoFluxoMock.ts`, `OrganogramaNode.test.tsx`, `queryClient.ts`, `pagamentosComum.ts`, `afastamentoService.ts`, `statusFeedback.ts`, `encryptionService.test.ts`, `premiacoes/auditoriaComum.ts`, `AnalyticsRecrutamento.tsx`, `AUDITORIA MASTER - RELATÓRIO COMPLETO DO SISTEMA`, `guardrails.test.ts`, `auditoriaDerivacoes.ts`, `Decisões técnicas e gaps conhecidos`, `esocialService.ts`, `OrganogramaPage.tsx`, `escritaOperacional.ts`, `TrilhaCard.tsx`, `training-image-generate/index.ts`, `CalculoFolhaWizard.test.tsx`, `rescisaoCalc.ts`, `ColaboradoresPage.test.tsx`, `whatsappService.ts`, `ProrrogarContrato.test.tsx`, `PontoAdjustmentRequests.tsx`, `migration.test.ts`, `useBruteForceProtection.ts`, `useDataCatalog.test.ts`, `folhaResumo.ts`, `premiacoesComum.ts`, `PontoPage`, `Onda 2 — Fluxos principais quebrados`, `pesquisaService.test.ts`, `candidatosComum.ts`, `turnoService.test.ts`, `KanbanCard.tsx`, `useOnMount`, `PontoHorasSemanaCard.tsx`, `pipeline.ts`, `AuditoriaPage.tsx`, `analyticsComum.test.ts`, `backupService.ts`, `useAssinaturas.ts`, `tabelas.ts`, `DashboardEntrada.test.ts`, `useNotificacoes`, `openaiProvider.ts`, `queryWrapper.tsx`, `validarCPF`, `O resultado que importa: os 15 vêm de UM único ref`, `feriasService`, `esocial/index.ts`, `useBackupRunbook.ts`, `FeriasResumoTab.tsx`, `client.bridge401.test.ts`, `adicionalNoturno.ts`, `calculoFerias.ts`, `ColaboradorViewSwitcher.tsx`, `anelDonut.tsx`, `PortalDocumentosTab.test.tsx`, `reportScheduleContract.ts`, `PontoGeoEstrutura.test.ts`, `useComplianceColaborador.ts`, `ColaboradorFormPage.test.tsx`, `canalContabilidadeService.test.ts`, `medidasDisciplinaresService.test.ts`, `avisoFeriasPDF.ts`, `pesquisasComum.ts`, `desligamentoExcel.ts`, `AnalyticsOrigens.tsx`, `services/pontoService.ts`, `calculoLoteService.ts`, `colaboradorLotacaoService.ts`, `edgeFunctionsService.ts`, `TrilhaAuditoriaDesligamentos.test.tsx`, `ScenarioParameterCard.tsx`, `CentralAjustesFiltros.tsx`, `PerformanceAuditTimeline.test.tsx`, `user-avatar.test.tsx`, `FeedbacksTimeline.tsx`, `AuditoriaTab.tsx`, `EmpresaContext.test.tsx`, `useMcpConfig.ts`, `zappWeb.test.ts`, `DashboardExecutivoEstrutura.test.tsx`, `errors/index.ts`, `Onda 7 — Experiência de uso e consistência`, `AnalyticsEvolucao.tsx`, `regrasSolicitacaoFerias.ts`, `FolhaDashboard`, `AprovacoesPendentes.test.tsx`, `useDocumentOCR.ts`, `2. Dimensões`, `retry.ts`, `catalogoCursoService.test.ts`, `intervaloService.test.ts`, `useSSTColaborador.ts`, `request.ts`, `useToast.ts`, `rescisaoView.ts`, `HistoricoSimulacoesDialog.test.tsx`, `useMedidasAnalytics.ts`, `BarraAdesaoAnim.test.ts`, `usePendenciasColaborador.ts`, `medidas-disciplinares/index.ts`, `papeisAcesso.ts`, `espelhosAssinadosService.ts`, `useGrupo.ts`, `masks.ts`, `desempenhoVagasModal.test.tsx`, `OnboardingJornada.test.tsx`, `consignadoService.ts`, `MedidaDisciplinarComColaborador`, `jspdf`, `trilhaAcessoPiiService.ts`, `FeriasForm.test.tsx`, `detectorReactDuplicado.ts`, `HealthTrendCard.tsx`, `competenciasComum.ts`, `lib/money.ts`, `useGerarComunicadoColetivas.ts`, `SeletorCor.tsx`, `useMedidaIntegracoes.test.ts`, `calculoBeneficiosService.ts`, `pushNotificationService.test.ts`, `xss-guards.test.ts`, `esocialXmlGenerator.ts`, `PerformanceAuditTimelineCascata.test.tsx`, `arquivosFiscaisService.ts`, `analyticsFunilAnimacao.ts`, `useActionStateHelper.ts`, `episService.ts`, `PontoCentralAjustesPainel.test.tsx`, `GestaoCandidatos.test.tsx`, `RewardsSimulator`, `useAuditConfig.ts`, `naoPeriodicosValidators.ts`, `AuditoriaAnimacao.test.tsx`, `AmbientesDrPage.test.tsx`, `OrganogramaStats.tsx`, `CardPesquisa.test.tsx`, `AnimatedTabs.test.tsx`, `IndicadorPesquisa.test.tsx`, `useExecutiveDashboard.ts`, `useExportacaoDados.ts`, `useTracing.ts`, `telemetriaService.ts`, `validadorFolha.ts`, `mensagensFechamento.ts`, `ferias-paridade-115.test.ts`, `feriasStatusCicloDeVida.test.ts`, `horas-extra-teto-0246.test.ts`, `e2e-seed-guards.test.ts`, `PontoAcoesCabecalho.test.tsx`, `PagamentoHub`, `useEnvironments.ts`, `assistenteIAService.ts`, `faltasService.ts`, `AdmissoesDashboard.test.tsx`, `AuditoriaChips.tsx`, `desligamentosComum.ts`, `avaliacaoService.ts`, `contratacaoService.xss.test.ts`?**
+- **Why does `vitest` connect `vitest` to `cn`, `AssinarContratoPage`, `@tanstack/react-query`, `Revisão de implementação — 50 etapas, código, GitHub e canônico`, `lucide-react`, `App.tsx`, `BackupHealthSection.test.tsx`, `ResultadosPesquisa.tsx`, `ref_node_path`, `react`, `useAuth`, `@testing-library/user-event`, `useEmpresas`, `feriasPDF.ts`, `MetricCard.tsx`, `LoginPageAjustesVisuais.test.ts`, `services/index.ts`, `PremiacoesPage.tsx`, `PontoInconsistencyPanel.test.tsx`, `RubricasDialog.test.tsx`, `OnboardingPage.tsx`, `TurnosConteudo.tsx`, `useStepUpMfa.test.tsx`, `2. Tabela de funcionalidades`, `nineBoxComum.ts`, `bancoHorasComum.ts`, `FeedbackAcoesRodape.tsx`, `safe-fetch.ts`, `passwordPolicy.ts`, `EdgeFunctionInvokeError`, `useColaboradorDetalhes.ts`, `hooks/index.ts`, `makeChain`, `centralAuditoria.ts`, `HistoricoSolicitacoes.tsx`, `useMovimentoReduzido`, `feedbackCanonico.ts`, `client.ts`, `ref_node_fs`, `validateTablePayload`, `turmasDerivacoes.ts`, `deepChain.ts`, `AvaliacaoPage.tsx`, `supabaseMock.ts`, `CalculadoraRescisaoPage.tsx`, `treinamentosDerivacoes.ts`, `useGenericCrud`, `supabase/types.ts`, `TrilhaAuditoriaDesligamentos.tsx`, `Onda 1 — Segurança e risco de perda de dado`, `useNow`, `SSTPage.tsx`, `colaboradoresMock.ts`, `AnaliticosDesempenho.tsx`, `src/schemas/common.ts`, `nineBoxConsolidacao.ts`, `gerar-guias/index.ts`, `Monitoramento e Alertas de Performance`, `pontoOfflineService.ts`, `sanitizeHtml.ts`, `premiacoesService.ts`, `pontoGeofencing.ts`, `feedbacksComum.ts`, `pdiComum.ts`, `tabelas/index.ts`, `parseDateLocalISO`, `formatDateLocalISO`, `RetencaoLogsPanel.test.tsx`, `decisaoAjuste.ts`, `animacaoDetalheVaga.ts`, `beneficioService`, `ordenarEtapas.test.ts`, `admissoesMock.ts`, `tabelasReferenciaService.ts`, `despesaService.ts`, `beneficios.ts`, `trainingImages/index.ts`, `InscricoesPainel.tsx`, `useHistoricoColaborador.ts`, `supabase`, `metasComum.ts`, `pipelineEtapas.ts`, `TurnosConteudo.test.tsx`, `TreinamentosPage.tsx`, `papeisDevOverride.ts`, `package.json`, `onboardingDerivacoes.ts`, `SEÇÃO 3: FALHAS MEDIUM (82 achados)`, `workflow-status.ts`, `PerformanceAuditTimeline.tsx`, `MorningBriefing`, `vagasComum.ts`, `desligamentosDerivacoes.ts`, `NovaVagaDialog.tsx`, `cnabService.ts`, `certificadosDerivacoes.ts`, `postgrest.ts`, `pontoFluxoMock.ts`, `OrganogramaNode.test.tsx`, `queryClient.ts`, `pagamentosComum.ts`, `afastamentoService.ts`, `statusFeedback.ts`, `encryptionService.test.ts`, `premiacoes/auditoriaComum.ts`, `AnalyticsRecrutamento.tsx`, `AUDITORIA MASTER - RELATÓRIO COMPLETO DO SISTEMA`, `guardrails.test.ts`, `auditoriaDerivacoes.ts`, `Decisões técnicas e gaps conhecidos`, `esocialService.ts`, `OrganogramaPage.tsx`, `escritaOperacional.ts`, `TrilhaCard.tsx`, `training-image-generate/index.ts`, `CalculoFolhaWizard.test.tsx`, `rescisaoCalc.ts`, `ColaboradoresPage.test.tsx`, `whatsappService.ts`, `ProrrogarContrato.test.tsx`, `PontoAdjustmentRequests.tsx`, `migration.test.ts`, `useBruteForceProtection.ts`, `useDataCatalog.test.ts`, `folhaResumo.ts`, `premiacoesComum.ts`, `PontoPage`, `Onda 2 — Fluxos principais quebrados`, `pesquisaService.test.ts`, `candidatosComum.ts`, `turnoService.test.ts`, `KanbanCard.tsx`, `useOnMount`, `PontoHorasSemanaCard.tsx`, `pipeline.ts`, `AuditoriaPage.tsx`, `analyticsComum.test.ts`, `backupService.ts`, `useAssinaturas.ts`, `tabelas.ts`, `DashboardEntrada.test.ts`, `useNotificacoes`, `openaiProvider.ts`, `queryWrapper.tsx`, `validarCPF`, `O resultado que importa: os 15 vêm de UM único ref`, `feriasService`, `esocial/index.ts`, `useBackupRunbook.ts`, `FeriasResumoTab.tsx`, `client.bridge401.test.ts`, `adicionalNoturno.ts`, `calculoFerias.ts`, `ColaboradorViewSwitcher.tsx`, `anelDonut.tsx`, `PortalDocumentosTab.test.tsx`, `reportScheduleContract.ts`, `PontoGeoEstrutura.test.ts`, `useComplianceColaborador.ts`, `ColaboradorFormPage.test.tsx`, `canalContabilidadeService.test.ts`, `medidasDisciplinaresService.test.ts`, `avisoFeriasPDF.ts`, `pesquisasComum.ts`, `desligamentoExcel.ts`, `AnalyticsOrigens.tsx`, `services/pontoService.ts`, `calculoLoteService.ts`, `colaboradorLotacaoService.ts`, `edgeFunctionsService.ts`, `TrilhaAuditoriaDesligamentos.test.tsx`, `ScenarioParameterCard.tsx`, `CentralAjustesFiltros.tsx`, `PerformanceAuditTimeline.test.tsx`, `user-avatar.test.tsx`, `FeedbacksTimeline.tsx`, `AuditoriaTab.tsx`, `EmpresaContext.test.tsx`, `useMcpConfig.ts`, `zappWeb.test.ts`, `DashboardExecutivoEstrutura.test.tsx`, `errors/index.ts`, `Onda 7 — Experiência de uso e consistência`, `AnalyticsEvolucao.tsx`, `regrasSolicitacaoFerias.ts`, `FolhaDashboard`, `AprovacoesPendentes.test.tsx`, `useDocumentOCR.ts`, `2. Dimensões`, `retry.ts`, `catalogoCursoService.test.ts`, `intervaloService.test.ts`, `useSSTColaborador.ts`, `request.ts`, `useToast.ts`, `rescisaoView.ts`, `HistoricoSimulacoesDialog.test.tsx`, `useMedidasAnalytics.ts`, `BarraAdesaoAnim.test.ts`, `usePendenciasColaborador.ts`, `medidas-disciplinares/index.ts`, `papeisAcesso.ts`, `espelhosAssinadosService.ts`, `useGrupo.ts`, `masks.ts`, `desempenhoVagasModal.test.tsx`, `OnboardingJornada.test.tsx`, `consignadoService.ts`, `MedidaDisciplinarComColaborador`, `jspdf`, `trilhaAcessoPiiService.ts`, `FeriasForm.test.tsx`, `detectorReactDuplicado.ts`, `HealthTrendCard.tsx`, `competenciasComum.ts`, `lib/money.ts`, `useGerarComunicadoColetivas.ts`, `SeletorCor.tsx`, `useMedidaIntegracoes.test.ts`, `calculoBeneficiosService.ts`, `pushNotificationService.test.ts`, `xss-guards.test.ts`, `esocialXmlGenerator.ts`, `PerformanceAuditTimelineCascata.test.tsx`, `arquivosFiscaisService.ts`, `analyticsFunilAnimacao.ts`, `useActionStateHelper.ts`, `episService.ts`, `PontoCentralAjustesPainel.test.tsx`, `GestaoCandidatos.test.tsx`, `RewardsSimulator`, `useAuditConfig.ts`, `naoPeriodicosValidators.ts`, `AuditoriaAnimacao.test.tsx`, `AmbientesDrPage.test.tsx`, `OrganogramaStats.tsx`, `CardPesquisa.test.tsx`, `AnimatedTabs.test.tsx`, `IndicadorPesquisa.test.tsx`, `useExecutiveDashboard.ts`, `useExportacaoDados.ts`, `useTracing.ts`, `telemetriaService.ts`, `validadorFolha.ts`, `mensagensFechamento.ts`, `ferias-paridade-115.test.ts`, `feriasStatusCicloDeVida.test.ts`, `horas-extra-teto-0246.test.ts`, `e2e-seed-guards.test.ts`, `PontoAcoesCabecalho.test.tsx`, `PagamentoHub`, `useEnvironments.ts`, `assistenteIAService.ts`, `faltasService.ts`, `AdmissoesDashboard.test.tsx`, `AuditoriaChips.tsx`, `desligamentosComum.ts`, `avaliacaoService.ts`, `contratacaoService.xss.test.ts`?**
+  _High betweenness centrality (0.170) - this node is a cross-community bridge._
+- **Why does `resumo()` connect `Front — autorização, sessão e dado sensível no cliente · 17 achados (0C / 3A / 10M / 4B)` to `"public"."medida_gerar_link_ciencia"`, `"public"."medidas_disciplinares"`, `vagasComum.ts`, `@testing-library/user-event`?**
   _High betweenness centrality (0.168) - this node is a cross-community bridge._
-- **Why does `resumo()` connect `Front — autorização, sessão e dado sensível no cliente · 17 achados (0C / 3A / 10M / 4B)` to `vagasComum.ts`, `"public"."medida_gerar_link_ciencia"`, `"public"."medidas_disciplinares"`, `@testing-library/user-event`?**
-  _High betweenness centrality (0.167) - this node is a cross-community bridge._
-- **Why does `"public"."medida_gerar_link_ciencia"()` connect `"public"."medida_gerar_link_ciencia"` to `canonical_schema.sql`, `"public"."audit_log_append_only"`, `public.medidas_disciplinares`, `"public"."colaboradores"`, `"public"."epis_fichas"`, `"public"."sst_extintores"`, `"public"."contratos_gerados"`, `"public"."folhas_pagamento"`, `Front — autorização, sessão e dado sensível no cliente · 17 achados (0C / 3A / 10M / 4B)`?**
+- **Why does `"public"."medida_gerar_link_ciencia"()` connect `"public"."medida_gerar_link_ciencia"` to `canonical_schema.sql`, `"public"."audit_log_append_only"`, `public.medidas_disciplinares`, `"public"."colaboradores"`, `"public"."epis_fichas"`, `"public"."contratos_gerados"`, `"public"."sst_extintores"`, `"public"."folhas_pagamento"`, `Front — autorização, sessão e dado sensível no cliente · 17 achados (0C / 3A / 10M / 4B)`?**
   _High betweenness centrality (0.103) - this node is a cross-community bridge._
 - **What connects `session-start.sh script`, `PATH`, `capacitorConfig` to the rest of the system?**
   _10519 weakly-connected nodes found - possible documentation gaps or missing edges._

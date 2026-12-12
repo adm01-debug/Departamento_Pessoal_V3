@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b40011349511d83acaf47d11c08f2aef21df6232",
+  "commit": "f52501197035cb476fed248ab212d3be75580dee",
   "branch": "main",
-  "data_commit": "2026-12-12T00:52:10-03:00",
+  "data_commit": "2026-12-12T02:44:41-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f525011",
+    "data": "2026-12-12",
+    "assunto": "chore(migrations): resgata os 3 sidecars de verificacao que nunca chegaram na main (#1447)"
+   },
+   {
+    "sha": "814b2ec",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): fecha 211 e 219 no progresso e corrige os totais do resumo (#1445)"
+   },
+   {
+    "sha": "a41b1bc",
+    "data": "2026-12-12",
+    "assunto": "fix(scripts): gate do cron aponta para a migration que de fato cria a view (#1443)"
+   },
    {
     "sha": "b400113",
     "data": "2026-12-12",
@@ -116,24 +131,9 @@
     "sha": "0f37ed8",
     "data": "2026-12-11",
     "assunto": "infra: resgata agendador-edge.yml da PR #1213 (etapa 094) — fila de notificações nunca disparava (#1363)"
-   },
-   {
-    "sha": "1a3672d",
-    "data": "2026-12-11",
-    "assunto": "fix: corrige 5 achados zizmor artipacked e documenta dispensa restante (etapa 294) (#1346)"
-   },
-   {
-    "sha": "f3be7d1",
-    "data": "2026-12-11",
-    "assunto": "feat(db): resgata etapa 290 da PR #1151 — pg_cron visível ao ci_auditor por view (#1362)"
-   },
-   {
-    "sha": "412a383",
-    "data": "2026-12-11",
-    "assunto": "feat(filtros): resgata filtros salvos e regra do padrão ao banco (etapa 237) (#1364)"
    }
   ],
-  "arquivos_mudados_7d": 1661,
+  "arquivos_mudados_7d": 1664,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -226,10 +226,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 10
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "src/pages/LGPDPage.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 9
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5233,
+  "arquivos_total": 5236,
   "arquivos_codigo": 3003,
   "linhas_codigo": 581852,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 158,
   "edge_functions": 76,
   "tabelas": 451,
-  "migrations": 1464,
+  "migrations": 1467,
   "cron_jobs": 44,
   "testes": 1149,
   "workflows": 22,

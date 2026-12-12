@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b40011349511d83acaf47d11c08f2aef21df6232",
+  "sha": "f52501197035cb476fed248ab212d3be75580dee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 04:04 UTC",
-  "files_total": 5251,
-  "code_files": 4544,
-  "code_lines": 673466
+  "generated_at": "2026-12-12 05:50 UTC",
+  "files_total": 5254,
+  "code_files": 4547,
+  "code_lines": 673532
  },
  "version": "1.3.2",
- "facts_hash": "5e7ffabe16b79a59",
+ "facts_hash": "b44744449100ccde",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -400,7 +400,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1543,
+   ".sql": 1546,
    ".ts": 1376,
    ".tsx": 1308,
    ".mjs": 285,
@@ -76971,6 +76971,7 @@
    "supabase/migrations/20260912193000_p1_atomic_provisions_contract.sql",
    "supabase/migrations/20260912194000_p1_report_schedule_authorship.sql",
    "supabase/migrations/20260912195000_p1_scoped_audit_trail.sql",
+   "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
    "supabase/migrations/20260912200000_p1_backup_storage_bucket.sql",
    "supabase/migrations/20260912201000_p1_internal_notification_recipients.sql",
    "supabase/migrations/20260912202000_p1_pcs_contract.sql",
@@ -77027,6 +77028,7 @@
    "supabase/migrations/20261012150000_whatsapp_config_admin_rh.sql",
    "supabase/migrations/20261013120000_whatsapp_config_policy_pode_gerir_rh.sql",
    "supabase/migrations/20261013130000_fix_broken_cron_jobs.sql",
+   "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql",
    "supabase/migrations/20261013140000_ferias_status_daily_transitions.sql",
    "supabase/migrations/20261013150000_onda4a_security_lockdown.sql",
    "supabase/migrations/20261013151000_onda4a_auditoria_fn_revoke.sql",
@@ -77242,6 +77244,7 @@
    "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
    "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql",
    "supabase/migrations/20261203100000_adiantamento_status_cancelado.sql",
+   "supabase/migrations/20261203100000_adiantamento_status_cancelado.verify.sql",
    "supabase/migrations/20261203150000_storage_drop_policies_sem_escopo.sql",
    "supabase/migrations/20261203150000_storage_drop_policies_sem_escopo.verify.sql",
    "supabase/migrations/20261203160000_admissao_documento_path_por_empresa.sql",
@@ -113734,8 +113737,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1464,
-   "lines": 104461,
+   "files": 1467,
+   "lines": 104527,
    "tables": [
     "documentos",
     "pii_access_logs",
@@ -397873,6 +397876,10 @@
    "lines": 360,
    "uses_service_role": true
   },
+  "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql": {
+   "path": "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
+   "lines": 18
+  },
   "supabase/migrations/20260912200000_p1_backup_storage_bucket.sql": {
    "path": "supabase/migrations/20260912200000_p1_backup_storage_bucket.sql",
    "lines": 42,
@@ -398160,6 +398167,10 @@
     "DELETE FROM public.logs_sistema WHERE created_at < now() - interval '30 days';"
    ],
    "uses_service_role": true
+  },
+  "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql": {
+   "path": "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql",
+   "lines": 15
   },
   "supabase/migrations/20261013140000_ferias_status_daily_transitions.sql": {
    "path": "supabase/migrations/20261013140000_ferias_status_daily_transitions.sql",
@@ -399174,6 +399185,10 @@
   "supabase/migrations/20261203100000_adiantamento_status_cancelado.sql": {
    "path": "supabase/migrations/20261203100000_adiantamento_status_cancelado.sql",
    "lines": 19
+  },
+  "supabase/migrations/20261203100000_adiantamento_status_cancelado.verify.sql": {
+   "path": "supabase/migrations/20261203100000_adiantamento_status_cancelado.verify.sql",
+   "lines": 33
   },
   "supabase/migrations/20261203150000_storage_drop_policies_sem_escopo.sql": {
    "path": "supabase/migrations/20261203150000_storage_drop_policies_sem_escopo.sql",
@@ -400354,10 +400369,40 @@
   }
  },
  "git": {
-  "sha": "b40011349511d83acaf47d11c08f2aef21df6232",
+  "sha": "f52501197035cb476fed248ab212d3be75580dee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f525011",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(migrations): resgata os 3 sidecars de verificacao que nunca chegaram na main (#1447)",
+    "files": [
+     "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
+     "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql",
+     "supabase/migrations/20261203100000_adiantamento_status_cancelado.verify.sql"
+    ]
+   },
+   {
+    "sha": "814b2ec",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): fecha 211 e 219 no progresso e corrige os totais do resumo (#1445)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "a41b1bc",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(scripts): gate do cron aponta para a migration que de fato cria a view (#1443)",
+    "files": [
+     "scripts/audit-cron-jobs.mjs",
+     "scripts/tests/audit-cron-jobs.test.mjs"
+    ]
+   },
    {
     "sha": "b400113",
     "date": "2026-12-12",
@@ -400685,51 +400730,6 @@
      "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
      "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql"
     ]
-   },
-   {
-    "sha": "109b76f",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(rescisao): cria trct e grrf com RLS por empresa e liga no pagamento (etapa 316) (#1343)",
-    "files": [
-     "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql",
-     "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.verify.sql",
-     "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
-     "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.verify.sql"
-    ]
-   },
-   {
-    "sha": "95182bf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(db): corrige colisao de versao no ledger + 2 migrations fantasma nunca aplicadas (rate limit RPC, upload RH de admissao) (#1408)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
-     "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
-     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
-     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
-     "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
-     "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql"
-    ]
-   },
-   {
-    "sha": "424ca09",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(dp): repara afastamento/telemetria/buckets ausentes apesar do ledger (resgate #1334) (#1405)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/services/__tests__/telemetriaService.test.ts",
-     "src/services/telemetriaService.ts",
-     "supabase/migrations/20261126085900_storage_buckets_do_sistema.sql",
-     "supabase/migrations/20261126085900_storage_buckets_do_sistema.verify.sql",
-     "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.sql",
-     "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.verify.sql",
-     "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
-     "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -400738,8 +400738,12 @@
     3
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
-    3
+    "scripts/audit-cron-jobs.mjs",
+    2
+   ],
+   [
+    "scripts/tests/audit-cron-jobs.test.mjs",
+    2
    ],
    [
     "src/services/__tests__/premiacoesService.test.ts",
@@ -400748,6 +400752,22 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261203100000_adiantamento_status_cancelado.verify.sql",
+    1
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    1
    ],
    [
     "src/lib/__tests__/zappWeb.test.ts",
@@ -400791,26 +400811,6 @@
    ],
    [
     "src/lib/__tests__/papeisDevOverride.test.ts",
-    1
-   ],
-   [
-    "src/lib/papeisDevOverride.ts",
-    1
-   ],
-   [
-    "src/services/__tests__/edgeFunctionsService.test.ts",
-    1
-   ],
-   [
-    "src/services/edgeFunctionsService.ts",
-    1
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.ts",
     1
    ]
   ]

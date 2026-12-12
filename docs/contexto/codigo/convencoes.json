@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(migrations): resgata os 3 sidecars de verificacao que nunca chegaram na main (#1447)",
+   "docs(qa): fecha 211 e 219 no progresso e corrige os totais do resumo (#1445)",
+   "fix(scripts): gate do cron aponta para a migration que de fato cria a view (#1443)",
    "feat(admissao): plano B do WhatsApp abre o Zapp, nao o celular do analista (#1436)",
-   "fix(premiacoes): trilha de auditoria passa a exibir eventos de regra (#1442)",
-   "fix(e2e): mantém o evento mais recente da auditoria no dia corrente (#1441)",
-   "fix(e2e): escopa botões de exportação no painel da auditoria (#1440)",
-   "fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)"
+   "fix(premiacoes): trilha de auditoria passa a exibir eventos de regra (#1442)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
