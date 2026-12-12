@@ -1443,3 +1443,76 @@ assinatura fora da URL — ja esta fechada e commitada.
 **058 (gate) e 059(b).** O codigo da 058 esta pronto e provado (o bundle de producao inlina `DEV`
 como `!1`), falta o gate que **falha o deploy**; a 059(b) exige reescrita de historico com
 `filter-repo` e force-push. Os dois param merge ou alteram historico — nao decido isso sozinho.
+
+## Resgate das migrations versionadoras de orfaos (20260912141000, 20261203200500, 20261209200000)
+
+**O que estava perdido.** Tres migrations de reconciliacao de DDL existiam so em branches de outros
+agentes (`claude/chore-versiona-migrations-orfas-261212-0050` e derivadas) e nunca chegaram na `main`.
+Nenhuma delas cria algo novo no canonico - o valor delas e o replay: banco novo, preview e recuperacao
+de desastre.
+
+**Prova estatica de que o replay hoje aborta.** `20260912143019_p0_views_revoke_public.sql:8-28` e
+fail-closed: exige 42 views em `expected_views` e faz `RAISE EXCEPTION` se qualquer uma faltar. Das 42,
+tres nao sao criadas por nenhuma migration da `main` (`dp_audit_log_colaborador`, `dp_security_advisors`,
+`dp_slow_queries`); `20260912141000` cria exatamente essas tres. Sem ela o `canonical-migrations.yml`
+aborta antes de chegar no lote de 2026. Alem disso `20261209130000_indices_fks_sem_indice.sql:50` falha
+com `relation "public.dp_user_roles" does not exist`, e `dp_user_roles` tambem nasce ali.
+
+**Medicao ao vivo no canonico (antes do resgate, canal `mcp_query_sql`).** Tudo ja existe em producao,
+logo as tres migrations sao no-op no canonico:
+
+| Objeto | Estado no canonico |
+| --- | --- |
+| `dp_user_roles`, `dp_data_catalog`, `dp_audit_config`, `dp_environments`, `dp_backup_runbook`, `dp_mcp_config` | 6/6 tabelas (`relkind='r'`) |
+| `dp_audit_log` | particionada (`relkind='p'`) |
+| `dp_audit_log_colaborador`, `dp_audit_log_rh`, `dp_security_advisors`, `dp_slow_queries` | 4/4 views (`relkind='v'`) |
+| 6 funcoes orfas (medidas, rate limit, cron de ferias) + `medidas_analytics_reincidencia` | 6/6 + 1 |
+| triggers `trg_medida_aplicada_integrar` e `trg_medida_esocial_aplicada` | 2/2, com o tgname canonico (a migration usa `CREATE OR REPLACE TRIGGER` com o nome do canonico, nao o nome da funcao) |
+| event trigger de `rls_auto_enable()` | ja ligado, sob o nome `ensure_rls` - o guard da migration procura por `evtfoid`, entao nao duplica |
+| 34 colunas orfas nas 13 tabelas | 34/34 presentes |
+| ACL de `aplicar_medida_folha_ponto`, `enfileirar_esocial_medida_disciplinar`, `medidas_analytics_reincidencia` | ja sem `anon`, com `authenticated` + `service_role` |
+
+**Decisao sobre `20261209200100_versiona_mcp_query_sql`.** Fica fora: a `main` ja cria a versao
+endurecida (somente-leitura, `transaction_read_only`) em `20261210233000_mcp_query_sql_somente_leitura.sql:45`,
+que roda depois e substitui. Trazer a versao antiga so reintroduziria o corpo permissivo no historico.
+
+**O que falta depois deste PR (regra 8).** As tres migrations precisam entrar na lista fechada do
+`canonical-migrations.yml` para rodar no fluxo de producao. Como sao no-op no canonico, a ordem segura e:
+merge deste PR, depois insercao na lista fechada em PR proprio com `mode=validate` na `main`.
+### Consolidacao: tres PRs concorrentes, um so com o melhor de cada
+
+O resgate de `20261209200000` existia em **duas versoes divergentes** em branches de agentes
+diferentes (`claude/chore-versiona-migrations-orfas-261212-0050` = #1419 e
+`claude/feat-resgate-orfas-dump-261214-0045` = #1421). O blob de #1419 tem o `CREATE OR REPLACE
+FUNCTION medidas_analytics_reincidencia` **do dump de 31/07**; a `main` ja tem versao mais nova
+(`20261210060000_medidas_analytics_reincidencia_tenant_scope.sql`). Aplicar #1419 em producao
+**reverteria** essa funcao para o corpo antigo - regressao real, nao hipotetica.
+
+Decisao: este PR fica com o **melhor de cada**:
+
+| Arquivo | Versao adotada | Por que |
+| --- | --- | --- |
+| `20260912141000_versiona_orfas_dp_tabelas_views.sql` + sidecar | #1419 (unica que tem) | cria as 3 views que a assertion fail-closed de 20260912143019 exige |
+| `20261203200500_versiona_colunas_orfas.sql` + sidecar | identicas nas duas | - |
+| `20261209200000_versiona_funcoes_orfas.sql` + sidecar | **#1421** | remove o `CREATE` de `medidas_analytics_reincidencia` (evita a regressao) e mantem o REVOKE/GRANT dela |
+
+As branches das duas PRs ficam intactas (regra de multi-agente): a consolidacao acontece aqui, e as
+duas devem ser fechadas sem merge depois que este PR entrar.
+### Trabalho de outros agentes identificado na auditoria e NAO incorporado (fora de escopo deste PR)
+
+Auditoria byte a byte (blob SHA) das 2.455 branches remotas contra a `main`, em 16/12/2026: 2.283
+branches identicas, 48 com 198 arquivos realmente exclusivos. O que sobrou depois da triagem, com
+ponteiro exato para nao se perder:
+
+| Item | Estado medido | Encaminhamento |
+| --- | --- | --- |
+| `20261207110000_holerite_distribuicoes_tentativas` (+ `.verify`) | blob `29fedd7633`/`74fe52d627`; coluna `holerite_distribuicoes.tentativas` **ausente** no canonico e nao criada por nenhuma migration da `main`; a edge `distribuir-holerites/index.ts:293,320,385` compensa hoje sem a coluna | feature QA-240 (retentativa de holerite com teto) incompleta: exige coluna + indice + mudanca da edge na mesma PR. DDL, regra 8 |
+| `20261210040000_ponto_rep_vincular_lote` (+ `.verify`) | blobs `bc87054eba`/`786171e716`; `public.ponto_rep_vincular_lote(jsonb)` **ausente** no canonico; nenhum arquivo da `main` chama a funcao | etapa 243 parte 2/2 incompleta: a funcao so serve com a edge de `ponto_rep` trocando N updates por 1 chamada. DDL, regra 8 |
+| `20261210051000_trigger_detectar_fraude_ponto` | fora da `main`; **gap vivo em producao confirmado ao vivo em 16/12/2026**: `public.detectar_fraude_ponto(uuid,uuid,numeric,numeric,timestamptz)` existe, `public.security_alerts` tem 0 linhas, nenhum trigger `%fraude%` em `batidas_ponto` e nenhuma funcao `trg_detectar_fraude_ponto` | coberto pela PR aberta #1365. Deteccao de "velocidade impossivel" existe desde 31/08/2026 e nunca foi acionada: `SegurancaPage`/`AdminSecurityPage`/`securityService` funcionam, mas o alerta `PONTO_VELOCIDADE_IMPOSSIVEL` nunca e gerado. DDL, regra 8 |
+| `20261205100100_drop_indices_duplicados_ponto` | fora da `main`; **superada, nao reabrir**: os 5 indices verificados continuam no canonico e o ganho seria marginal de escrita. `DROP INDEX CONCURRENTLY` nao e suportado dentro do pipeline transacional e `DROP INDEX` comum nao bloqueia leitura, entao nao ha ganho de seguranca nem de disponibilidade | familia de indices coberta por #1407 (mergeada na `main`) e pela #1357; encerrar como superada |
+| `20261212010000`/`020000` premiacoes | fora da `main` | coberto pela PR aberta #1439 |
+| `20261212021500_revoke_execute_trigger_profiles` | fora da `main` | coberto pela PR aberta #1434 |
+| `quotaBanco.ts` + teste, `corsAmbiente.test.ts`, `ESocialAIInsights.tsx`, `metabaseService.ts`, 13 assets `src/assets/banks` | obsoletos confirmados por contrato | substitutos na `main` sao superiores (`tetoBancoHoras.ts`, `originSecurity.test.ts`, remocao deliberada dos mocks #471 e da secret key no bundle #1004, decisao em `src/lib/bankBrand.ts:16`) |
+
+Nao ha regressao hoje por causa desses dois primeiros itens: nenhuma funcionalidade da `main` os usa.
+Sao features pela metade de outra sessao, nao perda de trabalho ja entregue.
