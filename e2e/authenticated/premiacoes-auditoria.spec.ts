@@ -25,8 +25,11 @@ test.describe('Premiações — auditoria em timeline', () => {
 
     await expect(page.getByLabel('Filtros da auditoria')).toBeVisible();
     await expect(page.getByText(/Hoje ·/)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'CSV' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'PDF' })).toBeVisible();
+    // A exportação da aba é a da trilha ("Pagamentos CSV/PDF"); o toolbar do
+    // topo do Hub tem botões CSV/PDF homônimos, então escopamos no painel.
+    const aba = page.locator('[role="tabpanel"]').filter({ has: page.getByLabel('Filtros da auditoria') });
+    await expect(aba.getByRole('button', { name: 'Pagamentos CSV' })).toBeVisible();
+    await expect(aba.getByRole('button', { name: 'Pagamentos PDF' })).toBeVisible();
 
     const busca = page.getByLabel(/Buscar evento, campanha, colaborador ou valor/i);
     await busca.fill('IRRF');
@@ -38,7 +41,10 @@ test.describe('Premiações — auditoria em timeline', () => {
     await expect(page.getByText('Campanha criada').first()).toBeVisible();
     await expect(page.getByText('Divergência identificada na conciliação')).toHaveCount(0);
 
-    await page.getByRole('button', { name: /Ver detalhes/ }).first().click();
+    await page
+      .getByRole('button', { name: /Ver detalhes/ })
+      .first()
+      .click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText('Informações financeiras')).toBeVisible();
