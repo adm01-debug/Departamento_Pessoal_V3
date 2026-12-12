@@ -5,13 +5,13 @@
 -- linha nenhuma e reprova por saida vazia.
 --
 -- Afirma o ESTADO FINAL da etapa 232: nenhuma chave estrangeira de public sem
--- indice na coluna guia, e os 31 indices _fk no lugar.
+-- indice na coluna guia, e os 32 indices _fk no lugar.
 --
 -- PRESERVADO DA PR #1084 (fechada sem merge em 09/12/2026, 02:09 UTC): a lista
--- nominal das 31 constraints que a etapa 232 trata. O sidecar da #1084 nao pode
--- ser usado como estava — ele devolve 'OK: as 31 FKs tratadas...' em vez do
+-- nominal das 32 constraints que a etapa 232 trata. O sidecar da #1084 nao pode
+-- ser usado como estava — ele devolve 'OK: as 32 FKs tratadas...' em vez do
 -- literal 'ok' e reprovaria no `grep -vx 'ok'` do canonical-migrations.yml — e a
--- verificacao abaixo e mais forte que a dele (ele checava apenas estas 31; a
+-- verificacao abaixo e mais forte que a dele (ele checava apenas estas 32; a
 -- daqui checa TODAS as FKs de public). Mas a lista e documentacao que nao existe
 -- em nenhum outro lugar do repositorio, entao fica registrada aqui:
 --
@@ -63,7 +63,7 @@ SELECT CASE
                 SELECT 1
                   FROM pg_index i
                  WHERE i.indrelid = c.conrelid
-                   AND (i.indkey::smallint[])[0:array_length(c.conkey, 1) - 1] = c.conkey
+                   AND (string_to_array(i.indkey::text, ' ')::smallint[])[1:array_length(c.conkey, 1)] = c.conkey
               )
          ) <> 0
            THEN 'FALHOU: ainda existe chave estrangeira de public sem indice na coluna guia'
@@ -72,7 +72,7 @@ SELECT CASE
              FROM pg_indexes
             WHERE schemaname = 'public'
               AND indexname LIKE '%\_fk'
-         ) <> 31
-           THEN 'FALHOU: esperados 31 indices com sufixo _fk em public'
+         ) <> 32
+           THEN 'FALHOU: esperados 32 indices com sufixo _fk em public'
          ELSE 'ok'
        END;

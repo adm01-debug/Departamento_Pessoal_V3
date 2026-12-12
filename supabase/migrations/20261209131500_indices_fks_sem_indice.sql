@@ -67,3 +67,11 @@ CREATE INDEX IF NOT EXISTS idx_medidas_disciplinares_workflow_log_ator_id_fk ON 
 CREATE INDEX IF NOT EXISTS idx_recibos_ferias_created_by_fk ON public.recibos_ferias (created_by);
 CREATE INDEX IF NOT EXISTS idx_recibos_ferias_updated_by_fk ON public.recibos_ferias (updated_by);
 
+-- 32a: a FK de public.outbox_entregas (destino) -> evento_destinos(nome) nao estava nas
+-- 31 medidas em 07/12/2026 porque a tabela nasce na 20261207130000_promo_eventos_kit.sql,
+-- ANTERIOR a esta no lote: antes dela o objeto nem existe. A PK (evento_id, destino) cobre
+-- evento_id como coluna guia, nao destino. Medido na replica PG16 do canonico em 12/12/2026:
+-- sem esta linha o sidecar reprova o lote inteiro ("ainda existe chave estrangeira de public
+-- sem indice na coluna guia"), e o defeito so aparece na ordem real do lote.
+CREATE INDEX IF NOT EXISTS idx_outbox_entregas_destino_fk ON public.outbox_entregas (destino);
+

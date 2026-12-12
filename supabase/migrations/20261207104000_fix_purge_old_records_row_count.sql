@@ -42,8 +42,10 @@ CREATE TABLE IF NOT EXISTS public.config_retencao (
   CONSTRAINT config_retencao_batch_positivo CHECK (batch_size BETWEEN 100 AND 100000)
 );
 
-CREATE INDEX IF NOT EXISTS idx_config_retencao_tabela
-  ON public.config_retencao (tabela);
+-- `tabela TEXT NOT NULL UNIQUE` (linha 34) ja cria config_retencao_tabela_key no
+-- mesmo btree (tabela), sem predicado. Um indice comum com chave identica seria
+-- duplicata pura -- o sidecar da 20261210020000_drop_indices_duplicados_de_unique
+-- reprova o lote inteiro por causa dela (medido na replica PG16 em 12/12/2026).
 
 INSERT INTO public.config_retencao (tabela, dias, ativo, batch_size)
 VALUES

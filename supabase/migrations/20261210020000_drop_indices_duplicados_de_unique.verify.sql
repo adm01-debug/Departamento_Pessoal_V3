@@ -1,8 +1,8 @@
 -- Contrato do canonical-migrations.yml: UMA coluna, UMA linha, valor 'ok'.
 --
 -- Afirma o ESTADO FINAL da etapa 234, pelos tres lados:
---   (a) nenhum dos 11 indices comuns duplicados de UNIQUE sobrou;
---   (b) os 11 indices UNIQUE que ficam no lugar deles CONTINUAM existindo -- se
+--   (a) nenhum dos 12 indices comuns duplicados de UNIQUE sobrou;
+--   (b) os 12 indices UNIQUE que ficam no lugar deles CONTINUAM existindo -- se
 --       algum sumir, a tabela perdeu o indice inteiro, nao so a copia;
 --   (c) nao existe, em public, nenhum OUTRO indice comum com chave identica a de
 --       um UNIQUE da mesma tabela, com a unica excecao documentada no cabecalho
@@ -30,7 +30,8 @@ SELECT CASE
                 'idx_user_mfa_user',
                 'idx_user_sessions_token',
                 'idx_verification_tokens_token',
-                'idx_webauthn_credentials_credential_id'
+                'idx_webauthn_credentials_credential_id',
+                'idx_banco_horas_config_empresa_id'
               )
          ) <> 0
            THEN 'FALHOU: indice comum duplicado de UNIQUE ainda existe em public'
@@ -49,9 +50,10 @@ SELECT CASE
                 'user_mfa_user_id_key',
                 'user_sessions_session_token_key',
                 'verification_tokens_token_key',
-                'webauthn_credentials_credential_id_key'
+                'webauthn_credentials_credential_id_key',
+                'uq_banco_horas_config_empresa'
               )
-         ) <> 11
+         ) <> 12
            THEN 'FALHOU: indice UNIQUE que deveria ficar no lugar do comum nao existe'
          WHEN (
            SELECT count(*)
