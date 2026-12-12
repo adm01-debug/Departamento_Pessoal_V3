@@ -603,7 +603,8 @@ jobs:
                       20260912141000_versiona_orfas_dp_tabelas_views.sql \
                       20261212021500_revoke_execute_trigger_profiles.sql \
                       20261212010000_premiacoes_auditoria_rls_tenant.sql \
-                      20261212020000_premiacoes_regras_auditoria_trigger.sql
+                      20261212020000_premiacoes_regras_auditoria_trigger.sql \
+                      20261212040000_folhas_pagamento_transicao_status.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
