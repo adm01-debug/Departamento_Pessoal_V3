@@ -615,6 +615,14 @@ jobs:
             sidecar="${migration%.sql}.verify.sql"
             if [ -f "supabase/migrations/$sidecar" ]; then
               cp "supabase/migrations/$sidecar" "$stage_dir/supabase/migrations/$sidecar"
+            elif [ "$version" -ge 20261208000000 ]; then
+              # Etapa 288 (DB-16): aplicar sem sidecar = aplicar sem prova de que o
+              # objeto declarado existe no banco (AGENTS.md secao 5). O passivo
+              # anterior ao corte nao e cobrado: um sidecar escrito hoje afirmaria
+              # um estado que nao se pode provar. Mesmo corte de
+              # scripts/audit-migration-sidecar.mjs (CORTE_PADRAO).
+              echo "::error::migration $migration sem sidecar $sidecar - sem prova de verificacao"
+              exit 1
             fi
           done
           # Guard de atomicidade: nenhuma migration do lote pode abrir ou
