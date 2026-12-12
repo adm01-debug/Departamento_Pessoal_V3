@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `81dbdd2599129f275dcd75b75d873ab4bfeb0fe3` (2026-12-12T08:54:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `455addf9d038f89e655e3f48fa5dac25231dc1e6` (2026-12-12T09:42:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -425,14 +425,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36193 nós · 82245 arestas · 3242 comunidades · grafo do commit `81dbdd25`
+- 36193 nós · 82245 arestas · 3242 comunidades · grafo do commit `455addf9`
 - comunidades maiores: @tanstack/react-query (638), button.tsx (600), ref_node_fs (499), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (464), App.tsx (461), lucide-react (437), vitest (433), Plano Exaustivo de Correções e Melhorias — 100 Etapas (257), rateLimit.ts (219), @testing-library/user-event (215)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (62)
-- .github/workflows/canonical-migrations.yml (36)
+- .github/workflows/canonical-migrations.yml (35)
 - package.json (18)
 - package-lock.json (12)
 - src/services/edgeFunctionsService.ts (12)
@@ -703,6 +703,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-12 `455addf` fix(migrations): sidecar de admin_list_pii_access compara assinatura com nomes dos parametros (#1456)
 - 2026-12-12 `81dbdd2` fix(migrations): destrava o lote canônico — replay obsoleto removido e transação interna que quebrava a atomicidade (#14
 - 2026-12-12 `1a4bc1a` fix(migrations): sidecar de verificacao do mcp_query_sql somente-leitura (#1451)
 - 2026-12-12 `dbeaa73` feat(eventos): expoe o recebedor da malha no DP (eventos-inbox) (#1431)
@@ -717,7 +718,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `2af9543` fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)
 - 2026-12-11 `b666a7f` fix(e2e): healthcheck por GET, dataset de premiações e papéis determinísticos (#1435)
 - 2026-12-11 `87e264a` fix(bridge): admite as 3 RPCs que a tela de telemetria e a avaliacao ja chamam (#1433)
-- 2026-12-11 `c1e10ea` test(folha): handler testavel na calcular-folha e QA-062 nos testes Deno (#1429)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

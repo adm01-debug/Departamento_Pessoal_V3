@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "81dbdd2599129f275dcd75b75d873ab4bfeb0fe3",
+  "commit": "455addf9d038f89e655e3f48fa5dac25231dc1e6",
   "branch": "main",
-  "data_commit": "2026-12-12T08:54:18-03:00",
+  "data_commit": "2026-12-12T09:42:08-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "455addf",
+    "data": "2026-12-12",
+    "assunto": "fix(migrations): sidecar de admin_list_pii_access compara assinatura com nomes dos parametros (#1456)"
+   },
    {
     "sha": "81dbdd2",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "1a6c7a8",
     "data": "2026-12-11",
     "assunto": "fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)"
-   },
-   {
-    "sha": "53d0805",
-    "data": "2026-12-11",
-    "assunto": "chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)"
    }
   ],
   "arquivos_mudados_7d": 1666,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "package.json",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "81dbdd2599129f275dcd75b75d873ab4bfeb0fe3",
+  "sha": "455addf9d038f89e655e3f48fa5dac25231dc1e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 11:56 UTC",
+  "generated_at": "2026-12-12 12:47 UTC",
   "files_total": 5254,
   "code_files": 4547,
   "code_lines": 673480
@@ -400372,10 +400372,19 @@
   }
  },
  "git": {
-  "sha": "81dbdd2599129f275dcd75b75d873ab4bfeb0fe3",
+  "sha": "455addf9d038f89e655e3f48fa5dac25231dc1e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "455addf",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): sidecar de admin_list_pii_access compara assinatura com nomes dos parametros (#1456)",
+    "files": [
+     "supabase/migrations/20261206050000_admin_list_pii_access.verify.sql"
+    ]
+   },
    {
     "sha": "81dbdd2",
     "date": "2026-12-12",
@@ -400704,23 +400713,6 @@
      ".github/workflows/workflow-lint.yml",
      ".github/workflows/workflows-report.yml"
     ]
-   },
-   {
-    "sha": "f3be7d1",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(db): resgata etapa 290 da PR #1151 — pg_cron visível ao ci_auditor por view (#1362)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     ".github/workflows/ci.yml",
-     "scripts/audit-cron-jobs.mjs",
-     "scripts/automation.config.json",
-     "scripts/inventario/banco.sql",
-     "scripts/tests/audit-cron-jobs.test.mjs",
-     "scripts/tests/inventario-banco.test.mjs",
-     "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
-     "supabase/migrations/20261211200000_ci_auditor_leitura_cron.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -400729,24 +400721,16 @@
     3
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
-    2
-   ],
-   [
-    "scripts/audit-cron-jobs.mjs",
-    2
-   ],
-   [
-    "scripts/tests/audit-cron-jobs.test.mjs",
-    2
-   ],
-   [
     "src/services/__tests__/premiacoesService.test.ts",
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
+    "supabase/migrations/20261206050000_admin_list_pii_access.verify.sql",
+    1
+   ],
+   [
+    ".github/workflows/canonical-migrations.yml",
+    1
    ],
    [
     "docs/agentes/decisoes-e-gaps.md",
@@ -400802,6 +400786,14 @@
    ],
    [
     "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261203100000_adiantamento_status_cancelado.verify.sql",
     1
    ]
   ]
