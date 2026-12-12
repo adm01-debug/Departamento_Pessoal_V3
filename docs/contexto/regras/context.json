@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dbeaa733ad0cc4e8251541b7df2b3f1b34ef2a62",
+  "sha": "1a4bc1a92dde573b75fa409b700f4b896fb84457",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 06:26 UTC",
-  "files_total": 5255,
-  "code_files": 4548,
-  "code_lines": 673553
+  "generated_at": "2026-12-12 06:46 UTC",
+  "files_total": 5256,
+  "code_files": 4549,
+  "code_lines": 673596
  },
  "version": "1.3.2",
- "facts_hash": "e4e290a04ebfa444",
+ "facts_hash": "20d8afd9b4eb4259",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -400,7 +400,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1546,
+   ".sql": 1547,
    ".ts": 1377,
    ".tsx": 1308,
    ".mjs": 285,
@@ -77387,6 +77387,7 @@
    "supabase/migrations/20261210090000_banco_horas_percentual_adicional.sql",
    "supabase/migrations/20261210090000_banco_horas_percentual_adicional.verify.sql",
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
+   "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.verify.sql",
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.verify.sql",
    "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
@@ -113759,8 +113760,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1467,
-   "lines": 104527,
+   "files": 1468,
+   "lines": 104570,
    "tables": [
     "documentos",
     "pii_access_logs",
@@ -281636,6 +281637,7 @@
    "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
+   "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.verify.sql",
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
@@ -399920,6 +399922,11 @@
    "lines": 70,
    "uses_service_role": true
   },
+  "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.verify.sql": {
+   "path": "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.verify.sql",
+   "lines": 43,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql": {
    "path": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "lines": 94,
@@ -400409,10 +400416,19 @@
   }
  },
  "git": {
-  "sha": "dbeaa733ad0cc4e8251541b7df2b3f1b34ef2a62",
+  "sha": "1a4bc1a92dde573b75fa409b700f4b896fb84457",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1a4bc1a",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): sidecar de verificacao do mcp_query_sql somente-leitura (#1451)",
+    "files": [
+     "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.verify.sql"
+    ]
+   },
    {
     "sha": "dbeaa73",
     "date": "2026-12-12",
@@ -400749,25 +400765,6 @@
      "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
      "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.verify.sql"
     ]
-   },
-   {
-    "sha": "d888dcf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(banco-horas): teto com expiração legal + crédito por natureza (etapas 124/125) (#1358)",
-    "files": [
-     "src/services/__tests__/bancoHorasService.test.ts",
-     "src/services/bancoHorasService.ts",
-     "supabase/functions/_shared/pgInterval.ts",
-     "supabase/functions/gerar-holerite/index.ts",
-     "supabase/functions/gerar-holerite/montar.test.ts",
-     "supabase/functions/gerar-holerite/montar.ts",
-     "supabase/functions/processar-ponto/banco-horas.test.ts",
-     "supabase/functions/processar-ponto/banco-horas.ts",
-     "supabase/functions/processar-ponto/index.ts",
-     "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
-     "supabase/functions/processar-ponto/tetoBancoHoras.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -400790,6 +400787,10 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.verify.sql",
+    1
    ],
    [
     "supabase/config.toml",
@@ -400845,10 +400846,6 @@
    ],
    [
     "e2e/authenticated/ninebox-aprovacao.spec.ts",
-    1
-   ],
-   [
-    "playwright.config.ts",
     1
    ]
   ]

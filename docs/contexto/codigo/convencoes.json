@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(migrations): sidecar de verificacao do mcp_query_sql somente-leitura (#1451)",
    "feat(eventos): expoe o recebedor da malha no DP (eventos-inbox) (#1431)",
    "chore(migrations): resgata os 3 sidecars de verificacao que nunca chegaram na main (#1447)",
    "docs(qa): fecha 211 e 219 no progresso e corrige os totais do resumo (#1445)",
-   "fix(scripts): gate do cron aponta para a migration que de fato cria a view (#1443)",
-   "feat(admissao): plano B do WhatsApp abre o Zapp, nao o celular do analista (#1436)"
+   "fix(scripts): gate do cron aponta para a migration que de fato cria a view (#1443)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

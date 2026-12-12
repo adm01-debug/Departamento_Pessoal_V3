@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbeaa733ad0cc4e8251541b7df2b3f1b34ef2a62",
+  "commit": "1a4bc1a92dde573b75fa409b700f4b896fb84457",
   "branch": "main",
-  "data_commit": "2026-12-12T03:21:00-03:00",
+  "data_commit": "2026-12-12T03:32:16-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1a4bc1a",
+    "data": "2026-12-12",
+    "assunto": "fix(migrations): sidecar de verificacao do mcp_query_sql somente-leitura (#1451)"
+   },
    {
     "sha": "dbeaa73",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "99cec24",
     "data": "2026-12-11",
     "assunto": "fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)"
-   },
-   {
-    "sha": "43cdd6c",
-    "data": "2026-12-11",
-    "assunto": "fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)"
    }
   ],
-  "arquivos_mudados_7d": 1665,
+  "arquivos_mudados_7d": 1666,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -169,11 +169,11 @@
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 83
+    "mudancas": 79
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "pasta": "src/components/treinamentos",
@@ -230,10 +230,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
@@ -252,6 +248,10 @@
    {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/DashboardPage.tsx",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5237,
+  "arquivos_total": 5238,
   "arquivos_codigo": 3004,
   "linhas_codigo": 581873,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 158,
   "edge_functions": 77,
   "tabelas": 451,
-  "migrations": 1467,
+  "migrations": 1468,
   "cron_jobs": 44,
   "testes": 1149,
   "workflows": 22,
