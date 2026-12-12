@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(premiacoes): trilha de auditoria passa a exibir eventos de regra (#1442)",
    "fix(e2e): mantém o evento mais recente da auditoria no dia corrente (#1441)",
    "fix(e2e): escopa botões de exportação no painel da auditoria (#1440)",
    "fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)",
-   "fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)",
-   "fix(e2e): healthcheck por GET, dataset de premiações e papéis determinísticos (#1435)"
+   "fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57a82b65fb231f980164a3ef78b13b7e1174dd36",
+  "commit": "c2616d9a85d105fbd7d08a70174800aca25cbb24",
   "branch": "main",
-  "data_commit": "2026-12-12T00:29:40-03:00",
+  "data_commit": "2026-12-12T00:46:37-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c2616d9",
+    "data": "2026-12-12",
+    "assunto": "fix(premiacoes): trilha de auditoria passa a exibir eventos de regra (#1442)"
+   },
    {
     "sha": "57a82b6",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "d888dcf",
     "data": "2026-12-11",
     "assunto": "feat(banco-horas): teto com expiração legal + crédito por natureza (etapas 124/125) (#1358)"
-   },
-   {
-    "sha": "0877542",
-    "data": "2026-12-11",
-    "assunto": "fix(banco): resolve 8 funções órfãs e 3 tabelas sem RLS/grant explícito (#1349)"
    }
   ],
   "arquivos_mudados_7d": 1659,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 166
+    "mudancas": 167
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5231,
   "arquivos_codigo": 3001,
-  "linhas_codigo": 581678,
+  "linhas_codigo": 581732,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 50989
+   "linhas": 51043
   },
   "src/setupTests.ts": {
    "arquivos": 1,
