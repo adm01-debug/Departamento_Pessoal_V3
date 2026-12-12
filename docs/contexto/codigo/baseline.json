@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a4bc1a92dde573b75fa409b700f4b896fb84457",
+  "commit": "81dbdd2599129f275dcd75b75d873ab4bfeb0fe3",
   "branch": "main",
-  "data_commit": "2026-12-12T03:32:16-03:00",
+  "data_commit": "2026-12-12T08:54:18-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "81dbdd2",
+    "data": "2026-12-12",
+    "assunto": "fix(migrations): destrava o lote canônico — replay obsoleto removido e transação interna que quebrava a atomicidade (#14"
+   },
    {
     "sha": "1a4bc1a",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "53d0805",
     "data": "2026-12-11",
     "assunto": "chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)"
-   },
-   {
-    "sha": "99cec24",
-    "data": "2026-12-11",
-    "assunto": "fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)"
    }
   ],
   "arquivos_mudados_7d": 1666,
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5238,
+  "arquivos_total": 5236,
   "arquivos_codigo": 3004,
   "linhas_codigo": 581873,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 158,
   "edge_functions": 77,
   "tabelas": 451,
-  "migrations": 1468,
+  "migrations": 1466,
   "cron_jobs": 44,
   "testes": 1149,
   "workflows": 22,
