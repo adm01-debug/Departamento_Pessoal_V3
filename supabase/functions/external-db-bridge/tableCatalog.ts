@@ -68,7 +68,7 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "motivos_afastamento", "nacionalidades", "notificacoes", "notificacoes_admissao",
   "onboarding_colaborador", "onboarding_documentos_obrigatorios", "onboarding_kits",
   "onboarding_tarefas", "onboarding_template_tarefas", "onboarding_templates", "paises",
-  "parametros_fiscais", "parametros_sistema", "password_history", "password_reset_config",
+  "parametros_sistema", "password_history", "password_reset_config",
   "password_reset_requests", "pcs_avaliacoes_cargo", "pcs_fatores", "pcs_grades",
   "pcs_pesquisa_salarial", "pcs_planos", "pdi_plano_desenvolvimento", "pdis", "pendencias",
   "pensoes", "periodos_aquisitivos", "periodos_experiencia", "periodos_ponto", "permissao_perfis",

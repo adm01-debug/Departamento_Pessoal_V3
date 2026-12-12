@@ -44,7 +44,7 @@ const ALLOWED_TABLES = new Set([
   'colaboradores', 'departamentos', 'cargos', 'folhas_pagamento',
   'holerites', 'ferias', 'afastamentos', 'beneficios',
   // P4-067: tabelas de domínio para cache de dados estáticos
-  'rubricas_folha', 'parametros_fiscais', 'feriados',
+  'rubricas_folha', 'feriados',
   'cbo', 'cnae', 'faixas_inss', 'faixas_irrf',
 ]);
 

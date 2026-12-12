@@ -578,8 +578,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: Extraído `avos13Proporcional(ano, mes, dia)` em `calcular-13-salario/index.ts` (dias TRABALHADOS >= 15, Lei 4.090/62 art. 1º §2º) no lugar de `diaAdm <= 15`. `deno test supabase/functions/calcular-13-salario/avos_110_test.ts` → 7/7. Prova de regressão: a regra antiga devolve 11 para admissão em 16/01 (esperado 12).
 - [x] **111** — Fazer o motor do front falhar fechado quando o ano não tem tabela de INSS/IRRF homologada — onda 3 — alta — merge direto — depende de: —
   - evidência: `src/calculators/impostos.ts` — helper `tabelaPorAno` lança `Tabela INSS/IRRF não homologada para <ano>` (mesma mensagem de `_shared/inss.ts`); removeu o fallback de tabela vizinha em INSS e IRRF. `CalculadoraRescisaoPage.tsx` mostra toast de bloqueio em vez de quebrar. Testes: `impostos-falha-fechada-111.test.ts` 4/4 (com o arquivo da HEAD: 3/4 falham); `rescisao.test.ts` 11/11 (fixture de 2024 → 2025).
-- [ ] **112** — Dar ano às constantes fiscais: salário mínimo da rescisão e a tabela `parametros_fiscais` de 2024 — onda 3 — baixa — APROVAÇÃO DO DONO — depende de: 111
-  - evidência:
+- [x] **112** — Dar ano às constantes fiscais: salário mínimo da rescisão e a tabela `parametros_fiscais` de 2024 — onda 3 — baixa — APROVAÇÃO DO DONO — depende de: 111
+  - evidência: (a) `supabase/functions/calcular-rescisao/motor.ts:13` era `const SALARIO_MINIMO = 1621.00` aplicada a **qualquer** competência em `:247` — agora `SALARIO_MINIMO_POR_ANO` (2024 = 1.412,00 · 2025 = 1.518,00 · 2026 = 1.621,00) e `salarioMinimoDe(referencia)` fail-closed no molde de `_shared/inss.ts:35-40` (`Salário mínimo não homologado para a referência …`), usada em `:247` com o `referencia = dataDesligamento` que já existia em `:105` — nenhuma assinatura do motor mudou. (b) `parametros_fiscais` (semeada com valores de 2024, sem nenhum leitor de aplicação) sai do allowlist do gateway (`external-db-bridge/tableCatalog.ts:71`) e da lista de cache (`cache/index.ts:47`); só restringe. **Verificado:** `deno test supabase/functions/calcular-rescisao/motor.test.ts` → **19 passed | 0 failed** (2 testes novos: piso de 2025 = 1.518,00 e de 2026 = 1.621,00 no mesmo cenário; `salarioMinimoDe('2027-03-22')` lança); `deno test external-db-bridge/ cache/` → **37 passed | 0 failed | 3 ignored**; `grep -rn parametros_fiscais` nos dois arquivos → vazio. **Pendências registradas:** front ainda usa `SALARIO_MINIMO_2026` fixo (`src/calculators/tabelas.ts:3` → `rescisaoCalc.ts:204`, `rescisao.ts:84,91`, `beneficios.ts:151,186`) — mesma classe de defeito, fora do escopo desta etapa; e as faixas do seguro-desemprego seguem anuais (2026).
 - [x] **113** — Criar o teste que proíbe qualquer tabela de imposto fora dos módulos canônicos — onda 3 — baixa — merge direto — depende de: 106, 108, 109, 111
   - evidência: Novo `src/calculators/__tests__/paridade-fiscal.test.ts`: 60 asserções front × edge (25 bases × 2 exercícios de INSS, IRRF com 0-3 dependentes e todas as fronteiras de faixa) + varredura estática dos literais da tabela em `supabase/functions/**`. `npx vitest run` → 60/60. Teste do teste: acrescentar `2259.2` em `calcular-ferias/index.ts` faz a varredura falhar nomeando o arquivo (revertido).
 - [x] **114** — Definir a política única de arredondamento de dinheiro e criar o helper que a implementa — onda 3 — média — merge direto — depende de: —
@@ -1165,6 +1165,16 @@ evidência. Nenhuma branch foi descartada sem comparação três-pontos do diff 
 - **#1293** (gates/auditores/pins de actions) e **#1282** (pins): só `.github/**` + `infra/github/**` — regra 8.
 - **#1255** (`folha_itens` bloquear escrita paga) e **#1274** (eventos/kit): migrations + workflow.
 - **#1289**, **#1302**: migrations.
+
+### `deno test --frozen` está vermelho na `main` (achado 13/12, etapa 112)
+
+- Reproduzido num worktree **sem** nenhuma mudança em `deno.lock` (`git diff --stat HEAD~2 -- deno.lock` = vazio):
+  `deno test --allow-env --frozen --node-modules-dir=false supabase/functions/…` → `error: The lockfile is out of date`,
+  diff apontando `workspace.packageJson.dependencies` (69 dependências npm do `package.json` que o `deno.lock`
+  commitado não lista). `deno.lock` já tem `version 5` e a chave `workspace`, mas o bloco `packageJson.dependencies`
+  está incompleto. O job `deno-edge` da `ci.yml:388` usa exatamente `--frozen`, então **toda PR que mexe em Edge
+  Function tende a ficar vermelha nesse gate** até o lockfile ser regravado. Não foi corrigido aqui: mexer em
+  lockfile é mudança de supply chain (regra 8) e fora do escopo da etapa. Sem `--frozen` os mesmos testes passam.
 
 ### Bloqueio de infraestrutura ainda de pé
 
