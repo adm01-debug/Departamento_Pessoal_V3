@@ -28,8 +28,6 @@
 --   DROP POLICY IF EXISTS premiacoes_auditoria_tenant_select ON public.premiacoes_auditoria;
 --   GRANT ALL ON public.premiacoes_auditoria TO anon;
 
-BEGIN;
-
 DO $$
 BEGIN
   IF to_regclass('public.premiacoes_auditoria') IS NULL THEN
@@ -72,4 +70,3 @@ CREATE POLICY "premiacoes_auditoria_tenant_select"
            AND "public"."pertence_a_empresa"(c.empresa_id)))
   );
 
-COMMIT;

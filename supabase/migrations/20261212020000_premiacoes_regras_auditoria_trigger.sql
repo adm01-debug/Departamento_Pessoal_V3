@@ -21,7 +21,6 @@
 -- Rollback:
 --   DROP TRIGGER IF EXISTS tr_auditoria_premiacoes_regras ON public.premiacoes_regras;
 
-BEGIN;
 
 DO $$
 BEGIN
@@ -39,4 +38,3 @@ CREATE TRIGGER "tr_auditoria_premiacoes_regras"
   AFTER INSERT OR UPDATE ON "public"."premiacoes_regras"
   FOR EACH ROW EXECUTE FUNCTION "public"."processar_auditoria_premiacao"();
 
-COMMIT;
