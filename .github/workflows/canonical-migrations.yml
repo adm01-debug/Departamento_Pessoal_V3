@@ -606,6 +606,7 @@ jobs:
                       20261212020000_premiacoes_regras_auditoria_trigger.sql \
                       20261213100000_revoke_execute_folha_itens_trigger.sql
                       20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql
+                      20261213090000_process_audit_log_empresa_id.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
