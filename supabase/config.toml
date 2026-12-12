@@ -125,3 +125,13 @@ verify_jwt = false
 # contrato estrito; fail-closed (500) sem segredo. Só leitura, sem PII.
 [functions.colaboradores-api]
 verify_jwt = false
+
+# eventos-inbox (RB-006, kit de eventos do promo-tarefas RB-004): recebe os
+# eventos que os outros sistemas mandam para o DP e grava em `evento_inbox`
+# pela função public.eventos_receber, sem duplicar (o mesmo evento_id reenviado
+# responde 200 `repetido`). Chamado máquina-a-máquina, sem usuário nem JWT;
+# autenticação própria por HMAC-SHA256 de "<x-timestamp>.<corpo>"
+# (x-webhook-signature) com um dos segredos de PROMO_EVENTOS_WEBHOOK_SECRETS,
+# janela de ±300 s contra replay; fail-closed (500 `sem_segredo`) sem segredo.
+[functions.eventos-inbox]
+verify_jwt = false
