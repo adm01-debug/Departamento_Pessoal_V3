@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   app:
@@ -6,13 +5,17 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     ports:
-      - "5173:5173"
+      - "4173:4173"
     volumes:
       - .:/app
-      - /app/node_modules
+    # Sem o `user` o container roda como root e deixa node_modules/ e o cache do
+    # Vite no host com dono root: o `npm ci` seguinte falha com EACCES/ENOTEMPTY.
+    # O node_modules do host (dono do usuario) e reaproveitado pelo bind `.:/app` —
+    # por isso nao ha volume anonimo em /app/node_modules, que vinha root na 1a vez.
+    user: "${DEV_UID:-1000}:${DEV_GID:-1000}"
     environment:
       - NODE_ENV=development
-    command: npm run dev
+    command: npm run dev -- --host 0.0.0.0
     restart: unless-stopped
     
   # Adicione outros serviços se necessário (banco de dados, etc)
