@@ -334,8 +334,11 @@ Deno.test("listas: sanidade e disjunção", () => {
   // 126 entradas: 121 desde alert_stale_backup (painel de backup do Admin
   // Operação) + as 3 RPCs de triagem de PII do QA (RH anexa documento à
   // admissão, whatsapp_config_publica sem o segredo, rpc_colaboradores_rh com
-  // CPF/PIS/salário reais) — subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 130, "rpc allowlist com tamanho esperado");
+  // CPF/PIS/salário reais). 129 → 133: as 2 RPCs de telemetria da etapa 236
+  // (dp_telemetria_listar/purgar, is_admin por dentro + tenant + teto de 2000)
+  // e a versão em lote da aprovação da etapa 248 (delega a
+  // pode_aprovar_colaborador). Subir este número exige justificar a RPC nova.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 133, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

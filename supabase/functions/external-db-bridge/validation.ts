@@ -139,6 +139,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   "get_dlq_stats", "folha_conflict_stats", "get_query_telemetry",
   "get_idempotency_health", "get_cron_jobs_health",
   "get_security_alerts_summary", "resolve_security_alert",
+  // Etapa 236 (FN-08): /admin/telemetria nunca teve porta de servidor. As duas
+  // funções exigem is_admin(auth.uid()) por dentro, filtram por
+  // pertence_a_empresa(empresa_id), têm teto de 2000 linhas e a purga recusa
+  // corte mais novo que 24h. Ver 20261210040000_telemetria_rpc_admin.sql.
+  "dp_telemetria_listar", "dp_telemetria_purgar",
   // P3-060: alerta de backup atrasado (>24h sem sucesso). INVOKER, não
   // SECURITY DEFINER: quem limita as linhas é a policy tenant de backup_logs
   // (backup_logs_tenant_all) aplicada ao chamador autenticado.
@@ -229,6 +234,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   // migrations 20261015_20261028_ninebox_*; autorizacao fina (papel/tenant) no banco.
   "pode_gerir_avaliacoes", "pode_validar_potencial", "finalizar_feedback",
   "validar_potencial_avaliacao", "criar_feedback_seguro", "editar_feedback_seguro",
+  // Etapa 248 (HK-06): versão em lote de pode_aprovar_colaborador (N+1 a cada
+  // 30 s na tela de Avaliação). Delega id a id à função individual, que segue
+  // sendo a fonte única da regra de autorização. Ver
+  // 20261207090000_rpc_pode_aprovar_colaboradores_lote.sql.
+  "pode_aprovar_colaboradores",
   "pode_aprovar_colaborador", "enviar_avaliacao_ao_gestor", "decidir_aprovacao_gestor",
   "pode_finalizar_feedback", "situacao_aprovacao", "listar_historico_feedback",
   "pode_editar_feedback", "pode_editar_colaborador", "versao_consolidada_avaliacao",
