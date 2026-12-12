@@ -52,6 +52,7 @@ export const NULLABLE_TEXT_FIELDS = [
   'pis_pasep',
   'ctps_numero',
   'ctps_serie',
+  'insalubridade_grau',
 ] as const;
 
 export type CampoNormalizado = (typeof NULLABLE_TEXT_FIELDS)[number];

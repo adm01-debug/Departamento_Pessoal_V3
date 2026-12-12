@@ -58,6 +58,9 @@ export const colaboradorSchema = z
     tipo_contrato: z.enum(['clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz']),
     /** Contrato com jornada reduzida (CLT art. 58-A) aceita piso proporcional. */
     jornada_reduzida: z.boolean().optional(),
+    /** Etapa 136 do QA: grau de insalubridade (NR-15) e periculosidade (CLT art. 193). */
+    insalubridade_grau: z.enum(['10', '20', '40']).nullable().optional(),
+    periculosidade: z.boolean().optional(),
     empresa_id: uuidPg().optional(),
   })
   // Etapa 140 do QA: bloqueia salario abaixo do piso ja na ficha. Antes o

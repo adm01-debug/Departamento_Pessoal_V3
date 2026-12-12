@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Switch } from '@/components/ui/switch';
 import { colaboradorService } from '@/services';
 import { normalizarPayloadColaborador } from './colaboradorPayload';
 import { colaboradorFormSchema, type ColaboradorFormData, type ColaboradorFormInput } from './colaboradorFormSchema';
@@ -375,6 +376,46 @@ export default function ColaboradorFormPage() {
                       onChange={(v) => setValue('departamento', v)}
                       error={errors.departamento?.message}
                     />
+                  </div>
+
+                  {/* Etapa 136 do QA: sem estes dois campos o adicional de risco nunca
+                      entrava na folha, porque nao havia onde registrar o grau. */}
+                  <div className="pt-4 border-t border-border/20 space-y-4">
+                    <div>
+                      <p className="text-sm font-medium">Adicionais de risco</p>
+                      <p className="text-xs text-muted-foreground">
+                        Insalubridade (NR-15) e periculosidade (CLT art. 193) entram no cálculo da folha.
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormSelect
+                        label="Grau de Insalubridade"
+                        value={watch('insalubridade_grau') ?? ''}
+                        options={[
+                          { value: '', label: 'Sem adicional' },
+                          { value: '10', label: 'Grau 10% (mínimo)' },
+                          { value: '20', label: 'Grau 20% (médio)' },
+                          { value: '40', label: 'Grau 40% (máximo)' },
+                        ]}
+                        onChange={(v) =>
+                          setValue('insalubridade_grau', v === '' ? null : (v as '10' | '20' | '40'), {
+                            shouldDirty: true,
+                          })
+                        }
+                        error={errors.insalubridade_grau?.message}
+                      />
+                      <div className="flex items-center justify-between rounded-xl border border-border/40 px-4 py-3">
+                        <div>
+                          <p className="text-sm font-medium">Periculosidade</p>
+                          <p className="text-xs text-muted-foreground">Adicional de 30% do salário base</p>
+                        </div>
+                        <Switch
+                          checked={!!watch('periculosidade')}
+                          aria-label="Periculosidade"
+                          onCheckedChange={(v) => setValue('periculosidade', v, { shouldDirty: true })}
+                        />
+                      </div>
+                    </div>
                   </div>
 
                   <div className="pt-4 border-t border-border/20">
