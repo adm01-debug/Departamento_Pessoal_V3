@@ -26,10 +26,21 @@
 --
 -- Idempotente: `CREATE OR REPLACE` da mesma assinatura; nao mexe em grants.
 
+-- VOLATILE, de proposito: a versao gravada na primeira aplicacao (etapa 052)
+-- era STABLE, mas esta RPC ESCREVE -- chama record_pii_access, que faz INSERT em
+-- pii_access_logs. STABLE e errado aqui por dois motivos:
+--   (1) o PostgREST executa funcao STABLE/IMMUTABLE em transacao READ ONLY, o
+--       INSERT falha com "cannot execute INSERT in a read-only transaction" e,
+--       sendo fail-closed, a RPC de RH para de responder;
+--   (2) o planner pode deduplicar/reordenar chamadas STABLE, o que suprimiria
+--       o registro da trilha -- justamente o que a etapa 056 quer garantir.
+-- O banco canonico ja esta VOLATILE (medido em 2026-12-12: provolatile = 'v';
+-- o ledger diz 20261206051000 aplicada). O arquivo do repo ficou para tras e
+-- faria o replay regredir a funcao. O .verify.sql abaixo reprova se nao for 'v'.
 CREATE OR REPLACE FUNCTION public.rpc_colaboradores_rh(_empresa_id uuid)
 RETURNS SETOF public.colaboradores
 LANGUAGE plpgsql
-STABLE
+VOLATILE  -- grava em pii_access_logs via record_pii_access
 SECURITY DEFINER
 SET search_path = public
 AS $$
