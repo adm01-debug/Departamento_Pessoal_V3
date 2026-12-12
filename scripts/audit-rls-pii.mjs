@@ -119,6 +119,24 @@ const POLICY_EXCEPTIONS = new Map([
         '20261203280000); sem o token o predicado é falso. O isolamento é pelo segredo do link, não por auth.uid().',
     },
   ],
+  [
+    'cargos.dp_reader_select',
+    {
+      cmd: 'SELECT',
+      predicado: 'true',
+      motivo:
+        'Role `dp_reader` (medido em producao em 12/12/2026): login proprio (`rolcanlogin=t`), NAO e superuser nem `bypassrls`, e o unico membro e `postgres` — `anon`/`authenticated` nao sao membros, portanto nao existe caminho para `SET ROLE dp_reader` pela API. As duas policies (criadas fora do ledger de migrations, sem registro nenhum no repo) sao o unico mecanismo que deixa o leitor de servico enxergar `cargos`/`colaboradores` de todos os tenants: sem JWT, `USING (true)` e funcionalmente necessario. A exposicao fica limitada a quem detem a senha do dp_reader; `anon` e `authenticated` seguem restritos as policies proprias. Revisar quando o consumidor do dp_reader for documentado ou a role for aposentada.',
+    },
+  ],
+  [
+    'colaboradores.dp_reader_select',
+    {
+      cmd: 'SELECT',
+      predicado: 'true',
+      motivo:
+        'Role `dp_reader` (medido em producao em 12/12/2026): login proprio (`rolcanlogin=t`), NAO e superuser nem `bypassrls`, e o unico membro e `postgres` — `anon`/`authenticated` nao sao membros, portanto nao existe caminho para `SET ROLE dp_reader` pela API. As duas policies (criadas fora do ledger de migrations, sem registro nenhum no repo) sao o unico mecanismo que deixa o leitor de servico enxergar `cargos`/`colaboradores` de todos os tenants: sem JWT, `USING (true)` e funcionalmente necessario. A exposicao fica limitada a quem detem a senha do dp_reader; `anon` e `authenticated` seguem restritos as policies proprias. Revisar quando o consumidor do dp_reader for documentado ou a role for aposentada.',
+    },
+  ],
 ]);
 
 /** Predicado como sai da query (`qual | with_check`), sem espaços repetidos e sem o ` |` final de with_check vazio. */
