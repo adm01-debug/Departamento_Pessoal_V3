@@ -346,8 +346,8 @@ export const premiacoesService = {
     const mock = getMockAuditoriaPremiacoes();
     if (mock) {
       // No dataset fictício não há RLS: todos os eventos pertencem à empresa
-      // mock, inclusive os de campanha/regra (na produção o filtro de tenant
-      // só alcança eventos de pagamento).
+      // mock, inclusive os de campanha/regra (na produção os eventos de regra
+      // passam pela campanha da regra para chegar ao tenant).
       const campanhaIds = new Set((getMockCampanhas() ?? []).map((c) => c.id));
       const pagamentoIds = new Set((getMockPagamentos() ?? []).map((p) => p.id));
       const filtrados = mock.filter((aud) => {
@@ -391,9 +391,35 @@ export const premiacoesService = {
       campanhaIds = new Set((campanhas ?? []).map((c) => c.id));
     }
 
+    // Eventos de regra só entram quando a regra pertence a uma campanha da
+    // empresa: o evento grava o id da regra e a regra não tem coluna de tenant.
+    const idsRegra = [
+      ...new Set(normalizados.filter((a) => a.entidade_tipo === 'regra').map((a) => a.entidade_id as string)),
+    ];
+    let regraIds = new Set<string>();
+    if (idsRegra.length) {
+      const { data: regras, error: erroRegras } = await supabase
+        .from('premiacoes_regras')
+        .select('id, campanha_id')
+        .in('id', idsRegra);
+      if (erroRegras) throw erroRegras;
+      const campanhasDasRegras = [...new Set((regras ?? []).map((r) => r.campanha_id))];
+      if (campanhasDasRegras.length) {
+        const { data: campanhasValidas, error: erroCampanhasRegra } = await supabase
+          .from('premiacoes_campanhas')
+          .select('id')
+          .eq('empresa_id', empresaId)
+          .in('id', campanhasDasRegras);
+        if (erroCampanhasRegra) throw erroCampanhasRegra;
+        const campanhasDaEmpresa = new Set((campanhasValidas ?? []).map((c) => c.id));
+        regraIds = new Set((regras ?? []).filter((r) => campanhasDaEmpresa.has(r.campanha_id)).map((r) => r.id));
+      }
+    }
+
     return normalizados.filter((aud) => {
       if (aud.entidade_tipo === 'pagamento') return pagamentoIds.has(aud.entidade_id as string);
       if (aud.entidade_tipo === 'campanha') return campanhaIds.has(aud.entidade_id as string);
+      if (aud.entidade_tipo === 'regra') return regraIds.has(aud.entidade_id as string);
       return false;
     });
   },
