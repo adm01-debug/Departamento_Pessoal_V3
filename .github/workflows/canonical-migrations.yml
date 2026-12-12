@@ -726,8 +726,12 @@ jobs:
               # de ser literalmente 'ok' -- mas aqui ANTES do COMMIT: um lote
               # que nao satisfaz a propria verificacao nao chega a ser aplicado.
               printf '\\o %s\n' "$sidecar_out"
-              for sidecar in "${sidecars[@]}"; do
-                printf '\\i %s\n' "$sidecar"
+              # Nome proprio (nao `sidecar`): o laco roda dentro do subshell do
+              # pipeline para o psql, e reusar a variavel la fora faz o shellcheck
+              # reprovar com SC2030/SC2031 -- o que derrubava o job de lint de
+              # workflows em toda PR que tocasse .github/.
+              for sidecar_do_lote in "${sidecars[@]}"; do
+                printf '\\i %s\n' "$sidecar_do_lote"
               done
               echo '\o'
             fi

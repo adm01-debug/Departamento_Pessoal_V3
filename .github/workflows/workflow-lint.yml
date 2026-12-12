@@ -52,13 +52,15 @@ jobs:
       - name: Analisar segurança dos workflows (zizmor W86)
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
-          advanced-security: false  # sem security-events:write → plain output, sem SARIF upload
-        # Etapa 294 (W86), dispensa registrada em 10/12/2026: `zizmor --offline` contra
-        # todos os workflows deste repositório dá 0 high/medium/low — restam só 12
-        # informational (template-injection, confiança Low, em `${{ job.status }}` e
-        # afins, nenhum valor controlável por quem abre PR). Os 5 achados medium reais
-        # (artipacked — checkout sem persist-credentials:false) foram corrigidos nesta
-        # mesma sessão. Falta só cobrir os audits ONLINE (ref-version-mismatch,
-        # impostor-commit): exigem token do GitHub que esta sessão não pôde obter.
-        # contrato: dispensa só dos audits online sem token, não achado sem triagem.
-        continue-on-error: true
+          advanced-security: false  # sem security-events:write -> plain output, sem SARIF upload
+          # Etapa 294 (W86) -- gate de verdade, nao mais `continue-on-error`:
+          # o step passou a reprovar o PR. O corte e por severidade, e nao por
+          # "so os audits online": o que sobra fora dele e `template-injection`
+          # com confianca Low em `${{ job.status }}` (valor do proprio runner,
+          # nao controlavel por quem abre PR) -- 12 informational, declarado e
+          # medido com `zizmor 1.33.1 --offline --min-severity=low`: 0 findings.
+          # Qualquer novo achado low+ (ex.: artipacked, um checkout novo sem
+          # `persist-credentials: false`) volta a reprovar. Os audits ONLINE
+          # (ref-version-mismatch, impostor-commit) rodam com o token do job,
+          # que so tem `contents: read`.
+          min-severity: low
