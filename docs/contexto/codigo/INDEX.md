@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `455addf9d038f89e655e3f48fa5dac25231dc1e6` (2026-12-12T09:42:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee54cc878cf9ff1e69a44d5de9979f05bfd1dc49` (2026-12-12T12:35:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5236 |
 | arquivos_codigo | 3004 |
-| linhas_codigo | 581873 |
+| linhas_codigo | 581923 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -419,33 +419,33 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 10 — ex.: aplicar_medida_folha_ponto, cleanup_ciencia_rate_limits, complete_admission_esocial_event
 - componentes_orfaos: 22 — ex.: src/components/admissoes/ChipFiltroAuditoria.tsx, src/components/animate-ui/components/animate/tabs.tsx, src/components/calculadoraRescisao/FormularioRescisao.tsx
 - componentes_com_nome_duplicado: 23 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
-- scripts_orfaos: 1 — ex.: scripts/ratchet-edge-tests.mjs
+- scripts_orfaos: 0
 - env_usadas_nao_declaradas: 12 — ex.: CI, DEV, GITHUB_ACTIONS
 - ciclos_de_import: 3
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36193 nós · 82245 arestas · 3242 comunidades · grafo do commit `455addf9`
-- comunidades maiores: @tanstack/react-query (638), button.tsx (600), ref_node_fs (499), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (464), App.tsx (461), lucide-react (437), vitest (433), Plano Exaustivo de Correções e Melhorias — 100 Etapas (257), rateLimit.ts (219), @testing-library/user-event (215)
+- 36195 nós · 82247 arestas · 3318 comunidades · grafo do commit `ee54cc87`
+- comunidades maiores: react (534), 20260831_corrected_public.sql (492), canonical_schema.sql (480), lucide-react (464), cn (462), @tanstack/react-query (461), vitest (425), client.ts (422), useEmpresas (386), ref_node_fs (372), contract.ts (305), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (62)
 - .github/workflows/canonical-migrations.yml (35)
-- package.json (18)
+- package.json (19)
+- .github/workflows/ci.yml (12)
 - package-lock.json (12)
 - src/services/edgeFunctionsService.ts (12)
-- .github/workflows/ci.yml (11)
-- scripts/automation.config.json (10)
+- scripts/automation.config.json (11)
 - supabase/functions/external-db-bridge/validation.ts (10)
 - src/integrations/supabase/types.ts (9)
 - src/pages/LGPDPage.tsx (9)
-- src/pages/PontoPage.tsx (9)
 - supabase/config.toml (9)
 - supabase/functions/calcular-folha/index.ts (9)
-- docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (8)
 - src/pages/DashboardPage.tsx (8)
+- src/pages/PontoPage.tsx (8)
+- src/schemas/tableColumns.ts (8)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -499,6 +499,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `audit:ratchet-any-tests`: `node scripts/ratchet-any-tests.mjs`
 - `audit:ratchet-warnings`: `node scripts/ratchet-lint-warnings.mjs`
 - `audit:ratchet-weak`: `node scripts/ratchet-weak-assertions.mjs`
+- `audit:edge-tests`: `node scripts/ratchet-edge-tests.mjs`
+- `audit:sidecar`: `node scripts/audit-migration-sidecar.mjs`
 - `audit:types-drift`: `node scripts/audit-types-drift.mjs`
 - `audit:ledger`: `node scripts/audit-migrations-ledger.mjs --since=20261001`
 - `verificar:layout`: `node scripts/verificar-layout-protegido.mjs --sem-diff`
@@ -514,7 +516,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `typecheck:e2e`: `tsc --noEmit -p tsconfig.e2e.json`
 - `audit:edge-syntax`: `node scripts/audit-edge-syntax.mjs`
 - `typecheck:edge`: `bash scripts/typecheck-edge.sh`
-- `ci:verify`: `npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run lint:edge && npm run test:coverage`
+- `ci:verify`: `npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage`
 - `test`: `vitest`
 - `graph:update`: `graphify update .`
 - `graph:rebuild`: `graphify update . --force`
@@ -703,6 +705,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-12 `ee54cc8` chore(ci): liga os gates orfaos de sidecar (DB-16) e edge-tests (etapa 268) (#1459)
+- 2026-12-12 `5e97d39` fix(ci): tres gates de RLS reconhecem o leitor de servico dp_reader (#1462)
+- 2026-12-12 `03e43a3` fix(ci): E-077 reconhece eventos-inbox na allowlist de verify_jwt (#1461)
 - 2026-12-12 `455addf` fix(migrations): sidecar de admin_list_pii_access compara assinatura com nomes dos parametros (#1456)
 - 2026-12-12 `81dbdd2` fix(migrations): destrava o lote canônico — replay obsoleto removido e transação interna que quebrava a atomicidade (#14
 - 2026-12-12 `1a4bc1a` fix(migrations): sidecar de verificacao do mcp_query_sql somente-leitura (#1451)
@@ -715,9 +720,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `57a82b6` fix(e2e): mantém o evento mais recente da auditoria no dia corrente (#1441)
 - 2026-12-11 `77a8b16` fix(e2e): escopa botões de exportação no painel da auditoria (#1440)
 - 2026-12-11 `a057dc7` fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)
-- 2026-12-11 `2af9543` fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)
-- 2026-12-11 `b666a7f` fix(e2e): healthcheck por GET, dataset de premiações e papéis determinísticos (#1435)
-- 2026-12-11 `87e264a` fix(bridge): admite as 3 RPCs que a tela de telemetria e a avaliacao ja chamam (#1433)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "455addf9d038f89e655e3f48fa5dac25231dc1e6",
+  "commit": "ee54cc878cf9ff1e69a44d5de9979f05bfd1dc49",
   "branch": "main",
-  "data_commit": "2026-12-12T09:42:08-03:00",
+  "data_commit": "2026-12-12T12:35:42-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ee54cc8",
+    "data": "2026-12-12",
+    "assunto": "chore(ci): liga os gates orfaos de sidecar (DB-16) e edge-tests (etapa 268) (#1459)"
+   },
+   {
+    "sha": "5e97d39",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): tres gates de RLS reconhecem o leitor de servico dp_reader (#1462)"
+   },
+   {
+    "sha": "03e43a3",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): E-077 reconhece eventos-inbox na allowlist de verify_jwt (#1461)"
+   },
    {
     "sha": "455addf",
     "data": "2026-12-12",
@@ -116,28 +131,13 @@
     "sha": "79b7f74",
     "data": "2026-12-11",
     "assunto": "fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)"
-   },
-   {
-    "sha": "73a2a9d",
-    "data": "2026-12-11",
-    "assunto": "fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)"
-   },
-   {
-    "sha": "a9bf5bf",
-    "data": "2026-12-11",
-    "assunto": "feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)"
-   },
-   {
-    "sha": "1a6c7a8",
-    "data": "2026-12-11",
-    "assunto": "fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)"
    }
   ],
-  "arquivos_mudados_7d": 1666,
+  "arquivos_mudados_7d": 1664,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 475
+    "mudancas": 474
    },
    {
     "pasta": "src/services/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 112
+    "mudancas": 111
    },
    {
     "pasta": "src/components/avaliacao",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 99
+    "mudancas": 98
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "pasta": "src/pages/__tests__",
@@ -188,12 +188,12 @@
     "mudancas": 54
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/utils/__tests__",
     "mudancas": 50
    },
    {
-    "pasta": "src/utils/__tests__",
-    "mudancas": 50
+    "pasta": "src/components/dashboard",
+    "mudancas": 49
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 19
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
    },
    {
     "arquivo": "package-lock.json",
@@ -218,12 +222,8 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
@@ -238,10 +238,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 9
    },
@@ -250,16 +246,20 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/DashboardPage.tsx",
+    "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/audit-security-config.mjs",
+    "mudancas": 7
    },
    {
     "arquivo": "src/pages/AvaliacaoPage.tsx",
@@ -282,19 +282,19 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/audit-security-config.mjs",
+    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5236,
   "arquivos_codigo": 3004,
-  "linhas_codigo": 581873,
+  "linhas_codigo": 581923,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1072,15 +1072,15 @@
   },
   "scripts/audit-rls-least-privilege.mjs": {
    "arquivos": 1,
-   "linhas": 314
+   "linhas": 324
   },
   "scripts/audit-rls-pii.mjs": {
    "arquivos": 1,
-   "linhas": 349
+   "linhas": 367
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "arquivos": 1,
-   "linhas": 483
+   "linhas": 501
   },
   "scripts/audit-schema-drift.mjs": {
    "arquivos": 1,
@@ -1092,7 +1092,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 252
+   "linhas": 256
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
@@ -1543,7 +1543,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 35,
-  "arquivos_acima_500_linhas": 164
+  "arquivos_acima_500_linhas": 165
  },
  "todos": [
   {
@@ -1940,9 +1940,7 @@
    "ToastProvider",
    "Toaster"
   ],
-  "scripts_orfaos": [
-   "scripts/ratchet-edge-tests.mjs"
-  ],
+  "scripts_orfaos": [],
   "env_usadas_nao_declaradas": [
    "CI",
    "DEV",

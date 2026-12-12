@@ -1548,7 +1548,9 @@
     "GITHUB_BASE_REF",
     "SIDECAR_DESDE"
    ],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "audit:sidecar"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -1591,7 +1593,7 @@
   {
    "arquivo": "scripts/audit-rls-least-privilege.mjs",
    "descricao": "* Gate de menor privilégio em RLS.",
-   "linhas": 314,
+   "linhas": 324,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1608,7 +1610,7 @@
   {
    "arquivo": "scripts/audit-rls-pii.mjs",
    "descricao": "* Gate de regressão de RLS: políticas sobre tabelas com PII precisam",
-   "linhas": 349,
+   "linhas": 367,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1625,7 +1627,7 @@
   {
    "arquivo": "scripts/audit-rls-tenant-open.mjs",
    "descricao": "* Gate de regressão: política PERMISSIVA irrestrita sobre tabela multi-tenant.",
-   "linhas": 483,
+   "linhas": 501,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1674,7 +1676,7 @@
   {
    "arquivo": "scripts/audit-security-config.mjs",
    "descricao": "* E-077 · Gate estático de configuração de segurança (sem acesso a banco).",
-   "linhas": 252,
+   "linhas": 256,
    "env": [
     "EXTRA_ALLOWED_LOCAL_PORTS"
    ],
@@ -2471,9 +2473,11 @@
    "descricao": "* Edge Function nova não pode nascer sem teste — o número de funções sem",
    "linhas": 108,
    "env": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "audit:edge-tests"
+   ],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/ratchet-lint-warnings.mjs",
