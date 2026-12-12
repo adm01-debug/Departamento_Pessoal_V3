@@ -44,6 +44,15 @@ jobs:
           REQUIRE_LOGIN: '1'
         run: bash scripts/healthcheck.sh
 
+      - name: Canário pós-deploy em silêncio (etapa 272)
+        # post-deploy-smoke.yml é pulado quando o rótulo de ambiente da Vercel
+        # não casa, e antes NADA avisava: o notificador só reagia a run que
+        # falhou, não a run que não existiu. Aqui a ausência reprova.
+        env:
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/ci/canario-silencio.mjs
+
       - name: Abrir issue em caso de falha
         if: failure()
         env:

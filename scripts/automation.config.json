@@ -1853,6 +1853,46 @@
       "manual": ["node", "--test", "scripts/tests/healthcheck-bridge-cors.test.mjs"],
       "triggers": ["manual"],
       "reason": "Trava o contrato de CORS da bridge (W97) lendo scripts/healthcheck.sh; os testes rodam à parte do dispatcher e não entram em testSuites para não alterar o conjunto de suítes encadeadas ao runner."
+    },
+    {
+      "id": "legacy-audit-migration-sidecar",
+      "kind": "legacy",
+      "files": ["scripts/audit-migration-sidecar.mjs"],
+      "manual": ["node", "scripts/audit-migration-sidecar.mjs"],
+      "triggers": ["manual"],
+      "reason": "Etapa 288 (DB-16): migration nova sem o par .verify.sql reprova. Chamado literal: .github/workflows/canonical-migrations.yml (run: node scripts/audit-migration-sidecar.mjs). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-audit-migration-sidecar-test",
+      "kind": "legacy",
+      "files": ["scripts/audit-migration-sidecar.test.mjs"],
+      "manual": ["node", "--test", "scripts/audit-migration-sidecar.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "teste node --test do gate de sidecar de migration (Etapa 288 / DB-16); fora de testSuites para não alterar o conjunto de suítes encadeadas ao runner."
+    },
+    {
+      "id": "legacy-canario-silencio-272",
+      "kind": "legacy",
+      "files": ["scripts/ci/canario-silencio.mjs"],
+      "manual": ["node", "scripts/ci/canario-silencio.mjs"],
+      "triggers": ["manual"],
+      "reason": "Etapa 272: alarme de canário pós-deploy ausente. Chamado literal: .github/workflows/healthcheck.yml (run: node scripts/ci/canario-silencio.mjs). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-canario-silencio-272-unit",
+      "kind": "legacy",
+      "files": ["scripts/ci/canario-silencio.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/canario-silencio.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "teste node --test do alarme de canário pós-deploy (Etapa 272); fora de testSuites para não alterar o conjunto de suítes encadeadas ao runner."
+    },
+    {
+      "id": "legacy-ratchet-edge-tests",
+      "kind": "legacy",
+      "files": ["scripts/ratchet-edge-tests.mjs", "scripts/.edge-tests-baseline.json"],
+      "manual": ["node", "scripts/ratchet-edge-tests.mjs"],
+      "triggers": ["manual"],
+      "reason": "Ratchet do número de Edge Functions sem teste: só pode diminuir. Chamado literal: package.json (npm run audit:edge-tests-ratchet) e .github/workflows/ci.yml. O dispatcher não executa esta operação."
     }
   ],
   "ci": [
