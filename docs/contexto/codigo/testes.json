@@ -8861,11 +8861,11 @@
   {
    "arquivo": "src/services/__tests__/premiacoesService.test.ts",
    "tipo": "unit",
-   "linhas": 523,
+   "linhas": 567,
    "testa": [
     "src/services/premiacoesService.ts"
    ],
-   "casos": 36
+   "casos": 39
   },
   {
    "arquivo": "src/services/__tests__/provisaoService.test.ts",

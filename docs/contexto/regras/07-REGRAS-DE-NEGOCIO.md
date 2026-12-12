@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2af9543f01` · branch `main` · 2026-12-12 02:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a057dc7402` · branch `main` · 2026-12-12 03:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6177,7 +6177,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12595 testes em 1099 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12598 testes em 1099 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6199,9 +6199,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/cnabService.test.ts` | 57 | cnabService.getConfig · returns config when found · returns null when config not found · throws on DB error … |
 | `src/calculators/__tests__/scenarios.test.ts` | 55 | Simulação — INSS (progressivo 2026, teto R$ 8.475,55) · zero e negativos retornam 0 · NaN não propaga (robustez) · piso (salário mínimo 1518) => 113,85 … |
 | `src/hooks/__tests__/useTabelasReferencia.test.ts` | 54 | useNacionalidades · calls listarNacionalidades · useTiposDesligamento · calls listarTiposDesligamento and returns data … |
+| `src/services/__tests__/premiacoesService.test.ts` | 53 | premiacoesService.listarCampanhas · returns campanhas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/feriasService.test.ts` | 52 | feriasService.listSolicitacoes · returns data and count from supabase · returns empty data when supabase returns null · filters by empresa_id when provided … |
 | `src/components/__tests__/InlineTabs.test.tsx` | 51 | PreferenciasTab · renders Preferências de Interface title · renders Modo Escuro switch label · renders Salvar Alterações button … |
-| `src/services/__tests__/premiacoesService.test.ts` | 50 | premiacoesService.listarCampanhas · returns campanhas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/components/__tests__/NineBoxConsolidacao.test.tsx` | 48 | consolidação — escala e validação das notas · aceita apenas notas dentro da escala 1–5 e isola o resto · nota fora da escala não classifica e é contada como problema de dado · consolidação — cenários de avaliação por colaborador … |
 | `src/components/__tests__/OrganogramaNode.test.tsx` | 48 | OrganogramaNode · renders department name · shows colaborador count · pluralizes colaborador count correctly … |
 | `src/components/horas-extras/__tests__/horasExtrasComum.test.ts` | 45 | horasExtrasComum — horas · formata horas decimais como h/min (2.5 → 2h30) · aceita string com vírgula (o formulário digita 3,5) · devolve travessão para valor ausente ou inválido … |

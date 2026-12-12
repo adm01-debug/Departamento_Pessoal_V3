@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2af9543f012f5693ff72d9441b4a08d9d5a94199",
+  "sha": "a057dc7402817f8e8de7d021ab6c5095b42fa49a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 02:47 UTC",
+  "generated_at": "2026-12-12 03:13 UTC",
   "files_total": 5249,
   "code_files": 4542,
-  "code_lines": 673186
+  "code_lines": 673286
  },
  "version": "1.3.2",
- "facts_hash": "0df202759fd1e75d",
+ "facts_hash": "caca6bf792c558c0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112736,7 +112736,7 @@
   {
    "module": "src/services",
    "files": 242,
-   "lines": 50889,
+   "lines": 50989,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -231633,6 +231633,18 @@
    {
     "file": "src/services/__tests__/premiacoesService.test.ts",
     "name": "returns auditoria records filtradas por tenant (ids de pagamento da empresa)"
+   },
+   {
+    "file": "src/services/__tests__/premiacoesService.test.ts",
+    "name": "normaliza TG_TABLE_NAME/TG_OP gravados pelo trigger"
+   },
+   {
+    "file": "src/services/__tests__/premiacoesService.test.ts",
+    "name": "inclui evento de campanha somente quando a campanha é da empresa"
+   },
+   {
+    "file": "src/services/__tests__/premiacoesService.test.ts",
+    "name": "descarta evento de tabela não mapeada na trilha"
    },
    {
     "file": "src/services/__tests__/premiacoesService.test.ts",
@@ -370715,7 +370727,7 @@
   },
   "src/services/premiacoesService.ts": {
    "path": "src/services/premiacoesService.ts",
-   "lines": 456,
+   "lines": 512,
    "exports": [
     "const PERIODO_SEM_DATA",
     "interface CenarioROIInput",
@@ -370779,6 +370791,10 @@
     },
     {
      "table": "premiacoes_auditoria",
+     "op": "select"
+    },
+    {
+     "table": "premiacoes_campanhas",
      "op": "select"
     },
     {
@@ -374665,7 +374681,7 @@
   },
   "src/services/__tests__/premiacoesService.test.ts": {
    "path": "src/services/__tests__/premiacoesService.test.ts",
-   "lines": 523,
+   "lines": 567,
    "is_test": true,
    "rule_comments": [
     "* Builder mínimo com `range` que resolve uma página diferente por chamada. */"
@@ -374704,6 +374720,9 @@
     "throws when fetch fails",
     "premiacoesService.listarAuditoria",
     "returns auditoria records filtradas por tenant (ids de pagamento da empresa)",
+    "normaliza TG_TABLE_NAME/TG_OP gravados pelo trigger",
+    "inclui evento de campanha somente quando a campanha é da empresa",
+    "descarta evento de tabela não mapeada na trilha",
     "filtra fora auditoria de pagamentos de OUTRA empresa",
     "filters by entidade_id when provided",
     "premiacoesService.salvarCenarioROI",
@@ -400200,10 +400219,20 @@
   }
  },
  "git": {
-  "sha": "2af9543f012f5693ff72d9441b4a08d9d5a94199",
+  "sha": "a057dc7402817f8e8de7d021ab6c5095b42fa49a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a057dc7",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)",
+    "files": [
+     "src/services/__tests__/premiacoesService.test.ts",
+     "src/services/premiacoesService.ts"
+    ]
+   },
    {
     "sha": "2af9543",
     "date": "2026-12-11",
@@ -400593,27 +400622,24 @@
      "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
      "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql"
     ]
-   },
-   {
-    "sha": "83c090a",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): revoga TRUNCATE de anon e authenticated em todas as tabelas de public (#1398)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261209220000_revoke_truncate_anon_authenticated.sql",
-     "supabase/migrations/20261209220000_revoke_truncate_anon_authenticated.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    8
+    7
+   ],
+   [
+    "src/services/premiacoesService.ts",
+    2
    ],
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/services/__tests__/premiacoesService.test.ts",
+    1
    ],
    [
     "e2e/authenticated/post-cutover-smoke.spec.ts",
@@ -400621,10 +400647,6 @@
    ],
    [
     "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-    1
-   ],
-   [
-    "src/services/premiacoesService.ts",
     1
    ],
    [
@@ -400681,10 +400703,6 @@
    ],
    [
     ".gitignore",
-    1
-   ],
-   [
-    "scripts/audit-edge-audit-log-contract.mjs",
     1
    ]
   ]

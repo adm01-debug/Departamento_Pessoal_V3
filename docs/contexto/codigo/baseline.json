@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2af9543f012f5693ff72d9441b4a08d9d5a94199",
+  "commit": "a057dc7402817f8e8de7d021ab6c5095b42fa49a",
   "branch": "main",
-  "data_commit": "2026-12-11T23:39:08-03:00",
+  "data_commit": "2026-12-11T23:47:14-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a057dc7",
+    "data": "2026-12-11",
+    "assunto": "fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)"
+   },
    {
     "sha": "2af9543",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "95182bf",
     "data": "2026-12-11",
     "assunto": "fix(db): corrige colisao de versao no ledger + 2 migrations fantasma nunca aplicadas (rate limit RPC, upload RH de admis"
-   },
-   {
-    "sha": "424ca09",
-    "data": "2026-12-11",
-    "assunto": "fix(dp): repara afastamento/telemetria/buckets ausentes apesar do ledger (resgate #1334) (#1405)"
    }
   ],
-  "arquivos_mudados_7d": 1658,
+  "arquivos_mudados_7d": 1659,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 165
+    "mudancas": 166
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5231,
   "arquivos_codigo": 3001,
-  "linhas_codigo": 581572,
+  "linhas_codigo": 581672,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 50889
+   "linhas": 50989
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1543,7 +1543,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 35,
-  "arquivos_acima_500_linhas": 163
+  "arquivos_acima_500_linhas": 164
  },
  "todos": [
   {
