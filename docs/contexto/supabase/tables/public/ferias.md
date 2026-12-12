@@ -92,7 +92,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | chk_ferias_periodo_coerente | CHECK | `CHECK (data_inicio IS NULL OR data_fim IS NULL OR data_fim >= data_inicio) NOT VALID` |  |  | não |
-| chk_ferias_status | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['solicitada'::text, 'em_analise'::text, 'pendente_aprovacao'::text, 'aprovada'::text, 'rejeitada'::text, 'cancelada'::text, 'agendada'::text, 'em_gozo'::text, 'concluida'::text, 'vencida'::text]))) NOT VALID` |  |  | não |
+| chk_ferias_status | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['solicitada'::text, 'em_analise'::text, 'pendente_aprovacao'::text, 'aprovada'::text, 'rejeitada'::text, 'cancelada'::text, 'agendada'::text, 'em_gozo'::text, 'concluida'::text, 'vencida'::text])))` |  |  | sim |
 | ferias_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | ferias_datas_coerentes | CHECK | `CHECK (data_fim >= data_inicio)` |  |  | sim |
 | ferias_dias_abono_clt | CHECK | `CHECK (dias_abono >= 0 AND dias_abono <= 10)` |  |  | sim |
@@ -179,6 +179,7 @@
 | trg_audit_delete_ferias | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
 | trg_enforce_ferias_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_ferias_hash |
 | trg_ferias_bloquear_aprovacao_rh_sem_rh | BEFORE | UPDATE | ROW | enabled | public.ferias_bloquear_aprovacao_rh_sem_rh |
+| trg_ferias_exigir_vinculo_ativo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.ferias_exigir_vinculo_ativo |
 | trg_ferias_gerar_rubricas | AFTER | UPDATE | ROW | enabled | public.trg_ferias_gerar_rubricas |
 | trg_ferias_validar_aquisitivo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.trg_ferias_validar_aquisitivo |
 | trg_ferias_validar_inicio | BEFORE | INSERT OR UPDATE | ROW | enabled | public.trg_ferias_validar_inicio |

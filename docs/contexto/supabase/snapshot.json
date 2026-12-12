@@ -84,7 +84,7 @@
         "type": "date"
       },
       {
-        "comment": null,
+        "comment": "pendente | aprovado | rejeitado | pago | cancelado (cancelado = aprovado desfeito antes do pagamento; o cálculo da folha não lê).",
         "default": "'pendente'::text",
         "generated": null,
         "identity": null,
@@ -48661,6 +48661,71 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "qa148_backfill_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tabela",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "qa148_backfill_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registro_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "qa148_backfill_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id_novo",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "qa148_backfill_log",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aplicado_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "qa148_backfill_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "query_telemetry",
         "type": "uuid"
       },
@@ -69147,7 +69212,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'rejeitado'::text, 'pago'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'rejeitado'::text, 'pago'::text, 'cancelado'::text]))",
         "name": "adiantamentos_salariais_status_check",
         "on_delete": null,
         "on_update": null,
@@ -69978,7 +70043,7 @@
           "acao"
         ],
         "deferrable": false,
-        "definition": "CHECK (acao = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text, 'PAYROLL_CALC'::text, 'PAYROLL_CALC_BLOCKED'::text, 'PAYROLL_CLOSE'::text, 'PAYROLL_REOPEN'::text, 'FERIAS_CALC'::text, 'FERIAS_CANCEL'::text, 'RESCISAO_CALC'::text, 'PROVISOES_CALC'::text, 'ESOCIAL_SEND'::text, 'DECIMO_CALC'::text, 'IDEMPOTENCY_REPLAY'::text, 'IDEMPOTENCY_CONFLICT'::text, 'BACKUP_CREATED'::text, 'BACKUP_FAILED'::text, 'CLOSE'::text, 'REOPEN'::text, 'BACKUP_RUN'::text, 'SYSTEM_ACTION'::text, 'AUTH_ACTION'::text, 'EXPORT'::text, 'IMPORT'::text, 'VISUALIZACAO'::text, 'EXECUTE_CALC'::text, 'SIGN'::text, 'STATUS_CHANGE'::text, 'AUTO_PURGE'::text, 'CALCULATE'::text, 'TERMINATION_CALC'::text, 'FOLHA_PROCESS'::text, 'FOLHA_CLOSE'::text, 'FOLHA_REOPEN'::text, 'FOLHA_REPROCESS'::text, 'ENVIO_IA'::text]))",
+        "definition": "CHECK (acao = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text, 'PAYROLL_CALC'::text, 'PAYROLL_CALC_BLOCKED'::text, 'PAYROLL_CLOSE'::text, 'PAYROLL_REOPEN'::text, 'FERIAS_CALC'::text, 'FERIAS_CANCEL'::text, 'RESCISAO_CALC'::text, 'PROVISOES_CALC'::text, 'ESOCIAL_SEND'::text, 'DECIMO_CALC'::text, 'IDEMPOTENCY_REPLAY'::text, 'IDEMPOTENCY_CONFLICT'::text, 'BACKUP_CREATED'::text, 'BACKUP_FAILED'::text, 'CLOSE'::text, 'REOPEN'::text, 'BACKUP_RUN'::text, 'SYSTEM_ACTION'::text, 'AUTH_ACTION'::text, 'EXPORT'::text, 'IMPORT'::text, 'VISUALIZACAO'::text, 'EXECUTE_CALC'::text, 'SIGN'::text, 'STATUS_CHANGE'::text, 'AUTO_PURGE'::text, 'ENVIO_IA'::text]))",
         "name": "audit_log_acao_check",
         "on_delete": null,
         "on_update": null,
@@ -79672,7 +79737,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['solicitada'::text, 'em_analise'::text, 'pendente_aprovacao'::text, 'aprovada'::text, 'rejeitada'::text, 'cancelada'::text, 'agendada'::text, 'em_gozo'::text, 'concluida'::text, 'vencida'::text]))) NOT VALID",
+        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['solicitada'::text, 'em_analise'::text, 'pendente_aprovacao'::text, 'aprovada'::text, 'rejeitada'::text, 'cancelada'::text, 'agendada'::text, 'em_gozo'::text, 'concluida'::text, 'vencida'::text])))",
         "name": "chk_ferias_status",
         "on_delete": null,
         "on_update": null,
@@ -79682,7 +79747,7 @@
         "schema": "public",
         "table": "ferias",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -88524,6 +88589,23 @@
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
+        "name": "qa148_backfill_log_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "qa148_backfill_log",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
         "name": "query_telemetry_pkey",
         "on_delete": null,
         "on_update": null,
@@ -94403,11 +94485,9 @@
           "views": []
         },
         "comment": null,
-        "config": [
-          "search_path=public, extensions"
-        ],
+        "config": null,
         "definition": null,
-        "definition_sha": "fc62b2c71c099b6a",
+        "definition_sha": "6de6a741aac5598d",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": true,
@@ -94651,9 +94731,13 @@
             {
               "file": "src/pages/UsuariosPage.tsx",
               "hits": 1
+            },
+            {
+              "file": "src/services/lgpd/trilhaAcessoPiiService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -94854,9 +94938,17 @@
             {
               "file": "supabase/migrations/20261203160000_admissao_documento_upload_rh.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -96269,6 +96361,181 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_empresa_id uuid, p_data date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/calendario-api/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [
+            "public.calendario_horas_uteis_entre",
+            "public.calendario_somar_horas_uteis"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RB-005/DEC-02: seg–sex, fora dos feriados nacionais de data fixa (eh_dia_util_br) e dos feriados cadastrados da empresa ou globais.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "547d875ca4c6ec22",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "calendario_eh_dia_util",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_empresa_id uuid, p_de date, p_ate date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/calendario-api/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RB-005/DEC-02: dias sem expediente entre p_de e p_ate (máx. 1100 dias): feriados cadastrados da empresa e globais + nacionais de data fixa. Dia útil = seg–sex fora desta lista.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "4f138ae79b1883d9",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "calendario_feriados",
+        "owner": "postgres",
+        "returns": "TABLE(data date, descricao text, tipo text, uf text, cidade text, origem text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_empresa_id uuid, p_inicio timestamp with time zone, p_fim timestamp with time zone, p_expediente_inicio time without time zone, p_expediente_fim time without time zone, p_fuso text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/calendario-api/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RB-005/DEC-02: horas úteis entre p_inicio e p_fim (negativo se p_fim < p_inicio), mesmo expediente e feriados de calendario_somar_horas_uteis.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "d63cde7df2e8074b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "calendario_horas_uteis_entre",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_empresa_id uuid, p_inicio timestamp with time zone, p_horas numeric, p_expediente_inicio time without time zone, p_expediente_fim time without time zone, p_fuso text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/calendario-api/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RB-005/DEC-02: prazo = p_inicio + p_horas úteis (expediente padrão 08:00–18:00 seg–sex, America/Sao_Paulo; feriados de calendario_eh_dia_util). Prazo que termina no fim do expediente fica no fim do expediente.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "a9d1a15e77da65a1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "calendario_somar_horas_uteis",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_email text",
         "callers": {
           "code": [
@@ -96480,7 +96747,7 @@
         ],
         "definition": null,
         "definition_sha": "e350a9eb3528f340",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -98660,9 +98927,29 @@
             {
               "file": "supabase/migrations/20260912150000_p0_secdef_search_path.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209210000_dp_autorizacao_por_papel.sql",
+              "hits": 19
+            },
+            {
+              "file": "supabase/migrations/20261209210000_dp_autorizacao_por_papel.verify.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261209235000_dp_governanca_dados_escrita_dpo.sql",
+              "hits": 21
+            },
+            {
+              "file": "supabase/migrations/20261209235000_dp_governanca_dados_escrita_dpo.verify.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261210003000_dp_mcp_config_view_segura.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.dp_require_role"
@@ -99218,9 +99505,13 @@
             {
               "file": "supabase/functions/_shared/rateLimit.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -99348,6 +99639,7 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.calendario_eh_dia_util",
             "public.deadline_legal_pagamento_ferias"
           ],
           "triggers": [],
@@ -99430,6 +99722,7 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
+            "public.calendario_feriados",
             "public.eh_dia_util_br"
           ],
           "triggers": [],
@@ -99654,9 +99947,13 @@
             {
               "file": "supabase/migrations/20260731151103_1b52d4b0-1caa-4e4f-971d-8125cf1c2d6e.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.trg_medida_esocial_on_aplicada"
@@ -100147,9 +100444,13 @@
             {
               "file": "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.verify.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -100403,6 +100704,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "ferias_bloquear_aprovacao_rh_sem_rh",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.ferias.trg_ferias_exigir_vinculo_ativo"
+          ],
+          "views": []
+        },
+        "comment": "Etapa 138 (RN-21): trava de ultima linha em public.ferias -- bloqueia INSERT/UPDATE para colaborador desligado, exceto cancelamento. Reforca em nivel de banco o que feriasService.exigirVinculoAtivo ja garante no servico.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5fd5ba222de8d69e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ferias_exigir_vinculo_ativo",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -100810,9 +101148,13 @@
             {
               "file": "supabase/migrations/20261013130000_fix_broken_cron_jobs.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -101686,9 +102028,13 @@
             {
               "file": "supabase/migrations/20261012130000_rotinas_agendadas_falhando.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -102360,9 +102706,13 @@
             {
               "file": "src/services/auditoriaService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -102567,9 +102917,13 @@
             {
               "file": "supabase/migrations/20261203340000_colaboradores_leitura_por_papel.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.sql",
+              "hits": 15
             }
           ],
-          "code_total_files": 29,
+          "code_total_files": 30,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -103255,7 +103609,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 99,
+          "code_total_files": 101,
           "cron": [],
           "db": [
             "public.aplicar_medida_folha_ponto",
@@ -103268,6 +103622,7 @@
             "public.finalizar_feedback_base",
             "public.get_empresa_admin_ids",
             "public.listar_historico_feedback",
+            "public.medidas_analytics_reincidencia",
             "public.pcs_pode_ver_plano",
             "public.pertence_a_empresa",
             "public.pode_aprovar_colaborador",
@@ -103631,7 +103986,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 86,
+          "code_total_files": 90,
           "cron": [],
           "db": [
             "public._is_admin_bypass",
@@ -104407,7 +104762,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 83,
+          "code_total_files": 85,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -105019,20 +105374,28 @@
             {
               "file": "supabase/migrations/20260924230000_p0_secdef_revoke_public_grant.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Somente-leitura desde 20261210233000. O ramo de escrita foi removido e a transacao e marcada read-only: escrita neste banco passa pelo canonical-migrations.yml. Objeto criado fora do fluxo de migrations; versionado aqui para parar de ser orfao.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0b1f2fe61d752057",
+        "definition_sha": "350eeb3f4896ada6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -105440,9 +105803,13 @@
             {
               "file": "supabase/migrations/20260731151103_1b52d4b0-1caa-4e4f-971d-8125cf1c2d6e.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -105453,7 +105820,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a99f604ba8d48c04",
+        "definition_sha": "b1f76566c2be8ea9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -105677,9 +106044,17 @@
             {
               "file": "supabase/functions/pagar-desligamento/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.verify.sql",
+              "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -106211,7 +106586,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 30,
+          "code_total_files": 34,
           "cron": [],
           "db": [
             "public.clinicas_proximas",
@@ -106314,9 +106689,17 @@
             {
               "file": "supabase/migrations/20261115150000_ninebox_canoniza_funcoes_do_canonico.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207090000_rpc_pode_aprovar_colaboradores_lote.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207090000_rpc_pode_aprovar_colaboradores_lote.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 18,
           "cron": [],
           "db": [
             "public.decidir_aprovacao_gestor",
@@ -106906,7 +107289,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 60,
+          "code_total_files": 64,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -106999,9 +107382,13 @@
             {
               "file": "supabase/migrations/20261124090000_pagar_desligamento_etapa_concluido.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.pagar_desligamento",
@@ -107753,6 +108140,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "processar_auditoria_premiacao",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.profiles.trg_profiles_congela_colunas_privilegiadas"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "739f279354623629",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "profiles_congela_colunas_privilegiadas",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -108820,9 +109244,13 @@
             {
               "file": "supabase/migrations/20261012130000_rotinas_agendadas_falhando.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -109012,9 +109440,13 @@
             {
               "file": "supabase/migrations/20261125140000_backup_logs_revoke_anon_e_tenant_real.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -109089,7 +109521,7 @@
         ],
         "definition": null,
         "definition_sha": "16f7cf136ba762af",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
@@ -109152,7 +109584,7 @@
         ],
         "definition": null,
         "definition_sha": "83e13a7b70be5b54",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -109212,9 +109644,17 @@
             {
               "file": "src/services/piiAccessLogService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -109388,9 +109828,13 @@
             {
               "file": "supabase/migrations/20260805000000_p0_005_auditoria_via_rpc.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -110181,9 +110625,17 @@
             {
               "file": "src/services/folhaPagamentoService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql",
+              "hits": 14
+            },
+            {
+              "file": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -110224,9 +110676,17 @@
             {
               "file": "supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113014,7 +113474,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 69,
+          "code_total_files": 71,
           "cron": [],
           "db": [],
           "triggers": [
@@ -113299,7 +113759,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 44,
+          "code_total_files": 45,
           "cron": [],
           "db": [
             "public.admissao_anexar_documento_rh",
@@ -113365,9 +113825,13 @@
             {
               "file": "supabase/migrations/20261203200000_storage_higiene_buckets.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261206050000_admin_list_pii_access.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113399,6 +113863,10 @@
           "code": [
             {
               "file": "scripts/audit-migration-style.mjs",
+              "hits": 1
+            },
+            {
+              "file": "scripts/audit-rls-tenant-open.mjs",
               "hits": 1
             },
             {
@@ -113458,7 +113926,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 16,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -122203,6 +122671,18 @@
           "grantee": "dp_mcp_role",
           "privileges": "SELECT",
           "schema": "public",
+          "table": "qa148_backfill_log"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "qa148_backfill_log"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
           "table": "query_telemetry"
         },
         {
@@ -127112,6 +127592,20 @@
       },
       {
         "columns": [
+          "empresa_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_banco_horas_config_empresa ON public.banco_horas_config USING btree (empresa_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_banco_horas_config_empresa",
+        "predicate": null,
+        "schema": "public",
+        "table": "banco_horas_config"
+      },
+      {
+        "columns": [
           "colaborador_id",
           "data",
           "ordem"
@@ -130701,6 +131195,21 @@
         "predicate": null,
         "schema": "public",
         "table": "dados_estrangeiro"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "competencia"
+        ],
+        "definition": "CREATE UNIQUE INDEX dctfweb_declaracoes_competencia_uidx ON public.dctfweb_declaracoes USING btree (empresa_id, competencia) WHERE (status = ANY (ARRAY['pendente'::text, 'gerada'::text, 'transmitida'::text]))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "dctfweb_declaracoes_competencia_uidx",
+        "predicate": "(status = ANY (ARRAY['pendente'::text, 'gerada'::text, 'transmitida'::text]))",
+        "schema": "public",
+        "table": "dctfweb_declaracoes"
       },
       {
         "columns": [
@@ -135560,6 +136069,22 @@
         "predicate": null,
         "schema": "public",
         "table": "guias_fgts"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "competencia",
+          "tipo"
+        ],
+        "definition": "CREATE UNIQUE INDEX guias_fgts_digital_competencia_tipo_uidx ON public.guias_fgts_digital USING btree (empresa_id, competencia, tipo) WHERE (status IS DISTINCT FROM 'cancelada'::text)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "guias_fgts_digital_competencia_tipo_uidx",
+        "predicate": "(status IS DISTINCT FROM 'cancelada'::text)",
+        "schema": "public",
+        "table": "guias_fgts_digital"
       },
       {
         "columns": [
@@ -141045,6 +141570,20 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX qa148_backfill_log_pkey ON public.qa148_backfill_log USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "qa148_backfill_log_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "qa148_backfill_log"
+      },
+      {
+        "columns": [
           "created_at"
         ],
         "definition": "CREATE INDEX idx_query_telemetry_created_at ON public.query_telemetry USING btree (created_at DESC)",
@@ -145437,6 +145976,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.qa148_backfill_log",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.report_dispatch_attempts",
         "severity": "MÉDIA"
       },
@@ -147904,24 +148449,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.solicitacoes_ajuste_ponto.solicitacoes_ajuste_ponto_tenant_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.solicitacoes_ajuste_ponto.solicitacoes_delete_policy",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.solicitacoes_ajuste_ponto.solicitacoes_select_policy",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.solicitacoes_ajuste_ponto.solicitacoes_update_policy",
         "severity": "BAIXA"
       },
       {
@@ -154637,6 +155164,12 @@
         "version": "20261123180000"
       },
       {
+        "name": "pagar_desligamento_etapa_concluido",
+        "statements": 1,
+        "statements_sha": "5cc5e3696fd5116d",
+        "version": "20261124090000"
+      },
+      {
         "name": "dreno_search_path_extensao",
         "statements": 1,
         "statements_sha": "1976ef9480717f03",
@@ -154713,6 +155246,282 @@
         "statements": 1,
         "statements_sha": "03939e0868c45782",
         "version": "20261126163000"
+      },
+      {
+        "name": "ponto_compliance_usa_config",
+        "statements": 1,
+        "statements_sha": "5ca57186c4c7e62b",
+        "version": "20261128130000"
+      },
+      {
+        "name": "folha_automatica_parametros",
+        "statements": 1,
+        "statements_sha": "b7f33040d3533adc",
+        "version": "20261128140000"
+      },
+      {
+        "name": "fecha_escalada_role_display_lockout",
+        "statements": 1,
+        "statements_sha": "7ac676b97666a0a8",
+        "version": "20261129140000"
+      },
+      {
+        "name": "ferias_status_ciclo_de_vida_coerente",
+        "statements": 1,
+        "statements_sha": "ba6ed3d7e1f41df9",
+        "version": "20261201143000"
+      },
+      {
+        "name": "adiantamento_status_cancelado",
+        "statements": 1,
+        "statements_sha": "d2a8ecd78492dcec",
+        "version": "20261203100000"
+      },
+      {
+        "name": "storage_drop_policies_sem_escopo",
+        "statements": 1,
+        "statements_sha": "48eb096533498e11",
+        "version": "20261203150000"
+      },
+      {
+        "name": "admissao_documento_path_por_empresa",
+        "statements": 1,
+        "statements_sha": "070a6ebf81b6a7b2",
+        "version": "20261203160000"
+      },
+      {
+        "name": "storage_ponto_biometria_escopo",
+        "statements": 1,
+        "statements_sha": "a953bfcb65219332",
+        "version": "20261203170000"
+      },
+      {
+        "name": "storage_reconciliar_policies_documentos",
+        "statements": 1,
+        "statements_sha": "1c57079053789311",
+        "version": "20261203180000"
+      },
+      {
+        "name": "storage_contratacao_curriculos_escopo",
+        "statements": 1,
+        "statements_sha": "78c44baabbd818db",
+        "version": "20261203190000"
+      },
+      {
+        "name": "storage_higiene_buckets",
+        "statements": 1,
+        "statements_sha": "7fab6e46de0b406d",
+        "version": "20261203200000"
+      },
+      {
+        "name": "esocial_transmissao_logs_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "9e662027ba4269d6",
+        "version": "20261203210000"
+      },
+      {
+        "name": "fgts_digital_logs_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "1615e9d4aaaa0fb9",
+        "version": "20261203210100"
+      },
+      {
+        "name": "recrutamento_agendamentos_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "02a654bc300e3e2d",
+        "version": "20261203210200"
+      },
+      {
+        "name": "sst_programas_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "1a43d444cc170e40",
+        "version": "20261203210300"
+      },
+      {
+        "name": "sst_riscos_ambientais_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "0303fa0e37541d9e",
+        "version": "20261203210400"
+      },
+      {
+        "name": "whatsapp_templates_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "ccc377383c0f4059",
+        "version": "20261203210500"
+      },
+      {
+        "name": "whatsapp_mensagens_logs_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "01f65e3d57fb0ad4",
+        "version": "20261203210600"
+      },
+      {
+        "name": "treinamento_certificados_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "66b42557ae25be1d",
+        "version": "20261203210700"
+      },
+      {
+        "name": "sst_incidentes_extintores_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "a29bf65dcdebb239",
+        "version": "20261203220000"
+      },
+      {
+        "name": "drop_policy_logs_sistema_user_metadata",
+        "statements": 1,
+        "statements_sha": "374f1b4fd36d609f",
+        "version": "20261203230000"
+      },
+      {
+        "name": "revoke_insert_telemetria_antifraude",
+        "statements": 1,
+        "statements_sha": "388bd05c84eb7617",
+        "version": "20261203231000"
+      },
+      {
+        "name": "sou_o_colaborador_e_espelhos_assinados",
+        "statements": 1,
+        "statements_sha": "8c7deabd6e3e7ee3",
+        "version": "20261203240000"
+      },
+      {
+        "name": "revoke_explicito_tabelas_sem_policy",
+        "statements": 1,
+        "statements_sha": "e9a70b17ce0b91a4",
+        "version": "20261203250000"
+      },
+      {
+        "name": "ponto_rep_processar_dias_por_empresa",
+        "statements": 1,
+        "statements_sha": "a9892e5a48a35fd6",
+        "version": "20261203260000"
+      },
+      {
+        "name": "esocial_eventos_check_tipo",
+        "statements": 1,
+        "statements_sha": "a7cec00da603486d",
+        "version": "20261203270000"
+      },
+      {
+        "name": "admissao_tokens_hash_uso_unico",
+        "statements": 1,
+        "statements_sha": "4db991952f22ac04",
+        "version": "20261203280000"
+      },
+      {
+        "name": "whatsapp_config_api_key_cifrada",
+        "statements": 1,
+        "statements_sha": "79011a9225d79d19",
+        "version": "20261203290000"
+      },
+      {
+        "name": "auditoria_logs_mascarar_pii",
+        "statements": 1,
+        "statements_sha": "28598f57f5949e8f",
+        "version": "20261203300000"
+      },
+      {
+        "name": "revoke_execute_purge_old_records",
+        "statements": 1,
+        "statements_sha": "7751b78731f2f29e",
+        "version": "20261203310000"
+      },
+      {
+        "name": "pin_quiosque_escopo_e_auditoria_nao_silenciosa",
+        "statements": 1,
+        "statements_sha": "e0e32e210e6869f5",
+        "version": "20261203320000"
+      },
+      {
+        "name": "colaboradores_projecao_pii_por_papel",
+        "statements": 1,
+        "statements_sha": "fe3c4adf385c17a1",
+        "version": "20261203330000"
+      },
+      {
+        "name": "colaboradores_leitura_por_papel",
+        "statements": 1,
+        "statements_sha": "3ea97d78d3546416",
+        "version": "20261203340000"
+      },
+      {
+        "name": "admin_remove_user_role",
+        "statements": 1,
+        "statements_sha": "a99f42fa859a1891",
+        "version": "20261204090000"
+      },
+      {
+        "name": "cron_desduplicacao",
+        "statements": 1,
+        "statements_sha": "524c04b3053fb96c",
+        "version": "20261204100000"
+      },
+      {
+        "name": "empresa_id_backfill",
+        "statements": 1,
+        "statements_sha": "3c39646811e4263c",
+        "version": "20261204101000"
+      },
+      {
+        "name": "guias_unique_competencia",
+        "statements": 1,
+        "statements_sha": "705cf402d87d9c8d",
+        "version": "20261204102000"
+      },
+      {
+        "name": "pdi_progresso",
+        "statements": 1,
+        "statements_sha": "a89ec04245509a06",
+        "version": "20261205090000"
+      },
+      {
+        "name": "medida_ciencia_ip_do_gateway",
+        "statements": 1,
+        "statements_sha": "a24adc70e42e2c81",
+        "version": "20261205091000"
+      },
+      {
+        "name": "audit_log_acao_envio_ia",
+        "statements": 1,
+        "statements_sha": "b70cac4049b7cd2b",
+        "version": "20261205092000"
+      },
+      {
+        "name": "banco_horas_config_empresa_unica",
+        "statements": 1,
+        "statements_sha": "bcd58dec63a8337b",
+        "version": "20261206230000"
+      },
+      {
+        "name": "calendario_dias_e_horas_uteis",
+        "statements": 1,
+        "statements_sha": "b65dfa2e3086a0a6",
+        "version": "20261207120000"
+      },
+      {
+        "name": "medidas_analytics_reincidencia_tenant_scope",
+        "statements": 1,
+        "statements_sha": "a379ed94c66cd8c3",
+        "version": "20261210060000"
+      },
+      {
+        "name": "mcp_query_sql_somente_leitura",
+        "statements": 1,
+        "statements_sha": "1aac7f941ae52bc0",
+        "version": "20261210233000"
+      },
+      {
+        "name": "ferias_exigir_vinculo_ativo",
+        "statements": 1,
+        "statements_sha": "2763df7cf5473047",
+        "version": "20261211080000"
+      },
+      {
+        "name": "ferias_regulariza_status_pendente_legado",
+        "statements": 1,
+        "statements_sha": "f9d6cd3c15a65c0c",
+        "version": "20261211100000"
       }
     ],
     "policies": [
@@ -161316,42 +162125,6 @@
         "table": "solicitacoes_ajuste_ponto",
         "using": "((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) OR is_admin(auth.uid()))",
         "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "solicitacoes_delete_policy",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "solicitacoes_ajuste_ponto",
-        "using": "(( SELECT profiles.role_display\n   FROM profiles\n  WHERE (profiles.user_id = auth.uid())\n LIMIT 1) = ANY (ARRAY['admin'::text, 'gestor'::text]))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "solicitacoes_select_policy",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "solicitacoes_ajuste_ponto",
-        "using": "(( SELECT profiles.role_display\n   FROM profiles\n  WHERE (profiles.user_id = auth.uid())\n LIMIT 1) = ANY (ARRAY['admin'::text, 'gestor'::text]))",
-        "with_check": null
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "solicitacoes_update_policy",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "solicitacoes_ajuste_ponto",
-        "using": "(( SELECT profiles.role_display\n   FROM profiles\n  WHERE (profiles.user_id = auth.uid())\n LIMIT 1) = ANY (ARRAY['admin'::text, 'gestor'::text]))",
-        "with_check": "(( SELECT profiles.role_display\n   FROM profiles\n  WHERE (profiles.user_id = auth.uid())\n LIMIT 1) = ANY (ARRAY['admin'::text, 'gestor'::text]))"
       },
       {
         "cmd": "ALL",
@@ -168754,6 +169527,21 @@
         "schema": "public"
       },
       {
+        "comment": "QA 148: trilha de reversao do backfill de empresa_id. Nao usar para outro fim.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "qa148_backfill_log",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -172885,6 +173673,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_ferias_exigir_vinculo_ativo BEFORE INSERT OR UPDATE ON ferias FOR EACH ROW EXECUTE FUNCTION ferias_exigir_vinculo_ativo()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.ferias_exigir_vinculo_ativo",
+        "level": "ROW",
+        "name": "trg_ferias_exigir_vinculo_ativo",
+        "schema": "public",
+        "status": "enabled",
+        "table": "ferias",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_ferias_gerar_rubricas AFTER UPDATE OF status, enviado_contabilidade ON ferias FOR EACH ROW EXECUTE FUNCTION trg_ferias_gerar_rubricas()",
         "events": "UPDATE",
         "function": "public.trg_ferias_gerar_rubricas",
@@ -174444,6 +175243,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "premiacoes_pagamentos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_profiles_congela_colunas_privilegiadas BEFORE UPDATE ON profiles FOR EACH ROW EXECUTE FUNCTION profiles_congela_colunas_privilegiadas()",
+        "events": "UPDATE",
+        "function": "public.profiles_congela_colunas_privilegiadas",
+        "level": "ROW",
+        "name": "trg_profiles_congela_colunas_privilegiadas",
+        "schema": "public",
+        "status": "enabled",
+        "table": "profiles",
         "timing": "BEFORE"
       },
       {

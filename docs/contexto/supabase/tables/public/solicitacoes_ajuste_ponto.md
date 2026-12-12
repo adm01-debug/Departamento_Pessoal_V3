@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 10 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -130,36 +130,6 @@
 | roles | authenticated |
 | USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) OR is_admin(auth.uid()))` |
 | WITH CHECK |  |
-
-### `solicitacoes_delete_policy`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(( SELECT profiles.role_display    FROM profiles   WHERE (profiles.user_id = auth.uid())  LIMIT 1) = ANY (ARRAY['admin'::text, 'gestor'::text]))` |
-| WITH CHECK |  |
-
-### `solicitacoes_select_policy`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(( SELECT profiles.role_display    FROM profiles   WHERE (profiles.user_id = auth.uid())  LIMIT 1) = ANY (ARRAY['admin'::text, 'gestor'::text]))` |
-| WITH CHECK |  |
-
-### `solicitacoes_update_policy`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(( SELECT profiles.role_display    FROM profiles   WHERE (profiles.user_id = auth.uid())  LIMIT 1) = ANY (ARRAY['admin'::text, 'gestor'::text]))` |
-| WITH CHECK | `(( SELECT profiles.role_display    FROM profiles   WHERE (profiles.user_id = auth.uid())  LIMIT 1) = ANY (ARRAY['admin'::text, 'gestor'::text]))` |
 
 
 ## Triggers

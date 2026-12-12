@@ -308,6 +308,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.provisoes_folha](tables/public/provisoes_folha.md) | table | sim | 4 | 9 | não | [P0-010] INSERT/UPDATE/DELETE adicionados. Tenant isolation via app_metadata. |
 | [public.provisoes_mensais](tables/public/provisoes_mensais.md) | table | sim | 8 | 15 | não |  |
 | [public.push_subscriptions](tables/public/push_subscriptions.md) | table | sim | 2 | 7 | não |  |
+| [public.qa148_backfill_log](tables/public/qa148_backfill_log.md) | table | sim | 0 | 5 | não | QA 148: trilha de reversao do backfill de empresa_id. Nao usar para outro fim. |
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 3 | 15 | não |  |
 | [public.rate_limit_config](tables/public/rate_limit_config.md) | table | sim | 1 | 8 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 8 | não |  |
@@ -335,7 +336,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.simulacoes_fiscais](tables/public/simulacoes_fiscais.md) | table | sim | 1 | 8 | não |  |
 | [public.sindicatos](tables/public/sindicatos.md) | table | sim | 4 | 8 | não |  |
 | [public.sinistros_seguro](tables/public/sinistros_seguro.md) | table | sim | 1 | 8 | não |  |
-| [public.solicitacoes_ajuste_ponto](tables/public/solicitacoes_ajuste_ponto.md) | table | sim | 10 | 17 | não |  |
+| [public.solicitacoes_ajuste_ponto](tables/public/solicitacoes_ajuste_ponto.md) | table | sim | 7 | 17 | não |  |
 | [public.solicitacoes_hora_extra](tables/public/solicitacoes_hora_extra.md) | table | sim | 1 | 13 | não |  |
 | [public.sst_cat](tables/public/sst_cat.md) | table | sim | 3 | 39 | não |  |
 | [public.sst_cat_anexos](tables/public/sst_cat_anexos.md) | table | sim | 1 | 8 | não |  |

@@ -22,7 +22,7 @@
 | 4 | `valor_solicitado` | `numeric(12,2)` | não |  |  |  |
 | 5 | `data_solicitacao` | `date` | não | `CURRENT_DATE` |  |  |
 | 6 | `data_pagamento` | `date` | sim |  |  |  |
-| 7 | `status` | `text` | sim | `'pendente'::text` |  |  |
+| 7 | `status` | `text` | sim | `'pendente'::text` |  | pendente \| aprovado \| rejeitado \| pago \| cancelado (cancelado = aprovado desfeito antes do pagamento; o cálculo da folha não lê). |
 | 8 | `motivo` | `text` | sim |  |  |  |
 | 9 | `aprovado_por` | `uuid` | sim |  |  |  |
 | 10 | `competencia_desconto` | `text` | não |  |  |  |
@@ -39,7 +39,7 @@
 | adiantamentos_salariais_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | adiantamentos_salariais_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | adiantamentos_salariais_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| adiantamentos_salariais_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'rejeitado'::text, 'pago'::text]))` |  |  | sim |
+| adiantamentos_salariais_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'rejeitado'::text, 'pago'::text, 'cancelado'::text]))` |  |  | sim |
 | chk_adiantamentos_valor_positivo | CHECK | `CHECK (valor_solicitado IS NULL OR valor_solicitado >= 0::numeric) NOT VALID` |  |  | não |
 
 

@@ -119,6 +119,7 @@ Uso e tamanho em `stats.md`.
 | public.banco_horas | idx_banco_horas_registro_ponto_id | btree | registro_ponto_id | não | sim |  |
 | public.banco_horas_config | banco_horas_config_pkey | btree | id | sim | sim |  |
 | public.banco_horas_config | idx_banco_horas_config_empresa_id | btree | empresa_id | não | sim |  |
+| public.banco_horas_config | uq_banco_horas_config_empresa | btree | empresa_id | sim | sim |  |
 | public.batidas_ponto | batidas_ponto_colaborador_id_data_ordem_key | btree | colaborador_id, data, ordem | sim | sim |  |
 | public.batidas_ponto | batidas_ponto_no_duplicate_batida | btree | colaborador_id, data, hora, tipo | sim | sim |  |
 | public.batidas_ponto | batidas_ponto_pkey | btree | id | sim | sim |  |
@@ -371,6 +372,7 @@ Uso e tamanho em `stats.md`.
 | public.dados_estrangeiro | idx_dados_estrangeiro_pais_id | btree | pais_id | não | sim |  |
 | public.dados_estrangeiro | idx_dados_estrangeiro_tempo_residencia_id | btree | tempo_residencia_id | não | sim |  |
 | public.dados_estrangeiro | idx_dados_estrangeiro_tipo_visto_id | btree | tipo_visto_id | não | sim |  |
+| public.dctfweb_declaracoes | dctfweb_declaracoes_competencia_uidx | btree | empresa_id, competencia | sim | sim | `(status = ANY (ARRAY['pendente'::text, 'gerada'::text, 'transmitida'::text]))` |
 | public.dctfweb_declaracoes | dctfweb_declaracoes_pkey | btree | id | sim | sim |  |
 | public.dctfweb_declaracoes | idx_dctfweb_declaracoes_empresa_id | btree | empresa_id | não | sim |  |
 | public.deficiencias | deficiencias_colaborador_id_key | btree | colaborador_id | sim | sim |  |
@@ -713,6 +715,7 @@ Uso e tamanho em `stats.md`.
 | public.govbr_auth_state | idx_govbr_auth_state_user_id | btree | user_id | não | sim |  |
 | public.guias_fgts | guias_fgts_pkey | btree | id | sim | sim |  |
 | public.guias_fgts | idx_guias_fgts_empresa_id | btree | empresa_id | não | sim |  |
+| public.guias_fgts_digital | guias_fgts_digital_competencia_tipo_uidx | btree | empresa_id, competencia, tipo | sim | sim | `(status IS DISTINCT FROM 'cancelada'::text)` |
 | public.guias_fgts_digital | guias_fgts_digital_pkey | btree | id | sim | sim |  |
 | public.guias_inss | guias_inss_pkey | btree | id | sim | sim |  |
 | public.guias_inss | idx_guias_inss_empresa_id | btree | empresa_id | não | sim |  |
@@ -1097,6 +1100,7 @@ Uso e tamanho em `stats.md`.
 | public.provisoes_mensais | provisoes_mensais_pkey | btree | id | sim | sim |  |
 | public.push_subscriptions | idx_push_subscriptions_user_id | btree | user_id | não | sim |  |
 | public.push_subscriptions | push_subscriptions_pkey | btree | id | sim | sim |  |
+| public.qa148_backfill_log | qa148_backfill_log_pkey | btree | id | sim | sim |  |
 | public.query_telemetry | idx_query_telemetry_created_at | btree | created_at | não | sim |  |
 | public.query_telemetry | idx_query_telemetry_empresa_created | btree | empresa_id, created_at | não | sim | `(empresa_id IS NOT NULL)` |
 | public.query_telemetry | idx_query_telemetry_severity | btree | severity | não | sim |  |

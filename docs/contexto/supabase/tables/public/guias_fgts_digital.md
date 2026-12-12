@@ -49,6 +49,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| guias_fgts_digital_competencia_tipo_uidx | btree | empresa_id, competencia, tipo | sim | sim | `(status IS DISTINCT FROM 'cancelada'::text)` | `CREATE UNIQUE INDEX guias_fgts_digital_competencia_tipo_uidx ON public.guias_fgts_digital USING btree (empresa_id, competencia, tipo) WHERE (status IS DISTINCT FROM 'cancelada'::text)` |
 | guias_fgts_digital_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX guias_fgts_digital_pkey ON public.guias_fgts_digital USING btree (id)` |
 
 

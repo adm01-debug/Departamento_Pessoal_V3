@@ -20,6 +20,13 @@ BEGIN
     RAISE EXCEPTION 'invalid_arguments';
   END IF;
 
+  -- Achado de segurança (dez/2026): has_role é global (sem empresa_id); sem
+  -- esta linha, admin/rh de QUALQUER empresa lia reincidência de QUALQUER
+  -- OUTRA empresa.
+  IF p_empresa_id NOT IN (SELECT public.get_user_empresas(v_uid)) THEN
+    RAISE EXCEPTION 'forbidden';
+  END IF;
+
   WITH base AS (
     SELECT
       m.id,

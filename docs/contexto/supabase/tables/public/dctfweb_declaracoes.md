@@ -41,6 +41,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| dctfweb_declaracoes_competencia_uidx | btree | empresa_id, competencia | sim | sim | `(status = ANY (ARRAY['pendente'::text, 'gerada'::text, 'transmitida'::text]))` | `CREATE UNIQUE INDEX dctfweb_declaracoes_competencia_uidx ON public.dctfweb_declaracoes USING btree (empresa_id, competencia) WHERE (status = ANY (ARRAY['pendente'::text, 'gerada'::text, 'transmitida'::text]))` |
 | dctfweb_declaracoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX dctfweb_declaracoes_pkey ON public.dctfweb_declaracoes USING btree (id)` |
 | idx_dctfweb_declaracoes_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_dctfweb_declaracoes_empresa_id ON public.dctfweb_declaracoes USING btree (empresa_id)` |
 

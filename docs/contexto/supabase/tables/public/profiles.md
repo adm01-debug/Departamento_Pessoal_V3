@@ -109,6 +109,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_profiles_congela_colunas_privilegiadas | BEFORE | UPDATE | ROW | enabled | public.profiles_congela_colunas_privilegiadas |
 | update_profiles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
