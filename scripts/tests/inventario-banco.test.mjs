@@ -21,6 +21,7 @@ import {
   PARECE_CREDENCIAL,
   consultarViaPsql,
   SECOES_OBRIGATORIAS,
+  LIMIAR_LEDGER_DEFASADO_PCT,
 } from '../inventario/gerar-banco.mjs';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -233,6 +234,36 @@ test('URL: aceita so o projeto canonico (direta ou pooler) e nunca devolve a sen
   assert.equal(
     limparErro('psql: error: connection to postgresql://u:senha@h/db failed\nFATAL: x'),
     'psql: error: connection to <dsn> failed'
+  );
+});
+
+test('ledger: repo com mais migrations que o ledger nao e banco errado, mas vira alerta', () => {
+  const versoes = Array.from({ length: 30 }, (_, i) => String(20261000000000 + i));
+  const dado = montarDado(
+    respostas({
+      cron_jobs: { visivel: true, jobs: [] },
+      cron_execucoes: { por_job: [], horas_paradas_7d: [], historico: { mais_de_7_dias: 0 } },
+      ledger: { registros: 20, versao_max: versoes[29] },
+    })
+  );
+  // 20 de 30 no ledger = 33% de diferenca: abaixo do teto de 60%, acima do limiar de alerta.
+  const defasado = dado;
+  const origem = conferirOrigem(defasado, ['colaboradores'], versoes);
+  assert.equal(origem.ledger_conferido, true);
+  assert.ok(origem.ledger_defasado_pct > LIMIAR_LEDGER_DEFASADO_PCT);
+  const alertas = montarInventario(defasado, semUso(dado), undefined, origem).alertas;
+  assert.deepEqual(alertas.map((a) => a.tipo), ['ledger_defasado']);
+
+  // Em dia: 29 de 30 (3,3%) nao dispara alerta.
+  const emDia = { ...dado, ledger: { registros: 29, versao_max: versoes[29] } };
+  const origemOk = conferirOrigem(emDia, ['colaboradores'], versoes);
+  assert.ok(origemOk.ledger_defasado_pct <= LIMIAR_LEDGER_DEFASADO_PCT);
+  assert.deepEqual(montarInventario(emDia, semUso(dado), undefined, origemOk).alertas, []);
+
+  // Acima de 60% (7 de 30): continua sendo recusado como banco errado.
+  assert.throws(
+    () => conferirOrigem({ ...dado, ledger: { registros: 7, versao_max: versoes[29] } }, ['colaboradores'], versoes),
+    /ledger com 7 registros/
   );
 });
 
