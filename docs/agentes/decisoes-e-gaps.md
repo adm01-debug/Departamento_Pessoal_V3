@@ -1479,3 +1479,22 @@ que roda depois e substitui. Trazer a versao antiga so reintroduziria o corpo pe
 **O que falta depois deste PR (regra 8).** As tres migrations precisam entrar na lista fechada do
 `canonical-migrations.yml` para rodar no fluxo de producao. Como sao no-op no canonico, a ordem segura e:
 merge deste PR, depois insercao na lista fechada em PR proprio com `mode=validate` na `main`.
+### Consolidacao: tres PRs concorrentes, um so com o melhor de cada
+
+O resgate de `20261209200000` existia em **duas versoes divergentes** em branches de agentes
+diferentes (`claude/chore-versiona-migrations-orfas-261212-0050` = #1419 e
+`claude/feat-resgate-orfas-dump-261214-0045` = #1421). O blob de #1419 tem o `CREATE OR REPLACE
+FUNCTION medidas_analytics_reincidencia` **do dump de 31/07**; a `main` ja tem versao mais nova
+(`20261210060000_medidas_analytics_reincidencia_tenant_scope.sql`). Aplicar #1419 em producao
+**reverteria** essa funcao para o corpo antigo - regressao real, nao hipotetica.
+
+Decisao: este PR fica com o **melhor de cada**:
+
+| Arquivo | Versao adotada | Por que |
+| --- | --- | --- |
+| `20260912141000_versiona_orfas_dp_tabelas_views.sql` + sidecar | #1419 (unica que tem) | cria as 3 views que a assertion fail-closed de 20260912143019 exige |
+| `20261203200500_versiona_colunas_orfas.sql` + sidecar | identicas nas duas | - |
+| `20261209200000_versiona_funcoes_orfas.sql` + sidecar | **#1421** | remove o `CREATE` de `medidas_analytics_reincidencia` (evita a regressao) e mantem o REVOKE/GRANT dela |
+
+As branches das duas PRs ficam intactas (regra de multi-agente): a consolidacao acontece aqui, e as
+duas devem ser fechadas sem merge depois que este PR entrar.
