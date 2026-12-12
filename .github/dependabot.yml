@@ -59,6 +59,8 @@ updates:
       time: '09:00'
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     labels:
       - ci
       - dependencies
@@ -68,7 +70,7 @@ updates:
           - '*'
 
   # ─── docker ─────────────────────────────────────────────────────────────────
-  # E63: Dockerfile, Dockerfile.prod, docker-compose.dev.yml, docker-compose.prod.yml
+  # E63: Dockerfile, Dockerfile.prod, Dockerfile.dev, docker-compose.dev.yml, docker-compose.prod.yml
   - package-ecosystem: docker
     directory: /
     schedule:
@@ -77,6 +79,8 @@ updates:
       time: '09:00'
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
     labels:
       - dependencies
       - docker
