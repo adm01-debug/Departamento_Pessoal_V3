@@ -2487,6 +2487,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "tabpanel",
+    "ocorrencias": 4
+   },
+   {
     "papel": "tooltip",
     "ocorrencias": 4
    },
@@ -2504,10 +2508,6 @@
    },
    {
     "papel": "system",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "tabpanel",
     "ocorrencias": 3
    },
    {

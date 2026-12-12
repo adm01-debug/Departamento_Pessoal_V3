@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a057dc7402817f8e8de7d021ab6c5095b42fa49a` (2026-12-11T23:47:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57a82b65fb231f980164a3ef78b13b7e1174dd36` (2026-12-12T00:29:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5231 |
 | arquivos_codigo | 3001 |
-| linhas_codigo | 581672 |
+| linhas_codigo | 581678 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -401,7 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, DP_COLABORADORES_API_SECRETS, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, PROMO_EVENTOS_CRON_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
 ## Permissões / papéis
-- papéis no código: dialog (67), rh (38), tablist (36), alert (34), status (30), admin (26), user (22), gestor (19), combobox (16), group (16), progressbar (10), tab (10), alertdialog (8), row (8), menuitem (7), rowgroup (7), option (6), switch (5), table (5), auditoria (4), dpo (4), list (4), service_role (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), tabpanel (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
+- papéis no código: dialog (67), rh (38), tablist (36), alert (34), status (30), admin (26), user (22), gestor (19), combobox (16), group (16), progressbar (10), tab (10), alertdialog (8), row (8), menuitem (7), rowgroup (7), option (6), switch (5), table (5), auditoria (4), dpo (4), list (4), service_role (4), tabpanel (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
 - enums de papel: app_role: admin|moderator|user|supervisor|coordenador; dp_user_role: colaborador|gestor|rh|auditoria|admin|dpo
 - guards: src/components/ProtectedRoute.tsx, src/components/RouteErrorBoundary.tsx · rotas protegidas: 116 · públicas: /assinar-contrato/:token, /ciencia-medida/:token, /contratacao, /login, /redefinir-senha, /verificar-contrato, /verificar-contrato/:hash
 - feature flags: FEATURE_X, nova-tela, novo-inbox
@@ -424,7 +424,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36184 nós · 82224 arestas · 3331 comunidades · grafo do commit `a057dc74`
+- 36184 nós · 82224 arestas · 3331 comunidades · grafo do commit `57a82b65`
 - comunidades maiores: lucide-react (595), @tanstack/react-query (572), button.tsx (540), 20260831_corrected_public.sql (492), canonical_schema.sql (480), vitest (387), ref_node_fs (378), contract.ts (276), cn (256), client.ts (252), ref_node_path (239), PontoPage.tsx (236)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -432,14 +432,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (61)
 - .github/workflows/canonical-migrations.yml (36)
-- package.json (19)
-- package-lock.json (13)
+- package.json (18)
+- package-lock.json (12)
 - src/services/edgeFunctionsService.ts (12)
 - .github/workflows/ci.yml (11)
-- src/pages/PontoPage.tsx (11)
-- docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (10)
 - scripts/automation.config.json (10)
+- src/pages/PontoPage.tsx (10)
 - supabase/functions/external-db-bridge/validation.ts (10)
+- docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (9)
 - src/integrations/supabase/types.ts (9)
 - src/pages/LGPDPage.tsx (9)
 - supabase/functions/calcular-folha/index.ts (9)
@@ -702,6 +702,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-12 `57a82b6` fix(e2e): mantém o evento mais recente da auditoria no dia corrente (#1441)
+- 2026-12-11 `77a8b16` fix(e2e): escopa botões de exportação no painel da auditoria (#1440)
 - 2026-12-11 `a057dc7` fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)
 - 2026-12-11 `2af9543` fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)
 - 2026-12-11 `b666a7f` fix(e2e): healthcheck por GET, dataset de premiações e papéis determinísticos (#1435)
@@ -715,8 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `79b7f74` fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)
 - 2026-12-11 `73a2a9d` fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)
 - 2026-12-11 `a9bf5bf` feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)
-- 2026-12-11 `1a6c7a8` fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)
-- 2026-12-11 `53d0805` chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

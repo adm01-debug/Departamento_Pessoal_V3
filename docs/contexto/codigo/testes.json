@@ -188,7 +188,7 @@
   {
    "arquivo": "e2e/authenticated/premiacoes-auditoria.spec.ts",
    "tipo": "e2e",
-   "linhas": 67,
+   "linhas": 73,
    "testa": [],
    "casos": 3
   },

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a057dc7402817f8e8de7d021ab6c5095b42fa49a",
+  "sha": "57a82b65fb231f980164a3ef78b13b7e1174dd36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 03:13 UTC",
+  "generated_at": "2026-12-12 03:38 UTC",
   "files_total": 5249,
   "code_files": 4542,
-  "code_lines": 673286
+  "code_lines": 673292
  },
  "version": "1.3.2",
- "facts_hash": "caca6bf792c558c0",
+ "facts_hash": "7aba06f8653ede22",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -111141,7 +111141,7 @@
   {
    "module": "e2e",
    "files": 37,
-   "lines": 3410,
+   "lines": 3416,
    "tables": [
     "colaboradores",
     "empresas",
@@ -303358,7 +303358,7 @@
   },
   "e2e/authenticated/premiacoes-auditoria.spec.ts": {
    "path": "e2e/authenticated/premiacoes-auditoria.spec.ts",
-   "lines": 67,
+   "lines": 73,
    "is_test": true,
    "rule_comments": [
     "A composição antiga saiu da aba; os cards continuam existindo apenas nas"
@@ -400219,10 +400219,28 @@
   }
  },
  "git": {
-  "sha": "a057dc7402817f8e8de7d021ab6c5095b42fa49a",
+  "sha": "57a82b65fb231f980164a3ef78b13b7e1174dd36",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "57a82b6",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): mantém o evento mais recente da auditoria no dia corrente (#1441)",
+    "files": [
+     "src/mocks/premiacoesMock.ts"
+    ]
+   },
+   {
+    "sha": "77a8b16",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): escopa botões de exportação no painel da auditoria (#1440)",
+    "files": [
+     "e2e/authenticated/premiacoes-auditoria.spec.ts"
+    ]
+   },
    {
     "sha": "a057dc7",
     "date": "2026-12-11",
@@ -400588,46 +400606,12 @@
      "supabase/migrations/20261209141000_drop_indices_duplicados_complemento.sql",
      "supabase/migrations/20261209141000_drop_indices_duplicados_complemento.verify.sql"
     ]
-   },
-   {
-    "sha": "8cb89f1",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261209210000_dp_autorizacao_por_papel.sql",
-     "supabase/migrations/20261209210000_dp_autorizacao_por_papel.verify.sql",
-     "supabase/migrations/20261209230000_dp_mcp_config_segredo_no_vault.sql",
-     "supabase/migrations/20261209230000_dp_mcp_config_segredo_no_vault.verify.sql",
-     "supabase/migrations/20261209235000_dp_governanca_dados_escrita_dpo.sql",
-     "supabase/migrations/20261209235000_dp_governanca_dados_escrita_dpo.verify.sql",
-     "supabase/migrations/20261210003000_dp_mcp_config_view_segura.sql",
-     "supabase/migrations/20261210003000_dp_mcp_config_view_segura.verify.sql"
-    ]
-   },
-   {
-    "sha": "72397ad",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): RLS legado sem escopo - 4 correcoes (etapas 052x/231/232/235) (#1399)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261209130000_rls_roles_public_para_authenticated.sql",
-     "supabase/migrations/20261209130000_rls_roles_public_para_authenticated.verify.sql",
-     "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.sql",
-     "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.verify.sql",
-     "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql",
-     "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.verify.sql",
-     "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
-     "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    7
+    5
    ],
    [
     "src/services/premiacoesService.ts",
@@ -400636,6 +400620,14 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/mocks/premiacoesMock.ts",
+    1
+   ],
+   [
+    "e2e/authenticated/premiacoes-auditoria.spec.ts",
+    1
    ],
    [
     "src/services/__tests__/premiacoesService.test.ts",
@@ -400695,14 +400687,6 @@
    ],
    [
     "supabase/tests/ferias_embed_test.ts",
-    1
-   ],
-   [
-    "supabase/tests/storage_documentos_tenant_isolation.test.ts",
-    1
-   ],
-   [
-    ".gitignore",
     1
    ]
   ]
