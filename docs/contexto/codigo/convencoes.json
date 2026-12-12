@@ -22,7 +22,7 @@
    "src/schemas (31)"
   ],
   "testes": [
-   "co-localizado (__tests__) (926)",
+   "co-localizado (__tests__) (939)",
    "co-localizado (*.test) (141)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(test): resgata 13 testes de hooks e pagina perdidos na branch fix-consolida-seguranca (#1424)",
    "fix(webhook): contrato de borda passa a rodar de verdade (etapa 275 da #1334) (#1418)",
    "chore(ci): resgata gates de sidecar, ratchet de testes de edge e canario de silencio da #1334 (#1416)",
    "fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)",
-   "fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)",
-   "feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)"
+   "fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

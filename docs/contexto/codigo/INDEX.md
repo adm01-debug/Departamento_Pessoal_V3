@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f2bcdaa4d4d6b9845b495d96647662f4d5352ed9` (2026-12-11T19:47:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6fb3faef74b4ddd36115ced21221f304e3953c0c` (2026-12-11T21:03:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2667), SQL (1543), Markdown (444), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (8)
+- linguagens: TypeScript (2680), SQL (1543), Markdown (444), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5216 |
-| arquivos_codigo | 2986 |
-| linhas_codigo | 578653 |
+| arquivos_total | 5229 |
+| arquivos_codigo | 2999 |
+| linhas_codigo | 581157 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 451 |
 | migrations | 1464 |
 | cron_jobs | 44 |
-| testes | 1134 |
+| testes | 1147 |
 | workflows | 22 |
 | scripts | 305 |
 | docs_md | 444 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (642), src/pages (118), src/contexts (3)
 - hooks: src/hooks (134), src/components (13), src/contexts (4)
 - servicos_logica: src/services (116), src/utils (47), src/schemas (31)
-- testes: co-localizado (__tests__) (926), co-localizado (*.test) (141), e2e/ (37)
+- testes: co-localizado (__tests__) (939), co-localizado (*.test) (141), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -401,7 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, DP_COLABORADORES_API_SECRETS, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, PROMO_EVENTOS_CRON_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
 ## Permissões / papéis
-- papéis no código: dialog (67), rh (36), tablist (36), alert (34), status (30), admin (25), user (22), gestor (18), combobox (16), group (16), progressbar (10), tab (10), alertdialog (8), row (8), menuitem (7), rowgroup (7), option (6), switch (5), table (5), list (4), service_role (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), tabpanel (3), assistant (2), auditoria (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), dpo (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
+- papéis no código: dialog (67), rh (38), tablist (36), alert (34), status (30), admin (26), user (22), gestor (19), combobox (16), group (16), progressbar (10), tab (10), alertdialog (8), row (8), menuitem (7), rowgroup (7), option (6), switch (5), table (5), auditoria (4), dpo (4), list (4), service_role (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), tabpanel (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
 - enums de papel: app_role: admin|moderator|user|supervisor|coordenador; dp_user_role: colaborador|gestor|rh|auditoria|admin|dpo
 - guards: src/components/ProtectedRoute.tsx, src/components/RouteErrorBoundary.tsx · rotas protegidas: 116 · públicas: /assinar-contrato/:token, /ciencia-medida/:token, /contratacao, /login, /redefinir-senha, /verificar-contrato, /verificar-contrato/:hash
 - feature flags: FEATURE_X, nova-tela, novo-inbox
@@ -424,8 +424,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36060 nós · 81908 arestas · 3331 comunidades · grafo do commit `f2bcdaa4`
-- comunidades maiores: cn (628), button.tsx (537), 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (438), vitest (414), ref_node_fs (383), CardHeader (370), contract.ts (327), useEmpresas (256), OnboardingPage.tsx (236), @testing-library/user-event (216)
+- 36172 nós · 82169 arestas · 3409 comunidades · grafo do commit `6fb3faef`
+- comunidades maiores: @tanstack/react-query (803), lucide-react (564), ref_node_fs (513), 20260831_corrected_public.sql (492), react (482), canonical_schema.sql (480), cn (426), vitest (347), contract.ts (320), DetalhesAdmissaoDialog.tsx (317), bancoHorasComum.ts (212), Tables (199)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `6fb3fae` feat(test): resgata 13 testes de hooks e pagina perdidos na branch fix-consolida-seguranca (#1424)
 - 2026-12-11 `f2bcdaa` fix(webhook): contrato de borda passa a rodar de verdade (etapa 275 da #1334) (#1418)
 - 2026-12-11 `7b0530c` chore(ci): resgata gates de sidecar, ratchet de testes de edge e canario de silencio da #1334 (#1416)
 - 2026-12-11 `79b7f74` fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `f3be7d1` feat(db): resgata etapa 290 da PR #1151 — pg_cron visível ao ci_auditor por view (#1362)
 - 2026-12-11 `412a383` feat(filtros): resgata filtros salvos e regra do padrão ao banco (etapa 237) (#1364)
 - 2026-12-11 `d888dcf` feat(banco-horas): teto com expiração legal + crédito por natureza (etapas 124/125) (#1358)
-- 2026-12-11 `0877542` fix(banco): resolve 8 funções órfãs e 3 tabelas sem RLS/grant explícito (#1349)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

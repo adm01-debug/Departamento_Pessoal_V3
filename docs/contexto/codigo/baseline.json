@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f2bcdaa4d4d6b9845b495d96647662f4d5352ed9",
+  "commit": "6fb3faef74b4ddd36115ced21221f304e3953c0c",
   "branch": "main",
-  "data_commit": "2026-12-11T19:47:38-03:00",
+  "data_commit": "2026-12-11T21:03:50-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6fb3fae",
+    "data": "2026-12-11",
+    "assunto": "feat(test): resgata 13 testes de hooks e pagina perdidos na branch fix-consolida-seguranca (#1424)"
+   },
    {
     "sha": "f2bcdaa",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "d39a031",
     "data": "2026-12-11",
     "assunto": "fix(lgpd): rpc_colaboradores_rh registra o acesso a PII no servidor (QA-056a) (#1406)"
-   },
-   {
-    "sha": "37ec52f",
-    "data": "2026-12-11",
-    "assunto": "﻿perf(avaliacao): resolve aprovacao de avaliadores via RPC em lote (HK-06, etapa 248) (#1404)"
    }
   ],
-  "arquivos_mudados_7d": 1633,
+  "arquivos_mudados_7d": 1646,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 136
+    "mudancas": 148
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 78
+    "mudancas": 79
    },
    {
     "pasta": "src/components/treinamentos",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5216,
-  "arquivos_codigo": 2986,
-  "linhas_codigo": 578653,
+  "arquivos_total": 5229,
+  "arquivos_codigo": 2999,
+  "linhas_codigo": 581157,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 451,
   "migrations": 1464,
   "cron_jobs": 44,
-  "testes": 1134,
+  "testes": 1147,
   "workflows": 22,
   "scripts": 305,
   "docs_md": 444
@@ -1339,8 +1339,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 251,
-   "linhas": 30053
+   "arquivos": 263,
+   "linhas": 32456
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1359,8 +1359,8 @@
    "linhas": 15242
   },
   "src/pages": {
-   "arquivos": 183,
-   "linhas": 64185
+   "arquivos": 184,
+   "linhas": 64286
   },
   "src/providers": {
    "arquivos": 6,

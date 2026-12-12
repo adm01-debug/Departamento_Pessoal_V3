@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f2bcdaa4d4d6b9845b495d96647662f4d5352ed9",
+  "sha": "6fb3faef74b4ddd36115ced21221f304e3953c0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-11 23:11 UTC",
-  "files_total": 5234,
-  "code_files": 4527,
-  "code_lines": 670267
+  "generated_at": "2026-12-12 00:13 UTC",
+  "files_total": 5247,
+  "code_files": 4540,
+  "code_lines": 672771
  },
  "version": "1.3.2",
- "facts_hash": "3040d9c6f7be02eb",
+ "facts_hash": "7b1a6d74f5d27d79",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -401,8 +401,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1543,
-   ".ts": 1362,
-   ".tsx": 1305,
+   ".ts": 1372,
+   ".tsx": 1308,
    ".mjs": 285,
    ".js": 15,
    ".cjs": 12,
@@ -109564,6 +109564,16 @@
    {
     "kind": "cron (código)",
     "detail": "15 7 * * *",
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts"
+   },
+   {
+    "kind": "cron (código)",
+    "detail": "0 7 * * *",
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts"
+   },
+   {
+    "kind": "cron (código)",
+    "detail": "15 7 * * *",
     "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx"
    },
    {
@@ -111877,8 +111887,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 251,
-   "lines": 30053,
+   "files": 263,
+   "lines": 32456,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112324,8 +112334,8 @@
   },
   {
    "module": "src/pages",
-   "files": 183,
-   "lines": 64185,
+   "files": 184,
+   "lines": 64286,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -214691,6 +214701,38 @@
     "name": "returns a boolean"
    },
    {
+    "file": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    "name": "useAcessoBancarioAuditoria"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    "name": "não lê nada ao montar: abrir a trilha gera registro de acesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    "name": "lê pela edge só depois do pedido explícito"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    "name": "mascara registro e IP mesmo para administrador"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    "name": "sem papel admin não oferece a leitura"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    "name": "trilha vazia é afirmada só quando a leitura terminou bem"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    "name": "erro de leitura não é lido como trilha vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    "name": "não expõe caminho de escrita"
+   },
+   {
     "file": "src/hooks/__tests__/useActionStateHelper.test.ts",
     "name": "useFormActionState"
    },
@@ -214943,6 +214985,34 @@
     "name": "exposes refetch function"
    },
    {
+    "file": "src/hooks/__tests__/useAuditConfig.test.ts",
+    "name": "useAuditConfig"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuditConfig.test.ts",
+    "name": "lê a política de auditoria do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuditConfig.test.ts",
+    "name": "só libera escrita para papel dpo ou admin"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuditConfig.test.ts",
+    "name": "desliga a auditoria de uma tabela e registra quem configurou"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuditConfig.test.ts",
+    "name": "recusa política ativa que não audita leitura, escrita nem DDL"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuditConfig.test.ts",
+    "name": "inclui tabela existente na política e recusa tabela que não existe no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useAuditConfig.test.ts",
+    "name": "expõe estado de erro quando a leitura da política falha"
+   },
+   {
     "file": "src/hooks/__tests__/useBackGesture.test.ts",
     "name": "useBackGesture"
    },
@@ -214985,6 +215055,114 @@
    {
     "file": "src/hooks/__tests__/useBackGesture.test.ts",
     "name": "accepts vertical delta exactly at threshold"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "fases do runbook"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "a dezena do step_number define a fase"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "passo em faixa desconhecida cai na fase de captura, sem desaparecer da tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "agrupa em ordem de execução e esconde fase vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "gate de fase"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "passo destrutivo é opcional; os demais são obrigatórios"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "não se avança de fase com passo obrigatório pendente"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "fase seguinte só libera quando as anteriores podem avançar"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "validarMarcacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "recusa sem empresa no escopo"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "recusa em fase bloqueada"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "recusa passo já concluído"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "passo destrutivo exige o nome exato do ambiente digitado"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "passo destrutivo em produção só com papel admin"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "passo não destrutivo não pede confirmação"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "useBackupRunbook"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "lê os passos reais e agrupa por fase"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "erro de leitura não devolve runbook vazio como se estivesse tudo bem"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "useEnsaioDr"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "registra quem marcou e quando pela RPC de auditoria, sem informar autor"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "não registra passo destrutivo sem a confirmação do nome do ambiente"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "não registra passo destrutivo em produção para quem não é admin"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "sem empresa no escopo nada é consultado nem registrado"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "a marcação lida da trilha traz quem marcou, quando e em qual ambiente"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "useEditarPassoRunbook"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "quem não é admin não edita o runbook e nada chega ao banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    "name": "admin edita título, comando e observações do passo"
    },
    {
     "file": "src/hooks/__tests__/useBeneficios.test.ts",
@@ -215947,6 +216125,50 @@
     "name": "does not throw when the audit call fails (non-blocking)"
    },
    {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "useDataCatalog"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "lê o catálogo do banco e marca a entrada cuja tabela não existe mais"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "só libera escrita para papel dpo ou admin"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "reconhece o papel dpo e grava a entrada"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "recusa dado sensível ou crítico sem base legal"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "recusa retenção zero ou negativa e aceita entrada sem prazo"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "não reduz a retenção sem justificativa e registra a justificativa em notes"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "aumentar a retenção não exige justificativa"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "não apaga entrada cuja tabela ainda existe no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "apaga resíduo de catálogo cuja tabela não existe mais"
+   },
+   {
+    "file": "src/hooks/__tests__/useDataCatalog.test.ts",
+    "name": "expõe estado de erro quando a leitura do catálogo falha"
+   },
+   {
     "file": "src/hooks/__tests__/useDebounce.test.ts",
     "name": "useDebounce"
    },
@@ -216175,6 +216397,74 @@
     "name": "excluirDocumento deletes from documentos by id"
    },
    {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "useDpUserRoles"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "lista usuários com os papéis vigentes e ignora papel vencido ou revogado"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "avisa quando a tabela de papéis está vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "seletor de papel do usuário corrente: vigente sim, vencido não"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "só o papel dpo escreve no catálogo LGPD — admin não basta"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "conceder exige papel admin"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "concede papel novo registrando quem concedeu e quando"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "recusa conceder papel que o usuário já tem ativo"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "reativa a linha existente em vez de inserir outra (UNIQUE user_id+role)"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "revoga por desativação lógica, nunca por DELETE"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "não deixa revogar o próprio papel de admin"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "não deixa revogar o último admin ativo"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "revoga admin quando ainda resta outro admin ativo"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "revogar exige papel admin"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "reativa papel revogado e tira o vencimento vencido"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "recusa reativar papel que já está vigente"
+   },
+   {
+    "file": "src/hooks/__tests__/useDpUserRoles.test.ts",
+    "name": "expõe estado de erro quando a leitura dos papéis falha"
+   },
+   {
     "file": "src/hooks/__tests__/useESocial.test.ts",
     "name": "useESocial"
    },
@@ -216325,6 +216615,50 @@
    {
     "file": "src/hooks/__tests__/useEmpresas.test.ts",
     "name": "empate em ordem_exibicao cai no nome"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "avaliarRpo"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "estourou quando o último backup é mais velho que o RPO declarado"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "dentro do objetivo quando o backup é mais recente que o RPO"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "sem nenhum backup registrado o ambiente monitorado entra em alerta"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "ambiente sem RPO declarado (null ou 0) não é monitorado e nunca alerta"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "leitura indisponível não vira alarme nem "
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "useEnvironments"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "só considera ponto de recuperação execução concluída (success/partial)"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "devolve os ambientes com a situação de RPO calculada contra o último backup real"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "erro na leitura dos ambientes expõe isError, sem lista falsa"
+   },
+   {
+    "file": "src/hooks/__tests__/useEnvironments.test.tsx",
+    "name": "falha ao ler o último backup não afirma RPO em dia"
    },
    {
     "file": "src/hooks/__tests__/useExcelExport.test.ts",
@@ -217163,6 +217497,78 @@
     "name": "dispara evento de storage ao gravar, para irmãos sincronizarem"
    },
    {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "useManutencaoRotinas — leitura do estado"
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "não executa rotina nenhuma ao montar: só lê o estado"
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "separa a última execução do cron da última execução pelo painel"
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "contagem indisponível fica null, nunca zero"
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "useManutencaoRotinas — executar exige admin"
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "sem papel admin o botão é bloqueado e a edge não é chamada"
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "useManutencaoRotinas — resultado da execução"
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "mostra quantas linhas foram apagadas no expurgo"
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "rotina void não é apresentada como "
+   },
+   {
+    "file": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    "name": "falha da edge não inventa resultado"
+   },
+   {
+    "file": "src/hooks/__tests__/useMcpConfig.test.ts",
+    "name": "useMcpConfig"
+   },
+   {
+    "file": "src/hooks/__tests__/useMcpConfig.test.ts",
+    "name": "lê a configuração do gateway pela view segura, nunca pela tabela base"
+   },
+   {
+    "file": "src/hooks/__tests__/useMcpConfig.test.ts",
+    "name": "NÃO pede a coluna de valor no select das chaves sensíveis"
+   },
+   {
+    "file": "src/hooks/__tests__/useMcpConfig.test.ts",
+    "name": "exclui as chaves sensíveis no próprio filtro da consulta que pede valor"
+   },
+   {
+    "file": "src/hooks/__tests__/useMcpConfig.test.ts",
+    "name": "não deixa passar o segredo nem quando o banco o devolve por engano"
+   },
+   {
+    "file": "src/hooks/__tests__/useMcpConfig.test.ts",
+    "name": "mostra metadado suficiente para a tela sem o valor: definido e tamanho"
+   },
+   {
+    "file": "src/hooks/__tests__/useMcpConfig.test.ts",
+    "name": "agrupa a configuração e informa o estado declarado da conexão"
+   },
+   {
+    "file": "src/hooks/__tests__/useMcpConfig.test.ts",
+    "name": "expõe estado de erro quando a leitura da view falha"
+   },
+   {
     "file": "src/hooks/__tests__/useMediaQuery.test.ts",
     "name": "useMediaQuery"
    },
@@ -217363,6 +217769,74 @@
     "name": "reprocessa a integração pela RPC existente, sem mudar o contrato dela"
    },
    {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "janela e período"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "a janela padrão são os últimos 12 meses até hoje"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "recusa período invertido e aceita período de um único dia"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "enumera os meses do período atravessando a virada de ano"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "agregarMedidasAplicadas"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "conta só medida aplicada — rascunho, rejeitada e arquivada ficam fora"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "marca reincidente a partir da segunda aplicada e caso de atenção a partir da terceira"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "soma por tipo, gravidade e monta o heatmap por mês e tipo"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "agrupa por setor e por gestor, com rótulo para departamento vazio e sem gestor"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "ordena o ranking por total e desempata pelo nome"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "useMedidasAnalytics"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "chama a RPC com empresa e período e filtra a base pelo status aplicada"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "não consulta nada com período invertido"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "não pede nome de colaborador quando o papel não permite ver nomes"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "pede nome de colaborador quando o papel permite"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "expõe o erro da RPC sem derrubar a apuração das aplicadas"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    "name": "propaga erro da consulta das medidas aplicadas"
+   },
+   {
     "file": "src/hooks/__tests__/useMoreGenericCrudHooks.test.ts",
     "name": "useWebhooksAvancados"
    },
@@ -217473,6 +217947,26 @@
    {
     "file": "src/hooks/__tests__/useNavigationGuard.test.tsx",
     "name": "calls useBlocker with a function"
+   },
+   {
+    "file": "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+    "name": "useNineboxHomologacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+    "name": "lê pela edge e classifica vigente, vencida e desabilitada"
+   },
+   {
+    "file": "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+    "name": "sem papel admin não consulta: a tabela não tem policy para o usuário"
+   },
+   {
+    "file": "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+    "name": "erro de leitura não vira lista vazia silenciosa"
+   },
+   {
+    "file": "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+    "name": "não expõe caminho de escrita: conceder e revogar exigem policy que a tabela não tem"
    },
    {
     "file": "src/hooks/__tests__/useNoReferrer.test.ts",
@@ -217897,6 +218391,34 @@
    {
     "file": "src/hooks/__tests__/useNow.test.ts",
     "name": "updates multiple times over multiple intervals"
+   },
+   {
+    "file": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+    "name": "useObservabilidadeDp"
+   },
+   {
+    "file": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+    "name": "lê as duas views e ordena os advisors por risco"
+   },
+   {
+    "file": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+    "name": "acusa o gatilho rls_auto_enable quando há tabela dp_* sem RLS"
+   },
+   {
+    "file": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+    "name": "sem advisor de RLS o efeito do gatilho é coerente"
+   },
+   {
+    "file": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+    "name": "traz as consultas lentas com média e cache"
+   },
+   {
+    "file": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+    "name": "falha de leitura de uma view não derruba nem falsifica a outra"
+   },
+   {
+    "file": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+    "name": "não expõe caminho de escrita"
    },
    {
     "file": "src/hooks/__tests__/useOrganograma.test.ts",
@@ -219117,6 +219639,46 @@
    {
     "file": "src/hooks/__tests__/useTranslation.test.tsx",
     "name": "carrega somente o locale atual e marca a troca como pendente até concluir"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "useTrilhaAuditoriaUnificada — leitura"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "lê a view v_audit_events_unified recortando o período no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "período inválido não consulta e explica o problema"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "filtra por ator e por tipo de evento sem reconsultar o banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "avisa quando o período encostou no teto em vez de parecer completo"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "erro de leitura não vira trilha vazia"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "useTrilhaAuditoriaUnificada — não existe caminho de escrita"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "nenhum método de escrita é tocado durante o ciclo completo da tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "a API do hook não expõe nenhuma função de escrita"
+   },
+   {
+    "file": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    "name": "o hook e a página não contêm verbo de escrita sobre a trilha"
    },
    {
     "file": "src/hooks/__tests__/useValeTransporte.test.ts",
@@ -220969,6 +221531,26 @@
    {
     "file": "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
     "name": "arquiva o publicado após confirmação"
+   },
+   {
+    "file": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+    "name": "AdminTelemetriaPage"
+   },
+   {
+    "file": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+    "name": "lista pela RPC do servidor e entrega as linhas à tabela"
+   },
+   {
+    "file": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+    "name": "sem linhas, a tabela recebe a lista vazia e o CSV avisa que não há dado"
+   },
+   {
+    "file": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+    "name": "Limpar +7d chama a purga do servidor e informa quantas linhas saíram"
+   },
+   {
+    "file": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+    "name": "mostra o motivo quando a purga é recusada pelo servidor"
    },
    {
     "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
@@ -347421,6 +348003,21 @@
     "returns a boolean"
    ]
   },
+  "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts": {
+   "path": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+   "lines": 114,
+   "is_test": true,
+   "tests": [
+    "useAcessoBancarioAuditoria",
+    "não lê nada ao montar: abrir a trilha gera registro de acesso",
+    "lê pela edge só depois do pedido explícito",
+    "mascara registro e IP mesmo para administrador",
+    "sem papel admin não oferece a leitura",
+    "trilha vazia é afirmada só quando a leitura terminou bem",
+    "erro de leitura não é lido como trilha vazia",
+    "não expõe caminho de escrita"
+   ]
+  },
   "src/hooks/__tests__/useActionStateHelper.test.ts": {
    "path": "src/hooks/__tests__/useActionStateHelper.test.ts",
    "lines": 295,
@@ -347547,6 +348144,23 @@
     "exposes refetch function"
    ]
   },
+  "src/hooks/__tests__/useAuditConfig.test.ts": {
+   "path": "src/hooks/__tests__/useAuditConfig.test.ts",
+   "lines": 170,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada no teste: ${tabela}"
+   ],
+   "tests": [
+    "useAuditConfig",
+    "lê a política de auditoria do banco",
+    "só libera escrita para papel dpo ou admin",
+    "desliga a auditoria de uma tabela e registra quem configurou",
+    "recusa política ativa que não audita leitura, escrita nem DDL",
+    "inclui tabela existente na política e recusa tabela que não existe no banco",
+    "expõe estado de erro quando a leitura da política falha"
+   ]
+  },
   "src/hooks/__tests__/useBackGesture.test.ts": {
    "path": "src/hooks/__tests__/useBackGesture.test.ts",
    "lines": 103,
@@ -347563,6 +348177,40 @@
     "removes event listeners on unmount",
     "navigates exactly at 100px horizontal threshold",
     "accepts vertical delta exactly at threshold"
+   ]
+  },
+  "src/hooks/__tests__/useBackupRunbook.test.tsx": {
+   "path": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+   "lines": 350,
+   "is_test": true,
+   "tests": [
+    "fases do runbook",
+    "a dezena do step_number define a fase",
+    "passo em faixa desconhecida cai na fase de captura, sem desaparecer da tela",
+    "agrupa em ordem de execução e esconde fase vazia",
+    "gate de fase",
+    "passo destrutivo é opcional; os demais são obrigatórios",
+    "não se avança de fase com passo obrigatório pendente",
+    "fase seguinte só libera quando as anteriores podem avançar",
+    "validarMarcacao",
+    "recusa sem empresa no escopo",
+    "recusa em fase bloqueada",
+    "recusa passo já concluído",
+    "passo destrutivo exige o nome exato do ambiente digitado",
+    "passo destrutivo em produção só com papel admin",
+    "passo não destrutivo não pede confirmação",
+    "useBackupRunbook",
+    "lê os passos reais e agrupa por fase",
+    "erro de leitura não devolve runbook vazio como se estivesse tudo bem",
+    "useEnsaioDr",
+    "registra quem marcou e quando pela RPC de auditoria, sem informar autor",
+    "não registra passo destrutivo sem a confirmação do nome do ambiente",
+    "não registra passo destrutivo em produção para quem não é admin",
+    "sem empresa no escopo nada é consultado nem registrado",
+    "a marcação lida da trilha traz quem marcou, quando e em qual ambiente",
+    "useEditarPassoRunbook",
+    "quem não é admin não edita o runbook e nada chega ao banco",
+    "admin edita título, comando e observações do passo"
    ]
   },
   "src/hooks/__tests__/useBeneficios.test.ts": {
@@ -347982,6 +348630,30 @@
     "does not throw when the audit call fails (non-blocking)"
    ]
   },
+  "src/hooks/__tests__/useDataCatalog.test.ts": {
+   "path": "src/hooks/__tests__/useDataCatalog.test.ts",
+   "lines": 247,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada no teste: ${tabela}"
+   ],
+   "rule_comments": [
+    "`mascarada` é estado de formulário, não coluna: não pode vazar no payload."
+   ],
+   "tests": [
+    "useDataCatalog",
+    "lê o catálogo do banco e marca a entrada cuja tabela não existe mais",
+    "só libera escrita para papel dpo ou admin",
+    "reconhece o papel dpo e grava a entrada",
+    "recusa dado sensível ou crítico sem base legal",
+    "recusa retenção zero ou negativa e aceita entrada sem prazo",
+    "não reduz a retenção sem justificativa e registra a justificativa em notes",
+    "aumentar a retenção não exige justificativa",
+    "não apaga entrada cuja tabela ainda existe no banco",
+    "apaga resíduo de catálogo cuja tabela não existe mais",
+    "expõe estado de erro quando a leitura do catálogo falha"
+   ]
+  },
   "src/hooks/__tests__/useDebounce.test.ts": {
    "path": "src/hooks/__tests__/useDebounce.test.ts",
    "lines": 114,
@@ -348088,6 +348760,36 @@
     "excluirDocumento deletes from documentos by id"
    ]
   },
+  "src/hooks/__tests__/useDpUserRoles.test.ts": {
+   "path": "src/hooks/__tests__/useDpUserRoles.test.ts",
+   "lines": 301,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada no teste: ${tabela}"
+   ],
+   "rule_comments": [
+    "Só sobra um admin, e de outro usuário: a regra do próprio admin não se"
+   ],
+   "tests": [
+    "useDpUserRoles",
+    "lista usuários com os papéis vigentes e ignora papel vencido ou revogado",
+    "avisa quando a tabela de papéis está vazia",
+    "seletor de papel do usuário corrente: vigente sim, vencido não",
+    "só o papel dpo escreve no catálogo LGPD — admin não basta",
+    "conceder exige papel admin",
+    "concede papel novo registrando quem concedeu e quando",
+    "recusa conceder papel que o usuário já tem ativo",
+    "reativa a linha existente em vez de inserir outra (UNIQUE user_id+role)",
+    "revoga por desativação lógica, nunca por DELETE",
+    "não deixa revogar o próprio papel de admin",
+    "não deixa revogar o último admin ativo",
+    "revoga admin quando ainda resta outro admin ativo",
+    "revogar exige papel admin",
+    "reativa papel revogado e tira o vencimento vencido",
+    "recusa reativar papel que já está vigente",
+    "expõe estado de erro quando a leitura dos papéis falha"
+   ]
+  },
   "src/hooks/__tests__/useESocial.test.ts": {
    "path": "src/hooks/__tests__/useESocial.test.ts",
    "lines": 193,
@@ -348148,6 +348850,24 @@
     "ordena pela ordem_exibicao crescente",
     "joga ordem_exibicao nula para o fim",
     "empate em ordem_exibicao cai no nome"
+   ]
+  },
+  "src/hooks/__tests__/useEnvironments.test.tsx": {
+   "path": "src/hooks/__tests__/useEnvironments.test.tsx",
+   "lines": 133,
+   "is_test": true,
+   "tests": [
+    "avaliarRpo",
+    "estourou quando o último backup é mais velho que o RPO declarado",
+    "dentro do objetivo quando o backup é mais recente que o RPO",
+    "sem nenhum backup registrado o ambiente monitorado entra em alerta",
+    "ambiente sem RPO declarado (null ou 0) não é monitorado e nunca alerta",
+    "leitura indisponível não vira alarme nem ",
+    "useEnvironments",
+    "só considera ponto de recuperação execução concluída (success/partial)",
+    "devolve os ambientes com a situação de RPO calculada contra o último backup real",
+    "erro na leitura dos ambientes expõe isError, sem lista falsa",
+    "falha ao ler o último backup não afirma RPO em dia"
    ]
   },
   "src/hooks/__tests__/useExcelExport.test.ts": {
@@ -348517,6 +349237,51 @@
     "dispara evento de storage ao gravar, para irmãos sincronizarem"
    ]
   },
+  "src/hooks/__tests__/useManutencaoRotinas.test.ts": {
+   "path": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+   "lines": 171,
+   "is_test": true,
+   "rule_comments": [
+    "* As regras provadas aqui são de negócio, não de encanamento:"
+   ],
+   "cron": [
+    "15 7 * * *",
+    "0 7 * * *"
+   ],
+   "tests": [
+    "useManutencaoRotinas — leitura do estado",
+    "não executa rotina nenhuma ao montar: só lê o estado",
+    "separa a última execução do cron da última execução pelo painel",
+    "contagem indisponível fica null, nunca zero",
+    "useManutencaoRotinas — executar exige admin",
+    "sem papel admin o botão é bloqueado e a edge não é chamada",
+    "useManutencaoRotinas — resultado da execução",
+    "mostra quantas linhas foram apagadas no expurgo",
+    "rotina void não é apresentada como ",
+    "falha da edge não inventa resultado"
+   ]
+  },
+  "src/hooks/__tests__/useMcpConfig.test.ts": {
+   "path": "src/hooks/__tests__/useMcpConfig.test.ts",
+   "lines": 250,
+   "is_test": true,
+   "errors": [
+    "o front só pode ler a view segura, tentou: ${relacao}"
+   ],
+   "rule_comments": [
+    "de `dp_mcp_config` não pode chegar ao navegador. Ele é provado por três"
+   ],
+   "tests": [
+    "useMcpConfig",
+    "lê a configuração do gateway pela view segura, nunca pela tabela base",
+    "NÃO pede a coluna de valor no select das chaves sensíveis",
+    "exclui as chaves sensíveis no próprio filtro da consulta que pede valor",
+    "não deixa passar o segredo nem quando o banco o devolve por engano",
+    "mostra metadado suficiente para a tela sem o valor: definido e tamanho",
+    "agrupa a configuração e informa o estado declarado da conexão",
+    "expõe estado de erro quando a leitura da view falha"
+   ]
+  },
   "src/hooks/__tests__/useMediaQuery.test.ts": {
    "path": "src/hooks/__tests__/useMediaQuery.test.ts",
    "lines": 128,
@@ -348591,6 +349356,39 @@
     "reprocessa a integração pela RPC existente, sem mudar o contrato dela"
    ]
   },
+  "src/hooks/__tests__/useMedidasAnalytics.test.ts": {
+   "path": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+   "lines": 257,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EMPRESA",
+     "value": "'00000000-0000-0000-0000-0000000000e1'"
+    }
+   ],
+   "rule_comments": [
+    "Rascunho entra na resposta dublada e é descartado pela regra."
+   ],
+   "tests": [
+    "janela e período",
+    "a janela padrão são os últimos 12 meses até hoje",
+    "recusa período invertido e aceita período de um único dia",
+    "enumera os meses do período atravessando a virada de ano",
+    "agregarMedidasAplicadas",
+    "conta só medida aplicada — rascunho, rejeitada e arquivada ficam fora",
+    "marca reincidente a partir da segunda aplicada e caso de atenção a partir da terceira",
+    "soma por tipo, gravidade e monta o heatmap por mês e tipo",
+    "agrupa por setor e por gestor, com rótulo para departamento vazio e sem gestor",
+    "ordena o ranking por total e desempata pelo nome",
+    "useMedidasAnalytics",
+    "chama a RPC com empresa e período e filtra a base pelo status aplicada",
+    "não consulta nada com período invertido",
+    "não pede nome de colaborador quando o papel não permite ver nomes",
+    "pede nome de colaborador quando o papel permite",
+    "expõe o erro da RPC sem derrubar a apuração das aplicadas",
+    "propaga erro da consulta das medidas aplicadas"
+   ]
+  },
   "src/hooks/__tests__/useMoreGenericCrudHooks.test.ts": {
    "path": "src/hooks/__tests__/useMoreGenericCrudHooks.test.ts",
    "lines": 214,
@@ -348638,6 +349436,18 @@
     "returns dialog when blocker state is blocked",
     "exposes blocker from useBlocker",
     "calls useBlocker with a function"
+   ]
+  },
+  "src/hooks/__tests__/useNineboxHomologacao.test.ts": {
+   "path": "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "useNineboxHomologacao",
+    "lê pela edge e classifica vigente, vencida e desabilitada",
+    "sem papel admin não consulta: a tabela não tem policy para o usuário",
+    "erro de leitura não vira lista vazia silenciosa",
+    "não expõe caminho de escrita: conceder e revogar exigem policy que a tabela não tem"
    ]
   },
   "src/hooks/__tests__/useNoReferrer.test.ts": {
@@ -348787,6 +349597,24 @@
     "respects a custom interval",
     "clears the interval on unmount",
     "updates multiple times over multiple intervals"
+   ]
+  },
+  "src/hooks/__tests__/useObservabilidadeDp.test.ts": {
+   "path": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+   "lines": 122,
+   "is_test": true,
+   "rule_comments": [
+    "* Construtor PostgREST de mentira: a resposta sai no `select` ou no `limit`. */",
+    "`dp_security_advisors` não leva `limit`: o await cai no select."
+   ],
+   "tests": [
+    "useObservabilidadeDp",
+    "lê as duas views e ordena os advisors por risco",
+    "acusa o gatilho rls_auto_enable quando há tabela dp_* sem RLS",
+    "sem advisor de RLS o efeito do gatilho é coerente",
+    "traz as consultas lentas com média e cache",
+    "falha de leitura de uma view não derruba nem falsifica a outra",
+    "não expõe caminho de escrita"
    ]
   },
   "src/hooks/__tests__/useOrganograma.test.ts": {
@@ -349340,6 +350168,36 @@
    "tests": [
     "useTranslation",
     "carrega somente o locale atual e marca a troca como pendente até concluir"
+   ]
+  },
+  "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts": {
+   "path": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+   "lines": 207,
+   "is_test": true,
+   "errors": [
+    "caminho de escrita na trilha de auditoria: ${nome}"
+   ],
+   "params": [
+    {
+     "name": "HOJE",
+     "value": "'2026-12-09'"
+    }
+   ],
+   "rule_comments": [
+    "* A trilha de auditoria é SOMENTE LEITURA pela interface. Isso é provado de",
+    "três formas independentes, porque é a regra que mais importa aqui:"
+   ],
+   "tests": [
+    "useTrilhaAuditoriaUnificada — leitura",
+    "lê a view v_audit_events_unified recortando o período no banco",
+    "período inválido não consulta e explica o problema",
+    "filtra por ator e por tipo de evento sem reconsultar o banco",
+    "avisa quando o período encostou no teto em vez de parecer completo",
+    "erro de leitura não vira trilha vazia",
+    "useTrilhaAuditoriaUnificada — não existe caminho de escrita",
+    "nenhum método de escrita é tocado durante o ciclo completo da tela",
+    "a API do hook não expõe nenhuma função de escrita",
+    "o hook e a página não contêm verbo de escrita sobre a trilha"
    ]
   },
   "src/hooks/__tests__/useValeTransporte.test.ts": {
@@ -361838,6 +362696,18 @@
     "mostra Editar só no rascunho e Arquivar só no publicado",
     "salva a edição do rascunho restrita a status RASCUNHO da empresa",
     "arquiva o publicado após confirmação"
+   ]
+  },
+  "src/pages/__tests__/AdminTelemetriaPage.test.tsx": {
+   "path": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "AdminTelemetriaPage",
+    "lista pela RPC do servidor e entrega as linhas à tabela",
+    "sem linhas, a tabela recebe a lista vazia e o CSV avisa que não há dado",
+    "Limpar +7d chama a purga do servidor e informa quantas linhas saíram",
+    "mostra o motivo quando a purga é recusada pelo servidor"
    ]
   },
   "src/pages/__tests__/AdministracaoPapeisPage.test.tsx": {
@@ -399146,10 +400016,31 @@
   }
  },
  "git": {
-  "sha": "f2bcdaa4d4d6b9845b495d96647662f4d5352ed9",
+  "sha": "6fb3faef74b4ddd36115ced21221f304e3953c0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "6fb3fae",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(test): resgata 13 testes de hooks e pagina perdidos na branch fix-consolida-seguranca (#1424)",
+    "files": [
+     "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+     "src/hooks/__tests__/useAuditConfig.test.ts",
+     "src/hooks/__tests__/useBackupRunbook.test.tsx",
+     "src/hooks/__tests__/useDataCatalog.test.ts",
+     "src/hooks/__tests__/useDpUserRoles.test.ts",
+     "src/hooks/__tests__/useEnvironments.test.tsx",
+     "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+     "src/hooks/__tests__/useMcpConfig.test.ts",
+     "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+     "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+     "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+     "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+     "src/pages/__tests__/AdminTelemetriaPage.test.tsx"
+    ]
+   },
    {
     "sha": "f2bcdaa",
     "date": "2026-12-11",
@@ -399531,17 +400422,6 @@
     "files": [
      ".gitleaks.toml"
     ]
-   },
-   {
-    "sha": "1432131",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: disparo-webhooks assina no envelope v2 (x-timestamp + HMAC do ts.corpo) (#1383)",
-    "files": [
-     "supabase/functions/disparo-webhooks/assinatura-envio.test.ts",
-     "supabase/functions/disparo-webhooks/assinatura-envio.ts",
-     "supabase/functions/disparo-webhooks/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -399558,6 +400438,58 @@
     2
    ],
    [
+    "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useAuditConfig.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useBackupRunbook.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useDataCatalog.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useDpUserRoles.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useEnvironments.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useMcpConfig.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+    1
+   ],
+   [
+    "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+    1
+   ],
+   [
     "supabase/functions/webhook/contract_test.ts",
     1
    ],
@@ -399571,58 +400503,6 @@
    ],
    [
     "scripts/audit-migration-sidecar.mjs",
-    1
-   ],
-   [
-    "scripts/audit-migration-sidecar.test.mjs",
-    1
-   ],
-   [
-    "scripts/ci/canario-silencio.mjs",
-    1
-   ],
-   [
-    "scripts/ci/canario-silencio.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ratchet-edge-tests.mjs",
-    1
-   ],
-   [
-    "scripts/audit-rls-tenant-open.mjs",
-    1
-   ],
-   [
-    "scripts/tests/audit-rls-tenant-open.test.mjs",
-    1
-   ],
-   [
-    "src/services/__tests__/avaliacaoService.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/manutencao-observabilidade/handler_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/manutencao-observabilidade/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/webpush-key/handler_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/webpush-key/index.ts",
-    1
-   ],
-   [
-    "src/App.tsx",
-    1
-   ],
-   [
-    ".github/workflows/canonical-probes.yml",
     1
    ]
   ]

@@ -10009,7 +10009,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 109,
+   "testes": 121,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -11768,7 +11768,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 60,
+   "testes": 61,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

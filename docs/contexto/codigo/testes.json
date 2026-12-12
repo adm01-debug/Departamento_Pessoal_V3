@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1134,
+ "total": 1147,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1086
+  "unit": 1099
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 926
+   "arquivos": 939
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5947,6 +5947,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "src/hooks/useAcessoBancarioAuditoria.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/__tests__/useActionStateHelper.test.ts",
    "tipo": "unit",
    "linhas": 295,
@@ -6010,6 +6019,17 @@
    "casos": 7
   },
   {
+   "arquivo": "src/hooks/__tests__/useAuditConfig.test.ts",
+   "tipo": "unit",
+   "linhas": 170,
+   "testa": [
+    "src/hooks/useAuditConfig.ts",
+    "src/hooks/useDataCatalog.ts",
+    "src/schemas/governancaDados.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/__tests__/useBackGesture.test.ts",
    "tipo": "unit",
    "linhas": 103,
@@ -6017,6 +6037,16 @@
     "src/hooks/useBackGesture.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useBackupRunbook.test.tsx",
+   "tipo": "unit",
+   "linhas": 350,
+   "testa": [
+    "src/hooks/useBackupRunbook.ts",
+    "src/hooks/useEnvironments.ts"
+   ],
+   "casos": 22
   },
   {
    "arquivo": "src/hooks/__tests__/useBeneficios.test.ts",
@@ -6217,6 +6247,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useDataCatalog.test.ts",
+   "tipo": "unit",
+   "linhas": 247,
+   "testa": [
+    "src/hooks/useDataCatalog.ts",
+    "src/schemas/governancaDados.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/hooks/__tests__/useDebounce.test.ts",
    "tipo": "unit",
    "linhas": 114,
@@ -6280,6 +6320,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/__tests__/useDpUserRoles.test.ts",
+   "tipo": "unit",
+   "linhas": 301,
+   "testa": [
+    "src/hooks/useDpUserRoles.ts",
+    "src/schemas/papeisAcesso.ts"
+   ],
+   "casos": 17
+  },
+  {
    "arquivo": "src/hooks/__tests__/useEmpresas.test.ts",
    "tipo": "unit",
    "linhas": 294,
@@ -6297,6 +6347,15 @@
     "src/hooks/useEmpresas.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useEnvironments.test.tsx",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "src/hooks/useEnvironments.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/__tests__/useESocial.test.ts",
@@ -6492,6 +6551,26 @@
    "casos": 13
   },
   {
+   "arquivo": "src/hooks/__tests__/useManutencaoRotinas.test.ts",
+   "tipo": "unit",
+   "linhas": 171,
+   "testa": [
+    "src/hooks/useManutencaoRotinas.ts",
+    "src/schemas/manutencaoObservabilidade.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useMcpConfig.test.ts",
+   "tipo": "unit",
+   "linhas": 250,
+   "testa": [
+    "src/hooks/useMcpConfig.ts",
+    "src/schemas/gatewayMcp.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/__tests__/useMediaQuery.test.ts",
    "tipo": "unit",
    "linhas": 128,
@@ -6510,6 +6589,15 @@
     "src/types/medidasDisciplinares.ts"
    ],
    "casos": 27
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useMedidasAnalytics.test.ts",
+   "tipo": "unit",
+   "linhas": 257,
+   "testa": [
+    "src/hooks/useMedidasAnalytics.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "src/hooks/__tests__/useMoreGenericCrudHooks.test.ts",
@@ -6540,6 +6628,15 @@
     "src/hooks/useNavigationGuard.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useNineboxHomologacao.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "src/hooks/useNineboxHomologacao.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useNoReferrer.test.ts",
@@ -6583,6 +6680,15 @@
     "src/hooks/useNow.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useObservabilidadeDp.test.ts",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/hooks/useObservabilidadeDp.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useOrganograma.test.ts",
@@ -6874,6 +6980,16 @@
     "src/hooks/useTranslation.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
+   "tipo": "unit",
+   "linhas": 207,
+   "testa": [
+    "src/hooks/useTrilhaAuditoriaUnificada.ts",
+    "src/schemas/manutencaoObservabilidade.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useValeTransporte.test.ts",
@@ -7261,6 +7377,15 @@
     "src/pages/AdminRegimentoInternoPage.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/pages/AdminTelemetriaPage.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/AdmissoesConsolidacao.test.tsx",
@@ -11092,6 +11217,7 @@
   "src/hooks/index.ts": 5,
   "src/hooks/use-mobile.tsx": 1,
   "src/hooks/use-stagger-cards.ts": 1,
+  "src/hooks/useAcessoBancarioAuditoria.ts": 1,
   "src/hooks/useActionStateHelper.ts": 1,
   "src/hooks/useAdmissaoWorkflow.ts": 1,
   "src/hooks/useAdmissoes.ts": 1,
@@ -11100,8 +11226,10 @@
   "src/hooks/useAssinarAvisoFerias.ts": 1,
   "src/hooks/useAssinaturaDigital.ts": 1,
   "src/hooks/useAssinaturas.ts": 1,
+  "src/hooks/useAuditConfig.ts": 1,
   "src/hooks/useAuth.ts": 2,
   "src/hooks/useBackGesture.ts": 1,
+  "src/hooks/useBackupRunbook.ts": 1,
   "src/hooks/useBeneficios.ts": 2,
   "src/hooks/useBeneficiosColaborador.ts": 2,
   "src/hooks/useBruteForceProtection.ts": 1,
@@ -11122,15 +11250,18 @@
   "src/hooks/useContratosAssinaturaKPI.ts": 2,
   "src/hooks/useContratosVencendo.ts": 3,
   "src/hooks/useDataAccessLog.ts": 1,
+  "src/hooks/useDataCatalog.ts": 2,
   "src/hooks/useDebounce.ts": 1,
   "src/hooks/useDepartamentos.ts": 4,
   "src/hooks/useDesenvolvimentoColaborador.ts": 1,
   "src/hooks/useDesligamentos.ts": 2,
   "src/hooks/useDocumentOCR.ts": 1,
   "src/hooks/useDocumentos.ts": 2,
+  "src/hooks/useDpUserRoles.ts": 1,
   "src/hooks/useESocial.ts": 1,
   "src/hooks/useEmpresaTabSync.ts": 1,
   "src/hooks/useEmpresas.ts": 6,
+  "src/hooks/useEnvironments.ts": 2,
   "src/hooks/useExcelExport.ts": 1,
   "src/hooks/useExecutiveDashboard.ts": 1,
   "src/hooks/useExportacaoDados.ts": 1,
@@ -11148,14 +11279,19 @@
   "src/hooks/useImportacaoColaboradores.ts": 1,
   "src/hooks/useLocaisTrabalho.ts": 2,
   "src/hooks/useLocalStorage.ts": 1,
+  "src/hooks/useManutencaoRotinas.ts": 1,
+  "src/hooks/useMcpConfig.ts": 1,
   "src/hooks/useMediaQuery.ts": 1,
   "src/hooks/useMedidaIntegracoes.ts": 1,
+  "src/hooks/useMedidasAnalytics.ts": 1,
   "src/hooks/useMountEffects.ts": 1,
   "src/hooks/useNavigationGuard.tsx": 1,
+  "src/hooks/useNineboxHomologacao.ts": 1,
   "src/hooks/useNoReferrer.ts": 1,
   "src/hooks/useNotificacoes.ts": 3,
   "src/hooks/useNovasTabelas.ts": 1,
   "src/hooks/useNow.ts": 1,
+  "src/hooks/useObservabilidadeDp.ts": 1,
   "src/hooks/useOrganograma.ts": 1,
   "src/hooks/usePDFExport.ts": 1,
   "src/hooks/usePWA.ts": 1,
@@ -11191,6 +11327,7 @@
   "src/hooks/useTodasEmpresas.ts": 1,
   "src/hooks/useTrainingImages.ts": 1,
   "src/hooks/useTranslation.ts": 1,
+  "src/hooks/useTrilhaAuditoriaUnificada.ts": 1,
   "src/hooks/useValeTransporte.ts": 1,
   "src/hooks/useWebhooksAvancados.ts": 2,
   "src/hooks/validators.ts": 1,
@@ -11229,6 +11366,7 @@
   "src/pages/AdminExtintoresPage.tsx": 1,
   "src/pages/AdminManutencaoObservabilidadePage.tsx": 1,
   "src/pages/AdminRegimentoInternoPage.tsx": 1,
+  "src/pages/AdminTelemetriaPage.tsx": 1,
   "src/pages/AdministracaoPapeisPage.tsx": 1,
   "src/pages/AdmissoesPage.tsx": 1,
   "src/pages/AmbientesDrPage.tsx": 1,
@@ -11293,8 +11431,11 @@
   "src/schemas/esocial/sstValidators.ts": 2,
   "src/schemas/ferias.ts": 1,
   "src/schemas/folha.ts": 1,
-  "src/schemas/manutencaoObservabilidade.ts": 2,
+  "src/schemas/gatewayMcp.ts": 1,
+  "src/schemas/governancaDados.ts": 2,
+  "src/schemas/manutencaoObservabilidade.ts": 4,
   "src/schemas/medidasIntegracao.ts": 1,
+  "src/schemas/papeisAcesso.ts": 1,
   "src/schemas/tableColumns.ts": 1,
   "src/schemas/validate.ts": 1,
   "src/services/admissaoService.ts": 1,
@@ -11560,7 +11701,6 @@
    "src/pages/AdminPontoDivergenciasPage.tsx",
    "src/pages/AdminSecurityPage.tsx",
    "src/pages/AdminSstDashboardPage.tsx",
-   "src/pages/AdminTelemetriaPage.tsx",
    "src/pages/AfastamentosPage.tsx",
    "src/pages/AssinarContratoPage.tsx",
    "src/pages/AssinaturasPage.tsx",
@@ -11627,29 +11767,17 @@
    "src/components/ui/sidebar.tsx",
    "src/components/ui/use-toast.ts",
    "src/contexts/index.ts",
-   "src/hooks/useAcessoBancarioAuditoria.ts",
-   "src/hooks/useAuditConfig.ts",
-   "src/hooks/useBackupRunbook.ts",
    "src/hooks/useBancoHoras.ts",
    "src/hooks/useColetoresPonto.ts",
-   "src/hooks/useDataCatalog.ts",
-   "src/hooks/useDpUserRoles.ts",
    "src/hooks/useEntradaCardConcluida.ts",
-   "src/hooks/useEnvironments.ts",
    "src/hooks/useESocialPendencias.ts",
    "src/hooks/useFeriasCursor.ts",
    "src/hooks/useIndicadoresPessoal.ts",
    "src/hooks/useJornadaOnboarding.ts",
    "src/hooks/useJornadas.ts",
-   "src/hooks/useManutencaoRotinas.ts",
-   "src/hooks/useMcpConfig.ts",
-   "src/hooks/useMedidasAnalytics.ts",
-   "src/hooks/useNineboxHomologacao.ts",
-   "src/hooks/useObservabilidadeDp.ts",
    "src/hooks/usePontoGeofencing.ts",
    "src/hooks/usePreferenciasNotificacao.ts",
    "src/hooks/useResumoComplianceESocial.ts",
-   "src/hooks/useTrilhaAuditoriaUnificada.ts",
    "src/hooks/useVinculos.ts",
    "src/providers/index.ts",
    "src/providers/ThemeProvider.tsx"

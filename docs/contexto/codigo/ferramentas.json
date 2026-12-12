@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2667)",
+   "TypeScript (2680)",
    "SQL (1543)",
    "Markdown (444)",
    "JavaScript (312)",
@@ -2209,6 +2209,10 @@
     "arquivos": 1
    },
    {
+    "host": "gateway.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "h21.example",
     "arquivos": 1
    },
@@ -2393,7 +2397,7 @@
    },
    {
     "papel": "rh",
-    "ocorrencias": 36
+    "ocorrencias": 38
    },
    {
     "papel": "tablist",
@@ -2409,7 +2413,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 25
+    "ocorrencias": 26
    },
    {
     "papel": "user",
@@ -2417,7 +2421,7 @@
    },
    {
     "papel": "gestor",
-    "ocorrencias": 18
+    "ocorrencias": 19
    },
    {
     "papel": "combobox",
@@ -2464,6 +2468,14 @@
     "ocorrencias": 5
    },
    {
+    "papel": "auditoria",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "dpo",
+    "ocorrencias": 4
+   },
+   {
     "papel": "list",
     "ocorrencias": 4
    },
@@ -2497,10 +2509,6 @@
    },
    {
     "papel": "assistant",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "auditoria",
     "ocorrencias": 2
    },
    {
@@ -2545,10 +2553,6 @@
    },
    {
     "papel": "coordenador",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "dpo",
     "ocorrencias": 1
    },
    {

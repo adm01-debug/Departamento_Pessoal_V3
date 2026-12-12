@@ -912,7 +912,7 @@
    "usado_por_arquivos": [
     "src/pages/AdminManutencaoObservabilidadePage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useActionStateHelper.ts",
@@ -1138,7 +1138,7 @@
    "usado_por_arquivos": [
     "src/pages/GovernancaDadosPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAuth.ts",
@@ -1237,7 +1237,7 @@
    "usado_por_arquivos": [
     "src/pages/AmbientesDrPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBancoHoras.ts",
@@ -1849,7 +1849,7 @@
     "src/hooks/useAuditConfig.ts",
     "src/pages/GovernancaDadosPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useDebounce.ts",
@@ -2025,7 +2025,7 @@
    "usado_por_arquivos": [
     "src/pages/AdministracaoPapeisPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
@@ -2161,7 +2161,7 @@
     "src/hooks/useBackupRunbook.ts",
     "src/pages/AmbientesDrPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useESocial.ts",
@@ -2748,7 +2748,7 @@
    "usado_por_arquivos": [
     "src/pages/AdminManutencaoObservabilidadePage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMcpConfig.ts",
@@ -2772,7 +2772,7 @@
    "usado_por_arquivos": [
     "src/pages/AdministracaoPapeisPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMediaQuery.ts",
@@ -2851,7 +2851,7 @@
    "usado_por_arquivos": [
     "src/pages/MedidasAnalyticsPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMountEffects.ts",
@@ -2923,7 +2923,7 @@
    "usado_por_arquivos": [
     "src/pages/AdminManutencaoObservabilidadePage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useNoReferrer.ts",
@@ -3079,7 +3079,7 @@
    "usado_por_arquivos": [
     "src/pages/AdminManutencaoObservabilidadePage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOrganograma.ts",
@@ -4069,7 +4069,7 @@
    "usado_por_arquivos": [
     "src/pages/AdminManutencaoObservabilidadePage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useValeTransporte.ts",
