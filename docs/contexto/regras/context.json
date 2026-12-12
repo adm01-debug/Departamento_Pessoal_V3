@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f52501197035cb476fed248ab212d3be75580dee",
+  "sha": "dbeaa733ad0cc4e8251541b7df2b3f1b34ef2a62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 05:50 UTC",
-  "files_total": 5254,
-  "code_files": 4547,
-  "code_lines": 673532
+  "generated_at": "2026-12-12 06:26 UTC",
+  "files_total": 5255,
+  "code_files": 4548,
+  "code_lines": 673553
  },
  "version": "1.3.2",
- "facts_hash": "b44744449100ccde",
+ "facts_hash": "e4e290a04ebfa444",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -401,7 +401,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1546,
-   ".ts": 1376,
+   ".ts": 1377,
    ".tsx": 1308,
    ".mjs": 285,
    ".js": 15,
@@ -422,7 +422,8 @@
     "disparo-webhooks",
     "calendario-api",
     "eventos-despachante",
-    "colaboradores-api"
+    "colaboradores-api",
+    "eventos-inbox"
    ],
    "auth": {}
   },
@@ -107174,6 +107175,27 @@
     "idempotency": false
    },
    {
+    "name": "eventos-inbox",
+    "file": "supabase/functions/eventos-inbox/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [],
+    "env": [
+     "PROMO_EVENTOS_WEBHOOK_SECRETS",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Edge `eventos-inbox`: recebedor genérico da malha (grava em evento_inbox sem duplicar). Fecha a ponta que faltava no DP: o kit RB-004 já publica e despacha a outbox (eventos-despachante), e a função SQL public.eventos_receber já existe (migrations/20261207130000_promo_eventos_kit.sql:212), mas nenhu …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "exportacao",
     "file": "supabase/functions/exportacao/index.ts",
     "methods": [
@@ -113471,8 +113493,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 327,
-   "lines": 40590,
+   "files": 328,
+   "lines": 40611,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -120085,6 +120107,9 @@
    "PROMO_EVENTOS_CRON_SECRET": [
     "supabase/functions/eventos-despachante/index.ts"
    ],
+   "PROMO_EVENTOS_WEBHOOK_SECRETS": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
    "PY": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -120307,6 +120332,7 @@
     "supabase/functions/enviar-esocial/index.ts",
     "supabase/functions/enviar-relatorio/index.ts",
     "supabase/functions/eventos-despachante/index.ts",
+    "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/exportacao/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/fechar-folha/index.ts",
@@ -120399,6 +120425,7 @@
     "supabase/functions/enviar-esocial/index.ts",
     "supabase/functions/enviar-relatorio/index.ts",
     "supabase/functions/eventos-despachante/index.ts",
+    "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/exportacao/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/fechar-folha/index.ts",
@@ -281279,6 +281306,7 @@
    "supabase/functions/enviar-esocial/index.ts",
    "supabase/functions/enviar-relatorio/index.ts",
    "supabase/functions/eventos-despachante/index.ts",
+   "supabase/functions/eventos-inbox/index.ts",
    "supabase/functions/exportacao/index.ts",
    "supabase/functions/external-db-bridge/access.ts",
    "supabase/functions/external-db-bridge/index.ts",
@@ -281993,7 +282021,8 @@
    "disparo-webhooks",
    "calendario-api",
    "eventos-despachante",
-   "colaboradores-api"
+   "colaboradores-api",
+   "eventos-inbox"
   ],
   "auth_config": {},
   "grants": [
@@ -387579,6 +387608,17 @@
    "doc": "Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`. Segredos: PROMO_EVENTOS_CRON_SECRET e um por destino (nome em evento_destinos.segredo_env). Deploy com verify_jwt = false (a autenticação é o x-cron-secret).",
    "uses_service_role": true
   },
+  "supabase/functions/eventos-inbox/index.ts": {
+   "path": "supabase/functions/eventos-inbox/index.ts",
+   "lines": 21,
+   "env": [
+    "PROMO_EVENTOS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "doc": "Edge `eventos-inbox`: recebedor genérico da malha (grava em evento_inbox sem duplicar). Fecha a ponta que faltava no DP: o kit RB-004 já publica e despacha a outbox (eventos-despachante), e a função SQL public.eventos_receber já existe (migrations/20261207130000_promo_eventos_kit.sql:212), mas nenhu …",
+   "uses_service_role": true
+  },
   "supabase/functions/exportacao/index.ts": {
    "path": "supabase/functions/exportacao/index.ts",
    "lines": 192,
@@ -400369,10 +400409,20 @@
   }
  },
  "git": {
-  "sha": "f52501197035cb476fed248ab212d3be75580dee",
+  "sha": "dbeaa733ad0cc4e8251541b7df2b3f1b34ef2a62",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "dbeaa73",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(eventos): expoe o recebedor da malha no DP (eventos-inbox) (#1431)",
+    "files": [
+     "supabase/config.toml",
+     "supabase/functions/eventos-inbox/index.ts"
+    ]
+   },
    {
     "sha": "f525011",
     "date": "2026-12-12",
@@ -400718,18 +400768,6 @@
      "supabase/functions/processar-ponto/tetoBancoHoras.test.ts",
      "supabase/functions/processar-ponto/tetoBancoHoras.ts"
     ]
-   },
-   {
-    "sha": "0877542",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(banco): resolve 8 funções órfãs e 3 tabelas sem RLS/grant explícito (#1349)",
-    "files": [
-     "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
-     "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.verify.sql",
-     "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
-     "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -400752,6 +400790,14 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "supabase/config.toml",
+    1
+   ],
+   [
+    "supabase/functions/eventos-inbox/index.ts",
+    1
    ],
    [
     "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
@@ -400803,14 +400849,6 @@
    ],
    [
     "playwright.config.ts",
-    1
-   ],
-   [
-    "src/contexts/AuthContext.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/papeisDevOverride.test.ts",
     1
    ]
   ]

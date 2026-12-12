@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2684)",
+   "TypeScript (2685)",
    "SQL (1546)",
    "Markdown (444)",
    "JavaScript (312)",
@@ -1844,6 +1844,7 @@
    "POINT_COLLECTOR_SECRET",
    "PONTO_HASH_SECRET",
    "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "REPORT_SCHEDULER_SECRET",
    "RESEND_API_KEY",
    "SENTRY_DSN",
@@ -2350,6 +2351,7 @@
    "POINT_COLLECTOR_SECRET",
    "PONTO_HASH_SECRET",
    "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "REPORT_SCHEDULER_SECRET",
    "RESEND_API_KEY",
    "SENTRY_DSN",
@@ -2376,6 +2378,7 @@
    "colaboradores-api",
    "disparo-webhooks",
    "eventos-despachante",
+   "eventos-inbox",
    "healthcheck",
    "ingest-ponto-rep",
    "metrics",

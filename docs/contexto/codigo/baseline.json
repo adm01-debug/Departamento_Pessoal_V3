@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f52501197035cb476fed248ab212d3be75580dee",
+  "commit": "dbeaa733ad0cc4e8251541b7df2b3f1b34ef2a62",
   "branch": "main",
-  "data_commit": "2026-12-12T02:44:41-03:00",
+  "data_commit": "2026-12-12T03:21:00-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dbeaa73",
+    "data": "2026-12-12",
+    "assunto": "feat(eventos): expoe o recebedor da malha no DP (eventos-inbox) (#1431)"
+   },
    {
     "sha": "f525011",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "43cdd6c",
     "data": "2026-12-11",
     "assunto": "fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)"
-   },
-   {
-    "sha": "0f37ed8",
-    "data": "2026-12-11",
-    "assunto": "infra: resgata agendador-edge.yml da PR #1213 (etapa 094) — fila de notificações nunca disparava (#1363)"
    }
   ],
-  "arquivos_mudados_7d": 1664,
+  "arquivos_mudados_7d": 1665,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 87
+    "mudancas": 83
    },
    {
     "pasta": "src/pages/__tests__",
@@ -246,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 9
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5236,
-  "arquivos_codigo": 3003,
-  "linhas_codigo": 581852,
+  "arquivos_total": 5237,
+  "arquivos_codigo": 3004,
+  "linhas_codigo": 581873,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "modulos": 99,
   "componentes": 768,
   "hooks": 158,
-  "edge_functions": 76,
+  "edge_functions": 77,
   "tabelas": 451,
   "migrations": 1467,
   "cron_jobs": 44,
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 327,
-   "linhas": 40590
+   "arquivos": 328,
+   "linhas": 40611
   },
   "supabase/tests": {
    "arquivos": 3,
