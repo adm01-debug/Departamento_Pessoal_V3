@@ -338,7 +338,51 @@ describe('premiacoesService.listarAuditoria', () => {
     const records = [{ id: 'a1', acao: 'INSERT', entidade_tipo: 'pagamento', entidade_id: 'pg1' }];
     mockFrom.mockReturnValueOnce(makeChain({ data: records, error: null }));
     mockFrom.mockReturnValueOnce(makeChain({ data: [{ id: 'pg1' }], error: null }));
-    expect(await premiacoesService.listarAuditoria(undefined, EMPRESA_ID)).toEqual(records);
+    expect(await premiacoesService.listarAuditoria(undefined, EMPRESA_ID)).toEqual([
+      { id: 'a1', acao: 'criacao', entidade_tipo: 'pagamento', entidade_id: 'pg1' },
+    ]);
+  });
+
+  it('normaliza TG_TABLE_NAME/TG_OP gravados pelo trigger', async () => {
+    mockFrom.mockReturnValueOnce(
+      makeChain({
+        data: [{ id: 'a1', acao: 'UPDATE', entidade_tipo: 'premiacoes_pagamentos', entidade_id: 'pg1' }],
+        error: null,
+      })
+    );
+    mockFrom.mockReturnValueOnce(makeChain({ data: [{ id: 'pg1' }], error: null }));
+    expect(await premiacoesService.listarAuditoria(undefined, EMPRESA_ID)).toEqual([
+      { id: 'a1', acao: 'alteracao', entidade_tipo: 'pagamento', entidade_id: 'pg1' },
+    ]);
+  });
+
+  it('inclui evento de campanha somente quando a campanha é da empresa', async () => {
+    mockFrom.mockReturnValueOnce(
+      makeChain({
+        data: [
+          { id: 'a1', acao: 'INSERT', entidade_tipo: 'premiacoes_campanhas', entidade_id: 'camp-minha' },
+          { id: 'a2', acao: 'INSERT', entidade_tipo: 'premiacoes_campanhas', entidade_id: 'camp-outra' },
+        ],
+        error: null,
+      })
+    );
+    mockFrom.mockReturnValueOnce(makeChain({ data: [], error: null }));
+    const campanhasChain = makeChain({ data: [{ id: 'camp-minha' }], error: null });
+    mockFrom.mockReturnValueOnce(campanhasChain);
+    const result = await premiacoesService.listarAuditoria(undefined, EMPRESA_ID);
+    expect(result).toEqual([{ id: 'a1', acao: 'criacao', entidade_tipo: 'campanha', entidade_id: 'camp-minha' }]);
+    expect(campanhasChain.eq).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
+  });
+
+  it('descarta evento de tabela não mapeada na trilha', async () => {
+    mockFrom.mockReturnValueOnce(
+      makeChain({
+        data: [{ id: 'a1', acao: 'INSERT', entidade_tipo: 'premiacoes_metas', entidade_id: 'x1' }],
+        error: null,
+      })
+    );
+    mockFrom.mockReturnValueOnce(makeChain({ data: [], error: null }));
+    expect(await premiacoesService.listarAuditoria(undefined, EMPRESA_ID)).toEqual([]);
   });
 
   it('filtra fora auditoria de pagamentos de OUTRA empresa', async () => {
