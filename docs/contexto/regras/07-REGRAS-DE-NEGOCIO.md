@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `87e264a470` · branch `main` · 2026-12-12 01:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b666a7f059` · branch `main` · 2026-12-12 01:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3893,6 +3893,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (!Number.isFinite(valorReais)) return 0; return centavos(valorReais) / 100;
   ```
+- **papeisDevOverride()** — `src/lib/papeisDevOverride.ts`
+  ```
+  if (import.meta.env.DEV !== true) return null; try { const bruto = window.localStorage.getItem(CHAVE_PAPEIS_DEV); if (!bruto) return null; const lista: unknown = JSON.parse(bruto); if (!Array.isArray(lista)) return null; const papeis = lista .map((valor) => String(valor).toLowerCase().trim()) .filter((papel) => PAPEIS_CONHECIDOS.has(papel)) as AppRole[]; return papeis.length > 0 ? papeis : null; } catch { return null; }
+  ```
 - **invalidateQueries(key: string | string[])** — `src/lib/queryClient.ts`
   ```
   queryClient.invalidateQueries({ queryKey: Array.isArray(key) ? key : [key] });
@@ -5402,7 +5406,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ESCALA_TRIAGEM_INICIAL` | `0.65` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +463 linhas — lista completa em `context.json` | | |
+| … +464 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6173,7 +6177,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12590 testes em 1098 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12595 testes em 1099 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6257,6 +6261,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/OnboardingJornada.test.tsx` | 27 | Jornada de Onboarding — card e estado (cobertura herdada) · shows loading spinner while fetching · shows empty state when no onboarding data · renders the collaborator header (name + cargo • departamento + % progress) … |
 | `src/schemas/esocial/__tests__/sstValidators.test.ts` | 27 | validarS2210 · returns valid for complete data · errors when cpfTrab is missing · errors for invalid CPF … |
 | `src/services/__tests__/admissaoService.test.ts` | 27 | admissaoService.listarAdmissoes · always scopes query by empresa_id (multi-tenant) · returns empty array when supabase returns null · filters by empresa_id when provided … |
+| `src/services/__tests__/edgeFunctionsService.test.ts` | 27 | edgeFunctionsService.dispararAlertasDP · calls invoke with  · uses genericBreaker · edgeFunctionsService.enviarRelatorioEmail … |
 | `src/services/__tests__/episService.test.ts` | 27 | episService.listar · returns EPIs without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/securityService.test.ts` | 27 | securityService.getBlockedIps · returns blocked IPs ordered by created_at desc · returns empty array when data is null · throws and logs error on DB failure … |
 | `src/components/__tests__/FeedbackCanonico.test.ts` | 26 | campo — ausente ≠ não aplicável ≠ preenchido · distingue os três estados · texto de exibição usa o rótulo padronizado, sem inventar conteúdo · statusCanonico — nomenclaturas históricas … |
@@ -6264,7 +6269,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/NineBox360.test.tsx` | 26 | fase E · consolidação 360 dos feedbacks persistidos · agrupa por categoria e aplica os pesos aprovados (4,26) · mapeia os tipos para as quatro categorias (inclui variações) · sem gestor não classifica, mesmo com as demais categorias presentes … |
 | `src/components/__tests__/NineBoxDerivacoes.test.tsx` | 26 | nineBoxComum — classificação (regra original preservada) · mantém os limiares do componente anterior · a tolerância a valor vazio saiu daqui: quem valida é  · nomeia os nove quadrantes com a leitura de posição … |
 | `src/services/__tests__/batidasPontoService.test.ts` | 26 | batidasPontoService.listar · returns batidas for colaborador · returns empty array when data is null · filters by colaborador_id … |
-| `src/services/__tests__/edgeFunctionsService.test.ts` | 26 | edgeFunctionsService.dispararAlertasDP · calls invoke with  · uses genericBreaker · edgeFunctionsService.enviarRelatorioEmail … |
 | `src/services/__tests__/pontoOfflineService.test.ts` | 26 | pontoOfflineService.generateIntegrityHash · returns a non-empty string · is deterministic for the same input · differs for different inputs … |
 | `src/utils/__tests__/safeError.test.ts` | 26 | safeErrorMessage · returns fallback for null/undefined error · returns custom fallback when specified · returns user-friendly message for duplicate key error … |
 | `src/components/__tests__/CNABDialog.test.tsx` | 25 | CNABDialog · renders Exportar Bancário trigger button · renders Pagamento de Salários dialog title · renders Código do Banco label … |
@@ -6477,7 +6481,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/NovoDepartamentoDialog.test.tsx` | 12 | NovoDepartamentoDialog · renders Novo Departamento title when no departamento prop · renders Editar Departamento title when departamento provided · renders description text … |
 | `src/components/__tests__/NovoDesligamentoDialog.test.tsx` | 12 | NovoDesligamentoDialog · renders Novo Desligamento title · renders dialog description · renders Colaborador * label … |
 | `src/components/__tests__/RelogiosPanel.test.tsx` | 12 | statusColetor · classifica online, atrasado, nunca e revogado · RelogiosPanel · mostra carregando e depois a lista de coletores com status … |
-| … +798 linhas — lista completa em `context.json` | | |
+| … +799 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6855,4 +6859,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1492 linhas — lista completa em `context.json` | |
+| … +1495 linhas — lista completa em `context.json` | |

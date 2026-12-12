@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "87e264a4700ab41cb2a83efbdf801e2126e26782",
+  "commit": "b666a7f0598a095243ea8c351afc0a1d05cde7bd",
   "branch": "main",
-  "data_commit": "2026-12-11T21:52:08-03:00",
+  "data_commit": "2026-12-11T22:52:10-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b666a7f",
+    "data": "2026-12-11",
+    "assunto": "fix(e2e): healthcheck por GET, dataset de premiações e papéis determinísticos (#1435)"
+   },
    {
     "sha": "87e264a",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "431e9d6",
     "data": "2026-12-11",
     "assunto": "fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no "
-   },
-   {
-    "sha": "8d34aa9",
-    "data": "2026-12-11",
-    "assunto": "infra(db): indices sem FK e duplicados - familias ponto/folha/cadastro/sistema (etapas 232/233) (#1401)"
    }
   ],
-  "arquivos_mudados_7d": 1652,
+  "arquivos_mudados_7d": 1655,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 164
+    "mudancas": 165
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -214,15 +214,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5229,
-  "arquivos_codigo": 2999,
-  "linhas_codigo": 581365,
+  "arquivos_total": 5231,
+  "arquivos_codigo": 3001,
+  "linhas_codigo": 581508,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 451,
   "migrations": 1464,
   "cron_jobs": 44,
-  "testes": 1147,
+  "testes": 1148,
   "workflows": 22,
   "scripts": 305,
   "docs_md": 444
@@ -356,7 +356,7 @@
   },
   "e2e/authenticated": {
    "arquivos": 23,
-   "linhas": 2416
+   "linhas": 2415
   },
   "e2e/authenticated-non-admin": {
    "arquivos": 1,
@@ -388,7 +388,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 133
+   "linhas": 137
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -1332,7 +1332,7 @@
   },
   "src/contexts": {
    "arquivos": 7,
-   "linhas": 1109
+   "linhas": 1114
   },
   "src/errors": {
    "arquivos": 4,
@@ -1347,8 +1347,8 @@
    "linhas": 28166
   },
   "src/lib": {
-   "arquivos": 43,
-   "linhas": 4497
+   "arquivos": 45,
+   "linhas": 4573
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1372,7 +1372,7 @@
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 50791
+   "linhas": 50850
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1957,7 +1957,7 @@
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL"
   ],
-  "ciclos_de_import": 2,
+  "ciclos_de_import": 3,
   "possiveis_segredos_no_codigo": [
    "e2e/public/api-auth-errors.spec.ts:56",
    "scripts/ai-context/cenarios.mjs:120"

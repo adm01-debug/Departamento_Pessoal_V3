@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1147,
+ "total": 1148,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1099
+  "unit": 1100
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 939
+   "arquivos": 940
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -167,7 +167,7 @@
   {
    "arquivo": "e2e/authenticated/ninebox-aprovacao.spec.ts",
    "tipo": "e2e",
-   "linhas": 86,
+   "linhas": 85,
    "testa": [],
    "casos": 1
   },
@@ -7194,6 +7194,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/__tests__/papeisDevOverride.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "src/lib/papeisDevOverride.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/__tests__/queryClient.test.ts",
    "tipo": "unit",
    "linhas": 75,
@@ -8457,12 +8466,12 @@
   {
    "arquivo": "src/services/__tests__/edgeFunctionsService.test.ts",
    "tipo": "unit",
-   "linhas": 346,
+   "linhas": 375,
    "testa": [
     "src/lib/circuitBreaker.ts",
     "src/services/edgeFunctionsService.ts"
    ],
-   "casos": 19
+   "casos": 20
   },
   {
    "arquivo": "src/services/__tests__/empresaService.test.ts",
@@ -11351,6 +11360,7 @@
   "src/lib/motionMode.ts": 1,
   "src/lib/organogramaTree.ts": 4,
   "src/lib/paginacao.ts": 1,
+  "src/lib/papeisDevOverride.ts": 1,
   "src/lib/queryClient.ts": 3,
   "src/lib/reciboAssinaturaPdf.ts": 1,
   "src/lib/retry.ts": 2,

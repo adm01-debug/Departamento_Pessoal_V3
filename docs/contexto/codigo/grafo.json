@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1854,
- "arestas": 8308,
+ "nos": 1855,
+ "arestas": 8311,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 2,
+  "total": 3,
   "maiores": [
    {
     "tamanho": 6,
@@ -184,6 +184,13 @@
     "arquivos": [
      "src/components/dashboard/ResumoOperacionalCard.tsx",
      "src/pages/DashboardPage.tsx"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/contexts/AuthContext.tsx",
+     "src/lib/papeisDevOverride.ts"
     ]
    }
   ]
@@ -228,7 +235,6 @@
   "src/hooks/useFeriasCursor.ts",
   "src/integrations/supabase/index.ts",
   "src/lib/detectorReactDuplicado.ts",
-  "src/lib/functionsUrl.ts",
   "src/lib/tracedService.ts",
   "src/mocks/admissoesMock.ts",
   "src/mocks/auditoriaMock.ts",
@@ -318,7 +324,7 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 2,
+   "depende_de": 3,
    "importado_por": 48
   },
   {
@@ -332,14 +338,14 @@
    "importado_por": 14
   },
   {
+   "modulo": "contexts",
+   "depende_de": 5,
+   "importado_por": 14
+  },
+  {
    "modulo": "types",
    "depende_de": 1,
    "importado_por": 18
-  },
-  {
-   "modulo": "contexts",
-   "depende_de": 5,
-   "importado_por": 13
   },
   {
    "modulo": "components/avaliacao",

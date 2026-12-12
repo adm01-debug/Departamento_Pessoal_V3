@@ -116,7 +116,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -146,7 +145,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -318,7 +317,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -349,7 +347,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 102
   },
   {
    "protegida": true,
@@ -462,7 +460,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -492,7 +489,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -651,7 +648,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -682,7 +678,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -800,7 +796,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -956,7 +952,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -986,7 +981,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -1047,7 +1042,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -1110,7 +1105,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -1224,7 +1219,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -1254,7 +1248,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 101
   },
   {
    "protegida": true,
@@ -1313,7 +1307,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -1379,7 +1373,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -1442,7 +1436,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -1511,7 +1505,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -1668,7 +1662,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -1701,7 +1694,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -2309,7 +2302,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -2344,7 +2336,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 291
+   "arquivos_puxados": 293
   },
   {
    "protegida": true,
@@ -2472,7 +2464,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -2503,7 +2494,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 135
   },
   {
    "protegida": false,
@@ -2809,7 +2800,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -2832,7 +2822,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 164
+   "arquivos_puxados": 166
   },
   {
    "protegida": true,
@@ -2941,7 +2931,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -2972,7 +2961,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -3088,7 +3077,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -3119,7 +3107,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -3724,7 +3712,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -3764,7 +3751,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 345
+   "arquivos_puxados": 347
   },
   {
    "protegida": true,
@@ -3836,7 +3823,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -3947,7 +3934,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -3977,7 +3963,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -4542,7 +4528,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -4579,7 +4564,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 276
+   "arquivos_puxados": 278
   },
   {
    "protegida": true,
@@ -4844,7 +4829,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -4875,7 +4859,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 191
+   "arquivos_puxados": 193
   },
   {
    "protegida": true,
@@ -4988,7 +4972,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -5018,7 +5001,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -5131,7 +5114,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -5161,7 +5143,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -5281,7 +5263,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -5312,7 +5293,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -5870,7 +5851,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -5904,7 +5884,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 238
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -6015,7 +5995,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -6046,7 +6025,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -6177,7 +6156,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -6207,7 +6185,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -6765,7 +6743,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -6799,7 +6776,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 240
+   "arquivos_puxados": 242
   },
   {
    "protegida": false,
@@ -6975,7 +6952,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -7007,7 +6983,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 137
+   "arquivos_puxados": 139
   },
   {
    "protegida": true,
@@ -7637,7 +7613,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -7674,7 +7649,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 377
+   "arquivos_puxados": 379
   },
   {
    "protegida": true,
@@ -8238,7 +8213,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -8272,7 +8246,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 253
+   "arquivos_puxados": 255
   },
   {
    "protegida": true,
@@ -8836,7 +8810,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -8870,7 +8843,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 253
+   "arquivos_puxados": 255
   },
   {
    "protegida": true,
@@ -9429,7 +9402,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -9464,7 +9436,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 245
   },
   {
    "protegida": true,
@@ -10073,7 +10045,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -10110,7 +10081,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 274
+   "arquivos_puxados": 276
   },
   {
    "protegida": true,
@@ -10189,7 +10160,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 53
   },
   {
    "protegida": true,
@@ -10409,7 +10380,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -10440,7 +10410,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 170
   },
   {
    "protegida": true,
@@ -11001,7 +10971,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -11035,7 +11004,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 242
+   "arquivos_puxados": 244
   },
   {
    "protegida": false,
@@ -11178,7 +11147,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -11737,7 +11706,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -11772,7 +11740,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 240
+   "arquivos_puxados": 242
   },
   {
    "protegida": true,
@@ -12334,7 +12302,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -12369,7 +12336,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 246
+   "arquivos_puxados": 248
   },
   {
    "protegida": true,
@@ -12538,7 +12505,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -12562,7 +12528,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -12763,7 +12729,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -12797,7 +12762,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -12910,7 +12875,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -12941,7 +12905,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -13503,7 +13467,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -13537,7 +13500,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 252
+   "arquivos_puxados": 254
   },
   {
    "protegida": true,
@@ -13690,7 +13653,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -13722,7 +13684,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 165
+   "arquivos_puxados": 167
   },
   {
    "protegida": true,
@@ -14281,7 +14243,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -14315,7 +14276,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 245
   },
   {
    "protegida": true,
@@ -14540,7 +14501,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -14571,7 +14531,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 179
   },
   {
    "protegida": true,
@@ -14682,7 +14642,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -14713,7 +14672,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -14941,7 +14900,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -14972,7 +14930,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 200
+   "arquivos_puxados": 202
   },
   {
    "protegida": true,
@@ -15200,7 +15158,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -15231,7 +15188,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 200
+   "arquivos_puxados": 202
   },
   {
    "protegida": true,
@@ -15789,7 +15746,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -15823,7 +15779,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 248
+   "arquivos_puxados": 250
   },
   {
    "protegida": true,
@@ -16383,7 +16339,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -16417,7 +16372,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 240
+   "arquivos_puxados": 242
   },
   {
    "protegida": true,
@@ -16545,7 +16500,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -16576,7 +16530,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 138
+   "arquivos_puxados": 140
   },
   {
    "protegida": true,
@@ -17135,7 +17089,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -17169,7 +17122,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 248
+   "arquivos_puxados": 250
   },
   {
    "protegida": true,
@@ -17727,7 +17680,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -17761,7 +17713,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 242
+   "arquivos_puxados": 244
   },
   {
    "protegida": true,
@@ -17873,7 +17825,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -17903,7 +17854,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 99
   },
   {
    "protegida": true,
@@ -18488,7 +18439,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -18523,7 +18473,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 287
+   "arquivos_puxados": 289
   },
   {
    "protegida": true,
@@ -18605,7 +18555,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 68
   },
   {
    "protegida": true,
@@ -18826,7 +18776,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -18857,7 +18806,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 172
+   "arquivos_puxados": 174
   },
   {
    "protegida": true,
@@ -19004,7 +18953,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -19035,7 +18983,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 143
   },
   {
    "protegida": true,
@@ -19618,7 +19566,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -19653,7 +19600,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 296
+   "arquivos_puxados": 298
   },
   {
    "protegida": true,
@@ -19764,7 +19711,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -19794,7 +19740,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -19905,7 +19851,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -19935,7 +19880,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -20054,7 +19999,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -20085,7 +20029,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 104
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -20201,7 +20145,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -20232,7 +20175,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 102
   },
   {
    "protegida": true,
@@ -20350,7 +20293,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -20380,7 +20322,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 132
+   "arquivos_puxados": 134
   },
   {
    "protegida": true,
@@ -20492,7 +20434,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -20522,7 +20463,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -20634,7 +20575,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -20664,7 +20604,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -20848,7 +20788,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -20882,7 +20821,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -21075,7 +21014,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -21106,7 +21044,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -21671,7 +21609,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -21706,7 +21643,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 251
+   "arquivos_puxados": 253
   },
   {
    "protegida": true,
@@ -21818,7 +21755,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -21849,7 +21785,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 111
   },
   {
    "protegida": false,
@@ -21903,7 +21839,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -22462,7 +22398,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -22496,7 +22431,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 239
+   "arquivos_puxados": 241
   },
   {
    "protegida": true,
@@ -23067,7 +23002,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -23102,7 +23036,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 264
+   "arquivos_puxados": 266
   },
   {
    "protegida": true,
@@ -23219,7 +23153,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -23250,7 +23183,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -23813,7 +23746,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -23847,7 +23779,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 241
+   "arquivos_puxados": 243
   },
   {
    "protegida": true,
@@ -23957,7 +23889,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -23988,7 +23919,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 99
   },
   {
    "protegida": true,
@@ -24552,7 +24483,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -24586,7 +24516,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 251
+   "arquivos_puxados": 253
   },
   {
    "protegida": true,
@@ -24716,7 +24646,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -24748,7 +24677,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -24861,7 +24790,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -24892,7 +24820,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -25004,7 +24932,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -25034,7 +24961,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -25594,7 +25521,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -25628,7 +25554,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 240
+   "arquivos_puxados": 242
   },
   {
    "protegida": true,
@@ -25741,7 +25667,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -25771,7 +25696,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -26331,7 +26256,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -26365,7 +26289,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 258
   },
   {
    "protegida": true,
@@ -26958,7 +26882,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -26992,7 +26915,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 249
+   "arquivos_puxados": 251
   },
   {
    "protegida": true,
@@ -27584,7 +27507,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -27626,7 +27548,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 335
+   "arquivos_puxados": 337
   },
   {
    "protegida": true,
@@ -27696,7 +27618,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,
@@ -27929,7 +27851,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -27961,7 +27882,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 193
+   "arquivos_puxados": 195
   },
   {
    "protegida": true,
@@ -28536,7 +28457,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -28576,7 +28496,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 294
+   "arquivos_puxados": 296
   },
   {
    "protegida": true,
@@ -29134,7 +29054,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -29168,7 +29087,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 241
+   "arquivos_puxados": 243
   },
   {
    "protegida": true,
@@ -29281,7 +29200,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -29311,7 +29229,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -29533,7 +29451,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -29564,7 +29481,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 171
+   "arquivos_puxados": 173
   },
   {
    "protegida": true,
@@ -30145,7 +30062,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -30182,7 +30098,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 306
+   "arquivos_puxados": 308
   },
   {
    "protegida": false,
@@ -30339,7 +30255,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -30369,7 +30284,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -30928,7 +30843,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -30962,7 +30876,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 242
+   "arquivos_puxados": 244
   },
   {
    "protegida": true,
@@ -31080,7 +30994,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -31110,7 +31023,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -31704,7 +31617,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -31738,7 +31650,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 249
+   "arquivos_puxados": 251
   },
   {
    "protegida": true,
@@ -32298,7 +32210,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -32332,7 +32243,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 239
+   "arquivos_puxados": 241
   },
   {
    "protegida": true,
@@ -32463,7 +32374,6 @@
     "gerar-holerite",
     "gerar-ltcat-os",
     "gerar-pgr",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -32494,7 +32404,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 128
+   "arquivos_puxados": 130
   },
   {
    "protegida": true,
@@ -33052,7 +32962,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -33086,7 +32995,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 241
+   "arquivos_puxados": 243
   },
   {
    "protegida": true,
@@ -33651,7 +33560,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -33693,7 +33601,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 314
+   "arquivos_puxados": 316
   },
   {
    "protegida": true,
@@ -34261,7 +34169,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -34298,7 +34205,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 277
+   "arquivos_puxados": 279
   },
   {
    "protegida": true,
@@ -34409,7 +34316,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -34440,7 +34346,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 102
   },
   {
    "protegida": true,
@@ -35001,7 +34907,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -35035,7 +34940,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 241
+   "arquivos_puxados": 243
   },
   {
    "protegida": false,
@@ -35668,7 +35573,6 @@
     "gerar-guias",
     "gerar-holerite",
     "gerar-medida-disciplinar-pdf",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -35703,7 +35607,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 249
+   "arquivos_puxados": 251
   }
  ],
  "rotas_http_backend": [

@@ -6126,6 +6126,7 @@
   ],
   "src/contexts/AuthContext.tsx": [
    "src/integrations/supabase/client.ts",
+   "src/lib/papeisDevOverride.ts",
    "src/lib/queryClient.ts",
    "src/services/loggerService.ts",
    "src/services/pushNotificationService.ts",
@@ -6877,6 +6878,9 @@
   "src/integrations/supabase/index.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/lib/papeisDevOverride.ts": [
+   "src/contexts/AuthContext.tsx"
   ],
   "src/lib/queryClient.ts": [
    "src/services/loggerService.ts",
@@ -9575,6 +9579,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/circuitBreaker.ts",
    "src/lib/csrf.ts",
+   "src/lib/functionsUrl.ts",
    "src/lib/retry.ts",
    "src/services/loggerService.ts",
    "src/utils/rescisaoCalc.ts"

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 235,
+ "total": 236,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
-  "lib": 26,
+  "lib": 27,
   "providers": 1,
   "python": 5,
   "schemas": 31,
@@ -829,10 +829,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
    "coberto_por_testes": 0,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/get-strict-context.tsx",
@@ -1046,6 +1048,32 @@
     "hooks",
     "pages",
     "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/papeisDevOverride.ts",
+   "camada": "lib",
+   "exports": [
+    "CHAVE_PAPEIS_DEV",
+    "papeisDevOverride"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "contexts"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -3647,7 +3675,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 788,
+   "linhas": 818,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3672,7 +3700,6 @@
     "fgts-digital",
     "gerar-guias",
     "gerar-holerite",
-    "healthcheck",
     "importacao",
     "limpeza",
     "manutencao-observabilidade",
@@ -3684,7 +3711,9 @@
     "rateLimit",
     "sincronizar-bitrix"
    ],
-   "env": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY"
+   ],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
