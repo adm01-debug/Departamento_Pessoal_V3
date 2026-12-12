@@ -4,6 +4,19 @@ import { medidasDisciplinaresService } from '../medidasDisciplinaresService';
 
 const EMPRESA_ID = 'test-empresa-id';
 
+/** Vitest 5.1.2 não compara mensagem em rejects.toThrow(string|regex): conferimos manualmente. */
+async function rejeitarCom(promessa: Promise<unknown>, esperado: string | RegExp) {
+  let erro = '';
+  try {
+    await promessa;
+  } catch (e) {
+    erro = e instanceof Error ? e.message : String(e);
+  }
+  const ok = esperado instanceof RegExp ? esperado.test(erro) : erro.includes(esperado);
+  expect({ erro, ok }).toEqual({ erro, ok: true });
+}
+
+
 const { mockFrom, mockRpc, mockInvoke, mockStorageUpload, mockSignedUrl, mockGetUser } = vi.hoisted(() => ({
   mockFrom: vi.fn(),
   mockRpc: vi.fn(),
@@ -32,6 +45,7 @@ function setupListChain(data: unknown, error: { message: string; code?: string }
   const response = { data, error };
   const chain: Record<string, unknown> = {};
   chain.eq = vi.fn().mockReturnValue(chain);
+  chain.in = vi.fn().mockReturnValue(chain);
   chain.order = vi.fn().mockReturnValue(chain);
   chain.returns = vi.fn().mockReturnValue(chain);
   chain.then = (fn: (v?: unknown) => unknown) => Promise.resolve(response).then(fn);
@@ -291,6 +305,13 @@ describe('medidasDisciplinaresService — RPCs do workflow CLT', () => {
       message: 'boom',
     });
   });
+
+  it('enfileirarEventoESocial: chama a RPC do eSocial e normaliza o jsonb', async () => {
+    mockRpc.mockResolvedValue({ data: { ok: true, evento_id: 'ev-1', reused: true }, error: null });
+    const r = await medidasDisciplinaresService.enfileirarEventoESocial('m1');
+    expect(mockRpc).toHaveBeenCalledWith('enfileirar_esocial_medida_disciplinar', { p_medida_id: 'm1' });
+    expect(r).toEqual({ ok: true, evento_id: 'ev-1', tipo: undefined, reused: true, erro: undefined });
+  });
 });
 
 describe('medidasDisciplinaresService — PDF e URLs assinadas', () => {
@@ -312,12 +333,12 @@ describe('medidasDisciplinaresService — PDF e URLs assinadas', () => {
 
   it('gerarPDF: lança quando a edge responde sem sucesso', async () => {
     mockInvoke.mockResolvedValue({ data: { success: false, error: 'falha' }, error: null });
-    await expect(medidasDisciplinaresService.gerarPDF('m1')).rejects.toThrow('falha');
+    await rejeitarCom(medidasDisciplinaresService.gerarPDF('m1'), 'falha');
   });
 
   it('gerarPDF: lança em resposta incompleta', async () => {
     mockInvoke.mockResolvedValue({ data: { success: true, path: 'p' }, error: null });
-    await expect(medidasDisciplinaresService.gerarPDF('m1')).rejects.toThrow('incompleta');
+    await rejeitarCom(medidasDisciplinaresService.gerarPDF('m1'), 'incompleta');
   });
 
   it('gerarPDF: propaga erro da invoke', async () => {
@@ -376,7 +397,7 @@ describe('medidasDisciplinaresService — anexos e histórico', () => {
 
   it('uploadAnexoContestacao: exige empresaId', async () => {
     const file = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'a.pdf', { type: 'application/pdf' });
-    await expect(medidasDisciplinaresService.uploadAnexoContestacao('m1', '', file)).rejects.toThrow('obrigatório');
+    await rejeitarCom(medidasDisciplinaresService.uploadAnexoContestacao('m1', '', file), 'obrigatório');
   });
 
   it('uploadAnexoContestacao: erro de upload aborta antes do insert', async () => {
@@ -400,6 +421,18 @@ describe('medidasDisciplinaresService — anexos e histórico', () => {
     const r = await fn('m1');
     expect(mockFrom).toHaveBeenCalledWith(tabela);
     expect(r).toEqual([{ id: 'x1' }]);
+  });
+
+  it('listarEventosESocial: exige empresa_id e filtra pelo medida_id gravado em dados', async () => {
+    await rejeitarCom(medidasDisciplinaresService.listarEventosESocial('m1', ''), /empresa_id/);
+
+    const { chain } = setupListChain([{ id: 'ev-1' }]);
+    const r = await medidasDisciplinaresService.listarEventosESocial('m1', EMPRESA_ID);
+    expect(mockFrom).toHaveBeenCalledWith('esocial_eventos');
+    expect(chain.eq).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
+    expect(chain.eq).toHaveBeenCalledWith('dados->>medida_id', 'm1');
+    expect(chain.in).toHaveBeenCalledWith('tipo_evento', ['S-2206', 'S-2299']);
+    expect(r).toEqual([{ id: 'ev-1' }]);
   });
 });
 
