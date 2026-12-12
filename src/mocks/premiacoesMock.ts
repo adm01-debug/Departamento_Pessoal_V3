@@ -393,7 +393,7 @@ const AUDITORIA: AuditoriaPremiacaoMock[] = [
     entidade_id: 'mock-pag-7',
     acao: 'aprovacao',
     motivo: 'Pagamento aprovado pelo financeiro e conciliado com a folha.',
-    created_at: horasAtras(12),
+    created_at: horasAtras(0),
   },
   {
     id: 'mock-aud-p2',
