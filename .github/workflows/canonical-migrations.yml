@@ -727,8 +727,9 @@ jobs:
             # TODA linha seja literalmente 'ok' reprovava o lote inteiro por
             # causa dessas linhas de diagnóstico legítimas. O contrato real
             # (usado em TODOS os *.verify.sql do repo) é: sucesso = 'ok',
-            # falha = 'FALHOU: <motivo>'; qualquer outra linha é diagnóstico.
-            bad_lines="$(printf '%s\n' "$non_empty" | grep -i 'FALHOU' || true)"
+            # falha = 'FALHOU: <motivo>' ou '<QA-n>: <motivo>' (asserções herdadas do QA
+            # usam o rótulo QA-### como mensagem de falha); qualquer outra linha é diagnóstico.
+            bad_lines="$(printf '%s\n' "$non_empty" | grep -iE 'FALHOU|^QA-[0-9]+:' || true)"
             if [ -n "$bad_lines" ]; then
               echo '::error::Sidecar(s) reprovaram no dry-run -- nada foi aplicado, a transacao deu ROLLBACK:'
               printf '%s\n' "$bad_lines" | sed 's/^/::error::   valor inesperado: /'
@@ -788,7 +789,8 @@ jobs:
           stage_dir="${{ steps.stage.outputs.dir }}"
           # Contrato (o mesmo do dry-run acima, usado por TODOS os *.verify.sql
           # do repo): sucesso = 'ok', falha = linha com 'FALHOU'; qualquer outra
-          # linha e diagnostico. Antes este step exigia TODA linha == 'ok', o que
+          # linha e diagnostico -- exceto rotulo 'QA-###:' que so aparece em falha.
+          # Antes este step exigia TODA linha == 'ok', o que
           # reprovaria 23 dos 90 sidecars do lote ja com o apply correto
           # (medido em 2026-12-12: 12 blocos DO puros, 5 com DO + assercao e 6
           # SELECTs de diagnostico).
@@ -803,7 +805,7 @@ jobs:
               # Sidecar de bloco DO puro: sucesso e psql sair sem EXCEPTION.
               echo "::notice::sidecar $(basename "$sidecar") e bloco DO puro — sucesso = psql sem EXCEPTION"
             fi
-            bad_lines="$(printf '%s\n' "$non_empty" | grep -i 'FALHOU' || true)"
+            bad_lines="$(printf '%s\n' "$non_empty" | grep -iE 'FALHOU|^QA-[0-9]+:' || true)"
             if [ -n "$bad_lines" ]; then
               echo "::error::sidecar $(basename "$sidecar") falhou:"
               printf '%s\n' "$bad_lines" | sed 's/^/::error::   /'
@@ -975,9 +977,9 @@ jobs:
                 continue
               fi
               # Linhas de diagnóstico (ex.: SELECT de contexto que não é a
-              # asserção final) não são falha -- só 'FALHOU: <motivo>' é, pela
+              # asserção final) não são falha -- só 'FALHOU: <motivo>' ou 'QA-###: <motivo>' é, pela
               # convenção usada em todo *.verify.sql do repo.
-              bad_lines="$(printf '%s\n' "$non_empty" | grep -i 'FALHOU' || true)"
+              bad_lines="$(printf '%s\n' "$non_empty" | grep -iE 'FALHOU|^QA-[0-9]+:' || true)"
               if [ -n "$bad_lines" ]; then
                 echo "::error::Sidecar reportou assert(s) que não retornaram 'ok': $sidecar"
                 printf '%s\n' "$bad_lines" | sed 's/^/::error::   valor inesperado: /'
@@ -1066,9 +1068,9 @@ jobs:
               continue
             fi
             # Linhas de diagnóstico (ex.: SELECT de contexto que não é a
-            # asserção final) não são falha -- só 'FALHOU: <motivo>' é, pela
+            # asserção final) não são falha -- só 'FALHOU: <motivo>' ou 'QA-###: <motivo>' é, pela
             # convenção usada em todo *.verify.sql do repo.
-            bad_lines="$(printf '%s\n' "$non_empty" | grep -i 'FALHOU' || true)"
+            bad_lines="$(printf '%s\n' "$non_empty" | grep -iE 'FALHOU|^QA-[0-9]+:' || true)"
             if [ -n "$bad_lines" ]; then
               echo "::error::Sidecar reportou assert(s) que não retornaram 'ok': $sidecar"
               printf '%s\n' "$bad_lines" | sed 's/^/::error::   valor inesperado: /'
