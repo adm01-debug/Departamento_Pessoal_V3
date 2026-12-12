@@ -7,6 +7,7 @@ import { loggerService } from '@/services/loggerService';
 import { pushNotificationService } from '@/services/pushNotificationService';
 import { queryClient } from '@/lib/queryClient';
 import { validatePasswordFull } from '@/utils/passwordPolicy';
+import { papeisDevOverride } from '@/lib/papeisDevOverride';
 
 // Enum canônico do banco (migrations 20251220135248 + 20261112010000):
 // ('admin','gestor','rh','user','supervisor','coordenador').
@@ -70,6 +71,10 @@ interface ResultadoPapeis {
 }
 
 async function fetchUserRoles(userId: string): Promise<ResultadoPapeis> {
+  // Cenário E2E: papéis declarados pelo próprio teste, apenas em DEV
+  // (ver `src/lib/papeisDevOverride.ts`). Em produção é sempre `null`.
+  const papeisDev = papeisDevOverride();
+  if (papeisDev) return { roles: papeisDev, erro: null };
   try {
     const { data, error } = await supabase.rpc('get_user_roles', { _user_id: userId });
     if (error) {
