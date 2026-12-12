@@ -8,7 +8,7 @@ test('sem a view de auditoria, o gate avisa e nao reprova por divida conhecida',
   const v = avaliar({ view: { existe: false } }, { view: 'relation does not exist' });
   assert.equal(v.codigo, 0);
   assert.match(v.mensagens[0], /^::warning::/);
-  assert.match(v.mensagens[0], /20261207120000/);
+  assert.match(v.mensagens[0], /20261211200000_ci_auditor_leitura_cron/);
 });
 
 test('view no ar e zero jobs e leitura cega: reprova', () => {
