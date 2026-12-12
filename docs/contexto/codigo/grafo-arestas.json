@@ -74,6 +74,9 @@
   "scripts/simulacao/verify_rescisao_fix.cjs": [
    "scripts/simulacao/_lib/ts-require.cjs"
   ],
+  "scripts/smoke-hash-triggers.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
   "scripts/training-images-local/pipeline-e2e.ts": [
    "supabase/functions/_shared/trainingImages/pipeline.ts",
    "supabase/functions/_shared/trainingImages/simulatedProvider.ts",
@@ -3476,6 +3479,7 @@
   "src/components/layout/MobileQuickActions.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/useAuth.ts",
+   "src/hooks/usePermissions.ts",
    "src/lib/utils.ts"
   ],
   "src/components/layout/PageHeader.tsx": [
@@ -9330,6 +9334,7 @@
    "src/schemas/esocial/index.ts",
    "src/schemas/ferias.ts",
    "src/schemas/folha.ts",
+   "src/schemas/governancaDados.ts",
    "src/schemas/recrutamento.ts",
    "src/schemas/referencias.ts",
    "src/schemas/workflowsPremiacoesCnab.ts"

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6fb3faef74b4ddd36115ced21221f304e3953c0c",
+  "commit": "021ccdd36ee29afb45b779553de54b9682e5dc12",
   "branch": "main",
-  "data_commit": "2026-12-11T21:03:50-03:00",
+  "data_commit": "2026-12-11T21:15:55-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "021ccdd",
+    "data": "2026-12-11",
+    "assunto": "chore(auditoria): resgata cobertura eSocial, fail-closed dos selos e acoes legadas do audit log (#1427)"
+   },
+   {
+    "sha": "045f989",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): atalho mobile de folha respeita a matriz de permissoes (#1426)"
+   },
    {
     "sha": "6fb3fae",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "72397ad",
     "data": "2026-12-11",
     "assunto": "fix(seguranca): RLS legado sem escopo - 4 correcoes (etapas 052x/231/232/235) (#1399)"
-   },
-   {
-    "sha": "83c090a",
-    "data": "2026-12-11",
-    "assunto": "fix(seguranca): revoga TRUNCATE de anon e authenticated em todas as tabelas de public (#1398)"
-   },
-   {
-    "sha": "d39a031",
-    "data": "2026-12-11",
-    "assunto": "fix(lgpd): rpc_colaboradores_rh registra o acesso a PII no servidor (QA-056a) (#1406)"
    }
   ],
-  "arquivos_mudados_7d": 1646,
+  "arquivos_mudados_7d": 1649,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 163
+    "mudancas": 164
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 118
+    "mudancas": 113
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 112
+    "mudancas": 110
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "src/components/ponto",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/components/dashboard",
@@ -218,16 +218,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5229,
   "arquivos_codigo": 2999,
-  "linhas_codigo": 581157,
+  "linhas_codigo": 581268,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1032,7 +1032,7 @@
   },
   "scripts/audit-edge-audit-log-contract.mjs": {
    "arquivos": 1,
-   "linhas": 236
+   "linhas": 252
   },
   "scripts/audit-edge-authz.mjs": {
    "arquivos": 1,
@@ -1264,7 +1264,7 @@
   },
   "scripts/smoke-hash-triggers.mjs": {
    "arquivos": 1,
-   "linhas": 144
+   "linhas": 145
   },
   "scripts/supabase_snapshot": {
    "arquivos": 2,
@@ -1324,7 +1324,7 @@
   },
   "src/components": {
    "arquivos": 1313,
-   "linhas": 253737
+   "linhas": 253788
   },
   "src/constants": {
    "arquivos": 7,
@@ -1368,11 +1368,11 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10606
+   "linhas": 10607
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 50758
+   "linhas": 50791
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 327,
-   "linhas": 40542
+   "linhas": 40551
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1590,7 +1590,7 @@
   },
   {
    "arquivo": "scripts/smoke-hash-triggers.mjs",
-   "linha": 42,
+   "linha": 43,
    "tipo": "TODO",
    "texto": "gatilho da função precisa selar (bool_or aprovava a função"
   },

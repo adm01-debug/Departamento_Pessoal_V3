@@ -3222,12 +3222,13 @@
   {
    "arquivo": "src/components/__tests__/MobileQuickActions.test.tsx",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 176,
    "testa": [
     "src/components/layout/MobileQuickActions.tsx",
-    "src/hooks/useAuth.ts"
+    "src/hooks/useAuth.ts",
+    "src/hooks/usePermissions.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "src/components/__tests__/MorningBriefing.test.tsx",
@@ -8661,11 +8662,11 @@
   {
    "arquivo": "src/services/__tests__/medidasDisciplinaresService.test.ts",
    "tipo": "unit",
-   "linhas": 423,
+   "linhas": 456,
    "testa": [
     "src/services/medidasDisciplinaresService.ts"
    ],
-   "casos": 32
+   "casos": 35
   },
   {
    "arquivo": "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts",
@@ -11299,7 +11300,7 @@
   "src/hooks/usePendencias.ts": 1,
   "src/hooks/usePendenciasColaborador.ts": 2,
   "src/hooks/usePeriodosAquisitivos.ts": 1,
-  "src/hooks/usePermissions.ts": 1,
+  "src/hooks/usePermissions.ts": 2,
   "src/hooks/usePiiMask.ts": 1,
   "src/hooks/usePonto.ts": 1,
   "src/hooks/usePontoDashboard.ts": 1,

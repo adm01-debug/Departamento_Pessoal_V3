@@ -2048,10 +2048,11 @@
    "zod_schemas": 1,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "hooks",
-    "pages"
+    "pages",
+    "schemas"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -2061,7 +2062,7 @@
    "camada": "schemas",
    "exports": [],
    "export_default": null,
-   "linhas": 18,
+   "linhas": 19,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

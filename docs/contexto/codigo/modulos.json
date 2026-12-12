@@ -4279,7 +4279,7 @@
    "modulo": "components/layout",
    "arquivos": 15,
    "testes": 3,
-   "linhas": 2567,
+   "linhas": 2586,
    "itens_menu": [],
    "telas": [
     "/"
@@ -4299,6 +4299,7 @@
     "useNotification",
     "useOnMount",
     "usePWA",
+    "usePermissions",
     "usePiiMask",
     "useSystemHealth",
     "useTheme",
@@ -4346,6 +4347,7 @@
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
+    "permissions",
     "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
@@ -11879,7 +11881,7 @@
    "modulo": "schemas",
    "arquivos": 25,
    "testes": 0,
-   "linhas": 6511,
+   "linhas": 6512,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

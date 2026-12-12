@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6fb3faef74b4ddd36115ced21221f304e3953c0c",
+  "sha": "021ccdd36ee29afb45b779553de54b9682e5dc12",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 00:13 UTC",
+  "generated_at": "2026-12-12 00:40 UTC",
   "files_total": 5247,
   "code_files": 4540,
-  "code_lines": 672771
+  "code_lines": 672882
  },
  "version": "1.3.2",
- "facts_hash": "7b1a6d74f5d27d79",
+ "facts_hash": "4ca46ccf4647eb74",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -99892,7 +99892,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 188
+    "deps_count": 189
    },
    {
     "path": "",
@@ -111211,7 +111211,7 @@
   {
    "module": "scripts",
    "files": 331,
-   "lines": 57484,
+   "lines": 57501,
    "tables": [
     "a",
     "anexos",
@@ -111548,7 +111548,7 @@
   {
    "module": "src/components",
    "files": 1313,
-   "lines": 253737,
+   "lines": 253788,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112626,7 +112626,7 @@
   {
    "module": "src/schemas",
    "files": 44,
-   "lines": 10606,
+   "lines": 10607,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -112731,7 +112731,7 @@
   {
    "module": "src/services",
    "files": 242,
-   "lines": 50758,
+   "lines": 50791,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113461,7 +113461,7 @@
   {
    "module": "supabase/functions",
    "files": 327,
-   "lines": 40542,
+   "lines": 40551,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -119700,7 +119700,8 @@
     "supabase/functions/colaboradores-api/index.ts"
    ],
    "DP_ENV": [
-    "supabase/functions/_shared/contract.ts"
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/csrf.ts"
    ],
    "E2E_ALLOW_EXISTING_ACCOUNT": [
     "scripts/provision-e2e-users.mjs"
@@ -133528,6 +133529,14 @@
     "text": "Define as rotas raiz onde o botão não deve aparecer"
    },
    {
+    "file": "src/components/layout/MobileQuickActions.tsx",
+    "text": "* Permissão da matriz `public.permissions` exigida pela ação — mesmo par"
+   },
+   {
+    "file": "src/components/layout/MobileQuickActions.tsx",
+    "text": "Falha fechada: sem permissão resolvida (`pode` devolve false enquanto"
+   },
+   {
     "file": "src/components/layout/PageTransition.tsx",
     "text": "Performance: usa apenas `transform` + `opacity` (GPU-accelerated)"
    },
@@ -136850,6 +136859,10 @@
    {
     "file": "supabase/functions/_shared/contract.ts",
     "text": "faria a resposta 413 esperar indefinidamente. O limite já foi"
+   },
+   {
+    "file": "supabase/functions/_shared/csrf.ts",
+    "text": "QA-057: só vale em local/staging/test, mesma regra do contract.ts"
    },
    {
     "file": "supabase/functions/_shared/db-write.ts",
@@ -202414,6 +202427,14 @@
    },
    {
     "file": "src/components/__tests__/MobileQuickActions.test.tsx",
+    "name": "esconde Calcular Folha de quem nao tem folha.create na matriz"
+   },
+   {
+    "file": "src/components/__tests__/MobileQuickActions.test.tsx",
+    "name": "mostra Calcular Folha para quem tem folha.create na matriz"
+   },
+   {
+    "file": "src/components/__tests__/MobileQuickActions.test.tsx",
     "name": "renders Fechar Painel button"
    },
    {
@@ -230526,6 +230547,10 @@
    },
    {
     "file": "src/services/__tests__/medidasDisciplinaresService.test.ts",
+    "name": "enfileirarEventoESocial: chama a RPC do eSocial e normaliza o jsonb"
+   },
+   {
+    "file": "src/services/__tests__/medidasDisciplinaresService.test.ts",
     "name": "medidasDisciplinaresService — PDF e URLs assinadas"
    },
    {
@@ -230571,6 +230596,10 @@
    {
     "file": "src/services/__tests__/medidasDisciplinaresService.test.ts",
     "name": "%s: lê %s filtrado por medida_id"
+   },
+   {
+    "file": "src/services/__tests__/medidasDisciplinaresService.test.ts",
+    "name": "listarEventosESocial: exige empresa_id e filtra pelo medida_id gravado em dados"
    },
    {
     "file": "src/services/__tests__/medidasDisciplinaresService.test.ts",
@@ -306085,7 +306114,7 @@
   },
   "scripts/audit-edge-audit-log-contract.mjs": {
    "path": "scripts/audit-edge-audit-log-contract.mjs",
-   "lines": 236,
+   "lines": 252,
    "doc": "!/usr/bin/env node"
   },
   "scripts/audit-edge-authz.mjs": {
@@ -306864,7 +306893,7 @@
   },
   "scripts/smoke-hash-triggers.mjs": {
    "path": "scripts/smoke-hash-triggers.mjs",
-   "lines": 144,
+   "lines": 145,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -316808,7 +316837,7 @@
   },
   "src/components/__tests__/MobileQuickActions.test.tsx": {
    "path": "src/components/__tests__/MobileQuickActions.test.tsx",
-   "lines": 144,
+   "lines": 176,
    "is_test": true,
    "tests": [
     "MobileQuickActions",
@@ -316817,6 +316846,8 @@
     "renders all 10 quick action labels",
     "shows Solicitar Férias to RH without admin",
     "hides Solicitar Férias for roles that cannot insert ferias",
+    "esconde Calcular Folha de quem nao tem folha.create na matriz",
+    "mostra Calcular Folha para quem tem folha.create na matriz",
     "renders Fechar Painel button",
     "calls onOpenChange(false) when X button clicked",
     "calls onOpenChange(false) when ",
@@ -331757,7 +331788,7 @@
   },
   "src/components/layout/MobileQuickActions.tsx": {
    "path": "src/components/layout/MobileQuickActions.tsx",
-   "lines": 192,
+   "lines": 211,
    "exports": [
     "function MobileQuickActions"
    ],
@@ -331770,6 +331801,10 @@
    ],
    "role_checks": [
     "rh"
+   ],
+   "rule_comments": [
+    "* Permissão da matriz `public.permissions` exigida pela ação — mesmo par",
+    "Falha fechada: sem permissão resolvida (`pode` devolve false enquanto"
    ],
    "percents": [
     "transition={{ delay: i * 0.05 }}"
@@ -364301,7 +364336,7 @@
   },
   "src/schemas/index.ts": {
    "path": "src/schemas/index.ts",
-   "lines": 18
+   "lines": 19
   },
   "src/schemas/manutencaoObservabilidade.ts": {
    "path": "src/schemas/manutencaoObservabilidade.ts",
@@ -374078,7 +374113,7 @@
   },
   "src/services/__tests__/medidasDisciplinaresService.test.ts": {
    "path": "src/services/__tests__/medidasDisciplinaresService.test.ts",
-   "lines": 423,
+   "lines": 456,
    "is_test": true,
    "tests": [
     "medidasDisciplinaresService.listar",
@@ -374106,6 +374141,7 @@
     "%s: chama RPC %s com os parâmetros certos",
     "aprovar: chama medida_aprovar com observação nula quando omitida",
     "RPC com erro propaga",
+    "enfileirarEventoESocial: chama a RPC do eSocial e normaliza o jsonb",
     "medidasDisciplinaresService — PDF e URLs assinadas",
     "gerarPDF: retorna path/hash/signed_url quando a edge confirma",
     "gerarPDF: lança quando a edge responde sem sucesso",
@@ -374118,6 +374154,7 @@
     "uploadAnexoContestacao: exige empresaId",
     "uploadAnexoContestacao: erro de upload aborta antes do insert",
     "%s: lê %s filtrado por medida_id",
+    "listarEventosESocial: exige empresa_id e filtra pelo medida_id gravado em dados",
     "medidasDisciplinaresService.excluir",
     "deletes medida by id",
     "throws on DB error"
@@ -380987,7 +381024,7 @@
   },
   "supabase/functions/_shared/csrf.ts": {
    "path": "supabase/functions/_shared/csrf.ts",
-   "lines": 176,
+   "lines": 185,
    "exports": [
     "interface CsrfResult",
     "const CSRF_COOKIE_NAME",
@@ -380999,9 +381036,13 @@
    ],
    "env": [
     "CSRF_DOUBLE_SUBMIT",
+    "DP_ENV",
     "EXTRA_ALLOWED_ORIGINS",
     "SUPABASE_ENV",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "QA-057: só vale em local/staging/test, mesma regra do contract.ts"
    ],
    "doc": "MP-005: CSRF protection helper for state-changing Edge Functions. Strategy: double-submit cookie + Origin/Referer allowlist. Consumer pattern: const csrf = await verifyCsrf(req); if (!csrf.ok) return csrf.response;",
    "calc_fns": [
@@ -400016,10 +400057,35 @@
   }
  },
  "git": {
-  "sha": "6fb3faef74b4ddd36115ced21221f304e3953c0c",
+  "sha": "021ccdd36ee29afb45b779553de54b9682e5dc12",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "021ccdd",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): resgata cobertura eSocial, fail-closed dos selos e acoes legadas do audit log (#1427)",
+    "files": [
+     ".gitignore",
+     "scripts/audit-edge-audit-log-contract.mjs",
+     "scripts/smoke-hash-triggers.mjs",
+     "scripts/tests/db-audit-fail-closed.sh",
+     "src/services/__tests__/medidasDisciplinaresService.test.ts"
+    ]
+   },
+   {
+    "sha": "045f989",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): atalho mobile de folha respeita a matriz de permissoes (#1426)",
+    "files": [
+     "src/components/__tests__/MobileQuickActions.test.tsx",
+     "src/components/layout/MobileQuickActions.tsx",
+     "src/schemas/index.ts",
+     "supabase/functions/_shared/csrf.ts"
+    ]
+   },
    {
     "sha": "6fb3fae",
     "date": "2026-12-11",
@@ -400395,39 +400461,12 @@
      "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
      "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.verify.sql"
     ]
-   },
-   {
-    "sha": "41c2cf9",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(lgpd): tela de trilha de acesso a PII (art. 37) - resgate das PRs #1232/#1334 (#1396)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "src/components/lgpd/TrilhaAcessoPiiTab.tsx",
-     "src/components/lgpd/__tests__/TrilhaAcessoPiiTab.test.tsx",
-     "src/pages/LGPDPage.tsx",
-     "src/services/__tests__/trilhaAcessoPiiService.test.ts",
-     "src/services/lgpd/trilhaAcessoPiiService.ts",
-     "supabase/functions/external-db-bridge/tableCatalog.ts",
-     "supabase/functions/external-db-bridge/validation.ts",
-     "supabase/migrations/20261206050000_admin_list_pii_access.sql",
-     "supabase/migrations/20261206050000_admin_list_pii_access.verify.sql"
-    ]
-   },
-   {
-    "sha": "1a56aeb",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(gates): resgata .gitleaks.toml da PR #1286 (allowlist por caminho) (#1361)",
-    "files": [
-     ".gitleaks.toml"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    13
+    12
    ],
    [
     "src/services/avaliacaoService.ts",
@@ -400436,6 +400475,42 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    ".gitignore",
+    1
+   ],
+   [
+    "scripts/audit-edge-audit-log-contract.mjs",
+    1
+   ],
+   [
+    "scripts/smoke-hash-triggers.mjs",
+    1
+   ],
+   [
+    "scripts/tests/db-audit-fail-closed.sh",
+    1
+   ],
+   [
+    "src/services/__tests__/medidasDisciplinaresService.test.ts",
+    1
+   ],
+   [
+    "src/components/__tests__/MobileQuickActions.test.tsx",
+    1
+   ],
+   [
+    "src/components/layout/MobileQuickActions.tsx",
+    1
+   ],
+   [
+    "src/schemas/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/csrf.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
@@ -400467,42 +400542,6 @@
    ],
    [
     "src/hooks/__tests__/useMcpConfig.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useMedidasAnalytics.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useNineboxHomologacao.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useObservabilidadeDp.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
-    1
-   ],
-   [
-    "src/pages/__tests__/AdminTelemetriaPage.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/webhook/contract_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/webhook/index.ts",
-    1
-   ],
-   [
-    "scripts/.edge-tests-baseline.json",
-    1
-   ],
-   [
-    "scripts/audit-migration-sidecar.mjs",
     1
    ]
   ]

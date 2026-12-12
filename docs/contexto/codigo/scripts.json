@@ -1495,7 +1495,7 @@
   {
    "arquivo": "scripts/audit-edge-audit-log-contract.mjs",
    "descricao": "* Validates the physical contract of Edge Function inserts into the legacy",
-   "linhas": 236,
+   "linhas": 252,
    "env": [],
    "npm_scripts": [
     "audit:edge-audit-log"
@@ -2733,7 +2733,7 @@
   {
    "arquivo": "scripts/smoke-hash-triggers.mjs",
    "descricao": "* Smoke test dos selos de integridade (`enforce_*_hash`).",
-   "linhas": 144,
+   "linhas": 145,
    "env": [
     "DATABASE_URL",
     "PGHOST",
