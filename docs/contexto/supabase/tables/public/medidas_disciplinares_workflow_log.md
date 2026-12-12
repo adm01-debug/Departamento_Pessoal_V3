@@ -40,6 +40,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_medidas_disciplinares_workflow_log_ator_id_fk | btree | ator_id | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_workflow_log_ator_id_fk ON public.medidas_disciplinares_workflow_log USING btree (ator_id)` |
 | idx_medidas_wf_log_medida | btree | medida_id, created_at | não | sim |  | `CREATE INDEX idx_medidas_wf_log_medida ON public.medidas_disciplinares_workflow_log USING btree (medida_id, created_at DESC)` |
 | medidas_disciplinares_workflow_log_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX medidas_disciplinares_workflow_log_pkey ON public.medidas_disciplinares_workflow_log USING btree (id)` |
 
@@ -66,7 +67,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

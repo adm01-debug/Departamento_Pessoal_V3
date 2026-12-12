@@ -46,6 +46,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | contrato_token_eventos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contrato_token_eventos_pkey ON public.contrato_token_eventos USING btree (id)` |
+| idx_contrato_token_eventos_ator_id_fk | btree | ator_id | não | sim |  | `CREATE INDEX idx_contrato_token_eventos_ator_id_fk ON public.contrato_token_eventos USING btree (ator_id)` |
 | idx_ctk_eventos_contrato | btree | contrato_id, created_at | não | sim |  | `CREATE INDEX idx_ctk_eventos_contrato ON public.contrato_token_eventos USING btree (contrato_id, created_at DESC)` |
 | idx_ctk_eventos_empresa | btree | empresa_id, created_at | não | sim |  | `CREATE INDEX idx_ctk_eventos_empresa ON public.contrato_token_eventos USING btree (empresa_id, created_at DESC)` |
 | idx_ctk_eventos_token | btree | token_id, created_at | não | sim |  | `CREATE INDEX idx_ctk_eventos_token ON public.contrato_token_eventos USING btree (token_id, created_at DESC)` |
@@ -73,7 +74,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

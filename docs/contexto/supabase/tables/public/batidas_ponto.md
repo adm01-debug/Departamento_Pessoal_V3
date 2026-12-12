@@ -92,7 +92,6 @@
 | idx_batidas_colab_data_desc | btree | colaborador_id, data, hora, tipo, origem, dentro_raio | não | sim |  | `CREATE INDEX idx_batidas_colab_data_desc ON public.batidas_ponto USING btree (colaborador_id, data DESC, hora DESC) INCLUDE (tipo, origem, dentro_raio)` |
 | idx_batidas_empresa_data | btree | empresa_id, data | não | sim |  | `CREATE INDEX idx_batidas_empresa_data ON public.batidas_ponto USING btree (empresa_id, data DESC)` |
 | idx_batidas_ponto_anomalia | btree | colaborador_id, data | não | sim | `(anomalia_detectada = true)` | `CREATE INDEX idx_batidas_ponto_anomalia ON public.batidas_ponto USING btree (colaborador_id, data) WHERE (anomalia_detectada = true)` |
-| idx_batidas_ponto_colab_data | btree | colaborador_id, data | não | sim |  | `CREATE INDEX idx_batidas_ponto_colab_data ON public.batidas_ponto USING btree (colaborador_id, data)` |
 | idx_batidas_ponto_colaborador_data | btree | colaborador_id, data | não | sim |  | `CREATE INDEX idx_batidas_ponto_colaborador_data ON public.batidas_ponto USING btree (colaborador_id, data)` |
 | idx_batidas_ponto_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_batidas_ponto_colaborador_id ON public.batidas_ponto USING btree (colaborador_id)` |
 | idx_batidas_ponto_data | btree | data | não | sim |  | `CREATE INDEX idx_batidas_ponto_data ON public.batidas_ponto USING btree (data)` |
@@ -167,6 +166,7 @@
 | trg_impedir_alteracao_batida_periodo_fechado_upd | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_batida_em_periodo_fechado |
 | trg_impedir_delete_batida_periodo_fechado | BEFORE | DELETE | ROW | enabled | public.impedir_alteracao_batida_em_periodo_fechado |
 | trg_prevent_empty_empresa_batidas_ponto | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
+| trigger_detectar_fraude_ponto | AFTER | INSERT | ROW | enabled | public.trg_detectar_fraude_ponto |
 | trigger_imutabilidade_ponto | BEFORE | DELETE | ROW | enabled | public.proibir_delete_ponto |
 
 
@@ -174,7 +174,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

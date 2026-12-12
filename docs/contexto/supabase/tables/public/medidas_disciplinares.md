@@ -109,8 +109,13 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_medidas_aprovador | btree | aprovador_id | não | sim | `(aprovador_id IS NOT NULL)` | `CREATE INDEX idx_medidas_aprovador ON public.medidas_disciplinares USING btree (aprovador_id) WHERE (aprovador_id IS NOT NULL)` |
+| idx_medidas_disciplinares_aprovado_gestor_por_fk | btree | aprovado_gestor_por | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_aprovado_gestor_por_fk ON public.medidas_disciplinares USING btree (aprovado_gestor_por)` |
+| idx_medidas_disciplinares_aprovado_juridico_por_fk | btree | aprovado_juridico_por | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_aprovado_juridico_por_fk ON public.medidas_disciplinares USING btree (aprovado_juridico_por)` |
+| idx_medidas_disciplinares_aprovado_rh_por_fk | btree | aprovado_rh_por | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_aprovado_rh_por_fk ON public.medidas_disciplinares USING btree (aprovado_rh_por)` |
+| idx_medidas_disciplinares_arquivado_por_fk | btree | arquivado_por | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_arquivado_por_fk ON public.medidas_disciplinares USING btree (arquivado_por)` |
 | idx_medidas_disciplinares_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_colaborador_id ON public.medidas_disciplinares USING btree (colaborador_id)` |
 | idx_medidas_disciplinares_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_empresa_id ON public.medidas_disciplinares USING btree (empresa_id)` |
+| idx_medidas_disciplinares_rejeitado_por_fk | btree | rejeitado_por | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_rejeitado_por_fk ON public.medidas_disciplinares USING btree (rejeitado_por)` |
 | idx_medidas_empresa_data | btree | empresa_id, data_ocorrencia | não | sim |  | `CREATE INDEX idx_medidas_empresa_data ON public.medidas_disciplinares USING btree (empresa_id, data_ocorrencia DESC)` |
 | idx_medidas_status_workflow | btree | empresa_id, status_workflow | não | sim |  | `CREATE INDEX idx_medidas_status_workflow ON public.medidas_disciplinares USING btree (empresa_id, status_workflow)` |
 | idx_medidas_tipo | btree | tipo | não | sim |  | `CREATE INDEX idx_medidas_tipo ON public.medidas_disciplinares USING btree (tipo)` |
@@ -149,7 +154,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -48,6 +48,7 @@ Exemplo de hook SQL: SELECT role FROM dp_user_roles WHERE user_id = uid AND acti
 | dp_user_roles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX dp_user_roles_pkey ON public.dp_user_roles USING btree (id)` |
 | dp_user_roles_user_id_role_key | btree | user_id, role | sim | sim |  | `CREATE UNIQUE INDEX dp_user_roles_user_id_role_key ON public.dp_user_roles USING btree (user_id, role)` |
 | dp_user_roles_user_idx | btree | user_id | não | sim | `(active = true)` | `CREATE INDEX dp_user_roles_user_idx ON public.dp_user_roles USING btree (user_id) WHERE (active = true)` |
+| idx_dp_user_roles_granted_by_fk | btree | granted_by | não | sim |  | `CREATE INDEX idx_dp_user_roles_granted_by_fk ON public.dp_user_roles USING btree (granted_by)` |
 
 
 ## Policies (RLS)
@@ -59,7 +60,7 @@ Exemplo de hook SQL: SELECT role FROM dp_user_roles WHERE user_id = uid AND acti
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((auth.jwt() ->> 'role'::text) = ANY (ARRAY['admin'::text, 'rh'::text]))` |
+| USING | `(dp_has_role('admin'::dp_user_role) OR dp_has_role('rh'::dp_user_role))` |
 | WITH CHECK |  |
 
 ### `own_roles`
@@ -92,7 +93,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

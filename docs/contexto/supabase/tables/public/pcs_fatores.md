@@ -46,7 +46,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_pcs_fatores_plano | btree | plano_id, ordem | não | sim |  | `CREATE INDEX idx_pcs_fatores_plano ON public.pcs_fatores USING btree (plano_id, ordem)` |
 | pcs_fatores_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pcs_fatores_pkey ON public.pcs_fatores USING btree (id)` |
 | pcs_fatores_plano_id_nome_key | btree | plano_id, nome | sim | sim |  | `CREATE UNIQUE INDEX pcs_fatores_plano_id_nome_key ON public.pcs_fatores USING btree (plano_id, nome)` |
 | pcs_fatores_plano_id_ordem_key | btree | plano_id, ordem | sim | sim |  | `CREATE UNIQUE INDEX pcs_fatores_plano_id_ordem_key ON public.pcs_fatores USING btree (plano_id, ordem)` |
@@ -86,6 +85,6 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

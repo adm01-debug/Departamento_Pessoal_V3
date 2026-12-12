@@ -44,7 +44,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | auditoria_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX auditoria_logs_pkey ON public.auditoria_logs USING btree (id)` |
-| idx_auditoria_logs_created | btree | created_at | não | sim |  | `CREATE INDEX idx_auditoria_logs_created ON public.auditoria_logs USING btree (created_at DESC)` |
 | idx_auditoria_logs_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_auditoria_logs_created_at ON public.auditoria_logs USING btree (created_at DESC)` |
 | idx_auditoria_logs_empresa_created | btree | empresa_id, created_at | não | sim |  | `CREATE INDEX idx_auditoria_logs_empresa_created ON public.auditoria_logs USING btree (empresa_id, created_at DESC)` |
 | idx_auditoria_logs_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_auditoria_logs_empresa_id ON public.auditoria_logs USING btree (empresa_id)` |
@@ -55,23 +54,23 @@
 
 ## Policies (RLS)
 
-### `Admins can view audit logs`
+### `Admins can view audit logs (authenticated)`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |
 | WITH CHECK |  |
 
-### `Multi-tenant access for auditoria_logs`
+### `Multi-tenant access for auditoria_logs (authenticated)`
 
 | campo | valor |
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `((empresa_id = auth.uid()) OR (( SELECT c.empresa_id    FROM colaboradores c   WHERE (c.id = auth.uid())) = empresa_id))` |
 | WITH CHECK |  |
 
@@ -111,7 +110,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

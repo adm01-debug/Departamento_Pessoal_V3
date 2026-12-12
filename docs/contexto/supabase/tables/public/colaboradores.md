@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -255,6 +255,7 @@
 | public.folha_auditoria | folha_auditoria_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.folha_itens | folha_itens_colaborador_id_fkey | colaborador_id | NO ACTION |
 | public.formacoes_academicas | formacoes_academicas_colaborador_id_fkey | colaborador_id | CASCADE |
+| public.grrf | grrf_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.historico_cargo | historico_cargo_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.historico_contratos | historico_contratos_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.historico_salarial | historico_salarial_colaborador_id_fkey | colaborador_id | CASCADE |
@@ -299,6 +300,7 @@
 | public.sst_regimento_assinaturas | sst_regimento_assinaturas_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.times | times_lider_id_fkey | lider_id | NO ACTION |
 | public.transferencias | transferencias_colaborador_id_fkey | colaborador_id | CASCADE |
+| public.trct | trct_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.treinamento_certificados | treinamento_certificados_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.treinamento_instancias | treinamento_instancias_instrutor_id_fkey | instrutor_id | NO ACTION |
 | public.treinamento_participantes | treinamento_participantes_colaborador_id_fkey | colaborador_id | CASCADE |
@@ -376,6 +378,16 @@
 | USING | `(pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id))` |
 | WITH CHECK |  |
 
+### `dp_reader_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | dp_reader |
+| USING | `true` |
+| WITH CHECK |  |
+
 
 ## Triggers
 
@@ -388,6 +400,7 @@
 | trg_audit_colaboradores | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
 | trg_audit_delete_colaboradores | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
 | trg_colab_cpf_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colab_cpf_hash |
+| trg_colaboradores_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.colaboradores_publicar_evento |
 | trg_prevent_empty_empresa_colaboradores | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
 | trigger_lgpd_limpeza_desligamento | AFTER | UPDATE | ROW | enabled | public.agendar_limpeza_pos_desligamento |
 | update_colaboradores_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
@@ -397,7 +410,26 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| cargo | dp_reader | SELECT |
+| cargo_id | dp_reader | SELECT |
+| data_admissao | dp_reader | SELECT |
+| data_desligamento | dp_reader | SELECT |
+| departamento | dp_reader | SELECT |
+| email | dp_reader | SELECT |
+| email_corporativo | dp_reader | SELECT |
+| id | dp_reader | SELECT |
+| matricula | dp_reader | SELECT |
+| nome_completo | dp_reader | SELECT |
+| nome_social | dp_reader | SELECT |
+| status | dp_reader | SELECT |
+| updated_at | dp_reader | SELECT |

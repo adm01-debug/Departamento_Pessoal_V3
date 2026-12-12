@@ -1,6 +1,52 @@
 # Views
 
 
+## auditoria_ci.cron_job_run_details (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | cron.job_run_details |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT jobid,
+    runid,
+    status,
+    start_time,
+    end_time,
+    username,
+    database
+   FROM cron.job_run_details d;
+```
+
+## auditoria_ci.cron_jobs (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | cron.job |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT jobid,
+    jobname,
+    schedule,
+    active,
+    username,
+    ( SELECT COALESCE(jsonb_agg(DISTINCT m.m[1] ORDER BY (m.m[1])), '[]'::jsonb) AS "coalesce"
+           FROM regexp_matches(j.command, '((?:public|net|cron)\.[a-z_0-9]+)\s*\('::text, 'g'::text) m(m)) AS funcoes
+   FROM cron.job j;
+```
+
 ## public.contas_bancarias_decrypted (view)
 
 | campo | valor |
@@ -70,7 +116,7 @@ SELECT id,
 | opções | security_invoker=true |
 | depende de | public.dp_audit_log |
 | populada | n/a |
-| comentário | View para RH/Auditoria: todos os eventos, IP /16 mascarado. Requer JWT claim role=rh\|auditoria\|admin. LGPD: acesso fundamentado em interesse legítimo e obrigação legal. |
+| comentário | View para RH/Auditoria: todos os eventos, IP /16 mascarado. Requer papel rh\|auditoria\|admin ativo em dp_user_roles (dp_has_role), nao claim de JWT. LGPD: acesso fundamentado em interesse legitimo e obrigacao legal. |
 
 
 ```sql
@@ -87,7 +133,7 @@ SELECT id,
     payload,
     created_at
    FROM dp_audit_log
-  WHERE (auth.jwt() ->> 'role'::text) = ANY (ARRAY['rh'::text, 'auditoria'::text, 'admin'::text]);
+  WHERE dp_has_role('rh'::dp_user_role) OR dp_has_role('auditoria'::dp_user_role) OR dp_has_role('admin'::dp_user_role);
 ```
 
 ## public.dp_data_catalog_public (view)
@@ -99,7 +145,7 @@ SELECT id,
 | opções | security_invoker=true |
 | depende de | public.dp_data_catalog |
 | populada | n/a |
-| comentário | Inventario PII para DPO e auditoria. Requer role dpo\|admin\|auditoria. Base: LGPD Art. 37 - obrigacao de manter registros de atividades de tratamento. |
+| comentário | Inventario PII para DPO e auditoria. Requer papel rh\|auditoria\|admin\|dpo ativo em dp_user_roles (dp_has_role), nao claim de JWT. Base: LGPD Art. 37 - obrigacao de manter registros de atividades de tratamento. |
 
 
 ```sql
@@ -112,7 +158,34 @@ SELECT table_name,
     encrypted,
     masking_rule
    FROM dp_data_catalog
-  WHERE (auth.jwt() ->> 'role'::text) = ANY (ARRAY['rh'::text, 'auditoria'::text, 'admin'::text, 'dpo'::text]);
+  WHERE dp_has_role('rh'::dp_user_role) OR dp_has_role('auditoria'::dp_user_role) OR dp_has_role('admin'::dp_user_role) OR dp_has_role('dpo'::dp_user_role);
+```
+
+## public.dp_mcp_config_safe (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções | security_barrier=true |
+| depende de | public.dp_mcp_config |
+| populada | n/a |
+| comentário | Configuracao do gateway MCP para o painel do front. Valor ANULADO nas chaves sensiveis (dp_mcp_config_chave_sensivel); dessas sobram chave, definido/nao definido, tamanho em caracteres e data. Requer papel admin\|rh\|auditoria vigente em dp_user_roles (dp_has_role), nao claim de JWT. Ver 20261210003000. |
+
+
+```sql
+SELECT config_key,
+    description,
+    updated_at,
+    dp_mcp_config_chave_sensivel(config_key) AS sensivel,
+    config_val IS NOT NULL AND btrim(config_val) <> ''::text AS valor_definido,
+    length(config_val) AS tamanho_valor,
+        CASE
+            WHEN dp_mcp_config_chave_sensivel(config_key) THEN NULL::text
+            ELSE config_val
+        END AS config_val
+   FROM dp_mcp_config c
+  WHERE dp_has_role('admin'::dp_user_role) OR dp_has_role('rh'::dp_user_role) OR dp_has_role('auditoria'::dp_user_role);
 ```
 
 ## public.dp_security_advisors (view)
@@ -1169,8 +1242,8 @@ SELECT endpoint,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.v_login_anomalies_email, public.v_login_anomalies_ip |
 | populada | n/a |
 | comentário | P3-057: Anomalias de login (brute force) combinadas IP+email. Threshold: >=3 falhas/min. |
@@ -1210,8 +1283,8 @@ UNION ALL
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.login_attempts |
 | populada | n/a |
 | comentário |  |
@@ -1248,8 +1321,8 @@ SELECT email,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | public.login_attempts |
 | populada | n/a |
 | comentário |  |

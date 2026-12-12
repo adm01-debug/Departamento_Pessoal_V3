@@ -77,6 +77,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_folha_itens_bloquear_pos_pagamento | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_folha_itens_bloquear_pos_pagamento |
 | trg_sync_holerite_folha_item | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_sync_holerite_from_folha_item |
 
 
@@ -84,7 +85,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

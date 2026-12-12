@@ -57,7 +57,6 @@
 |---|---|---|---|---|---|---|
 | dados_estrangeiro_colaborador_id_key | btree | colaborador_id | sim | sim |  | `CREATE UNIQUE INDEX dados_estrangeiro_colaborador_id_key ON public.dados_estrangeiro USING btree (colaborador_id)` |
 | dados_estrangeiro_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX dados_estrangeiro_pkey ON public.dados_estrangeiro USING btree (id)` |
-| idx_dados_estrangeiro_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_dados_estrangeiro_colaborador_id ON public.dados_estrangeiro USING btree (colaborador_id)` |
 | idx_dados_estrangeiro_condicao_ingresso_id | btree | condicao_ingresso_id | não | sim |  | `CREATE INDEX idx_dados_estrangeiro_condicao_ingresso_id ON public.dados_estrangeiro USING btree (condicao_ingresso_id)` |
 | idx_dados_estrangeiro_descricao_logradouro_id | btree | descricao_logradouro_id | não | sim |  | `CREATE INDEX idx_dados_estrangeiro_descricao_logradouro_id ON public.dados_estrangeiro USING btree (descricao_logradouro_id)` |
 | idx_dados_estrangeiro_pais_id | btree | pais_id | não | sim |  | `CREATE INDEX idx_dados_estrangeiro_pais_id ON public.dados_estrangeiro USING btree (pais_id)` |
@@ -87,7 +86,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

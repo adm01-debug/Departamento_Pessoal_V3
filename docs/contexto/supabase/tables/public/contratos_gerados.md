@@ -71,8 +71,11 @@
 | contratos_gerados_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contratos_gerados_pkey ON public.contratos_gerados USING btree (id)` |
 | idx_contratos_gerados_admissao | btree | admissao_id | não | sim |  | `CREATE INDEX idx_contratos_gerados_admissao ON public.contratos_gerados USING btree (admissao_id)` |
 | idx_contratos_gerados_colaborador | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_contratos_gerados_colaborador ON public.contratos_gerados USING btree (colaborador_id)` |
+| idx_contratos_gerados_contrato_anterior_id_fk | btree | contrato_anterior_id | não | sim |  | `CREATE INDEX idx_contratos_gerados_contrato_anterior_id_fk ON public.contratos_gerados USING btree (contrato_anterior_id)` |
 | idx_contratos_gerados_empresa | btree | empresa_id | não | sim |  | `CREATE INDEX idx_contratos_gerados_empresa ON public.contratos_gerados USING btree (empresa_id)` |
+| idx_contratos_gerados_gerado_por_fk | btree | gerado_por | não | sim |  | `CREATE INDEX idx_contratos_gerados_gerado_por_fk ON public.contratos_gerados USING btree (gerado_por)` |
 | idx_contratos_gerados_hash | btree | sha256 | não | sim |  | `CREATE INDEX idx_contratos_gerados_hash ON public.contratos_gerados USING btree (sha256)` |
+| idx_contratos_gerados_template_id_fk | btree | template_id | não | sim |  | `CREATE INDEX idx_contratos_gerados_template_id_fk ON public.contratos_gerados USING btree (template_id)` |
 | idx_contratos_gerados_vencimento | btree | data_fim | não | sim | `((data_fim IS NOT NULL) AND (status = ANY (ARRAY['gerado'::text, 'enviado'::text, 'assinado'::text])))` | `CREATE INDEX idx_contratos_gerados_vencimento ON public.contratos_gerados USING btree (data_fim) WHERE ((data_fim IS NOT NULL) AND (status = ANY (ARRAY['gerado'::text, 'enviado'::text, 'assinado'::text])))` |
 
 
@@ -111,7 +114,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

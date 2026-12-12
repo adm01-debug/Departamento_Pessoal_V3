@@ -9,7 +9,7 @@ Obrigatório manter atualizado. Auditado pelo Encarregado (DPO).
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -55,6 +55,46 @@ Obrigatório manter atualizado. Auditado pelo Encarregado (DPO).
 
 ## Policies (RLS)
 
+### `dpo_admin_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |
+| WITH CHECK |  |
+
+### `dpo_admin_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |
+
+### `dpo_admin_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |
+| WITH CHECK | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |
+
+### `dpo_readonly`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `dp_has_role('dpo'::dp_user_role)` |
+| WITH CHECK |  |
+
 ### `rh_readonly`
 
 | campo | valor |
@@ -62,7 +102,7 @@ Obrigatório manter atualizado. Auditado pelo Encarregado (DPO).
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((auth.jwt() ->> 'role'::text) = ANY (ARRAY['rh'::text, 'admin'::text, 'auditoria'::text]))` |
+| USING | `(dp_has_role('rh'::dp_user_role) OR dp_has_role('admin'::dp_user_role) OR dp_has_role('auditoria'::dp_user_role))` |
 | WITH CHECK |  |
 
 ### `service_role_full`
@@ -88,7 +128,6 @@ Obrigatório manter atualizado. Auditado pelo Encarregado (DPO).
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | INSERT, SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

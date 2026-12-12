@@ -63,6 +63,9 @@
 |---|---|---|---|---|---|---|
 | contrato_assinatura_tokens_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contrato_assinatura_tokens_pkey ON public.contrato_assinatura_tokens USING btree (id)` |
 | contrato_assinatura_tokens_token_hash_key | btree | token_hash | sim | sim |  | `CREATE UNIQUE INDEX contrato_assinatura_tokens_token_hash_key ON public.contrato_assinatura_tokens USING btree (token_hash)` |
+| idx_contrato_assinatura_tokens_created_by_fk | btree | created_by | não | sim |  | `CREATE INDEX idx_contrato_assinatura_tokens_created_by_fk ON public.contrato_assinatura_tokens USING btree (created_by)` |
+| idx_contrato_assinatura_tokens_empresa_id_fk | btree | empresa_id | não | sim |  | `CREATE INDEX idx_contrato_assinatura_tokens_empresa_id_fk ON public.contrato_assinatura_tokens USING btree (empresa_id)` |
+| idx_contrato_assinatura_tokens_revogado_por_fk | btree | revogado_por | não | sim |  | `CREATE INDEX idx_contrato_assinatura_tokens_revogado_por_fk ON public.contrato_assinatura_tokens USING btree (revogado_por)` |
 | idx_contrato_tokens_ativo | btree | contrato_id | não | sim | `((usado_em IS NULL) AND (revogado_em IS NULL))` | `CREATE INDEX idx_contrato_tokens_ativo ON public.contrato_assinatura_tokens USING btree (contrato_id) WHERE ((usado_em IS NULL) AND (revogado_em IS NULL))` |
 | idx_contrato_tokens_contrato | btree | contrato_id | não | sim |  | `CREATE INDEX idx_contrato_tokens_contrato ON public.contrato_assinatura_tokens USING btree (contrato_id)` |
 | idx_contrato_tokens_expira | btree | expira_em | não | sim | `(usado_em IS NULL)` | `CREATE INDEX idx_contrato_tokens_expira ON public.contrato_assinatura_tokens USING btree (expira_em) WHERE (usado_em IS NULL)` |
@@ -103,6 +106,6 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

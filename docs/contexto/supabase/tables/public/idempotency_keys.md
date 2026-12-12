@@ -46,7 +46,6 @@
 |---|---|---|---|---|---|---|
 | idempotency_keys_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX idempotency_keys_pkey ON public.idempotency_keys USING btree (id)` |
 | idempotency_keys_unique | btree | endpoint, key_hash | sim | sim |  | `CREATE UNIQUE INDEX idempotency_keys_unique ON public.idempotency_keys USING btree (endpoint, key_hash)` |
-| idx_idempotency_expires | btree | expires_at | não | sim |  | `CREATE INDEX idx_idempotency_expires ON public.idempotency_keys USING btree (expires_at)` |
 | idx_idempotency_keys_empresa | btree | empresa_id | não | sim |  | `CREATE INDEX idx_idempotency_keys_empresa ON public.idempotency_keys USING btree (empresa_id)` |
 | idx_idempotency_keys_expires | btree | expires_at | não | sim |  | `CREATE INDEX idx_idempotency_keys_expires ON public.idempotency_keys USING btree (expires_at)` |
 | idx_idempotency_status | btree | created_at | não | sim | `(status = 'in_progress'::text)` | `CREATE INDEX idx_idempotency_status ON public.idempotency_keys USING btree (created_at) WHERE (status = 'in_progress'::text)` |
@@ -74,7 +73,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

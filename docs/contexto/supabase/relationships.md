@@ -276,6 +276,9 @@
 | public.geo_allowed_countries | added_by | auth.users | id | SET NULL | NO ACTION |
 | public.geo_blocking_config | updated_by | auth.users | id | SET NULL | NO ACTION |
 | public.govbr_auth_state | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.grrf | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
+| public.grrf | desligamento_id | public.desligamentos | id | CASCADE | NO ACTION |
+| public.grrf | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.guias_fgts | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.guias_inss | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.historico_calculos_folha | criado_por | auth.users | id | SET NULL | NO ACTION |
@@ -361,6 +364,8 @@
 | public.onboarding_template_tarefas | template_id | public.onboarding_templates | id | CASCADE | NO ACTION |
 | public.onboarding_templates | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.onboarding_templates | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
+| public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.parametros_sistema | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.password_history | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.password_reset_config | updated_by | auth.users | id | SET NULL | NO ACTION |
@@ -465,6 +470,7 @@
 | public.report_dispatch_attempts | agendamento_id | public.relatorios_agendados | id | CASCADE | NO ACTION |
 | public.role_permissions | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.rubricas_folha | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.saved_filters | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.security_alerts | resolved_by | auth.users | id | SET NULL | NO ACTION |
 | public.security_alerts | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.sefip_arquivos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
@@ -520,6 +526,9 @@
 | public.transferencias | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.transferencias | departamento_anterior_id | public.departamentos | id | NO ACTION | NO ACTION |
 | public.transferencias | departamento_novo_id | public.departamentos | id | NO ACTION | NO ACTION |
+| public.trct | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
+| public.trct | desligamento_id | public.desligamentos | id | CASCADE | NO ACTION |
+| public.trct | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.treinamento_certificados | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.treinamento_certificados | curso_id | public.catalogo_cursos | id | SET NULL | NO ACTION |
 | public.treinamento_certificados | inscricao_id | public.inscricoes_cursos | id | CASCADE | NO ACTION |

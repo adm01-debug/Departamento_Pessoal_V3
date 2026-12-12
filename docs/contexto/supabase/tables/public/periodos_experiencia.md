@@ -41,7 +41,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_periodos_experiencia_col | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_periodos_experiencia_col ON public.periodos_experiencia USING btree (colaborador_id)` |
 | idx_periodos_experiencia_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_periodos_experiencia_colaborador_id ON public.periodos_experiencia USING btree (colaborador_id)` |
 | periodos_experiencia_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX periodos_experiencia_pkey ON public.periodos_experiencia USING btree (id)` |
 
@@ -68,7 +67,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

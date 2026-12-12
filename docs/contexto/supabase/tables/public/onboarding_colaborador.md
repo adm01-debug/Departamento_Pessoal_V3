@@ -52,7 +52,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_onboarding_colab | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_onboarding_colab ON public.onboarding_colaborador USING btree (colaborador_id)` |
 | idx_onboarding_colaborador_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_onboarding_colaborador_colaborador_id ON public.onboarding_colaborador USING btree (colaborador_id)` |
 | idx_onboarding_colaborador_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_onboarding_colaborador_created_by ON public.onboarding_colaborador USING btree (created_by)` |
 | idx_onboarding_colaborador_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_onboarding_colaborador_empresa_id ON public.onboarding_colaborador USING btree (empresa_id)` |
@@ -86,7 +85,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

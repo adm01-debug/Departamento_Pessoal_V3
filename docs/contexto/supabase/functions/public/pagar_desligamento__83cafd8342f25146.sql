@@ -7,6 +7,7 @@ AS $function$
 DECLARE
   v_row public.desligamentos%ROWTYPE;
   v_multa numeric;
+  v_numero_trct text;
 BEGIN
   IF _actor_id IS NULL THEN
     RAISE EXCEPTION 'Ator obrigatório (chamada só pela edge pagar-desligamento)' USING ERRCODE = '42501';
@@ -53,6 +54,19 @@ BEGIN
 
   v_multa := COALESCE(v_row.multa_fgts, NULLIF(v_row.detalhes_calculo->>'multaFGTS', '')::numeric, 0);
 
+  -- Etapa 316: TRCT e GRRF em tabela própria (antes só jsonb em audit_log).
+  v_numero_trct := 'TRCT-' || left(v_row.id::text, 8);
+
+  INSERT INTO public.trct (empresa_id, colaborador_id, desligamento_id, numero, valor, status)
+  VALUES (v_row.empresa_id, v_row.colaborador_id, v_row.id, v_numero_trct, v_row.valor_liquido, 'emitido')
+  ON CONFLICT (desligamento_id) DO NOTHING;
+
+  IF v_multa > 0 THEN
+    INSERT INTO public.grrf (empresa_id, colaborador_id, desligamento_id, valor, status)
+    VALUES (v_row.empresa_id, v_row.colaborador_id, v_row.id, v_multa, 'pendente')
+    ON CONFLICT (desligamento_id) DO NOTHING;
+  END IF;
+
   INSERT INTO public.audit_log (tabela, registro_id, acao, user_id, dados_novos)
   VALUES ('desligamentos', _desligamento_id, 'UPDATE', _actor_id,
           jsonb_build_object(
@@ -61,9 +75,7 @@ BEGIN
             'empresa_id', v_row.empresa_id,
             'colaborador_id', v_row.colaborador_id,
             'colaborador_desativado', true,
-            -- Obrigações documentais (sem tabela trct/grrf em produção):
-            'trct', jsonb_build_object('numero', 'TRCT-' || left(v_row.id::text, 8),
-                                       'valor', v_row.valor_liquido, 'status', 'emitido'),
+            'trct_numero', v_numero_trct,
             'grrf_pendente', v_multa > 0,
             'grrf_valor', CASE WHEN v_multa > 0 THEN v_multa END
           ));

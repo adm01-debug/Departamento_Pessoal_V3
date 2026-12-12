@@ -28,7 +28,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.auth_gov_br_sessions](tables/public/auth_gov_br_sessions.md) | table | sim | 1 | 9 | não |  |
 | [public.automacao_logs](tables/public/automacao_logs.md) | table | sim | 1 | 7 | não |  |
 | [public.backup_logs](tables/public/backup_logs.md) | table | sim | 1 | 13 | não | Log de execucao de backup. RLS por empresa; backup global (empresa_id NULL) visivel apenas para service_role. |
-| [public.banco_horas](tables/public/banco_horas.md) | table | sim | 2 | 12 | não |  |
+| [public.banco_horas](tables/public/banco_horas.md) | table | sim | 2 | 13 | não |  |
 | [public.banco_horas_config](tables/public/banco_horas_config.md) | table | sim | 2 | 9 | não |  |
 | [public.batidas_ponto](tables/public/batidas_ponto.md) | table | sim | 5 | 38 | não |  |
 | [public.beneficiarios_plano](tables/public/beneficiarios_plano.md) | table | sim | 1 | 12 | não |  |
@@ -48,7 +48,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.candidatos](tables/public/candidatos.md) | table | sim | 1 | 15 | não |  |
 | [public.candidaturas](tables/public/candidaturas.md) | table | sim | 1 | 16 | não |  |
 | [public.cargo_faixas_salariais](tables/public/cargo_faixas_salariais.md) | table | sim | 1 | 7 | não |  |
-| [public.cargos](tables/public/cargos.md) | table | sim | 1 | 13 | não |  |
+| [public.cargos](tables/public/cargos.md) | table | sim | 2 | 13 | não |  |
 | [public.catalogo_cursos](tables/public/catalogo_cursos.md) | table | sim | 4 | 12 | não |  |
 | [public.catalogo_infracoes](tables/public/catalogo_infracoes.md) | table | sim | 4 | 11 | não |  |
 | [public.categorias_trabalhador](tables/public/categorias_trabalhador.md) | table | sim | 1 | 4 | não |  |
@@ -68,7 +68,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cnae](tables/public/cnae.md) | table | sim | 1 | 3 | não | Catálogo CNAE. Carga via importação de domínio. |
 | [public.colaborador_beneficios](tables/public/colaborador_beneficios.md) | table | sim | 2 | 5 | não |  |
 | [public.colaborador_lotacoes](tables/public/colaborador_lotacoes.md) | table | sim | 1 | 7 | não | Relacionamento colaborador <-> lotacao (M:N). Uma lotacao pode servir varios colaboradores; um colaborador pode ter mais de uma lotacao, com no maximo uma marcada principal = true (ver indice unico parcial abaixo). UI atual (aba Profissional) so gerencia a lotacao principal. |
-| [public.colaboradores](tables/public/colaboradores.md) | table | sim | 3 | 150 | não |  |
+| [public.colaboradores](tables/public/colaboradores.md) | table | sim | 4 | 150 | não |  |
 | [public.colaboradores_pin](tables/public/colaboradores_pin.md) | table | sim | 0 | 6 | não |  |
 | [public.colaboradores_pin_origem](tables/public/colaboradores_pin_origem.md) | table | sim | 0 | 5 | não |  |
 | [public.competencias_config](tables/public/competencias_config.md) | table | sim | 1 | 8 | não |  |
@@ -78,6 +78,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.condicoes_ingresso](tables/public/condicoes_ingresso.md) | table | sim | 1 | 3 | não |  |
 | [public.config_afastamentos](tables/public/config_afastamentos.md) | table | sim | 1 | 10 | não |  |
 | [public.config_alertas_indicadores](tables/public/config_alertas_indicadores.md) | table | sim | 3 | 6 | não |  |
+| [public.config_retencao](tables/public/config_retencao.md) | table | sim | 1 | 11 | não | P3-065: politica de retencao por tabela. legal_hold=true bloqueia purge. |
 | [public.configuracoes](tables/public/configuracoes.md) | table | sim | 3 | 7 | não |  |
 | [public.configuracoes_alertas](tables/public/configuracoes_alertas.md) | table | sim | 1 | 5 | não |  |
 | [public.configuracoes_esocial](tables/public/configuracoes_esocial.md) | table | sim | 1 | 6 | não |  |
@@ -112,12 +113,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.documento_templates](tables/public/documento_templates.md) | table | sim | 2 | 11 | não |  |
 | [public.documentos](tables/public/documentos.md) | table | sim | 2 | 16 | não |  |
 | [public.documentos_admissao](tables/public/documentos_admissao.md) | table | sim | 2 | 13 | não |  |
-| [public.documentos_afastamento](tables/public/documentos_afastamento.md) | table | sim | 2 | 7 | não |  |
+| [public.documentos_afastamento](tables/public/documentos_afastamento.md) | table | sim | 2 | 11 | não |  |
 | [public.documentos_assinatura](tables/public/documentos_assinatura.md) | table | sim | 3 | 16 | não |  |
 | [public.documentos_colaborador](tables/public/documentos_colaborador.md) | table | sim | 2 | 12 | não |  |
 | [public.documentos_historico](tables/public/documentos_historico.md) | table | sim | 1 | 8 | não |  |
 | [public.documentos_pessoais_arquivos](tables/public/documentos_pessoais_arquivos.md) | table | sim | 1 | 15 | não |  |
-| [public.dp_audit_config](tables/public/dp_audit_config.md) | table | sim | 1 | 9 | não | Registro de politicas de auditoria por tabela para LGPD Art. 37 e 39. PROCEDIMENTO DE ATIVACAO pgaudit:   1. Acessar Supabase Dashboard > Database > Extensions   2. Habilitar pgaudit   3. Executar: ALTER DATABASE postgres SET pgaudit.log = 'write';   4. Executar: ALTER DATABASE postgres SET pgaudit.log_relation = 'on';   5. Para cada tabela em dp_audit_config WHERE enabled=true E audit_writes=true:      SECURITY LABEL FOR pgaudit ON TABLE public.<tabela> IS 'OBJECT';   ATENCAO: pgaudit.log = 'all' enche o disco em horas. Usar SOMENTE 'write'. |
+| [public.dp_audit_config](tables/public/dp_audit_config.md) | table | sim | 4 | 9 | não | Registro de politicas de auditoria por tabela para LGPD Art. 37 e 39. PROCEDIMENTO DE ATIVACAO pgaudit:   1. Acessar Supabase Dashboard > Database > Extensions   2. Habilitar pgaudit   3. Executar: ALTER DATABASE postgres SET pgaudit.log = 'write';   4. Executar: ALTER DATABASE postgres SET pgaudit.log_relation = 'on';   5. Para cada tabela em dp_audit_config WHERE enabled=true E audit_writes=true:      SECURITY LABEL FOR pgaudit ON TABLE public.<tabela> IS 'OBJECT';   ATENCAO: pgaudit.log = 'all' enche o disco em horas. Usar SOMENTE 'write'. |
 | [public.dp_audit_log](tables/public/dp_audit_log.md) | partitioned | sim | 3 | 10 | não | Audit log Departamento Pessoal — IMUTÁVEL (sem UPDATE/DELETE de roles de aplicação). Particionado por mês. LGPD Art.37. Conteúdo: metadata de eventos — NÃO armazena PII raw no payload. |
 | [public.dp_audit_log_2026_07](tables/public/dp_audit_log_2026_07.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_audit_log_2026_08](tables/public/dp_audit_log_2026_08.md) | table (partição) | sim | 0 | 10 | não |  |
@@ -129,7 +130,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dp_audit_log_2027_02](tables/public/dp_audit_log_2027_02.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_audit_log_default](tables/public/dp_audit_log_default.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_backup_runbook](tables/public/dp_backup_runbook.md) | table | sim | 1 | 7 | não | Runbook de backup/restore E migracao de secrets. Ver steps 10-14 para Item 7. STATUS Item 7: Chave PII migrada para Vault (vault.secrets.dp_pii_master_key). PENDENTE: DATABASE_URL e SERVICE_ROLE_KEY ainda em plaintext no compose da stack 182. Migracao para Docker Secrets requer modificacao do MCP para ler _FILE suffix. |
-| [public.dp_data_catalog](tables/public/dp_data_catalog.md) | table | sim | 2 | 13 | não | Inventário de dados pessoais (Data Map) — LGPD Art. 37. Obrigatório manter atualizado. Auditado pelo Encarregado (DPO). |
+| [public.dp_data_catalog](tables/public/dp_data_catalog.md) | table | sim | 6 | 13 | não | Inventário de dados pessoais (Data Map) — LGPD Art. 37. Obrigatório manter atualizado. Auditado pelo Encarregado (DPO). |
 | [public.dp_environments](tables/public/dp_environments.md) | table | sim | 1 | 10 | não | Definicao de ambientes e suas politicas de RTO/RPO. REGRA: apenas production tem is_production=true. CI so pode apontar para ci_allowed=true. |
 | [public.dp_mcp_config](tables/public/dp_mcp_config.md) | table | sim | 1 | 5 | não | Configuracao e versoes do MCP e schema. Usar como fonte de verdade para CI/CD. Item 13: antes de cada deploy, verificar: SELECT config_val FROM dp_mcp_config WHERE config_key='schema_version' |
 | [public.dp_retention_policy](tables/public/dp_retention_policy.md) | table | sim | 1 | 12 | não | Politicas retencao LGPD. dry_run+disabled por padrao — ativar somente apos validar. |
@@ -147,6 +148,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.esocial_lotes](tables/public/esocial_lotes.md) | table | sim | 1 | 9 | não |  |
 | [public.esocial_transmissao_logs](tables/public/esocial_transmissao_logs.md) | table | sim | 4 | 9 | não |  |
 | [public.etnias](tables/public/etnias.md) | table | sim | 1 | 4 | não |  |
+| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 7 | não |  |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
 | [public.eventos_variaveis](tables/public/eventos_variaveis.md) | table | sim | 1 | 11 | não |  |
 | [public.exames](tables/public/exames.md) | table | sim | 1 | 10 | não |  |
 | [public.exames_agendamentos](tables/public/exames_agendamentos.md) | table | sim | 1 | 15 | não |  |
@@ -183,6 +186,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.geo_blocked_attempts](tables/public/geo_blocked_attempts.md) | table | sim | 1 | 6 | não |  |
 | [public.geo_blocking_config](tables/public/geo_blocking_config.md) | table | sim | 1 | 6 | não |  |
 | [public.govbr_auth_state](tables/public/govbr_auth_state.md) | table | sim | 1 | 7 | não |  |
+| [public.grrf](tables/public/grrf.md) | table | sim | 4 | 10 | não | GRRF (Guia de Recolhimento Rescisório do FGTS). Criado por public.pagar_desligamento só quando há multa de FGTS a recolher (etapa 316). |
 | [public.guias_fgts](tables/public/guias_fgts.md) | table | sim | 1 | 12 | não |  |
 | [public.guias_fgts_digital](tables/public/guias_fgts_digital.md) | table | sim | 4 | 13 | não |  |
 | [public.guias_inss](tables/public/guias_inss.md) | table | sim | 1 | 12 | não |  |
@@ -212,6 +216,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.lgpd_consentimentos](tables/public/lgpd_consentimentos.md) | table | sim | 1 | 11 | não |  |
 | [public.lgpd_fila_limpeza](tables/public/lgpd_fila_limpeza.md) | table | sim | 1 | 8 | não |  |
 | [public.lgpd_politicas_retencao](tables/public/lgpd_politicas_retencao.md) | table | sim | 1 | 6 | não |  |
+| [public.lgpd_purge_log](tables/public/lgpd_purge_log.md) | table | sim | 1 | 8 | não | P3-065: log de execucao do purge LGPD. Retido por 60 dias. |
 | [public.lgpd_retencao_logs](tables/public/lgpd_retencao_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.lgpd_solicitacoes](tables/public/lgpd_solicitacoes.md) | table | sim | 1 | 12 | não |  |
 | [public.linhas_transporte](tables/public/linhas_transporte.md) | table | sim | 1 | 7 | não |  |
@@ -243,6 +248,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.onboarding_tarefas](tables/public/onboarding_tarefas.md) | table | sim | 1 | 15 | não |  |
 | [public.onboarding_template_tarefas](tables/public/onboarding_template_tarefas.md) | table | sim | 1 | 10 | não |  |
 | [public.onboarding_templates](tables/public/onboarding_templates.md) | table | sim | 1 | 8 | não |  |
+| [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não |  |
+| [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
 | [public.paises](tables/public/paises.md) | table | sim | 1 | 4 | não |  |
 | [public.parametros_fiscais](tables/public/parametros_fiscais.md) | table | sim | 1 | 12 | não |  |
 | [public.parametros_sistema](tables/public/parametros_sistema.md) | table | sim | 2 | 7 | não |  |
@@ -370,6 +377,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.training_image_settings](tables/public/training_image_settings.md) | table | sim | 0 | 3 | não | Flags de servidor da integração de imagens. autoqueue_enabled=false por padrão: nenhum cadastro enfileira geração. |
 | [public.training_images](tables/public/training_images.md) | table | sim | 1 | 25 | não | Capa de um conteúdo de treinamento. Uma linha por conteúdo; storage_path aponta para o bucket privado training-images. |
 | [public.transferencias](tables/public/transferencias.md) | table | sim | 1 | 7 | não |  |
+| [public.trct](tables/public/trct.md) | table | sim | 4 | 11 | não | TRCT (Termo de Rescisão do Contrato de Trabalho). Emitido por public.pagar_desligamento no pagamento da rescisão (etapa 316). |
 | [public.treinamento_certificados](tables/public/treinamento_certificados.md) | table | sim | 4 | 10 | não |  |
 | [public.treinamento_feedback](tables/public/treinamento_feedback.md) | table | sim | 1 | 6 | não |  |
 | [public.treinamento_feedbacks](tables/public/treinamento_feedbacks.md) | table | sim | 1 | 7 | não |  |

@@ -49,7 +49,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | historico_salarial_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX historico_salarial_pkey ON public.historico_salarial USING btree (id)` |
-| idx_historico_salarial_col | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_historico_salarial_col ON public.historico_salarial USING btree (colaborador_id)` |
 | idx_historico_salarial_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_historico_salarial_colaborador_id ON public.historico_salarial USING btree (colaborador_id)` |
 | idx_historico_salarial_empresa_created | btree | empresa_id, created_at | não | sim |  | `CREATE INDEX idx_historico_salarial_empresa_created ON public.historico_salarial USING btree (empresa_id, created_at DESC)` |
 | idx_historico_salarial_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_historico_salarial_empresa_id ON public.historico_salarial USING btree (empresa_id)` |
@@ -79,7 +78,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

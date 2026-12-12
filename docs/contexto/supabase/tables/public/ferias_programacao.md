@@ -66,6 +66,11 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | ferias_programacao_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ferias_programacao_pkey ON public.ferias_programacao USING btree (id)` |
+| idx_ferias_programacao_aprovado_gestor_por_fk | btree | aprovado_gestor_por | não | sim |  | `CREATE INDEX idx_ferias_programacao_aprovado_gestor_por_fk ON public.ferias_programacao USING btree (aprovado_gestor_por)` |
+| idx_ferias_programacao_aprovado_rh_por_fk | btree | aprovado_rh_por | não | sim |  | `CREATE INDEX idx_ferias_programacao_aprovado_rh_por_fk ON public.ferias_programacao USING btree (aprovado_rh_por)` |
+| idx_ferias_programacao_criado_por_fk | btree | criado_por | não | sim |  | `CREATE INDEX idx_ferias_programacao_criado_por_fk ON public.ferias_programacao USING btree (criado_por)` |
+| idx_ferias_programacao_periodo_aquisitivo_id_fk | btree | periodo_aquisitivo_id | não | sim |  | `CREATE INDEX idx_ferias_programacao_periodo_aquisitivo_id_fk ON public.ferias_programacao USING btree (periodo_aquisitivo_id)` |
+| idx_ferias_programacao_rejeitado_por_fk | btree | rejeitado_por | não | sim |  | `CREATE INDEX idx_ferias_programacao_rejeitado_por_fk ON public.ferias_programacao USING btree (rejeitado_por)` |
 | idx_fprog_colaborador | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_fprog_colaborador ON public.ferias_programacao USING btree (colaborador_id)` |
 | idx_fprog_empresa_ano_mes | btree | empresa_id, ano, mes_previsto | não | sim |  | `CREATE INDEX idx_fprog_empresa_ano_mes ON public.ferias_programacao USING btree (empresa_id, ano, mes_previsto)` |
 | idx_fprog_ferias | btree | ferias_id | não | sim | `(ferias_id IS NOT NULL)` | `CREATE INDEX idx_fprog_ferias ON public.ferias_programacao USING btree (ferias_id) WHERE (ferias_id IS NOT NULL)` |
@@ -127,7 +132,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

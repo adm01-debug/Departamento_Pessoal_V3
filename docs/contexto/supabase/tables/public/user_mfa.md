@@ -42,7 +42,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_mfa_user | btree | user_id | não | sim |  | `CREATE INDEX idx_user_mfa_user ON public.user_mfa USING btree (user_id)` |
 | user_mfa_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_mfa_pkey ON public.user_mfa USING btree (id)` |
 | user_mfa_user_id_key | btree | user_id | sim | sim |  | `CREATE UNIQUE INDEX user_mfa_user_id_key ON public.user_mfa USING btree (user_id)` |
 
@@ -69,6 +68,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

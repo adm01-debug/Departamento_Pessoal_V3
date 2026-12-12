@@ -52,6 +52,8 @@
 | feedbacks_360_aprovacoes_gestor_idempotency_key_key | btree | idempotency_key | sim | sim |  | `CREATE UNIQUE INDEX feedbacks_360_aprovacoes_gestor_idempotency_key_key ON public.feedbacks_360_aprovacoes_gestor USING btree (idempotency_key)` |
 | feedbacks_360_aprovacoes_gestor_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX feedbacks_360_aprovacoes_gestor_pkey ON public.feedbacks_360_aprovacoes_gestor USING btree (id)` |
 | idx_fb360_aprov_gestor | btree | empresa_id, ciclo_id, colaborador_id, decidido_em | não | sim |  | `CREATE INDEX idx_fb360_aprov_gestor ON public.feedbacks_360_aprovacoes_gestor USING btree (empresa_id, ciclo_id, colaborador_id, decidido_em DESC)` |
+| idx_feedbacks_360_aprovacoes_gestor_consolidacao_id_fk | btree | consolidacao_id | não | sim |  | `CREATE INDEX idx_feedbacks_360_aprovacoes_gestor_consolidacao_id_fk ON public.feedbacks_360_aprovacoes_gestor USING btree (consolidacao_id)` |
+| idx_feedbacks_360_aprovacoes_gestor_feedback_id_fk | btree | feedback_id | não | sim |  | `CREATE INDEX idx_feedbacks_360_aprovacoes_gestor_feedback_id_fk ON public.feedbacks_360_aprovacoes_gestor USING btree (feedback_id)` |
 
 
 ## Policies (RLS)

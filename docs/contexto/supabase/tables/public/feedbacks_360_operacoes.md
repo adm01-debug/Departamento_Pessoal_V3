@@ -39,6 +39,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | feedbacks_360_operacoes_pkey | btree | idempotency_key | sim | sim |  | `CREATE UNIQUE INDEX feedbacks_360_operacoes_pkey ON public.feedbacks_360_operacoes USING btree (idempotency_key)` |
+| idx_feedbacks_360_operacoes_feedback_id_fk | btree | feedback_id | não | sim |  | `CREATE INDEX idx_feedbacks_360_operacoes_feedback_id_fk ON public.feedbacks_360_operacoes USING btree (feedback_id)` |
 
 
 ## Policies (RLS)

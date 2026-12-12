@@ -62,7 +62,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | despesas_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX despesas_pkey ON public.despesas USING btree (id)` |
-| idx_despesas_colaborador | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_despesas_colaborador ON public.despesas USING btree (colaborador_id)` |
 | idx_despesas_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_despesas_colaborador_id ON public.despesas USING btree (colaborador_id)` |
 | idx_despesas_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_despesas_empresa_id ON public.despesas USING btree (empresa_id)` |
 | idx_despesas_empresa_status | btree | empresa_id, status | não | sim |  | `CREATE INDEX idx_despesas_empresa_status ON public.despesas USING btree (empresa_id, status)` |
@@ -95,7 +94,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

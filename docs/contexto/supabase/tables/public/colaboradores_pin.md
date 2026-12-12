@@ -38,6 +38,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | colaboradores_pin_pkey | btree | colaborador_id | sim | sim |  | `CREATE UNIQUE INDEX colaboradores_pin_pkey ON public.colaboradores_pin USING btree (colaborador_id)` |
+| idx_colaboradores_pin_updated_by_fk | btree | updated_by | não | sim |  | `CREATE INDEX idx_colaboradores_pin_updated_by_fk ON public.colaboradores_pin USING btree (updated_by)` |
 
 
 ## Policies (RLS)

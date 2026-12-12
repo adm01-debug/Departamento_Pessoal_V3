@@ -70,7 +70,6 @@
 | asos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX asos_pkey ON public.asos USING btree (id)` |
 | idx_asos_agendamento | btree | agendamento_id | não | sim | `(agendamento_id IS NOT NULL)` | `CREATE INDEX idx_asos_agendamento ON public.asos USING btree (agendamento_id) WHERE (agendamento_id IS NOT NULL)` |
 | idx_asos_clinica_partner | btree | clinica_partner_id | não | sim | `(clinica_partner_id IS NOT NULL)` | `CREATE INDEX idx_asos_clinica_partner ON public.asos USING btree (clinica_partner_id) WHERE (clinica_partner_id IS NOT NULL)` |
-| idx_asos_col | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_asos_col ON public.asos USING btree (colaborador_id)` |
 | idx_asos_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_asos_colaborador_id ON public.asos USING btree (colaborador_id)` |
 | idx_asos_emitido_por_partner_user | btree | emitido_por_partner_user | não | sim |  | `CREATE INDEX idx_asos_emitido_por_partner_user ON public.asos USING btree (emitido_por_partner_user)` |
 | idx_asos_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_asos_empresa_id ON public.asos USING btree (empresa_id)` |
@@ -112,7 +111,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

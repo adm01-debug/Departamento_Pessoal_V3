@@ -83,7 +83,6 @@
 | folhas_pagamento_empresa_comp_tipo_unique | btree | empresa_id, competencia, tipo | sim | sim |  | `CREATE UNIQUE INDEX folhas_pagamento_empresa_comp_tipo_unique ON public.folhas_pagamento USING btree (empresa_id, competencia, tipo)` |
 | folhas_pagamento_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX folhas_pagamento_pkey ON public.folhas_pagamento USING btree (id)` |
 | idx_folhas_empresa_competencia | btree | empresa_id, competencia | não | sim |  | `CREATE INDEX idx_folhas_empresa_competencia ON public.folhas_pagamento USING btree (empresa_id, competencia DESC)` |
-| idx_folhas_empresa_status | btree | empresa_id, status | não | sim |  | `CREATE INDEX idx_folhas_empresa_status ON public.folhas_pagamento USING btree (empresa_id, status)` |
 | idx_folhas_pagamento_competencia | btree | competencia | não | sim |  | `CREATE INDEX idx_folhas_pagamento_competencia ON public.folhas_pagamento USING btree (competencia)` |
 | idx_folhas_pagamento_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_folhas_pagamento_created_by ON public.folhas_pagamento USING btree (created_by)` |
 | idx_folhas_pagamento_empresa_competencia | btree | empresa_id, competencia | não | sim |  | `CREATE INDEX idx_folhas_pagamento_empresa_competencia ON public.folhas_pagamento USING btree (empresa_id, competencia)` |
@@ -141,7 +140,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -4,4 +4,5 @@ Schemas internos do Supabase ficam fora da introspecção geral (`_analytics, _r
 
 | schema | owner | USAGE para roles da API | comentário |
 |---|---|---|---|
-| public | pg_database_owner | anon, authenticated, service_role | Departamento Pessoal (dp_*) — Convenções obrigatórias:   PKs: UUID DEFAULT gen_random_uuid()   Timestamps: TIMESTAMPTZ NOT NULL DEFAULT NOW()   RLS: SEMPRE habilitado antes do primeiro dado   Migrations: YYYYMMDDHHMMSS_dp_nome.sql via supabase_apply_migration   PII: COMMENTs em colunas com dados pessoais indicando classificação LGPD   Audit: toda operação sensível registra em dp_audit_log   Imutabilidade: logs não permitem UPDATE/DELETE sem role postgres |
+| auditoria_ci | postgres |  |  |
+| public | pg_database_owner | anon, authenticated, service_role | Schema da aplicação. TRUNCATE é negado a anon e authenticated: o RLS não cobre TRUNCATE, então o privilégio é a única barreira. Ver 20261209220000_revoke_truncate_anon_authenticated.sql. |

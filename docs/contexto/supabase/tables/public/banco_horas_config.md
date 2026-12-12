@@ -40,7 +40,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | banco_horas_config_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX banco_horas_config_pkey ON public.banco_horas_config USING btree (id)` |
-| idx_banco_horas_config_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_banco_horas_config_empresa_id ON public.banco_horas_config USING btree (empresa_id)` |
 | uq_banco_horas_config_empresa | btree | empresa_id | sim | sim |  | `CREATE UNIQUE INDEX uq_banco_horas_config_empresa ON public.banco_horas_config USING btree (empresa_id)` |
 
 
@@ -78,7 +77,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

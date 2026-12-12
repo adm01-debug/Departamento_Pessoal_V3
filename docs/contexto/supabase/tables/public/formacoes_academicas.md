@@ -41,7 +41,6 @@
 |---|---|---|---|---|---|---|
 | formacoes_academicas_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX formacoes_academicas_pkey ON public.formacoes_academicas USING btree (id)` |
 | idx_formacoes_academicas_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_formacoes_academicas_colaborador_id ON public.formacoes_academicas USING btree (colaborador_id)` |
-| idx_formacoes_col | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_formacoes_col ON public.formacoes_academicas USING btree (colaborador_id)` |
 
 
 ## Policies (RLS)
@@ -66,7 +65,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

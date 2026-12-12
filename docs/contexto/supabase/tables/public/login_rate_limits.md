@@ -38,7 +38,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_login_rate_limits_identifier | btree | identifier, identifier_type | não | sim |  | `CREATE INDEX idx_login_rate_limits_identifier ON public.login_rate_limits USING btree (identifier, identifier_type)` |
 | idx_login_rate_limits_locked_until | btree | locked_until | não | sim |  | `CREATE INDEX idx_login_rate_limits_locked_until ON public.login_rate_limits USING btree (locked_until)` |
 | login_rate_limits_identifier_identifier_type_key | btree | identifier, identifier_type | sim | sim |  | `CREATE UNIQUE INDEX login_rate_limits_identifier_identifier_type_key ON public.login_rate_limits USING btree (identifier, identifier_type)` |
 | login_rate_limits_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX login_rate_limits_pkey ON public.login_rate_limits USING btree (id)` |
@@ -66,7 +65,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

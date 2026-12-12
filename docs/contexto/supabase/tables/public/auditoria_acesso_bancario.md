@@ -41,6 +41,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | auditoria_acesso_bancario_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX auditoria_acesso_bancario_pkey ON public.auditoria_acesso_bancario USING btree (id)` |
+| idx_auditoria_acesso_bancario_user_id_fk | btree | user_id | não | sim |  | `CREATE INDEX idx_auditoria_acesso_bancario_user_id_fk ON public.auditoria_acesso_bancario USING btree (user_id)` |
 
 
 ## Policies (RLS)

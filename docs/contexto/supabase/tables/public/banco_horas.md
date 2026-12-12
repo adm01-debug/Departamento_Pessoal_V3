@@ -29,6 +29,7 @@
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `created_by` | `uuid` | sim |  |  |  |
 | 12 | `empresa_id` | `uuid` | sim |  |  |  |
+| 13 | `percentual_adicional` | `numeric(5,2)` | sim |  |  | Adicional da hora creditada: 50 = dia util, 100 = domingo/feriado. NULL = credito legado (anterior a etapa 124 do QA). |
 
 
 ## Constraints
@@ -37,6 +38,7 @@
 |---|---|---|---|---|---|
 | banco_horas_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | banco_horas_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
+| banco_horas_percentual_adicional_valido | CHECK | `CHECK (percentual_adicional IS NULL OR (percentual_adicional = ANY (ARRAY[50::numeric, 100::numeric])))` |  |  | sim |
 | banco_horas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | banco_horas_registro_ponto_id_fkey | FOREIGN KEY | `FOREIGN KEY (registro_ponto_id) REFERENCES registros_ponto(id)` | NO ACTION | NO ACTION | sim |
 | banco_horas_tipo_check | CHECK | `CHECK (tipo::text = ANY (ARRAY['credito'::character varying::text, 'debito'::character varying::text]))` |  |  | sim |
@@ -51,6 +53,7 @@
 | idx_banco_horas_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_banco_horas_colaborador_id ON public.banco_horas USING btree (colaborador_id)` |
 | idx_banco_horas_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_banco_horas_empresa_id ON public.banco_horas USING btree (empresa_id)` |
 | idx_banco_horas_registro_ponto_id | btree | registro_ponto_id | não | sim |  | `CREATE INDEX idx_banco_horas_registro_ponto_id ON public.banco_horas USING btree (registro_ponto_id)` |
+| uq_banco_horas_credito_auto_por_natureza | btree | colaborador_id, data, tipo, motivo, percentual_adicional | sim | sim | `(percentual_adicional IS NOT NULL)` | `CREATE UNIQUE INDEX uq_banco_horas_credito_auto_por_natureza ON public.banco_horas USING btree (colaborador_id, data, tipo, motivo, percentual_adicional) WHERE (percentual_adicional IS NOT NULL)` |
 
 
 ## Policies (RLS)
@@ -85,7 +88,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

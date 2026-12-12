@@ -52,15 +52,15 @@
 
 ## Policies (RLS)
 
-### `backup_logs_tenant_all`
+### `backup_logs_tenant_select`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `pertence_a_empresa(empresa_id)` |
-| WITH CHECK | `pertence_a_empresa(empresa_id)` |
+| WITH CHECK |  |
 
 
 ## Triggers
@@ -72,5 +72,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
+| authenticated | SELECT |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

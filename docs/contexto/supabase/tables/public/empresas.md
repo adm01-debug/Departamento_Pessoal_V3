@@ -139,6 +139,7 @@
 | public.ferias_reconciliacao_logs | ferias_reconciliacao_logs_empresa_id_fkey | empresa_id | CASCADE |
 | public.ferias_solicitacoes | ferias_solicitacoes_empresa_id_fkey | empresa_id | NO ACTION |
 | public.folhas_pagamento | folhas_pagamento_empresa_id_fkey | empresa_id | NO ACTION |
+| public.grrf | grrf_empresa_id_fkey | empresa_id | CASCADE |
 | public.guias_fgts | guias_fgts_empresa_id_fkey | empresa_id | NO ACTION |
 | public.guias_inss | guias_inss_empresa_id_fkey | empresa_id | NO ACTION |
 | public.historico_calculos_folha | historico_calculos_folha_empresa_id_fkey | empresa_id | CASCADE |
@@ -207,6 +208,7 @@
 | public.times | times_empresa_id_fkey | empresa_id | NO ACTION |
 | public.training_image_requests | training_image_requests_empresa_id_fkey | empresa_id | CASCADE |
 | public.training_images | training_images_empresa_id_fkey | empresa_id | CASCADE |
+| public.trct | trct_empresa_id_fkey | empresa_id | CASCADE |
 | public.treinamentos | treinamentos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.triagem_notas | triagem_notas_empresa_id_fkey | empresa_id | CASCADE |
 | public.trilhas_aprendizado | trilhas_aprendizado_empresa_id_fkey | empresa_id | NO ACTION |
@@ -237,23 +239,23 @@
 
 ## Policies (RLS)
 
-### `Admins podem gerenciar empresas`
+### `Admins podem gerenciar empresas (authenticated)`
 
 | campo | valor |
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `is_admin(auth.uid())` |
 | WITH CHECK | `is_admin(auth.uid())` |
 
-### `Usuários podem ver suas empresas`
+### `Usuários podem ver suas empresas (authenticated)`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `(id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
 | WITH CHECK |  |
 
@@ -270,7 +272,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

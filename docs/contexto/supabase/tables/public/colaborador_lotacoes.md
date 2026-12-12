@@ -74,5 +74,6 @@
 
 | role | privilégios |
 |---|---|
+| authenticated | INSERT, SELECT, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

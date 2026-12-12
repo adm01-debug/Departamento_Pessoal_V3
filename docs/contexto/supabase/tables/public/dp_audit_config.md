@@ -16,7 +16,7 @@ PROCEDIMENTO DE ATIVACAO pgaudit:
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -56,6 +56,36 @@ PROCEDIMENTO DE ATIVACAO pgaudit:
 
 ## Policies (RLS)
 
+### `dpo_admin_insert_audit_config`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |
+
+### `dpo_admin_update_audit_config`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |
+| WITH CHECK | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |
+
+### `governanca_readonly`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(dp_has_role('rh'::dp_user_role) OR dp_has_role('auditoria'::dp_user_role) OR dp_has_role('admin'::dp_user_role) OR dp_has_role('dpo'::dp_user_role))` |
+| WITH CHECK |  |
+
 ### `service_role_full_audit_config`
 
 | campo | valor |
@@ -76,7 +106,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

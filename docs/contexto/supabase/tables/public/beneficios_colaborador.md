@@ -62,7 +62,6 @@
 | beneficios_colaborador_colaborador_id_tipo_beneficio_id_key | btree | colaborador_id, tipo_beneficio_id | sim | sim |  | `CREATE UNIQUE INDEX beneficios_colaborador_colaborador_id_tipo_beneficio_id_key ON public.beneficios_colaborador USING btree (colaborador_id, tipo_beneficio_id)` |
 | beneficios_colaborador_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX beneficios_colaborador_pkey ON public.beneficios_colaborador USING btree (id)` |
 | idx_beneficios_colaborador_ativo | btree | ativo | não | sim |  | `CREATE INDEX idx_beneficios_colaborador_ativo ON public.beneficios_colaborador USING btree (ativo)` |
-| idx_beneficios_colaborador_colaborador | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_beneficios_colaborador_colaborador ON public.beneficios_colaborador USING btree (colaborador_id)` |
 | idx_beneficios_colaborador_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_beneficios_colaborador_colaborador_id ON public.beneficios_colaborador USING btree (colaborador_id)` |
 | idx_beneficios_colaborador_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_beneficios_colaborador_created_by ON public.beneficios_colaborador USING btree (created_by)` |
 | idx_beneficios_colaborador_tipo | btree | tipo_beneficio_id | não | sim |  | `CREATE INDEX idx_beneficios_colaborador_tipo ON public.beneficios_colaborador USING btree (tipo_beneficio_id)` |
@@ -93,7 +92,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -45,9 +45,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_notif_user_unread | btree | user_id, created_at | não | sim | `(lida = false)` | `CREATE INDEX idx_notif_user_unread ON public.notificacoes USING btree (user_id, created_at DESC) WHERE (lida = false)` |
 | idx_notificacoes_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_notificacoes_created_at ON public.notificacoes USING btree (created_at DESC)` |
-| idx_notificacoes_empresa_created | btree | empresa_id, created_at | não | sim |  | `CREATE INDEX idx_notificacoes_empresa_created ON public.notificacoes USING btree (empresa_id, created_at DESC)` |
 | idx_notificacoes_empresa_created_desc | btree | empresa_id, created_at | não | sim |  | `CREATE INDEX idx_notificacoes_empresa_created_desc ON public.notificacoes USING btree (empresa_id, created_at DESC)` |
 | idx_notificacoes_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_notificacoes_empresa_id ON public.notificacoes USING btree (empresa_id)` |
 | idx_notificacoes_lida | btree | lida | não | sim |  | `CREATE INDEX idx_notificacoes_lida ON public.notificacoes USING btree (lida)` |
@@ -113,7 +111,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

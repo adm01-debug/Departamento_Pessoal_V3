@@ -91,7 +91,9 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.grrf | grrf_desligamento_id_fkey | desligamento_id | CASCADE |
 | public.homologacoes_rescisao | homologacoes_rescisao_desligamento_id_fkey | desligamento_id | CASCADE |
+| public.trct | trct_desligamento_id_fkey | desligamento_id | CASCADE |
 | public.verbas_rescisorias | verbas_rescisorias_desligamento_id_fkey | desligamento_id | CASCADE |
 
 
@@ -145,7 +147,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -39,7 +39,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | ferias_reconciliacao_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ferias_reconciliacao_logs_pkey ON public.ferias_reconciliacao_logs USING btree (id)` |
-| idx_ferias_reconc_logs_empresa | btree | empresa_id, executado_em | não | sim |  | `CREATE INDEX idx_ferias_reconc_logs_empresa ON public.ferias_reconciliacao_logs USING btree (empresa_id, executado_em DESC)` |
 | idx_ferias_reconciliacao_logs_empresa_executado | btree | empresa_id, executado_em | não | sim |  | `CREATE INDEX idx_ferias_reconciliacao_logs_empresa_executado ON public.ferias_reconciliacao_logs USING btree (empresa_id, executado_em DESC)` |
 | idx_ferias_reconciliacao_logs_pendencias | btree | empresa_id, executado_em | não | sim | `(restantes > 0)` | `CREATE INDEX idx_ferias_reconciliacao_logs_pendencias ON public.ferias_reconciliacao_logs USING btree (empresa_id, executado_em DESC) WHERE (restantes > 0)` |
 
@@ -68,7 +67,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

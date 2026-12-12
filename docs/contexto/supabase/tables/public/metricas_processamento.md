@@ -35,7 +35,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_metricas_processamento_timestamp | btree | timestamp | não | sim |  | `CREATE INDEX idx_metricas_processamento_timestamp ON public.metricas_processamento USING btree ("timestamp" DESC)` |
 | idx_metricas_processamento_timestamp_desc | btree | timestamp | não | sim |  | `CREATE INDEX idx_metricas_processamento_timestamp_desc ON public.metricas_processamento USING btree ("timestamp" DESC)` |
 | metricas_processamento_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX metricas_processamento_pkey ON public.metricas_processamento USING btree (id)` |
 
@@ -72,7 +71,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -1,0 +1,61 @@
+CREATE OR REPLACE FUNCTION public.colaboradores_publicar_evento()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  v_row     public.colaboradores;
+  v_novo    jsonb;
+  v_velho   jsonb;
+  v_tipo    text;
+  v_chave   text;
+  v_dados   jsonb;
+  v_ids     jsonb;
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    v_row := OLD;
+    v_tipo := 'colaborador.desligado';
+    v_chave := 'dp:colaborador:' || OLD.id || ':removido';
+    v_dados := public.colaborador_contrato(OLD)
+               || jsonb_build_object('ativo', false, 'motivo', 'removido', 'atualizado_em', now());
+  ELSE
+    v_row := NEW;
+    v_novo := public.colaborador_contrato(NEW);
+    IF TG_OP = 'INSERT' THEN
+      v_tipo := 'colaborador.criado';
+      v_chave := 'dp:colaborador:' || NEW.id || ':criado';
+      v_dados := v_novo;
+    ELSE
+      v_velho := public.colaborador_contrato(OLD);
+      IF v_novo = v_velho THEN
+        RETURN NULL;                                   -- nada do recorte mudou
+      END IF;
+      IF NEW.status::text = 'desligado' AND OLD.status::text IS DISTINCT FROM 'desligado' THEN
+        v_tipo := 'colaborador.desligado';
+        v_chave := 'dp:colaborador:' || NEW.id || ':desligado:'
+                   || coalesce(NEW.data_desligamento::text, to_char(now(), 'YYYY-MM-DD'));
+      ELSE
+        v_tipo := 'colaborador.atualizado';
+        v_chave := NULL;
+      END IF;
+      v_dados := v_novo || jsonb_build_object(
+        'campos_alterados',
+        coalesce((SELECT jsonb_agg(n.key ORDER BY n.key)
+                    FROM jsonb_each(v_novo) n
+                   WHERE n.value IS DISTINCT FROM v_velho -> n.key), '[]'::jsonb));
+    END IF;
+    v_dados := v_dados || jsonb_build_object('atualizado_em', NEW.updated_at);
+  END IF;
+
+  -- ids universais (Parte 2.5); o kit exige texto em cada valor.
+  v_ids := jsonb_strip_nulls(jsonb_build_object(
+    'dp_colaborador_id',  v_row.id::text,
+    'dp_empresa_id',      v_row.empresa_id::text,
+    'dp_cargo_id',        v_dados ->> 'cargo_id',
+    'dp_departamento_id', v_dados ->> 'departamento_id'));
+
+  PERFORM public.eventos_publicar(v_tipo, 'dp', v_dados, v_ids, v_chave);
+  RETURN NULL;
+END;
+$function$

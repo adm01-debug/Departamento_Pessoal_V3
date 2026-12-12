@@ -43,7 +43,6 @@
 |---|---|---|---|---|---|---|
 | deficiencias_colaborador_id_key | btree | colaborador_id | sim | sim |  | `CREATE UNIQUE INDEX deficiencias_colaborador_id_key ON public.deficiencias USING btree (colaborador_id)` |
 | deficiencias_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deficiencias_pkey ON public.deficiencias USING btree (id)` |
-| idx_deficiencias_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_deficiencias_colaborador_id ON public.deficiencias USING btree (colaborador_id)` |
 
 
 ## Policies (RLS)
@@ -68,7 +67,7 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

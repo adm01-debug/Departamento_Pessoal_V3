@@ -13,6 +13,7 @@ Item 13: antes de cada deploy, verificar: SELECT config_val FROM dp_mcp_config W
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.dp_mcp_config_safe |
 
 
 ## Colunas
@@ -57,14 +58,14 @@ Item 13: antes de cada deploy, verificar: SELECT config_val FROM dp_mcp_config W
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| dp_mcp_config_recusa_segredo_claro | BEFORE | INSERT OR UPDATE | ROW | enabled | public.dp_mcp_config_recusa_segredo_claro |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

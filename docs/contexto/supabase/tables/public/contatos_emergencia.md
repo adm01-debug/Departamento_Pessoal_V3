@@ -43,7 +43,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | contatos_emergencia_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contatos_emergencia_pkey ON public.contatos_emergencia USING btree (id)` |
-| idx_contatos_emergencia_col | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_contatos_emergencia_col ON public.contatos_emergencia USING btree (colaborador_id)` |
 | idx_contatos_emergencia_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_contatos_emergencia_colaborador_id ON public.contatos_emergencia USING btree (colaborador_id)` |
 | idx_contatos_emergencia_relacionamento_id | btree | relacionamento_id | não | sim |  | `CREATE INDEX idx_contatos_emergencia_relacionamento_id ON public.contatos_emergencia USING btree (relacionamento_id)` |
 
@@ -72,7 +71,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

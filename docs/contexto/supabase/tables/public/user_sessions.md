@@ -42,7 +42,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| idx_user_sessions_token | btree | session_token | não | sim |  | `CREATE INDEX idx_user_sessions_token ON public.user_sessions USING btree (session_token)` |
 | idx_user_sessions_user | btree | user_id, is_active | não | sim |  | `CREATE INDEX idx_user_sessions_user ON public.user_sessions USING btree (user_id, is_active)` |
 | user_sessions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX user_sessions_pkey ON public.user_sessions USING btree (id)` |
 | user_sessions_session_token_key | btree | session_token | sim | sim |  | `CREATE UNIQUE INDEX user_sessions_session_token_key ON public.user_sessions USING btree (session_token)` |
@@ -80,6 +79,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

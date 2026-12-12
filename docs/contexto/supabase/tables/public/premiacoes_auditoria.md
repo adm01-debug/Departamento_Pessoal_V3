@@ -41,7 +41,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_premiacoes_aud_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_premiacoes_aud_created_at ON public.premiacoes_auditoria USING btree (created_at DESC)` |
-| idx_premiacoes_aud_entidade | btree | entidade_tipo, entidade_id | não | sim |  | `CREATE INDEX idx_premiacoes_aud_entidade ON public.premiacoes_auditoria USING btree (entidade_tipo, entidade_id)` |
 | idx_premiacoes_aud_usuario_id | btree | usuario_id | não | sim | `(usuario_id IS NOT NULL)` | `CREATE INDEX idx_premiacoes_aud_usuario_id ON public.premiacoes_auditoria USING btree (usuario_id) WHERE (usuario_id IS NOT NULL)` |
 | idx_premiacoes_auditoria_entidade | btree | entidade_tipo, entidade_id | não | sim |  | `CREATE INDEX idx_premiacoes_auditoria_entidade ON public.premiacoes_auditoria USING btree (entidade_tipo, entidade_id)` |
 | idx_premiacoes_auditoria_usuario_id | btree | usuario_id | não | sim |  | `CREATE INDEX idx_premiacoes_auditoria_usuario_id ON public.premiacoes_auditoria USING btree (usuario_id)` |
@@ -50,14 +49,14 @@
 
 ## Policies (RLS)
 
-### `Usuários autenticados podem ver auditoria de premiações`
+### `premiacoes_auditoria_tenant_select`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(auth.uid() IS NOT NULL)` |
+| roles | authenticated |
+| USING | `(((entidade_tipo = ANY (ARRAY['pagamento'::text, 'pagamentos'::text, 'premiacoes_pagamentos'::text])) AND (EXISTS ( SELECT 1    FROM (premiacoes_pagamentos p      JOIN premiacoes_campanhas c ON ((c.id = p.campanha_id)))   WHERE ((p.id = premiacoes_auditoria.entidade_id) AND pertence_a_empresa(c.empresa_id))))) OR ((entidade_tipo = ANY (ARRAY['campanha'::text, 'campanhas'::text, 'premiacoes_campanhas'::text])) AND (EXISTS ( SELECT 1    FROM premiacoes_campanhas c   WHERE ((c.id = premiacoes_auditoria.entidade_id) AND pertence_a_empresa(c.empresa_id))))) OR ((entidade_tipo = ANY (ARRAY['regra'::text, 'regras'::text, 'premiacoes_regras'::text])) AND (EXISTS ( SELECT 1    FROM (premiacoes_regras r      JOIN premiacoes_campanhas c ON ((c.id = r.campanha_id)))   WHERE ((r.id = premiacoes_auditoria.entidade_id) AND pertence_a_empresa(c.empresa_id))))))` |
 | WITH CHECK |  |
 
 
@@ -75,7 +74,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | MAINTAIN, SELECT |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -59,6 +59,8 @@
 |---|---|---|---|---|---|---|
 | contrato_templates_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX contrato_templates_pkey ON public.contrato_templates USING btree (id)` |
 | idx_contrato_templates_cargo | btree | cargo_id | não | sim | `ativo` | `CREATE INDEX idx_contrato_templates_cargo ON public.contrato_templates USING btree (cargo_id) WHERE ativo` |
+| idx_contrato_templates_created_by_fk | btree | created_by | não | sim |  | `CREATE INDEX idx_contrato_templates_created_by_fk ON public.contrato_templates USING btree (created_by)` |
+| idx_contrato_templates_departamento_id_fk | btree | departamento_id | não | sim |  | `CREATE INDEX idx_contrato_templates_departamento_id_fk ON public.contrato_templates USING btree (departamento_id)` |
 | idx_contrato_templates_empresa | btree | empresa_id | não | sim | `ativo` | `CREATE INDEX idx_contrato_templates_empresa ON public.contrato_templates USING btree (empresa_id) WHERE ativo` |
 | uq_contrato_templates_default | btree | empresa_id, tipo_contrato | sim | sim | `ativo` | `CREATE UNIQUE INDEX uq_contrato_templates_default ON public.contrato_templates USING btree (empresa_id, tipo_contrato, COALESCE(cargo_id, '00000000-0000-0000-0000-000000000000'::uuid)) WHERE ativo` |
 
@@ -97,7 +99,7 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
