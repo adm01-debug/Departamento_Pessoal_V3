@@ -304,11 +304,18 @@ jsonb_build_object(
   ),
   'decrypt_wrapper_ok', to_regprocedure(
     'public.decrypt_dados_bancarios_tenant(text,uuid)') IS NOT NULL,
+  -- O vocabulario canonico de `ferias.status` e o mapa de transicoes de
+  -- `trg_ferias_status_transition`, reconciliado por
+  -- 20261201143000_ferias_status_ciclo_de_vida_coerente: o CHECK largo precisa
+  -- aceitar o estado inicial (`solicitada`) e o terminal (`vencida`) e nao pode
+  -- reintroduzir a grafia fantasma `programada` (fora do mapa).
   'ferias_chk_wide', EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'public.ferias'::regclass
       AND conname = 'chk_ferias_status'
-      AND pg_get_constraintdef(oid) LIKE '%programada%'
+      AND pg_get_constraintdef(oid) LIKE '%solicitada%'
+      AND pg_get_constraintdef(oid) LIKE '%vencida%'
+      AND pg_get_constraintdef(oid) NOT LIKE '%programada%'
   ),
   'qa3_stmts_recorded', EXISTS (
     SELECT 1 FROM supabase_migrations.schema_migrations
