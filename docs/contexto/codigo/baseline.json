@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "021ccdd36ee29afb45b779553de54b9682e5dc12",
+  "commit": "c1e10eaf8114161fa549f488d301e6dfeaa2737f",
   "branch": "main",
-  "data_commit": "2026-12-11T21:15:55-03:00",
+  "data_commit": "2026-12-11T21:21:43-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c1e10ea",
+    "data": "2026-12-11",
+    "assunto": "test(folha): handler testavel na calcular-folha e QA-062 nos testes Deno (#1429)"
+   },
    {
     "sha": "021ccdd",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "8cb89f1",
     "data": "2026-12-11",
     "assunto": "fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)"
-   },
-   {
-    "sha": "72397ad",
-    "data": "2026-12-11",
-    "assunto": "fix(seguranca): RLS legado sem escopo - 4 correcoes (etapas 052x/231/232/235) (#1399)"
    }
   ],
-  "arquivos_mudados_7d": 1649,
+  "arquivos_mudados_7d": 1652,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "package.json",
@@ -242,6 +242,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 9
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5229,
   "arquivos_codigo": 2999,
-  "linhas_codigo": 581268,
+  "linhas_codigo": 581352,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1404,11 +1404,11 @@
   },
   "supabase/functions": {
    "arquivos": 327,
-   "linhas": 40551
+   "linhas": 40577
   },
   "supabase/tests": {
    "arquivos": 3,
-   "linhas": 504
+   "linhas": 562
   },
   "tailwind.config.js": {
    "arquivos": 1,

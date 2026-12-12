@@ -1846,7 +1846,6 @@
    "PROMO_EVENTOS_CRON_SECRET",
    "REPORT_SCHEDULER_SECRET",
    "RESEND_API_KEY",
-   "RUN_LOCAL_EDGE_TESTS",
    "SENTRY_DSN",
    "SENTRY_ENVIRONMENT",
    "SENTRY_RELEASE",
@@ -2018,7 +2017,7 @@
   "hosts_externos": [
    {
     "host": "departamento-pessoal-v3.vercel.app",
-    "arquivos": 10
+    "arquivos": 11
    },
    {
     "host": "example.test",
@@ -2298,6 +2297,10 @@
    },
    {
     "host": "site-estranho.example",
+    "arquivos": 1
+   },
+   {
+    "host": "site-malicioso.example",
     "arquivos": 1
    },
    {

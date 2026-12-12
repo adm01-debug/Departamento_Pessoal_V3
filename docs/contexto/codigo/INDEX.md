@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `021ccdd36ee29afb45b779553de54b9682e5dc12` (2026-12-11T21:15:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1e10eaf8114161fa549f488d301e6dfeaa2737f` (2026-12-11T21:21:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5229 |
 | arquivos_codigo | 2999 |
-| linhas_codigo | 581268 |
+| linhas_codigo | 581352 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -424,14 +424,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36173 nós · 82181 arestas · 3349 comunidades · grafo do commit `021ccdd3`
-- comunidades maiores: lucide-react (639), @tanstack/react-query (637), button.tsx (578), 20260831_corrected_public.sql (492), client.ts (484), canonical_schema.sql (480), cn (435), vitest (416), ref_node_fs (376), contract.ts (360), @testing-library/user-event (212), ColaboradorDetalhesPage.tsx (206)
+- 36175 nós · 82200 arestas · 3417 comunidades · grafo do commit `c1e10eaf`
+- comunidades maiores: lucide-react (668), useEmpresas (590), react (535), 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (436), cn (429), ref_node_fs (381), vitest (314), contract.ts (310), client.ts (273), ref_node_path (233)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (61)
-- .github/workflows/canonical-migrations.yml (38)
+- .github/workflows/canonical-migrations.yml (37)
 - package.json (19)
 - package-lock.json (13)
 - .github/workflows/ci.yml (11)
@@ -441,10 +441,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (10)
 - src/integrations/supabase/types.ts (9)
 - src/pages/LGPDPage.tsx (9)
+- supabase/functions/calcular-folha/index.ts (9)
 - supabase/functions/external-db-bridge/validation.ts (9)
 - src/pages/DashboardPage.tsx (8)
 - src/schemas/tableColumns.ts (8)
-- supabase/config.toml (8)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `c1e10ea` test(folha): handler testavel na calcular-folha e QA-062 nos testes Deno (#1429)
 - 2026-12-11 `021ccdd` chore(auditoria): resgata cobertura eSocial, fail-closed dos selos e acoes legadas do audit log (#1427)
 - 2026-12-11 `045f989` fix(seguranca): atalho mobile de folha respeita a matriz de permissoes (#1426)
 - 2026-12-11 `6fb3fae` feat(test): resgata 13 testes de hooks e pagina perdidos na branch fix-consolida-seguranca (#1424)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `43cdd6c` fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)
 - 2026-12-11 `0f37ed8` infra: resgata agendador-edge.yml da PR #1213 (etapa 094) — fila de notificações nunca disparava (#1363)
 - 2026-12-11 `1a3672d` fix: corrige 5 achados zizmor artipacked e documenta dispensa restante (etapa 294) (#1346)
-- 2026-12-11 `f3be7d1` feat(db): resgata etapa 290 da PR #1151 — pg_cron visível ao ci_auditor por view (#1362)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -10070,9 +10070,11 @@
   {
    "arquivo": "supabase/functions/calcular-folha/index.test.ts",
    "tipo": "unit",
-   "linhas": 35,
-   "testa": [],
-   "casos": 1
+   "linhas": 58,
+   "testa": [
+    "supabase/functions/calcular-folha/index.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/calcular-folha/reconciliacao.test.ts",
@@ -10616,7 +10618,7 @@
   {
    "arquivo": "supabase/tests/ferias_embed_test.ts",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 79,
    "testa": [],
    "casos": 3
   },
@@ -10630,7 +10632,7 @@
   {
    "arquivo": "supabase/tests/storage_documentos_tenant_isolation.test.ts",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 265,
    "testa": [],
    "casos": 5
   },
@@ -11637,6 +11639,7 @@
   "supabase/functions/backup-automatico/backupParts.ts": 1,
   "supabase/functions/backup-automatico/backupSnapshot.ts": 1,
   "supabase/functions/calcular-13-salario/avos.ts": 1,
+  "supabase/functions/calcular-folha/index.ts": 1,
   "supabase/functions/calcular-provisoes/fecharLog.ts": 1,
   "supabase/functions/calcular-rescisao/motor.ts": 1,
   "supabase/functions/calendario-api/logica.ts": 1,
