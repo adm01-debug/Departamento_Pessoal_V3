@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c2616d9a85d105fbd7d08a70174800aca25cbb24",
+  "commit": "b40011349511d83acaf47d11c08f2aef21df6232",
   "branch": "main",
-  "data_commit": "2026-12-12T00:46:37-03:00",
+  "data_commit": "2026-12-12T00:52:10-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b400113",
+    "data": "2026-12-12",
+    "assunto": "feat(admissao): plano B do WhatsApp abre o Zapp, nao o celular do analista (#1436)"
+   },
    {
     "sha": "c2616d9",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "412a383",
     "data": "2026-12-11",
     "assunto": "feat(filtros): resgata filtros salvos e regra do padrão ao banco (etapa 237) (#1364)"
-   },
-   {
-    "sha": "d888dcf",
-    "data": "2026-12-11",
-    "assunto": "feat(banco-horas): teto com expiração legal + crédito por natureza (etapas 124/125) (#1358)"
    }
   ],
-  "arquivos_mudados_7d": 1659,
+  "arquivos_mudados_7d": 1661,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5231,
-  "arquivos_codigo": 3001,
-  "linhas_codigo": 581732,
+  "arquivos_total": 5233,
+  "arquivos_codigo": 3003,
+  "linhas_codigo": 581852,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 451,
   "migrations": 1464,
   "cron_jobs": 44,
-  "testes": 1148,
+  "testes": 1149,
   "workflows": 22,
   "scripts": 305,
   "docs_md": 444
@@ -1347,8 +1347,8 @@
    "linhas": 28166
   },
   "src/lib": {
-   "arquivos": 45,
-   "linhas": 4573
+   "arquivos": 47,
+   "linhas": 4684
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1372,7 +1372,7 @@
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 51043
+   "linhas": 51052
   },
   "src/setupTests.ts": {
    "arquivos": 1,

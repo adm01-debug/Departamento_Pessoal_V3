@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2616d9a85d105fbd7d08a70174800aca25cbb24` (2026-12-12T00:46:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b40011349511d83acaf47d11c08f2aef21df6232` (2026-12-12T00:52:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2682), SQL (1543), Markdown (444), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (8)
+- linguagens: TypeScript (2684), SQL (1543), Markdown (444), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5231 |
-| arquivos_codigo | 3001 |
-| linhas_codigo | 581732 |
+| arquivos_total | 5233 |
+| arquivos_codigo | 3003 |
+| linhas_codigo | 581852 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 451 |
 | migrations | 1464 |
 | cron_jobs | 44 |
-| testes | 1148 |
+| testes | 1149 |
 | workflows | 22 |
 | scripts | 305 |
 | docs_md | 444 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (642), src/pages (118), src/contexts (3)
 - hooks: src/hooks (134), src/components (13), src/contexts (4)
 - servicos_logica: src/services (116), src/utils (47), src/schemas (31)
-- testes: co-localizado (__tests__) (940), co-localizado (*.test) (141), e2e/ (37)
+- testes: co-localizado (__tests__) (941), co-localizado (*.test) (141), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -107,7 +107,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 130 | 251 | 45 | 190 |
 | hooks/ferias | 0 | 0 | 6 | 11 | 2 | 9 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 1 | 1 |
-| lib | 0 | 0 | 27 | 4 | 2 | 4 |
+| lib | 0 | 0 | 28 | 4 | 2 | 4 |
 | mocks | 0 | 0 | 23 | 0 | 0 | 0 |
 | pages | 109 | 121 | 123 | 266 | 57 | 303 |
 | schemas | 0 | 0 | 25 | 0 | 1 | 1 |
@@ -424,8 +424,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36184 nós · 82224 arestas · 3331 comunidades · grafo do commit `c2616d9a`
-- comunidades maiores: lucide-react (595), @tanstack/react-query (572), button.tsx (540), 20260831_corrected_public.sql (492), canonical_schema.sql (480), vitest (387), ref_node_fs (378), contract.ts (276), cn (256), client.ts (252), ref_node_path (239), PontoPage.tsx (236)
+- 36189 nós · 82236 arestas · 3349 comunidades · grafo do commit `b4001134`
+- comunidades maiores: cn (573), 20260831_corrected_public.sql (492), @tanstack/react-query (491), vitest (480), canonical_schema.sql (480), lucide-react (423), App.tsx (409), ref_node_fs (388), useEmpresas (281), ref_node_path (262), react (240), useAuth (227)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-12 `b400113` feat(admissao): plano B do WhatsApp abre o Zapp, nao o celular do analista (#1436)
 - 2026-12-12 `c2616d9` fix(premiacoes): trilha de auditoria passa a exibir eventos de regra (#1442)
 - 2026-12-12 `57a82b6` fix(e2e): mantém o evento mais recente da auditoria no dia corrente (#1441)
 - 2026-12-11 `77a8b16` fix(e2e): escopa botões de exportação no painel da auditoria (#1440)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `f2bcdaa` fix(webhook): contrato de borda passa a rodar de verdade (etapa 275 da #1334) (#1418)
 - 2026-12-11 `7b0530c` chore(ci): resgata gates de sidecar, ratchet de testes de edge e canario de silencio da #1334 (#1416)
 - 2026-12-11 `79b7f74` fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)
-- 2026-12-11 `73a2a9d` fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

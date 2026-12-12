@@ -22,7 +22,7 @@
    "src/schemas (31)"
   ],
   "testes": [
-   "co-localizado (__tests__) (940)",
+   "co-localizado (__tests__) (941)",
    "co-localizado (*.test) (141)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(admissao): plano B do WhatsApp abre o Zapp, nao o celular do analista (#1436)",
    "fix(premiacoes): trilha de auditoria passa a exibir eventos de regra (#1442)",
    "fix(e2e): mantém o evento mais recente da auditoria no dia corrente (#1441)",
    "fix(e2e): escopa botões de exportação no painel da auditoria (#1440)",
-   "fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)",
-   "fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)"
+   "fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

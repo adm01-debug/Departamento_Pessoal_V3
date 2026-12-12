@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 236,
+ "total": 237,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
-  "lib": 27,
+  "lib": 28,
   "providers": 1,
   "python": 5,
   "schemas": 31,
@@ -1389,6 +1389,31 @@
     "components/ui",
     "components/workflows",
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/zappWeb.ts",
+   "camada": "lib",
+   "exports": [
+    "buildZappConversaUrl",
+    "normalizarTelefoneZapp",
+    "zappBaseUrl"
+   ],
+   "export_default": null,
+   "linhas": 58,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -3312,7 +3337,7 @@
     "contratacaoService"
    ],
    "export_default": null,
-   "linhas": 329,
+   "linhas": 338,
    "tabelas": [
     "admissao_tokens",
     "admissoes",

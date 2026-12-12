@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2682)",
+   "TypeScript (2684)",
    "SQL (1543)",
    "Markdown (444)",
    "JavaScript (312)",
@@ -2100,6 +2100,10 @@
     "arquivos": 2
    },
    {
+    "host": "zapp-web-v2.vercel.app",
+    "arquivos": 2
+   },
+   {
     "host": "abc.supabase.co",
     "arquivos": 1
    },
@@ -2317,10 +2321,6 @@
    },
    {
     "host": "updates.push.services.mozilla.com",
-    "arquivos": 1
-   },
-   {
-    "host": "wa.me",
     "arquivos": 1
    },
    {

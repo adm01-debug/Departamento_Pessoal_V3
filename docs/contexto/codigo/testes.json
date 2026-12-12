@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1148,
+ "total": 1149,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1100
+  "unit": 1101
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 940
+   "arquivos": 941
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7268,6 +7268,15 @@
    "casos": 17
   },
   {
+   "arquivo": "src/lib/__tests__/zappWeb.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/lib/zappWeb.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/lib/cursor.test.ts",
    "tipo": "unit",
    "linhas": 183,
@@ -11369,6 +11378,7 @@
   "src/lib/tracedService.ts": 1,
   "src/lib/useTracing.ts": 1,
   "src/lib/utils.ts": 1,
+  "src/lib/zappWeb.ts": 1,
   "src/mocks/gestaoMock/dados.ts": 1,
   "src/mocks/gestaoMock/gate.ts": 1,
   "src/mocks/layoutMock/dados.ts": 2,

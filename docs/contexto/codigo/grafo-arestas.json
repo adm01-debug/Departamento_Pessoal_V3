@@ -9526,6 +9526,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/zappWeb.ts",
    "src/schemas/validate.ts",
    "src/services/esocialService.ts",
    "src/services/whatsappService.ts",

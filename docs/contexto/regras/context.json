@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c2616d9a85d105fbd7d08a70174800aca25cbb24",
+  "sha": "b40011349511d83acaf47d11c08f2aef21df6232",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 03:54 UTC",
-  "files_total": 5249,
-  "code_files": 4542,
-  "code_lines": 673346
+  "generated_at": "2026-12-12 04:04 UTC",
+  "files_total": 5251,
+  "code_files": 4544,
+  "code_lines": 673466
  },
  "version": "1.3.2",
- "facts_hash": "7a39698440b424ea",
+ "facts_hash": "5e7ffabe16b79a59",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -401,7 +401,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1543,
-   ".ts": 1374,
+   ".ts": 1376,
    ".tsx": 1308,
    ".mjs": 285,
    ".js": 15,
@@ -95816,7 +95816,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 271
+    "deps_count": 272
    },
    {
     "path": "",
@@ -96095,7 +96095,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 142
+    "deps_count": 143
    },
    {
     "path": "",
@@ -96350,7 +96350,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 327
+    "deps_count": 328
    },
    {
     "path": "",
@@ -96573,7 +96573,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 255
+    "deps_count": 256
    },
    {
     "path": "",
@@ -97017,7 +97017,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 216
+    "deps_count": 217
    },
    {
     "path": "",
@@ -97209,7 +97209,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 210
+    "deps_count": 211
    },
    {
     "path": "",
@@ -97427,7 +97427,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 212
+    "deps_count": 213
    },
    {
     "path": "",
@@ -97822,7 +97822,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 237
+    "deps_count": 238
    },
    {
     "path": "",
@@ -98046,7 +98046,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 215
+    "deps_count": 216
    },
    {
     "path": "",
@@ -98423,7 +98423,7 @@
      "log_frontend_error",
      "registrar_auditoria"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -98676,7 +98676,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -98869,7 +98869,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -99134,7 +99134,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 227
+    "deps_count": 228
    },
    {
     "path": "",
@@ -99375,7 +99375,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 227
+    "deps_count": 228
    },
    {
     "path": "",
@@ -99709,7 +99709,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -100110,7 +100110,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 212
+    "deps_count": 213
    },
    {
     "path": "",
@@ -100303,7 +100303,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -100496,7 +100496,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 225
+    "deps_count": 226
    },
    {
     "path": "",
@@ -101552,7 +101552,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 237
+    "deps_count": 238
    },
    {
     "path": "",
@@ -101771,7 +101771,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 211
+    "deps_count": 212
    },
    {
     "path": "",
@@ -101997,7 +101997,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 248
+    "deps_count": 249
    },
    {
     "path": "",
@@ -102188,7 +102188,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "",
@@ -102453,7 +102453,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 227
+    "deps_count": 228
    },
    {
     "path": "",
@@ -102738,7 +102738,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 225
+    "deps_count": 226
    },
    {
     "path": "",
@@ -102960,7 +102960,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 234
+    "deps_count": 235
    },
    {
     "path": "",
@@ -103224,7 +103224,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 222
+    "deps_count": 223
    },
    {
     "path": "",
@@ -103456,7 +103456,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 322
+    "deps_count": 323
    },
    {
     "path": "",
@@ -103795,7 +103795,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 269
+    "deps_count": 270
    },
    {
     "path": "",
@@ -103988,7 +103988,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 213
+    "deps_count": 214
    },
    {
     "path": "",
@@ -104326,7 +104326,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 280
+    "deps_count": 281
    },
    {
     "path": "",
@@ -104552,7 +104552,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 214
+    "deps_count": 215
    },
    {
     "path": "",
@@ -104852,7 +104852,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -105045,7 +105045,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 211
+    "deps_count": 212
    },
    {
     "path": "",
@@ -105237,7 +105237,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 213
+    "deps_count": 214
    },
    {
     "path": "",
@@ -105430,7 +105430,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 297
+    "deps_count": 298
    },
    {
     "path": "",
@@ -105812,7 +105812,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 213
+    "deps_count": 214
    },
    {
     "path": "",
@@ -106043,7 +106043,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 226
+    "deps_count": 227
    },
    {
     "path": "",
@@ -112156,8 +112156,8 @@
   },
   {
    "module": "src/lib",
-   "files": 45,
-   "lines": 4573,
+   "files": 47,
+   "lines": 4684,
    "tables": [],
    "exports": [
     "avatarTons.ts: TONS_AVATAR, tomDoAvatar",
@@ -112185,7 +112185,8 @@
     "tracedService.ts: TracedRequest, createTracedService",
     "tracing.ts: novoTraceId, withTraceId",
     "useTracing.ts: Span, TracingContext, useTracing, useNewTraceId, tracingContext",
-    "utils.ts: cn, sleep, generateId, truncate, capitalize, debounce"
+    "utils.ts: cn, sleep, generateId, truncate, capitalize, debounce",
+    "zappWeb.ts: zappBaseUrl, normalizarTelefoneZapp, buildZappConversaUrl"
    ],
    "docs": [
     "bankBrand.ts: Catálogo central de identidade visual de bancos — fonte única para qualquer lugar que renderize uma conta bancária (tabela, formulário de criação/edição). Resgatado da branch `muri` (PR #546, fechada sem merge). A resolução é sempre determinística: nunca \"escolhe\" uma identidade, só deriva do banco …",
@@ -112243,6 +112244,7 @@
     "src/lib/tracing.ts",
     "src/lib/useTracing.ts",
     "src/lib/utils.ts",
+    "src/lib/zappWeb.ts",
     "src/lib/__tests__/circuitBreaker.test.ts",
     "src/lib/__tests__/csrf.test.ts",
     "src/lib/__tests__/documentos.test.ts",
@@ -112258,7 +112260,8 @@
     "src/lib/__tests__/sessaoLocal.test.ts",
     "src/lib/__tests__/supabaseResult.test.ts",
     "src/lib/__tests__/useTracing.test.ts",
-    "src/lib/__tests__/utils.test.ts"
+    "src/lib/__tests__/utils.test.ts",
+    "src/lib/__tests__/zappWeb.test.ts"
    ]
   },
   {
@@ -112736,7 +112739,7 @@
   {
    "module": "src/services",
    "files": 242,
-   "lines": 51043,
+   "lines": 51052,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -165379,6 +165382,11 @@
     "file": "src/lib/sessaoLocal.ts",
     "name": "SYNC_ANTES_DE_LIMPAR_MS",
     "value": "3"
+   },
+   {
+    "file": "src/lib/zappWeb.ts",
+    "name": "TEXTO_MAX",
+    "value": "2000"
    },
    {
     "file": "src/mocks/admissoesMock.ts",
@@ -221390,6 +221398,66 @@
    {
     "file": "src/lib/__tests__/utils.test.ts",
     "name": "resets timer on repeated calls"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "zappBaseUrl"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "cai no endereço de produção sem VITE_ZAPP_URL"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "normalizarTelefoneZapp"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "celular de 11 dígitos ganha o 55"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "não duplica o 55 de quem já vem com o país"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "fixo de 10 dígitos"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "null para número incompleto"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "null para vazio, null e undefined"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "null para dígitos demais"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "buildZappConversaUrl"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "monta a rota com telefone, origem e a mensagem"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "inclui o id do título em ref"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "omite texto quando vem vazio ou só com espaços"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "corta o texto em 2000 caracteres"
+   },
+   {
+    "file": "src/lib/__tests__/zappWeb.test.ts",
+    "name": "null quando o telefone não serve"
    },
    {
     "file": "src/mocks/__tests__/layoutMockAjustes.test.ts",
@@ -351816,6 +351884,21 @@
     }
    ]
   },
+  "src/lib/zappWeb.ts": {
+   "path": "src/lib/zappWeb.ts",
+   "lines": 58,
+   "exports": [
+    "const zappBaseUrl",
+    "const normalizarTelefoneZapp",
+    "const buildZappConversaUrl"
+   ],
+   "params": [
+    {
+     "name": "TEXTO_MAX",
+     "value": "2000"
+    }
+   ]
+  },
   "src/lib/__tests__/circuitBreaker.test.ts": {
    "path": "src/lib/__tests__/circuitBreaker.test.ts",
    "lines": 154,
@@ -352177,6 +352260,28 @@
     "debounce",
     "calls fn after delay",
     "resets timer on repeated calls"
+   ]
+  },
+  "src/lib/__tests__/zappWeb.test.ts": {
+   "path": "src/lib/__tests__/zappWeb.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "zappBaseUrl",
+    "cai no endereço de produção sem VITE_ZAPP_URL",
+    "normalizarTelefoneZapp",
+    "celular de 11 dígitos ganha o 55",
+    "não duplica o 55 de quem já vem com o país",
+    "fixo de 10 dígitos",
+    "null para número incompleto",
+    "null para vazio, null e undefined",
+    "null para dígitos demais",
+    "buildZappConversaUrl",
+    "monta a rota com telefone, origem e a mensagem",
+    "inclui o id do título em ref",
+    "omite texto quando vem vazio ou só com espaços",
+    "corta o texto em 2000 caracteres",
+    "null quando o telefone não serve"
    ]
   },
   "src/mocks/admissoesMock.ts": {
@@ -368192,7 +368297,7 @@
   },
   "src/services/contratacaoService.ts": {
    "path": "src/services/contratacaoService.ts",
-   "lines": 329,
+   "lines": 338,
    "exports": [
     "const contratacaoService"
    ],
@@ -400249,10 +400354,21 @@
   }
  },
  "git": {
-  "sha": "c2616d9a85d105fbd7d08a70174800aca25cbb24",
+  "sha": "b40011349511d83acaf47d11c08f2aef21df6232",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b400113",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(admissao): plano B do WhatsApp abre o Zapp, nao o celular do analista (#1436)",
+    "files": [
+     "src/lib/__tests__/zappWeb.test.ts",
+     "src/lib/zappWeb.ts",
+     "src/services/contratacaoService.ts"
+    ]
+   },
    {
     "sha": "c2616d9",
     "date": "2026-12-12",
@@ -400614,30 +400730,15 @@
      "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
      "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql"
     ]
-   },
-   {
-    "sha": "431e9d6",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no workflow (#1402)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql",
-     "supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.verify.sql",
-     "supabase/migrations/20261209140000_rubricas_catalogo_canonico.sql",
-     "supabase/migrations/20261209140000_rubricas_catalogo_canonico.verify.sql",
-     "supabase/migrations/20261210090000_banco_horas_percentual_adicional.sql",
-     "supabase/migrations/20261210090000_banco_horas_percentual_adicional.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".github/workflows/canonical-migrations.yml",
-    4
+    "src/services/premiacoesService.ts",
+    3
    ],
    [
-    "src/services/premiacoesService.ts",
+    ".github/workflows/canonical-migrations.yml",
     3
    ],
    [
@@ -400647,6 +400748,18 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/lib/__tests__/zappWeb.test.ts",
+    1
+   ],
+   [
+    "src/lib/zappWeb.ts",
+    1
+   ],
+   [
+    "src/services/contratacaoService.ts",
+    1
    ],
    [
     "src/mocks/premiacoesMock.ts",
@@ -400698,18 +400811,6 @@
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
-    1
-   ],
-   [
-    "supabase/functions/calcular-folha/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/calcular-folha/index.ts",
-    1
-   ],
-   [
-    "supabase/tests/ferias_embed_test.ts",
     1
    ]
   ]
