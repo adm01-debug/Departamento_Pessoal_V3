@@ -3,6 +3,7 @@ import { bitrixBreaker, resendBreaker, genericBreaker } from '@/lib/circuitBreak
 import { retryWithIdempotency } from '@/lib/retry';
 import { CSRF_HEADER_NAME, getCsrfToken } from '@/lib/csrf';
 import { loggerService } from '@/services/loggerService';
+import { functionUrl } from '@/lib/functionsUrl';
 import type { RescisaoResult } from '@/utils/rescisaoCalc';
 
 // NOTA: não enviamos headers customizados (ex.: 'x-request-id') nas invocações de
@@ -591,8 +592,37 @@ export const edgeFunctionsService = {
     filters?: { status?: string; competencia?: string };
   }) => handleInvoke('exportacao', { body: params }),
 
-  /** Health check do sistema */
-  healthcheck: async () => handleInvoke('healthcheck', { body: {} }),
+  /**
+   * Health check do sistema. A edge `healthcheck` responde **somente GET**
+   * (`supabase/functions/healthcheck/index.ts:11`) enquanto `functions.invoke`
+   * é sempre POST — toda sonda do cabeçalho, do dashboard e de
+   * `/admin/diagnostico-migracao` voltava 405 e o cartão "Status do Sistema"
+   * caía em erro. `fetch` direto no mesmo gateway (`functionUrl` já resolve o
+   * proxy do dev server) usa o contrato real da função.
+   *
+   * Sem `genericBreaker` de propósito: a sonda é observação de saúde — se ela
+   * abrisse o breaker compartilhado, uma indisponibilidade detectada passaria a
+   * bloquear as chamadas reais que o breaker protege.
+   */
+  healthcheck: async () => {
+    const headers: Record<string, string> = {
+      apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '',
+    };
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    const resposta = await fetch(functionUrl('healthcheck'), { method: 'GET', headers });
+    const corpo: unknown = await resposta.json().catch(() => undefined);
+    if (!resposta.ok) {
+      const detalhe = corpo as { error?: { code?: string; message?: string } } | undefined;
+      throw new EdgeFunctionInvokeError(detalhe?.error?.message || `Falha no healthcheck (HTTP ${resposta.status})`, {
+        status: resposta.status,
+        code: detalhe?.error?.code,
+      });
+    }
+    return corpo;
+  },
 
   /** Limpeza de dados expirados */
   limpezaDados: async () => handleInvoke('limpeza', { body: {} }),

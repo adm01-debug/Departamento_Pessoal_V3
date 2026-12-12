@@ -1,15 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EdgeFunctionInvokeError, edgeFunctionsService, isDefinitiveIdempotencyFailure } from '../edgeFunctionsService';
 
-const { mockInvoke, mockBitrixExecute, mockResendExecute, mockGenericExecute } = vi.hoisted(() => ({
+const { mockInvoke, mockBitrixExecute, mockResendExecute, mockGenericExecute, mockGetSession } = vi.hoisted(() => ({
   mockInvoke: vi.fn(),
   mockBitrixExecute: vi.fn(),
   mockResendExecute: vi.fn(),
   mockGenericExecute: vi.fn(),
+  mockGetSession: vi.fn(),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { functions: { invoke: mockInvoke } },
+  supabase: { functions: { invoke: mockInvoke }, auth: { getSession: mockGetSession } },
+}));
+
+vi.mock('@/lib/functionsUrl', () => ({
+  functionUrl: (nome: string) => `/functions/v1/${nome}`,
 }));
 
 vi.mock('@/lib/circuitBreaker', () => ({
@@ -111,17 +116,41 @@ describe('edgeFunctionsService.sincronizarBitrix', () => {
 describe('edgeFunctionsService.healthcheck', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockGenericExecute.mockImplementation((fn: (v?: unknown) => unknown) => fn());
+    vi.unstubAllGlobals();
+    mockGetSession.mockResolvedValue({ data: { session: null } });
   });
 
-  it('calls invoke with "healthcheck" and empty body', async () => {
-    mockInvoke.mockResolvedValue({ data: { status: 'ok' }, error: null });
+  // A edge `healthcheck` só aceita GET; `functions.invoke` é sempre POST e
+  // devolvia 405 em toda sonda (cabeçalho, dashboard, diagnóstico).
+  it('sonda a edge por GET, sem body e sem functions.invoke', async () => {
+    const mockFetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ status: 'ok' }), { status: 200 }));
+    vi.stubGlobal('fetch', mockFetch);
+
     const result = await edgeFunctionsService.healthcheck();
-    expect(mockInvoke).toHaveBeenCalledWith('healthcheck', {
-      body: {},
-      headers: { 'x-csrf-token': expect.any(String) },
-    });
+
+    expect(mockInvoke).not.toHaveBeenCalled();
+    const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('/functions/v1/healthcheck');
+    expect(init.method).toBe('GET');
+    expect(init.body).toBeUndefined();
     expect(result).toEqual({ status: 'ok' });
+  });
+
+  it('resposta HTTP de erro vira EdgeFunctionInvokeError com status e código', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValue(
+          new Response(JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'limite' } }), { status: 429 })
+        )
+    );
+
+    await expect(edgeFunctionsService.healthcheck()).rejects.toMatchObject({
+      name: 'EdgeFunctionInvokeError',
+      status: 429,
+      code: 'RATE_LIMITED',
+    });
   });
 });
 
@@ -172,7 +201,7 @@ describe('edgeFunctionsService error handling', () => {
 
   it('throws wrapped Error when invoke returns a supabase error object', async () => {
     mockInvoke.mockResolvedValue({ data: null, error: { message: 'Function not found' } });
-    await expect(edgeFunctionsService.healthcheck()).rejects.toThrow('Function not found');
+    await expect(edgeFunctionsService.limpezaDados()).rejects.toThrow('Function not found');
   });
 
   it('preserva status e código de uma rejeição HTTP definitiva', async () => {
@@ -258,7 +287,7 @@ describe('edgeFunctionsService error handling', () => {
       response: new Response(JSON.stringify({ error: 'boom' }), { status: 500 }),
     }));
     for (let i = 0; i < 3; i++) {
-      await expect(edgeFunctionsService.healthcheck()).rejects.toThrow('boom');
+      await expect(edgeFunctionsService.limpezaDados()).rejects.toThrow('boom');
     }
     expect(realBreaker.getState()).toBe('OPEN');
   });
@@ -274,17 +303,17 @@ describe('edgeFunctionsService error handling', () => {
 
   it('throws wrapped Error when invoke rejects with an exception', async () => {
     mockInvoke.mockRejectedValue(new Error('Network timeout'));
-    await expect(edgeFunctionsService.healthcheck()).rejects.toThrow('Network timeout');
+    await expect(edgeFunctionsService.limpezaDados()).rejects.toThrow('Network timeout');
   });
 
   it('throws wrapped Error with fallback message when invoke error has no message', async () => {
     mockInvoke.mockResolvedValue({ data: null, error: {} });
-    await expect(edgeFunctionsService.healthcheck()).rejects.toThrow(/healthcheck/);
+    await expect(edgeFunctionsService.limpezaDados()).rejects.toThrow(/limpeza/);
   });
 
   it('throws when breaker itself throws (circuit open)', async () => {
     mockGenericExecute.mockRejectedValue(new Error('Circuit Breaker is OPEN. Integration temporarily unavailable.'));
-    await expect(edgeFunctionsService.healthcheck()).rejects.toThrow('Circuit Breaker is OPEN');
+    await expect(edgeFunctionsService.limpezaDados()).rejects.toThrow('Circuit Breaker is OPEN');
   });
 });
 

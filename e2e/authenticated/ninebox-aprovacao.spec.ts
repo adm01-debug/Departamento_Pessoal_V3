@@ -26,14 +26,13 @@ test.describe('Nine-Box × aprovação', () => {
   test.use({ viewport: { width: 1440, height: 1000 } });
 
   test('aprovado classifica direto no Nine-Box e a classificação persiste', async ({ page }) => {
-    // Papéis do cenário (a validação do Potencial é do RH).
-    await page.route('**/rest/v1/rpc/get_user_roles', (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify(['admin', 'gestor', 'rh']),
-      })
-    );
+    // Papéis do cenário (a decisão final da aprovação é do gestor; `rh` cobre a
+    // validação de potencial). Fonte única de override em DEV:
+    // `src/lib/papeisDevOverride.ts` — o RPC `get_user_roles` continua sendo a
+    // fonte real em produção.
+    await page.addInitScript(() => {
+      window.localStorage.setItem('dp-dev-papeis', JSON.stringify(['admin', 'gestor', 'rh']));
+    });
 
     await abrirFeedbacks(page);
     // Estado demonstrativo determinístico.
