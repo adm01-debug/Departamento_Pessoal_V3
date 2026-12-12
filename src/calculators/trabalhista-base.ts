@@ -1,4 +1,9 @@
 // Cálculos base para Verbas Trabalhistas Complementares: Horas Extras, DSR, 13º Salário
+// Etapa 116: provento de folha arredonda half-up pela pol?tica ?nica
+// (docs/agentes/arredondamento.md). Antes esta base truncava, e a mesma
+// hora extra fechava diferente do motor da folha.
+import { roundCents } from '@/lib/money';
+
 
 /**
  * Calcula o valor das Horas Extras
@@ -16,7 +21,7 @@ export function calcularHorasExtras(
   if (horasExtras <= 0 || jornadaMensal <= 0) return 0;
   const valorHora = salarioBase / jornadaMensal;
   const valorComAdicional = valorHora * (1 + percentual);
-  return Math.trunc(valorComAdicional * horasExtras * 100) / 100;
+  return roundCents(valorComAdicional * horasExtras);
 }
 
 /**
@@ -25,7 +30,7 @@ export function calcularHorasExtras(
  */
 export function calcularDSR(totalVariavel: number, diasUteis = 26, domingosFeriados = 4): number {
   if (totalVariavel <= 0 || diasUteis <= 0) return 0;
-  return Math.trunc((totalVariavel / diasUteis) * domingosFeriados * 100) / 100;
+  return roundCents((totalVariavel / diasUteis) * domingosFeriados);
 }
 
 /**
@@ -39,9 +44,9 @@ export function calcular13Salario(salarioBase: number, mesesTrabalhados = 12, pa
 
   if (parcela === 1) {
     // 1ª Parcela é sempre 50% do valor de direito, sem descontos de INSS/IRRF
-    return Math.trunc((valorIntegral / 2) * 100) / 100;
+    return roundCents(valorIntegral / 2);
   }
 
   // 2ª Parcela é o valor integral (sobre o qual incidirão descontos no cálculo principal)
-  return Math.trunc(valorIntegral * 100) / 100;
+  return roundCents(valorIntegral);
 }

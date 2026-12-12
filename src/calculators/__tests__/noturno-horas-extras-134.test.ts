@@ -20,6 +20,9 @@ describe('adicional noturno — hora reduzida de 52min30s (CLT art. 73 §1º)', 
 
 describe('horas extras — só uma função com esse nome no código', () => {
   it('a versão canônica recebe (salário, jornada, horas, percentual)', () => {
-    expect(calcularHorasExtras(3000, 220, 10, 0.5)).toBe(204.54);
+    // Etapa 116: 3.000 / 220 x 1,5 x 10 = 204,5454... ? provento arredonda
+    // half-up (204,55). Antes esta base truncava para 204,54, contra a
+    // pol?tica de arredondamento (docs/agentes/arredondamento.md).
+    expect(calcularHorasExtras(3000, 220, 10, 0.5)).toBe(204.55);
   });
 });

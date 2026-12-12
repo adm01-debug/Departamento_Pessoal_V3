@@ -173,7 +173,7 @@ Deno.serve(async (req) => {
     // O abono (art. 143) não entra na dobra.
     const dobraFerias = emDobra ? vf : 0;
     const dobraTerco = emDobra ? tc : 0;
-    const bruto = somaCents(vf, tc, va, ta, dobraFerias, dobraTerco);
+    const bruto = somaCents([vf, tc, va, ta, dobraFerias, dobraTerco]);
 
     // INSS/IRRF incidem sobre férias + 1/3, NÃO sobre abono pecuniário (art. 7º § único Lei 8.212)
     // Com a dobra, a base tributável é o valor dobrado.

@@ -2,6 +2,8 @@ import { supabase, type QueryBuilderType } from '@/integrations/supabase/client'
 import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { folhaCalc } from '@/utils/folhaCalc';
 import { SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR } from '@/calculators/tabelas';
+// Etapa 116: mesma pol?tica de arredondamento do motor da folha.
+import { roundCents, somaCents } from '@/lib/money';
 import { toast } from 'sonner';
 import { ajustarHeAprovadaNoPonto } from '@/services/horasExtrasFolha';
 import type { AjusteHeFolha, SolicitacaoHeAprovada } from '@/services/horasExtrasFolha';
@@ -417,7 +419,7 @@ export const calculoLoteService = {
                       codigo: '5010',
                       descricao: 'Desconto Vale Transporte (Portaria 671)',
                       tipo: 'desconto',
-                      valor: Math.trunc(valorDescontoVT * 100) / 100,
+                      valor: roundCents(valorDescontoVT),
                     });
                   }
                 }
@@ -449,7 +451,7 @@ export const calculoLoteService = {
                   codigo: '5010',
                   descricao: 'Desconto Vale Transporte (Legacy)',
                   tipo: 'desconto',
-                  valor: Math.trunc(valorDescontoVT * 100) / 100,
+                  valor: roundCents(valorDescontoVT),
                 });
               }
             }
@@ -468,7 +470,7 @@ export const calculoLoteService = {
                     codigo: '5020',
                     descricao: `Coparticipação ${v.tipo || 'Ticket'} (Legacy)`,
                     tipo: 'desconto',
-                    valor: Math.trunc(desc * 100) / 100,
+                    valor: roundCents(desc),
                   });
                 }
               });
@@ -484,12 +486,12 @@ export const calculoLoteService = {
           for (const p of pensoesPorColaborador.get(colab.id) ?? []) {
             const valor = p.percentual ? salarioBase * (Number(p.percentual) / 100) : Number(p.valor_fixo ?? 0);
             if (valor > 0) {
-              pensaoValor += Math.round(valor * 100) / 100;
+              pensaoValor = somaCents([pensaoValor, valor]);
               cadastroEventos.push({
                 codigo: '5015',
                 descricao: `Pensão Alimentícia${p.beneficiario ? ` — ${p.beneficiario}` : ''}`,
                 tipo: 'desconto',
-                valor: Math.round(valor * 100) / 100,
+                valor: roundCents(valor),
               });
             }
           }
@@ -513,7 +515,7 @@ export const calculoLoteService = {
           const salFamiliaDeps = colab.dependentes?.filter((d) => d.para_salario_familia === true).length || 0;
           const salarioFamilia =
             salFamiliaDeps > 0 && salarioBase <= SALARIO_FAMILIA_TETO
-              ? Math.round(SALARIO_FAMILIA_VALOR * salFamiliaDeps * 100) / 100
+              ? roundCents(SALARIO_FAMILIA_VALOR * salFamiliaDeps)
               : 0;
           if (salarioFamilia > 0) {
             cadastroEventos.push({

@@ -71,10 +71,10 @@ export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono =
   const tercoAbono = roundCents(valorAbono / 3);
   const dobraFerias = emDobra ? valorFerias : 0;
   const dobraTerco = emDobra ? tercoConstitucional : 0;
-  const bruto = somaCents(valorFerias, tercoConstitucional, dobraFerias, dobraTerco, valorAbono, tercoAbono);
+  const bruto = somaCents([valorFerias, tercoConstitucional, dobraFerias, dobraTerco, valorAbono, tercoAbono]);
 
   // Férias têm tributação separada (exclusiva na fonte); o abono não incide
-  const baseTributavel = somaCents(valorFerias, tercoConstitucional, dobraFerias, dobraTerco);
+  const baseTributavel = somaCents([valorFerias, tercoConstitucional, dobraFerias, dobraTerco]);
   const inss = calcularINSS(baseTributavel);
   const irrf = calcularIRRF(baseTributavel, dependentes);
 
@@ -90,8 +90,8 @@ export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono =
     dobraTerco,
     // O que é efetivamente pago vai para a linha `ferias`; a dobra fica separada
     // na resposta para o recibo poder exibi-la como linha própria.
-    feriasPagas: somaCents(valorFerias, dobraFerias),
-    tercoPago: somaCents(tercoConstitucional, dobraTerco),
+    feriasPagas: somaCents([valorFerias, dobraFerias]),
+    tercoPago: somaCents([tercoConstitucional, dobraTerco]),
     bruto,
     inss,
     irrf,
@@ -112,11 +112,12 @@ export function calcularHorasExtrasComDsr(
   domingosEFeriados = 4
 ) {
   const valorHora = jornadaMensal > 0 ? salarioBase / jornadaMensal : 0;
-  const valor50 = Math.trunc(valorHora * 1.5 * horasExtras50 * 100) / 100;
-  const valor100 = Math.trunc(valorHora * 2.0 * horasExtras100 * 100) / 100;
-  const totalExtras = Math.trunc((valor50 + valor100) * 100) / 100;
+  // Etapa 116: provento arredonda half-up (era truncado, contra a pol?tica).
+  const valor50 = roundCents(valorHora * 1.5 * horasExtras50);
+  const valor100 = roundCents(valorHora * 2.0 * horasExtras100);
+  const totalExtras = roundCents(valor50 + valor100);
   const dsr = calcularDSR(totalExtras, diasUteis, domingosEFeriados);
-  return { valor50, valor100, total: totalExtras, dsr, totalComDsr: Math.trunc((totalExtras + dsr) * 100) / 100 };
+  return { valor50, valor100, total: totalExtras, dsr, totalComDsr: roundCents(totalExtras + dsr) };
 }
 
 // Passo 46 do QA: uma única fórmula de DSR no projeto. Delega para
