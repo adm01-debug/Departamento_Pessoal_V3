@@ -9,7 +9,7 @@
  * chegavam ao inventario com a mesma cara, e a quebra de uma rotina noturna so
  * apareceria quando um dado sumisse ou um numero ficasse velho.
  *
- * A migration 20261207120000 publica as views `auditoria_ci.cron_jobs` e
+ * A migration 20261211200000_ci_auditor_leitura_cron publica as views `auditoria_ci.cron_jobs` e
  * `auditoria_ci.cron_job_run_details`: a view roda com os privilegios do dono
  * (BYPASSRLS) e entrega a lista completa ao role de leitura.
  *
@@ -51,7 +51,7 @@ export function avaliar(respostas, falhas = {}) {
     return {
       codigo: 0,
       mensagens: [
-        `::warning::auditoria_ci.cron_jobs ausente${motivo} — aplique a migration 20261207120000; ` +
+        `::warning::auditoria_ci.cron_jobs ausente${motivo} — aplique a migration 20261211200000_ci_auditor_leitura_cron; ` +
           'sem ela o gate nao afirma nada sobre as rotinas agendadas',
       ],
     };
