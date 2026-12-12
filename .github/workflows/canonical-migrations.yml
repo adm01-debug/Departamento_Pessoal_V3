@@ -577,7 +577,8 @@ jobs:
                       20261211160000_fix_rpc_colaboradores_rh_volatile.sql \
                       20261211190000_replay_atomic_rate_limit_rpc.sql \
                       20261211190500_replay_admissao_documento_upload_rh.sql \
-                      20261211200000_ci_auditor_leitura_cron.sql
+                      20261211200000_ci_auditor_leitura_cron.sql \
+                      20261212021500_revoke_execute_trigger_profiles.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
