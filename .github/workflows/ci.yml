@@ -59,6 +59,10 @@ jobs:
               - 'supabase/functions/**'
               - 'deno.lock'
               - 'scripts/typecheck-edge.sh'
+              # Etapa 276: os testes de integracao vivem em `supabase/tests/`
+              # e so rodam neste job -- sem este filtro um PR que so mexe neles
+              # nunca setava edge=true e o arquivo valido nao era executado.
+              - 'supabase/tests/**'
               # Etapa 283: o contrato Edge nao vive so em supabase/functions/.
               # Mudar o payload que a tela envia quebra a funcao em runtime e o
               # job pulava -- com um "sem mudancas" verde por omissao.
@@ -386,6 +390,36 @@ jobs:
         run: |
           set -o pipefail
           deno test --allow-env --allow-read --allow-net --frozen --node-modules-dir=false supabase/functions/ 2>&1 | tee deno-edge.log
+      - name: Testes de integracao multi-tenant (supabase/tests/, etapa 276)
+        # Etapa 276: os testes de `supabase/tests/` existiam desde a QA-062 e
+        # NUNCA rodavam em lugar nenhum (medido: `grep -rn 'supabase/tests'`
+        # em workflows/scripts/package.json = vazio), e `ferias_embed_test.ts`
+        # nem casava com o padrao `*.test.ts` da descoberta automatica -- o
+        # arquivo era invalido ate rodando na mao. O rename ja foi feito; este
+        # step e o runner que faltava.
+        # Depende de secrets com service_role. Sem eles o proprio `deno test`
+        # ignora todos os casos (o defeito que a QA-062 mapeou), entao sem os
+        # secrets o step explica em vez de fingir verde.
+        if: github.event_name != 'pull_request' || needs.changes.outputs.edge == 'true'
+        env:
+          TEST_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+          TEST_ANON_KEY: ${{ secrets.TEST_ANON_KEY }}
+          TEST_SERVICE_ROLE_KEY: ${{ secrets.TEST_SERVICE_ROLE_KEY }}
+          # `ferias_embed.test.ts` le os nomes antigos (SUPABASE_URL/
+          # SUPABASE_SERVICE_ROLE_KEY); mesma credencial, dois nomes, para nao
+          # mexer no arquivo de teste.
+          SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.TEST_SERVICE_ROLE_KEY }}
+          # Fail-closed no que da: com as credenciais presentes, o teste de
+          # isolamento de tenant RECUSA ser ignorado (QA-062).
+          REQUIRE_LIVE_TENANT: '1'
+        run: |
+          set -euo pipefail
+          if [ -z "${TEST_SUPABASE_URL:-}" ]; then
+            echo "::notice::supabase/tests/ nao executado: faltam TEST_SUPABASE_URL, TEST_ANON_KEY e TEST_SERVICE_ROLE_KEY (pendencia E-276 registrada em docs/qa/05-PROGRESSO.md)."
+            exit 0
+          fi
+          deno test --allow-env --allow-read --allow-net --frozen --node-modules-dir=false supabase/tests/ 2>&1 | tee deno-supabase-tests.log
       - name: Resumo unificado das suítes (etapa 284)
         # A condicao repete a dos steps reais deste job, de proposito. Com
         # `always()` sozinho este step rodava tambem quando `edge != 'true'`,
@@ -399,7 +433,8 @@ jobs:
         # vitest cobre so src/**. Suite Deno com caso ignorado reprova aqui.
         run: |
           node scripts/ci/resumo-testes.mjs \
-            --deno "Edge Functions=deno-edge.log"
+            --deno "Edge Functions=deno-edge.log" \
+            --deno "Integracao multi-tenant (supabase/tests)=deno-supabase-tests.log"
       - name: Sem mudanças em supabase/functions/** — sucesso explícito
         if: github.event_name == 'pull_request' && needs.changes.outputs.edge != 'true'
         run: echo "Nenhum arquivo consumidor de Edge (etapa 283) mudou neste PR — pulado com sucesso explícito (W45)."
