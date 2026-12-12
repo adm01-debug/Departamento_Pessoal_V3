@@ -28,6 +28,10 @@ on:
       - Workflow lint (actionlint)
       - Branch Hygiene Audit
       - Workflows report
+      # Etapa 270 (medido em 13/12/2026): estes dois sao agendados (cron) e
+      # falhavam sem ninguem ver -- unicos agendados que ainda estavam fora.
+      - Agendador Edge
+      - Settings Guard
     branches: [main]
     types: [completed]
 

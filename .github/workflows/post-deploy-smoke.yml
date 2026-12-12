@@ -3,8 +3,14 @@ name: Post-deploy smoke
 on:
   deployment_status:
 
+# E-272 (medido em 13/12/2026): a Vercel publica varios status por deployment
+# (success e, segundos depois, in_progress/queued do deployment seguinte). Com o
+# grupo so por SHA, o status nao-success CANCELAVA a run do success e o canario
+# de producao terminava silenciosamente como 'cancelled' (49012107401, 49011105929,
+# 49009950688, 49006458983, 49004734691, 49000644906). O state entra no grupo para
+# que so um success cancele outro success do mesmo SHA.
 concurrency:
-  group: post-deploy-smoke-${{ github.sha }}
+  group: post-deploy-smoke-${{ github.sha }}-${{ github.event.deployment_status.state }}
   cancel-in-progress: true
 
 permissions:
