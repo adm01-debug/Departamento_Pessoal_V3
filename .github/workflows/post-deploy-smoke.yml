@@ -16,7 +16,13 @@ jobs:
     name: Smoke pós-deploy
     runs-on: ubuntu-24.04 # ubuntu-latest=26.04 falta pacotes de fonte do `playwright install-deps`
     timeout-minutes: 15
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    # E-272: o ambiente chega como 'Production' (integracao antiga) e como
+    # 'production' (deploys recentes). Com o match exato, os deploys em
+    # minuscula eram SKIPPED em silencio e o smoke de producao nao rodava.
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      (github.event.deployment.environment == 'Production' ||
+      github.event.deployment.environment == 'production')
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
