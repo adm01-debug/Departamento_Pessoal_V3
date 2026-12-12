@@ -216,6 +216,53 @@
       "reason": "Diagnóstico repo × lote do workflow × ledger (etapa 289 do QA), executado por npm run audit:ledger. Só lê arquivos do repositório: não aplica migration e não é gate — o gate continua sendo scripts/audit-schema-drift.mjs."
     },
     {
+      "id": "legacy-audit-migration-sidecar",
+      "kind": "legacy",
+      "files": [
+        "scripts/audit-migration-sidecar.mjs",
+        "scripts/audit-migration-sidecar.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/audit-migration-sidecar.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Gate que exige sidecar .verify.sql para migration nova (etapa 289 do QA). Existe no repositorio sem alias npm nem dispatcher: hoje so roda por invocacao manual node scripts/audit-migration-sidecar.mjs. Nao executa em CI enquanto a ligacao nao for decidida."
+    },
+    {
+      "id": "legacy-ratchet-edge-tests",
+      "kind": "legacy",
+      "files": [
+        "scripts/ratchet-edge-tests.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ratchet-edge-tests.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Ratchet de cobertura de teste das edge functions (baseline em supabase/functions, mesma familia do ratchet-any). Sem dispatcher no repositorio: roda por invocacao manual node scripts/ratchet-edge-tests.mjs, com --write para gravar o baseline."
+    },
+    {
+      "id": "legacy-canario-silencio",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/canario-silencio.mjs",
+        "scripts/ci/canario-silencio.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/canario-silencio.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Alarme pos-deploy em silencio. O passo que o chama entra no healthcheck.yml com a PR #1428; ate la nao ha gatilho automatico no repositorio, entao a execucao permitida hoje e manual (node scripts/ci/canario-silencio.unit.mjs)."
+    },
+    {
       "id": "legacy-3c1a02e645c743a1",
       "kind": "legacy",
       "files": ["scripts/audit-required-checks.mjs"],
