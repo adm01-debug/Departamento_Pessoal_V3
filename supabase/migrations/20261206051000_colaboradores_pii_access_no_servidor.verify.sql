@@ -88,4 +88,14 @@ SELECT CASE
          ELSE 'ok'
        END;
 
+-- 6. A RPC escreve (INSERT via record_pii_access): precisa ser VOLATILE.
+--    STABLE a poria em transacao READ ONLY no PostgREST e a derrubaria.
+SELECT CASE
+         WHEN to_regprocedure('public.rpc_colaboradores_rh(uuid)') IS NULL THEN 'ok'
+         WHEN (SELECT provolatile FROM pg_proc
+                WHERE oid = 'public.rpc_colaboradores_rh(uuid)'::regprocedure) <> 'v'
+         THEN 'QA-056: rpc_colaboradores_rh precisa ser VOLATILE (ela grava em pii_access_logs)'
+         ELSE 'ok'
+       END;
+
 SELECT 'ok';
