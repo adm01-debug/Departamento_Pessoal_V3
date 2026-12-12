@@ -60,13 +60,23 @@ toda função não listada no `config.toml` exige JWT; só endpoints deliberadam
 | **post-deploy-smoke.yml**                              | deployment_status                      | `scripts/healthcheck.sh` contra o deploy de produção                                                                                                  |
 | **canonical-probes.yml**                               | schedule/workflow_call/dispatch        | Probes RV-01–04 no canônico; issue automática em falha/recuperação                                                                                    |
 | **canonical-migrations.yml**                           | workflow_dispatch                      | Migrations no canônico: `validate` (BEGIN…ROLLBACK) e `apply` (exige hash validado + `confirm_project_ref`); ledger dinâmico + sidecars `.verify.sql` |
-| **canonical-edge-functions.yml**                       | push (functions, config.toml)/dispatch | Deploy incremental das Edge Functions no canônico (dry-run)                                                                                           |
+| **canonical-edge-functions.yml**                       | push (functions, config.toml)/dispatch | Deploy incremental das Edge Functions no canônico — automático no merge em `main`, `deno check` + dry-run em PR (ver seção "Deploy canônico de Edge Functions") |
 | **canonical-sql-diag.yml**                             | workflow_dispatch                      | Diagnóstico SQL read-only no canônico                                                                                                                 |
 | **ruleset-sync.yml**                                   | schedule/dispatch                      | Compara o ruleset vivo com `infra/github/ruleset-main.json`                                                                                           |
 | **workflow-lint.yml**                                  | PR (.github/**)/dispatch               | actionlint + shellcheck + zizmor                                                                                                                      |
 | **contexto.yml**                                       | push main/schedule (10 min)/dispatch   | Contexto para agentes → branch `contexto` (codigo/ + supabase/ + regras/ + índice)                                                                    |
 | **inventario-estado-semanal.yml**                      | schedule (seg 10:23 UTC)/dispatch      | `inventario/estado/*.json` → PR automático com auto-merge                                                                                             |
 | gitleaks.yml, ossf-scorecard.yml, workflows-report.yml | —                                      | Segredos vazados, scorecard, relatório semanal de workflows                                                                                           |
+
+## Deploy canônico de Edge Functions
+
+O que acontece depois de mergear uma mudança em `supabase/functions/**` (medido em 13/12/2026):
+
+- `canonical-edge-functions.yml` dispara no `push` de `main` (paths `supabase/functions/**` e `supabase/config.toml`).
+- O job `deploy` declara `environment: production`, cujo gate real hoje é **apenas `branch_policy` custom com `main`** e **zero `required_reviewers`** (`gh api repos/adm01-debug/Departamento_Pessoal_V3/environments/Production`). Resultado: o deploy **roda sozinho no merge**, sem "Approve".
+- O job `dry-run` de PR só faz `deno check` + diff do inventário: `if: github.event_name != 'pull_request'` no `deploy` garante que PR nunca entra no environment.
+- Se `required_reviewers` for adicionado ao environment (mudança de configuração no GitHub, não versionada no repositório), o run passa a **esperar aprovação manual**: enquanto ninguém aprovar, as funções mergeadas **não estão no ar**. Passo manual nesse cenário: Actions > run de `canonical-edge-functions.yml` > `Review deployments` > aprovar `Production`. O primeiro passo do job (`Gate do environment Production`) escreve esse aviso no `GITHUB_STEP_SUMMARY` de todo run.
+- Smoke pós-deploy: `POST /functions/v1/external-db-bridge` precisa responder `200`; falha abre issue `canonical-deploy` com o SHA do último deploy verde para rollback por `workflow_dispatch` (`ref` = SHA anterior, `functions` vazio).
 
 ## Governança do `main`
 
