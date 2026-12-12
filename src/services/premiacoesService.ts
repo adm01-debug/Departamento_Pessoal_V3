@@ -52,6 +52,37 @@ export type CenarioROI = Omit<Tables<'premiacoes_roi_cenarios'>, 'configuracoes'
   resultados: CenarioROIResultados;
 };
 
+/**
+ * O trigger `processar_auditoria_premiacao()` grava `TG_TABLE_NAME` em
+ * `entidade_tipo` e `TG_OP` em `acao` (rebaseline 20260831, linha 7957), então a
+ * trilha real chega como 'premiacoes_pagamentos'/'INSERT'. A UI fala
+ * 'pagamento'/'criacao'. Sem normalizar, a aba Auditoria ficava sempre vazia
+ * mesmo com eventos gravados (medido em produção: 11 linhas reais).
+ */
+const TIPO_ENTIDADE_AUDITORIA: Record<string, 'pagamento' | 'campanha' | 'regra'> = {
+  pagamento: 'pagamento',
+  pagamentos: 'pagamento',
+  premiacoes_pagamentos: 'pagamento',
+  campanha: 'campanha',
+  campanhas: 'campanha',
+  premiacoes_campanhas: 'campanha',
+  regra: 'regra',
+  regras: 'regra',
+  premiacoes_regras: 'regra',
+};
+
+const ACAO_AUDITORIA: Record<string, string> = {
+  INSERT: 'criacao',
+  UPDATE: 'alteracao',
+  DELETE: 'exclusao',
+};
+
+const normalizarTipoEntidadeAuditoria = (tipo: string | null): string | null =>
+  TIPO_ENTIDADE_AUDITORIA[(tipo ?? '').toLowerCase()] ?? null;
+
+const normalizarAcaoAuditoria = (acao: string | null): string | null =>
+  ACAO_AUDITORIA[(acao ?? '').toUpperCase()] ?? acao;
+
 export const premiacoesService = {
   async listarCampanhas(empresaId: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
@@ -337,9 +368,34 @@ export const premiacoesService = {
 
     const pagamentos = await this.buscarPagamentosTodos(undefined, empresaId);
     const pagamentoIds = new Set(pagamentos.map((p) => p.id));
-    return (data || []).filter(
-      (aud) => aud.entidade_tipo === 'pagamento' && pagamentoIds.has(aud.entidade_id as string)
-    );
+
+    const normalizados = (data || []).map((aud) => ({
+      ...aud,
+      entidade_tipo: normalizarTipoEntidadeAuditoria(aud.entidade_tipo) ?? aud.entidade_tipo,
+      acao: normalizarAcaoAuditoria(aud.acao) ?? aud.acao,
+    }));
+
+    // Eventos de campanha só entram quando a campanha é da empresa: a tabela é
+    // polimórfica e não tem coluna de tenant para filtrar no banco.
+    const idsCampanha = [
+      ...new Set(normalizados.filter((a) => a.entidade_tipo === 'campanha').map((a) => a.entidade_id as string)),
+    ];
+    let campanhaIds = new Set<string>();
+    if (idsCampanha.length) {
+      const { data: campanhas, error: erroCampanhas } = await supabase
+        .from('premiacoes_campanhas')
+        .select('id')
+        .eq('empresa_id', empresaId)
+        .in('id', idsCampanha);
+      if (erroCampanhas) throw erroCampanhas;
+      campanhaIds = new Set((campanhas ?? []).map((c) => c.id));
+    }
+
+    return normalizados.filter((aud) => {
+      if (aud.entidade_tipo === 'pagamento') return pagamentoIds.has(aud.entidade_id as string);
+      if (aud.entidade_tipo === 'campanha') return campanhaIds.has(aud.entidade_id as string);
+      return false;
+    });
   },
 
   async exportarRelatorio(filtros: { empresaId?: string; periodo?: string }) {
