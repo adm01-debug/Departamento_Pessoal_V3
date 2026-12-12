@@ -130,6 +130,12 @@ jobs:
           SELECT 'MIGRATION_PREREQUISITES_OK';
           SQL
 
+      - name: Gate de sidecar de verificacao (DB-16, etapa 288)
+        # Migration nova sem o par `<nome>.verify.sql` nao entra: sem sidecar
+        # nao ha prova de que o objeto declarado existe no banco, prova exigida
+        # pelo AGENTS.md secao 5. Passivo anterior ao corte nao e cobrado.
+        run: node scripts/audit-migration-sidecar.mjs
+
       - name: Preparar somente as migrações aprovadas
         id: stage
         run: |
