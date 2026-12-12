@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b0b194529cc50bf4bdc5e39b4812bac0bd28b76",
+  "commit": "cc63218d5e46099f06b31e9f58caef1e6dbca1d7",
   "branch": "main",
-  "data_commit": "2026-12-12T14:52:32-03:00",
+  "data_commit": "2026-12-12T15:29:48-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "cc63218",
+    "data": "2026-12-12",
+    "assunto": "fix(migrations): reconhece rotulo QA-### como falha de sidecar (#1479)"
+   },
+   {
+    "sha": "10eebbf",
+    "data": "2026-12-12",
+    "assunto": "fix(invariantes): ferias_chk_wide passa a exigir o vocabulario canonico (#1478)"
+   },
    {
     "sha": "9b0b194",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "dbeaa73",
     "data": "2026-12-12",
     "assunto": "feat(eventos): expoe o recebedor da malha no DP (eventos-inbox) (#1431)"
-   },
-   {
-    "sha": "f525011",
-    "data": "2026-12-12",
-    "assunto": "chore(migrations): resgata os 3 sidecars de verificacao que nunca chegaram na main (#1447)"
-   },
-   {
-    "sha": "814b2ec",
-    "data": "2026-12-12",
-    "assunto": "docs(qa): fecha 211 e 219 no progresso e corrige os totais do resumo (#1445)"
    }
   ],
-  "arquivos_mudados_7d": 956,
+  "arquivos_mudados_7d": 947,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",

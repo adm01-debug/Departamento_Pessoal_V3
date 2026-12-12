@@ -1836,7 +1836,7 @@
   {
    "arquivo": "scripts/canonical-invariants.sql",
    "descricao": null,
-   "linhas": 544,
+   "linhas": 551,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
