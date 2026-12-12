@@ -846,7 +846,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **210** — Documentar no .env.example os nomes de todas as variáveis de servidor das Edge Functions — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência: `.env.example` ganhou o bloco "VARIÁVEIS DE SERVIDOR DAS EDGE FUNCTIONS" com as 56 chaves que o código lê e o arquivo não listava (`grep -rhoE "Deno\.env\.get\(.[A-Z0-9_]+" supabase/functions --include=*.ts` → 67 nomes, 49 documentados antes). Todas comentadas, sem valor, agrupadas por integração e com o arquivo que as lê: gateway externo (`EXTERNAL_DB_URL/KEY/PUBLISHABLE_KEY`, `BRIDGE_*`), agendadores (`CRON_SECRET`, `REPORT_SCHEDULER_SECRET`), e-mail (`RESEND_API_KEY`, `EMAIL_FROM`), IA (`DEEPSEEK_*`, `AI_GATEWAY_*`, `TRAINING_IMAGE_ALLOWED_*`), gov.br (`GOVBR_*`, `ALLOWED_REDIRECT_ORIGINS`), login (`TURNSTILE_SECRET_KEY`, `CSRF_DOUBLE_SUBMIT`), criptografia (`ENCRYPTION_MASTER_KEY`, `PONTO_HASH_SECRET`, `POINT_COLLECTOR_SECRET`), webhooks (`WEBHOOK_*`), CORS (`EXTRA_ALLOWED_*`), alertas (`SLACK_WEBHOOK_URL`, `FOLHA_ALERT_*`), Metabase, calendário, PIX, eSocial e o bloco de teste (`E2E_*`, `RUN_LOCAL_EDGE_TESTS`). As 5 do runtime do Supabase (`SUPABASE_URL/ANON_KEY/SERVICE_ROLE_KEY/PUBLISHABLE_KEY/ENV`) ficaram marcadas como injetadas — não configurar. `docs/agentes/arquitetura.md` (seção Comandos úteis) registra que a conferência é o `comm -23` entre o grep do código e o arquivo. Verificado: `comm -23` de código contra `.env.example` → saída **vazia**.
-- [ ] **211** — Extrair emissor e validade do próprio arquivo PKCS#12 no upload de certificado — onda 5 — média — APROVAÇÃO DO DONO — depende de: 201
+- [x] **211** — Extrair emissor e validade do próprio arquivo PKCS#12 no upload de certificado — onda 5 — média — APROVAÇÃO DO DONO — depende de: 201
+  - evidência: `supabase/functions/upload-certificado/certParser.ts:15` (`extrairDadosCertificado`) lê `issuer`/`validFrom`/`validTo` do próprio PKCS#12 (decifra com a senha informada); `index.ts:113` usa o resultado **antes** de qualquer gravação e `index.ts:34-38` registra que os campos enviados pelo cliente passaram a ser ignorados; `certParser.test.ts:12` prova com um `.pfx` real (`SENHA_INVALIDA`, `ARQUIVO_INVALIDO`).
   - evidência:
 - [ ] **212** — Exigir sessão com segundo fator (AAL2) nas funções fiscais — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -863,7 +864,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **218** — Tratar sessão expirada no caminho de dados: renovar o token e, falhando, levar ao login sem perder o formulário — onda 5 — média — merge direto — depende de: — · PR #1249 (recuperada de #1228) · `src/integrations/supabase/client.ts` (401 → 1 `refreshSession` + 1 repetição; falhando, guarda o payload em `sessionStorage`, chama `limparSessaoLocalComSync` e vai para `/login?reason=sessao_expirada&redirect=`) · `src/pages/LoginPage.tsx` (`reason` novo + retorno à rota interna segura, bloqueando `//host` e `/login`) · `src/integrations/supabase/__tests__/client.bridge401.test.ts` (3 casos)
   - evidência:
-- [ ] **219** — Validar o conteúdo das escritas no gateway external-db-bridge, por tabela — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+- [x] **219** — Validar o conteúdo das escritas no gateway external-db-bridge, por tabela — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `supabase/functions/external-db-bridge/validation.ts:66` (`TABLE_DENYLIST`), `:105` (`TENANT_SCOPED_TABLES`), `:114` (`ADMIN_ONLY_WRITE_TABLES`), `:120` (`RPC_ALLOWLIST`), `:261` (`FILTER_OPS`); aplicado no caminho real em `external-db-bridge/index.ts:465` (`403 TABLE_DENIED`, deny-by-default por catálogo); `validation.test.ts` cobre 30 cenários, incl. disjunção denylist × tenant-scoped.
   - evidência:
 - [ ] **220** — Colocar no banco as garantias de valor que hoje só existem no navegador (CHECK em colaboradores) — onda 5 — média — APROVAÇÃO DO DONO — depende de: 219
   - evidência:
@@ -1068,10 +1070,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 |                                              |         |
 | -------------------------------------------- | ------- |
 | Etapas no plano                              | **318** |
-| Concluídas                                   | 3       |
+| Concluídas                                   | 254     |
 | PR aberta aguardando o dono                  | 0       |
 | Paradas                                      | 0       |
-| Precisam de aprovação do dono antes do merge | 154     |
+| Precisam de aprovação do dono antes do merge | 57      |
 
 ## Anotações da execução
 
