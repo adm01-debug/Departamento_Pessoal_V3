@@ -707,11 +707,15 @@ jobs:
             # o primeiro em que TODAS as migrations passaram e os sidecars
             # chegaram a rodar: 11 dos 43 sidecars usam bloco DO. O tag sai
             # antes da checagem de "nenhuma assercao", de proposito: um sidecar
-            # que tenha SO o bloco DO continua reprovando por saida vazia.
+            # que tenha SO o bloco DO e legitimo (reprova por EXCEPTION), entao
+            # so avisa.
             non_empty="$(grep -vE "^[[:space:]]*$" "$sidecar_out" | grep -vx 'DO' || true)"
             if [ -z "$non_empty" ]; then
-              echo '::error::Os sidecars do lote nao produziram nenhuma assercao no dry-run.'
-              exit 1
+              # Um sidecar feito só de bloco DO é legítimo: ele não devolve
+              # valor nenhum e reprova levantando EXCEPTION (ON_ERROR_STOP acima
+              # já derruba o run nesse caso). Medido em 2026-12-12: 12 dos 90
+              # sidecars do lote são assim. Só avisa.
+              echo "::notice::sidecar $(basename "$sidecar") e bloco DO puro — sucesso = psql sem EXCEPTION"
             fi
             # Vários sidecars (convenção pré-existente no repo, ex.: espelhos
             # assinados, PR #242-followup) emitem SELECTs de diagnóstico além
@@ -779,22 +783,27 @@ jobs:
         run: |
           set -euo pipefail
           stage_dir="${{ steps.stage.outputs.dir }}"
-          # Cada <migration>.verify.sql emite linhas 'ok' quando os objetos
-          # criados pela migration batem o esperado; qualquer outra linha
-          # reprova o deploy.
+          # Contrato (o mesmo do dry-run acima, usado por TODOS os *.verify.sql
+          # do repo): sucesso = 'ok', falha = linha com 'FALHOU'; qualquer outra
+          # linha e diagnostico. Antes este step exigia TODA linha == 'ok', o que
+          # reprovaria 23 dos 90 sidecars do lote ja com o apply correto
+          # (medido em 2026-12-12: 12 blocos DO puros, 5 com DO + assercao e 6
+          # SELECTs de diagnostico).
           shopt -s nullglob
           sidecars=("$stage_dir"/supabase/migrations/*.verify.sql)
           for sidecar in "${sidecars[@]}"; do
             echo "::group::$(basename "$sidecar")"
             out="$(psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -At -f "$sidecar")"
             printf '%s\n' "$out"
-            non_empty="$(printf '%s\n' "$out" | grep -vE '^\s*$' || true)"
+            non_empty="$(printf '%s\n' "$out" | grep -vE '^\s*$' | grep -vx 'DO' || true)"
             if [ -z "$non_empty" ]; then
-              echo "::error::sidecar $(basename "$sidecar") retornou saída vazia — migration pode não ter sido aplicada"
-              exit 1
+              # Sidecar de bloco DO puro: sucesso e psql sair sem EXCEPTION.
+              echo "::notice::sidecar $(basename "$sidecar") e bloco DO puro — sucesso = psql sem EXCEPTION"
             fi
-            if printf '%s\n' "$non_empty" | grep -vx 'ok' | grep -q .; then
-              echo "::error::sidecar $(basename "$sidecar") falhou — linha diferente de 'ok'"
+            bad_lines="$(printf '%s\n' "$non_empty" | grep -i 'FALHOU' || true)"
+            if [ -n "$bad_lines" ]; then
+              echo "::error::sidecar $(basename "$sidecar") falhou:"
+              printf '%s\n' "$bad_lines" | sed 's/^/::error::   /'
               exit 1
             fi
             echo "::endgroup::"

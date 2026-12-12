@@ -17,8 +17,6 @@
 --
 -- Fail-closed: se o bloco DO não puder aplicar, a migration aborta.
 
-BEGIN;
-
 CREATE OR REPLACE FUNCTION public.ponto_rep_processar_dias(
   _empresa_id uuid,
   _limite integer DEFAULT 200
@@ -142,5 +140,3 @@ BEGIN
   END IF;
 END;
 $qa035$;
-
-COMMIT;

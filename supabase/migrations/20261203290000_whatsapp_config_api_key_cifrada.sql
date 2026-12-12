@@ -26,8 +26,6 @@
 -- Idempotente: `ADD COLUMN IF NOT EXISTS`, `CREATE OR REPLACE` e backfill só
 -- para quem ainda não tem cifra. Fail-closed em bloco DO.
 
-BEGIN;
-
 ALTER TABLE public.whatsapp_config
   ADD COLUMN IF NOT EXISTS api_key_encrypted text;
 
@@ -261,5 +259,3 @@ BEGIN
   END IF;
 END;
 $qa042$;
-
-COMMIT;

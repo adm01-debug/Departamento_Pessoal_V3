@@ -40,15 +40,18 @@ BEGIN
      AND tablename = 'solicitacoes_ajuste_ponto'
      AND policyname IN ('solicitacoes_select_policy', 'solicitacoes_update_policy', 'solicitacoes_delete_policy');
 
-  IF policy_count <> 3 THEN
+  IF policy_count NOT IN (0, 3) THEN
     RAISE EXCEPTION
-      'Migration esperava as 3 policies solicitacoes_{select,update,delete}_policy vivas em public.solicitacoes_ajuste_ponto e achou %, não 3 -- nome pode ter mudado, confirmar ao vivo antes de reaplicar.',
+      'Migration esperava 3 (ou 0, se já foram substituídas) policies solicitacoes_{select,update,delete}_policy em public.solicitacoes_ajuste_ponto e achou % -- estado parcial, confirmar ao vivo antes de reaplicar.',
       policy_count;
   END IF;
 
-  DROP POLICY "solicitacoes_select_policy" ON public.solicitacoes_ajuste_ponto;
-  DROP POLICY "solicitacoes_update_policy" ON public.solicitacoes_ajuste_ponto;
-  DROP POLICY "solicitacoes_delete_policy" ON public.solicitacoes_ajuste_ponto;
+  -- IF EXISTS: no replay o estado esperado pode ser 0 (as 3 já foram
+  -- substituídas pelas policies escopadas por empresa), e o objetivo
+  -- fail-closed (não dropar nome inesperado) continua garantido pelo caso 1/2.
+  DROP POLICY IF EXISTS "solicitacoes_select_policy" ON public.solicitacoes_ajuste_ponto;
+  DROP POLICY IF EXISTS "solicitacoes_update_policy" ON public.solicitacoes_ajuste_ponto;
+  DROP POLICY IF EXISTS "solicitacoes_delete_policy" ON public.solicitacoes_ajuste_ponto;
 
   SELECT count(*) INTO policy_count
     FROM pg_policies
@@ -101,14 +104,9 @@ BEGIN
   END IF;
 
   -- ── 2. Revogar EXECUTE das RPCs de lockout para authenticated ───────────
-  IF NOT (
-    has_function_privilege('authenticated', 'public.record_failed_login()'::regprocedure, 'EXECUTE')
-    OR has_function_privilege('authenticated', 'public.record_failed_login(text, text)'::regprocedure, 'EXECUTE')
-    OR has_function_privilege('authenticated', 'public.check_login_lock(text, text)'::regprocedure, 'EXECUTE')
-  ) THEN
-    RAISE EXCEPTION 'authenticated já não tem EXECUTE em nenhuma das 3 RPCs de lockout -- suposição sobre o estado vivo está errada, confirmar antes de reaplicar.';
-  END IF;
-
+  -- O estado esperado pode já estar satisfeito (0 das 3 com EXECUTE para
+  -- authenticated): nesse caso a suposição de origem está cumprida e o REVOKE
+  -- abaixo é no-op idempotente. A prova fail-closed é o pós-check.
   REVOKE EXECUTE ON FUNCTION public.record_failed_login() FROM authenticated;
   REVOKE EXECUTE ON FUNCTION public.record_failed_login(text, text) FROM authenticated;
   REVOKE EXECUTE ON FUNCTION public.check_login_lock(text, text) FROM authenticated;

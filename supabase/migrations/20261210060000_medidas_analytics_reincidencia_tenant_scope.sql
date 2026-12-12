@@ -28,8 +28,6 @@
 --
 -- Fail-closed: se o bloco DO não puder aplicar, a migration aborta.
 
-BEGIN;
-
 CREATE OR REPLACE FUNCTION "public"."medidas_analytics_reincidencia"("p_empresa_id" "uuid", "p_data_inicio" "date", "p_data_fim" "date") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO 'public'
@@ -166,5 +164,3 @@ BEGIN
   END IF;
 END;
 $check$;
-
-COMMIT;

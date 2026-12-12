@@ -28,14 +28,24 @@ SELECT CASE
          ELSE 'ok'
        END;
 
-WITH def AS (
-  SELECT pg_get_functiondef('public.rpc_colaboradores_rh(uuid)'::regprocedure) AS v_def
+-- 3. O registro tem de cair em pii_access_logs. A RPC delega a
+-- public.record_pii_access(...), então o nome da tabela aparece no corpo
+-- DESSA função, não no da RPC — checar o literal 'pii_access_logs' dentro da
+-- RPC reprovava o sidecar com a trilha correta (medido em 2026-12-12).
+WITH rpc AS (
+  SELECT pg_get_functiondef('public.rpc_colaboradores_rh(uuid)'::regprocedure) AS v_rpc
   WHERE to_regprocedure('public.rpc_colaboradores_rh(uuid)') IS NOT NULL
+), dlg AS (
+  SELECT pg_get_functiondef('public.record_pii_access(uuid, text, text, text, integer)'::regprocedure) AS v_dlg
+  WHERE to_regprocedure('public.record_pii_access(uuid, text, text, text, integer)') IS NOT NULL
 )
 SELECT CASE
-         WHEN NOT EXISTS (SELECT 1 FROM def) THEN 'ok'
-         WHEN position('pii_access_logs' IN (SELECT v_def FROM def)) = 0
-         THEN 'QA-056: a RPC nao aponta para pii_access_logs'
+         WHEN NOT EXISTS (SELECT 1 FROM rpc) THEN 'ok'
+         WHEN NOT EXISTS (SELECT 1 FROM dlg) THEN 'QA-056: falta public.record_pii_access(...) — a RPC nao consegue registrar nada'
+         WHEN position('record_pii_access' IN (SELECT v_rpc FROM rpc)) = 0
+         THEN 'QA-056: a RPC nao delega o registro a public.record_pii_access'
+         WHEN position('pii_access_logs' IN (SELECT v_dlg FROM dlg)) = 0
+         THEN 'QA-056: record_pii_access nao grava em pii_access_logs'
          ELSE 'ok'
        END;
 
