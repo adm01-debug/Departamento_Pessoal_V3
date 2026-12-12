@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee54cc878c` · branch `main` · 2026-12-12 15:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b0b194529` · branch `main` · 2026-12-12 18:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `auditoria` | tenant_auditoria_insert | INSERT | authenticated | permissive |  | `empresa_id::uuid IN (SELECT public.get_user_empresas(auth.uid()))` |
 | `bitrix24_sync_logs` | bitrix24_sync_logs_insert | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
 | `auditoria_logs` | Usuários autenticados podem ver auditoria_logs | SELECT | authenticated | permissive | `user_id = auth.uid() OR public.is_admin(auth.uid())` |  |
-| … +901 linhas — lista completa em `context.json` | | | | | | |
+| … +902 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -723,6 +723,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_feriados_publicar_evento | AFTER INSERT OR UPDATE OR DELETE | `feriados` | `feriados_publicar_evento` |  |
 | trg_folha_itens_bloquear_pos_pagamento | BEFORE INSERT OR UPDATE OR DELETE | `folha_itens` | `fn_folha_itens_bloquear_pos_pagamento` |  |
 | trg_documentos_afastamento_validacao | BEFORE UPDATE OF VALIDADO | `documentos_afastamento` | `fn_documentos_afastamento_validacao` |  |
+| trigger_detectar_fraude_ponto | AFTER INSERT | `batidas_ponto` | `trg_detectar_fraude_ponto` |  |
 | trg_ferias_exigir_vinculo_ativo | BEFORE INSERT OR UPDATE | `ferias` | `ferias_exigir_vinculo_ativo` |  |
 | trg_trct_validar | BEFORE INSERT OR UPDATE | `trct` | `trct_grrf_validar` |  |
 | trg_trct_updated_at | BEFORE UPDATE | `trct` | `update_updated_at_column` |  |
@@ -730,6 +731,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_grrf_updated_at | BEFORE UPDATE | `grrf` | `update_updated_at_column` |  |
 | trigger_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_updated_at_column` |  |
 | trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT, ENTITY_TYPE | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default IS TRUE` |
+| tr_auditoria_premiacoes_regras | AFTER INSERT OR UPDATE | `premiacoes_regras` | `processar_auditoria_premiacao` |  |
 | tarefas_antes_de_gravar | BEFORE UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -921,9 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_ferias_reconciliacao_alert | AFTER INSERT | `ferias_reconciliacao_logs` | `trg_ferias_reconciliacao_alert` |  |
 | trg_ferias_validar_aquisitivo | BEFORE INSERT OR UPDATE OF "PERIODO_AQUISITIVO_ID", "COLABORADOR_ID", "CANCELADO" | `ferias` | `trg_ferias_validar_aquisitivo` |  |
 | trg_ferias_validar_inicio | BEFORE INSERT OR UPDATE OF "DATA_INICIO", "FERIAS_COLETIVA_ID", "CANCELADO" | `ferias` | `trg_ferias_validar_inicio` |  |
-| trg_ferias_validar_split | BEFORE INSERT OR UPDATE OF "DIAS_GOZO", "PERIODO_AQUISITIVO_ID", "CANCELADO" | `ferias` | `trg_ferias_validar_split` |  |
-| trg_fgts_digital_logs_no_delete | BEFORE DELETE | `fgts_digital_logs` | `audit_log_append_only` |  |
-| … +188 linhas — lista completa em `context.json` | | | | |
+| … +190 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -5406,7 +5406,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ESCALA_TRIAGEM_INICIAL` | `0.65` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +465 linhas — lista completa em `context.json` | | |
+| … +466 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5630,6 +5630,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/migrations/20260728220146_f687c8e6-2691-473e-ab7e-d2a2fd9aafb9.sql` |
 | `WHERE created_at > now() - interval '24 hours'` | `supabase/migrations/20260830000002_plano100_e036_pii_access_logs.sql` |
 | `v_window interval := interval '15 minutes';` | `supabase/migrations/20260911191000_p0_auth_lockout_contract.sql` |
+| `v_mes := (v_mes + interval '1 month')::date;` | `supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql` |
+| `v_nome, v_mes, (v_mes + interval '1 month')::date` | `supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql` |
 | `v_window interval := interval '15 minutes';` | `supabase/migrations/20260912142506_p0_auth_lockout_contract.sql` |
 | `OR ra.dispatch_claimed_at < p_now - interval '5 minutes'` | `supabase/migrations/20260912192000_p0_report_schedule_claims.sql` |
 | `WHERE scan_at < now() - interval '180 days';` | `supabase/migrations/20260912203000_p1_security_cron_contract.sql` |
@@ -5658,6 +5660,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `FROM generate_series(p_de, p_ate, interval '1 day') AS g` | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/migrations/20261207130000_promo_eventos_kit.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261207130000_promo_eventos_kit.sql` |
+| `WHERE executado_em < now() - interval '90 days';` | `supabase/migrations/20261209200000_versiona_funcoes_orfas.sql` |
 | `IF _antes IS NULL OR _antes > now() - interval '24 hours' THEN` | `supabase/migrations/20261210040000_telemetria_rpc_admin.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1))::int, 64) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
@@ -6859,4 +6862,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1499 linhas — lista completa em `context.json` | |
+| … +1500 linhas — lista completa em `context.json` | |

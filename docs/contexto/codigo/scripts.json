@@ -1954,7 +1954,9 @@
     "REPO"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "healthcheck.yml"
+   ],
    "orfao": false
   },
   {
@@ -2000,11 +2002,12 @@
   {
    "arquivo": "scripts/ci/notifica-falha.mjs",
    "descricao": "Glue: lê o contexto do workflow_run via env vars e chama abrirOuRotacionar de issue-rotativa.mjs. Chamado por notifica-falha-main.yml.",
-   "linhas": 43,
+   "linhas": 57,
    "env": [
     "REPO",
     "WF_AT",
     "WF_BRANCH",
+    "WF_CONCLUSION",
     "WF_NAME",
     "WF_SHA",
     "WF_URL"

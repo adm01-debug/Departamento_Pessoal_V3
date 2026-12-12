@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1857,
- "arestas": 8316,
+ "nos": 1858,
+ "arestas": 8318,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -268,6 +268,7 @@
   "supabase/functions/enviar-esocial/config.ts",
   "supabase/functions/enviar-esocial/signer.ts",
   "supabase/functions/enviar-relatorio/config.ts",
+  "supabase/functions/eventos-inbox/index_test.ts",
   "supabase/functions/external-db-bridge/debug-test.ts",
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",

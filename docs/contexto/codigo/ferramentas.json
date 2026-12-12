@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2685)",
-   "SQL (1545)",
+   "TypeScript (2686)",
+   "SQL (1563)",
    "Markdown (444)",
    "JavaScript (312)",
    "JSON (64)",
@@ -174,6 +174,7 @@
   ".nvmrc",
   ".prettierrc",
   "Dockerfile",
+  "Dockerfile.dev",
   "Dockerfile.prod",
   "ai-context.config.json",
   "commitlint.config.js",
@@ -659,9 +660,12 @@
    ],
    "permissoes": [
     "contents: read",
-    "issues: write"
+    "issues: write",
+    "actions: read",
+    "deployments: read"
    ],
    "scripts_usados": [
+    "scripts/ci/canario-silencio.mjs",
     "scripts/healthcheck.sh"
    ],
    "npm_scripts": [],
@@ -671,7 +675,8 @@
     "GITHUB_TOKEN"
    ],
    "actions": [
-    "actions/checkout"
+    "actions/checkout",
+    "actions/setup-node"
    ]
   },
   {
@@ -799,7 +804,7 @@
     "workflow_dispatch"
    ],
    "crons": [
-    "41 7 * * 1"
+    "41 7 * * *"
    ],
    "branches": [],
    "jobs": [
@@ -812,7 +817,9 @@
     "scripts/audit-required-checks.mjs"
    ],
    "npm_scripts": [],
-   "secrets": [],
+   "secrets": [
+    "SETTINGS_GUARD_TOKEN"
+   ],
    "actions": [
     "actions/checkout",
     "actions/setup-node"
@@ -1920,6 +1927,7 @@
    "MAILOSAUR_API_KEY",
    "MAILOSAUR_INBOX_DOMAIN",
    "MAILOSAUR_SERVER_ID",
+   "SETTINGS_GUARD_TOKEN",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
    "SUPABASE_DB_URL_READONLY"
@@ -1936,17 +1944,26 @@
     "arquivo": "Dockerfile",
     "base": [
      "nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
-     "node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a"
+     "node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498"
     ],
     "portas": [
      "80"
     ]
    },
    {
+    "arquivo": "Dockerfile.dev",
+    "base": [
+     "node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a"
+    ],
+    "portas": [
+     "4173"
+    ]
+   },
+   {
     "arquivo": "Dockerfile.prod",
     "base": [
      "nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
-     "node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a"
+     "node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498"
     ],
     "portas": [
      "80"
@@ -1968,9 +1985,7 @@
    {
     "arquivo": "docker-compose.prod.yml",
     "servicos": [
-     "app",
-     "redis",
-     "redis_data"
+     "app"
     ]
    },
    {
@@ -2166,6 +2181,10 @@
    },
    {
     "host": "ciziytrrjjotlsjzshnm.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "edge.local",
     "arquivos": 1
    },
    {

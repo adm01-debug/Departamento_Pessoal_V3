@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1466,
+ "migrations": 1484,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "235 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "237 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -157,9 +157,12 @@
   "admin",
   "auditoria_ci",
   "contas_bancarias_decrypted",
+  "dp_audit_log_colaborador",
   "dp_audit_log_rh",
   "dp_data_catalog_public",
   "dp_mcp_config_safe",
+  "dp_security_advisors",
+  "dp_slow_queries",
   "excecoes_ponto",
   "mv_absenteismo_mensal",
   "mv_afastamento_summary",
@@ -179,6 +182,7 @@
   "mv_turnover_rate",
   "pontos_abertos",
   "v_alertas_timeout",
+  "v_audit_events_unified",
   "v_audit_legacy",
   "v_audit_trail",
   "v_colaboradores_pii_projetada",
@@ -253,6 +257,7 @@
   "alert_stale_backup",
   "alertar_coletores_ponto_parados",
   "anonimizar_dados_pessoais",
+  "aplicar_medida_folha_ponto",
   "aprovar_despesa",
   "asos_auto_marcar_agendamento_realizado",
   "asos_validar_restricoes",
@@ -284,6 +289,7 @@
   "cargos_leitura",
   "check_account_lockout",
   "check_brute_force",
+  "check_ciencia_rate_limit",
   "check_idempotency_anomalies",
   "check_login_lock",
   "check_processamento_timeout",
@@ -292,6 +298,7 @@
   "claim_due_report_schedules",
   "claim_training_image",
   "claim_training_image_requests",
+  "cleanup_ciencia_rate_limits",
   "cleanup_expired_rate_limits",
   "cleanup_security_logs",
   "clinicas_proximas",
@@ -371,6 +378,7 @@
   "encrypt_dados_bancarios",
   "encrypt_pii",
   "encrypt_pix_itens_fields",
+  "enfileirar_esocial_medida_disciplinar",
   "enforce_afastamento_hash",
   "enforce_aso_hash",
   "enforce_batida_ponto_hash",
@@ -581,6 +589,7 @@
   "protect_esocial_transport_fields",
   "proteger_batida_relogio",
   "provisao_auditoria_set_empresa",
+  "purgar_ferias_reconciliacao_logs_antigos",
   "purge_audit_log_old",
   "purge_expired_idempotency_keys",
   "purge_expired_security_data",
@@ -616,6 +625,7 @@
   "resolver_divergencia_afdt",
   "revogar_coletor_ponto",
   "revogar_espelho_ponto",
+  "rls_auto_enable",
   "rls_tenant_or_admin",
   "rpc_colaboradores_rh",
   "run_lgpd_purge",
@@ -661,6 +671,7 @@
   "trg_contrato_token_auditar",
   "trg_desligamentos_status_transition",
   "trg_detect_status_anomaly",
+  "trg_detectar_fraude_ponto",
   "trg_faltas_status_transition",
   "trg_feedbacks_360_consolidacao",
   "trg_ferias_bloquear_gozo_sem_pagamento",
@@ -670,8 +681,10 @@
   "trg_ferias_validar_aquisitivo",
   "trg_ferias_validar_inicio",
   "trg_ferias_validar_split",
+  "trg_medida_aplicada_integrar",
   "trg_medida_contestacao_notify",
   "trg_medida_contestacao_notify_after",
+  "trg_medida_esocial_on_aplicada",
   "trg_pdis_status_transition",
   "trg_periodos_aquisitivos_dobra",
   "trg_periodos_aquisitivos_recalc_dias",
@@ -1123,6 +1136,13 @@
    "evento": "delete",
    "tabela": "batidas_ponto",
    "funcao": "impedir_alteracao_batida_em_periodo_fechado"
+  },
+  {
+   "nome": "trigger_detectar_fraude_ponto",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "batidas_ponto",
+   "funcao": "trg_detectar_fraude_ponto"
   },
   {
    "nome": "trigger_imutabilidade_ponto",
@@ -1690,6 +1710,20 @@
    "evento": "update",
    "tabela": "dp_audit_log",
    "funcao": "dp_audit_log_immutable"
+  },
+  {
+   "nome": "dp_data_catalog_audit",
+   "quando": "after",
+   "evento": "insert or delete or update",
+   "tabela": "dp_data_catalog",
+   "funcao": "dp_track_pii_access"
+  },
+  {
+   "nome": "dp_data_catalog_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "dp_data_catalog",
+   "funcao": "dp_set_updated_at"
   },
   {
    "nome": "dp_mcp_config_recusa_segredo_claro",
@@ -2336,6 +2370,13 @@
    "funcao": "proibir_delete_medida_aplicada"
   },
   {
+   "nome": "trg_medida_aplicada_integrar",
+   "quando": "after",
+   "evento": "update of status_workflow",
+   "tabela": "medidas_disciplinares",
+   "funcao": "trg_medida_aplicada_integrar"
+  },
+  {
    "nome": "trg_medida_contest_notify_after",
    "quando": "after",
    "evento": "update",
@@ -2348,6 +2389,13 @@
    "evento": "update",
    "tabela": "medidas_disciplinares",
    "funcao": "trg_medida_contestacao_notify"
+  },
+  {
+   "nome": "trg_medida_esocial_aplicada",
+   "quando": "after",
+   "evento": "update of status_workflow",
+   "tabela": "medidas_disciplinares",
+   "funcao": "trg_medida_esocial_on_aplicada"
   },
   {
    "nome": "trg_validar_medida_clt",
@@ -2607,6 +2655,13 @@
    "evento": "update",
    "tabela": "premiacoes_pagamentos",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "tr_auditoria_premiacoes_regras",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "premiacoes_regras",
+   "funcao": "processar_auditoria_premiacao"
   },
   {
    "nome": "trg_profiles_congela_colunas_privilegiadas",
@@ -8477,7 +8532,7 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": "registros_ponto"
+     "ref": null
     },
     "saldo_anterior": {
      "tipo": "interval",
@@ -8992,6 +9047,16 @@
    ],
    "indices": [
     {
+     "nome": "idx_batidas_colab_data",
+     "colunas": "colaborador_id, data DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_batidas_empresa_data",
+     "colunas": "empresa_id, data DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_batidas_ponto_colaborador_data",
      "colunas": "colaborador_id, data",
      "unico": false
@@ -9069,6 +9134,7 @@
     "trg_enforce_batida_ponto_hash",
     "trg_impedir_alteracao_batida_periodo_fechado_upd",
     "trg_impedir_delete_batida_periodo_fechado",
+    "trigger_detectar_fraude_ponto",
     "trigger_imutabilidade_ponto"
    ],
    "sem_rls": false,
@@ -9886,9 +9952,9 @@
     },
     "updated_at": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": "NOW()",
+     "default": "now()",
      "ref": null
     },
     "valor": {
@@ -11631,7 +11697,7 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": "departamentos"
+     "ref": null
     },
     "descricao": {
      "tipo": "text",
@@ -21998,6 +22064,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_desligamentos_data",
+     "colunas": "empresa_id, data_desligamento",
+     "unico": false
+    },
+    {
      "nome": "idx_desligamentos_empresa_data",
      "colunas": "empresa_id, data_desligamento DESC",
      "unico": false
@@ -23853,8 +23924,72 @@
    "nao_usada": true
   },
   "dp_audit_config": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "audit_ddl": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "audit_reads": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "audit_writes": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "configured_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "configured_by": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "CURRENT_USER",
+     "ref": null
+    },
+    "enabled": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "table_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "dpo_admin_insert_audit_config",
@@ -23873,11 +24008,23 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "service_role_full_audit_config",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "dp_audit_config_enabled_idx",
+     "colunas": "table_name",
+     "unico": false
+    }
+   ],
    "fks": [],
-   "criada_em": null,
+   "criada_em": "20260912141000_versiona_orfas_dp_tabelas_views.sql",
    "colunas_types": {
     "audit_ddl": "boolean",
     "audit_reads": "boolean",
@@ -23888,6 +24035,10 @@
     "id": "string",
     "notes": "string | null",
     "table_name": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -24027,7 +24178,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20261019235900_versiona_ddl_orfao_dp.sql",
+   "criada_em": "20260912141000_versiona_orfas_dp_tabelas_views.sql",
    "colunas_types": {
     "actor_role": "string | null",
     "actor_user_id": "string | null",
@@ -24060,7 +24211,7 @@
    "policies": [],
    "indices": [],
    "fks": [],
-   "criada_em": "20261019235900_versiona_ddl_orfao_dp.sql",
+   "criada_em": "20260912141000_versiona_orfas_dp_tabelas_views.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -24068,12 +24219,69 @@
    "nao_usada": true
   },
   "dp_backup_runbook": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_destructive": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "step_command": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "step_notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "step_number": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "step_title": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "service_role_full_runbook",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
-   "criada_em": null,
+   "criada_em": "20260912141000_versiona_orfas_dp_tabelas_views.sql",
    "colunas_types": {
     "created_at": "string",
     "id": "string",
@@ -24083,6 +24291,10 @@
     "step_number": "number",
     "step_title": "string"
    },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
@@ -24090,8 +24302,100 @@
    "nao_usada": false
   },
   "dp_data_catalog": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "column_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data_subject": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'colaborador'::text",
+     "ref": null
+    },
+    "encrypted": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "legal_basis": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "lgpd_category": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "masking_rule": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "retention_days": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sensitivity": {
+     "tipo": "public",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "table_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "dpo_admin_delete",
@@ -24122,11 +24426,28 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "service_role_full",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "dp_data_catalog_sensitivity_idx",
+     "colunas": "sensitivity",
+     "unico": false
+    },
+    {
+     "nome": "dp_data_catalog_table_idx",
+     "colunas": "table_name",
+     "unico": false
+    }
+   ],
    "fks": [],
-   "criada_em": null,
+   "criada_em": "20260912141000_versiona_orfas_dp_tabelas_views.sql",
    "colunas_types": {
     "column_name": "string",
     "created_at": "string",
@@ -24142,19 +24463,104 @@
     "table_name": "string",
     "updated_at": "string"
    },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "dp_data_catalog_audit",
+    "dp_data_catalog_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
   "dp_environments": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
+   "colunas": {
+    "ci_allowed": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "env_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_production": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rpo_minutes": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rto_minutes": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "supabase_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "service_role_env",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
-   "criada_em": null,
+   "criada_em": "20260912141000_versiona_orfas_dp_tabelas_views.sql",
    "colunas_types": {
     "ci_allowed": "boolean",
     "created_at": "string",
@@ -24167,6 +24573,10 @@
     "rto_minutes": "number | null",
     "supabase_ref": "string | null"
    },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
@@ -24174,18 +24584,65 @@
    "nao_usada": false
   },
   "dp_mcp_config": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
+   "colunas": {
+    "config_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "config_val": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "service_role_mcp_config",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
-   "criada_em": null,
+   "criada_em": "20260912141000_versiona_orfas_dp_tabelas_views.sql",
    "colunas_types": {
     "config_key": "string",
     "config_val": "string",
     "description": "string | null",
     "id": "string",
     "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
@@ -24300,25 +24757,107 @@
    "nao_usada": true
   },
   "dp_user_roles": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "granted_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "granted_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "role": {
+     "tipo": "public",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "admin_full",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "own_roles",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "service_full",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
     }
    ],
    "indices": [
+    {
+     "nome": "dp_user_roles_active_idx",
+     "colunas": "user_id, role",
+     "unico": false
+    },
+    {
+     "nome": "dp_user_roles_user_idx",
+     "colunas": "user_id",
+     "unico": false
+    },
     {
      "nome": "idx_dp_user_roles_granted_by_fk",
      "colunas": "granted_by",
      "unico": false
     }
    ],
-   "fks": [],
-   "criada_em": null,
+   "fks": [
+    "granted_by->auth",
+    "user_id->auth"
+   ],
+   "criada_em": "20260912141000_versiona_orfas_dp_tabelas_views.sql",
    "colunas_types": {
     "active": "boolean",
     "expires_at": "string | null",
@@ -24328,6 +24867,10 @@
     "notes": "string | null",
     "role": "Database[\"public\"][\"Enums\"][\"dp_user_role\"]",
     "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 2,
    "usada_em_edges": [],
@@ -26769,7 +27312,7 @@
      "tipo": "jsonb",
      "nn": false,
      "pk": false,
-     "default": "'[]'::jsonb",
+     "default": "'[]'",
      "ref": null
     },
     "id": {
@@ -32698,6 +33241,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_folhas_empresa_competencia",
+     "colunas": "empresa_id, competencia DESC",
+     "unico": false
+    },
     {
      "nome": "idx_folhas_pagamento_competencia",
      "colunas": "competencia DESC",
@@ -39672,6 +40220,13 @@
      "default": null,
      "ref": null
     },
+    "data_inicio_efeito": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "data_ocorrencia": {
      "tipo": "date",
      "nn": true,
@@ -40064,9 +40619,7 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": [
-     "data_inicio_efeito"
-    ]
+    "so_no_types": []
    },
    "usada_no_front": 2,
    "usada_em_edges": [
@@ -40077,8 +40630,10 @@
     "tr_enforce_medida_disciplinar_hash",
     "tr_impedir_alteracao_medida_aplicada",
     "tr_proibir_delete_medida_aplicada",
+    "trg_medida_aplicada_integrar",
     "trg_medida_contest_notify_after",
     "trg_medida_contest_set_prazo",
+    "trg_medida_esocial_aplicada",
     "trg_validar_medida_clt"
    ],
    "sem_rls": false,
@@ -42309,6 +42864,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "idx_outbox_entregas_destino_fk",
+     "colunas": "destino",
+     "unico": false
+    },
     {
      "nome": "outbox_entregas_vez_idx",
      "colunas": "proxima_tentativa_em",
@@ -49817,7 +50377,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "tr_auditoria_premiacoes_regras"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -53278,6 +53840,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_registros_ponto_colab_data",
+     "colunas": "colaborador_id, data",
+     "unico": false
+    },
+    {
      "nome": "idx_registros_ponto_colab_data_sw",
      "colunas": "colaborador_id, data DESC",
      "unico": false
@@ -53290,6 +53857,11 @@
     {
      "nome": "idx_registros_ponto_empresa_colab_data",
      "colunas": "empresa_id, colaborador_id, data DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_registros_ponto_sem_batida",
+     "colunas": "empresa_id, data DESC",
      "unico": false
     }
    ],
@@ -61033,6 +61605,13 @@
      "default": null,
      "ref": null
     },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
@@ -61106,7 +61685,9 @@
     "inscricao_id": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "empresa_id"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -65564,6 +66145,13 @@
      "default": null,
      "ref": null
     },
+    "etapa_atual": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
     "etapa_atual_id": {
      "tipo": "uuid",
      "nn": false,
@@ -65681,7 +66269,9 @@
     "workflow_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "etapa_atual"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -65803,11 +66393,7 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [
-  "dp_security_advisors",
-  "dp_slow_queries",
-  "v_audit_events_unified"
- ],
+ "tabelas_usadas_no_codigo_sem_definicao": [],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "admin_associar_usuario_empresa",
@@ -65881,7 +66467,7 @@
   },
   {
    "nome": "aplicar_medida_folha_ponto",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -65956,7 +66542,7 @@
   },
   {
    "nome": "cleanup_ciencia_rate_limits",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -66091,7 +66677,7 @@
   },
   {
    "nome": "enfileirar_esocial_medida_disciplinar",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -66371,7 +66957,7 @@
   },
   {
    "nome": "purgar_ferias_reconciliacao_logs_antigos",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {

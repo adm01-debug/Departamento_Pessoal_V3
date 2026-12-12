@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "chore(ci): liga os gates orfaos de sidecar (DB-16) e edge-tests (etapa 268) (#1459)",
-   "fix(ci): tres gates de RLS reconhecem o leitor de servico dp_reader (#1462)",
-   "fix(ci): E-077 reconhece eventos-inbox na allowlist de verify_jwt (#1461)",
-   "fix(migrations): sidecar de admin_list_pii_access compara assinatura com nomes dos parametros (#1456)",
-   "fix(migrations): destrava o lote canônico — replay obsoleto removido e transação interna que quebrava a atomicidade (#1446)"
+   "fix(migrations): tolera sidecar de bloco DO puro no pos-commit do lote (#1472)",
+   "infra(containers): resgata Dockerfile.dev, corrige imagem de producao e CI de seguranca (#1468)",
+   "feat(automacao): resgata o teste orfao da edge eventos-inbox (supera #1455) (#1467)",
+   "infra(auditoria): trilha de premiacoes isolada por empresa + trigger de regras (supera #1439) (#1466)",
+   "fix(db): recria 6 indices derrubados por engano pela familia de dedup #1248 (achado da PR #1360) (#1465)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

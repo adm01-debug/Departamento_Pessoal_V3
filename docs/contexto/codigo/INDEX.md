@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee54cc878cf9ff1e69a44d5de9979f05bfd1dc49` (2026-12-12T12:35:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b0b194529cc50bf4bdc5e39b4812bac0bd28b76` (2026-12-12T14:52:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2685), SQL (1545), Markdown (444), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (8)
+- linguagens: TypeScript (2686), SQL (1563), Markdown (444), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5236 |
-| arquivos_codigo | 3004 |
-| linhas_codigo | 581923 |
+| arquivos_total | 5256 |
+| arquivos_codigo | 3005 |
+| linhas_codigo | 582020 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 158 |
 | edge_functions | 77 |
 | tabelas | 451 |
-| migrations | 1466 |
+| migrations | 1484 |
 | cron_jobs | 44 |
 | testes | 1149 |
 | workflows | 22 |
@@ -414,9 +414,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_orfas: 9 — ex.: assistente-ia, backup, folha-metrics
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 13 — ex.: cbo, cnae, curriculos_arquivos
-- tabelas_usadas_sem_definicao: 3 — ex.: dp_security_advisors, dp_slow_queries, v_audit_events_unified
-- tabelas_com_drift_migration_vs_types: 82 — ex.: admissao_tokens, admissoes, afastamentos
-- rpcs_sem_definicao: 10 — ex.: aplicar_medida_folha_ponto, cleanup_ciencia_rate_limits, complete_admission_esocial_event
+- tabelas_usadas_sem_definicao: 0
+- tabelas_com_drift_migration_vs_types: 83 — ex.: admissao_tokens, admissoes, afastamentos
+- rpcs_sem_definicao: 6 — ex.: complete_admission_esocial_event, drenar_fila_limpeza_lgpd, fail_admission_esocial_event
 - componentes_orfaos: 22 — ex.: src/components/admissoes/ChipFiltroAuditoria.tsx, src/components/animate-ui/components/animate/tabs.tsx, src/components/calculadoraRescisao/FormularioRescisao.tsx
 - componentes_com_nome_duplicado: 23 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
 - scripts_orfaos: 0
@@ -425,27 +425,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36195 nós · 82247 arestas · 3318 comunidades · grafo do commit `ee54cc87`
-- comunidades maiores: react (534), 20260831_corrected_public.sql (492), canonical_schema.sql (480), lucide-react (464), cn (462), @tanstack/react-query (461), vitest (425), client.ts (422), useEmpresas (386), ref_node_fs (372), contract.ts (305), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
+- 36317 nós · 82363 arestas · 3383 comunidades · grafo do commit `9b0b1945`
+- comunidades maiores: @tanstack/react-query (759), cn (619), react (526), canonical_schema.sql (502), 20260831_corrected_public.sql (492), lucide-react (422), ref_node_fs (386), App.tsx (375), vitest (367), ref_node_path (266), contract.ts (247), framer-motion (239)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (62)
-- .github/workflows/canonical-migrations.yml (35)
-- package.json (19)
-- .github/workflows/ci.yml (12)
+- .github/workflows/canonical-migrations.yml (41)
+- package.json (18)
 - package-lock.json (12)
 - src/services/edgeFunctionsService.ts (12)
-- scripts/automation.config.json (11)
-- supabase/functions/external-db-bridge/validation.ts (10)
-- src/integrations/supabase/types.ts (9)
+- scripts/automation.config.json (10)
+- .github/workflows/ci.yml (9)
 - src/pages/LGPDPage.tsx (9)
 - supabase/config.toml (9)
 - supabase/functions/calcular-folha/index.ts (9)
+- supabase/functions/external-db-bridge/validation.ts (9)
 - src/pages/DashboardPage.tsx (8)
-- src/pages/PontoPage.tsx (8)
-- src/schemas/tableColumns.ts (8)
+- scripts/audit-security-config.mjs (7)
+- src/integrations/supabase/types.ts (7)
+- src/pages/PontoPage.tsx (7)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -465,7 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `notifica-falha-main.yml` — Notifica falha na main (workflow_run)
 - `ossf-scorecard.yml` — OSSF Scorecard (schedule, workflow_dispatch; cron 15 7 * * 2)
 - `post-deploy-smoke.yml` — Post-deploy smoke (deployment_status)
-- `ruleset-sync.yml` — Ruleset sync (schedule, workflow_dispatch; cron 41 7 * * 1)
+- `ruleset-sync.yml` — Ruleset sync (schedule, workflow_dispatch; cron 41 7 * * *)
 - `security.yml` — Security Scan & Code Quality (pull_request, push, schedule, workflow_dispatch; cron 47 6 * * 4 | 2 13 * * 1)
 - `settings-guard.yml` — Settings Guard (schedule, workflow_dispatch; cron 19 7 * * *)
 - `workflow-lint.yml` — Workflow lint (actionlint) (pull_request, workflow_dispatch)
@@ -705,21 +705,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
-- 2026-12-12 `ee54cc8` chore(ci): liga os gates orfaos de sidecar (DB-16) e edge-tests (etapa 268) (#1459)
-- 2026-12-12 `5e97d39` fix(ci): tres gates de RLS reconhecem o leitor de servico dp_reader (#1462)
-- 2026-12-12 `03e43a3` fix(ci): E-077 reconhece eventos-inbox na allowlist de verify_jwt (#1461)
-- 2026-12-12 `455addf` fix(migrations): sidecar de admin_list_pii_access compara assinatura com nomes dos parametros (#1456)
-- 2026-12-12 `81dbdd2` fix(migrations): destrava o lote canônico — replay obsoleto removido e transação interna que quebrava a atomicidade (#14
-- 2026-12-12 `1a4bc1a` fix(migrations): sidecar de verificacao do mcp_query_sql somente-leitura (#1451)
-- 2026-12-12 `dbeaa73` feat(eventos): expoe o recebedor da malha no DP (eventos-inbox) (#1431)
-- 2026-12-12 `f525011` chore(migrations): resgata os 3 sidecars de verificacao que nunca chegaram na main (#1447)
-- 2026-12-12 `814b2ec` docs(qa): fecha 211 e 219 no progresso e corrige os totais do resumo (#1445)
-- 2026-12-12 `a41b1bc` fix(scripts): gate do cron aponta para a migration que de fato cria a view (#1443)
-- 2026-12-12 `b400113` feat(admissao): plano B do WhatsApp abre o Zapp, nao o celular do analista (#1436)
-- 2026-12-12 `c2616d9` fix(premiacoes): trilha de auditoria passa a exibir eventos de regra (#1442)
-- 2026-12-12 `57a82b6` fix(e2e): mantém o evento mais recente da auditoria no dia corrente (#1441)
-- 2026-12-11 `77a8b16` fix(e2e): escopa botões de exportação no painel da auditoria (#1440)
-- 2026-12-11 `a057dc7` fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)
+- 2026-12-12 `9b0b194` fix(migrations): tolera sidecar de bloco DO puro no pos-commit do lote (#1472)
+- 2026-12-12 `abe6763` infra(containers): resgata Dockerfile.dev, corrige imagem de producao e CI de seguranca (#1468)
+- 2026-12-12 `c2b6d2f` feat(automacao): resgata o teste orfao da edge eventos-inbox (supera #1455) (#1467)
+- 2026-12-12 `405340b` infra(auditoria): trilha de premiacoes isolada por empresa + trigger de regras (supera #1439) (#1466)
+- 2026-12-12 `67333dc` fix(db): recria 6 indices derrubados por engano pela familia de dedup #1248 (achado da PR #1360) (#1465)
+- 2026-12-12 `c6637a5` fix(migrations): destrava o apply do lote de 90 pendentes em produção (#1464)
+- 2026-12-12 `3a79d24` feat(migrations): resgata 3 versionadoras de orfaos que faltavam no replay (#1448)
+- 2026-12-12 `2e57512` fix(rls): views de anomalia de login com security_invoker (supera #1344) (#1454)
+- 2026-12-12 `285bfc6` fix(ponto): liga a deteccao de fraude existente sem quebrar o registro de ponto (#1453)
+- 2026-12-12 `070098c` feat(db): resgata 37 colunas e 10 funcoes/triggers orfaos sem fonte no repo (#1421)
+- 2026-12-12 `5c44275` chore(deps): bump node:22-alpine para o digest de 09/12/2026 (#1449)
+- 2026-12-12 `6efedef` infra(migrations): poe na fila canonica as 2 migrations inertes da #1349 (#1444)
+- 2026-12-12 `eb48072` fix(db): fecha a exposicao SECURITY DEFINER de profiles e poe 3 migrations na lista fechada (#1434)
+- 2026-12-12 `bb38fb0` fix: remove transacao propria das 2 migrations que a #1444 enfileira (#1450)
+- 2026-12-12 `439f624` fix(migrations): sidecars de indice do lote nao reprovam mais em producao (#1458)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

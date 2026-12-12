@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ee54cc878cf9ff1e69a44d5de9979f05bfd1dc49",
+  "sha": "9b0b194529cc50bf4bdc5e39b4812bac0bd28b76",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 15:47 UTC",
-  "files_total": 5254,
-  "code_files": 4547,
-  "code_lines": 673530
+  "generated_at": "2026-12-12 18:21 UTC",
+  "files_total": 5274,
+  "code_files": 4566,
+  "code_lines": 676540
  },
  "version": "1.3.2",
- "facts_hash": "49bf88f8b887f185",
+ "facts_hash": "2e357e2eba46b1c7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -402,8 +402,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1545,
-   ".ts": 1377,
+   ".sql": 1563,
+   ".ts": 1378,
    ".tsx": 1308,
    ".mjs": 285,
    ".js": 15,
@@ -53079,6 +53079,16 @@
     "src": "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql"
    },
    {
+    "name": "premiacoes_auditoria_tenant_select",
+    "table": "premiacoes_auditoria",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(entidade_tipo IN ('pagamento', 'pagamentos', 'premiacoes_pagamentos') AND EXISTS ( SELECT 1 FROM \"public\".\"premiacoes_pagamentos\" p JOIN \"public\".\"premiacoes_campanhas\" c ON c.id = p.campanha_id WHERE p.id = premiacoes_auditoria.entidade_id AND \"public\".\"pertence_a_empresa\"(c.empresa_id))) OR (enti …",
+    "check": "",
+    "src": "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -56961,6 +56971,15 @@
     "src": "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.sql"
    },
    {
+    "name": "trigger_detectar_fraude_ponto",
+    "when": "AFTER INSERT",
+    "table": "batidas_ponto",
+    "function": "trg_detectar_fraude_ponto",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql"
+   },
+   {
     "name": "trg_ferias_exigir_vinculo_ativo",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "ferias",
@@ -57022,6 +57041,15 @@
     "condition": "NEW.is_default IS TRUE",
     "each": "row",
     "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
+   },
+   {
+    "name": "tr_auditoria_premiacoes_regras",
+    "when": "AFTER INSERT OR UPDATE",
+    "table": "premiacoes_regras",
+    "function": "processar_auditoria_premiacao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -68363,6 +68391,17 @@
      "query_telemetry"
     ]
    },
+   "trg_detectar_fraude_ponto": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN PERFORM public.detectar_fraude_ponto(NEW.id, NEW.colaborador_id, NEW.latitude, NEW.longitude, NEW.created_at); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
    "ferias_exigir_vinculo_ativo": {
     "args": "",
     "returns": "trigger",
@@ -74230,6 +74269,102 @@
     "src": "supabase/migrations/20260911200000_p0_bridge_membership_authorization.sql"
    },
    {
+    "name": "dp_audit_log_created_at_idx",
+    "table": "dp_audit_log",
+    "columns": "created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_audit_log_event_idx",
+    "table": "dp_audit_log",
+    "columns": "event",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_audit_log_event_type_idx",
+    "table": "dp_audit_log",
+    "columns": "event_type",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_audit_log_actor_idx",
+    "table": "dp_audit_log",
+    "columns": "actor_user_id",
+    "unique": false,
+    "where": "WHERE (actor_user_id IS NOT NULL)",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_audit_log_ip_idx",
+    "table": "dp_audit_log",
+    "columns": "ip_address",
+    "unique": false,
+    "where": "WHERE (ip_address IS NOT NULL)",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_audit_log_request_idx",
+    "table": "dp_audit_log",
+    "columns": "request_id",
+    "unique": false,
+    "where": "WHERE (request_id IS NOT NULL)",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_audit_log_payload_gin",
+    "table": "dp_audit_log",
+    "columns": "payload",
+    "unique": false,
+    "where": "WHERE (payload IS NOT NULL)",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_user_roles_user_idx",
+    "table": "dp_user_roles",
+    "columns": "user_id",
+    "unique": false,
+    "where": "WHERE (active = true)",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_user_roles_active_idx",
+    "table": "dp_user_roles",
+    "columns": "user_id, role",
+    "unique": false,
+    "where": "WHERE (active = true)",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_data_catalog_table_idx",
+    "table": "dp_data_catalog",
+    "columns": "table_name",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_data_catalog_sensitivity_idx",
+    "table": "dp_data_catalog",
+    "columns": "sensitivity",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "name": "dp_audit_config_enabled_idx",
+    "table": "dp_audit_config",
+    "columns": "table_name",
+    "unique": false,
+    "where": "WHERE (enabled = true)",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
     "name": "idx_relatorios_agendados_dispatch_claim",
     "table": "relatorios_agendados",
     "columns": "ativo, proximo_envio, dispatch_claimed_at",
@@ -74910,14 +75045,6 @@
     "src": "supabase/migrations/20261206230000_banco_horas_config_empresa_unica.sql"
    },
    {
-    "name": "idx_config_retencao_tabela",
-    "table": "config_retencao",
-    "columns": "tabela",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql"
-   },
-   {
     "name": "idx_purge_log_tabela",
     "table": "lgpd_purge_log",
     "columns": "tabela, executed_at DESC",
@@ -75206,6 +75333,14 @@
     "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
    },
    {
+    "name": "idx_outbox_entregas_destino_fk",
+    "table": "outbox_entregas",
+    "columns": "destino",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql"
+   },
+   {
     "name": "ux_rubricas_folha_codigo_global",
     "table": "rubricas_folha",
     "columns": "codigo",
@@ -75220,6 +75355,54 @@
     "unique": true,
     "where": "WHERE percentual_adicional IS NOT NULL",
     "src": "supabase/migrations/20261210090000_banco_horas_percentual_adicional.sql"
+   },
+   {
+    "name": "idx_registros_ponto_colab_data",
+    "table": "registros_ponto",
+    "columns": "colaborador_id, data",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql"
+   },
+   {
+    "name": "idx_registros_ponto_sem_batida",
+    "table": "registros_ponto",
+    "columns": "empresa_id, data DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql"
+   },
+   {
+    "name": "idx_batidas_colab_data",
+    "table": "batidas_ponto",
+    "columns": "colaborador_id, data DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql"
+   },
+   {
+    "name": "idx_batidas_empresa_data",
+    "table": "batidas_ponto",
+    "columns": "empresa_id, data DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql"
+   },
+   {
+    "name": "idx_desligamentos_data",
+    "table": "desligamentos",
+    "columns": "empresa_id, data_desligamento",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql"
+   },
+   {
+    "name": "idx_folhas_empresa_competencia",
+    "table": "folhas_pagamento",
+    "columns": "empresa_id, competencia DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql"
    },
    {
     "name": "idx_trct_empresa",
@@ -76959,6 +77142,8 @@
    "supabase/migrations/20260911195000_p0_payroll_upsert_contract.verify.sql",
    "supabase/migrations/20260911200000_p0_bridge_membership_authorization.sql",
    "supabase/migrations/20260912140000_replay_backfill_canonical_routines.sql",
+   "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
+   "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.verify.sql",
    "supabase/migrations/20260912142449_p0_hash_trigger_search_path.sql",
    "supabase/migrations/20260912142506_p0_auth_lockout_contract.sql",
    "supabase/migrations/20260912142520_p0_payroll_upsert_contract.sql",
@@ -77263,6 +77448,8 @@
    "supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.verify.sql",
    "supabase/migrations/20261203200000_storage_higiene_buckets.sql",
    "supabase/migrations/20261203200000_storage_higiene_buckets.verify.sql",
+   "supabase/migrations/20261203200500_versiona_colunas_orfas.sql",
+   "supabase/migrations/20261203200500_versiona_colunas_orfas.verify.sql",
    "supabase/migrations/20261203210000_esocial_transmissao_logs_rls_por_empresa.sql",
    "supabase/migrations/20261203210000_esocial_transmissao_logs_rls_por_empresa.verify.sql",
    "supabase/migrations/20261203210100_fgts_digital_logs_rls_por_empresa.sql",
@@ -77361,6 +77548,8 @@
    "supabase/migrations/20261209140000_rubricas_catalogo_canonico.verify.sql",
    "supabase/migrations/20261209141000_drop_indices_duplicados_complemento.sql",
    "supabase/migrations/20261209141000_drop_indices_duplicados_complemento.verify.sql",
+   "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql",
+   "supabase/migrations/20261209200000_versiona_funcoes_orfas.verify.sql",
    "supabase/migrations/20261209210000_dp_autorizacao_por_papel.sql",
    "supabase/migrations/20261209210000_dp_autorizacao_por_papel.verify.sql",
    "supabase/migrations/20261209220000_revoke_truncate_anon_authenticated.sql",
@@ -77383,6 +77572,8 @@
    "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql",
    "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
    "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.verify.sql",
+   "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql",
+   "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.verify.sql",
    "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
    "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql",
    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
@@ -77397,6 +77588,8 @@
    "supabase/migrations/20261211100000_ferias_regulariza_status_pendente_legado.verify.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql",
+   "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql",
+   "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.verify.sql",
    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
    "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
@@ -77405,6 +77598,14 @@
    "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.verify.sql",
    "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
    "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.verify.sql",
+   "supabase/migrations/20261211240000_login_anomalies_security_invoker.sql",
+   "supabase/migrations/20261211240000_login_anomalies_security_invoker.verify.sql",
+   "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql",
+   "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.verify.sql",
+   "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.sql",
+   "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.verify.sql",
+   "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.sql",
+   "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
@@ -86433,6 +86634,286 @@
     "src": "supabase/migrations/20260912140000_replay_backfill_canonical_routines.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_audit_log",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_user_roles",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "dp_user_roles",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_data_catalog",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_data_catalog",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_audit_config",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_environments",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_backup_runbook",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_mcp_config",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_audit_log_colaborador",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_audit_log_rh",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_data_catalog_public",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_security_advisors",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_slow_queries",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_audit_events_unified",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_audit_log_colaborador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_audit_log_rh",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_data_catalog_public",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_security_advisors",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_slow_queries",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "v_audit_events_unified",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_log",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_user_roles",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_data_catalog",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_config",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_environments",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_backup_runbook",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_mcp_config",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_log_colaborador",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_log_rh",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_data_catalog_public",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_security_advisors",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_slow_queries",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "v_audit_events_unified",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_log_default",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "check_account_lockout",
@@ -90873,6 +91354,78 @@
     "src": "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_medida_folha_ponto",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enfileirar_esocial_medida_disciplinar",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "medidas_analytics_reincidencia",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_ciencia_rate_limit",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_ciencia_rate_limits",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purgar_ferias_reconciliacao_logs_antigos",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_medida_aplicada_integrar",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_medida_esocial_on_aplicada",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rls_auto_enable",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "dp_has_role",
@@ -91031,6 +91584,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_detectar_fraude_ponto",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql"
    },
    {
     "kind": "revoke",
@@ -109630,7 +110191,7 @@
    },
    {
     "kind": "GitHub Actions cron",
-    "detail": "41 7 * * 1",
+    "detail": "41 7 * * *",
     "file": ".github/workflows/ruleset-sync.yml"
    },
    {
@@ -111223,7 +111784,7 @@
   {
    "module": "scripts",
    "files": 331,
-   "lines": 57551,
+   "lines": 57565,
    "tables": [
     "a",
     "anexos",
@@ -113479,8 +114040,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 328,
-   "lines": 40611,
+   "files": 329,
+   "lines": 40694,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113745,8 +114306,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1466,
-   "lines": 104454,
+   "files": 1484,
+   "lines": 107367,
    "tables": [
     "documentos",
     "pii_access_logs",
@@ -120694,6 +121255,9 @@
     "scripts/ci/notifica-falha.mjs"
    ],
    "WF_BRANCH": [
+    "scripts/ci/notifica-falha.mjs"
+   ],
+   "WF_CONCLUSION": [
     "scripts/ci/notifica-falha.mjs"
    ],
    "WF_NAME": [
@@ -138375,6 +138939,10 @@
    {
     "file": "supabase/migrations/20260818000001_p2_037_deprecate_legacy_tables.sql",
     "text": ") FROM public.ponto_registros;   -- deve retornar 0"
+   },
+   {
+    "file": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
+    "text": ") FROM dp_security_advisors WHERE severity=''HIGH''; deve ser 0.';"
    },
    {
     "file": "supabase/migrations/20261014120000_fix_cron_jobs_onda3b.sql",
@@ -166575,6 +167143,11 @@
     "value": "5000"
    },
    {
+    "file": "supabase/functions/eventos-inbox/index_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste'"
+   },
+   {
     "file": "supabase/functions/exportacao/index.ts",
     "name": "HARD_CAP",
     "value": "10"
@@ -187664,6 +188237,14 @@
     "line": "v_window interval := interval '15 minutes';"
    },
    {
+    "file": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
+    "line": "v_mes := (v_mes + interval '1 month')::date;"
+   },
+   {
+    "file": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
+    "line": "v_nome, v_mes, (v_mes + interval '1 month')::date"
+   },
+   {
     "file": "supabase/migrations/20260912142506_p0_auth_lockout_contract.sql",
     "line": "v_window interval := interval '15 minutes';"
    },
@@ -187774,6 +188355,10 @@
    {
     "file": "supabase/migrations/20261207130000_promo_eventos_kit.sql",
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql",
+    "line": "WHERE executado_em < now() - interval '90 days';"
    },
    {
     "file": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
@@ -249504,6 +250089,16 @@
     "src": "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql"
    },
    {
+    "name": "premiacoes_auditoria_tenant_select",
+    "table": "premiacoes_auditoria",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(entidade_tipo IN ('pagamento', 'pagamentos', 'premiacoes_pagamentos') AND EXISTS ( SELECT 1 FROM \"public\".\"premiacoes_pagamentos\" p JOIN \"public\".\"premiacoes_campanhas\" c ON c.id = p.campanha_id WHERE p.id = premiacoes_auditoria.entidade_id AND \"public\".\"pertence_a_empresa\"(c.empresa_id))) OR (enti …",
+    "check": "",
+    "src": "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -253386,6 +253981,15 @@
     "src": "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.sql"
    },
    {
+    "name": "trigger_detectar_fraude_ponto",
+    "when": "AFTER INSERT",
+    "table": "batidas_ponto",
+    "function": "trg_detectar_fraude_ponto",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql"
+   },
+   {
     "name": "trg_ferias_exigir_vinculo_ativo",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "ferias",
@@ -253447,6 +254051,15 @@
     "condition": "NEW.is_default IS TRUE",
     "each": "row",
     "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
+   },
+   {
+    "name": "tr_auditoria_premiacoes_regras",
+    "when": "AFTER INSERT OR UPDATE",
+    "table": "premiacoes_regras",
+    "function": "processar_auditoria_premiacao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.sql"
    },
    {
     "name": "tarefas_antes_de_gravar",
@@ -264787,6 +265400,17 @@
     "tables": [
      "query_telemetry"
     ]
+   },
+   "trg_detectar_fraude_ponto": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN PERFORM public.detectar_fraude_ponto(NEW.id, NEW.colaborador_id, NEW.latitude, NEW.longitude, NEW.created_at); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
    },
    "ferias_exigir_vinculo_ativo": {
     "args": "",
@@ -278857,7 +279481,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: usuario_id = auth.uid() OR public.is_admin(auth.uid())",
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'rh'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'rh'::app_role)",
+     "authenticated: (entidade_tipo IN ('pagamento', 'pagamentos', 'premiacoes_pagamentos') AND EXISTS ( SELECT 1 FROM \"public\".\"premiacoes_pagame"
     ],
     "INSERT": [
      "authenticated: usuario_id = auth.uid() OR public.is_admin(auth.uid())"
@@ -281480,6 +282105,8 @@
    "supabase/migrations/20260911191000_p0_auth_lockout_contract.sql",
    "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql",
    "supabase/migrations/20260912140000_replay_backfill_canonical_routines.sql",
+   "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
+   "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.verify.sql",
    "supabase/migrations/20260912142506_p0_auth_lockout_contract.sql",
    "supabase/migrations/20260912190000_p0_identity_rls_authz.sql",
    "supabase/migrations/20260912191000_p0_token_table_acl.sql",
@@ -281607,6 +282234,7 @@
    "supabase/migrations/20261207130100_colaborador_eventos_e_leitura.verify.sql",
    "supabase/migrations/20261207130200_calendario_feriado_eventos.sql",
    "supabase/migrations/20261207130200_calendario_feriado_eventos.verify.sql",
+   "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql",
    "supabase/migrations/20261209210000_dp_autorizacao_por_papel.sql",
    "supabase/migrations/20261209210000_dp_autorizacao_por_papel.verify.sql",
    "supabase/migrations/20261209220000_revoke_truncate_anon_authenticated.sql",
@@ -281620,6 +282248,7 @@
    "supabase/migrations/20261210011000_pagar_desligamento_grava_trct_grrf.verify.sql",
    "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql",
    "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
+   "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql",
    "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
    "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
@@ -281628,6 +282257,10 @@
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
    "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
    "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
+   "supabase/migrations/20261211240000_login_anomalies_security_invoker.sql",
+   "supabase/migrations/20261211240000_login_anomalies_security_invoker.verify.sql",
+   "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.sql",
+   "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
@@ -281975,6 +282608,7 @@
    "trg_contab_msg_bump_thread",
    "trg_contrato_token_auditar",
    "trg_detect_status_anomaly",
+   "trg_detectar_fraude_ponto",
    "trg_ferias_gerar_rubricas",
    "trg_ferias_reconciliacao_alert",
    "trg_medida_aplicada_integrar",
@@ -290525,6 +291159,286 @@
     "src": "supabase/migrations/20260912140000_replay_backfill_canonical_routines.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_audit_log",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_user_roles",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "dp_user_roles",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_data_catalog",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_data_catalog",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_audit_config",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_environments",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_backup_runbook",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_mcp_config",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_audit_log_colaborador",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_audit_log_rh",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_data_catalog_public",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_security_advisors",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "dp_slow_queries",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_audit_events_unified",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_audit_log_colaborador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_audit_log_rh",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_data_catalog_public",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_security_advisors",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "dp_slow_queries",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "v_audit_events_unified",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_log",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_user_roles",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_data_catalog",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_config",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_environments",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_backup_runbook",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_mcp_config",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_log_colaborador",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_log_rh",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_data_catalog_public",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_security_advisors",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_slow_queries",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "v_audit_events_unified",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dp_audit_log_default",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "check_account_lockout",
@@ -294965,6 +295879,78 @@
     "src": "supabase/migrations/20261209120000_reparo_documentos_afastamento_validacao.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_medida_folha_ponto",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enfileirar_esocial_medida_disciplinar",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "medidas_analytics_reincidencia",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_ciencia_rate_limit",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_ciencia_rate_limits",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "purgar_ferias_reconciliacao_logs_antigos",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_medida_aplicada_integrar",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_medida_esocial_on_aplicada",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rls_auto_enable",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "dp_has_role",
@@ -295123,6 +296109,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261210040000_telemetria_rpc_admin.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "trg_detectar_fraude_ponto",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql"
    },
    {
     "kind": "revoke",
@@ -308150,11 +309144,12 @@
   },
   "scripts/ci/notifica-falha.mjs": {
    "path": "scripts/ci/notifica-falha.mjs",
-   "lines": 43,
+   "lines": 57,
    "env": [
     "REPO",
     "WF_AT",
     "WF_BRANCH",
+    "WF_CONCLUSION",
     "WF_NAME",
     "WF_SHA",
     "WF_URL"
@@ -387589,6 +388584,17 @@
    "doc": "Edge `eventos-inbox`: recebedor genérico da malha (grava em evento_inbox sem duplicar). Fecha a ponta que faltava no DP: o kit RB-004 já publica e despacha a outbox (eventos-despachante), e a função SQL public.eventos_receber já existe (migrations/20261207130000_promo_eventos_kit.sql:212), mas nenhu …",
    "uses_service_role": true
   },
+  "supabase/functions/eventos-inbox/index_test.ts": {
+   "path": "supabase/functions/eventos-inbox/index_test.ts",
+   "lines": 83,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    }
+   ],
+   "doc": "Contrato do recebedor da malha no DP (eventos-inbox): autenticacao pela assinatura HMAC, fail-closed sem segredo e idempotencia pelo caixa. Sem isso a ponta que recebe evento de outro sistema pode nascer aberta."
+  },
   "supabase/functions/exportacao/index.ts": {
    "path": "supabase/functions/exportacao/index.ts",
    "lines": 192,
@@ -397805,6 +398811,23 @@
    "lines": 709,
    "uses_service_role": true
   },
+  "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql": {
+   "path": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
+   "lines": 890,
+   "rule_comments": [
+    ") FROM dp_security_advisors WHERE severity=''HIGH''; deve ser 0.';"
+   ],
+   "temporal": [
+    "v_mes := (v_mes + interval '1 month')::date;",
+    "v_nome, v_mes, (v_mes + interval '1 month')::date"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.verify.sql": {
+   "path": "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.verify.sql",
+   "lines": 233,
+   "uses_service_role": true
+  },
   "supabase/migrations/20260912142449_p0_hash_trigger_search_path.sql": {
    "path": "supabase/migrations/20260912142449_p0_hash_trigger_search_path.sql",
    "lines": 49
@@ -399177,7 +400200,7 @@
   },
   "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql": {
    "path": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
-   "lines": 124,
+   "lines": 122,
    "uses_service_role": true
   },
   "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql": {
@@ -399266,6 +400289,14 @@
   "supabase/migrations/20261203200000_storage_higiene_buckets.verify.sql": {
    "path": "supabase/migrations/20261203200000_storage_higiene_buckets.verify.sql",
    "lines": 26
+  },
+  "supabase/migrations/20261203200500_versiona_colunas_orfas.sql": {
+   "path": "supabase/migrations/20261203200500_versiona_colunas_orfas.sql",
+   "lines": 252
+  },
+  "supabase/migrations/20261203200500_versiona_colunas_orfas.verify.sql": {
+   "path": "supabase/migrations/20261203200500_versiona_colunas_orfas.verify.sql",
+   "lines": 238
   },
   "supabase/migrations/20261203210000_esocial_transmissao_logs_rls_por_empresa.sql": {
    "path": "supabase/migrations/20261203210000_esocial_transmissao_logs_rls_por_empresa.sql",
@@ -399394,7 +400425,7 @@
   },
   "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql": {
    "path": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql",
-   "lines": 146,
+   "lines": 143,
    "uses_service_role": true
   },
   "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.verify.sql": {
@@ -399403,7 +400434,7 @@
   },
   "supabase/migrations/20261203270000_esocial_eventos_check_tipo.sql": {
    "path": "supabase/migrations/20261203270000_esocial_eventos_check_tipo.sql",
-   "lines": 40
+   "lines": 38
   },
   "supabase/migrations/20261203270000_esocial_eventos_check_tipo.verify.sql": {
    "path": "supabase/migrations/20261203270000_esocial_eventos_check_tipo.verify.sql",
@@ -399420,7 +400451,7 @@
   },
   "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql": {
    "path": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
-   "lines": 266,
+   "lines": 262,
    "uses_service_role": true
   },
   "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.verify.sql": {
@@ -399560,7 +400591,7 @@
   },
   "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql": {
    "path": "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql",
-   "lines": 82
+   "lines": 92
   },
   "supabase/migrations/20261206230000_banco_horas_config_empresa_unica.sql": {
    "path": "supabase/migrations/20261206230000_banco_horas_config_empresa_unica.sql",
@@ -399581,11 +400612,11 @@
   },
   "supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.sql": {
    "path": "supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.sql",
-   "lines": 48
+   "lines": 38
   },
   "supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.verify.sql": {
    "path": "supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.verify.sql",
-   "lines": 34
+   "lines": 36
   },
   "supabase/migrations/20261207102000_drop_indices_duplicados_cadastro.sql": {
    "path": "supabase/migrations/20261207102000_drop_indices_duplicados_cadastro.sql",
@@ -399593,19 +400624,19 @@
   },
   "supabase/migrations/20261207102000_drop_indices_duplicados_cadastro.verify.sql": {
    "path": "supabase/migrations/20261207102000_drop_indices_duplicados_cadastro.verify.sql",
-   "lines": 34
+   "lines": 36
   },
   "supabase/migrations/20261207103000_drop_indices_duplicados_sistema.sql": {
    "path": "supabase/migrations/20261207103000_drop_indices_duplicados_sistema.sql",
-   "lines": 36
+   "lines": 37
   },
   "supabase/migrations/20261207103000_drop_indices_duplicados_sistema.verify.sql": {
    "path": "supabase/migrations/20261207103000_drop_indices_duplicados_sistema.verify.sql",
-   "lines": 34
+   "lines": 36
   },
   "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql": {
    "path": "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql",
-   "lines": 179,
+   "lines": 181,
    "uses_service_role": true
   },
   "supabase/migrations/20261207104000_fix_purge_old_records_row_count.verify.sql": {
@@ -399702,7 +400733,7 @@
   },
   "supabase/migrations/20261209131500_indices_fks_sem_indice.sql": {
    "path": "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
-   "lines": 70
+   "lines": 78
   },
   "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql": {
    "path": "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
@@ -399726,6 +400757,18 @@
   "supabase/migrations/20261209141000_drop_indices_duplicados_complemento.verify.sql": {
    "path": "supabase/migrations/20261209141000_drop_indices_duplicados_complemento.verify.sql",
    "lines": 21
+  },
+  "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql": {
+   "path": "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql",
+   "lines": 591,
+   "temporal": [
+    "WHERE executado_em < now() - interval '90 days';"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261209200000_versiona_funcoes_orfas.verify.sql": {
+   "path": "supabase/migrations/20261209200000_versiona_funcoes_orfas.verify.sql",
+   "lines": 177
   },
   "supabase/migrations/20261209210000_dp_autorizacao_por_papel.sql": {
    "path": "supabase/migrations/20261209210000_dp_autorizacao_por_papel.sql",
@@ -399799,11 +400842,11 @@
   },
   "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql": {
    "path": "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
-   "lines": 85
+   "lines": 89
   },
   "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.verify.sql": {
    "path": "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.verify.sql",
-   "lines": 87
+   "lines": 89
   },
   "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql": {
    "path": "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql",
@@ -399843,7 +400886,7 @@
   },
   "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql": {
    "path": "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
-   "lines": 98,
+   "lines": 96,
    "tables": [
     {
      "table": "documentos",
@@ -399855,18 +400898,27 @@
    "path": "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.verify.sql",
    "lines": 26
   },
+  "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql": {
+   "path": "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql",
+   "lines": 76,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.verify.sql": {
+   "path": "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.verify.sql",
+   "lines": 37
+  },
   "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql": {
    "path": "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql",
-   "lines": 56,
+   "lines": 54,
    "uses_service_role": true
   },
   "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql": {
    "path": "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql",
-   "lines": 17
+   "lines": 19
   },
   "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql": {
    "path": "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql",
-   "lines": 171,
+   "lines": 167,
    "role_checks": [
     "admin",
     "rh"
@@ -399921,6 +400973,14 @@
    "path": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql",
    "lines": 36
   },
+  "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql": {
+   "path": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql",
+   "lines": 48
+  },
+  "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.verify.sql": {
+   "path": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.verify.sql",
+   "lines": 30
+  },
   "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql": {
    "path": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
    "lines": 66
@@ -399954,6 +401014,42 @@
   "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.verify.sql": {
    "path": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.verify.sql",
    "lines": 130
+  },
+  "supabase/migrations/20261211240000_login_anomalies_security_invoker.sql": {
+   "path": "supabase/migrations/20261211240000_login_anomalies_security_invoker.sql",
+   "lines": 72,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261211240000_login_anomalies_security_invoker.verify.sql": {
+   "path": "supabase/migrations/20261211240000_login_anomalies_security_invoker.verify.sql",
+   "lines": 28,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql": {
+   "path": "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql",
+   "lines": 73
+  },
+  "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.verify.sql": {
+   "path": "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.verify.sql",
+   "lines": 23
+  },
+  "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.sql": {
+   "path": "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.sql",
+   "lines": 41
+  },
+  "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.verify.sql": {
+   "path": "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.verify.sql",
+   "lines": 16
+  },
+  "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.sql": {
+   "path": "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.sql",
+   "lines": 59,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.verify.sql": {
+   "path": "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.verify.sql",
+   "lines": 23,
+   "uses_service_role": true
   },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -400374,10 +401470,204 @@
   }
  },
  "git": {
-  "sha": "ee54cc878cf9ff1e69a44d5de9979f05bfd1dc49",
+  "sha": "9b0b194529cc50bf4bdc5e39b4812bac0bd28b76",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9b0b194",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): tolera sidecar de bloco DO puro no pos-commit do lote (#1472)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml"
+    ]
+   },
+   {
+    "sha": "abe6763",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "infra(containers): resgata Dockerfile.dev, corrige imagem de producao e CI de seguranca (#1468)",
+    "files": [
+     ".github/CODEOWNERS",
+     ".github/dependabot.yml",
+     ".github/workflows/healthcheck.yml",
+     ".github/workflows/notifica-falha-main.yml",
+     ".github/workflows/ruleset-sync.yml",
+     ".gitleaksignore",
+     "Dockerfile",
+     "Dockerfile.dev",
+     "Dockerfile.prod",
+     "docker-compose.dev.yml",
+     "docker-compose.prod.yml",
+     "scripts/ci/notifica-falha.mjs"
+    ]
+   },
+   {
+    "sha": "c2b6d2f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(automacao): resgata o teste orfao da edge eventos-inbox (supera #1455) (#1467)",
+    "files": [
+     "scripts/.edge-tests-baseline.json",
+     "supabase/functions/eventos-inbox/index_test.ts"
+    ]
+   },
+   {
+    "sha": "405340b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "infra(auditoria): trilha de premiacoes isolada por empresa + trigger de regras (supera #1439) (#1466)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql",
+     "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.verify.sql",
+     "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.sql",
+     "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.verify.sql"
+    ]
+   },
+   {
+    "sha": "67333dc",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(db): recria 6 indices derrubados por engano pela familia de dedup #1248 (achado da PR #1360) (#1465)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql",
+     "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.verify.sql"
+    ]
+   },
+   {
+    "sha": "c6637a5",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): destrava o apply do lote de 90 pendentes em produção (#1464)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+     "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql",
+     "supabase/migrations/20261203270000_esocial_eventos_check_tipo.sql",
+     "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
+     "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql",
+     "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql",
+     "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql"
+    ]
+   },
+   {
+    "sha": "3a79d24",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(migrations): resgata 3 versionadoras de orfaos que faltavam no replay (#1448)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/agentes/decisoes-e-gaps.md",
+     "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
+     "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.verify.sql"
+    ]
+   },
+   {
+    "sha": "2e57512",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(rls): views de anomalia de login com security_invoker (supera #1344) (#1454)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261211240000_login_anomalies_security_invoker.sql",
+     "supabase/migrations/20261211240000_login_anomalies_security_invoker.verify.sql"
+    ]
+   },
+   {
+    "sha": "285bfc6",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ponto): liga a deteccao de fraude existente sem quebrar o registro de ponto (#1453)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql",
+     "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.verify.sql"
+    ]
+   },
+   {
+    "sha": "070098c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(db): resgata 37 colunas e 10 funcoes/triggers orfaos sem fonte no repo (#1421)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261203200500_versiona_colunas_orfas.sql",
+     "supabase/migrations/20261203200500_versiona_colunas_orfas.verify.sql",
+     "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql",
+     "supabase/migrations/20261209200000_versiona_funcoes_orfas.verify.sql"
+    ]
+   },
+   {
+    "sha": "5c44275",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump node:22-alpine para o digest de 09/12/2026 (#1449)",
+    "files": [
+     "Dockerfile",
+     "Dockerfile.prod"
+    ]
+   },
+   {
+    "sha": "6efedef",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "infra(migrations): poe na fila canonica as 2 migrations inertes da #1349 (#1444)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml"
+    ]
+   },
+   {
+    "sha": "eb48072",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(db): fecha a exposicao SECURITY DEFINER de profiles e poe 3 migrations na lista fechada (#1434)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.sql",
+     "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.verify.sql"
+    ]
+   },
+   {
+    "sha": "bb38fb0",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: remove transacao propria das 2 migrations que a #1444 enfileira (#1450)",
+    "files": [
+     "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
+     "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql"
+    ]
+   },
+   {
+    "sha": "439f624",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): sidecars de indice do lote nao reprovam mais em producao (#1458)",
+    "files": [
+     "supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.sql",
+     "supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.verify.sql",
+     "supabase/migrations/20261207102000_drop_indices_duplicados_cadastro.verify.sql",
+     "supabase/migrations/20261207103000_drop_indices_duplicados_sistema.sql",
+     "supabase/migrations/20261207103000_drop_indices_duplicados_sistema.verify.sql",
+     "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql",
+     "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
+     "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
+     "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
+     "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.verify.sql"
+    ]
+   },
+   {
+    "sha": "502d391",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): canario pos-deploy deixa de rodar em silencio (E-272) (#1460)",
+    "files": [
+     ".github/workflows/healthcheck.yml",
+     ".github/workflows/post-deploy-smoke.yml"
+    ]
+   },
    {
     "sha": "ee54cc8",
     "date": "2026-12-12",
@@ -400524,275 +401814,87 @@
     "files": [
      "e2e/authenticated/premiacoes-auditoria.spec.ts"
     ]
-   },
-   {
-    "sha": "a057dc7",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(premiacoes): normaliza entidade_tipo/acao da trilha de auditoria (#1438)",
-    "files": [
-     "src/services/__tests__/premiacoesService.test.ts",
-     "src/services/premiacoesService.ts"
-    ]
-   },
-   {
-    "sha": "2af9543",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)",
-    "files": [
-     "e2e/authenticated/post-cutover-smoke.spec.ts",
-     "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-     "src/services/premiacoesService.ts"
-    ]
-   },
-   {
-    "sha": "b666a7f",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): healthcheck por GET, dataset de premiações e papéis determinísticos (#1435)",
-    "files": [
-     "e2e/authenticated/ninebox-aprovacao.spec.ts",
-     "playwright.config.ts",
-     "src/contexts/AuthContext.tsx",
-     "src/lib/__tests__/papeisDevOverride.test.ts",
-     "src/lib/papeisDevOverride.ts",
-     "src/services/__tests__/edgeFunctionsService.test.ts",
-     "src/services/edgeFunctionsService.ts"
-    ]
-   },
-   {
-    "sha": "87e264a",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(bridge): admite as 3 RPCs que a tela de telemetria e a avaliacao ja chamam (#1433)",
-    "files": [
-     "supabase/functions/external-db-bridge/validation.test.ts",
-     "supabase/functions/external-db-bridge/validation.ts"
-    ]
-   },
-   {
-    "sha": "c1e10ea",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "test(folha): handler testavel na calcular-folha e QA-062 nos testes Deno (#1429)",
-    "files": [
-     "supabase/functions/calcular-folha/index.test.ts",
-     "supabase/functions/calcular-folha/index.ts",
-     "supabase/tests/ferias_embed_test.ts",
-     "supabase/tests/storage_documentos_tenant_isolation.test.ts"
-    ]
-   },
-   {
-    "sha": "021ccdd",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): resgata cobertura eSocial, fail-closed dos selos e acoes legadas do audit log (#1427)",
-    "files": [
-     ".gitignore",
-     "scripts/audit-edge-audit-log-contract.mjs",
-     "scripts/smoke-hash-triggers.mjs",
-     "scripts/tests/db-audit-fail-closed.sh",
-     "src/services/__tests__/medidasDisciplinaresService.test.ts"
-    ]
-   },
-   {
-    "sha": "045f989",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): atalho mobile de folha respeita a matriz de permissoes (#1426)",
-    "files": [
-     "src/components/__tests__/MobileQuickActions.test.tsx",
-     "src/components/layout/MobileQuickActions.tsx",
-     "src/schemas/index.ts",
-     "supabase/functions/_shared/csrf.ts"
-    ]
-   },
-   {
-    "sha": "6fb3fae",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(test): resgata 13 testes de hooks e pagina perdidos na branch fix-consolida-seguranca (#1424)",
-    "files": [
-     "src/hooks/__tests__/useAcessoBancarioAuditoria.test.ts",
-     "src/hooks/__tests__/useAuditConfig.test.ts",
-     "src/hooks/__tests__/useBackupRunbook.test.tsx",
-     "src/hooks/__tests__/useDataCatalog.test.ts",
-     "src/hooks/__tests__/useDpUserRoles.test.ts",
-     "src/hooks/__tests__/useEnvironments.test.tsx",
-     "src/hooks/__tests__/useManutencaoRotinas.test.ts",
-     "src/hooks/__tests__/useMcpConfig.test.ts",
-     "src/hooks/__tests__/useMedidasAnalytics.test.ts",
-     "src/hooks/__tests__/useNineboxHomologacao.test.ts",
-     "src/hooks/__tests__/useObservabilidadeDp.test.ts",
-     "src/hooks/__tests__/useTrilhaAuditoriaUnificada.test.ts",
-     "src/pages/__tests__/AdminTelemetriaPage.test.tsx"
-    ]
-   },
-   {
-    "sha": "f2bcdaa",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(webhook): contrato de borda passa a rodar de verdade (etapa 275 da #1334) (#1418)",
-    "files": [
-     "supabase/functions/webhook/contract_test.ts",
-     "supabase/functions/webhook/index.ts"
-    ]
-   },
-   {
-    "sha": "7b0530c",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(ci): resgata gates de sidecar, ratchet de testes de edge e canario de silencio da #1334 (#1416)",
-    "files": [
-     "scripts/.edge-tests-baseline.json",
-     "scripts/audit-migration-sidecar.mjs",
-     "scripts/audit-migration-sidecar.test.mjs",
-     "scripts/ci/canario-silencio.mjs",
-     "scripts/ci/canario-silencio.unit.mjs",
-     "scripts/ratchet-edge-tests.mjs"
-    ]
-   },
-   {
-    "sha": "79b7f74",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(gate): fecha furos do audit-rls-tenant-open (tautologia, OR true, nome em string, ALL com WITH CHECK true) (#1415)",
-    "files": [
-     "scripts/audit-rls-tenant-open.mjs",
-     "scripts/tests/audit-rls-tenant-open.test.mjs"
-    ]
-   },
-   {
-    "sha": "73a2a9d",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(avaliacao): pagina feedbacks 360 (teto PostgREST) e completa ids ausentes na aprovacao em lote (#1414)",
-    "files": [
-     "src/services/__tests__/avaliacaoService.test.ts",
-     "src/services/avaliacaoService.ts"
-    ]
-   },
-   {
-    "sha": "a9bf5bf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(testes): exporta handler de webpush-key e manutencao-observabilidade e cobre contrato de entrada (#1413)",
-    "files": [
-     "supabase/functions/manutencao-observabilidade/handler_test.ts",
-     "supabase/functions/manutencao-observabilidade/index.ts",
-     "supabase/functions/webpush-key/handler_test.ts",
-     "supabase/functions/webpush-key/index.ts"
-    ]
-   },
-   {
-    "sha": "1a6c7a8",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)",
-    "files": [
-     "src/App.tsx"
-    ]
-   },
-   {
-    "sha": "53d0805",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "99cec24",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)",
-    "files": [
-     ".github/workflows/canonical-probes.yml",
-     ".github/workflows/canonical-sql-diag.yml"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/services/premiacoesService.ts",
-    3
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "scripts/audit-rls-tenant-open.mjs",
-    2
-   ],
-   [
-    "src/services/__tests__/premiacoesService.test.ts",
-    2
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "scripts/automation.config.json",
-    1
-   ],
-   [
-    "scripts/audit-rls-least-privilege.mjs",
-    1
-   ],
-   [
-    "scripts/audit-rls-pii.mjs",
-    1
-   ],
-   [
-    "scripts/audit-security-config.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261206050000_admin_list_pii_access.verify.sql",
-    1
-   ],
-   [
     ".github/workflows/canonical-migrations.yml",
-    1
+    11
+   ],
+   [
+    ".github/workflows/healthcheck.yml",
+    2
+   ],
+   [
+    "Dockerfile",
+    2
+   ],
+   [
+    "Dockerfile.prod",
+    2
    ],
    [
     "docs/agentes/decisoes-e-gaps.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261209130100_drop_indices_duplicados.sql",
-    1
+    2
    ],
    [
     "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261209140000_rubricas_catalogo_canonico.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.sql",
-    1
+    2
    ],
    [
     "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
+    2
+   ],
+   [
+    ".github/CODEOWNERS",
     1
    ],
    [
-    "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql",
+    ".github/dependabot.yml",
     1
    ],
    [
-    "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
+    ".github/workflows/notifica-falha-main.yml",
     1
    ],
    [
-    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+    ".github/workflows/ruleset-sync.yml",
+    1
+   ],
+   [
+    ".gitleaksignore",
+    1
+   ],
+   [
+    "Dockerfile.dev",
+    1
+   ],
+   [
+    "docker-compose.dev.yml",
+    1
+   ],
+   [
+    "docker-compose.prod.yml",
+    1
+   ],
+   [
+    "scripts/ci/notifica-falha.mjs",
+    1
+   ],
+   [
+    "scripts/.edge-tests-baseline.json",
+    1
+   ],
+   [
+    "supabase/functions/eventos-inbox/index_test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.verify.sql",
     1
    ]
   ]

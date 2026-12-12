@@ -1443,8 +1443,8 @@
   {
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
-   "arquivos": 1,
-   "linhas": 21,
+   "arquivos": 2,
+   "linhas": 104,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [],
@@ -1456,7 +1456,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "edge.local"
+   ],
    "usa_shared": [
     "assinatura.ts",
     "eventos.ts"

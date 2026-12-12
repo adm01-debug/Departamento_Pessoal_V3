@@ -10566,6 +10566,10 @@
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts"
   ],
+  "supabase/functions/eventos-inbox/index_test.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+  ],
   "supabase/functions/exportacao/index.ts": [
    "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/authz.ts",
