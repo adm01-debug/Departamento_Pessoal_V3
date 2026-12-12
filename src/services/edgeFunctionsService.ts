@@ -542,6 +542,7 @@ export const edgeFunctionsService = {
     dias_abono?: number;
     dependentes_irrf?: number;
     colaborador_id?: string;
+    periodo_aquisitivo_id?: string;
   }) => {
     const idemKey = `calcular-ferias:${params.colaborador_id ?? 'anon'}:${Date.now()}`;
     return retryWithIdempotency({
