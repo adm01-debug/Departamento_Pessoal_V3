@@ -58,7 +58,6 @@
 -- REVERSAO. Cada DROP vem com a chave do UNIQUE que fica; recriar o que sai e
 -- `CREATE INDEX <nome> ON <tabela> USING btree (<a chave do comentario>);`.
 
-BEGIN;
 
 -- 1  blocked_ips (ip_address)                       — fica blocked_ips_ip_address_key [UNIQUE]
 DROP INDEX IF EXISTS public.idx_blocked_ips_ip;
@@ -83,4 +82,3 @@ DROP INDEX IF EXISTS public.idx_verification_tokens_token;
 -- 11 webauthn_credentials (credential_id)           — fica webauthn_credentials_credential_id_key [UNIQUE]
 DROP INDEX IF EXISTS public.idx_webauthn_credentials_credential_id;
 
-COMMIT;

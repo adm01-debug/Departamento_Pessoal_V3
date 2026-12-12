@@ -177,7 +177,6 @@
 -- registrado no lugar onde o bloco de reescrita ficava, mais abaixo.
 -- ============================================================================
 
-BEGIN;
 
 DROP POLICY IF EXISTS "admissoes_tenant_all" ON public.admissoes;
 DROP POLICY IF EXISTS "asos_all" ON public.asos;
@@ -468,4 +467,3 @@ BEGIN
 END
 $pos$;
 
-COMMIT;

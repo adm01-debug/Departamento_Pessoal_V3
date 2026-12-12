@@ -1443,3 +1443,50 @@ assinatura fora da URL — ja esta fechada e commitada.
 **058 (gate) e 059(b).** O codigo da 058 esta pronto e provado (o bundle de producao inlina `DEV`
 como `!1`), falta o gate que **falha o deploy**; a 059(b) exige reescrita de historico com
 `filter-repo` e force-push. Os dois param merge ou alteram historico — nao decido isso sozinho.
+
+### Banco — replay da RPC de rate limit retirado (12/12/2026)
+
+**`20261211190000_replay_atomic_rate_limit_rpc.sql` bloqueava o pipeline inteiro.** O arquivo dizia
+reaplicar uma RPC que "nunca rodou em produção". A premissa era falsa, provado ao vivo:
+
+- o ledger canônico tem `20260724120001_atomic_rate_limit_rpc`;
+- `public.edge_rate_limit_check(text,integer,integer,bigint)` existe em produção **com** o corpo atômico
+  (`pg_advisory_xact_lock`, pos. 1077 do `pg_get_functiondef`), `SECURITY DEFINER`,
+  `search_path = pg_catalog, public, pg_temp` e grants corretos (`anon`/`authenticated` = false,
+  `service_role` = true);
+- logo o replay era no-op — e no-op **errado**: redefinia a mesma assinatura **sem** o
+  `DEFAULT NULL` de `p_now`, e `CREATE OR REPLACE` não pode remover default de função existente.
+
+Resultado: o dry-run do `canonical-migrations.yml` morria em
+`psql:/tmp/.../20261211190000_replay_atomic_rate_limit_rpc.sql:74: ERROR: cannot remove parameter defaults
+from existing function` e, como o lote é uma transação só, **nenhuma** das migrations enfileiradas
+aplicava. Migration e sidecar retirados do repositório e da lista fechada; o conteúdo continua
+recuperável em `814b2ec173`.
+
+Regra que fica para quem escrever replay de função já existente: preservar assinatura **e** defaults
+(`DEFAULT NULL` inclusive), senão o replay vira bloqueio de todo o lote.
+
+### Banco — transação própria dentro de migration quebrava a atomicidade do lote (12/12/2026)
+
+Sete migrations do lote atual abriam e fechavam transação própria (`BEGIN;` … `COMMIT;`): 20261209130100,
+20261209131500, 20261209140000, 20261210010000, 20261210020000, 20261210030000 e 20261210040000.
+Num lote cujo contrato é "uma transação só", o `BEGIN` interno só emite
+`WARNING: there is already a transaction in progress` e o `COMMIT` interno **commita a transação do
+lote** — daí em diante cada arquivo roda em autocommit e o `ROLLBACK` final não desfaz nada.
+
+Provado num banco sombra (`public.ecr.aws/supabase/postgres:17.6.1.159`) restaurado do dump de schema do
+canônico: depois de rodar o lote com o `ROLLBACK` final, `public.config_retencao` e
+`trg_folha_itens_bloquear_pos_pagamento` continuavam criados. Depois de remover as linhas `BEGIN;`/`COMMIT;`
+dos 7 arquivos, o mesmo lote (32 migrations) roda e o `ROLLBACK` deixa o banco sem nenhum artefato.
+
+Por isso o step "Simular todas as mudanças no schema real e reverter" não revertia: o dry-run vinha
+gravando de verdade no canônico. As linhas transacionais foram removidas (nenhum dos 7 arquivos usa
+`CREATE INDEX CONCURRENTLY`, `VACUUM` ou outra instrução que exija transação própria) e o step de staging
+ganhou guarda que reprova qualquer migration do lote com `BEGIN;`/`COMMIT;` no nível de topo.
+
+Medição viva do canônico em 12/12/2026 confirma que nada vazou: `config_retencao`, `rubricas_catalogo` e
+`trg_folha_itens_bloquear_pos_pagamento` continuam **ausentes** lá — os commits parciais só aconteceram se o
+dry-run chegasse até o fim do arquivo, e todos os runs desde 11/12 morreram antes.
+
+Regra que fica: migration do lote canônico não abre transação própria. Quem precisa de
+`CREATE INDEX CONCURRENTLY` pede um lote dedicado, não um `BEGIN;`/`COMMIT;` no meio do arquivo.

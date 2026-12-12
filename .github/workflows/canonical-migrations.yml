@@ -575,7 +575,6 @@ jobs:
                       20261211080000_ferias_exigir_vinculo_ativo.sql \
                       20261211100000_ferias_regulariza_status_pendente_legado.sql \
                       20261211160000_fix_rpc_colaboradores_rh_volatile.sql \
-                      20261211190000_replay_atomic_rate_limit_rpc.sql \
                       20261211190500_replay_admissao_documento_upload_rh.sql \
                       20261211200000_ci_auditor_leitura_cron.sql
           do
@@ -591,6 +590,22 @@ jobs:
               cp "supabase/migrations/$sidecar" "$stage_dir/supabase/migrations/$sidecar"
             fi
           done
+          # Guard de atomicidade: nenhuma migration do lote pode abrir ou
+          # fechar transacao propria. O BEGIN/COMMIT de dentro de um arquivo
+          # fecha a transacao do lote (o BEGIN interno da "WARNING: there is
+          # already a transaction in progress" e o COMMIT interno commita o que
+          # veio antes), entao o ROLLBACK do dry-run deixa de valer e o
+          # "simular e reverter" grava de verdade no canonico. Medido em
+          # 12/12/2026 num banco sombra restaurado do canonico: 7 arquivos do
+          # lote tinham o par e o dry-run deixou config_retencao e
+          # trg_folha_itens_bloquear_pos_pagamento criados depois do ROLLBACK.
+          offenders="$(grep -lEi '^[[:space:]]*(BEGIN|COMMIT)[[:space:]]*;[[:space:]]*$' "$stage_dir"/supabase/migrations/*.sql || true)"
+          if [ -n "$offenders" ]; then
+            echo "::error::Migration do lote abre/fecha transacao propria - quebra a atomicidade do lote:"
+            printf '%s\n' "$offenders"
+            echo "Remova as linhas BEGIN;/COMMIT; do arquivo: o lote inteiro roda numa transacao so."
+            exit 1
+          fi
           echo "dir=$stage_dir" >> "$GITHUB_OUTPUT"
 
       - name: Simular todas as mudanças no schema real e reverter

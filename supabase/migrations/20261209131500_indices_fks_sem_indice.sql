@@ -34,7 +34,6 @@
 -- comentario da linha 579 do workflow pede, depois de 4 migrations terem ficado
 -- no canonico sem entrada no ledger no run 45595150531.
 
-BEGIN;
 
 CREATE INDEX IF NOT EXISTS idx_auditoria_acesso_bancario_user_id_fk ON public.auditoria_acesso_bancario (user_id);
 CREATE INDEX IF NOT EXISTS idx_colaboradores_pin_updated_by_fk ON public.colaboradores_pin (updated_by);
@@ -68,4 +67,3 @@ CREATE INDEX IF NOT EXISTS idx_medidas_disciplinares_workflow_log_ator_id_fk ON 
 CREATE INDEX IF NOT EXISTS idx_recibos_ferias_created_by_fk ON public.recibos_ferias (created_by);
 CREATE INDEX IF NOT EXISTS idx_recibos_ferias_updated_by_fk ON public.recibos_ferias (updated_by);
 
-COMMIT;
