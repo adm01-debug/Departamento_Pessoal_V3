@@ -686,8 +686,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **149** — Aplicar NOT NULL em `empresa_id` nas tabelas já saneadas — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147, 148
   - evidência:
-- [ ] **150** — Fazer a rescisão criada por medida disciplinar nascer com empresa e não engolir o erro — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147, 149
-  - evidência:
+- [x] **150** — Fazer a rescisão criada por medida disciplinar nascer com empresa e não engolir o erro — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147, 149
+  - evidência: FECHADA POR MEDICAO EM PRODUCAO (13/12/2026) -- ja implementada; o plano pedia exatamente NAO criar nada, e nada foi criado. `pg_trigger` de `public.desligamentos`: `trg_sync_empresa_colaborador` -> `public.dp_sync_empresa_from_colaborador` ativo, ao lado de `trg_impedir_alteracao_desligamento_homologado`, `trg_proibir_delete_desligamento_homologado` e `audit_desligamentos` (`log_audit_change`) -- 9 gatilhos, nenhum desabilitado. `SELECT count(*), count(*) FILTER (WHERE empresa_id IS NULL) FROM public.desligamentos` = **2 linhas, 0 com `empresa_id` nulo**. Ou seja: a rescisao criada por medida disciplinar ja nasce com empresa e o erro nao e engolido.
 - [ ] **151** — Fazer a auditoria de colaboradores e folha gravar `empresa_id` — onda 3 — média — APROVAÇÃO DO DONO — depende de: 147
   - evidência:
 - [ ] **152** — Criar CHECK nas colunas de status em texto livre que mais pesam — onda 3 — média — APROVAÇÃO DO DONO — depende de: 123, 147
@@ -708,12 +708,12 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 ## Onda 4 — Funcionalidades incompletas · 30 etapas · 0C / 4A / 23M / 3B · 11 com aprovação do dono
 
-- [ ] **159** — Criar as policies de escrita por empresa na tabela de riscos ambientais da SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **159** — Criar as policies de escrita por empresa na tabela de riscos ambientais da SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: FECHADA POR MEDICAO EM PRODUCAO (13/12/2026) -- policies de escrita por empresa JA em vigor em `sst_riscos_ambientais`; nenhum codigo novo. `pg_policies` (schema public): `sst_riscos_ambientais_select` SELECT `authenticated` com `empresa_id IN (SELECT get_user_empresas(auth.uid()))`; `sst_riscos_ambientais_insert` INSERT WITH CHECK `pode_gerir_rh(empresa_id)`; `sst_riscos_ambientais_update` e `sst_riscos_ambientais_delete` com `pode_gerir_rh(empresa_id)`. Origem: `20261203210400_sst_riscos_ambientais_rls_por_empresa.sql` (+ `.verify.sql`), com `version = 20261203210400` **presente** em `supabase_migrations.schema_migrations`. NOTA: a dependencia citada na 160 ("Insert depende da migration da 159 aplicada") esta satisfeita em producao.
 - [x] **160** — Ligar cadastro, edição e exclusão de riscos ambientais na aba Riscos da SST — onda 4 — média — merge direto — depende de: 159
   - evidência: `sstRiscoService` + `useSstRiscos` (useGenericCrud) e CRUD completo em `SSTRiscosTab` (novo/editar/excluir + dialogo + estado de erro); `SSTRiscosTab.test.tsx` 6/6; regressao SST 55/57 (2 falhas herdadas de arquivo nao rastreado); tsc/eslint limpos. Insert depende da migration da 159 aplicada. Ver QA-160.
-- [ ] **161** — Criar as policies de escrita por empresa na tabela de programas de SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **161** — Criar as policies de escrita por empresa na tabela de programas de SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: FECHADA POR MEDICAO EM PRODUCAO (13/12/2026) -- policies de escrita por empresa JA em vigor em `sst_programas`; nenhum codigo novo. `pg_policies` (schema public): `sst_programas_select` SELECT `authenticated` com `empresa_id IN (SELECT get_user_empresas(auth.uid()))`; `sst_programas_insert` INSERT WITH CHECK `pode_gerir_rh(empresa_id)`; `sst_programas_update` e `sst_programas_delete` com `pode_gerir_rh(empresa_id)`. Origem: `20261203210300_sst_programas_rls_por_empresa.sql` (+ `.verify.sql`), com `version = 20261203210300` **presente** em `supabase_migrations.schema_migrations`. As tabelas irma?s `sst_incidentes` e `sst_extintores` tambem ja tem as 4 policies (`pode_gerir_pessoas`), vindas da `20261203220000_sst_incidentes_extintores_rls_por_empresa.sql`.
 - [x] **162** — Permitir cadastrar e editar programa de SST emitido fora do sistema na aba Programas — onda 4 — média — merge direto — depende de: 161
   - evidência: `sstProgramaService` + `useSstProgramas`; aba Programas ganha "Registrar programa" com upload no bucket `sst-programas` e editar/excluir so para `gerado_por` nulo; `SSTProgramasTab.test.tsx` 7/7; regressao SST 54/56 (2 herdadas); tsc/eslint limpos. Escrita depende da migration da 161 aplicada. Ver QA-162.
 - [x] **163** — Parar de afirmar quais NRs são obrigatórias para a empresa sem olhar o dado da empresa — onda 4 — média — merge direto — depende de: 160
