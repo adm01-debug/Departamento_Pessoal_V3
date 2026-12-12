@@ -94,3 +94,52 @@ Nada foi apagado: o conteúdo continua acessível no GitHub mesmo que a branch l
    (a referência do holerite passou a vir de `folha_itens`). Decidir: ligar na engine ou aposentar.
 2. `90` policies em `public` ainda com role `public` **fora** da lista de 6 tabelas coberta pela
    migration de PII — não é regressão, é o próximo lote da mesma classe de problema.
+## Triagem das refs arquivadas (696)
+
+Metodo: (1) ranquear por `git diff --numstat origin/main <ref>` ignorando lockfiles, `inventario/`,
+`docs/` e binarios; (2) para cada ref do topo, medir a linha de codigo (sem comentario) que **nao
+existe verbatim** na `main` (`grep -cFxf`); (3) auditar byte a byte e provar contra a `main` pela
+contraparte mais nova, pelo consumidor ou pelo comportamento.
+
+Amostra medida (40 refs, topo do ranking):
+
+| ref | linhas ausentes | arquivos |
+|---|---|---|
+| `claude/feat-integracao-muri-3way-261125-0030` | 48506 | 1484 |
+| `claude/chore-preserva-wip-medicao-muri-261124-1715` | 22505 | 343 |
+| `claude/feat-resgata-trabalho-muri-261124-1400` | 22674 | 959 |
+| `safety/pre-sync-20260907-ea354760` | 4983 | 15 |
+| `devin/1793220100-rescisao-modalidades-pagamento` | 97 | 3 |
+| `devin/1793220119-security-gaps` | 73 | 16 |
+| `devin/1793220008-s2200-admissao-fixes` | 42 | 2 |
+| `fix/sync-hardening-auditoria` | 25 | 3 |
+| `fix/e51-026-lote2` | 21 | 3 |
+
+Fatia de 32 refs logo abaixo do topo: 8486 linhas em 387 arquivos, quase todas dos 3 snapshots MURI;
+o resto da fatia fica entre 0 e 97 linhas (11 refs com 0).
+
+### Veredito por ref auditada
+
+- **3 snapshots MURI (Nov 24)**: superados. A `main` e mais nova e maior nas mesmas telas
+  (`DashboardExecutivoPage.tsx`: branch 2524 linhas contra 830 na `main`, que ja passou pela onda de
+  acessibilidade da #1134 em 07/12; `aria-*`/`role`/`sr-only` em 358 arquivos de `src/`). O snapshot
+  nao tem nenhum atributo de acessibilidade na tela do dashboard.
+- **`safety/pre-sync-20260907`**: 4823 das 4983 linhas sao `graphify-out/manifest.json` (gerado),
+  109 `deno.lock` e 16 `package-lock.json`.
+- **`fix/e51-026-lote2`**: trechos genericos de pagina (`AfastamentosPage`, `FaltasPage`,
+  `MedidasDisciplinaresPage`) reescritos depois; nada de regra de negocio.
+- **`fix/sync-hardening-auditoria`**: a `main` e **mais estrita** — `scripts/sync/autocommit-local.sh:117-121`
+  falha fechada com `RC=75` e o `SECRET_RE` da `main` cobre `.pgpass`, `.git-credentials` e
+  `*credentials*.json|yaml|env`, que a branch nao cobria.
+- **`devin/1793220100` (rescisao)**: os mesmos parametros de calculo ja existem em
+  `src/components/desligamentos/DesligamentoDetailSheet.tsx:75-78` (interface) e `:553-589` (card).
+- **`devin/1793220008` (admissao)**: contrato em PDF e S-2200 em
+  `src/components/admissoes/DetalhesAdmissaoDialog.tsx:47-51,676-704`; escape de HTML compartilhado em
+  `supabase/functions/_shared/escape.ts:5,117-118`.
+- **`devin/1793220119` (security gaps)**: `src/utils/fileSignature.ts` da `main` e superset (webp, heic
+  e dois helpers) e tem consumidor (`AfastamentoDocumentManager.tsx:14`, `uploadValidation.ts:1`);
+  Turnstile presente em `supabase/functions/auth-login/index.ts`; `upload-certificado` ja valida com zod.
+
+**Conclusao**: nenhuma ref no topo do ranking carrega trabalho perdido. A cauda (ate 97 linhas, 11 refs
+com zero) fica coberta pelo mesmo teste mecanico — e o que sobrar de valor aparece nas refs ja
+convertidas em PR (quadro acima).
