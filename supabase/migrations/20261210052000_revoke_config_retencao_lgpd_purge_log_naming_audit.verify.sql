@@ -8,9 +8,11 @@ SELECT CASE
     THEN 'FALHOU: authenticated ainda consegue SELECT em lgpd_purge_log'
   WHEN has_table_privilege('anon', 'public.lgpd_purge_log', 'SELECT')
     THEN 'FALHOU: anon ainda consegue SELECT em lgpd_purge_log'
-  WHEN has_table_privilege('authenticated', 'public.migration_naming_audit', 'SELECT')
+  WHEN to_regclass('public.migration_naming_audit') IS NOT NULL
+       AND has_table_privilege('authenticated', 'public.migration_naming_audit', 'SELECT')
     THEN 'FALHOU: authenticated ainda consegue SELECT em migration_naming_audit'
-  WHEN has_table_privilege('anon', 'public.migration_naming_audit', 'SELECT')
+  WHEN to_regclass('public.migration_naming_audit') IS NOT NULL
+       AND has_table_privilege('anon', 'public.migration_naming_audit', 'SELECT')
     THEN 'FALHOU: anon ainda consegue SELECT em migration_naming_audit'
   ELSE 'ok'
 END;

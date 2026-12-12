@@ -13,7 +13,6 @@
 --
 -- Fail-closed: se a constraint nao existir ao final, a migration aborta.
 
-BEGIN;
 
 ALTER TABLE public.esocial_eventos
   DROP CONSTRAINT IF EXISTS esocial_eventos_tipo_evento_formato;
@@ -36,5 +35,3 @@ BEGIN
   END IF;
 END;
 $qa036$;
-
-COMMIT;
