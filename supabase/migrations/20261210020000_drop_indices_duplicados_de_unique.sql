@@ -1,4 +1,4 @@
--- Etapa 234 do QA (DB-08 / TR-28, complemento): remove os 11 indices comuns de
+-- Etapa 234 do QA (DB-08 / TR-28, complemento): remove os 12 indices comuns de
 -- public cuja chave e IDENTICA a de um indice UNIQUE da mesma tabela.
 --
 -- POR QUE ESTA ETAPA EXISTE, E O QUE A ETAPA 233 DEIXOU PASSAR. A
@@ -81,4 +81,8 @@ DROP INDEX IF EXISTS public.idx_user_sessions_token;
 DROP INDEX IF EXISTS public.idx_verification_tokens_token;
 -- 11 webauthn_credentials (credential_id)           — fica webauthn_credentials_credential_id_key [UNIQUE]
 DROP INDEX IF EXISTS public.idx_webauthn_credentials_credential_id;
+-- 12 banco_horas_config (empresa_id) - fica uq_banco_horas_config_empresa [UNIQUE]
+--    Achado de 12/12/2026: chave identica (empresa_id), ambos btree e sem predicado,
+--    os dois com idx_scan = 0. Entrou porque o sidecar da clausula (c) o reprovava.
+DROP INDEX IF EXISTS public.idx_banco_horas_config_empresa_id;
 

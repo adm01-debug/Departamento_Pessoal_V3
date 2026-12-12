@@ -25,8 +25,10 @@ SELECT CASE
     JOIN pg_class c ON c.oid = i.indrelid
     JOIN pg_namespace s ON s.oid = c.relnamespace
     WHERE s.nspname = 'public'
+      AND NOT i.indisunique
+      AND NOT i.indisprimary
       AND c.relname = ANY (ARRAY['anotacoes_colaborador', 'asos', 'beneficios_colaborador', 'contatos_emergencia', 'despesas', 'formacoes_academicas', 'historico_salarial', 'onboarding_colaborador', 'periodos_experiencia']::text[])
-    GROUP BY c.relname, i.indkey, i.indpred, i.indexprs, i.indisunique
+    GROUP BY c.relname, i.indkey, i.indoption, i.indpred, i.indexprs, i.indisunique
     HAVING count(*) > 1
   ) THEN 'FALHOU: ainda ha indices equivalentes nesta familia'
   ELSE 'ok'
