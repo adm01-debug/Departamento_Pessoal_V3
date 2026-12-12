@@ -1,6 +1,12 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables, TablesInsert } from '@/integrations/supabase/types';
 import { loggerService } from './loggerService';
+import {
+  getMockAuditoriaPremiacoes,
+  getMockCampanhas,
+  getMockCenariosRoi,
+  getMockPagamentos,
+} from '@/mocks/premiacoesMock';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import {
   premiacaoRegraSchema,
@@ -49,6 +55,8 @@ export type CenarioROI = Omit<Tables<'premiacoes_roi_cenarios'>, 'configuracoes'
 export const premiacoesService = {
   async listarCampanhas(empresaId: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    const mock = getMockCampanhas();
+    if (mock) return mock as unknown as Tables<'premiacoes_campanhas'>[];
     let q = supabase.from('premiacoes_campanhas').select('*').order('created_at', { ascending: false });
     q = q.eq('empresa_id', empresaId);
     const { data, error } = await q;
@@ -103,6 +111,20 @@ export const premiacoesService = {
 
     const fetchPage = (offset: number) => q.order('id', { ascending: true }).range(offset, offset + PAGE - 1);
     type Page = Awaited<ReturnType<typeof fetchPage>>;
+
+    // Dataset fictício (dev + VITE_PREMIACOES_MOCK=true): evita que telas e
+    // testes dependam de premiacoes_pagamentos estar populada.
+    const mock = getMockPagamentos();
+    if (mock) {
+      let out = mock;
+      if (campanhaId) out = out.filter((p) => p.campanha_id === campanhaId);
+      if (periodo === PERIODO_SEM_DATA) out = out.filter((p) => !p.data_pagamento);
+      else if (periodo && /^\d{4}-\d{2}$/.test(periodo)) {
+        out = out.filter((p) => (p.data_pagamento ?? '').startsWith(periodo));
+      }
+      return out as unknown as NonNullable<Page['data']>;
+    }
+
     const rows: NonNullable<Page['data']> = [];
     for (let offset = 0; ; offset += PAGE) {
       const { data, error } = await fetchPage(offset);
@@ -290,6 +312,21 @@ export const premiacoesService = {
 
   async listarAuditoria(entidadeId?: string, empresaId?: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    const mock = getMockAuditoriaPremiacoes();
+    if (mock) {
+      // No dataset fictício não há RLS: todos os eventos pertencem à empresa
+      // mock, inclusive os de campanha/regra (na produção o filtro de tenant
+      // só alcança eventos de pagamento).
+      const campanhaIds = new Set((getMockCampanhas() ?? []).map((c) => c.id));
+      const pagamentoIds = new Set((getMockPagamentos() ?? []).map((p) => p.id));
+      const filtrados = mock.filter((aud) => {
+        if (entidadeId && aud.entidade_id !== entidadeId) return false;
+        if (aud.entidade_tipo === 'pagamento') return pagamentoIds.has(aud.entidade_id);
+        if (aud.entidade_tipo === 'campanha') return campanhaIds.has(aud.entidade_id);
+        return true;
+      });
+      return filtrados as unknown as Tables<'premiacoes_auditoria'>[];
+    }
     // premiacoes_auditoria é polimórfica (sem FK/coluna empresa_id): o embed
     // !inner via premiacoes_pagamentos nunca resolve. Query simples + filtro de
     // tenant no cliente pelos ids de pagamento da empresa.
@@ -353,6 +390,8 @@ export const premiacoesService = {
 
   async listarCenariosROI(empresaId: string): Promise<CenarioROI[]> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    const mock = getMockCenariosRoi();
+    if (mock) return mock as unknown as CenarioROI[];
     // Nota: premiacoes_roi_cenarios não tem coluna empresa_id (só user_id);
     // o isolamento é garantido pela RLS da tabela. Filtro removido (era inválido).
     const { data, error } = await supabase
