@@ -181,7 +181,7 @@
   {
    "arquivo": "e2e/authenticated/post-cutover-smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 92,
+   "linhas": 96,
    "testa": [],
    "casos": 4
   },

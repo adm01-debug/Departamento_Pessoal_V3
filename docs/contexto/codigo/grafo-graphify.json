@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: npm run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "b666a7f0598a095243ea8c351afc0a1d05cde7bd",
+ "commit_do_grafo": "2af9543f012f5693ff72d9441b4a08d9d5a94199",
  "grafo_atual": true,
  "nos": 36180,
- "arestas": 82213,
- "comunidades_total": 3349,
+ "arestas": 82220,
+ "comunidades_total": 3355,
  "relacoes": {
   "calls": 8281,
   "cites": 16,
@@ -16,8 +16,8 @@
   "defines": 175,
   "dynamic_import": 204,
   "extends": 7,
-  "imports": 18071,
-  "imports_from": 15567,
+  "imports": 18076,
+  "imports_from": 15569,
   "indexes": 2376,
   "indirect_call": 504,
   "inherits": 58,
@@ -29,7 +29,7 @@
   "triggers": 1039
  },
  "origem": {
-  "EXTRACTED": 79142,
+  "EXTRACTED": 79149,
   "INFERRED": 3071
  },
  "comunidades": [
@@ -472,6 +472,23 @@
   },
   {
    "id": 29,
+   "nome": "centralAuditoria.ts",
+   "nos": 122,
+   "callables": 82,
+   "arquivos": 14,
+   "exemplos_arquivos": [
+    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "src/components/__tests__/AuditoriaPonto.test.tsx",
+    "src/components/__tests__/centralAuditoria.test.ts",
+    "src/components/__tests__/pontoAuditoriaMock.test.ts",
+    "src/components/ponto/AuditoriaPonto.tsx",
+    "src/components/ponto/CentralAuditoriaCabecalho.tsx",
+    "src/components/ponto/CentralAuditoriaDetalhes.tsx",
+    "src/components/ponto/CentralAuditoriaFiltros.tsx"
+   ]
+  },
+  {
+   "id": 30,
    "nome": "DetalhesAdmissaoDialog.tsx",
    "nos": 121,
    "callables": 67,
@@ -488,7 +505,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 31,
    "nome": "auth.users",
    "nos": 121,
    "callables": 0,
@@ -498,7 +515,7 @@
    ]
   },
   {
-   "id": 31,
+   "id": 32,
    "nome": "enviar-esocial/index.ts",
    "nos": 120,
    "callables": 43,
@@ -515,7 +532,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 33,
    "nome": "bancoHorasComum.ts",
    "nos": 116,
    "callables": 90,
@@ -529,23 +546,6 @@
     "src/components/banco-horas/ExtratoBancoHoras.tsx",
     "src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
     "src/components/banco-horas/__tests__/bancoHoras.regra.test.ts"
-   ]
-  },
-  {
-   "id": 33,
-   "nome": "centralAuditoria.ts",
-   "nos": 115,
-   "callables": 77,
-   "arquivos": 13,
-   "exemplos_arquivos": [
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    "src/components/__tests__/centralAuditoria.test.ts",
-    "src/components/__tests__/pontoAuditoriaMock.test.ts",
-    "src/components/ponto/AuditoriaPonto.tsx",
-    "src/components/ponto/CentralAuditoriaCabecalho.tsx",
-    "src/components/ponto/CentralAuditoriaDetalhes.tsx",
-    "src/components/ponto/CentralAuditoriaFiltros.tsx",
-    "src/components/ponto/CentralAuditoriaKpis.tsx"
    ]
   },
   {
@@ -594,6 +594,23 @@
   },
   {
    "id": 37,
+   "nome": "PontoAdjustmentRequests.tsx",
+   "nos": 110,
+   "callables": 71,
+   "arquivos": 20,
+   "exemplos_arquivos": [
+    "docs/agentes/decisoes-e-gaps.md",
+    "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "src/components/__tests__/PontoCentralAjustesFiltros.test.tsx",
+    "src/components/__tests__/PontoCentralAjustesPainel.test.tsx",
+    "src/components/__tests__/PontoCentralAjustesTabelaSelecao.test.tsx",
+    "src/components/__tests__/centralAjustes.test.ts",
+    "src/components/dashboard/MetricCard.tsx",
+    "src/components/ponto/CentralAjustesBuscaFiltros.tsx"
+   ]
+  },
+  {
+   "id": 38,
    "nome": "auth.users",
    "nos": 110,
    "callables": 0,
@@ -603,7 +620,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 39,
    "nome": "useMovimentoReduzido",
    "nos": 109,
    "callables": 64,
@@ -620,7 +637,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 40,
    "nome": "PerformanceAuditTimeline.tsx",
    "nos": 106,
    "callables": 72,
@@ -637,24 +654,24 @@
    ]
   },
   {
-   "id": 40,
-   "nome": "PontoAdjustmentRequests.tsx",
-   "nos": 104,
-   "callables": 68,
-   "arquivos": 19,
+   "id": 41,
+   "nome": "formatDateLocalISO",
+   "nos": 105,
+   "callables": 74,
+   "arquivos": 24,
    "exemplos_arquivos": [
-    "docs/agentes/decisoes-e-gaps.md",
-    "src/components/__tests__/PontoAjusteDecisao.test.ts",
-    "src/components/__tests__/PontoCentralAjustesFiltros.test.tsx",
-    "src/components/__tests__/PontoCentralAjustesPainel.test.tsx",
-    "src/components/__tests__/PontoCentralAjustesTabelaSelecao.test.tsx",
-    "src/components/__tests__/centralAjustes.test.ts",
-    "src/components/dashboard/MetricCard.tsx",
-    "src/components/ponto/CentralAjustesBuscaFiltros.tsx"
+    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "package.json",
+    "src/components/__tests__/PontoAdjustmentRequests.test.tsx",
+    "src/components/__tests__/PontoGeofencingPainel.test.tsx",
+    "src/components/colaborador-detalhes/AfastamentosTab.tsx",
+    "src/components/ponto/PontoGeoMapa.tsx",
+    "src/components/ponto/PontoGeoRegistros.tsx",
+    "src/components/ponto/PontoGeofencingPainel.tsx"
    ]
   },
   {
-   "id": 41,
+   "id": 42,
    "nome": "ref_https",
    "nos": 104,
    "callables": 38,
@@ -671,7 +688,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
    "nome": "Onda 1 — Segurança e risco de perda de dado · 68 etapas · 16C / 31A / 18M / 3B · 52 com aprovação do dono",
    "nos": 103,
    "callables": 30,
@@ -688,7 +705,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 44,
    "nome": "snapshot.py",
    "nos": 95,
    "callables": 76,
@@ -698,7 +715,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 45,
    "nome": "FeriasPage.tsx",
    "nos": 95,
    "callables": 43,
@@ -715,7 +732,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 46,
    "nome": "AnaliticosDesempenho.tsx",
    "nos": 94,
    "callables": 60,
@@ -732,7 +749,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 47,
    "nome": "treinamentosDerivacoes.ts",
    "nos": 92,
    "callables": 63,
@@ -749,7 +766,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 48,
    "nome": "TrilhaAuditoriaDesligamentos.tsx",
    "nos": 91,
    "callables": 70,
@@ -763,7 +780,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 49,
    "nome": "makeChain",
    "nos": 91,
    "callables": 50,
@@ -780,7 +797,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 50,
    "nome": "gerar.mjs",
    "nos": 90,
    "callables": 19,
@@ -791,7 +808,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 51,
    "nome": "anon",
    "nos": 89,
    "callables": 1,
@@ -808,7 +825,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 52,
    "nome": "entradaGlobal.ts",
    "nos": 89,
    "callables": 35,
@@ -825,7 +842,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 53,
    "nome": "branch-hygiene-runtime.unit.mjs",
    "nos": 89,
    "callables": 58,
@@ -842,7 +859,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 54,
    "nome": "entradaCard",
    "nos": 88,
    "callables": 58,
@@ -859,7 +876,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 55,
    "nome": "turmasDerivacoes.ts",
    "nos": 88,
    "callables": 57,
@@ -876,7 +893,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 56,
    "nome": "colaboradorDetalhesService.ts",
    "nos": 86,
    "callables": 60,
@@ -890,7 +907,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 57,
    "nome": "AuditoriaTab.tsx",
    "nos": 85,
    "callables": 57,
@@ -904,7 +921,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 58,
    "nome": "analyticsComum.ts",
    "nos": 85,
    "callables": 57,
@@ -921,7 +938,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "nome": "LEVANTAMENTO_EXAUSTIVO_2026-11-29/README.md",
    "nos": 84,
    "callables": 0,
@@ -938,7 +955,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "nome": "requireRh",
    "nos": 83,
    "callables": 45,
@@ -955,7 +972,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 61,
    "nome": "scripts",
    "nos": 83,
    "callables": 0,
@@ -965,7 +982,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 62,
    "nome": "src/schemas/common.ts",
    "nos": 81,
    "callables": 26,
@@ -982,7 +999,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 63,
    "nome": "generate.py",
    "nos": 80,
    "callables": 66,
@@ -993,7 +1010,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 64,
    "nome": "beneficios.ts",
    "nos": 80,
    "callables": 47,
@@ -1007,23 +1024,6 @@
     "docs/qa/01-INVENTARIO.md",
     "docs/qa/04-PLANO.md",
     "src/calculators/__tests__/beneficios.test.ts"
-   ]
-  },
-  {
-   "id": 64,
-   "nome": "pontoGeofencing.ts",
-   "nos": 79,
-   "callables": 56,
-   "arquivos": 15,
-   "exemplos_arquivos": [
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    "package.json",
-    "src/components/__tests__/PontoGeoDistancia.test.tsx",
-    "src/components/__tests__/PontoGeofencingPainel.test.tsx",
-    "src/components/ponto/PontoGeoDistancia.tsx",
-    "src/components/ponto/PontoGeoMapa.tsx",
-    "src/components/ponto/PontoGeoRegistros.tsx",
-    "src/components/ponto/PontoGeofencingPainel.tsx"
    ]
   },
   {
@@ -1094,6 +1094,23 @@
   },
   {
    "id": 70,
+   "nome": "ferias",
+   "nos": 75,
+   "callables": 3,
+   "arquivos": 13,
+   "exemplos_arquivos": [
+    "PLANO_100.md",
+    "PLANO_50.md",
+    "docs/P2-037_TABELAS_DUPLICADAS_ANALISE.md",
+    "docs/agentes/banco-indices-2026-12-07.md",
+    "docs/agentes/catalogo-indices-2026-12.md",
+    "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-E-frontend-calculos-fluxos.md",
+    "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "docs/auditoria/estado/06-hooks-e-contextos.md"
+   ]
+  },
+  {
+   "id": 71,
    "nome": "pdiComum.ts",
    "nos": 74,
    "callables": 37,
@@ -1110,7 +1127,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 72,
    "nome": "tabelas/index.ts",
    "nos": 73,
    "callables": 20,
@@ -1127,7 +1144,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 73,
    "nome": "\"public\".\"user_empresas\"",
    "nos": 73,
    "callables": 0,
@@ -1137,7 +1154,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 74,
    "nome": "deepChain.ts",
    "nos": 72,
    "callables": 36,
@@ -1154,7 +1171,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 75,
    "nome": "\"public\".\"folhas_pagamento\"",
    "nos": 72,
    "callables": 0,
@@ -1164,7 +1181,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 76,
    "nome": "InscricoesPainel.tsx",
    "nos": 71,
    "callables": 46,
@@ -1181,30 +1198,13 @@
    ]
   },
   {
-   "id": 76,
+   "id": 77,
    "nome": "\"public\".\"audit_log_append_only\"",
    "nos": 71,
    "callables": 0,
    "arquivos": 1,
    "exemplos_arquivos": [
     "supabase/rebaseline/20260831_corrected_public.sql"
-   ]
-  },
-  {
-   "id": 77,
-   "nome": "ferias",
-   "nos": 70,
-   "callables": 3,
-   "arquivos": 12,
-   "exemplos_arquivos": [
-    "PLANO_100.md",
-    "PLANO_50.md",
-    "docs/P2-037_TABELAS_DUPLICADAS_ANALISE.md",
-    "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
-    "docs/agentes/banco-indices-2026-12-07.md",
-    "docs/agentes/catalogo-indices-2026-12.md",
-    "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
-    "docs/auditoria/estado/09-dados-e-migrations.md"
    ]
   },
   {
@@ -1226,18 +1226,16 @@
   },
   {
    "id": 79,
-   "nome": "nineBoxConsolidacao.ts",
+   "nome": "layoutMock/dados.ts",
    "nos": 70,
-   "callables": 46,
-   "arquivos": 7,
+   "callables": 34,
+   "arquivos": 5,
    "exemplos_arquivos": [
-    "docs/ninebox-mapa-fontes.md",
-    "docs/ninebox-plano-finalizacao.md",
-    "src/components/__tests__/CriacaoFeedbackIntegracao.test.ts",
-    "src/components/__tests__/NineBoxConsolidacao.test.tsx",
-    "src/components/__tests__/NineBoxElegibilidade.test.tsx",
-    "src/components/avaliacao/criacaoFeedback.ts",
-    "src/components/avaliacao/nineBoxConsolidacao.ts"
+    "docs/LEVANTAMENTO_FUNCIONALIDADES.md",
+    "docs/ponto-geofencing.md",
+    "docs/qa/03-ACHADOS.md",
+    "docs/qa/04-PLANO.md",
+    "src/mocks/layoutMock/dados.ts"
    ]
   }
  ],
@@ -2159,7 +2157,7 @@
   "docs/COMPONENTS.md": "UI Components",
   "docs/CONTRIBUTING.md": "Contribuindo",
   "docs/CONTRIBUTING_V15.md": "🤝 Guia de Contribuição - V15",
-  "docs/CUTOVER_10_DE_10.md": "AdminDiagnosticoMigracaoPage.tsx",
+  "docs/CUTOVER_10_DE_10.md": "HealthTrendCard.tsx",
   "docs/CUTOVER_VALIDACAO.md": "Checklist de Validação Pós-Cutover",
   "docs/DATABASE.md": "DATABASE",
   "docs/DEPLOY.md": "Guia de Deploy",
@@ -2188,7 +2186,7 @@
   "docs/INTEGRACOES.md": "Integracoes Externas - Sistema DP V18",
   "docs/INTEGRATION.md": "Integrações Disponíveis",
   "docs/INTEGRATIONS.md": "INTEGRATIONS",
-  "docs/LEVANTAMENTO_FUNCIONALIDADES.md": "layoutMock/dados.ts",
+  "docs/LEVANTAMENTO_FUNCIONALIDADES.md": "📦 MÓDULOS DO SISTEMA",
   "docs/LISTA_ARQUIVOS_PENDENTES_V13.md": "Testes de Components (280+ arquivos)",
   "docs/MAPA_API.md": "Central de Documentação — Sistema DP",
   "docs/MIGRATION.md": "v1.x para v2.x",
@@ -2366,7 +2364,7 @@
   "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-B1-plano-100-etapas.md": "3. Achados graves",
   "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-B2-planos-50-e-workflows.md": "autofix/run.mjs",
   "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-C-docs-produto.md": "esocialService.ts",
-  "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-E-frontend-calculos-fluxos.md": "afastamentos",
+  "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-E-frontend-calculos-fluxos.md": "ACHADOS (anexados incrementalmente)",
   "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-G-edge-functions.md": "metrics/index.ts",
   "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-H-infra-ci-observabilidade-testes.md": ".build",
   "docs/auditoria/LEVANTAMENTO_PENDENCIAS_2026-10-12/anexo-I-producao-e-varredura.md": "ACHADOS (anexados incrementalmente)",
@@ -2393,7 +2391,7 @@
   "docs/auditoria/REVISAO_POS_EXECUCAO_PLANO_50_2026-09-12.md": "processar-agendamentos/index.ts",
   "docs/auditoria/SIMULACAO_E_EXECUCAO_E51_2026-09-13.md": "auditoria/README.md",
   "docs/auditoria/SIMULACAO_PRE_EXECUCAO_2026-09-10.md": "auditoria/README.md",
-  "docs/auditoria/STORAGE_POLICIES_CANONICO_2026-12-03.md": "afastamentos",
+  "docs/auditoria/STORAGE_POLICIES_CANONICO_2026-12-03.md": "Estado canônico do Storage — buckets e policies de `storage.objects`",
   "docs/auditoria/VARREDURA_BRANCHES_E_LEDGER_2026-11-19.md": "Varredura de branches, PRs e ledger — 19/11/2026",
   "docs/auditoria/VEREDITOS_BRANCHES_RESGATE_2026-11-27.md": "useFeriasCursor.ts",
   "docs/auditoria/VEREDITOS_DESCARTES_RESGATE_2026-11-26.md": "Vereditos dos descartes do resgate — 2026-11-26",
@@ -2404,7 +2402,7 @@
   "docs/auditoria/estado/03-paginas-N-Z.md": "ESTADO_ATUAL.md",
   "docs/auditoria/estado/04-services-a-f.md": "beneficioService",
   "docs/auditoria/estado/05-services-g-z.md": "whatsappService.ts",
-  "docs/auditoria/estado/06-hooks-e-contextos.md": "afastamentos",
+  "docs/auditoria/estado/06-hooks-e-contextos.md": "3. Achados graves",
   "docs/auditoria/estado/07-componentes.md": "@tanstack/react-query",
   "docs/auditoria/estado/08-edge-functions.md": "external-db-bridge/index.ts",
   "docs/auditoria/estado/09-dados-e-migrations.md": "anon",
@@ -2416,7 +2414,7 @@
   "docs/auditoria/resgate/camada-de-aplicacao-de-training-images-edge-func.md": "PLANO_RESGATE_POR_AREA_2026-11-16.md",
   "docs/auditoria/resgate/desligamentos-organograma-e-dashboards.md": "App.tsx",
   "docs/auditoria/resgate/documentacao.md": "PLANO_RESGATE_POR_AREA_2026-11-16.md",
-  "docs/auditoria/resgate/dossie-do-colaborador.md": "afastamentos",
+  "docs/auditoria/resgate/dossie-do-colaborador.md": "PLANO_RESGATE_POR_AREA_2026-11-16.md",
   "docs/auditoria/resgate/hooks-services-e-lib.md": "queryClient.ts",
   "docs/auditoria/resgate/premiacoes-e-simulador-de-roi.md": "premiacoesComum.ts",
   "docs/auditoria/resgate/recrutamento-e-selecao.md": "PLANO_RESGATE_POR_AREA_2026-11-16.md",
@@ -2487,13 +2485,13 @@
   "docs/ninebox-verificacao-truncate.sql": "ninebox-verificacao-truncate.sql",
   "docs/pendencias/README.md": "docs/pendencias — Backlog Verificado",
   "docs/pendencias/_ordem.md": "Pendencias — Estado Verificado (backlog executável)",
-  "docs/ponto-geofencing.md": "layoutMock/dados.ts",
+  "docs/ponto-geofencing.md": "useCrescimentoBarras",
   "docs/prod-readiness.md": "metrics/index.ts",
   "docs/protegido/DESEMPENHO-LAYOUT-PROTEGIDO.md": "Nine-Box — Aprovação do gestor na interface (subaba \"Aguardando gestor\")",
   "docs/qa/00-RESUMO.md": "00 — Resumo para o dono",
   "docs/qa/01-INVENTARIO.md": "automation.mjs",
   "docs/qa/02-CENARIOS.md": "02 — Matriz de cenários por jornada",
-  "docs/qa/03-ACHADOS.md": "afastamentos",
+  "docs/qa/03-ACHADOS.md": "coletor.py",
   "docs/qa/04-PLANO.md": "backup-automatico/index.ts",
   "docs/qa/05-PROGRESSO.md": "Onda 2 — Fluxos principais quebrados",
   "docs/seguranca/MATRIZ_PAPEIS.md": "requireRh",
@@ -3055,7 +3053,7 @@
   "src/components/__tests__/AuditoriaDetalheDialog.test.tsx": "PerformanceAuditTimeline.tsx",
   "src/components/__tests__/AuditoriaEventoDialog.test.tsx": "AuditoriaTab.tsx",
   "src/components/__tests__/AuditoriaFeedback.test.tsx": "statusFeedback.ts",
-  "src/components/__tests__/AuditoriaPonto.test.tsx": "formatDateLocalISO",
+  "src/components/__tests__/AuditoriaPonto.test.tsx": "centralAuditoria.ts",
   "src/components/__tests__/AuditoriaTab.test.tsx": "AuditoriaAnimacao.test.tsx",
   "src/components/__tests__/BancoHorasCabecalho.test.tsx": "bancoHorasComum.ts",
   "src/components/__tests__/BancoHorasCards.test.tsx": "BancoHorasKpis.tsx",
@@ -3217,7 +3215,7 @@
   "src/components/__tests__/GuiasTable.test.tsx": "vitest",
   "src/components/__tests__/GuidedTour.test.tsx": "vitest",
   "src/components/__tests__/HeadcountOverviewCard.test.tsx": "O resultado que importa: os 15 vêm de UM único ref",
-  "src/components/__tests__/HealthTrendCard.test.tsx": "AdminDiagnosticoMigracaoPage.tsx",
+  "src/components/__tests__/HealthTrendCard.test.tsx": "HealthTrendCard.tsx",
   "src/components/__tests__/HistoricoContratosTab.test.tsx": "vitest",
   "src/components/__tests__/HistoricoFeedback.test.tsx": "CartaoFeedbackCanonico.tsx",
   "src/components/__tests__/HistoricoSalarialTab.test.tsx": "useColaboradorDetalhes.ts",
@@ -3317,9 +3315,9 @@
   "src/components/__tests__/PontoDashboardCards.test.tsx": "useMovimentoReduzido",
   "src/components/__tests__/PontoFluxoEntradasDica.test.tsx": "PontoFluxoEntradasDica.tsx",
   "src/components/__tests__/PontoGeoAnalytics.test.tsx": "vitest",
-  "src/components/__tests__/PontoGeoDistancia.test.tsx": "pontoGeofencing.ts",
+  "src/components/__tests__/PontoGeoDistancia.test.tsx": "PontoGeoDistancia.test.tsx",
   "src/components/__tests__/PontoGeoEstrutura.test.ts": "PontoGeoEstrutura.test.ts",
-  "src/components/__tests__/PontoGeofencingPainel.test.tsx": "pontoGeofencing.ts",
+  "src/components/__tests__/PontoGeofencingPainel.test.tsx": "formatDateLocalISO",
   "src/components/__tests__/PontoInconsistencyPanel.test.tsx": "PontoInconsistencyPanel.test.tsx",
   "src/components/__tests__/PontoLeaderboard.test.tsx": "PontoLeaderboard.test.tsx",
   "src/components/__tests__/PontoStreakCard.test.tsx": "vitest",
@@ -3396,7 +3394,7 @@
   "src/components/a/A": "cenarios.mjs",
   "src/components/achievements/Achievements": "ref_node_path",
   "src/components/admin/BackupHealthSection.tsx": "lucide-react",
-  "src/components/admin/HealthTrendCard.tsx": "AdminDiagnosticoMigracaoPage.tsx",
+  "src/components/admin/HealthTrendCard.tsx": "HealthTrendCard.tsx",
   "src/components/admin/UnifiedAuditSection.tsx": "@tanstack/react-query",
   "src/components/admin/__tests__/BackupHealthSection.test.tsx": "BackupHealthSection.test.tsx",
   "src/components/admin/__tests__/UnifiedAuditSection.test.tsx": "@testing-library/user-event",
@@ -3697,7 +3695,7 @@
   "src/components/desligamentos/AssinaturaRescisao.tsx": "react",
   "src/components/desligamentos/DesligamentoAtencaoBanner.tsx": "desligamentosDerivacoes.ts",
   "src/components/desligamentos/DesligamentoChecklist.tsx": "cn",
-  "src/components/desligamentos/DesligamentoDetailSheet.tsx": "desligamentoExcel.ts",
+  "src/components/desligamentos/DesligamentoDetailSheet.tsx": "desligamentosMock.ts",
   "src/components/desligamentos/DesligamentoFilters.tsx": "cn",
   "src/components/desligamentos/DesligamentoKPIs.tsx": "desligamentoExcel.ts",
   "src/components/desligamentos/DesligamentoStatusBadge.tsx": "desligamentosComum.ts",
@@ -3708,7 +3706,7 @@
   "src/components/desligamentos/TurnoverChart.tsx": "desligamentosDerivacoes.ts",
   "src/components/desligamentos/__tests__/AssinaturaRescisao.test.tsx": "@testing-library/user-event",
   "src/components/desligamentos/desligamentosComum.ts": "desligamentosComum.ts",
-  "src/components/desligamentos/desligamentosDerivacoes.ts": "desligamentosDerivacoes.ts",
+  "src/components/desligamentos/desligamentosDerivacoes.ts": "desligamentosMock.ts",
   "src/components/desligamentos/entradaCards.tsx": "cn",
   "src/components/desligamentos/index.ts": "cn",
   "src/components/desligamentos/trilhaComum.ts": "TrilhaAuditoriaDesligamentos.tsx",
@@ -3960,8 +3958,8 @@
   "src/components/ponto/PontoFechamentoCard.tsx": "useMovimentoReduzido",
   "src/components/ponto/PontoFluxoEntradasDica.tsx": "PontoFluxoEntradasDica.tsx",
   "src/components/ponto/PontoGeoAnalytics.tsx": "vitest",
-  "src/components/ponto/PontoGeoDistancia.tsx": "pontoGeofencing.ts",
-  "src/components/ponto/PontoGeoMapa.tsx": "pontoGeofencing.ts",
+  "src/components/ponto/PontoGeoDistancia.tsx": "PontoGeoDistancia.test.tsx",
+  "src/components/ponto/PontoGeoMapa.tsx": "formatDateLocalISO",
   "src/components/ponto/PontoGeoRegistros.tsx": "lucide-react",
   "src/components/ponto/PontoGeofencingPainel.tsx": "lucide-react",
   "src/components/ponto/PontoHorasSemanaCard.tsx": "useMovimentoReduzido",
@@ -4460,7 +4458,7 @@
   "src/hooks/__tests__/useStepUpMfa.test.tsx": "edgeFunctionsService.ts",
   "src/hooks/__tests__/useSyncedState.test.tsx": "vitest",
   "src/hooks/__tests__/useSystemHealth.test.ts": "useSystemHealth.test.ts",
-  "src/hooks/__tests__/useSystemHealthHistory.test.ts": "AdminDiagnosticoMigracaoPage.tsx",
+  "src/hooks/__tests__/useSystemHealthHistory.test.ts": "HealthTrendCard.tsx",
   "src/hooks/__tests__/useTabelasReferencia.test.ts": "useTabelasReferencia.ts",
   "src/hooks/__tests__/useToast.test.ts": "useToast.ts",
   "src/hooks/__tests__/useTodasEmpresas.test.ts": "vitest",
@@ -4579,7 +4577,7 @@
   "src/hooks/usePiiMask.ts": "react",
   "src/hooks/usePonto.ts": "useEmpresas",
   "src/hooks/usePontoDashboard.ts": "useEmpresas",
-  "src/hooks/usePontoGeofencing.ts": "pontoGeofencing.ts",
+  "src/hooks/usePontoGeofencing.ts": "formatDateLocalISO",
   "src/hooks/usePontoMelhorado.ts": "cn",
   "src/hooks/usePontoOffline.ts": "pontoOfflineService.ts",
   "src/hooks/usePontosAbertos.ts": "useEmpresas",
@@ -4600,7 +4598,7 @@
   "src/hooks/useStepUpMfa.ts": "edgeFunctionsService.ts",
   "src/hooks/useSyncedState.ts": "AfastamentosPage.tsx",
   "src/hooks/useSystemHealth.ts": "@tanstack/react-query",
-  "src/hooks/useSystemHealthHistory.ts": "AdminDiagnosticoMigracaoPage.tsx",
+  "src/hooks/useSystemHealthHistory.ts": "HealthTrendCard.tsx",
   "src/hooks/useTabelasReferencia.ts": "useTabelasReferencia.ts",
   "src/hooks/useToast.ts": "useToast.ts",
   "src/hooks/useTodasEmpresas.ts": "lucide-react",
@@ -4623,7 +4621,7 @@
   "src/integrations/supabase/index.ts": "@tanstack/react-query",
   "src/integrations/supabase/previewAuthStorage.ts": "previewAuthStorage.test.ts",
   "src/integrations/supabase/types.ts": "Tables",
-  "src/lib/__tests__/circuitBreaker.test.ts": "edgeFunctionsService.ts",
+  "src/lib/__tests__/circuitBreaker.test.ts": "CircuitBreaker",
   "src/lib/__tests__/csrf.test.ts": "useExportacaoDados.ts",
   "src/lib/__tests__/documentos.test.ts": "Onda 3 — Integridade de dados e regras de negócio · 57 etapas · 6C / 23A / 23M / 5B · 31 com aprovação do dono",
   "src/lib/__tests__/e2eBypassMfa.test.ts": "Onda 1 — Segurança e risco de perda de dado · 68 etapas · 16C / 31A / 18M / 3B · 52 com aprovação do dono",
@@ -4669,16 +4667,16 @@
   "src/lib/useTracing.ts": "useTracing.ts",
   "src/lib/utils.ts": "lucide-react",
   "src/main.tsx": "Onda 8 — Higiene: código morto, CI e observabilidade",
-  "src/mocks/__tests__/layoutMockAjustes.test.ts": "formatDateLocalISO",
+  "src/mocks/__tests__/layoutMockAjustes.test.ts": "PontoAdjustmentRequests.tsx",
   "src/mocks/__tests__/pontoFluxoMock.test.ts": "pontoFluxoMock.ts",
-  "src/mocks/__tests__/pontoGeoDistribuicao.test.ts": "pontoGeofencing.ts",
+  "src/mocks/__tests__/pontoGeoDistribuicao.test.ts": "formatDateLocalISO",
   "src/mocks/admissoesMock.ts": "admissoesMock.ts",
   "src/mocks/auditoriaMock.ts": "auditoriaMock.ts",
-  "src/mocks/calculadoraRescisaoMock.ts": "premiacoesMock.ts",
+  "src/mocks/calculadoraRescisaoMock.ts": "calculadoraRescisaoMock.ts",
   "src/mocks/colaboradoresMock.ts": "colaboradoresMock.ts",
   "src/mocks/dashboardMockData.ts": "dashboardMockData.ts",
   "src/mocks/desempenhoMock.ts": "desempenhoMock.ts",
-  "src/mocks/desligamentosMock.ts": "parseDateLocalISO",
+  "src/mocks/desligamentosMock.ts": "desligamentosMock.ts",
   "src/mocks/feriasPeriodosAquisitivosMock.ts": "formatDateLocalISO",
   "src/mocks/gestaoMock/__tests__/dados.test.ts": "postgrest.ts",
   "src/mocks/gestaoMock/dados.ts": "gestaoMock/dados.ts",
@@ -4692,7 +4690,7 @@
   "src/mocks/pesquisasClimaMock.ts": "PesquisasClimaPage",
   "src/mocks/pontoAuditoriaMock.ts": "centralAuditoria.ts",
   "src/mocks/pontoFluxoMock.ts": "pontoFluxoMock.ts",
-  "src/mocks/pontoGeoMock.ts": "pontoGeofencing.ts",
+  "src/mocks/pontoGeoMock.ts": "formatDateLocalISO",
   "src/mocks/premiacoesMock.ts": "premiacoesMock.ts",
   "src/mocks/recrutamentoMock.ts": "recrutamentoMock.ts",
   "src/mocks/treinamentosMock.ts": "treinamentosMock.ts",
@@ -4701,7 +4699,7 @@
   "src/pages/AdminAsoWorkflowPage.tsx": "button.tsx",
   "src/pages/AdminCatPage.tsx": "button.tsx",
   "src/pages/AdminClinicasPartnersPage.tsx": "button.tsx",
-  "src/pages/AdminDiagnosticoMigracaoPage.tsx": "AdminDiagnosticoMigracaoPage.tsx",
+  "src/pages/AdminDiagnosticoMigracaoPage.tsx": "edgeFunctionsService.ts",
   "src/pages/AdminEpisFichasPage.tsx": "button.tsx",
   "src/pages/AdminExtintoresPage.tsx": "button.tsx",
   "src/pages/AdminIdempotenciaPage.tsx": "lucide-react",
@@ -4733,7 +4731,7 @@
   "src/pages/CargosPage.tsx": "button.tsx",
   "src/pages/CentrosCustoPage.tsx": "useEmpresas",
   "src/pages/CienciaMedidaPage.tsx": "lucide-react",
-  "src/pages/ColaboradorDetalhesPage.tsx": "useEmpresas",
+  "src/pages/ColaboradorDetalhesPage.tsx": "formatDateLocalISO",
   "src/pages/ColaboradorFormPage.tsx": "lucide-react",
   "src/pages/ColaboradoresPage.tsx": "useEmpresas",
   "src/pages/ComunicacaoInternaPage.tsx": "useEmpresas",
@@ -4871,7 +4869,7 @@
   "src/pages/__tests__/SegurosVidaPage.test.tsx": "SegurosVidaPage.test.tsx",
   "src/pages/__tests__/UsuariosPage.test.tsx": "@testing-library/user-event",
   "src/pages/__tests__/ValesPage.test.tsx": "@testing-library/user-event",
-  "src/pages/__tests__/adminCatEdicao.test.ts": "formatDateLocalISO",
+  "src/pages/__tests__/adminCatEdicao.test.ts": "adminCatEdicao.ts",
   "src/pages/__tests__/adminOperacao-dlq-096.test.ts": "ref_node_path",
   "src/pages/__tests__/colaboradorFormSchema-cpf.test.ts": "ColaboradorFormPage.test.tsx",
   "src/pages/__tests__/colaboradorPayload.test.ts": "colaboradorPayload.test.ts",
@@ -4879,7 +4877,7 @@
   "src/pages/__tests__/estado-erro-telas-rh.test.tsx": "useEmpresas",
   "src/pages/__tests__/folhaResumo.test.ts": "folhaResumo.ts",
   "src/pages/admin/Admin": "ref_node_path",
-  "src/pages/adminCatEdicao.ts": "formatDateLocalISO",
+  "src/pages/adminCatEdicao.ts": "adminCatEdicao.ts",
   "src/pages/colaboradorFormSchema.ts": "ColaboradorFormPage.test.tsx",
   "src/pages/colaboradorPayload.ts": "colaboradorPayload.test.ts",
   "src/pages/folhaResumo.ts": "folhaResumo.ts",
@@ -4969,7 +4967,7 @@
   "src/services/__tests__/contratacaoService.test.ts": "deepChain.ts",
   "src/services/__tests__/contratacaoService.xss.test.ts": "sanitizeHtml.ts",
   "src/services/__tests__/contratoService.test.ts": "deepChain.ts",
-  "src/services/__tests__/contratoTemplateService.test.ts": "parseDateLocalISO",
+  "src/services/__tests__/contratoTemplateService.test.ts": "contratoTemplateService.test.ts",
   "src/services/__tests__/controleAcessoService.test.ts": "makeChain",
   "src/services/__tests__/departamentoService.strict.test.ts": "supabaseMock.ts",
   "src/services/__tests__/departamentoService.test.ts": "BaseService",
@@ -5230,7 +5228,7 @@
   "src/utils/__tests__/piiMask.test.ts": "PontoLeaderboard.test.tsx",
   "src/utils/__tests__/pontoDuracao.test.ts": "PontoAcoesCards.test.tsx",
   "src/utils/__tests__/pontoEquipe.test.ts": "useMovimentoReduzido",
-  "src/utils/__tests__/pontoGeofencing.test.ts": "pontoGeofencing.ts",
+  "src/utils/__tests__/pontoGeofencing.test.ts": "formatDateLocalISO",
   "src/utils/__tests__/postgrestSearch.test.ts": "afastamentoService.ts",
   "src/utils/__tests__/regrasSolicitacaoFerias.test.ts": "regrasSolicitacaoFerias.ts",
   "src/utils/__tests__/rescisaoCalc.test.ts": "rescisaoService.ts",
@@ -5250,7 +5248,7 @@
   "src/utils/comunicadoFeriasColetivasPDF.ts": "useGerarComunicadoColetivas.ts",
   "src/utils/csv.ts": "trilhaAcessoPiiService.ts",
   "src/utils/cursorPagination.ts": "cursorPagination.ts",
-  "src/utils/dateLocal.ts": "formatDateLocalISO",
+  "src/utils/dateLocal.ts": "DetalhesAdmissaoDialog.tsx",
   "src/utils/desligamentoExcel.ts": "desligamentoExcel.ts",
   "src/utils/documentFileType.ts": "documentFileType.ts",
   "src/utils/esocialEventosSST.ts": "esocialService.ts",
@@ -5285,7 +5283,7 @@
   "src/utils/piiMask.ts": "PontoLeaderboard.test.tsx",
   "src/utils/pontoDuracao.ts": "PontoAcoesCards.test.tsx",
   "src/utils/pontoEquipe.ts": "useMovimentoReduzido",
-  "src/utils/pontoGeofencing.ts": "pontoGeofencing.ts",
+  "src/utils/pontoGeofencing.ts": "PontoGeoDistancia.test.tsx",
   "src/utils/postgrestSearch.ts": "afastamentoService.ts",
   "src/utils/regrasSolicitacaoFerias.ts": "regrasSolicitacaoFerias.ts",
   "src/utils/rescisaoCalc.ts": "rescisaoService.ts",
@@ -5307,7 +5305,7 @@
   "supabase/baseline/20260831_canonical/canonical_cron_data.sql": "canonical_cron_data.sql",
   "supabase/baseline/20260831_canonical/canonical_cron_schema.sql": "canonical_cron_schema.sql",
   "supabase/baseline/20260831_canonical/canonical_roles.sql": "canonical_roles.sql",
-  "supabase/baseline/20260831_canonical/canonical_schema.sql": "\"public\".\"audit_log_append_only\"",
+  "supabase/baseline/20260831_canonical/canonical_schema.sql": "\"public\".\"esocial_eventos\"",
   "supabase/baseline/20260831_canonical/canonical_storage_schema.sql": "canonical_storage_schema.sql",
   "supabase/baseline/20260831_canonical/local_storage_compat.sql": "local_storage_compat.sql",
   "supabase/baseline/20260831_canonical/post_restore_acl.sql": "post_restore_acl.sql",
@@ -5447,7 +5445,7 @@
   "supabase/functions/calcular-ferias/config.ts": "calcular-ferias/config.ts",
   "supabase/functions/calcular-ferias/index.ts": "contract.ts",
   "supabase/functions/calcular-folha/config.ts": "calcular-folha/config.ts",
-  "supabase/functions/calcular-folha/e2e_concorrencia.test.ts": "gestaoMock/dados.ts",
+  "supabase/functions/calcular-folha/e2e_concorrencia.test.ts": "calcular-folha/e2e_concorrencia.test.ts",
   "supabase/functions/calcular-folha/holerites.test.ts": "ref_https",
   "supabase/functions/calcular-folha/index.test.ts": "enviar-esocial/index.ts",
   "supabase/functions/calcular-folha/index.ts": "enviar-esocial/index.ts",
@@ -5551,7 +5549,7 @@
   "supabase/functions/importacao/resultado.test.ts": "importacao/index.ts",
   "supabase/functions/importacao/resultado.ts": "importacao/index.ts",
   "supabase/functions/ingest-ponto-rep/index.ts": "ingest-ponto-rep/logica.ts",
-  "supabase/functions/ingest-ponto-rep/logica.test.ts": "ferias",
+  "supabase/functions/ingest-ponto-rep/logica.test.ts": "Auditoria — estrutura do banco do Ponto AtecSoft (Firebird)",
   "supabase/functions/ingest-ponto-rep/logica.ts": "ingest-ponto-rep/logica.ts",
   "supabase/functions/integracao/erro_259_test.ts": "ref_https",
   "supabase/functions/integracao/index.ts": "contract.ts",
@@ -7141,7 +7139,7 @@
   "supabase/seeds/sindicatos_seed.sql": "sindicatos_seed.sql",
   "supabase/seeds/tabelas_inss_seed.sql": "tabelas_inss_seed.sql",
   "supabase/tests/ferias_embed_test.ts": "ref_https",
-  "supabase/tests/migration_consistency.test.ts": "anon",
+  "supabase/tests/migration_consistency.test.ts": "migration_consistency.test.ts",
   "supabase/tests/plano100/00_setup_stubs.sql": "00_setup_stubs.sql",
   "supabase/tests/plano100/20_asserts.sql": "20_asserts.sql",
   "supabase/tests/storage_documentos_tenant_isolation.test.ts": "Onda 1 — Segurança e risco de perda de dado",

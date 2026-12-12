@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1855,
- "arestas": 8311,
+ "arestas": 8313,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -245,7 +245,6 @@
   "src/mocks/gestaoMock/index.ts",
   "src/mocks/layoutMock/index.ts",
   "src/mocks/pontoFluxoMock.ts",
-  "src/mocks/premiacoesMock.ts",
   "src/mocks/recrutamentoMock.ts",
   "src/schemas/ponto.ts",
   "src/services/automacaoService.ts",

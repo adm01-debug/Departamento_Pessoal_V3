@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b666a7f0598a095243ea8c351afc0a1d05cde7bd` (2026-12-11T22:52:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2af9543f012f5693ff72d9441b4a08d9d5a94199` (2026-12-11T23:39:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5231 |
 | arquivos_codigo | 3001 |
-| linhas_codigo | 581508 |
+| linhas_codigo | 581572 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -424,7 +424,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36180 nós · 82213 arestas · 3349 comunidades · grafo do commit `b666a7f0`
+- 36180 nós · 82220 arestas · 3355 comunidades · grafo do commit `2af9543f`
 - comunidades maiores: lucide-react (584), button.tsx (532), 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (456), cn (453), useEmpresas (438), vitest (371), ref_node_fs (366), contract.ts (289), App.tsx (262), ref_node_path (227)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `2af9543` fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)
 - 2026-12-11 `b666a7f` fix(e2e): healthcheck por GET, dataset de premiações e papéis determinísticos (#1435)
 - 2026-12-11 `87e264a` fix(bridge): admite as 3 RPCs que a tela de telemetria e a avaliacao ja chamam (#1433)
 - 2026-12-11 `c1e10ea` test(folha): handler testavel na calcular-folha e QA-062 nos testes Deno (#1429)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `1a6c7a8` fix(seguranca): fecha 23 rotas de gestao que estavam abertas a qualquer usuario logado (#1412)
 - 2026-12-11 `53d0805` chore(ci): roda o teste de CORS da bridge no CI e aperta o orcamento de JS (#1374)
 - 2026-12-11 `99cec24` fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)
-- 2026-12-11 `43cdd6c` fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

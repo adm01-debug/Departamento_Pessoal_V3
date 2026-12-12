@@ -7051,7 +7051,8 @@
    "src/hooks/useMountEffects.ts",
    "src/hooks/useSystemHealthHistory.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/circuitBreaker.ts"
+   "src/lib/circuitBreaker.ts",
+   "src/services/edgeFunctionsService.ts"
   ],
   "src/pages/AdminEpisFichasPage.tsx": [
    "src/components/layout/PageHeader.tsx",
@@ -9825,6 +9826,7 @@
   "src/services/premiacoesService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/mocks/premiacoesMock.ts",
    "src/schemas/validate.ts",
    "src/schemas/workflowsPremiacoesCnab.ts",
    "src/services/loggerService.ts"

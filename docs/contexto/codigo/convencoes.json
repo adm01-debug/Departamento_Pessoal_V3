@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)",
    "fix(e2e): healthcheck por GET, dataset de premiações e papéis determinísticos (#1435)",
    "fix(bridge): admite as 3 RPCs que a tela de telemetria e a avaliacao ja chamam (#1433)",
    "test(folha): handler testavel na calcular-folha e QA-062 nos testes Deno (#1429)",
-   "chore(auditoria): resgata cobertura eSocial, fail-closed dos selos e acoes legadas do audit log (#1427)",
-   "fix(seguranca): atalho mobile de folha respeita a matriz de permissoes (#1426)"
+   "chore(auditoria): resgata cobertura eSocial, fail-closed dos selos e acoes legadas do audit log (#1427)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

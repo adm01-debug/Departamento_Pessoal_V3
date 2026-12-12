@@ -3718,7 +3718,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "usado_por_modulos": [
     "components/convenios",
     "components/dashboard",
@@ -5001,7 +5001,7 @@
     "premiacoesService"
    ],
    "export_default": null,
-   "linhas": 417,
+   "linhas": 456,
    "tabelas": [
     "notificacoes",
     "premiacoes_auditoria",

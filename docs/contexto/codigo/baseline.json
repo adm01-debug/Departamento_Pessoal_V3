@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b666a7f0598a095243ea8c351afc0a1d05cde7bd",
+  "commit": "2af9543f012f5693ff72d9441b4a08d9d5a94199",
   "branch": "main",
-  "data_commit": "2026-12-11T22:52:10-03:00",
+  "data_commit": "2026-12-11T23:39:08-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "2af9543",
+    "data": "2026-12-11",
+    "assunto": "fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)"
+   },
    {
     "sha": "b666a7f",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "424ca09",
     "data": "2026-12-11",
     "assunto": "fix(dp): repara afastamento/telemetria/buckets ausentes apesar do ledger (resgate #1334) (#1405)"
-   },
-   {
-    "sha": "431e9d6",
-    "data": "2026-12-11",
-    "assunto": "fix(folha): bloqueio pos-pagamento + rubricas canonicas + banco de horas (RN-15/16/23) + corrige referencia fantasma no "
    }
   ],
-  "arquivos_mudados_7d": 1655,
+  "arquivos_mudados_7d": 1658,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5231,
   "arquivos_codigo": 3001,
-  "linhas_codigo": 581508,
+  "linhas_codigo": 581572,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -356,7 +356,7 @@
   },
   "e2e/authenticated": {
    "arquivos": 23,
-   "linhas": 2415
+   "linhas": 2419
   },
   "e2e/authenticated-non-admin": {
    "arquivos": 1,
@@ -1360,7 +1360,7 @@
   },
   "src/pages": {
    "arquivos": 184,
-   "linhas": 64286
+   "linhas": 64307
   },
   "src/providers": {
    "arquivos": 6,
@@ -1372,7 +1372,7 @@
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 50850
+   "linhas": 50889
   },
   "src/setupTests.ts": {
    "arquivos": 1,

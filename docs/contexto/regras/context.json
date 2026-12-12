@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b666a7f0598a095243ea8c351afc0a1d05cde7bd",
+  "sha": "2af9543f012f5693ff72d9441b4a08d9d5a94199",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 01:58 UTC",
+  "generated_at": "2026-12-12 02:47 UTC",
   "files_total": 5249,
   "code_files": 4542,
-  "code_lines": 673122
+  "code_lines": 673186
  },
  "version": "1.3.2",
- "facts_hash": "465ca02af02956ad",
+ "facts_hash": "0df202759fd1e75d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -95360,10 +95360,11 @@
      "get_security_alerts_summary",
      "get_user_roles",
      "log_frontend_error",
+     "registrar_auditoria",
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 72
+    "deps_count": 77
    },
    {
     "path": "",
@@ -103794,7 +103795,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 268
+    "deps_count": 269
    },
    {
     "path": "",
@@ -111140,7 +111141,7 @@
   {
    "module": "e2e",
    "files": 37,
-   "lines": 3406,
+   "lines": 3410,
    "tables": [
     "colaboradores",
     "empresas",
@@ -112339,7 +112340,7 @@
   {
    "module": "src/pages",
    "files": 184,
-   "lines": 64286,
+   "lines": 64307,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -112735,7 +112736,7 @@
   {
    "module": "src/services",
    "files": 242,
-   "lines": 50850,
+   "lines": 50889,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -136322,6 +136323,10 @@
    {
     "file": "src/services/premiacoesService.ts",
     "text": "* Lança um rascunho (rascunho → ativo). 0 linhas = não é rascunho desta empresa ou sem permissão. */"
+   },
+   {
+    "file": "src/services/premiacoesService.ts",
+    "text": "mock, inclusive os de campanha/regra (na produção o filtro de tenant"
    },
    {
     "file": "src/services/pushNotificationService.ts",
@@ -177941,6 +177946,12 @@
     "file": "src/pages/AdminDiagnosticoMigracaoPage.tsx",
     "field": "status",
     "value": "fail",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+    "field": "status",
+    "value": "ok",
     "kind": "escreve"
    },
    {
@@ -303316,7 +303327,7 @@
   },
   "e2e/authenticated/post-cutover-smoke.spec.ts": {
    "path": "e2e/authenticated/post-cutover-smoke.spec.ts",
-   "lines": 92,
+   "lines": 96,
    "is_test": true,
    "temporal": [
     "await expect(page).not.toHaveURL(/\\/login/, { timeout: 10_000 });",
@@ -357010,7 +357021,7 @@
   },
   "src/pages/AdminDiagnosticoMigracaoPage.tsx": {
    "path": "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-   "lines": 397,
+   "lines": 418,
    "exports": [
     "function AdminDiagnosticoMigracaoPage"
    ],
@@ -357095,6 +357106,11 @@
     {
      "field": "status",
      "value": "fail",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
      "kind": "escreve"
     },
     {
@@ -370699,7 +370715,7 @@
   },
   "src/services/premiacoesService.ts": {
    "path": "src/services/premiacoesService.ts",
-   "lines": 417,
+   "lines": 456,
    "exports": [
     "const PERIODO_SEM_DATA",
     "interface CenarioROIInput",
@@ -370859,7 +370875,8 @@
     }
    ],
    "rule_comments": [
-    "* Lança um rascunho (rascunho → ativo). 0 linhas = não é rascunho desta empresa ou sem permissão. */"
+    "* Lança um rascunho (rascunho → ativo). 0 linhas = não é rascunho desta empresa ou sem permissão. */",
+    "mock, inclusive os de campanha/regra (na produção o filtro de tenant"
    ],
    "pagination": [
     "1"
@@ -400183,10 +400200,21 @@
   }
  },
  "git": {
-  "sha": "b666a7f0598a095243ea8c351afc0a1d05cde7bd",
+  "sha": "2af9543f012f5693ff72d9441b4a08d9d5a94199",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "2af9543",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): dataset de premiações ligado ao service e sonda de healthcheck por GET (#1437)",
+    "files": [
+     "e2e/authenticated/post-cutover-smoke.spec.ts",
+     "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+     "src/services/premiacoesService.ts"
+    ]
+   },
    {
     "sha": "b666a7f",
     "date": "2026-12-11",
@@ -400576,27 +400604,28 @@
      "supabase/migrations/20261209220000_revoke_truncate_anon_authenticated.sql",
      "supabase/migrations/20261209220000_revoke_truncate_anon_authenticated.verify.sql"
     ]
-   },
-   {
-    "sha": "d39a031",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(lgpd): rpc_colaboradores_rh registra o acesso a PII no servidor (QA-056a) (#1406)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.sql",
-     "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    9
+    8
    ],
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "e2e/authenticated/post-cutover-smoke.spec.ts",
+    1
+   ],
+   [
+    "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+    1
+   ],
+   [
+    "src/services/premiacoesService.ts",
+    1
    ],
    [
     "e2e/authenticated/ninebox-aprovacao.spec.ts",
@@ -400656,18 +400685,6 @@
    ],
    [
     "scripts/audit-edge-audit-log-contract.mjs",
-    1
-   ],
-   [
-    "scripts/smoke-hash-triggers.mjs",
-    1
-   ],
-   [
-    "scripts/tests/db-audit-fail-closed.sh",
-    1
-   ],
-   [
-    "src/services/__tests__/medidasDisciplinaresService.test.ts",
     1
    ]
   ]
