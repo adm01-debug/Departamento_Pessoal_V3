@@ -33,6 +33,9 @@ const BodySchema = z.object({
   // Quando informado, o resultado é persistido na solicitação de férias
   // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2).
   ferias_id: z.string().uuid().optional(),
+  // Etapa 128: quando a tela informa o periodo, ele manda (ela prioriza o mais
+  // antigo com saldo, que justamente e o vencido).
+  periodo_aquisitivo_id: z.string().uuid().optional(),
 }).refine((d) => d.dias_ferias + d.dias_abono <= 30, {
   message: 'Soma de férias + abono não pode exceder 30 dias',
   path: ['dias_abono'],
@@ -70,7 +73,7 @@ Deno.serve(async (req) => {
 
     const parsed = BodySchema.safeParse(raw);
     if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
-    const { salario_base, dias_abono, dependentes_irrf, colaborador_id, empresa_id, competencia, ferias_id } = parsed.data;
+    const { salario_base, dias_abono, dependentes_irrf, colaborador_id, empresa_id, competencia, ferias_id, periodo_aquisitivo_id } = parsed.data;
     let { dias_ferias } = parsed.data;
 
     const admin = createClient(supabaseUrl, serviceKey, {
@@ -124,13 +127,23 @@ Deno.serve(async (req) => {
     // `periodos_aquisitivos.em_dobra` — aqui só se lê a flag, nunca se recalcula a data.
     let emDobra = false;
     if (colaborador_id) {
-      const { data: pa } = await admin
+      // O periodo informado pela tela manda: ela prioriza o mais antigo com saldo,
+      // que e o vencido (o unico que gera dobra). Ler sempre o "mais recente"
+      // devolvia em_dobra = false justamente no caso em que a dobra e devida,
+      // porque o periodo aberto no ano corrente nunca esta vencido.
+      const periodoQuery = admin
         .from('periodos_aquisitivos')
-        .select('dias_direito, faltas_periodo, data_inicio, data_fim, em_dobra')
-        .eq('colaborador_id', colaborador_id)
-        .order('data_inicio', { ascending: false })
-        .limit(1)
-        .maybeSingle();
+        .select('dias_direito, faltas_periodo, data_inicio, data_fim, em_dobra');
+      const { data: pa } = periodo_aquisitivo_id
+        ? await periodoQuery
+            .eq('id', periodo_aquisitivo_id)
+            .eq('colaborador_id', colaborador_id)
+            .maybeSingle()
+        : await periodoQuery
+            .eq('colaborador_id', colaborador_id)
+            .order('data_inicio', { ascending: false })
+            .limit(1)
+            .maybeSingle();
       if (pa) {
         diasDireito = Number((pa as Record<string, unknown>).dias_direito) || null;
         faltasPeriodo = Number((pa as Record<string, unknown>).faltas_periodo) || 0;
