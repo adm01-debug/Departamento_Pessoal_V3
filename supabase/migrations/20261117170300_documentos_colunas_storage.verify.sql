@@ -41,9 +41,12 @@ SELECT CASE WHEN (
      AND a.attname = 'url' AND a.attnum > 0 AND NOT a.attisdropped
 ) THEN 'ok' ELSE 'FALHOU' END;
 
--- 5. GUARDA: os buckets NAO foram alterados por esta migration — nenhuma
---    restricao de mime type entrou (ver o cabecalho do .sql).
+-- 5. GUARDA: esta migration nao mexeu em restricao de upload. O bucket
+--    `documentos-colaboradores` continua sem allowlist. O bucket `documentos`
+--    TEM allowlist hoje (application/pdf, imagens, docx/xlsx/csv/plain/html),
+--    mas ela veio de mudanca POSTERIOR, fora desta migration -- por isso o
+--    assert nao a inclui: reprovar aqui acusaria a migration errada.
 SELECT CASE WHEN (
   SELECT bool_and(allowed_mime_types IS NULL)
-    FROM storage.buckets WHERE id IN ('documentos', 'documentos-colaboradores')
+    FROM storage.buckets WHERE id = 'documentos-colaboradores'
 ) THEN 'ok' ELSE 'FALHOU' END;
