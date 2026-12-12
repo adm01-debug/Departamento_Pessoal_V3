@@ -599,6 +599,7 @@ jobs:
                       20261211230000_filtros_salvos_regra_do_padrao.sql \
                       20261210051000_trigger_detectar_fraude_ponto.sql \
                       20261211240000_login_anomalies_security_invoker.sql \
+                      20260912141000_versiona_orfas_dp_tabelas_views.sql \
                       20261212021500_revoke_execute_trigger_profiles.sql
           do
             version="${migration%%_*}"

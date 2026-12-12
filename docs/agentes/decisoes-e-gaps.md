@@ -1523,9 +1523,9 @@ logo as tres migrations sao no-op no canonico:
 endurecida (somente-leitura, `transaction_read_only`) em `20261210233000_mcp_query_sql_somente_leitura.sql:45`,
 que roda depois e substitui. Trazer a versao antiga so reintroduziria o corpo permissivo no historico.
 
-**O que falta depois deste PR (regra 8).** As tres migrations precisam entrar na lista fechada do
-`canonical-migrations.yml` para rodar no fluxo de producao. Como sao no-op no canonico, a ordem segura e:
-merge deste PR, depois insercao na lista fechada em PR proprio com `mode=validate` na `main`.
+**Lista fechada (regra 8).** Este PR tambem insere as tres na lista fechada do `canonical-migrations.yml`,
+entao o merge ja as enfileira para o proximo `mode=apply` da `main`. Como sao no-op no canonico (todos os
+objetos medidos ao vivo ja existem), nao ha risco de drift: o valor delas e o replay em banco novo/preview.
 ### Consolidacao: tres PRs concorrentes, um so com o melhor de cada
 
 O resgate de `20261209200000` existia em **duas versoes divergentes** em branches de agentes
