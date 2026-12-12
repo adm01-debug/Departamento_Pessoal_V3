@@ -510,6 +510,23 @@ jobs:
           #    rls_auto_enable, purgar_ferias_reconciliacao_logs_antigos).
           #  Corpo das funcoes conferido md5 x md5 contra pg_proc do canônico.
           #
+          #
+          # LOTE 13/12/2026 ? espelho de ponto (etapa 308 / CEN-24 e CEN-25):
+          #  - 20261212070000_espelho_ponto_revogacao_automatica: o espelho
+          #    assinado n?o valia como prova porque nada acontecia quando uma
+          #    batida da compet?ncia mudava depois da assinatura. Cria
+          #    fn_revogar_espelho_ao_alterar_batida() + gatilho AFTER
+          #    INSERT/UPDATE/DELETE em batidas_ponto: revoga (n?o bloqueia ? o
+          #    ajuste de ponto ? fluxo leg?timo) o espelho da compet?ncia,
+          #    registrando o motivo em ponto_espelhos_revogacoes. Solta o NOT
+          #    NULL de revogado_por_user_id porque a sincroniza??o offline e o
+          #    coletor REP gravam com service_role, onde auth.uid() ? NULL ?
+          #    sem isso o INSERT falharia dentro do gatilho e derrubaria a
+          #    grava??o da batida. Medido ao vivo em 13/12/2026:
+          #    ponto_espelhos_assinados com 0 linhas e nenhum dos 12 gatilhos de
+          #    batidas_ponto ligado ? assinatura. Testado em PG16 (8 cen?rios,
+          #    incluindo o caso sem usu?rio autenticado).
+          #
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -603,7 +620,8 @@ jobs:
                       20260912141000_versiona_orfas_dp_tabelas_views.sql \
                       20261212021500_revoke_execute_trigger_profiles.sql \
                       20261212010000_premiacoes_auditoria_rls_tenant.sql \
-                      20261212020000_premiacoes_regras_auditoria_trigger.sql
+                      20261212020000_premiacoes_regras_auditoria_trigger.sql \
+                      20261212070000_espelho_ponto_revogacao_automatica.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
