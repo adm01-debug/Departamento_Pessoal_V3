@@ -149,6 +149,16 @@ jobs:
         # baseline por diretório (scripts/.weak-assertions-baseline.json):
         # nenhum diretório pode subir a contagem.
         run: npm run audit:ratchet-weak
+      - name: Migration nova sem sidecar .verify.sql (DB-16)
+        # `canonical-migrations.yml` só COPIA o sidecar quando ele existe e segue
+        # quando não existe: migration sem `.verify.sql` entra sem prova de que o
+        # objeto declarado existe no banco. Regra daqui para frente (corte
+        # 20261208000000), não retroage sobre o passivo.
+        run: npm run audit:sidecar
+      - name: Edge Function sem teste (etapa 268)
+        # Ratchet com baseline versionado: nenhuma função nova em
+        # `supabase/functions/` pode nascer sem `*_test.ts`; o número só desce.
+        run: npm run audit:edge-tests
       - name: Drift de tipos × migrations
         # Tabela criada por migration sem entrada em types.ts abre janela para
         # queries untyped. Ratchet: baseline lista divergências conhecidas,

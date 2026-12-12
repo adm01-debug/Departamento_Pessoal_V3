@@ -1853,6 +1853,30 @@
       "manual": ["node", "--test", "scripts/tests/healthcheck-bridge-cors.test.mjs"],
       "triggers": ["manual"],
       "reason": "Trava o contrato de CORS da bridge (W97) lendo scripts/healthcheck.sh; os testes rodam à parte do dispatcher e não entram em testSuites para não alterar o conjunto de suítes encadeadas ao runner."
+    },
+    {
+      "id": "ratchet-edge-tests",
+      "kind": "legacy",
+      "files": ["scripts/ratchet-edge-tests.mjs"],
+      "manual": ["node", "scripts/ratchet-edge-tests.mjs"],
+      "triggers": ["manual"],
+      "reason": "Ratchet da etapa 268: funcao nova em supabase/functions/ sem *_test.ts reprova. Executado pelo CI via npm run audit:edge-tests no job Lint (ci.yml), fora do dispatcher local."
+    },
+    {
+      "id": "audit-migration-sidecar",
+      "kind": "legacy",
+      "files": ["scripts/audit-migration-sidecar.mjs", "scripts/audit-migration-sidecar.test.mjs"],
+      "manual": ["node", "scripts/audit-migration-sidecar.mjs"],
+      "triggers": ["manual"],
+      "reason": "Gate DB-16: migration com carimbo >= 20261208000000 sem .verify.sql reprova. Executado pelo CI via npm run audit:sidecar no job Lint (ci.yml) e pelo proprio autor; teste unitario roda com node scripts/audit-migration-sidecar.test.mjs."
+    },
+    {
+      "id": "canario-silencio",
+      "kind": "legacy",
+      "files": ["scripts/ci/canario-silencio.mjs", "scripts/ci/canario-silencio.unit.mjs"],
+      "manual": ["node", "scripts/ci/canario-silencio.mjs"],
+      "triggers": ["manual"],
+      "reason": "Alarme de ausencia da etapa 272 (canario pos-deploy parado em silencio). Ainda NAO ligado em healthcheck.yml; requer actions:read e deployments:read no workflow. Teste unitario roda com node scripts/ci/canario-silencio.unit.mjs."
     }
   ],
   "ci": [
