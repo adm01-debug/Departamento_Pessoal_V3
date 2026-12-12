@@ -48,6 +48,9 @@ const toml = readFileSync(join(ROOT, 'supabase/config.toml'), 'utf8');
 // é cacheável — nenhum dado de negócio, nenhuma escrita.
 // calendario-api: serviço-a-serviço (RB-005), HMAC de x-timestamp + corpo com
 // CALENDARIO_API_SECRETS, fail-closed 503 sem ele — só leitura do calendário.
+// eventos-inbox: recebedor da malha (RB-006), autenticado por HMAC-SHA256 de
+// "<x-timestamp>.<corpo>" com PROMO_EVENTOS_WEBHOOK_SECRETS, fail-closed 500
+// sem segredo — só grava em evento_inbox, idempotente por evento_id.
 const JWT_PUBLIC_ALLOWLIST = new Set([
   'auth-login',
   'auth-gov-br',
@@ -59,6 +62,7 @@ const JWT_PUBLIC_ALLOWLIST = new Set([
   'disparo-webhooks',
   'calendario-api',
   'webpush-key',
+  'eventos-inbox',
 ]);
 // Parser por linha, não regex de bloco: comentário ou outra chave entre o cabeçalho e o
 // verify_jwt, nome entre aspas e indentação escondiam a função do gate.
