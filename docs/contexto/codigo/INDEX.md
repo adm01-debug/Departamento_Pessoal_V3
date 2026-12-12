@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1e10eaf8114161fa549f488d301e6dfeaa2737f` (2026-12-11T21:21:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `87e264a4700ab41cb2a83efbdf801e2126e26782` (2026-12-11T21:52:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5229 |
 | arquivos_codigo | 2999 |
-| linhas_codigo | 581352 |
+| linhas_codigo | 581365 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -424,14 +424,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36175 nós · 82200 arestas · 3417 comunidades · grafo do commit `c1e10eaf`
+- 36175 nós · 82200 arestas · 3417 comunidades · grafo do commit `87e264a4`
 - comunidades maiores: lucide-react (668), useEmpresas (590), react (535), 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (436), cn (429), ref_node_fs (381), vitest (314), contract.ts (310), client.ts (273), ref_node_path (233)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (61)
-- .github/workflows/canonical-migrations.yml (37)
+- .github/workflows/canonical-migrations.yml (36)
 - package.json (19)
 - package-lock.json (13)
 - .github/workflows/ci.yml (11)
@@ -439,10 +439,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/services/edgeFunctionsService.ts (11)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (10)
 - scripts/automation.config.json (10)
+- supabase/functions/external-db-bridge/validation.ts (10)
 - src/integrations/supabase/types.ts (9)
 - src/pages/LGPDPage.tsx (9)
 - supabase/functions/calcular-folha/index.ts (9)
-- supabase/functions/external-db-bridge/validation.ts (9)
 - src/pages/DashboardPage.tsx (8)
 - src/schemas/tableColumns.ts (8)
 
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-11 `87e264a` fix(bridge): admite as 3 RPCs que a tela de telemetria e a avaliacao ja chamam (#1433)
 - 2026-12-11 `c1e10ea` test(folha): handler testavel na calcular-folha e QA-062 nos testes Deno (#1429)
 - 2026-12-11 `021ccdd` chore(auditoria): resgata cobertura eSocial, fail-closed dos selos e acoes legadas do audit log (#1427)
 - 2026-12-11 `045f989` fix(seguranca): atalho mobile de folha respeita a matriz de permissoes (#1426)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `99cec24` fix(ci): normaliza SUPABASE_DB_URL em canonical-sql-diag e canonical-probes (#1335)
 - 2026-12-11 `43cdd6c` fix(ci): pina Playwright a ubuntu-24.04 (26.04 falta pacotes de fonte) (#1366)
 - 2026-12-11 `0f37ed8` infra: resgata agendador-edge.yml da PR #1213 (etapa 094) — fila de notificações nunca disparava (#1363)
-- 2026-12-11 `1a3672d` fix: corrige 5 achados zizmor artipacked e documenta dispensa restante (etapa 294) (#1346)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

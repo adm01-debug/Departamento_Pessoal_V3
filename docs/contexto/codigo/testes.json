@@ -10266,7 +10266,7 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
    "tipo": "unit",
-   "linhas": 473,
+   "linhas": 476,
    "testa": [
     "supabase/functions/external-db-bridge/access.ts",
     "supabase/functions/external-db-bridge/request-schema.ts",

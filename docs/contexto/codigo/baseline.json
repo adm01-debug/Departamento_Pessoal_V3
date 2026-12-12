@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c1e10eaf8114161fa549f488d301e6dfeaa2737f",
+  "commit": "87e264a4700ab41cb2a83efbdf801e2126e26782",
   "branch": "main",
-  "data_commit": "2026-12-11T21:21:43-03:00",
+  "data_commit": "2026-12-11T21:52:08-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "87e264a",
+    "data": "2026-12-11",
+    "assunto": "fix(bridge): admite as 3 RPCs que a tela de telemetria e a avaliacao ja chamam (#1433)"
+   },
    {
     "sha": "c1e10ea",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "8d34aa9",
     "data": "2026-12-11",
     "assunto": "infra(db): indices sem FK e duplicados - familias ponto/folha/cadastro/sistema (etapas 232/233) (#1401)"
-   },
-   {
-    "sha": "8cb89f1",
-    "data": "2026-12-11",
-    "assunto": "fix(seguranca): autorizacao e governanca do subsistema dp_* (etapas 05x) (#1400)"
    }
   ],
   "arquivos_mudados_7d": 1652,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "package.json",
@@ -234,6 +234,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
@@ -243,10 +247,6 @@
    },
    {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 9
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5229,
   "arquivos_codigo": 2999,
-  "linhas_codigo": 581352,
+  "linhas_codigo": 581365,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 327,
-   "linhas": 40577
+   "linhas": 40590
   },
   "supabase/tests": {
    "arquivos": 3,

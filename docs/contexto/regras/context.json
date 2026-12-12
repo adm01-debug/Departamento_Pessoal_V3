@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c1e10eaf8114161fa549f488d301e6dfeaa2737f",
+  "sha": "87e264a4700ab41cb2a83efbdf801e2126e26782",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 00:51 UTC",
+  "generated_at": "2026-12-12 01:00 UTC",
   "files_total": 5247,
   "code_files": 4540,
-  "code_lines": 672966
+  "code_lines": 672979
  },
  "version": "1.3.2",
- "facts_hash": "be46bee042b03104",
+ "facts_hash": "0d85af9087787aa6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -113461,7 +113461,7 @@
   {
    "module": "supabase/functions",
    "files": 327,
-   "lines": 40577,
+   "lines": 40590,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -137683,6 +137683,10 @@
    {
     "file": "supabase/functions/external-db-bridge/validation.ts",
     "text": "as duas verificam permissão/lockout por dentro (ver"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/validation.ts",
+    "text": "sendo a fonte única da regra de autorização. Ver"
    },
    {
     "file": "supabase/functions/external-db-bridge/validation.ts",
@@ -387614,7 +387618,7 @@
   },
   "supabase/functions/external-db-bridge/validation.test.ts": {
    "path": "supabase/functions/external-db-bridge/validation.test.ts",
-   "lines": 473,
+   "lines": 476,
    "is_test": true,
    "errors": [
     "FALHOU: ",
@@ -387673,7 +387677,7 @@
   },
   "supabase/functions/external-db-bridge/validation.ts": {
    "path": "supabase/functions/external-db-bridge/validation.ts",
-   "lines": 468,
+   "lines": 478,
    "exports": [
     "const IDENTIFIER_RE",
     "const COLUMNS_RE",
@@ -387722,6 +387726,7 @@
     "(Todas as tabelas de negócio; para leitura, RLS externo protege.)",
     "Somente RPCs explicitamente listadas são invocáveis via bridge.",
     "as duas verificam permissão/lockout por dentro (ver",
+    "sendo a fonte única da regra de autorização. Ver",
     "Validação de expressões .or() — permite apenas operadores seguros sobre colunas válidas",
     "Each part must be: column_name.operator.value (or nested and/or with parens)"
    ],
@@ -400081,10 +400086,20 @@
   }
  },
  "git": {
-  "sha": "c1e10eaf8114161fa549f488d301e6dfeaa2737f",
+  "sha": "87e264a4700ab41cb2a83efbdf801e2126e26782",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "87e264a",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(bridge): admite as 3 RPCs que a tela de telemetria e a avaliacao ja chamam (#1433)",
+    "files": [
+     "supabase/functions/external-db-bridge/validation.test.ts",
+     "supabase/functions/external-db-bridge/validation.ts"
+    ]
+   },
    {
     "sha": "c1e10ea",
     "date": "2026-12-11",
@@ -400473,25 +400488,12 @@
      "supabase/migrations/20261207090000_rpc_pode_aprovar_colaboradores_lote.sql",
      "supabase/migrations/20261207090000_rpc_pode_aprovar_colaboradores_lote.verify.sql"
     ]
-   },
-   {
-    "sha": "c068bc5",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(lgpd): recria config_retencao/lgpd_purge_log/purge_old_records que o ledger diz aplicados mas nao existem (TR-16/QA-048/TR-22) (#1403)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql",
-     "supabase/migrations/20261207104000_fix_purge_old_records_row_count.verify.sql",
-     "supabase/migrations/20261207105000_retencao_logs_ampliar_config.sql",
-     "supabase/migrations/20261207105000_retencao_logs_ampliar_config.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    11
+    10
    ],
    [
     "src/services/avaliacaoService.ts",
@@ -400500,6 +400502,14 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.ts",
+    1
    ],
    [
     "supabase/functions/calcular-folha/index.test.ts",
@@ -400559,14 +400569,6 @@
    ],
    [
     "src/hooks/__tests__/useAuditConfig.test.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useBackupRunbook.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDataCatalog.test.ts",
     1
    ]
   ]
