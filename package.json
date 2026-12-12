@@ -37,6 +37,7 @@
     "audit:ratchet-any-tests": "node scripts/ratchet-any-tests.mjs",
     "audit:ratchet-warnings": "node scripts/ratchet-lint-warnings.mjs",
     "audit:ratchet-weak": "node scripts/ratchet-weak-assertions.mjs",
+    "audit:edge-tests-ratchet": "node scripts/ratchet-edge-tests.mjs",
     "audit:types-drift": "node scripts/audit-types-drift.mjs",
     "audit:ledger": "node scripts/audit-migrations-ledger.mjs --since=20261001",
     "verificar:layout": "node scripts/verificar-layout-protegido.mjs --sem-diff",
