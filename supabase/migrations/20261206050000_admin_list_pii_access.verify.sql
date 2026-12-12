@@ -14,7 +14,7 @@ BEGIN
   WHERE n.nspname = 'public'
     AND p.proname = 'admin_list_pii_access'
     AND pg_get_function_identity_arguments(p.oid) =
-        'uuid, timestamp with time zone, timestamp with time zone, text, text, uuid, integer';
+        '_empresa_id uuid, _de timestamp with time zone, _ate timestamp with time zone, _acao text, _tabela text, _user_id uuid, _limite integer';
 
   IF v_oid IS NULL THEN
     RAISE EXCEPTION 'verify: funcao admin_list_pii_access ausente';
