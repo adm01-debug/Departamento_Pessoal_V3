@@ -1498,3 +1498,21 @@ Decisao: este PR fica com o **melhor de cada**:
 
 As branches das duas PRs ficam intactas (regra de multi-agente): a consolidacao acontece aqui, e as
 duas devem ser fechadas sem merge depois que este PR entrar.
+### Trabalho de outros agentes identificado na auditoria e NAO incorporado (fora de escopo deste PR)
+
+Auditoria byte a byte (blob SHA) das 2.455 branches remotas contra a `main`, em 16/12/2026: 2.283
+branches identicas, 48 com 198 arquivos realmente exclusivos. O que sobrou depois da triagem, com
+ponteiro exato para nao se perder:
+
+| Item | Estado medido | Encaminhamento |
+| --- | --- | --- |
+| `20261207110000_holerite_distribuicoes_tentativas` (+ `.verify`) | blob `29fedd7633`/`74fe52d627`; coluna `holerite_distribuicoes.tentativas` **ausente** no canonico e nao criada por nenhuma migration da `main`; a edge `distribuir-holerites/index.ts:293,320,385` compensa hoje sem a coluna | feature QA-240 (retentativa de holerite com teto) incompleta: exige coluna + indice + mudanca da edge na mesma PR. DDL, regra 8 |
+| `20261210040000_ponto_rep_vincular_lote` (+ `.verify`) | blobs `bc87054eba`/`786171e716`; `public.ponto_rep_vincular_lote(jsonb)` **ausente** no canonico; nenhum arquivo da `main` chama a funcao | etapa 243 parte 2/2 incompleta: a funcao so serve com a edge de `ponto_rep` trocando N updates por 1 chamada. DDL, regra 8 |
+| `20261210051000_trigger_detectar_fraude_ponto` | fora da `main` | coberto pela PR aberta #1365 |
+| `20261205100100_drop_indices_duplicados_ponto` | fora da `main` | familia de indices coberta por #1407 (mergeada na `main`) e pela #1357 |
+| `20261212010000`/`020000` premiacoes | fora da `main` | coberto pela PR aberta #1439 |
+| `20261212021500_revoke_execute_trigger_profiles` | fora da `main` | coberto pela PR aberta #1434 |
+| `quotaBanco.ts` + teste, `corsAmbiente.test.ts`, `ESocialAIInsights.tsx`, `metabaseService.ts`, 13 assets `src/assets/banks` | obsoletos confirmados por contrato | substitutos na `main` sao superiores (`tetoBancoHoras.ts`, `originSecurity.test.ts`, remocao deliberada dos mocks #471 e da secret key no bundle #1004, decisao em `src/lib/bankBrand.ts:16`) |
+
+Nao ha regressao hoje por causa desses dois primeiros itens: nenhuma funcionalidade da `main` os usa.
+Sao features pela metade de outra sessao, nao perda de trabalho ja entregue.
