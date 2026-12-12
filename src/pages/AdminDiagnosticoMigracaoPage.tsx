@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Activity, CheckCircle2, XCircle, Loader2, RefreshCw, AlertTriangle } from 'lucide-react';
 import { useSystemHealthHistory } from '@/hooks/useSystemHealthHistory';
 import { bitrixBreaker, resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
+import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 
 type Status = 'idle' | 'running' | 'ok' | 'warn' | 'fail';
 
@@ -121,6 +122,26 @@ export default function AdminDiagnosticoMigracaoPage() {
       EDGE_FUNCTIONS.map(async (fn) => {
         const start = performance.now();
         try {
+          // `healthcheck` só aceita GET (supabase/functions/healthcheck/index.ts:11);
+          // functions.invoke faz POST e transformava um serviço saudável em 405.
+          if (fn === 'healthcheck') {
+            const ms = () => Math.round(performance.now() - start);
+            try {
+              await edgeFunctionsService.healthcheck();
+              update(`fn:${fn}`, { status: 'ok', detail: `${ms()}ms · resposta ok` });
+            } catch (e) {
+              // 4xx aqui é o gate de origem/contrato respondendo — prova que a
+              // função está de pé (produção só aceita a origem canônica, então
+              // a sonda a partir de localhost volta 403). 'fail' só para 5xx.
+              const status = (e as { status?: number }).status;
+              const respondeu = status !== undefined && status >= 400 && status < 500 && status !== 429;
+              update(`fn:${fn}`, {
+                status: respondeu ? 'warn' : 'fail',
+                detail: `${ms()}ms · ${(e as Error).message}`,
+              });
+            }
+            return;
+          }
           const { data, error } = await supabase.functions.invoke(fn, { body: {} });
           const ms = Math.round(performance.now() - start);
           if (error) {

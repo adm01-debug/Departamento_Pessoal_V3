@@ -44,7 +44,11 @@ test.describe('Post-cutover smoke', () => {
       //    validando payload → bridge responde 400 e metricas 422;
       //  - a checagem de tabelas sonda user_roles, que a denylist da bridge
       //    bloqueia de propósito → 403 TABLE_DENIED.
+      //  - healthcheck só responde GET e o gate de origem de produção recusa
+      //    `http://127.0.0.1:4173` de propósito (FORBIDDEN_ORIGIN): o 403 prova
+      //    que a função está viva no ambiente local do E2E.
       const isExpectedProbe =
+        (status === 403 && url.endsWith('/functions/v1/healthcheck')) ||
         (status === 400 && url.endsWith('/functions/v1/external-db-bridge') && body === '{}') ||
         (status === 422 && url.endsWith('/functions/v1/metricas') && body === '{}') ||
         (status === 403 && url.endsWith('/functions/v1/external-db-bridge') && body.includes('"table":"user_roles"'));
