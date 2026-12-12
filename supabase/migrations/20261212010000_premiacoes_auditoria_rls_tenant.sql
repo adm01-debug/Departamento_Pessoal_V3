@@ -16,8 +16,9 @@
 --   1. REVOKE de anon; authenticated fica só com SELECT (a trilha é gravada
 --      pelo trigger SECURITY DEFINER processar_auditoria_premiacao()).
 --   2. Policy SELECT escopada por tenant via EXISTS na tabela polimórfica:
---      premiacoes_pagamentos -> campanha -> empresa_id, ou
---      premiacoes_campanhas -> empresa_id.
+--      premiacoes_pagamentos -> campanha -> empresa_id,
+--      premiacoes_campanhas -> empresa_id, e
+--      premiacoes_regras -> campanha -> empresa_id.
 --   3. Remove também o FOR ALL que authenticated ainda tem por herança do
 --      grant genérico do schema, se existir.
 --
@@ -62,6 +63,12 @@ CREATE POLICY "premiacoes_auditoria_tenant_select"
       AND EXISTS (
         SELECT 1 FROM "public"."premiacoes_campanhas" c
          WHERE c.id = premiacoes_auditoria.entidade_id
+           AND "public"."pertence_a_empresa"(c.empresa_id)))
+    OR (entidade_tipo IN ('regra', 'regras', 'premiacoes_regras')
+      AND EXISTS (
+        SELECT 1 FROM "public"."premiacoes_regras" r
+          JOIN "public"."premiacoes_campanhas" c ON c.id = r.campanha_id
+         WHERE r.id = premiacoes_auditoria.entidade_id
            AND "public"."pertence_a_empresa"(c.empresa_id)))
   );
 
