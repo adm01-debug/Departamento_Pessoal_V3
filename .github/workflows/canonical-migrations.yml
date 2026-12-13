@@ -621,17 +621,20 @@ jobs:
                       20261212021500_revoke_execute_trigger_profiles.sql \
                       20261212010000_premiacoes_auditoria_rls_tenant.sql \
                       20261212020000_premiacoes_regras_auditoria_trigger.sql \
-                      20261213100000_revoke_execute_folha_itens_trigger.sql
-                      20261214090000_realtime_publicar_tabelas_assinadas.sql
+                      20261213100000_revoke_execute_folha_itens_trigger.sql \
+                      20261214090000_realtime_publicar_tabelas_assinadas.sql \
                       20261214120000_rls_selfservice_holerite_exames.sql \
-                      20261214130000_profiles_guard_invoker.sql
-                      20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql
-                      20261213090000_process_audit_log_empresa_id.sql
-                      20261212070000_espelho_ponto_revogacao_automatica.sql
-                      20261212040000_folhas_pagamento_transicao_status.sql
-                      20261212030000_fila_processamento_status_grafia.sql
-                      20261203090000_webhook_entrada_webhook_id.sql
-                      20261212050000_colaboradores_adicionais_risco.sql
+                      20261214130000_profiles_guard_invoker.sql \
+                      20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql \
+                      20261213090000_process_audit_log_empresa_id.sql \
+                      20261212070000_espelho_ponto_revogacao_automatica.sql \
+                      20261212040000_folhas_pagamento_transicao_status.sql \
+                      20261212030000_fila_processamento_status_grafia.sql \
+                      20261203090000_webhook_entrada_webhook_id.sql \
+                      20261212050000_colaboradores_adicionais_risco.sql \
+                      20261214140000_rls_escopo_authenticated.sql \
+                      20261214150000_revoke_anon_public.sql \
+                      20261214160000_folha_recursao_policies.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then

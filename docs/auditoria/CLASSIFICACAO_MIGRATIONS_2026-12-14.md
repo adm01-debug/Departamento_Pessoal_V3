@@ -178,3 +178,69 @@ Observação de uso, não defeito: `security_alerts` tem 0 linhas e `batidas_pon
   tabelas afetadas. Sem vazamento hoje; o ramo é dívida latente, não incidente.
 - **Páginas**: as 176 páginas de `src/pages` têm referência em `src` — nenhuma tela pronta e não ligada.
 - **Ponto**: `batidas_ponto` tem 1 linha e `security_alerts` 0 — o módulo quase não tem uso em produção.
+
+## Pacote de divida de RLS e o bug de recursao da folha (14/12, sessao Copilot)
+
+### O que foi medido em producao (somente leitura, antes de qualquer DDL)
+
+- 706 policies em `public`; **90 valiam para `{public}`** (visitante sem JWT
+  dependia de uma unica camada).
+- `anon` tinha **1.968 privilegios de tabela** em `public`, sobre as 413
+  relacoes do schema. Mesmo sem policy, um GRANT futuro ou uma view sem
+  `security_invoker` reabre o acesso sem ninguem notar.
+- **17 policies em 16 tabelas** usavam `empresa_id IS NULL OR
+  pertence_a_empresa(empresa_id)`: a primeira linha global criada passaria a
+  ser legivel por qualquer visitante. Medido: **0 linhas com `empresa_id`
+  nulo** nas tabelas afetadas -- divida latente, sem vazamento hoje.
+- `dp_mcp_role` nao tem policy propria: as 90 policies `{public}` eram a unica
+  regra que respondia por ele. Trocar a role sem incluir `dp_mcp_role` quebraria
+  o bridge MCP.
+
+### Bug de producao descoberto no caminho (nao suspeitado)
+
+`select count(*) from folhas_pagamento` (e `folha_itens`, `folha_auditoria`)
+como `authenticated` devolvia **`infinite recursion detected in policy`** --
+inclusive para admin. A folha de pagamento inteira estava inacessivel para
+qualquer usuario logado: `FolhaPagamentoPage`, `HoleritesPage`, CNAB, eSocial,
+calculo em lote, relatorios contabeis. Jobs e Edge Functions nao sentiam porque
+rodam como `service_role` (BYPASSRLS) -- por isso o defeito passou despercebido.
+
+Ciclo real, medido em `pg_policies`:
+
+- `folhas_pagamento.folhas_pagamento_self_read` -> `EXISTS (SELECT 1 FROM
+  folha_itens fi JOIN colaboradores c ...)`
+- `folha_itens.folha_itens_rh_manage` -> `EXISTS (SELECT 1 FROM
+  folhas_pagamento f ...)`
+
+Cada policy lia a outra tabela sob RLS, fechando o laco.
+
+### O que as migrations fazem
+
+- `20261214140000_rls_escopo_authenticated.sql` -- troca as 90 policies para
+  `authenticated, dp_mcp_role` (role montada em runtime) e endurece as 17 com
+  ramo global para `empresa_id IS NULL AND (is_admin(auth.uid()) OR
+  pg_has_role('dp_mcp_role','USAGE'))`. Dry-run com `ROLLBACK`: `authenticated`
+  sem nenhuma diferenca de visibilidade nas 67 tabelas; `anon` perdeu 35
+  tabelas que antes davam `InsufficientPrivilege` no GRANT.
+- `20261214150000_revoke_anon_public.sql` -- revoga todo privilegio de
+  tabela/view de `public` para `anon`. Preserva 2.408 grants de `authenticated`
+  e 110 `EXECUTE` de funcao (login, redefinicao de senha, portal do candidato).
+  Resultado medido: `anon` legivel em **0** relacoes de `public`.
+- `20261214160000_folha_recursao_policies.sql` -- quebra o ciclo movendo a
+  leitura de `folha_itens` para `public.folha_do_colaborador(uuid)`
+  (`SECURITY DEFINER`, `search_path` fixo) e restaura `folha_itens_self_read`
+  para `sou_o_colaborador(colaborador_id)`, a forma versionada no repo.
+- `.github/workflows/canonical-migrations.yml` -- a lista fechada estava
+  **sintaticamente quebrada na `main`** (10 linhas sem `\` de continuacao,
+  introduzidas pelo merge da #1553): `actionlint` reprovava com
+  `SC1058: Expected 'do'`, o que derrubava o job de migrations e todas as PRs
+  abertas. Corrigido, com as tres migrations novas na lista.
+
+### Evidencia pos-apply (producao, 14/12)
+
+- `verify` das tres migrations: `ok` nas 7 + 4 + 5 checagens.
+- policies `{public}`: **0**; policies com `dp_mcp_role`: **90**; total **706**.
+- `authenticated` (admin de teste): `folhas_pagamento` 5, `folha_itens` 12 --
+  antes eram `ERRO`; `folha_auditoria`, `holerites`, `itens_folha`,
+  `holerite_distribuicoes` respondem sem erro.
+- `anon`: 0 relacoes legiveis em `public`.
