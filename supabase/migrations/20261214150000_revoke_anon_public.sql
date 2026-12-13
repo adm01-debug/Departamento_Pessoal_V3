@@ -21,7 +21,6 @@
 --   token, e o restante exige sessao. Medido: `git grep` em `src/**` nao tem
 --   acesso anonimo a tabela de `public`.
 -- =============================================================================
-BEGIN;
 
 DO $do$
 DECLARE
@@ -43,4 +42,3 @@ BEGIN
 END
 $do$;
 
-COMMIT;

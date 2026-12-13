@@ -28,7 +28,6 @@
 --   substitui o EXISTS inline em `colaboradores` hoje em producao -- mesmo
 --   resultado, sem leitura cruzada sob RLS e sem custo de join por linha.
 -- =============================================================================
-BEGIN;
 
 CREATE OR REPLACE FUNCTION public.folha_do_colaborador(_folha_id uuid)
 RETURNS boolean
@@ -80,4 +79,3 @@ BEGIN
 END
 $p$;
 
-COMMIT;

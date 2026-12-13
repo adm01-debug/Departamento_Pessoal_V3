@@ -58,7 +58,6 @@
 -- GRANT muda, nenhuma coluna e tocada.
 -- =============================================================================
 
-BEGIN;
 
 -- ---------------------------------------------------------------------------
 -- A. Role das 90 policies `{public}` -> {authenticated, dp_mcp_role}
@@ -182,4 +181,3 @@ BEGIN
 END;
 $global$;
 
-COMMIT;
