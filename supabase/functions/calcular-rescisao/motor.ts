@@ -273,7 +273,6 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
     if (media <= SEGURO_DESEMPREGO.faixa1Limite) v = media * SEGURO_DESEMPREGO.faixa1Mult;
     else if (media <= SEGURO_DESEMPREGO.faixa2Limite) v = SEGURO_DESEMPREGO.faixa2Base + (media - SEGURO_DESEMPREGO.faixa1Limite) * SEGURO_DESEMPREGO.faixa2Mult;
     else v = SEGURO_DESEMPREGO.teto;
-    valorParcela = Math.max(SALARIO_MINIMO, round2(v));
     valorParcela = Math.max(salarioMinimoDe(referencia), trunc2(v));
   }
 
