@@ -168,6 +168,12 @@ function main() {
         FROM pg_proc p
         JOIN pg_namespace n ON n.oid = p.pronamespace
        WHERE n.nspname = 'public' AND p.prokind = 'f'
+         -- Funções de gatilho recebem EXECUTE de PUBLIC pelo ACL padrão do
+         -- Postgres (=X/postgres) e são SECURITY DEFINER por desenho, mas o
+         -- PostgREST não as expõe: RPC só aceita função cujo retorno é tipo de
+         -- dado. Sem este filtro o gate reprovava a produção por
+         -- fn_folha_itens_bloquear_pos_pagamento() (retorna trigger).
+         AND p.prorettype <> 'trigger'::regtype
          -- Funções pertencentes a extensões são gerenciadas pelo provedor,
          -- não são RPCs da aplicação e não podem ser alteradas pelo papel do
          -- projeto (ex.: event triggers internos do pgaudit).
