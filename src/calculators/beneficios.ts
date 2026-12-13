@@ -38,19 +38,19 @@ export function calcularDecimo13(params: ParamsDecimo13): {
   const valorProporcional = (valorIntegral / 12) * meses;
 
   if (parcela === 1) {
-    const bruto = Math.trunc((valorProporcional / 2) * 100) / 100;
+    const bruto = Math.round((valorProporcional / 2) * 100) / 100;
     const fgts = Math.trunc(bruto * 0.08 * 100) / 100;
     return { bruto, inss: 0, irrf: 0, fgts, liquido: bruto };
   }
-  const brutoTotal = Math.trunc(valorProporcional * 100) / 100;
-  const primeiraParcelaJaPaga = Math.trunc((brutoTotal / 2) * 100) / 100;
+  const brutoTotal = Math.round(valorProporcional * 100) / 100;
+  const primeiraParcelaJaPaga = Math.round((brutoTotal / 2) * 100) / 100;
 
   const inss = calcularINSS(brutoTotal);
   const irrf = calcularIRRF(brutoTotal, dependentes);
   const fgts = Math.trunc((brutoTotal - primeiraParcelaJaPaga) * 0.08 * 100) / 100;
 
-  const brutoSegunda = Math.trunc((brutoTotal - primeiraParcelaJaPaga) * 100) / 100;
-  const liquido = Math.trunc((brutoTotal - inss - irrf - primeiraParcelaJaPaga) * 100) / 100;
+  const brutoSegunda = Math.round((brutoTotal - primeiraParcelaJaPaga) * 100) / 100;
+  const liquido = Math.round((brutoTotal - inss - irrf - primeiraParcelaJaPaga) * 100) / 100;
 
   return { bruto: brutoSegunda, inss, irrf, fgts, liquido };
 }
@@ -139,17 +139,17 @@ export function calcularAdicionalNoturno(
 
 export function calcularDescontoVT(salarioBase: number, valorVTMensal: number): number {
   const limiteDesconto = salarioBase * 0.06;
-  return Math.trunc(Math.min(valorVTMensal, limiteDesconto) * 100) / 100;
+  return Math.round(Math.min(valorVTMensal, limiteDesconto) * 100) / 100;
 }
 
 export function calcularPericulosidade(salarioBase: number): number {
-  return Math.trunc(salarioBase * 0.3 * 100) / 100;
+  return Math.round(salarioBase * 0.3 * 100) / 100;
 }
 
 export type GrauInsalubridade = 'minimo' | 'medio' | 'maximo';
 export function calcularInsalubridade(grau: GrauInsalubridade): number {
   const percentuais = { minimo: 0.1, medio: 0.2, maximo: 0.4 };
-  return Math.trunc(SALARIO_MINIMO_2026 * percentuais[grau] * 100) / 100;
+  return Math.round(SALARIO_MINIMO_2026 * percentuais[grau] * 100) / 100;
 }
 
 export function calcularValeAlimentacao(
@@ -158,19 +158,19 @@ export function calcularValeAlimentacao(
   usaPAT = true
 ): { valor: number; desconto: number } {
   const percentualMaximo = usaPAT ? VA_VR_MAX_DESCONTO_PAT : 1.0;
-  const desconto = Math.trunc(Math.min(valorMensal * percentualMaximo, salarioBase * 0.2) * 100) / 100;
+  const desconto = Math.round(Math.min(valorMensal * percentualMaximo, salarioBase * 0.2) * 100) / 100;
   return { valor: valorMensal, desconto };
 }
 
 export function calcularPlanoSaude(custoTotal: number, coparticipacao = 0, mensalidadeFixa = 0): number {
-  return Math.trunc((mensalidadeFixa + coparticipacao) * 100) / 100;
+  return Math.round((mensalidadeFixa + coparticipacao) * 100) / 100;
 }
 
 export function calcularPensaoAlimenticia(baseCalculo: number, percentual: number): number {
   // Item beneficios-0156: sem limite, um percentual digitado errado (1100 ou
   // negativo) descontava mais do que o salário inteiro.
   const pct = Number.isFinite(percentual) ? Math.min(Math.max(percentual, 0), 100) : 0;
-  return Math.trunc(baseCalculo * (pct / 100) * 100) / 100;
+  return Math.round(baseCalculo * (pct / 100) * 100) / 100;
 }
 
 // Etapa 132 do QA: critério único nos três motores (aqui, `calcular-folha/index.ts:471`
@@ -179,54 +179,54 @@ export function calcularPensaoAlimenticia(baseCalculo: number, percentual: numbe
 // truncava — remuneração variável perto do teto recebia o benefício em um cálculo
 // e não no outro.
 export function calcularSalarioMaternidade(salarioBase: number, diasLicenca = 120): number {
-  return Math.trunc((salarioBase / 30) * diasLicenca * 100) / 100;
+  return Math.round((salarioBase / 30) * diasLicenca * 100) / 100;
 }
 
 export function calcularAuxilioDoenca(mediaSalarial: number): number {
   const beneficio = mediaSalarial * 0.91;
-  return Math.trunc(Math.max(SALARIO_MINIMO_2026, beneficio) * 100) / 100;
+  return Math.round(Math.max(SALARIO_MINIMO_2026, beneficio) * 100) / 100;
 }
 
 export function calcularSobreaviso(salarioBase: number, horas: number, jornadaMensal = 220): number {
   if (jornadaMensal <= 0 || horas <= 0) return 0;
   const valorHora = salarioBase / jornadaMensal;
-  return Math.trunc(valorHora * (1 / 3) * horas * 100) / 100;
+  return Math.round(valorHora * (1 / 3) * horas * 100) / 100;
 }
 
 export function calcularProntidao(salarioBase: number, horas: number, jornadaMensal = 220): number {
   if (jornadaMensal <= 0 || horas <= 0) return 0;
   const valorHora = salarioBase / jornadaMensal;
-  return Math.trunc(valorHora * (2 / 3) * horas * 100) / 100;
+  return Math.round(valorHora * (2 / 3) * horas * 100) / 100;
 }
 
 export function calcularGratificacao(salarioBase: number, percentual: number): number {
-  return Math.trunc(salarioBase * (percentual / 100) * 100) / 100;
+  return Math.round(salarioBase * (percentual / 100) * 100) / 100;
 }
 
 export function calcularComissao(valorVendas: number, percentualComissao: number): number {
-  return Math.trunc(valorVendas * (percentualComissao / 100) * 100) / 100;
+  return Math.round(valorVendas * (percentualComissao / 100) * 100) / 100;
 }
 
 export function calcularDiarias(valorDiaria: number, dias: number, percentualDesconto = 0) {
-  const total = Math.trunc(valorDiaria * dias * 100) / 100;
-  const desconto = Math.trunc(total * (percentualDesconto / 100) * 100) / 100;
-  return { total, desconto, liquido: Math.trunc((total - desconto) * 100) / 100 };
+  const total = Math.round(valorDiaria * dias * 100) / 100;
+  const desconto = Math.round(total * (percentualDesconto / 100) * 100) / 100;
+  return { total, desconto, liquido: Math.round((total - desconto) * 100) / 100 };
 }
 
 export function calcularQuilometragem(km: number, valorPorKm = 1.2): number {
-  return Math.trunc(km * valorPorKm * 100) / 100;
+  return Math.round(km * valorPorKm * 100) / 100;
 }
 
 export function calcularMedias(valores: number[]): number {
   if (valores.length === 0) return 0;
   const soma = valores.reduce((acc, val) => acc + val, 0);
-  return Math.trunc((soma / valores.length) * 100) / 100;
+  return Math.round((soma / valores.length) * 100) / 100;
 }
 
 export function calcularLiquido(bruto: number, descontos: number): number {
-  return Math.trunc((bruto - descontos) * 100) / 100;
+  return Math.round((bruto - descontos) * 100) / 100;
 }
 
 export function calcularAdicionalTransferencia(salarioBase: number, percentual = 25): number {
-  return Math.trunc(salarioBase * (percentual / 100) * 100) / 100;
+  return Math.round(salarioBase * (percentual / 100) * 100) / 100;
 }
