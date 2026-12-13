@@ -133,3 +133,60 @@ test('o workflow passa os alertas pelo stdin e não tem mais Node inline', () =>
   assert.match(code, /gh api --paginate --slurp[^\n]*code-scanning\/alerts[^\n]*\| jq 'add'/);
   assert.doesNotMatch(code, /\|\|\s*true|NODE_EOF|node --input-type=module/);
 });
+
+test('postura do Scorecard (sem arquivo) sai do SLA e aparece como informativa; com arquivo volta a contar', () => {
+  const postura = (number, id) => ({
+    number,
+    rule: { id, security_severity_level: 'high' },
+    created_at: diasAtras(60),
+    tool: { name: 'Scorecard' },
+    most_recent_instance: { location: { path: 'no file associated with this alert' } },
+  });
+  const r = avaliarSla([
+    postura(268, 'VulnerabilitiesID'),
+    postura(271, 'BranchProtectionID'),
+    { ...postura(999, 'TokenPermissionsID'), most_recent_instance: { location: { path: '.github/workflows/ci.yml' } } },
+    alerta(1, { id: 'js/a', security_severity_level: 'high' }, 60),
+  ], AGORA);
+  assert.deepEqual(r.violacoes, [
+    'HIGH (60d > 14d) — #999: TokenPermissionsID em .github/workflows/ci.yml',
+    'HIGH (60d > 14d) — #1: js/a em src/x.ts',
+  ]);
+  assert.deepEqual(r.informativos, [
+    '#268: VulnerabilitiesID (postura Scorecard, fora do SLA)',
+    '#271: BranchProtectionID (postura Scorecard, fora do SLA)',
+  ]);
+  assert.equal(r.total, 4);
+  assert.match(relatorio(r), /Fora do SLA \(postura, sem patch\): 2/);
+});
+
+test('alerta sem tool (CodeQL antigo) e sem arquivo continua no SLA — a isenção é só do Scorecard', () => {
+  const r = avaliarSla([
+    { number: 7, rule: { id: 'js/z', security_severity_level: 'high' }, created_at: diasAtras(60) },
+  ], AGORA);
+  assert.equal(r.violacoes.length, 1);
+  assert.deepEqual(r.informativos, []);
+});
+
+test('postura do Scorecard reconhecida pelo id do check mesmo sem tool no payload (os 4 alertas reais abertos)', () => {
+  const reais = [
+    [274, 'CIIBestPracticesID'],
+    [273, 'CodeReviewID'],
+    [271, 'BranchProtectionID'],
+    [268, 'VulnerabilitiesID'],
+  ].map(([number, id]) => ({
+    number,
+    rule: { id, security_severity_level: id === 'CIIBestPracticesID' ? 'low' : 'high' },
+    created_at: diasAtras(55),
+    most_recent_instance: { location: { path: 'no file associated with this alert' } },
+  }));
+  const r = avaliarSla(reais, AGORA);
+  assert.deepEqual(r.violacoes, []);
+  assert.equal(r.informativos.length, 4);
+  // CodeQL sem arquivo não vira postura: id de regra tem barra.
+  assert.equal(
+    avaliarSla([{ number: 8, rule: { id: 'js/xss', security_severity_level: 'high' }, created_at: diasAtras(55) }], AGORA)
+      .violacoes.length,
+    1,
+  );
+});
