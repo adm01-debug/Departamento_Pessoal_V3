@@ -56,6 +56,7 @@ import { PontoStreakCard } from '@/components/ponto/PontoStreakCard';
 import { PontoCharts } from '@/components/ponto/PontoCharts';
 import { PontoClockRegister } from '@/components/ponto/PontoClockRegister';
 import { PontoTodayCard } from '@/components/ponto/PontoTodayCard';
+import { PontoHorasSemanaCard } from '@/components/ponto/PontoHorasSemanaCard';
 import { PontoUltimasBatidasCard } from '@/components/ponto/PontoUltimasBatidasCard';
 import { PontoWeekSummary } from '@/components/ponto/PontoWeekSummary';
 import { PontoAdjustmentRequests } from '@/components/ponto/PontoAdjustmentRequests';
@@ -666,6 +667,15 @@ export default function PontoPage() {
               </div>
               <div className="mt-6">
                 <PontoStreakCard colaboradorId={colaboradorId} />
+              </div>
+              {/* Horas trabalhadas nos ultimos 7 dias dia a dia: o card ja existia
+                  com testes, mas nenhuma tela o usava. Le `registrosSemana` da
+                  propria pagina e "Ver relatorio" leva para a aba de gestao. */}
+              <div className="mt-6">
+                <PontoHorasSemanaCard
+                  registrosSemana={registrosSemana}
+                  onVerRelatorio={() => setAbaPrincipal('gestao')}
+                />
               </div>
               <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
