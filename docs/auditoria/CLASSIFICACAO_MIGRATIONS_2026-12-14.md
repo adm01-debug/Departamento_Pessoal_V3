@@ -81,3 +81,67 @@ próprio desligamento. Corrigido por `20261214120000` (políticas `*_self_read` 
 > Nota sobre `20260821000000`: ela **seria** a candidata natural para o self-service, mas o
 > `USING` dela libera SELECT para toda a empresa (e `empresa_id IS NULL`), o que exporia holerite
 > e exame de um colega para outro. Por isso a correção real foi feita com escopo de dono.
+---
+
+## 3. Triagem das branches remotas (2026-12-14)
+
+138 branches remotas fora da `main`. Medição **linha a linha**: para cada arquivo divergente,
+cada linha adicionada pela branch foi comparada com o conteúdo atual da `main` (conjunto de linhas),
+não só com o histórico.
+
+### Escopo medido
+
+- **99 branches com ≤5 arquivos divergentes** → 213 pares (branch, arquivo) medidos.
+- **69 pares 100% incorporados** (toda linha adicionada já existe na `main`).
+- **144 pares com conteúdo não incorporado** → triados abaixo.
+- **39 branches grandes (>20 arquivos divergentes)**: não medidas linha a linha; são consolidações
+  do tipo mega-PR (#1232/#1334) que continuam em auditoria separada.
+
+### Resultado da triagem dos 144 pares
+
+**12 arquivos existem só em branch (sem equivalente por nome na `main`)** — lista completa:
+
+| Arquivo | Branch | Veredito |
+|---|---|---|
+| `20261210050000_filtros_salvos_regra_do_padrao.sql` + `.verify` | `feat-filtros-salvos-padrao-261209-2230` | **idêntico** a `20261211230000_*` na main (`diff` vazio) — incorporado por renomeação de timestamp |
+| `20261210040000_ponto_rep_vincular_lote.sql` + `.verify` | `feat-ponto-rep-vinculo-lote-261210-0330` | gap conhecido e documentado em `docs/agentes/decisoes-e-gaps.md:1557` (etapa 243 parte 2/2). A `main` já resolveu o gargalo por outro caminho: upsert em lotes de 500 no `ingest-ponto-rep`. A RPC reduziria N/500 round-trips para 1 — ganho marginal, DDL nova, não aplicada |
+| `20261214090000_realtime_publicar_tabelas_assinadas.sql` + `.verify` | `fix-realtime-publication-261214-0900` | PR #1545 (desta sessão) |
+| `20261211190000_replay_atomic_rate_limit_rpc.sql` | `fix-replay-rate-limit-default-261214-0120` | PR #1547 (desta sessão) — resgate do `DEFAULT NULL` |
+| `20261206240000_rls_roles_public_para_authenticated.sql` + `.verify` | `fix-resgate-rls-pii-public-261209-1000` | **versão anterior** da `20261209130000` da main, que é melhor (`ALTER POLICY ... TO` em vez de DROP+CREATE, sem janela sem política) |
+| `20261209125900_colaboradores_pii_access_no_servidor.sql` + `.verify` | `fix-trilha-pii-no-servidor-261209-2500` | **versão anterior** da `20261206051000` da main; produção confirmada com a função vigente (`rpc_colaboradores_rh` VOLATILE chamando `record_pii_access`, 7.444 registros em `pii_access_logs`) |
+| `supabase/tests/ferias_embed.test.ts` | `chore-qa-270-272-278-279-fecha-261213-1900` | PR #1550 (desta sessão) — resgate completo das etapas 270/272/276/278 |
+
+**Demais pares com equivalente na `main`:** a `main` é posterior em todos os casos verificados
+byte a byte. Exemplos medidos:
+
+- `20261209200000_versiona_funcoes_orfas.sql`: a main **removeu** o `CREATE` de
+  `medidas_analytics_reincidencia` que regrediria produção (corpo mais novo já em produção).
+- `20261211100000_ferias_regulariza_status_pendente_legado.sql`: a branch checa a existência do
+  trigger antes do `DISABLE`; a main usa `ALTER TABLE ... DISABLE TRIGGER` direto. Robustez, não bug
+  (o trigger existe em produção desde `20260713124342`).
+- `supabase/functions/processar-ponto/index.ts` (3 branches): a main tem a versão consolidada da
+  etapa 124+125 (`dividirCreditoNoTeto` + `escritasDoDia` + cache por colaborador); as branches são
+  etapas intermediárias.
+- `supabase/functions/gerar-holerite/index.ts`: a main lê o item de folha persistido
+  (`montarHolerite`); a branch é o motor paralelo que a main explicitamente abandonou.
+- `supabase/functions/external-db-bridge/validation.ts`: a main **adicionou** entradas na allowlist
+  (`admin_list_pii_access`, `dp_telemetria_listar/purgar`, `enfileirar_esocial_medida_disciplinar`).
+- `20261212010000_premiacoes_auditoria_rls_tenant.sql` / `20261212020000_premiacoes_regras_auditoria_trigger.sql`:
+  única diferença é `BEGIN;`/`COMMIT;` na branch; corpo idêntico. Produção já tem os objetos.
+- `.github/workflows/*` (33 pares): resgatados os 3 com defeito medido (PR #1550); os demais são
+  versões anteriores de workflows já evoluídos na main.
+
+### Trabalho perdido efetivamente recuperado nesta rodada
+
+1. **#1549** — `profiles_congela_colunas_privilegiadas` em `SECURITY INVOKER` (bug real: com
+   `DEFINER` o guard `current_user <> 'service_role'` nunca deixava a `service_role` gravar).
+2. **#1550** — etapas 270/272/276/278 (2 commits cherry-picked).
+3. **#1547** — `DEFAULT NULL` no replay do rate limit.
+4. **#1545** — publicação Realtime das 13 tabelas assinadas.
+5. **#1546** — self-service de holerite/exames/desligamento.
+
+### Nada foi apagado
+
+Nenhuma branch ou PR foi excluída nesta rodada. As 69 pares 100% incorporados e os pares com a main
+posterior ficam registrados como **candidatos a descarte com prova**, mas o descarte exige tag
+`arquivo/<data>/<nome>` enviada ao GitHub antes — não executado ainda.
