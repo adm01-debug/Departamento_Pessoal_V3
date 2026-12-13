@@ -239,7 +239,11 @@
   "src/calculators/rescisao.ts": [
    "src/calculators/impostos.ts",
    "src/calculators/tabelas.ts",
+   "src/lib/money.ts",
    "src/utils/rescisaoCalc.ts"
+  ],
+  "src/calculators/trabalhista-base.ts": [
+   "src/lib/money.ts"
   ],
   "src/calculators/trabalhistas.ts": [
    "src/calculators/beneficios.ts",
@@ -394,10 +398,6 @@
    "src/hooks/index.ts",
    "src/lib/utils.ts",
    "src/services/auditoriaAdmissoesService.ts"
-  ],
-  "src/components/admissoes/ChipFiltroAuditoria.tsx": [
-   "src/components/avaliacao/chipFiltroComum.ts",
-   "src/lib/utils.ts"
   ],
   "src/components/admissoes/DetalhesAdmissaoDialog.tsx": [
    "src/components/admissao/AdmissaoChecklist.tsx",
@@ -614,10 +614,6 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useAfastamentos.ts",
    "src/types/afastamentos.ts"
-  ],
-  "src/components/animate-ui/components/animate/tabs.tsx": [
-   "src/components/animate-ui/primitives/animate/tabs.tsx",
-   "src/lib/utils.ts"
   ],
   "src/components/animate-ui/primitives/animate/slot.tsx": [
    "src/lib/utils.ts"
@@ -1326,21 +1322,6 @@
    "src/services/tabelas/index.ts",
    "src/utils/format.ts"
   ],
-  "src/components/calculadoraRescisao/FormularioRescisao.tsx": [
-   "src/components/calculadoraRescisao/rescisaoView.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/command.tsx",
-   "src/components/ui/currency-input.tsx",
-   "src/components/ui/entrada-cards.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/popover.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/switch.tsx",
-   "src/components/ui/user-avatar.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/calculadoraRescisao/ResultadoRescisao.tsx": [
    "src/components/calculadoraRescisao/rescisaoView.ts",
    "src/components/dashboard/AnimatedNumber.tsx",
@@ -2012,6 +1993,7 @@
    "src/components/colaborador-detalhes/BeneficiosTab.tsx",
    "src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
    "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
+   "src/components/colaborador-detalhes/ComplianceTab.tsx",
    "src/components/colaborador-detalhes/ContasBancariasTab.tsx",
    "src/components/colaborador-detalhes/DadosPessoaisTab.tsx",
    "src/components/colaborador-detalhes/DependentesTab.tsx",
@@ -2170,12 +2152,6 @@
    "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
-  "src/components/dashboard/AlertasProximasCard.tsx": [
-   "src/components/dashboard/ProximasAtividadesCard.tsx",
-   "src/components/dashboard/analytics/widgets.tsx",
-   "src/components/dashboard/useMorningBriefing.ts",
-   "src/components/ui/card.tsx"
-  ],
   "src/components/dashboard/AnalyticsSection.tsx": [
    "src/components/dashboard/AnimatedNumber.tsx",
    "src/components/dashboard/BarChartWidget.tsx",
@@ -2269,22 +2245,11 @@
    "src/components/ui/card.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/dashboard/QuickActionsMenu.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/dropdown-menu.tsx"
-  ],
   "src/components/dashboard/ResumoOperacionalCard.tsx": [
    "src/components/dashboard/useMorningBriefing.ts",
    "src/components/ui/card.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/lib/utils.ts",
-   "src/pages/DashboardPage.tsx"
-  ],
-  "src/components/dashboard/SaudeResumoCard.tsx": [
-   "src/components/dashboard/ResumoOperacionalCard.tsx",
-   "src/components/dashboard/WorkforceHealthScore.tsx",
-   "src/components/dashboard/useMorningBriefing.ts",
-   "src/components/ui/card.tsx",
    "src/pages/DashboardPage.tsx"
   ],
   "src/components/dashboard/SystemStatusCard.tsx": [
@@ -2842,7 +2807,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/separator.tsx",
    "src/components/ui/status-badge.tsx",
-   "src/hooks/useFerias.ts",
+   "src/hooks/useFeriasCursor.ts",
    "src/lib/utils.ts",
    "src/types/entities.ts"
   ],
@@ -2902,6 +2867,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useCalculoFeriasPreview.ts",
    "src/hooks/useColaboradores.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/usePeriodosAquisitivos.ts",
@@ -2910,6 +2876,7 @@
    "src/services/colaboradorService.ts",
    "src/services/feriasService.ts",
    "src/utils/calculoFerias.ts",
+   "src/utils/format.ts",
    "src/utils/regrasSolicitacaoFerias.ts"
   ],
   "src/components/ferias/FeriasInsights.tsx": [
@@ -3087,11 +3054,12 @@
    "src/utils/safeError.ts"
   ],
   "src/components/folha/FGTSDigitalDashboard.tsx": [
+   "src/components/obrigacoes/FgtsDigitalTable.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/hooks/index.ts",
    "src/services/edgeFunctionsService.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/folha/FolhaAuditTimeline.tsx": [
@@ -4076,6 +4044,7 @@
   ],
   "src/components/ponto/GestaoPontoAnalytics.tsx": [
    "src/components/dashboard/anelDonut.tsx",
+   "src/components/ponto/PontoFluxoEntradasDica.tsx",
    "src/components/ponto/PontoLeaderboard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -4284,6 +4253,10 @@
    "src/components/dashboard/MetricCard.tsx",
    "src/components/ponto/indicadoresPonto.ts"
   ],
+  "src/components/ponto/PontoJornadaEtapas.tsx": [
+   "src/components/ponto/jornadaEtapas.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/ponto/PontoLeaderboard.tsx": [
    "src/components/ponto/pontoRanking.ts",
    "src/components/ui/badge.tsx",
@@ -4316,6 +4289,7 @@
   ],
   "src/components/ponto/PontoTodayCard.tsx": [
    "src/components/ponto/EditarEscalaDialog.tsx",
+   "src/components/ponto/PontoJornadaEtapas.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4674,7 +4648,10 @@
   "src/components/recrutamento/AnalyticsFunil.tsx": [
    "src/components/recrutamento/AnalyticsPainel.tsx",
    "src/components/recrutamento/analyticsComum.ts",
-   "src/components/recrutamento/pipelineEtapas.ts"
+   "src/components/recrutamento/analyticsFunilAnimacao.ts",
+   "src/components/recrutamento/pipelineEtapas.ts",
+   "src/hooks/useEntradaCardConcluida.ts",
+   "src/lib/motionMode.ts"
   ],
   "src/components/recrutamento/AnalyticsIndicadores.tsx": [
    "src/components/recrutamento/AnalyticsPainel.tsx",
@@ -4705,6 +4682,7 @@
    "src/components/recrutamento/AnalyticsOrigens.tsx",
    "src/components/recrutamento/AnalyticsTempo.tsx",
    "src/components/recrutamento/AnalyticsVagas.tsx",
+   "src/components/recrutamento/AnalyticsVariacao.tsx",
    "src/components/recrutamento/analyticsComum.ts",
    "src/components/recrutamento/analyticsFiltros.ts",
    "src/components/recrutamento/analyticsRelatorio.ts",
@@ -5887,10 +5865,6 @@
    "src/components/ui/sheet.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/ui/data-table.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/table.tsx"
-  ],
   "src/components/ui/date-picker.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
@@ -5922,10 +5896,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/flow-hover-button.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/form.tsx": [
-   "src/components/ui/label.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/index.ts": [
@@ -5969,10 +5939,6 @@
    "src/components/ui/date-picker.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/ui/masked-input.tsx": [
-   "src/lib/masks.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/module-skeleton.tsx": [
    "src/lib/utils.ts"
   ],
@@ -5983,10 +5949,6 @@
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
    "src/hooks/useNotificacoes.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/page-header.tsx": [
-   "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/phone-input.tsx": [
@@ -6015,16 +5977,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/sheet.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/sidebar.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/separator.tsx",
-   "src/components/ui/sheet.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/use-mobile.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/signature/SignatureCanvas.tsx": [
@@ -6911,10 +6863,6 @@
    "src/providers/index.ts",
    "src/services/loggerService.ts"
   ],
-  "src/mocks/calculadoraRescisaoMock.ts": [
-   "src/mocks/colaboradoresMock.ts",
-   "src/utils/dateLocal.ts"
-  ],
   "src/mocks/colaboradoresMock.ts": [
    "src/types/entities.ts",
    "src/utils/dateLocal.ts"
@@ -6922,13 +6870,6 @@
   "src/mocks/desempenhoMock.ts": [
    "src/components/avaliacao/nineBoxModo.ts",
    "src/mocks/colaboradoresMock.ts",
-   "src/utils/dateLocal.ts"
-  ],
-  "src/mocks/desligamentosMock.ts": [
-   "src/mocks/colaboradoresMock.ts",
-   "src/utils/dateLocal.ts"
-  ],
-  "src/mocks/feriasPeriodosAquisitivosMock.ts": [
    "src/utils/dateLocal.ts"
   ],
   "src/mocks/gestaoMock/dados.ts": [
@@ -6967,9 +6908,6 @@
    "src/utils/pontoGeofencing.ts"
   ],
   "src/mocks/premiacoesMock.ts": [
-   "src/mocks/colaboradoresMock.ts"
-  ],
-  "src/mocks/recrutamentoMock.ts": [
    "src/mocks/colaboradoresMock.ts"
   ],
   "src/mocks/treinamentosMock.ts": [
@@ -8532,6 +8470,7 @@
   ],
   "src/pages/ObrigacoesFiscaisPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/folha/FGTSDigitalDashboard.tsx",
    "src/components/folha/SimuladorWhatIf.tsx",
    "src/components/layout/index.ts",
    "src/components/obrigacoes/DarfTab.tsx",
@@ -8748,10 +8687,12 @@
    "src/components/ponto/PontoEquipeStatusCard.tsx",
    "src/components/ponto/PontoFechamentoCard.tsx",
    "src/components/ponto/PontoGeofencingPainel.tsx",
+   "src/components/ponto/PontoHorasSemanaCard.tsx",
    "src/components/ponto/PontoIndicadoresKpi.tsx",
    "src/components/ponto/PontoPendenciasCard.tsx",
    "src/components/ponto/PontoStreakCard.tsx",
    "src/components/ponto/PontoTodayCard.tsx",
+   "src/components/ponto/PontoUltimasBatidasCard.tsx",
    "src/components/ponto/PontoWeekSummary.tsx",
    "src/components/ponto/acoesCabecalhoPonto.ts",
    "src/components/ui/badge.tsx",
@@ -8760,7 +8701,6 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/index.ts",
    "src/hooks/index.ts",
@@ -9196,10 +9136,6 @@
    "src/types/db.ts",
    "src/utils/format.ts",
    "src/utils/safeError.ts"
-  ],
-  "src/pages/__MeasureTestPage.tsx": [
-   "src/components/colaborador-detalhes/index.ts",
-   "src/components/ui/animated-cascade-dialog.tsx"
   ],
   "src/pages/adminCatEdicao.ts": [
    "src/utils/dateLocal.ts"
@@ -9644,6 +9580,7 @@
    "src/calculators/tabelas.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/money.ts",
    "src/schemas/folha.ts",
    "src/schemas/validate.ts",
    "src/services/feriadoService.ts",
@@ -10056,6 +9993,9 @@
   "src/types/medidasDisciplinares.ts": [
    "src/integrations/supabase/types.ts"
   ],
+  "src/types/pagination.ts": [
+   "src/lib/cursor.ts"
+  ],
   "src/types/pcs.ts": [
    "src/integrations/supabase/types.ts"
   ],
@@ -10121,7 +10061,8 @@
   "src/utils/rescisaoCalc.ts": [
    "src/calculators/auditHelper.ts",
    "src/calculators/impostos.ts",
-   "src/calculators/tabelas.ts"
+   "src/calculators/tabelas.ts",
+   "src/lib/money.ts"
   ],
   "src/utils/rescisaoPDF.ts": [
    "src/services/auditoriaService.ts",
@@ -10132,10 +10073,6 @@
   ],
   "src/utils/uploadValidation.ts": [
    "src/utils/fileSignature.ts"
-  ],
-  "src/validators/esocialValidators.ts": [
-   "src/schemas/common.ts",
-   "src/schemas/esocial/index.ts"
   ],
   "supabase/functions/OCR/authz.ts": [
    "supabase/functions/_shared/authz.ts"
@@ -10404,6 +10341,7 @@
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/integrityHash.ts",
    "supabase/functions/_shared/irrf.ts",
+   "supabase/functions/_shared/money.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts",
    "supabase/functions/_shared/sentry.ts"
@@ -10433,7 +10371,8 @@
   ],
   "supabase/functions/calcular-rescisao/motor.ts": [
    "supabase/functions/_shared/inss.ts",
-   "supabase/functions/_shared/irrf.ts"
+   "supabase/functions/_shared/irrf.ts",
+   "supabase/functions/_shared/money.ts"
   ],
   "supabase/functions/calendario-api/index.ts": [
    "supabase/functions/_shared/clientIp.ts",

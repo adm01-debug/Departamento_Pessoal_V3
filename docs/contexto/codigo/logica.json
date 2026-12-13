@@ -1,17 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 237,
+ "total": 235,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
   "lib": 28,
   "providers": 1,
   "python": 5,
-  "schemas": 31,
+  "schemas": 30,
   "services": 116,
-  "utils": 47,
-  "validators": 1
+  "utils": 47
  },
  "arquivos": [
   {
@@ -403,7 +402,7 @@
     "utils",
     "utils/folha"
    ],
-   "coberto_por_testes": 33,
+   "coberto_por_testes": 34,
    "orfao": false
   },
   {
@@ -683,11 +682,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "services"
+    "services",
+    "types"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -903,9 +903,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_modulos": [
-    "components/ui",
     "pages"
    ],
    "coberto_por_testes": 1,
@@ -923,7 +922,7 @@
     "truncCents"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 45,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -932,10 +931,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 6,
    "usado_por_modulos": [
     "calculators",
-    "components/obrigacoes"
+    "components/obrigacoes",
+    "services/folha",
+    "utils"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -966,7 +967,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_modulos": [
     "components/avaliacao",
     "components/banco-horas",
@@ -1349,7 +1350,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 348,
+   "usado_por": 342,
    "usado_por_modulos": [
     "components/admissao",
     "components/admissoes",
@@ -1643,11 +1644,10 @@
    "zod_schemas": 7,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 16,
    "usado_por_modulos": [
     "schemas",
-    "services",
-    "validators"
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1842,12 +1842,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/folha",
     "schemas",
-    "services",
-    "validators"
+    "services"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -2270,30 +2269,6 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/schemas/ponto.ts",
-   "camada": "schemas",
-   "exports": [
-    "PontoSchema",
-    "pontoSchema"
-   ],
-   "export_default": null,
-   "linhas": 14,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "zod"
-   ],
-   "zod_schemas": 1,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/schemas/recrutamento.ts",
@@ -4038,7 +4013,7 @@
     "calculoLoteService"
    ],
    "export_default": null,
-   "linhas": 659,
+   "linhas": 661,
    "tabelas": [
     "adiantamentos_salariais",
     "beneficios_colaborador",
@@ -6665,7 +6640,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 88,
+   "usado_por": 85,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -7008,7 +6983,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 54,
+   "usado_por": 56,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
@@ -7018,6 +6993,7 @@
     "components/desligamentos",
     "components/despesas",
     "components/esocial",
+    "components/ferias",
     "components/folha",
     "components/horas-extras",
     "components/lgpd",
@@ -7532,7 +7508,7 @@
     "normalizarTipoRescisao"
    ],
    "export_default": null,
-   "linhas": 487,
+   "linhas": 500,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7550,7 +7526,7 @@
     "services",
     "utils"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -7808,43 +7784,27 @@
    "orfao": false
   },
   {
-   "arquivo": "src/validators/esocialValidators.ts",
-   "camada": "validators",
-   "exports": [],
-   "export_default": null,
-   "linhas": 10,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "tools/coletor-ponto-atecsoft/coletor.py",
    "camada": "python",
    "exports": [
     "_dpapi",
     "_exigir",
     "carregar_config",
+    "codigo_de_saida",
     "conectar",
     "configurar",
     "dia_valido",
     "diagnostico",
     "enviar",
     "executar",
+    "gravar_estado",
     "gravar_segredo",
     "hash_dia",
     "instancia_unica",
     "inteiro",
     "iso_data",
     "iso_hora",
+    "ler_estado",
     "ler_segredo",
     "ler_tudo",
     "main",
@@ -7856,11 +7816,15 @@
     "montar_horario",
     "montar_justificativa",
     "preparar_log",
+    "registrar_falha",
+    "registrar_sucesso",
     "so_digitos",
     "texto",
+    "ErroRecusaServidor",
+    "ErroSemResposta",
     "_Blob"
    ],
-   "linhas": 499,
+   "linhas": 575,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

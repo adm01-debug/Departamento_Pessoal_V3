@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 768,
- "orfaos": 18,
+ "total": 756,
+ "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
    "src/components/dashboard/analytics/widgets.tsx",
@@ -23,10 +23,6 @@
   "EmpresaSelector": [
    "src/components/empresa/EmpresaSelector.tsx",
    "src/components/layout/EmpresaSelector.tsx"
-  ],
-  "FormField": [
-   "src/components/forms/FormField.tsx",
-   "src/components/ui/form.tsx"
   ],
   "GestaoVisualizacao": [
    "src/components/admissoes/GestaoCandidatos.tsx",
@@ -49,10 +45,6 @@
    "src/components/dashboard/AnalyticsSection.tsx",
    "src/components/ui/entrada-cards.tsx"
   ],
-  "PageHeader": [
-   "src/components/layout/PageHeader.tsx",
-   "src/components/ui/page-header.tsx"
-  ],
   "PendenciaItem": [
    "src/components/colaborador-detalhes/PendenciasDialog.tsx",
    "src/components/dashboard/analytics/widgets.tsx",
@@ -71,26 +63,18 @@
    "src/components/ui/status-badge.tsx"
   ],
   "Tabs": [
-   "src/components/animate-ui/components/animate/tabs.tsx",
    "src/components/animate-ui/primitives/animate/tabs.tsx",
    "src/components/ui/tabs.tsx"
   ],
   "TabsContent": [
-   "src/components/animate-ui/components/animate/tabs.tsx",
    "src/components/animate-ui/primitives/animate/tabs.tsx",
    "src/components/ui/tabs.tsx"
   ],
-  "TabsContents": [
-   "src/components/animate-ui/components/animate/tabs.tsx",
-   "src/components/animate-ui/primitives/animate/tabs.tsx"
-  ],
   "TabsList": [
-   "src/components/animate-ui/components/animate/tabs.tsx",
    "src/components/animate-ui/primitives/animate/tabs.tsx",
    "src/components/ui/tabs.tsx"
   ],
   "TabsTrigger": [
-   "src/components/animate-ui/components/animate/tabs.tsx",
    "src/components/animate-ui/primitives/animate/tabs.tsx",
    "src/components/ui/tabs.tsx"
   ],
@@ -374,20 +358,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/admissoes/ChipFiltroAuditoria.tsx",
-   "exports": [
-    "ChipFiltroAuditoria"
-   ],
-   "export_default": null,
-   "linhas": 88,
-   "dominio": "components/admissoes",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
    "exports": [
     "DetalhesAdmissaoDialog"
@@ -629,24 +599,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/animate-ui/components/animate/tabs.tsx",
-   "exports": [
-    "Tabs",
-    "TabsContent",
-    "TabsContents",
-    "TabsList",
-    "TabsTrigger"
-   ],
-   "export_default": null,
-   "linhas": 81,
-   "dominio": "components/animate-ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/animate-ui/primitives/animate/tabs.tsx",
    "exports": [
     "Tabs",
@@ -665,7 +617,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -1711,21 +1663,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/calculadoraRescisao/FormularioRescisao.tsx",
-   "exports": [
-    "FormularioRescisao",
-    "FormularioRescisaoProps"
-   ],
-   "export_default": null,
-   "linhas": 628,
-   "dominio": "components/calculadoraRescisao",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
    "exports": [
     "ResultadoRescisao",
@@ -1844,20 +1781,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/colaborador-detalhes/CampoInfo.tsx",
-   "exports": [
-    "CampoInfo"
-   ],
-   "export_default": null,
-   "linhas": 27,
-   "dominio": "components/colaborador-detalhes",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
    "exports": [
     "CamposCustomizadosTab"
@@ -1907,8 +1830,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/colaborador-detalhes/ContasBancariasTab.tsx",
@@ -2991,20 +2914,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/dashboard/AlertasProximasCard.tsx",
-   "exports": [
-    "AlertasProximasCard"
-   ],
-   "export_default": null,
-   "linhas": 32,
-   "dominio": "components/dashboard",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/dashboard/analytics/AlertasPreditivosWidget.tsx",
    "exports": [
     "AlertasPreditivosWidget"
@@ -3088,7 +2997,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -3314,7 +3223,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -3332,20 +3241,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/dashboard/QuickActionsMenu.tsx",
-   "exports": [
-    "QuickActionsMenu"
-   ],
-   "export_default": null,
-   "linhas": 87,
-   "dominio": "components/dashboard",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/dashboard/ResumoOperacionalCard.tsx",
    "exports": [
     "ResumoOperacionalCard"
@@ -3356,22 +3251,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/dashboard/SaudeResumoCard.tsx",
-   "exports": [
-    "SaudeResumoCard"
-   ],
-   "export_default": null,
-   "linhas": 56,
-   "dominio": "components/dashboard",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/dashboard/SystemStatusCard.tsx",
@@ -3379,7 +3260,7 @@
     "SystemStatusCard"
    ],
    "export_default": null,
-   "linhas": 251,
+   "linhas": 250,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useEmpresaStore",
@@ -3419,7 +3300,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3698,7 +3579,7 @@
     "TrilhaAuditoriaDesligamentos"
    ],
    "export_default": null,
-   "linhas": 1342,
+   "linhas": 1341,
    "dominio": "components/desligamentos",
    "hooks_locais": [
     "useEmpresas"
@@ -4208,10 +4089,10 @@
     "FeriasItem"
    ],
    "export_default": null,
-   "linhas": 222,
+   "linhas": 249,
    "dominio": "components/ferias",
    "hooks_locais": [
-    "useFerias"
+    "useFeriasCursor"
    ],
    "tabelas": [],
    "edges": [],
@@ -4310,9 +4191,10 @@
     "FeriasForm"
    ],
    "export_default": null,
-   "linhas": 349,
+   "linhas": 403,
    "dominio": "components/ferias",
    "hooks_locais": [
+    "useCalculoFeriasPreview",
     "useColaboradores",
     "useEmpresas",
     "usePeriodosAquisitivos"
@@ -4601,15 +4483,13 @@
     "FGTSDigitalDashboard"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 217,
    "dominio": "components/folha",
-   "hooks_locais": [
-    "useEmpresas"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/folha/FolhaAuditoriaTable.tsx",
@@ -5697,7 +5577,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6413,7 +6293,7 @@
     "GestaoPontoAnalytics"
    ],
    "export_default": null,
-   "linhas": 480,
+   "linhas": 510,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useCrescimentoBarras",
@@ -6602,13 +6482,13 @@
     "DicaFluxoEntradasProps"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 120,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ponto/PontoGeoAnalytics.tsx",
@@ -6707,8 +6587,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ponto/PontoInconsistencyPanel.tsx",
@@ -6737,6 +6617,21 @@
    ],
    "export_default": null,
    "linhas": 50,
+   "dominio": "components/ponto",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ponto/PontoJornadaEtapas.tsx",
+   "exports": [
+    "PontoJornadaEtapas",
+    "PontoJornadaEtapasProps"
+   ],
+   "export_default": null,
+   "linhas": 63,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -6814,7 +6709,7 @@
     "PontoTodayCard"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 316,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -6834,8 +6729,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ponto/PontoWeekSummary.tsx",
@@ -7328,9 +7223,12 @@
     "AnalyticsFunil"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 296,
    "dominio": "components/recrutamento",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useEntradaCardConcluida",
+    "useMovimentoReduzido"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -7389,7 +7287,7 @@
     "AnalyticsRecrutamento"
    ],
    "export_default": null,
-   "linhas": 338,
+   "linhas": 315,
    "dominio": "components/recrutamento",
    "hooks_locais": [],
    "tabelas": [],
@@ -7439,8 +7337,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/recrutamento/barraProgressoAnalytics.tsx",
@@ -9100,7 +8998,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -9179,7 +9077,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 454,
+   "usado_por": 449,
    "orfao": false
   },
   {
@@ -9214,7 +9112,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 330,
+   "usado_por": 327,
    "orfao": false
   },
   {
@@ -9340,7 +9238,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -9383,7 +9281,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -9413,20 +9311,6 @@
    "edges": [],
    "usado_por": 9,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/data-table.tsx",
-   "exports": [
-    "DataTable"
-   ],
-   "export_default": null,
-   "linhas": 103,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/date-picker.tsx",
@@ -9489,7 +9373,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 41,
    "orfao": false
   },
   {
@@ -9522,7 +9406,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 49,
    "orfao": false
   },
   {
@@ -9572,28 +9456,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/form.tsx",
-   "exports": [
-    "Form",
-    "FormControl",
-    "FormDescription",
-    "FormField",
-    "FormItem",
-    "FormLabel",
-    "FormMessage"
-   ],
-   "export_default": null,
-   "linhas": 132,
-   "dominio": "components/ui",
-   "hooks_locais": [
-    "useFormField"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/info-tooltip.tsx",
    "exports": [
     "InfoTooltip",
@@ -9620,7 +9482,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 214,
+   "usado_por": 212,
    "orfao": false
   },
   {
@@ -9634,23 +9496,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 193,
+   "usado_por": 191,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/masked-input.tsx",
-   "exports": [
-    "MaskedInput",
-    "MaskedInputProps"
-   ],
-   "export_default": null,
-   "linhas": 55,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/module-skeleton.tsx",
@@ -9706,20 +9553,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/page-header.tsx",
-   "exports": [
-    "PageHeader"
-   ],
-   "export_default": null,
-   "linhas": 35,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/phone-input.tsx",
    "exports": [
     "PhoneInput"
@@ -9747,7 +9580,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -9843,7 +9676,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 165,
+   "usado_por": 164,
    "orfao": false
   },
   {
@@ -9857,7 +9690,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -9880,47 +9713,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "exports": [
-    "Sidebar",
-    "SidebarContent",
-    "SidebarFooter",
-    "SidebarGroup",
-    "SidebarGroupAction",
-    "SidebarGroupContent",
-    "SidebarGroupLabel",
-    "SidebarHeader",
-    "SidebarInput",
-    "SidebarInset",
-    "SidebarMenu",
-    "SidebarMenuAction",
-    "SidebarMenuBadge",
-    "SidebarMenuButton",
-    "SidebarMenuItem",
-    "SidebarMenuSkeleton",
-    "SidebarMenuSub",
-    "SidebarMenuSubButton",
-    "SidebarMenuSubItem",
-    "SidebarProvider",
-    "SidebarRail",
-    "SidebarSeparator",
-    "SidebarTrigger"
-   ],
-   "export_default": null,
-   "linhas": 643,
-   "dominio": "components/ui",
-   "hooks_locais": [
-    "useIsMobile",
-    "useSidebar"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/signature/SignatureCanvas.tsx",
@@ -9947,7 +9741,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -10051,7 +9845,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -10085,7 +9879,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 139,
+   "usado_por": 137,
    "orfao": false
   },
   {
@@ -10186,7 +9980,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -10219,7 +10013,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -10351,20 +10145,6 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/__MeasureTestPage.tsx",
-   "exports": [
-    "MeasureTestPage"
-   ],
-   "export_default": "MeasureTestPage",
-   "linhas": 45,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
    "orfao": false
   },
   {
@@ -10986,7 +10766,7 @@
     "ColaboradorDetalhesPage"
    ],
    "export_default": "ColaboradorDetalhesPage",
-   "linhas": 802,
+   "linhas": 808,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",
@@ -11239,7 +11019,7 @@
     "vw_kpi_turnover"
    ],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -11921,7 +11701,7 @@
     "ObrigacoesFiscaisPage"
    ],
    "export_default": "ObrigacoesFiscaisPage",
-   "linhas": 746,
+   "linhas": 759,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -12116,7 +11896,7 @@
     "PontoPage"
    ],
    "export_default": "PontoPage",
-   "linhas": 846,
+   "linhas": 823,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

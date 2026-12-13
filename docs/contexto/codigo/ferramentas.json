@@ -3,14 +3,14 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2691)",
+   "TypeScript (2671)",
    "SQL (1579)",
-   "Markdown (444)",
+   "Markdown (446)",
    "JavaScript (312)",
    "JSON (64)",
    "Shell (64)",
    "YAML (57)",
-   "Python (8)"
+   "Python (9)"
   ],
   "linguagem_principal": "TypeScript",
   "framework": "React",
@@ -1670,7 +1670,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 97
+   "arquivos_md": 98
   },
   {
    "pasta": "docs/_archive",
@@ -1698,7 +1698,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/contexto",
@@ -1774,17 +1774,9 @@
    "PROD",
    "REQUIRE_LIVE_RLS",
    "RUN_LIVE_RLS_TESTS",
-   "SUPABASE_ANON_KEY",
-   "SUPABASE_PUBLISHABLE_KEY",
-   "SUPABASE_URL",
-   "VITE_ADMISSOES_MOCK",
-   "VITE_AUDITORIA_MOCK",
    "VITE_AUTH_GOOGLE_ENABLED",
-   "VITE_CALCULADORA_MOCK",
    "VITE_COLABORADORES_MOCK",
-   "VITE_DASHBOARD_MOCK",
    "VITE_DESEMPENHO_MOCK",
-   "VITE_DESLIGAMENTOS_MOCK",
    "VITE_E2E_BYPASS_MFA",
    "VITE_GESTAO_MOCK",
    "VITE_HOMOLOG_ORIGEM",
@@ -1796,7 +1788,6 @@
    "VITE_PESQUISAS_MOCK",
    "VITE_PONTO_MOCK",
    "VITE_PREMIACOES_MOCK",
-   "VITE_RECRUTAMENTO_MOCK",
    "VITE_SENTRY_DSN",
    "VITE_SENTRY_RELEASE",
    "VITE_SUPABASE_FUNCTIONS_BASE",
@@ -1911,10 +1902,7 @@
    "MODE",
    "PROD",
    "REQUIRE_LIVE_RLS",
-   "RUN_LIVE_RLS_TESTS",
-   "SUPABASE_ANON_KEY",
-   "SUPABASE_PUBLISHABLE_KEY",
-   "SUPABASE_URL"
+   "RUN_LIVE_RLS_TESTS"
   ],
   "secrets_em_workflows": [
    "CRON_SECRET",
@@ -2076,10 +2064,6 @@
     "arquivos": 3
    },
    {
-    "host": "randomuser.me",
-    "arquivos": 3
-   },
-   {
     "host": "tile.openstreetmap.org",
     "arquivos": 3
    },
@@ -2097,6 +2081,10 @@
    },
    {
     "host": "id-preview--6b75936b-47df-442a-8778-2840c71d84af.lovable.app",
+    "arquivos": 2
+   },
+   {
+    "host": "randomuser.me",
     "arquivos": 2
    },
    {
@@ -2434,7 +2422,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 34
+    "ocorrencias": 35
    },
    {
     "papel": "status",
@@ -2446,19 +2434,19 @@
    },
    {
     "papel": "user",
-    "ocorrencias": 22
+    "ocorrencias": 21
    },
    {
     "papel": "gestor",
     "ocorrencias": 19
    },
    {
-    "papel": "combobox",
+    "papel": "group",
     "ocorrencias": 16
    },
    {
-    "papel": "group",
-    "ocorrencias": 16
+    "papel": "combobox",
+    "ocorrencias": 15
    },
    {
     "papel": "progressbar",
@@ -2477,12 +2465,12 @@
     "ocorrencias": 8
    },
    {
-    "papel": "menuitem",
+    "papel": "rowgroup",
     "ocorrencias": 7
    },
    {
-    "papel": "rowgroup",
-    "ocorrencias": 7
+    "papel": "menuitem",
+    "ocorrencias": 6
    },
    {
     "papel": "option",

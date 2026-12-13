@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f89b55cfdea4f038d41dd07556c6c3a169bc064d` (2026-12-12T23:58:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57c15ed80ce41f46a6e82aaeb76efcd28b5d3fa7` (2026-12-13T02:54:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2691), SQL (1579), Markdown (444), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (8)
+- linguagens: TypeScript (2671), SQL (1579), Markdown (446), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5277 |
-| arquivos_codigo | 3010 |
-| linhas_codigo | 582678 |
+| arquivos_total | 5260 |
+| arquivos_codigo | 2991 |
+| linhas_codigo | 576257 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
-| itens_menu | 110 |
+| itens_menu | 103 |
 | modulos | 99 |
-| componentes | 768 |
-| hooks | 158 |
+| componentes | 756 |
+| hooks | 155 |
 | edge_functions | 77 |
 | tabelas | 451 |
 | migrations | 1500 |
 | cron_jobs | 44 |
-| testes | 1154 |
+| testes | 1159 |
 | workflows | 22 |
 | scripts | 305 |
-| docs_md | 444 |
+| docs_md | 446 |
 
 ## Onde ficam as coisas
 - telas: src/pages (117), src/components (1)
-- componentes: src/components (642), src/pages (118), src/contexts (3)
-- hooks: src/hooks (134), src/components (13), src/contexts (4)
-- servicos_logica: src/services (116), src/utils (47), src/schemas (31)
-- testes: co-localizado (__tests__) (946), co-localizado (*.test) (141), e2e/ (37)
+- componentes: src/components (631), src/pages (117), src/contexts (3)
+- hooks: src/hooks (134), src/components (10), src/contexts (4)
+- servicos_logica: src/services (116), src/utils (47), src/schemas (30)
+- testes: co-localizado (__tests__) (951), co-localizado (*.test) (141), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -72,19 +72,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | calculators | 0 | 0 | 10 | 0 | 1 | 1 |
 | components | 0 | 0 | 8 | 18 | 33 | 9 |
 | components/admin | 0 | 0 | 9 | 1 | 1 | 3 |
-| components/admissoes | 0 | 0 | 22 | 148 | 42 | 174 |
+| components/admissoes | 0 | 0 | 21 | 148 | 42 | 174 |
 | components/afastamentos | 0 | 0 | 6 | 9 | 2 | 9 |
 | components/avaliacao | 0 | 0 | 84 | 5 | 2 | 13 |
 | components/banco-horas | 0 | 0 | 12 | 5 | 2 | 4 |
-| components/colaborador-detalhes | 0 | 0 | 64 | 159 | 41 | 178 |
+| components/colaborador-detalhes | 0 | 0 | 63 | 159 | 41 | 178 |
 | components/colaboradores | 0 | 0 | 10 | 12 | 2 | 5 |
-| components/dashboard | 0 | 0 | 34 | 18 | 34 | 68 |
+| components/dashboard | 0 | 0 | 31 | 18 | 34 | 68 |
 | components/descontos | 0 | 0 | 9 | 1 | 1 | 2 |
 | components/desligamentos | 0 | 0 | 19 | 4 | 3 | 9 |
 | components/epis | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/esocial | 0 | 0 | 22 | 5 | 4 | 11 |
 | components/exames | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/ferias | 0 | 0 | 22 | 156 | 41 | 143 |
+| components/ferias | 0 | 0 | 22 | 158 | 41 | 143 |
 | components/folha | 0 | 0 | 23 | 150 | 45 | 151 |
 | components/forms | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/horas-extras | 0 | 0 | 10 | 1 | 0 | 0 |
@@ -94,7 +94,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/organograma | 0 | 0 | 10 | 2 | 2 | 4 |
 | components/pcs | 0 | 0 | 6 | 9 | 2 | 10 |
 | components/pesquisas | 0 | 0 | 8 | 7 | 36 | 89 |
-| components/ponto | 0 | 0 | 62 | 159 | 44 | 150 |
+| components/ponto | 0 | 0 | 63 | 159 | 44 | 150 |
 | components/portal | 0 | 0 | 7 | 8 | 36 | 94 |
 | components/premiacoes | 0 | 0 | 24 | 148 | 41 | 143 |
 | components/recrutamento | 0 | 0 | 42 | 5 | 2 | 10 |
@@ -102,21 +102,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/sst | 0 | 0 | 13 | 9 | 4 | 16 |
 | components/treinamentos | 0 | 0 | 47 | 1 | 35 | 89 |
 | components/turnos | 0 | 0 | 22 | 152 | 41 | 139 |
-| components/ui | 0 | 0 | 83 | 19 | 4 | 7 |
+| components/ui | 0 | 0 | 77 | 15 | 4 | 7 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
 | hooks | 0 | 0 | 130 | 251 | 45 | 190 |
 | hooks/ferias | 0 | 0 | 6 | 11 | 2 | 9 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 1 | 1 |
 | lib | 0 | 0 | 28 | 4 | 2 | 4 |
-| mocks | 0 | 0 | 23 | 0 | 0 | 0 |
-| pages | 109 | 121 | 123 | 266 | 57 | 303 |
-| schemas | 0 | 0 | 25 | 0 | 1 | 1 |
+| mocks | 0 | 0 | 16 | 0 | 0 | 0 |
+| pages | 102 | 121 | 122 | 268 | 57 | 303 |
+| schemas | 0 | 0 | 24 | 0 | 1 | 1 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
 | services | 0 | 0 | 88 | 0 | 46 | 205 |
 | services/__tests__ | 0 | 3 | 0 | 0 | 0 | 0 |
 | services/tabelas | 0 | 0 | 8 | 0 | 1 | 48 |
 | services/trainingImages | 0 | 0 | 10 | 0 | 1 | 2 |
-| types | 0 | 0 | 15 | 0 | 0 | 0 |
+| types | 0 | 0 | 13 | 0 | 0 | 0 |
 | utils | 0 | 0 | 38 | 0 | 3 | 8 |
 | utils/importacao | 0 | 0 | 6 | 0 | 0 | 0 |
 
@@ -397,12 +397,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, hooks.test, randomuser.me, tile.openstreetmap.org, api.deepseek.com, brasilapi.com.br, fcm.googleapis.com
+- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, hooks.test, tile.openstreetmap.org, api.deepseek.com, brasilapi.com.br, fcm.googleapis.com, id-preview--6b75936b-47df-442a-8778-2840c71d84af.lovable.app
 - webhooks recebidos: admissao-publica, auth-gov-br, auth-login, calendario-api, colaboradores-api, disparo-webhooks, eventos-despachante, eventos-inbox, healthcheck, ingest-ponto-rep, metrics, webhook, webpush-key
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, DP_COLABORADORES_API_SECRETS, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
 ## Permissões / papéis
-- papéis no código: dialog (68), rh (38), tablist (36), alert (34), status (30), admin (26), user (22), gestor (19), combobox (16), group (16), progressbar (10), tab (10), alertdialog (8), row (8), menuitem (7), rowgroup (7), option (6), switch (5), table (5), auditoria (4), dpo (4), list (4), service_role (4), tabpanel (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
+- papéis no código: dialog (68), rh (38), tablist (36), alert (35), status (30), admin (26), user (21), gestor (19), group (16), combobox (15), progressbar (10), tab (10), alertdialog (8), row (8), rowgroup (7), menuitem (6), option (6), switch (5), table (5), auditoria (4), dpo (4), list (4), service_role (4), tabpanel (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
 - enums de papel: app_role: admin|moderator|user|supervisor|coordenador; dp_user_role: colaborador|gestor|rh|auditoria|admin|dpo
 - guards: src/components/ProtectedRoute.tsx, src/components/RouteErrorBoundary.tsx · rotas protegidas: 116 · públicas: /assinar-contrato/:token, /ciencia-medida/:token, /contratacao, /login, /redefinir-senha, /verificar-contrato, /verificar-contrato/:hash
 - feature flags: FEATURE_X, nova-tela, novo-inbox
@@ -417,35 +417,35 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 83 — ex.: admissao_tokens, admissoes, afastamentos
 - rpcs_sem_definicao: 6 — ex.: complete_admission_esocial_event, drenar_fila_limpeza_lgpd, fail_admission_esocial_event
-- componentes_orfaos: 18 — ex.: src/components/admissoes/ChipFiltroAuditoria.tsx, src/components/animate-ui/components/animate/tabs.tsx, src/components/calculadoraRescisao/FormularioRescisao.tsx
-- componentes_com_nome_duplicado: 23 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
+- componentes_orfaos: 0
+- componentes_com_nome_duplicado: 20 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
 - scripts_orfaos: 0
-- env_usadas_nao_declaradas: 12 — ex.: CI, DEV, GITHUB_ACTIONS
+- env_usadas_nao_declaradas: 9 — ex.: CI, DEV, GITHUB_ACTIONS
 - ciclos_de_import: 3
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36367 nós · 82451 arestas · 3350 comunidades · grafo do commit `f89b55cf`
-- comunidades maiores: lucide-react (609), cn (593), @tanstack/react-query (552), framer-motion (527), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (376), useEmpresas (363), vitest (305), contract.ts (297), Tables (252), ref_node_path (236)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
+- 36153 nós · 82048 arestas · 3376 comunidades · grafo do commit `57c15ed8`
+- comunidades maiores: @tanstack/react-query (862), lucide-react (625), react (553), cn (524), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (437), ref_node_fs (413), contract.ts (318), framer-motion (229), ColaboradorDetalhesPage.tsx (177), ref_node_child_process (166)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (68)
-- .github/workflows/canonical-migrations.yml (47)
-- package.json (18)
-- src/services/edgeFunctionsService.ts (13)
-- package-lock.json (11)
+- docs/qa/05-PROGRESSO.md (72)
+- .github/workflows/canonical-migrations.yml (45)
+- package.json (14)
+- src/services/edgeFunctionsService.ts (12)
 - scripts/automation.config.json (10)
-- .github/workflows/ci.yml (9)
-- src/pages/LGPDPage.tsx (9)
-- supabase/config.toml (9)
+- src/pages/PontoPage.tsx (9)
+- .github/workflows/ci.yml (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (8)
-- supabase/functions/calcular-folha/index.ts (8)
-- supabase/functions/external-db-bridge/validation.ts (8)
-- scripts/audit-security-config.mjs (7)
-- src/integrations/supabase/types.ts (7)
-- src/pages/PontoPage.tsx (7)
+- src/pages/LGPDPage.tsx (8)
+- supabase/config.toml (7)
+- supabase/functions/calcular-folha/index.ts (7)
+- supabase/functions/external-db-bridge/validation.ts (7)
+- docs/agentes/arquitetura.md (6)
+- package-lock.json (6)
+- scripts/audit-rls-tenant-open.mjs (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -701,25 +701,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/treinamentos-imagens-fase3b-prep.md` — Fase 3B — preparação final (relatório) (133 linhas)
 - `docs/treinamentos-imagens-homologacao.md` — Homologação isolada — Hub de imagens (alternativa ao Docker) (233 linhas)
 - `docs/treinamentos-imagens.md` — Imagens do Hub de Treinamentos — Fase 2 (auditoria) + preparação da Fase 3 (426 linhas)
-- subpastas de docs/: docs/auditoria (97), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (6), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
+- subpastas de docs/: docs/auditoria (98), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (7), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
-- 2026-12-12 `f89b55c` feat(ferias): pagar dobra do art. 137 pelo periodo correto (etapa 128) (#1499)
-- 2026-12-12 `90238b2` feat(colaborador): cadastro de grau de insalubridade e periculosidade (etapa 136) (#1498)
-- 2026-12-12 `3943ae8` fix(webhook): entrada volta a registrar recebimento (webhook_id NOT NULL) (#1488)
-- 2026-12-12 `79044d7` fix(qa-097): unifica grafia de status nos indices de fila_processamento (#1495)
-- 2026-12-12 `3f6f458` feat(qa-122): gatilho de transicao de status em folhas_pagamento (#1496)
-- 2026-12-12 `7310db1` fix(ponto): revogar espelho assinado quando a batida da competencia mudar (#1501)
-- 2026-12-12 `910a96d` fix(auditoria): process_audit_log grava empresa_id na trilha (etapa 151) (#1508)
-- 2026-12-12 `1e14b3b` fix(ninebox): pode_aprovar_colaborador sem conta fixa (drift de producao) (#1482)
-- 2026-12-12 `6b727a1` fix(lgpd): RPC de colaboradores do DP volta a declarar VOLATILE (ela escreve na trilha de PII) (#1486)
-- 2026-12-12 `220ff16` fix(holerite): referencia passa a contar dias com marcacao, nao batidas (#1513)
-- 2026-12-12 `4a47bef` fix(inventario): sidecar .verify.sql deixa de contar como migration (#1518)
-- 2026-12-12 `a3e6127` fix(boot): instala o detector de React duplicado que existia e nunca rodava (#1514)
-- 2026-12-12 `26468fd` chore(auditoria): corrige registro do useFeriasCursor (existe e esta orfao) (#1521)
-- 2026-12-12 `73f34a9` feat(recrutamento): liga os logotipos das origens no ranking de captacao (#1520)
-- 2026-12-12 `6031008` fix(rescisao): liga o painel de resultado em abas que existia e nunca era usado (etapa 309) (#1515)
+- 2026-12-13 `57c15ed` chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)
+- 2026-12-13 `e57e0f4` chore: remove extracao abandonada do formulario de rescisao (#1542)
+- 2026-12-13 `237c8d4` chore: remove 11 orfaos superados e documenta a prova (#1540)
+- 2026-12-13 `89d800f` feat(colaborador): monta o detalhe de Compliance no dossie (#1538)
+- 2026-12-13 `f475c8f` feat(obrigacoes): liga painel de conciliacao do FGTS Digital com dados reais (#1536)
+- 2026-12-13 `4953eba` feat(ponto): atalhos dos cards consomem o mapa ACOES_CARDS_PONTO (#1533)
+- 2026-12-13 `fee53b5` feat(ferias): liga o keyset pagination do calendario e corrige o cursor de producao (#1532)
+- 2026-12-13 `3fbfcd8` feat(ferias): preview do calculo em tempo real no formulario de solicitacao (#1531)
+- 2026-12-13 `25b12ef` feat(ponto): dica do fluxo de entradas em uso no grafico de horario (#1530)
+- 2026-12-13 `30d055b` feat(recrutamento): funil usa a coreografia de analyticsFunilAnimacao (#1529)
+- 2026-12-13 `655cfb2` feat: card Hoje mostra as quatro etapas do dia com a paleta propria (#1528)
+- 2026-12-13 `a64b28a` feat: card de KPI do recrutamento usa o componente único de variação (#1527)
+- 2026-12-13 `adce4d7` feat(ponto): liga o card Horas Trabalhadas, que existia sem tela (#1526)
+- 2026-12-13 `c7f5987` docs(qa): etapa 229 elege audit_log_unified como trilha canonica de auditoria (#1511)
+- 2026-12-13 `811a878` chore(inventario): rotinas agendadas visiveis mesmo com ledger defasado (etapa 290) (#1502)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

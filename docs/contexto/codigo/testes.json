@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1154,
+ "total": 1159,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
-  "pytest": 3,
-  "unit": 1106
+  "pytest": 4,
+  "unit": 1110
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 946
+   "arquivos": 951
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -606,11 +606,11 @@
   {
    "arquivo": "scripts/tests/inventario-banco.test.mjs",
    "tipo": "unit",
-   "linhas": 363,
+   "linhas": 394,
    "testa": [
     "scripts/inventario/gerar-banco.mjs"
    ],
-   "casos": 22
+   "casos": 23
   },
   {
    "arquivo": "scripts/tests/inventario-layout-protegido.test.mjs",
@@ -795,7 +795,7 @@
   {
    "arquivo": "src/calculators/__tests__/noturno-horas-extras-134.test.ts",
    "tipo": "unit",
-   "linhas": 26,
+   "linhas": 29,
    "testa": [
     "src/calculators/beneficios.ts",
     "src/calculators/trabalhista-base.ts"
@@ -812,6 +812,16 @@
     "supabase/functions/_shared/irrf.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/calculators/__tests__/rescisao-paridade-117.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/utils/rescisaoCalc.ts",
+    "supabase/functions/calcular-rescisao/motor.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/calculators/__tests__/rescisao.test.ts",
@@ -1375,12 +1385,12 @@
   {
    "arquivo": "src/components/__tests__/CalendarioFerias.test.tsx",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 138,
    "testa": [
     "src/components/ferias/CalendarioFerias.tsx",
-    "src/hooks/useFerias.ts"
+    "src/hooks/useFeriasCursor.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/components/__tests__/CampaignWizard.test.tsx",
@@ -2509,11 +2519,11 @@
   {
    "arquivo": "src/components/__tests__/FeriasForm.test.tsx",
    "tipo": "unit",
-   "linhas": 375,
+   "linhas": 403,
    "testa": [
     "src/components/ferias/FeriasForm.tsx"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "src/components/__tests__/FeriasInsights.test.tsx",
@@ -2605,11 +2615,12 @@
   {
    "arquivo": "src/components/__tests__/FGTSDigitalDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 63,
    "testa": [
-    "src/components/folha/FGTSDigitalDashboard.tsx"
+    "src/components/folha/FGTSDigitalDashboard.tsx",
+    "src/components/obrigacoes/FgtsDigitalTable.tsx"
    ],
-   "casos": 8
+   "casos": 6
   },
   {
    "arquivo": "src/components/__tests__/FinancialSummaryCards.test.tsx",
@@ -2723,16 +2734,6 @@
     "src/components/forms/FormSwitch.tsx"
    ],
    "casos": 26
-  },
-  {
-   "arquivo": "src/components/__tests__/FormularioRescisao.test.tsx",
-   "tipo": "unit",
-   "linhas": 129,
-   "testa": [
-    "src/components/calculadoraRescisao/FormularioRescisao.tsx",
-    "src/components/calculadoraRescisao/rescisaoView.ts"
-   ],
-   "casos": 5
   },
   {
    "arquivo": "src/components/__tests__/GerarAEJDialog.test.tsx",
@@ -3704,14 +3705,15 @@
   {
    "arquivo": "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
    "tipo": "unit",
-   "linhas": 216,
+   "linhas": 233,
    "testa": [
     "src/components/dashboard/DashboardHeader.tsx",
     "src/components/ponto/GerarAEJDialog.tsx",
     "src/components/ponto/ImportarAFDTDialog.tsx",
-    "src/components/ponto/acoesCabecalhoPonto.ts"
+    "src/components/ponto/acoesCabecalhoPonto.ts",
+    "src/components/ponto/acoesCardsPonto.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/__tests__/PontoAcoesCards.test.tsx",
@@ -4045,15 +4047,6 @@
     "src/components/dashboard/QuickActionsGrid.tsx"
    ],
    "casos": 10
-  },
-  {
-   "arquivo": "src/components/__tests__/QuickActionsMenu.test.tsx",
-   "tipo": "unit",
-   "linhas": 78,
-   "testa": [
-    "src/components/dashboard/QuickActionsMenu.tsx"
-   ],
-   "casos": 9
   },
   {
    "arquivo": "src/components/__tests__/RejeitarDialog.test.tsx",
@@ -5086,6 +5079,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/ponto/__tests__/DicaFluxoEntradas.test.tsx",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/components/ponto/PontoFluxoEntradasDica.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/ponto/__tests__/EditarEscalaDialog.test.tsx",
    "tipo": "unit",
    "linhas": 148,
@@ -5104,6 +5106,15 @@
     "src/services/ponto/espelhosAssinadosService.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/ponto/__tests__/PontoJornadaEtapas.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/components/ponto/PontoJornadaEtapas.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/ponto/relogio/__tests__/VinculosRelogioTab.test.tsx",
@@ -5169,6 +5180,17 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/recrutamento/__tests__/AnalyticsFunil.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/recrutamento/AnalyticsFunil.tsx",
+    "src/components/recrutamento/analyticsComum.ts",
+    "src/components/recrutamento/analyticsFunilAnimacao.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/recrutamento/__tests__/analyticsFunilAnimacao.test.ts",
    "tipo": "unit",
    "linhas": 160,
@@ -5199,11 +5221,11 @@
   {
    "arquivo": "src/components/recrutamento/__tests__/AnalyticsRecrutamento.test.tsx",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 180,
    "testa": [
     "src/components/recrutamento/AnalyticsRecrutamento.tsx"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/components/recrutamento/__tests__/analyticsRelatorio.test.ts",
@@ -6435,6 +6457,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/hooks/__tests__/useFeriasCursor.test.tsx",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/hooks/useFeriasCursor.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/__tests__/useFolha.test.ts",
    "tipo": "unit",
    "linhas": 76,
@@ -7430,7 +7461,7 @@
   {
    "arquivo": "src/pages/__tests__/AdmissoesConsolidacao.test.tsx",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 139,
    "testa": [
     "src/pages/AdmissoesPage.tsx"
    ],
@@ -7505,9 +7536,9 @@
   {
    "arquivo": "src/pages/__tests__/ColaboradorDetalhesAbas.test.tsx",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 54,
    "testa": [],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/ColaboradoresPage.test.tsx",
@@ -7848,6 +7879,16 @@
    "casos": 1
   },
   {
+   "arquivo": "src/pages/__tests__/PontoPage.horasSemana.test.tsx",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/pages/PontoPage.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/pages/__tests__/PortalPage.erro.test.tsx",
    "tipo": "unit",
    "linhas": 81,
@@ -7897,7 +7938,7 @@
   {
    "arquivo": "src/pages/__tests__/RecrutamentoTablist.test.tsx",
    "tipo": "unit",
-   "linhas": 196,
+   "linhas": 181,
    "testa": [
     "src/components/colaboradores/AnimatedDossieTabs.tsx",
     "src/hooks/index.ts",
@@ -8609,11 +8650,12 @@
   {
    "arquivo": "src/services/__tests__/feriasService.test.ts",
    "tipo": "unit",
-   "linhas": 595,
+   "linhas": 619,
    "testa": [
+    "src/lib/cursor.ts",
     "src/services/feriasService.ts"
    ],
-   "casos": 40
+   "casos": 42
   },
   {
    "arquivo": "src/services/__tests__/folhaPagamentoService.test.ts",
@@ -9350,18 +9392,21 @@
    "casos": 5
   },
   {
-   "arquivo": "src/tests/validateBridgeContract.ts",
-   "tipo": "unit",
-   "linhas": 71,
-   "testa": [],
-   "casos": 0
-  },
-  {
    "arquivo": "src/tests/xss-guards.test.ts",
    "tipo": "unit",
    "linhas": 99,
    "testa": [],
    "casos": 7
+  },
+  {
+   "arquivo": "src/types/__tests__/pagination.test.ts",
+   "tipo": "unit",
+   "linhas": 18,
+   "testa": [
+    "src/lib/cursor.ts",
+    "src/types/pagination.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/utils/__tests__/afastamentoPDF.test.ts",
@@ -9629,7 +9674,7 @@
   {
    "arquivo": "src/utils/__tests__/rescisaoCalc.test.ts",
    "tipo": "unit",
-   "linhas": 932,
+   "linhas": 934,
    "testa": [
     "src/calculators/impostos.ts",
     "src/utils/rescisaoCalc.ts"
@@ -10163,11 +10208,11 @@
   {
    "arquivo": "supabase/functions/calcular-rescisao/motor.test.ts",
    "tipo": "unit",
-   "linhas": 202,
+   "linhas": 223,
    "testa": [
     "supabase/functions/calcular-rescisao/motor.ts"
    ],
-   "casos": 17
+   "casos": 19
   },
   {
    "arquivo": "supabase/functions/calendario-api/logica.test.ts",
@@ -10710,6 +10755,13 @@
    "linhas": 203,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "tools/coletor-ponto-atecsoft/tests/test_estado.py",
+   "tipo": "pytest",
+   "linhas": 111,
+   "testa": [],
+   "casos": 0
   }
  ],
  "sql": [
@@ -10853,9 +10905,8 @@
   "src/components/beneficios/BeneficioHistorico.tsx": 1,
   "src/components/beneficios/BeneficiosDashboard.tsx": 1,
   "src/components/beneficios/CustoBeneficiosPorTipo.tsx": 1,
-  "src/components/calculadoraRescisao/FormularioRescisao.tsx": 1,
   "src/components/calculadoraRescisao/ResultadoRescisao.tsx": 1,
-  "src/components/calculadoraRescisao/rescisaoView.ts": 2,
+  "src/components/calculadoraRescisao/rescisaoView.ts": 1,
   "src/components/clinicas/ClinicaServicosHorariosDialog.tsx": 1,
   "src/components/colaborador-detalhes/ASOTab.tsx": 1,
   "src/components/colaborador-detalhes/AfastamentosTab.tsx": 1,
@@ -10918,7 +10969,6 @@
   "src/components/dashboard/MiniSparkline.tsx": 1,
   "src/components/dashboard/MorningBriefing.tsx": 1,
   "src/components/dashboard/QuickActionsGrid.tsx": 2,
-  "src/components/dashboard/QuickActionsMenu.tsx": 1,
   "src/components/dashboard/SystemStatusCard.tsx": 1,
   "src/components/dashboard/TipoVinculoCard.tsx": 1,
   "src/components/dashboard/WorkforceHealthScore.tsx": 1,
@@ -11067,6 +11117,7 @@
   "src/components/notifications/NotificationList.tsx": 2,
   "src/components/obrigacoes/DarfTab.tsx": 1,
   "src/components/obrigacoes/DeclaracoesTable.tsx": 1,
+  "src/components/obrigacoes/FgtsDigitalTable.tsx": 1,
   "src/components/obrigacoes/GerarDctfWebDialog.tsx": 1,
   "src/components/obrigacoes/GuiasTable.tsx": 2,
   "src/components/obrigacoes/ObrigacoesKPIs.tsx": 1,
@@ -11109,7 +11160,7 @@
   "src/components/ponto/PontoClockRegister.tsx": 1,
   "src/components/ponto/PontoEquipeStatusCard.tsx": 2,
   "src/components/ponto/PontoFechamentoCard.tsx": 1,
-  "src/components/ponto/PontoFluxoEntradasDica.tsx": 1,
+  "src/components/ponto/PontoFluxoEntradasDica.tsx": 2,
   "src/components/ponto/PontoGeoAnalytics.tsx": 1,
   "src/components/ponto/PontoGeoDistancia.tsx": 1,
   "src/components/ponto/PontoGeoMapa.tsx": 1,
@@ -11117,6 +11168,7 @@
   "src/components/ponto/PontoHorasSemanaCard.tsx": 2,
   "src/components/ponto/PontoInconsistencyPanel.tsx": 1,
   "src/components/ponto/PontoIndicadoresKpi.tsx": 1,
+  "src/components/ponto/PontoJornadaEtapas.tsx": 1,
   "src/components/ponto/PontoLeaderboard.tsx": 1,
   "src/components/ponto/PontoPendenciasCard.tsx": 1,
   "src/components/ponto/PontoStreakCard.tsx": 1,
@@ -11124,7 +11176,7 @@
   "src/components/ponto/PontoUltimasBatidasCard.tsx": 2,
   "src/components/ponto/PontoWeekSummary.tsx": 1,
   "src/components/ponto/acoesCabecalhoPonto.ts": 1,
-  "src/components/ponto/acoesCardsPonto.ts": 1,
+  "src/components/ponto/acoesCardsPonto.ts": 2,
   "src/components/ponto/centralAjustes.ts": 5,
   "src/components/ponto/centralAuditoria.ts": 3,
   "src/components/ponto/decisaoAjuste.ts": 1,
@@ -11152,6 +11204,7 @@
   "src/components/premiacoes/simuladorRoiComum.ts": 1,
   "src/components/recrutamento/AnalyticsBarraFiltros.tsx": 1,
   "src/components/recrutamento/AnalyticsEvolucao.tsx": 1,
+  "src/components/recrutamento/AnalyticsFunil.tsx": 1,
   "src/components/recrutamento/AnalyticsOrigens.tsx": 2,
   "src/components/recrutamento/AnalyticsRecrutamento.tsx": 2,
   "src/components/recrutamento/AnalyticsVagas.tsx": 2,
@@ -11166,9 +11219,9 @@
   "src/components/recrutamento/TabelaCandidatos.tsx": 1,
   "src/components/recrutamento/VagaCard.tsx": 1,
   "src/components/recrutamento/VagasPainel.tsx": 1,
-  "src/components/recrutamento/analyticsComum.ts": 5,
+  "src/components/recrutamento/analyticsComum.ts": 6,
   "src/components/recrutamento/analyticsFiltros.ts": 2,
-  "src/components/recrutamento/analyticsFunilAnimacao.ts": 1,
+  "src/components/recrutamento/analyticsFunilAnimacao.ts": 2,
   "src/components/recrutamento/analyticsRelatorio.ts": 1,
   "src/components/recrutamento/analyticsVagasFiltros.ts": 1,
   "src/components/recrutamento/analyticsVisual.ts": 1,
@@ -11337,8 +11390,9 @@
   "src/hooks/useExcelExport.ts": 1,
   "src/hooks/useExecutiveDashboard.ts": 1,
   "src/hooks/useExportacaoDados.ts": 1,
-  "src/hooks/useFerias.ts": 2,
+  "src/hooks/useFerias.ts": 1,
   "src/hooks/useFeriasAprovacao.ts": 1,
+  "src/hooks/useFeriasCursor.ts": 2,
   "src/hooks/useFolha.ts": 2,
   "src/hooks/useFolhaAuditoria.ts": 2,
   "src/hooks/useFormGuard.ts": 1,
@@ -11404,14 +11458,14 @@
   "src/hooks/useWebhooksAvancados.ts": 2,
   "src/hooks/validators.ts": 1,
   "src/integrations/lovable/index.ts": 1,
-  "src/integrations/supabase/client.ts": 33,
+  "src/integrations/supabase/client.ts": 34,
   "src/integrations/supabase/database.types.ts": 13,
   "src/integrations/supabase/previewAuthStorage.ts": 1,
   "src/integrations/supabase/types.ts": 13,
   "src/lib/avatarTons.ts": 1,
   "src/lib/circuitBreaker.ts": 2,
   "src/lib/csrf.ts": 1,
-  "src/lib/cursor.ts": 1,
+  "src/lib/cursor.ts": 3,
   "src/lib/detectorReactDuplicado.ts": 1,
   "src/lib/documentos.ts": 1,
   "src/lib/e2eBypassMfa.ts": 1,
@@ -11480,7 +11534,7 @@
   "src/pages/PesquisasClimaPage.tsx": 1,
   "src/pages/PlanosSaudePage.tsx": 1,
   "src/pages/PontoKioskPage.tsx": 1,
-  "src/pages/PontoPage.tsx": 2,
+  "src/pages/PontoPage.tsx": 3,
   "src/pages/PortalPage.tsx": 1,
   "src/pages/PremiacoesPage.tsx": 2,
   "src/pages/RecrutamentoPage.tsx": 3,
@@ -11615,6 +11669,7 @@
   "src/types/descontos.ts": 1,
   "src/types/entities.ts": 9,
   "src/types/medidasDisciplinares.ts": 8,
+  "src/types/pagination.ts": 1,
   "src/types/pcs.ts": 1,
   "src/types/recrutamento.ts": 12,
   "src/types/timelineEvent.ts": 1,
@@ -11653,7 +11708,7 @@
   "src/utils/pontoGeofencing.ts": 3,
   "src/utils/postgrestSearch.ts": 1,
   "src/utils/regrasSolicitacaoFerias.ts": 1,
-  "src/utils/rescisaoCalc.ts": 3,
+  "src/utils/rescisaoCalc.ts": 4,
   "src/utils/rescisaoPDF.ts": 1,
   "src/utils/rescisaoVerbas.ts": 1,
   "src/utils/safeError.ts": 1,
@@ -11712,7 +11767,7 @@
   "supabase/functions/calcular-13-salario/avos.ts": 1,
   "supabase/functions/calcular-folha/index.ts": 1,
   "supabase/functions/calcular-provisoes/fecharLog.ts": 1,
-  "supabase/functions/calcular-rescisao/motor.ts": 1,
+  "supabase/functions/calcular-rescisao/motor.ts": 2,
   "supabase/functions/calendario-api/logica.ts": 1,
   "supabase/functions/colaboradores-api/logica.ts": 1,
   "supabase/functions/disparo-webhooks/assinatura-envio.ts": 1,
@@ -11838,15 +11893,11 @@
    "src/components/avaliacao/useHistoricoFeedback.ts",
    "src/components/dashboard/useMorningBriefing.ts",
    "src/components/turnos/useTurnosEscalas.ts",
-   "src/components/ui/form.tsx",
-   "src/components/ui/sidebar.tsx",
-   "src/components/ui/use-toast.ts",
    "src/contexts/index.ts",
    "src/hooks/useBancoHoras.ts",
    "src/hooks/useColetoresPonto.ts",
    "src/hooks/useEntradaCardConcluida.ts",
    "src/hooks/useESocialPendencias.ts",
-   "src/hooks/useFeriasCursor.ts",
    "src/hooks/useIndicadoresPessoal.ts",
    "src/hooks/useJornadaOnboarding.ts",
    "src/hooks/useJornadas.ts",

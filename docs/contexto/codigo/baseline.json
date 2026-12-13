@@ -2,271 +2,247 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f89b55cfdea4f038d41dd07556c6c3a169bc064d",
+  "commit": "57c15ed80ce41f46a6e82aaeb76efcd28b5d3fa7",
   "branch": "main",
-  "data_commit": "2026-12-12T23:58:29-03:00",
+  "data_commit": "2026-12-13T02:54:54-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "57c15ed",
+    "data": "2026-12-13",
+    "assunto": "chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)"
+   },
+   {
+    "sha": "e57e0f4",
+    "data": "2026-12-13",
+    "assunto": "chore: remove extracao abandonada do formulario de rescisao (#1542)"
+   },
+   {
+    "sha": "237c8d4",
+    "data": "2026-12-13",
+    "assunto": "chore: remove 11 orfaos superados e documenta a prova (#1540)"
+   },
+   {
+    "sha": "89d800f",
+    "data": "2026-12-13",
+    "assunto": "feat(colaborador): monta o detalhe de Compliance no dossie (#1538)"
+   },
+   {
+    "sha": "f475c8f",
+    "data": "2026-12-13",
+    "assunto": "feat(obrigacoes): liga painel de conciliacao do FGTS Digital com dados reais (#1536)"
+   },
+   {
+    "sha": "4953eba",
+    "data": "2026-12-13",
+    "assunto": "feat(ponto): atalhos dos cards consomem o mapa ACOES_CARDS_PONTO (#1533)"
+   },
+   {
+    "sha": "fee53b5",
+    "data": "2026-12-13",
+    "assunto": "feat(ferias): liga o keyset pagination do calendario e corrige o cursor de producao (#1532)"
+   },
+   {
+    "sha": "3fbfcd8",
+    "data": "2026-12-13",
+    "assunto": "feat(ferias): preview do calculo em tempo real no formulario de solicitacao (#1531)"
+   },
+   {
+    "sha": "25b12ef",
+    "data": "2026-12-13",
+    "assunto": "feat(ponto): dica do fluxo de entradas em uso no grafico de horario (#1530)"
+   },
+   {
+    "sha": "30d055b",
+    "data": "2026-12-13",
+    "assunto": "feat(recrutamento): funil usa a coreografia de analyticsFunilAnimacao (#1529)"
+   },
+   {
+    "sha": "655cfb2",
+    "data": "2026-12-13",
+    "assunto": "feat: card Hoje mostra as quatro etapas do dia com a paleta propria (#1528)"
+   },
+   {
+    "sha": "a64b28a",
+    "data": "2026-12-13",
+    "assunto": "feat: card de KPI do recrutamento usa o componente único de variação (#1527)"
+   },
+   {
+    "sha": "adce4d7",
+    "data": "2026-12-13",
+    "assunto": "feat(ponto): liga o card Horas Trabalhadas, que existia sem tela (#1526)"
+   },
+   {
+    "sha": "c7f5987",
+    "data": "2026-12-13",
+    "assunto": "docs(qa): etapa 229 elege audit_log_unified como trilha canonica de auditoria (#1511)"
+   },
+   {
+    "sha": "811a878",
+    "data": "2026-12-13",
+    "assunto": "chore(inventario): rotinas agendadas visiveis mesmo com ledger defasado (etapa 290) (#1502)"
+   },
+   {
+    "sha": "61187a0",
+    "data": "2026-12-13",
+    "assunto": "feat(ponto): liga o card Últimas Batidas, com origem e situação da batida (#1525)"
+   },
+   {
+    "sha": "d45d545",
+    "data": "2026-12-13",
+    "assunto": "chore(qa): fechar etapas 150, 159 e 161 por medicao e laudo das branches (#1509)"
+   },
+   {
+    "sha": "14096bb",
+    "data": "2026-12-13",
+    "assunto": "feat(coletor): estado de saude e codigo de saida por classe de falha (etapa 215) (#1497)"
+   },
+   {
+    "sha": "16db5f7",
+    "data": "2026-12-13",
+    "assunto": "chore(qa-094): registrar evidencia e o bloqueio real do agendador edge (#1500)"
+   },
+   {
+    "sha": "6b5c5fd",
+    "data": "2026-12-13",
+    "assunto": "chore(qa): fecha etapas 120, 155, 233, 236, 248 e 316 com medicao em producao (#1492)"
+   },
+   {
+    "sha": "1f17fa4",
+    "data": "2026-12-13",
+    "assunto": "chore(qa): etapas 232 e 234 fecham por medicao ao vivo (FKs com indice, purge_old_records com GET DIAGNOSTICS) (#1491)"
+   },
+   {
+    "sha": "53413b5",
+    "data": "2026-12-13",
+    "assunto": "fix(rescisao): piso do seguro-desemprego usa o salario minimo do ano da competencia (etapa 112) (#1490)"
+   },
+   {
+    "sha": "aeff4ec",
+    "data": "2026-12-13",
+    "assunto": "fix(automacao): registro do canario pos-deploy deixa de dizer que nao esta ligado (#1483)"
+   },
+   {
+    "sha": "7459a48",
+    "data": "2026-12-13",
+    "assunto": "fix(folha): aplicar a política única de arredondamento no motor da folha (etapa 116) (#1493)"
+   },
    {
     "sha": "f89b55c",
     "data": "2026-12-12",
     "assunto": "feat(ferias): pagar dobra do art. 137 pelo periodo correto (etapa 128) (#1499)"
-   },
-   {
-    "sha": "90238b2",
-    "data": "2026-12-12",
-    "assunto": "feat(colaborador): cadastro de grau de insalubridade e periculosidade (etapa 136) (#1498)"
-   },
-   {
-    "sha": "3943ae8",
-    "data": "2026-12-12",
-    "assunto": "fix(webhook): entrada volta a registrar recebimento (webhook_id NOT NULL) (#1488)"
-   },
-   {
-    "sha": "79044d7",
-    "data": "2026-12-12",
-    "assunto": "fix(qa-097): unifica grafia de status nos indices de fila_processamento (#1495)"
-   },
-   {
-    "sha": "3f6f458",
-    "data": "2026-12-12",
-    "assunto": "feat(qa-122): gatilho de transicao de status em folhas_pagamento (#1496)"
-   },
-   {
-    "sha": "7310db1",
-    "data": "2026-12-12",
-    "assunto": "fix(ponto): revogar espelho assinado quando a batida da competencia mudar (#1501)"
-   },
-   {
-    "sha": "910a96d",
-    "data": "2026-12-12",
-    "assunto": "fix(auditoria): process_audit_log grava empresa_id na trilha (etapa 151) (#1508)"
-   },
-   {
-    "sha": "1e14b3b",
-    "data": "2026-12-12",
-    "assunto": "fix(ninebox): pode_aprovar_colaborador sem conta fixa (drift de producao) (#1482)"
-   },
-   {
-    "sha": "6b727a1",
-    "data": "2026-12-12",
-    "assunto": "fix(lgpd): RPC de colaboradores do DP volta a declarar VOLATILE (ela escreve na trilha de PII) (#1486)"
-   },
-   {
-    "sha": "220ff16",
-    "data": "2026-12-12",
-    "assunto": "fix(holerite): referencia passa a contar dias com marcacao, nao batidas (#1513)"
-   },
-   {
-    "sha": "4a47bef",
-    "data": "2026-12-12",
-    "assunto": "fix(inventario): sidecar .verify.sql deixa de contar como migration (#1518)"
-   },
-   {
-    "sha": "a3e6127",
-    "data": "2026-12-12",
-    "assunto": "fix(boot): instala o detector de React duplicado que existia e nunca rodava (#1514)"
-   },
-   {
-    "sha": "26468fd",
-    "data": "2026-12-12",
-    "assunto": "chore(auditoria): corrige registro do useFeriasCursor (existe e esta orfao) (#1521)"
-   },
-   {
-    "sha": "73f34a9",
-    "data": "2026-12-12",
-    "assunto": "feat(recrutamento): liga os logotipos das origens no ranking de captacao (#1520)"
-   },
-   {
-    "sha": "6031008",
-    "data": "2026-12-12",
-    "assunto": "fix(rescisao): liga o painel de resultado em abas que existia e nunca era usado (etapa 309) (#1515)"
-   },
-   {
-    "sha": "bbfb038",
-    "data": "2026-12-12",
-    "assunto": "feat(premiacoes): liga o Painel Gerencial de Auditoria e ROI na aba Auditoria (#1517)"
-   },
-   {
-    "sha": "7efd91e",
-    "data": "2026-12-12",
-    "assunto": "feat(recrutamento): liga o assistente Anunciar nova vaga ao botao Nova Vaga (#1522)"
-   },
-   {
-    "sha": "e913711",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): catalogo de pins volta a casar com os workflows e sobe actions (codeql 4.39.5, sbom 0.24.4) (#1487)"
-   },
-   {
-    "sha": "41bca7f",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): alinha pin do setup-node ao catalogo em ruleset-sync (#1524)"
-   },
-   {
-    "sha": "3ad7da0",
-    "data": "2026-12-12",
-    "assunto": "fix(seguranca): revoga EXECUTE anonimo que bloqueia o gate de integridade live (#1510)"
-   },
-   {
-    "sha": "be3dcaf",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): silencia SC2030/SC2031 do sidecar_out no lote canonico (#1523)"
-   },
-   {
-    "sha": "dd97146",
-    "data": "2026-12-12",
-    "assunto": "fix(sidecar): documentos nao acusa allowlist de mime de mudanca posterior (#1481)"
-   },
-   {
-    "sha": "63f59f9",
-    "data": "2026-12-12",
-    "assunto": "fix(sidecar): backup_logs valida o contrato de tenant, nao o nome da policy (#1480)"
-   },
-   {
-    "sha": "cc63218",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): reconhece rotulo QA-### como falha de sidecar (#1479)"
-   },
-   {
-    "sha": "10eebbf",
-    "data": "2026-12-12",
-    "assunto": "fix(invariantes): ferias_chk_wide passa a exigir o vocabulario canonico (#1478)"
    }
   ],
-  "arquivos_mudados_7d": 946,
+  "arquivos_mudados_7d": 1013,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 468
+    "mudancas": 408
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 167
+    "mudancas": 142
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 147
+    "mudancas": 135
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 134
+    "mudancas": 116
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 111
-   },
-   {
-    "pasta": "src/components/avaliacao",
-    "mudancas": 104
+    "mudancas": 110
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 100
+    "mudancas": 95
+   },
+   {
+    "pasta": "src/components/avaliacao",
+    "mudancas": 93
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 97
-   },
-   {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 81
+    "mudancas": 89
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 80
+    "mudancas": 78
+   },
+   {
+    "pasta": "src/pages/__tests__",
+    "mudancas": 76
    },
    {
     "pasta": "src/components/treinamentos",
-    "mudancas": 77
+    "mudancas": 74
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
-   },
-   {
-    "pasta": "src/components/layout",
-    "mudancas": 53
+    "mudancas": 72
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 47
+    "mudancas": 45
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 72
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 47
+    "mudancas": 45
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 14
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/LGPDPage.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/calcular-folha/index.ts",
+    "arquivo": "src/pages/LGPDPage.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "scripts/audit-security-config.mjs",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/RubricasPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/services/pontoOfflineService.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/processar-ponto/index.ts",
     "mudancas": 7
    },
    {
@@ -274,11 +250,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
+    "arquivo": "scripts/audit-security-config.mjs",
     "mudancas": 6
    },
    {
@@ -286,52 +266,68 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/integracoes/ConfigPanels.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "arquivo": "src/pages/BeneficiosPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/RubricasPage.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
-    "mudancas": 6
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/integrations/supabase/client.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/pages/DespesasPage.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/services/colaboradorService.ts",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 297
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
-   },
-   {
-    "autor": "github-actions[bot]",
-    "commits": 1
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5277,
-  "arquivos_codigo": 3010,
-  "linhas_codigo": 582678,
+  "arquivos_total": 5260,
+  "arquivos_codigo": 2991,
+  "linhas_codigo": 576257,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 110,
+  "itens_menu": 103,
   "modulos": 99,
-  "componentes": 768,
-  "hooks": 158,
+  "componentes": 756,
+  "hooks": 155,
   "edge_functions": 77,
   "tabelas": 451,
   "migrations": 1500,
   "cron_jobs": 44,
-  "testes": 1154,
+  "testes": 1159,
   "workflows": 22,
   "scripts": 305,
-  "docs_md": 444
+  "docs_md": 446
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -1196,7 +1192,7 @@
   },
   "scripts/inventario": {
    "arquivos": 5,
-   "linhas": 1080
+   "linhas": 1107
   },
   "scripts/lib": {
    "arquivos": 1,
@@ -1276,7 +1272,7 @@
   },
   "scripts/tests": {
    "arquivos": 26,
-   "linhas": 2976
+   "linhas": 3007
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1319,12 +1315,12 @@
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 28,
-   "linhas": 2827
+   "arquivos": 29,
+   "linhas": 2895
   },
   "src/components": {
-   "arquivos": 1315,
-   "linhas": 253984
+   "arquivos": 1304,
+   "linhas": 252261
   },
   "src/constants": {
    "arquivos": 7,
@@ -1339,8 +1335,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 263,
-   "linhas": 32456
+   "arquivos": 264,
+   "linhas": 32528
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1348,31 +1344,31 @@
   },
   "src/lib": {
    "arquivos": 47,
-   "linhas": 4684
+   "linhas": 4689
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 262
   },
   "src/mocks": {
-   "arquivos": 27,
-   "linhas": 15242
+   "arquivos": 20,
+   "linhas": 10200
   },
   "src/pages": {
    "arquivos": 187,
-   "linhas": 64631
+   "linhas": 64640
   },
   "src/providers": {
    "arquivos": 6,
    "linhas": 152
   },
   "src/schemas": {
-   "arquivos": 44,
-   "linhas": 10610
+   "arquivos": 43,
+   "linhas": 10596
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 51053
+   "linhas": 51079
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1383,20 +1379,16 @@
    "linhas": 606
   },
   "src/tests": {
-   "arquivos": 6,
-   "linhas": 449
+   "arquivos": 5,
+   "linhas": 378
   },
   "src/types": {
-   "arquivos": 15,
-   "linhas": 1108
+   "arquivos": 14,
+   "linhas": 1054
   },
   "src/utils": {
    "arquivos": 93,
-   "linhas": 11543
-  },
-  "src/validators": {
-   "arquivos": 1,
-   "linhas": 10
+   "linhas": 11558
   },
   "stylelint.config.js": {
    "arquivos": 1,
@@ -1404,7 +1396,7 @@
   },
   "supabase/functions": {
    "arquivos": 329,
-   "linhas": 40789
+   "linhas": 40842
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1415,8 +1407,8 @@
    "linhas": 142
   },
   "tools/coletor-ponto-atecsoft": {
-   "arquivos": 3,
-   "linhas": 1149
+   "arquivos": 4,
+   "linhas": 1336
   },
   "vite.analyze.config.ts": {
    "arquivos": 1,
@@ -1469,10 +1461,6 @@
    "linhas": 1778
   },
   {
-   "arquivo": "src/mocks/recrutamentoMock.ts",
-   "linhas": 1653
-  },
-  {
    "arquivo": "src/pages/AvaliacaoPage.tsx",
    "linhas": 1615
   },
@@ -1498,7 +1486,7 @@
   },
   {
    "arquivo": "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
-   "linhas": 1342
+   "linhas": 1341
   },
   {
    "arquivo": "src/components/recrutamento/NovaVagaDialog.tsx",
@@ -1507,10 +1495,6 @@
   {
    "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
    "linhas": 1313
-  },
-  {
-   "arquivo": "src/mocks/admissoesMock.ts",
-   "linhas": 1254
   },
   {
    "arquivo": "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
@@ -1525,25 +1509,33 @@
    "linhas": 1057
   },
   {
-   "arquivo": "src/mocks/desligamentosMock.ts",
-   "linhas": 1052
-  },
-  {
    "arquivo": "src/components/avaliacao/nineBoxConsolidacao.ts",
    "linhas": 1044
   },
   {
    "arquivo": "src/components/banco-horas/bancoHorasComum.ts",
    "linhas": 1040
+  },
+  {
+   "arquivo": "src/pages/RecrutamentoPage.tsx",
+   "linhas": 1040
+  },
+  {
+   "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
+   "linhas": 1030
+  },
+  {
+   "arquivo": "scripts/graphify-local.mjs",
+   "linhas": 997
   }
  ],
  "qualidade": {
-  "any": 292,
-  "console_log": 723,
+  "any": 287,
+  "console_log": 719,
   "ts_ignore": 1,
   "eslint_disable": 4,
-  "todos": 35,
-  "arquivos_acima_500_linhas": 165
+  "todos": 34,
+  "arquivos_acima_500_linhas": 162
  },
  "todos": [
   {
@@ -1608,7 +1600,7 @@
   },
   {
    "arquivo": "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
-   "linha": 210,
+   "linha": 227,
    "tipo": "TODO",
    "texto": "tom novo precisa dele)."
   },
@@ -1677,12 +1669,6 @@
    "linha": 261,
    "tipo": "TODO",
    "texto": "clique atravessa para o formulário atrás dele."
-  },
-  {
-   "arquivo": "src/components/ui/data-table.tsx",
-   "linha": 2,
-   "tipo": "FIXME",
-   "texto": "(dep-fantasma) que exigia @ts-nocheck."
   },
   {
    "arquivo": "src/components/ui/entradaGlobal.ts",
@@ -1884,46 +1870,24 @@
    "tarefas_api_listar",
    "tarefas_processar_evento"
   ],
-  "componentes_orfaos": [
-   "src/components/admissoes/ChipFiltroAuditoria.tsx",
-   "src/components/animate-ui/components/animate/tabs.tsx",
-   "src/components/calculadoraRescisao/FormularioRescisao.tsx",
-   "src/components/colaborador-detalhes/CampoInfo.tsx",
-   "src/components/colaborador-detalhes/ComplianceTab.tsx",
-   "src/components/dashboard/AlertasProximasCard.tsx",
-   "src/components/dashboard/QuickActionsMenu.tsx",
-   "src/components/dashboard/SaudeResumoCard.tsx",
-   "src/components/folha/FGTSDigitalDashboard.tsx",
-   "src/components/ponto/PontoFluxoEntradasDica.tsx",
-   "src/components/ponto/PontoHorasSemanaCard.tsx",
-   "src/components/ponto/PontoUltimasBatidasCard.tsx",
-   "src/components/recrutamento/AnalyticsVariacao.tsx",
-   "src/components/ui/data-table.tsx",
-   "src/components/ui/form.tsx",
-   "src/components/ui/masked-input.tsx",
-   "src/components/ui/page-header.tsx",
-   "src/components/ui/sidebar.tsx"
-  ],
+  "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
    "AlertasRHWidget",
    "CadastroIncompletoWidget",
    "CamposCustomizadosTab",
    "ESocialMonitorWidget",
    "EmpresaSelector",
-   "FormField",
    "GestaoVisualizacao",
    "IndicatorRow",
    "MARGEM_CONSIGNAVEL_BANCO",
    "MARGEM_CONSIGNAVEL_TELA",
    "MotionCard",
-   "PageHeader",
    "PendenciaItem",
    "QuickStat",
    "SignaturePad",
    "StatusBadge",
    "Tabs",
    "TabsContent",
-   "TabsContents",
    "TabsList",
    "TabsTrigger",
    "ToastProvider",
@@ -1939,10 +1903,7 @@
    "MODE",
    "PROD",
    "REQUIRE_LIVE_RLS",
-   "RUN_LIVE_RLS_TESTS",
-   "SUPABASE_ANON_KEY",
-   "SUPABASE_PUBLISHABLE_KEY",
-   "SUPABASE_URL"
+   "RUN_LIVE_RLS_TESTS"
   ],
   "ciclos_de_import": 3,
   "possiveis_segredos_no_codigo": [

@@ -761,7 +761,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 945,
+   "linhas": 943,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -803,6 +803,7 @@
     "inss.ts",
     "integrityHash.ts",
     "irrf.ts",
+    "money.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -861,7 +862,7 @@
    "nome": "calcular-rescisao",
    "entrada": "supabase/functions/calcular-rescisao/index.ts",
    "arquivos": 3,
-   "linhas": 502,
+   "linhas": 531,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -884,6 +885,7 @@
     "db-write.ts",
     "inss.ts",
     "irrf.ts",
+    "money.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],

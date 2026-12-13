@@ -34,8 +34,8 @@
   {
    "modulo": "calculators",
    "arquivos": 10,
-   "testes": 18,
-   "linhas": 1003,
+   "testes": 19,
+   "linhas": 1012,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -219,7 +219,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 375,
+   "testes": 373,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -348,13 +348,13 @@
   },
   {
    "modulo": "components/admissoes",
-   "arquivos": 22,
+   "arquivos": 21,
    "testes": 0,
-   "linhas": 11852,
+   "linhas": 11764,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 15,
+   "componentes": 14,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -812,7 +812,6 @@
    ],
    "depende_de_modulos": [
     "components/admissao",
-    "components/avaliacao",
     "components/dashboard",
     "components/kanban",
     "components/ui",
@@ -928,13 +927,13 @@
   },
   {
    "modulo": "components/animate-ui",
-   "arquivos": 4,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 1086,
+   "linhas": 1005,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 2,
    "hooks_locais": [
     "useHighlight",
     "useTabs"
@@ -1087,7 +1086,6 @@
     ]
    },
    "importado_por_outros_modulos": [
-    "components/admissoes",
     "components/banco-horas",
     "components/pesquisas",
     "components/ponto",
@@ -1309,16 +1307,15 @@
   },
   {
    "modulo": "components/calculadoraRescisao",
-   "arquivos": 3,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 1513,
+   "linhas": 885,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 1,
    "hooks_locais": [
     "useHighlight",
-    "useMovimentoReduzido",
     "useTabs"
    ],
    "hooks_definidos": [],
@@ -1342,7 +1339,6 @@
    ],
    "flags": [],
    "papeis": [
-    "combobox",
     "tab",
     "tablist",
     "tabpanel"
@@ -1363,7 +1359,6 @@
    ],
    "pacotes_externos": [
     "date-fns",
-    "framer-motion",
     "lucide-react"
    ]
   },
@@ -1424,13 +1419,13 @@
   },
   {
    "modulo": "components/colaborador-detalhes",
-   "arquivos": 64,
+   "arquivos": 63,
    "testes": 10,
-   "linhas": 11852,
+   "linhas": 11826,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 60,
+   "componentes": 59,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -2229,13 +2224,13 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 34,
+   "arquivos": 31,
    "testes": 2,
-   "linhas": 6630,
+   "linhas": 6454,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 27,
+   "componentes": 24,
    "hooks_locais": [
     "useAlertasPreditivos",
     "useAuth",
@@ -2576,7 +2571,7 @@
    "modulo": "components/desligamentos",
    "arquivos": 19,
    "testes": 1,
-   "linhas": 7087,
+   "linhas": 7086,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2989,7 +2984,7 @@
    "modulo": "components/ferias",
    "arquivos": 22,
    "testes": 1,
-   "linhas": 3474,
+   "linhas": 3555,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3020,6 +3015,7 @@
     "useBeneficios",
     "useBeneficiosColaborador",
     "useBreakpoint",
+    "useCalculoFeriasPreview",
     "useCamposCustomizados",
     "useCargos",
     "useCatColaborador",
@@ -3087,6 +3083,7 @@
     "useFeriasAprovacoes",
     "useFeriasArquivos",
     "useFeriasColetivas",
+    "useFeriasCursor",
     "useFeriasResumoColaborador",
     "useFolha",
     "useFormacoes",
@@ -3518,7 +3515,7 @@
    "modulo": "components/folha",
    "arquivos": 23,
    "testes": 2,
-   "linhas": 4562,
+   "linhas": 4647,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5624,13 +5621,13 @@
   },
   {
    "modulo": "components/ponto",
-   "arquivos": 62,
-   "testes": 4,
-   "linhas": 15320,
+   "arquivos": 63,
+   "testes": 6,
+   "linhas": 15424,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 52,
+   "componentes": 53,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -6826,8 +6823,8 @@
   {
    "modulo": "components/recrutamento",
    "arquivos": 42,
-   "testes": 29,
-   "linhas": 11245,
+   "testes": 30,
+   "linhas": 11256,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8319,13 +8316,13 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 83,
+   "arquivos": 77,
    "testes": 11,
-   "linhas": 8813,
+   "linhas": 7774,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 71,
+   "componentes": 66,
    "hooks_locais": [
     "useAuth",
     "useCrescimentoBarras",
@@ -8333,25 +8330,18 @@
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
-    "useFormField",
     "useHighlight",
-    "useIsMobile",
     "useMovimentoReduzido",
     "useNotificacoes",
     "useNotification",
-    "useOnMount",
     "usePiiMask",
-    "useSidebar",
     "useSyncedState",
     "useTabs",
     "useTheme",
     "useToast"
    ],
    "hooks_definidos": [
-    "useCrescimentoBarras",
-    "useFormField",
-    "useSidebar",
-    "useToast"
+    "useCrescimentoBarras"
    ],
    "edges": [
     "consultarCEP",
@@ -8482,7 +8472,6 @@
     "@radix-ui/react-collapsible",
     "@radix-ui/react-dialog",
     "@radix-ui/react-dropdown-menu",
-    "@radix-ui/react-label",
     "@radix-ui/react-popover",
     "@radix-ui/react-progress",
     "@radix-ui/react-scroll-area",
@@ -8493,14 +8482,12 @@
     "@radix-ui/react-toast",
     "@radix-ui/react-tooltip",
     "@tanstack/react-query",
-    "@tanstack/react-table",
     "class-variance-authority",
     "cmdk",
     "date-fns",
     "framer-motion",
     "lucide-react",
     "react-day-picker",
-    "react-hook-form",
     "react-router-dom",
     "recharts",
     "sonner"
@@ -8834,7 +8821,7 @@
    "modulo": "hooks",
    "arquivos": 130,
    "testes": 0,
-   "linhas": 13844,
+   "linhas": 13848,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9995,7 +9982,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 121,
+   "testes": 122,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10276,7 +10263,7 @@
    "modulo": "lib",
    "arquivos": 28,
    "testes": 2,
-   "linhas": 2724,
+   "linhas": 2729,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10375,6 +10362,9 @@
     "schemas",
     "schemas/esocial",
     "services",
+    "services/folha",
+    "types",
+    "utils",
     "utils/importacao"
    ],
    "depende_de_modulos": [
@@ -10422,9 +10412,9 @@
   },
   {
    "modulo": "mocks",
-   "arquivos": 23,
+   "arquivos": 16,
    "testes": 4,
-   "linhas": 14945,
+   "linhas": 9903,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10439,26 +10429,18 @@
    "env": [
     "DEV",
     "MODE",
-    "VITE_ADMISSOES_MOCK",
-    "VITE_AUDITORIA_MOCK",
-    "VITE_CALCULADORA_MOCK",
     "VITE_COLABORADORES_MOCK",
-    "VITE_DASHBOARD_MOCK",
     "VITE_DESEMPENHO_MOCK",
-    "VITE_DESLIGAMENTOS_MOCK",
     "VITE_GESTAO_MOCK",
     "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_PESQUISAS_MOCK",
     "VITE_PONTO_MOCK",
     "VITE_PREMIACOES_MOCK",
-    "VITE_RECRUTAMENTO_MOCK",
     "VITE_TREINAMENTOS_MOCK"
    ],
    "flags": [],
-   "papeis": [
-    "user"
-   ],
+   "papeis": [],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -10485,9 +10467,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 123,
+   "arquivos": 122,
    "testes": 0,
-   "linhas": 54592,
+   "linhas": 54543,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10501,8 +10483,6 @@
     "Bancário (CNAB/Pix)",
     "Banco de Horas",
     "Benefícios",
-    "BI e Metas",
-    "Calcular Folha",
     "Canal Contabilidade",
     "Canal Ética",
     "Cargos",
@@ -10538,7 +10518,6 @@
     "Faltas",
     "Feriados",
     "Férias",
-    "Férias / Ausências",
     "Fichas de EPI",
     "Folha",
     "Folha de Pagamento",
@@ -10547,13 +10526,11 @@
     "Holerites",
     "Home",
     "Horas Extras",
-    "IA Insights",
     "Idempotência",
     "Importação",
     "Indicadores de Pessoal",
     "Integrações",
     "Jornadas",
-    "Lançar Ponto",
     "LGPD",
     "Locais de Trabalho",
     "Lotações",
@@ -10562,7 +10539,6 @@
     "Medidas Disciplinares",
     "Meu Portal",
     "Movimentações",
-    "Novo Colaborador",
     "Obrigações Fiscais",
     "Onboarding",
     "Operação (Painel)",
@@ -10580,7 +10556,6 @@
     "Regimento Interno",
     "Reincidência (Analytics)",
     "Relatórios",
-    "Relatórios DP",
     "Rescisão",
     "Riscos",
     "Rubricas",
@@ -10723,7 +10698,7 @@
     "/workflows"
    ],
    "rotas_http": [],
-   "componentes": 118,
+   "componentes": 117,
    "hooks_locais": [
     "useASOs",
     "useAcessoBancarioAuditoria",
@@ -10760,6 +10735,7 @@
     "useBreakpoint",
     "useBruteForceProtection",
     "useCalcular13Salario",
+    "useCalculoFeriasPreview",
     "useCalculoFolha",
     "useCamposCustomizados",
     "useCargos",
@@ -10858,6 +10834,7 @@
     "useFeriasAprovacoes",
     "useFeriasArquivos",
     "useFeriasColetivas",
+    "useFeriasCursor",
     "useFeriasResumoColaborador",
     "useFolha",
     "useFolhaAuditoria",
@@ -11767,7 +11744,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 64,
+   "testes": 65,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -11876,9 +11853,9 @@
   },
   {
    "modulo": "schemas",
-   "arquivos": 25,
+   "arquivos": 24,
    "testes": 0,
-   "linhas": 6515,
+   "linhas": 6501,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11925,8 +11902,7 @@
     "pages",
     "services",
     "services/folha",
-    "services/tabelas",
-    "validators"
+    "services/tabelas"
    ],
    "depende_de_modulos": [
     "calculators",
@@ -11997,8 +11973,7 @@
    "importado_por_outros_modulos": [
     "components/folha",
     "schemas",
-    "services",
-    "validators"
+    "services"
    ],
    "depende_de_modulos": [
     "constants",
@@ -12714,7 +12689,7 @@
    "modulo": "services/folha",
    "arquivos": 2,
    "testes": 3,
-   "linhas": 748,
+   "linhas": 750,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12785,6 +12760,7 @@
    "depende_de_modulos": [
     "calculators",
     "integrations/supabase",
+    "lib",
     "schemas",
     "services",
     "utils",
@@ -13307,7 +13283,7 @@
   {
    "modulo": "tests",
    "arquivos": 0,
-   "testes": 6,
+   "testes": 5,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -13334,9 +13310,9 @@
   },
   {
    "modulo": "types",
-   "arquivos": 15,
+   "arquivos": 13,
    "testes": 0,
-   "linhas": 1108,
+   "linhas": 1036,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13377,17 +13353,46 @@
     "utils"
    ],
    "depende_de_modulos": [
-    "integrations/supabase"
+    "integrations/supabase",
+    "lib"
    ],
    "pacotes_externos": [
     "@supabase/supabase-js"
    ]
   },
   {
+   "modulo": "types/__tests__",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "utils",
    "arquivos": 38,
    "testes": 0,
-   "linhas": 5092,
+   "linhas": 5105,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13496,6 +13501,7 @@
    "depende_de_modulos": [
     "calculators",
     "integrations/supabase",
+    "lib",
     "services",
     "types",
     "utils/importacao"
@@ -13626,37 +13632,6 @@
    "pacotes_externos": [
     "exceljs"
    ]
-  },
-  {
-   "modulo": "validators",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 10,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 0,
-   "hooks_locais": [],
-   "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [],
-   "depende_de_modulos": [
-    "schemas",
-    "schemas/esocial"
-   ],
-   "pacotes_externos": []
   }
  ]
 }

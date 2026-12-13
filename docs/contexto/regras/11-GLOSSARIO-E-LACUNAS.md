@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f89b55cfde` · branch `main` · 2026-12-13 05:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57c15ed80c` · branch `main` · 2026-12-13 07:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `paises` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `parametros_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| … +522 linhas — lista completa em `context.json` | | | |
+| … +514 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -351,13 +351,14 @@
 | status | valor `slow` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/HealthTrendCard.tsx`<br>`compara:src/components/dashboard/SystemStatusCard.tsx`<br>`compara:src/components/layout/Header.tsx`<br>`compara:src/pages/AdminDiagnosticoMigracaoPage.tsx` |
 | status | valor `ativos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admissoes/GestaoKits.tsx` |
 | status | valor `inativos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admissoes/GestaoKits.tsx` |
-| status | valor `aprovada_gestor` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/FeedbackAcoesRodape.tsx`<br>`compara:src/components/avaliacao/FeedbacksTab.tsx`<br>`compara:src/components/avaliacao/aprovacaoGestor.ts`<br>`escreve:src/mocks/auditoriaMock.ts` |
+| status | valor `aprovada_gestor` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/FeedbackAcoesRodape.tsx`<br>`compara:src/components/avaliacao/FeedbacksTab.tsx`<br>`compara:src/components/avaliacao/aprovacaoGestor.ts` |
 | status | valor `concluida_validada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/FeedbackAcoesRodape.tsx`<br>`compara:src/components/avaliacao/aprovacaoGestor.ts`<br>`compara:src/components/avaliacao/feedbackCanonico.ts` |
 | status | valor `em_preparacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/aprovacaoGestor.ts` |
 | status | valor `devolvida` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/feedbackCanonico.ts`<br>`compara:src/pages/AvaliacaoPage.tsx` |
 | status | valor `recusado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/AnalyticsSection.tsx`<br>`compara:src/hooks/usePontoMelhorado.ts`<br>`escreve:src/components/dashboard/AnalyticsSection.tsx`<br>`escreve:src/components/dashboard/analytics/PendenciasDetailDialog.tsx` |
 | status | valor `excellent` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/dashboard/WorkforceHealthScore.tsx` |
 | status | valor `sem_colaboradores` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/analytics/AlertasPreditivosWidget.tsx`<br>`escreve:src/hooks/useAlertasPreditivos.ts`<br>`escreve:supabase/functions/alertas-preditivos/index.ts` |
+| status | valor `comunicado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/desligamentosDerivacoes.ts`<br>`compara:src/components/desligamentos/trilhaDerivacoes.ts` |
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts` |
 | status | valor `aprovado_parcial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/CNABDialog.tsx`<br>`compara:supabase/functions/pix-lote/index.ts` |
 | status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/FolhaESocialSync.tsx`<br>`compara:supabase/functions/distribuir-holerites/index.ts`<br>`compara:supabase/functions/whatsapp-send/index.ts`<br>`escreve:supabase/functions/_shared/outboundDelivery.ts` |
@@ -370,7 +371,6 @@
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealTimeSubscription.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealTimeSubscription.ts` |
 | status | valor `all` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/ferias/useProgramacaoFerias.ts`<br>`compara:src/pages/ColaboradoresPage.tsx`<br>`compara:src/services/colaboradorService.ts`<br>`compara:src/services/feriasService.ts` |
-| status | valor `em_aviso` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/auditoriaMock.ts`<br>`escreve:src/mocks/desligamentosMock.ts` |
 | status | valor `aguardando_inicio` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/treinamentosMock.ts` |
 | status | valor `contabilizado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/gestaoMock/dados.ts` |
 | status | valor `planejada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/layoutMock/dados.ts` |
@@ -404,20 +404,10 @@
 | status | valor `outras` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/recrutamento/PipelineBoard.tsx`<br>`compara:src/components/recrutamento/vagasComum.ts` |
 | status | valor `animando` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/TurnoverChart.tsx`<br>`escreve:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
 | status | valor `recolhendo` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
-| status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
-| status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `blocked` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useNavigationGuard.tsx` |
 | status | valor `already_sent` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/esocialService.ts` |
 | status | valor `not_recorded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/esocialService.ts` |
 | status | valor `idle` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260726120000_p4_068_connection_pooling.sql` |
-| status | valor `2026-08-12` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
-| status | valor `2026-08-14` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
-| status | valor `2026-08-21` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
-| status | valor `2026-09-12` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
-| status | valor `2026-08-19` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
-| status | valor `2026-08-27` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
-| status | valor `2026-08-05` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
-| status | valor `2026-07-30` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
 | status | valor `upload` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx`<br>`escreve:supabase/functions/gerar-contrato-pdf/index.ts`<br>`escreve:supabase/functions/gerar-medida-disciplinar-pdf/index.ts` |
 | status | valor `preview` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
 | status | valor `importing` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
@@ -647,7 +637,17 @@
 | segurança | função `trg_audit_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_contab_msg_bump_thread` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_contrato_token_auditar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +48 linhas — lista completa em `context.json` | | |
+| segurança | função `trg_detect_status_anomaly` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `trg_ferias_gerar_rubricas` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `trg_ferias_reconciliacao_alert` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `trg_medida_aplicada_integrar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `trg_medida_contestacao_notify` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `trg_medida_contestacao_notify_after` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `trg_medida_esocial_on_aplicada` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `update_extintor_status_vencimento` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `user_empresa_id` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `validar_contrato_clt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| … +38 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

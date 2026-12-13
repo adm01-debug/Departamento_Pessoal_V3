@@ -2253,7 +2253,7 @@
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",
    "descricao": "* Inventario do banco canonico -> inventario/estado/banco.json (fonte de consulta dos agentes).",
-   "linhas": 390,
+   "linhas": 417,
    "env": [
     "CANONICAL_SUPABASE_REF",
     "DATABASE_URL",
@@ -3106,7 +3106,7 @@
   {
    "arquivo": "tools/coletor-ponto-atecsoft/coletor.py",
    "descricao": null,
-   "linhas": 499,
+   "linhas": 575,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

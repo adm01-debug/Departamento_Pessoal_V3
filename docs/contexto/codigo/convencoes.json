@@ -7,22 +7,22 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (642)",
-   "src/pages (118)",
+   "src/components (631)",
+   "src/pages (117)",
    "src/contexts (3)"
   ],
   "hooks": [
    "src/hooks (134)",
-   "src/components (13)",
+   "src/components (10)",
    "src/contexts (4)"
   ],
   "servicos_logica": [
    "src/services (116)",
    "src/utils (47)",
-   "src/schemas (31)"
+   "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (946)",
+   "co-localizado (__tests__) (951)",
    "co-localizado (*.test) (141)",
    "e2e/ (37)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (768)"
+  ".tsx (756)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "feat(ferias): pagar dobra do art. 137 pelo periodo correto (etapa 128) (#1499)",
-   "feat(colaborador): cadastro de grau de insalubridade e periculosidade (etapa 136) (#1498)",
-   "fix(webhook): entrada volta a registrar recebimento (webhook_id NOT NULL) (#1488)",
-   "fix(qa-097): unifica grafia de status nos indices de fila_processamento (#1495)",
-   "feat(qa-122): gatilho de transicao de status em folhas_pagamento (#1496)"
+   "chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)",
+   "chore: remove extracao abandonada do formulario de rescisao (#1542)",
+   "chore: remove 11 orfaos superados e documenta a prova (#1540)",
+   "feat(colaborador): monta o detalhe de Compliance no dossie (#1538)",
+   "feat(obrigacoes): liga painel de conciliacao do FGTS Digital com dados reais (#1536)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
