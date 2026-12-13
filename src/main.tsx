@@ -216,6 +216,25 @@ if (import.meta.env.PROD && !isInIframe && !isPreviewHost && 'serviceWorker' in 
   throw new Error('[BOOT] Variáveis Supabase ausentes — inicialização abortada.');
 })();
 
+// Detector de React duplicado (dev-only): explica "Cannot read properties of
+// null (reading 'useState')" quando duas cópias de React convivem na aba —
+// típico de HMR com cache do Vite re-otimizado. O módulo existia pronto e
+// testado, mas ninguém o instalava, então nunca rodava. `import()` mantém os
+// 417 linhas fora do bundle de produção e fora do orçamento de entrada.
+if (import.meta.env.DEV) {
+  void import('./lib/detectorReactDuplicado')
+    .then(({ instalarDetectorReactDuplicado }) =>
+      instalarDetectorReactDuplicado({
+        modulo: React,
+        versaoReact: React.version ?? null,
+        versaoReactDom: (ReactDOM as unknown as { version?: string }).version ?? null,
+      })
+    )
+    .catch(() => {
+      /* guarda de diagnóstico: falhar aqui não pode impedir o app de abrir */
+    });
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ErrorBoundary>
