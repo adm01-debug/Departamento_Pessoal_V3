@@ -15,6 +15,8 @@ import { colaboradorService } from '@/services/colaboradorService';
 import { feriasService } from '@/services/feriasService';
 import { feriasSchema } from '@/schemas/ferias';
 import { calculoFerias } from '@/utils/calculoFerias';
+import { formatCurrency } from '@/utils/format';
+import { useCalculoFeriasPreview } from '@/hooks/useCalculoFeriasPreview';
 import {
   USO_VAZIO,
   avisoAntecedenciaFerias,
@@ -108,6 +110,15 @@ function FeriasFormBody({
   const avisoAntecedencia = avisoAntecedenciaFerias(dataInicio, hoje);
 
   const ativos = (colaboradores ?? []).filter((c) => c.status !== 'desligado');
+
+  // Estimativa em tempo real com o mesmo motor do envio (`calculoFerias.calcular`)
+  // ? o servidor recalcula ao solicitar, então aqui é só leitura para o RH conferir.
+  const calculoPreview = useCalculoFeriasPreview({
+    salarioBase: Number(colaboradorQuery.data?.salario_base ?? 0),
+    diasFerias: Number.isFinite(dias) ? dias : 0,
+    diasAbono: abono,
+    emDobra: periodo?.em_dobra === true,
+  });
 
   const handleSalvar = async () => {
     setErro(null);
@@ -321,6 +332,49 @@ function FeriasFormBody({
           <p role="alert" className="text-sm text-destructive">
             {erro}
           </p>
+        )}
+        {calculoPreview && (
+          <div
+            data-testid="preview-ferias"
+            className="rounded-xl border border-border/50 bg-muted/30 px-3 py-2.5 text-xs"
+          >
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              Estimativa do cálculo
+            </p>
+            <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
+              <div className="flex items-baseline justify-between gap-2">
+                <dt className="text-muted-foreground">Férias</dt>
+                <dd className="font-medium tabular-nums">{formatCurrency(calculoPreview.feriasPagas)}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-2">
+                <dt className="text-muted-foreground">1/3 constitucional</dt>
+                <dd className="font-medium tabular-nums">{formatCurrency(calculoPreview.tercoPago)}</dd>
+              </div>
+              {calculoPreview.valorAbono > 0 && (
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="text-muted-foreground">Abono pecuniário</dt>
+                  <dd className="font-medium tabular-nums">{formatCurrency(calculoPreview.valorAbono)}</dd>
+                </div>
+              )}
+              <div className="flex items-baseline justify-between gap-2">
+                <dt className="text-muted-foreground">INSS</dt>
+                <dd className="font-medium tabular-nums">- {formatCurrency(calculoPreview.inss)}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-2">
+                <dt className="text-muted-foreground">IRRF</dt>
+                <dd className="font-medium tabular-nums">- {formatCurrency(calculoPreview.irrf)}</dd>
+              </div>
+              <div className="col-span-2 mt-1 flex items-baseline justify-between gap-2 border-t border-border/40 pt-1.5">
+                <dt className="font-semibold text-foreground">Líquido estimado</dt>
+                <dd className="font-display text-sm font-semibold tabular-nums text-primary">
+                  {formatCurrency(calculoPreview.liquido)}
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-1.5 text-[10px] leading-snug text-muted-foreground">
+              O valor final é recalculado pelo servidor no momento da solicitação.
+            </p>
+          </div>
         )}
       </div>
       <DialogFooter>

@@ -6,6 +6,8 @@ interface Params {
   diasFerias: number;
   diasAbono?: number;
   dependentesIrrf?: number;
+  /** Per?odo aquisitivo em dobra (art. 137 CLT). */
+  emDobra?: boolean;
   enabled?: boolean;
 }
 
@@ -19,6 +21,7 @@ export function useCalculoFeriasPreview({
   diasFerias,
   diasAbono = 0,
   dependentesIrrf = 0,
+  emDobra = false,
   enabled = true,
 }: Params): CalculoFeriasResult | null {
   return useMemo(() => {
@@ -26,9 +29,9 @@ export function useCalculoFeriasPreview({
     if (!salarioBase || salarioBase <= 0) return null;
     if (!diasFerias || diasFerias <= 0) return null;
     try {
-      return calculoFerias.calcular({ salarioBase, diasFerias, diasAbono, dependentesIrrf });
+      return calculoFerias.calcular({ salarioBase, diasFerias, diasAbono, dependentesIrrf, emDobra });
     } catch {
       return null;
     }
-  }, [enabled, salarioBase, diasFerias, diasAbono, dependentesIrrf]);
+  }, [enabled, salarioBase, diasFerias, diasAbono, dependentesIrrf, emDobra]);
 }
