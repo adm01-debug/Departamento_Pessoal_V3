@@ -38,6 +38,13 @@ async function verifySignature(payload: string, signature: string | null, secret
 const MAX_PAYLOAD_BYTES = 1_048_576; // 1 MiB
 const REPLAY_TTL_SECONDS = 300; // 5 min
 
+// `webhook_logs.webhook_id` é NOT NULL com FK para `webhooks(id)`, mas este endpoint é
+// de ENTRADA e não pertence a nenhum webhook de saída. Este UUID fixo aponta para o
+// registro técnico inerte criado por
+// `supabase/migrations/20261203090000_webhook_entrada_webhook_id.sql` (ativo = false,
+// eventos vazio). Sem ele, todo INSERT em webhook_logs falha com 23502.
+const WEBHOOK_ENTRADA_ID = '00000000-0000-4000-8000-000000000001';
+
 const IP_RATE_LIMIT = 60;
 const IP_RATE_WINDOW_SEC = 60;
 
@@ -176,6 +183,7 @@ export async function handler(req: Request): Promise<Response> {
     const { data: logInserido, error: insertErr } = await supabase
       .from('webhook_logs')
       .insert({
+      webhook_id: WEBHOOK_ENTRADA_ID,
       event_id: webhookData.event_id,
       evento: webhookData.event,
       payload: webhookData,
