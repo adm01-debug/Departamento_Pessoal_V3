@@ -5,7 +5,7 @@
  * Implementação PRESERVADA, realocada: este painel nasceu dentro da aba
  * Pagamentos (como uma `<Card>` solta no fim do `TabsContent`) e agora mora na
  * aba AUDITORIA, que é o lugar dele — junto da trilha de auditoria. Nada foi
- * reescrito: mesmos três filtros (períodos/unidades/metas), mesmos botões de
+ * reescrito: mesmos três filtros (período/campanha/status), mesmos botões de
  * exportação (CSV/PDF, via `onExportar` → `premiacoesService.exportarRelatorio`),
  * mesma tabela consolidada sobre os pagamentos reais (colaborador, campanha,
  * valor aprovado, folha real, status/conciliação e o atalho de histórico).
@@ -30,24 +30,39 @@ import type { PagamentoHub } from './premiacoesComum';
 interface PainelAuditoriaRoiProps {
   pagamentos: PagamentoHub[];
   periodoFiltro: string;
-  unidadeFiltro: string;
-  faixaMetaFiltro: string;
+  campanhaFiltro: string;
+  statusFiltro: string;
   onPeriodoFiltroChange: (valor: string) => void;
-  onUnidadeFiltroChange: (valor: string) => void;
-  onFaixaMetaFiltroChange: (valor: string) => void;
+  onCampanhaFiltroChange: (valor: string) => void;
+  onStatusFiltroChange: (valor: string) => void;
   /** Exportação real (CSV/PDF) — o mesmo `handleExport` do módulo. */
   onExportar: (formato: 'csv' | 'pdf') => void;
+  /** Períodos REAIS disponíveis (`data_pagamento`, 'AAAA-MM') — sem isto o
+   *  seletor listaria meses inventados e exportaria outro período. */
+  periodos: { valor: string; label: string }[];
+  /** Campanhas REAIS carregadas (id -> nome) — o domínio de premiações não
+   *  tem dimensão de unidade, então o recorte gerencial é por campanha. */
+  campanhas: { valor: string; label: string }[];
+  /** Status reais presentes nos pagamentos (premiacoes_pagamentos.status). */
+  statusOpcoes: string[];
+  /** Ação da coluna "Auditoria" — abre o histórico REAL daquele pagamento
+   *  (`PagamentosDialogs.detalhes`). Não é para criar um segundo histórico. */
+  onVerHistorico: (pagamento: PagamentoHub) => void;
 }
 
 export function PainelAuditoriaRoi({
   pagamentos,
   periodoFiltro,
-  unidadeFiltro,
-  faixaMetaFiltro,
+  campanhaFiltro,
+  statusFiltro,
   onPeriodoFiltroChange,
-  onUnidadeFiltroChange,
-  onFaixaMetaFiltroChange,
+  onCampanhaFiltroChange,
+  onStatusFiltroChange,
   onExportar,
+  periodos,
+  campanhas,
+  statusOpcoes,
+  onVerHistorico,
 }: PainelAuditoriaRoiProps) {
   return (
     <Card className="border-border/30 rounded-2xl overflow-hidden shadow-xs">
@@ -71,33 +86,42 @@ export function PainelAuditoriaRoi({
                 value={periodoFiltro}
                 onChange={(e) => onPeriodoFiltroChange(e.target.value)}
               >
-                <option>Todos os Períodos</option>
-                <option>Maio 2026</option>
-                <option>Abril 2026</option>
+                <option value="">Todos os Períodos</option>
+                {periodos.map((p) => (
+                  <option key={p.valor} value={p.valor}>
+                    {p.label}
+                  </option>
+                ))}
               </select>
             </div>
             <div className="flex items-center gap-2 bg-background border border-border/50 rounded-xl px-3 py-1.5">
               <select
-                aria-label="Filtrar por unidade"
+                aria-label="Filtrar por campanha"
                 className="bg-transparent text-[10px] font-medium outline-hidden border-none"
-                value={unidadeFiltro}
-                onChange={(e) => onUnidadeFiltroChange(e.target.value)}
+                value={campanhaFiltro}
+                onChange={(e) => onCampanhaFiltroChange(e.target.value)}
               >
-                <option>Todas as Unidades</option>
-                <option>Matriz</option>
-                <option>Filial Sul</option>
+                <option value="">Todas as Campanhas</option>
+                {campanhas.map((c) => (
+                  <option key={c.valor} value={c.valor}>
+                    {c.label}
+                  </option>
+                ))}
               </select>
             </div>
             <div className="flex items-center gap-2 bg-background border border-border/50 rounded-xl px-3 py-1.5">
               <select
-                aria-label="Filtrar por faixa de meta"
+                aria-label="Filtrar por status"
                 className="bg-transparent text-[10px] font-medium outline-hidden border-none"
-                value={faixaMetaFiltro}
-                onChange={(e) => onFaixaMetaFiltroChange(e.target.value)}
+                value={statusFiltro}
+                onChange={(e) => onStatusFiltroChange(e.target.value)}
               >
-                <option>Todas as Metas</option>
-                <option>Meta {'>'} 100%</option>
-                <option>Meta {'>'} 120%</option>
+                <option value="">Todos os Status</option>
+                {statusOpcoes.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
               </select>
             </div>
             <Button
@@ -190,7 +214,8 @@ export function PainelAuditoriaRoi({
                     <Button
                       variant="ghost"
                       size="icon"
-                      aria-label="Histórico"
+                      aria-label={`Histórico de ${p.colaborador?.nome_completo ?? 'pagamento'}`}
+                      onClick={() => onVerHistorico(p)}
                       className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                       <History className="h-3 w-3" />
