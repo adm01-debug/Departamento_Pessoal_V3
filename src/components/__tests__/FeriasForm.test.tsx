@@ -147,6 +147,34 @@ function preencher(dataInicio: string, diasGozo = '30', diasAbono = '0') {
 }
 
 describe('FeriasForm', () => {
+
+  it('mostra a estimativa do c\u00e1lculo em tempo real com o mesmo motor do envio', () => {
+    render(<FeriasForm open onOpenChange={vi.fn()} onSubmit={vi.fn()} />);
+
+    fireEvent.change(screen.getAllByTestId('select')[0], {
+      target: { value: '11111111-1111-4111-8111-111111111111' },
+    });
+    selecionarData('In\u00edcio', '2026-12-01');
+
+    const preview = screen.getByTestId('preview-ferias');
+    expect(preview.textContent).toContain('Estimativa do c\u00e1lculo');
+    expect(preview.textContent).toContain('L\u00edquido estimado');
+    // R$ 3.000 de sal\u00e1rio, 30 dias: valores reais do motor local, n\u00e3o zeros.
+    expect(preview.textContent).not.toContain('R$ 0,00R$ 0,00');
+  });
+
+  it('sem sal\u00e1rio base cadastrado n\u00e3o exibe estimativa', () => {
+    salarioBase = null;
+    render(<FeriasForm open onOpenChange={vi.fn()} onSubmit={vi.fn()} />);
+
+    fireEvent.change(screen.getAllByTestId('select')[0], {
+      target: { value: '11111111-1111-4111-8111-111111111111' },
+    });
+    selecionarData('In\u00edcio', '2026-12-01');
+
+    expect(screen.queryByTestId('preview-ferias')).toBeNull();
+  });
+
   beforeEach(() => {
     salarioBase = 3000;
     periodosFixture = [periodoAdquirido];
