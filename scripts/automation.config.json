@@ -1876,7 +1876,7 @@
       "files": ["scripts/ci/canario-silencio.mjs", "scripts/ci/canario-silencio.unit.mjs"],
       "manual": ["node", "scripts/ci/canario-silencio.mjs"],
       "triggers": ["manual"],
-      "reason": "Alarme de ausencia da etapa 272 (canario pos-deploy parado em silencio). Ainda NAO ligado em healthcheck.yml; requer actions:read e deployments:read no workflow. Teste unitario roda com node scripts/ci/canario-silencio.unit.mjs."
+      "reason": "Alarme de ausencia da etapa 272 (canario pos-deploy parado em silencio). Ligado em .github/workflows/healthcheck.yml (run: node scripts/ci/canario-silencio.mjs) com actions:read e deployments:read no job. Teste unitario roda com node --test scripts/ci/canario-silencio.unit.mjs."
     }
   ],
   "ci": [
