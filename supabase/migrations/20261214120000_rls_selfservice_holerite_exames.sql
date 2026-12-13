@@ -15,6 +15,7 @@
 -- então RH e gestor continuam exatamente como estão.
 -- =============================================================================
 
+-- audit-migration-style: allow-silent-drop recriada na linha seguinte; nas bases novas a policy ainda nao existe
 DROP POLICY IF EXISTS "folhas_pagamento_self_read" ON public.folhas_pagamento;
 CREATE POLICY "folhas_pagamento_self_read" ON public.folhas_pagamento
   FOR SELECT TO authenticated
@@ -28,6 +29,7 @@ CREATE POLICY "folhas_pagamento_self_read" ON public.folhas_pagamento
     )
   );
 
+-- audit-migration-style: allow-silent-drop recriada na linha seguinte; nas bases novas a policy ainda nao existe
 DROP POLICY IF EXISTS "folha_itens_self_read" ON public.folha_itens;
 CREATE POLICY "folha_itens_self_read" ON public.folha_itens
   FOR SELECT TO authenticated
@@ -40,6 +42,7 @@ CREATE POLICY "folha_itens_self_read" ON public.folha_itens
     )
   );
 
+-- audit-migration-style: allow-silent-drop recriada na linha seguinte; nas bases novas a policy ainda nao existe
 DROP POLICY IF EXISTS "exames_self_read" ON public.exames;
 CREATE POLICY "exames_self_read" ON public.exames
   FOR SELECT TO authenticated
@@ -52,6 +55,7 @@ CREATE POLICY "exames_self_read" ON public.exames
     )
   );
 
+-- audit-migration-style: allow-silent-drop recriada na linha seguinte; nas bases novas a policy ainda nao existe
 DROP POLICY IF EXISTS "desligamentos_self_read" ON public.desligamentos;
 CREATE POLICY "desligamentos_self_read" ON public.desligamentos
   FOR SELECT TO authenticated
