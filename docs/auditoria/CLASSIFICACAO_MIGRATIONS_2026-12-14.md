@@ -145,3 +145,21 @@ byte a byte. Exemplos medidos:
 Nenhuma branch ou PR foi excluída nesta rodada. As 69 pares 100% incorporados e os pares com a main
 posterior ficam registrados como **candidatos a descarte com prova**, mas o descarte exige tag
 `arquivo/<data>/<nome>` enviada ao GitHub antes — não executado ainda.
+### Fechamento dos dois gaps de `docs/agentes/decisoes-e-gaps.md` (16/12)
+
+**`20261207110000_holerite_distribuicoes_tentativas` — obsoleta por design, não resgatar.**
+A feature QA-240 foi entregue na `main` sem a coluna: a contagem de tentativas vive no próprio
+`holerite_distribuicoes.erro` (`retry:<n>:<motivo>`), com `supabase/functions/distribuir-holerites/retentativa.ts`
+(`erroComTentativa`, `deveRetentar`, `motivoOriginal`, `MAX_TENTATIVAS`), chamada nos três pontos da edge
+(`index.ts:296,325,386`) e coberta por `retentativa.test.ts` (5 testes de Deno). A coluna e o índice da
+migration seriam um segundo mecanismo para a mesma regra de negócio.
+
+**`20261210051000_trigger_detectar_fraude_ponto` — ativo em produção; o documento estava desatualizado.**
+Medido ao vivo em 14/12: `batidas_ponto` tem o trigger `trigger_detectar_fraude_ponto`
+(`AFTER INSERT ... EXECUTE FUNCTION trg_detectar_fraude_ponto()`, `tgenabled='O'`), e as duas funções
+(`trg_detectar_fraude_ponto` e `detectar_fraude_ponto`) são `SECURITY DEFINER` com `search_path=public`.
+O wrapper INVOKER que aparecia na leitura anterior era a outra sobrecarga; a executada é DEFINER, então o
+`INSERT` em `security_alerts` (policy de INSERT exige `is_admin`) e o `UPDATE` de `anomalia_detectada`
+funcionam a partir do insert do colaborador. Nada quebra o registro da batida.
+Observação de uso, não defeito: `security_alerts` tem 0 linhas e `batidas_ponto` tem 1 linha — o limiar de
+1000 km/h nunca foi atingido porque o módulo quase não tem batida em produção.
