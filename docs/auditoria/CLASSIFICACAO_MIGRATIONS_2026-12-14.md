@@ -263,3 +263,33 @@ abriam para visitante:
 
 Endurecer `rubricas_folha` ou `times` seria regressao funcional real: 16 rubricas
 padrao e os 2 times existentes sao globais e precisam continuar visiveis.
+
+## Drift medido em 13/12 (ledger x repositório) — 1 pendência real
+
+Medição direta no banco canônico (`frjbfeamybqsejlvmqbl`, somente leitura): ledger com **1269**
+versões, repositório com **1277** versões em `supabase/migrations/`.
+
+| conjunto | quantidade | classificação |
+| --- | --- | --- |
+| no ledger, sem arquivo no repositório | 58 | histórico consolidado (17 dígitos `20251228192550xxx`, bootstrap `001`-`007`, 2 UUIDs do CLI) — nada a fazer |
+| no repositório, fora do ledger | 66 | 31 da rodada `20251228*` (schema antigo), 13 de hardening 2026-07/09, 7 bootstrap, 2 placeholders, 1 template (`_template.md`) — nenhum tem efeito pendente |
+| **no repositório, fora do ledger, com efeito pendente** | **1** | `20261005020000_onboarding_modelo_b_convergencia` |
+
+### A pendência: `20261005020000` está efetiva em produção e fora do lote canônico
+
+A migration copia as tarefas do modelo legado (`onboarding_tarefas` -> `tarefas_onboarding`,
+casando por CPF) e está **aplicada e efetiva**, medido em produção:
+
+- 27 tarefas legadas, 27 pares `(admissao_id, titulo)` presentes no modelo canônico (**27/27**);
+- 26 tarefas legadas concluídas -> **26/26** com `concluida = true` e `concluida_em` preenchido;
+- **27/27** das migradas com `prazo_dias` calculado — o trigger `tr_create_onboarding_tasks` não produz
+  esses valores, então as linhas vieram da migration, não do fluxo normal;
+- simulação da própria migration hoje: **0 linhas a migrar** (idempotência confirmada).
+
+O problema é só de registro: ela **não está na lista fechada** de
+`.github/workflows/canonical-migrations.yml`. Sem isso o pipeline canônico nunca a aplica nem a registra,
+e o documento de acompanhamento a lista como pendente para sempre. É 1 linha no lote.
+
+**Bloqueio:** a #1574 (outra sessão) já altera `.github/workflows/canonical-migrations.yml` e as
+migrations `20261214*`; abrir PR concorrente no mesmo arquivo é colisão. A inclusão entra depois da
+#1574, junto da #1570 (que inclui `20261211190000_replay_atomic_rate_limit_rpc` no mesmo lote).
