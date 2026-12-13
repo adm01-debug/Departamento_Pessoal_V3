@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bea29b6b12b00e18addd7eb2bb395a6de494da8e",
+  "sha": "1263954ee7b169cb8dbe96c0bd2624e33ecfdccf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-13 14:53 UTC",
-  "files_total": 5280,
-  "code_files": 4570,
-  "code_lines": 671873
+  "generated_at": "2026-12-13 15:56 UTC",
+  "files_total": 5292,
+  "code_files": 4581,
+  "code_lines": 672628
  },
  "version": "1.3.2",
- "facts_hash": "daa4628255443b63",
+ "facts_hash": "3408c55fcfd7fa5d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -402,7 +402,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1581,
+   ".sql": 1592,
    ".ts": 1368,
    ".tsx": 1303,
    ".mjs": 285,
@@ -50093,16 +50093,6 @@
     "src": "supabase/migrations/20260729151828_9cd725f1-8b9d-4af3-8019-8a613c2d9d42.sql"
    },
    {
-    "name": "desligamentos_self_read",
-    "table": "desligamentos",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.sou_o_colaborador(colaborador_id)",
-    "check": "",
-    "src": "supabase/migrations/20260729151828_9cd725f1-8b9d-4af3-8019-8a613c2d9d42.sql"
-   },
-   {
     "name": "ferias_self_read",
     "table": "ferias",
     "cmd": "SELECT",
@@ -50111,16 +50101,6 @@
     "using": "public.sou_o_colaborador(colaborador_id)",
     "check": "",
     "src": "supabase/migrations/20260729151828_9cd725f1-8b9d-4af3-8019-8a613c2d9d42.sql"
-   },
-   {
-    "name": "exames_self_read",
-    "table": "exames",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.sou_o_colaborador(colaborador_id)",
-    "check": "",
-    "src": "supabase/migrations/20260729152119_32490ab6-eb1a-4e2f-8158-c9e1b809b496.sql"
    },
    {
     "name": "docpessoais_rh_manage",
@@ -50200,16 +50180,6 @@
     "mode": "permissive",
     "using": "public.pode_gerir_pessoas(public.empresa_do_colaborador(colaborador_id))",
     "check": "public.pode_gerir_pessoas(public.empresa_do_colaborador(colaborador_id))",
-    "src": "supabase/migrations/20260729152119_32490ab6-eb1a-4e2f-8158-c9e1b809b496.sql"
-   },
-   {
-    "name": "folha_itens_self_read",
-    "table": "folha_itens",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.sou_o_colaborador(colaborador_id)",
-    "check": "",
     "src": "supabase/migrations/20260729152119_32490ab6-eb1a-4e2f-8158-c9e1b809b496.sql"
    },
    {
@@ -53101,6 +53071,46 @@
     "using": "(entidade_tipo IN ('pagamento', 'pagamentos', 'premiacoes_pagamentos') AND EXISTS ( SELECT 1 FROM \"public\".\"premiacoes_pagamentos\" p JOIN \"public\".\"premiacoes_campanhas\" c ON c.id = p.campanha_id WHERE p.id = premiacoes_auditoria.entidade_id AND \"public\".\"pertence_a_empresa\"(c.empresa_id))) OR (enti …",
     "check": "",
     "src": "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql"
+   },
+   {
+    "name": "folhas_pagamento_self_read",
+    "table": "folhas_pagamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.folha_itens fi JOIN public.colaboradores c ON c.id = fi.colaborador_id WHERE fi.folha_id = folhas_pagamento.id AND c.user_id = auth.uid() )",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
+   },
+   {
+    "name": "folha_itens_self_read",
+    "table": "folha_itens",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = folha_itens.colaborador_id AND c.user_id = auth.uid() )",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
+   },
+   {
+    "name": "exames_self_read",
+    "table": "exames",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND c.user_id = auth.uid() )",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
+   },
+   {
+    "name": "desligamentos_self_read",
+    "table": "desligamentos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = desligamentos.colaborador_id AND c.user_id = auth.uid() )",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -65787,7 +65797,7 @@
     "args": "p_key text, p_limit integer, p_window_sec integer, p_now bigint DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_now bigint := coalesce(p_now, extract(epoch FROM now())::bigint); v_window_start bigint; v_current integer; v_oldest bigint; v_allowed boolean; BEGIN IF p_key IS NULL OR length(p_key) = 0 OR length(p_key) > 512 THEN RAISE EXCEPTION 'p_key must contain between 1 and 512 characters'; END IF; IF p_limit IS NULL OR p_limit < 1 OR p_limit > 10000 THEN RAISE EXCEPTION 'p_limit must be between 1 and 10000'; END IF; IF p_window_sec IS NULL OR p_window_sec < 1 OR p_window_sec > 86400 THEN RAISE EXCEPTION 'p_window_sec must be between 1 and 86400 seconds'; END IF; v_window_start := v_now - p_window_sec; PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('edge_rate_limit:' || p_key) …",
@@ -68495,6 +68505,20 @@
      "ponto_espelhos_assinados",
      "ponto_espelhos_revogacoes",
      "v_espelho"
+    ]
+   },
+   "folha_do_colaborador": {
+    "args": "_folha_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261214160000_folha_recursao_policies.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL AND _folha_id IS NOT NULL AND EXISTS ( SELECT 1 FROM public.folha_itens fi JOIN public.colaboradores c ON c.id = fi.colaborador_id WHERE fi.folha_id = _folha_id AND (c.user_id = auth.uid() OR c.id = auth.uid()) );",
+    "raises": [],
+    "tables": [
+     "colaboradores",
+     "folha_itens"
     ]
    },
    "tarefas_meu_colaborador_id": {
@@ -77662,6 +77686,7 @@
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql",
    "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql",
    "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.verify.sql",
+   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
    "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
@@ -77694,6 +77719,16 @@
    "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.verify.sql",
    "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.sql",
    "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql",
+   "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql",
+   "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.verify.sql",
+   "supabase/migrations/20261214130000_profiles_guard_invoker.sql",
+   "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql",
+   "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
+   "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
+   "supabase/migrations/20261214150000_revoke_anon_public.sql",
+   "supabase/migrations/20261214150000_revoke_anon_public.verify.sql",
+   "supabase/migrations/20261214160000_folha_recursao_policies.sql",
+   "supabase/migrations/20261214160000_folha_recursao_policies.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
@@ -91724,6 +91759,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "edge_rate_limit_check",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edge_rate_limit_check",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "admissao_anexar_documento_rh",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -91840,6 +91891,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "folha_do_colaborador",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261214160000_folha_recursao_policies.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "folha_do_colaborador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214160000_folha_recursao_policies.sql"
    },
    {
     "kind": "revoke",
@@ -92887,21 +92954,6 @@
     "src": "supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql"
    },
    {
-    "function": "edge_rate_limit_check",
-    "msg": "p_key must contain between 1 and 512 characters",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_limit must be between 1 and 10000",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_window_sec must be between 1 and 86400 seconds",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
     "function": "dp_mig_set_search_path",
     "msg": "requires routine %",
     "src": "supabase/migrations/20260912150000_p0_secdef_search_path.sql"
@@ -93900,6 +93952,21 @@
     "function": "rpc_colaboradores_rh",
     "msg": "SEM_ACESSO_AO_RH",
     "src": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_key must contain between 1 and 512 characters",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_limit must be between 1 and 10000",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_window_sec must be between 1 and 86400 seconds",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
    },
    {
     "function": "admissao_anexar_documento_rh",
@@ -114219,8 +114286,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1502,
-   "lines": 108359,
+   "files": 1513,
+   "lines": 109114,
    "tables": [
     "documentos",
     "pii_access_logs",
@@ -114416,7 +114483,7 @@
    ],
    "imports_modules": [],
    "file_list": [
-    "supabase/tests/ferias_embed_test.ts",
+    "supabase/tests/ferias_embed.test.ts",
     "supabase/tests/migration_consistency.test.ts",
     "supabase/tests/storage_documentos_tenant_isolation.test.ts",
     "supabase/tests/plano100/00_setup_stubs.sql",
@@ -114734,7 +114801,7 @@
      "supabase/functions/gerar-afd/index.ts",
      "supabase/functions/processar-ponto-offline/index.ts",
      "supabase/functions/processar-ponto/index.ts",
-     "supabase/tests/ferias_embed_test.ts"
+     "supabase/tests/ferias_embed.test.ts"
     ],
     "insert": [
      "src/services/batidasPontoService.ts",
@@ -115139,7 +115206,7 @@
      "supabase/functions/processar-ponto/index.ts",
      "supabase/functions/relatorio/index.ts",
      "supabase/functions/validar-biometria/index.ts",
-     "supabase/tests/ferias_embed_test.ts"
+     "supabase/tests/ferias_embed.test.ts"
     ],
     "update": [
      "scripts/e2e/ensure-fixtures.mjs",
@@ -115998,7 +116065,7 @@
      "src/pages/RelatoriosPage.tsx",
      "src/services/colaboradorDetalhesService.ts",
      "supabase/functions/enviar-relatorio/index.ts",
-     "supabase/tests/ferias_embed_test.ts"
+     "supabase/tests/ferias_embed.test.ts"
     ],
     "update": [
      "supabase/functions/calcular-ferias/index.ts"
@@ -120821,7 +120888,7 @@
     "supabase/functions/validar-biometria/index.ts",
     "supabase/functions/whatsapp-config/index.ts",
     "supabase/functions/whatsapp-send/index.ts",
-    "supabase/tests/ferias_embed_test.ts"
+    "supabase/tests/ferias_embed.test.ts"
    ],
    "SUPABASE_SNAPSHOT_PUBLICACAO": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -120913,7 +120980,7 @@
     "supabase/functions/validar-biometria/index.ts",
     "supabase/functions/whatsapp-config/index.ts",
     "supabase/functions/whatsapp-send/index.ts",
-    "supabase/tests/ferias_embed_test.ts"
+    "supabase/tests/ferias_embed.test.ts"
    ],
    "TEST_ANON_KEY": [
     "supabase/tests/migration_consistency.test.ts",
@@ -245129,16 +245196,6 @@
     "src": "supabase/migrations/20260729151828_9cd725f1-8b9d-4af3-8019-8a613c2d9d42.sql"
    },
    {
-    "name": "desligamentos_self_read",
-    "table": "desligamentos",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.sou_o_colaborador(colaborador_id)",
-    "check": "",
-    "src": "supabase/migrations/20260729151828_9cd725f1-8b9d-4af3-8019-8a613c2d9d42.sql"
-   },
-   {
     "name": "ferias_self_read",
     "table": "ferias",
     "cmd": "SELECT",
@@ -245147,16 +245204,6 @@
     "using": "public.sou_o_colaborador(colaborador_id)",
     "check": "",
     "src": "supabase/migrations/20260729151828_9cd725f1-8b9d-4af3-8019-8a613c2d9d42.sql"
-   },
-   {
-    "name": "exames_self_read",
-    "table": "exames",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.sou_o_colaborador(colaborador_id)",
-    "check": "",
-    "src": "supabase/migrations/20260729152119_32490ab6-eb1a-4e2f-8158-c9e1b809b496.sql"
    },
    {
     "name": "docpessoais_rh_manage",
@@ -245236,16 +245283,6 @@
     "mode": "permissive",
     "using": "public.pode_gerir_pessoas(public.empresa_do_colaborador(colaborador_id))",
     "check": "public.pode_gerir_pessoas(public.empresa_do_colaborador(colaborador_id))",
-    "src": "supabase/migrations/20260729152119_32490ab6-eb1a-4e2f-8158-c9e1b809b496.sql"
-   },
-   {
-    "name": "folha_itens_self_read",
-    "table": "folha_itens",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.sou_o_colaborador(colaborador_id)",
-    "check": "",
     "src": "supabase/migrations/20260729152119_32490ab6-eb1a-4e2f-8158-c9e1b809b496.sql"
    },
    {
@@ -248137,6 +248174,46 @@
     "using": "(entidade_tipo IN ('pagamento', 'pagamentos', 'premiacoes_pagamentos') AND EXISTS ( SELECT 1 FROM \"public\".\"premiacoes_pagamentos\" p JOIN \"public\".\"premiacoes_campanhas\" c ON c.id = p.campanha_id WHERE p.id = premiacoes_auditoria.entidade_id AND \"public\".\"pertence_a_empresa\"(c.empresa_id))) OR (enti …",
     "check": "",
     "src": "supabase/migrations/20261212010000_premiacoes_auditoria_rls_tenant.sql"
+   },
+   {
+    "name": "folhas_pagamento_self_read",
+    "table": "folhas_pagamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.folha_itens fi JOIN public.colaboradores c ON c.id = fi.colaborador_id WHERE fi.folha_id = folhas_pagamento.id AND c.user_id = auth.uid() )",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
+   },
+   {
+    "name": "folha_itens_self_read",
+    "table": "folha_itens",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = folha_itens.colaborador_id AND c.user_id = auth.uid() )",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
+   },
+   {
+    "name": "exames_self_read",
+    "table": "exames",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND c.user_id = auth.uid() )",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
+   },
+   {
+    "name": "desligamentos_self_read",
+    "table": "desligamentos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = desligamentos.colaborador_id AND c.user_id = auth.uid() )",
+    "check": "",
+    "src": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -260823,7 +260900,7 @@
     "args": "p_key text, p_limit integer, p_window_sec integer, p_now bigint DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_now bigint := coalesce(p_now, extract(epoch FROM now())::bigint); v_window_start bigint; v_current integer; v_oldest bigint; v_allowed boolean; BEGIN IF p_key IS NULL OR length(p_key) = 0 OR length(p_key) > 512 THEN RAISE EXCEPTION 'p_key must contain between 1 and 512 characters'; END IF; IF p_limit IS NULL OR p_limit < 1 OR p_limit > 10000 THEN RAISE EXCEPTION 'p_limit must be between 1 and 10000'; END IF; IF p_window_sec IS NULL OR p_window_sec < 1 OR p_window_sec > 86400 THEN RAISE EXCEPTION 'p_window_sec must be between 1 and 86400 seconds'; END IF; v_window_start := v_now - p_window_sec; PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('edge_rate_limit:' || p_key) …",
@@ -263533,6 +263610,20 @@
      "v_espelho"
     ]
    },
+   "folha_do_colaborador": {
+    "args": "_folha_id uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261214160000_folha_recursao_policies.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL AND _folha_id IS NOT NULL AND EXISTS ( SELECT 1 FROM public.folha_itens fi JOIN public.colaboradores c ON c.id = fi.colaborador_id WHERE fi.folha_id = _folha_id AND (c.user_id = auth.uid() OR c.id = auth.uid()) );",
+    "raises": [],
+    "tables": [
+     "colaboradores",
+     "folha_itens"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -264128,21 +264219,6 @@
     "function": "documento_listar",
     "msg": "Acesso negado para a empresa informada",
     "src": "supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_key must contain between 1 and 512 characters",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_limit must be between 1 and 10000",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
-   },
-   {
-    "function": "edge_rate_limit_check",
-    "msg": "p_window_sec must be between 1 and 86400 seconds",
-    "src": "supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql"
    },
    {
     "function": "dp_mig_set_search_path",
@@ -265143,6 +265219,21 @@
     "function": "rpc_colaboradores_rh",
     "msg": "SEM_ACESSO_AO_RH",
     "src": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_key must contain between 1 and 512 characters",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_limit must be between 1 and 10000",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "function": "edge_rate_limit_check",
+    "msg": "p_window_sec must be between 1 and 86400 seconds",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
    },
    {
     "function": "admissao_anexar_documento_rh",
@@ -274356,8 +274447,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.pode_gerir_pessoas(empresa_id)",
-     "authenticated: public.sou_o_colaborador(colaborador_id)",
      "authenticated: public.pode_gerir_rh(empresa_id)",
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = desligamentos.colaborador_id AND c.user_id = auth.uid() )",
      "authenticated: public.pode_gerir_rh(empresa_id)",
      "authenticated: public.sou_o_colaborador(colaborador_id)"
     ],
@@ -275062,8 +275153,8 @@
    "exames": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.sou_o_colaborador(colaborador_id)",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) )",
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND c.user_id = auth.uid() )",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) )",
      "authenticated: public.sou_o_colaborador(colaborador_id)"
     ],
@@ -275470,8 +275561,8 @@
    "folha_itens": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.sou_o_colaborador(colaborador_id)",
      "authenticated: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_itens.folha_id AND public.pode_gerir_rh(f.empresa_id) )",
+     "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = folha_itens.colaborador_id AND c.user_id = auth.uid() )",
      "authenticated: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_itens.folha_id AND public.pode_gerir_rh(f.empresa_id) )",
      "authenticated: public.sou_o_colaborador(colaborador_id)"
     ],
@@ -275553,6 +275644,7 @@
      "authenticated: public.rls_tenant_or_admin(empresa_id)",
      "authenticated: public.pode_gerir_rh(empresa_id)",
      "authenticated: public.pode_gerir_pessoas(empresa_id)",
+     "authenticated: EXISTS ( SELECT 1 FROM public.folha_itens fi JOIN public.colaboradores c ON c.id = fi.colaborador_id WHERE fi.folha_id = folh",
      "authenticated: public.pode_gerir_rh(empresa_id)"
     ],
     "INSERT": [
@@ -280190,6 +280282,7 @@
    "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.verify.sql",
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
+   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
    "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
    "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
    "supabase/migrations/20261211240000_login_anomalies_security_invoker.sql",
@@ -280199,6 +280292,10 @@
    "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql",
    "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.sql",
    "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.verify.sql",
+   "supabase/migrations/20261214130000_profiles_guard_invoker.sql",
+   "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql",
+   "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
+   "supabase/migrations/20261214160000_folha_recursao_policies.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
@@ -280207,7 +280304,7 @@
    "supabase/rebaseline/20260902_view_security_invoker_remediation.sql",
    "supabase/rollback/20261015090000_ninebox_finalizacao_e_potencial.rollback-seguranca.sql",
    "supabase/rollback/20261022090000_ninebox_conclusao_feedback_autorizada_rollback.sql",
-   "supabase/tests/ferias_embed_test.ts",
+   "supabase/tests/ferias_embed.test.ts",
    "supabase/tests/migration_consistency.test.ts",
    "supabase/tests/plano100/00_setup_stubs.sql",
    "supabase/tests/plano100/20_asserts.sql",
@@ -280377,6 +280474,7 @@
    "fn_validar_medida_disciplinar_clt",
    "fn_workflow_admissao_auto",
    "folha_conflict_stats",
+   "folha_do_colaborador",
    "fwd_to_audit_unified",
    "garantir_rubrica_suspensao",
    "gerar_alertas_preditivos_ia",
@@ -294100,6 +294198,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "edge_rate_limit_check",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edge_rate_limit_check",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "admissao_anexar_documento_rh",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -294216,6 +294330,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "folha_do_colaborador",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261214160000_folha_recursao_policies.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "folha_do_colaborador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261214160000_folha_recursao_policies.sql"
    },
    {
     "kind": "revoke",
@@ -397093,6 +397223,11 @@
    "path": "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.verify.sql",
    "lines": 30
   },
+  "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql": {
+   "path": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+   "lines": 102,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql": {
    "path": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
    "lines": 66
@@ -397229,6 +397364,50 @@
   "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql": {
    "path": "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql",
    "lines": 22
+  },
+  "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql": {
+   "path": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql",
+   "lines": 74
+  },
+  "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.verify.sql": {
+   "path": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.verify.sql",
+   "lines": 22
+  },
+  "supabase/migrations/20261214130000_profiles_guard_invoker.sql": {
+   "path": "supabase/migrations/20261214130000_profiles_guard_invoker.sql",
+   "lines": 55,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql": {
+   "path": "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql",
+   "lines": 37,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261214140000_rls_escopo_authenticated.sql": {
+   "path": "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
+   "lines": 185,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql": {
+   "path": "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
+   "lines": 59
+  },
+  "supabase/migrations/20261214150000_revoke_anon_public.sql": {
+   "path": "supabase/migrations/20261214150000_revoke_anon_public.sql",
+   "lines": 46
+  },
+  "supabase/migrations/20261214150000_revoke_anon_public.verify.sql": {
+   "path": "supabase/migrations/20261214150000_revoke_anon_public.verify.sql",
+   "lines": 41
+  },
+  "supabase/migrations/20261214160000_folha_recursao_policies.sql": {
+   "path": "supabase/migrations/20261214160000_folha_recursao_policies.sql",
+   "lines": 83,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261214160000_folha_recursao_policies.verify.sql": {
+   "path": "supabase/migrations/20261214160000_folha_recursao_policies.verify.sql",
+   "lines": 51
   },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -397377,8 +397556,8 @@
    "path": "supabase/seeds/tabelas_inss_seed.sql",
    "lines": 9
   },
-  "supabase/tests/ferias_embed_test.ts": {
-   "path": "supabase/tests/ferias_embed_test.ts",
+  "supabase/tests/ferias_embed.test.ts": {
+   "path": "supabase/tests/ferias_embed.test.ts",
    "lines": 79,
    "is_test": true,
    "tables": [
@@ -397667,10 +397846,83 @@
   }
  },
  "git": {
-  "sha": "bea29b6b12b00e18addd7eb2bb395a6de494da8e",
+  "sha": "1263954ee7b169cb8dbe96c0bd2624e33ecfdccf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1263954",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     ".github/workflows/workflow-lint.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "f1d7406",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(rls): policies so para authenticated, revoga anon e corrige recursao infinita da folha (#1555)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
+     "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
+     "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
+     "supabase/migrations/20261214150000_revoke_anon_public.sql",
+     "supabase/migrations/20261214150000_revoke_anon_public.verify.sql",
+     "supabase/migrations/20261214160000_folha_recursao_policies.sql",
+     "supabase/migrations/20261214160000_folha_recursao_policies.verify.sql"
+    ]
+   },
+   {
+    "sha": "03952aa",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/notifica-falha-main.yml",
+     ".github/workflows/post-deploy-smoke.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/tests/ferias_embed.test.ts"
+    ]
+   },
+   {
+    "sha": "21e02fb",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix: resgata replay do rate limit que regrediria o corpo em producao (#1547)",
+    "files": [
+     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
+    ]
+   },
+   {
+    "sha": "af0bd34",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix: guard de profiles volta a deixar service_role gravar (SECURITY INVOKER) + docs de auditoria (#1554)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
+     "supabase/migrations/20261214130000_profiles_guard_invoker.sql",
+     "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql"
+    ]
+   },
+   {
+    "sha": "a79165c",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix: colaborador volta a ver o proprio holerite, exames e desligamento (#1553)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
+     "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql",
+     "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.verify.sql"
+    ]
+   },
    {
     "sha": "bea29b6",
     "date": "2026-12-13",
@@ -397955,100 +398207,19 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "53413b5",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(rescisao): piso do seguro-desemprego usa o salario minimo do ano da competencia (etapa 112) (#1490)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/calcular-rescisao/motor.test.ts",
-     "supabase/functions/calcular-rescisao/motor.ts"
-    ]
-   },
-   {
-    "sha": "aeff4ec",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(automacao): registro do canario pos-deploy deixa de dizer que nao esta ligado (#1483)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
-   },
-   {
-    "sha": "7459a48",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(folha): aplicar a política única de arredondamento no motor da folha (etapa 116) (#1493)",
-    "files": [
-     "docs/agentes/arredondamento.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/calculators/__tests__/noturno-horas-extras-134.test.ts",
-     "src/calculators/__tests__/rescisao-paridade-117.test.ts",
-     "src/calculators/beneficios.ts",
-     "src/calculators/rescisao.ts",
-     "src/calculators/trabalhista-base.ts",
-     "src/lib/__tests__/money.test.ts",
-     "src/lib/money.ts",
-     "src/services/folha/calculoLoteService.ts",
-     "src/utils/__tests__/rescisaoCalc.test.ts",
-     "src/utils/rescisaoCalc.ts",
-     "supabase/functions/_shared/money.ts",
-     "supabase/functions/calcular-ferias/index.ts",
-     "supabase/functions/calcular-folha/index.ts",
-     "supabase/functions/calcular-rescisao/motor.ts"
-    ]
-   },
-   {
-    "sha": "f89b55c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(ferias): pagar dobra do art. 137 pelo periodo correto (etapa 128) (#1499)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/services/edgeFunctionsService.ts",
-     "supabase/functions/calcular-ferias/index.ts"
-    ]
-   },
-   {
-    "sha": "90238b2",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(colaborador): cadastro de grau de insalubridade e periculosidade (etapa 136) (#1498)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "src/integrations/supabase/types.ts",
-     "src/pages/ColaboradorFormPage.tsx",
-     "src/pages/__tests__/colaboradorRisco-136.test.ts",
-     "src/pages/colaboradorFormSchema.ts",
-     "src/pages/colaboradorPayload.ts",
-     "src/schemas/colaborador.ts",
-     "supabase/migrations/20261212050000_colaboradores_adicionais_risco.sql",
-     "supabase/migrations/20261212050000_colaboradores_adicionais_risco.verify.sql"
-    ]
-   },
-   {
-    "sha": "3943ae8",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(webhook): entrada volta a registrar recebimento (webhook_id NOT NULL) (#1488)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/functions/webhook/index.ts",
-     "supabase/migrations/20261203090000_webhook_entrada_webhook_id.sql",
-     "supabase/migrations/20261203090000_webhook_entrada_webhook_id.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    9
    ],
    [
     ".github/workflows/canonical-migrations.yml",
+    5
+   ],
+   [
+    "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
     3
    ],
    [
@@ -398060,67 +398231,63 @@
     3
    ],
    [
-    "supabase/functions/calcular-rescisao/motor.ts",
-    2
-   ],
-   [
-    "supabase/functions/calcular-ferias/index.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.sql",
+    ".github/workflows/workflow-lint.yml",
     1
    ],
    [
-    "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql",
+    "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
     1
    ],
    [
-    "scripts/audit-required-checks.mjs",
+    "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
     1
    ],
    [
-    "scripts/ci/sla-code-scanning.mjs",
+    "supabase/migrations/20261214150000_revoke_anon_public.sql",
     1
    ],
    [
-    "scripts/ci/sla-code-scanning.unit.mjs",
+    "supabase/migrations/20261214150000_revoke_anon_public.verify.sql",
     1
    ],
    [
-    "src/components/animate-ui/components/animate/tabs.tsx",
+    "supabase/migrations/20261214160000_folha_recursao_policies.sql",
     1
    ],
    [
-    "src/components/dashboard/SystemStatusCard.tsx",
+    "supabase/migrations/20261214160000_folha_recursao_policies.verify.sql",
     1
    ],
    [
-    "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "src/components/ui/use-toast.ts",
+    ".github/workflows/notifica-falha-main.yml",
     1
    ],
    [
-    "src/mocks/admissoesMock.ts",
+    ".github/workflows/post-deploy-smoke.yml",
     1
    ],
    [
-    "src/mocks/auditoriaMock.ts",
+    "supabase/tests/ferias_embed.test.ts",
     1
    ],
    [
-    "src/mocks/calculadoraRescisaoMock.ts",
+    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
     1
    ],
    [
-    "src/mocks/dashboardMockData.ts",
+    "supabase/migrations/20261214130000_profiles_guard_invoker.sql",
     1
    ],
    [
-    "src/mocks/desligamentosMock.ts",
+    "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql",
     1
    ]
   ]

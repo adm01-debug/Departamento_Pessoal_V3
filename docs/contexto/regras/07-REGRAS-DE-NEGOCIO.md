@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bea29b6b12` · branch `main` · 2026-12-13 14:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1263954ee7` · branch `main` · 2026-12-13 15:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `auditoria` | tenant_auditoria_insert | INSERT | authenticated | permissive |  | `empresa_id::uuid IN (SELECT public.get_user_empresas(auth.uid()))` |
 | `bitrix24_sync_logs` | bitrix24_sync_logs_insert | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
 | `auditoria_logs` | Usuários autenticados podem ver auditoria_logs | SELECT | authenticated | permissive | `user_id = auth.uid() OR public.is_admin(auth.uid())` |  |
-| … +902 linhas — lista completa em `context.json` | | | | | | |
+| … +903 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -936,9 +936,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `documento_registrar` | empresa_id não identificado para o contexto informado | `supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql` |
 | `documento_registrar` | Acesso negado para a empresa informada | `supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql` |
 | `documento_listar` | Acesso negado para a empresa informada | `supabase/migrations/20260726110000_p2_037_consolidate_duplicates.sql` |
-| `edge_rate_limit_check` | p_key must contain between 1 and 512 characters | `supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql` |
-| `edge_rate_limit_check` | p_limit must be between 1 and 10000 | `supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql` |
-| `edge_rate_limit_check` | p_window_sec must be between 1 and 86400 seconds | `supabase/migrations/20260911194000_p0_restore_atomic_rate_limit.sql` |
 | `dp_mig_set_search_path` | requires routine % | `supabase/migrations/20260912150000_p0_secdef_search_path.sql` |
 | `claim_due_report_schedules` | invalid report schedule claim arguments | `supabase/migrations/20260912192000_p0_report_schedule_claims.sql` |
 | `enforce_report_schedule_authorship` | report dispatch lease is service-owned | `supabase/migrations/20260912194000_p1_report_schedule_authorship.sql` |
@@ -1139,6 +1136,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ferias_exigir_vinculo_ativo` | Colaborador desligado nao pode ter ferias criadas, aprovadas, agendadas ou calculadas | `supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql` |
 | `rpc_colaboradores_rh` | SEM_SESSAO | `supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql` |
 | `rpc_colaboradores_rh` | SEM_ACESSO_AO_RH | `supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql` |
+| `edge_rate_limit_check` | p_key must contain between 1 and 512 characters | `supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql` |
+| `edge_rate_limit_check` | p_limit must be between 1 and 10000 | `supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql` |
+| `edge_rate_limit_check` | p_window_sec must be between 1 and 86400 seconds | `supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql` |
 | `admissao_anexar_documento_rh` | sessao obrigatoria | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |
 | `admissao_anexar_documento_rh` | tipo de documento invalido | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |
 | `admissao_anexar_documento_rh` | admissao inexistente | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |

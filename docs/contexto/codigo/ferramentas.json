@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (2671)",
-   "SQL (1581)",
-   "Markdown (446)",
+   "SQL (1592)",
+   "Markdown (447)",
    "JavaScript (312)",
    "JSON (64)",
    "Shell (64)",
@@ -488,7 +488,10 @@
    ],
    "secrets": [
     "GITHUB_TOKEN",
-    "SUPABASE_DB_URL_READONLY"
+    "SUPABASE_DB_URL_READONLY",
+    "TEST_ANON_KEY",
+    "TEST_SERVICE_ROLE_KEY",
+    "TEST_SUPABASE_URL"
    ],
    "actions": [
     "actions/cache",
@@ -1670,7 +1673,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 98
+   "arquivos_md": 99
   },
   {
    "pasta": "docs/_archive",
@@ -1918,7 +1921,10 @@
    "SETTINGS_GUARD_TOKEN",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
-   "SUPABASE_DB_URL_READONLY"
+   "SUPABASE_DB_URL_READONLY",
+   "TEST_ANON_KEY",
+   "TEST_SERVICE_ROLE_KEY",
+   "TEST_SUPABASE_URL"
   ]
  },
  "deploy": {

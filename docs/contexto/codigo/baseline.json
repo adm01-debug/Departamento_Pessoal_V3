@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bea29b6b12b00e18addd7eb2bb395a6de494da8e",
+  "commit": "1263954ee7b169cb8dbe96c0bd2624e33ecfdccf",
   "branch": "main",
-  "data_commit": "2026-12-13T11:01:24-03:00",
+  "data_commit": "2026-12-13T11:45:17-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1263954",
+    "data": "2026-12-13",
+    "assunto": "ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)"
+   },
+   {
+    "sha": "f1d7406",
+    "data": "2026-12-13",
+    "assunto": "fix(rls): policies so para authenticated, revoga anon e corrige recursao infinita da folha (#1555)"
+   },
+   {
+    "sha": "03952aa",
+    "data": "2026-12-13",
+    "assunto": "chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)"
+   },
+   {
+    "sha": "21e02fb",
+    "data": "2026-12-13",
+    "assunto": "fix: resgata replay do rate limit que regrediria o corpo em producao (#1547)"
+   },
+   {
+    "sha": "af0bd34",
+    "data": "2026-12-13",
+    "assunto": "fix: guard de profiles volta a deixar service_role gravar (SECURITY INVOKER) + docs de auditoria (#1554)"
+   },
+   {
+    "sha": "a79165c",
+    "data": "2026-12-13",
+    "assunto": "fix: colaborador volta a ver o proprio holerite, exames e desligamento (#1553)"
+   },
    {
     "sha": "bea29b6",
     "data": "2026-12-13",
@@ -101,39 +131,9 @@
     "sha": "61187a0",
     "data": "2026-12-13",
     "assunto": "feat(ponto): liga o card Últimas Batidas, com origem e situação da batida (#1525)"
-   },
-   {
-    "sha": "d45d545",
-    "data": "2026-12-13",
-    "assunto": "chore(qa): fechar etapas 150, 159 e 161 por medicao e laudo das branches (#1509)"
-   },
-   {
-    "sha": "14096bb",
-    "data": "2026-12-13",
-    "assunto": "feat(coletor): estado de saude e codigo de saida por classe de falha (etapa 215) (#1497)"
-   },
-   {
-    "sha": "16db5f7",
-    "data": "2026-12-13",
-    "assunto": "chore(qa-094): registrar evidencia e o bloqueio real do agendador edge (#1500)"
-   },
-   {
-    "sha": "6b5c5fd",
-    "data": "2026-12-13",
-    "assunto": "chore(qa): fecha etapas 120, 155, 233, 236, 248 e 316 com medicao em producao (#1492)"
-   },
-   {
-    "sha": "1f17fa4",
-    "data": "2026-12-13",
-    "assunto": "chore(qa): etapas 232 e 234 fecham por medicao ao vivo (FKs com indice, purge_old_records com GET DIAGNOSTICS) (#1491)"
-   },
-   {
-    "sha": "53413b5",
-    "data": "2026-12-13",
-    "assunto": "fix(rescisao): piso do seguro-desemprego usa o salario minimo do ano da competencia (etapa 112) (#1490)"
    }
   ],
-  "arquivos_mudados_7d": 953,
+  "arquivos_mudados_7d": 962,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -176,20 +176,20 @@
     "mudancas": 76
    },
    {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 75
+   },
+   {
     "pasta": "src/components/treinamentos",
     "mudancas": 74
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "pasta": ".github/workflows/canonical-migrations.yml",
+    "mudancas": 49
    },
    {
     "pasta": "src/utils/__tests__",
     "mudancas": 48
-   },
-   {
-    "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 46
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 75
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 46
+    "mudancas": 49
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
@@ -218,12 +218,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/PontoPage.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
+    "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
@@ -243,10 +243,6 @@
    },
    {
     "arquivo": "docs/agentes/arquitetura.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 6
    },
    {
@@ -276,6 +272,10 @@
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 6
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 5
    },
    {
     "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5262,
+  "arquivos_total": 5274,
   "arquivos_codigo": 2991,
   "linhas_codigo": 576360,
   "rotas": 123,
@@ -322,12 +322,12 @@
   "hooks": 155,
   "edge_functions": 77,
   "tabelas": 451,
-  "migrations": 1502,
+  "migrations": 1513,
   "cron_jobs": 44,
   "testes": 1159,
   "workflows": 22,
   "scripts": 305,
-  "docs_md": 446
+  "docs_md": 447
  },
  "por_pasta": {
   "capacitor.config.ts": {

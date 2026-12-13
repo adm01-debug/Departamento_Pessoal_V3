@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (951)",
-   "co-localizado (*.test) (141)",
+   "co-localizado (*.test) (142)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix: publica no Realtime as tabelas que a aplicacao assina (#1545)",
-   "chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)",
-   "fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)",
-   "chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)",
-   "chore: remove extracao abandonada do formulario de rescisao (#1542)"
+   "ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)",
+   "fix(rls): policies so para authenticated, revoga anon e corrige recursao infinita da folha (#1555)",
+   "chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)",
+   "fix: resgata replay do rate limit que regrediria o corpo em producao (#1547)",
+   "fix: guard de profiles volta a deixar service_role gravar (SECURITY INVOKER) + docs de auditoria (#1554)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

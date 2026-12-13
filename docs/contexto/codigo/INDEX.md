@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bea29b6b12b00e18addd7eb2bb395a6de494da8e` (2026-12-13T11:01:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1263954ee7b169cb8dbe96c0bd2624e33ecfdccf` (2026-12-13T11:45:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2671), SQL (1581), Markdown (446), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (9)
+- linguagens: TypeScript (2671), SQL (1592), Markdown (447), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5262 |
+| arquivos_total | 5274 |
 | arquivos_codigo | 2991 |
 | linhas_codigo | 576360 |
 | rotas | 123 |
@@ -46,19 +46,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 155 |
 | edge_functions | 77 |
 | tabelas | 451 |
-| migrations | 1502 |
+| migrations | 1513 |
 | cron_jobs | 44 |
 | testes | 1159 |
 | workflows | 22 |
 | scripts | 305 |
-| docs_md | 446 |
+| docs_md | 447 |
 
 ## Onde ficam as coisas
 - telas: src/pages (117), src/components (1)
 - componentes: src/components (631), src/pages (117), src/contexts (3)
 - hooks: src/hooks (134), src/components (10), src/contexts (4)
 - servicos_logica: src/services (116), src/utils (47), src/schemas (30)
-- testes: co-localizado (__tests__) (951), co-localizado (*.test) (141), e2e/ (37)
+- testes: co-localizado (__tests__) (951), co-localizado (*.test) (142), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -425,27 +425,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36158 nós · 82053 arestas · 3289 comunidades · grafo do commit `bea29b6b`
-- comunidades maiores: @tanstack/react-query (677), lucide-react (540), button.tsx (539), canonical_schema.sql (502), cn (492), 20260831_corrected_public.sql (492), ref_node_fs (489), vitest (398), App.tsx (269), react (242), contract.ts (235), @testing-library/user-event (213)
+- 36191 nós · 82090 arestas · 3309 comunidades · grafo do commit `1263954e`
+- comunidades maiores: cn (737), @tanstack/react-query (605), button.tsx (574), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (453), ref_node_fs (426), react (363), contract.ts (297), FeedbackAcoesRodape.tsx (210), @testing-library/user-event (209), RewardsSimulator.tsx (198)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (73)
-- .github/workflows/canonical-migrations.yml (46)
-- package.json (14)
+- docs/qa/05-PROGRESSO.md (75)
+- .github/workflows/canonical-migrations.yml (49)
+- package.json (13)
 - src/services/edgeFunctionsService.ts (11)
 - scripts/automation.config.json (10)
+- .github/workflows/ci.yml (9)
 - src/pages/PontoPage.tsx (9)
-- .github/workflows/ci.yml (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (8)
 - src/pages/LGPDPage.tsx (8)
 - supabase/functions/calcular-folha/index.ts (7)
 - supabase/functions/external-db-bridge/validation.ts (7)
 - docs/agentes/arquitetura.md (6)
-- package-lock.json (6)
 - scripts/audit-rls-tenant-open.mjs (6)
 - scripts/audit-security-config.mjs (6)
+- src/components/esocial/tabs.tsx (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -701,10 +701,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/treinamentos-imagens-fase3b-prep.md` — Fase 3B — preparação final (relatório) (133 linhas)
 - `docs/treinamentos-imagens-homologacao.md` — Homologação isolada — Hub de imagens (alternativa ao Docker) (233 linhas)
 - `docs/treinamentos-imagens.md` — Imagens do Hub de Treinamentos — Fase 2 (auditoria) + preparação da Fase 3 (426 linhas)
-- subpastas de docs/: docs/auditoria (98), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (7), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
+- subpastas de docs/: docs/auditoria (99), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (7), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-13 `1263954` ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)
+- 2026-12-13 `f1d7406` fix(rls): policies so para authenticated, revoga anon e corrige recursao infinita da folha (#1555)
+- 2026-12-13 `03952aa` chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)
+- 2026-12-13 `21e02fb` fix: resgata replay do rate limit que regrediria o corpo em producao (#1547)
+- 2026-12-13 `af0bd34` fix: guard de profiles volta a deixar service_role gravar (SECURITY INVOKER) + docs de auditoria (#1554)
+- 2026-12-13 `a79165c` fix: colaborador volta a ver o proprio holerite, exames e desligamento (#1553)
 - 2026-12-13 `bea29b6` fix: publica no Realtime as tabelas que a aplicacao assina (#1545)
 - 2026-12-13 `1a959ed` chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)
 - 2026-12-13 `f849884` fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)
@@ -714,12 +720,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `89d800f` feat(colaborador): monta o detalhe de Compliance no dossie (#1538)
 - 2026-12-13 `f475c8f` feat(obrigacoes): liga painel de conciliacao do FGTS Digital com dados reais (#1536)
 - 2026-12-13 `4953eba` feat(ponto): atalhos dos cards consomem o mapa ACOES_CARDS_PONTO (#1533)
-- 2026-12-13 `fee53b5` feat(ferias): liga o keyset pagination do calendario e corrige o cursor de producao (#1532)
-- 2026-12-13 `3fbfcd8` feat(ferias): preview do calculo em tempo real no formulario de solicitacao (#1531)
-- 2026-12-13 `25b12ef` feat(ponto): dica do fluxo de entradas em uso no grafico de horario (#1530)
-- 2026-12-13 `30d055b` feat(recrutamento): funil usa a coreografia de analyticsFunilAnimacao (#1529)
-- 2026-12-13 `655cfb2` feat: card Hoje mostra as quatro etapas do dia com a paleta propria (#1528)
-- 2026-12-13 `a64b28a` feat: card de KPI do recrutamento usa o componente único de variação (#1527)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

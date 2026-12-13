@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 141
+   "arquivos": 142
   },
   {
    "padrao": "e2e/",
@@ -27,7 +27,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 28
+   "arquivos": 27
   }
  ],
  "arquivos": [
@@ -10729,7 +10729,7 @@
    "casos": 6
   },
   {
-   "arquivo": "supabase/tests/ferias_embed_test.ts",
+   "arquivo": "supabase/tests/ferias_embed.test.ts",
    "tipo": "unit",
    "linhas": 79,
    "testa": [],

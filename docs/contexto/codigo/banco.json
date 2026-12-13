@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1502,
+ "migrations": 1513,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "239 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "244 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -443,6 +443,7 @@
   "fn_validar_medida_disciplinar_clt",
   "fn_workflow_admissao_auto",
   "folha_conflict_stats",
+  "folha_do_colaborador",
   "fprog_touch_updated_at",
   "fwd_to_audit_unified",
   "garantir_rubrica_suspensao",
@@ -32483,12 +32484,6 @@
     {
      "nome": "folha_itens_rh_manage",
      "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "folha_itens_self_read",
-     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
