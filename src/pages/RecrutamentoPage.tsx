@@ -59,6 +59,8 @@ import { PipelineBoard } from '@/components/recrutamento/PipelineBoard';
 import { VagasPainel } from '@/components/recrutamento/VagasPainel';
 import { ETAPAS, filtrarCandidaturas, normalizarEtapa } from '@/components/recrutamento/pipelineEtapas';
 import { OPCOES_TIPO_CONTRATO, type TipoContratoVaga } from '@/components/recrutamento/vagasComum';
+import { NovaVagaDialog } from '@/components/recrutamento/NovaVagaDialog';
+import { montarPayloadVaga, type RascunhoVaga } from '@/components/recrutamento/novaVagaRascunho';
 import type { CandidaturaComRelacoes, VagaRow, CandidatoRow } from '@/types/recrutamento';
 
 const VAGA_FORM_VAZIO = {
@@ -256,7 +258,7 @@ export default function RecrutamentoPage() {
   };
 
   const salvarVaga = useMutation({
-    mutationFn: () => {
+    mutationFn: (status: 'aberta' | 'rascunho' = 'aberta') => {
       const dados = {
         titulo: vagaForm.titulo.trim(),
         cargo: textoOpcional(vagaForm.cargo),
@@ -272,17 +274,53 @@ export default function RecrutamentoPage() {
       };
       return vagaEditandoId
         ? recrutamentoService.atualizarVaga(vagaEditandoId, dados, empresaAtual!.id)
-        : recrutamentoService.criarVaga({ ...dados, empresa_id: empresaAtual!.id });
+        : recrutamentoService.criarVaga({ ...dados, empresa_id: empresaAtual!.id, status });
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['vagas', empresaAtual?.id] });
       qc.invalidateQueries({ queryKey: ['candidaturas', empresaAtual?.id] });
       qc.invalidateQueries({ queryKey: ['candidaturas-todas', empresaAtual?.id] });
-      toast.success(vagaEditandoId ? 'Vaga atualizada!' : 'Vaga publicada!');
+      toast.success('Vaga atualizada!');
       setVagaDialogOpen(false);
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar vaga.')),
   });
+
+  /**
+   * Assistente de 3 etapas ("Anunciar nova vaga"). Ele coleta mais do que o
+   * formulário simples e `montarPayloadVaga` é a única tradução para o contrato
+   * da tabela `vagas`. Publicar grava `status='aberta'`; salvar rascunho grava
+   * `status='rascunho'` — os dois valores aceitos pelo CHECK do banco.
+   */
+  const vagaDoAssistente = useMutation({
+    mutationFn: ({ rascunho, status }: { rascunho: RascunhoVaga; status: 'aberta' | 'rascunho' }) => {
+      const payload = montarPayloadVaga(rascunho, { empresaId: empresaAtual!.id, status });
+      return vagaEditandoId
+        ? recrutamentoService.atualizarVaga(vagaEditandoId, { ...payload }, empresaAtual!.id)
+        : recrutamentoService.criarVaga({ ...payload });
+    },
+    onSuccess: (_vaga, { status }) => {
+      qc.invalidateQueries({ queryKey: ['vagas', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['candidaturas', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['candidaturas-todas', empresaAtual?.id] });
+      toast.success(status === 'rascunho' ? 'Rascunho salvo!' : 'Vaga publicada!');
+      setVagaDialogOpen(false);
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar vaga.')),
+  });
+
+  /** Departamentos já usados pelas vagas da empresa (sugestão do assistente). */
+  const departamentosDaEmpresa = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          vagas
+            .map((vaga) => (vaga.departamento ?? '').trim())
+            .filter((departamento) => departamento.length > 0)
+        )
+      ).sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    [vagas]
+  );
 
   const excluirVaga = useMutation({
     mutationFn: (id: string) => recrutamentoService.excluirVaga(id, empresaAtual!.id),
@@ -423,7 +461,7 @@ export default function RecrutamentoPage() {
         gradient="from-success to-info"
         actions={
           <div className="flex gap-2">
-            <Dialog open={vagaDialogOpen} onOpenChange={setVagaDialogOpen}>
+            <Dialog open={vagaDialogOpen && !!vagaEditandoId} onOpenChange={setVagaDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="rounded-xl shadow-lg" onClick={abrirNovaVaga}>
                   <Plus className="h-4 w-4 mr-2" />
@@ -568,7 +606,7 @@ export default function RecrutamentoPage() {
                   <Button
                     className="col-span-2 mt-2"
                     disabled={!vagaFormValido || salvarVaga.isPending || !empresaAtual?.id}
-                    onClick={() => salvarVaga.mutate()}
+                    onClick={() => salvarVaga.mutate('aberta')}
                   >
                     {salvarVaga.isPending ? 'Salvando...' : vagaEditandoId ? 'Salvar Alterações' : 'Publicar Vaga'}
                   </Button>
@@ -868,6 +906,21 @@ export default function RecrutamentoPage() {
           candidatura={selectedCandidatura}
           onClose={() => setDetalhesAbertos(false)}
           onAvancar={avancarEtapa}
+        />
+
+        {/* Anunciar nova vaga — assistente de 3 etapas (informações básicas,
+            descrição/requisitos, revisão). Publicar e salvar rascunho passam
+            pelo mesmo payload (`montarPayloadVaga`) do contrato da tabela. */}
+        <NovaVagaDialog
+          open={vagaDialogOpen && !vagaEditandoId}
+          onOpenChange={(aberto) => {
+            setVagaDialogOpen(aberto);
+            if (!aberto) setVagaEditandoId(null);
+          }}
+          departamentos={departamentosDaEmpresa}
+          salvando={vagaDoAssistente.isPending}
+          onPublicar={(rascunho) => vagaDoAssistente.mutate({ rascunho, status: 'aberta' })}
+          onSalvarRascunho={(rascunho) => vagaDoAssistente.mutate({ rascunho, status: 'rascunho' })}
         />
 
         {/* Cadastro e edição de candidato */}
