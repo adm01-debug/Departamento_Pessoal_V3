@@ -68,6 +68,7 @@ import {
   ResumoRemuneracaoCard,
   HoleritesPreviewCard,
   FinanceiroPendenciasCard,
+  ComplianceTab,
 } from '@/components/colaborador-detalhes';
 import { RecontratarColaboradorDialog } from '@/components/colaboradores/RecontratarColaboradorDialog';
 import { PendenciasDialog, type PendenciaItem } from '@/components/colaborador-detalhes/PendenciasDialog';
@@ -745,7 +746,12 @@ export default function ColaboradorDetalhesPage() {
                 </TabsTrigger>
               </TabsList>
               <TabsContent value="compliance">
-                {activeDocumentosTab === 'compliance' && <DocumentosComplianceResumoTab colaboradorId={id!} />}
+                {activeDocumentosTab === 'compliance' && (
+                  <div className="space-y-8">
+                    <DocumentosComplianceResumoTab colaboradorId={id!} />
+                    <ComplianceTab colaboradorId={id!} />
+                  </div>
+                )}
               </TabsContent>
               <TabsContent value="pessoais">
                 {activeDocumentosTab === 'pessoais' && (

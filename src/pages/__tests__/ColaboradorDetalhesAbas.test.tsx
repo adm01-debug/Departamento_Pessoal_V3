@@ -43,4 +43,11 @@ describe('ColaboradorDetalhesPage — abas do dossiê', () => {
     expect(fonte).toContain('value={activeMainTab}');
     expect(fonte).toContain('onValueChange={setActiveMainTab}');
   });
+
+  it('a subaba Compliance de Documentação monta o detalhe de ComplianceTab junto do resumo', () => {
+    expect(fonte).toContain('<ComplianceTab colaboradorId={id!} />');
+    expect(fonte).toContain('<DocumentosComplianceResumoTab colaboradorId={id!} />');
+    // o detalhe não pode voltar a ser código morto sem importador
+    expect(fonte).toContain('  ComplianceTab,');
+  });
 });
