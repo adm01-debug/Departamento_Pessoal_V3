@@ -17,8 +17,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ACAO_ESPELHO_671, ACAO_MAIS_ACOES } from '@/components/ponto/acoesCabecalhoPonto';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   Clock,
   MapPin,
@@ -57,6 +56,7 @@ import { PontoStreakCard } from '@/components/ponto/PontoStreakCard';
 import { PontoCharts } from '@/components/ponto/PontoCharts';
 import { PontoClockRegister } from '@/components/ponto/PontoClockRegister';
 import { PontoTodayCard } from '@/components/ponto/PontoTodayCard';
+import { PontoUltimasBatidasCard } from '@/components/ponto/PontoUltimasBatidasCard';
 import { PontoWeekSummary } from '@/components/ponto/PontoWeekSummary';
 import { PontoAdjustmentRequests } from '@/components/ponto/PontoAdjustmentRequests';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -794,51 +794,17 @@ export default function PontoPage() {
           </Tabs>
         )}
 
-        {batidasHoje.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="mt-6"
-          >
-            <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
-              <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
-              <CardHeader>
-                <CardTitle className="font-display flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-warning" /> Batidas Recentes
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-muted/30 hover:bg-muted/30">
-                      <TableHead className="font-display font-semibold">Colaborador</TableHead>
-                      <TableHead className="font-display font-semibold">Hora</TableHead>
-                      <TableHead className="font-display font-semibold">Tipo</TableHead>
-                      <TableHead className="font-display font-semibold">Ordem</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {batidasHoje.slice(0, 5).map((b) => (
-                      <TableRow key={b.id} className="hover:bg-accent/30 transition-colors">
-                        <TableCell className="font-body font-medium">
-                          {b.colaborador?.nome_completo || b.colaborador_id?.slice(0, 8)}
-                        </TableCell>
-                        <TableCell className="font-body font-mono">{b.hora}</TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="text-[10px]">
-                            {b.tipo}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="font-body">{b.ordem}ª</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
-          </motion.div>
-        )}
+        {/* Últimas Batidas: o recorte do dia que o RH confere. Além de
+            colaborador/hora/marcação, mostra a ORIGEM da batida (Web, Kiosk,
+            Mobile, AFD, Manual, Offline) e a SITUAÇÃO (Ajustado, Offline,
+            Fora do raio, Validado, Registrado) — ambas derivadas das colunas
+            reais de `batidas_ponto` que `listarPorData` já traz (`origem`,
+            `ajustado`, `is_offline`/`offline`, `dentro_raio`); nenhuma delas
+            aparecia em tela antes. "Ver todas" leva à aba de gestão, onde está
+            a tabela completa. O card trata o caso vazio por conta própria. */}
+        <div className="mt-6">
+          <PontoUltimasBatidasCard batidas={batidasHoje} onVerTodas={() => setAbaPrincipal('gestao')} />
+        </div>
       </PageLayout>
     </>
   );
