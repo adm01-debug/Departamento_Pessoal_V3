@@ -127,3 +127,46 @@ Deno.test('holerite falls back to the item when the mirror row is absent', () =>
   assertEquals(doc.totais.baseINSS, 1500);
   assertEquals(doc.totais.baseIRRF, 1386.15);
 });
+Deno.test('holerite referencia os dias com marcacao apenas na rubrica de salario base', () => {
+  const doc = montarHoleriteDoItem(
+    {
+      salario_base: 3000,
+      total_proventos: 3200,
+      total_descontos: 280,
+      total_liquido: 2920,
+      inss_mes: 280,
+      irrf_mes: 0,
+      fgts_mes: 240,
+      detalhes: {
+        detalheEventos: [
+          { codigo: '1000', descricao: 'Salario Base', tipo: 'provento', valor: 3000 },
+          { codigo: '120', descricao: 'Horas Extras 50%', tipo: 'provento', valor: 200 },
+          { codigo: '101', descricao: 'INSS', tipo: 'desconto', valor: 280 },
+        ],
+      },
+    },
+    22,
+  );
+
+  const salario = doc.proventos.find((p) => p.codigo === '1000');
+  assertEquals(salario?.referencia, 22);
+  assertEquals(doc.proventos.find((p) => p.codigo === '120')?.referencia, null);
+  assertEquals(doc.descontos.find((d) => d.codigo === '101')?.referencia, null);
+});
+
+Deno.test('holerite keeps referencia null when no dias com marcacao is supplied', () => {
+  const doc = montarHoleriteDoItem({
+    salario_base: 2000,
+    total_proventos: 2000,
+    total_descontos: 0,
+    total_liquido: 2000,
+    inss_mes: 0,
+    irrf_mes: 0,
+    fgts_mes: 160,
+    detalhes: {
+      detalheEventos: [{ codigo: '1000', descricao: 'Salario Base', tipo: 'provento', valor: 2000 }],
+    },
+  });
+
+  assertEquals(doc.proventos[0].referencia, null);
+});
