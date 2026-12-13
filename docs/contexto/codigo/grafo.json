@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1858,
- "arestas": 8318,
+ "arestas": 8328,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -204,7 +204,6 @@
   "src/components/animate-ui/components/animate/tabs.tsx",
   "src/components/auth/index.ts",
   "src/components/calculadoraRescisao/FormularioRescisao.tsx",
-  "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
   "src/components/colaborador-detalhes/CampoInfo.tsx",
   "src/components/colaborador-detalhes/ComplianceTab.tsx",
   "src/components/colaboradores/index.ts",
@@ -218,10 +217,7 @@
   "src/components/ponto/PontoHorasSemanaCard.tsx",
   "src/components/ponto/PontoUltimasBatidasCard.tsx",
   "src/components/ponto/jornadaEtapas.ts",
-  "src/components/premiacoes/PainelAuditoriaRoi.tsx",
   "src/components/recrutamento/AnalyticsVariacao.tsx",
-  "src/components/recrutamento/NovaVagaDialog.tsx",
-  "src/components/recrutamento/OrigemLogotipo.tsx",
   "src/components/recrutamento/analyticsFunilAnimacao.ts",
   "src/components/ui/data-table.tsx",
   "src/components/ui/form.tsx",
@@ -234,7 +230,6 @@
   "src/hooks/useCalculoFeriasPreview.ts",
   "src/hooks/useFeriasCursor.ts",
   "src/integrations/supabase/index.ts",
-  "src/lib/detectorReactDuplicado.ts",
   "src/lib/tracedService.ts",
   "src/mocks/admissoesMock.ts",
   "src/mocks/auditoriaMock.ts",
@@ -272,7 +267,6 @@
   "supabase/functions/external-db-bridge/debug-test.ts",
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",
-  "supabase/functions/gerar-holerite/diasTrabalhados.ts",
   "supabase/functions/gerar-holerite/inss.ts",
   "supabase/functions/integracao/erro_259_test.ts",
   "supabase/functions/integracao/sync_093_test.ts",
@@ -294,7 +288,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 66,
+   "depende_de": 67,
    "importado_por": 1
   },
   {

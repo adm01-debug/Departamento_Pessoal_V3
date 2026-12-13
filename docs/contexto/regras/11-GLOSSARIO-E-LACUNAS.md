@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be3dcafa02` · branch `main` · 2026-12-13 02:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f89b55cfde` · branch `main` · 2026-12-13 05:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -104,7 +104,7 @@
 | `cnae` | Catálogo CNAE. Carga via importação de domínio. | 3 colunas | migration |
 | `colaborador_beneficios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `colaborador_lotacoes` | Relacionamento colaborador <-> lotacao (M:N). Uma lotacao pode servir varios colaboradores; um colaborador pode ter mais de uma lotacao, com no maximo uma marcada principal = true (ver indice unico parcial abaixo). UI atual (aba Profissional) so gerencia a lotacao principal. | 7 colunas | migration |
-| `colaboradores` | [P0-001] RLS tenant-scoped via get_auth_empresa_id(). | 149 colunas | migration |
+| `colaboradores` | [P0-001] RLS tenant-scoped via get_auth_empresa_id(). | 151 colunas | migration |
 | `colaboradores_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `colaboradores_pin` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `colaboradores_pin_origem` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |

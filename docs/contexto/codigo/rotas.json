@@ -5172,7 +5172,11 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useHighlight",
     "useId",
+    "useImperativeHandle",
+    "useInView",
+    "useLayoutEffect",
     "useLocation",
     "useMemo",
     "useMovimentoReduzido",
@@ -5190,6 +5194,7 @@
     "useRef",
     "useState",
     "useSystemHealth",
+    "useTabs",
     "useTheme",
     "useTranslation"
    ],
@@ -5203,6 +5208,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useHighlight",
     "useMovimentoReduzido",
     "useNotificacoes",
     "useNotification",
@@ -5211,6 +5217,7 @@
     "usePermissions",
     "usePiiMask",
     "useSystemHealth",
+    "useTabs",
     "useTheme",
     "useTranslation"
    ],
@@ -5291,9 +5298,10 @@
     "status",
     "tab",
     "tablist",
+    "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -28496,7 +28504,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 298
+   "arquivos_puxados": 299
   },
   {
    "protegida": true,
@@ -30091,6 +30099,8 @@
     "list",
     "listitem",
     "main",
+    "radio",
+    "radiogroup",
     "rh",
     "status",
     "tab",
@@ -30098,7 +30108,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 309
+   "arquivos_puxados": 313
   },
   {
    "protegida": false,

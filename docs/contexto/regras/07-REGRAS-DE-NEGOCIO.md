@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be3dcafa02` · branch `main` · 2026-12-13 02:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f89b55cfde` · branch `main` · 2026-12-13 05:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4635 linhas — lista completa em `context.json` | | |
+| … +4636 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -732,6 +732,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trigger_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_updated_at_column` |  |
 | trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT, ENTITY_TYPE | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default IS TRUE` |
 | tr_auditoria_premiacoes_regras | AFTER INSERT OR UPDATE | `premiacoes_regras` | `processar_auditoria_premiacao` |  |
+| trg_folhas_pagamento_status_transition | BEFORE UPDATE OF STATUS | `folhas_pagamento` | `trg_folhas_pagamento_status_transition` | `OLD.status IS DISTINCT FROM NEW.status` |
+| trg_revogar_espelho_ao_alterar_batida | AFTER INSERT OR UPDATE OR DELETE | `batidas_ponto` | `fn_revogar_espelho_ao_alterar_batida` |  |
 | tarefas_antes_de_gravar | BEFORE UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -921,9 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_ferias_audit_no_update | BEFORE UPDATE | `ferias_audit_log` | `audit_log_append_only` |  |
 | trg_ferias_gerar_rubricas | AFTER UPDATE OF "STATUS", "ENVIADO_CONTABILIDADE" | `ferias` | `trg_ferias_gerar_rubricas` |  |
 | trg_ferias_reconciliacao_alert | AFTER INSERT | `ferias_reconciliacao_logs` | `trg_ferias_reconciliacao_alert` |  |
-| trg_ferias_validar_aquisitivo | BEFORE INSERT OR UPDATE OF "PERIODO_AQUISITIVO_ID", "COLABORADOR_ID", "CANCELADO" | `ferias` | `trg_ferias_validar_aquisitivo` |  |
-| trg_ferias_validar_inicio | BEFORE INSERT OR UPDATE OF "DATA_INICIO", "FERIAS_COLETIVA_ID", "CANCELADO" | `ferias` | `trg_ferias_validar_inicio` |  |
-| … +190 linhas — lista completa em `context.json` | | | | |
+| … +192 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1146,6 +1146,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admissao_anexar_documento_rh` | path de documento fora do escopo da admissao | `supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql` |
 | `trct_grrf_validar` | colaborador % não pertence à empresa % | `supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql` |
 | `trct_grrf_validar` | desligamento % não corresponde ao colaborador/empresa informados | `supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql` |
+| `trg_folhas_pagamento_status_transition` | Folha paga com item ja pago nao pode voltar para aberta (estorne o pagamento antes) | `supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql` |
 | `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_avaliar_condicao` | operador de condição desconhecido: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -1228,8 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dp_audit_log_immutable` | dp_audit_log IMUTAVEL: UPDATE proibido em registros de auditoria. | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `dp_audit_log_immutable` | dp_audit_log IMUTAVEL: DELETE proibido. Use dp_run_retention() para expurgo controlado. | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `dp_audit_log_prevent_future` | dp_audit_log: created_at não pode ser no futuro (drift: %) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `dp_audit_log_prevent_future` | dp_audit_log: actor_role=colaborador exige actor_user_id | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +240 linhas — lista completa em `context.json` | | |
+| … +241 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2000,7 +2000,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TipoColuna | id \| numero \| booleano \| data \| competencia \| json \| lista \| texto | `src/mocks/gestaoMock/esquema.ts` |
 | ROTAS_GESTAO_EXCLUIDAS | '/sst/colaborador', // dossiê do colaborador → já vem do colaboradoresMock '/sst/portal', | `src/mocks/gestaoMock/gate.ts` |
 | ROTAS_LAYOUT_MOCK | '/ponto', '/horas-extras', '/banco-horas', '/turnos', '/escalas', '/ferias', '/afastamentos', '/feriados', '/controle-acesso', | `src/mocks/layoutMock/index.ts` |
-| NULLABLE_TEXT_FIELDS | 'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie', | `src/pages/colaboradorPayload.ts` |
+| NULLABLE_TEXT_FIELDS | 'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie', 'insalubridade_grau', | `src/pages/colaboradorPayload.ts` |
 | EstadoConexaoGateway | ativo \| pronto_para_ativar \| pendente \| desconhecido | `src/schemas/gatewayMcp.ts` |
 | PADROES_CHAVE_SENSIVEL | 'token', 'key', 'api_key', 'secret', 'password', 'senha', 'pwd', 'bearer', 'credential', 'credencial', 'url', | `src/schemas/gatewayMcp.ts` |
 | SENSIBILIDADES_PII | 'publico', 'interno', 'confidencial', 'sensivel', 'critico' | `src/schemas/governancaDados.ts` |
@@ -2452,7 +2452,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/calcular-ferias/index.ts`, z.object, encadeia refine):
   ```ts
-  { salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT dependentes_irrf: z.number().int().min(0).max(30).optional().default(0), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), }
+  { salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT dependentes_irrf: z.number().int().min(0).max(30).optional().default(0), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), // Etapa 128: quando a tela informa o periodo, ele manda (ela prioriza …
   ```
   - Regras cruzadas (refine): “Soma de férias + abono não pode exceder 30 dias”
 - **BodySchema** (`supabase/functions/calcular-provisoes/index.ts`, z.object, encadeia refine):
@@ -5022,8 +5022,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* `tom` é o par fundo + tinta 10% (chip) — mantido para quem quiser o ícone` | `src/components/ponto/centralAjustes.ts` |
 | `transition={{ delay: i * 0.05 }}` | `src/components/portal/PortalFinanceiroTab.tsx` |
 | `transition={{ delay: 0.25 + i * 0.04 }}` | `src/components/portal/PortalOverviewTab.tsx` |
-| `<option>Meta {'>'} 100%</option>` | `src/components/premiacoes/PainelAuditoriaRoi.tsx` |
-| `<option>Meta {'>'} 120%</option>` | `src/components/premiacoes/PainelAuditoriaRoi.tsx` |
 | `* · Sem payout (0 colaboradores, 0% de bônus ou 0% de meta) não existe ROI:` | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `* custo de reposição = salário médio × 3 × colaboradores × 15%` | `src/components/premiacoes/simuladorRoiComum.ts` |
 | `* · O custo de reposição assume 3 salários por desligamento e 15% de turnover` | `src/components/premiacoes/simuladorRoiComum.ts` |
@@ -5098,7 +5096,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transition={{ delay: i * 0.03 }}` | `src/components/ui/notification-center.tsx` |
 | `* O valor que chega aqui é o dado real (27,8% de participação, 33,3% de` | `src/components/ui/progressMotion.ts` |
 | `* delay: 0.15 + i * 0.1, ease: 'easeOut' }}` | `src/components/ui/progressMotion.ts` |
-| … +191 linhas — lista completa em `context.json` | |
+| `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
+| `* em 100% (`initial={false}`), sem espera e sem varredura.` | `src/components/ui/revelacaoGrafico.tsx` |
+| … +189 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -6180,7 +6180,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12614 testes em 1100 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12638 testes em 1105 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6484,7 +6484,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/MedidasTable.test.tsx` | 12 | MedidasTable · renders table column header Colaborador · renders table column header Tipo · renders table column header Status … |
 | `src/components/__tests__/NovoDepartamentoDialog.test.tsx` | 12 | NovoDepartamentoDialog · renders Novo Departamento title when no departamento prop · renders Editar Departamento title when departamento provided · renders description text … |
 | `src/components/__tests__/NovoDesligamentoDialog.test.tsx` | 12 | NovoDesligamentoDialog · renders Novo Desligamento title · renders dialog description · renders Colaborador * label … |
-| … +800 linhas — lista completa em `context.json` | | |
+| … +805 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6580,6 +6580,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Observabilidade indisponível não pode impedir o app de abrir. | `src/main.tsx` |
 | Clickjacking defense-in-depth: só quebra o frame em produção e apenas | `src/main.tsx` |
 | PWA Service Worker Registration — produção apenas. Um SW ativo em dev | `src/main.tsx` |
+| guarda de diagnóstico: falhar aqui não pode impedir o app de abrir */ | `src/main.tsx` |
 | * 'true' somente se o provider Google estiver habilitado no Supabase Auth. */ | `src/vite-env.d.ts` |
 | * Antes a regra vivia só dentro de `utils/folhaCalc.ts` e da edge | `src/calculators/adicionalNoturno.ts` |
 | * Regra (CLT art. 73): | `src/calculators/adicionalNoturno.ts` |
@@ -6861,5 +6862,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | • não decide permissão (papel/empresa são validados no banco); | `src/components/avaliacao/escritaOperacional.ts` |
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
-| depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1500 linhas — lista completa em `context.json` | |
+| … +1503 linhas — lista completa em `context.json` | |

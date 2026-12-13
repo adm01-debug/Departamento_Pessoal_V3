@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 768,
- "orfaos": 22,
+ "orfaos": 18,
  "nomes_duplicados": {
   "AlertasRHWidget": [
    "src/components/dashboard/analytics/widgets.tsx",
@@ -1737,8 +1737,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
@@ -7142,7 +7142,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -7223,13 +7223,13 @@
     "PainelAuditoriaRoi"
    ],
    "export_default": null,
-   "linhas": 208,
+   "linhas": 233,
    "dominio": "components/premiacoes",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/premiacoes/RewardsSimulator.tsx",
@@ -7356,7 +7356,7 @@
     "AnalyticsOrigens"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 170,
    "dominio": "components/recrutamento",
    "hooks_locais": [
     "useEntradaCardConcluida",
@@ -7547,8 +7547,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/recrutamento/OrigemLogotipo.tsx",
@@ -7564,8 +7564,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/recrutamento/PipelineBoard.tsx",
@@ -10051,7 +10051,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -10878,7 +10878,7 @@
     "CalculadoraRescisaoPage"
    ],
    "export_default": "CalculadoraRescisaoPage",
-   "linhas": 1089,
+   "linhas": 937,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11030,7 +11030,7 @@
     "ColaboradorFormPage"
    ],
    "export_default": "ColaboradorFormPage",
-   "linhas": 507,
+   "linhas": 548,
    "dominio": "pages",
    "hooks_locais": [
     "useCargos",
@@ -12170,7 +12170,7 @@
     "PremiacoesPage"
    ],
    "export_default": "PremiacoesPage",
-   "linhas": 821,
+   "linhas": 894,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -12224,7 +12224,7 @@
     "RecrutamentoPage"
    ],
    "export_default": "RecrutamentoPage",
-   "linhas": 987,
+   "linhas": 1040,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

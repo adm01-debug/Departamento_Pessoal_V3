@@ -2253,7 +2253,7 @@
   {
    "arquivo": "scripts/inventario/gerar-banco.mjs",
    "descricao": "* Inventario do banco canonico -> inventario/estado/banco.json (fonte de consulta dos agentes).",
-   "linhas": 384,
+   "linhas": 390,
    "env": [
     "CANONICAL_SUPABASE_REF",
     "DATABASE_URL",

@@ -4683,6 +4683,7 @@
   ],
   "src/components/recrutamento/AnalyticsOrigens.tsx": [
    "src/components/recrutamento/AnalyticsPainel.tsx",
+   "src/components/recrutamento/OrigemLogotipo.tsx",
    "src/components/recrutamento/analyticsComum.ts",
    "src/components/recrutamento/analyticsVisual.ts",
    "src/components/recrutamento/barraProgressoAnalytics.tsx",
@@ -6906,6 +6907,7 @@
    "src/contexts/index.ts",
    "src/errors/index.ts",
    "src/index.css",
+   "src/lib/detectorReactDuplicado.ts",
    "src/providers/index.ts",
    "src/services/loggerService.ts"
   ],
@@ -7453,6 +7455,8 @@
   ],
   "src/pages/CalculadoraRescisaoPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
+   "src/components/calculadoraRescisao/rescisaoView.ts",
    "src/components/layout/index.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
@@ -7602,6 +7606,7 @@
    "src/components/ui/currency-input.tsx",
    "src/components/ui/phone-input.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/index.ts",
    "src/hooks/index.ts",
@@ -8800,7 +8805,9 @@
    "src/components/premiacoes/CampanhaLateral.tsx",
    "src/components/premiacoes/CampanhaTabela.tsx",
    "src/components/premiacoes/IndicadorPremiacoes.tsx",
+   "src/components/premiacoes/PagamentosDialogs.tsx",
    "src/components/premiacoes/PagamentosTab.tsx",
+   "src/components/premiacoes/PainelAuditoriaRoi.tsx",
    "src/components/premiacoes/RewardsSimulator.tsx",
    "src/components/premiacoes/premiacoesComum.ts",
    "src/components/premiacoes/premiacoesEntrada.ts",
@@ -8873,9 +8880,11 @@
    "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
    "src/components/recrutamento/CandidatoFormDialog.tsx",
    "src/components/recrutamento/CandidatosPainel.tsx",
+   "src/components/recrutamento/NovaVagaDialog.tsx",
    "src/components/recrutamento/PipelineBoard.tsx",
    "src/components/recrutamento/VagasPainel.tsx",
    "src/components/recrutamento/candidatoForm.ts",
+   "src/components/recrutamento/novaVagaRascunho.ts",
    "src/components/recrutamento/pipelineEtapas.ts",
    "src/components/recrutamento/vagasComum.ts",
    "src/components/ui/alert-dialog.tsx",
@@ -10672,6 +10681,7 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/gerar-holerite/diasTrabalhados.ts",
    "supabase/functions/gerar-holerite/montar.ts"
   ],
   "supabase/functions/gerar-holerite/inss.ts": [

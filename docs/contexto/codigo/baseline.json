@@ -2,11 +2,111 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be3dcafa02f5e72eb4c1c1413f601f69657c5176",
+  "commit": "f89b55cfdea4f038d41dd07556c6c3a169bc064d",
   "branch": "main",
-  "data_commit": "2026-12-12T23:18:05-03:00",
+  "data_commit": "2026-12-12T23:58:29-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f89b55c",
+    "data": "2026-12-12",
+    "assunto": "feat(ferias): pagar dobra do art. 137 pelo periodo correto (etapa 128) (#1499)"
+   },
+   {
+    "sha": "90238b2",
+    "data": "2026-12-12",
+    "assunto": "feat(colaborador): cadastro de grau de insalubridade e periculosidade (etapa 136) (#1498)"
+   },
+   {
+    "sha": "3943ae8",
+    "data": "2026-12-12",
+    "assunto": "fix(webhook): entrada volta a registrar recebimento (webhook_id NOT NULL) (#1488)"
+   },
+   {
+    "sha": "79044d7",
+    "data": "2026-12-12",
+    "assunto": "fix(qa-097): unifica grafia de status nos indices de fila_processamento (#1495)"
+   },
+   {
+    "sha": "3f6f458",
+    "data": "2026-12-12",
+    "assunto": "feat(qa-122): gatilho de transicao de status em folhas_pagamento (#1496)"
+   },
+   {
+    "sha": "7310db1",
+    "data": "2026-12-12",
+    "assunto": "fix(ponto): revogar espelho assinado quando a batida da competencia mudar (#1501)"
+   },
+   {
+    "sha": "910a96d",
+    "data": "2026-12-12",
+    "assunto": "fix(auditoria): process_audit_log grava empresa_id na trilha (etapa 151) (#1508)"
+   },
+   {
+    "sha": "1e14b3b",
+    "data": "2026-12-12",
+    "assunto": "fix(ninebox): pode_aprovar_colaborador sem conta fixa (drift de producao) (#1482)"
+   },
+   {
+    "sha": "6b727a1",
+    "data": "2026-12-12",
+    "assunto": "fix(lgpd): RPC de colaboradores do DP volta a declarar VOLATILE (ela escreve na trilha de PII) (#1486)"
+   },
+   {
+    "sha": "220ff16",
+    "data": "2026-12-12",
+    "assunto": "fix(holerite): referencia passa a contar dias com marcacao, nao batidas (#1513)"
+   },
+   {
+    "sha": "4a47bef",
+    "data": "2026-12-12",
+    "assunto": "fix(inventario): sidecar .verify.sql deixa de contar como migration (#1518)"
+   },
+   {
+    "sha": "a3e6127",
+    "data": "2026-12-12",
+    "assunto": "fix(boot): instala o detector de React duplicado que existia e nunca rodava (#1514)"
+   },
+   {
+    "sha": "26468fd",
+    "data": "2026-12-12",
+    "assunto": "chore(auditoria): corrige registro do useFeriasCursor (existe e esta orfao) (#1521)"
+   },
+   {
+    "sha": "73f34a9",
+    "data": "2026-12-12",
+    "assunto": "feat(recrutamento): liga os logotipos das origens no ranking de captacao (#1520)"
+   },
+   {
+    "sha": "6031008",
+    "data": "2026-12-12",
+    "assunto": "fix(rescisao): liga o painel de resultado em abas que existia e nunca era usado (etapa 309) (#1515)"
+   },
+   {
+    "sha": "bbfb038",
+    "data": "2026-12-12",
+    "assunto": "feat(premiacoes): liga o Painel Gerencial de Auditoria e ROI na aba Auditoria (#1517)"
+   },
+   {
+    "sha": "7efd91e",
+    "data": "2026-12-12",
+    "assunto": "feat(recrutamento): liga o assistente Anunciar nova vaga ao botao Nova Vaga (#1522)"
+   },
+   {
+    "sha": "e913711",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): catalogo de pins volta a casar com os workflows e sobe actions (codeql 4.39.5, sbom 0.24.4) (#1487)"
+   },
+   {
+    "sha": "41bca7f",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): alinha pin do setup-node ao catalogo em ruleset-sync (#1524)"
+   },
+   {
+    "sha": "3ad7da0",
+    "data": "2026-12-12",
+    "assunto": "fix(seguranca): revoga EXECUTE anonimo que bloqueia o gate de integridade live (#1510)"
+   },
    {
     "sha": "be3dcaf",
     "data": "2026-12-12",
@@ -31,113 +131,13 @@
     "sha": "10eebbf",
     "data": "2026-12-12",
     "assunto": "fix(invariantes): ferias_chk_wide passa a exigir o vocabulario canonico (#1478)"
-   },
-   {
-    "sha": "9b0b194",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): tolera sidecar de bloco DO puro no pos-commit do lote (#1472)"
-   },
-   {
-    "sha": "abe6763",
-    "data": "2026-12-12",
-    "assunto": "infra(containers): resgata Dockerfile.dev, corrige imagem de producao e CI de seguranca (#1468)"
-   },
-   {
-    "sha": "c2b6d2f",
-    "data": "2026-12-12",
-    "assunto": "feat(automacao): resgata o teste orfao da edge eventos-inbox (supera #1455) (#1467)"
-   },
-   {
-    "sha": "405340b",
-    "data": "2026-12-12",
-    "assunto": "infra(auditoria): trilha de premiacoes isolada por empresa + trigger de regras (supera #1439) (#1466)"
-   },
-   {
-    "sha": "67333dc",
-    "data": "2026-12-12",
-    "assunto": "fix(db): recria 6 indices derrubados por engano pela familia de dedup #1248 (achado da PR #1360) (#1465)"
-   },
-   {
-    "sha": "c6637a5",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): destrava o apply do lote de 90 pendentes em produção (#1464)"
-   },
-   {
-    "sha": "3a79d24",
-    "data": "2026-12-12",
-    "assunto": "feat(migrations): resgata 3 versionadoras de orfaos que faltavam no replay (#1448)"
-   },
-   {
-    "sha": "2e57512",
-    "data": "2026-12-12",
-    "assunto": "fix(rls): views de anomalia de login com security_invoker (supera #1344) (#1454)"
-   },
-   {
-    "sha": "285bfc6",
-    "data": "2026-12-12",
-    "assunto": "fix(ponto): liga a deteccao de fraude existente sem quebrar o registro de ponto (#1453)"
-   },
-   {
-    "sha": "070098c",
-    "data": "2026-12-12",
-    "assunto": "feat(db): resgata 37 colunas e 10 funcoes/triggers orfaos sem fonte no repo (#1421)"
-   },
-   {
-    "sha": "5c44275",
-    "data": "2026-12-12",
-    "assunto": "chore(deps): bump node:22-alpine para o digest de 09/12/2026 (#1449)"
-   },
-   {
-    "sha": "6efedef",
-    "data": "2026-12-12",
-    "assunto": "infra(migrations): poe na fila canonica as 2 migrations inertes da #1349 (#1444)"
-   },
-   {
-    "sha": "eb48072",
-    "data": "2026-12-12",
-    "assunto": "fix(db): fecha a exposicao SECURITY DEFINER de profiles e poe 3 migrations na lista fechada (#1434)"
-   },
-   {
-    "sha": "bb38fb0",
-    "data": "2026-12-12",
-    "assunto": "fix: remove transacao propria das 2 migrations que a #1444 enfileira (#1450)"
-   },
-   {
-    "sha": "439f624",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): sidecars de indice do lote nao reprovam mais em producao (#1458)"
-   },
-   {
-    "sha": "502d391",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): canario pos-deploy deixa de rodar em silencio (E-272) (#1460)"
-   },
-   {
-    "sha": "ee54cc8",
-    "data": "2026-12-12",
-    "assunto": "chore(ci): liga os gates orfaos de sidecar (DB-16) e edge-tests (etapa 268) (#1459)"
-   },
-   {
-    "sha": "5e97d39",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): tres gates de RLS reconhecem o leitor de servico dp_reader (#1462)"
-   },
-   {
-    "sha": "03e43a3",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): E-077 reconhece eventos-inbox na allowlist de verify_jwt (#1461)"
-   },
-   {
-    "sha": "455addf",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): sidecar de admin_list_pii_access compara assinatura com nomes dos parametros (#1456)"
    }
   ],
-  "arquivos_mudados_7d": 920,
+  "arquivos_mudados_7d": 946,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 472
+    "mudancas": 468
    },
    {
     "pasta": "src/services/__tests__",
@@ -157,23 +157,23 @@
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 106
+    "mudancas": 104
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "pasta": "src/components/ponto",
     "mudancas": 97
    },
    {
-    "pasta": "src/components/recrutamento",
-    "mudancas": 78
+    "pasta": "src/pages/__tests__",
+    "mudancas": 81
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 78
+    "pasta": "src/components/recrutamento",
+    "mudancas": 80
    },
    {
     "pasta": "src/components/treinamentos",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 68
    },
    {
     "pasta": "src/components/layout",
@@ -189,33 +189,33 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 48
+    "pasta": ".github/workflows/canonical-migrations.yml",
+    "mudancas": 47
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 68
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 41
+    "mudancas": 47
    },
    {
     "arquivo": "package.json",
     "mudancas": 18
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 12
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 13
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 12
+    "arquivo": "package-lock.json",
+    "mudancas": 11
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -234,11 +234,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/calcular-folha/index.ts",
-    "mudancas": 9
+    "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+    "mudancas": 8
    },
    {
-    "arquivo": "src/pages/DashboardPage.tsx",
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 8
    },
    {
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "scripts/audit-security-config.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5256,
-  "arquivos_codigo": 3005,
-  "linhas_codigo": 582020,
+  "arquivos_total": 5277,
+  "arquivos_codigo": 3010,
+  "linhas_codigo": 582678,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 158,
   "edge_functions": 77,
   "tabelas": 451,
-  "migrations": 1484,
+  "migrations": 1500,
   "cron_jobs": 44,
-  "testes": 1149,
+  "testes": 1154,
   "workflows": 22,
   "scripts": 305,
   "docs_md": 444
@@ -1196,7 +1196,7 @@
   },
   "scripts/inventario": {
    "arquivos": 5,
-   "linhas": 1074
+   "linhas": 1080
   },
   "scripts/lib": {
    "arquivos": 1,
@@ -1276,7 +1276,7 @@
   },
   "scripts/tests": {
    "arquivos": 26,
-   "linhas": 2969
+   "linhas": 2976
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1323,8 +1323,8 @@
    "linhas": 2827
   },
   "src/components": {
-   "arquivos": 1313,
-   "linhas": 253788
+   "arquivos": 1315,
+   "linhas": 253984
   },
   "src/constants": {
    "arquivos": 7,
@@ -1344,7 +1344,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28166
+   "linhas": 28172
   },
   "src/lib": {
    "arquivos": 47,
@@ -1352,15 +1352,15 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 242
+   "linhas": 262
   },
   "src/mocks": {
    "arquivos": 27,
    "linhas": 15242
   },
   "src/pages": {
-   "arquivos": 184,
-   "linhas": 64307
+   "arquivos": 187,
+   "linhas": 64631
   },
   "src/providers": {
    "arquivos": 6,
@@ -1368,11 +1368,11 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10607
+   "linhas": 10610
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 51052
+   "linhas": 51053
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 329,
-   "linhas": 40694
+   "linhas": 40789
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1438,7 +1438,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26679
+   "linhas": 26685
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
@@ -1521,10 +1521,6 @@
    "linhas": 1133
   },
   {
-   "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-   "linhas": 1089
-  },
-  {
    "arquivo": "src/components/avaliacao/aprovacaoGestor.ts",
    "linhas": 1057
   },
@@ -1535,6 +1531,10 @@
   {
    "arquivo": "src/components/avaliacao/nineBoxConsolidacao.ts",
    "linhas": 1044
+  },
+  {
+   "arquivo": "src/components/banco-horas/bancoHorasComum.ts",
+   "linhas": 1040
   }
  ],
  "qualidade": {
@@ -1704,7 +1704,7 @@
   },
   {
    "arquivo": "src/pages/RecrutamentoPage.tsx",
-   "linha": 171,
+   "linha": 173,
    "tipo": "TODO",
    "texto": "o processo — sem esta leitura separada, filtrar o Pipeline mudava os"
   },
@@ -1888,7 +1888,6 @@
    "src/components/admissoes/ChipFiltroAuditoria.tsx",
    "src/components/animate-ui/components/animate/tabs.tsx",
    "src/components/calculadoraRescisao/FormularioRescisao.tsx",
-   "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
    "src/components/colaborador-detalhes/CampoInfo.tsx",
    "src/components/colaborador-detalhes/ComplianceTab.tsx",
    "src/components/dashboard/AlertasProximasCard.tsx",
@@ -1898,10 +1897,7 @@
    "src/components/ponto/PontoFluxoEntradasDica.tsx",
    "src/components/ponto/PontoHorasSemanaCard.tsx",
    "src/components/ponto/PontoUltimasBatidasCard.tsx",
-   "src/components/premiacoes/PainelAuditoriaRoi.tsx",
    "src/components/recrutamento/AnalyticsVariacao.tsx",
-   "src/components/recrutamento/NovaVagaDialog.tsx",
-   "src/components/recrutamento/OrigemLogotipo.tsx",
    "src/components/ui/data-table.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/masked-input.tsx",

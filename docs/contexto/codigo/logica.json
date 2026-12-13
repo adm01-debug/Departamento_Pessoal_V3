@@ -513,7 +513,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 26679,
+   "linhas": 26685,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -715,10 +715,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
+   "usado_por": 1,
    "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/documentos.ts",
@@ -1558,7 +1558,7 @@
     "colaboradorSchema"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 88,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3700,7 +3700,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 818,
+   "linhas": 819,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -5051,7 +5051,7 @@
     "components/premiacoes",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -7550,7 +7550,7 @@
     "services",
     "utils"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

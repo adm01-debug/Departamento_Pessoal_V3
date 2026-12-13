@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "be3dcafa02f5e72eb4c1c1413f601f69657c5176",
+  "sha": "f89b55cfdea4f038d41dd07556c6c3a169bc064d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-13 02:27 UTC",
-  "files_total": 5274,
-  "code_files": 4566,
-  "code_lines": 676573
+  "generated_at": "2026-12-13 05:59 UTC",
+  "files_total": 5295,
+  "code_files": 4587,
+  "code_lines": 678111
  },
  "version": "1.3.2",
- "facts_hash": "74add002c0137efe",
+ "facts_hash": "95ac79ca6cc809e2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -402,9 +402,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1563,
-   ".ts": 1378,
-   ".tsx": 1308,
+   ".sql": 1579,
+   ".ts": 1379,
+   ".tsx": 1312,
    ".mjs": 285,
    ".js": 15,
    ".cjs": 12,
@@ -11000,6 +11000,20 @@
      {
       "name": "cargo_id",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "insalubridade_grau",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "periculosidade",
+      "type": "boolean not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -57052,6 +57066,24 @@
     "src": "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.sql"
    },
    {
+    "name": "trg_folhas_pagamento_status_transition",
+    "when": "BEFORE UPDATE OF STATUS",
+    "table": "folhas_pagamento",
+    "function": "trg_folhas_pagamento_status_transition",
+    "condition": "OLD.status IS DISTINCT FROM NEW.status",
+    "each": "row",
+    "src": "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql"
+   },
+   {
+    "name": "trg_revogar_espelho_ao_alterar_batida",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "batidas_ponto",
+    "function": "fn_revogar_espelho_ao_alterar_batida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE UPDATE",
     "table": "tarefas",
@@ -68435,6 +68467,36 @@
      "desligamentos"
     ]
    },
+   "trg_folhas_pagamento_status_transition": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF public._is_admin_bypass() THEN RETURN NEW; END IF; IF OLD.status = 'paga' AND NEW.status = 'aberta' THEN IF EXISTS ( SELECT 1 FROM public.folha_itens WHERE folha_id = OLD.id AND status_pagamento = 'pago' ) THEN RAISE EXCEPTION 'Folha paga com item ja pago nao pode voltar para aberta (estorne o pagamento antes)' USING ERRCODE = 'check_violation'; END IF; END IF; PERFORM public.validate_status_transition( 'folhas_pagamento', OLD.status::text, NEW.status::text, '{ \"aberta\": [\"calculada\"], \"calculada\": [\"aberta\",\"fechada\"], \"fechada\": [\"aberta\",\"paga\"], \"paga\": [\"aberta\"] }'::jsonb ); RETURN NEW; END;",
+    "raises": [
+     "Folha paga com item ja pago nao pode voltar para aberta (estorne o pagamento antes)"
+    ],
+    "tables": [
+     "folha_itens"
+    ]
+   },
+   "fn_revogar_espelho_ao_alterar_batida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_colaborador uuid; v_data date; v_espelho public.ponto_espelhos_assinados%ROWTYPE; v_autor uuid; BEGIN v_colaborador := COALESCE(NEW.colaborador_id, OLD.colaborador_id); v_data := COALESCE(NEW.data, OLD.data); IF v_colaborador IS NULL OR v_data IS NULL THEN RETURN NULL; END IF; SELECT * INTO v_espelho FROM public.ponto_espelhos_assinados e WHERE e.colaborador_id = v_colaborador AND e.revogado_em IS NULL AND ( e.competencia = to_char(v_data, 'YYYY-MM') OR (e.competencia IS NULL AND v_data BETWEEN e.periodo_inicio AND e.periodo_fim) ) ORDER BY e.created_at DESC NULLS LAST, e.id LIMIT 1; IF NOT FOUND THEN RETURN NULL; END IF; v_autor := COALESCE(auth.uid(), v_espelho.assinado_por_user_ …",
+    "raises": [],
+    "tables": [
+     "ponto_espelhos_assinados",
+     "ponto_espelhos_revogacoes",
+     "v_espelho"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -75453,6 +75515,14 @@
     "src": "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql"
    },
    {
+    "name": "idx_fila_ready_to_process",
+    "table": "fila_processamento",
+    "columns": "created_at",
+    "unique": false,
+    "where": "WHERE status = 'pendente' AND dlq = false",
+    "src": "supabase/migrations/20261212030000_fila_processamento_status_grafia.sql"
+   },
+   {
     "name": "outbox_tipo_idx",
     "table": "outbox",
     "columns": "tipo, ocorrido_em",
@@ -77432,6 +77502,8 @@
    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
    "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
    "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql",
+   "supabase/migrations/20261203090000_webhook_entrada_webhook_id.sql",
+   "supabase/migrations/20261203090000_webhook_entrada_webhook_id.verify.sql",
    "supabase/migrations/20261203100000_adiantamento_status_cancelado.sql",
    "supabase/migrations/20261203100000_adiantamento_status_cancelado.verify.sql",
    "supabase/migrations/20261203150000_storage_drop_policies_sem_escopo.sql",
@@ -77606,6 +77678,20 @@
    "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.verify.sql",
    "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.sql",
    "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.verify.sql",
+   "supabase/migrations/20261212030000_fila_processamento_status_grafia.sql",
+   "supabase/migrations/20261212030000_fila_processamento_status_grafia.verify.sql",
+   "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql",
+   "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.verify.sql",
+   "supabase/migrations/20261212050000_colaboradores_adicionais_risco.sql",
+   "supabase/migrations/20261212050000_colaboradores_adicionais_risco.verify.sql",
+   "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql",
+   "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.verify.sql",
+   "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql",
+   "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.verify.sql",
+   "supabase/migrations/20261213090000_process_audit_log_empresa_id.sql",
+   "supabase/migrations/20261213090000_process_audit_log_empresa_id.verify.sql",
+   "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.sql",
+   "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
@@ -91732,6 +91818,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "fn_revogar_espelho_ao_alterar_batida",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_aprovar_colaborador",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_aprovar_colaborador",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -93825,6 +93935,11 @@
     "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
    },
    {
+    "function": "trg_folhas_pagamento_status_transition",
+    "msg": "Folha paga com item ja pago nao pode voltar para aberta (estorne o pagamento antes)",
+    "src": "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql"
+   },
+   {
     "function": "tarefas_antes_de_gravar",
     "msg": "tarefa % só conclui pelo evento %",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -95781,7 +95896,10 @@
    "column:banco_horas.percentual_adicional": "Adicional da hora creditada: 50 = dia util, 100 = domingo/feriado. NULL = credito legado (anterior a etapa 124 do QA).",
    "function:admissao_anexar_documento_rh": "RH anexa documento de admissao recebido fora do portal. ",
    "table:trct": "TRCT (Termo de Rescisão do Contrato de Trabalho). Emitido por public.pagar_desligamento no pagamento da rescisão (etapa 316).",
-   "table:grrf": "GRRF (Guia de Recolhimento Rescisório do FGTS). Criado por public.pagar_desligamento só quando há multa de FGTS a recolher (etapa 316)."
+   "table:grrf": "GRRF (Guia de Recolhimento Rescisório do FGTS). Criado por public.pagar_desligamento só quando há multa de FGTS a recolher (etapa 316).",
+   "column:colaboradores.insalubridade_grau": "Grau de insalubridade em percentual do salario minimo (NR-15): 10, 20 ou 40. NULL = sem adicional.",
+   "column:colaboradores.periculosidade": "Adicional de periculosidade de 30% do salario base (CLT art. 193).",
+   "column:ponto_espelhos_revogacoes.revogado_por_user_id": "Usuario que revogou. NULL = revogacao automatica sem usuario autenticado (gatilho trg_revogar_espelho_ao_alterar_batida, etapa 308); o motivo registra a causa."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -97372,7 +97490,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 94
+    "deps_count": 105
    },
    {
     "path": "",
@@ -104346,7 +104464,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 270
+    "deps_count": 271
    },
    {
     "path": "",
@@ -104877,7 +104995,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 281
+    "deps_count": 285
    },
    {
     "path": "",
@@ -107998,7 +108116,8 @@
      "colaboradores",
      "folha_itens",
      "folhas_pagamento",
-     "holerites"
+     "holerites",
+     "registros_ponto"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -110215,7 +110334,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1313,
+  "components_count": 1315,
   "hooks": [
    {
     "name": "useContacts",
@@ -111784,7 +111903,7 @@
   {
    "module": "scripts",
    "files": 331,
-   "lines": 57572,
+   "lines": 57585,
    "tables": [
     "a",
     "anexos",
@@ -112004,7 +112123,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 1114,
+   "lines": 1134,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -112120,8 +112239,8 @@
   },
   {
    "module": "src/components",
-   "files": 1313,
-   "lines": 253788,
+   "files": 1315,
+   "lines": 253984,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112914,8 +113033,8 @@
   },
   {
    "module": "src/pages",
-   "files": 184,
-   "lines": 64307,
+   "files": 187,
+   "lines": 64631,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -113206,7 +113325,7 @@
   {
    "module": "src/schemas",
    "files": 44,
-   "lines": 10607,
+   "lines": 10610,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -113311,7 +113430,7 @@
   {
    "module": "src/services",
    "files": 242,
-   "lines": 51052,
+   "lines": 51053,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -114041,7 +114160,7 @@
   {
    "module": "supabase/functions",
    "files": 329,
-   "lines": 40694,
+   "lines": 40789,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -114306,8 +114425,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1484,
-   "lines": 107393,
+   "files": 1500,
+   "lines": 108279,
    "tables": [
     "documentos",
     "pii_access_logs",
@@ -117364,6 +117483,7 @@
      "supabase/functions/calcular-ferias/index.ts",
      "supabase/functions/calcular-folha/index.ts",
      "supabase/functions/gerar-aej/index.ts",
+     "supabase/functions/gerar-holerite/index.ts",
      "supabase/functions/processar-ponto/index.ts",
      "supabase/functions/relatorio/index.ts"
     ],
@@ -123800,7 +123920,7 @@
     "file": "supabase/functions/calcular-ferias/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT dependentes_irrf: z.number().int().min(0).max(30).optional().default(0), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), }",
+    "body": "{ salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT dependentes_irrf: z.number().int().min(0).max(30).optional().default(0), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), // Etapa 128: quando a tela informa o periodo, ele manda (ela prioriza …",
     "refines": [
      "Soma de férias + abono não pode exceder 30 dias"
     ],
@@ -126309,7 +126429,7 @@
    {
     "file": "src/pages/colaboradorPayload.ts",
     "name": "NULLABLE_TEXT_FIELDS",
-    "values": "'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie',"
+    "values": "'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie', 'insalubridade_grau',"
    },
    {
     "file": "src/schemas/gatewayMcp.ts",
@@ -131881,6 +132001,10 @@
     "text": "PWA Service Worker Registration — produção apenas. Um SW ativo em dev"
    },
    {
+    "file": "src/main.tsx",
+    "text": "guarda de diagnóstico: falhar aqui não pode impedir o app de abrir */"
+   },
+   {
     "file": "src/vite-env.d.ts",
     "text": "* 'true' somente se o provider Google estiver habilitado no Supabase Auth. */"
    },
@@ -134557,6 +134681,10 @@
     "text": "configuração atual (\"Agora\"). Apenas datas válidas entram; a série mantém os"
    },
    {
+    "file": "src/components/recrutamento/AnalyticsOrigens.tsx",
+    "text": "componentes, pela regra `react-refresh/only-export-components`. Origem sem"
+   },
+   {
     "file": "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
     "text": "`max-h-[90dvh]` e, passando disso, apenas a faixa do histórico rola — o"
    },
@@ -136211,6 +136339,10 @@
    {
     "file": "src/pages/PortalPage.tsx",
     "text": "Etapa 074: erro do PostgREST não pode virar \"você não tem holerite\"."
+   },
+   {
+    "file": "src/pages/PremiacoesPage.tsx",
+    "text": "gerencial que existe de verdade é por campanha — os selects listam apenas"
    },
    {
     "file": "src/pages/RelatoriosPage.tsx",
@@ -144284,6 +144416,11 @@
     "table": "colaboradores",
     "column": "user_id",
     "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "colaboradores",
+    "column": "periculosidade",
+    "rule": "obrigatório"
    },
    {
     "table": "colaboradores",
@@ -180348,9 +180485,39 @@
    },
    {
     "file": "src/pages/RecrutamentoPage.tsx",
+    "field": "status",
+    "value": "aberta",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/RecrutamentoPage.tsx",
+    "field": "status",
+    "value": "aberta",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/RecrutamentoPage.tsx",
     "field": "etapa",
     "value": "triagem",
     "kind": "escreve"
+   },
+   {
+    "file": "src/pages/RecrutamentoPage.tsx",
+    "field": "status",
+    "value": "aberta",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/RecrutamentoPage.tsx",
+    "field": "status",
+    "value": "rascunho",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/RecrutamentoPage.tsx",
+    "field": "status",
+    "value": "rascunho",
+    "kind": "compara"
    },
    {
     "file": "src/pages/RelatoriosPage.tsx",
@@ -189277,14 +189444,6 @@
    {
     "file": "src/components/portal/PortalOverviewTab.tsx",
     "line": "transition={{ delay: 0.25 + i * 0.04 }}"
-   },
-   {
-    "file": "src/components/premiacoes/PainelAuditoriaRoi.tsx",
-    "line": "<option>Meta {'>'} 100%</option>"
-   },
-   {
-    "file": "src/components/premiacoes/PainelAuditoriaRoi.tsx",
-    "line": "<option>Meta {'>'} 120%</option>"
    },
    {
     "file": "src/components/premiacoes/RewardsSimulator.tsx",
@@ -207409,6 +207568,30 @@
     "name": "aba Envios mostra vazio"
    },
    {
+    "file": "src/components/__tests__/ResultadoRescisao.test.tsx",
+    "name": "ResultadoRescisao"
+   },
+   {
+    "file": "src/components/__tests__/ResultadoRescisao.test.tsx",
+    "name": "sem resultado mostra o estado de aguardo, não um card vazio"
+   },
+   {
+    "file": "src/components/__tests__/ResultadoRescisao.test.tsx",
+    "name": "abre no Demonstrativo com as seções de proventos, descontos e FGTS"
+   },
+   {
+    "file": "src/components/__tests__/ResultadoRescisao.test.tsx",
+    "name": "exibe o líquido estimado e a procedência (momento e assinatura) do motor"
+   },
+   {
+    "file": "src/components/__tests__/ResultadoRescisao.test.tsx",
+    "name": "os botões do rodapé chamam os handlers da página"
+   },
+   {
+    "file": "src/components/__tests__/ResultadoRescisao.test.tsx",
+    "name": "a aba Histórico lista o cálculo da sessão recebido por prop"
+   },
+   {
     "file": "src/components/__tests__/RewardsSimulator.test.tsx",
     "name": "RewardsSimulator"
    },
@@ -212707,6 +212890,18 @@
    {
     "file": "src/components/recrutamento/__tests__/analyticsFunilAnimacao.test.ts",
     "name": "cai para 0% sem largura válida (não gera NaN no transform)"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/analyticsOrigensLogotipos.test.tsx",
+    "name": "AnalyticsOrigens — marcas das origens"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/analyticsOrigensLogotipos.test.tsx",
+    "name": "desenha a marca da plataforma quando a origem tem logotipo"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/analyticsOrigensLogotipos.test.tsx",
+    "name": "mantém o ícone do sistema nas origens sem marca"
    },
    {
     "file": "src/components/recrutamento/__tests__/analyticsRelatorio.test.ts",
@@ -223573,6 +223768,22 @@
     "name": "sem papel RH/admin não mostra as ações do rascunho"
    },
    {
+    "file": "src/pages/__tests__/PremiacoesPainelRoi.test.tsx",
+    "name": "PremiacoesPage – Painel Gerencial de Auditoria & ROI"
+   },
+   {
+    "file": "src/pages/__tests__/PremiacoesPainelRoi.test.tsx",
+    "name": "a aba Auditoria mostra o painel com os pagamentos e as opções REAIS"
+   },
+   {
+    "file": "src/pages/__tests__/PremiacoesPainelRoi.test.tsx",
+    "name": "filtrar por período recorta a lista do painel"
+   },
+   {
+    "file": "src/pages/__tests__/PremiacoesPainelRoi.test.tsx",
+    "name": "o atalho de histórico abre o diálogo de detalhes do pagamento"
+   },
+   {
     "file": "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx",
     "name": "RecrutamentoPage — formulário de vaga completo"
    },
@@ -223583,6 +223794,14 @@
    {
     "file": "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx",
     "name": "bloqueia a publicação quando a faixa máxima é menor que a mínima"
+   },
+   {
+    "file": "src/pages/__tests__/RecrutamentoPageNovaVaga.test.tsx",
+    "name": "RecrutamentoPage — assistente de nova vaga"
+   },
+   {
+    "file": "src/pages/__tests__/RecrutamentoPageNovaVaga.test.tsx",
+    "name": "o botão \\"
    },
    {
     "file": "src/pages/__tests__/RecrutamentoTablist.test.tsx",
@@ -223851,6 +224070,34 @@
    {
     "file": "src/pages/__tests__/colaboradorPayload.test.ts",
     "name": "a lista cobre só colunas nullable que o formulário coleta"
+   },
+   {
+    "file": "src/pages/__tests__/colaboradorRisco-136.test.ts",
+    "name": "colaboradorFormSchema \\u2014 adicionais de risco"
+   },
+   {
+    "file": "src/pages/__tests__/colaboradorRisco-136.test.ts",
+    "name": "aceita os tres graus de insalubridade da NR-15"
+   },
+   {
+    "file": "src/pages/__tests__/colaboradorRisco-136.test.ts",
+    "name": "rejeita grau fora do dominio do CHECK do banco"
+   },
+   {
+    "file": "src/pages/__tests__/colaboradorRisco-136.test.ts",
+    "name": "aceita sem adicional: grau nulo e periculosidade falsa por padrao"
+   },
+   {
+    "file": "src/pages/__tests__/colaboradorRisco-136.test.ts",
+    "name": "aceita periculosidade marcada"
+   },
+   {
+    "file": "src/pages/__tests__/colaboradorRisco-136.test.ts",
+    "name": "grau em branco vira NULL no payload, nao string vazia"
+   },
+   {
+    "file": "src/pages/__tests__/colaboradorRisco-136.test.ts",
+    "name": "grau preenchido passa intacto"
    },
    {
     "file": "src/pages/__tests__/estado-erro-telas-rh-2.test.tsx",
@@ -240133,6 +240380,14 @@
     "name": "holerite falls back to the item when the mirror row is absent"
    },
    {
+    "file": "supabase/functions/gerar-holerite/montar.test.ts",
+    "name": "holerite referencia os dias com marcacao apenas na rubrica de salario base"
+   },
+   {
+    "file": "supabase/functions/gerar-holerite/montar.test.ts",
+    "name": "holerite keeps referencia null when no dias com marcacao is supplied"
+   },
+   {
     "file": "supabase/functions/importacao/parserTeto.test.ts",
     "name": "aborta ao passar de 5000 linhas (teto padrão)"
    },
@@ -254062,6 +254317,24 @@
     "src": "supabase/migrations/20261212020000_premiacoes_regras_auditoria_trigger.sql"
    },
    {
+    "name": "trg_folhas_pagamento_status_transition",
+    "when": "BEFORE UPDATE OF STATUS",
+    "table": "folhas_pagamento",
+    "function": "trg_folhas_pagamento_status_transition",
+    "condition": "OLD.status IS DISTINCT FROM NEW.status",
+    "each": "row",
+    "src": "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql"
+   },
+   {
+    "name": "trg_revogar_espelho_ao_alterar_batida",
+    "when": "AFTER INSERT OR UPDATE OR DELETE",
+    "table": "batidas_ponto",
+    "function": "fn_revogar_espelho_ao_alterar_batida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE UPDATE",
     "table": "tarefas",
@@ -265445,6 +265718,36 @@
      "desligamentos"
     ]
    },
+   "trg_folhas_pagamento_status_transition": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF public._is_admin_bypass() THEN RETURN NEW; END IF; IF OLD.status = 'paga' AND NEW.status = 'aberta' THEN IF EXISTS ( SELECT 1 FROM public.folha_itens WHERE folha_id = OLD.id AND status_pagamento = 'pago' ) THEN RAISE EXCEPTION 'Folha paga com item ja pago nao pode voltar para aberta (estorne o pagamento antes)' USING ERRCODE = 'check_violation'; END IF; END IF; PERFORM public.validate_status_transition( 'folhas_pagamento', OLD.status::text, NEW.status::text, '{ \"aberta\": [\"calculada\"], \"calculada\": [\"aberta\",\"fechada\"], \"fechada\": [\"aberta\",\"paga\"], \"paga\": [\"aberta\"] }'::jsonb ); RETURN NEW; END;",
+    "raises": [
+     "Folha paga com item ja pago nao pode voltar para aberta (estorne o pagamento antes)"
+    ],
+    "tables": [
+     "folha_itens"
+    ]
+   },
+   "fn_revogar_espelho_ao_alterar_batida": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_colaborador uuid; v_data date; v_espelho public.ponto_espelhos_assinados%ROWTYPE; v_autor uuid; BEGIN v_colaborador := COALESCE(NEW.colaborador_id, OLD.colaborador_id); v_data := COALESCE(NEW.data, OLD.data); IF v_colaborador IS NULL OR v_data IS NULL THEN RETURN NULL; END IF; SELECT * INTO v_espelho FROM public.ponto_espelhos_assinados e WHERE e.colaborador_id = v_colaborador AND e.revogado_em IS NULL AND ( e.competencia = to_char(v_data, 'YYYY-MM') OR (e.competencia IS NULL AND v_data BETWEEN e.periodo_inicio AND e.periodo_fim) ) ORDER BY e.created_at DESC NULLS LAST, e.id LIMIT 1; IF NOT FOUND THEN RETURN NULL; END IF; v_autor := COALESCE(auth.uid(), v_espelho.assinado_por_user_ …",
+    "raises": [],
+    "tables": [
+     "ponto_espelhos_assinados",
+     "ponto_espelhos_revogacoes",
+     "v_espelho"
+    ]
+   },
    "tarefas_meu_colaborador_id": {
     "args": "",
     "returns": "uuid",
@@ -267090,6 +267393,11 @@
     "function": "trct_grrf_validar",
     "msg": "desligamento % não corresponde ao colaborador/empresa informados",
     "src": "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql"
+   },
+   {
+    "function": "trg_folhas_pagamento_status_transition",
+    "msg": "Folha paga com item ja pago nao pode voltar para aberta (estorne o pagamento antes)",
+    "src": "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql"
    },
    {
     "function": "tarefas_antes_de_gravar",
@@ -273371,12 +273679,14 @@
       "compara:src/components/premiacoes/premiacoesComum.ts",
       "compara:src/components/recrutamento/novaVagaRascunho.ts",
       "compara:src/hooks/usePontoMelhorado.ts",
+      "compara:src/pages/RecrutamentoPage.tsx",
       "escreve:src/components/premiacoes/CampaignWizard.tsx",
       "escreve:src/hooks/usePontoMelhorado.ts",
       "escreve:src/mocks/desempenhoMock.ts",
       "escreve:src/mocks/pesquisasClimaMock.ts",
       "escreve:src/mocks/premiacoesMock.ts",
       "escreve:src/pages/PesquisasClimaPage.tsx",
+      "escreve:src/pages/RecrutamentoPage.tsx",
       "escreve:src/services/contratoTemplateService.ts",
       "filtra:src/services/premiacoesService.ts"
      ],
@@ -273439,6 +273749,7 @@
       "compara:supabase/functions/processar-agendamentos/folhaAutomatica.ts",
       "escreve:src/hooks/useCalculoFolha.ts",
       "escreve:src/mocks/recrutamentoMock.ts",
+      "escreve:src/pages/RecrutamentoPage.tsx",
       "escreve:src/services/folha/calculoLoteService.ts",
       "escreve:supabase/functions/processar-agendamentos/folhaAutomatica.ts",
       "escreve:supabase/functions/reabrir-folha/index.ts",
@@ -282261,6 +282572,9 @@
    "supabase/migrations/20261211240000_login_anomalies_security_invoker.verify.sql",
    "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.sql",
    "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.verify.sql",
+   "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql",
+   "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.sql",
+   "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
@@ -282431,6 +282745,7 @@
    "fn_link_gov_br_account",
    "fn_pensoes_set_empresa",
    "fn_recalcular_dobra_e_alertas",
+   "fn_revogar_espelho_ao_alterar_batida",
    "fn_sync_holerite_from_folha_item",
    "fn_trigger_whatsapp_on_event",
    "fn_update_admissao_checklist",
@@ -296257,6 +296572,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "fn_revogar_espelho_ao_alterar_batida",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_aprovar_colaborador",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_aprovar_colaborador",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -309594,7 +309933,7 @@
   },
   "scripts/inventario/gerar-banco.mjs": {
    "path": "scripts/inventario/gerar-banco.mjs",
-   "lines": 384,
+   "lines": 390,
    "exports": [
     "const PROJETO_CANONICO",
     "const SECOES_OBRIGATORIAS",
@@ -309667,6 +310006,7 @@
    "percents": [
     "* 20 migrations mais recentes do repo (ou a frente) e a contagem a ate 10% da de arquivos.",
     "* A resposta e mesmo do banco canonico? Pelo menos 90% das tabelas do types.ts do repo (foto do",
+    "* de 1286 em 13/12), estourando a tolerancia de 10% de conferirOrigem — o inventario",
     "// Cron 100% parado nao grava linha em job_run_details: some de horas_paradas_7d e a taxa fica 0."
    ],
    "uses_service_role": true
@@ -310883,7 +311223,7 @@
   },
   "scripts/tests/inventario-banco.test.mjs": {
    "path": "scripts/tests/inventario-banco.test.mjs",
-   "lines": 356,
+   "lines": 363,
    "is_test": true,
    "errors": [
     "spawnSync psql ENOENT"
@@ -312197,7 +312537,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 242,
+   "lines": 262,
    "env": [
     "DEV",
     "MODE",
@@ -312214,7 +312554,8 @@
    "rule_comments": [
     "Observabilidade indisponível não pode impedir o app de abrir.",
     "Clickjacking defense-in-depth: só quebra o frame em produção e apenas",
-    "PWA Service Worker Registration — produção apenas. Um SW ativo em dev"
+    "PWA Service Worker Registration — produção apenas. Um SW ativo em dev",
+    "guarda de diagnóstico: falhar aqui não pode impedir o app de abrir */"
    ]
   },
   "src/setupTests.ts": {
@@ -319997,6 +320338,20 @@
     "revogar pede confirmação e chama a RPC com o id do coletor",
     "aba Envios lista os lotes",
     "aba Envios mostra vazio"
+   ]
+  },
+  "src/components/__tests__/ResultadoRescisao.test.tsx": {
+   "path": "src/components/__tests__/ResultadoRescisao.test.tsx",
+   "lines": 101,
+   "is_test": true,
+   "doc": "Painel de resultado da Calculadora de Rescisão (etapa 309). O `ResultadoRescisao.tsx` nasceu no resgate do trabalho do agente Muri (PR #546) e ficou no repositório SEM nenhum importador: a página trazia um cartão único de leitura. Estes testes travam o que o painel promete — as quatro abas, os númer …",
+   "tests": [
+    "ResultadoRescisao",
+    "sem resultado mostra o estado de aguardo, não um card vazio",
+    "abre no Demonstrativo com as seções de proventos, descontos e FGTS",
+    "exibe o líquido estimado e a procedência (momento e assinatura) do motor",
+    "os botões do rodapé chamam os handlers da página",
+    "a aba Histórico lista o cálculo da sessão recebido por prop"
    ]
   },
   "src/components/__tests__/RewardsSimulator.test.tsx": {
@@ -336747,13 +337102,9 @@
   },
   "src/components/premiacoes/PainelAuditoriaRoi.tsx": {
    "path": "src/components/premiacoes/PainelAuditoriaRoi.tsx",
-   "lines": 208,
+   "lines": 233,
    "exports": [
     "function PainelAuditoriaRoi"
-   ],
-   "percents": [
-    "<option>Meta {'>'} 100%</option>",
-    "<option>Meta {'>'} 120%</option>"
    ]
   },
   "src/components/premiacoes/RewardsSimulator.tsx": {
@@ -337545,9 +337896,12 @@
   },
   "src/components/recrutamento/AnalyticsOrigens.tsx": {
    "path": "src/components/recrutamento/AnalyticsOrigens.tsx",
-   "lines": 151,
+   "lines": 170,
    "exports": [
     "function AnalyticsOrigens"
+   ],
+   "rule_comments": [
+    "componentes, pela regra `react-refresh/only-export-components`. Origem sem"
    ],
    "percents": [
     "// Somar percentuais JÁ arredondados fechava 100,1%: o top-3 sai dos totais."
@@ -339215,6 +339569,19 @@
     "converte as unidades do desenho para a largura do rótulo (seta e texto andam juntos)",
     "a distância final é sempre as MESMAS 24 unidades do desenho",
     "cai para 0% sem largura válida (não gera NaN no transform)"
+   ]
+  },
+  "src/components/recrutamento/__tests__/analyticsOrigensLogotipos.test.tsx": {
+   "path": "src/components/recrutamento/__tests__/analyticsOrigensLogotipos.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "errors": [
+    "marcador de ${origem} não encontrado"
+   ],
+   "tests": [
+    "AnalyticsOrigens — marcas das origens",
+    "desenha a marca da plataforma quando a origem tem logotipo",
+    "mantém o ícone do sistema nas origens sem marca"
    ]
   },
   "src/components/recrutamento/__tests__/analyticsRelatorio.test.ts": {
@@ -359273,7 +359640,7 @@
   },
   "src/pages/CalculadoraRescisaoPage.tsx": {
    "path": "src/pages/CalculadoraRescisaoPage.tsx",
-   "lines": 1089,
+   "lines": 937,
    "exports": [
     "function CalculadoraRescisaoPage"
    ],
@@ -359593,7 +359960,7 @@
   },
   "src/pages/ColaboradorFormPage.tsx": {
    "path": "src/pages/ColaboradorFormPage.tsx",
-   "lines": 507,
+   "lines": 548,
    "exports": [
     "function ColaboradorFormPage"
    ],
@@ -362721,7 +363088,7 @@
   },
   "src/pages/PremiacoesPage.tsx": {
    "path": "src/pages/PremiacoesPage.tsx",
-   "lines": 821,
+   "lines": 894,
    "exports": [
     "function PremiacoesPage"
    ],
@@ -362744,6 +363111,9 @@
    "role_checks": [
     "admin",
     "rh"
+   ],
+   "rule_comments": [
+    "gerencial que existe de verdade é por campanha — os selects listam apenas"
    ],
    "percents": [
     "// desliga o deslocamento — conteúdo 100% visível."
@@ -362903,7 +363273,7 @@
   },
   "src/pages/RecrutamentoPage.tsx": {
    "path": "src/pages/RecrutamentoPage.tsx",
-   "lines": 987,
+   "lines": 1040,
    "exports": [
     "function RecrutamentoPage"
    ],
@@ -362915,9 +363285,34 @@
    ],
    "status_values": [
     {
+     "field": "status",
+     "value": "aberta",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "aberta",
+     "kind": "escreve"
+    },
+    {
      "field": "etapa",
      "value": "triagem",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "aberta",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rascunho",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rascunho",
+     "kind": "compara"
     }
    ]
   },
@@ -363859,7 +364254,7 @@
   },
   "src/pages/colaboradorFormSchema.ts": {
    "path": "src/pages/colaboradorFormSchema.ts",
-   "lines": 71,
+   "lines": 75,
    "exports": [
     "const colaboradorFormSchema",
     "type ColaboradorFormData",
@@ -363884,7 +364279,7 @@
   },
   "src/pages/colaboradorPayload.ts": {
    "path": "src/pages/colaboradorPayload.ts",
-   "lines": 72,
+   "lines": 73,
    "exports": [
     "const NULLABLE_TEXT_FIELDS",
     "type CampoNormalizado",
@@ -363893,7 +364288,7 @@
    "enums": [
     {
      "name": "NULLABLE_TEXT_FIELDS",
-     "values": "'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie',"
+     "values": "'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie', 'insalubridade_grau',"
     }
    ],
    "rule_comments": [
@@ -364721,6 +365116,17 @@
     "sem papel RH/admin não mostra as ações do rascunho"
    ]
   },
+  "src/pages/__tests__/PremiacoesPainelRoi.test.tsx": {
+   "path": "src/pages/__tests__/PremiacoesPainelRoi.test.tsx",
+   "lines": 129,
+   "is_test": true,
+   "tests": [
+    "PremiacoesPage – Painel Gerencial de Auditoria & ROI",
+    "a aba Auditoria mostra o painel com os pagamentos e as opções REAIS",
+    "filtrar por período recorta a lista do painel",
+    "o atalho de histórico abre o diálogo de detalhes do pagamento"
+   ]
+  },
   "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx": {
    "path": "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx",
    "lines": 123,
@@ -364729,6 +365135,15 @@
     "RecrutamentoPage — formulário de vaga completo",
     "envia cargo, tipo de contrato, faixa, descrição e benefícios ao criar a vaga",
     "bloqueia a publicação quando a faixa máxima é menor que a mínima"
+   ]
+  },
+  "src/pages/__tests__/RecrutamentoPageNovaVaga.test.tsx": {
+   "path": "src/pages/__tests__/RecrutamentoPageNovaVaga.test.tsx",
+   "lines": 119,
+   "is_test": true,
+   "tests": [
+    "RecrutamentoPage — assistente de nova vaga",
+    "o botão \\"
    ]
   },
   "src/pages/__tests__/RecrutamentoTablist.test.tsx": {
@@ -364874,6 +365289,20 @@
     "preserva tipos que não são string e não inventa chave",
     "devolve uma cópia — o objeto do formulário não é mutado",
     "a lista cobre só colunas nullable que o formulário coleta"
+   ]
+  },
+  "src/pages/__tests__/colaboradorRisco-136.test.ts": {
+   "path": "src/pages/__tests__/colaboradorRisco-136.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "colaboradorFormSchema \\u2014 adicionais de risco",
+    "aceita os tres graus de insalubridade da NR-15",
+    "rejeita grau fora do dominio do CHECK do banco",
+    "aceita sem adicional: grau nulo e periculosidade falsa por padrao",
+    "aceita periculosidade marcada",
+    "grau em branco vira NULL no payload, nao string vazia",
+    "grau preenchido passa intacto"
    ]
   },
   "src/pages/__tests__/estado-erro-telas-rh-2.test.tsx": {
@@ -365049,7 +365478,7 @@
   },
   "src/schemas/colaborador.ts": {
    "path": "src/schemas/colaborador.ts",
-   "lines": 85,
+   "lines": 88,
    "exports": [
     "const colaboradorSchema",
     "type ColaboradorSchema"
@@ -369929,7 +370358,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 818,
+   "lines": 819,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -385829,7 +386258,7 @@
   },
   "supabase/functions/calcular-ferias/index.ts": {
    "path": "supabase/functions/calcular-ferias/index.ts",
-   "lines": 257,
+   "lines": 270,
    "tables": [
     {
      "table": "colaboradores",
@@ -385859,7 +386288,6 @@
      "status"
     ],
     "periodos_aquisitivos": [
-     "colaborador_id",
      "data_fim",
      "data_inicio",
      "dias_direito",
@@ -385888,7 +386316,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT dependentes_irrf: z.number().int().min(0).max(30).optional().default(0), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), }",
+     "body": "{ salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT dependentes_irrf: z.number().int().min(0).max(30).optional().default(0), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), // Etapa 128: quando a tela informa o periodo, ele manda (ela prioriza …",
      "refines": [
       "Soma de férias + abono não pode exceder 30 dias"
      ],
@@ -389846,7 +390274,7 @@
   },
   "supabase/functions/gerar-holerite/index.ts": {
    "path": "supabase/functions/gerar-holerite/index.ts",
-   "lines": 168,
+   "lines": 186,
    "tables": [
     {
      "table": "colaboradores",
@@ -389866,6 +390294,10 @@
     },
     {
      "table": "holerites",
+     "op": "select"
+    },
+    {
+     "table": "registros_ponto",
      "op": "select"
     }
    ],
@@ -389920,6 +390352,11 @@
      "valor_fgts",
      "valor_inss",
      "valor_irrf"
+    ],
+    "registros_ponto": [
+     "colaborador_id",
+     "data",
+     "empresa_id"
     ]
    },
    "env": [
@@ -389958,7 +390395,7 @@
   },
   "supabase/functions/gerar-holerite/montar.test.ts": {
    "path": "supabase/functions/gerar-holerite/montar.test.ts",
-   "lines": 129,
+   "lines": 173,
    "is_test": true,
    "rule_comments": [
     "FGTS é informativo (8% do empregador), nunca desconto do colaborador."
@@ -389968,12 +390405,14 @@
     "holerite without persisted events falls back to the item totals",
     "holerite ignores zeroed and negative events and keeps totals consistent",
     "holerite prefers the canonical holerites mirror bases over the item",
-    "holerite falls back to the item when the mirror row is absent"
+    "holerite falls back to the item when the mirror row is absent",
+    "holerite referencia os dias com marcacao apenas na rubrica de salario base",
+    "holerite keeps referencia null when no dias com marcacao is supplied"
    ]
   },
   "supabase/functions/gerar-holerite/montar.ts": {
    "path": "supabase/functions/gerar-holerite/montar.ts",
-   "lines": 126,
+   "lines": 138,
    "exports": [
     "type EventoPersistido",
     "type ItemFolhaPersistido",
@@ -394161,7 +394600,7 @@
   },
   "supabase/functions/webhook/index.ts": {
    "path": "supabase/functions/webhook/index.ts",
-   "lines": 316,
+   "lines": 324,
    "exports": [
     "type VereditoGuardaWebhook",
     "function avaliarGuardaWebhook",
@@ -400215,6 +400654,14 @@
    "path": "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql",
    "lines": 63
   },
+  "supabase/migrations/20261203090000_webhook_entrada_webhook_id.sql": {
+   "path": "supabase/migrations/20261203090000_webhook_entrada_webhook_id.sql",
+   "lines": 35
+  },
+  "supabase/migrations/20261203090000_webhook_entrada_webhook_id.verify.sql": {
+   "path": "supabase/migrations/20261203090000_webhook_entrada_webhook_id.verify.sql",
+   "lines": 14
+  },
   "supabase/migrations/20261203100000_adiantamento_status_cancelado.sql": {
    "path": "supabase/migrations/20261203100000_adiantamento_status_cancelado.sql",
    "lines": 19
@@ -400586,12 +401033,12 @@
   },
   "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.sql": {
    "path": "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.sql",
-   "lines": 77,
+   "lines": 90,
    "uses_service_role": true
   },
   "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql": {
    "path": "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql",
-   "lines": 92
+   "lines": 102
   },
   "supabase/migrations/20261206230000_banco_horas_config_empresa_unica.sql": {
    "path": "supabase/migrations/20261206230000_banco_horas_config_empresa_unica.sql",
@@ -401051,6 +401498,65 @@
    "lines": 23,
    "uses_service_role": true
   },
+  "supabase/migrations/20261212030000_fila_processamento_status_grafia.sql": {
+   "path": "supabase/migrations/20261212030000_fila_processamento_status_grafia.sql",
+   "lines": 22
+  },
+  "supabase/migrations/20261212030000_fila_processamento_status_grafia.verify.sql": {
+   "path": "supabase/migrations/20261212030000_fila_processamento_status_grafia.verify.sql",
+   "lines": 22
+  },
+  "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql": {
+   "path": "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql",
+   "lines": 60
+  },
+  "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.verify.sql": {
+   "path": "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.verify.sql",
+   "lines": 52
+  },
+  "supabase/migrations/20261212050000_colaboradores_adicionais_risco.sql": {
+   "path": "supabase/migrations/20261212050000_colaboradores_adicionais_risco.sql",
+   "lines": 35
+  },
+  "supabase/migrations/20261212050000_colaboradores_adicionais_risco.verify.sql": {
+   "path": "supabase/migrations/20261212050000_colaboradores_adicionais_risco.verify.sql",
+   "lines": 41
+  },
+  "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql": {
+   "path": "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql",
+   "lines": 131,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.verify.sql": {
+   "path": "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.verify.sql",
+   "lines": 49
+  },
+  "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql": {
+   "path": "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql",
+   "lines": 93
+  },
+  "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.verify.sql": {
+   "path": "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.verify.sql",
+   "lines": 38
+  },
+  "supabase/migrations/20261213090000_process_audit_log_empresa_id.sql": {
+   "path": "supabase/migrations/20261213090000_process_audit_log_empresa_id.sql",
+   "lines": 89
+  },
+  "supabase/migrations/20261213090000_process_audit_log_empresa_id.verify.sql": {
+   "path": "supabase/migrations/20261213090000_process_audit_log_empresa_id.verify.sql",
+   "lines": 59
+  },
+  "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.sql": {
+   "path": "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.sql",
+   "lines": 44,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.verify.sql": {
+   "path": "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.verify.sql",
+   "lines": 79,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "lines": 248,
@@ -401470,10 +401976,239 @@
   }
  },
  "git": {
-  "sha": "be3dcafa02f5e72eb4c1c1413f601f69657c5176",
+  "sha": "f89b55cfdea4f038d41dd07556c6c3a169bc064d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f89b55c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(ferias): pagar dobra do art. 137 pelo periodo correto (etapa 128) (#1499)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/services/edgeFunctionsService.ts",
+     "supabase/functions/calcular-ferias/index.ts"
+    ]
+   },
+   {
+    "sha": "90238b2",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(colaborador): cadastro de grau de insalubridade e periculosidade (etapa 136) (#1498)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "src/integrations/supabase/types.ts",
+     "src/pages/ColaboradorFormPage.tsx",
+     "src/pages/__tests__/colaboradorRisco-136.test.ts",
+     "src/pages/colaboradorFormSchema.ts",
+     "src/pages/colaboradorPayload.ts",
+     "src/schemas/colaborador.ts",
+     "supabase/migrations/20261212050000_colaboradores_adicionais_risco.sql",
+     "supabase/migrations/20261212050000_colaboradores_adicionais_risco.verify.sql"
+    ]
+   },
+   {
+    "sha": "3943ae8",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(webhook): entrada volta a registrar recebimento (webhook_id NOT NULL) (#1488)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/functions/webhook/index.ts",
+     "supabase/migrations/20261203090000_webhook_entrada_webhook_id.sql",
+     "supabase/migrations/20261203090000_webhook_entrada_webhook_id.verify.sql"
+    ]
+   },
+   {
+    "sha": "79044d7",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(qa-097): unifica grafia de status nos indices de fila_processamento (#1495)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261212030000_fila_processamento_status_grafia.sql",
+     "supabase/migrations/20261212030000_fila_processamento_status_grafia.verify.sql"
+    ]
+   },
+   {
+    "sha": "3f6f458",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(qa-122): gatilho de transicao de status em folhas_pagamento (#1496)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql",
+     "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.verify.sql"
+    ]
+   },
+   {
+    "sha": "7310db1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ponto): revogar espelho assinado quando a batida da competencia mudar (#1501)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql",
+     "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.verify.sql"
+    ]
+   },
+   {
+    "sha": "910a96d",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(auditoria): process_audit_log grava empresa_id na trilha (etapa 151) (#1508)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261213090000_process_audit_log_empresa_id.sql",
+     "supabase/migrations/20261213090000_process_audit_log_empresa_id.verify.sql"
+    ]
+   },
+   {
+    "sha": "1e14b3b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ninebox): pode_aprovar_colaborador sem conta fixa (drift de producao) (#1482)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql",
+     "supabase/migrations/20261212190000_ninebox_pode_aprovar_sem_conta_fixa.verify.sql"
+    ]
+   },
+   {
+    "sha": "6b727a1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(lgpd): RPC de colaboradores do DP volta a declarar VOLATILE (ela escreve na trilha de PII) (#1486)",
+    "files": [
+     "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.sql",
+     "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql"
+    ]
+   },
+   {
+    "sha": "220ff16",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(holerite): referencia passa a contar dias com marcacao, nao batidas (#1513)",
+    "files": [
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+     "supabase/functions/gerar-holerite/index.ts",
+     "supabase/functions/gerar-holerite/montar.test.ts",
+     "supabase/functions/gerar-holerite/montar.ts"
+    ]
+   },
+   {
+    "sha": "4a47bef",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(inventario): sidecar .verify.sql deixa de contar como migration (#1518)",
+    "files": [
+     "scripts/inventario/gerar-banco.mjs",
+     "scripts/tests/inventario-banco.test.mjs"
+    ]
+   },
+   {
+    "sha": "a3e6127",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(boot): instala o detector de React duplicado que existia e nunca rodava (#1514)",
+    "files": [
+     "src/main.tsx"
+    ]
+   },
+   {
+    "sha": "26468fd",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): corrige registro do useFeriasCursor (existe e esta orfao) (#1521)",
+    "files": [
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv"
+    ]
+   },
+   {
+    "sha": "73f34a9",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(recrutamento): liga os logotipos das origens no ranking de captacao (#1520)",
+    "files": [
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+     "src/components/recrutamento/AnalyticsOrigens.tsx",
+     "src/components/recrutamento/__tests__/analyticsOrigensLogotipos.test.tsx"
+    ]
+   },
+   {
+    "sha": "6031008",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(rescisao): liga o painel de resultado em abas que existia e nunca era usado (etapa 309) (#1515)",
+    "files": [
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+     "src/components/__tests__/ResultadoRescisao.test.tsx",
+     "src/pages/CalculadoraRescisaoPage.tsx",
+     "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx"
+    ]
+   },
+   {
+    "sha": "bbfb038",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(premiacoes): liga o Painel Gerencial de Auditoria e ROI na aba Auditoria (#1517)",
+    "files": [
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+     "src/components/premiacoes/PainelAuditoriaRoi.tsx",
+     "src/pages/PremiacoesPage.tsx",
+     "src/pages/__tests__/PremiacoesPainelRoi.test.tsx"
+    ]
+   },
+   {
+    "sha": "7efd91e",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(recrutamento): liga o assistente Anunciar nova vaga ao botao Nova Vaga (#1522)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+     "src/pages/RecrutamentoPage.tsx",
+     "src/pages/__tests__/RecrutamentoPageNovaVaga.test.tsx"
+    ]
+   },
+   {
+    "sha": "e913711",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): catalogo de pins volta a casar com os workflows e sobe actions (codeql 4.39.5, sbom 0.24.4) (#1487)",
+    "files": [
+     ".github/workflows/ossf-scorecard.yml",
+     ".github/workflows/security.yml",
+     ".github/workflows/workflow-lint.yml",
+     "infra/github/action-pins.json"
+    ]
+   },
+   {
+    "sha": "41bca7f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): alinha pin do setup-node ao catalogo em ruleset-sync (#1524)",
+    "files": [
+     ".github/workflows/ruleset-sync.yml"
+    ]
+   },
+   {
+    "sha": "3ad7da0",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): revoga EXECUTE anonimo que bloqueia o gate de integridade live (#1510)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.sql",
+     "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.verify.sql"
+    ]
+   },
    {
     "sha": "be3dcaf",
     "date": "2026-12-12",
@@ -401581,235 +402316,6 @@
      "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql",
      "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.verify.sql"
     ]
-   },
-   {
-    "sha": "c6637a5",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): destrava o apply do lote de 90 pendentes em produção (#1464)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
-     "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql",
-     "supabase/migrations/20261203270000_esocial_eventos_check_tipo.sql",
-     "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
-     "supabase/migrations/20261206051000_colaboradores_pii_access_no_servidor.verify.sql",
-     "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.verify.sql",
-     "supabase/migrations/20261210060000_medidas_analytics_reincidencia_tenant_scope.sql"
-    ]
-   },
-   {
-    "sha": "3a79d24",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(migrations): resgata 3 versionadoras de orfaos que faltavam no replay (#1448)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/agentes/decisoes-e-gaps.md",
-     "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
-     "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.verify.sql"
-    ]
-   },
-   {
-    "sha": "2e57512",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(rls): views de anomalia de login com security_invoker (supera #1344) (#1454)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261211240000_login_anomalies_security_invoker.sql",
-     "supabase/migrations/20261211240000_login_anomalies_security_invoker.verify.sql"
-    ]
-   },
-   {
-    "sha": "285bfc6",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ponto): liga a deteccao de fraude existente sem quebrar o registro de ponto (#1453)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.sql",
-     "supabase/migrations/20261210051000_trigger_detectar_fraude_ponto.verify.sql"
-    ]
-   },
-   {
-    "sha": "070098c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(db): resgata 37 colunas e 10 funcoes/triggers orfaos sem fonte no repo (#1421)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261203200500_versiona_colunas_orfas.sql",
-     "supabase/migrations/20261203200500_versiona_colunas_orfas.verify.sql",
-     "supabase/migrations/20261209200000_versiona_funcoes_orfas.sql",
-     "supabase/migrations/20261209200000_versiona_funcoes_orfas.verify.sql"
-    ]
-   },
-   {
-    "sha": "5c44275",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump node:22-alpine para o digest de 09/12/2026 (#1449)",
-    "files": [
-     "Dockerfile",
-     "Dockerfile.prod"
-    ]
-   },
-   {
-    "sha": "6efedef",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "infra(migrations): poe na fila canonica as 2 migrations inertes da #1349 (#1444)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml"
-    ]
-   },
-   {
-    "sha": "eb48072",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(db): fecha a exposicao SECURITY DEFINER de profiles e poe 3 migrations na lista fechada (#1434)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.sql",
-     "supabase/migrations/20261212021500_revoke_execute_trigger_profiles.verify.sql"
-    ]
-   },
-   {
-    "sha": "bb38fb0",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: remove transacao propria das 2 migrations que a #1444 enfileira (#1450)",
-    "files": [
-     "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
-     "supabase/migrations/20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql"
-    ]
-   },
-   {
-    "sha": "439f624",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): sidecars de indice do lote nao reprovam mais em producao (#1458)",
-    "files": [
-     "supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.sql",
-     "supabase/migrations/20261207101000_drop_indices_duplicados_ponto_folha.verify.sql",
-     "supabase/migrations/20261207102000_drop_indices_duplicados_cadastro.verify.sql",
-     "supabase/migrations/20261207103000_drop_indices_duplicados_sistema.sql",
-     "supabase/migrations/20261207103000_drop_indices_duplicados_sistema.verify.sql",
-     "supabase/migrations/20261207104000_fix_purge_old_records_row_count.sql",
-     "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
-     "supabase/migrations/20261209131500_indices_fks_sem_indice.verify.sql",
-     "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
-     "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.verify.sql"
-    ]
-   },
-   {
-    "sha": "502d391",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ci): canario pos-deploy deixa de rodar em silencio (E-272) (#1460)",
-    "files": [
-     ".github/workflows/healthcheck.yml",
-     ".github/workflows/post-deploy-smoke.yml"
-    ]
-   },
-   {
-    "sha": "ee54cc8",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(ci): liga os gates orfaos de sidecar (DB-16) e edge-tests (etapa 268) (#1459)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "package.json",
-     "scripts/automation.config.json"
-    ]
-   },
-   {
-    "sha": "5e97d39",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ci): tres gates de RLS reconhecem o leitor de servico dp_reader (#1462)",
-    "files": [
-     "scripts/audit-rls-least-privilege.mjs",
-     "scripts/audit-rls-pii.mjs",
-     "scripts/audit-rls-tenant-open.mjs"
-    ]
-   },
-   {
-    "sha": "03e43a3",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ci): E-077 reconhece eventos-inbox na allowlist de verify_jwt (#1461)",
-    "files": [
-     "scripts/audit-security-config.mjs"
-    ]
-   },
-   {
-    "sha": "455addf",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): sidecar de admin_list_pii_access compara assinatura com nomes dos parametros (#1456)",
-    "files": [
-     "supabase/migrations/20261206050000_admin_list_pii_access.verify.sql"
-    ]
-   },
-   {
-    "sha": "81dbdd2",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): destrava o lote canônico — replay obsoleto removido e transação interna que quebrava a atomicidade (#1446)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/agentes/decisoes-e-gaps.md",
-     "supabase/migrations/20261209130100_drop_indices_duplicados.sql",
-     "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
-     "supabase/migrations/20261209140000_rubricas_catalogo_canonico.sql",
-     "supabase/migrations/20261210010000_rls_dropa_policies_legadas_sem_escopo.sql",
-     "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
-     "supabase/migrations/20261210030000_grant_authenticated_policy_sem_privilegio.sql",
-     "supabase/migrations/20261210040000_telemetria_rpc_admin.sql",
-     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
-     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql"
-    ]
-   },
-   {
-    "sha": "1a4bc1a",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): sidecar de verificacao do mcp_query_sql somente-leitura (#1451)",
-    "files": [
-     "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.verify.sql"
-    ]
-   },
-   {
-    "sha": "dbeaa73",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): expoe o recebedor da malha no DP (eventos-inbox) (#1431)",
-    "files": [
-     "supabase/config.toml",
-     "supabase/functions/eventos-inbox/index.ts"
-    ]
-   },
-   {
-    "sha": "f525011",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(migrations): resgata os 3 sidecars de verificacao que nunca chegaram na main (#1447)",
-    "files": [
-     "supabase/migrations/20260912195000_p1_scoped_audit_trail.verify.sql",
-     "supabase/migrations/20261013130000_fix_broken_cron_jobs.verify.sql",
-     "supabase/migrations/20261203100000_adiantamento_status_cancelado.verify.sql"
-    ]
-   },
-   {
-    "sha": "814b2ec",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(qa): fecha 211 e 219 no progresso e corrige os totais do resumo (#1445)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -401818,79 +402324,79 @@
     13
    ],
    [
-    ".github/workflows/healthcheck.yml",
-    2
+    "docs/qa/05-PROGRESSO.md",
+    6
    ],
    [
-    "Dockerfile",
-    2
-   ],
-   [
-    "Dockerfile.prod",
-    2
-   ],
-   [
-    "docs/agentes/decisoes-e-gaps.md",
-    2
-   ],
-   [
-    "supabase/migrations/20261209131500_indices_fks_sem_indice.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261210020000_drop_indices_duplicados_de_unique.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20261117170300_documentos_colunas_storage.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261124150000_backup_logs_rls_policy.verify.sql",
-    1
-   ],
-   [
-    "scripts/canonical-invariants.sql",
-    1
-   ],
-   [
-    ".github/CODEOWNERS",
-    1
-   ],
-   [
-    ".github/dependabot.yml",
-    1
-   ],
-   [
-    ".github/workflows/notifica-falha-main.yml",
-    1
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+    6
    ],
    [
     ".github/workflows/ruleset-sync.yml",
+    2
+   ],
+   [
+    "src/services/edgeFunctionsService.ts",
     1
    ],
    [
-    ".gitleaksignore",
+    "supabase/functions/calcular-ferias/index.ts",
     1
    ],
    [
-    "Dockerfile.dev",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "docker-compose.dev.yml",
+    "src/pages/ColaboradorFormPage.tsx",
     1
    ],
    [
-    "docker-compose.prod.yml",
+    "src/pages/__tests__/colaboradorRisco-136.test.ts",
     1
    ],
    [
-    "scripts/ci/notifica-falha.mjs",
+    "src/pages/colaboradorFormSchema.ts",
     1
    ],
    [
-    "scripts/.edge-tests-baseline.json",
+    "src/pages/colaboradorPayload.ts",
+    1
+   ],
+   [
+    "src/schemas/colaborador.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212050000_colaboradores_adicionais_risco.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212050000_colaboradores_adicionais_risco.verify.sql",
+    1
+   ],
+   [
+    "supabase/functions/webhook/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261203090000_webhook_entrada_webhook_id.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261203090000_webhook_entrada_webhook_id.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212030000_fila_processamento_status_grafia.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212030000_fila_processamento_status_grafia.verify.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql",
     1
    ]
   ]

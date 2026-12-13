@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1484,
+ "migrations": 1500,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "237 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "238 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -434,6 +434,7 @@
   "fn_ponto_rep_funcionario_cpf_last4",
   "fn_processar_workflow_admissao",
   "fn_recalcular_dobra_e_alertas",
+  "fn_revogar_espelho_ao_alterar_batida",
   "fn_start_workflow_on_colaborador_create",
   "fn_sync_holerite_from_folha_item",
   "fn_update_admissao_checklist",
@@ -681,6 +682,7 @@
   "trg_ferias_validar_aquisitivo",
   "trg_ferias_validar_inicio",
   "trg_ferias_validar_split",
+  "trg_folhas_pagamento_status_transition",
   "trg_medida_aplicada_integrar",
   "trg_medida_contestacao_notify",
   "trg_medida_contestacao_notify_after",
@@ -1136,6 +1138,13 @@
    "evento": "delete",
    "tabela": "batidas_ponto",
    "funcao": "impedir_alteracao_batida_em_periodo_fechado"
+  },
+  {
+   "nome": "trg_revogar_espelho_ao_alterar_batida",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "batidas_ponto",
+   "funcao": "fn_revogar_espelho_ao_alterar_batida"
   },
   {
    "nome": "trigger_detectar_fraude_ponto",
@@ -2158,6 +2167,13 @@
    "evento": "update",
    "tabela": "folhas_pagamento",
    "funcao": "fn_folha_optimistic_lock"
+  },
+  {
+   "nome": "trg_folhas_pagamento_status_transition",
+   "quando": "before",
+   "evento": "update of status",
+   "tabela": "folhas_pagamento",
+   "funcao": "trg_folhas_pagamento_status_transition"
   },
   {
    "nome": "trg_impedir_alteracao_folha_fechada",
@@ -9134,6 +9150,7 @@
     "trg_enforce_batida_ponto_hash",
     "trg_impedir_alteracao_batida_periodo_fechado_upd",
     "trg_impedir_delete_batida_periodo_fechado",
+    "trg_revogar_espelho_ao_alterar_batida",
     "trigger_detectar_fraude_ponto",
     "trigger_imutabilidade_ponto"
    ],
@@ -14899,6 +14916,13 @@
      "default": null,
      "ref": null
     },
+    "insalubridade_grau": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "inscricao_orgao_classe": {
      "tipo": "text",
      "nn": false,
@@ -15114,6 +15138,13 @@
      "nn": false,
      "pk": false,
      "default": "'Brasil'",
+     "ref": null
+    },
+    "periculosidade": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
      "ref": null
     },
     "pis": {
@@ -15828,6 +15859,7 @@
     "identidade_genero": "string | null",
     "identificador_tipo": "string | null",
     "identificador_validade": "string | null",
+    "insalubridade_grau": "string | null",
     "inscricao_orgao_classe": "string | null",
     "instagram": "string | null",
     "intervalo_minutos": "number | null",
@@ -15854,6 +15886,7 @@
     "pais_nascimento": "string | null",
     "pais_origem": "string | null",
     "pais_residencia_fiscal": "string | null",
+    "periculosidade": "boolean",
     "pis_pasep": "string | null",
     "pix_chave": "string | null",
     "pix_tipo": "string | null",
@@ -33348,6 +33381,7 @@
     "trg_audit_folha",
     "trg_enforce_folha_pagamento_hash",
     "trg_folha_optimistic_lock",
+    "trg_folhas_pagamento_status_transition",
     "trg_impedir_alteracao_folha_fechada",
     "trg_proibir_delete_folha_fechada",
     "trigger_alerta_divergencia",
@@ -47846,7 +47880,7 @@
     },
     "revogado_por_user_id": {
      "tipo": "uuid",
-     "nn": true,
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -53929,6 +53963,7 @@
     "calcular-ferias",
     "calcular-folha",
     "gerar-aej",
+    "gerar-holerite",
     "processar-ponto",
     "relatorio"
    ],
