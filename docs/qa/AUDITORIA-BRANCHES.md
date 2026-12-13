@@ -92,8 +92,9 @@ Nada foi apagado: o conteúdo continua acessível no GitHub mesmo que a branch l
 
 1. `supabase/functions/gerar-holerite/diasTrabalhados.ts` + `.test.ts` sem consumidor na `main`
    (a referência do holerite passou a vir de `folha_itens`). Decidir: ligar na engine ou aposentar.
-2. `90` policies em `public` ainda com role `public` **fora** da lista de 6 tabelas coberta pela
-   migration de PII — não é regressão, é o próximo lote da mesma classe de problema.
+2. ~~`90` policies em `public` ainda com role `public`~~ **RESOLVIDO e medido em 13/12**: 0 policies
+   com role `public`, 690 em `authenticated`, 1 em `anon`, e 0 tabelas com `SELECT` para `anon`. A
+   migration `20261214140000` já está efetiva em produção; falta apenas o lançamento no ledger.
 ## Triagem das refs arquivadas (696)
 
 Metodo: (1) ranquear por `git diff --numstat origin/main <ref>` ignorando lockfiles, `inventario/`,
@@ -143,3 +144,53 @@ o resto da fatia fica entre 0 e 97 linhas (11 refs com 0).
 **Conclusao**: nenhuma ref no topo do ranking carrega trabalho perdido. A cauda (ate 97 linhas, 11 refs
 com zero) fica coberta pelo mesmo teste mecanico — e o que sobrar de valor aparece nas refs ja
 convertidas em PR (quadro acima).
+
+## Varredura das 696 refs por caminho ausente (13/12, noite)
+
+Método mecânico, complementar à triagem por ranking acima: `git ls-tree -r --name-only` de cada uma
+das 696 refs contra os 5314 caminhos da `main` -> **178 caminhos ausentes** (177 após descartar
+lockfile gerado). Nenhuma ref está contida na `main`; o valor está nos caminhos, não nas refs.
+
+### Candidatas a migration: 18 -> 1 órfã, e ela está superada
+
+Cada candidata foi checada **por objeto** (nome de tabela/função/índice), não por nome de arquivo —
+o mesmo trabalho entrou na `main` com timestamp posterior em 17 dos 18 casos:
+
+| arquivo candidato (ref arquivada) | onde está na `main` |
+| --- | --- |
+| `20261205100000_indices_fks_sem_indice` | `20261209131500` (32 FKs contra 31) |
+| `20261205000000_drop_indices_duplicados` | `20261209130100` |
+| `20261210050000_filtros_salvos_regra_do_padrao` | `20261211230000` (diff vazio) |
+| `20261207120000_ci_auditor_leitura_cron` | `20261211200000` + `.verify` |
+| `20261205091000_medida_ciencia_ip_do_gateway` | `20261205091000` (lê `x-forwarded-for`) |
+| `20261211210000_trct_grrf_criar_tabelas` | `20261211210000` |
+| `20261211240000_login_anomalies_security_invoker` | `20261211240000` |
+| `20261206051000_colaboradores_pii_access_no_servidor` | `20261206051000` |
+
+**`20261210040000_ponto_rep_vincular_lote`** (única órfã real, `refs/archive/2026-12-13/heads/pr/1348`)
+— veredito **superado**, prova no código: `supabase/functions/ingest-ponto-rep/index.ts:196-227` já
+grava os vínculos em `upsert` de até 500 linhas e só recai em linha-a-linha quando o lote bate
+`23505` (ambiguidade). A RPC substituiria apenas esse fallback raro por uma chamada, e não carrega a
+contabilidade de `pendentesVinculo` que o TS faz depois — reabrir trocaria código testado por um
+ganho marginal num caminho de exceção. Fica preservada na ref arquivada.
+
+**`holerite_distribuicoes.tentativas`**: coluna ausente em produção e **0 consumidores** no repo --
+feature morta, não recuperar.
+
+### 8 arquivos de UI/utils ausentes: removidos de propósito, não perdidos
+
+`NineBoxMatrix.tsx` (#965), `RewardsApprovalHub.tsx` (#611), `ESocialAIInsights.tsx` (#471),
+`esocialEventosPeriodicos.ts` (#1376), `esocialValidators.ts` / `validateBridgeContract.ts` /
+`types/result.ts` (#1544 — órfãos provados por grafo de imports: 0 consumidores) e
+`processar-ponto/quotaBanco.ts` (nunca esteve na `main`; sem importador na própria branch).
+
+## Medição em produção (13/12) dos itens pendentes no ledger
+
+Consulta direta em `frjbfeamybqsejlvmqbl` (Postgres 17.12), leitura apenas:
+
+| item | estado medido | consequência |
+| --- | --- | --- |
+| `edge_rate_limit_check(text,int,int,bigint)` | existe, `pronargdefaults=1`, `prosecdef`, `search_path=pg_catalog, public, pg_temp` | `20261211190000` é **no-op**; enumerar é seguro |
+| policies em `public` com role `public` | **0** (690 em `authenticated`, 1 em `anon`) | `20261214140000` já efetiva; a dívida das "90 policies `{public}`" está resolvida em produção |
+| tabelas `public` com `SELECT` para `anon` | **0** | `20261214150000` já efetiva |
+| `folhas_pagamento` | 3 policies; `folhas_pagamento_self_read` usa `folha_do_colaborador(uuid)` | `20261214160000` (recursão) já efetiva |
