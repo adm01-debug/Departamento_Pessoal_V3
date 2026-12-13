@@ -33,7 +33,6 @@ vi.mock('framer-motion', () => ({
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 vi.mock('@/hooks/useAdmissoes', () => ({ useAdmissoes: () => ({ admissoes: [], isLoading: false }) }));
-vi.mock('@/mocks/admissoesMock', () => ({ isMockId: () => false }));
 vi.mock('@/services/contratacaoService', () => ({ contratacaoService: {} }));
 
 // Filhas do módulo: fora de escopo aqui (cada uma tem o próprio teste / já é
