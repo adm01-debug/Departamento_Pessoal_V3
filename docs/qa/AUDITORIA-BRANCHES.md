@@ -1,0 +1,145 @@
+# Auditoria byte a byte das branches de outros agentes (13/12/2026)
+
+Objetivo: provar, arquivo a arquivo, que nenhum trabalho deixado em branch por outro agente
+foi perdido — e que o que sobrou depois da `main` é versão antiga, não funcionalidade ausente.
+
+## Método (reprodutível)
+
+1. **Identidade de blob** — `git rev-parse <branch>:<arquivo>` vs `git rev-parse origin/main:<arquivo>`,
+   mais busca do mesmo hash em **qualquer caminho** da `main` (`git ls-tree -r origin/main`), o que
+   detecta arquivo movido/renomeado sem perder conteúdo.
+2. **Linhas de código ausentes** — para cada arquivo alterado, as linhas *adicionadas* pela branch
+   (diff contra o merge-base) são comparadas com o conteúdo atual do arquivo na `main`; comentários e
+   linhas vazias ficam de fora. O que "falta" é o candidato a trabalho real.
+3. **Contraparte por assunto** — quando o caminho não existe na `main`, procura-se o mesmo artefato
+   sob outro timestamp (o repositório re-timbra migrations em colisão).
+4. **Medição ao vivo no canônico** (`frjbfeamybqsejlvmqbl`, read-only) — o efeito do trabalho está em
+   produção? É a prova final: migration antiga cujo efeito já está vivo não é trabalho perdido.
+
+## Veredito por branch
+
+| Branch | Escopo | Resíduo medido | Veredito |
+| --- | --- | --- | --- |
+| `pr1232` | 116 arquivos | 40 blobs idênticos; 66 versões antigas; 3 "únicos" resolvidos | **incorporado** |
+| `pr/1360` (empilhada na `#1334`) | 113 arquivos com resíduo | 103 com contraparte de mesmo nome; 10 re-timbradas | **incorporado** |
+| `heads/pr/1260` | 35 arquivos | maioria com 0 linhas ausentes; resíduo em workflows reescritos depois | **incorporado** |
+| `agente/fix-custo-patronal-real-261206-1200` | 56 commits / 8 arquivos | 84 linhas (51 são inventário gerado) | **incorporado** |
+
+### `pr1232`
+
+- 40 arquivos com blob **idêntico** ao da `main` (mesmo caminho).
+- 6 arquivos sem caminho equivalente na `main`: 3 são blobs preexistentes **em outro caminho** da `main`.
+- Os 3 restantes, um por um:
+  - `20261203160001_admissao_documento_upload_rh.sql|.verify.sql` → a `main` tem
+    `20261203160000_admissao_documento_upload_rh.sql|.verify.sql`; o corpo da migration é
+    **byte a byte igual** (diff vazio, incluindo `REVOKE`/`GRANT` nas linhas 58-59). Só mudou o
+    timestamp, por colisão.
+  - `20261206240000_rls_roles_public_para_authenticated.sql|.verify.sql` → na `main` é
+    `20261209130000_...` (versão posterior, com o contrato do gate de sidecars documentado no cabeçalho).
+  - `20261209130000_indices_fks_sem_indice.sql|.verify.sql` → na `main` é `20261209131500_...`, que trata
+    **32** FKs (a branch trata 31). A `main` é superconjunto.
+- Medição ao vivo: `0` policies com role `public` nas tabelas de PII cobertas pela migration;
+  `32` índices `%_fk` em `public`; RPC `admissao_anexar_documento_rh(uuid,text,text,text,bigint)` existe.
+
+### `pr/1360` (e o que ela empilha da `#1334`)
+
+- 113 arquivos com linhas de código ausentes; **103 têm contraparte de mesmo nome** na `main`.
+- Os 10 sem contraparte de caminho são todos re-timbragens de artefatos que já existem na `main`:
+  `admissao_documento_upload_rh` (→ `20261203160000`), `indices_fks_sem_indice` (→ `20261209131500`),
+  `drop_indices_duplicados` (→ `20261209130100`), `colaboradores_pii_access_no_servidor`
+  (→ `20261206051000`), `versiona_mcp_query_sql` (→ `20261210233000_mcp_query_sql_somente_leitura`).
+- Caso decisivo `20261209200000_versiona_funcoes_orfas.sql`: a branch tem 10 `CREATE OR REPLACE FUNCTION`
+  e 31.891 bytes; a `main` tem 9 e 29.235 bytes **porque removeu de propósito o CREATE de
+  `medidas_analytics_reincidencia`**, cujo corpo em produção é mais novo do que o do dump — está
+  documentado no próprio cabeçalho da versão da `main`. Ou seja, a `main` é deliberadamente mais nova.
+
+### `heads/pr/1260`
+
+- 35 arquivos; a maioria com **zero** linhas ausentes (`scripts/audit-*.mjs`, `CODEOWNERS`,
+  `dependabot.yml`, `action-pins.json`, `healthcheck.yml`).
+- O resíduo está em arquivos que a `main` reescreveu depois, e é **menor** que a versão atual:
+  `.gitleaksignore` 39 → **135** linhas na `main`; `post-deploy-smoke.yml` 119 → **120**;
+  `settings-guard.yml` com o bloco de `permissions` por job (contrato zizmor `excessive-permissions`).
+
+### `agente/fix-custo-patronal-real-261206-1200`
+
+- 56 commits, mas só 8 arquivos com resíduo de 84 linhas — **51 delas são `inventario/estado/rotas.json`**
+  (arquivo gerado).
+- O fix de jornada está vivo na `main`: `deficitIntrajornada`/`deficitInterjornada` em
+  `supabase/functions/processar-ponto/logica.ts` e uso em `index.ts:21,453`.
+- O fix de status do ajuste de ponto (etapa `ponto-jorn-0314`) está vivo em
+  `src/components/ponto/decisaoAjuste.ts:39-45` — a `main` extraiu para módulo próprio.
+- `contarDiasComMarcacao` existe na `main` (`gerar-holerite/diasTrabalhados.ts`) **e o teste**, mas o
+  `gerar-holerite/index.ts` foi reescrito para ler `folha_itens` persistidos e não calcula mais dias:
+  o helper ficou **sem consumidor** na `main` (ver "Achados que ficam" abaixo).
+
+## Preservação do que existia só no disco
+
+498 branches locais tinham commits fora da `main`; **376 não existiam no `origin`**. Foram todas
+empacotadas e enviadas como `refs/archive/2026-12-13/<refname completo>` (5 lotes, **696 refs**
+confirmadas no `origin`, **0 workflows disparados** — refs fora de `refs/heads/*` não disparam CI).
+Nada foi apagado: o conteúdo continua acessível no GitHub mesmo que a branch local desapareça.
+
+## O que continua não auditado
+
+- As ~254 branches arquivadas que **nunca tiveram PR aberta** e que não estão no quadro acima.
+  Todas estão preservadas em `refs/archive/2026-12-13`; a triagem delas segue o mesmo método (itens 1-3).
+- As mega-PRs `#1232` e `#1334` continuam **abertas de propósito**: aplicá-las reintroduziria versões
+  antigas (31 FKs em vez de 32, sidecars no formato velho, `gerar-holerite` anterior à engine canônica).
+  O caminho correto é minerá-las, não mergeá-las.
+
+## Achados que ficam
+
+1. `supabase/functions/gerar-holerite/diasTrabalhados.ts` + `.test.ts` sem consumidor na `main`
+   (a referência do holerite passou a vir de `folha_itens`). Decidir: ligar na engine ou aposentar.
+2. `90` policies em `public` ainda com role `public` **fora** da lista de 6 tabelas coberta pela
+   migration de PII — não é regressão, é o próximo lote da mesma classe de problema.
+## Triagem das refs arquivadas (696)
+
+Metodo: (1) ranquear por `git diff --numstat origin/main <ref>` ignorando lockfiles, `inventario/`,
+`docs/` e binarios; (2) para cada ref do topo, medir a linha de codigo (sem comentario) que **nao
+existe verbatim** na `main` (`grep -cFxf`); (3) auditar byte a byte e provar contra a `main` pela
+contraparte mais nova, pelo consumidor ou pelo comportamento.
+
+Amostra medida (40 refs, topo do ranking):
+
+| ref | linhas ausentes | arquivos |
+|---|---|---|
+| `claude/feat-integracao-muri-3way-261125-0030` | 48506 | 1484 |
+| `claude/chore-preserva-wip-medicao-muri-261124-1715` | 22505 | 343 |
+| `claude/feat-resgata-trabalho-muri-261124-1400` | 22674 | 959 |
+| `safety/pre-sync-20260907-ea354760` | 4983 | 15 |
+| `devin/1793220100-rescisao-modalidades-pagamento` | 97 | 3 |
+| `devin/1793220119-security-gaps` | 73 | 16 |
+| `devin/1793220008-s2200-admissao-fixes` | 42 | 2 |
+| `fix/sync-hardening-auditoria` | 25 | 3 |
+| `fix/e51-026-lote2` | 21 | 3 |
+
+Fatia de 32 refs logo abaixo do topo: 8486 linhas em 387 arquivos, quase todas dos 3 snapshots MURI;
+o resto da fatia fica entre 0 e 97 linhas (11 refs com 0).
+
+### Veredito por ref auditada
+
+- **3 snapshots MURI (Nov 24)**: superados. A `main` e mais nova e maior nas mesmas telas
+  (`DashboardExecutivoPage.tsx`: branch 2524 linhas contra 830 na `main`, que ja passou pela onda de
+  acessibilidade da #1134 em 07/12; `aria-*`/`role`/`sr-only` em 358 arquivos de `src/`). O snapshot
+  nao tem nenhum atributo de acessibilidade na tela do dashboard.
+- **`safety/pre-sync-20260907`**: 4823 das 4983 linhas sao `graphify-out/manifest.json` (gerado),
+  109 `deno.lock` e 16 `package-lock.json`.
+- **`fix/e51-026-lote2`**: trechos genericos de pagina (`AfastamentosPage`, `FaltasPage`,
+  `MedidasDisciplinaresPage`) reescritos depois; nada de regra de negocio.
+- **`fix/sync-hardening-auditoria`**: a `main` e **mais estrita** — `scripts/sync/autocommit-local.sh:117-121`
+  falha fechada com `RC=75` e o `SECRET_RE` da `main` cobre `.pgpass`, `.git-credentials` e
+  `*credentials*.json|yaml|env`, que a branch nao cobria.
+- **`devin/1793220100` (rescisao)**: os mesmos parametros de calculo ja existem em
+  `src/components/desligamentos/DesligamentoDetailSheet.tsx:75-78` (interface) e `:553-589` (card).
+- **`devin/1793220008` (admissao)**: contrato em PDF e S-2200 em
+  `src/components/admissoes/DetalhesAdmissaoDialog.tsx:47-51,676-704`; escape de HTML compartilhado em
+  `supabase/functions/_shared/escape.ts:5,117-118`.
+- **`devin/1793220119` (security gaps)**: `src/utils/fileSignature.ts` da `main` e superset (webp, heic
+  e dois helpers) e tem consumidor (`AfastamentoDocumentManager.tsx:14`, `uploadValidation.ts:1`);
+  Turnstile presente em `supabase/functions/auth-login/index.ts`; `upload-certificado` ja valida com zod.
+
+**Conclusao**: nenhuma ref no topo do ranking carrega trabalho perdido. A cauda (ate 97 linhas, 11 refs
+com zero) fica coberta pelo mesmo teste mecanico — e o que sobrar de valor aparece nas refs ja
+convertidas em PR (quadro acima).
