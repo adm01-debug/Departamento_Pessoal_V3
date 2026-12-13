@@ -50,6 +50,8 @@ import { CampaignWizard } from '@/components/premiacoes/CampaignWizard';
 import { CampanhaTabela } from '@/components/premiacoes/CampanhaTabela';
 import { CampanhaLateral } from '@/components/premiacoes/CampanhaLateral';
 import { CampanhaDetalhesDialog } from '@/components/premiacoes/CampanhaDetalhesDialog';
+import { PainelAuditoriaRoi } from '@/components/premiacoes/PainelAuditoriaRoi';
+import { PagamentosDialogs } from '@/components/premiacoes/PagamentosDialogs';
 import { Indicador } from '@/components/premiacoes/IndicadorPremiacoes';
 import { PagamentosTab } from '@/components/premiacoes/PagamentosTab';
 import { AuditoriaTab } from '@/components/premiacoes/AuditoriaTab';
@@ -252,12 +254,58 @@ export default function PremiacoesPage() {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir rascunho.')),
   });
 
-  const handleExport = async (format: 'csv' | 'pdf') => {
+  // Filtros do Painel Gerencial de Auditoria & ROI, aba Auditoria. Vivem na
+  // PÁGINA porque a exportação (que já existia) usa os mesmos critérios.
+  const [painelPeriodo, setPainelPeriodo] = React.useState('');
+  const [painelCampanha, setPainelCampanha] = React.useState('');
+  const [painelStatus, setPainelStatus] = React.useState('');
+  // Histórico de um pagamento aberto a partir do painel: é o MESMO diálogo da
+  // aba Pagamentos (PagamentosDialogs), não uma segunda tela de histórico.
+  const [pagamentoHistorico, setPagamentoHistorico] = React.useState<PagamentoHub | null>(null);
+
+  /**
+   * Linhas do painel gerencial: os pagamentos REAIS da empresa, recortados por
+   * período (`data_pagamento`), campanha e status. O domínio de premiações não
+   * tem dimensão de "unidade" na tabela de pagamentos, então o recorte
+   * gerencial que existe de verdade é por campanha — os selects listam apenas
+   * valores vindos dos dados carregados, nunca opções fixas.
+   */
+  const pagamentosPainel = React.useMemo(
+    () =>
+      pagamentos.filter((p) => {
+        if (painelPeriodo === PERIODO_SEM_DATA) {
+          if (p.data_pagamento) return false;
+        } else if (painelPeriodo && p.data_pagamento?.slice(0, 7) !== painelPeriodo) {
+          return false;
+        }
+        if (painelCampanha && p.campanha_id !== painelCampanha) return false;
+        if (painelStatus && p.status !== painelStatus) return false;
+        return true;
+      }),
+    [pagamentos, painelPeriodo, painelCampanha, painelStatus]
+  );
+
+  const campanhasPainel = React.useMemo(() => {
+    const ids = new Set(pagamentos.map((p) => p.campanha_id).filter(Boolean));
+    return campanhas
+      .filter((c) => ids.has(c.id))
+      .map((c) => ({ valor: c.id, label: c.nome }))
+      .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+  }, [pagamentos, campanhas]);
+
+  const statusPainel = React.useMemo(
+    () => [...new Set(pagamentos.map((p) => p.status).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    [pagamentos]
+  );
+  /** `periodoExplicito` vem do Painel Gerencial (aba Auditoria): o mesmo
+   *  export, recortado pelo filtro que a pessoa está vendo na tela. */
+  const handleExport = async (format: 'csv' | 'pdf', periodoExplicito?: string) => {
+    const periodoExport = periodoExplicito || periodoEfetivo;
     toast.promise(
       (async () => {
         const pagamentos = (await premiacoesService.exportarRelatorio({
           empresaId: empresaAtual?.id,
-          periodo: periodoEfetivo || undefined,
+          periodo: periodoExport || undefined,
         })) as {
           valor_aprovado?: number | null;
           valor_folha_real?: number | null;
@@ -291,7 +339,7 @@ export default function PremiacoesPage() {
         }
       })(),
       {
-        loading: `Gerando relatório ${format.toUpperCase()}${periodoEfetivo ? ' do período selecionado' : ''}...`,
+        loading: `Gerando relatório ${format.toUpperCase()}${periodoExport ? ' do período selecionado' : ''}...`,
         success: 'Relatório gerado e baixado com sucesso!',
         error: 'Erro ao gerar relatório.',
       }
@@ -767,6 +815,20 @@ export default function PremiacoesPage() {
             </TabsContent>
 
             <TabsContent value="auditoria" className="space-y-6">
+              <PainelAuditoriaRoi
+                pagamentos={pagamentosPainel}
+                periodoFiltro={painelPeriodo}
+                campanhaFiltro={painelCampanha}
+                statusFiltro={painelStatus}
+                onPeriodoFiltroChange={setPainelPeriodo}
+                onCampanhaFiltroChange={setPainelCampanha}
+                onStatusFiltroChange={setPainelStatus}
+                periodos={periodosDisponiveis.map(([ym, label]) => ({ valor: ym, label }))}
+                campanhas={campanhasPainel}
+                statusOpcoes={statusPainel}
+                onExportar={(formato) => void handleExport(formato, painelPeriodo)}
+                onVerHistorico={setPagamentoHistorico}
+              />
               <AuditoriaTab
                 auditoria={auditoriaHub}
                 pagamentos={pagamentosHub}
@@ -779,6 +841,17 @@ export default function PremiacoesPage() {
             </TabsContent>
           </Tabs>
         </EntradaPresenca>
+
+        <PagamentosDialogs
+          aprovacao={null}
+          onFecharAprovacao={() => undefined}
+          onConfirmarAprovacao={() => undefined}
+          conciliacao={null}
+          onFecharConciliacao={() => undefined}
+          onConfirmarConciliacao={() => undefined}
+          detalhes={pagamentoHistorico}
+          onFecharDetalhes={() => setPagamentoHistorico(null)}
+        />
 
         {podeGerirCampanhas && (
           <CampaignWizard isOpen={isWizardOpen} onClose={() => setIsWizardOpen(false)} empresaId={empresaAtual?.id} />
