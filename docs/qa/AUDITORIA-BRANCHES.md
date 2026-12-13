@@ -90,8 +90,10 @@ Nada foi apagado: o conteúdo continua acessível no GitHub mesmo que a branch l
 
 ## Achados que ficam
 
-1. `supabase/functions/gerar-holerite/diasTrabalhados.ts` + `.test.ts` sem consumidor na `main`
-   (a referência do holerite passou a vir de `folha_itens`). Decidir: ligar na engine ou aposentar.
+1. ~~`supabase/functions/gerar-holerite/diasTrabalhados.ts` + `.test.ts` sem consumidor~~
+   **NAO PROCEDE (conferido em 13/12)**: `gerar-holerite/index.ts:9` importa `contarDiasComMarcacao`,
+   chama em `:152` e passa o resultado para `montarHolerite` em `:154`; `montar.ts:88` usa o valor
+   como referencia do salario. O modulo esta ligado na engine e tem teste proprio (`diasTrabalhados.test.ts`).
 2. ~~`90` policies em `public` ainda com role `public`~~ **RESOLVIDO e medido em 13/12**: 0 policies
    com role `public`, 690 em `authenticated`, 1 em `anon`, e 0 tabelas com `SELECT` para `anon`. A
    migration `20261214140000` já está efetiva em produção; falta apenas o lançamento no ledger.
