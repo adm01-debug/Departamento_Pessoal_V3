@@ -3,6 +3,7 @@ import type { OrigemRanking } from './analyticsComum';
 import { AnalyticsPainel } from './AnalyticsPainel';
 import { PreenchimentoBarraAnalytics } from './barraProgressoAnalytics';
 import { GRADIENTES_ORIGEM, TRILHA_BARRA_INLINE } from './analyticsVisual';
+import { LogotipoGupy, LogotipoIndeed, LogotipoLinkedin, type LogotipoOrigem } from './OrigemLogotipo';
 import { useEntradaCardConcluida } from '@/hooks/useEntradaCardConcluida';
 import { useMovimentoReduzido } from '@/lib/motionMode';
 
@@ -68,6 +69,23 @@ function iconeDaOrigem(origem: string): LucideIcon {
   return ICONES_ORIGEM.find((item) => chave.includes(item.chave))?.icone ?? Tag;
 }
 
+/**
+ * MARCAS DAS ORIGENS ? mapa chave normalizada ? componente de `OrigemLogotipo`.
+ * O mapa mora aqui (e n?o l? dentro) porque aquele arquivo s? exporta
+ * componentes, pela regra `react-refresh/only-export-components`. Origem sem
+ * marca conhecida continua no ?cone gen?rico de `iconeDaOrigem`.
+ */
+const LOGOTIPOS_ORIGEM: { chave: string; logotipo: LogotipoOrigem }[] = [
+  { chave: 'linkedin', logotipo: LogotipoLinkedin },
+  { chave: 'indeed', logotipo: LogotipoIndeed },
+  { chave: 'gupy', logotipo: LogotipoGupy },
+];
+
+function logotipoDaOrigem(origem: string): LogotipoOrigem | null {
+  const chave = normalizar(origem);
+  return LOGOTIPOS_ORIGEM.find((item) => chave.includes(item.chave))?.logotipo ?? null;
+}
+
 export function AnalyticsOrigens({ origens, index }: { origens: OrigemRanking[]; index: number }) {
   // A barra só começa a crescer quando a entrada do card terminou (régua global).
   const { entradaConcluida } = useEntradaCardConcluida(index);
@@ -98,6 +116,7 @@ export function AnalyticsOrigens({ origens, index }: { origens: OrigemRanking[];
         <ol className="space-y-2.5" aria-label="Ranking de origens de candidatos">
           {origens.map((origem, indice) => {
             const token = PALETA_ORIGENS[indice % PALETA_ORIGENS.length];
+            const Logotipo = logotipoDaOrigem(origem.origem);
             const Icone = iconeDaOrigem(origem.origem);
             return (
               <li key={origem.origem} className="min-w-0">
@@ -110,7 +129,7 @@ export function AnalyticsOrigens({ origens, index }: { origens: OrigemRanking[];
                       borderColor: `hsl(var(--${token}) / 0.28)`,
                     }}
                   >
-                    <Icone className="h-3 w-3" aria-hidden />
+                    {Logotipo ? <Logotipo className="h-3.5 w-3.5" /> : <Icone className="h-3 w-3" aria-hidden />}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-[11.5px] text-foreground/85" title={origem.origem}>
                     {origem.origem}
