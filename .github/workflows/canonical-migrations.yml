@@ -634,7 +634,9 @@ jobs:
                       20261212050000_colaboradores_adicionais_risco.sql \
                       20261214140000_rls_escopo_authenticated.sql \
                       20261214150000_revoke_anon_public.sql \
-                      20261214160000_folha_recursao_policies.sql
+                      20261214160000_folha_recursao_policies.sql \
+                      20261215090000_colaboradores_publicos_view.sql \
+                      20261215093000_status_checks_lote1.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
