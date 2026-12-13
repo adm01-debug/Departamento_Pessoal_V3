@@ -17,7 +17,9 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { aliquotaEfetiva, calcularRescisao, fmt, type RescisaoResult } from '@/utils/rescisaoCalc';
-import { LABEL_ORIGEM_CALCULO, formatarMomentoCalculo, gerarPDFRescisao } from '@/utils/rescisaoPDF';
+import { LABEL_ORIGEM_CALCULO, gerarPDFRescisao } from '@/utils/rescisaoPDF';
+import { ResultadoRescisao } from '@/components/calculadoraRescisao/ResultadoRescisao';
+import type { HistoricoCalculo } from '@/components/calculadoraRescisao/rescisaoView';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -148,6 +150,27 @@ export default function CalculadoraRescisaoPage() {
   // estado, e sem isto a tela e o TRCT não dizem de onde veio o número — uma
   // homologação feita com a regra "errada" não deixava rastro.
   const [origemCalculo, setOrigemCalculo] = useState<'local' | 'servidor' | null>(null);
+  /**
+   * Histórico da SESSÃO para a aba "Histórico" do painel de resultado (etapa
+   * 309): um registro por cálculo disparado nesta tela. Não substitui nem
+   * duplica `historico_rescisoes` — a gravação persistida continua sendo a do
+   * botão "Salvar simulação". Entra sempre pela mesma função, para que os dois
+   * motores (local e servidor) alimentem a aba do mesmo jeito.
+   */
+  const [historicoCalculos, setHistoricoCalculos] = useState<HistoricoCalculo[]>([]);
+  const registrarCalculo = useCallback((res: RescisaoResult) => {
+    setResult(res);
+    setHistoricoCalculos((p) => [
+      ...p,
+      {
+        id: `${res.timestamp}-${p.length}`,
+        timestamp: res.timestamp,
+        nome: form.nomeColaborador || '—',
+        tipo: form.tipo,
+        totalLiquido: res.totalLiquido,
+      },
+    ]);
+  }, [form.nomeColaborador, form.tipo]);
 
   /**
    * Desfaz um import errado: limpa só o que o import preencheu e zera o
@@ -285,7 +308,7 @@ export default function CalculadoraRescisaoPage() {
 
       const data = result;
       if (data?.resultado) {
-        setResult(data.resultado);
+        registrarCalculo(data.resultado as RescisaoResult);
         setOrigemCalculo('servidor');
         toast.success('Rescisão calculada no servidor!');
       } else {
@@ -330,10 +353,10 @@ export default function CalculadoraRescisaoPage() {
       return;
     }
 
-    setResult(result);
+    registrarCalculo(result);
     setOrigemCalculo('local');
     toast.success('Rescisão calculada com sucesso!');
-  }, [form, validarForm]);
+  }, [form, validarForm, registrarCalculo]);
 
   const salvarHistorico = useCallback(async () => {
     if (!result || !user || !empresaAtual) return;
@@ -805,207 +828,32 @@ export default function CalculadoraRescisaoPage() {
             </CardContent>
           </Card>
 
-          {/* Result */}
-          <div className="space-y-4">
-            {result ? (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                <Card className="border-border/30 rounded-2xl">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base font-display">Resultado da Rescisão</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <div className="space-y-2">
-                      <p className="text-xs font-display font-semibold text-success">PROVENTOS</p>
-                      {(
-                        [
-                          ['Saldo de Salário', `${result.diasTrabalhados} dias`, result.saldoSalario],
-                          ['Aviso Prévio Indenizado', `${result.diasAviso} dias`, result.avisoIndenizado],
-                          ['Férias Vencidas', '', result.feriasVencidas],
-                          ['Férias Proporcionais', `${result.mesesFerias}/12`, result.feriasProporcionais],
-                          ['1/3 Constitucional', '', result.tercoFerias],
-                          ['13º Proporcional', `${result.meses13}/12`, result.decimoTerceiro],
-                          ['Indenização Art. 479 (contrato a prazo)', '', result.indenizacaoArt479],
-                          ['Multa Art. 477 §8º (pagamento em atraso)', '', result.multa477],
-                        ] as [string, string, number][]
-                      ).map(([label, ref, val]) => (
-                        <div key={label} className="flex justify-between text-xs font-body">
-                          <span>{label}</span>
-                          <span className="text-muted-foreground">{ref}</span>
-                          <span className="font-medium">R$ {fmt(val)}</span>
-                        </div>
-                      ))}
-                      <div className="flex justify-between text-xs font-display font-bold border-t border-border/30 pt-1">
-                        <span>Total Proventos</span>
-                        <span className="text-success">R$ {fmt(result.totalProventos)}</span>
-                      </div>
-                    </div>
-
-                    <Separator />
-
-                    <div className="space-y-2">
-                      <p className="text-xs font-display font-semibold text-destructive">DESCONTOS</p>
-                      {(
-                        [
-                          ['INSS', result.inss],
-                          ['IRRF', result.irrf],
-                          ['Aviso prévio não cumprido (Art. 487 §2º)', result.descontoAvisoPrevio],
-                          ['Indenização Art. 480 (contrato a prazo)', result.indenizacaoArt480],
-                        ] as [string, number][]
-                      ).map(([label, val]) => (
-                        <div key={label} className="flex justify-between text-xs font-body">
-                          <span>{label}</span>
-                          <span className="font-medium text-destructive">R$ {fmt(val)}</span>
-                        </div>
-                      ))}
-                      <div className="flex justify-between text-xs font-display font-bold border-t border-border/30 pt-1">
-                        <span>Total Descontos</span>
-                        <span className="text-destructive">R$ {fmt(result.totalDescontos)}</span>
-                      </div>
-                    </div>
-
-                    <Separator />
-
-                    <div className="space-y-2">
-                      <p className="text-xs font-display font-semibold text-info">FGTS</p>
-                      <div className="flex justify-between text-xs font-body">
-                        <span>FGTS sobre Rescisão</span>
-                        <span>R$ {fmt(result.fgtsRescisao)}</span>
-                      </div>
-                      <div className="flex justify-between text-xs font-body">
-                        <span>Multa FGTS (GRRF — fora do líquido)</span>
-                        <span className="font-medium text-info">R$ {fmt(result.multaFGTS)}</span>
-                      </div>
-                      <div className="flex justify-between text-xs font-body">
-                        <span>Saque FGTS permitido</span>
-                        <span>{Math.round(result.fgtsSaquePercentual * 100)}%</span>
-                      </div>
-                    </div>
-
-                    {/* Memória de cálculo: sobre quanto cada encargo incidiu e
-                        qual foi a alíquota EFETIVA. Vem pronta do motor
-                        (`rescisaoCalc.ts`), nunca derivada aqui — INSS e IRRF
-                        incidem em duas parcelas separadas e a multa do FGTS
-                        soma o FGTS da rescisão ao saldo informado. Ausente em
-                        rescisão gravada antes dessa memória existir. */}
-                    {result.basesCalculo?.length ? (
-                      <>
-                        <Separator />
-                        <div className="space-y-2">
-                          <p className="text-xs font-display font-semibold text-muted-foreground">BASE DE CÁLCULO</p>
-                          {result.basesCalculo.map((linha) => (
-                            <div key={linha.descricao} className="flex justify-between gap-2 text-xs font-body">
-                              <span className="text-muted-foreground">{linha.descricao}</span>
-                              <span className="text-numeric whitespace-nowrap">
-                                R$ {fmt(linha.base)} → R$ {fmt(linha.encargo)}
-                                <span className="ml-1 text-muted-foreground">({fmt(aliquotaEfetiva(linha))}%)</span>
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </>
-                    ) : null}
-
-                    <Separator />
-
-                    <div className="space-y-2">
-                      <p className="text-xs font-display font-semibold text-info">SEGURO-DESEMPREGO (informativo)</p>
-                      <div className="flex justify-between text-xs font-body">
-                        <span>Elegível</span>
-                        <span>{result.seguroDesemprego.elegivel ? 'Sim' : 'Não'}</span>
-                      </div>
-                      {result.seguroDesemprego.elegivel && (
-                        <div className="flex justify-between text-xs font-body">
-                          <span>Parcelas estimadas</span>
-                          <span>
-                            {result.seguroDesemprego.parcelas} × R$ {fmt(result.seguroDesemprego.valorParcela)}
-                          </span>
-                        </div>
-                      )}
-                      {result.seguroDesemprego.observacao && (
-                        <p className="text-[11px] text-muted-foreground font-body">
-                          {result.seguroDesemprego.observacao}
-                        </p>
-                      )}
-                    </div>
-
-                    <Separator />
-
-                    {result.saldoDevedor > 0 && (
-                      <div className="flex justify-between text-xs font-body text-destructive">
-                        <span>Saldo devedor do empregado (Art. 480)</span>
-                        <span className="font-medium">R$ {fmt(result.saldoDevedor)}</span>
-                      </div>
-                    )}
-
-                    <div className="bg-primary/5 rounded-xl p-3">
-                      <div className="flex justify-between font-display font-bold">
-                        <span>VALOR LÍQUIDO</span>
-                        <span className="text-lg text-primary">R$ {fmt(result.totalLiquido)}</span>
-                      </div>
-                    </div>
-
-                    {/* Procedência do número em cena. O motor já produz
-                        `timestamp` e `assinaturaDigital` (rescisaoCalc.ts) e a
-                        tela os descartava: o usuário gerava o TRCT sem saber de
-                        quando era o cálculo nem se ele estava assinado. */}
-                    <div className="space-y-1 rounded-xl border border-border/40 p-3">
-                      <p className="text-xs font-display font-semibold text-muted-foreground">PROCEDÊNCIA</p>
-                      <div className="flex justify-between text-xs font-body">
-                        <span className="text-muted-foreground">Calculado em</span>
-                        <span className="text-numeric">{formatarMomentoCalculo(result.timestamp)}</span>
-                      </div>
-                      <div className="flex justify-between text-xs font-body">
-                        <span className="text-muted-foreground">Motor</span>
-                        <span>{origemCalculo ? LABEL_ORIGEM_CALCULO[origemCalculo] : 'não registrado'}</span>
-                      </div>
-                      <div className="flex justify-between text-xs font-body">
-                        <span className="text-muted-foreground">Assinatura digital</span>
-                        <span className={result.assinaturaDigital ? 'text-numeric' : 'text-destructive font-medium'}>
-                          {result.assinaturaDigital ? `${result.assinaturaDigital.slice(0, 16)}…` : 'ausente'}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-2">
-                      <Button
-                        onClick={() => {
-                          gerarPDFRescisao(form, result, undefined, origemCalculo ?? undefined);
-                          // Trilha LGPD — o TRCT carrega dados rescisórios do colaborador.
-                          void registrarAcessoPII('rescisoes', 'export', {
-                            empresaId: empresaAtual?.id,
-                            registroId: selectedColabId ?? null,
-                          });
-                        }}
-                        className="flex-1 rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
-                      >
-                        <Download className="h-4 w-4 mr-2" />
-                        Gerar TRCT (PDF)
-                      </Button>
-                      <Button
-                        onClick={salvarHistorico}
-                        disabled={saving}
-                        variant="outline"
-                        className="rounded-xl font-body"
-                      >
-                        <Save className="h-4 w-4 mr-2" />
-                        {saving ? 'Salvando...' : 'Salvar'}
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ) : (
-              <Card className="border-border/30 rounded-2xl">
-                <CardContent className="py-16 text-center">
-                  <Calculator className="h-12 w-12 text-muted-foreground/30 mx-auto mb-3" />
-                  <p className="text-muted-foreground font-body">Preencha os dados e clique em Calcular</p>
-                  <p className="text-xs text-muted-foreground/60 font-body mt-1">
-                    Cálculos baseados nas tabelas INSS/IRRF 2026
-                  </p>
-                </CardContent>
-              </Card>
-            )}
-          </div>
+          {/**
+           * Painel de resultado em abas (etapa 309): o bloco de leitura que a
+           * página trazia em cartão único virou o ResultadoRescisao — KPI no
+           * topo, abas Demonstrativo · Resumo · Base de cálculo · Histórico e
+           * o estado de aguardo explicativo. Recebe o resultado PRONTO e os
+           * handlers da própria página: não calcula nem grava nada, e a
+           * procedência (momento + assinatura + origem do motor) continua
+           * aparecendo no rodapé do painel.
+           */}
+          <ResultadoRescisao
+            result={result}
+            form={{ ...form, departamento: colabImportado?.departamento ?? '' }}
+            mecanismo={origemCalculo === 'servidor' ? 'servidor' : 'local'}
+            historico={historicoCalculos}
+            saving={saving}
+            onSalvar={salvarHistorico}
+            onGerarPDF={() => {
+              if (!result) return;
+              gerarPDFRescisao(form, result, undefined, origemCalculo ?? undefined);
+              // Trilha LGPD — o TRCT carrega dados rescisórios do colaborador.
+              void registrarAcessoPII('rescisoes', 'export', {
+                empresaId: empresaAtual?.id,
+                registroId: selectedColabId ?? null,
+              });
+            }}
+          />
         </div>
 
         {/* Histórico — a contraparte de leitura do botão "Salvar". */}
