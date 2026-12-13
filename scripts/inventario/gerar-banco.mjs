@@ -192,9 +192,15 @@ export function conferirOrigem(dado, tabelasTypes, versoesRepo = null) {
   return { ...origem, ledger_conferido: true, ledger_registros: registros, migrations_no_repo: versoesRepo.length };
 }
 
-/** Versoes (prefixo numerico) dos .sql de supabase/migrations/ (so o nivel de cima). */
+/**
+ * Versoes (prefixo numerico) dos .sql de supabase/migrations/ (so o nivel de cima).
+ * Sidecar `<nome>.verify.sql` nao e migration: ele nunca entra no ledger. Contado,
+ * duplicava a versao da propria migration e inflava a contagem do repo (1484 em vez
+ * de 1286 em 13/12), estourando a tolerancia de 10% de conferirOrigem — o inventario
+ * semanal reprovava dizendo que o canonico "nao parece ser do banco canonico".
+ */
 export const versoesDoRepo = (raiz) => fs.readdirSync(path.join(raiz, 'supabase/migrations'))
-  .filter((f) => /^\d+_.*\.sql$/.test(f)).map((f) => f.split('_')[0]);
+  .filter((f) => /^\d+_.*\.sql$/.test(f) && !f.endsWith('.verify.sql')).map((f) => f.split('_')[0]);
 
 /** Edge functions do repo (pastas com index.ts, sem _shared). */
 export function edgesNoRepo(raiz) {
