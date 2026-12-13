@@ -163,3 +163,18 @@ O wrapper INVOKER que aparecia na leitura anterior era a outra sobrecarga; a exe
 funcionam a partir do insert do colaborador. Nada quebra o registro da batida.
 Observação de uso, não defeito: `security_alerts` tem 0 linhas e `batidas_ponto` tem 1 linha — o limiar de
 1000 km/h nunca foi atingido porque o módulo quase não tem batida em produção.
+### Integridade medida em produção (14/12, somente leitura)
+
+- **RPCs**: as 121 funções chamadas por `src/**` via `.rpc(...)` **existem todas** em `public` — zero 404 no clique.
+- **Tabelas**: 0 tabelas de `public` sem RLS. As 23 tabelas com RLS ligado e **zero policies** são todas de
+  uso interno por `service_role` (`outbox`, `evento_inbox`, `evento_destinos`, `outbox_entregas`,
+  `report_dispatch_attempts`, `colaboradores_pin*`, `cnab_sequencias`, `medidas_ciencia_tokens`,
+  `training_image_requests`/`_settings`, `ninebox_permissoes_homologacao`, `pii_access_alerts`,
+  `qa148_backfill_log`, `dp_audit_log_*`); nenhuma é lida pelo front — `git grep` em `src/**` retorna 0.
+- **Policies `{public}`** (90): as 47 que não citam identidade no `qual` são INSERT (o filtro está no
+  `with_check`, sempre com `auth.uid()`/`is_admin`/vínculo) ou leitura de catálogo liberada a autenticado
+  (`auth.role() = 'authenticated'`). O ramo `empresa_id IS NULL OR pertence_a_empresa(...)` dessas policies
+  permitiria a `anon` ver linhas globais, mas **medido: 0 linhas com `empresa_id` NULL** em todas as 14
+  tabelas afetadas. Sem vazamento hoje; o ramo é dívida latente, não incidente.
+- **Páginas**: as 176 páginas de `src/pages` têm referência em `src` — nenhuma tela pronta e não ligada.
+- **Ponto**: `batidas_ponto` tem 1 linha e `security_alerts` 0 — o módulo quase não tem uso em produção.
