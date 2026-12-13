@@ -293,3 +293,37 @@ e o documento de acompanhamento a lista como pendente para sempre. É 1 linha no
 **Bloqueio:** a #1574 (outra sessão) já altera `.github/workflows/canonical-migrations.yml` e as
 migrations `20261214*`; abrir PR concorrente no mesmo arquivo é colisão. A inclusão entra depois da
 #1574, junto da #1570 (que inclui `20261211190000_replay_atomic_rate_limit_rpc` no mesmo lote).
+
+## Auditoria objeto-a-objeto das migrations antigas (13/12)
+
+Complemento da classificação por arquivo: em vez de julgar o arquivo, foi medido o **objeto** que
+ele declara. Foram lidas 720 migrations anteriores ao corte canônico (`001`-`007`, `20251228*`,
+`20260509`, `202607/202608/202609`, `20260730`) e extraídos os `CREATE TABLE / VIEW / FUNCTION`.
+
+| tipo | declarados | ausentes em produção |
+| --- | --- | --- |
+| tabela | 166 | 45 |
+| view (inclui materializada) | 44 | 9 |
+| função | 330 | 61 |
+
+A ausência, em si, **não é gap**: o schema evoluiu e os nomes antigos foram substituídos
+(`atrasos` -> `faltas`/`ausencias`, `folha_pagamento` -> `folhas_pagamento`, `rubricas` ->
+`rubricas_folha`, `sst_epis` -> `epis`, `ponto_registros` -> `registros_ponto`, `feriados_brasileiros`
+-> `feriados`). O teste que importa é **existir consumidor de código** para o objeto ausente.
+
+Foi feita a varredura de referência de código (`src/`, `supabase/functions/`, `scripts/`, `e2e/`) para
+cada um dos 115 objetos ausentes. **Nenhum tem consumidor funcional** — os acertos são todos de uma
+destas três classes, verificados arquivo por arquivo:
+
+| classe | exemplo medido | por que não é regressão |
+| --- | --- | --- |
+| rótulo/telemetria em string | `registrarAcessoPII('ponto_registros', ...)` em `GestaoRegistrosPonto.tsx:187` | o texto é rótulo de auditoria; a query real usa `.from('registros_ponto')` (`:60,95`) |
+| comentário que documenta a remoção | `encryptionService.ts:18` cita `encrypt_pii`/`decrypt_pii`/`hash_pii` | o próprio comentário diz que as RPCs **não existem** e o serviço usa pgcrypto |
+| tipo gerado desatualizado | `types.ts` lista `seal_enforce`, `empresa_do_colaborador`, `get_user_empresa_ids`, `candidatura_na_minha_empresa` | **0 chamadas** de `rpc()` para as quatro em todo o código; sobra só o tipo, sem efeito em runtime |
+
+Os 61 `update_*_updated_at` ausentes são triggers das tabelas antigas (que também não existem) — carga
+morta arrastada do schema de 2025, sem chamador.
+
+**Conclusão:** nenhuma funcionalidade está quebrada por objeto ausente de migration antiga. O que resta
+é cosmético e de baixo risco: `src/integrations/supabase/types.ts` ainda lista 4 RPCs inexistentes
+(regenerar os tipos resolve; nenhum código depende delas).
