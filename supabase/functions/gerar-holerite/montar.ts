@@ -75,16 +75,25 @@ function escolher(espelho: number | null | undefined, item: number | null | unde
   return positivo(espelho) ?? arredondar2(Number(item ?? 0));
 }
 
+/** Rubrica de salário base: '1000' no motor atual, '001' nas folhas legadas. */
+const CODIGOS_SALARIO_BASE = new Set(['1000', '001']);
+
 export function montarHolerite(
   item: ItemFolhaPersistido,
   espelho?: EspelhoHolerite | null,
+  /** Dias distintos com marcação na competência (diasTrabalhados.ts). */
+  diasComMarcacao?: number | null,
 ): DocumentoHolerite {
   const eventos = (item.detalhes?.detalheEventos ?? []).filter((e) => Number(e.valor ?? 0) > 0);
+  const referenciaSalario = Number(diasComMarcacao) > 0 ? Math.trunc(Number(diasComMarcacao)) : null;
 
   const paraLinha = (e: EventoPersistido, tipo: 'provento' | 'desconto'): LinhaHolerite => ({
     codigo: e.codigo || (tipo === 'provento' ? '001' : '5018'),
     descricao: e.descricao || (tipo === 'provento' ? 'Provento' : 'Desconto'),
-    referencia: null,
+    // Referência do holerite é dia, não batida: quatro batidas no mesmo dia
+    // contavam quatro dias (folha-paga-0335). Só o salário base carrega a
+    // referência; as demais rubricas são valor (horas, % ou cota).
+    referencia: CODIGOS_SALARIO_BASE.has(e.codigo ?? '') ? referenciaSalario : null,
     valor: arredondar2(Number(e.valor ?? 0)),
   });
 
@@ -121,6 +130,9 @@ export function montarHolerite(
 }
 
 /** Compatibilidade: chamadas sem espelho (folha anterior à tabela `holerites`). */
-export function montarHoleriteDoItem(item: ItemFolhaPersistido): DocumentoHolerite {
-  return montarHolerite(item, null);
+export function montarHoleriteDoItem(
+  item: ItemFolhaPersistido,
+  diasComMarcacao?: number | null,
+): DocumentoHolerite {
+  return montarHolerite(item, null, diasComMarcacao);
 }

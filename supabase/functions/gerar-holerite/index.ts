@@ -6,6 +6,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireSelfOrRh } from '../_shared/authz.ts';
 import { montarHolerite, type EspelhoHolerite, type ItemFolhaPersistido } from './montar.ts';
+import { contarDiasComMarcacao } from './diasTrabalhados.ts';
 
 serve(async (req: Request): Promise<Response> => {
   const __pf = handlePreflight(req); if (__pf) return __pf;
@@ -133,7 +134,24 @@ serve(async (req: Request): Promise<Response> => {
     if (espelhoErr) throw espelhoErr;
     espelho = holeriteEspelho as EspelhoHolerite | null;
 
-    const documento = montarHolerite(itemFolha, espelho);
+    // Referência do holerite (folha-paga-0335): dias DISTINTOS com marcação na
+    // competência, não o número de batidas. `registros_ponto` já tem uma linha
+    // por dia; a função conta datas distintas, o que continua correto se algum
+    // dia vier com mais de um registro.
+    const [anoComp, mesComp] = competencia.split('-').map(Number);
+    const primeiroDia = `${competencia}-01`;
+    const ultimoDia = `${competencia}-${String(new Date(Date.UTC(anoComp, mesComp, 0)).getUTCDate()).padStart(2, '0')}`;
+    const { data: pontoRows, error: pontoErr } = await supabase
+      .from('registros_ponto')
+      .select('data')
+      .eq('colaborador_id', colaboradorId)
+      .eq('empresa_id', colaborador.empresa_id)
+      .gte('data', primeiroDia)
+      .lte('data', ultimoDia);
+    if (pontoErr) throw pontoErr;
+    const diasComMarcacao = contarDiasComMarcacao(pontoRows as Array<{ data?: string | null }> | null);
+
+    const documento = montarHolerite(itemFolha, espelho, diasComMarcacao);
 
     const holerite = {
       colaborador: {
