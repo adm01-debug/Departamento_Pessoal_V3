@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: publica no Realtime as tabelas que a aplicacao assina (#1545)",
    "chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)",
    "fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)",
    "chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)",
-   "chore: remove extracao abandonada do formulario de rescisao (#1542)",
-   "chore: remove 11 orfaos superados e documenta a prova (#1540)"
+   "chore: remove extracao abandonada do formulario de rescisao (#1542)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

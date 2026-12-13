@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1a959ededbf04f3cb88fbf6fee89756c65b32be8",
+  "sha": "bea29b6b12b00e18addd7eb2bb395a6de494da8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-13 09:47 UTC",
-  "files_total": 5278,
-  "code_files": 4568,
-  "code_lines": 671793
+  "generated_at": "2026-12-13 14:53 UTC",
+  "files_total": 5280,
+  "code_files": 4570,
+  "code_lines": 671873
  },
  "version": "1.3.2",
- "facts_hash": "5220c654eba89acd",
+ "facts_hash": "daa4628255443b63",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -402,7 +402,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1579,
+   ".sql": 1581,
    ".ts": 1368,
    ".tsx": 1303,
    ".mjs": 285,
@@ -23758,7 +23758,7 @@
      "constraint notificacoes_user_id_fkey FOREIGN KEY (\"user_id\") REFERENCES \"auth\".\"users\"(\"id\") ON DELETE CASCADE"
     ],
     "src": "supabase/rebaseline/20260831_corrected_public.sql",
-    "comment": "",
+    "comment": "Assinada em tempo real por NotificacoesPage/AnalyticsSection (migration 20261214090000).",
     "origin": "migration"
    },
    "notificacoes_admissao": {
@@ -77692,6 +77692,8 @@
    "supabase/migrations/20261213090000_process_audit_log_empresa_id.verify.sql",
    "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.sql",
    "supabase/migrations/20261213100000_revoke_execute_folha_itens_trigger.verify.sql",
+   "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.sql",
+   "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
@@ -95899,7 +95901,8 @@
    "table:grrf": "GRRF (Guia de Recolhimento Rescisório do FGTS). Criado por public.pagar_desligamento só quando há multa de FGTS a recolher (etapa 316).",
    "column:colaboradores.insalubridade_grau": "Grau de insalubridade em percentual do salario minimo (NR-15): 10, 20 ou 40. NULL = sem adicional.",
    "column:colaboradores.periculosidade": "Adicional de periculosidade de 30% do salario base (CLT art. 193).",
-   "column:ponto_espelhos_revogacoes.revogado_por_user_id": "Usuario que revogou. NULL = revogacao automatica sem usuario autenticado (gatilho trg_revogar_espelho_ao_alterar_batida, etapa 308); o motivo registra a causa."
+   "column:ponto_espelhos_revogacoes.revogado_por_user_id": "Usuario que revogou. NULL = revogacao automatica sem usuario autenticado (gatilho trg_revogar_espelho_ao_alterar_batida, etapa 308); o motivo registra a causa.",
+   "table:notificacoes": "Assinada em tempo real por NotificacoesPage/AnalyticsSection (migration 20261214090000)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -114216,8 +114219,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1500,
-   "lines": 108279,
+   "files": 1502,
+   "lines": 108359,
    "tables": [
     "documentos",
     "pii_access_logs",
@@ -301598,7 +301601,7 @@
    "`ponto_rep_funcionarios.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "413/495 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
+   "412/495 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
   ]
  },
  "manual": [],
@@ -397219,6 +397222,14 @@
    "lines": 79,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.sql": {
+   "path": "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.sql",
+   "lines": 58
+  },
+  "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql": {
+   "path": "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql",
+   "lines": 22
+  },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "lines": 248,
@@ -397656,10 +397667,21 @@
   }
  },
  "git": {
-  "sha": "1a959ededbf04f3cb88fbf6fee89756c65b32be8",
+  "sha": "bea29b6b12b00e18addd7eb2bb395a6de494da8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "bea29b6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix: publica no Realtime as tabelas que a aplicacao assina (#1545)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.sql",
+     "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql"
+    ]
+   },
    {
     "sha": "1a959ed",
     "date": "2026-12-13",
@@ -398018,24 +398040,16 @@
      "supabase/migrations/20261203090000_webhook_entrada_webhook_id.sql",
      "supabase/migrations/20261203090000_webhook_entrada_webhook_id.verify.sql"
     ]
-   },
-   {
-    "sha": "79044d7",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(qa-097): unifica grafia de status nos indices de fila_processamento (#1495)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261212030000_fila_processamento_status_grafia.sql",
-     "supabase/migrations/20261212030000_fila_processamento_status_grafia.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    11
+   ],
+   [
+    ".github/workflows/canonical-migrations.yml",
+    3
    ],
    [
     "docs/auditoria/RESGATE_ORFAOS_2026-12-13.md",
@@ -398046,16 +398060,20 @@
     3
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
-    3
-   ],
-   [
     "supabase/functions/calcular-rescisao/motor.ts",
     2
    ],
    [
     "supabase/functions/calcular-ferias/index.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql",
+    1
    ],
    [
     "scripts/audit-required-checks.mjs",
@@ -398103,14 +398121,6 @@
    ],
    [
     "src/mocks/desligamentosMock.ts",
-    1
-   ],
-   [
-    "src/mocks/feriasPeriodosAquisitivosMock.ts",
-    1
-   ],
-   [
-    "src/mocks/recrutamentoMock.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a959ededbf04f3cb88fbf6fee89756c65b32be8",
+  "commit": "bea29b6b12b00e18addd7eb2bb395a6de494da8e",
   "branch": "main",
-  "data_commit": "2026-12-13T04:50:33-03:00",
+  "data_commit": "2026-12-13T11:01:24-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "bea29b6",
+    "data": "2026-12-13",
+    "assunto": "fix: publica no Realtime as tabelas que a aplicacao assina (#1545)"
+   },
    {
     "sha": "1a959ed",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "53413b5",
     "data": "2026-12-13",
     "assunto": "fix(rescisao): piso do seguro-desemprego usa o salario minimo do ano da competencia (etapa 112) (#1490)"
-   },
-   {
-    "sha": "aeff4ec",
-    "data": "2026-12-13",
-    "assunto": "fix(automacao): registro do canario pos-deploy deixa de dizer que nao esta ligado (#1483)"
    }
   ],
-  "arquivos_mudados_7d": 988,
+  "arquivos_mudados_7d": 953,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "package.json",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5260,
+  "arquivos_total": 5262,
   "arquivos_codigo": 2991,
   "linhas_codigo": 576360,
   "rotas": 123,
@@ -322,7 +322,7 @@
   "hooks": 155,
   "edge_functions": 77,
   "tabelas": 451,
-  "migrations": 1500,
+  "migrations": 1502,
   "cron_jobs": 44,
   "testes": 1159,
   "workflows": 22,
