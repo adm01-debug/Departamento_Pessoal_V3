@@ -3,6 +3,8 @@
  * P1-020: Keyset pagination
  */
 
+import { encodeCursor as libEncodeCursor } from '@/lib/cursor';
+
 export interface CursorInfo {
   column: string;
   value: unknown;
@@ -40,6 +42,7 @@ export interface PaginatedResponse<T> {
  * Codifica o valor de um cursor (keyset) em string segura para URL.
  * Usamos base64url para evitar problemas com caracteres especiais em datas/UUIDs.
  */
+/** @deprecated use `encodeCursor` de `src/lib/cursor.ts` — formato `column:value:direction` */
 export function encodeCursor(value: unknown): string {
   const raw = typeof value === 'string' ? value : JSON.stringify(value);
   try {
@@ -79,5 +82,8 @@ export function extractNextCursor<T extends object>(
   const last = rows[rows.length - 1] as Record<string, unknown> | undefined;
   const value = last?.[column];
   if (value === undefined || value === null) return null;
-  return encodeCursor(value);
+  // Formato `column:value:direction`: ? o ?nico que `parseCursor` (src/lib/cursor.ts)
+  // reconhece de volta. Um base64 do valor puro decodifica em 1 parte e o keyset
+  // silenciosamente cairia na primeira p?gina de novo.
+  return libEncodeCursor(column, value as string | number, 'after');
 }

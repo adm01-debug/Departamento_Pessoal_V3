@@ -1,10 +1,19 @@
 import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { format, startOfMonth, addDays } from 'date-fns';
 
-vi.mock('@/hooks/useFerias', () => ({
-  useFerias: vi.fn(() => ({ ferias: [] })),
+vi.mock('@/hooks/useFeriasCursor', () => ({
+  useFeriasCursor: vi.fn(() => ({
+    data: [],
+    isLoading: false,
+    error: null,
+    hasMore: false,
+    isLoadingMore: false,
+    loadMore: vi.fn(),
+    reset: vi.fn(),
+    cursors: [],
+  })),
 }));
 
 vi.mock('@/components/ui/dialog', () => ({
@@ -23,7 +32,7 @@ vi.mock('@/components/ui/separator', () => ({
   Separator: () => <hr />,
 }));
 
-import { useFerias } from '@/hooks/useFerias';
+import { useFeriasCursor } from '@/hooks/useFeriasCursor';
 import { CalendarioFerias } from '../ferias/CalendarioFerias';
 
 // Datas geradas dinamicamente dentro do mês corrente: o componente filtra
@@ -54,47 +63,72 @@ const MOCK_FERIAS = [
 
 describe('CalendarioFerias', () => {
   it('renders Calendário de Férias title', () => {
-    vi.mocked(useFerias).mockReturnValue({ ferias: [] } as never);
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: [], hasMore: false } as never);
     render(<CalendarioFerias />);
     expect(screen.getByText('Calendário de Férias')).toBeInTheDocument();
   });
 
   it('renders month navigation buttons', () => {
-    vi.mocked(useFerias).mockReturnValue({ ferias: [] } as never);
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: [], hasMore: false } as never);
     render(<CalendarioFerias />);
     expect(screen.getByLabelText('Mês anterior')).toBeInTheDocument();
     expect(screen.getByLabelText('Próximo mês')).toBeInTheDocument();
   });
 
   it('shows empty state message when no ferias this month', () => {
-    vi.mocked(useFerias).mockReturnValue({ ferias: [] } as never);
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: [], hasMore: false } as never);
     render(<CalendarioFerias />);
     expect(screen.getByText('Nenhuma férias programada para este mês.')).toBeInTheDocument();
   });
 
   it('renders colaborador names from ferias data', () => {
-    vi.mocked(useFerias).mockReturnValue({ ferias: MOCK_FERIAS } as never);
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: MOCK_FERIAS, hasMore: false } as never);
     render(<CalendarioFerias />);
     expect(screen.getByText('João Silva')).toBeInTheDocument();
     expect(screen.getByText('Maria Souza')).toBeInTheDocument();
   });
 
   it('renders status badges for ferias', () => {
-    vi.mocked(useFerias).mockReturnValue({ ferias: MOCK_FERIAS } as never);
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: MOCK_FERIAS, hasMore: false } as never);
     render(<CalendarioFerias />);
     const badges = screen.getAllByTestId('status-badge');
     expect(badges.length).toBeGreaterThanOrEqual(2);
   });
 
   it('renders dias count for each ferias entry', () => {
-    vi.mocked(useFerias).mockReturnValue({ ferias: MOCK_FERIAS } as never);
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: MOCK_FERIAS, hasMore: false } as never);
     render(<CalendarioFerias />);
     expect(screen.getByText(/30 dias/)).toBeInTheDocument();
     expect(screen.getByText(/10 dias/)).toBeInTheDocument();
   });
 
+  it('carrega mais p?ginas enquanto o keyset disser que h? mais', () => {
+    const loadMore = vi.fn();
+    vi.mocked(useFeriasCursor).mockReturnValue({
+      data: MOCK_FERIAS,
+      hasMore: true,
+      isLoadingMore: false,
+      loadMore,
+    } as never);
+    render(<CalendarioFerias />);
+    fireEvent.click(screen.getByRole('button', { name: /Carregar mais/ }));
+    expect(loadMore).toHaveBeenCalledTimes(1);
+  });
+
+  it('n?o oferece carregar mais quando a agenda terminou', () => {
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: MOCK_FERIAS, hasMore: false } as never);
+    render(<CalendarioFerias />);
+    expect(screen.queryByRole('button', { name: /Carregar mais per?odos/ })).toBeNull();
+  });
+
+  it('mostra erro quando a agenda n?o carrega', () => {
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: [], error: new Error('x'), hasMore: false } as never);
+    render(<CalendarioFerias />);
+    expect(screen.getByRole('alert').textContent).toContain('N?o foi poss?vel carregar a agenda');
+  });
+
   it('displays current month label', () => {
-    vi.mocked(useFerias).mockReturnValue({ ferias: [] } as never);
+    vi.mocked(useFeriasCursor).mockReturnValue({ data: [], hasMore: false } as never);
     render(<CalendarioFerias />);
     // Should show a month/year string
     const monthLabel = screen.getByText(/2026/i);
