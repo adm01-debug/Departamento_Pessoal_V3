@@ -3,12 +3,9 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import {
-  ArrowDownRight,
-  ArrowUpRight,
   BarChart3,
   Briefcase,
   Loader2,
-  Minus,
   TriangleAlert,
   Users,
   Workflow,
@@ -21,6 +18,7 @@ import { MotionCard, entradaCard } from '@/components/ui/entrada-cards';
 import { cn } from '@/lib/utils';
 import type { CandidatoRow, CandidaturaComRelacoes, VagaRow } from '@/types/recrutamento';
 import { construirAnalytics, type KpiRecrutamento } from './analyticsComum';
+import { VariacaoKpi } from './AnalyticsVariacao';
 import {
   FILTROS_PADRAO,
   VAGA_TODAS,
@@ -140,44 +138,23 @@ function KpiCard({ kpi, index }: { kpi: KpiRecrutamento; index: number }) {
           </span>
         </div>
 
-        <p className="mt-2.5 font-display text-[30px] font-semibold leading-none tracking-tight tabular-nums text-foreground">
-          {/* Sem base a métrica é `null`: exibimos o `—` em vez de animar um zero. */}
-          {kpi.valor === null ? (
-            kpi.exibicao
-          ) : (
-            <AnimatedNumber
-              value={kpi.valor}
-              duration={0.9}
-              format={ehPercentual ? (numero) => `${numero.toFixed(1).replace('.', ',')}%` : undefined}
-            />
-          )}
-        </p>
-
+        <div className="mt-2.5 flex items-end justify-between gap-2">
+          <p className="font-display text-[30px] font-semibold leading-none tracking-tight tabular-nums text-foreground">
+            {/* Sem base a m?trica ? `null`: exibimos o `?` em vez de animar um zero. */}
+            {kpi.valor === null ? (
+              kpi.exibicao
+            ) : (
+              <AnimatedNumber
+                value={kpi.valor}
+                duration={0.9}
+                format={ehPercentual ? (numero) => `${numero.toFixed(1).replace('.', ',')}%` : undefined}
+              />
+            )}
+          </p>
+          {/* Componente unico de variacao: mantem altura igual entre cards. */}
+          <VariacaoKpi tendencia={kpi.tendencia} />
+        </div>
         <div className="mt-auto pt-2.5">
-          {kpi.tendencia && (
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-              <span
-                className={cn(
-                  'inline-flex items-center gap-0.5 text-[10px] font-semibold leading-none',
-                  kpi.tendencia.neutra
-                    ? 'text-muted-foreground'
-                    : kpi.tendencia.positiva
-                      ? 'text-success'
-                      : 'text-[hsl(var(--destructive-vivid))]'
-                )}
-              >
-                {kpi.tendencia.neutra ? (
-                  <Minus className="h-3 w-3" aria-hidden />
-                ) : kpi.tendencia.positiva ? (
-                  <ArrowUpRight className="h-3 w-3" aria-hidden />
-                ) : (
-                  <ArrowDownRight className="h-3 w-3" aria-hidden />
-                )}
-                {kpi.tendencia.texto}
-              </span>
-              <span className="text-[9.5px] leading-snug text-muted-foreground">{kpi.tendencia.label}</span>
-            </div>
-          )}
           <p className="mt-0.5 truncate text-[9.5px] leading-snug text-muted-foreground" title={kpi.apoio}>
             {kpi.apoio}
           </p>
