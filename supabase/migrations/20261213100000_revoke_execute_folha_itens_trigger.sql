@@ -25,7 +25,20 @@ BEGIN
   IF to_regprocedure('public.fn_folha_itens_bloquear_pos_pagamento()') IS NOT NULL THEN
     EXECUTE $sql$REVOKE EXECUTE ON FUNCTION public.fn_folha_itens_bloquear_pos_pagamento() FROM PUBLIC, anon, authenticated;$sql$;
   END IF;
+
+  -- Mesmo defeito, segunda rotina de gatilho: 10 gatilhos trg_audit_delete_*
+  -- (asos, beneficios, colaboradores, contas_bancarias, dependentes, despesas,
+  -- documentos, ferias, folhas_pagamento, historico_rescisoes) e nenhum RPC.
+  -- Medido no canonico em 12/12/2026 com has_function_privilege('anon', ...) =
+  -- true. Revogar aqui nao afeta nenhum dos 10 gatilhos: a invocacao por gatilho
+  -- nao checa privilegio de EXECUTE.
+  IF to_regprocedure('public.audit_delete_operation()') IS NOT NULL THEN
+    EXECUTE $sql$REVOKE EXECUTE ON FUNCTION public.audit_delete_operation() FROM PUBLIC, anon, authenticated;$sql$;
+  END IF;
 END $guard$;
 
 COMMENT ON FUNCTION public.fn_folha_itens_bloquear_pos_pagamento() IS
   'Trigger de congelamento de folha_itens pos-pagamento. Uso interno: sem EXECUTE para PUBLIC/anon/authenticated desde 20261213100000.';
+
+COMMENT ON FUNCTION public.audit_delete_operation() IS
+  'Trigger de auditoria de DELETE (10 tabelas). Uso interno: sem EXECUTE para PUBLIC/anon/authenticated desde 20261213100000.';

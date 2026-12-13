@@ -44,3 +44,35 @@ SELECT CASE
     THEN 'FALHOU: service_role perdeu EXECUTE (regressao de grant)'
   ELSE 'ok' END
 WHERE to_regprocedure('public.fn_folha_itens_bloquear_pos_pagamento()') IS NOT NULL;
+
+-- Segunda rotina de gatilho coberta por esta migration (10 gatilhos de DELETE).
+SELECT CASE
+  WHEN to_regprocedure('public.audit_delete_operation()') IS NULL
+    THEN 'FALHOU: funcao audit_delete_operation() ausente'
+  ELSE 'ok' END;
+
+SELECT CASE
+  WHEN p.prosecdef IS NOT TRUE
+    THEN 'FALHOU: audit_delete_operation() deixou de ser SECURITY DEFINER'
+  ELSE 'ok' END
+FROM pg_proc p
+WHERE p.oid = to_regprocedure('public.audit_delete_operation()');
+
+SELECT CASE
+  WHEN EXISTS (
+    SELECT 1 FROM unnest(ARRAY['public', 'anon', 'authenticated']) AS papel(nome)
+    WHERE has_function_privilege(papel.nome,
+          to_regprocedure('public.audit_delete_operation()'), 'EXECUTE')
+  )
+    THEN 'FALHOU: audit_delete_operation() ainda executavel por PUBLIC/anon/authenticated'
+  ELSE 'ok' END
+WHERE to_regprocedure('public.audit_delete_operation()') IS NOT NULL;
+
+SELECT CASE
+  WHEN (SELECT count(*) FROM pg_trigger
+         WHERE tgfoid = to_regprocedure('public.audit_delete_operation()')
+           AND NOT tgisinternal
+           AND tgenabled = 'O') <> 10
+    THEN 'FALHOU: gatilhos de audit_delete_operation() nao sao 10 ativos'
+  ELSE 'ok' END
+WHERE to_regprocedure('public.audit_delete_operation()') IS NOT NULL;
