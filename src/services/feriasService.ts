@@ -3,7 +3,7 @@ import { BaseService } from './baseService';
 import type { Ferias } from '@/types/entities';
 import { supabase, type QueryBuilderType } from '@/integrations/supabase/client';
 import type { Insertable, Tables, Updatable } from '@/integrations/supabase/database.types';
-import { parseCursor } from '@/lib/cursor';
+import { encodeCursor, parseCursor } from '@/lib/cursor';
 import { feriasSchema } from '@/schemas/ferias';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { loggerService } from './loggerService';
@@ -163,7 +163,7 @@ class FeriasService extends BaseService<Ferias> {
     // Calcula próximo cursor (ID do último item)
     const nextCursor =
       hasMore && returnData.length > 0
-        ? Buffer.from(`id:${returnData[returnData.length - 1].id}:after`).toString('base64')
+        ? encodeCursor('id', returnData[returnData.length - 1].id, 'after')
         : null;
 
     return {

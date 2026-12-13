@@ -1,7 +1,7 @@
-import { useFerias } from '@/hooks/useFerias';
+import { useFeriasCursor } from '@/hooks/useFeriasCursor';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, User, Info, FileText } from 'lucide-react';
+import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, ChevronDown, Loader2, User, Info, FileText } from 'lucide-react';
 import { useState } from 'react';
 import { format, startOfMonth, endOfMonth, addMonths, subMonths, isWithinInterval } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -26,8 +26,15 @@ export type FeriasItem = Ferias & {
   };
 };
 
+// Quantos registros buscar por lote ao expandir a agenda. O servi?o usa keyset
+// (`id > cursor`), ent?o a leitura de uma p?gina inteira custa o mesmo com 1 mil
+// ou 100 mil solicita??es na empresa.
+const LOTE_CALENDARIO = 200;
+/** Teto de seguran?a para uma agenda carregada no navegador (10 mil solicita??es). */
+const LIMITE_CALENDARIO = 10_000;
+
 export function CalendarioFerias() {
-  const { ferias } = useFerias();
+  const { data: ferias, hasMore, isLoadingMore, loadMore, error: erroAgenda } = useFeriasCursor({ limit: LOTE_CALENDARIO });
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState<FeriasItem | null>(null);
 
@@ -102,7 +109,11 @@ export function CalendarioFerias() {
       </CardHeader>
       <CardContent className="p-6">
         <div className="space-y-4">
-          {!feriasNoMes.length ? (
+          {erroAgenda ? (
+            <div role="alert" className="text-center py-12 text-destructive font-body">
+              N?o foi poss?vel carregar a agenda de f?rias.
+            </div>
+          ) : !feriasNoMes.length ? (
             <div className="text-center py-12 text-muted-foreground font-body">
               Nenhuma férias programada para este mês.
             </div>
@@ -139,6 +150,22 @@ export function CalendarioFerias() {
                 </div>
               );
             })
+          )}
+          {hasMore && (
+            <div className="flex flex-col items-center gap-2 pt-2">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={isLoadingMore || ferias.length >= LIMITE_CALENDARIO}
+                onClick={() => void loadMore()}
+              >
+                {isLoadingMore ? <Loader2 className="h-4 w-4 animate-spin" /> : <ChevronDown className="h-4 w-4" />}
+                {ferias.length >= LIMITE_CALENDARIO ? 'Limite da agenda atingido' : 'Carregar mais per\u00edodos'}
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                J? carregamos {ferias.length} solicita??es nesta agenda.
+              </p>
+            </div>
           )}
         </div>
 

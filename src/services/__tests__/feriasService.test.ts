@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { deepChain } from '@/test/deepChain';
 import { makeChain } from '@/test/chain';
 import { feriasService } from '../feriasService';
+import { parseCursor } from '@/lib/cursor';
 
 const EMPRESA_ID = 'test-empresa-id';
 
@@ -112,6 +113,29 @@ describe('feriasService.listSolicitacoes', () => {
   it('throws on DB error', async () => {
     setupListChain([], 0, { message: 'fail' });
     await expect(feriasService.listSolicitacoes(EMPRESA_ID)).rejects.toBeDefined();
+  });
+
+  it('devolve nextCursor que o parseCursor entende e hasMore quando h? p?gina seguinte', async () => {
+    const { rangeFn } = setupListChain([{ id: 'f1' }, { id: 'f2' }, { id: 'f3' }], 3);
+    const result = await feriasService.listSolicitacoes(EMPRESA_ID, { limit: 2 });
+    // pede limit+1 ao banco para saber se h? mais, e devolve s? o limit
+    expect(rangeFn).toHaveBeenCalledWith(0, 1);
+    expect(result.data).toHaveLength(2);
+    expect(result.hasMore).toBe(true);
+    expect(parseCursor(result.nextCursor!)).toEqual({ column: 'id', value: 'f2', direction: 'after' });
+
+    // pr?xima p?gina: keyset (id > cursor) sem offset
+    const segundaChain = setupListChain([{ id: 'f3' }], 3);
+    const segunda = await feriasService.listSolicitacoes(EMPRESA_ID, { limit: 2, cursor: result.nextCursor! });
+    expect(segundaChain.orderFn).toHaveBeenCalledWith('id', { ascending: true });
+    expect(segunda.hasMore).toBe(false);
+    expect(segunda.nextCursor).toBeNull();
+  });
+
+  it('cursor inv?lido n?o quebra a listagem', async () => {
+    setupListChain([], 0);
+    const result = await feriasService.listSolicitacoes(EMPRESA_ID, { cursor: 'nao-base64!!' });
+    expect(result.data).toEqual([]);
   });
 });
 

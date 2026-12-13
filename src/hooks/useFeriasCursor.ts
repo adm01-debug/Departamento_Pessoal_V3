@@ -61,32 +61,33 @@ export function useFeriasCursor(options: UseCursorPaginationOptions = {}): UseCu
   // Atualiza allData quando novos dados chegam
   const newData = (query.data?.data ?? []) as unknown as FeriasRow[];
 
-  // Combina dados existentes com novos (para scroll infinito)
+  // Combina dados existentes com novos (para scroll infinito). `allData` guarda
+  // as p?ginas ANTERIORES: `loadMore` grava nele antes de trocar o cursor, ent?o a
+  // p?gina atual n?o entra duas vezes.
   const combinedData = cursor === null ? newData : [...allData, ...newData];
 
   // Calcula próximo cursor
   const nextCursor = extractNextCursor(newData, 'id');
+  // A p?gina incompleta ? a ?ltima, mesmo que ainda d? para codificar um cursor
+  // com a ?ltima linha: o servi?o sinaliza o fim pelo tamanho, n?o pelo cursor.
   const hasMore = newData.length === limit && nextCursor !== null;
 
   const loadMore = useCallback(async () => {
-    if (!nextCursor || isLoadingMore) return;
+    // `hasMore` (p?gina cheia + cursor) ? o que autoriza pedir mais: uma ?ltima
+    // p?gina curta ainda rende cursor, mas o servi?o j? indicou o fim.
+    if (!nextCursor || !hasMore || isLoadingMore) return;
 
     setIsLoadingMore(true);
-    setCursor(nextCursor);
-    setCursors((prev) => [...prev, nextCursor]);
-
-    // Fetch mais dados
-    const result = await feriasService.listSolicitacoes(empresaId!, {
-      limit,
-      cursor: nextCursor,
-      search: options.search,
-      status: options.status,
-    });
-
-    // Adiciona aos dados existentes
-    setAllData((prev) => [...prev, ...((result.data ?? []) as unknown as FeriasRow[])]);
-    setIsLoadingMore(false);
-  }, [nextCursor, isLoadingMore, empresaId, limit, options]);
+    try {
+      // Anexa a p?gina atual ANTES de avan?ar o cursor: `allData` guarda as
+      // anteriores e a query da nova p?gina fica s? com as linhas dela.
+      setAllData((prev) => [...prev, ...newData]);
+      setCursors((prev) => [...prev, nextCursor]);
+      setCursor(nextCursor);
+    } finally {
+      setIsLoadingMore(false);
+    }
+  }, [nextCursor, hasMore, isLoadingMore, newData, empresaId, limit, options.search, options.status]);
 
   const reset = useCallback(() => {
     setCursor(null);
