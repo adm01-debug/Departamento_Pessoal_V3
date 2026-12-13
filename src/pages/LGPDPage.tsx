@@ -19,6 +19,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { lgpdService } from '@/services/lgpdService';
 import { RetencaoLogsPanel } from '@/components/lgpd/RetencaoLogsPanel';
+import { RetencaoAuditoriaPanel } from '@/components/lgpd/RetencaoAuditoriaPanel';
 import { AlertasPiiPanel } from '@/components/lgpd/AlertasPiiPanel';
 import { TrilhaAcessoPiiTab } from '@/components/lgpd/TrilhaAcessoPiiTab';
 import { colaboradorService } from '@/services';
@@ -766,7 +767,10 @@ export default function LGPDPage() {
 
           {/* Retenção de logs */}
           <TabsContent value="retencao">
-            <RetencaoLogsPanel />
+            <div className="space-y-4">
+              <RetencaoLogsPanel />
+              <RetencaoAuditoriaPanel />
+            </div>
           </TabsContent>
 
           {/* Alertas de leitura em massa de dado pessoal */}
