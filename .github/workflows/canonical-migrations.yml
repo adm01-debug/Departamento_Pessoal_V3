@@ -622,6 +622,7 @@ jobs:
                       20261212010000_premiacoes_auditoria_rls_tenant.sql \
                       20261212020000_premiacoes_regras_auditoria_trigger.sql \
                       20261213100000_revoke_execute_folha_itens_trigger.sql
+                      20261214090000_realtime_publicar_tabelas_assinadas.sql
                       20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql
                       20261213090000_process_audit_log_empresa_id.sql
                       20261212070000_espelho_ponto_revogacao_automatica.sql
