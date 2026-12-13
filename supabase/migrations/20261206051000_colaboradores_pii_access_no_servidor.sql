@@ -26,10 +26,23 @@
 --
 -- Idempotente: `CREATE OR REPLACE` da mesma assinatura; nao mexe em grants.
 
+-- VOLATILE, de proposito: esta RPC grava -- chama `record_pii_access`, que faz
+-- INSERT em `pii_access_logs`. No PostgreSQL volatilidade e contrato: funcao
+-- que modifica o banco tem de ser VOLATILE; STABLE promete nao modificar.
+--
+-- Medido no canonico em 2026-12-12: INSERT direto dentro de funcao STABLE
+-- levanta "INSERT is not allowed in a non-volatile function". Aqui a escrita e
+-- indireta (PERFORM record_pii_access), entao a chamada normal continua
+-- funcionando -- o defeito e de contrato e de dependencia do contexto de
+-- execucao (transacao READ ONLY em tabela permanente recusa o INSERT).
+--
+-- O banco canonico ja esta VOLATILE (medido em 2026-12-12: provolatile = 'v'):
+-- o arquivo do repo ficou para tras e faria rebuild/replay regredir a funcao.
+-- O .verify.sql abaixo reprova se nao for 'v'.
 CREATE OR REPLACE FUNCTION public.rpc_colaboradores_rh(_empresa_id uuid)
 RETURNS SETOF public.colaboradores
 LANGUAGE plpgsql
-STABLE
+VOLATILE  -- grava em pii_access_logs via record_pii_access
 SECURITY DEFINER
 SET search_path = public
 AS $$
