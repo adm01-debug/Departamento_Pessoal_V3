@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "dd9714676474768cfbcd140079e07bb68a432efc",
+  "sha": "be3dcafa02f5e72eb4c1c1413f601f69657c5176",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-12 19:29 UTC",
+  "generated_at": "2026-12-13 02:27 UTC",
   "files_total": 5274,
   "code_files": 4566,
   "code_lines": 676573
@@ -401470,10 +401470,19 @@
   }
  },
  "git": {
-  "sha": "dd9714676474768cfbcd140079e07bb68a432efc",
+  "sha": "be3dcafa02f5e72eb4c1c1413f601f69657c5176",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "be3dcaf",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): silencia SC2030/SC2031 do sidecar_out no lote canonico (#1523)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml"
+    ]
+   },
    {
     "sha": "dd97146",
     "date": "2026-12-12",
@@ -401801,22 +401810,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "a41b1bc",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(scripts): gate do cron aponta para a migration que de fato cria a view (#1443)",
-    "files": [
-     "scripts/audit-cron-jobs.mjs",
-     "scripts/tests/audit-cron-jobs.test.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    12
+    13
    ],
    [
     ".github/workflows/healthcheck.yml",

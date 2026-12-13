@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dd9714676474768cfbcd140079e07bb68a432efc` (2026-12-12T15:46:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `be3dcafa02f5e72eb4c1c1413f601f69657c5176` (2026-12-12T23:18:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -425,14 +425,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36317 nós · 82363 arestas · 3383 comunidades · grafo do commit `dd971467`
+- 36317 nós · 82363 arestas · 3383 comunidades · grafo do commit `be3dcafa`
 - comunidades maiores: @tanstack/react-query (759), cn (619), react (526), canonical_schema.sql (502), 20260831_corrected_public.sql (492), lucide-react (422), ref_node_fs (386), App.tsx (375), vitest (367), ref_node_path (266), contract.ts (247), framer-motion (239)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (62)
-- .github/workflows/canonical-migrations.yml (40)
+- .github/workflows/canonical-migrations.yml (41)
 - package.json (18)
 - package-lock.json (12)
 - src/services/edgeFunctionsService.ts (12)
@@ -705,6 +705,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-12 `be3dcaf` fix(ci): silencia SC2030/SC2031 do sidecar_out no lote canonico (#1523)
 - 2026-12-12 `dd97146` fix(sidecar): documentos nao acusa allowlist de mime de mudanca posterior (#1481)
 - 2026-12-12 `63f59f9` fix(sidecar): backup_logs valida o contrato de tenant, nao o nome da policy (#1480)
 - 2026-12-12 `cc63218` fix(migrations): reconhece rotulo QA-### como falha de sidecar (#1479)
@@ -719,7 +720,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `2e57512` fix(rls): views de anomalia de login com security_invoker (supera #1344) (#1454)
 - 2026-12-12 `285bfc6` fix(ponto): liga a deteccao de fraude existente sem quebrar o registro de ponto (#1453)
 - 2026-12-12 `070098c` feat(db): resgata 37 colunas e 10 funcoes/triggers orfaos sem fonte no repo (#1421)
-- 2026-12-12 `5c44275` chore(deps): bump node:22-alpine para o digest de 09/12/2026 (#1449)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
