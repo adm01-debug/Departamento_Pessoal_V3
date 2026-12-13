@@ -28,7 +28,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { VERMELHO_SOLIDO } from './vermelhoVibrante';
-import { ACAO_CARD_LIME } from './acoesCardsPonto';
+import { ACOES_CARDS_PONTO } from './acoesCardsPonto';
 import { cn } from '@/lib/utils';
 
 /** Linha de `batidas_ponto` com o embed do colaborador (`listarPorData`). */
@@ -156,10 +156,10 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
               {batidas.length}
             </Badge>
             {onVerTodas && (
-              /* Ação secundária do card: rótulo e seta em lime (`ACAO_CARD_LIME`
+              /* Ação secundária do card: rótulo e seta em lime (`ACOES_CARDS_PONTO`
                  — geometria/tipografia/posição e véu de hover preservados; o
                  `<ArrowRight>` herda o `currentColor` do botão). */
-              <Button size="sm" variant="ghost" className={ACAO_CARD_LIME} onClick={onVerTodas}>
+              <Button size="sm" variant="ghost" className={ACOES_CARDS_PONTO.verTodas} onClick={onVerTodas}>
                 Ver todas
                 <ArrowRight className="h-3 w-3" />
               </Button>

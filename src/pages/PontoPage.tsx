@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { ImportarAFDTDialog } from '@/components/ponto/ImportarAFDTDialog';
@@ -91,6 +91,10 @@ export default function PontoPage() {
   // configuracoes_ponto.exige_reconhecimento_facial — alimenta
   // PontoClockRegister (o switch da aba Configurações agora tem efeito).
   const [abaPrincipal, setAbaPrincipal] = useState<'meu-ponto' | 'gestao'>('meu-ponto');
+  // Mesmo handler nos tr?s atalhos de card ("Ver detalhes", "Ver relatório",
+  // "Ver todas"): os ids vêm de `ACOES_CARDS_PONTO` e as três ações levam à
+  // aba de gestão, onde está a tabela completa.
+  const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), []);
   const [abaAtiva, setAbaAtiva] = useState('overview');
 
   const qPontoCfg = useQuery({
@@ -637,7 +641,7 @@ export default function PontoPage() {
                     <PontoBancoHorasCard
                       bancoResumo={bancoResumo}
                       registrosSemana={registrosSemana}
-                      onVerDetalhes={() => setAbaPrincipal('gestao')}
+                      onVerDetalhes={irParaGestao}
                     />
                   )}
                 </div>
@@ -648,13 +652,13 @@ export default function PontoPage() {
                 <PontoEquipeStatusCard
                   batidasHoje={batidasHoje}
                   colaboradores={colaboradoresEquipe}
-                  onVerEquipe={() => setAbaPrincipal('gestao')}
+                  onVerEquipe={irParaGestao}
                 />
                 <PontoPendenciasCard
                   jornadasAbertas={resumoEquipe.emJornada}
                   ajustesPendentes={ajustesPendentes}
                   colaboradoresSemRegistro={resumoEquipe.semBatida}
-                  onRevisar={() => setAbaPrincipal('gestao')}
+                  onRevisar={irParaGestao}
                 />
                 <PontoFechamentoCard
                   inicio={periodoCompetencia.inicio}
@@ -662,7 +666,7 @@ export default function PontoPage() {
                   processados={fechamento.processados}
                   colaboradores={colaboradoresEquipe.length}
                   pendentes={fechamento.pendentes}
-                  onAcompanhar={() => setAbaPrincipal('gestao')}
+                  onAcompanhar={irParaGestao}
                 />
               </div>
               <div className="mt-6">
@@ -672,10 +676,7 @@ export default function PontoPage() {
                   com testes, mas nenhuma tela o usava. Le `registrosSemana` da
                   propria pagina e "Ver relatorio" leva para a aba de gestao. */}
               <div className="mt-6">
-                <PontoHorasSemanaCard
-                  registrosSemana={registrosSemana}
-                  onVerRelatorio={() => setAbaPrincipal('gestao')}
-                />
+                <PontoHorasSemanaCard registrosSemana={registrosSemana} onVerRelatorio={irParaGestao} />
               </div>
               <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
@@ -813,7 +814,7 @@ export default function PontoPage() {
             aparecia em tela antes. "Ver todas" leva à aba de gestão, onde está
             a tabela completa. O card trata o caso vazio por conta própria. */}
         <div className="mt-6">
-          <PontoUltimasBatidasCard batidas={batidasHoje} onVerTodas={() => setAbaPrincipal('gestao')} />
+          <PontoUltimasBatidasCard batidas={batidasHoje} onVerTodas={irParaGestao} />
         </div>
       </PageLayout>
     </>
