@@ -625,6 +625,7 @@ jobs:
                       20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql
                       20261213090000_process_audit_log_empresa_id.sql
                       20261212070000_espelho_ponto_revogacao_automatica.sql
+                      20261212040000_folhas_pagamento_transicao_status.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
