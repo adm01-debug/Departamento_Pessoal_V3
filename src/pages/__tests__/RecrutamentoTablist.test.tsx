@@ -28,21 +28,6 @@ vi.mock('@/hooks', async (importOriginal) => {
   return { ...actual, useEmpresas: () => ({ empresaAtual: null }) };
 });
 
-// MOCK VISUAL desligado: com `empresaAtual` nula as queries ficam `enabled:
-// false`, então nenhuma função do mock de recrutamento é chamada — elas existem
-// só para o módulo ter as mesmas exportações que a página importa.
-vi.mock('@/mocks/recrutamentoMock', () => ({
-  isRecrutamentoMockEnabled: () => false,
-  getMockVagas: () => undefined,
-  getMockCandidaturas: () => undefined,
-  getMockCandidatos: () => undefined,
-  avancarEtapaCandidaturaMock: () => undefined,
-  excluirVagaMock: () => undefined,
-  moverCandidaturaMock: () => undefined,
-  publicarVagaMock: () => undefined,
-  simularAcaoRecrutamento: () => undefined,
-}));
-
 vi.mock('@/services/recrutamentoService', () => ({ recrutamentoService: {} }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/components/PageTitle', () => ({ PageTitle: () => null }));

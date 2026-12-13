@@ -29,8 +29,7 @@
  *      evento mesmo quando o selo ou um dos metadados de um deles não existe.
  *
  * DADOS: nenhuma query nova e nenhuma regra nova. A trilha vem do `audit_log`
- * (`tabela = 'desligamentos'`), com o MESMO mock de layout da tela anterior
- * (ver `src/mocks/desligamentosMock.ts`) e a MESMA chave de cache
+ * (`tabela = 'desligamentos'`) e a MESMA chave de cache
  * (`['ponto-audit-logs', tabela]`), para a assinatura em tempo real continuar
  * invalidando os dois consumidores. TODA leitura — resumo, filtro, ordenação,
  * agrupamento, título, descrição, metadados, categoria e nível — vem de

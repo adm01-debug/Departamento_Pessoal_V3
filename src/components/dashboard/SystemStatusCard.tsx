@@ -22,7 +22,6 @@ import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
 import { dashboardTooltips } from '@/constants/tooltips';
-// MOCK VISUAL — ver src/mocks/dashboardMockData.ts (só ativo em dev + VITE_DASHBOARD_MOCK=true).
 
 /** Uma linha de indicador do card, com o ícone circular do padrão do dashboard. */
 function StatusRow({
