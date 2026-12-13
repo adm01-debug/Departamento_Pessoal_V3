@@ -244,3 +244,22 @@ Cada policy lia a outra tabela sob RLS, fechando o laco.
   antes eram `ERRO`; `folha_auditoria`, `holerites`, `itens_folha`,
   `holerite_distribuicoes` respondem sem erro.
 - `anon`: 0 relacoes legiveis em `public`.
+
+### As 11 policies com ramo global que ficaram de fora (revisadas, nao endurecidas)
+
+A varredura original filtrou `role = {public}` (17 policies / 16 tabelas). Revisitei
+as 11 restantes, que ja eram `{authenticated}` (exigem login) e por isso nao
+abriam para visitante:
+
+| Tabela / policy | Linhas `empresa_id` nulo | Decisao |
+|---|---|---|
+| `rubricas_folha` (2 policies) | 16 de 27 | **nao endurecer** -- rubricas globais sao usadas pela folha |
+| `times` | 2 de 2 | **nao endurecer** -- todos os times de treinamento sao globais |
+| `logs_sistema` (INSERT) | 21 de 21 | nao endurecer -- insercao de log sem empresa e design |
+| `canal_etica` (INSERT) | 0 | nao endurecer -- denuncia sem empresa vinculada e design |
+| `ferias_reconciliacao_logs` | 0 | ja barrado por `has_role(admin/gestor/rh)` |
+| `ia_provisoes_alertas`, `pendencias`, `treinamento_instancias` | 0 / 0 / 1 (nao nulo) | sem uso hoje; endurecer exigiria decisao de negocio |
+| `times_brindes`, `treinamento_feedback` | sem coluna `empresa_id` | nada a fazer |
+
+Endurecer `rubricas_folha` ou `times` seria regressao funcional real: 16 rubricas
+padrao e os 2 times existentes sao globais e precisam continuar visiveis.
