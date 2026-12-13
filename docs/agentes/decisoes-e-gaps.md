@@ -1563,3 +1563,40 @@ ponteiro exato para nao se perder:
 
 Nao ha regressao hoje por causa desses dois primeiros itens: nenhuma funcionalidade da `main` os usa.
 Sao features pela metade de outra sessao, nao perda de trabalho ja entregue.
+
+## QA-229 ? A trilha de auditoria canonica e `audit_log_unified`, medida em producao
+
+**Decisao:** a trilha oficial de auditoria do sistema e `public.audit_log_unified`. Toda escrita nova de
+auditoria vai para ela; as tabelas antigas continuam existindo apenas como origem do gatilho de
+encaminhamento (nada e apagado nesta etapa). Os logs de telemetria do front (`source_table` =
+`frontend_logs`/`app`) dividem a mesma tabela e **nao** sao auditoria de negocio ? a separacao por
+retencao/tabela e trabalho subsequente, com aval do dono.
+
+**Medicao feita em producao** (`frjbfeamybqsejlvmqbl`, somente leitura, 13/12/2026):
+
+- `audit_log_unified`: **42.030** linhas, de **19/06/2026** a **12/12/2026**.
+- Por origem: `frontend_logs` 33.457 (79,6%), `app` 6.615, `audit_log` 1.318 (= 100% das 1.318 linhas de
+  `audit_log`), `auditoria_logs` 603 (de 636), `ferias_audit_log` 26, `premiacoes_auditoria` 11.
+- Ultimos 90 dias: `frontend_logs` 33.301, `app` 6.424, `audit_log` 1.037, `auditoria_logs` 559.
+- Contagem direta das candidatas: `audit_log` 1.318 ? `auditoria_logs` 636 ? `audit_log_unified` 42.030 ?
+  `dp_audit_log_2026_12` 12 ? `audit_logs`, `auditoria`, `folha_auditoria`, `ponto_auditoria`,
+  `trilha_auditoria_ponto` com **0** linhas.
+- **Gatilho de encaminhamento**: `trg_fwd_audit_unified` existe em 11 tabelas (`audit_log`, `audit_logs`,
+  `auditoria`, `ferias_audit_log`, `folha_auditoria`, `folha_eventos_auditoria`, `ponto_auditoria`,
+  `ponto_auditoria_fraude`, `premiacoes_auditoria`, `provisao_auditoria`, `trilha_auditoria_ponto`),
+  chamando `fwd_to_audit_unified()` (SECURITY DEFINER). E o que explica as 42 mil linhas: as tabelas de
+  origem sao diarios de escrita, e a consolidacao ja acontece no banco.
+- **Leitura**: RPC `search_audit_unified` e a Central de Auditoria do front
+  (`src/components/**/centralAuditoria`), que ja trata as duas formas de linha (antiga e nova).
+- **Escrita**: 29 Edge Functions escrevem `audit_log` para eventos regulatorios nao-repudiaveis
+  (`fechar-folha`, `gerar-guias`, `relatorio`, ...); o `loggerService` grava telemetria pela RPC
+  SECURITY DEFINER que alimenta `audit_log_unified`.
+
+**Por que nao eleger `audit_log`:** ela tem 1.318 linhas e ja e encaminhada inteira para a unificada ?
+eleger-la seria eleger o diario de origem, nao a consolidacao. **Por que nao eleger
+`audit_log_unified_archive`/`_falhas`:** sao destino de arquivamento/falha do encaminhamento, nao de
+escrita viva.
+
+**Regra que passa a valer:** nova escrita de auditoria de negocio ? `insert` na tabela de dominio que ja
+tem `trg_fwd_audit_unified` (ou, sem tabela de dominio, RPC `registrar_auditoria`); leitura de auditoria ?
+`search_audit_unified`. Nenhuma tabela e dropada, truncada ou migrada nesta etapa.

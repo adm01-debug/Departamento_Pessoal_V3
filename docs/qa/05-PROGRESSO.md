@@ -892,7 +892,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **228** — Unificar num único helper a sanitização do filtro `.or()` do PostgREST — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **229** — Levantar qual é a trilha de auditoria real e eleger a canônica — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+- [x] **229** — Levantar qual é a trilha de auditoria real e eleger a canônica — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: medido em produção (somente leitura, 13/12/2026) — `audit_log_unified` **42.030** linhas (19/06/2026 a 12/12/2026) por origem: `frontend_logs` 33.457, `app` 6.615, `audit_log` 1.318 (= 100% da tabela), `auditoria_logs` 603 de 636, `ferias_audit_log` 26, `premiacoes_auditoria` 11; `audit_logs`/`auditoria`/`folha_auditoria`/`ponto_auditoria`/`trilha_auditoria_ponto` com 0; `dp_audit_log_2026_12` 12. O gatilho `trg_fwd_audit_unified` existe em **11** tabelas de origem chamando `fwd_to_audit_unified()` (SECURITY DEFINER) — a consolidação já acontece no banco. Leitura por `search_audit_unified` (RPC) e Central de Auditoria; escrita de eventos regulatórios por `audit_log` (29 edge functions) e telemetria pela RPC de log. **Decisão:** `audit_log_unified` é a canônica; tabelas antigas ficam como origem do encaminhamento (nenhum DROP/TRUNCATE). Detalhe e regra de escrita/leitura em `docs/agentes/decisoes-e-gaps.md` (QA-229). Não há migration nesta etapa.
   - evidência:
 - [x] **230** — Corrigir o cabeçalho de segurança do OCR, que afirma ter removido um parâmetro que continua existindo — onda 5 — baixa — merge direto — depende de: —
   - evidência: PR #1082 — cabecalho do OCR corrigido (EA-15); so documentacao, sem mudanca de codigo
