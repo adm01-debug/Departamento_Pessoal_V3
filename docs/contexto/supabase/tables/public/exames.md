@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -56,6 +56,16 @@
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = exames.colaborador_id) AND pode_gerir_rh(c.empresa_id))))` |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = exames.colaborador_id) AND pode_gerir_rh(c.empresa_id))))` |
+
+### `exames_self_read`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = exames.colaborador_id) AND (c.user_id = auth.uid()))))` |
+| WITH CHECK |  |
 
 
 ## Triggers

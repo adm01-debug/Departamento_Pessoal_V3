@@ -1,5 +1,7 @@
 # public.notificacoes
 
+> Assinada em tempo real por NotificacoesPage/AnalyticsSection (migration 20261214090000).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -7,8 +9,8 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 4 |
-| realtime (publication) | não |
-| replica identity | default |
+| realtime (publication) | sim |
+| replica identity | full |
 | vem de extensão | não |
 | usada por views | public.vw_alertas_rh |
 

@@ -1530,6 +1530,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.v_login_anomalies_email | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.v_login_anomalies_ip | dp_mcp_role | SELECT |
 | public.v_login_anomalies_ip | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.v_passivo_summary | dp_mcp_role | SELECT |
+| public.v_passivo_summary | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.v_pii_access_suspeitos | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.v_pii_access_suspeitos | dp_mcp_role | SELECT |
 | public.v_pii_access_suspeitos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

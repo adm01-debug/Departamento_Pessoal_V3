@@ -40,6 +40,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_login_attempts_email_created | btree | email, created_at | não | sim |  | `CREATE INDEX idx_login_attempts_email_created ON public.login_attempts USING btree (email, created_at DESC)` |
+| idx_login_attempts_email_hour | btree | email, created_at | não | sim |  | `CREATE INDEX idx_login_attempts_email_hour ON public.login_attempts USING btree (email, created_at DESC)` |
 | idx_login_attempts_email_ip | btree | email, ip_address, created_at | não | sim |  | `CREATE INDEX idx_login_attempts_email_ip ON public.login_attempts USING btree (email, ip_address, created_at)` |
 | idx_login_attempts_ip_hour | btree | ip_address, created_at | não | sim |  | `CREATE INDEX idx_login_attempts_ip_hour ON public.login_attempts USING btree (ip_address, created_at DESC)` |
 | idx_login_attempts_success_hour | btree | success, created_at | não | sim |  | `CREATE INDEX idx_login_attempts_success_hour ON public.login_attempts USING btree (success, created_at DESC)` |

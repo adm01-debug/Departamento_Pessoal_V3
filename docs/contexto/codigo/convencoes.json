@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)",
+   "fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)",
    "chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)",
    "chore: remove extracao abandonada do formulario de rescisao (#1542)",
-   "chore: remove 11 orfaos superados e documenta a prova (#1540)",
-   "feat(colaborador): monta o detalhe de Compliance no dossie (#1538)",
-   "feat(obrigacoes): liga painel de conciliacao do FGTS Digital com dados reais (#1536)"
+   "chore: remove 11 orfaos superados e documenta a prova (#1540)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

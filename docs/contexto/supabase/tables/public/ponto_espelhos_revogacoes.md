@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `espelho_id` | `uuid` | não |  |  |  |
-| 3 | `revogado_por_user_id` | `uuid` | não |  |  |  |
+| 3 | `revogado_por_user_id` | `uuid` | sim |  |  | Usuario que revogou. NULL = revogacao automatica sem usuario autenticado (gatilho trg_revogar_espelho_ao_alterar_batida, etapa 308); o motivo registra a causa. |
 | 4 | `motivo` | `text` | não |  |  |  |
 | 5 | `revogado_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 6 | `ip` | `inet` | sim |  |  |  |

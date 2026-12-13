@@ -7,8 +7,8 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 2 |
-| realtime (publication) | não |
-| replica identity | default |
+| realtime (publication) | sim |
+| replica identity | full |
 | vem de extensão | não |
 | usada por views | public.pontos_abertos, public.vw_folha_ponto_mensal, public.vw_kpi_ponto_resumo, public.vw_saldo_compensacao_mensal |
 

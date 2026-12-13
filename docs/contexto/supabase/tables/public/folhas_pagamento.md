@@ -6,9 +6,9 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
-| realtime (publication) | não |
-| replica identity | default |
+| policies | 3 |
+| realtime (publication) | sim |
+| replica identity | full |
 | vem de extensão | não |
 | usada por views | public.mv_folha_summary |
 
@@ -104,6 +104,16 @@
 | USING | `pode_gerir_pessoas(empresa_id)` |
 | WITH CHECK |  |
 
+### `folhas_pagamento_self_read`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM (folha_itens fi      JOIN colaboradores c ON ((c.id = fi.colaborador_id)))   WHERE ((fi.folha_id = folhas_pagamento.id) AND (c.user_id = auth.uid()))))` |
+| WITH CHECK |  |
+
 ### `folhas_rh_manage`
 
 | campo | valor |
@@ -127,6 +137,7 @@
 | trg_audit_folha | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
 | trg_enforce_folha_pagamento_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_folha_pagamento_hash |
 | trg_folha_optimistic_lock | BEFORE | UPDATE | ROW | enabled | public.fn_folha_optimistic_lock |
+| trg_folhas_pagamento_status_transition | BEFORE | UPDATE | ROW | enabled | public.trg_folhas_pagamento_status_transition |
 | trg_impedir_alteracao_folha_fechada | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_folha_fechada |
 | trg_prevent_empty_empresa_folhas_pagamento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
 | trg_proibir_delete_folha_fechada | BEFORE | DELETE | ROW | enabled | public.proibir_delete_folha_fechada |

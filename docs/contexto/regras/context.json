@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "57c15ed80ce41f46a6e82aaeb76efcd28b5d3fa7",
+  "sha": "1a959ededbf04f3cb88fbf6fee89756c65b32be8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-13 07:28 UTC",
+  "generated_at": "2026-12-13 09:47 UTC",
   "files_total": 5278,
   "code_files": 4568,
-  "code_lines": 671690
+  "code_lines": 671793
  },
  "version": "1.3.2",
- "facts_hash": "a38f92b7d56fba70",
+ "facts_hash": "5220c654eba89acd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -111730,7 +111730,7 @@
   {
    "module": "scripts",
    "files": 331,
-   "lines": 57643,
+   "lines": 57746,
    "tables": [
     "a",
     "anexos",
@@ -111802,7 +111802,7 @@
     "github-settings-guard.mjs: assinaturaDe",
     "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta",
     "resumo-testes.mjs: limparAnsi, lerResumoDeno, lerResumoVitest, lerIgnoradosDeno, lerCoberturaLinhas, montarTabela",
-    "sla-code-scanning.mjs: SLA_DIAS, nivel, avaliarSla, relatorio",
+    "sla-code-scanning.mjs: SLA_DIAS, nivel, posturaDeScorecard, avaliarSla, relatorio",
     "workflow-test-support.mjs: jobsOf, jobOf, stepsOf, valueOf, nestedValue, permission",
     "derive-pending-migrations.mjs: DEFAULT_MAX_PENDING, derivePendingMigrations",
     "gerar-banco.mjs: PROJETO_CANONICO, SECOES_OBRIGATORIAS, LIMIARES, PARECE_CREDENCIAL, lerSecoes, limparErro",
@@ -126815,6 +126815,10 @@
    {
     "file": "scripts/ci/issue-rotativa.unit.mjs",
     "msg": "loop sem teto: mock abortou após 150 chamadas"
+   },
+   {
+    "file": "scripts/ci/sla-code-scanning.unit.mjs",
+    "msg": " } },\n  });\n  const r = avaliarSla([\n    postura(268, "
    },
    {
     "file": "scripts/db/classify-migration-drift.mjs",
@@ -305304,7 +305308,7 @@
   },
   "scripts/audit-required-checks.mjs": {
    "path": "scripts/audit-required-checks.mjs",
-   "lines": 185,
+   "lines": 201,
    "external_urls": [
     "https://api.github.com/repos/${OWNER_REPO}/rulesets/…"
    ],
@@ -307063,16 +307067,20 @@
   },
   "scripts/ci/sla-code-scanning.mjs": {
    "path": "scripts/ci/sla-code-scanning.mjs",
-   "lines": 111,
+   "lines": 141,
    "exports": [
     "const SLA_DIAS",
     "function nivel",
+    "function posturaDeScorecard",
     "function avaliarSla",
     "function relatorio"
    ],
    "rule_comments": [
     "JSON se perdia; e a severidade vinha de `rule.severity` (error/warning/note),",
     "seguranca; regras sem ele (qualidade) usam rule.severity: error conta como alto.",
+    "O id da regra do Scorecard é o nome do check + \"ID\" (BranchProtectionID,",
+    "CodeReviewID, TokenPermissionsID...); regra de CodeQL é \"js/xss\", \"py/sqli\".",
+    "${a.number}: ${textoSeguro(a.rule?.id)} (postura Scorecard, fora do SLA)`);",
     "created_at ausente/malformado dava NaN: `NaN > prazo` é sempre falso, então o",
     "${a.number}: ${textoSeguro(a.rule?.id)} em ${local}`);",
     "## ⚠️ Code Scanning — SLA (W83)\\n\\nNão foi possível consultar os alertas (permissão ou API).\\n');"
@@ -307081,7 +307089,13 @@
   },
   "scripts/ci/sla-code-scanning.unit.mjs": {
    "path": "scripts/ci/sla-code-scanning.unit.mjs",
-   "lines": 136
+   "lines": 193,
+   "errors": [
+    " } },\n  });\n  const r = avaliarSla([\n    postura(268, "
+   ],
+   "rule_comments": [
+    "CodeQL sem arquivo não vira postura: id de regra tem barra."
+   ]
   },
   "scripts/ci/workflow-test-support.mjs": {
    "path": "scripts/ci/workflow-test-support.mjs",
@@ -397642,10 +397656,30 @@
   }
  },
  "git": {
-  "sha": "57c15ed80ce41f46a6e82aaeb76efcd28b5d3fa7",
+  "sha": "1a959ededbf04f3cb88fbf6fee89756c65b32be8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1a959ed",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/audit-required-checks.mjs"
+    ]
+   },
+   {
+    "sha": "f849884",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)",
+    "files": [
+     "scripts/ci/sla-code-scanning.mjs",
+     "scripts/ci/sla-code-scanning.unit.mjs"
+    ]
+   },
    {
     "sha": "57c15ed",
     "date": "2026-12-13",
@@ -397996,40 +398030,12 @@
      "supabase/migrations/20261212030000_fila_processamento_status_grafia.sql",
      "supabase/migrations/20261212030000_fila_processamento_status_grafia.verify.sql"
     ]
-   },
-   {
-    "sha": "3f6f458",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(qa-122): gatilho de transicao de status em folhas_pagamento (#1496)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.sql",
-     "supabase/migrations/20261212040000_folhas_pagamento_transicao_status.verify.sql"
-    ]
-   },
-   {
-    "sha": "7310db1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ponto): revogar espelho assinado quando a batida da competencia mudar (#1501)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.sql",
-     "supabase/migrations/20261212070000_espelho_ponto_revogacao_automatica.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
-    5
+    12
    ],
    [
     "docs/auditoria/RESGATE_ORFAOS_2026-12-13.md",
@@ -398040,12 +398046,28 @@
     3
    ],
    [
+    ".github/workflows/canonical-migrations.yml",
+    3
+   ],
+   [
     "supabase/functions/calcular-rescisao/motor.ts",
     2
    ],
    [
     "supabase/functions/calcular-ferias/index.ts",
     2
+   ],
+   [
+    "scripts/audit-required-checks.mjs",
+    1
+   ],
+   [
+    "scripts/ci/sla-code-scanning.mjs",
+    1
+   ],
+   [
+    "scripts/ci/sla-code-scanning.unit.mjs",
+    1
    ],
    [
     "src/components/animate-ui/components/animate/tabs.tsx",
@@ -398089,18 +398111,6 @@
    ],
    [
     "src/mocks/recrutamentoMock.ts",
-    1
-   ],
-   [
-    "src/pages/__MeasureTestPage.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/AdmissoesConsolidacao.test.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/RecrutamentoTablist.test.tsx",
     1
    ]
   ]

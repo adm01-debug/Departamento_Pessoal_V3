@@ -6,9 +6,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 |---|---|---|---|---|---|---|
 | [public.adiantamentos_salariais](tables/public/adiantamentos_salariais.md) | table | sim | 1 | 12 | não |  |
 | [public.admissao_tokens](tables/public/admissao_tokens.md) | table | sim | 2 | 18 | não |  |
-| [public.admissoes](tables/public/admissoes.md) | table | sim | 6 | 31 | não |  |
+| [public.admissoes](tables/public/admissoes.md) | table | sim | 6 | 31 | sim |  |
 | [public.aej_geracoes](tables/public/aej_geracoes.md) | table | sim | 2 | 13 | não |  |
-| [public.afastamentos](tables/public/afastamentos.md) | table | sim | 1 | 32 | não |  |
+| [public.afastamentos](tables/public/afastamentos.md) | table | sim | 1 | 32 | sim |  |
 | [public.afd_geracoes](tables/public/afd_geracoes.md) | table | sim | 2 | 13 | não |  |
 | [public.afdt_divergencias](tables/public/afdt_divergencias.md) | table | sim | 1 | 13 | sim |  |
 | [public.afdt_importacoes](tables/public/afdt_importacoes.md) | table | sim | 1 | 18 | não |  |
@@ -16,7 +16,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ajustes_ponto](tables/public/ajustes_ponto.md) | table | sim | 1 | 12 | não |  |
 | [public.anotacoes_colaborador](tables/public/anotacoes_colaborador.md) | table | sim | 1 | 9 | não |  |
 | [public.asos](tables/public/asos.md) | table | sim | 1 | 29 | não |  |
-| [public.audit_log](tables/public/audit_log.md) | table | sim | 4 | 16 | não |  |
+| [public.audit_log](tables/public/audit_log.md) | table | sim | 4 | 16 | sim |  |
 | [public.audit_log_unified](tables/public/audit_log_unified.md) | table | sim | 2 | 13 | não |  |
 | [public.audit_log_unified_archive](tables/public/audit_log_unified_archive.md) | table | sim | 1 | 13 | não |  |
 | [public.audit_log_unified_falhas](tables/public/audit_log_unified_falhas.md) | table | sim | 1 | 5 | não |  |
@@ -68,12 +68,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cnae](tables/public/cnae.md) | table | sim | 1 | 3 | não | Catálogo CNAE. Carga via importação de domínio. |
 | [public.colaborador_beneficios](tables/public/colaborador_beneficios.md) | table | sim | 2 | 5 | não |  |
 | [public.colaborador_lotacoes](tables/public/colaborador_lotacoes.md) | table | sim | 1 | 7 | não | Relacionamento colaborador <-> lotacao (M:N). Uma lotacao pode servir varios colaboradores; um colaborador pode ter mais de uma lotacao, com no maximo uma marcada principal = true (ver indice unico parcial abaixo). UI atual (aba Profissional) so gerencia a lotacao principal. |
-| [public.colaboradores](tables/public/colaboradores.md) | table | sim | 4 | 150 | não |  |
+| [public.colaboradores](tables/public/colaboradores.md) | table | sim | 4 | 152 | sim |  |
 | [public.colaboradores_pin](tables/public/colaboradores_pin.md) | table | sim | 0 | 6 | não |  |
 | [public.colaboradores_pin_origem](tables/public/colaboradores_pin_origem.md) | table | sim | 0 | 5 | não |  |
 | [public.competencias_config](tables/public/competencias_config.md) | table | sim | 1 | 8 | não |  |
 | [public.competencias_matriz](tables/public/competencias_matriz.md) | table | sim | 4 | 9 | não |  |
-| [public.comunicados](tables/public/comunicados.md) | table | sim | 4 | 11 | não |  |
+| [public.comunicados](tables/public/comunicados.md) | table | sim | 4 | 11 | sim |  |
 | [public.comunicados_leituras](tables/public/comunicados_leituras.md) | table | sim | 4 | 4 | não |  |
 | [public.condicoes_ingresso](tables/public/condicoes_ingresso.md) | table | sim | 1 | 3 | não |  |
 | [public.config_afastamentos](tables/public/config_afastamentos.md) | table | sim | 1 | 10 | não |  |
@@ -107,7 +107,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dependentes](tables/public/dependentes.md) | table | sim | 2 | 20 | não |  |
 | [public.dependentes_beneficios](tables/public/dependentes_beneficios.md) | table | sim | 1 | 7 | não |  |
 | [public.descricoes_logradouro](tables/public/descricoes_logradouro.md) | table | sim | 1 | 3 | não |  |
-| [public.desligamentos](tables/public/desligamentos.md) | table | sim | 1 | 49 | não |  |
+| [public.desligamentos](tables/public/desligamentos.md) | table | sim | 2 | 49 | sim |  |
 | [public.despesas](tables/public/despesas.md) | table | sim | 1 | 19 | não |  |
 | [public.despesas_aprovacoes_log](tables/public/despesas_aprovacoes_log.md) | table | sim | 2 | 9 | não |  |
 | [public.documento_templates](tables/public/documento_templates.md) | table | sim | 2 | 11 | não |  |
@@ -151,7 +151,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 7 | não |  |
 | [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
 | [public.eventos_variaveis](tables/public/eventos_variaveis.md) | table | sim | 1 | 11 | não |  |
-| [public.exames](tables/public/exames.md) | table | sim | 1 | 10 | não |  |
+| [public.exames](tables/public/exames.md) | table | sim | 2 | 10 | não |  |
 | [public.exames_agendamentos](tables/public/exames_agendamentos.md) | table | sim | 1 | 15 | não |  |
 | [public.faixas_inss](tables/public/faixas_inss.md) | table | sim | 1 | 4 | não | Faixas da tabela INSS. Carga via importação de domínio. |
 | [public.faixas_irrf](tables/public/faixas_irrf.md) | table | sim | 1 | 4 | não | Faixas da tabela IRRF. Carga via importação de domínio. |
@@ -162,7 +162,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.feedbacks_360_operacoes](tables/public/feedbacks_360_operacoes.md) | table | sim | 1 | 7 | não |  |
 | [public.feedbacks_360_validacoes_potencial](tables/public/feedbacks_360_validacoes_potencial.md) | table | sim | 1 | 10 | não |  |
 | [public.feriados](tables/public/feriados.md) | table | sim | 1 | 8 | não |  |
-| [public.ferias](tables/public/ferias.md) | table | sim | 3 | 68 | não |  |
+| [public.ferias](tables/public/ferias.md) | table | sim | 3 | 68 | sim |  |
 | [public.ferias_aprovacoes](tables/public/ferias_aprovacoes.md) | table | sim | 1 | 9 | não |  |
 | [public.ferias_aprovacoes_log](tables/public/ferias_aprovacoes_log.md) | table | sim | 1 | 7 | não |  |
 | [public.ferias_arquivos](tables/public/ferias_arquivos.md) | table | sim | 1 | 7 | não |  |
@@ -177,9 +177,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.folha_assinaturas](tables/public/folha_assinaturas.md) | table | sim | 1 | 9 | não |  |
 | [public.folha_auditoria](tables/public/folha_auditoria.md) | table | sim | 2 | 9 | não |  |
 | [public.folha_eventos_auditoria](tables/public/folha_eventos_auditoria.md) | table | sim | 1 | 6 | não |  |
-| [public.folha_itens](tables/public/folha_itens.md) | table | sim | 1 | 13 | não |  |
+| [public.folha_itens](tables/public/folha_itens.md) | table | sim | 2 | 13 | não |  |
 | [public.folha_lock_conflicts](tables/public/folha_lock_conflicts.md) | table | sim | 2 | 8 | não |  |
-| [public.folhas_pagamento](tables/public/folhas_pagamento.md) | table | sim | 2 | 26 | não |  |
+| [public.folhas_pagamento](tables/public/folhas_pagamento.md) | table | sim | 3 | 26 | sim |  |
 | [public.formacoes_academicas](tables/public/formacoes_academicas.md) | table | sim | 1 | 9 | não |  |
 | [public.generos_documento](tables/public/generos_documento.md) | table | sim | 1 | 4 | não |  |
 | [public.geo_allowed_countries](tables/public/geo_allowed_countries.md) | table | sim | 1 | 5 | não |  |
@@ -240,7 +240,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.motivos_afastamento](tables/public/motivos_afastamento.md) | table | sim | 1 | 4 | não |  |
 | [public.nacionalidades](tables/public/nacionalidades.md) | table | sim | 1 | 4 | não |  |
 | [public.ninebox_permissoes_homologacao](tables/public/ninebox_permissoes_homologacao.md) | table | sim | 0 | 4 | não | Excecao de homologacao do 9-box: quem, fora da regra padrao, pode aprovar avaliacao de colaborador, com validade por expira_em. Lida apenas por funcoes SECURITY DEFINER (pode_aprovar_colaborador). RLS habilitada sem policies e intencional: zero acesso via API. |
-| [public.notificacoes](tables/public/notificacoes.md) | table | sim | 4 | 12 | não |  |
+| [public.notificacoes](tables/public/notificacoes.md) | table | sim | 4 | 12 | sim | Assinada em tempo real por NotificacoesPage/AnalyticsSection (migration 20261214090000). |
 | [public.notificacoes_admissao](tables/public/notificacoes_admissao.md) | table | sim | 1 | 9 | não |  |
 | [public.onboarding_colaborador](tables/public/onboarding_colaborador.md) | table | sim | 1 | 11 | não |  |
 | [public.onboarding_documentos_obrigatorios](tables/public/onboarding_documentos_obrigatorios.md) | table | sim | 1 | 7 | não |  |
@@ -326,7 +326,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.recrutamento_anotacoes](tables/public/recrutamento_anotacoes.md) | table | sim | 1 | 7 | não |  |
 | [public.recrutamento_entrevistas](tables/public/recrutamento_entrevistas.md) | table | sim | 1 | 12 | não |  |
 | [public.recrutamento_testes](tables/public/recrutamento_testes.md) | table | sim | 1 | 12 | não |  |
-| [public.registros_ponto](tables/public/registros_ponto.md) | table | sim | 2 | 47 | não |  |
+| [public.registros_ponto](tables/public/registros_ponto.md) | table | sim | 2 | 47 | sim |  |
 | [public.relacionamentos_contato_emergencia](tables/public/relacionamentos_contato_emergencia.md) | table | sim | 1 | 3 | não |  |
 | [public.relacionamentos_dependentes](tables/public/relacionamentos_dependentes.md) | table | sim | 1 | 5 | não |  |
 | [public.relatorios_agendados](tables/public/relatorios_agendados.md) | table | sim | 4 | 19 | não |  |
@@ -343,7 +343,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.simulacoes_fiscais](tables/public/simulacoes_fiscais.md) | table | sim | 1 | 8 | não |  |
 | [public.sindicatos](tables/public/sindicatos.md) | table | sim | 4 | 8 | não |  |
 | [public.sinistros_seguro](tables/public/sinistros_seguro.md) | table | sim | 1 | 8 | não |  |
-| [public.solicitacoes_ajuste_ponto](tables/public/solicitacoes_ajuste_ponto.md) | table | sim | 7 | 17 | não |  |
+| [public.solicitacoes_ajuste_ponto](tables/public/solicitacoes_ajuste_ponto.md) | table | sim | 7 | 17 | sim |  |
 | [public.solicitacoes_hora_extra](tables/public/solicitacoes_hora_extra.md) | table | sim | 1 | 13 | não |  |
 | [public.sst_cat](tables/public/sst_cat.md) | table | sim | 3 | 39 | não |  |
 | [public.sst_cat_anexos](tables/public/sst_cat_anexos.md) | table | sim | 1 | 8 | não |  |

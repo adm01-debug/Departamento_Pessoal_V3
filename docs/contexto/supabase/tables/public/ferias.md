@@ -7,10 +7,10 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 3 |
-| realtime (publication) | não |
-| replica identity | default |
+| realtime (publication) | sim |
+| replica identity | full |
 | vem de extensão | não |
-| usada por views | public.mv_ferias_balance, public.v_ferias_adiant13_elegibilidade, public.v_ferias_alerta_pagamento_d2, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_ferias_resumo |
+| usada por views | public.mv_ferias_balance, public.mv_saldo_ferias, public.v_ferias_adiant13_elegibilidade, public.v_ferias_alerta_pagamento_d2, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_ferias_resumo |
 
 
 ## Colunas

@@ -329,6 +329,35 @@ SELECT empresa_id,
   WHERE status = ANY (ARRAY['ativo'::status_colaborador, 'ferias'::status_colaborador]);
 ```
 
+## public.mv_fgts_passivo (materialized)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | n/a |
+| opções |  |
+| depende de | public.colaboradores |
+| populada | não |
+| comentário |  |
+
+
+```sql
+SELECT id AS colaborador_id,
+    empresa_id,
+    nome_completo AS colaborador_nome,
+    salario_base,
+    round(salario_base * 0.08, 2) AS fgts_mensal,
+    round(salario_base * 0.08 / 12::numeric, 2) AS provisao_mensal_fgts,
+    round(salario_base * 3.2, 2) AS provisao_multa_estimada,
+    round(salario_base * 0.31 / 12::numeric, 2) AS provisao_inss_patronal_mensal,
+    data_admissao,
+    data_desligamento,
+    data_desligamento IS NOT NULL AS is_desligado,
+    now() AS computed_at
+   FROM colaboradores c
+  WHERE status = ANY (ARRAY['ativo'::status_colaborador, 'ferias'::status_colaborador, 'desligado'::status_colaborador]);
+```
+
 ## public.mv_folha_summary (materialized)
 
 | campo | valor |
@@ -384,6 +413,116 @@ SELECT empresa_id,
    FROM colaboradores
   WHERE created_at >= (now() - '3 years'::interval)
   GROUP BY empresa_id, (date_trunc('day'::text, created_at)::date), status, departamento;
+```
+
+## public.mv_passivo_trabalhista (materialized)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | n/a |
+| opções |  |
+| depende de | public.mv_fgts_passivo, public.mv_provisao_13, public.mv_saldo_ferias |
+| populada | não |
+| comentário |  |
+
+
+```sql
+SELECT fgts.empresa_id,
+    fgts.colaborador_id,
+    fgts.colaborador_nome,
+    COALESCE(sf.valor_provisao_ferias, 0::numeric) AS provisao_ferias,
+    COALESCE(sf.provisao_mensal_ferias, 0::numeric) AS provisao_mensal_ferias,
+    COALESCE(t13.valor_acumulado_13, 0::numeric) AS provisao_13,
+    COALESCE(t13.provisao_mensal_13, 0::numeric) AS provisao_mensal_13,
+    COALESCE(fgts.provisao_mensal_fgts, 0::numeric) AS provisao_mensal_fgts,
+        CASE
+            WHEN fgts.is_desligado THEN COALESCE(fgts.provisao_multa_estimada, 0::numeric)
+            ELSE 0::numeric
+        END AS provisao_multa_fgts,
+    COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric) AS provisao_inss_patronal,
+    (COALESCE(sf.valor_provisao_ferias, 0::numeric) + COALESCE(t13.valor_acumulado_13, 0::numeric) + COALESCE(fgts.provisao_mensal_fgts, 0::numeric) +
+        CASE
+            WHEN fgts.is_desligado THEN COALESCE(fgts.provisao_multa_estimada, 0::numeric)
+            ELSE 0::numeric
+        END + COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric))::numeric(15,2) AS total_passivo,
+    (COALESCE(sf.provisao_mensal_ferias, 0::numeric) + COALESCE(t13.provisao_mensal_13, 0::numeric) + COALESCE(fgts.provisao_mensal_fgts, 0::numeric) + COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric))::numeric(15,2) AS total_provisao_mensal,
+    fgts.data_admissao,
+    fgts.salario_base,
+    fgts.data_desligamento,
+    fgts.is_desligado,
+    fgts.computed_at,
+    now() AS updated_at
+   FROM mv_fgts_passivo fgts
+     LEFT JOIN mv_saldo_ferias sf ON sf.colaborador_id = fgts.colaborador_id
+     LEFT JOIN mv_provisao_13 t13 ON t13.colaborador_id = fgts.colaborador_id;
+```
+
+## public.mv_provisao_13 (materialized)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | n/a |
+| opções |  |
+| depende de | public.colaboradores |
+| populada | não |
+| comentário |  |
+
+
+```sql
+SELECT id AS colaborador_id,
+    empresa_id,
+    nome_completo AS colaborador_nome,
+    salario_base,
+    round(salario_base / 12::numeric, 2) AS provisao_mensal_13,
+    GREATEST(0::numeric, EXTRACT(month FROM CURRENT_DATE) - 1::numeric) AS meses_devidos,
+    round(salario_base / 12::numeric * GREATEST(0::numeric, EXTRACT(month FROM CURRENT_DATE) - 1::numeric), 2) AS valor_acumulado_13,
+        CASE
+            WHEN EXTRACT(month FROM CURRENT_DATE) = 12::numeric THEN salario_base
+            ELSE 0::numeric
+        END AS valor_dezembro,
+        CASE
+            WHEN EXTRACT(year FROM data_admissao) = EXTRACT(year FROM CURRENT_DATE) THEN round(salario_base / 12::numeric * GREATEST(0::numeric, EXTRACT(month FROM age(CURRENT_DATE::timestamp with time zone, data_admissao::timestamp with time zone))), 2)
+            ELSE 0::numeric
+        END AS fracao_primeiro_ano,
+    data_admissao,
+    now() AS computed_at
+   FROM colaboradores c
+  WHERE status = ANY (ARRAY['ativo'::status_colaborador, 'ferias'::status_colaborador]);
+```
+
+## public.mv_saldo_ferias (materialized)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | n/a |
+| opções |  |
+| depende de | public.colaboradores, public.ferias |
+| populada | não |
+| comentário |  |
+
+
+```sql
+SELECT f.id AS ferias_id,
+    f.colaborador_id,
+    c.empresa_id,
+    c.nome_completo AS colaborador_nome,
+    c.data_admissao,
+    f.periodo_aquisitivo_inicio,
+    f.periodo_aquisitivo_fim,
+    f.dias_gozo AS dias_totais,
+    GREATEST(0, 30 - COALESCE(f.dias_gozo, 0)) AS dias_saldo,
+    round(c.salario_base / 12::numeric * (1::numeric + 1.0 / 3.0), 2) AS provisao_mensal_ferias,
+    round(GREATEST(0, 30 - COALESCE(f.dias_gozo, 0))::numeric * (c.salario_base / 30::numeric) + GREATEST(0, 30 - COALESCE(f.dias_gozo, 0))::numeric * (c.salario_base / 30::numeric) / 3::numeric, 2) AS valor_provisao_ferias,
+    f.status AS status_periodo,
+    f.dias_abono,
+    c.salario_base,
+    now() AS computed_at
+   FROM ferias f
+     JOIN colaboradores c ON c.id = f.colaborador_id
+  WHERE (c.status = ANY (ARRAY['ativo'::status_colaborador, 'ferias'::status_colaborador])) AND (f.status::text <> ALL (ARRAY['cancelado'::character varying, 'excluido'::character varying]::text[]));
 ```
 
 ## public.mv_telemetry_dashboard (materialized)
@@ -1242,11 +1381,11 @@ SELECT endpoint,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções |  |
 | depende de | public.v_login_anomalies_email, public.v_login_anomalies_ip |
 | populada | n/a |
-| comentário | P3-057: Anomalias de login (brute force) combinadas IP+email. Threshold: >=3 falhas/min. |
+| comentário | P3-057: Anomalias de login (brute force) combinadas IP+email. Threshold: >=3 falhas/min. Atualizada a cada query. |
 
 
 ```sql
@@ -1283,11 +1422,11 @@ UNION ALL
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções |  |
 | depende de | public.login_attempts |
 | populada | n/a |
-| comentário |  |
+| comentário | P3-057: Anomalias por email — >3 falhas em 1h projetado >=3/min. |
 
 
 ```sql
@@ -1321,11 +1460,11 @@ SELECT email,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções |  |
 | depende de | public.login_attempts |
 | populada | n/a |
-| comentário |  |
+| comentário | P3-057: Anomalias por IP — >5 falhas em 1h projetado >=5/min. |
 
 
 ```sql
@@ -1356,6 +1495,39 @@ SELECT ip_address,
   GROUP BY ip_address
  HAVING count(*) FILTER (WHERE success = false) >= 5 AND (count(*) FILTER (WHERE success = false)::double precision / NULLIF(GREATEST(EXTRACT(epoch FROM max(created_at) - min(created_at)) / 60::numeric, 1::numeric), 0::numeric)::double precision) >= 5::double precision
   ORDER BY (count(*) FILTER (WHERE success = false)) DESC, (max(created_at)) DESC;
+```
+
+## public.v_passivo_summary (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.mv_passivo_trabalhista |
+| populada | n/a |
+| comentário | P5-077: Resumo consolidado de passivo trabalhista por empresa. Atualizar junto com refresh_passivo_trabalhista(). |
+
+
+```sql
+SELECT empresa_id,
+    count(*) AS total_colaboradores,
+    sum(total_passivo)::numeric(15,2) AS total_passivo_empresa,
+    sum(provisao_ferias)::numeric(15,2) AS total_ferias,
+    sum(provisao_13)::numeric(15,2) AS total_13,
+    sum(provisao_mensal_fgts)::numeric(15,2) AS total_fgts_mensal,
+    sum(provisao_multa_fgts)::numeric(15,2) AS total_multa_fgts,
+    sum(provisao_inss_patronal)::numeric(15,2) AS total_inss_patronal,
+    sum(total_provisao_mensal)::numeric(15,2) AS total_provisao_mensal,
+    avg(total_passivo / NULLIF(salario_base, 0::numeric))::numeric(5,2) AS meses_salarios_passivo,
+    max(updated_at) AS ultimo_calculo,
+    count(
+        CASE
+            WHEN is_desligado THEN 1
+            ELSE NULL::integer
+        END) AS desligados_com_passivo
+   FROM mv_passivo_trabalhista
+  GROUP BY empresa_id;
 ```
 
 ## public.v_pii_access_suspeitos (view)

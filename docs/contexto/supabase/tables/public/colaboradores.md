@@ -7,10 +7,10 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 4 |
-| realtime (publication) | não |
-| replica identity | default |
+| realtime (publication) | sim |
+| replica identity | full |
 | vem de extensão | não |
-| usada por views | public.excecoes_ponto, public.mv_ferias_balance, public.mv_headcount_daily, public.mv_turnover_rate, public.pontos_abertos, public.v_colaboradores_pii_projetada, public.v_contratos_tokens_pendentes, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_alertas_compensacao, public.vw_banco_horas_saldo, public.vw_batidas_dia, public.vw_batidas_resumo, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_dashboard_time, public.vw_espelho_ponto_mensal, public.vw_ferias_resumo, public.vw_folha_ponto_mensal, public.vw_kpi_ponto_resumo, public.vw_kpi_turnover, public.vw_matriz_nine_box, public.vw_passivo_trabalhista_consolidado, public.vw_saldo_compensacao_mensal |
+| usada por views | public.excecoes_ponto, public.mv_ferias_balance, public.mv_fgts_passivo, public.mv_headcount_daily, public.mv_provisao_13, public.mv_saldo_ferias, public.mv_turnover_rate, public.pontos_abertos, public.v_colaboradores_pii_projetada, public.v_contratos_tokens_pendentes, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_alertas_compensacao, public.vw_banco_horas_saldo, public.vw_batidas_dia, public.vw_batidas_resumo, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_dashboard_time, public.vw_espelho_ponto_mensal, public.vw_ferias_resumo, public.vw_folha_ponto_mensal, public.vw_kpi_ponto_resumo, public.vw_kpi_turnover, public.vw_matriz_nine_box, public.vw_passivo_trabalhista_consolidado, public.vw_saldo_compensacao_mensal |
 
 
 ## Colunas
@@ -167,6 +167,8 @@
 | 148 | `cargo_id` | `uuid` | sim |  |  |  |
 | 149 | `user_id` | `uuid` | sim |  |  | Conta de login vinculada. NULL = colaborador cadastrado pelo RH sem acesso ao portal. |
 | 150 | `metadata` | `jsonb` | sim | `'{}'::jsonb` |  |  |
+| 151 | `insalubridade_grau` | `text` | sim |  |  | Grau de insalubridade em percentual do salario minimo (NR-15): 10, 20 ou 40. NULL = sem adicional. |
+| 152 | `periculosidade` | `boolean` | não | `false` |  | Adicional de periculosidade de 30% do salario base (CLT art. 193). |
 
 
 ## Constraints
@@ -186,6 +188,7 @@
 | colaboradores_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_genero_documento_id_fkey | FOREIGN KEY | `FOREIGN KEY (genero_documento_id) REFERENCES generos_documento(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_gestor_ferias_id_fkey | FOREIGN KEY | `FOREIGN KEY (gestor_ferias_id) REFERENCES colaboradores(id)` | NO ACTION | NO ACTION | sim |
+| colaboradores_insalubridade_grau_check | CHECK | `CHECK (insalubridade_grau IS NULL OR (insalubridade_grau = ANY (ARRAY['10'::text, '20'::text, '40'::text])))` |  |  | sim |
 | colaboradores_intervalo_positivo | CHECK | `CHECK (intervalo_minutos IS NULL OR intervalo_minutos >= 0)` |  |  | sim |
 | colaboradores_matricula_key | UNIQUE | `UNIQUE (matricula)` |  |  | sim |
 | colaboradores_nacionalidade_id_fkey | FOREIGN KEY | `FOREIGN KEY (nacionalidade_id) REFERENCES nacionalidades(id)` | NO ACTION | NO ACTION | sim |

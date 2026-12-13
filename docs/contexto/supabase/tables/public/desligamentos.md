@@ -6,9 +6,9 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
-| realtime (publication) | não |
-| replica identity | default |
+| policies | 2 |
+| realtime (publication) | sim |
+| replica identity | full |
 | vem de extensão | não |
 | usada por views | public.vw_kpi_turnover |
 
@@ -126,6 +126,16 @@
 | roles | authenticated |
 | USING | `pode_gerir_rh(empresa_id)` |
 | WITH CHECK | `pode_gerir_rh(empresa_id)` |
+
+### `desligamentos_self_read`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = desligamentos.colaborador_id) AND (c.user_id = auth.uid()))))` |
+| WITH CHECK |  |
 
 
 ## Triggers

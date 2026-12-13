@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57c15ed80c` · branch `main` · 2026-12-13 07:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a959ededb` · branch `main` · 2026-12-13 09:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5857,6 +5857,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | GitHub API ${method} ${path} → ${res.status}: ${text} | `scripts/ci/github-settings-guard.mjs` |
 | gh mock não coberto: ${method} ${path} | `scripts/ci/issue-rotativa.unit.mjs` |
 | loop sem teto: mock abortou após 150 chamadas | `scripts/ci/issue-rotativa.unit.mjs` |
+|  } },   });   const r = avaliarSla([     postura(268,  | `scripts/ci/sla-code-scanning.unit.mjs` |
 | Argumento inválido: ${key ??  | `scripts/db/classify-migration-drift.mjs` |
 | --max-pending inválido: ${args.get( | `scripts/db/derive-pending-migrations.mjs` |
 | Argumento inválido: ${key ??  | `scripts/db/derive-pending-migrations.mjs` |
@@ -6064,8 +6065,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAEJDialog.tsx` |
 | Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
 | Informe o período completo | `src/components/ponto/GerarAEJDialog.tsx` |
-| Selecione uma empresa | `src/components/ponto/GerarAEJDialog.tsx` |
-| … +913 linhas — lista completa em `context.json` | |
+| … +914 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

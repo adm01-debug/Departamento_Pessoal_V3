@@ -52,7 +52,7 @@
 | idx_fila_dlq | btree | dlq_movido_em | não | sim | `(dlq = true)` | `CREATE INDEX idx_fila_dlq ON public.fila_processamento USING btree (dlq_movido_em DESC) WHERE (dlq = true)` |
 | idx_fila_processamento_status | btree | status | não | sim | `(status = 'pendente'::text)` | `CREATE INDEX idx_fila_processamento_status ON public.fila_processamento USING btree (status) WHERE (status = 'pendente'::text)` |
 | idx_fila_processamento_usuario | btree | usuario_id | não | sim |  | `CREATE INDEX idx_fila_processamento_usuario ON public.fila_processamento USING btree (usuario_id)` |
-| idx_fila_ready_to_process | btree | created_at | não | sim | `((status = 'pending'::text) AND (dlq = false))` | `CREATE INDEX idx_fila_ready_to_process ON public.fila_processamento USING btree (created_at) WHERE ((status = 'pending'::text) AND (dlq = false))` |
+| idx_fila_ready_to_process | btree | created_at | não | sim | `((status = 'pendente'::text) AND (dlq = false))` | `CREATE INDEX idx_fila_ready_to_process ON public.fila_processamento USING btree (created_at) WHERE ((status = 'pendente'::text) AND (dlq = false))` |
 
 
 ## Policies (RLS)

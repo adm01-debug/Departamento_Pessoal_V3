@@ -686,7 +686,7 @@ Uso e tamanho em `stats.md`.
 | public.fila_processamento | idx_fila_dlq | btree | dlq_movido_em | não | sim | `(dlq = true)` |
 | public.fila_processamento | idx_fila_processamento_status | btree | status | não | sim | `(status = 'pendente'::text)` |
 | public.fila_processamento | idx_fila_processamento_usuario | btree | usuario_id | não | sim |  |
-| public.fila_processamento | idx_fila_ready_to_process | btree | created_at | não | sim | `((status = 'pending'::text) AND (dlq = false))` |
+| public.fila_processamento | idx_fila_ready_to_process | btree | created_at | não | sim | `((status = 'pendente'::text) AND (dlq = false))` |
 | public.folha_assinaturas | folha_assinaturas_pkey | btree | id | sim | sim |  |
 | public.folha_assinaturas | idx_folha_assinaturas_assinante_id | btree | assinante_id | não | sim |  |
 | public.folha_assinaturas | idx_folha_assinaturas_folha_id | btree | folha_id | não | sim |  |
@@ -833,6 +833,7 @@ Uso e tamanho em `stats.md`.
 | public.log_envio_relatorios | idx_log_envio_relatorios_agendamento_id | btree | agendamento_id | não | sim |  |
 | public.log_envio_relatorios | log_envio_relatorios_pkey | btree | id | sim | sim |  |
 | public.login_attempts | idx_login_attempts_email_created | btree | email, created_at | não | sim |  |
+| public.login_attempts | idx_login_attempts_email_hour | btree | email, created_at | não | sim |  |
 | public.login_attempts | idx_login_attempts_email_ip | btree | email, ip_address, created_at | não | sim |  |
 | public.login_attempts | idx_login_attempts_ip_hour | btree | ip_address, created_at | não | sim |  |
 | public.login_attempts | idx_login_attempts_success_hour | btree | success, created_at | não | sim |  |
@@ -893,8 +894,17 @@ Uso e tamanho em `stats.md`.
 | public.mv_afastamento_summary | idx_mv_afastamento_summary_pk | btree | empresa_id, mes, tipo_afastamento | sim | sim |  |
 | public.mv_ferias_balance | idx_mv_ferias_balance_dept | btree | empresa_id, departamento, saldo_dias | não | sim |  |
 | public.mv_ferias_balance | idx_mv_ferias_balance_pk | btree | colaborador_id | sim | sim |  |
+| public.mv_fgts_passivo | idx_mv_fgts_passivo_empresa | btree | empresa_id | não | sim |  |
+| public.mv_fgts_passivo | idx_mv_fgts_passivo_pk | btree | colaborador_id | sim | sim |  |
 | public.mv_folha_summary | idx_mv_folha_summary_pk | btree | empresa_id, competencia_month | sim | sim |  |
 | public.mv_headcount_daily | idx_mv_headcount_daily_pk | btree | empresa_id, snapshot_date, status, departamento | sim | sim |  |
+| public.mv_passivo_trabalhista | idx_mv_passivo_colab | btree | colaborador_id | não | sim |  |
+| public.mv_passivo_trabalhista | idx_mv_passivo_empresa | btree | empresa_id, total_passivo | não | sim |  |
+| public.mv_provisao_13 | idx_mv_provisao_13_empresa | btree | empresa_id | não | sim |  |
+| public.mv_provisao_13 | idx_mv_provisao_13_pk | btree | colaborador_id | sim | sim |  |
+| public.mv_saldo_ferias | idx_mv_saldo_ferias_colab | btree | colaborador_id, periodo_aquisitivo_fim | não | sim |  |
+| public.mv_saldo_ferias | idx_mv_saldo_ferias_empresa | btree | empresa_id, computed_at | não | sim |  |
+| public.mv_saldo_ferias | idx_mv_saldo_ferias_pk | btree | ferias_id | sim | sim |  |
 | public.mv_telemetry_dashboard | idx_mv_telemetry_tenant_key | btree | empresa_id, hour, table_name, operation, severity | sim | sim |  |
 | public.mv_telemetry_dashboard | idx_mv_telemetry_tenant_p95 | btree | empresa_id, hour, p95_ms | não | sim |  |
 | public.mv_turnover_rate | idx_mv_turnover_rate_pk | btree | empresa_id, mes | sim | sim |  |

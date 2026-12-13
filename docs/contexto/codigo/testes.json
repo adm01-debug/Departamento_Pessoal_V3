@@ -412,12 +412,12 @@
   {
    "arquivo": "scripts/ci/sla-code-scanning.unit.mjs",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 193,
    "testa": [
     "scripts/ci/sla-code-scanning.mjs",
     "scripts/ci/workflow-test-support.mjs"
    ],
-   "casos": 12
+   "casos": 15
   },
   {
    "arquivo": "scripts/e2e/ensure-fixtures.mjs",

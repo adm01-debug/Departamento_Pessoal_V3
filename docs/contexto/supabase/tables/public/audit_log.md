@@ -7,8 +7,8 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 4 |
-| realtime (publication) | não |
-| replica identity | default |
+| realtime (publication) | sim |
+| replica identity | full |
 | vem de extensão | não |
 | usada por views | public.v_audit_events_unified, public.v_audit_summary_7d, public.v_audit_trail, public.v_security_dashboard, public.vw_folha_compliance |
 

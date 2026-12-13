@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57c15ed80ce41f46a6e82aaeb76efcd28b5d3fa7` (2026-12-13T02:54:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a959ededbf04f3cb88fbf6fee89756c65b32be8` (2026-12-13T04:50:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5260 |
 | arquivos_codigo | 2991 |
-| linhas_codigo | 576257 |
+| linhas_codigo | 576360 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -425,27 +425,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36153 nós · 82048 arestas · 3376 comunidades · grafo do commit `57c15ed8`
-- comunidades maiores: @tanstack/react-query (862), lucide-react (625), react (553), cn (524), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (437), ref_node_fs (413), contract.ts (318), framer-motion (229), ColaboradorDetalhesPage.tsx (177), ref_node_child_process (166)
+- 36156 nós · 82053 arestas · 3287 comunidades · grafo do commit `1a959ede`
+- comunidades maiores: @tanstack/react-query (677), lucide-react (540), button.tsx (539), canonical_schema.sql (502), cn (492), 20260831_corrected_public.sql (492), ref_node_fs (489), vitest (398), App.tsx (269), react (242), contract.ts (235), @testing-library/user-event (213)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (72)
+- docs/qa/05-PROGRESSO.md (73)
 - .github/workflows/canonical-migrations.yml (45)
 - package.json (14)
-- src/services/edgeFunctionsService.ts (12)
+- src/services/edgeFunctionsService.ts (11)
 - scripts/automation.config.json (10)
 - src/pages/PontoPage.tsx (9)
 - .github/workflows/ci.yml (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (8)
 - src/pages/LGPDPage.tsx (8)
-- supabase/config.toml (7)
 - supabase/functions/calcular-folha/index.ts (7)
 - supabase/functions/external-db-bridge/validation.ts (7)
 - docs/agentes/arquitetura.md (6)
 - package-lock.json (6)
 - scripts/audit-rls-tenant-open.mjs (6)
+- scripts/audit-security-config.mjs (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -705,6 +705,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-13 `1a959ed` chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)
+- 2026-12-13 `f849884` fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)
 - 2026-12-13 `57c15ed` chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)
 - 2026-12-13 `e57e0f4` chore: remove extracao abandonada do formulario de rescisao (#1542)
 - 2026-12-13 `237c8d4` chore: remove 11 orfaos superados e documenta a prova (#1540)
@@ -718,8 +720,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `655cfb2` feat: card Hoje mostra as quatro etapas do dia com a paleta propria (#1528)
 - 2026-12-13 `a64b28a` feat: card de KPI do recrutamento usa o componente único de variação (#1527)
 - 2026-12-13 `adce4d7` feat(ponto): liga o card Horas Trabalhadas, que existia sem tela (#1526)
-- 2026-12-13 `c7f5987` docs(qa): etapa 229 elege audit_log_unified como trilha canonica de auditoria (#1511)
-- 2026-12-13 `811a878` chore(inventario): rotinas agendadas visiveis mesmo com ledger defasado (etapa 290) (#1502)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

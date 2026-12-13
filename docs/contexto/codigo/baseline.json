@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57c15ed80ce41f46a6e82aaeb76efcd28b5d3fa7",
+  "commit": "1a959ededbf04f3cb88fbf6fee89756c65b32be8",
   "branch": "main",
-  "data_commit": "2026-12-13T02:54:54-03:00",
+  "data_commit": "2026-12-13T04:50:33-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1a959ed",
+    "data": "2026-12-13",
+    "assunto": "chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)"
+   },
+   {
+    "sha": "f849884",
+    "data": "2026-12-13",
+    "assunto": "fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)"
+   },
    {
     "sha": "57c15ed",
     "data": "2026-12-13",
@@ -121,27 +131,17 @@
     "sha": "aeff4ec",
     "data": "2026-12-13",
     "assunto": "fix(automacao): registro do canario pos-deploy deixa de dizer que nao esta ligado (#1483)"
-   },
-   {
-    "sha": "7459a48",
-    "data": "2026-12-13",
-    "assunto": "fix(folha): aplicar a política única de arredondamento no motor da folha (etapa 116) (#1493)"
-   },
-   {
-    "sha": "f89b55c",
-    "data": "2026-12-12",
-    "assunto": "feat(ferias): pagar dobra do art. 137 pelo periodo correto (etapa 128) (#1499)"
    }
   ],
-  "arquivos_mudados_7d": 1013,
+  "arquivos_mudados_7d": 988,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 408
+    "mudancas": 407
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 142
+    "mudancas": 140
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 95
+    "mudancas": 93
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 93
+    "mudancas": 91
    },
    {
     "pasta": "src/components/ponto",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -232,10 +232,6 @@
    {
     "arquivo": "src/pages/LGPDPage.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
@@ -278,11 +274,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
-    "mudancas": 5
+    "arquivo": "supabase/config.toml",
+    "mudancas": 6
    },
    {
-    "arquivo": "src/integrations/supabase/client.ts",
+    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
     "mudancas": 5
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/services/colaboradorService.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/utils/__tests__/safeError.test.ts",
     "mudancas": 5
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5260,
   "arquivos_codigo": 2991,
-  "linhas_codigo": 576257,
+  "linhas_codigo": 576360,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1064,7 +1064,7 @@
   },
   "scripts/audit-required-checks.mjs": {
    "arquivos": 1,
-   "linhas": 185
+   "linhas": 201
   },
   "scripts/audit-rls-least-privilege.mjs": {
    "arquivos": 1,
@@ -1128,7 +1128,7 @@
   },
   "scripts/ci": {
    "arquivos": 19,
-   "linhas": 3533
+   "linhas": 3620
   },
   "scripts/db": {
    "arquivos": 2,
