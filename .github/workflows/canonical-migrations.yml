@@ -712,6 +712,11 @@ jobs:
             # antes da checagem de "nenhuma assercao", de proposito: um sidecar
             # que tenha SO o bloco DO e legitimo (reprova por EXCEPTION), entao
             # so avisa.
+            # shellcheck disable=SC2030,SC2031
+            # `sidecar_out` e criado e preenchido por `printf ... | psql` (subshell
+            # da pipeline): o arquivo e o canal, nao a variavel. Sem o disable, o
+            # actionlint reprova o workflow inteiro e com ele o check obrigatorio
+            # "Lint de workflows" de TODAS as PRs (achado de 14/12/2026).
             non_empty="$(grep -vE "^[[:space:]]*$" "$sidecar_out" | grep -vx 'DO' || true)"
             if [ -z "$non_empty" ]; then
               # Um sidecar feito só de bloco DO é legítimo: ele não devolve
