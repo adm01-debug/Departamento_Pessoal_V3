@@ -49,6 +49,10 @@ export const colaboradorFormSchema = z.object({
   // por isso a tela conseguia submeter um status que o Postgres recusa — o
   // usuário levava erro cru em vez de validação.
   status: z.enum(['ativo', 'ferias', 'afastado', 'desligado', 'pendente']).default('ativo'),
+  // Etapa 136 do QA: adicional de risco. `null` = sem adicional; o CHECK de
+  // `colaboradores_insalubridade_grau_check` aceita so 10, 20 ou 40 (NR-15).
+  insalubridade_grau: z.enum(['10', '20', '40']).nullable().optional(),
+  periculosidade: z.boolean().default(false),
   matricula: z.string().optional(),
 
   // Bancário

@@ -628,6 +628,7 @@ jobs:
                       20261212040000_folhas_pagamento_transicao_status.sql
                       20261212030000_fila_processamento_status_grafia.sql
                       20261203090000_webhook_entrada_webhook_id.sql
+                      20261212050000_colaboradores_adicionais_risco.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then

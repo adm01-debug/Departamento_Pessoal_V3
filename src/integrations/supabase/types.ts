@@ -3976,6 +3976,8 @@ export type Database = {
           pais_nascimento: string | null
           pais_origem: string | null
           pais_residencia_fiscal: string | null
+          insalubridade_grau: string | null
+          periculosidade: boolean
           pis_pasep: string | null
           pix_chave: string | null
           pix_tipo: string | null
@@ -4127,6 +4129,8 @@ export type Database = {
           pais_nascimento?: string | null
           pais_origem?: string | null
           pais_residencia_fiscal?: string | null
+          insalubridade_grau?: string | null
+          periculosidade?: boolean
           pis_pasep?: string | null
           pix_chave?: string | null
           pix_tipo?: string | null
@@ -4278,6 +4282,8 @@ export type Database = {
           pais_nascimento?: string | null
           pais_origem?: string | null
           pais_residencia_fiscal?: string | null
+          insalubridade_grau?: string | null
+          periculosidade?: boolean
           pis_pasep?: string | null
           pix_chave?: string | null
           pix_tipo?: string | null
