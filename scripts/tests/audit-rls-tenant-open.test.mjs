@@ -36,6 +36,12 @@ test('helpers canonicos continuam reconhecidos', () => {
   assert.equal(irrestrito('rls_tenant_or_admin(empresa_id)'), false);
 });
 
+// `folhas_pagamento_self_read` (migration 20261214160000), como vem de pg_policies.
+test('folha_do_colaborador amarra a folha ao proprio solicitante', () => {
+  assert.equal(irrestrito('public.folha_do_colaborador(id)'), false);
+  assert.equal(irrestrito('(folha_do_colaborador(id) OR true)'), true);
+});
+
 // --- D1: helpers de tenant por tabela (user_empresa_id / get_user_empresa_ids) ---
 // Predicados vivos lidos de pg_policies no schema reconstruido (09/12/2026) e
 // identicos ao que a migration 20261203230000 recria para `logs_sistema`.

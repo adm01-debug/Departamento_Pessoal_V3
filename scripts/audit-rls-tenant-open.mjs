@@ -98,6 +98,10 @@ const CORRELACIONADORES = [
   /\bpode_gerir_rh\b/i,
   /\bpode_gerir_pessoas\b/i,
   /\bsou_o_colaborador\b/i,
+  // 20261214160000: `folha_do_colaborador(folha_id)` — SECURITY DEFINER com
+  // search_path fixo que só devolve true se a folha tem item de um colaborador
+  // cujo user_id/id = auth.uid(). Conferido em pg_get_functiondef (13/12/2026).
+  /\bfolha_do_colaborador\b/i,
   /\bhas_role\b/i,
   /\bis_admin\b/i,
   /\bget_auth_empresa_id\b/i,
