@@ -168,6 +168,13 @@ function main() {
         FROM pg_proc p
         JOIN pg_namespace n ON n.oid = p.pronamespace
        WHERE n.nspname = 'public' AND p.prokind = 'f'
+         -- Funcoes de gatilho sao SECURITY DEFINER e recebem EXECUTE de anon pelo
+         -- ACL padrao do Postgres (?=X), mas o PostgREST nao as expoe: so funcoes
+         -- escalares viram RPC. Sem este filtro o gate reprovava producao por
+         -- fn_folha_itens_bloquear_pos_pagamento() (retorna trigger) e travava
+         -- todo PR no check obrigatorio. O GRANT segue sendo revogado em
+         -- supabase/migrations/20261213100000 (defesa em profundidade).
+         AND p.prorettype <> 'trigger'::regtype
          -- Funções pertencentes a extensões são gerenciadas pelo provedor,
          -- não são RPCs da aplicação e não podem ser alteradas pelo papel do
          -- projeto (ex.: event triggers internos do pgaudit).
