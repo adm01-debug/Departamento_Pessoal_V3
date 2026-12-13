@@ -66,6 +66,7 @@ import { ImportarAFDTDialog } from '../ponto/ImportarAFDTDialog';
 import { GerarAEJDialog } from '../ponto/GerarAEJDialog';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { ACOES_CABECALHO_PONTO } from '../ponto/acoesCabecalhoPonto';
+import { ACOES_CARDS_PONTO } from '../ponto/acoesCardsPonto';
 
 const classes = (valor: string | null | undefined) => (valor ?? '').split(/\s+/).filter(Boolean);
 
@@ -196,6 +197,22 @@ describe('Cabeçalho do Controle de Ponto — linguagem de ação única', () =>
     expect(fonte).toContain('className={ACAO_MAIS_ACOES}');
     // Nenhum resquício do className manual antigo nos quatro.
     expect(fonte).not.toContain('className="h-9 rounded-lg gap-1.5 font-body text-[11px]');
+  });
+
+  it('os tr?s atalhos de card saem do mesmo token na tela de ponto', () => {
+    const cartoes = [
+      ['PontoBancoHorasCard', 'Ver detalhes'],
+      ['PontoHorasSemanaCard', 'Ver relatório'],
+      ['PontoUltimasBatidasCard', 'Ver todas'],
+    ] as const;
+
+    for (const [arquivo, rotulo] of cartoes) {
+      const fonte = readFileSync(resolve(process.cwd(), `src/components/ponto/${arquivo}.tsx`), 'utf8');
+      expect(fonte).toContain(rotulo);
+      expect(fonte).toContain('className={ACOES_CARDS_PONTO.');
+      // nenhuma cor de a??o escrita ? m?o no card
+      expect(fonte).not.toMatch(/hover:text-primary\b/);
+    }
   });
 
   it('respeita prefers-reduced-motion pelo gancho em src/index.css', () => {

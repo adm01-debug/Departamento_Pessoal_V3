@@ -234,7 +234,7 @@ describe('ações secundárias dos cards de Ponto — contrato de código', () =
       const fonte = readFileSync(resolve(process.cwd(), 'src/components/ponto', arquivo), 'utf8');
 
       expect(fonte).toContain("from './acoesCardsPonto'");
-      expect(fonte).toContain('className={ACAO_CARD_LIME}');
+      expect(fonte).toMatch(/className=\{ACOES_CARDS_PONTO\.(verDetalhes|verRelatorio|verTodas)\}/);
       // Nenhum dos três volta a declarar a pintura localmente.
       expect(fonte).not.toContain(pinturaAntiga);
     }

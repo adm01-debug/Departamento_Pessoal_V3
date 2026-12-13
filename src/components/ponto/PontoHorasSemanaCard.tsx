@@ -51,7 +51,7 @@ import { useMovimentoReduzido } from '@/lib/motionMode';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { cn } from '@/lib/utils';
 import { formatarMinutosDuracao, horasDecimaisDeMinutos, minutosDeDuracao } from '@/utils/pontoDuracao';
-import { ACAO_CARD_LIME } from './acoesCardsPonto';
+import { ACOES_CARDS_PONTO } from './acoesCardsPonto';
 
 /** Posição deste card na fila de entrada (o MESMO número do `custom`). */
 const SLOT_ENTRADA_CARD = 10;
@@ -238,10 +238,10 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
               Horas Trabalhadas
             </p>
             {onVerRelatorio && (
-              /* Ação secundária do card: rótulo e seta em lime (`ACAO_CARD_LIME`
+              /* Ação secundária do card: rótulo e seta em lime (`ACOES_CARDS_PONTO`
                  — geometria/tipografia/posição e véu de hover preservados; o
                  `<ArrowRight>` herda o `currentColor` do botão). */
-              <Button size="sm" variant="ghost" className={ACAO_CARD_LIME} onClick={onVerRelatorio}>
+              <Button size="sm" variant="ghost" className={ACOES_CARDS_PONTO.verRelatorio} onClick={onVerRelatorio}>
                 Ver relatório
                 <ArrowRight className="h-3 w-3" />
               </Button>
