@@ -167,9 +167,17 @@ export function tabelasDoTypes(texto) {
  * A resposta e mesmo do banco canonico? Pelo menos 90% das tabelas do types.ts do repo (foto do
  * schema gerada do canonico) tem de estar na resposta: barra resposta colada de outro banco (ex.: MCP
  * de outro projeto). Com o ledger visivel, confere tambem que a maior versao aplicada esta entre as
- * 20 migrations mais recentes do repo (ou a frente) e a contagem a ate 10% da de arquivos.
+ * 20 migrations mais recentes do repo (ou a frente).
+ *
+ * A contagem de linhas do ledger NAO reprova por si: e normal o repo ter mais .sql do que linhas no
+ * ledger enquanto houver migration na main fora de lote (etapa 289 / DB-15). Reprovar por isso
+ * quebrava o inventario semanal exatamente agora, que o ledger ficou visivel para o ci_auditor. A
+ * diferenca vira `ledger_defasado_pct` + alerta `ledger_defasado`, e so recusa acima de 60% ? ai o
+ * sinal e banco errado, nao pendencia de aplicacao.
  */
-export const LEDGER_TOLERANCIA = { versoesRecentes: 20, registrosPct: 10 };
+export const LEDGER_TOLERANCIA = { versoesRecentes: 20, registrosPct: 60 };
+/** Diferenca de contagem a partir da qual o inventario avisa que ha migration aplicada faltando. */
+export const LIMIAR_LEDGER_DEFASADO_PCT = 5;
 export function conferirOrigem(dado, tabelasTypes, versoesRepo = null) {
   const resposta = new Set(dado.tabelas.map((t) => t.nome));
   const esperadas = new Set(tabelasTypes);
@@ -184,12 +192,24 @@ export function conferirOrigem(dado, tabelasTypes, versoesRepo = null) {
   const { versao_max: max, registros } = dado.ledger;
   const recentes = [...versoesRepo].sort().reverse();
   const limite = recentes[Math.min(LEDGER_TOLERANCIA.versoesRecentes, recentes.length) - 1];
-  const difPct = Math.abs(registros - versoesRepo.length) * 100 / versoesRepo.length;
-  if (!max || String(max) < limite || difPct > LEDGER_TOLERANCIA.registrosPct) {
+  // A maior versao aplicada tem de estar entre as 20 mais recentes do repo: e o sinal barato de
+  // "este ledger nao e deste repo". A contagem sozinha nao serve para isso (ver LIMIAR_LEDGER_DEFASADO_PCT).
+  if (!max || String(max) < limite) {
     throw new Error(`a resposta nao parece ser do banco canonico: ledger com ${registros} registros e maior versao ${max}; `
       + `o repo tem ${versoesRepo.length} migrations e a ${LEDGER_TOLERANCIA.versoesRecentes}a mais recente e ${limite}.`);
   }
-  return { ...origem, ledger_conferido: true, ledger_registros: registros, migrations_no_repo: versoesRepo.length };
+  const difPct = Math.abs(registros - versoesRepo.length) * 100 / versoesRepo.length;
+  if (difPct > LEDGER_TOLERANCIA.registrosPct) {
+    throw new Error(`a resposta nao parece ser do banco canonico: ledger com ${registros} registros para ${versoesRepo.length} `
+      + `migrations no repo (${Math.round(difPct)}% de diferenca) ? acima do teto de ${LEDGER_TOLERANCIA.registrosPct}%.`);
+  }
+  return {
+    ...origem,
+    ledger_conferido: true,
+    ledger_registros: registros,
+    migrations_no_repo: versoesRepo.length,
+    ledger_defasado_pct: Math.round(difPct * 10) / 10,
+  };
 }
 
 /**
@@ -288,6 +308,13 @@ export function montarInventario(dado, uso, edges = compararEdges(null, []), ori
     if ((exec.historico?.mais_de_7_dias ?? 0) > LIMIARES.historicoCronMaisDe7Dias) {
       alertas.push({ tipo: 'historico_cron_sem_limpeza', detalhe: [`${exec.historico.mais_de_7_dias} linhas com mais de 7 dias`] });
     }
+  }
+  if ((origem?.ledger_defasado_pct ?? 0) > LIMIAR_LEDGER_DEFASADO_PCT) {
+    alertas.push({
+      tipo: 'ledger_defasado',
+      detalhe: [`${origem.ledger_registros} de ${origem.migrations_no_repo} migrations do repo estao no ledger `
+        + `(${origem.ledger_defasado_pct}% de diferenca): ha migration na main fora de lote do workflow`],
+    });
   }
   if (edges.no_repo_sem_deploy?.length) alertas.push({ tipo: 'edge_sem_deploy', detalhe: edges.no_repo_sem_deploy });
   if (edges.publicadas_sem_codigo_no_repo?.length) {
