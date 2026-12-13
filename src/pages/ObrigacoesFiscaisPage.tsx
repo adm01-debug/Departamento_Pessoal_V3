@@ -20,6 +20,7 @@ import { Receipt, DollarSign, Building2, Plus, FileText, Shield, Loader2, Zap, C
 import { ObrigacoesKPIs } from '@/components/obrigacoes/ObrigacoesKPIs';
 import { GuiasTable, type GuiaTabela } from '@/components/obrigacoes/GuiasTable';
 import { FgtsDigitalTable, type FgtsDigitalLinha } from '@/components/obrigacoes/FgtsDigitalTable';
+import { FGTSDigitalDashboard } from '@/components/folha/FGTSDigitalDashboard';
 import { DctfTable, SefipTable } from '@/components/obrigacoes/DeclaracoesTable';
 import { GerarDctfWebDialog } from '@/components/obrigacoes/GerarDctfWebDialog';
 import { DarfTab, type DarfIrrfSituacao } from '@/components/obrigacoes/DarfTab';
@@ -608,11 +609,23 @@ export default function ObrigacoesFiscaisPage() {
                     </Button>
                   </div>
                 ) : (
-                  <FgtsDigitalTable
-                    guias={guiasFgtsDigital}
-                    emptyMessage="Nenhuma guia FGTS Digital emitida nesta empresa"
-                    onMarcarPaga={(id) => marcarPagaFgtsDigital.mutate(id)}
-                  />
+                  <>
+                    <FGTSDigitalDashboard
+                      empresaId={empresaAtual?.id ?? ''}
+                      competencia={competencia}
+                      guias={guiasFgtsDigital}
+                      totalApurado={totalFgtsCompetencia}
+                      onSync={() => {
+                        void refetchFgtsDigital();
+                        qc.invalidateQueries({ queryKey: ['guias-fgts'] });
+                      }}
+                    />
+                    <FgtsDigitalTable
+                      guias={guiasFgtsDigital}
+                      emptyMessage="Nenhuma guia FGTS Digital emitida nesta empresa"
+                      onMarcarPaga={(id) => marcarPagaFgtsDigital.mutate(id)}
+                    />
+                  </>
                 )}
               </div>
             </TabsContent>
