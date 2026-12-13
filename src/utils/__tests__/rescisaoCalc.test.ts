@@ -158,7 +158,8 @@ describe('calcularRescisao — Sem Justa Causa', () => {
 
   it('saldo de salário = (salário / dias_no_mês) × dia_desligamento', async () => {
     const r = await calcularRescisao(base);
-    expect(r.saldoSalario).toBe(Math.trunc((5000 / 31) * 22 * 100) / 100);
+    // Etapa 117: verba de pagamento arredonda half-up (antes truncava).
+    expect(r.saldoSalario).toBe(Math.round((5000 / 31) * 22 * 100) / 100);
     expect(r.diasTrabalhados).toBe(22);
   });
 
@@ -201,7 +202,8 @@ describe('calcularRescisao — Sem Justa Causa', () => {
   it('13º proporcional: decimoTerceiro = (salário/12) × meses13', async () => {
     const r = await calcularRescisao(base);
     expect(r.meses13).toBeGreaterThan(0);
-    expect(r.decimoTerceiro).toBe(Math.trunc((5000 / 12) * r.meses13 * 100) / 100);
+    // Etapa 117: verba de pagamento arredonda half-up (antes truncava).
+    expect(r.decimoTerceiro).toBe(Math.round((5000 / 12) * r.meses13 * 100) / 100);
   });
 
   it('FGTS sobre rescisão = 8% do (saldo salário + aviso + 13º)', async () => {

@@ -10,6 +10,7 @@
 import { SALARIO_MINIMO_2026, FAIXAS_SEGURO_DESEMPREGO_2026, FAIXAS_PLR_2026 } from './tabelas';
 import { calcularINSS, calcularIRRF, calcularFGTS } from './impostos';
 import { calcularRescisaoCore } from '@/utils/rescisaoCalc';
+import { roundCents, truncCents } from '@/lib/money';
 
 export type TipoRescisao =
   | 'sem_justa_causa'
@@ -21,7 +22,9 @@ export type TipoRescisao =
   | 'termino_contrato'
   | 'falecimento';
 
-const trunc2 = (n: number): number => Math.trunc(n * 100) / 100;
+// Etapa 117: verbas arredondam half-up; encargos continuam truncando.
+const round2 = roundCents;
+const trunc2 = truncCents;
 
 /**
  * @deprecated Use `calcularRescisao` de `@/utils/rescisaoCalc` — motor único.
@@ -62,9 +65,9 @@ export function calcularRescisao(params: {
     saldoSalario: r.saldoSalario,
     decimo13Proporcional: r.decimoTerceiro,
     feriasProporcional: r.feriasProporcionais,
-    tercoFeriasProporcional: trunc2(r.feriasProporcionais / 3),
+    tercoFeriasProporcional: round2(r.feriasProporcionais / 3),
     feriasVencidas: r.feriasVencidas,
-    tercoFeriasVencidas: trunc2(r.feriasVencidas / 3),
+    tercoFeriasVencidas: round2(r.feriasVencidas / 3),
     avisoPrevio: r.avisoIndenizado,
     diasAvisoPrevio: r.diasAviso,
     descontoAvisoPrevio: r.descontoAvisoPrevio,
@@ -88,7 +91,7 @@ export function calcularSeguroDesemprego(ultimosSalarios: number[], mesesVinculo
   if (media <= sd.faixa1Limite) valorParcela = media * sd.faixa1Mult;
   else if (media <= sd.faixa2Limite) valorParcela = sd.faixa2Base + (media - sd.faixa1Limite) * sd.faixa2Mult;
   else valorParcela = sd.teto;
-  valorParcela = Math.max(SALARIO_MINIMO_2026, Math.trunc(valorParcela * 100) / 100);
+  valorParcela = Math.max(SALARIO_MINIMO_2026, round2(valorParcela));
   const ref = mesesVinculo > 0 ? mesesVinculo : ultimosSalarios.length;
   return { valorParcela, parcelas: ref >= 24 ? 5 : ref >= 12 ? 4 : 3 };
 }
@@ -118,7 +121,7 @@ export function calcularEncargos(salarioBase: number, percentualRAT = 0.03, perc
 }
 
 export function calcularProRata(salarioBase: number, diasTrabalhados: number): number {
-  return Math.trunc((salarioBase / 30) * diasTrabalhados * 100) / 100;
+  return round2((salarioBase / 30) * diasTrabalhados);
 }
 
 export function calcularPLR(valor: number) {
@@ -129,5 +132,5 @@ export function calcularPLR(valor: number) {
       break;
     }
   }
-  return { bruto: valor, irrf, liquido: Math.trunc((valor - irrf) * 100) / 100 };
+  return { bruto: round2(valor), irrf, liquido: round2(valor - irrf) };
 }

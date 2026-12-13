@@ -34,8 +34,13 @@
 import { calcularINSS, calcularIRRF } from '@/calculators/impostos';
 import { SALARIO_MINIMO_2026, FAIXAS_SEGURO_DESEMPREGO_2026 } from '@/calculators/tabelas';
 import { signCalculation } from '@/calculators/auditHelper';
+import { roundCents, somaCents, truncCents } from '@/lib/money';
 
-const trunc2 = (n: number): number => Math.trunc(n * 100) / 100;
+// Etapa 117: arredondamento pela pol?tica ?nica (docs/agentes/arredondamento.md).
+// Verba de pagamento (saldo, aviso, f?rias, ter?o, 13?, indeniza??es, multas)
+// arredonda half-up; encargo (FGTS, multa do FGTS, INSS, IRRF) trunca.
+const round2 = roundCents;
+const trunc2 = truncCents;
 const DIA_MS = 1000 * 60 * 60 * 24;
 
 /**
@@ -201,7 +206,7 @@ function estimarParcelaSeguro(salarioMedio: number): number {
   if (salarioMedio <= sd.faixa1Limite) valor = salarioMedio * sd.faixa1Mult;
   else if (salarioMedio <= sd.faixa2Limite) valor = sd.faixa2Base + (salarioMedio - sd.faixa1Limite) * sd.faixa2Mult;
   else valor = sd.teto;
-  return Math.max(SALARIO_MINIMO_2026, trunc2(valor));
+  return Math.max(SALARIO_MINIMO_2026, round2(valor));
 }
 
 /**
@@ -245,7 +250,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   // 1. Saldo de Salário (Art. 4º CLT)
   const diasNoMes = new Date(desligamento.getFullYear(), desligamento.getMonth() + 1, 0).getDate();
   const diasTrabalhados = desligamento.getDate();
-  const saldoSalario = trunc2((salario / diasNoMes) * diasTrabalhados);
+  const saldoSalario = round2((salario / diasNoMes) * diasTrabalhados);
 
   // 2. Aviso Prévio (Lei 12.506/2011) — anos completos de serviço.
   const anosServico = anosCompletosServico(admissao, desligamento);
@@ -266,7 +271,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   const dataFimProjetada = new Date(desligamento);
   dataFimProjetada.setDate(dataFimProjetada.getDate() + diasAvisoIndenizados);
 
-  const avisoIndenizado = trunc2((salario / 30) * diasAvisoIndenizados);
+  const avisoIndenizado = round2((salario / 30) * diasAvisoIndenizados);
 
   // 2b. Pedido de demissão com aviso prévio não cumprido (art. 487 §2º CLT):
   // desconto dos dias faltantes (padrão 30 quando o aviso não foi trabalhado).
@@ -274,7 +279,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     tipo === 'pedido_demissao'
       ? Math.min(30, Math.max(0, params.diasAvisoNaoCumpridos ?? (avisoTrabalhado ? 0 : 30)))
       : 0;
-  const descontoAvisoPrevio = trunc2((salario / 30) * diasAvisoNaoCumpridos);
+  const descontoAvisoPrevio = round2((salario / 30) * diasAvisoNaoCumpridos);
 
   // 3. Férias (Art. 146 CLT) — com projeção do aviso indenizado.
   const mesesFerias = calcularAvos(admissao, dataFimProjetada);
@@ -285,16 +290,16 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   const mesesFeriasPagos = avosResto || (completouPeriodo && !feriasVencidasFlag ? 12 : 0);
   let feriasProporcionaisVal = 0;
   if (tipo !== 'justa_causa') {
-    feriasProporcionaisVal = trunc2((salario / 12) * mesesFeriasPagos);
+    feriasProporcionaisVal = round2((salario / 12) * mesesFeriasPagos);
     if (tipo === 'culpa_reciproca') {
-      feriasProporcionaisVal = trunc2(feriasProporcionaisVal / 2);
+      feriasProporcionaisVal = round2(feriasProporcionaisVal / 2);
     }
   }
 
   // Férias vencidas (período aquisitivo já fechado) são devidas inclusive na
   // justa causa — a demissão por justa causa só perde as PROPORCIONAIS (art. 146).
   const feriasVencidasVal = feriasVencidasFlag ? salario : 0;
-  const tercoFerias = trunc2((feriasProporcionaisVal + feriasVencidasVal) / 3);
+  const tercoFerias = round2((feriasProporcionaisVal + feriasVencidasVal) / 3);
 
   // 4. 13º Salário (Lei 4.090/62) - Com projeção do aviso
   // O ano-base do 13º é o ano do DESLIGAMENTO. Usar o ano da data projetada
@@ -306,9 +311,9 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
 
   let decimoTerceiro = 0;
   if (tipo !== 'justa_causa' && tipo !== 'culpa_reciproca') {
-    decimoTerceiro = trunc2((salario / 12) * meses13);
+    decimoTerceiro = round2((salario / 12) * meses13);
   } else if (tipo === 'culpa_reciproca') {
-    decimoTerceiro = trunc2(((salario / 12) * meses13) / 2);
+    decimoTerceiro = round2(((salario / 12) * meses13) / 2);
   }
 
   // 5. Indenização dos arts. 479/480 CLT — contrato a prazo/experiência
@@ -321,7 +326,11 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     if (!isNaN(fimPrevisto.getTime())) {
       const diasRestantes = Math.ceil((fimPrevisto.getTime() - desligamento.getTime()) / DIA_MS);
       if (diasRestantes > 0) {
-        const valor = trunc2((salario / 30) * diasRestantes * 0.5);
+        // Art. 479/480: indeniza??o do contrato a prazo fica TRUNCADA de prop?sito ?
+  // ? o teto de responsabilidade civil das partes (o valor entra nos proventos
+  // ou nos descontos conforme a iniciativa) e o truncamento ? o crit?rio j?
+  // fixado pela su?te de rescis?o (etapa 117: esperados n?o mudam).
+  const valor = trunc2((salario / 30) * diasRestantes * 0.5);
         if (terminoIniciativa === 'empregado') {
           // Art. 480: a indenização ao empregador é limitada às perdas
           // apuradas, teto = valor do art. 479 (50% dos dias restantes).
@@ -356,21 +365,24 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   if (params.dataPagamento) {
     const pagamento = new Date(params.dataPagamento + 'T00:00:00');
     if (!isNaN(pagamento.getTime()) && Math.floor((pagamento.getTime() - desligamento.getTime()) / DIA_MS) > 10) {
-      multa477 = trunc2(salario);
+      multa477 = round2(salario);
     }
   }
 
   // 8. Totais e Descontos — INSS/IRRF incidem separadamente sobre saldo de
   // salário e 13º; férias/aviso indenizados e indenizações são isentos.
-  const totalProventos = trunc2(
-    saldoSalario +
-      avisoIndenizado +
-      feriasVencidasVal +
-      feriasProporcionaisVal +
-      tercoFerias +
-      decimoTerceiro +
-      indenizacaoArt479 +
-      multa477
+  // Etapa 117: soma em centavos inteiros, arredondando uma vez no fim.
+  const totalProventos = round2(
+    somaCents([
+      saldoSalario,
+      avisoIndenizado,
+      feriasVencidasVal,
+      feriasProporcionaisVal,
+      tercoFerias,
+      decimoTerceiro,
+      indenizacaoArt479,
+      multa477,
+    ]),
   );
 
   // Tabela do ano do desligamento — rescisão de ano anterior divergia da
@@ -378,12 +390,13 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   const anoDesligamento = desligamento.getFullYear();
   const inssSaldo = calcularINSS(saldoSalario, anoDesligamento);
   const inss13 = calcularINSS(decimoTerceiro, anoDesligamento);
-  // Soma em inteiros de centavos para não perder 1 centavo em drift IEEE754.
-  const inss = (Math.round(inssSaldo * 100) + Math.round(inss13 * 100)) / 100;
+  // Etapa 117: soma em centavos inteiros pelo helper (antes era um Math.round
+  // solto em cada parcela deste ponto do arquivo).
+  const inss = somaCents([inssSaldo, inss13]);
 
   const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, anoDesligamento);
   const irrf13 = calcularIRRF(decimoTerceiro, 0, 0, false, anoDesligamento);
-  const irrf = (Math.round(irrfSaldo * 100) + Math.round(irrf13 * 100)) / 100;
+  const irrf = somaCents([irrfSaldo, irrf13]);
 
   // Memória de cálculo: cada parcela com a base que ela realmente usou acima.
   const basesCalculo: LinhaBaseCalculo[] = [
@@ -401,12 +414,12 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
 
   // Descontos incluem o aviso não cumprido (487 §2º) e a indenização do
   // art. 480 devida pelo empregado ao empregador.
-  const totalDescontos = trunc2(inss + irrf + descontoAvisoPrevio + indenizacaoArt480);
+  const totalDescontos = round2(somaCents([inss, irrf, descontoAvisoPrevio, indenizacaoArt480]));
   // Descontos > proventos → o excedente é dívida do empregado (art. 480),
   // não um líquido negativo (o chk_desligamentos_valores_nao_negativos
   // rejeitaria a gravação). Líquido fica em 0 e o saldo fica separado.
-  const totalLiquido = Math.max(0, trunc2(totalProventos - totalDescontos));
-  const saldoDevedor = Math.max(0, trunc2(totalDescontos - totalProventos));
+  const totalLiquido = Math.max(0, round2(totalProventos - totalDescontos));
+  const saldoDevedor = Math.max(0, round2(totalDescontos - totalProventos));
 
   // 9. Informativos — saque FGTS (484-A limita a 80%) e seguro-desemprego
   // (elegibilidade requer dispensa involuntária + vínculo mínimo de 12 meses

@@ -17,6 +17,7 @@ import { beginIdempotency, completeIdempotency, failIdempotency, extractIdempote
 import { integrityHash as computeIntegrityHash } from '../_shared/integrityHash.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
 
 
@@ -30,9 +31,12 @@ const PAYROLL_TYPE = 'mensal';
 const SALARIO_FAMILIA_TETO = 1980.38;
 const SALARIO_FAMILIA_VALOR = 67.54;
 
-const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
+// Etapa 116: arredondamento pela politica unica (docs/agentes/arredondamento.md).
+// Verbas de pagamento arredondam half-up; tributos e contribuicoes truncam
+// (IN RFB 2110/2022); toda soma de verbas acontece em centavos inteiros.
+const round2 = roundCents;
 // IN RFB 2110/2022: contribuições previdenciárias e IR truncam centavos
-const trunc2 = (n: number): number => Math.trunc(n * 100) / 100;
+const trunc2 = truncCents;
 
 // Interval do Postgres ("HH:MM:SS" ou {hours,minutes,seconds}) → horas decimais.
 // Mesmo parser do front (pontoIntegracaoUtils.intervalToDecimal).
@@ -510,11 +514,13 @@ export async function handler(req: Request): Promise<Response> {
         // sobre as HE e faltas descontadas pela hora contratual. Tudo
         // integra a base tributável (INSS/IRRF/FGTS).
         const valorHora = jornada > 0 ? salarioBase / jornada : 0;
-        const he50Valor = trunc2(valorHora * 1.5 * variaveis.he50);
-        const he100Valor = trunc2(valorHora * 2 * variaveis.he100);
+        // Etapa 116: provento de folha arredonda half-up (era truncado na edge, ao
+        // contrario do front, e a mesma verba fechava diferente nos dois motores).
+        const he50Valor = round2(valorHora * 1.5 * variaveis.he50);
+        const he100Valor = round2(valorHora * 2 * variaveis.he100);
         const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * 0.2);
         const dsrValor = diasUteis > 0 && domingosFeriados > 0
-          ? trunc2(((he50Valor + he100Valor) / diasUteis) * domingosFeriados)
+          ? round2(((he50Valor + he100Valor) / diasUteis) * domingosFeriados)
           : 0;
         const valorFaltas = round2(valorHora * variaveis.faltas);
 
@@ -579,7 +585,7 @@ export async function handler(req: Request): Promise<Response> {
         for (const p of pensoesPorColaborador.get(c.id) ?? []) {
           const valor = p.percentual ? salarioBase * (Number(p.percentual) / 100) : Number(p.valor_fixo ?? 0);
           if (valor > 0) {
-            pensaoValor = round2(pensaoValor + valor);
+            pensaoValor = somaCents([pensaoValor, valor]);
             descontosVariaveis.push({ codigo: '5015', descricao: `Pensão Alimentícia${p.beneficiario ? ` — ${p.beneficiario}` : ''}`, tipo: 'desconto', valor: round2(valor) });
           }
         }
@@ -604,15 +610,9 @@ export async function handler(req: Request): Promise<Response> {
         // Etapa 129/131: cada tributo tem sua própria base, somando só os
         // proventos cuja rubrica incide nela (`!== false` preserva o
         // comportamento anterior para evento sem rubrica).
-        const proventos = eventos
-          .filter((e) => e.tipo === 'provento')
-          .reduce((acc, e) => acc + e.valor, 0);
+        const proventos = somaCents(eventos.filter((e) => e.tipo === 'provento').map((e) => e.valor));
         const somaBase = (flag: 'incideInss' | 'incideIrrf' | 'incideFgts') =>
-          Math.max(0, round2(
-            eventos
-              .filter((e) => e.tipo === 'provento' && e[flag] !== false)
-              .reduce((acc, e) => acc + e.valor, 0) - valorFaltas,
-          ));
+          Math.max(0, somaCents([...eventos.filter((e) => e.tipo === 'provento' && e[flag] !== false).map((e) => e.valor), -valorFaltas]));
         const baseInss = somaBase('incideInss');
         const baseIrrf = somaBase('incideIrrf');
         const baseFgts = somaBase('incideFgts');
@@ -626,12 +626,10 @@ export async function handler(req: Request): Promise<Response> {
         // cadastrada, ex. lançamento manual) entravam no holerite via `eventos`
         // mas não abatiam o líquido — só descontosVariaveis (benefício/pensão/
         // consignado/adiantamento/faltas) entrava nesta soma.
-        const descontosEventosVariaveis = eventosVariaveis
-          .filter((e) => e.tipo === 'desconto')
-          .reduce((acc, e) => acc + e.valor, 0);
-        const descontos = round2(
-          inss + irrf + descontosVariaveis.reduce((acc, d) => acc + d.valor, 0) + descontosEventosVariaveis,
+        const descontosEventosVariaveis = somaCents(
+          eventosVariaveis.filter((e) => e.tipo === 'desconto').map((e) => e.valor),
         );
+        const descontos = round2(somaCents([inss, irrf, ...descontosVariaveis.map((d) => d.valor), descontosEventosVariaveis]));
         const liquido = round2(bruto - descontos);
         eventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inss });
         if (irrf > 0) eventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrf });

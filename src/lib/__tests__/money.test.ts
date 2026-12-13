@@ -21,8 +21,8 @@ describe('money — centavos inteiros', () => {
 
   it('soma em centavos não acumula drift (0,10 + 0,20)', () => {
     expect(0.1 + 0.2).not.toBe(0.3);
-    expect(somaCents(0.1, 0.2)).toBe(0.3);
-    expect(somaCents(0.015, 0.015)).toBe(0.04);
+    expect(somaCents([0.1, 0.2])).toBe(0.3);
+    expect(somaCents([0.015, 0.015])).toBe(0.04);
   });
 
   it('entrada inválida vira 0 em vez de NaN', () => {
@@ -44,8 +44,8 @@ describe('money — espelho da edge é idêntico', () => {
     for (const v of valores) expect(edge.roundCents(v)).toBe(roundCents(v));
   });
   it('somaCents', () => {
-    expect(edge.somaCents(0.1, 0.2, 0.015)).toBe(somaCents(0.1, 0.2, 0.015));
-    expect(edge.somaCents(...valores)).toBe(somaCents(...valores));
+    expect(edge.somaCents([0.1, 0.2, 0.015])).toBe(somaCents([0.1, 0.2, 0.015]));
+    expect(edge.somaCents(valores)).toBe(somaCents(valores));
   });
   it('reais', () => {
     for (const c of [0, 1, 99, 100, 2675, -2675]) expect(edge.reais(c)).toBe(reais(c));
