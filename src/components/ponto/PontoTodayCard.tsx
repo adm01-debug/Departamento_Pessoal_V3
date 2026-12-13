@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { turnoService } from '@/services/turnoService';
 import { EditarEscalaDialog } from '@/components/ponto/EditarEscalaDialog';
 import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
+import { PontoJornadaEtapas } from './PontoJornadaEtapas';
 
 interface PontoTodayCardProps {
   registroHoje: Tables<'registros_ponto'> | null;
@@ -182,6 +183,14 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                   />
                 </div>
               </div>
+
+              {/* Quatro etapas do dia com cor propria (paleta `jornadaEtapas`). */}
+              <PontoJornadaEtapas
+                entrada={registroHoje.entrada_1}
+                saidaIntervalo={registroHoje.saida_intervalo}
+                retornoIntervalo={registroHoje.retorno_intervalo}
+                saida={registroHoje.saida_1}
+              />
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-2.5 rounded-2xl bg-success/5 border border-success/10 text-center group hover:bg-success/10 transition-colors">
