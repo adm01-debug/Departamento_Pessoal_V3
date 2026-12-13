@@ -2,6 +2,18 @@ import { Filter } from 'lucide-react';
 import { ETAPAS } from './pipelineEtapas';
 import { formatarPercentual, type ConversaoFunil, type ItemFunil } from './analyticsComum';
 import { AnalyticsPainel, ChipContagem } from './AnalyticsPainel';
+import { motion } from 'framer-motion';
+import { useMovimentoReduzido } from '@/lib/motionMode';
+import { useEntradaCardConcluida } from '@/hooks/useEntradaCardConcluida';
+import {
+  atrasoEtapa,
+  atrasoMiniCard,
+  DESLOCAMENTO_ETAPA_MOBILE_PX,
+  DESLOCAMENTO_ETAPA_UNIDADES,
+  VARIANTES_DESLIZE,
+  VARIANTES_MINI_CARD,
+  VARIANTES_TRIAGEM,
+} from './analyticsFunilAnimacao';
 
 /**
  * FUNIL DE RECRUTAMENTO — volume e conversão por etapa.
@@ -68,6 +80,15 @@ export function AnalyticsFunil({
   const maiorRetencao = [...conversoesComBase].sort((a, b) => b.percentual - a.percentual)[0];
   const maiorQueda = [...conversoesComBase].sort((a, b) => a.percentual - b.percentual)[0];
 
+  // Coreografia de `analyticsFunilAnimacao`: parte quando a entrada do card
+  // termina; com movimento reduzido monta ja no estado final.
+  const reduzirMovimento = useMovimentoReduzido();
+  const { entradaConcluida } = useEntradaCardConcluida(index);
+  const entradaEmCena = {
+    initial: reduzirMovimento ? (false as const) : 'oculto',
+    animate: reduzirMovimento || entradaConcluida ? 'visivel' : 'oculto',
+  };
+
   return (
     <AnalyticsPainel
       icon={Filter}
@@ -95,10 +116,17 @@ export function AnalyticsFunil({
             {funil.map((item, indice) => {
               const token = tokenPorEtapa.get(item.id) ?? 'primary';
               return (
-                <div
+                <motion.div
                   key={item.id}
                   role="listitem"
                   className="relative min-w-0 flex-1"
+                  variants={indice === 0 ? VARIANTES_TRIAGEM : VARIANTES_DESLIZE}
+                  custom={
+                    indice === 0
+                      ? undefined
+                      : { deslocamento: DESLOCAMENTO_ETAPA_UNIDADES, atraso: atrasoEtapa(indice) }
+                  }
+                  {...entradaEmCena}
                   title={`${item.label}: ${item.total} ${
                     temEntrada
                       ? `candidaturas (${percentualCompacto(item.percentual)} do volume atual em Triagem)`
@@ -125,7 +153,7 @@ export function AnalyticsFunil({
                       {temEntrada ? `${percentualCompacto(item.percentual)} vs. Triagem` : 'sem volume em Triagem'}
                     </span>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -135,12 +163,15 @@ export function AnalyticsFunil({
             Participação no volume atual em Triagem
           </p>
           <ol className="space-y-1.5 sm:hidden" aria-label="Funil por etapa">
-            {funil.map((item) => {
+            {funil.map((item, indice) => {
               const token = tokenPorEtapa.get(item.id) ?? 'primary';
               return (
-                <li
+                <motion.li
                   key={item.id}
                   className="flex items-center gap-2 rounded-lg border border-border/40 bg-background/40 px-2.5 py-2"
+                  variants={VARIANTES_DESLIZE}
+                  custom={{ deslocamento: DESLOCAMENTO_ETAPA_MOBILE_PX, atraso: atrasoEtapa(indice) }}
+                  {...entradaEmCena}
                 >
                   <span
                     aria-hidden
@@ -154,7 +185,7 @@ export function AnalyticsFunil({
                   <span className="w-6 shrink-0 text-right font-display text-sm font-semibold tabular-nums">
                     {item.total}
                   </span>
-                </li>
+                </motion.li>
               );
             })}
           </ol>
@@ -173,9 +204,12 @@ export function AnalyticsFunil({
                 const token = etapaDestino ? (tokenPorEtapa.get(etapaDestino.id) ?? 'primary') : 'primary';
                 const comBase = (funil[indice]?.total ?? 0) > 0;
                 return (
-                  <div
+                  <motion.div
                     key={`${conversao.de}-${conversao.para}`}
                     className="min-w-0 rounded-lg border border-border/40 bg-background/40 px-2 py-1.5"
+                    variants={VARIANTES_MINI_CARD}
+                    custom={{ atraso: atrasoMiniCard(indice) }}
+                    {...entradaEmCena}
                     title={`${conversao.de} → ${conversao.para}: ${
                       comBase ? formatarPercentual(conversao.percentual) : 'sem candidatura na etapa anterior'
                     }`}
@@ -198,7 +232,7 @@ export function AnalyticsFunil({
                         }}
                       />
                     </span>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
