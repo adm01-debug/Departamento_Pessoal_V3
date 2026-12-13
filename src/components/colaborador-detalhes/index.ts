@@ -6,6 +6,7 @@ export { ASOTab } from './ASOTab';
 export { FormacaoTab } from './FormacaoTab';
 export { EstrangeiroTab } from './EstrangeiroTab';
 export { PCDTab } from './PCDTab';
+export { ComplianceTab } from './ComplianceTab';
 export { AquisitivosTab } from './AquisitivosTab';
 export { AnotacoesTab } from './AnotacoesTab';
 export { ContasBancariasTab } from './ContasBancariasTab';
