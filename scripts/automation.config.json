@@ -1266,31 +1266,17 @@
     {
       "id": "legacy-colaborador-eventos",
       "kind": "legacy",
-      "files": [
-        "scripts/tests/migrations-p1-colaborador-eventos.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/tests/migrations-p1-colaborador-eventos.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
+      "files": ["scripts/tests/migrations-p1-colaborador-eventos.sh"],
+      "manual": ["bash", "scripts/tests/migrations-p1-colaborador-eventos.sh"],
+      "triggers": ["manual"],
       "reason": "Teste em PostgreSQL descartável da fila de saída de colaborador e de calendario.feriado.* (RB-006/RB-005, migrations 20261207130000, 20261207130100 e 20261207130200); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-check-promo-tarefas",
       "kind": "legacy",
-      "files": [
-        "scripts/check-promo-tarefas.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-promo-tarefas.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
+      "files": ["scripts/check-promo-tarefas.mjs"],
+      "manual": ["node", "scripts/check-promo-tarefas.mjs"],
+      "triggers": ["manual"],
       "reason": "Cópia do adm01-debug/promo-tarefas (vendor-sync): reprova edição local de supabase/functions/_shared/promo-tarefas, eventos-despachante e supabase/promo-tarefas. Roda no CI pelo npm run lint:edge (package.json:scripts). O dispatcher não executa esta operação."
     },
     {
@@ -1524,6 +1510,14 @@
       "manual": ["node", "scripts/ci/notifica-falha.mjs"],
       "triggers": ["manual"],
       "reason": "pacote de higiene de branches (PR #397); chamado literal: .github/workflows/notifica-falha-main.yml (run: node scripts/ci/notifica-falha.mjs). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-notifica-falha-unit",
+      "kind": "legacy",
+      "files": ["scripts/ci/notifica-falha.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/notifica-falha.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "teste node --test do notificador de falha na main. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-c2d16dd633e47947",
