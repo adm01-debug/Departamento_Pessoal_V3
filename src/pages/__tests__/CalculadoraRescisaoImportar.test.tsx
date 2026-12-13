@@ -182,7 +182,7 @@ describe('CalculadoraRescisaoPage — importar colaborador', () => {
     selecionarData('Data Desligamento', '2026-03-10');
 
     await userEvent.click(await screen.findByRole('button', { name: /Calcular Local/i }));
-    await userEvent.click(await screen.findByRole('button', { name: /^Salvar$/i }));
+    await userEvent.click(await screen.findByRole('button', { name: /^Salvar simulação$/i }));
 
     await waitFor(() => {
       const insert = buildersDesligamentos.flatMap((b) => b.__calls).find((c) => c.method === 'insert');
@@ -220,7 +220,7 @@ describe('CalculadoraRescisaoPage — importar colaborador', () => {
 
     selecionarData('Data Desligamento', '2026-03-10');
     await userEvent.click(await screen.findByRole('button', { name: /Calcular Local/i }));
-    await userEvent.click(await screen.findByRole('button', { name: /^Salvar$/i }));
+    await userEvent.click(await screen.findByRole('button', { name: /^Salvar simulação$/i }));
 
     await waitFor(() => {
       const insert = buildersDesligamentos.flatMap((b) => b.__calls).find((c) => c.method === 'insert');
