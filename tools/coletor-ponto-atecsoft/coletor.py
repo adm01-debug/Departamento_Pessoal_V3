@@ -36,6 +36,14 @@ ARQ_TOKEN = os.path.join(PASTA, 'token.dpapi')
 ARQ_SENHA_FB = os.path.join(PASTA, 'firebird.dpapi')
 ARQ_LOG = os.path.join(PASTA, 'coletor.log')
 ARQ_TRAVA = os.path.join(PASTA, 'coletor.lock')
+ARQ_ESTADO = os.path.join(PASTA, 'estado.json')
+
+# Codigos de saida: o agendador do Windows diferencia recusa de servidor de
+# queda de rede, e o arquivo de estado guarda a ultima falha para quem abrir o PC.
+CODIGO_OK = 0
+CODIGO_FALHA = 1
+CODIGO_RECUSA_SERVIDOR = 2
+CODIGO_SEM_RESPOSTA = 3
 
 POSICOES = ['E1', 'S1', 'E2', 'S2', 'E3', 'S3', 'E4', 'S4', 'E5', 'S5', 'E6', 'S6']
 DIAS_POR_ENVIO = 400
@@ -356,6 +364,14 @@ def ler_tudo(conexao, dias_janela, hoje=None):
     }
 
 
+class ErroRecusaServidor(RuntimeError):
+    """Pedido recusado pelo servidor (4xx menos 429): repetir nao resolve."""
+
+
+class ErroSemResposta(RuntimeError):
+    """Servidor nao respondeu depois de todas as tentativas (rede/timeout)."""
+
+
 def enviar(url, token, envio, esperar=None):
     """POST com repetição e espera crescente. Devolve o JSON de resposta."""
     import time as relogio
@@ -374,16 +390,68 @@ def enviar(url, token, envio, esperar=None):
         except urllib.error.HTTPError as erro:
             # 4xx (menos 429) é erro do pedido: repetir não resolve.
             if 400 <= erro.code < 500 and erro.code != 429:
-                raise RuntimeError('servidor recusou o envio: HTTP %d' % erro.code)
+                raise ErroRecusaServidor('servidor recusou o envio: HTTP %d' % erro.code)
             ultimo_erro = 'HTTP %d' % erro.code
         except (urllib.error.URLError, TimeoutError, OSError) as erro:
             ultimo_erro = type(erro).__name__
         if tentativa < TENTATIVAS:
             esperar(2 ** tentativa)
-    raise RuntimeError('sem resposta do servidor após %d tentativas (%s)' % (TENTATIVAS, ultimo_erro))
+    raise ErroSemResposta('sem resposta do servidor após %d tentativas (%s)' % (TENTATIVAS, ultimo_erro))
 
 
 # ---------------------------------------------------------------- execução
+
+def ler_estado(caminho=None):
+    """Le o estado local. Arquivo ausente, vazio ou ilegivel devolve estado vazio."""
+    caminho = caminho or ARQ_ESTADO
+    try:
+        with open(caminho, 'r', encoding='utf-8') as arquivo:
+            dados = json.load(arquivo)
+    except (OSError, ValueError):
+        return {}
+    return dados if isinstance(dados, dict) else {}
+
+
+def gravar_estado(estado, caminho=None):
+    """Grava o estado de forma atomica. Nunca recebe token, senha nem dado pessoal."""
+    caminho = caminho or ARQ_ESTADO
+    temporario = caminho + '.tmp'
+    with open(temporario, 'w', encoding='utf-8') as arquivo:
+        json.dump(estado, arquivo, ensure_ascii=False, sort_keys=True)
+    os.replace(temporario, caminho)
+
+
+def registrar_sucesso(caminho=None):
+    """Zera as tentativas e marca a hora do ultimo envio aceito pelo servidor."""
+    agora = datetime.now().isoformat(timespec='seconds')
+    gravar_estado({
+        'versao': VERSAO,
+        'ultimo_sucesso': agora,
+        'ultimo_erro': None,
+        'tentativas': 0,
+    }, caminho)
+    return agora
+
+
+def registrar_falha(erro, caminho=None):
+    """Guarda a ultima falha e conta as execucoes seguidas sem sucesso."""
+    anterior = ler_estado(caminho)
+    gravar_estado({
+        'versao': VERSAO,
+        'ultimo_sucesso': anterior.get('ultimo_sucesso'),
+        'ultimo_erro': '%s: %s' % (type(erro).__name__, erro),
+        'tentativas': int(anterior.get('tentativas') or 0) + 1,
+    }, caminho)
+
+
+def codigo_de_saida(erro):
+    """Codigo que o agendador do Windows usa para diferenciar o tipo de falha."""
+    if isinstance(erro, ErroRecusaServidor):
+        return CODIGO_RECUSA_SERVIDOR
+    if isinstance(erro, ErroSemResposta):
+        return CODIGO_SEM_RESPOSTA
+    return CODIGO_FALHA
+
 
 def instancia_unica():
     """Trava de arquivo: uma segunda execução simultânea sai sem enviar."""
@@ -426,6 +494,10 @@ def executar():
         resposta = enviar(config['url'], token, envio)
         log.info('envio %d/%d aceito: %s', envio['parte'], envio['partes'],
                  json.dumps({k: resposta.get(k) for k in ('lote_id', 'dias_alterados', 'pendentes_vinculo')}))
+    try:
+        log.info('estado gravado: ultimo sucesso em %s', registrar_sucesso())
+    except OSError:  # disco cheio/permissao: o envio deu certo, nao vira falha
+        log.error('nao foi possivel gravar %s', ARQ_ESTADO)
 
 
 def diagnostico():
@@ -489,7 +561,11 @@ def main(argumentos=None):
         return 0
     except Exception as erro:  # noqa: BLE001 - a tarefa agendada precisa do motivo no log
         log.error('falhou: %s', erro)
-        return 1
+        try:
+            registrar_falha(erro)
+        except OSError:  # disco cheio/permissao: nao mascara a falha original
+            log.error('nao foi possivel gravar %s', ARQ_ESTADO)
+        return codigo_de_saida(erro)
     finally:
         trava.close()
 

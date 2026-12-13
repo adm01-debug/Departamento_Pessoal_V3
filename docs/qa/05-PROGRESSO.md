@@ -863,8 +863,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **214** — Passar as duas últimas chamadas externas pelo safeFetch (timeout e cancelamento) — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **215** — Fazer o coletor de ponto avisar o DP quando o servidor recusa o envio — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **215** — Fazer o coletor de ponto avisar o DP quando o servidor recusa o envio — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `tools/coletor-ponto-atecsoft/coletor.py` — o agendador do PC da unidade passou a distinguir a falha pelo código de saída: `0` enviado, `1` falha local (config/DPAPI/Firebird/conversão), `2` servidor recusou o envio (4xx menos 429, `ErroRecusaServidor`), `3` servidor não respondeu depois das 4 tentativas (`ErroSemResposta`). Antes, toda falha saía como `1` e o motivo só existia no `coletor.log` daquele PC. Estado de saúde em `estado.json` (`ultimo_sucesso`, `ultimo_erro`, `tentativas`), gravado de forma atômica (`.tmp` + `os.replace`) e **sem token, senha, nome, CPF ou PIS** — semáforo de falha para o DP, sem dívida de dado pessoal. README ganhou a seção "Códigos de saída". Testes: `tools/coletor-ponto-atecsoft/tests/test_estado.py`, 10 casos novos (suíte 19 → 29, verde).
 - [x] **216** — Fazer o AdminRoute esperar os papéis resolverem e separar falha técnica de negativa — onda 5 — média — merge direto — depende de: —
   - evidência:
 - [ ] **217** — Alinhar quem pode ver a auditoria: matriz de permissões do front x regra da RPC — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
