@@ -10,7 +10,7 @@
  * Para reset: setCursor(null)
  */
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { feriasService } from '@/services';
 import { useEmpresas } from './useEmpresas';
@@ -58,8 +58,10 @@ export function useFeriasCursor(options: UseCursorPaginationOptions = {}): UseCu
     staleTime: 30_000, // 30 segundos
   });
 
-  // Atualiza allData quando novos dados chegam
-  const newData = (query.data?.data ?? []) as unknown as FeriasRow[];
+  // Atualiza allData quando novos dados chegam. `?? []` cria um array novo a
+  // cada render sem isto: `useMemo` mantém a referência estável enquanto
+  // `query.data` não muda, o que `loadMore` (useCallback abaixo) depende.
+  const newData = useMemo(() => (query.data?.data ?? []) as unknown as FeriasRow[], [query.data]);
 
   // Combina dados existentes com novos (para scroll infinito). `allData` guarda
   // as p?ginas ANTERIORES: `loadMore` grava nele antes de trocar o cursor, ent?o a
@@ -87,7 +89,7 @@ export function useFeriasCursor(options: UseCursorPaginationOptions = {}): UseCu
     } finally {
       setIsLoadingMore(false);
     }
-  }, [nextCursor, hasMore, isLoadingMore, newData, empresaId, limit, options.search, options.status]);
+  }, [nextCursor, hasMore, isLoadingMore, newData]);
 
   const reset = useCallback(() => {
     setCursor(null);

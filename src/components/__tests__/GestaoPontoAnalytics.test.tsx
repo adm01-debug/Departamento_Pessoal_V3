@@ -18,6 +18,8 @@ vi.mock('recharts', () => ({
   Line: () => null,
   AreaChart: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   Area: () => null,
+  useActiveTooltipCoordinate: () => undefined,
+  useActiveTooltipLabel: () => undefined,
 }));
 
 vi.mock('framer-motion', () => {
