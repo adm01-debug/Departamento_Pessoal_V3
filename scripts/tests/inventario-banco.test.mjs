@@ -256,6 +256,13 @@ test('origem: tabelas do types.ts presentes e ledger coerente; outro banco e rec
   const reais = versoesDoRepo(raiz);
   // O DP mistura 001_, AAAAMMDDHHMMSS e versoes de 16/17 digitos: so prefixo numerico.
   assert.ok(reais.length > 500 && reais.every((v) => /^\d+$/.test(v)), 'versoes reais saem so dos .sql do topo');
+  // Sidecar .verify.sql nao e migration (nunca entra no ledger): contado, duplicava
+  // a versao da migration e estourava a tolerancia de contagem de conferirOrigem.
+  const sqls = fs.readdirSync(path.join(raiz, 'supabase/migrations'))
+    .filter((f) => /^\d+_.*\.sql$/.test(f));
+  const sidecares = sqls.filter((f) => f.endsWith('.verify.sql'));
+  assert.ok(sidecares.length > 0, 'o repo real tem sidecares .verify.sql');
+  assert.equal(reais.length, sqls.length - sidecares.length, 'sidecar fora da contagem de migrations');
   const tiposReais = tabelasDoTypes(fs.readFileSync(path.join(raiz, 'src/integrations/supabase/types.ts'), 'utf8'));
   assert.ok(tiposReais.length > 100 && tiposReais.includes('colaboradores'), 'types.ts real tem as tabelas do DP');
 });
