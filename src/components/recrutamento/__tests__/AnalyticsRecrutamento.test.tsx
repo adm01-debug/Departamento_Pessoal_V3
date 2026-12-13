@@ -145,4 +145,35 @@ describe('AnalyticsRecrutamento', () => {
     expect(screen.getByText('Nenhum gargalo crítico')).toBeInTheDocument();
     expect(screen.getByText('Nenhuma vaga cadastrada')).toBeInTheDocument();
   });
+
+  it('mostra a varia??o "vs. per?odo anterior" no card de convers?o', () => {
+    const base = cenario();
+    const antiga = criarCandidatura({
+      id: 'candt-0',
+      etapa: 'triagem',
+      vaga_id: 'vaga-1',
+      candidato_id: 'pessoa-3',
+      created_at: '2026-06-01T12:00:00Z',
+      updated_at: '2026-06-01T12:00:00Z',
+    });
+    antiga.candidato = { ...antiga.candidato!, id: 'pessoa-3', nome: 'Carla Nunes', email: 'carla@email.com' };
+
+    render(
+      <AnalyticsRecrutamento
+        candidaturas={[...base.candidaturas, antiga]}
+        vagas={base.vagas}
+        candidatos={[...base.candidatos, antiga.candidato]}
+      />
+    );
+
+    const variacoes = screen.getAllByText(/p\.p\./).map((el) => el.textContent);
+    expect(variacoes).toContain('+50,0 p.p.');
+  });
+
+  it('n?o inventa varia??o quando falta a janela anterior', () => {
+    const base = cenario();
+    render(<AnalyticsRecrutamento candidaturas={base.candidaturas} vagas={base.vagas} candidatos={base.candidatos} />);
+
+    expect(screen.queryByText(/p\.p\./)).not.toBeInTheDocument();
+  });
 });
