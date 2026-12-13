@@ -13,9 +13,28 @@ export const round2 = roundCents;
 export const trunc2 = truncCents;
 const DIA_MS = 1000 * 60 * 60 * 24;
 
-// Seguro-desemprego 2026 — espelha FAIXAS_SEGURO_DESEMPREGO_2026 e
-// SALARIO_MINIMO_2026 de src/calculators/tabelas.ts.
-const SALARIO_MINIMO = 1621.00;
+// Salário mínimo por exercício — piso do seguro-desemprego (art. 5º da Lei
+// 7.998/1990). Antes era uma constante única de 2026 aplicada a qualquer
+// competência: quando o mínimo mudasse, o piso do cálculo continuaria o valor
+// velho, em silêncio. Fail-closed como _shared/inss.ts: ano sem valor
+// homologado é erro explícito, nunca o piso do exercício errado.
+const SALARIO_MINIMO_POR_ANO: Record<string, number> = {
+  '2024': 1412.00,
+  '2025': 1518.00,
+  '2026': 1621.00,
+};
+
+export function salarioMinimoDe(referencia: string): number {
+  const valor = SALARIO_MINIMO_POR_ANO[referencia.slice(0, 4)];
+  if (!valor) {
+    throw new Error(`Salário mínimo não homologado para a referência ${referencia}`);
+  }
+  return valor;
+}
+
+// Seguro-desemprego 2026 — espelha FAIXAS_SEGURO_DESEMPREGO_2026 de
+// src/calculators/tabelas.ts (as faixas em si seguem anuais: ver
+// docs/qa/04-PLANO.md etapa 112).
 const SEGURO_DESEMPREGO = {
   faixa1Limite: 2041.39,
   faixa1Mult: 0.8,
@@ -254,7 +273,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
     if (media <= SEGURO_DESEMPREGO.faixa1Limite) v = media * SEGURO_DESEMPREGO.faixa1Mult;
     else if (media <= SEGURO_DESEMPREGO.faixa2Limite) v = SEGURO_DESEMPREGO.faixa2Base + (media - SEGURO_DESEMPREGO.faixa1Limite) * SEGURO_DESEMPREGO.faixa2Mult;
     else v = SEGURO_DESEMPREGO.teto;
-    valorParcela = Math.max(SALARIO_MINIMO, round2(v));
+    valorParcela = Math.max(salarioMinimoDe(referencia), trunc2(v));
   }
 
   return {

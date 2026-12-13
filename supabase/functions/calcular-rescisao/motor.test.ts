@@ -1,5 +1,5 @@
 import { assertEquals, assertAlmostEquals, assertThrows } from 'https://deno.land/std@0.208.0/assert/mod.ts';
-import { calcularRescisaoMotor, normalizarTipoRescisao, trunc2 } from './motor.ts';
+import { calcularRescisaoMotor, normalizarTipoRescisao, salarioMinimoDe, trunc2 } from './motor.ts';
 
 // Espelho dos cenários novos de src/utils/__tests__/rescisaoCalc.test.ts —
 // mesma entrada nos dois motores deve produzir a mesma saída (motor único).
@@ -198,4 +198,25 @@ Deno.test('normalização: aliases legados e enum do banco', () => {
 Deno.test('validações: salário e datas inválidas lançam erro', () => {
   assertThrows(() => calcularRescisaoMotor({ ...BASE, salarioBase: 0 }));
   assertThrows(() => calcularRescisaoMotor({ ...BASE, dataAdmissao: '2027-01-01' }));
+});
+
+// Etapa 112 (ER-26/RN-30): o piso do seguro-desemprego é o salário mínimo do
+// exercício da competência — não uma constante de 2026 aplicada a qualquer ano.
+Deno.test('seguro-desemprego: piso do salário mínimo é o do ano do desligamento', () => {
+  const r = calcularRescisaoMotor({ ...BASE, salarioBase: 900, dataDesligamento: '2025-06-30', dataAdmissao: '2019-01-01' });
+  // 900 * 80% = 720, abaixo do piso de 2025 (1.518,00).
+  assertEquals(r.seguroDesemprego.valorParcela, 1518.00);
+  const r2026 = calcularRescisaoMotor({ ...BASE, salarioBase: 900, dataDesligamento: '2026-06-30', dataAdmissao: '2019-01-01' });
+  assertEquals(r2026.seguroDesemprego.valorParcela, 1621.00);
+});
+
+Deno.test('seguro-desemprego: exercício sem salário mínimo homologado falha fechado', () => {
+  assertThrows(
+    () => salarioMinimoDe('2027-03-22'),
+    Error,
+    'Salário mínimo não homologado para a referência 2027-03-22',
+  );
+  assertEquals(salarioMinimoDe('2024-12-31'), 1412.00);
+  assertEquals(salarioMinimoDe('2025-01-01'), 1518.00);
+  assertEquals(salarioMinimoDe('2026-05-10'), 1621.00);
 });
