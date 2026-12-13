@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { version as versaoReactDom } from 'react-dom';
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { QueryProvider, ThemeProvider, ToastProvider } from '@/providers';
@@ -227,7 +228,7 @@ if (import.meta.env.DEV) {
       instalarDetectorReactDuplicado({
         modulo: React,
         versaoReact: React.version ?? null,
-        versaoReactDom: (ReactDOM as unknown as { version?: string }).version ?? null,
+        versaoReactDom: versaoReactDom ?? null,
       })
     )
     .catch(() => {
