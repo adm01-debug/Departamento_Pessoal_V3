@@ -13,6 +13,8 @@ import {
   Area,
   BarChart,
   Bar,
+  useActiveTooltipCoordinate,
+  useActiveTooltipLabel,
 } from 'recharts';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
@@ -35,10 +37,44 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { PontoLeaderboard } from './PontoLeaderboard';
+import { DicaFluxoEntradas } from './PontoFluxoEntradasDica';
 
-// Os gráficos de barras e de área mantêm o tooltip padrão do Recharts (mesmo visual da referência).
+// As barras mantêm o tooltip padrão do Recharts (mesmo visual da referência).
 const TooltipBarras = TooltipGrafico;
-const TooltipArea = TooltipGrafico;
+
+/**
+ * Dica do "Fluxo de Entradas por Horário" ancorada na COLUNA ativa.
+ *
+ * O Recharts posiciona a tooltip pelo ponteiro; aqui ela usa a coordenada do
+ * ponto ativo (`useActiveTooltipCoordinate`) como `position`, então fica presa
+ * à barra. Os hooks só existem dentro do contexto do gráfico — por isso este
+ * componente é filho do `<AreaChart>`, e não do card.
+ */
+function TooltipFluxoEntradas({ dados, reduzido }: { dados: { hour: string; count: number }[]; reduzido: boolean }) {
+  const coordenada = useActiveTooltipCoordinate();
+  const rotuloAtivo = useActiveTooltipLabel();
+  const total = dados.reduce((soma, item) => soma + item.count, 0);
+  const pico = dados.reduce((maior, item) => (item.count > maior.count ? item : maior), dados[0]);
+
+  return (
+    <TooltipGrafico
+      position={coordenada}
+      content={() => {
+        const item = dados.find((linha) => linha.hour === rotuloAtivo);
+        if (!item) return null;
+        return (
+          <DicaFluxoEntradas
+            hour={item.hour}
+            count={item.count}
+            total={total}
+            ehPico={item.count > 0 && item.hour === pico?.hour}
+            reduzido={reduzido}
+          />
+        );
+      }}
+    />
+  );
+}
 
 export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registros_ponto'>[] }) {
   // 1. Process attendance status distribution
@@ -372,13 +408,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
                   <XAxis dataKey="hour" fontSize={10} />
                   <YAxis fontSize={10} />
-                  <TooltipArea
-                    contentStyle={{
-                      backgroundColor: 'hsl(var(--background))',
-                      borderRadius: '8px',
-                      border: '1px solid hsl(var(--border))',
-                    }}
-                  />
+                  <TooltipFluxoEntradas dados={hourDistribution} reduzido={reduzirMovimento} />
                   <Area
                     type="monotone"
                     dataKey="count"

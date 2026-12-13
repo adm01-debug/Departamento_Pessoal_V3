@@ -91,7 +91,9 @@ export function DicaFluxoEntradas({ hour, count, total, ehPico, reduzido, elemen
       transition={{ duration: reduzido ? 0 : 0.15, ease: 'easeOut' }}
       // `pointer-events-none`: a caixa nunca intercepta o ponteiro — o hover
       // continua sendo da coluna, que é quem sabe qual barra está ativa.
-      className="pointer-events-none absolute z-10 w-[172px] rounded-lg border border-border/60 bg-popover px-2 py-1.5 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.8)]"
+      // Sem `absolute`: quem posiciona é o Recharts (a caixa é o conteúdo da
+      // tooltip, ancorada na coordenada da coluna ativa).
+      className="pointer-events-none w-[172px] rounded-lg border border-border/60 bg-popover px-2 py-1.5 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.8)]"
     >
       {/* Horário em destaque — intervalo completo do bloco de uma hora. */}
       <div className="flex items-center gap-1.5 border-b border-border/40 pb-1">
