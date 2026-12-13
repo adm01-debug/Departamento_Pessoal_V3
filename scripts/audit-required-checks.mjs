@@ -14,6 +14,11 @@ const RULESET_FILE = resolve(import.meta.dirname, '../infra/github/ruleset-main.
 const WORKFLOWS_DIR = resolve(import.meta.dirname, '../.github/workflows');
 const OWNER_REPO = 'adm01-debug/Departamento_Pessoal_V3';
 const RULESET_ID = 21934736;
+// O auditor percorre a lista que estiver no ruleset: se a entrada sumir dos dois
+// lados (arquivo e vivo), ele sai verde. Estes são os checks que não podem
+// desaparecer em silêncio — hoje só o scanner de segredos (etapa 291), porque
+// o GitHub não cobre senha/token proprietário nativamente neste repositório.
+const CHECKS_CRITICOS = ['Secret scanning (gitleaks)'];
 
 // Carrega baseline do ruleset (criado em E02)
 let requiredChecks = [];
@@ -134,6 +139,17 @@ if (process.env.GITHUB_TOKEN) {
   }
 } else {
   console.log('ℹ  W17: GITHUB_TOKEN ausente — usando apenas baseline offline.');
+}
+
+const criticosAusentes = CHECKS_CRITICOS.filter((c) => !requiredChecks.includes(c));
+if (criticosAusentes.length > 0) {
+  console.error(
+    `❌ audit-required-checks: check obrigatório crítico ausente do ruleset: ${criticosAusentes
+      .map((c) => `"${c}"`)
+      .join(', ')}.`
+  );
+  console.error('   Sem ele, o merge fica liberado mesmo com o job vermelho.');
+  process.exit(1);
 }
 
 if (requiredChecks.length === 0) {
