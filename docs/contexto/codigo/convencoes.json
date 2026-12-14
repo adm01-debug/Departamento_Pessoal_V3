@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: zera o orcamento de warnings do lint no cursor de ferias (#1580)",
+   "fix(ci): gate de RLS reconhece o helper folha_do_colaborador aprovado por corpo (#1562)",
    "docs(qa): mede no banco as 3 migrations de branch sem par na main (#1592)",
    "docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)",
-   "docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)",
-   "fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)",
-   "fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)"
+   "docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

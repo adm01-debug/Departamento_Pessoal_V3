@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5fb33d2e2f` · branch `main` · 2026-12-14 13:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f254eeb607` · branch `main` · 2026-12-14 19:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6152,7 +6152,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12658 testes em 1110 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12659 testes em 1110 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6386,6 +6386,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/consignadoService.test.ts` | 15 | consignadoService · lista os consignados da empresa com o nome do colaborador · colaborador sem nome não esconde o contrato · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/services/__tests__/documentosTecnicosService.test.ts` | 15 | documentosTecnicosService · lista OS da empresa, mais recentes primeiro · lista LTCAT da empresa · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/utils/__tests__/sanitizeHtml.test.ts` | 15 | sanitizeHtml — baseline hardened profile · strips <script> entirely · preserves safe anchors (http, mailto, tel, hash) · forces rel= … |
+| `scripts/tests/audit-rls-tenant-open.test.mjs` | 14 | claim app_metadata.empresa_id correlaciona com o solicitante · forma literal do template JWT tambem correla · claim user_metadata continua reprovada (editavel pelo usuario) · predicados que nao isolam continuam reprovados … |
 | `src/components/__tests__/AlertasPreditivosWidget.test.tsx` | 14 | AlertasPreditivosWidget · nega a análise para quem não é RH nem admin · libera para admin mesmo sem o papel de rh · pede uma empresa específica quando está no modo consolidado … |
 | `src/components/__tests__/BancoHorasCabecalho.test.tsx` | 14 | cabeçalho de Banco de Horas — Exportar em lime · é a única ação preenchida: lime, texto escuro e ícone herdando a cor · hover realça o lime (token oficial) e acende o halo discreto; pressão reduz 2% · continua chamando a exportação da página … |
 | `src/components/__tests__/CampaignWizard.test.tsx` | 14 | CampaignWizard · renders dialog title · renders dialog description · renders Nome da Campanha label on step 1 … |
@@ -6415,7 +6416,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/comunicadoFeriasColetivasPDF.test.ts` | 14 | gerarComunicadoMTE · returns a Blob · returns Uint8Array bytes · returns a hash string … |
 | `src/utils/folha/__tests__/pontoIntegracaoUtils.test.ts` | 14 | pontoIntegracaoUtils.intervalToDecimal · returns 0 for null · returns 0 for undefined · returns 0 for empty string … |
 | `supabase/functions/_shared/originSecurity.test.ts` | 14 | origin gate permite somente a origem canônica explícita · origin gate bloqueia prefixo/sufixo malicioso e aceita server-to-server · CORS ecoa a origem canônica e nega preflight legado · CSRF permite origem canônica e bloqueia domínio legado/preview … |
-| `scripts/tests/audit-rls-tenant-open.test.mjs` | 13 | claim app_metadata.empresa_id correlaciona com o solicitante · forma literal do template JWT tambem correla · claim user_metadata continua reprovada (editavel pelo usuario) · predicados que nao isolam continuam reprovados … |
 | `src/components/__tests__/ArquivosAdmissaoLista.test.tsx` | 13 | ArquivosAdmissaoLista · avisa quando o candidato ainda não enviou nada · lista o anexo com rótulo humano e nome do arquivo · abre o anexo em aba criada no clique, com URL assinada … |
 | `src/components/__tests__/AuditoriaFeedback.test.tsx` | 13 | auditoria — diff de campos · detecta somente os campos que mudaram · ignora campos de ruído (updated_at) e ordena o resultado · campo criado do zero também aparece … |
 | `src/components/__tests__/ColaboradorTable.test.tsx` | 13 | ColaboradorTable — máscara de PII · sem permissão de ver PII, não imprime o e-mail real · sem permissão de ver PII, não imprime o CPF real · com permissão, mostra e-mail e CPF completos … |

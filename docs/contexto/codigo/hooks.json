@@ -2293,6 +2293,7 @@
    "hooks_internos": [
     "useCallback",
     "useEmpresas",
+    "useMemo",
     "useQuery",
     "useState"
    ],

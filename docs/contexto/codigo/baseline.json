@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5fb33d2e2f3980772f425ce170458d5e1db08a14",
+  "commit": "f254eeb607ef6c926290ccd1a6c7a3ca1ae0ec8a",
   "branch": "main",
-  "data_commit": "2026-12-14T09:39:30-03:00",
+  "data_commit": "2026-12-14T15:47:35-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f254eeb",
+    "data": "2026-12-14",
+    "assunto": "fix: zera o orcamento de warnings do lint no cursor de ferias (#1580)"
+   },
+   {
+    "sha": "3f77d65",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): gate de RLS reconhece o helper folha_do_colaborador aprovado por corpo (#1562)"
+   },
    {
     "sha": "5fb33d2",
     "data": "2026-12-14",
@@ -121,23 +131,13 @@
     "sha": "25b12ef",
     "data": "2026-12-13",
     "assunto": "feat(ponto): dica do fluxo de entradas em uso no grafico de horario (#1530)"
-   },
-   {
-    "sha": "30d055b",
-    "data": "2026-12-13",
-    "assunto": "feat(recrutamento): funil usa a coreografia de analyticsFunilAnimacao (#1529)"
-   },
-   {
-    "sha": "655cfb2",
-    "data": "2026-12-13",
-    "assunto": "feat: card Hoje mostra as quatro etapas do dia com a paleta propria (#1528)"
    }
   ],
-  "arquivos_mudados_7d": 736,
+  "arquivos_mudados_7d": 663,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 407
+    "mudancas": 406
    },
    {
     "pasta": "src/services/__tests__",
@@ -210,15 +210,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 10
    },
    {
@@ -234,6 +234,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/audit-rls-tenant-open.mjs",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 7
    },
@@ -243,10 +247,6 @@
    },
    {
     "arquivo": "docs/agentes/arquitetura.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 5275,
   "arquivos_codigo": 2991,
-  "linhas_codigo": 576360,
+  "linhas_codigo": 576385,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1076,7 +1076,7 @@
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "arquivos": 1,
-   "linhas": 501
+   "linhas": 510
   },
   "scripts/audit-schema-drift.mjs": {
    "arquivos": 1,
@@ -1272,7 +1272,7 @@
   },
   "scripts/tests": {
    "arquivos": 26,
-   "linhas": 3007
+   "linhas": 3023
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,

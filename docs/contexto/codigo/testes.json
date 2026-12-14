@@ -527,11 +527,11 @@
   {
    "arquivo": "scripts/tests/audit-rls-tenant-open.test.mjs",
    "tipo": "unit",
-   "linhas": 159,
+   "linhas": 175,
    "testa": [
     "scripts/audit-rls-tenant-open.mjs"
    ],
-   "casos": 14
+   "casos": 15
   },
   {
    "arquivo": "scripts/tests/audit-schema-drift-warn-only.test.mjs",

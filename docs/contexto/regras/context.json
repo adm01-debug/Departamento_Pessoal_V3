@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5fb33d2e2f3980772f425ce170458d5e1db08a14",
+  "sha": "f254eeb607ef6c926290ccd1a6c7a3ca1ae0ec8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-14 13:35 UTC",
+  "generated_at": "2026-12-14 19:12 UTC",
   "files_total": 5293,
   "code_files": 4582,
-  "code_lines": 672674
+  "code_lines": 672699
  },
  "version": "1.3.2",
- "facts_hash": "4e1eb0ebb23034d9",
+ "facts_hash": "f6f14366981117b6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -111801,7 +111801,7 @@
   {
    "module": "scripts",
    "files": 331,
-   "lines": 57746,
+   "lines": 57771,
    "tables": [
     "a",
     "anexos",
@@ -189011,6 +189011,10 @@
    {
     "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
     "name": "nome de helper dentro de literal de string nao correlaciona"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "helper de folha correlaciona com o solicitante (folha_do_colaborador)"
    },
    {
     "file": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
@@ -305509,7 +305513,7 @@
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "path": "scripts/audit-rls-tenant-open.mjs",
-   "lines": 501,
+   "lines": 510,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -308718,7 +308722,7 @@
   },
   "scripts/tests/audit-rls-tenant-open.test.mjs": {
    "path": "scripts/tests/audit-rls-tenant-open.test.mjs",
-   "lines": 159,
+   "lines": 175,
    "is_test": true,
    "params": [
     {
@@ -308743,7 +308747,8 @@
     "isencoes institucionais estao presas ao cmd e ao predicado medidos",
     "nenhuma isencao entra sem justificativa escrita",
     "tautologia anula o correlacionador (OR true em qualquer posicao)",
-    "nome de helper dentro de literal de string nao correlaciona"
+    "nome de helper dentro de literal de string nao correlaciona",
+    "helper de folha correlaciona com o solicitante (folha_do_colaborador)"
    ]
   },
   "scripts/tests/audit-schema-drift-warn-only.test.mjs": {
@@ -397853,10 +397858,29 @@
   }
  },
  "git": {
-  "sha": "5fb33d2e2f3980772f425ce170458d5e1db08a14",
+  "sha": "f254eeb607ef6c926290ccd1a6c7a3ca1ae0ec8a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f254eeb",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: zera o orcamento de warnings do lint no cursor de ferias (#1580)",
+    "files": [
+     "src/hooks/useFeriasCursor.ts"
+    ]
+   },
+   {
+    "sha": "3f77d65",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): gate de RLS reconhece o helper folha_do_colaborador aprovado por corpo (#1562)",
+    "files": [
+     "scripts/audit-rls-tenant-open.mjs",
+     "scripts/tests/audit-rls-tenant-open.test.mjs"
+    ]
+   },
    {
     "sha": "5fb33d2",
     "date": "2026-12-14",
@@ -398207,37 +398231,12 @@
      "docs/agentes/decisoes-e-gaps.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "811a878",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(inventario): rotinas agendadas visiveis mesmo com ledger defasado (etapa 290) (#1502)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "inventario/estado/banco.json",
-     "scripts/inventario/gerar-banco.mjs",
-     "scripts/tests/inventario-banco.test.mjs"
-    ]
-   },
-   {
-    "sha": "61187a0",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(ponto): liga o card Últimas Batidas, com origem e situação da batida (#1525)",
-    "files": [
-     "src/pages/PontoPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
     6
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    5
    ],
    [
     "docs/qa/AUDITORIA-BRANCHES.md",
@@ -398248,12 +398247,16 @@
     4
    ],
    [
+    "docs/qa/05-PROGRESSO.md",
+    4
+   ],
+   [
     "docs/auditoria/RESGATE_ORFAOS_2026-12-13.md",
     3
    ],
    [
-    "src/pages/PontoPage.tsx",
-    3
+    "src/hooks/useFeriasCursor.ts",
+    2
    ],
    [
     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
@@ -398266,6 +398269,18 @@
    [
     ".github/workflows/post-deploy-smoke.yml",
     2
+   ],
+   [
+    "src/pages/PontoPage.tsx",
+    2
+   ],
+   [
+    "scripts/audit-rls-tenant-open.mjs",
+    1
+   ],
+   [
+    "scripts/tests/audit-rls-tenant-open.test.mjs",
+    1
    ],
    [
     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
@@ -398297,18 +398312,6 @@
    ],
    [
     ".github/workflows/e2e.yml",
-    1
-   ],
-   [
-    ".github/workflows/healthcheck.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/ruleset-sync.yml",
     1
    ]
   ]
