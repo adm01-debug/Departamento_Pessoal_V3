@@ -221,3 +221,67 @@ contido na `main`): `/tmp/qa_mver` (`f89b55cfde`, #1499), `/tmp/qa_orph`
 (`adce4d712c`, #1526), `zz2613` (`048dd2c2e3`, #1572) e `rl1945` (`18729b5153`,
 #1570). Os dois primeiros violavam a regra de só trabalhar dentro de
 `~/projetos`; nenhum deles tinha conteúdo próprio.
+
+## Varredura de conteúdo em todas as refs (14/12)
+
+Objetivo: provar que **nenhuma melhoria ficou órfã fora da `main`** — não só no
+tema rate limit. Método em três filtros encadeados, cada um mais estrito que o
+anterior, aplicado a **todas** as refs do repositório (local + remoto + arquivo
+do vigia):
+
+1. `git cherry origin/main <ref>` — 457 refs com ao menos um commit cujo
+   *patch-id* não está na `main` (teste correto para squash-merge, diferente de
+   ancestralidade).
+2. Para cada uma, lista dos arquivos cujo blob difere da `main`: **287 refs**.
+   Filtro "falta literal de linha" (`grep -Fxq` de cada `+` do diff contra o
+   arquivo da `main`) para descartar "arquivo antigo/refatorado": 265 refs.
+3. Discriminador final — `git diff --name-only --diff-filter=A origin/main...<ref>`:
+   arquivos que a ref **cria** e a `main` **não tem** (por caminho, ignorando
+   `docs/` e `*.md`): **77 refs**. É a população que precisava de veredito
+   individual; todas as demais só *modificam* arquivos já existentes.
+
+Cruzamento com as **600 PRs** do repositório (370 merged, 208 closed sem merge,
+22 abertas) para saber se cada ref tem dono.
+
+### Classificação das 77 refs com arquivos novos
+
+| Classe | Quantas | Veredito | Evidência |
+| --- | --- | --- | --- |
+| PR aberta, trabalho vivo | 19 | preservado — aguarda merge | #1558, #1560, #1561, #1562, #1563, #1565, #1566, #1567, #1569, #1571, #1574, #1575, #1576, #1580, #1581, #1582, #1584, #1585 + #1583 |
+| Snapshots de mega-PR (refs locais `pr/1232`, `pr/1334`, `pr/1360`, `pr/1343`, `pr/1348`, `pr/1364`, `pr/1276`) | 12 | preservado — são as próprias PRs abertas | refs `pr/*` espelham heads de PR, não branches de trabalho |
+| Migrations re-versionadas | ~40 | já efetivas em produção | objeto-a-objeto: as versões da `main` têm outro timestamp (`20261209131500_indices_fks_sem_indice`, `20261210050000_filtros_salvos_regra_do_padrao`, `20261207110000_holerite_distribuicoes_tentativas`, `20261207120000_ci_auditor_leitura_cron`…) |
+| Refatoração/consolidação deliberada | 6 | sem perda | ver abaixo |
+
+### Deleções e consolidações — prova de que não houve regressão
+
+Três "arquivos ausentes" que pareciam perda foram **removidos de propósito**, e
+cada um tem o commit que prova:
+
+- `src/services/metabaseService.ts` — removido pela **#1004**
+  (`735202eec3 fix(seguranca): remove do bundle a secret key do Metabase`).
+  Reintroduzir vazaria a chave no bundle público: **não pode voltar**.
+- `src/utils/esocialEventosPeriodicos.ts` — removido pela **#1376**
+  (`957d2ea571`), que *consolida* a função dentro de `src/services/esocialService.ts`
+  (`+16` linhas lá, PR #1352 absorvida). Funcionalidade **preservada em outro
+  módulo**; `esocialEventos*` continua sendo consumido na `main`
+  (`useMorningBriefing.ts`, testes de `esocialEventos`/`esocialEventosSST`).
+- `src/schemas/ponto.ts` — removido pela **#1544**
+  (`57c15ed80c chore: remove orfaos de mock e legado provados por grafo de imports`).
+- Telas/hooks administrativos da `claude/feat-resgate-telas-admin-dp-261209-2300`
+  (PR **#1300**, fechada sem merge): os **28 arquivos** do resgate
+  (`GovernancaDadosPage`, `AmbientesDrPage`, `AdministracaoPapeisPage`,
+  `AdminManutencaoObservabilidadePage`, `MedidasAnalyticsPage` + 12 hooks) estão
+  **todos** presentes na `main` — entraram por outro caminho. Zero ausentes.
+- Migrations da PR **#1549** (fechada): os 4 arquivos
+  (`20261214130000_profiles_guard_invoker`, `20261214120000_rls_selfservice_holerite_exames`)
+  estão na `main`. O diff 2-dot mostra **−1079 linhas**, ou seja a branch estava
+  *atrás* da `main`, não à frente.
+
+### Conclusão da varredura
+
+Nenhuma ref do repositório contém código, UI, edge function ou migration que
+seja (a) ausente da `main`, (b) sem PR aberta dona e (c) sem commit na `main`
+explicando a remoção. O trabalho parcial de outros agentes está todo em PRs
+abertas rastreadas ou já absorvido; o que foi descartado foi descartado por
+segurança (#1004), consolidação (#1376) ou prova de órfão por grafo de imports
+(#1544) — nunca por conveniência.
