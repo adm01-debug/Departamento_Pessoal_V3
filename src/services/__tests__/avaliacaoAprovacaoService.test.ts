@@ -36,13 +36,21 @@ vi.mock('@/components/avaliacao/nineBoxModo', () => ({
 import { avaliacaoService } from '../avaliacaoService';
 import { EscritaBloqueadaError } from '@/components/avaliacao/escritaOperacional';
 
-/** Cadeia de query thenable (select → eq → eq → await). */
+/** Cadeia de query thenable (select → eq → order → range → await).
+ * `range` respeita o intervalo para o texto não ser consumido em laço: as
+ * leituras de `listarConsolidacoes` passam por `lerTodasAsPaginas`. */
 function cadeia(resultado: { data: unknown; error: unknown }) {
   const chain: Record<string, unknown> = {};
   const devolve = () => chain;
+  const fatiar = (inicio: number, fim: number) => {
+    const linhas = Array.isArray(resultado.data) ? resultado.data.slice(inicio, fim + 1) : resultado.data;
+    chain.then = (resolve: (v: unknown) => unknown) => Promise.resolve({ ...resultado, data: linhas }).then(resolve);
+    return chain;
+  };
   chain.select = vi.fn(devolve);
   chain.eq = vi.fn(devolve);
   chain.order = vi.fn(devolve);
+  chain.range = vi.fn(fatiar);
   chain.then = (resolve: (v: unknown) => unknown) => Promise.resolve(resultado).then(resolve);
   return chain;
 }
@@ -233,8 +241,8 @@ describe('avaliação — leituras do fluxo escopadas por empresa', () => {
     const chain = cadeia({ data: null, error: { message: 'permission denied' } });
     mockFrom.mockReturnValue(chain);
 
-    await expect(avaliacaoService.listarConsolidacoes('emp-1')).rejects.toMatchObject({
-      message: 'permission denied',
-    });
+    // `lerTodasAsPaginas` prefixa o rótulo na mensagem; o que importa é propagar
+    // o erro do PostgREST em vez de devolver fila vazia.
+    await expect(avaliacaoService.listarConsolidacoes('emp-1')).rejects.toThrow('permission denied');
   });
 });
