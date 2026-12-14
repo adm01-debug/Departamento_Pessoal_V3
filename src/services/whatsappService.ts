@@ -20,6 +20,9 @@ export interface WhatsAppConfigData {
   notificar_ponto?: boolean;
   notificar_ferias?: boolean;
   notificar_holerite?: boolean;
+  /** Zapp (padrão), auto (Zapp + WhatsApp pessoal como reserva) ou evolution. */
+  canal_mensagem?: 'zapp' | 'evolution' | 'auto';
+  permitir_whatsapp_pessoal?: boolean;
 }
 
 /**
@@ -39,7 +42,8 @@ export const whatsappService = {
       .from('whatsapp_config')
       .select(
         'id, empresa_id, instancia_url, instancia_nome, status, ' +
-          'notificar_ponto, notificar_ferias, notificar_holerite, created_at, updated_at'
+          'notificar_ponto, notificar_ferias, notificar_holerite, ' +
+          'canal_mensagem, permitir_whatsapp_pessoal, created_at, updated_at'
       )
       .eq('empresa_id', empresaId)
       .maybeSingle();
@@ -67,6 +71,8 @@ export const whatsappService = {
       notificar_ponto: base.notificar_ponto,
       notificar_ferias: base.notificar_ferias,
       notificar_holerite: base.notificar_holerite,
+      canal_mensagem: base.canal_mensagem,
+      permitir_whatsapp_pessoal: base.permitir_whatsapp_pessoal,
       created_at: base.created_at,
       updated_at: base.updated_at,
       chave_configurada: linha?.chave_configurada ?? false,
@@ -95,6 +101,8 @@ export const whatsappService = {
         notificar_ponto: payload.notificar_ponto ?? false,
         notificar_ferias: payload.notificar_ferias ?? false,
         notificar_holerite: payload.notificar_holerite ?? false,
+        canal_mensagem: payload.canal_mensagem ?? 'auto',
+        permitir_whatsapp_pessoal: payload.permitir_whatsapp_pessoal ?? true,
       },
     });
 
@@ -125,6 +133,30 @@ export const whatsappService = {
     const result = data as { success?: boolean; status?: string; log_id?: string; error?: string } | null;
     if (!result?.success) {
       throw new Error(result?.error || 'Envio de WhatsApp falhou');
+    }
+    return { success: true, logId: result.log_id };
+  },
+
+  // Mensagem para o grupo de trabalho do time no Zapp Web V2 (decisão do dono,
+  // 14/12/2026: grupo nunca sai pelo WhatsApp pessoal). A edge resolve a chave
+  // do grupo a partir do próprio time — a tela não carrega a chave.
+  async sendTeamMessage(params: {
+    empresaId: string;
+    timeId: string;
+    message: string;
+  }): Promise<{ success: boolean; logId?: string }> {
+    const { data, error } = await supabase.functions.invoke('whatsapp-send', {
+      body: {
+        empresa_id: params.empresaId,
+        time_id: params.timeId,
+        mensagem: params.message,
+      },
+    });
+
+    if (error) throw new Error(error.message || 'Falha ao enviar para o grupo do time');
+    const result = data as { success?: boolean; status?: string; log_id?: string; error?: string } | null;
+    if (!result?.success) {
+      throw new Error(result?.error || 'Envio para o grupo do time falhou');
     }
     return { success: true, logId: result.log_id };
   },
