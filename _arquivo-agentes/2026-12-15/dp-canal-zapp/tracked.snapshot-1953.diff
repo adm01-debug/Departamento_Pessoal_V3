@@ -1,0 +1,364 @@
+diff --git a/src/components/integracoes/ConfigPanels.tsx b/src/components/integracoes/ConfigPanels.tsx
+index 0bbbc99c90..c9e357532a 100644
+--- a/src/components/integracoes/ConfigPanels.tsx
++++ b/src/components/integracoes/ConfigPanels.tsx
+@@ -840,6 +840,8 @@ export function WhatsAppConfigPanel() {
+     notificar_ponto: true,
+     notificar_ferias: true,
+     notificar_holerite: true,
++    canal_mensagem: 'auto',
++    permitir_whatsapp_pessoal: true,
+   });
+ 
+   const { data: existingConfig, isLoading } = useQuery({
+@@ -940,6 +942,42 @@ export function WhatsAppConfigPanel() {
+           />
+         </div>
+ 
++        <div className="pt-4 space-y-4">
++          <h4 className="text-sm font-semibold border-b pb-2">Canal de mensagem ao colaborador</h4>
++          <p className="text-xs text-muted-foreground">
++            Toda mensagem a colaborador sai pelo WhatsApp do Zapp Web V2 — contato e grupo de trabalho do time.
++            O WhatsApp pessoal é usado só como reserva, e só quando liberado abaixo.
++          </p>
++          <div className="space-y-2">
++            <Label htmlFor="whatsapp-canal-mensagem">Canal</Label>
++            <select
++              id="whatsapp-canal-mensagem"
++              className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
++              value={config.canal_mensagem ?? 'auto'}
++              onChange={(e) =>
++                setConfig((p) => ({ ...p, canal_mensagem: e.target.value as WhatsAppConfig['canal_mensagem'] }))
++              }
++            >
++              <option value="auto">Zapp Web V2 (WhatsApp pessoal como reserva)</option>
++              <option value="zapp">Somente Zapp Web V2 (falha se o Zapp recusar)</option>
++              <option value="evolution">Somente WhatsApp pessoal (legado)</option>
++            </select>
++          </div>
++          <div className="flex items-center justify-between">
++            <div className="space-y-1 pr-4">
++              <Label htmlFor="whatsapp-permitir-pessoal">Permitir WhatsApp pessoal como reserva</Label>
++              <p className="text-xs text-muted-foreground">
++                Desligue quando o colaborador não pode receber no número pessoal: aí a mensagem só sai pelo Zapp.
++              </p>
++            </div>
++            <Switch
++              id="whatsapp-permitir-pessoal"
++              checked={config.permitir_whatsapp_pessoal !== false}
++              onCheckedChange={(v) => setConfig((p) => ({ ...p, permitir_whatsapp_pessoal: v }))}
++            />
++          </div>
++        </div>
++
+         <div className="pt-4 space-y-4">
+           <h4 className="text-sm font-semibold border-b pb-2">Notificações Automáticas</h4>
+           <div className="flex items-center justify-between">
+diff --git a/src/integrations/supabase/types.ts b/src/integrations/supabase/types.ts
+index 02499aaa34..93a62eaa45 100644
+--- a/src/integrations/supabase/types.ts
++++ b/src/integrations/supabase/types.ts
+@@ -20381,6 +20381,7 @@ export type Database = {
+           departamento_id: string | null
+           descricao: string | null
+           empresa_id: string
++          grupo_key: string | null
+           id: string
+           lider_id: string | null
+           nome: string
+@@ -20392,6 +20393,7 @@ export type Database = {
+           departamento_id?: string | null
+           descricao?: string | null
+           empresa_id: string
++          grupo_key?: string | null
+           id?: string
+           lider_id?: string | null
+           nome: string
+@@ -20403,6 +20405,7 @@ export type Database = {
+           departamento_id?: string | null
+           descricao?: string | null
+           empresa_id?: string
++          grupo_key?: string | null
+           id?: string
+           lider_id?: string | null
+           nome?: string
+@@ -22390,6 +22393,7 @@ export type Database = {
+         Row: {
+           api_key: string | null
+           api_key_encrypted: string | null
++          canal_mensagem: string
+           created_at: string
+           empresa_id: string
+           id: string
+@@ -22398,12 +22402,14 @@ export type Database = {
+           notificar_ferias: boolean | null
+           notificar_holerite: boolean | null
+           notificar_ponto: boolean | null
++          permitir_whatsapp_pessoal: boolean
+           status: string | null
+           updated_at: string
+         }
+         Insert: {
+           api_key?: string | null
+           api_key_encrypted?: string | null
++          canal_mensagem?: string
+           created_at?: string
+           empresa_id: string
+           id?: string
+@@ -22418,6 +22424,7 @@ export type Database = {
+         Update: {
+           api_key?: string | null
+           api_key_encrypted?: string | null
++          canal_mensagem?: string
+           created_at?: string
+           empresa_id?: string
+           id?: string
+@@ -22426,6 +22433,7 @@ export type Database = {
+           notificar_ferias?: boolean | null
+           notificar_holerite?: boolean | null
+           notificar_ponto?: boolean | null
++          permitir_whatsapp_pessoal?: boolean
+           status?: string | null
+           updated_at?: string
+         }
+diff --git a/src/pages/TimesPage.tsx b/src/pages/TimesPage.tsx
+index b888d9117c..f0ac0b8fc9 100644
+--- a/src/pages/TimesPage.tsx
++++ b/src/pages/TimesPage.tsx
+@@ -24,7 +24,7 @@ export default function TimesPage() {
+   const qc = useQueryClient();
+   const [open, setOpen] = useState(false);
+   const [editingItem, setEditingItem] = useState<LooseRow<'times'> | null>(null);
+-  const [form, setForm] = useState({ nome: '', descricao: '' });
++  const [form, setForm] = useState({ nome: '', descricao: '', grupo_key: '' });
+ 
+   const { data: times = [], isLoading } = useQuery({
+     queryKey: ['times', empresaAtual?.id],
+@@ -39,7 +39,7 @@ export default function TimesPage() {
+   });
+ 
+   const handleSubmit = useMutation({
+-    mutationFn: async (d: { nome: string; descricao: string }) => {
++    mutationFn: async (d: { nome: string; descricao: string; grupo_key: string }) => {
+       if (editingItem) {
+         const { error } = await supabase
+           .from('times')
+@@ -58,7 +58,7 @@ export default function TimesPage() {
+       qc.invalidateQueries({ queryKey: ['times'] });
+       setOpen(false);
+       setEditingItem(null);
+-      setForm({ nome: '', descricao: '' });
++      setForm({ nome: '', descricao: '', grupo_key: '' });
+       toast.success(editingItem ? 'Time atualizado!' : 'Time criado!');
+     },
+     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar equipe.')),
+@@ -100,7 +100,7 @@ export default function TimesPage() {
+                   setOpen(val);
+                   if (!val) {
+                     setEditingItem(null);
+-                    setForm({ nome: '', descricao: '' });
++                    setForm({ nome: '', descricao: '', grupo_key: '' });
+                   }
+                 }}
+               >
+@@ -131,6 +131,19 @@ export default function TimesPage() {
+                         id={`descri-o-label-${uid}`}
+                       />
+                     </div>
++                    <div>
++                      <Label htmlFor={`grupo-label-${uid}`}>Grupo de trabalho no Zapp</Label>
++                      <Input
++                        value={form.grupo_key}
++                        onChange={(e) => setForm((p) => ({ ...p, grupo_key: e.target.value }))}
++                        id={`grupo-label-${uid}`}
++                        placeholder="chave do grupo no Zapp"
++                      />
++                      <p className="text-xs text-muted-foreground mt-1">
++                        Chave do grupo que já existe no Zapp (o grupo em si é cadastrado lá). Com ela, os avisos
++                        deste time saem no grupo; sem ela, só no contato individual.
++                      </p>
++                    </div>
+                     <Button
+                       className="w-full"
+                       onClick={() => handleSubmit.mutate(form)}
+@@ -148,6 +161,7 @@ export default function TimesPage() {
+                 <TableRow>
+                   <TableHead>Nome</TableHead>
+                   <TableHead>Descrição</TableHead>
++                  <TableHead>Grupo no Zapp</TableHead>
+                   <TableHead className="text-right">Ações</TableHead>
+                 </TableRow>
+               </TableHeader>
+@@ -156,6 +170,7 @@ export default function TimesPage() {
+                   <TableRow key={t.id}>
+                     <TableCell className="font-medium">{t.nome}</TableCell>
+                     <TableCell>{t.descricao || '—'}</TableCell>
++                    <TableCell>{t.grupo_key || '—'}</TableCell>
+                     <TableCell className="text-right">
+                       <div className="flex justify-end gap-1">
+                         <Button
+@@ -164,7 +179,7 @@ export default function TimesPage() {
+                           aria-label="Editar"
+                           onClick={() => {
+                             setEditingItem(t);
+-                            setForm({ nome: t.nome, descricao: t.descricao || '' });
++                            setForm({ nome: t.nome, descricao: t.descricao || '', grupo_key: t.grupo_key || '' });
+                             setOpen(true);
+                           }}
+                         >
+@@ -187,7 +202,7 @@ export default function TimesPage() {
+                 ))}
+                 {times.length === 0 && (
+                   <TableRow>
+-                    <TableCell colSpan={3} className="text-center text-muted-foreground">
++                    <TableCell colSpan={4} className="text-center text-muted-foreground">
+                       Nenhum time cadastrado
+                     </TableCell>
+                   </TableRow>
+diff --git a/src/schemas/tableColumns.ts b/src/schemas/tableColumns.ts
+index 9ecedfb26d..8e92b92176 100644
+--- a/src/schemas/tableColumns.ts
++++ b/src/schemas/tableColumns.ts
+@@ -4081,7 +4081,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
+   ],
+   taxas_cambio: ['created_at', 'data_referencia', 'id', 'moeda_destino', 'moeda_origem', 'taxa'],
+   tempos_residencia: ['created_at', 'id', 'nome'],
+-  times: ['ativo', 'created_at', 'departamento_id', 'descricao', 'empresa_id', 'id', 'lider_id', 'nome', 'updated_at'],
++  times: ['ativo', 'created_at', 'departamento_id', 'descricao', 'empresa_id', 'grupo_key', 'id', 'lider_id', 'nome', 'updated_at'],
+   times_brindes: ['brinde_id', 'created_at', 'id', 'quantidade_alocada', 'time_id'],
+   tipos_admissao: ['codigo_esocial', 'created_at', 'id', 'nome'],
+   tipos_aviso_previo: ['created_at', 'id', 'nome'],
+diff --git a/src/services/whatsappService.ts b/src/services/whatsappService.ts
+index 3a323da2e7..4093a87eff 100644
+--- a/src/services/whatsappService.ts
++++ b/src/services/whatsappService.ts
+@@ -20,6 +20,9 @@ export interface WhatsAppConfigData {
+   notificar_ponto?: boolean;
+   notificar_ferias?: boolean;
+   notificar_holerite?: boolean;
++  /** Zapp (padrão), auto (Zapp + WhatsApp pessoal como reserva) ou evolution. */
++  canal_mensagem?: 'zapp' | 'evolution' | 'auto';
++  permitir_whatsapp_pessoal?: boolean;
+ }
+ 
+ /**
+@@ -39,7 +42,8 @@ export const whatsappService = {
+       .from('whatsapp_config')
+       .select(
+         'id, empresa_id, instancia_url, instancia_nome, status, ' +
+-          'notificar_ponto, notificar_ferias, notificar_holerite, created_at, updated_at'
++          'notificar_ponto, notificar_ferias, notificar_holerite, ' +
++          'canal_mensagem, permitir_whatsapp_pessoal, created_at, updated_at'
+       )
+       .eq('empresa_id', empresaId)
+       .maybeSingle();
+@@ -67,6 +71,8 @@ export const whatsappService = {
+       notificar_ponto: base.notificar_ponto,
+       notificar_ferias: base.notificar_ferias,
+       notificar_holerite: base.notificar_holerite,
++      canal_mensagem: base.canal_mensagem,
++      permitir_whatsapp_pessoal: base.permitir_whatsapp_pessoal,
+       created_at: base.created_at,
+       updated_at: base.updated_at,
+       chave_configurada: linha?.chave_configurada ?? false,
+@@ -95,6 +101,8 @@ export const whatsappService = {
+         notificar_ponto: payload.notificar_ponto ?? false,
+         notificar_ferias: payload.notificar_ferias ?? false,
+         notificar_holerite: payload.notificar_holerite ?? false,
++        canal_mensagem: payload.canal_mensagem ?? 'auto',
++        permitir_whatsapp_pessoal: payload.permitir_whatsapp_pessoal ?? true,
+       },
+     });
+ 
+diff --git a/supabase/functions/distribuir-holerites/index.ts b/supabase/functions/distribuir-holerites/index.ts
+index ee788aa0a7..174e8fbec6 100644
+--- a/supabase/functions/distribuir-holerites/index.ts
++++ b/supabase/functions/distribuir-holerites/index.ts
+@@ -9,7 +9,8 @@ import { requireRh } from '../_shared/authz.ts';
+ import { logRpcError } from '../_shared/rpc-error-logging.ts';
+ import { avaliarDistribuicao } from './distribuicao.ts';
+ import { emLotes, lerTodasAsPaginas, TAMANHO_PAGINA } from './lote.ts';
+-import { sendEmailResend, sendWhatsappEvolution } from '../_shared/outboundDelivery.ts';
++import { sendEmailResend } from '../_shared/outboundDelivery.ts';
++import { entregarWhatsappColaborador } from '../_shared/canalWhatsapp.ts';
+ import { limiteLease, podeReivindicar, type LinhaClaimavel } from './claim.ts';
+ import { deveRetentar, erroComTentativa, motivoOriginal } from './retentativa.ts';
+ import {
+@@ -362,10 +363,13 @@ serve(async (req: Request): Promise<Response> => {
+           status = 'falhou';
+           erro = 'sem_telefone';
+         } else {
+-          const envio = await sendWhatsappEvolution(admin, {
++          const envio = await entregarWhatsappColaborador(admin, {
+             empresaId: folha.empresa_id,
+             telefone,
+             mensagem,
++            // Chave estável: repetir o ciclo não manda o holerite duas vezes
++            // (o ledger do Zapp devolve `duplicate`).
++            requestId: `dp-holerite/${p.id}`,
+           });
+           if (envio.status !== 'sent') {
+             status = 'falhou';
+diff --git a/supabase/functions/whatsapp-config/index.ts b/supabase/functions/whatsapp-config/index.ts
+index d762db5dbf..e74ebc2cea 100644
+--- a/supabase/functions/whatsapp-config/index.ts
++++ b/supabase/functions/whatsapp-config/index.ts
+@@ -28,6 +28,8 @@ type WhatsappConfigBody = {
+   notificar_ponto?: boolean;
+   notificar_ferias?: boolean;
+   notificar_holerite?: boolean;
++  canal_mensagem?: 'zapp' | 'evolution' | 'auto';
++  permitir_whatsapp_pessoal?: boolean;
+ };
+ 
+ const bodySchema: z.ZodType<WhatsappConfigBody> = z.object({
+@@ -40,6 +42,10 @@ const bodySchema: z.ZodType<WhatsappConfigBody> = z.object({
+   notificar_ponto: z.boolean().optional(),
+   notificar_ferias: z.boolean().optional(),
+   notificar_holerite: z.boolean().optional(),
++  // Canal de mensagem ao colaborador: Zapp Web V2 é o padrão; o WhatsApp
++  // pessoal só entra como reserva autorizada (decisão do dono, 14/12/2026).
++  canal_mensagem: z.enum(['zapp', 'evolution', 'auto']).optional(),
++  permitir_whatsapp_pessoal: z.boolean().optional(),
+ }).strict();
+ 
+ function jsonResponse(body: unknown, status = 200, req?: Request): Response {
+@@ -116,6 +122,8 @@ serve(async (req): Promise<Response> => {
+       _notificar_ponto: payload.notificar_ponto ?? false,
+       _notificar_ferias: payload.notificar_ferias ?? false,
+       _notificar_holerite: payload.notificar_holerite ?? false,
++      _canal_mensagem: payload.canal_mensagem ?? 'auto',
++      _permitir_whatsapp_pessoal: payload.permitir_whatsapp_pessoal ?? true,
+     });
+     if (error) throw error;
+ 
+diff --git a/supabase/functions/whatsapp-send/index.ts b/supabase/functions/whatsapp-send/index.ts
+index be07a0b5ba..f821f40b56 100644
+--- a/supabase/functions/whatsapp-send/index.ts
++++ b/supabase/functions/whatsapp-send/index.ts
+@@ -6,7 +6,7 @@ import { uuidPg } from '../_shared/schemas/common.ts';
+ import { verifyCsrf } from '../_shared/csrf.ts';
+ import { requireRh, type AdminClient } from '../_shared/authz.ts';
+ import { captureException } from '../_shared/sentry.ts';
+-import { sendWhatsappEvolution } from '../_shared/outboundDelivery.ts';
++import { entregarWhatsappColaborador } from '../_shared/canalWhatsapp.ts';
+ import type { Database } from '../../../src/integrations/supabase/types.ts';
+ 
+ // Envio real de WhatsApp via Evolution API (instancia_url/api_key/instancia_nome
+@@ -103,7 +103,15 @@ serve(async (req) => {
+       mensagem = tpl.conteudo;
+     }
+ 
+-    const envio = await sendWhatsappEvolution(admin, { empresaId: empresa_id, telefone, mensagem: mensagem! });
++    // Canal de mensagem ao colaborador (decisão do dono, 14/12/2026): Zapp Web
++    // V2 é o caminho principal; o WhatsApp pessoal só entra como reserva
++    // autorizada pela configuração da empresa.
++    const envio = await entregarWhatsappColaborador(admin, {
++      empresaId: empresa_id,
++      telefone,
++      mensagem: mensagem!,
++      requestId: crypto.randomUUID(),
++    });
+     if (!envio.configured) {
+       const logId = await registrarLog({
+         status: 'failed',

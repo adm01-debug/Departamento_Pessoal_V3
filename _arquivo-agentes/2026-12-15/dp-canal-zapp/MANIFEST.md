@@ -3,11 +3,12 @@
 - worktree: /home/joaquim_ataides/projetos/_worktrees/Departamento_Pessoal_V3/canal-zapp
 - branch: 
 - HEAD: 
-- capturado em: 2026-12-15
+- capturado em: 2026-12-15 (refresh 19:56)
 
 ## git status --porcelain
 ```
  M src/components/integracoes/ConfigPanels.tsx
+ M src/components/integracoes/__tests__/ConfigPanels.test.tsx
  M src/integrations/supabase/types.ts
  M src/pages/TimesPage.tsx
  M src/schemas/tableColumns.ts

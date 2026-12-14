@@ -54,6 +54,48 @@ index 0bbbc99c90..c9e357532a 100644
          <div className="pt-4 space-y-4">
            <h4 className="text-sm font-semibold border-b pb-2">Notificações Automáticas</h4>
            <div className="flex items-center justify-between">
+diff --git a/src/components/integracoes/__tests__/ConfigPanels.test.tsx b/src/components/integracoes/__tests__/ConfigPanels.test.tsx
+index 04f3139caa..dc8b4c33e2 100644
+--- a/src/components/integracoes/__tests__/ConfigPanels.test.tsx
++++ b/src/components/integracoes/__tests__/ConfigPanels.test.tsx
+@@ -362,4 +362,37 @@ describe('WhatsAppConfigPanel', () => {
+     await waitFor(() => expect(wa.saveConfig).toHaveBeenCalled());
+     expect(wa.saveConfig.mock.calls[0][0]).toMatchObject({ api_key: 'chave-nova' });
+   });
++
++  it('canal de mensagem: lê do banco e devolve no salvar (Zapp com WhatsApp pessoal liberado)', async () => {
++    wa.getConfig.mockResolvedValue({
++      empresa_id: 'empresa-1',
++      instancia_url: 'https://evo.test',
++      instancia_nome: 'rh',
++      chave_configurada: true,
++      canal_mensagem: 'zapp',
++      permitir_whatsapp_pessoal: false,
++    });
++    const user = userEvent.setup();
++    const { wrapper } = createWrapper();
++    render(<WhatsAppConfigPanel />, { wrapper });
++
++    const select = (await screen.findByLabelText('Canal')) as HTMLSelectElement;
++    // o efeito que copia a config da query roda num tick depois da montagem
++    await waitFor(() => expect(select.value).toBe('zapp'));
++    expect(screen.getByLabelText('Permitir WhatsApp pessoal como reserva').getAttribute('aria-checked')).toBe('false');
++
++    await user.click(screen.getByRole('button', { name: /Salvar e Ativar Integração/ }));
++    await waitFor(() => expect(wa.saveConfig).toHaveBeenCalled());
++    expect(wa.saveConfig.mock.calls[0][0]).toMatchObject({ canal_mensagem: 'zapp', permitir_whatsapp_pessoal: false });
++  });
++
++  it('canal de mensagem: sem valor no banco assume Zapp com reserva liberada', async () => {
++    wa.getConfig.mockResolvedValue({ empresa_id: 'empresa-1', chave_configurada: true });
++    const { wrapper } = createWrapper();
++    render(<WhatsAppConfigPanel />, { wrapper });
++
++    const select = (await screen.findByLabelText('Canal')) as HTMLSelectElement;
++    expect(select.value).toBe('auto');
++    expect(screen.getByLabelText('Permitir WhatsApp pessoal como reserva').getAttribute('aria-checked')).toBe('true');
++  });
+ });
 diff --git a/src/integrations/supabase/types.ts b/src/integrations/supabase/types.ts
 index 02499aaa34..93a62eaa45 100644
 --- a/src/integrations/supabase/types.ts
@@ -216,7 +258,7 @@ index b888d9117c..f0ac0b8fc9 100644
                      </TableCell>
                    </TableRow>
 diff --git a/src/schemas/tableColumns.ts b/src/schemas/tableColumns.ts
-index 9ecedfb26d..8e92b92176 100644
+index 9ecedfb26d..53478cf72a 100644
 --- a/src/schemas/tableColumns.ts
 +++ b/src/schemas/tableColumns.ts
 @@ -4081,7 +4081,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
@@ -228,6 +270,22 @@ index 9ecedfb26d..8e92b92176 100644
    times_brindes: ['brinde_id', 'created_at', 'id', 'quantidade_alocada', 'time_id'],
    tipos_admissao: ['codigo_esocial', 'created_at', 'id', 'nome'],
    tipos_aviso_previo: ['created_at', 'id', 'nome'],
+@@ -4379,6 +4379,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
+   whatsapp_config: [
+     'api_key',
+     'api_key_encrypted',
++    'canal_mensagem',
+     'created_at',
+     'empresa_id',
+     'id',
+@@ -4387,6 +4388,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
+     'notificar_ferias',
+     'notificar_holerite',
+     'notificar_ponto',
++    'permitir_whatsapp_pessoal',
+     'status',
+     'updated_at',
+   ],
 diff --git a/src/services/whatsappService.ts b/src/services/whatsappService.ts
 index 3a323da2e7..4093a87eff 100644
 --- a/src/services/whatsappService.ts
