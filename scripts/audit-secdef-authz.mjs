@@ -168,6 +168,14 @@ function main() {
         FROM pg_proc p
         JOIN pg_namespace n ON n.oid = p.pronamespace
        WHERE n.nspname = 'public' AND p.prokind = 'f'
+         -- Funcoes de gatilho (prorettype = trigger) sao SECURITY DEFINER e
+         -- herdam EXECUTE de PUBLIC pelo ACL padrao, mas nao sao RPC: o
+         -- PostgREST nao as expoe e nao existe caminho de chamada direta.
+         -- Medido em 15/12 contra producao: 480 funcoes auditadas, das quais
+         -- 184 sao de gatilho -- auditá-las so gera ruido e custo de leitura.
+         -- Com o filtro o gate audita 296. O GRANT de anon sobre elas segue
+         -- revogado em supabase/migrations/20261213100000 (defesa em profundidade).
+         AND p.prorettype <> 'trigger'::regtype
          -- Funções pertencentes a extensões são gerenciadas pelo provedor,
          -- não são RPCs da aplicação e não podem ser alteradas pelo papel do
          -- projeto (ex.: event triggers internos do pgaudit).
