@@ -90,10 +90,13 @@ Nada foi apagado: o conteúdo continua acessível no GitHub mesmo que a branch l
 
 ## Achados que ficam
 
-1. `supabase/functions/gerar-holerite/diasTrabalhados.ts` + `.test.ts` sem consumidor na `main`
-   (a referência do holerite passou a vir de `folha_itens`). Decidir: ligar na engine ou aposentar.
-2. `90` policies em `public` ainda com role `public` **fora** da lista de 6 tabelas coberta pela
-   migration de PII — não é regressão, é o próximo lote da mesma classe de problema.
+1. ~~`supabase/functions/gerar-holerite/diasTrabalhados.ts` + `.test.ts` sem consumidor~~
+   **NAO PROCEDE (conferido em 13/12)**: `gerar-holerite/index.ts:9` importa `contarDiasComMarcacao`,
+   chama em `:152` e passa o resultado para `montarHolerite` em `:154`; `montar.ts:88` usa o valor
+   como referencia do salario. O modulo esta ligado na engine e tem teste proprio (`diasTrabalhados.test.ts`).
+2. ~~`90` policies em `public` ainda com role `public`~~ **RESOLVIDO e medido em 13/12**: 0 policies
+   com role `public`, 690 em `authenticated`, 1 em `anon`, e 0 tabelas com `SELECT` para `anon`. A
+   migration `20261214140000` já está efetiva em produção; falta apenas o lançamento no ledger.
 ## Triagem das refs arquivadas (696)
 
 Metodo: (1) ranquear por `git diff --numstat origin/main <ref>` ignorando lockfiles, `inventario/`,
@@ -143,3 +146,156 @@ o resto da fatia fica entre 0 e 97 linhas (11 refs com 0).
 **Conclusao**: nenhuma ref no topo do ranking carrega trabalho perdido. A cauda (ate 97 linhas, 11 refs
 com zero) fica coberta pelo mesmo teste mecanico — e o que sobrar de valor aparece nas refs ja
 convertidas em PR (quadro acima).
+
+## Varredura das 696 refs por caminho ausente (13/12, noite)
+
+Método mecânico, complementar à triagem por ranking acima: `git ls-tree -r --name-only` de cada uma
+das 696 refs contra os 5314 caminhos da `main` -> **178 caminhos ausentes** (177 após descartar
+lockfile gerado). Nenhuma ref está contida na `main`; o valor está nos caminhos, não nas refs.
+
+### Candidatas a migration: 18 -> 1 órfã, e ela está superada
+
+Cada candidata foi checada **por objeto** (nome de tabela/função/índice), não por nome de arquivo —
+o mesmo trabalho entrou na `main` com timestamp posterior em 17 dos 18 casos:
+
+| arquivo candidato (ref arquivada) | onde está na `main` |
+| --- | --- |
+| `20261205100000_indices_fks_sem_indice` | `20261209131500` (32 FKs contra 31) |
+| `20261205000000_drop_indices_duplicados` | `20261209130100` |
+| `20261210050000_filtros_salvos_regra_do_padrao` | `20261211230000` (diff vazio) |
+| `20261207120000_ci_auditor_leitura_cron` | `20261211200000` + `.verify` |
+| `20261205091000_medida_ciencia_ip_do_gateway` | `20261205091000` (lê `x-forwarded-for`) |
+| `20261211210000_trct_grrf_criar_tabelas` | `20261211210000` |
+| `20261211240000_login_anomalies_security_invoker` | `20261211240000` |
+| `20261206051000_colaboradores_pii_access_no_servidor` | `20261206051000` |
+
+**`20261210040000_ponto_rep_vincular_lote`** (única órfã real, `refs/archive/2026-12-13/heads/pr/1348`)
+— veredito **superado**, prova no código: `supabase/functions/ingest-ponto-rep/index.ts:196-227` já
+grava os vínculos em `upsert` de até 500 linhas e só recai em linha-a-linha quando o lote bate
+`23505` (ambiguidade). A RPC substituiria apenas esse fallback raro por uma chamada, e não carrega a
+contabilidade de `pendentesVinculo` que o TS faz depois — reabrir trocaria código testado por um
+ganho marginal num caminho de exceção. Fica preservada na ref arquivada.
+
+**`holerite_distribuicoes.tentativas`**: coluna ausente em produção e **0 consumidores** no repo --
+feature morta, não recuperar.
+
+### 8 arquivos de UI/utils ausentes: removidos de propósito, não perdidos
+
+`NineBoxMatrix.tsx` (#965), `RewardsApprovalHub.tsx` (#611), `ESocialAIInsights.tsx` (#471),
+`esocialEventosPeriodicos.ts` (#1376), `esocialValidators.ts` / `validateBridgeContract.ts` /
+`types/result.ts` (#1544 — órfãos provados por grafo de imports: 0 consumidores) e
+`processar-ponto/quotaBanco.ts` (nunca esteve na `main`; sem importador na própria branch).
+
+## Medição em produção (13/12) dos itens pendentes no ledger
+
+Consulta direta em `frjbfeamybqsejlvmqbl` (Postgres 17.12), leitura apenas:
+
+| item | estado medido | consequência |
+| --- | --- | --- |
+| `edge_rate_limit_check(text,int,int,bigint)` | existe, `pronargdefaults=1`, `prosecdef`, `search_path=pg_catalog, public, pg_temp` | `20261211190000` é **no-op**; enumerar é seguro |
+| policies em `public` com role `public` | **0** (690 em `authenticated`, 1 em `anon`) | `20261214140000` já efetiva; a dívida das "90 policies `{public}`" está resolvida em produção |
+| tabelas `public` com `SELECT` para `anon` | **0** | `20261214150000` já efetiva |
+| `folhas_pagamento` | 3 policies; `folhas_pagamento_self_read` usa `folha_do_colaborador(uuid)` | `20261214160000` (recursão) já efetiva |
+
+### Varredura das refs de rate limit / zizmor (14/12)
+
+Todas as refs locais e remotas cujo nome cita `rate-limit` ou `zizmor`, conferidas
+item por item. O critério foi `git cherry origin/main <branch>` (compara por
+patch-id, não por ancestralidade) mais a leitura do conteúdo efetivo na `main`.
+**Nenhuma tem trabalho pendente.**
+
+| ref | PR | veredito medido | evidência |
+| --- | --- | --- | --- |
+| `claude/fix-replay-rate-limit-default-261214-0120` | #1422 (closed) | superada | o diff era só o `9 +++++++++` que o replay da #1570 já traz (DEFAULT NULL, `SECURITY DEFINER`, `search_path`, guards de `p_window_sec`) |
+| `claude/fix-sidecar-rate-limit-261214-0130` | #1583 (open) | **melhoria real, nao mergeada**: PR aberta, aguardando o merge (colide com a #1574 no mesmo `.verify.sql`) | sidecar da `main` tem **1** asserção; a #1583 tem **6**, incluindo `md5(prosrc)` — o hash medido em producao bate (`530408da5de3ebbad25db1befec20601`) |
+| `claude/fix-resgate-replay-rate-limit-261214-1300` | #1547 (merged) | incorporada | `git cherry` → 0 commits não incorporados |
+| `claude/fix-replay-rate-limit-obsoleto-261212-0235` | #1446 (merged) | incorporada | os 2 commits "não incorporados" são o *undo* do replay (que a #1570 recriou); diff contra a `main` **remove** o replay e o guard novo — não pode voltar |
+| `claude/fix-migration-orfa-rate-limit-261213-1600` | #1570 (merged) | incorporada | é a própria `main` (HEAD `18729b5153`) |
+| `claude/chore-qa-294-zizmor-261207` | #1169 (merged) | incorporada | `workflow-lint.yml` da `main` já tem `min-severity: low` e zero `continue-on-error`; ruleset já exige `Secret scanning (gitleaks)`; `workflows-report.yml` já tem o padrão `persist-credentials` |
+| `copilot/chore-qa-294-zizmor-261213-1500` | #1505 (closed) | superada | o único diff útil era o huno idêntico ao da #1169; o resto era `docs/qa/05-PROGRESSO.md` (etapa 294 já marcada `[x]` na `main`) |
+| `refs/arquivo/vigia/...` (5 refs de zizmor/rate-limit) | — | arquivo | espelho das branches acima, já julgadas |
+
+**Worktrees limpos nesta rodada** (diretório com zero alteração pendente —
+`git diff HEAD`, `stash list` e `ls-files --others` todos vazios — e commit já
+contido na `main`): `/tmp/qa_mver` (`f89b55cfde`, #1499), `/tmp/qa_orph`
+(`adce4d712c`, #1526), `zz2613` (`048dd2c2e3`, #1572) e `rl1945` (`18729b5153`,
+#1570). Os dois primeiros violavam a regra de só trabalhar dentro de
+`~/projetos`; nenhum deles tinha conteúdo próprio.
+
+## Varredura de conteúdo em todas as refs (14/12)
+
+Objetivo: provar que **nenhuma melhoria ficou órfã fora da `main`** — não só no
+tema rate limit. Método em três filtros encadeados, cada um mais estrito que o
+anterior, aplicado a **todas** as refs do repositório (local + remoto + arquivo
+do vigia):
+
+1. `git cherry origin/main <ref>` — 457 refs com ao menos um commit cujo
+   *patch-id* não está na `main` (teste correto para squash-merge, diferente de
+   ancestralidade).
+2. Para cada uma, lista dos arquivos cujo blob difere da `main`: **287 refs**.
+   Filtro "falta literal de linha" (`grep -Fxq` de cada `+` do diff contra o
+   arquivo da `main`) para descartar "arquivo antigo/refatorado": 265 refs.
+3. Discriminador final — `git diff --name-only --diff-filter=A origin/main...<ref>`:
+   arquivos que a ref **cria** e a `main` **não tem** (por caminho, ignorando
+   `docs/` e `*.md`): **77 refs**. É a população que precisava de veredito
+   individual; todas as demais só *modificam* arquivos já existentes.
+
+Cruzamento com as **600 PRs** do repositório (370 merged, 208 closed sem merge,
+22 abertas) para saber se cada ref tem dono.
+
+### Classificação das 77 refs com arquivos novos
+
+| Classe | Quantas | Veredito | Evidência |
+| --- | --- | --- | --- |
+| PR aberta, trabalho vivo | 19 | preservado — aguarda merge | #1558, #1560, #1561, #1562, #1563, #1565, #1566, #1567, #1569, #1571, #1574, #1575, #1576, #1580, #1581, #1582, #1584, #1585 + #1583 |
+| Snapshots de mega-PR (refs locais `pr/1232`, `pr/1334`, `pr/1360`, `pr/1343`, `pr/1348`, `pr/1364`, `pr/1276`) | 12 | preservado — são as próprias PRs abertas | refs `pr/*` espelham heads de PR, não branches de trabalho |
+| Migrations re-versionadas | ~40 | já efetivas em produção | objeto-a-objeto: as versões da `main` têm outro timestamp (`20261209131500_indices_fks_sem_indice`, `20261210050000_filtros_salvos_regra_do_padrao`, `20261207110000_holerite_distribuicoes_tentativas`, `20261207120000_ci_auditor_leitura_cron`…) |
+| Refatoração/consolidação deliberada | 6 | sem perda | ver abaixo |
+
+### Deleções e consolidações — prova de que não houve regressão
+
+Três "arquivos ausentes" que pareciam perda foram **removidos de propósito**, e
+cada um tem o commit que prova:
+
+- `src/services/metabaseService.ts` — removido pela **#1004**
+  (`735202eec3 fix(seguranca): remove do bundle a secret key do Metabase`).
+  Reintroduzir vazaria a chave no bundle público: **não pode voltar**.
+- `src/utils/esocialEventosPeriodicos.ts` — removido pela **#1376**
+  (`957d2ea571`), que *consolida* a função dentro de `src/services/esocialService.ts`
+  (`+16` linhas lá, PR #1352 absorvida). Funcionalidade **preservada em outro
+  módulo**; `esocialEventos*` continua sendo consumido na `main`
+  (`useMorningBriefing.ts`, testes de `esocialEventos`/`esocialEventosSST`).
+- `src/schemas/ponto.ts` — removido pela **#1544**
+  (`57c15ed80c chore: remove orfaos de mock e legado provados por grafo de imports`).
+- Telas/hooks administrativos da `claude/feat-resgate-telas-admin-dp-261209-2300`
+  (PR **#1300**, fechada sem merge): os **28 arquivos** do resgate
+  (`GovernancaDadosPage`, `AmbientesDrPage`, `AdministracaoPapeisPage`,
+  `AdminManutencaoObservabilidadePage`, `MedidasAnalyticsPage` + 12 hooks) estão
+  **todos** presentes na `main` — entraram por outro caminho. Zero ausentes.
+- Migrations da PR **#1549** (fechada): os 4 arquivos
+  (`20261214130000_profiles_guard_invoker`, `20261214120000_rls_selfservice_holerite_exames`)
+  estão na `main`. O diff 2-dot mostra **−1079 linhas**, ou seja a branch estava
+  *atrás* da `main`, não à frente.
+
+### Conclusão da varredura
+
+Nenhuma ref do repositório contém código, UI, edge function ou migration que
+seja (a) ausente da `main`, (b) sem PR aberta dona e (c) sem commit na `main`
+explicando a remoção. O trabalho parcial de outros agentes está todo em PRs
+abertas rastreadas ou já absorvido; o que foi descartado foi descartado por
+segurança (#1004), consolidação (#1376) ou prova de órfão por grafo de imports
+(#1544) — nunca por conveniência.
+
+### As 3 migrations exclusivas de branch que ficaram sem par na `main`
+
+Nenhuma delas é perda, e cada veredito foi medido **no banco de produção** (não
+inferido do diff):
+
+| Migration (branch) | Medição em produção | Veredito |
+| --- | --- | --- |
+| `20261205100100_drop_indices_duplicados_ponto` (#1049, fechada) | `idx_batidas_ponto_colab_data` **ausente**; `idx_batidas_colab_data` e `idx_batidas_ponto_empresa_data` **presentes** | superada — a versão da `main` (`20261209130100_drop_indices_duplicados`, 23 DROPs) dropa só o primeiro e **rejeita** os outros dois: `idx_batidas_ponto_empresa_data` tem irmão com ordem DESC e `idx_batidas_colab_data` não tem irmão de chave igual. Manter é a decisão correta; apagar teria custado dois índices úteis |
+| `20261207110000_holerite_distribuicoes_tentativas` (#1092, fechada) | coluna `tentativas` **não existe** | funcionalidade **viva por outro mecanismo** — `distribuir-holerites` grava `retry:<n>` no próprio campo `erro` (`index.ts:320`) e `retentativa.ts` aplica o teto de 5 com testes (`retentativa.test.ts`). A coluna seria uma segunda fonte de verdade para o mesmo contador |
+| `20261209200100_versiona_mcp_query_sql` (#1269 / #1334) | função `mcp_query_sql(sql_b64 text, lim integer, allow_all_rows boolean)` **existe** (md5 `ca8c3e54862e0f5d1b6e59a7df3b8d55`) | **lacuna real com dono** — a `main` não versiona a função em nenhuma migration, então banco novo/preview/DR nasce sem o gateway MCP. O arquivo está na mega-PR **#1334** aberta; só entra por ela |
+
+`20261210040000_ponto_rep_vincular_lote` (4º caso sem par) já havia sido provado
+superado na rodada anterior: a simulação de hoje dá **0 linhas** a migrar.
