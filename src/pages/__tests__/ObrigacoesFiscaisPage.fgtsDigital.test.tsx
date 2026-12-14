@@ -77,7 +77,7 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
     expect(await screen.findByRole('tab', { name: /FGTS Digital/i })).toBeInTheDocument();
   });
 
-  it('lê e exibe as guias de guias_fgts_digital com o protocolo GFD', async () => {
+  it('lê e exibe as guias de guias_fgts_digital com o identificador interno', async () => {
     renderPage();
     const user = userEvent.setup();
     await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
