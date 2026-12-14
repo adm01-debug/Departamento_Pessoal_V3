@@ -196,3 +196,28 @@ Consulta direta em `frjbfeamybqsejlvmqbl` (Postgres 17.12), leitura apenas:
 | policies em `public` com role `public` | **0** (690 em `authenticated`, 1 em `anon`) | `20261214140000` já efetiva; a dívida das "90 policies `{public}`" está resolvida em produção |
 | tabelas `public` com `SELECT` para `anon` | **0** | `20261214150000` já efetiva |
 | `folhas_pagamento` | 3 policies; `folhas_pagamento_self_read` usa `folha_do_colaborador(uuid)` | `20261214160000` (recursão) já efetiva |
+
+### Varredura das refs de rate limit / zizmor (14/12)
+
+Todas as refs locais e remotas cujo nome cita `rate-limit` ou `zizmor`, conferidas
+item por item. O critério foi `git cherry origin/main <branch>` (compara por
+patch-id, não por ancestralidade) mais a leitura do conteúdo efetivo na `main`.
+**Nenhuma tem trabalho pendente.**
+
+| ref | PR | veredito medido | evidência |
+| --- | --- | --- | --- |
+| `claude/fix-replay-rate-limit-default-261214-0120` | #1422 (closed) | superada | o diff era só o `9 +++++++++` que o replay da #1570 já traz (DEFAULT NULL, `SECURITY DEFINER`, `search_path`, guards de `p_window_sec`) |
+| `claude/fix-sidecar-rate-limit-261214-0130` | #1583 (open) | **melhoria real, nao mergeada**: PR aberta, aguardando o merge (colide com a #1574 no mesmo `.verify.sql`) | sidecar da `main` tem **1** asserção; a #1583 tem **6**, incluindo `md5(prosrc)` — o hash medido em producao bate (`530408da5de3ebbad25db1befec20601`) |
+| `claude/fix-resgate-replay-rate-limit-261214-1300` | #1547 (merged) | incorporada | `git cherry` → 0 commits não incorporados |
+| `claude/fix-replay-rate-limit-obsoleto-261212-0235` | #1446 (merged) | incorporada | os 2 commits "não incorporados" são o *undo* do replay (que a #1570 recriou); diff contra a `main` **remove** o replay e o guard novo — não pode voltar |
+| `claude/fix-migration-orfa-rate-limit-261213-1600` | #1570 (merged) | incorporada | é a própria `main` (HEAD `18729b5153`) |
+| `claude/chore-qa-294-zizmor-261207` | #1169 (merged) | incorporada | `workflow-lint.yml` da `main` já tem `min-severity: low` e zero `continue-on-error`; ruleset já exige `Secret scanning (gitleaks)`; `workflows-report.yml` já tem o padrão `persist-credentials` |
+| `copilot/chore-qa-294-zizmor-261213-1500` | #1505 (closed) | superada | o único diff útil era o huno idêntico ao da #1169; o resto era `docs/qa/05-PROGRESSO.md` (etapa 294 já marcada `[x]` na `main`) |
+| `refs/arquivo/vigia/...` (5 refs de zizmor/rate-limit) | — | arquivo | espelho das branches acima, já julgadas |
+
+**Worktrees limpos nesta rodada** (diretório com zero alteração pendente —
+`git diff HEAD`, `stash list` e `ls-files --others` todos vazios — e commit já
+contido na `main`): `/tmp/qa_mver` (`f89b55cfde`, #1499), `/tmp/qa_orph`
+(`adce4d712c`, #1526), `zz2613` (`048dd2c2e3`, #1572) e `rl1945` (`18729b5153`,
+#1570). Os dois primeiros violavam a regra de só trabalhar dentro de
+`~/projetos`; nenhum deles tinha conteúdo próprio.
