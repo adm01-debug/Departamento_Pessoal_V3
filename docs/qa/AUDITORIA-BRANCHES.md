@@ -285,3 +285,17 @@ explicando a remoção. O trabalho parcial de outros agentes está todo em PRs
 abertas rastreadas ou já absorvido; o que foi descartado foi descartado por
 segurança (#1004), consolidação (#1376) ou prova de órfão por grafo de imports
 (#1544) — nunca por conveniência.
+
+### As 3 migrations exclusivas de branch que ficaram sem par na `main`
+
+Nenhuma delas é perda, e cada veredito foi medido **no banco de produção** (não
+inferido do diff):
+
+| Migration (branch) | Medição em produção | Veredito |
+| --- | --- | --- |
+| `20261205100100_drop_indices_duplicados_ponto` (#1049, fechada) | `idx_batidas_ponto_colab_data` **ausente**; `idx_batidas_colab_data` e `idx_batidas_ponto_empresa_data` **presentes** | superada — a versão da `main` (`20261209130100_drop_indices_duplicados`, 23 DROPs) dropa só o primeiro e **rejeita** os outros dois: `idx_batidas_ponto_empresa_data` tem irmão com ordem DESC e `idx_batidas_colab_data` não tem irmão de chave igual. Manter é a decisão correta; apagar teria custado dois índices úteis |
+| `20261207110000_holerite_distribuicoes_tentativas` (#1092, fechada) | coluna `tentativas` **não existe** | funcionalidade **viva por outro mecanismo** — `distribuir-holerites` grava `retry:<n>` no próprio campo `erro` (`index.ts:320`) e `retentativa.ts` aplica o teto de 5 com testes (`retentativa.test.ts`). A coluna seria uma segunda fonte de verdade para o mesmo contador |
+| `20261209200100_versiona_mcp_query_sql` (#1269 / #1334) | função `mcp_query_sql(sql_b64 text, lim integer, allow_all_rows boolean)` **existe** (md5 `ca8c3e54862e0f5d1b6e59a7df3b8d55`) | **lacuna real com dono** — a `main` não versiona a função em nenhuma migration, então banco novo/preview/DR nasce sem o gateway MCP. O arquivo está na mega-PR **#1334** aberta; só entra por ela |
+
+`20261210040000_ponto_rep_vincular_lote` (4º caso sem par) já havia sido provado
+superado na rodada anterior: a simulação de hoje dá **0 linhas** a migrar.
