@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1263954ee7b169cb8dbe96c0bd2624e33ecfdccf",
+  "sha": "9861251fb6b879806caa77f60fefc38ec7d005dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-13 15:56 UTC",
+  "generated_at": "2026-12-14 11:24 UTC",
   "files_total": 5292,
   "code_files": 4581,
   "code_lines": 672628
@@ -397846,10 +397846,33 @@
   }
  },
  "git": {
-  "sha": "1263954ee7b169cb8dbe96c0bd2624e33ecfdccf",
+  "sha": "9861251fb6b879806caa77f60fefc38ec7d005dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9861251",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)",
+    "files": [
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/branch-hygiene-audit.yml",
+     ".github/workflows/canonical-probes.yml",
+     ".github/workflows/canonical-sql-diag.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/deploy.yml",
+     ".github/workflows/e2e.yml",
+     ".github/workflows/healthcheck.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/post-deploy-smoke.yml",
+     ".github/workflows/ruleset-sync.yml",
+     ".github/workflows/security.yml",
+     ".github/workflows/workflows-report.yml",
+     "infra/github/action-pins.json"
+    ]
+   },
    {
     "sha": "1263954",
     "date": "2026-12-13",
@@ -398198,21 +398221,12 @@
     "files": [
      "docs/agentes/retencao-logs-2026-11.md"
     ]
-   },
-   {
-    "sha": "1f17fa4",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(qa): etapas 232 e 234 fecham por medicao ao vivo (FKs com indice, purge_old_records com GET DIAGNOSTICS) (#1491)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    8
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -398231,63 +398245,63 @@
     3
    ],
    [
-    ".github/workflows/workflow-lint.yml",
-    1
-   ],
-   [
-    "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214150000_revoke_anon_public.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214150000_revoke_anon_public.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214160000_folha_recursao_policies.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214160000_folha_recursao_policies.verify.sql",
-    1
-   ],
-   [
     ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    ".github/workflows/notifica-falha-main.yml",
-    1
+    2
    ],
    [
     ".github/workflows/post-deploy-smoke.yml",
+    2
+   ],
+   [
+    ".github/workflows/automation-local.yml",
     1
    ],
    [
-    "supabase/tests/ferias_embed.test.ts",
+    ".github/workflows/branch-hygiene-audit.yml",
     1
    ],
    [
-    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+    ".github/workflows/canonical-probes.yml",
     1
    ],
    [
-    "supabase/migrations/20261214130000_profiles_guard_invoker.sql",
+    ".github/workflows/canonical-sql-diag.yml",
     1
    ],
    [
-    "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql",
+    ".github/workflows/contexto.yml",
     1
    ],
    [
-    "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql",
+    ".github/workflows/deploy.yml",
+    1
+   ],
+   [
+    ".github/workflows/e2e.yml",
+    1
+   ],
+   [
+    ".github/workflows/healthcheck.yml",
+    1
+   ],
+   [
+    ".github/workflows/inventario-estado-semanal.yml",
+    1
+   ],
+   [
+    ".github/workflows/ruleset-sync.yml",
+    1
+   ],
+   [
+    ".github/workflows/security.yml",
+    1
+   ],
+   [
+    ".github/workflows/workflows-report.yml",
+    1
+   ],
+   [
+    "infra/github/action-pins.json",
     1
    ]
   ]

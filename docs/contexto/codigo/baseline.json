@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1263954ee7b169cb8dbe96c0bd2624e33ecfdccf",
+  "commit": "9861251fb6b879806caa77f60fefc38ec7d005dc",
   "branch": "main",
-  "data_commit": "2026-12-13T11:45:17-03:00",
+  "data_commit": "2026-12-14T08:09:34-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9861251",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)"
+   },
    {
     "sha": "1263954",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "811a878",
     "data": "2026-12-13",
     "assunto": "chore(inventario): rotinas agendadas visiveis mesmo com ledger defasado (etapa 290) (#1502)"
-   },
-   {
-    "sha": "61187a0",
-    "data": "2026-12-13",
-    "assunto": "feat(ponto): liga o card Últimas Batidas, com origem e situação da batida (#1525)"
    }
   ],
-  "arquivos_mudados_7d": 962,
+  "arquivos_mudados_7d": 963,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -214,12 +214,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
@@ -274,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": ".github/workflows/post-deploy-smoke.yml",
+    "mudancas": 5
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 5
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/services/colaboradorService.ts",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/utils/__tests__/safeError.test.ts",
     "mudancas": 5
    }
   ],
