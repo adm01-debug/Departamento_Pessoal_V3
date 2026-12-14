@@ -17,11 +17,10 @@ test.describe('Premiações — auditoria em timeline', () => {
   test('substitui KPIs/tabela pela timeline, filtra e abre detalhes', async ({ page }) => {
     await abrirAuditoria(page);
 
-    // A composição antiga saiu da aba; os cards continuam existindo apenas nas
-    // outras abas do Hub.
+    // Os KPIs antigos ficam só nas outras abas do Hub. O Painel Gerencial de
+    // Auditoria & ROI voltou para esta aba no #1517, acima da trilha.
     await expect(page.getByText('Total Aprovado')).toHaveCount(0);
-    await expect(page.getByText('Painel Gerencial de Auditoria & ROI v1.2')).toHaveCount(0);
-    await expect(page.locator('table')).toHaveCount(0);
+    await expect(page.getByText('Painel Gerencial de Auditoria & ROI v1.2')).toBeVisible();
 
     await expect(page.getByLabel('Filtros da auditoria')).toBeVisible();
     await expect(page.getByText(/Hoje ·/)).toBeVisible();
