@@ -11,6 +11,7 @@ const {
   mockEnviarEvento,
   mockReenviarEvento,
   mockGerarEventosPeriodo,
+  mockGerarEventosSST,
   mockGetConfig,
   mockListarCertificados,
   mockListarTransmissaoLogs,
@@ -25,6 +26,7 @@ const {
   mockEnviarEvento: vi.fn(),
   mockReenviarEvento: vi.fn(),
   mockGerarEventosPeriodo: vi.fn(),
+  mockGerarEventosSST: vi.fn(),
   mockGetConfig: vi.fn(),
   mockListarCertificados: vi.fn(),
   mockListarTransmissaoLogs: vi.fn(),
@@ -48,6 +50,8 @@ vi.mock('@/services/esocialService', () => ({
   salvarConfig: vi.fn(),
   adicionarCertificado: vi.fn(),
 }));
+
+vi.mock('@/utils/esocialEventosSST', () => ({ gerarEventosSSTDaCompetencia: mockGerarEventosSST }));
 
 vi.mock('./useServerValidation', () => ({
   useServerValidation: () => ({ handleServerError: mockHandleServerError }),
@@ -188,5 +192,44 @@ describe('useESocial', () => {
 
     await waitFor(() => expect(mockToastWarning).toHaveBeenCalledWith(expect.stringContaining('1 transmitido')));
     expect(mockToastSuccess).not.toHaveBeenCalledWith('Lote enviado com sucesso');
+  });
+
+  it('gerarEventosSST chama o gerador de SST da competência e avisa o resultado', async () => {
+    mockGerarEventosSST.mockResolvedValue({ criados: 2, pulados: 1, invalidos: 0, erros: 0 });
+    const { result } = renderHook(() => useESocial(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      result.current.gerarEventosSST({ empresaId: 'emp-1', competencia: '2026-12' });
+    });
+
+    await waitFor(() => expect(mockGerarEventosSST).toHaveBeenCalledWith('emp-1', '2026-12'));
+    await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('SST: 2 criados, 1 já existentes'));
+  });
+
+  it('gerarEventosSST avisa quando a competência não tem acidente nem ASO', async () => {
+    mockGerarEventosSST.mockResolvedValue({ criados: 0, pulados: 0, invalidos: 0, erros: 0 });
+    const { result } = renderHook(() => useESocial(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      result.current.gerarEventosSST({ empresaId: 'emp-1', competencia: '2026-12' });
+    });
+
+    await waitFor(() =>
+      expect(mockToastInfo).toHaveBeenCalledWith('Nenhum acidente ou ASO registrado nesta competência.')
+    );
+  });
+
+  it('gerarEventosSST encaminha a falha para handleServerError', async () => {
+    mockGerarEventosSST.mockRejectedValue(new Error('falhou'));
+    const { result } = renderHook(() => useESocial(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      result.current.gerarEventosSST({ empresaId: 'emp-1', competencia: '2026-12' });
+    });
+
+    await waitFor(() => expect(mockHandleServerError).toHaveBeenCalled());
   });
 });
