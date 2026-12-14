@@ -79,3 +79,16 @@ END
   FROM pg_class c
   JOIN pg_namespace n ON n.oid = c.relnamespace
  WHERE n.nspname = 'public' AND c.relname = 'rate_limits' AND c.relkind = 'r' AND c.relrowsecurity;
+
+-- 7. Quem executa: so service_role. anon/authenticated nao podem alcancar a RPC
+--    direto (PUBLIC recebe EXECUTE por padrao na criacao da funcao, e um REVOKE
+--    ausente deixaria qualquer JWT chamar o limitador em nome do projeto).
+SELECT CASE
+  WHEN has_function_privilege('anon', 'public.edge_rate_limit_check(text,integer,integer,bigint)', 'EXECUTE')
+    THEN 'FALHOU: anon consegue executar edge_rate_limit_check'
+  WHEN has_function_privilege('authenticated', 'public.edge_rate_limit_check(text,integer,integer,bigint)', 'EXECUTE')
+    THEN 'FALHOU: authenticated consegue executar edge_rate_limit_check'
+  WHEN NOT has_function_privilege('service_role', 'public.edge_rate_limit_check(text,integer,integer,bigint)', 'EXECUTE')
+    THEN 'FALHOU: service_role perdeu o EXECUTE de edge_rate_limit_check'
+  ELSE 'ok'
+END;
