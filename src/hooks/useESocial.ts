@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import * as esocialService from '@/services/esocialService';
+import { gerarEventosSSTDaCompetencia } from '@/utils/esocialEventosSST';
 import type { ESocialTransmissionResult } from '@/services/esocialService';
 import { toast } from 'sonner';
 import { useServerValidation } from './useServerValidation';
@@ -97,6 +98,25 @@ export function useESocial() {
     onError: (err) => handleServerError(err),
   });
 
+  // Eventos de SST (S-2210 CAT e S-2220 ASO) a partir dos registros do mês.
+  const gerarEventosSSTMutation = useMutation({
+    mutationFn: async ({ empresaId, competencia }: { empresaId: string; competencia: string }) => {
+      return await gerarEventosSSTDaCompetencia(empresaId, competencia);
+    },
+    onSuccess: (data) => {
+      if (data.criados === 0 && data.pulados === 0 && data.invalidos === 0) {
+        toast.info('Nenhum acidente ou ASO registrado nesta competência.');
+      } else {
+        toast.success(
+          `SST: ${data.criados} criados, ${data.pulados} já existentes` +
+            (data.invalidos > 0 ? `, ${data.invalidos} sem dados obrigatórios` : '')
+        );
+      }
+      invalidate();
+    },
+    onError: (err) => handleServerError(err),
+  });
+
   const configQuery = useQuery({
     queryKey: ['esocial-config', empresaId],
     queryFn: async () => esocialService.getConfig(empresaId!),
@@ -151,6 +171,8 @@ export function useESocial() {
     enviarLote: enviarLoteMutation.mutate,
     reenviarEvento: reenviarMutation.mutate,
     gerarEventosPeriodo: gerarEventosMutation.mutate,
+    gerarEventosSST: gerarEventosSSTMutation.mutate,
+    gerandoEventosSST: gerarEventosSSTMutation.isPending,
     salvarConfig: esocialService.salvarConfig,
     adicionarCertificado: adicionarCertificadoMutation.mutate,
     enviandoCertificado: adicionarCertificadoMutation.isPending,

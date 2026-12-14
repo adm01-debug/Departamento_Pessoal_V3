@@ -7,7 +7,7 @@
     "itens_de_menu": 97,
     "urls_admin": 25,
     "urls_publicas": 8,
-    "hooks_distintos": 206,
+    "hooks_distintos": 209,
     "problemas": 0
   },
   "urls": [
@@ -1645,7 +1645,7 @@
           "rotulo": "Agendamento de Exames"
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1699,7 +1699,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -1815,7 +1814,7 @@
           "rotulo": "Clínicas Parceiras"
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1869,7 +1868,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -1910,7 +1908,7 @@
           "rotulo": "Diagnóstico Migração"
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1968,7 +1966,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -2111,7 +2108,7 @@
           "rotulo": "Papéis de Acesso"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2177,7 +2174,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -2218,7 +2214,7 @@
           "rotulo": "Manutenção e Observabilidade"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAcessoBancarioAuditoria",
@@ -2296,7 +2292,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -2522,14 +2517,15 @@
           "rotulo": "Telemetria"
         }
       ],
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [
-        "query_telemetry"
+      "rpcs": [
+        "dp_telemetria_listar",
+        "dp_telemetria_purgar"
       ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -2544,7 +2540,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 198,
+      "arquivos_lidos": 200,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2642,7 +2638,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -2691,6 +2686,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -2892,7 +2888,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 52,
+      "arquivos_lidos": 53,
       "hooks": [
         {
           "nome": "useAfastamentos",
@@ -2968,7 +2964,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -3013,7 +3008,7 @@
           "rotulo": "Ambientes e DR"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3083,7 +3078,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -3151,7 +3145,7 @@
           "rotulo": "Assinaturas"
         }
       ],
-      "arquivos_lidos": 120,
+      "arquivos_lidos": 122,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -3213,7 +3207,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -3260,6 +3253,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -3429,7 +3423,7 @@
           "rotulo": "Assistente IA"
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3483,7 +3477,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -3521,7 +3514,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3583,7 +3576,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -3643,7 +3635,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 236,
+      "arquivos_lidos": 238,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3722,7 +3714,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -3767,6 +3758,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -3927,7 +3919,7 @@
         "/backup"
       ],
       "menu": [],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3985,7 +3977,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -4024,7 +4015,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 194,
+      "arquivos_lidos": 196,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4115,7 +4106,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -4160,6 +4150,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -4321,7 +4312,7 @@
         "/beneficios/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4383,7 +4374,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -4423,7 +4413,7 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 113,
+      "arquivos_lidos": 114,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4484,7 +4474,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -4522,6 +4511,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -4682,7 +4672,7 @@
           "rotulo": "Rescisão"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4740,7 +4730,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -4786,7 +4775,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 172,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4862,7 +4851,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -4907,6 +4895,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -5075,7 +5064,7 @@
           "rotulo": "Canal Ética"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5150,7 +5139,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -5195,6 +5183,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -5405,7 +5394,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5480,7 +5469,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -5525,6 +5513,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -5708,7 +5697,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 223,
+      "arquivos_lidos": 226,
       "hooks": [
         {
           "nome": "useAfastamentosRecentes",
@@ -6075,7 +6064,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -6120,6 +6108,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -6292,7 +6281,7 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 41,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6327,6 +6316,10 @@
           "arquivo": "src/hooks/usePiiMask.ts"
         },
         {
+          "nome": "useSavedFilters",
+          "arquivo": "src/hooks/useSavedFilters.ts"
+        },
+        {
           "nome": "useVinculosResumo",
           "arquivo": "src/hooks/useVinculos.ts"
         }
@@ -6342,7 +6335,12 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
+        "bitrix24_config",
+        "bitrix24_sync_logs",
         "empresas",
+        "log_envio_relatorios",
+        "relatorios_agendados",
+        "saved_filters",
         "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
@@ -6355,7 +6353,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6446,7 +6444,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -6492,6 +6489,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -6657,7 +6655,7 @@
           "rotulo": "Comunicação"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6732,7 +6730,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -6777,6 +6774,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -6942,7 +6940,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 197,
+      "arquivos_lidos": 199,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7037,7 +7035,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -7085,6 +7082,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -7292,7 +7290,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 100,
+      "arquivos_lidos": 101,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7353,7 +7351,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -7391,6 +7388,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -7501,7 +7499,7 @@
         "/contratacao"
       ],
       "menu": [],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useDocumentOCR",
@@ -7675,7 +7673,7 @@
           "rotulo": "Controle Acesso"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7750,7 +7748,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -7795,6 +7792,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -7960,7 +7958,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 172,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8035,7 +8033,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -8080,6 +8077,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -8248,7 +8246,7 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 73,
+      "arquivos_lidos": 74,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8358,7 +8356,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -8415,7 +8412,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 66,
+      "arquivos_lidos": 67,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -8506,7 +8503,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -8657,7 +8653,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8736,7 +8732,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -8781,6 +8776,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -8963,7 +8959,7 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 62,
+      "arquivos_lidos": 64,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9033,7 +9029,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -9082,7 +9077,7 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 172,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9157,7 +9152,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -9202,6 +9196,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -9367,7 +9362,7 @@
           "rotulo": "Documentos"
         }
       ],
-      "arquivos_lidos": 105,
+      "arquivos_lidos": 106,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9437,7 +9432,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -9475,6 +9469,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -9587,7 +9582,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 114,
+      "arquivos_lidos": 116,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9660,7 +9655,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -9698,6 +9692,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -9845,7 +9840,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAtualizarEpi",
@@ -9924,7 +9919,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -9969,6 +9963,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -10134,7 +10129,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10209,7 +10204,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -10254,6 +10248,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -10420,7 +10415,7 @@
           "rotulo": "eSocial"
         }
       ],
-      "arquivos_lidos": 47,
+      "arquivos_lidos": 48,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10487,7 +10482,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -10537,7 +10531,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 175,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10616,7 +10610,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -10661,6 +10654,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -10827,7 +10821,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10902,7 +10896,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -10947,6 +10940,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -11112,7 +11106,7 @@
           "rotulo": "Feriados"
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11170,7 +11164,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -11209,7 +11202,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 201,
+      "arquivos_lidos": 206,
       "hooks": [
         {
           "nome": "useAlertasPagamentoD2",
@@ -11226,6 +11219,10 @@
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useCalculoFeriasPreview",
+          "arquivo": "src/hooks/useCalculoFeriasPreview.ts"
         },
         {
           "nome": "useColaboradores",
@@ -11254,6 +11251,10 @@
         {
           "nome": "useFeriasAprovacao",
           "arquivo": "src/hooks/useFeriasAprovacao.ts"
+        },
+        {
+          "nome": "useFeriasCursor",
+          "arquivo": "src/hooks/useFeriasCursor.ts"
         },
         {
           "nome": "useGenericCrud",
@@ -11338,7 +11339,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -11384,6 +11384,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -11617,7 +11618,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 100,
+      "arquivos_lidos": 101,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11678,7 +11679,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -11716,6 +11716,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -11831,7 +11832,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11889,7 +11890,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -11924,7 +11924,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 216,
+      "arquivos_lidos": 218,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12025,7 +12025,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -12071,6 +12070,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -12248,7 +12248,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 73,
+      "arquivos_lidos": 74,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12327,7 +12327,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -12394,7 +12393,7 @@
           "rotulo": "Gerador Docs"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12456,7 +12455,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -12495,7 +12493,7 @@
           "rotulo": "Governança de Dados"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuditConfig",
@@ -12561,7 +12559,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -12602,7 +12599,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12661,7 +12658,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -12703,7 +12699,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 51,
+      "arquivos_lidos": 52,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12773,7 +12769,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -12814,7 +12809,7 @@
           "rotulo": "Importação"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12880,7 +12875,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -12920,7 +12914,7 @@
           "rotulo": "Indicadores de Pessoal"
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12978,7 +12972,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -13017,7 +13010,7 @@
           "rotulo": "Integrações"
         }
       ],
-      "arquivos_lidos": 46,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13087,7 +13080,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -13191,7 +13183,7 @@
           "rotulo": "Jornadas"
         }
       ],
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 45,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13261,7 +13253,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -13329,7 +13320,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13412,7 +13403,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -13431,6 +13421,8 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "admin_list_pii_access",
+        "admin_list_profiles",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
@@ -13457,6 +13449,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -13596,6 +13589,7 @@
         "trilhas_cursos",
         "turnos",
         "v_colaboradores_pii_projetada",
+        "v_pii_access_suspeitos",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -13698,7 +13692,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13773,7 +13767,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -13818,6 +13811,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -13984,7 +13978,7 @@
           "rotulo": "Reincidência (Analytics)"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14046,7 +14040,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -14087,7 +14080,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 189,
       "hooks": [
         {
           "nome": "useAtualizarMedidaDisciplinar",
@@ -14186,7 +14179,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -14233,6 +14225,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -14398,7 +14391,7 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14473,7 +14466,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -14518,6 +14510,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -14682,7 +14675,7 @@
         "/avaliacao/ninebox-preview"
       ],
       "menu": [],
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14700,6 +14693,7 @@
         "listar_historico_feedback",
         "log_frontend_error",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "validar_potencial_avaliacao"
       ],
@@ -14739,7 +14733,7 @@
         "/notificacoes"
       ],
       "menu": [],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14797,7 +14791,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -14839,7 +14832,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14914,7 +14907,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -14959,6 +14951,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -15130,7 +15123,7 @@
           "rotulo": "Onboarding"
         }
       ],
-      "arquivos_lidos": 39,
+      "arquivos_lidos": 40,
       "hooks": [
         {
           "nome": "useAtualizarKit",
@@ -15212,7 +15205,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -15255,7 +15247,7 @@
           "rotulo": "Organograma"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15313,7 +15305,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -15352,7 +15343,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15406,7 +15397,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -15448,7 +15438,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 172,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15527,7 +15517,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -15572,6 +15561,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -15733,7 +15723,7 @@
         "/perfil"
       ],
       "menu": [],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15793,7 +15783,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -15834,7 +15823,7 @@
           "rotulo": "Pesquisas Clima"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 182,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15913,7 +15902,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -15958,6 +15946,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -16123,7 +16112,7 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16201,7 +16190,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -16249,7 +16237,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 182,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16328,7 +16316,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -16373,6 +16360,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -16619,7 +16607,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 236,
+      "arquivos_lidos": 242,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16737,7 +16725,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -16786,6 +16773,7 @@
         "next_cnab_sequencial",
         "notificar_divergencias_afdt",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "processar_ajuste_aprovado",
         "reconciliar_afdt",
@@ -16963,7 +16951,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 113,
+      "arquivos_lidos": 114,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17033,7 +17021,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -17071,6 +17058,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -17194,7 +17182,7 @@
           "rotulo": "Premiações 10/10"
         }
       ],
-      "arquivos_lidos": 201,
+      "arquivos_lidos": 204,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17277,7 +17265,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -17322,6 +17309,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -17492,7 +17480,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17571,7 +17559,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -17616,6 +17603,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -17782,7 +17770,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 102,
+      "arquivos_lidos": 103,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17843,7 +17831,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -17881,6 +17868,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -17997,7 +17985,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 209,
+      "arquivos_lidos": 214,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18088,7 +18076,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -18133,6 +18120,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -18319,7 +18307,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18385,7 +18373,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -18435,7 +18422,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18510,7 +18497,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -18555,6 +18541,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -18716,7 +18703,7 @@
         "/seguranca"
       ],
       "menu": [],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18774,7 +18761,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -18820,7 +18806,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 182,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18899,7 +18885,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -18944,6 +18929,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -19144,7 +19130,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19219,7 +19205,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -19264,6 +19249,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -19434,7 +19420,7 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 50,
+      "arquivos_lidos": 51,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19512,7 +19498,6 @@
         "gerar-holerite",
         "gerar-ltcat-os",
         "gerar-pgr",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -19563,7 +19548,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19638,7 +19623,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -19683,6 +19667,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -19848,7 +19833,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 228,
+      "arquivos_lidos": 230,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19931,7 +19916,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -19976,6 +19960,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -20143,7 +20128,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 190,
+      "arquivos_lidos": 192,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20238,7 +20223,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -20283,6 +20267,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -20449,7 +20434,7 @@
           "rotulo": "Usuários"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20507,7 +20492,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -20546,7 +20530,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 170,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20621,7 +20605,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -20666,6 +20649,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -20851,7 +20835,7 @@
           "rotulo": "Vínculos Promo"
         }
       ],
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20905,7 +20889,6 @@
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -20946,7 +20929,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21025,7 +21008,6 @@
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
-        "healthcheck",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -21070,6 +21052,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -21574,6 +21557,12 @@
       "arquivo": "src/hooks/useCalcular13Salario.ts",
       "telas": [
         "src/pages/FolhaPagamentoPage.tsx"
+      ]
+    },
+    "useCalculoFeriasPreview": {
+      "arquivo": "src/hooks/useCalculoFeriasPreview.ts",
+      "telas": [
+        "src/pages/FeriasPage.tsx"
       ]
     },
     "useCalculoFolha": {
@@ -22175,6 +22164,12 @@
     },
     "useFeriasAprovacao": {
       "arquivo": "src/hooks/useFeriasAprovacao.ts",
+      "telas": [
+        "src/pages/FeriasPage.tsx"
+      ]
+    },
+    "useFeriasCursor": {
+      "arquivo": "src/hooks/useFeriasCursor.ts",
       "telas": [
         "src/pages/FeriasPage.tsx"
       ]
@@ -23051,6 +23046,12 @@
       "arquivo": "src/hooks/useColaboradorDetalhes.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useSavedFilters": {
+      "arquivo": "src/hooks/useSavedFilters.ts",
+      "telas": [
+        "src/pages/ColaboradoresPage.tsx"
       ]
     },
     "useServerValidation": {

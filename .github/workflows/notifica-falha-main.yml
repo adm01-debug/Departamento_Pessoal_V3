@@ -49,9 +49,12 @@ jobs:
     # Etapa 270: run cancelado, expirado ou que exigiu acao sumia em silencio --
     # o filtro era so 'failure'. 'skipped' continua de fora de proposito: e o
     # caso legitimo de fork e de PR de Dependabot, e geraria issue todo dia.
-    if: ${{ contains(fromJSON('["failure","cancelled","timed_out","action_required"]'), github.event.workflow_run.conclusion) }}
+    # 'success' entra para FECHAR a issue; cancelamento de commit superado e
+    # descartado pelo script.
+    if: ${{ contains(fromJSON('["success","failure","cancelled","timed_out","action_required"]'), github.event.workflow_run.conclusion) }}
     permissions:
       issues: write
+      contents: read
     steps:
       - name: Checkout (sparse — apenas scripts/ci)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

@@ -29,9 +29,15 @@ jobs:
         # remover o ponto cego de branch protection (DP V3 usa rulesets — a API
         # classica retorna 404). Enquanto ausente, o guard roda com github.token
         # e declara branch protection como NAO VERIFICAVEL — comportamento esperado.
+        # QA-293: o slot dedicado passa a receber o secret. Antes estava em
+        # `${{ github.token }}`, entao criar o secret nao mudava nada — o guard
+        # continuava com o token efemero do Actions (sem administration:read) e
+        # os `bypass_actors` do ruleset seguiam invisiveis para a automacao.
+        # Sem o secret o valor e vazio e `github-settings-guard.mjs:32` cai no
+        # github.token, que e o comportamento de hoje: nada regride.
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          ADMIN_READ_TOKEN: ${{ github.token }}
+          ADMIN_READ_TOKEN: ${{ secrets.SETTINGS_GUARD_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           PERIMETER_SNAPSHOT_PATH: perimeter-snapshot.json

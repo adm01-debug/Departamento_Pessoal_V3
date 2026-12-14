@@ -455,28 +455,34 @@ export const avaliacaoService = {
    */
   async listarValidacoesPotencial(empresaId: string, cicloId?: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    let q = (supabase as any)
-      .from('feedbacks_360_validacoes_potencial')
-      .select('*')
-      .order('validado_em', { ascending: false });
-    q = q.eq('empresa_id', empresaId);
-    if (cicloId) q = q.eq('ciclo_id', cicloId);
-    const { data, error } = await q;
-    if (error) throw error;
-    return data || [];
+    // Paginado: histórico append-only — sem `.range()` o PostgREST corta em
+    // 1000 linhas sem erro e quem ficou de fora nunca acha a validação vigente.
+    return lerTodasAsPaginas<Record<string, unknown>>((inicio, fim) => {
+      let q = (supabase as any)
+        .from('feedbacks_360_validacoes_potencial')
+        .select('*')
+        .eq('empresa_id', empresaId)
+        .order('validado_em', { ascending: false })
+        .order('id');
+      if (cicloId) q = q.eq('ciclo_id', cicloId);
+      return q.range(inicio, fim) as PromiseLike<RespostaPagina<Record<string, unknown>>>;
+    }, 'validações de Potencial') as Promise<any[]>;
   },
 
   /** Versão canônica de cada avaliação — o BANCO é a autoridade (o front só lê). */
   async listarVersoesAvaliacao(empresaId: string, cicloId?: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    let q = (supabase as any)
-      .from('vw_feedbacks_360_versao')
-      .select('feedback_id, empresa_id, ciclo_id, tipo, status, potencial, versao_avaliacao');
-    q = q.eq('empresa_id', empresaId);
-    if (cicloId) q = q.eq('ciclo_id', cicloId);
-    const { data, error } = await q;
-    if (error) throw error;
-    return data || [];
+    // Paginado: 1 linha por avaliação — passando de 1000 o motor fail-closed do
+    // Nine-Box deixa de achar a versão e o colaborador fica sem quadrante.
+    return lerTodasAsPaginas<Record<string, unknown>>((inicio, fim) => {
+      let q = (supabase as any)
+        .from('vw_feedbacks_360_versao')
+        .select('feedback_id, empresa_id, ciclo_id, tipo, status, potencial, versao_avaliacao')
+        .eq('empresa_id', empresaId)
+        .order('feedback_id');
+      if (cicloId) q = q.eq('ciclo_id', cicloId);
+      return q.range(inicio, fim) as PromiseLike<RespostaPagina<Record<string, unknown>>>;
+    }, 'versões das avaliações') as Promise<any[]>;
   },
 
   // === Aprovação do gestor (migration `20261017090000_ninebox_aprovacao_gestor`) ===
@@ -488,29 +494,35 @@ export const avaliacaoService = {
    */
   async listarConsolidacoes(empresaId: string, cicloId?: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    let q = (supabase as any)
-      .from('feedbacks_360_consolidacoes')
-      .select('*')
-      .order('atualizado_em', { ascending: false });
-    q = q.eq('empresa_id', empresaId);
-    if (cicloId) q = q.eq('ciclo_id', cicloId);
-    const { data, error } = await q;
-    if (error) throw error;
-    return data || [];
+    // Paginado: 1 linha por colaborador+ciclo. Acima de 1000 o excedente nunca
+    // chegava ao Nine-Box e a pessoa aparecia como "sem histórico".
+    return lerTodasAsPaginas<Record<string, unknown>>((inicio, fim) => {
+      let q = (supabase as any)
+        .from('feedbacks_360_consolidacoes')
+        .select('*')
+        .eq('empresa_id', empresaId)
+        .order('atualizado_em', { ascending: false })
+        .order('id');
+      if (cicloId) q = q.eq('ciclo_id', cicloId);
+      return q.range(inicio, fim) as PromiseLike<RespostaPagina<Record<string, unknown>>>;
+    }, 'consolidações do Nine-Box') as Promise<any[]>;
   },
 
   /** Histórico append-only das decisões do GESTOR (a vigente é a mais recente). */
   async listarAprovacoesGestor(empresaId: string, cicloId?: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    let q = (supabase as any)
-      .from('feedbacks_360_aprovacoes_gestor')
-      .select('*')
-      .order('decidido_em', { ascending: false });
-    q = q.eq('empresa_id', empresaId);
-    if (cicloId) q = q.eq('ciclo_id', cicloId);
-    const { data, error } = await q;
-    if (error) throw error;
-    return data || [];
+    // Paginado: histórico append-only das decisões. O corte silencioso em 1000
+    // escondia as decisões mais antigas e derrubava a versão vigente.
+    return lerTodasAsPaginas<Record<string, unknown>>((inicio, fim) => {
+      let q = (supabase as any)
+        .from('feedbacks_360_aprovacoes_gestor')
+        .select('*')
+        .eq('empresa_id', empresaId)
+        .order('decidido_em', { ascending: false })
+        .order('id');
+      if (cicloId) q = q.eq('ciclo_id', cicloId);
+      return q.range(inicio, fim) as PromiseLike<RespostaPagina<Record<string, unknown>>>;
+    }, 'aprovações do gestor') as Promise<any[]>;
   },
 
   /**

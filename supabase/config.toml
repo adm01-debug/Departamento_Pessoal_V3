@@ -108,6 +108,12 @@ verify_jwt = false
 [functions.admin-usuarios]
 verify_jwt = true
 
+# admin-retencao-auditoria: só leitura da política de retenção automática do
+# dp_audit_log (dp_retention_policy + os jobs do pg_cron que chamam
+# dp_run_retention). Exige JWT de usuário e confere `is_admin` no banco.
+[functions.admin-retencao-auditoria]
+verify_jwt = true
+
 # eventos-despachante (RB-006, kit de eventos do promo-tarefas RB-004): entrega
 # a outbox do DP (colaborador.criado/atualizado/desligado) aos sistemas
 # assinantes. Chamado pelo pg_cron a cada minuto, sem usuário nem JWT;

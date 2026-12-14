@@ -54,6 +54,7 @@ describe('useCalculoFeriasPreview', () => {
       diasFerias: 30,
       diasAbono: 10,
       dependentesIrrf: 2,
+      emDobra: false,
     });
   });
 
