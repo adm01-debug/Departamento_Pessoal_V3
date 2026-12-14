@@ -98,6 +98,15 @@ const CORRELACIONADORES = [
   /\bpode_gerir_rh\b/i,
   /\bpode_gerir_pessoas\b/i,
   /\bsou_o_colaborador\b/i,
+  // 20261214160000: helper de tabela-filha criado para quebrar a recursao
+  // entre folhas_pagamento e folha_itens. Corpo conferido na migration:
+  // `LANGUAGE sql STABLE SECURITY DEFINER` com `search_path` fixo
+  // (`pg_catalog, public, pg_temp`), recebe a PK da folha e resolve
+  // `folha_itens -> colaboradores` exigindo `c.user_id = auth.uid()` (ou a
+  // forma legada `c.id = auth.uid()`). Nao le claim do JWT e nao aceita
+  // identificador de tenant do chamador -- correlaciona como `sou_o_colaborador`.
+  // Sem o padrao, a policy CORRETA que substituiu a recursiva reprova o gate.
+  /\bfolha_do_colaborador\b/i,
   /\bhas_role\b/i,
   /\bis_admin\b/i,
   /\bget_auth_empresa_id\b/i,
