@@ -1659,7 +1659,7 @@
   {
    "arquivo": "scripts/audit-secdef-authz.mjs",
    "descricao": "* Gate de regressão de funções SECURITY DEFINER.",
-   "linhas": 281,
+   "linhas": 289,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -2001,16 +2001,10 @@
   },
   {
    "arquivo": "scripts/ci/notifica-falha.mjs",
-   "descricao": "Glue: lê o contexto do workflow_run via env vars e chama abrirOuRotacionar de issue-rotativa.mjs. Chamado por notifica-falha-main.yml.",
-   "linhas": 57,
+   "descricao": "Glue: lê o contexto do workflow_run via env vars e mantém a issue [falha-main] (abre/rotaciona via issue-rotativa.mjs e fecha quando o workflow volta a passar).",
+   "linhas": 85,
    "env": [
-    "REPO",
-    "WF_AT",
-    "WF_BRANCH",
-    "WF_CONCLUSION",
-    "WF_NAME",
-    "WF_SHA",
-    "WF_URL"
+    "REPO"
    ],
    "npm_scripts": [],
    "workflows": [

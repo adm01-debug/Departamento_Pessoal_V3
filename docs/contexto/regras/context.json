@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f254eeb607ef6c926290ccd1a6c7a3ca1ae0ec8a",
+  "sha": "9698b05dfd0ba492644271965d1c95d85da785e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-14 19:12 UTC",
-  "files_total": 5293,
-  "code_files": 4582,
-  "code_lines": 672699
+  "generated_at": "2026-12-14 21:20 UTC",
+  "files_total": 5307,
+  "code_files": 4591,
+  "code_lines": 674047
  },
  "version": "1.3.2",
- "facts_hash": "f6f14366981117b6",
+ "facts_hash": "2d2a30ff15680e20",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -403,9 +403,9 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1593,
-   ".ts": 1368,
-   ".tsx": 1303,
-   ".mjs": 285,
+   ".ts": 1373,
+   ".tsx": 1306,
+   ".mjs": 286,
    ".js": 15,
    ".cjs": 12,
    ".py": 9
@@ -96002,7 +96002,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 80
+    "deps_count": 89
    },
    {
     "path": "",
@@ -96023,7 +96023,7 @@
      "log_frontend_error",
      "set_own_default_empresa"
     ],
-    "deps_count": 35
+    "deps_count": 44
    },
    {
     "path": "",
@@ -96043,7 +96043,7 @@
      "log_frontend_error",
      "set_own_default_empresa"
     ],
-    "deps_count": 33
+    "deps_count": 42
    },
    {
     "path": "",
@@ -96074,7 +96074,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 85
+    "deps_count": 94
    },
    {
     "path": "",
@@ -96104,7 +96104,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 78
+    "deps_count": 88
    },
    {
     "path": "",
@@ -96128,7 +96128,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 48
+    "deps_count": 56
    },
    {
     "path": "",
@@ -96149,7 +96149,7 @@
      "log_frontend_error",
      "set_own_default_empresa"
     ],
-    "deps_count": 35
+    "deps_count": 44
    },
    {
     "path": "",
@@ -96158,7 +96158,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 22
    },
    {
     "path": "",
@@ -96190,7 +96190,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 97
+    "deps_count": 104
    },
    {
     "path": "",
@@ -96204,7 +96204,7 @@
      "alert_stale_backup",
      "search_audit_unified"
     ],
-    "deps_count": 20
+    "deps_count": 29
    },
    {
     "path": "",
@@ -96224,7 +96224,7 @@
      "log_frontend_error",
      "set_own_default_empresa"
     ],
-    "deps_count": 35
+    "deps_count": 44
    },
    {
     "path": "",
@@ -96246,7 +96246,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 37
+    "deps_count": 46
    },
    {
     "path": "",
@@ -96257,7 +96257,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 32
    },
    {
     "path": "",
@@ -96278,7 +96278,7 @@
      "log_frontend_error",
      "set_own_default_empresa"
     ],
-    "deps_count": 22
+    "deps_count": 32
    },
    {
     "path": "",
@@ -96290,7 +96290,7 @@
      "dp_telemetria_listar",
      "dp_telemetria_purgar"
     ],
-    "deps_count": 23
+    "deps_count": 30
    },
    {
     "path": "",
@@ -96322,7 +96322,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 91
+    "deps_count": 98
    },
    {
     "path": "",
@@ -96556,7 +96556,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 272
+    "deps_count": 280
    },
    {
     "path": "",
@@ -96592,7 +96592,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 118
+    "deps_count": 125
    },
    {
     "path": "",
@@ -96626,7 +96626,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 86
+    "deps_count": 93
    },
    {
     "path": "",
@@ -96637,7 +96637,7 @@
     "rpc_transitive": [
      "log_frontend_error"
     ],
-    "deps_count": 20
+    "deps_count": 29
    },
    {
     "path": "",
@@ -96835,7 +96835,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 143
+    "deps_count": 150
    },
    {
     "path": "",
@@ -96864,7 +96864,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 78
+    "deps_count": 85
    },
    {
     "path": "",
@@ -96897,7 +96897,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 90
+    "deps_count": 97
    },
    {
     "path": "",
@@ -97090,7 +97090,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 328
+    "deps_count": 336
    },
    {
     "path": "",
@@ -97120,7 +97120,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 78
+    "deps_count": 85
    },
    {
     "path": "",
@@ -97313,7 +97313,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 256
+    "deps_count": 259
    },
    {
     "path": "",
@@ -97344,7 +97344,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 88
+    "deps_count": 95
    },
    {
     "path": "",
@@ -97529,7 +97529,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 180
+    "deps_count": 187
    },
    {
     "path": "",
@@ -97561,7 +97561,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 106
+    "deps_count": 115
    },
    {
     "path": "",
@@ -97757,7 +97757,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 217
+    "deps_count": 225
    },
    {
     "path": "",
@@ -97949,7 +97949,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 211
+    "deps_count": 220
    },
    {
     "path": "",
@@ -97975,7 +97975,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 81
+    "deps_count": 83
    },
    {
     "path": "",
@@ -98167,7 +98167,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 213
+    "deps_count": 222
    },
    {
     "path": "",
@@ -98367,7 +98367,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 334
+    "deps_count": 342
    },
    {
     "path": "",
@@ -98562,7 +98562,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 238
+    "deps_count": 246
    },
    {
     "path": "",
@@ -98594,7 +98594,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 115
+    "deps_count": 122
    },
    {
     "path": "",
@@ -98786,7 +98786,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 216
+    "deps_count": 225
    },
    {
     "path": "",
@@ -98991,7 +98991,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 211
+    "deps_count": 219
    },
    {
     "path": "",
@@ -99131,7 +99131,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 157
+    "deps_count": 164
    },
    {
     "path": "",
@@ -99163,7 +99163,7 @@
      "log_frontend_error",
      "registrar_auditoria"
     ],
-    "deps_count": 44
+    "deps_count": 53
    },
    {
     "path": "",
@@ -99195,7 +99195,7 @@
      "log_frontend_error",
      "set_own_default_empresa"
     ],
-    "deps_count": 45
+    "deps_count": 52
    },
    {
     "path": "",
@@ -99223,7 +99223,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 37
+    "deps_count": 46
    },
    {
     "path": "",
@@ -99416,7 +99416,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 224
+    "deps_count": 232
    },
    {
     "path": "",
@@ -99609,7 +99609,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 225
+    "deps_count": 234
    },
    {
     "path": "",
@@ -99653,7 +99653,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 146
+    "deps_count": 155
    },
    {
     "path": "",
@@ -99682,7 +99682,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 85
+    "deps_count": 87
    },
    {
     "path": "",
@@ -99874,7 +99874,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 229
+    "deps_count": 238
    },
    {
     "path": "",
@@ -99922,7 +99922,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 155
+    "deps_count": 162
    },
    {
     "path": "",
@@ -100115,7 +100115,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 228
+    "deps_count": 236
    },
    {
     "path": "",
@@ -100256,7 +100256,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 170
+    "deps_count": 178
    },
    {
     "path": "",
@@ -100449,7 +100449,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 235
    },
    {
     "path": "",
@@ -100459,6 +100459,7 @@
      "afastamentos",
      "asos",
      "certificados_digitais",
+     "colaboradores",
      "configuracoes_esocial",
      "empresas",
      "esocial_eventos",
@@ -100468,6 +100469,7 @@
      "notificacoes",
      "periodos_aquisitivos",
      "push_subscriptions",
+     "sst_incidentes",
      "v_colaboradores_pii_projetada",
      "versao_banco"
     ],
@@ -100491,7 +100493,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 123
+    "deps_count": 131
    },
    {
     "path": "",
@@ -100633,7 +100635,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 191
+    "deps_count": 198
    },
    {
     "path": "",
@@ -100850,7 +100852,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 213
+    "deps_count": 222
    },
    {
     "path": "",
@@ -101043,7 +101045,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 241
    },
    {
     "path": "",
@@ -101236,7 +101238,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 226
+    "deps_count": 229
    },
    {
     "path": "",
@@ -101266,7 +101268,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 85
+    "deps_count": 92
    },
    {
     "path": "",
@@ -101421,7 +101423,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 254
+    "deps_count": 261
    },
    {
     "path": "",
@@ -101451,7 +101453,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 61
+    "deps_count": 68
    },
    {
     "path": "",
@@ -101591,7 +101593,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 161
+    "deps_count": 168
    },
    {
     "path": "",
@@ -101621,7 +101623,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 83
+    "deps_count": 92
    },
    {
     "path": "",
@@ -101698,7 +101700,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 192
+    "deps_count": 201
    },
    {
     "path": "",
@@ -101756,7 +101758,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 125
+    "deps_count": 132
    },
    {
     "path": "",
@@ -101785,7 +101787,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 79
+    "deps_count": 89
    },
    {
     "path": "",
@@ -101817,7 +101819,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 89
+    "deps_count": 96
    },
    {
     "path": "",
@@ -101850,7 +101852,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 87
+    "deps_count": 96
    },
    {
     "path": "",
@@ -101882,7 +101884,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 121
+    "deps_count": 123
    },
    {
     "path": "",
@@ -101912,7 +101914,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 87
+    "deps_count": 94
    },
    {
     "path": "",
@@ -101942,7 +101944,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 77
+    "deps_count": 84
    },
    {
     "path": "",
@@ -102038,7 +102040,7 @@
      "vincular_funcionario_relogio",
      "whatsapp_config_publica"
     ],
-    "deps_count": 107
+    "deps_count": 114
    },
    {
     "path": "",
@@ -102096,7 +102098,7 @@
      "set_own_default_empresa",
      "sugerir_proxima_medida"
     ],
-    "deps_count": 104
+    "deps_count": 106
    },
    {
     "path": "",
@@ -102292,7 +102294,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 239
+    "deps_count": 249
    },
    {
     "path": "",
@@ -102318,7 +102320,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 77
+    "deps_count": 79
    },
    {
     "path": "",
@@ -102511,7 +102513,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 212
+    "deps_count": 221
    },
    {
     "path": "",
@@ -102543,7 +102545,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 88
+    "deps_count": 95
    },
    {
     "path": "",
@@ -102737,7 +102739,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 249
+    "deps_count": 258
    },
    {
     "path": "",
@@ -102928,7 +102930,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 225
+    "deps_count": 234
    },
    {
     "path": "",
@@ -102965,7 +102967,7 @@
      "pode_gerir_avaliacoes",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 50
+    "deps_count": 52
    },
    {
     "path": "",
@@ -103002,7 +103004,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 83
+    "deps_count": 92
    },
    {
     "path": "",
@@ -103193,7 +103195,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 229
+    "deps_count": 238
    },
    {
     "path": "",
@@ -103227,7 +103229,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 105
+    "deps_count": 112
    },
    {
     "path": "",
@@ -103257,7 +103259,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 96
+    "deps_count": 103
    },
    {
     "path": "",
@@ -103285,7 +103287,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 79
+    "deps_count": 89
    },
    {
     "path": "",
@@ -103478,7 +103480,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 226
+    "deps_count": 235
    },
    {
     "path": "",
@@ -103507,7 +103509,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 82
+    "deps_count": 91
    },
    {
     "path": "",
@@ -103700,7 +103702,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 235
+    "deps_count": 243
    },
    {
     "path": "",
@@ -103739,7 +103741,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 92
+    "deps_count": 99
    },
    {
     "path": "",
@@ -103964,7 +103966,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 223
+    "deps_count": 232
    },
    {
     "path": "",
@@ -103991,7 +103993,7 @@
      "registrar_batida_ponto",
      "set_own_default_empresa"
     ],
-    "deps_count": 35
+    "deps_count": 44
    },
    {
     "path": "",
@@ -104196,7 +104198,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 329
+    "deps_count": 338
    },
    {
     "path": "",
@@ -104337,7 +104339,7 @@
      "validar_potencial_avaliacao",
      "vincular_colaborador_ao_usuario"
     ],
-    "deps_count": 180
+    "deps_count": 188
    },
    {
     "path": "",
@@ -104535,7 +104537,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 271
+    "deps_count": 279
    },
    {
     "path": "",
@@ -104728,7 +104730,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 214
+    "deps_count": 223
    },
    {
     "path": "",
@@ -104867,7 +104869,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 160
+    "deps_count": 168
    },
    {
     "path": "",
@@ -105066,7 +105068,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 287
+    "deps_count": 295
    },
    {
     "path": "",
@@ -105099,7 +105101,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 103
+    "deps_count": 112
    },
    {
     "path": "",
@@ -105292,7 +105294,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 215
+    "deps_count": 224
    },
    {
     "path": "",
@@ -105331,7 +105333,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 114
+    "deps_count": 123
    },
    {
     "path": "",
@@ -105367,7 +105369,7 @@
      "sec_audit_policies",
      "set_own_default_empresa"
     ],
-    "deps_count": 80
+    "deps_count": 90
    },
    {
     "path": "",
@@ -105592,7 +105594,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 224
+    "deps_count": 233
    },
    {
     "path": "",
@@ -105785,7 +105787,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 212
+    "deps_count": 221
    },
    {
     "path": "",
@@ -105977,7 +105979,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 214
+    "deps_count": 223
    },
    {
     "path": "",
@@ -106170,7 +106172,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 298
+    "deps_count": 307
    },
    {
     "path": "",
@@ -106331,7 +106333,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 208
+    "deps_count": 211
    },
    {
     "path": "",
@@ -106361,7 +106363,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 92
+    "deps_count": 101
    },
    {
     "path": "",
@@ -106552,7 +106554,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 214
+    "deps_count": 223
    },
    {
     "path": "",
@@ -106561,7 +106563,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 25
    },
    {
     "path": "",
@@ -106590,7 +106592,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 81
+    "deps_count": 90
    },
    {
     "path": "",
@@ -106783,7 +106785,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 228
+    "deps_count": 236
    },
    {
     "path": "/auth/callback",
@@ -106792,7 +106794,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 8
+    "deps_count": 18
    },
    {
     "path": "/ciencia-medida/:token",
@@ -106801,7 +106803,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 25
    },
    {
     "path": "/login",
@@ -106819,7 +106821,7 @@
      "get_user_roles",
      "log_frontend_error"
     ],
-    "deps_count": 31
+    "deps_count": 40
    },
    {
     "path": "/redefinir-senha",
@@ -106828,7 +106830,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 19
+    "deps_count": 28
    },
    {
     "path": "dashboard",
@@ -106861,7 +106863,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 100
+    "deps_count": 109
    }
   ],
   "edge_functions": [
@@ -106911,6 +106913,29 @@
     "external": [],
     "invokes": [],
     "doc": "Onda 30 — Adiantamento salarial hardened - CSRF + JWT + tenant scope - Zod strict, centavos BigInt - Regras: colaborador ativo, valor ≤ 30% salário (RN-15), 1 por competência - Auditoria bloqueante",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "admin-retencao-auditoria",
+    "file": "supabase/functions/admin-retencao-auditoria/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "dp_retention_policy"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -110232,7 +110257,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1304,
+  "components_count": 1306,
   "hooks": [
    {
     "name": "useContacts",
@@ -111730,7 +111755,7 @@
   {
    "module": "e2e",
    "files": 37,
-   "lines": 3416,
+   "lines": 3415,
    "tables": [
     "colaboradores",
     "empresas",
@@ -111800,8 +111825,8 @@
   },
   {
    "module": "scripts",
-   "files": 331,
-   "lines": 57771,
+   "files": 332,
+   "lines": 57865,
    "tables": [
     "a",
     "anexos",
@@ -111872,6 +111897,7 @@
     "canario-silencio.mjs: LIMITE_HORAS_PADRAO, deveAlertar",
     "github-settings-guard.mjs: assinaturaDe",
     "issue-rotativa.mjs: LIMITE_COMENTARIOS, contarComentarios, encontrarIssue, abrirOuRotacionar, fecharSeAberta",
+    "notifica-falha.mjs: tratarRun",
     "resumo-testes.mjs: limparAnsi, lerResumoDeno, lerResumoVitest, lerIgnoradosDeno, lerCoberturaLinhas, montarTabela",
     "sla-code-scanning.mjs: SLA_DIAS, nivel, posturaDeScorecard, avaliarSla, relatorio",
     "workflow-test-support.mjs: jobsOf, jobOf, stepsOf, valueOf, nestedValue, permission",
@@ -111883,8 +111909,7 @@
     "audit-alvo.mjs: requiresDb, semAlvo",
     "bridge-load.k6.js: options, function",
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
-    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
-    "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql"
+    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main"
    ],
    "docs": [
     "_medir-cards.mjs: TEMPORÁRIO — mede a altura real dos três cards analíticos da Gestão de Desempenho. Uso: node scripts/_medir-cards.mjs",
@@ -112021,7 +112046,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 1134,
+   "lines": 1184,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -112138,8 +112163,8 @@
   },
   {
    "module": "src/components",
-   "files": 1304,
-   "lines": 252261,
+   "files": 1306,
+   "lines": 252517,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112479,7 +112504,7 @@
   {
    "module": "src/hooks",
    "files": 264,
-   "lines": 32528,
+   "lines": 32594,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112699,7 +112724,7 @@
   {
    "module": "src/integrations",
    "files": 11,
-   "lines": 1487,
+   "lines": 1498,
    "tables": [
     "colaboradores",
     "empresas",
@@ -112728,6 +112753,7 @@
    ],
    "imports_modules": [
     "src/lib",
+    "src/mocks",
     "src/utils"
    ],
    "file_list": [
@@ -112856,8 +112882,8 @@
   },
   {
    "module": "src/mocks",
-   "files": 20,
-   "lines": 10200,
+   "files": 21,
+   "lines": 10250,
    "tables": [],
    "exports": [
     "colaboradoresMock.ts: isColaboradoresMockEnabled, MOCK_EMPRESA, getMockUserEmpresas, mockOr, isMockEmpresaId, MOCK_COLABORADORES",
@@ -112878,6 +112904,7 @@
     "postgrest.ts: Row, Tabelas, ResultadoConsulta, executarConsulta"
    ],
    "docs": [
+    "harnessDemoDesligado.test.ts: Prova que o harness de demonstração ligado em `src/integrations/supabase/client.ts` é inerte fora de dev com opt-in: sob o Vitest (`MODE === 'test'`) os dois gates ficam desligados e cada wrapper devolve o fetch original sem tocar na requisição.",
     "layoutMockAjustes.test.ts: Vitrine da **Central de Ajustes** (`layoutMock/dados.ts`). O mock é a fonte da demonstração aprovada: a tabela, os quatro KPIs e os contadores dos chips leem ESTAS linhas. O teste trava os números que a tela promete — 6 pendentes, 3 aprovadas, 1 rejeitada e 2 em risco alto nos últimos 30 dias — e ga …",
     "esquema.ts: ESQUEMA GERADO — NÃO EDITAR À MÃO. Extraído de `src/integrations/supabase/types.ts` (tipos gerados pelo Supabase) por `scripts/gerar-esquema-mock.mjs`. Serve só ao gerador de fixtures do mock de demonstração: dá o nome e o tipo \"grosseiro\" de cada coluna (id | numero | booleano | data | competencia …",
     "dados.ts: MOCK VISUAL (layout) — dataset fictício de Tempo & Ausências. Linhas no MESMO formato das tabelas reais (colunas de `src/integrations/supabase/types.ts`), distribuídas em torno de \"hoje\" para que calendários, gráficos de período e contadores de prazo apareçam preenchidos. Nenhuma linha é gravada em …",
@@ -112902,6 +112929,7 @@
     "src/mocks/pontoGeoMock.ts",
     "src/mocks/premiacoesMock.ts",
     "src/mocks/treinamentosMock.ts",
+    "src/mocks/__tests__/harnessDemoDesligado.test.ts",
     "src/mocks/__tests__/layoutMockAjustes.test.ts",
     "src/mocks/__tests__/pontoFluxoMock.test.ts",
     "src/mocks/__tests__/pontoGeoDistribuicao.test.ts",
@@ -112918,8 +112946,8 @@
   },
   {
    "module": "src/pages",
-   "files": 187,
-   "lines": 64640,
+   "files": 188,
+   "lines": 64771,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -113312,8 +113340,8 @@
   },
   {
    "module": "src/services",
-   "files": 242,
-   "lines": 51079,
+   "files": 243,
+   "lines": 51188,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113824,11 +113852,15 @@
   },
   {
    "module": "src/utils",
-   "files": 93,
-   "lines": 11558,
+   "files": 94,
+   "lines": 11946,
    "tables": [
+    "asos",
+    "colaboradores",
+    "esocial_eventos",
     "folha_itens",
-    "rubricas_folha"
+    "rubricas_folha",
+    "sst_incidentes"
    ],
    "exports": [
     "afastamentoPDF.ts: gerarAfastamentosPDF",
@@ -113842,7 +113874,7 @@
     "dateLocal.ts: formatDateLocalISO, todayLocalISO, parseDateLocalISO, addDaysLocal, formatCompetenciaLocal, currentCompetenciaLocal",
     "desligamentoExcel.ts: exportarDesligamentosExcel",
     "documentFileType.ts: DocFileKind, DOC_KIND_STYLE, getUrlExtension, getDocumentFileType",
-    "esocialEventosSST.ts: gerarEventosSST",
+    "esocialEventosSST.ts: gerarEventosSST, GerarEventosSSTResultado, gerarEventosSSTDaCompetencia",
     "esocialXmlGenerator.ts: ESocialDados, ESocialXmlParams, gerarXmlESocial",
     "evaluationPDF.ts: gerarPDIPDF",
     "feriasPDF.ts: FeriasKpiStats, FeriasRelatorioFilters, feriasPDF",
@@ -113898,6 +113930,7 @@
     "src/integrations",
     "src/lib",
     "src/mocks",
+    "src/schemas",
     "src/services",
     "src/types"
    ],
@@ -113954,6 +113987,7 @@
     "src/utils/__tests__/desligamentoExcel.test.ts",
     "src/utils/__tests__/esocialEventos.test.ts",
     "src/utils/__tests__/esocialEventosSST.test.ts",
+    "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
     "src/utils/__tests__/esocialXmlGenerator.test.ts",
     "src/utils/__tests__/evaluationPDF.test.ts",
     "src/utils/__tests__/feriasPDF.test.ts",
@@ -113980,8 +114014,7 @@
     "src/utils/__tests__/uploadValidation.test.ts",
     "src/utils/folha/mensagensFechamento.ts",
     "src/utils/folha/pontoIntegracaoUtils.ts",
-    "src/utils/folha/validadorFolha.ts",
-    "src/utils/folha/__tests__/pontoIntegracaoUtils.test.ts"
+    "src/utils/folha/validadorFolha.ts"
    ]
   },
   {
@@ -114021,8 +114054,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 329,
-   "lines": 40842,
+   "files": 331,
+   "lines": 40975,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -114060,6 +114093,7 @@
     "dependentes",
     "desligamentos",
     "documentos",
+    "dp_retention_policy",
     "empresas",
     "emprestimos_consignados",
     "escalas_trabalho",
@@ -114288,7 +114322,7 @@
   {
    "module": "supabase/migrations",
    "files": 1514,
-   "lines": 109160,
+   "lines": 109221,
    "tables": [
     "documentos",
     "pii_access_logs",
@@ -114665,6 +114699,7 @@
      "src/pages/SSTPage.tsx",
      "src/services/automacaoService.ts",
      "src/services/colaboradorDetalhesService.ts",
+     "src/utils/esocialEventosSST.ts",
      "supabase/functions/alertas-dp/index.ts"
     ],
     "update": [
@@ -115182,6 +115217,7 @@
      "src/services/feriasService.ts",
      "src/services/onboardingJornadaService.ts",
      "src/services/pontoService.ts",
+     "src/utils/esocialEventosSST.ts",
      "supabase/functions/adiantamento-salarial/index.ts",
      "supabase/functions/alertas-dp/index.ts",
      "supabase/functions/alertas-preditivos/index.ts",
@@ -115750,6 +115786,11 @@
      "src/hooks/useMcpConfig.ts"
     ]
    },
+   "dp_retention_policy": {
+    "select": [
+     "supabase/functions/admin-retencao-auditoria/index.ts"
+    ]
+   },
    "dp_security_advisors": {
     "select": [
      "src/hooks/useObservabilidadeDp.ts"
@@ -115917,6 +115958,7 @@
      "src/hooks/useResumoComplianceESocial.ts",
      "src/services/esocialService.ts",
      "src/services/medidasDisciplinaresService.ts",
+     "src/utils/esocialEventosSST.ts",
      "supabase/functions/enviar-esocial/index.ts",
      "supabase/functions/metricas/index.ts"
     ],
@@ -117584,7 +117626,8 @@
     "select": [
      "src/components/sst/SSTIncidentesTab.tsx",
      "src/components/sst/SSTKPIs.tsx",
-     "src/hooks/useSSTColaborador.ts"
+     "src/hooks/useSSTColaborador.ts",
+     "src/utils/esocialEventosSST.ts"
     ],
     "ref": [
      "src/pages/SSTPage.tsx"
@@ -118825,6 +118868,18 @@
    "dp_mcp_config_safe": [
     "sensivel"
    ],
+   "dp_retention_policy": [
+    "action",
+    "dry_run",
+    "enabled",
+    "id",
+    "last_run_at",
+    "last_run_count",
+    "notes",
+    "retention_days",
+    "table_name",
+    "target_columns"
+   ],
    "dp_security_advisors": [
     "category",
     "fix_sql",
@@ -118967,12 +119022,17 @@
    ],
    "feedbacks_360_aprovacoes_gestor": [
     "colaborador_id",
-    "decisao"
+    "decisao",
+    "empresa_id"
    ],
    "feedbacks_360_consolidacoes": [
     "ciclo_id",
     "colaborador_id",
+    "empresa_id",
     "status"
+   ],
+   "feedbacks_360_validacoes_potencial": [
+    "empresa_id"
    ],
    "feriados": [
     "data",
@@ -119755,9 +119815,11 @@
    "sst_incidentes": [
     "colaborador_id",
     "data_hora",
+    "descricao",
     "empresa_id",
     "gravidade",
     "id",
+    "local",
     "status",
     "tipo"
    ],
@@ -120718,6 +120780,7 @@
     "scripts/training-images-homolog/homolog.mjs",
     "supabase/functions/OCR/index.ts",
     "supabase/functions/adiantamento-salarial/index.ts",
+    "supabase/functions/admin-retencao-auditoria/index.ts",
     "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/alertas-dp/index.ts",
     "supabase/functions/alertas-preditivos/index.ts",
@@ -120816,6 +120879,7 @@
     "supabase/functions/OCR/index.ts",
     "supabase/functions/_shared/monitor.ts",
     "supabase/functions/adiantamento-salarial/index.ts",
+    "supabase/functions/admin-retencao-auditoria/index.ts",
     "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/admissao-publica/index.ts",
     "supabase/functions/alertas-dp/index.ts",
@@ -120908,6 +120972,7 @@
     "supabase/functions/_shared/monitor.ts",
     "supabase/functions/_shared/ocr.ts",
     "supabase/functions/adiantamento-salarial/index.ts",
+    "supabase/functions/admin-retencao-auditoria/index.ts",
     "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/admissao-publica/index.ts",
     "supabase/functions/alertas-dp/index.ts",
@@ -121199,24 +121264,6 @@
    ],
    "WEBHOOK_SECRET": [
     "supabase/functions/webhook/index.ts"
-   ],
-   "WF_AT": [
-    "scripts/ci/notifica-falha.mjs"
-   ],
-   "WF_BRANCH": [
-    "scripts/ci/notifica-falha.mjs"
-   ],
-   "WF_CONCLUSION": [
-    "scripts/ci/notifica-falha.mjs"
-   ],
-   "WF_NAME": [
-    "scripts/ci/notifica-falha.mjs"
-   ],
-   "WF_SHA": [
-    "scripts/ci/notifica-falha.mjs"
-   ],
-   "WF_URL": [
-    "scripts/ci/notifica-falha.mjs"
    ],
    "XDG_CACHE_HOME": [
     "scripts/autofix/run.mjs"
@@ -122753,7 +122800,6 @@
    "dp_audit_log_2026_12",
    "dp_audit_log_default",
    "dp_mcp_config",
-   "dp_retention_policy",
    "entity_versions",
    "esocial_retornos",
    "evento_destinos",
@@ -123614,6 +123660,14 @@
     "name": "bodySchema",
     "kind": "object",
     "body": "{ empresa_id: z.string().uuid(), colaborador_id: z.string().uuid(), valor_centavos: z.number().int().positive().max(100_000_000), // R$ 1M cap absoluto competencia: z.string().regex(/^\\d{4}-\\d{2}$/, 'Competência deve ser AAAA-MM'), motivo: z.string().max(500).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/admin-retencao-auditoria/index.ts",
+    "name": "CorpoSchema",
+    "kind": "object",
+    "body": "{ acao: z.literal('listar') }",
     "refines": [],
     "chain": []
    },
@@ -130544,6 +130598,10 @@
     "msg": "Nenhum desligamento para exportar"
    },
    {
+    "file": "src/utils/esocialEventosSST.ts",
+    "msg": "Falha ao gerar eventos de SST da competência"
+   },
+   {
     "file": "src/utils/hashSeguro.ts",
     "msg": "Não foi possível calcular a assinatura digital (SHA-256): ${detalhe}"
    },
@@ -131774,6 +131832,10 @@
    {
     "file": "src/main.tsx",
     "text": "guarda de diagnóstico: falhar aqui não pode impedir o app de abrir */"
+   },
+   {
+    "file": "src/vite-env.d.ts",
+    "text": "`undefined` e o modo cai no padrão sem aviso). A regra é: usou → declarou."
    },
    {
     "file": "src/vite-env.d.ts",
@@ -136262,6 +136324,10 @@
    {
     "file": "src/services/avaliacaoService.ts",
     "text": "remove o privilégio e a policy de DELETE em `feedbacks_360`: a regra oficial"
+   },
+   {
+    "file": "src/services/avaliacaoService.ts",
+    "text": "1000 linhas sem erro e quem ficou de fora nunca acha a validação vigente."
    },
    {
     "file": "src/services/avaliacaoService.ts",
@@ -184891,6 +184957,12 @@
     "body": "// Mapeamento de eventos de Saúde e Segurança do Trabalho const eventos = []; if (dados.acidente) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2210', dados: dados.acidente, }) ); } if (dados.exame) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2220', dados: dados.exame, }) ); } if (dados.riscos) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2240', dados: dados.riscos, }) ); } return eventos;"
    },
    {
+    "file": "src/utils/esocialEventosSST.ts",
+    "name": "gerarEventosSSTDaCompetencia",
+    "params": "empresaId: string, competencia: string",
+    "body": "try { const { inicio, fim } = intervaloCompetencia(competencia); const resultado: GerarEventosSSTResultado = { criados: 0, pulados: 0, invalidos: 0, erros: 0 }; const { data: incidentes, error: incErro } = await supabase .from('sst_incidentes') .select('id, colaborador_id, data_hora, tipo, local, descricao') .eq('empresa_id', empresaId) .gte('data_hora', inicio) .lt('data_hora', fim); if (incErro) throw incErro; const { data: asos, error: asoErro } = await supabase .from('asos') .select('id, col …"
+   },
+   {
     "file": "src/utils/esocialXmlGenerator.ts",
     "name": "gerarXmlESocial",
     "params": "{ tipo, dados, empresa, ambiente = '2' }: ESocialXmlParams",
@@ -206370,7 +206442,7 @@
    },
    {
     "file": "src/components/__tests__/TooltipGraficoRegua.test.tsx",
-    "name": "todos os gráficos usam a régua (34 tooltips, nenhum primitivo cru)"
+    "name": "todos os gráficos usam a régua (35 tooltips, nenhum primitivo cru)"
    },
    {
     "file": "src/components/__tests__/TooltipGraficoRegua.test.tsx",
@@ -209407,6 +209479,26 @@
    {
     "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
     "name": "sem empresa ativa não chama a função"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx",
+    "name": "RetencaoAuditoriaPanel"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx",
+    "name": "lista as políticas com prazo, ação e status"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx",
+    "name": "leitura que falhou aparece como erro, nunca como "
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx",
+    "name": "sem nenhuma política, a tabela diz isso explicitamente"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx",
+    "name": "quem não é admin vê o motivo e nenhuma consulta é disparada"
    },
    {
     "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
@@ -215201,6 +215293,18 @@
     "name": "reports mixed real and simulated batch outcomes explicitly"
    },
    {
+    "file": "src/hooks/__tests__/useESocial.test.ts",
+    "name": "gerarEventosSST chama o gerador de SST da competência e avisa o resultado"
+   },
+   {
+    "file": "src/hooks/__tests__/useESocial.test.ts",
+    "name": "gerarEventosSST avisa quando a competência não tem acidente nem ASO"
+   },
+   {
+    "file": "src/hooks/__tests__/useESocial.test.ts",
+    "name": "gerarEventosSST encaminha a falha para handleServerError"
+   },
+   {
     "file": "src/hooks/__tests__/useEmpresaTabSync.test.tsx",
     "name": "useEmpresaTabSync (QA 318)"
    },
@@ -220073,6 +220177,26 @@
     "name": "null quando o telefone não serve"
    },
    {
+    "file": "src/mocks/__tests__/harnessDemoDesligado.test.ts",
+    "name": "harness de demonstração"
+   },
+   {
+    "file": "src/mocks/__tests__/harnessDemoDesligado.test.ts",
+    "name": "fica desligado sob o Vitest"
+   },
+   {
+    "file": "src/mocks/__tests__/harnessDemoDesligado.test.ts",
+    "name": "gestaoMockFetch delega ao fetch original quando desligado"
+   },
+   {
+    "file": "src/mocks/__tests__/harnessDemoDesligado.test.ts",
+    "name": "layoutMockFetch delega ao fetch original quando desligado"
+   },
+   {
+    "file": "src/mocks/__tests__/harnessDemoDesligado.test.ts",
+    "name": "a escrita continua passando pelo fetch original quando desligado"
+   },
+   {
     "file": "src/mocks/__tests__/layoutMockAjustes.test.ts",
     "name": "vitrine de solicitações de ajuste"
    },
@@ -220835,6 +220959,14 @@
    {
     "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
     "name": "avisa quando não há folha aberta na empresa"
+   },
+   {
+    "file": "src/pages/__tests__/ESocialPageBotaoSST.test.tsx",
+    "name": "ESocialPage — botão de eventos de SST"
+   },
+   {
+    "file": "src/pages/__tests__/ESocialPageBotaoSST.test.tsx",
+    "name": "mostra o botão na Central eSocial e dispara a geração com a competência selecionada"
    },
    {
     "file": "src/pages/__tests__/EmpresaFormPage.test.tsx",
@@ -224363,6 +224495,14 @@
    {
     "file": "src/services/__tests__/avaliacaoService.test.ts",
     "name": "avisa quando nada foi apagado (RLS recusou)"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoServicePaginacaoNineBox.test.ts",
+    "name": "avaliacaoService · leituras do Nine-Box são paginadas"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoServicePaginacaoNineBox.test.ts",
+    "name": "lê as duas páginas nas quatro fontes em vez de parar no teto do PostgREST"
    },
    {
     "file": "src/services/__tests__/backupService.test.ts",
@@ -234407,6 +234547,38 @@
    {
     "file": "src/utils/__tests__/esocialEventosSST.test.ts",
     "name": "skips absent fields without calling criarEvento"
+   },
+   {
+    "file": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+    "name": "gerarEventosSSTDaCompetencia"
+   },
+   {
+    "file": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+    "name": "não cria nada quando a competência não tem acidente nem ASO"
+   },
+   {
+    "file": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+    "name": "gera S-2210 a partir de acidente registrado, com data e hora do incidente"
+   },
+   {
+    "file": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+    "name": "não emite CAT para quase-acidente"
+   },
+   {
+    "file": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+    "name": "gera S-2220 do ASO traduzindo tipo e resultado para a Tabela 27"
+   },
+   {
+    "file": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+    "name": "pula o registro cujo evento já existe na competência"
+   },
+   {
+    "file": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+    "name": "conta como inválido o registro sem CPF do colaborador"
+   },
+   {
+    "file": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+    "name": "cobre a virada de ano no intervalo da competência"
    },
    {
     "file": "src/utils/__tests__/esocialXmlGenerator.test.ts",
@@ -279885,6 +280057,7 @@
    "scripts/training-images-local/edge-http-test.mjs",
    "scripts/training-images-local/rls.test.sql",
    "src/components/lgpd/AlertasPiiPanel.tsx",
+   "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
    "src/components/usuarios/BloqueiosLoginCard.tsx",
    "src/hooks/__tests__/useBruteForceProtection.test.ts",
    "src/hooks/useAcessoBancarioAuditoria.ts",
@@ -279918,6 +280091,7 @@
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/adiantamento-salarial/index.ts",
+   "supabase/functions/admin-retencao-auditoria/index.ts",
    "supabase/functions/admin-usuarios/index.ts",
    "supabase/functions/admissao-publica/index.ts",
    "supabase/functions/alertas-dp/index.ts",
@@ -302467,11 +302641,8 @@
   },
   "e2e/authenticated/premiacoes-auditoria.spec.ts": {
    "path": "e2e/authenticated/premiacoes-auditoria.spec.ts",
-   "lines": 73,
+   "lines": 72,
    "is_test": true,
-   "rule_comments": [
-    "A composição antiga saiu da aba; os cards continuam existindo apenas nas"
-   ],
    "temporal": [
     "await expect(page.locator('[data-testid=\"auditoria-evento\"]').first()).toBeVisible({ timeout: 20_000 });"
    ],
@@ -305551,7 +305722,7 @@
   },
   "scripts/audit-secdef-authz.mjs": {
    "path": "scripts/audit-secdef-authz.mjs",
-   "lines": 281,
+   "lines": 289,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -307172,17 +307343,28 @@
   },
   "scripts/ci/notifica-falha.mjs": {
    "path": "scripts/ci/notifica-falha.mjs",
-   "lines": 57,
-   "env": [
-    "REPO",
-    "WF_AT",
-    "WF_BRANCH",
-    "WF_CONCLUSION",
-    "WF_NAME",
-    "WF_SHA",
-    "WF_URL"
+   "lines": 85,
+   "exports": [
+    "function tratarRun"
    ],
-   "doc": "!/usr/bin/env node Glue: lê o contexto do workflow_run via env vars e chama abrirOuRotacionar de issue-rotativa.mjs. Chamado por notifica-falha-main.yml. Corrige dois bugs do github-script inline que substituiu: 1. listForRepo sem paginação (default 30) → perdia issues em repos com muita atividade 2 …"
+   "env": [
+    "REPO"
+   ],
+   "params": [
+    {
+     "name": "LABEL",
+     "value": "'falha-main'"
+    },
+    {
+     "name": "MAX_DUPLICADAS",
+     "value": "20"
+    }
+   ],
+   "doc": "!/usr/bin/env node Glue: lê o contexto do workflow_run via env vars e mantém a issue [falha-main] (abre/rotaciona via issue-rotativa.mjs e fecha quando o workflow volta a passar). Chamado por notifica-falha-main.yml. Corrige dois bugs do github-script inline que substituiu: 1. listForRepo sem pagina …"
+  },
+  "scripts/ci/notifica-falha.unit.mjs": {
+   "path": "scripts/ci/notifica-falha.unit.mjs",
+   "lines": 58
   },
   "scripts/ci/resumo-testes.mjs": {
    "path": "scripts/ci/resumo-testes.mjs",
@@ -310271,8 +310453,9 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 22,
+   "lines": 72,
    "rule_comments": [
+    "`undefined` e o modo cai no padrão sem aviso). A regra é: usou → declarou.",
     "* 'true' somente se o provider Google estiver habilitado no Supabase Auth. */"
    ],
    "doc": "V15-234: src/vite-env.d.ts / <reference types=\"vite/client\" /> / <reference types=\"vitest/globals\" />"
@@ -315244,7 +315427,7 @@
   },
   "src/components/__tests__/GestaoPontoAnalytics.test.tsx": {
    "path": "src/components/__tests__/GestaoPontoAnalytics.test.tsx",
-   "lines": 124,
+   "lines": 126,
    "is_test": true,
    "tests": [
     "GestaoPontoAnalytics",
@@ -318518,7 +318701,7 @@
     "régua CSS e adesão de todos os gráficos",
     "o fade é só opacidade: 150ms, ease-out, sem transform",
     "prefers-reduced-motion desliga o fade do tooltip de gráfico",
-    "todos os gráficos usam a régua (34 tooltips, nenhum primitivo cru)",
+    "todos os gráficos usam a régua (35 tooltips, nenhum primitivo cru)",
     "quem usa conteúdo próprio declara a mesma entrada (só opacidade)",
     "conteúdo de rosca compartilhado (Composição do Passivo + Distribuição de Status)",
     "mostra ",
@@ -331077,6 +331260,14 @@
    ],
    "uses_service_role": true
   },
+  "src/components/lgpd/RetencaoAuditoriaPanel.tsx": {
+   "path": "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
+   "lines": 140,
+   "exports": [
+    "function RetencaoAuditoriaPanel"
+   ],
+   "uses_service_role": true
+  },
   "src/components/lgpd/RetencaoLogsPanel.tsx": {
    "path": "src/components/lgpd/RetencaoLogsPanel.tsx",
    "lines": 278,
@@ -331176,6 +331367,23 @@
     "avisa quando não há alerta",
     "mostra estado de erro quando a função falha",
     "sem empresa ativa não chama a função"
+   ]
+  },
+  "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx": {
+   "path": "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx",
+   "lines": 114,
+   "is_test": true,
+   "rule_comments": [
+    "* Cobre: a lista com prazo, ação, status (ligada/desligada, simulação) e",
+    "última execução; erro de leitura que NÃO pode virar \"nenhuma política\"; e a"
+   ],
+   "doc": "Testes da tela de retenção automática do log de auditoria. Cobre: a lista com prazo, ação, status (ligada/desligada, simulação) e última execução; erro de leitura que NÃO pode virar \"nenhuma política\"; e a tela de quem não é admin, que também não dispara a consulta.",
+   "tests": [
+    "RetencaoAuditoriaPanel",
+    "lista as políticas com prazo, ação e status",
+    "leitura que falhou aparece como erro, nunca como ",
+    "sem nenhuma política, a tabela diz isso explicitamente",
+    "quem não é admin vê o motivo e nenhuma consulta é disparada"
    ]
   },
   "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx": {
@@ -344212,7 +344420,7 @@
   },
   "src/hooks/useESocial.ts": {
    "path": "src/hooks/useESocial.ts",
-   "lines": 172,
+   "lines": 194,
    "exports": [
     "function useESocial"
    ],
@@ -347502,7 +347710,7 @@
   },
   "src/hooks/__tests__/useCalculoFeriasPreview.test.ts": {
    "path": "src/hooks/__tests__/useCalculoFeriasPreview.test.ts",
-   "lines": 80,
+   "lines": 81,
    "is_test": true,
    "errors": [
     "calc error"
@@ -347975,7 +348183,7 @@
   },
   "src/hooks/__tests__/useESocial.test.ts": {
    "path": "src/hooks/__tests__/useESocial.test.ts",
-   "lines": 193,
+   "lines": 236,
    "is_test": true,
    "rule_comments": [
     "Item esocial-fi-0387: só a linha clicada deve reagir, e o lote precisa"
@@ -347991,7 +348199,10 @@
     "expoe o id do evento em envio e nao confunde com a geracao",
     "enviandoLote fica verdadeiro durante o lote",
     "does not claim a simulated batch was sent to the Government",
-    "reports mixed real and simulated batch outcomes explicitly"
+    "reports mixed real and simulated batch outcomes explicitly",
+    "gerarEventosSST chama o gerador de SST da competência e avisa o resultado",
+    "gerarEventosSST avisa quando a competência não tem acidente nem ASO",
+    "gerarEventosSST encaminha a falha para handleServerError"
    ]
   },
   "src/hooks/__tests__/useEmpresaTabSync.test.tsx": {
@@ -349818,7 +350029,7 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 571,
+   "lines": 582,
    "exports": [
     "const supabaseBase",
     "function fetchWithRetry",
@@ -352536,6 +352747,19 @@
     "no modo demonstração. Estes registros alimentam SOMENTE a coluna Participantes",
     "* Participação por CURSO — alimenta SOMENTE os cards do Catálogo (avatares,",
     "Devolve `true` quando a ação deve ser ABORTADA, então o chamador só precisa de"
+   ]
+  },
+  "src/mocks/__tests__/harnessDemoDesligado.test.ts": {
+   "path": "src/mocks/__tests__/harnessDemoDesligado.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "doc": "Prova que o harness de demonstração ligado em `src/integrations/supabase/client.ts` é inerte fora de dev com opt-in: sob o Vitest (`MODE === 'test'`) os dois gates ficam desligados e cada wrapper devolve o fetch original sem tocar na requisição.",
+   "tests": [
+    "harness de demonstração",
+    "fica desligado sob o Vitest",
+    "gestaoMockFetch delega ao fetch original quando desligado",
+    "layoutMockFetch delega ao fetch original quando desligado",
+    "a escrita continua passando pelo fetch original quando desligado"
    ]
   },
   "src/mocks/__tests__/layoutMockAjustes.test.ts": {
@@ -356784,7 +357008,7 @@
   },
   "src/pages/ESocialPage.tsx": {
    "path": "src/pages/ESocialPage.tsx",
-   "lines": 805,
+   "lines": 829,
    "exports": [
     "function ESocialPage"
    ],
@@ -357527,7 +357751,7 @@
   },
   "src/pages/LGPDPage.tsx": {
    "path": "src/pages/LGPDPage.tsx",
-   "lines": 786,
+   "lines": 790,
    "exports": [
     "function LGPDPage"
    ],
@@ -360552,6 +360776,15 @@
     "avisa quando não há folha aberta na empresa"
    ]
   },
+  "src/pages/__tests__/ESocialPageBotaoSST.test.tsx": {
+   "path": "src/pages/__tests__/ESocialPageBotaoSST.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "tests": [
+    "ESocialPage — botão de eventos de SST",
+    "mostra o botão na Central eSocial e dispara a geração com a competência selecionada"
+   ]
+  },
   "src/pages/__tests__/EmpresaFormPage.test.tsx": {
    "path": "src/pages/__tests__/EmpresaFormPage.test.tsx",
    "lines": 34,
@@ -360990,7 +361223,7 @@
   },
   "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx": {
    "path": "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx",
-   "lines": 123,
+   "lines": 149,
    "is_test": true,
    "tests": [
     "RecrutamentoPage — formulário de vaga completo",
@@ -363578,7 +363811,7 @@
   },
   "src/services/avaliacaoService.ts": {
    "path": "src/services/avaliacaoService.ts",
-   "lines": 690,
+   "lines": 702,
    "exports": [
     "type CompetenciaNova",
     "const avaliacaoService"
@@ -363681,6 +363914,9 @@
     "feedbacks_360": [
      "empresa_id"
     ],
+    "feedbacks_360_validacoes_potencial": [
+     "empresa_id"
+    ],
     "vw_feedbacks_360_versao": [
      "ciclo_id",
      "empresa_id",
@@ -363689,6 +363925,12 @@
      "status",
      "tipo",
      "versao_avaliacao"
+    ],
+    "feedbacks_360_consolidacoes": [
+     "empresa_id"
+    ],
+    "feedbacks_360_aprovacoes_gestor": [
+     "empresa_id"
     ],
     "v_colaboradores_pii_projetada": [
      "empresa_id",
@@ -363734,6 +363976,7 @@
     "sucesso sem permissão e mantém a UI e o serviço com a mesma regra.",
     "(reaproveitado apenas em retentativa).",
     "remove o privilégio e a policy de DELETE em `feedbacks_360`: a regra oficial",
+    "1000 linhas sem erro e quem ficou de fora nunca acha a validação vigente.",
     "avaliados eram 80 RPCs por ciclo. Esta faz uma chamada só. A regra não",
     "A RPC só devolve id existente; quem não voltou não tem permissão."
    ],
@@ -366202,7 +366445,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 819,
+   "lines": 843,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -366220,6 +366463,7 @@
     "type EstadoRotinaManutencao",
     "type EstadoManutencao",
     "type ResultadoRotinaManutencao",
+    "type PoliticaRetencaoAuditoriaEdge",
     "type LinhaAcessoBancarioEdge",
     "type LinhaNineboxEdge",
     "const edgeFunctionsService"
@@ -369909,6 +370153,24 @@
     "avaliacaoService.excluirCompetencia",
     "deletes competencia by id",
     "avisa quando nada foi apagado (RLS recusou)"
+   ]
+  },
+  "src/services/__tests__/avaliacaoServicePaginacaoNineBox.test.ts": {
+   "path": "src/services/__tests__/avaliacaoServicePaginacaoNineBox.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TETO",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "* As listas de versão, consolidação, aprovação do gestor e validação do"
+   ],
+   "tests": [
+    "avaliacaoService · leituras do Nine-Box são paginadas",
+    "lê as duas páginas nas quatro fontes em vez de parar no teto do PostgREST"
    ]
   },
   "src/services/__tests__/backupService.test.ts": {
@@ -375725,15 +375987,75 @@
   },
   "src/utils/esocialEventosSST.ts": {
    "path": "src/utils/esocialEventosSST.ts",
-   "lines": 44,
+   "lines": 265,
    "exports": [
-    "function gerarEventosSST"
+    "function gerarEventosSST",
+    "interface GerarEventosSSTResultado",
+    "function gerarEventosSSTDaCompetencia"
+   ],
+   "tables": [
+    {
+     "table": "colaboradores",
+     "op": "select"
+    },
+    {
+     "table": "esocial_eventos",
+     "op": "select"
+    },
+    {
+     "table": "sst_incidentes",
+     "op": "select"
+    },
+    {
+     "table": "asos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "colaboradores": [
+     "cpf",
+     "id"
+    ],
+    "esocial_eventos": [
+     "competencia",
+     "dados",
+     "empresa_id",
+     "id",
+     "tipo_evento"
+    ],
+    "sst_incidentes": [
+     "colaborador_id",
+     "data_hora",
+     "descricao",
+     "empresa_id",
+     "id",
+     "local",
+     "tipo"
+    ],
+    "asos": [
+     "colaborador_id",
+     "data_exame",
+     "empresa_id",
+     "id",
+     "medico_crm",
+     "medico_nome",
+     "resultado",
+     "tipo"
+    ]
+   },
+   "errors": [
+    "Falha ao gerar eventos de SST da competência"
    ],
    "calc_fns": [
     {
      "name": "gerarEventosSST",
      "params": "empresaId: string, dados: { acidente?: PayloadEvento; exame?: PayloadEvento; riscos?: PayloadEvento }",
      "body": "// Mapeamento de eventos de Saúde e Segurança do Trabalho const eventos = []; if (dados.acidente) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2210', dados: dados.acidente, }) ); } if (dados.exame) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2220', dados: dados.exame, }) ); } if (dados.riscos) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2240', dados: dados.riscos, }) ); } return eventos;"
+    },
+    {
+     "name": "gerarEventosSSTDaCompetencia",
+     "params": "empresaId: string, competencia: string",
+     "body": "try { const { inicio, fim } = intervaloCompetencia(competencia); const resultado: GerarEventosSSTResultado = { criados: 0, pulados: 0, invalidos: 0, erros: 0 }; const { data: incidentes, error: incErro } = await supabase .from('sst_incidentes') .select('id, colaborador_id, data_hora, tipo, local, descricao') .eq('empresa_id', empresaId) .gte('data_hora', inicio) .lt('data_hora', fim); if (incErro) throw incErro; const { data: asos, error: asoErro } = await supabase .from('asos') .select('id, col …"
     }
    ]
   },
@@ -376894,6 +377216,30 @@
     "creates S-2240 event when riscos is present",
     "creates all three events when all dados present",
     "skips absent fields without calling criarEvento"
+   ]
+  },
+  "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts": {
+   "path": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+   "lines": 167,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada: ${t}"
+   ],
+   "params": [
+    {
+     "name": "CPF",
+     "value": "'52998224725'"
+    }
+   ],
+   "tests": [
+    "gerarEventosSSTDaCompetencia",
+    "não cria nada quando a competência não tem acidente nem ASO",
+    "gera S-2210 a partir de acidente registrado, com data e hora do incidente",
+    "não emite CAT para quase-acidente",
+    "gera S-2220 do ASO traduzindo tipo e resultado para a Tabela 27",
+    "pula o registro cujo evento já existe na competência",
+    "conta como inválido o registro sem CPF do colaborador",
+    "cobre a virada de ano no intervalo da competência"
    ]
   },
   "src/utils/__tests__/esocialXmlGenerator.test.ts": {
@@ -380658,6 +381004,54 @@
     "* acima de 30% cai no teto.",
     "// RN-15 (regra do dono): vale/adiantamento salarial de até 30% do salário,"
    ]
+  },
+  "supabase/functions/admin-retencao-auditoria/contract_test.ts": {
+   "path": "supabase/functions/admin-retencao-auditoria/contract_test.ts",
+   "lines": 27,
+   "doc": "Contrato de borda: o corpo aceito pela função é só `{ acao: 'listar' }`, sem campo extra (.strict()) e sem outro valor de `acao` — exercitado direto no schema, sem rede e sem banco (mesmo padrão de admissao-publica/contract_test.ts e webhook/contract_test.ts)."
+  },
+  "supabase/functions/admin-retencao-auditoria/index.ts": {
+   "path": "supabase/functions/admin-retencao-auditoria/index.ts",
+   "lines": 106,
+   "exports": [
+    "const CorpoSchema",
+    "function handler"
+   ],
+   "tables": [
+    {
+     "table": "dp_retention_policy",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "dp_retention_policy": [
+     "action",
+     "dry_run",
+     "enabled",
+     "id",
+     "last_run_at",
+     "last_run_count",
+     "notes",
+     "retention_days",
+     "table_name",
+     "target_columns"
+    ]
+   },
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "zod": [
+    {
+     "name": "CorpoSchema",
+     "kind": "object",
+     "body": "{ acao: z.literal('listar') }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/admin-usuarios/index.ts": {
    "path": "supabase/functions/admin-usuarios/index.ts",
@@ -397237,7 +397631,7 @@
   },
   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql": {
    "path": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
-   "lines": 37,
+   "lines": 94,
    "uses_service_role": true
   },
   "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql": {
@@ -397379,7 +397773,7 @@
   },
   "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql": {
    "path": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql",
-   "lines": 74
+   "lines": 78
   },
   "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.verify.sql": {
    "path": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.verify.sql",
@@ -397858,10 +398252,204 @@
   }
  },
  "git": {
-  "sha": "f254eeb607ef6c926290ccd1a6c7a3ca1ae0ec8a",
+  "sha": "9698b05dfd0ba492644271965d1c95d85da785e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9698b05",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(governanca): guard do perimetro passa a usar o secret dedicado e fecha 292/299 por medicao (#1561)",
+    "files": [
+     ".github/workflows/settings-guard.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "01d7d45",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(qa): .env.example sem base relativa de Functions e gate do environment Production (etapas 101-102) (#1559)",
+    "files": [
+     ".env.example",
+     ".github/workflows/canonical-edge-functions.yml",
+     "docs/agentes/arquitetura.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "290d308",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "ci(security): scorecard duplicado sai do job obrigatorio (etapa 297) (#1558)",
+    "files": [
+     ".github/workflows/security.yml",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
+   {
+    "sha": "1b6f0c2",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): notificador fecha a issue quando volta a passar e ignora cancelamento superado (#1565)",
+    "files": [
+     ".github/workflows/notifica-falha-main.yml",
+     "scripts/automation.config.json",
+     "scripts/ci/README.md",
+     "scripts/ci/notifica-falha.mjs",
+     "scripts/ci/notifica-falha.unit.mjs"
+    ]
+   },
+   {
+    "sha": "c9c452e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat: liga geração de eventos de SST (S-2210/S-2220) na Central eSocial (#1577)",
+    "files": [
+     "src/hooks/__tests__/useESocial.test.ts",
+     "src/hooks/useESocial.ts",
+     "src/pages/ESocialPage.tsx",
+     "src/pages/__tests__/ESocialPageBotaoSST.test.tsx",
+     "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
+     "src/utils/esocialEventosSST.ts"
+    ]
+   },
+   {
+    "sha": "56dd451",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): tela da retencao automatica do log de auditoria (#1575)",
+    "files": [
+     "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
+     "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx",
+     "src/pages/LGPDPage.tsx",
+     "src/services/edgeFunctionsService.ts",
+     "supabase/config.toml",
+     "supabase/functions/admin-retencao-auditoria/contract_test.ts",
+     "supabase/functions/admin-retencao-auditoria/index.ts"
+    ]
+   },
+   {
+    "sha": "cd9bef7",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(qa): audita os 1065 commits inalcancaveis e prova que nao ha trabalho sem ref (#1599)",
+    "files": [
+     "docs/qa/AUDITORIA-BRANCHES.md"
+    ]
+   },
+   {
+    "sha": "2fd383d",
+    "date": "2026-12-14",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#1567)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/funcionalidades.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
+   {
+    "sha": "da37cd6",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(automacao): registra os 3 scripts orfaos que deixavam o gate Contratos da automacao local vermelho (#1576)",
+    "files": [
+     "scripts/automation.config.json"
+    ]
+   },
+   {
+    "sha": "5f74b33",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): gate SECURITY DEFINER ignora funcoes de gatilho (#1598)",
+    "files": [
+     "scripts/audit-secdef-authz.mjs"
+    ]
+   },
+   {
+    "sha": "32aa86b",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(types): declara no vite-env.d.ts toda VITE_* usada em src (#1601)",
+    "files": [
+     "src/vite-env.d.ts"
+    ]
+   },
+   {
+    "sha": "50bf1e1",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ninebox): pagina as quatro leituras que alimentam o motor (#1600)",
+    "files": [
+     "src/services/__tests__/avaliacaoServicePaginacaoNineBox.test.ts",
+     "src/services/avaliacaoService.ts"
+    ]
+   },
+   {
+    "sha": "c4e6cb0",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: sidecar de verificacao da replay do rate limit atomico (#1604)",
+    "files": [
+     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql"
+    ]
+   },
+   {
+    "sha": "0940054",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): levantamento exaustivo por area, 65 itens (14/12) (#1603)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/00-resumo.md",
+     "docs/auditoria/atualizacao-2026-12-14/itens-por-area.csv"
+    ]
+   },
+   {
+    "sha": "d2a5e40",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): o que falta no sistema em 14/12 — 163 pendências com evidência (#1584)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/README.md",
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
+     "docs/auditoria/atualizacao-2026-12-14/orfaos.md"
+    ]
+   },
+   {
+    "sha": "05e2fb5",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(demo): liga os harness de demonstracao ao cliente Supabase (#1585)",
+    "files": [
+     "src/integrations/supabase/client.ts",
+     "src/mocks/__tests__/harnessDemoDesligado.test.ts"
+    ]
+   },
+   {
+    "sha": "e317a61",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: anota os DROPs idempotentes da migration de self-service (#1582)",
+    "files": [
+     "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
+    ]
+   },
+   {
+    "sha": "bf32d3b",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "test: teste de nova vaga e E2E de premiações acompanham a tela atual (main vermelha) (#1563)",
+    "files": [
+     "e2e/authenticated/premiacoes-auditoria.spec.ts",
+     "src/components/__tests__/GestaoPontoAnalytics.test.tsx",
+     "src/components/__tests__/TooltipGraficoRegua.test.tsx",
+     "src/hooks/__tests__/useCalculoFeriasPreview.test.ts",
+     "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx"
+    ]
+   },
    {
     "sha": "f254eeb",
     "date": "2026-12-14",
@@ -398004,258 +398592,39 @@
      "supabase/migrations/20261214130000_profiles_guard_invoker.sql",
      "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql"
     ]
-   },
-   {
-    "sha": "a79165c",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: colaborador volta a ver o proprio holerite, exames e desligamento (#1553)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
-     "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql",
-     "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.verify.sql"
-    ]
-   },
-   {
-    "sha": "bea29b6",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: publica no Realtime as tabelas que a aplicacao assina (#1545)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.sql",
-     "supabase/migrations/20261214090000_realtime_publicar_tabelas_assinadas.verify.sql"
-    ]
-   },
-   {
-    "sha": "1a959ed",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "scripts/audit-required-checks.mjs"
-    ]
-   },
-   {
-    "sha": "f849884",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)",
-    "files": [
-     "scripts/ci/sla-code-scanning.mjs",
-     "scripts/ci/sla-code-scanning.unit.mjs"
-    ]
-   },
-   {
-    "sha": "57c15ed",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)",
-    "files": [
-     "docs/auditoria/RESGATE_ORFAOS_2026-12-13.md",
-     "src/components/animate-ui/components/animate/tabs.tsx",
-     "src/components/dashboard/SystemStatusCard.tsx",
-     "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
-     "src/components/ui/use-toast.ts",
-     "src/mocks/admissoesMock.ts",
-     "src/mocks/auditoriaMock.ts",
-     "src/mocks/calculadoraRescisaoMock.ts",
-     "src/mocks/dashboardMockData.ts",
-     "src/mocks/desligamentosMock.ts",
-     "src/mocks/feriasPeriodosAquisitivosMock.ts",
-     "src/mocks/recrutamentoMock.ts",
-     "src/pages/__MeasureTestPage.tsx",
-     "src/pages/__tests__/AdmissoesConsolidacao.test.tsx",
-     "src/pages/__tests__/RecrutamentoTablist.test.tsx",
-     "src/schemas/ponto.ts",
-     "src/tests/validateBridgeContract.ts",
-     "src/types/api.ts",
-     "src/types/result.ts",
-     "src/validators/esocialValidators.ts"
-    ]
-   },
-   {
-    "sha": "e57e0f4",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore: remove extracao abandonada do formulario de rescisao (#1542)",
-    "files": [
-     "docs/auditoria/RESGATE_ORFAOS_2026-12-13.md",
-     "src/components/__tests__/FormularioRescisao.test.tsx",
-     "src/components/calculadoraRescisao/FormularioRescisao.tsx"
-    ]
-   },
-   {
-    "sha": "237c8d4",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore: remove 11 orfaos superados e documenta a prova (#1540)",
-    "files": [
-     "docs/auditoria/RESGATE_ORFAOS_2026-12-13.md",
-     "src/components/__tests__/QuickActionsMenu.test.tsx",
-     "src/components/admissoes/ChipFiltroAuditoria.tsx",
-     "src/components/colaborador-detalhes/CampoInfo.tsx",
-     "src/components/dashboard/AlertasProximasCard.tsx",
-     "src/components/dashboard/QuickActionsMenu.tsx",
-     "src/components/dashboard/SaudeResumoCard.tsx",
-     "src/components/ui/data-table.tsx",
-     "src/components/ui/form.tsx",
-     "src/components/ui/masked-input.tsx",
-     "src/components/ui/page-header.tsx",
-     "src/components/ui/sidebar.tsx"
-    ]
-   },
-   {
-    "sha": "89d800f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(colaborador): monta o detalhe de Compliance no dossie (#1538)",
-    "files": [
-     "src/components/colaborador-detalhes/index.ts",
-     "src/pages/ColaboradorDetalhesPage.tsx",
-     "src/pages/__tests__/ColaboradorDetalhesAbas.test.tsx"
-    ]
-   },
-   {
-    "sha": "f475c8f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(obrigacoes): liga painel de conciliacao do FGTS Digital com dados reais (#1536)",
-    "files": [
-     "src/components/__tests__/FGTSDigitalDashboard.test.tsx",
-     "src/components/folha/FGTSDigitalDashboard.tsx",
-     "src/pages/ObrigacoesFiscaisPage.tsx"
-    ]
-   },
-   {
-    "sha": "4953eba",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(ponto): atalhos dos cards consomem o mapa ACOES_CARDS_PONTO (#1533)",
-    "files": [
-     "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
-     "src/components/__tests__/PontoAcoesCards.test.tsx",
-     "src/components/ponto/PontoBancoHorasCard.tsx",
-     "src/components/ponto/PontoHorasSemanaCard.tsx",
-     "src/components/ponto/PontoUltimasBatidasCard.tsx",
-     "src/pages/PontoPage.tsx"
-    ]
-   },
-   {
-    "sha": "fee53b5",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(ferias): liga o keyset pagination do calendario e corrige o cursor de producao (#1532)",
-    "files": [
-     "src/components/__tests__/CalendarioFerias.test.tsx",
-     "src/components/ferias/CalendarioFerias.tsx",
-     "src/hooks/__tests__/useFeriasCursor.test.tsx",
-     "src/hooks/useFeriasCursor.ts",
-     "src/services/__tests__/feriasService.test.ts",
-     "src/services/feriasService.ts",
-     "src/types/__tests__/pagination.test.ts",
-     "src/types/pagination.ts"
-    ]
-   },
-   {
-    "sha": "3fbfcd8",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(ferias): preview do calculo em tempo real no formulario de solicitacao (#1531)",
-    "files": [
-     "src/components/__tests__/FeriasForm.test.tsx",
-     "src/components/ferias/FeriasForm.tsx",
-     "src/hooks/useCalculoFeriasPreview.ts"
-    ]
-   },
-   {
-    "sha": "25b12ef",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(ponto): dica do fluxo de entradas em uso no grafico de horario (#1530)",
-    "files": [
-     "src/components/ponto/GestaoPontoAnalytics.tsx",
-     "src/components/ponto/PontoFluxoEntradasDica.tsx",
-     "src/components/ponto/__tests__/DicaFluxoEntradas.test.tsx"
-    ]
-   },
-   {
-    "sha": "30d055b",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(recrutamento): funil usa a coreografia de analyticsFunilAnimacao (#1529)",
-    "files": [
-     "src/components/recrutamento/AnalyticsFunil.tsx",
-     "src/components/recrutamento/__tests__/AnalyticsFunil.test.tsx"
-    ]
-   },
-   {
-    "sha": "655cfb2",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat: card Hoje mostra as quatro etapas do dia com a paleta propria (#1528)",
-    "files": [
-     "src/components/ponto/PontoJornadaEtapas.tsx",
-     "src/components/ponto/PontoTodayCard.tsx",
-     "src/components/ponto/__tests__/PontoJornadaEtapas.test.tsx"
-    ]
-   },
-   {
-    "sha": "a64b28a",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat: card de KPI do recrutamento usa o componente único de variação (#1527)",
-    "files": [
-     "src/components/recrutamento/AnalyticsRecrutamento.tsx",
-     "src/components/recrutamento/__tests__/AnalyticsRecrutamento.test.tsx"
-    ]
-   },
-   {
-    "sha": "adce4d7",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(ponto): liga o card Horas Trabalhadas, que existia sem tela (#1526)",
-    "files": [
-     "src/pages/PontoPage.tsx",
-     "src/pages/__tests__/PontoPage.horasSemana.test.tsx"
-    ]
-   },
-   {
-    "sha": "c7f5987",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(qa): etapa 229 elege audit_log_unified como trilha canonica de auditoria (#1511)",
-    "files": [
-     "docs/agentes/decisoes-e-gaps.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".github/workflows/canonical-migrations.yml",
-    6
+    "docs/qa/05-PROGRESSO.md",
+    5
    ],
    [
     "docs/qa/AUDITORIA-BRANCHES.md",
+    5
+   ],
+   [
+    ".github/workflows/canonical-migrations.yml",
     4
    ],
    [
     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
-    4
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    4
-   ],
-   [
-    "docs/auditoria/RESGATE_ORFAOS_2026-12-13.md",
     3
    ],
    [
-    "src/hooks/useFeriasCursor.ts",
+    ".github/workflows/security.yml",
+    2
+   ],
+   [
+    ".github/workflows/notifica-falha-main.yml",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
+    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
     2
    ],
    [
@@ -398271,47 +398640,39 @@
     2
    ],
    [
-    "src/pages/PontoPage.tsx",
-    2
-   ],
-   [
-    "scripts/audit-rls-tenant-open.mjs",
+    ".github/workflows/settings-guard.yml",
     1
    ],
    [
-    "scripts/tests/audit-rls-tenant-open.test.mjs",
+    ".env.example",
     1
    ],
    [
-    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+    ".github/workflows/canonical-edge-functions.yml",
     1
    ],
    [
-    ".github/workflows/automation-local.yml",
+    "docs/agentes/arquitetura.md",
     1
    ],
    [
-    ".github/workflows/branch-hygiene-audit.yml",
+    "scripts/ci/README.md",
     1
    ],
    [
-    ".github/workflows/canonical-probes.yml",
+    "scripts/ci/notifica-falha.mjs",
     1
    ],
    [
-    ".github/workflows/canonical-sql-diag.yml",
+    "scripts/ci/notifica-falha.unit.mjs",
     1
    ],
    [
-    ".github/workflows/contexto.yml",
+    "src/hooks/__tests__/useESocial.test.ts",
     1
    ],
    [
-    ".github/workflows/deploy.yml",
-    1
-   ],
-   [
-    ".github/workflows/e2e.yml",
+    "src/hooks/useESocial.ts",
     1
    ]
   ]

@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (631)",
+   "src/components (632)",
    "src/pages (117)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (951)",
+   "co-localizado (__tests__) (956)",
    "co-localizado (*.test) (142)",
    "e2e/ (37)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (756)"
+  ".tsx (757)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix: zera o orcamento de warnings do lint no cursor de ferias (#1580)",
-   "fix(ci): gate de RLS reconhece o helper folha_do_colaborador aprovado por corpo (#1562)",
-   "docs(qa): mede no banco as 3 migrations de branch sem par na main (#1592)",
-   "docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)",
-   "docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)"
+   "fix(governanca): guard do perimetro passa a usar o secret dedicado e fecha 292/299 por medicao (#1561)",
+   "fix(qa): .env.example sem base relativa de Functions e gate do environment Production (etapas 101-102) (#1559)",
+   "ci(security): scorecard duplicado sai do job obrigatorio (etapa 297) (#1558)",
+   "fix(ci): notificador fecha a issue quando volta a passar e ignora cancelamento superado (#1565)",
+   "feat: liga geração de eventos de SST (S-2210/S-2220) na Central eSocial (#1577)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

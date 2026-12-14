@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2671)",
+   "TypeScript (2679)",
    "SQL (1593)",
-   "Markdown (447)",
-   "JavaScript (312)",
+   "Markdown (450)",
+   "JavaScript (313)",
    "JSON (64)",
    "Shell (64)",
    "YAML (57)",
@@ -846,7 +846,6 @@
    ],
    "jobs": [
     "security",
-    "scorecard",
     "sbom"
    ],
    "permissoes": [
@@ -860,9 +859,7 @@
     "actions/setup-node",
     "anchore/sbom-action",
     "github/codeql-action/analyze",
-    "github/codeql-action/init",
-    "github/codeql-action/upload-sarif",
-    "ossf/scorecard-action"
+    "github/codeql-action/init"
    ]
   },
   {
@@ -887,7 +884,9 @@
     "scripts/ci/github-settings-guard.mjs"
    ],
    "npm_scripts": [],
-   "secrets": [],
+   "secrets": [
+    "SETTINGS_GUARD_TOKEN"
+   ],
    "actions": [
     "actions/checkout",
     "actions/upload-artifact"
@@ -1673,7 +1672,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 99
+   "arquivos_md": 102
   },
   {
    "pasta": "docs/_archive",
@@ -1759,7 +1758,6 @@
    "VITE_SENTRY_ORG",
    "VITE_SENTRY_PROJECT",
    "VITE_SENTRY_RELEASE",
-   "VITE_SUPABASE_FUNCTIONS_BASE",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "VITE_TRAINING_IMAGES",
@@ -1905,7 +1903,8 @@
    "MODE",
    "PROD",
    "REQUIRE_LIVE_RLS",
-   "RUN_LIVE_RLS_TESTS"
+   "RUN_LIVE_RLS_TESTS",
+   "VITE_SUPABASE_FUNCTIONS_BASE"
   ],
   "secrets_em_workflows": [
    "CRON_SECRET",
@@ -2211,6 +2210,10 @@
    },
    {
     "host": "exemplo.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.supabase.co",
     "arquivos": 1
    },
    {

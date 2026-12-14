@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1834,
- "arestas": 8295,
+ "nos": 1837,
+ "arestas": 8315,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 327
+   "importado_por": 328
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 322
+   "importado_por": 323
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 272
+   "importado_por": 273
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 139
+   "importado_por": 140
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 137
+   "importado_por": 138
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -82,15 +82,15 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "arquivo": "supabase/functions/_shared/rateLimit.ts",
-   "importado_por": 72
+   "importado_por": 73
   },
   {
    "arquivo": "src/services/loggerService.ts",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "src/components/ui/confirm-dialog.tsx",
@@ -106,11 +106,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/csrf.ts",
-   "importado_por": 63
+   "importado_por": 64
   },
   {
    "arquivo": "src/utils/format.ts",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "supabase/functions/_shared/sentry.ts",
@@ -138,7 +138,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/authz.ts",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/lib/motionMode.ts",
@@ -208,8 +208,6 @@
   "src/hooks/useActionStateHelper.ts",
   "src/integrations/supabase/index.ts",
   "src/lib/tracedService.ts",
-  "src/mocks/gestaoMock/index.ts",
-  "src/mocks/layoutMock/index.ts",
   "src/mocks/pontoFluxoMock.ts",
   "src/services/automacaoService.ts",
   "src/services/cnabLayoutService.ts",
@@ -219,7 +217,7 @@
   "src/services/folha/provisoesService.ts",
   "src/setupTests.ts",
   "src/utils/cursorPagination.ts",
-  "src/utils/esocialEventosSST.ts",
+  "supabase/functions/admin-retencao-auditoria/contract_test.ts",
   "supabase/functions/admissao-publica/contract_test.ts",
   "supabase/functions/backup-automatico/config.ts",
   "supabase/functions/backup/backup_099_test.ts",
@@ -266,7 +264,7 @@
   },
   {
    "modulo": "utils",
-   "depende_de": 6,
+   "depende_de": 7,
    "importado_por": 56
   },
   {
@@ -280,14 +278,14 @@
    "importado_por": 37
   },
   {
+   "modulo": "integrations/supabase",
+   "depende_de": 4,
+   "importado_por": 50
+  },
+  {
    "modulo": "lib",
    "depende_de": 3,
    "importado_por": 51
-  },
-  {
-   "modulo": "integrations/supabase",
-   "depende_de": 3,
-   "importado_por": 50
   },
   {
    "modulo": "schemas",
@@ -345,12 +343,12 @@
    "importado_por": 1
   },
   {
-   "modulo": "components/ferias",
-   "depende_de": 10,
-   "importado_por": 1
+   "modulo": "mocks",
+   "depende_de": 4,
+   "importado_por": 8
   },
   {
-   "modulo": "components/recrutamento",
+   "modulo": "components/ferias",
    "depende_de": 10,
    "importado_por": 1
   }

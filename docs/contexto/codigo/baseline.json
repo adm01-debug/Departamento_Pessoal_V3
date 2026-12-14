@@ -2,11 +2,101 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f254eeb607ef6c926290ccd1a6c7a3ca1ae0ec8a",
+  "commit": "9698b05dfd0ba492644271965d1c95d85da785e9",
   "branch": "main",
-  "data_commit": "2026-12-14T15:47:35-03:00",
+  "data_commit": "2026-12-14T16:37:04-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9698b05",
+    "data": "2026-12-14",
+    "assunto": "fix(governanca): guard do perimetro passa a usar o secret dedicado e fecha 292/299 por medicao (#1561)"
+   },
+   {
+    "sha": "01d7d45",
+    "data": "2026-12-14",
+    "assunto": "fix(qa): .env.example sem base relativa de Functions e gate do environment Production (etapas 101-102) (#1559)"
+   },
+   {
+    "sha": "290d308",
+    "data": "2026-12-14",
+    "assunto": "ci(security): scorecard duplicado sai do job obrigatorio (etapa 297) (#1558)"
+   },
+   {
+    "sha": "1b6f0c2",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): notificador fecha a issue quando volta a passar e ignora cancelamento superado (#1565)"
+   },
+   {
+    "sha": "c9c452e",
+    "data": "2026-12-14",
+    "assunto": "feat: liga geração de eventos de SST (S-2210/S-2220) na Central eSocial (#1577)"
+   },
+   {
+    "sha": "56dd451",
+    "data": "2026-12-14",
+    "assunto": "feat(lgpd): tela da retencao automatica do log de auditoria (#1575)"
+   },
+   {
+    "sha": "cd9bef7",
+    "data": "2026-12-14",
+    "assunto": "docs(qa): audita os 1065 commits inalcancaveis e prova que nao ha trabalho sem ref (#1599)"
+   },
+   {
+    "sha": "2fd383d",
+    "data": "2026-12-14",
+    "assunto": "chore: inventario do estado real [auto] (#1567)"
+   },
+   {
+    "sha": "da37cd6",
+    "data": "2026-12-14",
+    "assunto": "fix(automacao): registra os 3 scripts orfaos que deixavam o gate Contratos da automacao local vermelho (#1576)"
+   },
+   {
+    "sha": "5f74b33",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): gate SECURITY DEFINER ignora funcoes de gatilho (#1598)"
+   },
+   {
+    "sha": "32aa86b",
+    "data": "2026-12-14",
+    "assunto": "fix(types): declara no vite-env.d.ts toda VITE_* usada em src (#1601)"
+   },
+   {
+    "sha": "50bf1e1",
+    "data": "2026-12-14",
+    "assunto": "fix(ninebox): pagina as quatro leituras que alimentam o motor (#1600)"
+   },
+   {
+    "sha": "c4e6cb0",
+    "data": "2026-12-14",
+    "assunto": "fix: sidecar de verificacao da replay do rate limit atomico (#1604)"
+   },
+   {
+    "sha": "0940054",
+    "data": "2026-12-14",
+    "assunto": "chore(auditoria): levantamento exaustivo por area, 65 itens (14/12) (#1603)"
+   },
+   {
+    "sha": "d2a5e40",
+    "data": "2026-12-14",
+    "assunto": "chore(auditoria): o que falta no sistema em 14/12 — 163 pendências com evidência (#1584)"
+   },
+   {
+    "sha": "05e2fb5",
+    "data": "2026-12-14",
+    "assunto": "feat(demo): liga os harness de demonstracao ao cliente Supabase (#1585)"
+   },
+   {
+    "sha": "e317a61",
+    "data": "2026-12-14",
+    "assunto": "fix: anota os DROPs idempotentes da migration de self-service (#1582)"
+   },
+   {
+    "sha": "bf32d3b",
+    "data": "2026-12-14",
+    "assunto": "test: teste de nova vaga e E2E de premiações acompanham a tela atual (main vermelha) (#1563)"
+   },
    {
     "sha": "f254eeb",
     "data": "2026-12-14",
@@ -41,111 +131,21 @@
     "sha": "9861251",
     "data": "2026-12-14",
     "assunto": "fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)"
-   },
-   {
-    "sha": "1263954",
-    "data": "2026-12-13",
-    "assunto": "ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)"
-   },
-   {
-    "sha": "f1d7406",
-    "data": "2026-12-13",
-    "assunto": "fix(rls): policies so para authenticated, revoga anon e corrige recursao infinita da folha (#1555)"
-   },
-   {
-    "sha": "03952aa",
-    "data": "2026-12-13",
-    "assunto": "chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)"
-   },
-   {
-    "sha": "21e02fb",
-    "data": "2026-12-13",
-    "assunto": "fix: resgata replay do rate limit que regrediria o corpo em producao (#1547)"
-   },
-   {
-    "sha": "af0bd34",
-    "data": "2026-12-13",
-    "assunto": "fix: guard de profiles volta a deixar service_role gravar (SECURITY INVOKER) + docs de auditoria (#1554)"
-   },
-   {
-    "sha": "a79165c",
-    "data": "2026-12-13",
-    "assunto": "fix: colaborador volta a ver o proprio holerite, exames e desligamento (#1553)"
-   },
-   {
-    "sha": "bea29b6",
-    "data": "2026-12-13",
-    "assunto": "fix: publica no Realtime as tabelas que a aplicacao assina (#1545)"
-   },
-   {
-    "sha": "1a959ed",
-    "data": "2026-12-13",
-    "assunto": "chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)"
-   },
-   {
-    "sha": "f849884",
-    "data": "2026-12-13",
-    "assunto": "fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)"
-   },
-   {
-    "sha": "57c15ed",
-    "data": "2026-12-13",
-    "assunto": "chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)"
-   },
-   {
-    "sha": "e57e0f4",
-    "data": "2026-12-13",
-    "assunto": "chore: remove extracao abandonada do formulario de rescisao (#1542)"
-   },
-   {
-    "sha": "237c8d4",
-    "data": "2026-12-13",
-    "assunto": "chore: remove 11 orfaos superados e documenta a prova (#1540)"
-   },
-   {
-    "sha": "89d800f",
-    "data": "2026-12-13",
-    "assunto": "feat(colaborador): monta o detalhe de Compliance no dossie (#1538)"
-   },
-   {
-    "sha": "f475c8f",
-    "data": "2026-12-13",
-    "assunto": "feat(obrigacoes): liga painel de conciliacao do FGTS Digital com dados reais (#1536)"
-   },
-   {
-    "sha": "4953eba",
-    "data": "2026-12-13",
-    "assunto": "feat(ponto): atalhos dos cards consomem o mapa ACOES_CARDS_PONTO (#1533)"
-   },
-   {
-    "sha": "fee53b5",
-    "data": "2026-12-13",
-    "assunto": "feat(ferias): liga o keyset pagination do calendario e corrige o cursor de producao (#1532)"
-   },
-   {
-    "sha": "3fbfcd8",
-    "data": "2026-12-13",
-    "assunto": "feat(ferias): preview do calculo em tempo real no formulario de solicitacao (#1531)"
-   },
-   {
-    "sha": "25b12ef",
-    "data": "2026-12-13",
-    "assunto": "feat(ponto): dica do fluxo de entradas em uso no grafico de horario (#1530)"
    }
   ],
-  "arquivos_mudados_7d": 663,
+  "arquivos_mudados_7d": 688,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 406
-   },
-   {
-    "pasta": "src/services/__tests__",
-    "mudancas": 140
+    "mudancas": 405
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 135
+    "mudancas": 137
+   },
+   {
+    "pasta": "src/services/__tests__",
+    "mudancas": 137
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -168,20 +168,20 @@
     "mudancas": 89
    },
    {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 77
+   },
+   {
     "pasta": "src/components/recrutamento",
-    "mudancas": 78
+    "mudancas": 76
    },
    {
     "pasta": "src/pages/__tests__",
     "mudancas": 76
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
-   },
-   {
     "pasta": "src/components/treinamentos",
-    "mudancas": 74
+    "mudancas": 69
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 77
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -210,15 +210,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 10
+    "mudancas": 12
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
@@ -226,15 +222,27 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/LGPDPage.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 8
    },
    {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/agentes/arquitetura.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/audit-rls-tenant-open.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/LGPDPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -246,7 +254,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/arquitetura.md",
+    "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
     "mudancas": 6
    },
    {
@@ -258,23 +266,27 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/BeneficiosPage.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/RubricasPage.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 6
+    "arquivo": ".env.example",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/notifica-falha-main.yml",
+    "mudancas": 5
    },
    {
     "arquivo": ".github/workflows/post-deploy-smoke.yml",
     "mudancas": 5
    },
    {
-    "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
+    "arquivo": ".github/workflows/security.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 5
    },
    {
@@ -284,50 +296,42 @@
    {
     "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
     "mudancas": 5
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/pages/DespesasPage.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/services/colaboradorService.ts",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 297
+    "commits": 296
    },
    {
     "autor": "dependabot[bot]",
     "commits": 3
+   },
+   {
+    "autor": "github-actions[bot]",
+    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5275,
-  "arquivos_codigo": 2991,
-  "linhas_codigo": 576385,
+  "arquivos_total": 5289,
+  "arquivos_codigo": 3000,
+  "linhas_codigo": 577622,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 103,
   "modulos": 99,
-  "componentes": 756,
+  "componentes": 757,
   "hooks": 155,
-  "edge_functions": 77,
+  "edge_functions": 78,
   "tabelas": 451,
   "migrations": 1514,
   "cron_jobs": 44,
-  "testes": 1159,
+  "testes": 1165,
   "workflows": 22,
   "scripts": 305,
-  "docs_md": 447
+  "docs_md": 450
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -352,7 +356,7 @@
   },
   "e2e/authenticated": {
    "arquivos": 23,
-   "linhas": 2425
+   "linhas": 2424
   },
   "e2e/authenticated-non-admin": {
    "arquivos": 1,
@@ -1084,7 +1088,7 @@
   },
   "scripts/audit-secdef-authz.mjs": {
    "arquivos": 1,
-   "linhas": 281
+   "linhas": 289
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
@@ -1127,8 +1131,8 @@
    "linhas": 89
   },
   "scripts/ci": {
-   "arquivos": 19,
-   "linhas": 3620
+   "arquivos": 20,
+   "linhas": 3706
   },
   "scripts/db": {
    "arquivos": 2,
@@ -1319,8 +1323,8 @@
    "linhas": 2895
   },
   "src/components": {
-   "arquivos": 1304,
-   "linhas": 252261
+   "arquivos": 1306,
+   "linhas": 252517
   },
   "src/constants": {
    "arquivos": 7,
@@ -1336,11 +1340,11 @@
   },
   "src/hooks": {
    "arquivos": 264,
-   "linhas": 32528
+   "linhas": 32594
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28172
+   "linhas": 28183
   },
   "src/lib": {
    "arquivos": 47,
@@ -1351,12 +1355,12 @@
    "linhas": 262
   },
   "src/mocks": {
-   "arquivos": 20,
-   "linhas": 10200
+   "arquivos": 21,
+   "linhas": 10250
   },
   "src/pages": {
-   "arquivos": 187,
-   "linhas": 64640
+   "arquivos": 188,
+   "linhas": 64771
   },
   "src/providers": {
    "arquivos": 6,
@@ -1367,8 +1371,8 @@
    "linhas": 10596
   },
   "src/services": {
-   "arquivos": 242,
-   "linhas": 51079
+   "arquivos": 243,
+   "linhas": 51188
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1387,16 +1391,16 @@
    "linhas": 1054
   },
   "src/utils": {
-   "arquivos": 93,
-   "linhas": 11558
+   "arquivos": 94,
+   "linhas": 11946
   },
   "stylelint.config.js": {
    "arquivos": 1,
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 329,
-   "linhas": 40842
+   "arquivos": 331,
+   "linhas": 40975
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1903,7 +1907,8 @@
    "MODE",
    "PROD",
    "REQUIRE_LIVE_RLS",
-   "RUN_LIVE_RLS_TESTS"
+   "RUN_LIVE_RLS_TESTS",
+   "VITE_SUPABASE_FUNCTIONS_BASE"
   ],
   "ciclos_de_import": 3,
   "possiveis_segredos_no_codigo": [

@@ -56,6 +56,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -112,6 +116,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -171,7 +176,11 @@
    ],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
     "VITE_E2E_BYPASS_MFA",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -274,6 +283,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -509,6 +522,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -783,6 +797,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -887,6 +903,8 @@
     "DEV",
     "MODE",
     "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -1059,7 +1077,9 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
     "VITE_HOMOLOG_ORIGEM",
+    "VITE_LAYOUT_MOCK",
     "VITE_MOCK_TRILHA",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_PDI_MOCK",
@@ -1156,6 +1176,8 @@
     "DEV",
     "MODE",
     "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -1271,6 +1293,8 @@
     "DEV",
     "MODE",
     "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -1333,6 +1357,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -1388,6 +1416,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -1591,6 +1623,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -1863,6 +1896,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1965,6 +2000,8 @@
     "DEV",
     "MODE",
     "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -2032,6 +2069,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2109,6 +2150,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -2150,6 +2195,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -2195,6 +2241,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2258,6 +2308,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "alertas-preditivos",
@@ -2380,6 +2431,10 @@
    ],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -2482,6 +2537,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -2540,6 +2599,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2617,6 +2680,8 @@
     "DEV",
     "MODE",
     "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -2687,6 +2752,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2733,6 +2802,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2797,6 +2870,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -2910,6 +2987,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -3153,6 +3234,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -3400,6 +3482,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -3485,6 +3569,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -3676,6 +3764,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -3925,6 +4014,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_PAGAMENTO_VIA_EDGE",
     "VITE_SUPABASE_FUNCTIONS_BASE",
@@ -4198,6 +4289,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -4301,6 +4396,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -4360,6 +4456,10 @@
    ],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -4416,13 +4516,13 @@
   },
   {
    "modulo": "components/lgpd",
-   "arquivos": 4,
-   "testes": 3,
-   "linhas": 785,
+   "arquivos": 5,
+   "testes": 4,
+   "linhas": 925,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 4,
    "hooks_locais": [
     "useAuth",
     "useEmpresaStore",
@@ -4432,6 +4532,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -4488,6 +4589,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -4722,6 +4827,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -4955,6 +5061,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -5019,6 +5127,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -5085,6 +5197,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -5125,6 +5241,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -5167,6 +5284,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -5267,6 +5388,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -5350,6 +5475,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -5405,6 +5534,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -5579,6 +5709,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -5793,6 +5925,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -6055,6 +6188,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_PONTO_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
@@ -6149,6 +6284,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -6330,6 +6466,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -6539,6 +6677,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -6776,6 +6915,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_PREMIACOES_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
@@ -6861,6 +7002,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -6940,6 +7085,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -6998,6 +7147,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -7193,6 +7346,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -7470,6 +7624,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -7595,6 +7751,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -7659,6 +7819,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -7828,6 +7989,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -8043,6 +8206,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -8276,6 +8440,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -8370,6 +8536,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -8507,6 +8677,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -8549,6 +8720,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -8700,6 +8875,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -8800,6 +8979,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -8821,7 +9004,7 @@
    "modulo": "hooks",
    "arquivos": 130,
    "testes": 0,
-   "linhas": 13848,
+   "linhas": 13870,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9514,6 +9697,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "admissao-publica",
     "alertas-dp",
@@ -9819,6 +10003,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -10073,6 +10259,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -10143,6 +10333,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -10166,7 +10360,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 6,
    "testes": 5,
-   "linhas": 27442,
+   "linhas": 27453,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10186,6 +10380,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -10251,6 +10449,7 @@
    ],
    "depende_de_modulos": [
     "lib",
+    "mocks",
     "services",
     "utils"
    ],
@@ -10299,7 +10498,11 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
     "VITE_E2E_BYPASS_MFA",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -10413,7 +10616,7 @@
   {
    "modulo": "mocks",
    "arquivos": 16,
-   "testes": 4,
+   "testes": 5,
    "linhas": 9903,
    "itens_menu": [],
    "telas": [],
@@ -10452,6 +10655,7 @@
     "components/ponto",
     "components/treinamentos",
     "hooks",
+    "integrations/supabase",
     "pages",
     "services"
    ],
@@ -10469,7 +10673,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54543,
+   "linhas": 54571,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10973,6 +11177,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "admissao-publica",
     "alertas-dp",
@@ -11477,7 +11682,9 @@
     "VITE_AUTH_GOOGLE_ENABLED",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
     "VITE_HOMOLOG_ORIGEM",
+    "VITE_LAYOUT_MOCK",
     "VITE_MOCK_TRILHA",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_PAGAMENTO_VIA_EDGE",
@@ -11744,7 +11951,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 65,
+   "testes": 66,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -11799,6 +12006,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -11875,6 +12086,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -11973,7 +12188,8 @@
    "importado_por_outros_modulos": [
     "components/folha",
     "schemas",
-    "services"
+    "services",
+    "utils"
    ],
    "depende_de_modulos": [
     "constants",
@@ -11985,7 +12201,7 @@
    "modulo": "services",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 18390,
+   "linhas": 18426,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11995,6 +12211,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -12307,6 +12524,8 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_PREMIACOES_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
@@ -12322,6 +12541,7 @@
     "edges": [
      "OCR",
      "adiantamento-salarial",
+     "admin-retencao-auditoria",
      "admin-usuarios",
      "alertas-dp",
      "assinaturaDigital",
@@ -12656,7 +12876,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 106,
+   "testes": 107,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12726,6 +12946,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -12797,6 +13021,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -12851,6 +13079,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -12915,6 +13147,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -12978,6 +13214,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -13030,6 +13270,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -13127,6 +13371,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -13226,6 +13474,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
@@ -13392,7 +13644,7 @@
    "modulo": "utils",
    "arquivos": 38,
    "testes": 0,
-   "linhas": 5105,
+   "linhas": 5326,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13405,14 +13657,17 @@
     "upload-certificado"
    ],
    "tabelas": [
+    "asos",
     "certificados_digitais",
+    "colaboradores",
     "configuracoes_esocial",
     "empresas",
     "esocial_eventos",
     "esocial_transmissao_logs",
     "folha_itens",
     "notificacoes",
-    "ponto_auditoria"
+    "ponto_auditoria",
+    "sst_incidentes"
    ],
    "rpcs": [
     "claim_admission_esocial_event",
@@ -13427,6 +13682,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -13435,7 +13694,12 @@
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "asos",
+     "colaboradores",
+     "esocial_eventos",
+     "sst_incidentes"
+    ],
     "rpcs": [
      "registrar_auditoria"
     ]
@@ -13502,6 +13766,7 @@
     "calculators",
     "integrations/supabase",
     "lib",
+    "schemas/esocial",
     "services",
     "types",
     "utils/importacao"
@@ -13519,7 +13784,7 @@
   {
    "modulo": "utils/__tests__",
    "arquivos": 0,
-   "testes": 38,
+   "testes": 39,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -13570,6 +13835,10 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"

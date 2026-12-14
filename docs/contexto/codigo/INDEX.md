@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f254eeb607ef6c926290ccd1a6c7a3ca1ae0ec8a` (2026-12-14T15:47:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9698b05dfd0ba492644271965d1c95d85da785e9` (2026-12-14T16:37:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2671), SQL (1593), Markdown (447), JavaScript (312), JSON (64), Shell (64), YAML (57), Python (9)
+- linguagens: TypeScript (2679), SQL (1593), Markdown (450), JavaScript (313), JSON (64), Shell (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5275 |
-| arquivos_codigo | 2991 |
-| linhas_codigo | 576385 |
+| arquivos_total | 5289 |
+| arquivos_codigo | 3000 |
+| linhas_codigo | 577622 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
 | itens_menu | 103 |
 | modulos | 99 |
-| componentes | 756 |
+| componentes | 757 |
 | hooks | 155 |
-| edge_functions | 77 |
+| edge_functions | 78 |
 | tabelas | 451 |
 | migrations | 1514 |
 | cron_jobs | 44 |
-| testes | 1159 |
+| testes | 1165 |
 | workflows | 22 |
 | scripts | 305 |
-| docs_md | 447 |
+| docs_md | 450 |
 
 ## Onde ficam as coisas
 - telas: src/pages (117), src/components (1)
-- componentes: src/components (631), src/pages (117), src/contexts (3)
+- componentes: src/components (632), src/pages (117), src/contexts (3)
 - hooks: src/hooks (134), src/components (10), src/contexts (4)
 - servicos_logica: src/services (116), src/utils (47), src/schemas (30)
-- testes: co-localizado (__tests__) (951), co-localizado (*.test) (142), e2e/ (37)
+- testes: co-localizado (__tests__) (956), co-localizado (*.test) (142), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -70,54 +70,55 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | calculators | 0 | 0 | 10 | 0 | 1 | 1 |
-| components | 0 | 0 | 8 | 18 | 33 | 9 |
+| components | 0 | 0 | 8 | 18 | 34 | 9 |
 | components/admin | 0 | 0 | 9 | 1 | 1 | 3 |
-| components/admissoes | 0 | 0 | 21 | 148 | 42 | 174 |
+| components/admissoes | 0 | 0 | 21 | 148 | 43 | 174 |
 | components/afastamentos | 0 | 0 | 6 | 9 | 2 | 9 |
 | components/avaliacao | 0 | 0 | 84 | 5 | 2 | 13 |
 | components/banco-horas | 0 | 0 | 12 | 5 | 2 | 4 |
-| components/colaborador-detalhes | 0 | 0 | 63 | 159 | 41 | 178 |
+| components/colaborador-detalhes | 0 | 0 | 63 | 159 | 42 | 178 |
 | components/colaboradores | 0 | 0 | 10 | 12 | 2 | 5 |
-| components/dashboard | 0 | 0 | 31 | 18 | 34 | 68 |
+| components/dashboard | 0 | 0 | 31 | 18 | 35 | 68 |
 | components/descontos | 0 | 0 | 9 | 1 | 1 | 2 |
 | components/desligamentos | 0 | 0 | 19 | 4 | 3 | 9 |
 | components/epis | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/esocial | 0 | 0 | 22 | 5 | 4 | 11 |
 | components/exames | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/ferias | 0 | 0 | 22 | 158 | 41 | 143 |
-| components/folha | 0 | 0 | 23 | 150 | 45 | 151 |
+| components/ferias | 0 | 0 | 22 | 158 | 42 | 143 |
+| components/folha | 0 | 0 | 23 | 150 | 46 | 151 |
 | components/forms | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/horas-extras | 0 | 0 | 10 | 1 | 0 | 0 |
-| components/layout | 0 | 1 | 15 | 17 | 33 | 9 |
-| components/medidas-disciplinares | 0 | 0 | 15 | 150 | 41 | 138 |
-| components/obrigacoes | 0 | 0 | 7 | 0 | 32 | 1 |
+| components/layout | 0 | 1 | 15 | 17 | 34 | 9 |
+| components/lgpd | 0 | 0 | 5 | 3 | 34 | 8 |
+| components/medidas-disciplinares | 0 | 0 | 15 | 150 | 42 | 138 |
+| components/obrigacoes | 0 | 0 | 7 | 0 | 33 | 1 |
 | components/organograma | 0 | 0 | 10 | 2 | 2 | 4 |
 | components/pcs | 0 | 0 | 6 | 9 | 2 | 10 |
-| components/pesquisas | 0 | 0 | 8 | 7 | 36 | 89 |
-| components/ponto | 0 | 0 | 63 | 159 | 44 | 150 |
-| components/portal | 0 | 0 | 7 | 8 | 36 | 94 |
-| components/premiacoes | 0 | 0 | 24 | 148 | 41 | 143 |
+| components/pesquisas | 0 | 0 | 8 | 7 | 37 | 89 |
+| components/ponto | 0 | 0 | 63 | 159 | 45 | 150 |
+| components/portal | 0 | 0 | 7 | 8 | 37 | 94 |
+| components/premiacoes | 0 | 0 | 24 | 148 | 42 | 143 |
 | components/recrutamento | 0 | 0 | 42 | 5 | 2 | 10 |
-| components/settings | 0 | 0 | 12 | 150 | 41 | 180 |
+| components/settings | 0 | 0 | 12 | 150 | 42 | 180 |
 | components/sst | 0 | 0 | 13 | 9 | 4 | 16 |
-| components/treinamentos | 0 | 0 | 47 | 1 | 35 | 89 |
-| components/turnos | 0 | 0 | 22 | 152 | 41 | 139 |
+| components/treinamentos | 0 | 0 | 47 | 1 | 36 | 89 |
+| components/turnos | 0 | 0 | 22 | 152 | 42 | 139 |
 | components/ui | 0 | 0 | 77 | 15 | 4 | 7 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
-| hooks | 0 | 0 | 130 | 251 | 45 | 190 |
+| hooks | 0 | 0 | 130 | 251 | 46 | 190 |
 | hooks/ferias | 0 | 0 | 6 | 11 | 2 | 9 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 1 | 1 |
 | lib | 0 | 0 | 28 | 4 | 2 | 4 |
 | mocks | 0 | 0 | 16 | 0 | 0 | 0 |
-| pages | 102 | 121 | 122 | 268 | 57 | 303 |
+| pages | 102 | 121 | 122 | 268 | 58 | 303 |
 | schemas | 0 | 0 | 24 | 0 | 1 | 1 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
-| services | 0 | 0 | 88 | 0 | 46 | 205 |
+| services | 0 | 0 | 88 | 0 | 47 | 205 |
 | services/__tests__ | 0 | 3 | 0 | 0 | 0 | 0 |
 | services/tabelas | 0 | 0 | 8 | 0 | 1 | 48 |
 | services/trainingImages | 0 | 0 | 10 | 0 | 1 | 2 |
 | types | 0 | 0 | 13 | 0 | 0 | 0 |
-| utils | 0 | 0 | 38 | 0 | 3 | 8 |
+| utils | 0 | 0 | 38 | 0 | 3 | 11 |
 | utils/importacao | 0 | 0 | 6 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -273,6 +274,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Edge functions
 - `OCR` — tabelas: admissoes, documentos; chamada por 1 arquivo(s) do front
 - `adiantamento-salarial` — tabelas: adiantamentos_salariais, auditoria, colaboradores, parametros_sistema; chamada por 1 arquivo(s) do front
+- `admin-retencao-auditoria` — tabelas: dp_retention_policy; chamada por 1 arquivo(s) do front
 - `admin-usuarios` — tabelas: audit_log, login_lockouts, user_roles; chamada por 1 arquivo(s) do front
 - `admissao-publica` (verify_jwt=false) — tabelas: admissao_tokens; chamada por 1 arquivo(s) do front
 - `alertas-dp` — tabelas: asos, colaboradores, notificacoes, user_empresas, user_roles, v_login_anomalies; chamada por 1 arquivo(s) do front
@@ -420,32 +422,32 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 20 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
 - scripts_orfaos: 0
-- env_usadas_nao_declaradas: 9 — ex.: CI, DEV, GITHUB_ACTIONS
+- env_usadas_nao_declaradas: 10 — ex.: CI, DEV, GITHUB_ACTIONS
 - ciclos_de_import: 3
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36205 nós · 82115 arestas · 3353 comunidades · grafo do commit `f254eeb6`
-- comunidades maiores: @tanstack/react-query (589), cn (588), lucide-react (545), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (455), client.ts (420), ref_node_fs (372), framer-motion (327), contract.ts (323), App.tsx (279), react (242)
+- 36285 nós · 82312 arestas · 3356 comunidades · grafo do commit `9698b05d`
+- comunidades maiores: @tanstack/react-query (821), button.tsx (650), lucide-react (646), cn (551), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (460), ref_node_fs (396), contract.ts (298), ref_node_path (247), @testing-library/user-event (213), react (199)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (74)
+- docs/qa/05-PROGRESSO.md (77)
 - .github/workflows/canonical-migrations.yml (50)
 - package.json (13)
+- scripts/automation.config.json (12)
 - .github/workflows/ci.yml (10)
-- scripts/automation.config.json (10)
-- src/services/edgeFunctionsService.ts (10)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (8)
-- src/pages/LGPDPage.tsx (8)
 - src/pages/PontoPage.tsx (8)
+- src/services/edgeFunctionsService.ts (8)
+- docs/agentes/arquitetura.md (7)
 - scripts/audit-rls-tenant-open.mjs (7)
+- src/pages/LGPDPage.tsx (7)
+- supabase/config.toml (7)
 - supabase/functions/calcular-folha/index.ts (7)
 - supabase/functions/external-db-bridge/validation.ts (7)
-- docs/agentes/arquitetura.md (6)
-- scripts/audit-security-config.mjs (6)
-- src/components/esocial/tabs.tsx (6)
+- docs/qa/AUDITORIA-BRANCHES.md (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -701,25 +703,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/treinamentos-imagens-fase3b-prep.md` — Fase 3B — preparação final (relatório) (133 linhas)
 - `docs/treinamentos-imagens-homologacao.md` — Homologação isolada — Hub de imagens (alternativa ao Docker) (233 linhas)
 - `docs/treinamentos-imagens.md` — Imagens do Hub de Treinamentos — Fase 2 (auditoria) + preparação da Fase 3 (426 linhas)
-- subpastas de docs/: docs/auditoria (99), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (7), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
+- subpastas de docs/: docs/auditoria (102), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (7), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
-- 2026-12-14 `f254eeb` fix: zera o orcamento de warnings do lint no cursor de ferias (#1580)
-- 2026-12-14 `3f77d65` fix(ci): gate de RLS reconhece o helper folha_do_colaborador aprovado por corpo (#1562)
-- 2026-12-14 `5fb33d2` docs(qa): mede no banco as 3 migrations de branch sem par na main (#1592)
-- 2026-12-14 `4cce96c` docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)
-- 2026-12-14 `81d7b7e` docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)
-- 2026-12-14 `18729b5` fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)
-- 2026-12-14 `9861251` fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)
-- 2026-12-13 `1263954` ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)
-- 2026-12-13 `f1d7406` fix(rls): policies so para authenticated, revoga anon e corrige recursao infinita da folha (#1555)
-- 2026-12-13 `03952aa` chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)
-- 2026-12-13 `21e02fb` fix: resgata replay do rate limit que regrediria o corpo em producao (#1547)
-- 2026-12-13 `af0bd34` fix: guard de profiles volta a deixar service_role gravar (SECURITY INVOKER) + docs de auditoria (#1554)
-- 2026-12-13 `a79165c` fix: colaborador volta a ver o proprio holerite, exames e desligamento (#1553)
-- 2026-12-13 `bea29b6` fix: publica no Realtime as tabelas que a aplicacao assina (#1545)
-- 2026-12-13 `1a959ed` chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)
+- 2026-12-14 `9698b05` fix(governanca): guard do perimetro passa a usar o secret dedicado e fecha 292/299 por medicao (#1561)
+- 2026-12-14 `01d7d45` fix(qa): .env.example sem base relativa de Functions e gate do environment Production (etapas 101-102) (#1559)
+- 2026-12-14 `290d308` ci(security): scorecard duplicado sai do job obrigatorio (etapa 297) (#1558)
+- 2026-12-14 `1b6f0c2` fix(ci): notificador fecha a issue quando volta a passar e ignora cancelamento superado (#1565)
+- 2026-12-14 `c9c452e` feat: liga geração de eventos de SST (S-2210/S-2220) na Central eSocial (#1577)
+- 2026-12-14 `56dd451` feat(lgpd): tela da retencao automatica do log de auditoria (#1575)
+- 2026-12-14 `cd9bef7` docs(qa): audita os 1065 commits inalcancaveis e prova que nao ha trabalho sem ref (#1599)
+- 2026-12-14 `2fd383d` chore: inventario do estado real [auto] (#1567)
+- 2026-12-14 `da37cd6` fix(automacao): registra os 3 scripts orfaos que deixavam o gate Contratos da automacao local vermelho (#1576)
+- 2026-12-14 `5f74b33` fix(ci): gate SECURITY DEFINER ignora funcoes de gatilho (#1598)
+- 2026-12-14 `32aa86b` fix(types): declara no vite-env.d.ts toda VITE_* usada em src (#1601)
+- 2026-12-14 `50bf1e1` fix(ninebox): pagina as quatro leituras que alimentam o motor (#1600)
+- 2026-12-14 `c4e6cb0` fix: sidecar de verificacao da replay do rate limit atomico (#1604)
+- 2026-12-14 `0940054` chore(auditoria): levantamento exaustivo por area, 65 itens (14/12) (#1603)
+- 2026-12-14 `d2a5e40` chore(auditoria): o que falta no sistema em 14/12 — 163 pendências com evidência (#1584)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

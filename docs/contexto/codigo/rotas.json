@@ -97,6 +97,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -145,7 +146,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -298,6 +299,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -347,7 +349,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -441,6 +443,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -489,7 +492,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 102
   },
   {
    "protegida": true,
@@ -523,7 +526,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -629,6 +632,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -678,7 +682,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,
@@ -727,7 +731,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -796,7 +800,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -839,7 +843,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -933,6 +937,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -981,7 +986,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -1042,7 +1047,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -1105,7 +1110,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -1200,6 +1205,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -1248,7 +1254,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -1307,7 +1313,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -1373,7 +1379,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -1436,7 +1442,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -1505,7 +1511,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -1542,7 +1548,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -1643,6 +1649,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -1694,7 +1701,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,
@@ -2278,6 +2285,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -2336,7 +2344,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 295
+   "arquivos_puxados": 304
   },
   {
    "protegida": true,
@@ -2445,6 +2453,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -2494,7 +2503,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 136
+   "arquivos_puxados": 144
   },
   {
    "protegida": false,
@@ -2538,7 +2547,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -2776,6 +2785,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -2822,7 +2832,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -2912,6 +2922,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -2961,7 +2972,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -3058,6 +3069,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -3107,7 +3119,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -3140,7 +3152,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -3689,6 +3701,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -3751,7 +3764,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 349
+   "arquivos_puxados": 358
   },
   {
    "protegida": true,
@@ -3823,7 +3836,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 67
   },
   {
    "protegida": true,
@@ -3915,6 +3928,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -3963,7 +3977,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -4505,6 +4519,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -4564,7 +4579,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 280
+   "arquivos_puxados": 289
   },
   {
    "protegida": true,
@@ -4808,6 +4823,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -4859,7 +4875,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 194
+   "arquivos_puxados": 202
   },
   {
    "protegida": true,
@@ -4953,6 +4969,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -5001,7 +5018,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -5095,6 +5112,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -5143,7 +5161,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -5251,6 +5269,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -5301,7 +5320,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -5836,6 +5855,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -5892,7 +5912,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 242
+   "arquivos_puxados": 251
   },
   {
    "protegida": true,
@@ -5984,6 +6004,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -6033,7 +6054,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -6145,6 +6166,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -6193,7 +6215,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 110
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,
@@ -6728,6 +6750,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -6784,7 +6807,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 244
+   "arquivos_puxados": 253
   },
   {
    "protegida": false,
@@ -6826,7 +6849,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -6941,6 +6964,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -6991,7 +7015,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 140
+   "arquivos_puxados": 148
   },
   {
    "protegida": true,
@@ -7598,6 +7622,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -7657,7 +7682,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 384
+   "arquivos_puxados": 393
   },
   {
    "protegida": true,
@@ -8197,6 +8222,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -8254,7 +8280,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 257
+   "arquivos_puxados": 266
   },
   {
    "protegida": true,
@@ -8794,6 +8820,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -8851,7 +8878,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 257
+   "arquivos_puxados": 266
   },
   {
    "protegida": true,
@@ -9387,6 +9414,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -9444,7 +9472,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 256
   },
   {
    "protegida": true,
@@ -10030,6 +10058,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -10089,7 +10118,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 278
+   "arquivos_puxados": 287
   },
   {
    "protegida": true,
@@ -10168,7 +10197,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -10367,6 +10396,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -10418,7 +10448,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 171
+   "arquivos_puxados": 179
   },
   {
    "protegida": true,
@@ -10956,6 +10986,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -11012,7 +11043,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 246
+   "arquivos_puxados": 255
   },
   {
    "protegida": false,
@@ -11085,7 +11116,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 64
   },
   {
    "protegida": true,
@@ -11155,7 +11186,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -11691,6 +11722,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -11748,7 +11780,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 244
+   "arquivos_puxados": 253
   },
   {
    "protegida": true,
@@ -12287,6 +12319,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -12344,7 +12377,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 250
+   "arquivos_puxados": 259
   },
   {
    "protegida": true,
@@ -12493,6 +12526,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "alertas-preditivos",
@@ -12536,7 +12570,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 128
   },
   {
    "protegida": true,
@@ -12717,6 +12751,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "alertas-preditivos",
@@ -12770,7 +12805,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 173
+   "arquivos_puxados": 181
   },
   {
    "protegida": true,
@@ -12864,6 +12899,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -12913,7 +12949,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
@@ -13452,6 +13488,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -13508,7 +13545,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 265
   },
   {
    "protegida": true,
@@ -13642,6 +13679,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -13692,7 +13730,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -14228,6 +14266,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -14284,7 +14323,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 256
   },
   {
    "protegida": true,
@@ -14488,6 +14527,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -14539,7 +14579,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 180
+   "arquivos_puxados": 188
   },
   {
    "protegida": true,
@@ -14631,6 +14671,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -14680,7 +14721,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -14885,6 +14926,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -14938,7 +14980,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 203
+   "arquivos_puxados": 211
   },
   {
    "protegida": true,
@@ -15143,6 +15185,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -15196,7 +15239,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 203
+   "arquivos_puxados": 211
   },
   {
    "protegida": true,
@@ -15731,6 +15774,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -15787,7 +15831,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 252
+   "arquivos_puxados": 261
   },
   {
    "protegida": true,
@@ -16324,6 +16368,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -16380,7 +16425,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 244
+   "arquivos_puxados": 253
   },
   {
    "protegida": true,
@@ -16457,6 +16502,7 @@
     "afastamentos",
     "asos",
     "certificados_digitais",
+    "colaboradores",
     "configuracoes_esocial",
     "empresas",
     "esocial_eventos",
@@ -16468,6 +16514,7 @@
     "permissions",
     "ponto_auditoria",
     "push_subscriptions",
+    "sst_incidentes",
     "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
@@ -16488,6 +16535,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -16538,7 +16586,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 152
   },
   {
    "protegida": true,
@@ -17074,6 +17122,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -17130,7 +17179,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 252
+   "arquivos_puxados": 261
   },
   {
    "protegida": true,
@@ -17665,6 +17714,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -17721,7 +17771,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 246
+   "arquivos_puxados": 255
   },
   {
    "protegida": true,
@@ -17814,6 +17864,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -17862,7 +17913,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -18428,6 +18479,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -18485,7 +18537,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 293
+   "arquivos_puxados": 302
   },
   {
    "protegida": true,
@@ -18567,7 +18619,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 68
+   "arquivos_puxados": 76
   },
   {
    "protegida": true,
@@ -18767,6 +18819,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -18818,7 +18871,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 175
+   "arquivos_puxados": 183
   },
   {
    "protegida": true,
@@ -18945,6 +18998,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -18995,7 +19049,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 143
+   "arquivos_puxados": 153
   },
   {
    "protegida": true,
@@ -19553,6 +19607,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -19612,7 +19667,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 299
+   "arquivos_puxados": 308
   },
   {
    "protegida": true,
@@ -19704,6 +19759,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -19752,7 +19808,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -19844,6 +19900,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -19892,7 +19949,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -19992,6 +20049,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -20041,7 +20099,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -20137,6 +20195,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -20187,7 +20246,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -20286,6 +20345,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -20334,7 +20394,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 143
   },
   {
    "protegida": true,
@@ -20427,6 +20487,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -20475,7 +20536,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 101
+   "arquivos_puxados": 111
   },
   {
    "protegida": true,
@@ -20568,6 +20629,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -20616,7 +20678,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -20781,6 +20843,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -20833,7 +20896,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 134
   },
   {
    "protegida": true,
@@ -21006,6 +21069,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -21056,7 +21120,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -21598,6 +21662,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -21655,7 +21720,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 255
+   "arquivos_puxados": 265
   },
   {
    "protegida": true,
@@ -21748,6 +21813,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -21797,7 +21863,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 122
   },
   {
    "protegida": false,
@@ -21851,7 +21917,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,
@@ -22387,6 +22453,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -22443,7 +22510,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 252
   },
   {
    "protegida": true,
@@ -22991,6 +23058,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -23048,7 +23116,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 268
+   "arquivos_puxados": 277
   },
   {
    "protegida": true,
@@ -23146,6 +23214,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -23195,7 +23264,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -23735,6 +23804,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -23791,7 +23861,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 245
+   "arquivos_puxados": 254
   },
   {
    "protegida": true,
@@ -23882,6 +23952,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -23931,7 +24002,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -24472,6 +24543,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -24528,7 +24600,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 255
+   "arquivos_puxados": 264
   },
   {
    "protegida": true,
@@ -24639,6 +24711,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -24689,7 +24762,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 132
   },
   {
    "protegida": true,
@@ -24783,6 +24856,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -24832,7 +24906,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
@@ -24925,6 +24999,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -24973,7 +25048,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -25510,6 +25585,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -25566,7 +25642,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 244
+   "arquivos_puxados": 253
   },
   {
    "protegida": true,
@@ -25660,6 +25736,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -25708,7 +25785,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -26245,6 +26322,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -26301,7 +26379,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 260
+   "arquivos_puxados": 269
   },
   {
    "protegida": true,
@@ -26871,6 +26949,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -26927,7 +27006,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 253
+   "arquivos_puxados": 262
   },
   {
    "protegida": true,
@@ -27496,6 +27575,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -27562,7 +27642,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 344
+   "arquivos_puxados": 353
   },
   {
    "protegida": true,
@@ -27632,7 +27712,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -27844,6 +27924,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -27896,7 +27977,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 204
   },
   {
    "protegida": true,
@@ -28448,6 +28529,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -28510,7 +28592,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 300
+   "arquivos_puxados": 309
   },
   {
    "protegida": true,
@@ -29045,6 +29127,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -29101,7 +29184,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 245
+   "arquivos_puxados": 254
   },
   {
    "protegida": true,
@@ -29195,6 +29278,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -29243,7 +29327,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -29444,6 +29528,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -29495,7 +29580,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 174
+   "arquivos_puxados": 182
   },
   {
    "protegida": true,
@@ -30053,6 +30138,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -30114,7 +30200,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 316
+   "arquivos_puxados": 325
   },
   {
    "protegida": false,
@@ -30147,7 +30233,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -30252,6 +30338,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -30300,7 +30387,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -30836,6 +30923,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -30892,7 +30980,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 246
+   "arquivos_puxados": 255
   },
   {
    "protegida": true,
@@ -30991,6 +31079,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -31039,7 +31128,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -31610,6 +31699,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -31666,7 +31756,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 253
+   "arquivos_puxados": 262
   },
   {
    "protegida": true,
@@ -32203,6 +32293,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -32259,7 +32350,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 252
   },
   {
    "protegida": true,
@@ -32369,6 +32460,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -32420,7 +32512,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 131
+   "arquivos_puxados": 140
   },
   {
    "protegida": true,
@@ -32955,6 +33047,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -33011,7 +33104,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 245
+   "arquivos_puxados": 254
   },
   {
    "protegida": true,
@@ -33553,6 +33646,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -33617,7 +33711,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 318
+   "arquivos_puxados": 327
   },
   {
    "protegida": true,
@@ -34162,6 +34256,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -34221,7 +34316,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 281
+   "arquivos_puxados": 290
   },
   {
    "protegida": true,
@@ -34313,6 +34408,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -34362,7 +34458,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -34900,6 +34996,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -34956,7 +35053,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 245
+   "arquivos_puxados": 254
   },
   {
    "protegida": false,
@@ -34993,7 +35090,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -35030,7 +35127,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -35566,6 +35663,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -35623,7 +35721,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 253
+   "arquivos_puxados": 262
   }
  ],
  "rotas_http_backend": [

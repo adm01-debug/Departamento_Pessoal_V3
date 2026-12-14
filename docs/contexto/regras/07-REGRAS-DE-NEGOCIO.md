@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f254eeb607` · branch `main` · 2026-12-14 19:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9698b05dfd` · branch `main` · 2026-12-14 21:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2389,6 +2389,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { empresa_id: z.string().uuid(), colaborador_id: z.string().uuid(), valor_centavos: z.number().int().positive().max(100_000_000), // R$ 1M cap absoluto competencia: z.string().regex(/^\d{4}-\d{2}$/, 'Competência deve ser AAAA-MM'), motivo: z.string().max(500).optional(), }
   ```
+- **CorpoSchema** (`supabase/functions/admin-retencao-auditoria/index.ts`, z.object):
+  ```ts
+  { acao: z.literal('listar') }
+  ```
 - **CorpoSchema** (`supabase/functions/admin-usuarios/index.ts`, z.discriminatedUnion):
   ```ts
   'acao', [ z .object({ acao: z.literal('convidar'), email: z.string().email(), empresa_id: z.string().uuid(), role: z.enum(['admin', 'gestor', 'rh', 'supervisor', 'coordenador']).default('gestor'), }) .strict(), z .object({ acao: z.literal('desativar'), user_id: z.string().uuid(), }) .strict(), z.object({ acao: z.literal('listar_bloqueios') }).strict(), z .object({ acao: z.literal('desbloquear'), identifier: z.string().trim().min(3).max(320), identifier_type: z.enum(IDENTIFICADOR_TIPOS).default('email'), }) .strict(), ]
@@ -4455,6 +4459,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   // Mapeamento de eventos de Saúde e Segurança do Trabalho const eventos = []; if (dados.acidente) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2210', dados: dados.acidente, }) ); } if (dados.exame) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2220', dados: dados.exame, }) ); } if (dados.riscos) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2240', dados: dados.riscos, }) ); } return eventos;
   ```
+- **gerarEventosSSTDaCompetencia(empresaId: string, competencia: string)** — `src/utils/esocialEventosSST.ts`
+  ```
+  try { const { inicio, fim } = intervaloCompetencia(competencia); const resultado: GerarEventosSSTResultado = { criados: 0, pulados: 0, invalidos: 0, erros: 0 }; const { data: incidentes, error: incErro } = await supabase .from('sst_incidentes') .select('id, colaborador_id, data_hora, tipo, local, descricao') .eq('empresa_id', empresaId) .gte('data_hora', inicio) .lt('data_hora', fim); if (incErro) throw incErro; const { data: asos, error: asoErro } = await supabase .from('asos') .select('id, col …
+  ```
 - **gerarXmlESocial({ tipo, dados, empresa, ambiente = '2' }: ESocialXmlParams)** — `src/utils/esocialXmlGenerator.ts`
   ```
   const now = new Date().toISOString(); const id = `ID1${(empresa.cnpj ?? '').replace(/\D/g, '').padStart(14, '0')}${now.replace(/[-T:.Z]/g, '').slice(0, 14)}`; let content: string; switch (tipo) { case 'S-1000': content = generateS1000(id, dados, empresa, ambiente); break; case 'S-2200': content = generateS2200(id, dados, empresa, ambiente); break; default: content = generateGeneric(id, tipo, dados, empresa, ambiente); } return `<?xml version="1.0" encoding="UTF-8"?> <eSocial xmlns="http://www.es …
@@ -6065,7 +6073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAEJDialog.tsx` |
 | Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
 | Informe o período completo | `src/components/ponto/GerarAEJDialog.tsx` |
-| … +914 linhas — lista completa em `context.json` | |
+| … +915 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6152,7 +6160,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12659 testes em 1110 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12684 testes em 1115 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6404,6 +6412,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/colaborador-detalhes/__tests__/SSTResumoTab.test.tsx` | 14 | SSTResumoTab · mostra skeleton enquanto qualquer consulta carrega, sem estado vazio · sem nenhum registro mostra o vazio honesto, não conformidade · consulta ainda não resolvida (hook desabilitado) não vira  … |
 | `src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx` | 14 | validarCandidato · exige nome · recusa e-mail inválido · exige 11 dígitos no CPF … |
 | `src/components/recrutamento/__tests__/vagasComum.test.ts` | 14 | vagasComum — contadores, identidade e datas · conta todas/abertas/fechadas pelos status reais · resolve a identidade por departamento e especialidade de dados · preserva YYYY-MM-DD no fuso local e retorna null para data inválida … |
+| `src/hooks/__tests__/useESocial.test.ts` | 14 | useESocial · returns empty eventos initially · returns default stats when empty · calls listarEventos … |
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 14 | useLocalStorage · acumula setters funcionais disparados no mesmo tick · grava valor direto e persiste · devolve o valor inicial quando a chave não existe … |
 | `src/lib/__tests__/circuitBreaker.test.ts` | 14 | CircuitBreaker · starts in CLOSED state · executes fn and returns its result when CLOSED · propagates errors thrown by fn when CLOSED … |
 | `src/lib/__tests__/retry.test.ts` | 14 | retryWithIdempotency · retorna na primeira tentativa sem retry · repassa idempotencyKey no resultado · faz retry em erro 5xx e devolve o sucesso seguinte … |
@@ -6455,8 +6464,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/MedidasDisciplinares.test.tsx` | 12 | MedidasKPIs · renders Total Registros label · renders all KPI labels · renders stat values … |
 | `src/components/__tests__/MedidasTable.test.tsx` | 12 | MedidasTable · renders table column header Colaborador · renders table column header Tipo · renders table column header Status … |
 | `src/components/__tests__/NovoDepartamentoDialog.test.tsx` | 12 | NovoDepartamentoDialog · renders Novo Departamento title when no departamento prop · renders Editar Departamento title when departamento provided · renders description text … |
-| `src/components/__tests__/NovoDesligamentoDialog.test.tsx` | 12 | NovoDesligamentoDialog · renders Novo Desligamento title · renders dialog description · renders Colaborador * label … |
-| … +810 linhas — lista completa em `context.json` | | |
+| … +815 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6553,6 +6561,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Clickjacking defense-in-depth: só quebra o frame em produção e apenas | `src/main.tsx` |
 | PWA Service Worker Registration — produção apenas. Um SW ativo em dev | `src/main.tsx` |
 | guarda de diagnóstico: falhar aqui não pode impedir o app de abrir */ | `src/main.tsx` |
+| `undefined` e o modo cai no padrão sem aviso). A regra é: usou → declarou. | `src/vite-env.d.ts` |
 | * 'true' somente se o provider Google estiver habilitado no Supabase Auth. */ | `src/vite-env.d.ts` |
 | * Antes a regra vivia só dentro de `utils/folhaCalc.ts` e da edge | `src/calculators/adicionalNoturno.ts` |
 | * Regra (CLT art. 73): | `src/calculators/adicionalNoturno.ts` |
@@ -6833,5 +6842,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | • não decide permissão (papel/empresa são validados no banco); | `src/components/avaliacao/escritaOperacional.ts` |
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
-| depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1466 linhas — lista completa em `context.json` | |
+| … +1468 linhas — lista completa em `context.json` | |

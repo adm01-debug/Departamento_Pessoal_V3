@@ -6208,7 +6208,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "alertas-dp"
    ],
@@ -15974,7 +15974,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 11,
+   "usada_no_front": 12,
    "usada_em_edges": [
     "adiantamento-salarial",
     "alertas-dp",
@@ -24785,10 +24785,12 @@
    "fks": [],
    "criada_em": "20261019235900_versiona_ddl_orfao_dp.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "admin-retencao-auditoria"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "dp_user_roles": {
    "colunas": {
@@ -27297,7 +27299,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "enviar-esocial",
     "metricas"
@@ -58098,7 +58100,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,

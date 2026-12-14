@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 77,
+ "total": 78,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
@@ -187,6 +187,41 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 1
+  },
+  {
+   "nome": "admin-retencao-auditoria",
+   "entrada": "supabase/functions/admin-retencao-auditoria/index.ts",
+   "arquivos": 2,
+   "linhas": 133,
+   "verify_jwt": true,
+   "metodos": [
+    "POST"
+   ],
+   "tabelas": [
+    "dp_retention_policy"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "authz.ts",
+    "contract.ts",
+    "csrf.ts",
+    "rateLimit.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/services/edgeFunctionsService.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
   },
   {
    "nome": "admin-usuarios",

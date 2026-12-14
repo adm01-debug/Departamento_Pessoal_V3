@@ -337,7 +337,7 @@
     "supabaseBase"
    ],
    "export_default": null,
-   "linhas": 571,
+   "linhas": 582,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 288,
+   "usado_por": 289,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -1842,11 +1842,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/folha",
     "schemas",
-    "services"
+    "services",
+    "utils"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -2654,7 +2655,7 @@
     "avaliacaoService"
    ],
    "export_default": null,
-   "linhas": 690,
+   "linhas": 702,
    "tabelas": [
     "ciclos_avaliacao",
     "competencias_config",
@@ -2692,7 +2693,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -3667,6 +3668,7 @@
     "PerfilConvidavel",
     "PixLoteAprovacao",
     "PixLoteCriado",
+    "PoliticaRetencaoAuditoriaEdge",
     "ResultadoRotinaManutencao",
     "TipoChavePix",
     "UltimaExecucaoRotina",
@@ -3675,12 +3677,13 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 819,
+   "linhas": 843,
    "tabelas": [],
    "rpcs": [],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-retencao-auditoria",
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
@@ -3718,7 +3721,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/convenios",
     "components/dashboard",
@@ -3732,7 +3735,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -4523,7 +4526,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "usado_por_modulos": [
     "components",
     "components/afastamentos",
@@ -6727,11 +6730,18 @@
    "arquivo": "src/utils/esocialEventosSST.ts",
    "camada": "utils",
    "exports": [
-    "gerarEventosSST"
+    "GerarEventosSSTResultado",
+    "gerarEventosSST",
+    "gerarEventosSSTDaCompetencia"
    ],
    "export_default": null,
-   "linhas": 44,
-   "tabelas": [],
+   "linhas": 265,
+   "tabelas": [
+    "asos",
+    "colaboradores",
+    "esocial_eventos",
+    "sst_incidentes"
+   ],
    "rpcs": [],
    "edges": [],
    "env": [],
@@ -6739,10 +6749,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 2,
-   "orfao": true
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
   },
   {
    "arquivo": "src/utils/esocialXmlGenerator.ts",
@@ -6983,7 +6995,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",

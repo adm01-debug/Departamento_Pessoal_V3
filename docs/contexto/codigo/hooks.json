@@ -301,9 +301,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/components/layout/MainLayout.tsx",
+    "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
     "src/components/lgpd/RetencaoLogsPanel.tsx",
     "src/components/portal/PortalRegimentoCard.tsx",
     "src/components/premiacoes/AuditoriaTab.tsx",
@@ -2107,7 +2108,7 @@
    "hooks_exportados": [
     "useESocial"
    ],
-   "linhas": 172,
+   "linhas": 194,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

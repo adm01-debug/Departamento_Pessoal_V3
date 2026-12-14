@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 756,
+ "total": 757,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5216,6 +5216,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
+   "exports": [
+    "RetencaoAuditoriaPanel"
+   ],
+   "export_default": null,
+   "linhas": 140,
+   "dominio": "components/lgpd",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lgpd/RetencaoLogsPanel.tsx",
    "exports": [
     "RetencaoLogsPanel"
@@ -9062,7 +9078,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 272,
+   "usado_por": 273,
    "orfao": false
   },
   {
@@ -9112,7 +9128,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 327,
+   "usado_por": 328,
    "orfao": false
   },
   {
@@ -9420,7 +9436,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -9801,7 +9817,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 139,
+   "usado_por": 140,
    "orfao": false
   },
   {
@@ -9879,7 +9895,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 137,
+   "usado_por": 138,
    "orfao": false
   },
   {
@@ -10096,7 +10112,7 @@
     "v_colaboradores_pii_projetada"
    ],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -11199,7 +11215,7 @@
     "ESocialPage"
    ],
    "export_default": "ESocialPage",
-   "linhas": 805,
+   "linhas": 829,
    "dominio": "pages",
    "hooks_locais": [
     "useESocial",
@@ -11520,7 +11536,7 @@
     "LGPDPage"
    ],
    "export_default": "LGPDPage",
-   "linhas": 786,
+   "linhas": 790,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

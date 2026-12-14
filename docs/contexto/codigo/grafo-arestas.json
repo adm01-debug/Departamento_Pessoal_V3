@@ -3476,6 +3476,16 @@
    "src/services/edgeFunctionsService.ts",
    "src/utils/format.ts"
   ],
+  "src/components/lgpd/RetencaoAuditoriaPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/services/edgeFunctionsService.ts",
+   "src/utils/format.ts"
+  ],
   "src/components/lgpd/RetencaoLogsPanel.tsx": [
    "src/components/lgpd/retencaoRegra.ts",
    "src/components/ui/badge.tsx",
@@ -6416,7 +6426,8 @@
   "src/hooks/useESocial.ts": [
    "src/hooks/useEmpresas.ts",
    "src/hooks/useServerValidation.ts",
-   "src/services/esocialService.ts"
+   "src/services/esocialService.ts",
+   "src/utils/esocialEventosSST.ts"
   ],
   "src/hooks/useESocialPendencias.ts": [
    "src/hooks/useEmpresas.ts",
@@ -6822,6 +6833,8 @@
    "src/lib/csrf.ts",
    "src/lib/sessaoLocal.ts",
    "src/lib/tracing.ts",
+   "src/mocks/gestaoMock/index.ts",
+   "src/mocks/layoutMock/index.ts",
    "src/services/loggerService.ts",
    "src/utils/secureJson.ts"
   ],
@@ -8305,6 +8318,7 @@
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
    "src/components/lgpd/AlertasPiiPanel.tsx",
+   "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
    "src/components/lgpd/RetencaoLogsPanel.tsx",
    "src/components/lgpd/TrilhaAcessoPiiTab.tsx",
    "src/components/ui/badge.tsx",
@@ -10026,7 +10040,10 @@
    "src/utils/importacao/excelDownload.ts"
   ],
   "src/utils/esocialEventosSST.ts": [
-   "src/services/esocialService.ts"
+   "src/integrations/supabase/client.ts",
+   "src/schemas/esocial/index.ts",
+   "src/services/esocialService.ts",
+   "src/services/loggerService.ts"
   ],
   "src/utils/esocialXmlGenerator.ts": [
    "src/integrations/supabase/types.ts"
@@ -10201,6 +10218,15 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/adiantamento-salarial/limite.ts"
+  ],
+  "supabase/functions/admin-retencao-auditoria/contract_test.ts": [
+   "supabase/functions/admin-retencao-auditoria/index.ts"
+  ],
+  "supabase/functions/admin-retencao-auditoria/index.ts": [
+   "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/rateLimit.ts"
   ],
   "supabase/functions/admin-usuarios/index.ts": [
    "src/integrations/supabase/types.ts",
