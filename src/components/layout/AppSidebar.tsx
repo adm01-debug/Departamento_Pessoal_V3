@@ -357,6 +357,13 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-muted-foreground',
         adminOnly: true,
       },
+      {
+        icon: Database,
+        label: 'Backup e Exportação',
+        path: '/backup',
+        color: 'text-info',
+        adminOnly: true,
+      },
     ],
   },
 ];

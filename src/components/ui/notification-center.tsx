@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -23,6 +24,7 @@ const defaultConfig = { icon: Bell, gradient: 'from-primary to-primary-glow' };
 
 export function NotificationCenter() {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   const {
     notificacoes,
     naoLidas,
@@ -134,6 +136,21 @@ export function NotificationCenter() {
               )}
             </AnimatePresence>
           )}
+        </div>
+
+        {/* Porta de entrada para a página completa de notificações */}
+        <div className="border-t border-border/30 px-4 py-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="w-full text-xs h-8 rounded-lg font-body justify-center gap-1"
+            onClick={() => {
+              setOpen(false);
+              navigate('/notificacoes');
+            }}
+          >
+            Ver todas as notificações
+          </Button>
         </div>
       </PopoverContent>
     </Popover>
