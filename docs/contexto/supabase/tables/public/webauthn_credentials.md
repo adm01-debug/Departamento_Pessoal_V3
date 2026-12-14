@@ -54,7 +54,7 @@
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -64,7 +64,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
@@ -74,7 +74,7 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -84,7 +84,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
@@ -98,7 +98,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

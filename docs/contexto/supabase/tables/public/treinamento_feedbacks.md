@@ -52,7 +52,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING |  |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM (inscricoes_cursos i      JOIN profiles p ON ((p.id = i.colaborador_id)))   WHERE ((i.id = treinamento_feedbacks.inscricao_id) AND (p.user_id = auth.uid()))))` |
 
@@ -66,7 +66,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

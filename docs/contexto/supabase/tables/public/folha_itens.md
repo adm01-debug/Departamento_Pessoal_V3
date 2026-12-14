@@ -78,8 +78,8 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = folha_itens.colaborador_id) AND (c.user_id = auth.uid()))))` |
+| roles | authenticated, dp_mcp_role |
+| USING | `sou_o_colaborador(colaborador_id)` |
 | WITH CHECK |  |
 
 
@@ -95,7 +95,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

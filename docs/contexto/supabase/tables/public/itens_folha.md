@@ -54,7 +54,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `(EXISTS ( SELECT 1    FROM folhas_pagamento f   WHERE ((f.id = itens_folha.folha_id) AND (f.empresa_id IN ( SELECT user_empresas.empresa_id            FROM user_empresas           WHERE (user_empresas.user_id = auth.uid()))))))` |
 | WITH CHECK |  |
 
@@ -68,7 +68,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

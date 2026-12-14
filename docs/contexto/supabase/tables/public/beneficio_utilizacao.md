@@ -50,7 +50,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `(EXISTS ( SELECT 1    FROM (beneficios_colaborador bc      JOIN colaboradores c ON ((bc.colaborador_id = c.id)))   WHERE ((bc.id = beneficio_utilizacao.beneficio_colaborador_id) AND (auth.uid() = c.id))))` |
 | WITH CHECK |  |
 
@@ -64,7 +64,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

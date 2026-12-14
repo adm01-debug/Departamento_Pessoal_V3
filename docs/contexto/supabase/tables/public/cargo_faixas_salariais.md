@@ -51,9 +51,9 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(EXISTS ( SELECT 1    FROM cargos cg   WHERE ((cg.id = cargo_faixas_salariais.cargo_id) AND ((cg.empresa_id IS NULL) OR pertence_a_empresa(cg.empresa_id)))))` |
-| WITH CHECK | `(EXISTS ( SELECT 1    FROM cargos cg   WHERE ((cg.id = cargo_faixas_salariais.cargo_id) AND ((cg.empresa_id IS NULL) OR pertence_a_empresa(cg.empresa_id)))))` |
+| roles | authenticated, dp_mcp_role |
+| USING | `(EXISTS ( SELECT 1    FROM cargos cg   WHERE ((cg.id = cargo_faixas_salariais.cargo_id) AND (((cg.empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(cg.empresa_id)))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM cargos cg   WHERE ((cg.id = cargo_faixas_salariais.cargo_id) AND (((cg.empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(cg.empresa_id)))))` |
 
 
 ## Triggers
@@ -67,7 +67,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

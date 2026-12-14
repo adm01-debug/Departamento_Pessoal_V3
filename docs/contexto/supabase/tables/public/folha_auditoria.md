@@ -57,9 +57,9 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING |  |
-| WITH CHECK | `(EXISTS ( SELECT 1    FROM folhas_pagamento f   WHERE ((f.id = folha_auditoria.folha_id) AND ((f.empresa_id IS NULL) OR pertence_a_empresa(f.empresa_id)))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM folhas_pagamento f   WHERE ((f.id = folha_auditoria.folha_id) AND (((f.empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(f.empresa_id)))))` |
 
 ### `Usuários autenticados podem visualizar auditoria`
 
@@ -67,8 +67,8 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(EXISTS ( SELECT 1    FROM folhas_pagamento f   WHERE ((f.id = folha_auditoria.folha_id) AND ((f.empresa_id IS NULL) OR pertence_a_empresa(f.empresa_id)))))` |
+| roles | authenticated, dp_mcp_role |
+| USING | `(EXISTS ( SELECT 1    FROM folhas_pagamento f   WHERE ((f.id = folha_auditoria.folha_id) AND (((f.empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(f.empresa_id)))))` |
 | WITH CHECK |  |
 
 
@@ -86,7 +86,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

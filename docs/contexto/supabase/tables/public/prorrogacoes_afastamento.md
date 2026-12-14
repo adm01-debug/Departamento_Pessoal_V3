@@ -52,7 +52,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `(EXISTS ( SELECT 1    FROM afastamentos a   WHERE ((a.id = prorrogacoes_afastamento.afastamento_id) AND pertence_a_empresa(a.empresa_id))))` |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM afastamentos a   WHERE ((a.id = prorrogacoes_afastamento.afastamento_id) AND pertence_a_empresa(a.empresa_id))))` |
 
@@ -76,7 +76,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

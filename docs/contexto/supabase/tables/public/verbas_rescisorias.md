@@ -55,7 +55,7 @@
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `(EXISTS ( SELECT 1    FROM (desligamentos d      JOIN user_empresas ue ON ((d.empresa_id = ue.empresa_id)))   WHERE ((d.id = verbas_rescisorias.desligamento_id) AND (ue.user_id = auth.uid()))))` |
 | WITH CHECK |  |
 
@@ -69,7 +69,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

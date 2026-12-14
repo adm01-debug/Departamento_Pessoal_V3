@@ -59,7 +59,7 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING |  |
 | WITH CHECK | `(auth.uid() IN ( SELECT profiles.user_id    FROM profiles   WHERE (profiles.id = ponto_ajustes.colaborador_id)))` |
 
@@ -69,7 +69,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `(auth.uid() IN ( SELECT profiles.user_id    FROM profiles   WHERE (profiles.id = ponto_ajustes.colaborador_id)))` |
 | WITH CHECK |  |
 
@@ -83,7 +83,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

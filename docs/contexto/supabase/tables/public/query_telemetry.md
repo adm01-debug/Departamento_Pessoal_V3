@@ -81,7 +81,7 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated, dp_mcp_role |
 | USING | `((auth.jwt() ->> 'role'::text) = 'admin'::text)` |
 | WITH CHECK |  |
 

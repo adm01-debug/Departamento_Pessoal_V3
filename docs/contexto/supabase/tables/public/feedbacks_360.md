@@ -95,7 +95,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | authenticated | MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

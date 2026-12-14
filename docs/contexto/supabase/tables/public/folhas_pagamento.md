@@ -110,8 +110,8 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM (folha_itens fi      JOIN colaboradores c ON ((c.id = fi.colaborador_id)))   WHERE ((fi.folha_id = folhas_pagamento.id) AND (c.user_id = auth.uid()))))` |
+| roles | authenticated, dp_mcp_role |
+| USING | `folha_do_colaborador(id)` |
 | WITH CHECK |  |
 
 ### `folhas_rh_manage`
@@ -151,7 +151,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
