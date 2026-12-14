@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4cce96c63e24bd8b8f264e3487afdf5665517551` (2026-12-14T09:22:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5fb33d2e2f3980772f425ce170458d5e1db08a14` (2026-12-14T09:39:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -425,8 +425,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36204 nós · 82112 arestas · 3297 comunidades · grafo do commit `4cce96c6`
-- comunidades maiores: useEmpresas (773), lucide-react (659), react (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (491), @tanstack/react-query (433), ref_node_fs (386), contract.ts (314), cn (292), analyticsComum.ts (247), bancoHorasComum.ts (232)
+- 36205 nós · 82115 arestas · 3353 comunidades · grafo do commit `5fb33d2e`
+- comunidades maiores: @tanstack/react-query (589), cn (588), lucide-react (545), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (455), client.ts (420), ref_node_fs (372), framer-motion (327), contract.ts (323), App.tsx (279), react (242)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -437,9 +437,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/services/edgeFunctionsService.ts (11)
 - .github/workflows/ci.yml (10)
 - scripts/automation.config.json (10)
-- src/pages/PontoPage.tsx (9)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (8)
 - src/pages/LGPDPage.tsx (8)
+- src/pages/PontoPage.tsx (8)
 - supabase/functions/calcular-folha/index.ts (7)
 - supabase/functions/external-db-bridge/validation.ts (7)
 - docs/agentes/arquitetura.md (6)
@@ -705,6 +705,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-14 `5fb33d2` docs(qa): mede no banco as 3 migrations de branch sem par na main (#1592)
 - 2026-12-14 `4cce96c` docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)
 - 2026-12-14 `81d7b7e` docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)
 - 2026-12-14 `18729b5` fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)
@@ -719,7 +720,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `1a959ed` chore(ci): gitleaks nao pode sair do ruleset em silencio (etapa 291) (#1552)
 - 2026-12-13 `f849884` fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)
 - 2026-12-13 `57c15ed` chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)
-- 2026-12-13 `e57e0f4` chore: remove extracao abandonada do formulario de rescisao (#1542)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

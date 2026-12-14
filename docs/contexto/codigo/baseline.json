@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4cce96c63e24bd8b8f264e3487afdf5665517551",
+  "commit": "5fb33d2e2f3980772f425ce170458d5e1db08a14",
   "branch": "main",
-  "data_commit": "2026-12-14T09:22:58-03:00",
+  "data_commit": "2026-12-14T09:39:30-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5fb33d2",
+    "data": "2026-12-14",
+    "assunto": "docs(qa): mede no banco as 3 migrations de branch sem par na main (#1592)"
+   },
    {
     "sha": "4cce96c",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "655cfb2",
     "data": "2026-12-13",
     "assunto": "feat: card Hoje mostra as quatro etapas do dia com a paleta propria (#1528)"
-   },
-   {
-    "sha": "a64b28a",
-    "data": "2026-12-13",
-    "assunto": "feat: card de KPI do recrutamento usa o componente único de variação (#1527)"
    }
   ],
-  "arquivos_mudados_7d": 758,
+  "arquivos_mudados_7d": 736,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -222,15 +222,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/LGPDPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 8
    },
    {
@@ -258,10 +258,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/BeneficiosPage.tsx",
     "mudancas": 6
    },
@@ -278,6 +274,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 5
    },
@@ -286,11 +286,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/pages/DespesasPage.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 5
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
+    "arquivo": "src/pages/DespesasPage.tsx",
     "mudancas": 5
    },
    {
