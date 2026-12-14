@@ -6,6 +6,8 @@ import { brokeredPreviewStorage } from './previewAuthStorage';
 import { secureJsonParse } from '@/utils/secureJson';
 import { withTraceId } from '@/lib/tracing';
 import { csrfHeaders } from '@/lib/csrf';
+import { layoutMockFetch } from '@/mocks/layoutMock';
+import { gestaoMockFetch } from '@/mocks/gestaoMock';
 
 // Item outros-0451: o import estatico de `loggerService` fechava ciclo de
 // runtime (loggerService importa `supabase` daqui). O import dinamico resolve o
@@ -64,6 +66,15 @@ const functionsAwareFetch: typeof fetch = FUNCTIONS_BASE.startsWith('/')
     }
   : fetch;
 
+// Harness de demonstração. Cada wrapper tem trava tripla no próprio gate
+// (`DEV` + `MODE !== 'test'` + `VITE_LAYOUT_MOCK`/`VITE_GESTAO_MOCK`, já
+// declaradas em .env.example:101-102): fora dessas condições devolve o fetch
+// recebido sem tocar na requisição. O `import.meta.env.DEV` aqui vira `false`
+// no build de produção, então a cadeia some do bundle.
+const demoAwareFetch: typeof fetch = import.meta.env.DEV
+  ? (input, init) => layoutMockFetch(input, init, (i, n) => gestaoMockFetch(i, n, functionsAwareFetch))
+  : functionsAwareFetch;
+
 // Base client usado para Auth/Storage. Toda I/O de dados vai pela bridge.
 // Exportado também como `supabaseBase` para uso em casos especiais (ex.: client.base.ts)
 // onde o proxy de bridge não deve mediar (Auth, Storage e Realtime).
@@ -71,7 +82,7 @@ const functionsAwareFetch: typeof fetch = FUNCTIONS_BASE.startsWith('/')
 // `verifyCsrf` das edge functions exige o par cookie x header quando
 // CSRF_DOUBLE_SUBMIT=enforce. Chamadas ao próprio Supabase ignoram o header.
 export const supabaseBase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  global: { fetch: functionsAwareFetch, headers: csrfHeaders() },
+  global: { fetch: demoAwareFetch, headers: csrfHeaders() },
   auth: {
     storage: brokeredPreviewStorage(),
     persistSession: true,

@@ -14,6 +14,15 @@
 -- ninguem perceber porque o fallback mascara o erro.
 --
 --
+-- SITUACAO EM 14/12/2026 (por que este arquivo volta ao lote): o mesmo
+-- pipeline mostrou, no dry-run de 12/12 (#1446), que a funcao EXISTE no
+-- canonico (o erro "cannot remove parameter defaults from existing function"
+-- so acontece sobre funcao existente) e que o ledger tem 20260724120001. As
+-- duas medicoes divergem e nao ha acesso SQL direto para desempatar, por isso
+-- o replay e enumerado: se a funcao faltar, ele a cria com o corpo endurecido;
+-- se existir, o corpo abaixo e byte a byte o da 20260911194000 (md5 do prosrc
+-- 530408da5de3ebbad25db1befec20601) e o CREATE OR REPLACE e no-op.
+--
 -- CORRECAO 13/12/2026: o lote canonico reprovava no dry-run com
 --   ERROR: cannot remove parameter defaults from existing function
 -- porque esta replay declarava p_now SEM default, enquanto o canonico tem
