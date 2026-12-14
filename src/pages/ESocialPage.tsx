@@ -23,6 +23,7 @@ import {
   History,
   Settings2,
   ShieldAlert,
+  HeartPulse,
   BarChart3,
   Calendar,
   Trash2,
@@ -84,6 +85,8 @@ export default function ESocialPage() {
     enviarEvento,
     reenviarEvento,
     gerarEventosPeriodo,
+    gerarEventosSST,
+    gerandoEventosSST,
     isSending,
     eventoEmEnvio,
     enviandoLote,
@@ -241,6 +244,27 @@ export default function ESocialPage() {
             >
               <ShieldAlert className="h-4 w-4" />
               Checagem de consistência
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-xl gap-1.5 border-primary/20 hover:bg-primary/5"
+              disabled={gerandoEventosSST || !empresaAtual}
+              onClick={() => {
+                if (empresaAtual?.id) {
+                  gerarEventosSST({
+                    empresaId: empresaAtual.id,
+                    competencia: selectedCompetencia,
+                  });
+                }
+              }}
+            >
+              {gerandoEventosSST ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <HeartPulse className="h-4 w-4" />
+              )}
+              Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
               size="sm"
