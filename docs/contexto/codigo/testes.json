@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1165,
+ "total": 1166,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 4,
-  "unit": 1116
+  "unit": 1117
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 956
+   "arquivos": 957
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3398,6 +3398,15 @@
     "src/hooks/useNotificacoes.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/__tests__/NotificationCenter.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/components/ui/notification-center.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/__tests__/NotificationItem.test.tsx",
@@ -8251,7 +8260,7 @@
   {
    "arquivo": "src/services/__tests__/avaliacaoAprovacaoService.test.ts",
    "tipo": "unit",
-   "linhas": 241,
+   "linhas": 249,
    "testa": [
     "src/components/avaliacao/escritaOperacional.ts",
     "src/services/avaliacaoService.ts"
@@ -11369,6 +11378,7 @@
   "src/components/ui/filter-chip.tsx": 1,
   "src/components/ui/index.ts": 1,
   "src/components/ui/linha-tabela-hover.ts": 1,
+  "src/components/ui/notification-center.tsx": 1,
   "src/components/ui/popover.tsx": 1,
   "src/components/ui/progressMotion.ts": 3,
   "src/components/ui/revelacaoGrafico.tsx": 1,

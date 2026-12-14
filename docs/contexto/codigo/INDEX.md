@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9698b05dfd0ba492644271965d1c95d85da785e9` (2026-12-14T16:37:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bab0314500fa41f7486dc28d7748afd7293717aa` (2026-12-14T18:12:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2679), SQL (1593), Markdown (450), JavaScript (313), JSON (64), Shell (64), YAML (57), Python (9)
+- linguagens: TypeScript (2680), SQL (1593), Markdown (450), JavaScript (313), JSON (64), Shell (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,13 +34,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5289 |
-| arquivos_codigo | 3000 |
-| linhas_codigo | 577622 |
+| arquivos_total | 5290 |
+| arquivos_codigo | 3001 |
+| linhas_codigo | 577709 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
-| itens_menu | 103 |
+| itens_menu | 104 |
 | modulos | 99 |
 | componentes | 757 |
 | hooks | 155 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 451 |
 | migrations | 1514 |
 | cron_jobs | 44 |
-| testes | 1165 |
+| testes | 1166 |
 | workflows | 22 |
 | scripts | 305 |
 | docs_md | 450 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (632), src/pages (117), src/contexts (3)
 - hooks: src/hooks (134), src/components (10), src/contexts (4)
 - servicos_logica: src/services (116), src/utils (47), src/schemas (30)
-- testes: co-localizado (__tests__) (956), co-localizado (*.test) (142), e2e/ (37)
+- testes: co-localizado (__tests__) (957), co-localizado (*.test) (142), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -110,7 +110,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | integrations/supabase | 0 | 0 | 6 | 0 | 1 | 1 |
 | lib | 0 | 0 | 28 | 4 | 2 | 4 |
 | mocks | 0 | 0 | 16 | 0 | 0 | 0 |
-| pages | 102 | 121 | 122 | 268 | 58 | 303 |
+| pages | 103 | 121 | 122 | 268 | 58 | 303 |
 | schemas | 0 | 0 | 24 | 0 | 1 | 1 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
 | services | 0 | 0 | 88 | 0 | 47 | 205 |
@@ -427,27 +427,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36285 nós · 82312 arestas · 3356 comunidades · grafo do commit `9698b05d`
-- comunidades maiores: @tanstack/react-query (821), button.tsx (650), lucide-react (646), cn (551), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (460), ref_node_fs (396), contract.ts (298), ref_node_path (247), @testing-library/user-event (213), react (199)
+- 36290 nós · 82324 arestas · 3279 comunidades · grafo do commit `bab03145`
+- comunidades maiores: vitest (539), ref_node_fs (524), client.ts (506), canonical_schema.sql (502), 20260831_corrected_public.sql (492), lucide-react (473), button.tsx (458), useEmpresas (294), useMovimentoReduzido (280), contract.ts (268), PontoPage.tsx (268), cn (263)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (77)
 - .github/workflows/canonical-migrations.yml (50)
-- package.json (13)
+- package.json (19)
 - scripts/automation.config.json (12)
+- package-lock.json (11)
 - .github/workflows/ci.yml (10)
-- docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (8)
-- src/pages/PontoPage.tsx (8)
-- src/services/edgeFunctionsService.ts (8)
 - docs/agentes/arquitetura.md (7)
+- docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - scripts/audit-rls-tenant-open.mjs (7)
-- src/pages/LGPDPage.tsx (7)
+- src/pages/PontoPage.tsx (7)
+- src/services/edgeFunctionsService.ts (7)
 - supabase/config.toml (7)
 - supabase/functions/calcular-folha/index.ts (7)
-- supabase/functions/external-db-bridge/validation.ts (7)
 - docs/qa/AUDITORIA-BRANCHES.md (6)
+- scripts/audit-security-config.mjs (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -707,21 +707,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-14 `bab0314` chore(auditoria): mede de novo os itens do backlog e corrige as situacoes (#1615)
+- 2026-12-14 `91a306f` chore(deps): bump the minor-patch group with 10 updates (#1610)
+- 2026-12-14 `2656c4a` fix(teste): mock de paginacao em avaliacaoAprovacaoService (#1613)
+- 2026-12-14 `4fda335` feat(ux): porta de entrada para notificacoes e backup (#1612)
+- 2026-12-14 `9233701` fix(deps): reverte framer-motion 15.0.1 para 14.14.0 (#1611)
+- 2026-12-14 `d0f603e` chore(deps): bump framer-motion from 14.14.0 to 15.0.1 (#1597)
+- 2026-12-14 `8b70977` chore(deps): bump the radix-ui group with 19 updates (#1593)
+- 2026-12-14 `5fe3812` chore(deps-dev): bump the testing group with 2 updates (#1595)
+- 2026-12-14 `2692eba` chore(deps): bump react-hook-form (#1594)
 - 2026-12-14 `9698b05` fix(governanca): guard do perimetro passa a usar o secret dedicado e fecha 292/299 por medicao (#1561)
 - 2026-12-14 `01d7d45` fix(qa): .env.example sem base relativa de Functions e gate do environment Production (etapas 101-102) (#1559)
 - 2026-12-14 `290d308` ci(security): scorecard duplicado sai do job obrigatorio (etapa 297) (#1558)
 - 2026-12-14 `1b6f0c2` fix(ci): notificador fecha a issue quando volta a passar e ignora cancelamento superado (#1565)
 - 2026-12-14 `c9c452e` feat: liga geração de eventos de SST (S-2210/S-2220) na Central eSocial (#1577)
 - 2026-12-14 `56dd451` feat(lgpd): tela da retencao automatica do log de auditoria (#1575)
-- 2026-12-14 `cd9bef7` docs(qa): audita os 1065 commits inalcancaveis e prova que nao ha trabalho sem ref (#1599)
-- 2026-12-14 `2fd383d` chore: inventario do estado real [auto] (#1567)
-- 2026-12-14 `da37cd6` fix(automacao): registra os 3 scripts orfaos que deixavam o gate Contratos da automacao local vermelho (#1576)
-- 2026-12-14 `5f74b33` fix(ci): gate SECURITY DEFINER ignora funcoes de gatilho (#1598)
-- 2026-12-14 `32aa86b` fix(types): declara no vite-env.d.ts toda VITE_* usada em src (#1601)
-- 2026-12-14 `50bf1e1` fix(ninebox): pagina as quatro leituras que alimentam o motor (#1600)
-- 2026-12-14 `c4e6cb0` fix: sidecar de verificacao da replay do rate limit atomico (#1604)
-- 2026-12-14 `0940054` chore(auditoria): levantamento exaustivo por area, 65 itens (14/12) (#1603)
-- 2026-12-14 `d2a5e40` chore(auditoria): o que falta no sistema em 14/12 — 163 pendências com evidência (#1584)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -102794,7 +102794,7 @@
             },
             {
               "file": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
-              "hits": 2
+              "hits": 4
             }
           ],
           "code_total_files": 4,

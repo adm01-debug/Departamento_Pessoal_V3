@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9698b05dfd0ba492644271965d1c95d85da785e9",
+  "sha": "bab0314500fa41f7486dc28d7748afd7293717aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-14 21:20 UTC",
-  "files_total": 5307,
-  "code_files": 4591,
-  "code_lines": 674047
+  "generated_at": "2026-12-14 23:15 UTC",
+  "files_total": 5308,
+  "code_files": 4592,
+  "code_lines": 674134
  },
  "version": "1.3.2",
- "facts_hash": "2d2a30ff15680e20",
+ "facts_hash": "2ac601924f2c599d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -27,7 +27,7 @@
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "5.108.4",
+    "version": "5.108.6",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -57,7 +57,7 @@
     "in": "package.json"
    },
    "react-hook-form": {
-    "version": "^7.92.0",
+    "version": "^7.93.0",
     "role": "Forms (react-hook-form)",
     "in": "package.json"
    },
@@ -82,7 +82,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "1.65.1",
+    "version": "1.65.2",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -92,7 +92,7 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.4.0",
+    "version": "^8.4.1",
     "role": "Bundler Vite",
     "in": "package.json"
    },
@@ -404,7 +404,7 @@
   "languages": {
    ".sql": 1593,
    ".ts": 1373,
-   ".tsx": 1306,
+   ".tsx": 1307,
    ".mjs": 286,
    ".js": 15,
    ".cjs": 12,
@@ -110257,7 +110257,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1306,
+  "components_count": 1307,
   "hooks": [
    {
     "name": "useContacts",
@@ -112163,8 +112163,8 @@
   },
   {
    "module": "src/components",
-   "files": 1306,
-   "lines": 252517,
+   "files": 1307,
+   "lines": 252596,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -113341,7 +113341,7 @@
   {
    "module": "src/services",
    "files": 243,
-   "lines": 51188,
+   "lines": 51196,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -202127,6 +202127,14 @@
    {
     "file": "src/components/__tests__/NotificationBell.test.tsx",
     "name": "renders Marcar lidas button when naoLidas > 0"
+   },
+   {
+    "file": "src/components/__tests__/NotificationCenter.test.tsx",
+    "name": "NotificationCenter"
+   },
+   {
+    "file": "src/components/__tests__/NotificationCenter.test.tsx",
+    "name": "leva para a página completa de notificações pelo rodapé do popover"
    },
    {
     "file": "src/components/__tests__/NotificationItem.test.tsx",
@@ -316704,6 +316712,15 @@
     "renders Marcar lidas button when naoLidas > 0"
    ]
   },
+  "src/components/__tests__/NotificationCenter.test.tsx": {
+   "path": "src/components/__tests__/NotificationCenter.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "NotificationCenter",
+    "leva para a página completa de notificações pelo rodapé do popover"
+   ]
+  },
   "src/components/__tests__/NotificationItem.test.tsx": {
    "path": "src/components/__tests__/NotificationItem.test.tsx",
    "lines": 41,
@@ -330997,7 +331014,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 874,
+   "lines": 881,
    "exports": [
     "const menuGroups",
     "function AppSidebar"
@@ -341689,9 +341706,12 @@
   },
   "src/components/ui/notification-center.tsx": {
    "path": "src/components/ui/notification-center.tsx",
-   "lines": 142,
+   "lines": 159,
    "exports": [
     "function NotificationCenter"
+   ],
+   "navigates": [
+    "/notificacoes"
    ],
    "percents": [
     "transition={{ delay: i * 0.03 }}"
@@ -370034,7 +370054,7 @@
   },
   "src/services/__tests__/avaliacaoAprovacaoService.test.ts": {
    "path": "src/services/__tests__/avaliacaoAprovacaoService.test.ts",
-   "lines": 241,
+   "lines": 249,
    "is_test": true,
    "tests": [
     "avaliação — RPCs reais de aprovação do gestor",
@@ -398252,10 +398272,99 @@
   }
  },
  "git": {
-  "sha": "9698b05dfd0ba492644271965d1c95d85da785e9",
+  "sha": "bab0314500fa41f7486dc28d7748afd7293717aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "bab0314",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): mede de novo os itens do backlog e corrige as situacoes (#1615)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "91a306f",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump the minor-patch group with 10 updates (#1610)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "2656c4a",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(teste): mock de paginacao em avaliacaoAprovacaoService (#1613)",
+    "files": [
+     "src/services/__tests__/avaliacaoAprovacaoService.test.ts"
+    ]
+   },
+   {
+    "sha": "4fda335",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(ux): porta de entrada para notificacoes e backup (#1612)",
+    "files": [
+     "src/components/__tests__/NotificationCenter.test.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/ui/notification-center.tsx"
+    ]
+   },
+   {
+    "sha": "9233701",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(deps): reverte framer-motion 15.0.1 para 14.14.0 (#1611)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "d0f603e",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump framer-motion from 14.14.0 to 15.0.1 (#1597)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "8b70977",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the radix-ui group with 19 updates (#1593)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "5fe3812",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump the testing group with 2 updates (#1595)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "2692eba",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump react-hook-form (#1594)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "9698b05",
     "date": "2026-12-14",
@@ -398477,146 +398586,23 @@
     "files": [
      "docs/qa/AUDITORIA-BRANCHES.md"
     ]
-   },
-   {
-    "sha": "4cce96c",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)",
-    "files": [
-     "docs/qa/AUDITORIA-BRANCHES.md"
-    ]
-   },
-   {
-    "sha": "81d7b7e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)",
-    "files": [
-     "docs/qa/AUDITORIA-BRANCHES.md"
-    ]
-   },
-   {
-    "sha": "18729b5",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
-     "docs/qa/AUDITORIA-BRANCHES.md",
-     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
-     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql"
-    ]
-   },
-   {
-    "sha": "9861251",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)",
-    "files": [
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/branch-hygiene-audit.yml",
-     ".github/workflows/canonical-probes.yml",
-     ".github/workflows/canonical-sql-diag.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/deploy.yml",
-     ".github/workflows/e2e.yml",
-     ".github/workflows/healthcheck.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/post-deploy-smoke.yml",
-     ".github/workflows/ruleset-sync.yml",
-     ".github/workflows/security.yml",
-     ".github/workflows/workflows-report.yml",
-     "infra/github/action-pins.json"
-    ]
-   },
-   {
-    "sha": "1263954",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     ".github/workflows/workflow-lint.yml",
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "f1d7406",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(rls): policies so para authenticated, revoga anon e corrige recursao infinita da folha (#1555)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
-     "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
-     "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
-     "supabase/migrations/20261214150000_revoke_anon_public.sql",
-     "supabase/migrations/20261214150000_revoke_anon_public.verify.sql",
-     "supabase/migrations/20261214160000_folha_recursao_policies.sql",
-     "supabase/migrations/20261214160000_folha_recursao_policies.verify.sql"
-    ]
-   },
-   {
-    "sha": "03952aa",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/notifica-falha-main.yml",
-     ".github/workflows/post-deploy-smoke.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/tests/ferias_embed.test.ts"
-    ]
-   },
-   {
-    "sha": "21e02fb",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: resgata replay do rate limit que regrediria o corpo em producao (#1547)",
-    "files": [
-     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql"
-    ]
-   },
-   {
-    "sha": "af0bd34",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix: guard de profiles volta a deixar service_role gravar (SECURITY INVOKER) + docs de auditoria (#1554)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
-     "supabase/migrations/20261214130000_profiles_guard_invoker.sql",
-     "supabase/migrations/20261214130000_profiles_guard_invoker.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
+    "package-lock.json",
+    6
+   ],
+   [
+    "package.json",
+    6
+   ],
+   [
     "docs/qa/05-PROGRESSO.md",
-    5
-   ],
-   [
-    "docs/qa/AUDITORIA-BRANCHES.md",
-    5
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
-    4
-   ],
-   [
-    "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
     3
    ],
    [
-    ".github/workflows/security.yml",
-    2
-   ],
-   [
-    ".github/workflows/notifica-falha-main.yml",
+    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     2
    ],
    [
@@ -398624,20 +398610,24 @@
     2
    ],
    [
-    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+    "docs/qa/AUDITORIA-BRANCHES.md",
     2
    ],
    [
-    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
-    2
+    "src/services/__tests__/avaliacaoAprovacaoService.test.ts",
+    1
    ],
    [
-    ".github/workflows/ci.yml",
-    2
+    "src/components/__tests__/NotificationCenter.test.tsx",
+    1
    ],
    [
-    ".github/workflows/post-deploy-smoke.yml",
-    2
+    "src/components/layout/AppSidebar.tsx",
+    1
+   ],
+   [
+    "src/components/ui/notification-center.tsx",
+    1
    ],
    [
     ".github/workflows/settings-guard.yml",
@@ -398656,6 +398646,14 @@
     1
    ],
    [
+    ".github/workflows/security.yml",
+    1
+   ],
+   [
+    ".github/workflows/notifica-falha-main.yml",
+    1
+   ],
+   [
     "scripts/ci/README.md",
     1
    ],
@@ -398669,10 +398667,6 @@
    ],
    [
     "src/hooks/__tests__/useESocial.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useESocial.ts",
     1
    ]
   ]

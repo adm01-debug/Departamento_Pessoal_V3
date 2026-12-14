@@ -228,7 +228,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 373,
+   "testes": 374,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -4366,7 +4366,7 @@
    "modulo": "components/layout",
    "arquivos": 15,
    "testes": 3,
-   "linhas": 2586,
+   "linhas": 2593,
    "itens_menu": [],
    "telas": [
     "/"
@@ -8484,7 +8484,7 @@
    "modulo": "components/ui",
    "arquivos": 77,
    "testes": 11,
-   "linhas": 7774,
+   "linhas": 7791,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10684,6 +10684,7 @@
     "Assistente IA",
     "Auditoria",
     "Avaliação & Performance",
+    "Backup e Exportação",
     "Bancário (CNAB/Pix)",
     "Banco de Horas",
     "Benefícios",

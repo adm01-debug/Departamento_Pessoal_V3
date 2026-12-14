@@ -5,7 +5,7 @@
   "urls": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 103,
+  "itens_menu": 104,
   "lazy": 113
  },
  "urls": [
@@ -36191,6 +36191,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/AvaliacaoPage.tsx"
+  },
+  {
+   "rotulo": "Backup e Exportação",
+   "destino": "/backup",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "resolve_para": "src/pages/BackupPage.tsx"
   },
   {
    "rotulo": "Bancário (CNAB/Pix)",

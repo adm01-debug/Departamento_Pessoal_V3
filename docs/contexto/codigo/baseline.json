@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9698b05dfd0ba492644271965d1c95d85da785e9",
+  "commit": "bab0314500fa41f7486dc28d7748afd7293717aa",
   "branch": "main",
-  "data_commit": "2026-12-14T16:37:04-03:00",
+  "data_commit": "2026-12-14T18:12:26-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "bab0314",
+    "data": "2026-12-14",
+    "assunto": "chore(auditoria): mede de novo os itens do backlog e corrige as situacoes (#1615)"
+   },
+   {
+    "sha": "91a306f",
+    "data": "2026-12-14",
+    "assunto": "chore(deps): bump the minor-patch group with 10 updates (#1610)"
+   },
+   {
+    "sha": "2656c4a",
+    "data": "2026-12-14",
+    "assunto": "fix(teste): mock de paginacao em avaliacaoAprovacaoService (#1613)"
+   },
+   {
+    "sha": "4fda335",
+    "data": "2026-12-14",
+    "assunto": "feat(ux): porta de entrada para notificacoes e backup (#1612)"
+   },
+   {
+    "sha": "9233701",
+    "data": "2026-12-14",
+    "assunto": "fix(deps): reverte framer-motion 15.0.1 para 14.14.0 (#1611)"
+   },
+   {
+    "sha": "d0f603e",
+    "data": "2026-12-14",
+    "assunto": "chore(deps): bump framer-motion from 14.14.0 to 15.0.1 (#1597)"
+   },
+   {
+    "sha": "8b70977",
+    "data": "2026-12-14",
+    "assunto": "chore(deps): bump the radix-ui group with 19 updates (#1593)"
+   },
+   {
+    "sha": "5fe3812",
+    "data": "2026-12-14",
+    "assunto": "chore(deps-dev): bump the testing group with 2 updates (#1595)"
+   },
+   {
+    "sha": "2692eba",
+    "data": "2026-12-14",
+    "assunto": "chore(deps): bump react-hook-form (#1594)"
+   },
    {
     "sha": "9698b05",
     "data": "2026-12-14",
@@ -86,74 +131,29 @@
     "sha": "05e2fb5",
     "data": "2026-12-14",
     "assunto": "feat(demo): liga os harness de demonstracao ao cliente Supabase (#1585)"
-   },
-   {
-    "sha": "e317a61",
-    "data": "2026-12-14",
-    "assunto": "fix: anota os DROPs idempotentes da migration de self-service (#1582)"
-   },
-   {
-    "sha": "bf32d3b",
-    "data": "2026-12-14",
-    "assunto": "test: teste de nova vaga e E2E de premiações acompanham a tela atual (main vermelha) (#1563)"
-   },
-   {
-    "sha": "f254eeb",
-    "data": "2026-12-14",
-    "assunto": "fix: zera o orcamento de warnings do lint no cursor de ferias (#1580)"
-   },
-   {
-    "sha": "3f77d65",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): gate de RLS reconhece o helper folha_do_colaborador aprovado por corpo (#1562)"
-   },
-   {
-    "sha": "5fb33d2",
-    "data": "2026-12-14",
-    "assunto": "docs(qa): mede no banco as 3 migrations de branch sem par na main (#1592)"
-   },
-   {
-    "sha": "4cce96c",
-    "data": "2026-12-14",
-    "assunto": "docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)"
-   },
-   {
-    "sha": "81d7b7e",
-    "data": "2026-12-14",
-    "assunto": "docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)"
-   },
-   {
-    "sha": "18729b5",
-    "data": "2026-12-14",
-    "assunto": "fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)"
-   },
-   {
-    "sha": "9861251",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)"
    }
   ],
-  "arquivos_mudados_7d": 688,
+  "arquivos_mudados_7d": 681,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 405
+    "mudancas": 398
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 137
+    "mudancas": 128
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 137
+    "mudancas": 128
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 110
+    "mudancas": 111
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 89
+    "mudancas": 87
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 76
+    "mudancas": 75
    },
    {
     "pasta": "src/components/treinamentos",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 43
+    "mudancas": 42
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,30 +207,26 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/agentes/arquitetura.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
     "mudancas": 7
    },
    {
@@ -238,7 +234,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/LGPDPage.tsx",
+    "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 7
    },
    {
@@ -250,10 +250,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
     "mudancas": 6
    },
@@ -262,11 +258,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/esocial/tabs.tsx",
+    "arquivo": "src/pages/LGPDPage.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/RubricasPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 6
    },
    {
@@ -286,26 +286,26 @@
     "mudancas": 5
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "package-lock.json",
+    "arquivo": "src/components/esocial/tabs.tsx",
     "mudancas": 5
    },
    {
     "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 296
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 3
+    "commits": 7
    },
    {
     "autor": "github-actions[bot]",
@@ -314,13 +314,13 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5289,
-  "arquivos_codigo": 3000,
-  "linhas_codigo": 577622,
+  "arquivos_total": 5290,
+  "arquivos_codigo": 3001,
+  "linhas_codigo": 577709,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 103,
+  "itens_menu": 104,
   "modulos": 99,
   "componentes": 757,
   "hooks": 155,
@@ -328,7 +328,7 @@
   "tabelas": 451,
   "migrations": 1514,
   "cron_jobs": 44,
-  "testes": 1165,
+  "testes": 1166,
   "workflows": 22,
   "scripts": 305,
   "docs_md": 450
@@ -1323,8 +1323,8 @@
    "linhas": 2895
   },
   "src/components": {
-   "arquivos": 1306,
-   "linhas": 252517
+   "arquivos": 1307,
+   "linhas": 252596
   },
   "src/constants": {
    "arquivos": 7,
@@ -1372,7 +1372,7 @@
   },
   "src/services": {
    "arquivos": 243,
-   "linhas": 51188
+   "linhas": 51196
   },
   "src/setupTests.ts": {
    "arquivos": 1,

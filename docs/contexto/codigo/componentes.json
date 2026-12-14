@@ -4987,7 +4987,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 874,
+   "linhas": 881,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -9558,7 +9558,7 @@
     "NotificationCenter"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 159,
    "dominio": "components/ui",
    "hooks_locais": [
     "useNotificacoes"

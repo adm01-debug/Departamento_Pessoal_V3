@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 23:22 UTC
+
+- **functions** alterado (1): `public.edge_rate_limit_check(p_key text, p_limit integer, p_window_sec integer, p_now bigint)`
+
 ## 2026-12-14 11:48 UTC
 
 - **functions** alterado (1): `public.edge_rate_limit_check(p_key text, p_limit integer, p_window_sec integer, p_now bigint)`
