@@ -156,3 +156,19 @@ test('"existe vinculo?" nao e isolamento de tenant, para os dois helpers novos',
     false
   );
 });
+
+// Predicado VIVO de `folhas_pagamento.folhas_pagamento_self_read`, na forma
+// normalizada por pg_policies. Foi o achado que reprovou todas as PRs abertas
+// em 13/12/2026 depois que a 20261214160000 trocou a policy recursiva por este
+// helper: o predicado amarra em auth.uid() DENTRO da funcao, e o gate so ve o
+// nome dela.
+test('helper de folha correlaciona com o solicitante (folha_do_colaborador)', () => {
+  assert.equal(irrestrito('public.folha_do_colaborador(id)'), false);
+  assert.equal(irrestrito('(public.folha_do_colaborador(id))'), false);
+  // o irmao da mesma migration ja era reconhecido e continua sendo
+  assert.equal(irrestrito('public.sou_o_colaborador(colaborador_id)'), false);
+  // tautologia nao passa a valer so porque o helper aparece na string
+  assert.equal(irrestrito('(public.folha_do_colaborador(id)) OR true'), true);
+  // nome do helper dentro de literal de string nao correlaciona
+  assert.equal(irrestrito("(descricao = 'folha_do_colaborador')"), true);
+});
