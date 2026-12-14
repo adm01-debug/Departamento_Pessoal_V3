@@ -55,6 +55,8 @@ async function abrirFormulario() {
   return { user, dialog };
 }
 
+type Usuario = ReturnType<typeof userEvent.setup>;
+
 /**
  * Preenche um campo de texto em UM evento. O `user.type` digita tecla por tecla
  * e, com a suíte inteira rodando em paralelo, o jsdom reagia entre as teclas e
@@ -62,6 +64,31 @@ async function abrirFormulario() {
  */
 function preencher(elemento: HTMLElement, texto: string) {
   fireEvent.change(elemento, { target: { value: texto } });
+}
+
+async function escolher(user: Usuario, dialog: HTMLElement, rotulo: RegExp, opcao: string) {
+  await user.click(within(dialog).getByRole('combobox', { name: rotulo }));
+  await user.click(await screen.findByRole('option', { name: opcao }));
+}
+
+/** Adiciona um item num campo de pílulas do assistente (Enter confirma). */
+function adicionar(dialog: HTMLElement, rotulo: string, item: string) {
+  const campo = within(dialog).getByRole('textbox', { name: rotulo });
+  preencher(campo, item);
+  fireEvent.keyDown(campo, { key: 'Enter' });
+}
+
+/** Etapa 1 do assistente, com a faixa salarial divulgada. */
+async function preencherBasico(user: Usuario, dialog: HTMLElement, min: string, max: string) {
+  preencher(within(dialog).getByLabelText(/Título da vaga/i), 'Pessoa Desenvolvedora Sênior');
+  preencher(within(dialog).getByPlaceholderText('Ex.: Tecnologia'), 'Tecnologia');
+  await escolher(user, dialog, /Tipo de contratação/i, 'CLT');
+  await escolher(user, dialog, /Senioridade/i, 'Sênior');
+  await user.click(within(dialog).getByRole('radio', { name: /Remoto/i }));
+  await user.click(within(dialog).getByRole('switch', { name: /Divulgar faixa salarial/i }));
+  // O campo é mascarado em centavos: "450000" = R$ 4.500,00.
+  preencher(within(dialog).getByRole('textbox', { name: 'Faixa salarial mínima' }), min);
+  preencher(within(dialog).getByRole('textbox', { name: 'Faixa salarial máxima' }), max);
 }
 
 describe('RecrutamentoPage — formulário de vaga completo', () => {
@@ -74,49 +101,48 @@ describe('RecrutamentoPage — formulário de vaga completo', () => {
     renderizar();
     const { user, dialog } = await abrirFormulario();
 
-    preencher(within(dialog).getByPlaceholderText('Ex: Desenvolvedor Senior'), 'Pessoa Desenvolvedora Sênior');
-    preencher(within(dialog).getByPlaceholderText('Ex: Desenvolvedor Full Stack'), 'Desenvolvedor Full Stack');
-    preencher(within(dialog).getByPlaceholderText('Ex: Tecnologia'), 'Tecnologia');
-    preencher(within(dialog).getByPlaceholderText('Remoto, Híbrido, Presencial'), 'Remoto');
+    await preencherBasico(user, dialog, '450000', '600000');
+    await user.click(within(dialog).getByRole('button', { name: /Continuar/i }));
 
-    await user.click(within(dialog).getByRole('combobox'));
-    await user.click(await screen.findByRole('option', { name: 'CLT' }));
+    preencher(
+      await within(dialog).findByLabelText(/^Descrição/i, { selector: 'textarea' }),
+      'Time de produto, escopo de ponta a ponta do sistema.'
+    );
+    adicionar(dialog, 'Requisitos da vaga', 'React');
+    adicionar(dialog, 'Requisitos da vaga', 'TypeScript');
+    adicionar(dialog, 'Benefícios da vaga', 'Plano de saúde');
+    adicionar(dialog, 'Benefícios da vaga', 'Vale-refeição');
+    await user.click(within(dialog).getByRole('button', { name: /Continuar/i }));
 
-    preencher(within(dialog).getByPlaceholderText('4500'), '4500');
-    preencher(within(dialog).getByPlaceholderText('6000'), '6000');
-    preencher(within(dialog).getByPlaceholderText(/Contexto da área/i), 'Time de produto, escopo de ponta a ponta.');
-    preencher(within(dialog).getByPlaceholderText(/Plano de saúde/i), 'Plano de saúde, vale-refeição.');
-    preencher(within(dialog).getByPlaceholderText(/React, TypeScript/i), 'React, TypeScript');
-
-    await user.click(within(dialog).getByRole('button', { name: 'Publicar Vaga' }));
+    await user.click(await within(dialog).findByRole('button', { name: /Publicar vaga/i }));
 
     await waitFor(() => expect(criarVaga).toHaveBeenCalledTimes(1));
     expect(criarVaga).toHaveBeenCalledWith({
       empresa_id: 'emp-1',
       titulo: 'Pessoa Desenvolvedora Sênior',
-      cargo: 'Desenvolvedor Full Stack',
+      cargo: 'Pessoa Desenvolvedora Sênior',
       departamento: 'Tecnologia',
       modalidade: 'Remoto',
-      tipo_contrato: 'clt',
+      tipo_contrato: 'CLT',
       quantidade: 1,
       faixa_salarial_min: 4500,
       faixa_salarial_max: 6000,
-      descricao: 'Time de produto, escopo de ponta a ponta.',
-      beneficios_oferecidos: 'Plano de saúde, vale-refeição.',
+      descricao: 'Time de produto, escopo de ponta a ponta do sistema.',
+      beneficios_oferecidos: 'Plano de saúde, Vale-refeição',
       requisitos: 'React, TypeScript',
+      status: 'aberta',
     });
   });
 
   it('bloqueia a publicação quando a faixa máxima é menor que a mínima', async () => {
     renderizar();
-    const { dialog } = await abrirFormulario();
+    const { user, dialog } = await abrirFormulario();
 
-    preencher(within(dialog).getByPlaceholderText('Ex: Desenvolvedor Senior'), 'Vaga invertida');
-    preencher(within(dialog).getByPlaceholderText('4500'), '6000');
-    preencher(within(dialog).getByPlaceholderText('6000'), '4500');
+    await preencherBasico(user, dialog, '600000', '450000');
+    await user.click(within(dialog).getByRole('button', { name: /Continuar/i }));
 
-    expect(await within(dialog).findByText(/faixa máxima deve ser maior ou igual/i)).toBeInTheDocument();
-    expect(within(dialog).getByRole('button', { name: 'Publicar Vaga' })).toBeDisabled();
+    expect(await within(dialog).findByText(/O máximo não pode ser menor que o mínimo/i)).toBeInTheDocument();
+    expect(within(dialog).queryByRole('button', { name: /Publicar vaga/i })).not.toBeInTheDocument();
     expect(criarVaga).not.toHaveBeenCalled();
   });
 });

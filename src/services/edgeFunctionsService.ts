@@ -259,6 +259,20 @@ export type ResultadoRotinaManutencao = {
   executado_em: string;
 };
 
+/** Linha de `dp_retention_policy` (política automática de retenção do `dp_audit_log`). */
+export type PoliticaRetencaoAuditoriaEdge = {
+  id: string;
+  table_name: string;
+  retention_days: number;
+  action: string;
+  dry_run: boolean;
+  enabled: boolean;
+  last_run_at: string | null;
+  last_run_count: number | null;
+  notes: string | null;
+  target_columns: string[] | null;
+};
+
 /** Linha crua de `auditoria_acesso_bancario` (a máscara é aplicada no cliente). */
 export type LinhaAcessoBancarioEdge = {
   id: string;
@@ -317,6 +331,16 @@ export const edgeFunctionsService = {
         identifier: params.identifier,
         identifier_type: params.identifierType ?? 'email',
       },
+    }),
+
+  /**
+   * Política automática de retenção do `dp_audit_log` (os jobs do pg_cron
+   * que chamam `dp_run_retention`). `dp_retention_policy` só tem policy de
+   * `service_role`, então nem admin lê a tabela direto — nem com o JWT.
+   */
+  listarRetencaoAuditoria: async () =>
+    handleInvoke<{ politicas: PoliticaRetencaoAuditoriaEdge[] }>('admin-retencao-auditoria', {
+      body: { acao: 'listar' },
     }),
 
   /**
