@@ -840,6 +840,8 @@ export function WhatsAppConfigPanel() {
     notificar_ponto: true,
     notificar_ferias: true,
     notificar_holerite: true,
+    canal_mensagem: 'auto',
+    permitir_whatsapp_pessoal: true,
   });
 
   const { data: existingConfig, isLoading } = useQuery({
@@ -938,6 +940,42 @@ export function WhatsAppConfigPanel() {
             onChange={(e) => setConfig((p) => ({ ...p, instancia_nome: e.target.value }))}
             placeholder="default"
           />
+        </div>
+
+        <div className="pt-4 space-y-4">
+          <h4 className="text-sm font-semibold border-b pb-2">Canal de mensagem ao colaborador</h4>
+          <p className="text-xs text-muted-foreground">
+            Toda mensagem a colaborador sai pelo WhatsApp do Zapp Web V2 — contato e grupo de trabalho do time. O
+            WhatsApp pessoal é usado só como reserva, e só quando liberado abaixo.
+          </p>
+          <div className="space-y-2">
+            <Label htmlFor="whatsapp-canal-mensagem">Canal</Label>
+            <select
+              id="whatsapp-canal-mensagem"
+              className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              value={config.canal_mensagem ?? 'auto'}
+              onChange={(e) =>
+                setConfig((p) => ({ ...p, canal_mensagem: e.target.value as WhatsAppConfig['canal_mensagem'] }))
+              }
+            >
+              <option value="auto">Zapp Web V2 (WhatsApp pessoal como reserva)</option>
+              <option value="zapp">Somente Zapp Web V2 (falha se o Zapp recusar)</option>
+              <option value="evolution">Somente WhatsApp pessoal (legado)</option>
+            </select>
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="space-y-1 pr-4">
+              <Label htmlFor="whatsapp-permitir-pessoal">Permitir WhatsApp pessoal como reserva</Label>
+              <p className="text-xs text-muted-foreground">
+                Desligue quando o colaborador não pode receber no número pessoal: aí a mensagem só sai pelo Zapp.
+              </p>
+            </div>
+            <Switch
+              id="whatsapp-permitir-pessoal"
+              checked={config.permitir_whatsapp_pessoal !== false}
+              onCheckedChange={(v) => setConfig((p) => ({ ...p, permitir_whatsapp_pessoal: v }))}
+            />
+          </div>
         </div>
 
         <div className="pt-4 space-y-4">

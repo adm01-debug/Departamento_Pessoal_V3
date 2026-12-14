@@ -9,7 +9,8 @@ import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
 import { avaliarDistribuicao } from './distribuicao.ts';
 import { emLotes, lerTodasAsPaginas, TAMANHO_PAGINA } from './lote.ts';
-import { sendEmailResend, sendWhatsappEvolution } from '../_shared/outboundDelivery.ts';
+import { sendEmailResend } from '../_shared/outboundDelivery.ts';
+import { entregarWhatsappColaborador } from '../_shared/canalWhatsapp.ts';
 import { limiteLease, podeReivindicar, type LinhaClaimavel } from './claim.ts';
 import { deveRetentar, erroComTentativa, motivoOriginal } from './retentativa.ts';
 import {
@@ -362,10 +363,13 @@ serve(async (req: Request): Promise<Response> => {
           status = 'falhou';
           erro = 'sem_telefone';
         } else {
-          const envio = await sendWhatsappEvolution(admin, {
+          const envio = await entregarWhatsappColaborador(admin, {
             empresaId: folha.empresa_id,
             telefone,
             mensagem,
+            // Chave estável: repetir o ciclo não manda o holerite duas vezes
+            // (o ledger do Zapp devolve `duplicate`).
+            requestId: `dp-holerite/${p.id}`,
           });
           if (envio.status !== 'sent') {
             status = 'falhou';

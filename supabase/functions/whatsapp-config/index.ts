@@ -28,6 +28,8 @@ type WhatsappConfigBody = {
   notificar_ponto?: boolean;
   notificar_ferias?: boolean;
   notificar_holerite?: boolean;
+  canal_mensagem?: 'zapp' | 'evolution' | 'auto';
+  permitir_whatsapp_pessoal?: boolean;
 };
 
 const bodySchema: z.ZodType<WhatsappConfigBody> = z.object({
@@ -40,6 +42,10 @@ const bodySchema: z.ZodType<WhatsappConfigBody> = z.object({
   notificar_ponto: z.boolean().optional(),
   notificar_ferias: z.boolean().optional(),
   notificar_holerite: z.boolean().optional(),
+  // Canal de mensagem ao colaborador: Zapp Web V2 é o padrão; o WhatsApp
+  // pessoal só entra como reserva autorizada (decisão do dono, 14/12/2026).
+  canal_mensagem: z.enum(['zapp', 'evolution', 'auto']).optional(),
+  permitir_whatsapp_pessoal: z.boolean().optional(),
 }).strict();
 
 function jsonResponse(body: unknown, status = 200, req?: Request): Response {
@@ -116,6 +122,8 @@ serve(async (req): Promise<Response> => {
       _notificar_ponto: payload.notificar_ponto ?? false,
       _notificar_ferias: payload.notificar_ferias ?? false,
       _notificar_holerite: payload.notificar_holerite ?? false,
+      _canal_mensagem: payload.canal_mensagem ?? 'auto',
+      _permitir_whatsapp_pessoal: payload.permitir_whatsapp_pessoal ?? true,
     });
     if (error) throw error;
 
