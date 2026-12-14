@@ -1,6 +1,6 @@
 # O que falta no sistema (14/12)
 
-65 itens abertos, achados numa varredura por 12 agentes (um por área), cada item com evidência em código ou banco ao vivo. 27 dependem de decisão, credencial ou aprovação do dono. Lista completa: `docs/auditoria/atualizacao-2026-12-14/itens.csv`.
+65 itens abertos, achados numa varredura por 12 agentes (um por área), cada item com evidência em código ou banco ao vivo. 27 dependem de decisão, credencial ou aprovação do dono. Lista completa: `docs/auditoria/atualizacao-2026-12-14/itens-por-area.csv`.
 
 Esta varredura não repete o `LEVANTAMENTO_EXAUSTIVO_2026-11-29` (25 arquivos, já na main) nem os 18 PRs hoje abertos por outros agentes (`gh api .../pulls`, 2026-12-13/14) — é um corte novo, por leitura de código e banco ao vivo nesta sessão, em 12 áreas funcionais do sistema.
 
