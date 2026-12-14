@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18729b515319ca620327e5d811556c10843e46e6",
+  "commit": "4cce96c63e24bd8b8f264e3487afdf5665517551",
   "branch": "main",
-  "data_commit": "2026-12-14T08:15:15-03:00",
+  "data_commit": "2026-12-14T09:22:58-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4cce96c",
+    "data": "2026-12-14",
+    "assunto": "docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)"
+   },
+   {
+    "sha": "81d7b7e",
+    "data": "2026-12-14",
+    "assunto": "docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)"
+   },
    {
     "sha": "18729b5",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "a64b28a",
     "data": "2026-12-13",
     "assunto": "feat: card de KPI do recrutamento usa o componente único de variação (#1527)"
-   },
-   {
-    "sha": "adce4d7",
-    "data": "2026-12-13",
-    "assunto": "feat(ponto): liga o card Horas Trabalhadas, que existia sem tela (#1526)"
-   },
-   {
-    "sha": "c7f5987",
-    "data": "2026-12-13",
-    "assunto": "docs(qa): etapa 229 elege audit_log_unified como trilha canonica de auditoria (#1511)"
    }
   ],
-  "arquivos_mudados_7d": 963,
+  "arquivos_mudados_7d": 758,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18729b515319ca620327e5d811556c10843e46e6` (2026-12-14T08:15:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4cce96c63e24bd8b8f264e3487afdf5665517551` (2026-12-14T09:22:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -425,8 +425,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36199 nós · 82102 arestas · 3314 comunidades · grafo do commit `18729b51`
-- comunidades maiores: cn (618), card.tsx (571), @tanstack/react-query (552), react (528), ref_node_fs (516), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (475), vitest (386), @testing-library/user-event (197), rateLimit.ts (184), MetricCard.tsx (176)
+- 36204 nós · 82112 arestas · 3297 comunidades · grafo do commit `4cce96c6`
+- comunidades maiores: useEmpresas (773), lucide-react (659), react (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (491), @tanstack/react-query (433), ref_node_fs (386), contract.ts (314), cn (292), analyticsComum.ts (247), bancoHorasComum.ts (232)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -705,6 +705,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-14 `4cce96c` docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)
+- 2026-12-14 `81d7b7e` docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)
 - 2026-12-14 `18729b5` fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)
 - 2026-12-14 `9861251` fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)
 - 2026-12-13 `1263954` ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)
@@ -718,8 +720,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `f849884` fix(ci): SLA de code scanning para de cobrar patch de postura do Scorecard (#1519)
 - 2026-12-13 `57c15ed` chore: remove orfaos de mock e legado provados por grafo de imports (#1543) (#1544)
 - 2026-12-13 `e57e0f4` chore: remove extracao abandonada do formulario de rescisao (#1542)
-- 2026-12-13 `237c8d4` chore: remove 11 orfaos superados e documenta a prova (#1540)
-- 2026-12-13 `89d800f` feat(colaborador): monta o detalhe de Compliance no dossie (#1538)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

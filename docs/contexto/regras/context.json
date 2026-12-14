@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "18729b515319ca620327e5d811556c10843e46e6",
+  "sha": "4cce96c63e24bd8b8f264e3487afdf5665517551",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-14 11:50 UTC",
+  "generated_at": "2026-12-14 12:39 UTC",
   "files_total": 5293,
   "code_files": 4582,
   "code_lines": 672674
@@ -397853,10 +397853,28 @@
   }
  },
  "git": {
-  "sha": "18729b515319ca620327e5d811556c10843e46e6",
+  "sha": "4cce96c63e24bd8b8f264e3487afdf5665517551",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4cce96c",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(qa): classifica as 77 refs com arquivos novos e prova que nao ha codigo orfao (#1591)",
+    "files": [
+     "docs/qa/AUDITORIA-BRANCHES.md"
+    ]
+   },
+   {
+    "sha": "81d7b7e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(qa): audita as refs de rate limit e zizmor e limpa worktrees sem conteudo (#1589)",
+    "files": [
+     "docs/qa/AUDITORIA-BRANCHES.md"
+    ]
+   },
    {
     "sha": "18729b5",
     "date": "2026-12-14",
@@ -398211,37 +398229,20 @@
      "docs/qa/05-PROGRESSO.md",
      "docs/qa/AUDITORIA-BRANCHES.md"
     ]
-   },
-   {
-    "sha": "14096bb",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(coletor): estado de saude e codigo de saida por classe de falha (etapa 215) (#1497)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "tools/coletor-ponto-atecsoft/README.md",
-     "tools/coletor-ponto-atecsoft/coletor.py",
-     "tools/coletor-ponto-atecsoft/tests/test_estado.py"
-    ]
-   },
-   {
-    "sha": "16db5f7",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(qa-094): registrar evidencia e o bloqueio real do agendador edge (#1500)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/qa/05-PROGRESSO.md",
-    8
-   ],
-   [
     ".github/workflows/canonical-migrations.yml",
     6
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    6
+   ],
+   [
+    "docs/qa/AUDITORIA-BRANCHES.md",
+    4
    ],
    [
     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
@@ -398254,10 +398255,6 @@
    [
     "src/pages/PontoPage.tsx",
     3
-   ],
-   [
-    "docs/qa/AUDITORIA-BRANCHES.md",
-    2
    ],
    [
     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
