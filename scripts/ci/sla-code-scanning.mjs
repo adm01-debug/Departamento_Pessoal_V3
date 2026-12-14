@@ -48,9 +48,36 @@ function textoSeguro(valor) {
   return cortado || '?';
 }
 
+// Postura do OSSF Scorecard (tool "Scorecard") não é achado de código: o alerta
+// não aponta arquivo ("no file associated with this alert") e nenhum deles fecha
+// com patch. Dos 4 abertos em 13/12/2026, 3 são inalcançáveis por desenho —
+// Code-Review exige aprovação humana e o ruleset da main usa
+// required_approving_review_count: 0; CII-Best-Practices exige registro externo
+// em bestpractices.dev; Branch-Protection o Scorecard lê pela API de branch
+// protection clássica e este repo usa ruleset. Com eles no SLA o audit semanal
+// reprova desde 24/11/2026 (runs 45299876809, 46378002751, 47776381609) e virou
+// alarme morto. Continuam no relatório, como informativos, e qualquer alerta do
+// Scorecard que aponte arquivo volta a contar no SLA.
+// O id da regra do Scorecard é o nome do check + "ID" (BranchProtectionID,
+// CodeReviewID, TokenPermissionsID...); regra de CodeQL é "js/xss", "py/sqli".
+// Casa pelos dois sinais porque o SARIF do scorecard-action já trocou de
+// `tool.driver.name` entre versões; os dois exigem "sem arquivo".
+const ID_DE_CHECK_SCORECARD = /^[A-Z][A-Za-z-]*ID$/;
+export function posturaDeScorecard(alerta) {
+  const caminho = alerta?.most_recent_instance?.location?.path;
+  if (caminho && !/no file associated/i.test(caminho)) return false;
+  return /scorecard/i.test(String(alerta?.tool?.name ?? ''))
+    || ID_DE_CHECK_SCORECARD.test(String(alerta?.rule?.id ?? ''));
+}
+
 export function avaliarSla(alertas, agoraMs = Date.now()) {
   const violacoes = [];
+  const informativos = [];
   for (const a of alertas) {
+    if (posturaDeScorecard(a)) {
+      informativos.push(`#${a.number}: ${textoSeguro(a.rule?.id)} (postura Scorecard, fora do SLA)`);
+      continue;
+    }
     const sev = nivel(a);
     const prazo = sev === 'high' || sev === 'critical' ? SLA_DIAS.alto : SLA_DIAS.baixo;
     const criadoEm = new Date(a.created_at).getTime();
@@ -67,10 +94,10 @@ export function avaliarSla(alertas, agoraMs = Date.now()) {
       violacoes.push(`${sev.toUpperCase()} (${dias}d > ${prazo}d) — #${a.number}: ${textoSeguro(a.rule?.id)} em ${local}`);
     }
   }
-  return { total: alertas.length, violacoes };
+  return { total: alertas.length, violacoes, informativos };
 }
 
-export function relatorio({ total, violacoes }) {
+export function relatorio({ total, violacoes, informativos = [] }) {
   const linhas = [
     '',
     '### 🔒 Code Scanning — SLA (W83)',
@@ -82,6 +109,9 @@ export function relatorio({ total, violacoes }) {
   ];
   if (violacoes.length) linhas.push('⚠️ **Violações de SLA:**', '```', ...violacoes, '```');
   else linhas.push('✅ Nenhuma violação de SLA.');
+  if (informativos.length) {
+    linhas.push('', `Fora do SLA (postura, sem patch): ${informativos.length}`, '```', ...informativos, '```');
+  }
   return `${linhas.join('\n')}\n`;
 }
 
