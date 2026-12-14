@@ -38,7 +38,7 @@ const MIGRATION_RATE_LIMIT = path.join(
   RAIZ,
   'supabase',
   'migrations',
-  '20260724120001_atomic_rate_limit_rpc.sql'
+  '20260724120000_atomic_rate_limit_rpc.sql'
 );
 const MIGRATION_AUTOQUEUE = path.join(
   RAIZ,
