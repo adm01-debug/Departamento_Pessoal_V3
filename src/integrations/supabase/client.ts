@@ -190,6 +190,77 @@ interface RpcBody {
   trace_id?: string;
 }
 
+export const SESSAO_EXPIRADA_MSG = 'Sua sessão expirou. Entre novamente.';
+const RASCUNHO_SESSAO_EXPIRADA_PREFIX = 'dp_rascunho_sessao_expirada:';
+const RASCUNHO_VALIDADE_MS = 60 * 60 * 1000;
+
+/** Uma única tentativa de renovar a sessão. Devolve o novo access_token ou null. */
+const renovarSessaoUmaVez = async (): Promise<string | null> => {
+  try {
+    const { data, error } = await supabaseBase.auth.refreshSession();
+    if (error || !data.session?.access_token) return null;
+    return data.session.access_token;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Etapa 218: guarda a escrita que falhou e encerra a sessão local pelo mesmo
+ * caminho da inatividade (`limparSessaoLocalComSync`). O token nunca vai para o
+ * sessionStorage — só o payload que já estava na tela.
+ */
+const encerrarSessaoExpirada = async (action: Action, target: string, payload: BridgePayload): Promise<void> => {
+  const rotaAtual = typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : '/';
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(
+        `${RASCUNHO_SESSAO_EXPIRADA_PREFIX}${rotaAtual}`,
+        JSON.stringify({ action, target, payload, em: Date.now() })
+      );
+    }
+  } catch {
+    /* storage indisponível (modo privado) */
+  }
+
+  try {
+    const { limparSessaoLocalComSync } = await import('@/lib/sessaoLocal');
+    await limparSessaoLocalComSync();
+  } catch {
+    /* módulo indisponível: o redirecionamento abaixo já derruba a UI logada */
+  }
+
+  toast.error(SESSAO_EXPIRADA_MSG, { duration: 8000 });
+
+  if (typeof window !== 'undefined' && typeof window.location?.assign === 'function') {
+    window.location.assign(`/login?reason=sessao_expirada&redirect=${encodeURIComponent(rotaAtual)}`);
+  }
+};
+
+/**
+ * Rascunho da escrita que falhou por sessão expirada na rota informada.
+ * Devolve null quando não há — ou quando expirou (1h), caso em que o limpa.
+ */
+export function lerRascunhoSessaoExpirada(rota?: string): {
+  action: Action;
+  target: string;
+  payload: BridgePayload;
+} | null {
+  try {
+    const chave = `${RASCUNHO_SESSAO_EXPIRADA_PREFIX}${rota ?? `${window.location.pathname}${window.location.search}`}`;
+    const cru = sessionStorage.getItem(chave);
+    if (!cru) return null;
+    const dado = JSON.parse(cru) as { action: Action; target: string; payload: BridgePayload; em: number };
+    if (!dado?.em || Date.now() - dado.em > RASCUNHO_VALIDADE_MS) {
+      sessionStorage.removeItem(chave);
+      return null;
+    }
+    return { action: dado.action, target: dado.target, payload: dado.payload };
+  } catch {
+    return null;
+  }
+}
+
 const callBridge = async <T = unknown>(
   action: Action,
   target: string,
@@ -219,20 +290,37 @@ const callBridge = async <T = unknown>(
 
   try {
     // P3-061: retry com backoff para writes; idempotency key auto-injetada.
-    const { res } = await fetchWithRetry(
-      `${FUNCTIONS_BASE}/external-db-bridge`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...csrfHeaders(),
-          apikey: SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${bearerToken || SUPABASE_PUBLISHABLE_KEY}`,
+    const executarRequisicao = (token: string) =>
+      fetchWithRetry(
+        `${FUNCTIONS_BASE}/external-db-bridge`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...csrfHeaders(),
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(body),
         },
-        body: JSON.stringify(body),
-      },
-      isWrite
-    );
+        isWrite
+      );
+
+    let { res } = await executarRequisicao(bearerToken || SUPABASE_PUBLISHABLE_KEY);
+
+    // FA-13 / etapa 218: 401 no caminho de dados = sessão revogada ou expirada
+    // (troca de senha, logout em outro aparelho). Uma renovação e UMA repetição
+    // — nunca laço. 403/409/5xx continuam no tratamento genérico abaixo.
+    if (res.status === 401) {
+      const tokenRenovado = await renovarSessaoUmaVez();
+      if (tokenRenovado) {
+        ({ res } = await executarRequisicao(tokenRenovado));
+      }
+      if (res.status === 401) {
+        await encerrarSessaoExpirada(action, target, payload);
+        return { data: null, count: 0, error: { message: SESSAO_EXPIRADA_MSG } };
+      }
+    }
     const rawText = await res.text().catch(() => '{}');
     const json: {
       data?: unknown;
