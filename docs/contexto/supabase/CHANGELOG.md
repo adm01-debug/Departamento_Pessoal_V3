@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 11:48 UTC
+
+- **functions** alterado (1): `public.edge_rate_limit_check(p_key text, p_limit integer, p_window_sec integer, p_now bigint)`
+- **migrations** adicionado (1): `20260509152204_b3bfb6df-c0bf-41a8-bd66-4769fa3a96c1`
+
 ## 2026-12-14 01:47 UTC
 
 - **functions** adicionado (1): `public.folha_do_colaborador(_folha_id uuid)`

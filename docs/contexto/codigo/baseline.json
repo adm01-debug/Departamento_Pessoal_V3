@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9861251fb6b879806caa77f60fefc38ec7d005dc",
+  "commit": "18729b515319ca620327e5d811556c10843e46e6",
   "branch": "main",
-  "data_commit": "2026-12-14T08:09:34-03:00",
+  "data_commit": "2026-12-14T08:15:15-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "18729b5",
+    "data": "2026-12-14",
+    "assunto": "fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)"
+   },
    {
     "sha": "9861251",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "c7f5987",
     "data": "2026-12-13",
     "assunto": "docs(qa): etapa 229 elege audit_log_unified como trilha canonica de auditoria (#1511)"
-   },
-   {
-    "sha": "811a878",
-    "data": "2026-12-13",
-    "assunto": "chore(inventario): rotinas agendadas visiveis mesmo com ledger defasado (etapa 290) (#1502)"
    }
   ],
   "arquivos_mudados_7d": 963,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 93
+    "mudancas": 92
    },
    {
     "pasta": "src/components/avaliacao",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "pasta": "src/components/treinamentos",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "package.json",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5274,
+  "arquivos_total": 5275,
   "arquivos_codigo": 2991,
   "linhas_codigo": 576360,
   "rotas": 123,
@@ -322,7 +322,7 @@
   "hooks": 155,
   "edge_functions": 77,
   "tabelas": 451,
-  "migrations": 1513,
+  "migrations": 1514,
   "cron_jobs": 44,
   "testes": 1159,
   "workflows": 22,

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1513,
+ "migrations": 1514,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],

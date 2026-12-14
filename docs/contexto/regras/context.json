@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9861251fb6b879806caa77f60fefc38ec7d005dc",
+  "sha": "18729b515319ca620327e5d811556c10843e46e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-14 11:24 UTC",
-  "files_total": 5292,
-  "code_files": 4581,
-  "code_lines": 672628
+  "generated_at": "2026-12-14 11:50 UTC",
+  "files_total": 5293,
+  "code_files": 4582,
+  "code_lines": 672674
  },
  "version": "1.3.2",
- "facts_hash": "3408c55fcfd7fa5d",
+ "facts_hash": "4e1eb0ebb23034d9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -402,7 +402,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1592,
+   ".sql": 1593,
    ".ts": 1368,
    ".tsx": 1303,
    ".mjs": 285,
@@ -77687,6 +77687,7 @@
    "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.sql",
    "supabase/migrations/20261211170000_fix_indices_ordenacao_dropados_por_engano.verify.sql",
    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql",
    "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
    "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql",
@@ -114286,8 +114287,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1513,
-   "lines": 109114,
+   "files": 1514,
+   "lines": 109160,
    "tables": [
     "documentos",
     "pii_access_logs",
@@ -280283,6 +280284,7 @@
    "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
    "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
    "supabase/migrations/20261211210000_trct_grrf_criar_tabelas.sql",
    "supabase/migrations/20261211230000_filtros_salvos_regra_do_padrao.sql",
    "supabase/migrations/20261211240000_login_anomalies_security_invoker.sql",
@@ -397225,7 +397227,12 @@
   },
   "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql": {
    "path": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
-   "lines": 102,
+   "lines": 111,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql": {
+   "path": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+   "lines": 37,
    "uses_service_role": true
   },
   "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.sql": {
@@ -397846,10 +397853,23 @@
   }
  },
  "git": {
-  "sha": "9861251fb6b879806caa77f60fefc38ec7d005dc",
+  "sha": "18729b515319ca620327e5d811556c10843e46e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "18729b5",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
+     "docs/qa/AUDITORIA-BRANCHES.md",
+     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql"
+    ]
+   },
    {
     "sha": "9861251",
     "date": "2026-12-14",
@@ -398212,15 +398232,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "6b5c5fd",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(qa): fecha etapas 120, 155, 233, 236, 248 e 316 com medicao em producao (#1492)",
-    "files": [
-     "docs/agentes/retencao-logs-2026-11.md"
-    ]
    }
   ],
   "hot_files": [
@@ -398230,11 +398241,11 @@
    ],
    [
     ".github/workflows/canonical-migrations.yml",
-    5
+    6
    ],
    [
     "docs/auditoria/CLASSIFICACAO_MIGRATIONS_2026-12-14.md",
-    3
+    4
    ],
    [
     "docs/auditoria/RESGATE_ORFAOS_2026-12-13.md",
@@ -398245,12 +398256,24 @@
     3
    ],
    [
+    "docs/qa/AUDITORIA-BRANCHES.md",
+    2
+   ],
+   [
+    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
+    2
+   ],
+   [
     ".github/workflows/ci.yml",
     2
    ],
    [
     ".github/workflows/post-deploy-smoke.yml",
     2
+   ],
+   [
+    "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+    1
    ],
    [
     ".github/workflows/automation-local.yml",
@@ -398290,18 +398313,6 @@
    ],
    [
     ".github/workflows/ruleset-sync.yml",
-    1
-   ],
-   [
-    ".github/workflows/security.yml",
-    1
-   ],
-   [
-    ".github/workflows/workflows-report.yml",
-    1
-   ],
-   [
-    "infra/github/action-pins.json",
     1
    ]
   ]

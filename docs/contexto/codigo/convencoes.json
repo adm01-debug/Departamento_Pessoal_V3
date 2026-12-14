@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(migrations): recoloca o replay do rate limit atômico no lote canônico (#1570)",
    "fix(ci): alinha comentario do pin do setup-node a tag v7.1.0 (#1572)",
    "ci(workflows): reconcilia zizmor como gate e sidecar obrigatorio (#1505 + #1504) (#1556)",
    "fix(rls): policies so para authenticated, revoga anon e corrige recursao infinita da folha (#1555)",
-   "chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)",
-   "fix: resgata replay do rate limit que regrediria o corpo em producao (#1547)"
+   "chore(qa): resgata etapas 270/272/276/278 (testes de supabase/tests no CI, canario e crons monitorados) (#1550)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

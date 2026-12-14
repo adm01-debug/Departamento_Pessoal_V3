@@ -102791,9 +102791,13 @@
             {
               "file": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -153101,6 +153105,12 @@
         "name": "107408e5-380c-4553-af2a-f97bdb584ab5",
         "statements": null,
         "version": "20260509151903"
+      },
+      {
+        "name": "b3bfb6df-c0bf-41a8-bd66-4769fa3a96c1",
+        "statements": 3,
+        "statements_sha": "60ca171fe2dc07e6",
+        "version": "20260509152204"
       },
       {
         "name": "58e5d00c-d453-439c-b88f-c6cceab6e489",
