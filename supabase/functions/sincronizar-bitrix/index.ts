@@ -7,10 +7,15 @@ import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/cont
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { assertPublicHttpsUrl, UnsafeUrlError } from '../_shared/ssrf-guard.ts';
 import { sanitizarErro } from '../_shared/sanitize.ts';
+import { podeGerirRh } from '../_shared/authz.ts';
 
+// Etapa 213 do plano (IN-24): `empresaId` era opcional e, sem ele, a busca da
+// config era `.limit(1)` sem `eq` nem `order` — o Postgres devolvia QUALQUER
+// linha de `bitrix24_config` e os upserts gravavam colaboradores e
+// departamentos dentro da empresa dessa linha. Tenant obrigatório, fail-closed.
 const BodySchema = z.object({
   action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']),
-  empresaId: z.string().uuid().optional(),
+  empresaId: z.string({ required_error: 'EMPRESA_OBRIGATORIA' }).uuid({ message: 'EMPRESA_OBRIGATORIA' }),
 });
 
 // QA-040: o webhook do Bitrix24 carrega o token na propria URL
@@ -68,25 +73,29 @@ serve(async (req: Request): Promise<Response> => {
     }
     const { action, empresaId } = parsed.data;
 
-    // 4) Tenant scope opcional
-    if (empresaId) {
-      const { data: belongs } = await admin.rpc('user_belongs_to_empresa', {
-        _user_id: userId, _empresa_id: empresaId,
-      });
-      if (!belongs) return jsonResponse({ success: false, error: 'Sem acesso a esta empresa' }, 403);
+    // 4) Tenant scope obrigatório — quem sincroniza escreve colaboradores e
+    // departamentos, então exige papel de RH/admin NA empresa escolhida.
+    if (!(await podeGerirRh(admin, userId, empresaId))) {
+      return jsonResponse({ success: false, error: 'Sem acesso a esta empresa' }, 403);
     }
 
     const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
     const rl = await checkRateLimit(admin, { key: `bitrix:${userId}`, limit: 10, windowSec: 60 });
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
-    // 5) Buscar config Bitrix
-    let cfgQuery = admin.from('bitrix24_config').select('*').limit(1);
-    if (empresaId) cfgQuery = cfgQuery.eq('empresa_id', empresaId);
-    const { data: config, error: cfgErr } = await cfgQuery.maybeSingle();
+    // 5) Buscar config Bitrix — sempre da empresa pedida, nunca "a primeira
+    // linha da tabela" (etapa 213/IN-24).
+    const { data: config, error: cfgErr } = await admin
+      .from('bitrix24_config')
+      .select('*')
+      .eq('empresa_id', empresaId)
+      .maybeSingle();
 
     if (cfgErr) throw cfgErr;
-    if (!config || !config.habilitado) {
+    if (!config) {
+      return jsonResponse({ success: false, error: 'BITRIX_NAO_CONFIGURADO' }, 404);
+    }
+    if (!config.habilitado) {
       return jsonResponse({ success: false, error: 'Integração Bitrix24 não está habilitada' }, 400);
     }
     if (!config.webhook_url) {
