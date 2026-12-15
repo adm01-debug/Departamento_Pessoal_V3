@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "878870be98b02eb148eec81ddb914f6f0fe0f788",
+  "commit": "561534e7df61dc54fa96c4d7c7c805dacd3763fe",
   "branch": "main",
-  "data_commit": "2026-12-15T12:23:41-03:00",
+  "data_commit": "2026-12-15T12:28:55-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "561534e",
+    "data": "2026-12-15",
+    "assunto": "fix(ci): regenera tableColumns.ts e destrava gen:table-columns --check (#1629)"
+   },
+   {
+    "sha": "9f6a712",
+    "data": "2026-12-15",
+    "assunto": "fix(inventario): regenera rotas.json e destrava o gate E-077 em toda PR (#1630)"
+   },
    {
     "sha": "878870b",
     "data": "2026-12-15",
@@ -121,19 +131,9 @@
     "sha": "c4e6cb0",
     "data": "2026-12-14",
     "assunto": "fix: sidecar de verificacao da replay do rate limit atomico (#1604)"
-   },
-   {
-    "sha": "0940054",
-    "data": "2026-12-14",
-    "assunto": "chore(auditoria): levantamento exaustivo por area, 65 itens (14/12) (#1603)"
-   },
-   {
-    "sha": "d2a5e40",
-    "data": "2026-12-14",
-    "assunto": "chore(auditoria): o que falta no sistema em 14/12 — 163 pendências com evidência (#1584)"
    }
   ],
-  "arquivos_mudados_7d": 663,
+  "arquivos_mudados_7d": 628,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -168,12 +168,12 @@
     "mudancas": 87
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
-   },
-   {
     "pasta": "src/components/recrutamento",
     "mudancas": 76
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 75
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
+    "mudancas": 75
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -222,10 +222,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/agentes/arquitetura.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
     "mudancas": 7
    },
@@ -244,6 +240,10 @@
    {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "docs/agentes/arquitetura.md",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",

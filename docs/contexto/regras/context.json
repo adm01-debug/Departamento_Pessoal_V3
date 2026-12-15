@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "878870be98b02eb148eec81ddb914f6f0fe0f788",
+  "sha": "561534e7df61dc54fa96c4d7c7c805dacd3763fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-15 15:26 UTC",
+  "generated_at": "2026-12-15 16:34 UTC",
   "files_total": 5308,
   "code_files": 4592,
   "code_lines": 674136
@@ -398272,10 +398272,24 @@
   }
  },
  "git": {
-  "sha": "878870be98b02eb148eec81ddb914f6f0fe0f788",
+  "sha": "561534e7df61dc54fa96c4d7c7c805dacd3763fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "561534e",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(ci): regenera tableColumns.ts e destrava gen:table-columns --check (#1629)",
+    "files": []
+   },
+   {
+    "sha": "9f6a712",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(inventario): regenera rotas.json e destrava o gate E-077 em toda PR (#1630)",
+    "files": []
+   },
    {
     "sha": "878870b",
     "date": "2026-12-15",
@@ -398568,25 +398582,6 @@
      "src/components/__tests__/TooltipGraficoRegua.test.tsx",
      "src/hooks/__tests__/useCalculoFeriasPreview.test.ts",
      "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx"
-    ]
-   },
-   {
-    "sha": "f254eeb",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: zera o orcamento de warnings do lint no cursor de ferias (#1580)",
-    "files": [
-     "src/hooks/useFeriasCursor.ts"
-    ]
-   },
-   {
-    "sha": "3f77d65",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): gate de RLS reconhece o helper folha_do_colaborador aprovado por corpo (#1562)",
-    "files": [
-     "scripts/audit-rls-tenant-open.mjs",
-     "scripts/tests/audit-rls-tenant-open.test.mjs"
     ]
    }
   ],
