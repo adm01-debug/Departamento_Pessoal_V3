@@ -45,8 +45,8 @@ const TABLE_MAP: Record<DomainType, string> = {
 const COLUMNS_MAP: Record<DomainType, string> = {
   cbo: 'codigo, descricao, grupo',
   cnae: 'codigo, descricao, subclasse',
-  irrf: 'faixa, aliquota, deducao',
-  inss: 'faixa, aliquota, teto',
+  irrf: 'ano, faixa, limite, aliquota, deducao',
+  inss: 'ano, faixa, limite, aliquota, teto',
   feriados: 'data, nome, tipo, municipio, estado',
   rubricas: 'codigo, descricao, tipo, natureza',
 };
@@ -55,11 +55,15 @@ const COLUMNS_MAP: Record<DomainType, string> = {
 const ORDER_MAP: Record<DomainType, string> = {
   cbo: 'codigo',
   cnae: 'codigo',
-  irrf: 'id',
-  inss: 'id',
+  irrf: 'ano',
+  inss: 'ano',
   feriados: 'data',
   rubricas: 'codigo',
 };
+
+// Desempate da ordenação — as faixas de INSS/IRRF precisam sair na ordem da
+// tabela legal (1ª, 2ª, ...) dentro de cada exercício.
+const ORDER_TIEBREAK: Partial<Record<DomainType, string>> = { irrf: 'id', inss: 'id' };
 
 serve(async (req) => {
   const url = new URL(req.url);
@@ -141,10 +145,10 @@ serve(async (req) => {
     const data = await cachedFetch(
       cacheKey,
       async () => {
-        const { data, error } = await supabase
-          .from(table)
-          .select(columns)
-          .order(ORDER_MAP[type], { ascending: true });
+        const tiebreak = ORDER_TIEBREAK[type];
+        let consulta = supabase.from(table).select(columns).order(ORDER_MAP[type], { ascending: true });
+        if (tiebreak) consulta = consulta.order(tiebreak, { ascending: true });
+        const { data, error } = await consulta;
 
         if (error) throw error;
         return data || [];
