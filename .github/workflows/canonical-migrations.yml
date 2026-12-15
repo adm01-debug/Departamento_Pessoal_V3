@@ -643,6 +643,7 @@ jobs:
                       20261214160000_folha_recursao_policies.sql \
                       20261214170000_revoke_execute_refresh_passivo_trabalhista.sql \
                       20261214170500_qa133_rubricas_ferias_catalogo.sql \
+                      20261215110000_promo_eventos_kit_0155.sql \
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
