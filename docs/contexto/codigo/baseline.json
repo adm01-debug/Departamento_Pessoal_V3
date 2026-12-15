@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "561534e7df61dc54fa96c4d7c7c805dacd3763fe",
+  "commit": "b18f055d6ab18d2f7fc0d844dde758a7a647e1fe",
   "branch": "main",
-  "data_commit": "2026-12-15T12:28:55-03:00",
+  "data_commit": "2026-12-15T13:32:25-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b18f055",
+    "data": "2026-12-15",
+    "assunto": "fix(banco): auditoria deixa de ser apagada por idade (prazo 17/12 03:00 UTC) (#1633)"
+   },
    {
     "sha": "561534e",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "50bf1e1",
     "data": "2026-12-14",
     "assunto": "fix(ninebox): pagina as quatro leituras que alimentam o motor (#1600)"
-   },
-   {
-    "sha": "c4e6cb0",
-    "data": "2026-12-14",
-    "assunto": "fix: sidecar de verificacao da replay do rate limit atomico (#1604)"
    }
   ],
-  "arquivos_mudados_7d": 628,
+  "arquivos_mudados_7d": 632,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -172,12 +172,12 @@
     "mudancas": 76
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "src/pages/__tests__",
     "mudancas": 75
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 75
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 74
    },
    {
     "pasta": "src/components/treinamentos",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "package.json",
@@ -238,10 +238,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/calcular-folha/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/agentes/arquitetura.md",
     "mudancas": 6
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "src/pages/RubricasPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 6
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5290,
+  "arquivos_total": 5294,
   "arquivos_codigo": 3001,
   "linhas_codigo": 577711,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 155,
   "edge_functions": 78,
   "tabelas": 451,
-  "migrations": 1514,
+  "migrations": 1518,
   "cron_jobs": 44,
   "testes": 1166,
   "workflows": 22,

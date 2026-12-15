@@ -1,17 +1,17 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-15)
 
 ## Corpus Check
-- 5178 files · ~5,846,412 words
+- 5182 files · ~5,846,883 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 47 file(s) not represented in the graph (top: (none) 17, .csv 7, .toml 6)
 
 ## Summary
-- 36290 nodes · 82324 edges · 3279 communities (1567 shown, 1712 thin omitted)
+- 36294 nodes · 82324 edges · 3283 communities (1567 shown, 1716 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 3132 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `561534e7`
+- Built from commit: `b18f055d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2276,7 +2276,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3279 total, 1712 thin omitted)
+## Communities (3283 total, 1716 thin omitted)
 
 ### Community 0 - "vitest"
 Cohesion: 0.01
@@ -8603,18 +8603,18 @@ Nodes (3): "public"."sst_regimento_ass_imutavel", "trg_regimento_ass_no_delete",
 
 ## Knowledge Gaps
 - **10511 isolated node(s):** `session-start.sh script`, `PATH`, `capacitorConfig`, `nodeModulesDir`, `AUTH_FILE` (+10506 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 16269 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1712 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 16273 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1716 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `vitest` to `ref_node_fs`, `client.ts`, `useManutencaoRotinas.ts`, `lucide-react`, `button.tsx`, `useEmpresas`, `useMovimentoReduzido`, `PontoPage.tsx`, `cn`, `react`, `useAuth`, `hooks/index.ts`, `ColaboradorDetalhesPage.tsx`, `AvaliacaoPage.tsx`, `TreinamentosPage.tsx`, `ExtratoBancoHoras.tsx`, `AnalyticsRecrutamento.tsx`, `DashboardPage.tsx`, `reciboAssinaturaPdf.ts`, `ColaboradorFormPage.test.tsx`, `assistenteIAService.ts`, `beneficioService.test.ts`, `LoginPageAjustesVisuais.test.ts`, `CalendarioSemanal.test.tsx`, `TurnosConteudo.test.tsx`, `useAssinaturaDigital.test.ts`, `Onda 3 — Integridade de dados e regras de negócio`, `App.tsx`, `safe-fetch.ts`, `pontoFluxoMock.ts`, `DetalhesAdmissaoDialog.tsx`, `PesquisasClimaPerguntas.test.tsx`, `encryptionService.test.ts`, `guardrails.test.ts`, `AdminRoute`, `AssinarContratoPage`, `passwordPolicy.ts`, `ColaboradorFormPage.tsx`, `centralAuditoria.ts`, `edgeFunctionsService.ts`, `requireRh`, `nineBoxComum.ts`, `TrilhaAuditoriaDesligamentos.tsx`, `afastamentos`, `feedbackCanonico.ts`, `pdiComum.ts`, `aprovacaoGestor.ts`, `AnaliticosDesempenho.tsx`, `turmasDerivacoes.ts`, `makeChain`, `AuditoriaTab.tsx`, `treinamentosDerivacoes.ts`, `PontoGeofencingPainel.tsx`, `esocialService.ts`, `2. Tabela de funcionalidades`, `beneficios.ts`, `OnboardingCard.tsx`, `metasComum.ts`, `colaboradorService`, `Monitoramento e Alertas de Performance`, `PortalDocumentosTab.tsx`, `deepChain.ts`, `AuditoriaAdmissoesContent.tsx`, `centralAjustes.ts`, `feedbacksComum.ts`, `OrganogramaNode.test.tsx`, `useHistoricoColaborador.ts`, `AmbientesDrPage.test.tsx`, `package.json`, `animacaoDetalheVaga.ts`, `useNotificacoes.test.ts`, `DescontosPage.tsx`, `trainingImages/index.ts`, `DocumentosComplianceResumoTab.tsx`, `PerformanceAuditTimeline.tsx`, `desempenhoMock.ts`, `OnboardingPage.tsx`, `nineBox360.ts`, `SEÇÃO 3: FALHAS MEDIUM (82 achados)`, `validateInput`, `InscricoesPainel.tsx`, `statusFeedback.ts`, `GestaoDesligamentos.tsx`, `rescisaoCalc.ts`, `Decisões técnicas e gaps conhecidos`, `contratacaoService.xss.test.ts`, `animate/tabs.tsx`, `3. Gráficos cobertos`, `nineBoxConsolidacao.ts`, `pipeline.ts`, `vagasComum.ts`, `acoesFeedback.ts`, `CandidatosPainel.tsx`, `toError`, `certificadosDerivacoes.ts`, `colaboradorDetalhesService.ts`, `useDpUserRoles.ts`, `data`, `pcs.ts`, `MedidaIntegracoesCard.tsx`, `PolicyAuditPanel.test.tsx`, `AuditoriaChips.test.tsx`, `ContratoTokenTimelineDialog.tsx`, `PagamentosTab.tsx`, `FgtsDigitalTable.tsx`, `RetencaoLogsPanel.test.tsx`, `ComparacaoCenarios.tsx`, `CalendarioMensal.test.tsx`, `rubricaValidator.ts`, `useNineboxHomologacao.test.ts`, `masks.ts`, `useMcpConfig.ts`, `pontoOfflineService.ts`, `DesempenhoVagasDialog.tsx`, `loggerService.test.ts`, `AdminTelemetriaPage.tsx`, `tabelas.ts`, `pesquisaService.test.ts`, `turnoService.test.ts`, `premiacoesComum.ts`, `turnosMetricas.ts`, `escritaOperacional.ts`, `supabaseMock.ts`, `RewardsSimulator.tsx`, `openaiProvider.ts`, `LoginPage`, `whatsappService.ts`, `afastamentos.ts`, `FeriasResumoTab.tsx`, `useOnMount`, `workflow-status.ts`, `esocial/index.ts`, `rhService.ts`, `analyticsRelatorio.ts`, `desligamentosDerivacoes.ts`, `AuthContext.tsx`, `pesquisasComum.ts`, `client.bridge401.test.ts`, `adicionalNoturno.ts`, `calculoFerias.ts`, `AuditoriaDetalheDialog.tsx`, `BancoHorasExtrato.test.tsx`, `useToast.ts`, `entradaKanban.ts`, `SSTResumoTab.tsx`, `PontoGeoEstrutura.test.ts`, `useBackupRunbook.ts`, `AdminManutencaoObservabilidadePage.tsx`, `FeriadosPage.test.tsx`, `folhaResumo.ts`, `avaliacaoService.test.ts`, `AnalyticsFunil.tsx`, `colaboradorLotacaoService.test.ts`, `colaboradorService.test.ts`, `episService.test.ts`, `medidasDisciplinaresService.test.ts`, `auditoriaService.ts`, `HistoricoFeedbackDialog.tsx`, `documentosTecnicosService.ts`, `SeletorCor.tsx`, `training-image-generate/index.ts`, `errors/index.ts`, `parseDateLocalISO`, `analyticsComum.test.ts`, `calculoLoteService.ts`, `AuditoriaAnimacao.test.tsx`, `TrilhaAuditoriaDesligamentos.test.tsx`, `bancoHorasComum.ts`, `logExecucao.ts`, `auditHelper.ts`, `OrganogramaPage.tsx`, `zappWeb.test.ts`, `validadorFolha.test.ts`, `AnalyticsBarraFiltros.tsx`, `CalendarioTurmasDialog.tsx`, `request.ts`, `coletoresService.ts`, `FeriasFormBody`, `FeedbacksTimeline.tsx`, `BancoHorasComum.test.ts`, `Veredito da auditoria de branches — fechado em 2026-11-18`, `@supabase/supabase-js`, `validarCPF`, `desligamentoExcel.ts`, `ColaboradorKpiCards.tsx`, `novaVagaRascunho.ts`, `useDocumentOCR.ts`, `useStaggerCards`, `lib/csrf.ts`, `retry.ts`, `adminCatEdicao.ts`, `SegurosVidaPage.test.tsx`, `admissaoService.test.ts`, `avaliacaoServicePaginacaoNineBox.test.ts`, `canalContabilidadeService.test.ts`, `catalogoCursoService.test.ts`, `faltasService.test.ts`, `CentralAjustesFiltros.tsx`, `useMedidasAnalytics.ts`, `intervaloService.test.ts`, `recrutamentoService.test.ts`, `securityService.ts`, `avisoFeriasPDF.ts`, `WorkflowDesigner.tsx`, `UnifiedAuditSection.tsx`, `DialogoDetalhesEscala.tsx`, `useSecurityMonitor.ts`, `espelhosAssinadosService.ts`, `AdminDiagnosticoMigracaoPage.tsx`, `consignadoService.ts`, `medidas-disciplinares/index.ts`, `FeriasPage.tsx`, `trilhaAcessoPiiService.ts`, `formatDateLocalISO`, `csvEscapeCell`, `gestaoMock/index.ts`, `ACHADOS POR MÓDULO (escrita incremental)`, `detectorReactDuplicado.ts`, `invalidateQueries`, `main.tsx`, `lib/circuitBreaker.ts`, `SSTProgramasTab.test.tsx`, `BancoHorasCabecalho.test.tsx`, `ClinicaServicosHorariosDialog.test.tsx`, `CardPesquisa.test.tsx`, `PontoJornadaEtapas.tsx`, `competenciasComum.ts`, `PerformanceAuditTimelineCascata.test.tsx`, `filter-chip.tsx`, `BloqueiosLoginCard.test.tsx`, `useTrilhaAuditoriaUnificada.test.ts`, `Ferias`, `arquivosFiscaisService.ts`, `TurnosConteudo.tsx`, `useGrupo.ts`, `useGerarComunicadoColetivas.ts`, `contratoService.test.ts`, `contratoTemplateService.test.ts`, `desligamentoService.test.ts`, `lgpdService.test.ts`, `pushNotificationService.test.ts`, `useCalculoFeriasPreview`, `premiacoesService.ts`, `cofreLocal.ts`, `criacaoFeedback.ts`, `useFeriasCursor.ts`, `BarraAdesaoAnim.test.ts`, `ScenarioParameterCard.tsx`, `OnboardingJornada.test.tsx`, `MedidaDisciplinarComColaborador`, `regressoesRlsService.ts`, `TurmaDetalheDialog.tsx`, `src/schemas/colaborador.ts`, `colaboradorDetalhes.ts`, `naoPeriodicosValidators.ts`, `horas-extra-teto-0246.test.ts`, `invalidacaoColaborador.test.ts`, `useAcessoBancarioAuditoria.test.ts`, `useColaboradorLotacao.ts`, `useFeriasCursor.test.tsx`, `resumo.ts`, `parsePgIntervalToHours`, `TreinamentosCard.tsx`, `GestaoCandidatos.test.tsx`, `useExecutiveDashboard.ts`, `useTracing.ts`, `reportScheduleContract.ts`, `FeriasForm.test.tsx`, `useDocumentos.test.ts`, `useMediaQuery`, `useObservabilidadeDp.test.ts`, `batidasPontoService.test.ts`, `horaExtraService.test.ts`, `useCalcular13Salario.ts`, `secureJsonParse`, `queryClient.ts`, `BancoHorasCards.test.tsx`, `RecrutamentoPage.vagaForm.test.tsx`, `useActionStateHelper.ts`, `useDataCatalog.test.ts`, `backupService.ts`, `Runbook — Relógio de ponto (coletor AtecSoft → DP V3)`, `OrganogramaToolbar.tsx`, `PremiacoesPage.test.tsx`, `useEnvironments.ts`, `AdmissoesDashboard.test.tsx`?**
-  _High betweenness centrality (0.181) - this node is a cross-community bridge._
+  _High betweenness centrality (0.182) - this node is a cross-community bridge._
 - **Why does `resumo()` connect `Front — autorização, sessão e dado sensível no cliente · 17 achados (0C / 3A / 10M / 4B)` to `"public"."medida_gerar_link_ciencia"`, `"public"."medidas_disciplinares"`, `AnalyticsRecrutamento.tsx`, `vagasComum.ts`?**
-  _High betweenness centrality (0.164) - this node is a cross-community bridge._
+  _High betweenness centrality (0.166) - this node is a cross-community bridge._
 - **Why does `"public"."medida_gerar_link_ciencia"()` connect `"public"."medida_gerar_link_ciencia"` to `Front — autorização, sessão e dado sensível no cliente · 17 achados (0C / 3A / 10M / 4B)`, `canonical_schema.sql`, `"public"."epis_fichas"`, `"public"."sst_extintores"`, `"public"."contratos_gerados"`, `public.medidas_disciplinares`, `"public"."ferias"`, `"public"."cnab_itens"`, `"public"."colaboradores"`, `"public"."audit_log_append_only"`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **What connects `session-start.sh script`, `PATH`, `capacitorConfig` to the rest of the system?**
   _10511 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `vitest` be split into smaller, more focused modules?**
