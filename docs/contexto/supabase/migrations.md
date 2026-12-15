@@ -1274,3 +1274,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214090000 | [20261214090000_realtime_publicar_tabelas_assinadas.sql](migrations/20261214090000_20261214090000_realtime_publicar_tabelas_assinadas.sql.sql) | 1 |
 | 20261214120000 | [20261214120000_rls_selfservice_holerite_exames.sql](migrations/20261214120000_20261214120000_rls_selfservice_holerite_exames.sql.sql) | 1 |
 | 20261214130000 | [profiles_guard_invoker](migrations/20261214130000_profiles_guard_invoker.sql) | 1 |
+| 20261215120000 | [auditoria_guardada_para_sempre](migrations/20261215120000_auditoria_guardada_para_sempre.sql) | 1 |
+| 20261215121000 | [refresh_passivo_so_rotina_interna](migrations/20261215121000_refresh_passivo_so_rotina_interna.sql) | 1 |

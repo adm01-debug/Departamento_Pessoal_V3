@@ -97364,9 +97364,13 @@
             {
               "file": "supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.run_lgpd_purge"
@@ -103738,9 +103742,13 @@
             {
               "file": "supabase/migrations/20261210050000_remove_funcoes_orfas_auditoria.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -108976,9 +108984,13 @@
             {
               "file": "supabase/migrations/20261014120000_fix_cron_jobs_onda3b.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113063,9 +113075,13 @@
             {
               "file": "supabase/migrations/20260830000002_plano100_e036_pii_access_logs.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113637,9 +113653,17 @@
             {
               "file": "supabase/migrations/20260725130000_p5_077_passivo_trabalhista.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.verify.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113651,8 +113675,8 @@
         ],
         "definition": null,
         "definition_sha": "d8f2bfb5438ad19d",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -152088,12 +152112,6 @@
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.medida_verificar_ciencia_hash(p_hash text)",
         "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.refresh_passivo_trabalhista()",
-        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -158698,6 +158716,18 @@
         "statements": 1,
         "statements_sha": "a77e2de437dc4025",
         "version": "20261214130000"
+      },
+      {
+        "name": "auditoria_guardada_para_sempre",
+        "statements": 1,
+        "statements_sha": "3d4d71592522d4bb",
+        "version": "20261215120000"
+      },
+      {
+        "name": "refresh_passivo_so_rotina_interna",
+        "statements": 1,
+        "statements_sha": "bed86eae7f5995f1",
+        "version": "20261215121000"
       }
     ],
     "policies": [
