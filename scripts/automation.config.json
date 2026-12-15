@@ -1359,6 +1359,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-7c4e91b2a05d38f6",
+      "kind": "legacy",
+      "files": ["scripts/tests/migrations-p0-ponto-geofence-servidor.sh"],
+      "manual": ["sh", "scripts/tests/migrations-p0-ponto-geofence-servidor.sh"],
+      "triggers": ["manual"],
+      "reason": "Teste em PostgreSQL descartavel do recalculo de geofence na batida de ponto (migration 20261215180000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-8a5b3b230eabba4c",
       "kind": "legacy",
       "files": ["scripts/tests/run-shard.sh"],
