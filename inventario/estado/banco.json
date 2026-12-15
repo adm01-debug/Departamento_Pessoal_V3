@@ -46,9 +46,9 @@
   },
   "cron_execucoes": {
     "historico": {
-      "bytes": 11976704,
-      "linhas": 45209,
-      "mais_de_7_dias": 41268
+      "bytes": 18071552,
+      "linhas": 48214,
+      "mais_de_7_dias": 41887
     },
     "horas_paradas_7d": [],
     "por_job": [
@@ -204,8 +204,8 @@
       },
       {
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1368,
-        "execucoes_7d": 1368,
+        "execucoes_24h": 1440,
+        "execucoes_7d": 3758,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "eventos-despachante-1min",
@@ -304,7 +304,7 @@
       },
       {
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 5,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -424,7 +424,7 @@
       },
       {
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
+        "execucoes_24h": 0,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -454,7 +454,7 @@
       },
       {
         "duracao_max_s_7d": 1,
-        "execucoes_24h": 1,
+        "execucoes_24h": 0,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -798,7 +798,7 @@
     "visivel": true
   },
   "edge_functions": {
-    "no_repo": 77,
+    "no_repo": 78,
     "no_repo_sem_deploy": null,
     "publicadas": null,
     "publicadas_sem_codigo_no_repo": null
@@ -806,14 +806,14 @@
   "fonte": "scripts/inventario/banco.sql (por secao) + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
   "ledger": {
-    "registros": 1269,
+    "registros": 1270,
     "versao_max": "20261214130000"
   },
-  "medido_em": "2026-12-13T15:56:14Z",
+  "medido_em": "2026-12-15T07:46:28Z",
   "origem": {
     "ledger_conferido": true,
-    "ledger_defasado_pct": 2.5,
-    "ledger_registros": 1269,
+    "ledger_defasado_pct": 2.4,
+    "ledger_registros": 1270,
     "migrations_no_repo": 1301,
     "tabelas_do_types_ts_presentes": 390,
     "tabelas_no_types_ts": 390
@@ -840,7 +840,7 @@
     "postgres": "17.12",
     "tabelas_public": 413,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 123909811,
+    "tamanho_bytes": 131675827,
     "triggers_public": 483,
     "views_public": 68
   },
@@ -1058,11 +1058,11 @@
       "triggers": 8,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 7
+        "src": 8
       }
     },
     {
-      "bytes": 2138112,
+      "bytes": 2162688,
       "citada_no_banco": true,
       "linhas": 1205,
       "linhas_exatas": false,
@@ -1080,9 +1080,9 @@
       }
     },
     {
-      "bytes": 39206912,
+      "bytes": 40697856,
       "citada_no_banco": true,
-      "linhas": 42322,
+      "linhas": 44583,
       "linhas_exatas": false,
       "nome": "audit_log_unified",
       "policies": 2,
@@ -1206,7 +1206,7 @@
       }
     },
     {
-      "bytes": 1024000,
+      "bytes": 1048576,
       "citada_no_banco": true,
       "linhas": 566,
       "linhas_exatas": false,
@@ -1602,7 +1602,7 @@
       }
     },
     {
-      "bytes": 368640,
+      "bytes": 409600,
       "citada_no_banco": true,
       "linhas": 16,
       "linhas_exatas": false,
@@ -2012,7 +2012,7 @@
       "triggers": 11,
       "uso_no_codigo": {
         "edges": 36,
-        "src": 12
+        "src": 13
       }
     },
     {
@@ -3181,7 +3181,7 @@
       "tem_empresa_id": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 0,
+        "edges": 1,
         "src": 0
       }
     },
@@ -3380,7 +3380,7 @@
       "triggers": 6,
       "uso_no_codigo": {
         "edges": 3,
-        "src": 8
+        "src": 9
       }
     },
     {
@@ -3998,7 +3998,7 @@
     {
       "bytes": 212992,
       "citada_no_banco": true,
-      "linhas": 5,
+      "linhas": 4,
       "linhas_exatas": false,
       "nome": "folhas_pagamento",
       "policies": 3,
@@ -4770,7 +4770,7 @@
       }
     },
     {
-      "bytes": 2891776,
+      "bytes": 3006464,
       "citada_no_banco": true,
       "linhas": 5360,
       "linhas_exatas": false,
@@ -5760,9 +5760,9 @@
       }
     },
     {
-      "bytes": 4587520,
+      "bytes": 4636672,
       "citada_no_banco": true,
-      "linhas": 6900,
+      "linhas": 7642,
       "linhas_exatas": false,
       "nome": "pii_access_logs",
       "policies": 1,
@@ -6516,9 +6516,9 @@
       }
     },
     {
-      "bytes": 1449984,
+      "bytes": 1327104,
       "citada_no_banco": true,
-      "linhas": 1177,
+      "linhas": 1411,
       "linhas_exatas": false,
       "nome": "rate_limits",
       "policies": 1,
@@ -6786,7 +6786,7 @@
       }
     },
     {
-      "bytes": 1097728,
+      "bytes": 1114112,
       "citada_no_banco": true,
       "linhas": 4860,
       "linhas_exatas": false,
@@ -7106,7 +7106,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 4
+        "src": 5
       }
     },
     {
