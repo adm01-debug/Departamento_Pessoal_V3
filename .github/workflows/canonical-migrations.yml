@@ -643,6 +643,8 @@ jobs:
                       20261215121000_refresh_passivo_so_rotina_interna.sql \
                       20261214170000_revoke_execute_refresh_passivo_trabalhista.sql \
                       20261214170500_qa133_rubricas_ferias_catalogo.sql \
+                      20261214200000_catalogo_cbo_cnae.sql \
+                      20261214210000_catalogo_faixas_inss_irrf.sql \
                       20261215090000_colaboradores_publicos_view.sql \
                       20261215093000_status_checks_lote1.sql \
                       20261215110000_promo_eventos_kit_0155.sql \
