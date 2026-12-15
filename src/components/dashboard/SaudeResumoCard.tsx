@@ -19,9 +19,8 @@ interface SaudeResumoCardProps {
 /**
  * Funde "Saúde RH" (anel de pontuação) + "Resumo Operacional" (4 indicadores
  * do dia) numa única coluna — para reproduzir a composição de 3 colunas da
- * Linha 3 do preview de referência (Resumo Operacional | Próximas Atividades
- * | Atividade Recente), sem descartar a funcionalidade de nenhum dos 4
- * widgets que existiam antes (Saúde RH incluído).
+ * Linha 3 do preview de referência, sem descartar a funcionalidade de nenhum
+ * dos 4 widgets que existiam antes (Saúde RH incluído).
  */
 export function SaudeResumoCard({
   turnover,
