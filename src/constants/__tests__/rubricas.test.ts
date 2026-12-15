@@ -70,4 +70,19 @@ describe('RUBRICAS_PADRAO', () => {
       expect(p.codigo).toMatch(/^1/);
     }
   });
+
+  it('todo codigo emitido pelos motores de folha existe no catalogo padrao', () => {
+    // Codigos literais em supabase/functions/calcular-folha/index.ts e
+    // src/services/folha/calculoLoteService.ts, e os resolvidos por
+    // gerar_rubricas_ferias no banco. Se um motor passar a emitir codigo novo
+    // sem entrada aqui, o validador do eSocial para de checar incidencia.
+    const emitidosPelosMotores = [
+      '1010', '1050', '1051', '1052', '1053', '1054', '1055', '1056',
+      '5005', '5010', '5015', '5016', '5017', '5020', '5099',
+    ];
+    const semEntrada = emitidosPelosMotores.filter(
+      (codigo) => !RUBRICAS_PADRAO.some((r) => r.codigo === codigo)
+    );
+    expect(semEntrada).toEqual([]);
+  });
 });
