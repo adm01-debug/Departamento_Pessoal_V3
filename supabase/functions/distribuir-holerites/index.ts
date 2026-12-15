@@ -366,6 +366,8 @@ serve(async (req: Request): Promise<Response> => {
           const envio = await entregarWhatsappColaborador(admin, {
             empresaId: folha.empresa_id,
             telefone,
+            colaboradorId: p.colaborador_id,
+            email: primeiroValido(contato?.email_corporativo, contato?.email, contato?.email_pessoal) ?? undefined,
             mensagem,
             // Chave estável: repetir o ciclo não manda o holerite duas vezes
             // (o ledger do Zapp devolve `duplicate`).

@@ -203,7 +203,7 @@ export async function entregarWhatsappColaborador(
     // Sem id nem e-mail n?o h? como o Zapp achar o contato: falha claro em vez
     // de mandar telefone e receber `telefone_nao_aceito`.
     return {
-      configured: config.canal === 'evolution' ? true : zappConfigurado(env),
+      configured: zappConfigurado(env),
       status: 'failed',
       mensagemIdExterno: null,
       errorMessage: 'colaborador sem id ou e-mail para o Zapp',

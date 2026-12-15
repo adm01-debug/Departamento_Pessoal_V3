@@ -143,9 +143,25 @@ serve(async (req) => {
         requestId: crypto.randomUUID(),
       });
     } else {
+      // O Zapp resolve o contato por id/e-mail; telefone sozinho e recusado
+      // (`telefone_nao_aceito`). Quando o chamador manda o colaborador, o
+      // vinculo sai do proprio DP; sem ele, resta o e-mail.
+      const { data: alvo, error: alvoErr } = await admin
+        .from('colaboradores')
+        .select('id, email, email_corporativo, email_pessoal, whatsapp, celular, telefone')
+        .eq('empresa_id', empresa_id)
+        .or(`id.eq.${colaborador_id ?? '00000000-0000-0000-0000-000000000000'},telefone.eq.${telefone ?? '___'}`)
+        .limit(1)
+        .maybeSingle();
+      if (alvoErr) throw alvoErr;
+      const emailContato = [alvo?.email_corporativo, alvo?.email, alvo?.email_pessoal]
+        .map((v) => (v ?? '').trim())
+        .find((v) => v.length > 0);
       envio = await entregarWhatsappColaborador(admin, {
         empresaId: empresa_id,
-        telefone: telefone!,
+        telefone: telefone ?? alvo?.whatsapp ?? alvo?.celular ?? alvo?.telefone ?? '',
+        colaboradorId: alvo?.id ?? colaborador_id,
+        email: emailContato,
         mensagem: mensagem!,
         requestId: crypto.randomUUID(),
       });
