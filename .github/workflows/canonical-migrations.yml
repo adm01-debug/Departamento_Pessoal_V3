@@ -527,7 +527,8 @@ jobs:
           #    batidas_ponto ligado ? assinatura. Testado em PG16 (8 cen?rios,
           #    incluindo o caso sem usu?rio autenticado).
           #
-          # 15/12/2026: lote isolado da 20261215120000 (auditoria guardada para sempre).
+          # 15/12/2026: lote isolado da 20261215120000 (auditoria guardada para sempre)
+          # e da 20261215121000 (permissao que deixa o gate live vermelho).
           # Sairam desta lista, ainda NAO aplicadas, e voltam no lote seguinte:
           # 20261211190000, 20261214140000, 20261214150000 e 20261214160000.
           for migration in \
@@ -635,7 +636,8 @@ jobs:
                       20261212030000_fila_processamento_status_grafia.sql \
                       20261203090000_webhook_entrada_webhook_id.sql \
                       20261212050000_colaboradores_adicionais_risco.sql \
-                      20261215120000_auditoria_guardada_para_sempre.sql
+                      20261215120000_auditoria_guardada_para_sempre.sql \
+                      20261215121000_refresh_passivo_so_rotina_interna.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
