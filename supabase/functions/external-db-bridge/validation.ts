@@ -154,6 +154,12 @@ export const RPC_ALLOWLIST = new Set<string>([
   // folha / financeiro
   "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa",
   "next_cnab_sequencial", "processar_ajuste_aprovado",
+  // Comissao (DD-32): percentual de 4% ajustavel pela Diretora Financeira.
+  // salvar/ /autorizar_ checam comissao_pode_ajustar() por dentro (admin ou
+  // e-mail autorizado) e gravam historico append-only. Ver
+  // 20261215140000_comissao_percentual_parametro.sql.
+  "comissao_pode_ajustar", "comissao_percentual_vigente",
+  "salvar_comissao_percentual", "autorizar_comissao_percentual",
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
