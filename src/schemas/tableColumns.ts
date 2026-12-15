@@ -949,6 +949,8 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'pais_nascimento',
     'pais_origem',
     'pais_residencia_fiscal',
+    'insalubridade_grau',
+    'periculosidade',
     'pis_pasep',
     'pix_chave',
     'pix_tipo',
