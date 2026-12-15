@@ -20,6 +20,7 @@ AND EXISTS (
     AND policyname = 'fila_processamento_gestor_rh'
     AND cmd = 'SELECT' AND 'authenticated' = ANY (roles)
     AND COALESCE(qual, '') LIKE '%get_user_empresas%'
+    AND (COALESCE(qual, '') LIKE '%dp_e_gestor_ou_rh%' OR COALESCE(qual, '') LIKE '%is_admin%')
 )
 AND EXISTS (
   SELECT 1 FROM pg_policies
@@ -33,4 +34,5 @@ AND NOT EXISTS (
   WHERE schemaname = 'public' AND tablename = 'fila_processamento'
     AND 'authenticated' = ANY (roles)
     AND cmd IN ('INSERT', 'UPDATE', 'DELETE', 'ALL')
-);
+)
+AND has_function_privilege('authenticated', 'public.dp_e_gestor_ou_rh(uuid)', 'EXECUTE');

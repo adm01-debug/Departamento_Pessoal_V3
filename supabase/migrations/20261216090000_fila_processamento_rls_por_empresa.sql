@@ -53,14 +53,42 @@ CREATE POLICY "fila_processamento_autor" ON public.fila_processamento
     AND empresa_id IN (SELECT public.get_user_empresas(auth.uid()))
   );
 
+-- is_admin() e auto-escopado (20261013150000:31-43: so responde sobre o
+-- proprio auth.uid()); has_role/get_user_roles sao GLOBAIS (nao filtram
+-- empresa) e estao REVOGADAS para authenticated (20260619153352:4), e
+-- authenticated nao tem SELECT em user_roles -- por isso o papel e lido por
+-- uma funcao SECURITY DEFINER auto-escopada, como is_admin.
+CREATE OR REPLACE FUNCTION public.dp_e_gestor_ou_rh(_user_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT (_user_id = auth.uid() OR auth.uid() IS NULL)
+    AND EXISTS (
+      SELECT 1
+      FROM public.user_roles
+      WHERE user_id = _user_id
+        AND role IN ('gestor'::public.app_role, 'rh'::public.app_role)
+    )
+$$;
+
+COMMENT ON FUNCTION public.dp_e_gestor_ou_rh(uuid) IS
+  'Gestor/rh do usuario, com auto-escopo (so responde sobre o proprio '
+  'auth.uid()). Existe para policies de fila por empresa; has_role e global '
+  'e esta revogada para authenticated.';
+
+REVOKE EXECUTE ON FUNCTION public.dp_e_gestor_ou_rh(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.dp_e_gestor_ou_rh(uuid) TO authenticated, service_role;
+
 CREATE POLICY "fila_processamento_gestor_rh" ON public.fila_processamento
   FOR SELECT TO authenticated
   USING (
     empresa_id IN (SELECT public.get_user_empresas(auth.uid()))
     AND (
-      public.has_role(auth.uid(), 'gestor'::public.app_role)
-      OR public.has_role(auth.uid(), 'rh'::public.app_role)
-      OR public.is_admin(auth.uid())
+      public.is_admin(auth.uid())
+      OR public.dp_e_gestor_ou_rh(auth.uid())
     )
   );
 
