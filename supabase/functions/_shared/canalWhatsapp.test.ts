@@ -78,12 +78,12 @@ Deno.test('grupo sem Zapp configurado falha fechado, sem cair no WhatsApp pessoa
   assertEquals(entrega.canal, 'zapp');
 });
 
-Deno.test('contato do colaborador sai pelo Zapp com audience collaborator e telefone em 55', async () => {
+Deno.test('contato do colaborador sai pelo Zapp com collaborator_id, nunca telefone', async () => {
   const chamadas: Array<{ url: string; init: RequestInit }> = [];
   const original = globalThis.fetch;
   globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
     chamadas.push({ url: String(url), init: init ?? {} });
-    return new Response(JSON.stringify({ ok: true, delivered: 1, results: [{ ref: '+5511999998888', status: 'sent' }] }), {
+    return new Response(JSON.stringify({ ok: true, delivered: 1, results: [{ ref: 'colab-1', status: 'sent' }] }), {
       status: 200,
       headers: { 'content-type': 'application/json' },
     });
@@ -92,6 +92,8 @@ Deno.test('contato do colaborador sai pelo Zapp com audience collaborator e tele
     const entrega = await entregarWhatsappColaborador(adminFalso({ canal_mensagem: 'zapp', permitir_whatsapp_pessoal: false }), {
       empresaId: 'e1',
       telefone: '(11) 99999-8888',
+      colaboradorId: 'colab-1',
+      email: 'fulano@promobrindes.com.br',
       mensagem: 'Bem-vindo(a)',
       requestId: 'rid-colab-1',
       env: comZapp,
@@ -100,8 +102,55 @@ Deno.test('contato do colaborador sai pelo Zapp com audience collaborator e tele
     assertEquals(entrega.canal, 'zapp');
     const corpo = JSON.parse(String(chamadas[0].init.body));
     assertEquals(corpo.audience, 'collaborator');
-    assertEquals(corpo.recipients, [{ phone: '5511999998888' }]);
+    // Contrato do Zapp: `phone` responde `telefone_nao_aceito`.
+    assertEquals(corpo.recipients, [{ collaborator_id: 'colab-1' }]);
     assertEquals(corpo.request_id, 'rid-colab-1');
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+Deno.test('contato sem id usa e-mail como destinatario', async () => {
+  const chamadas: Array<{ init: RequestInit }> = [];
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+    chamadas.push({ init: init ?? {} });
+    return new Response(JSON.stringify({ ok: true, delivered: 1, results: [{ status: 'sent' }] }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  }) as typeof fetch;
+  try {
+    await entregarWhatsappColaborador(adminFalso({ canal_mensagem: 'zapp', permitir_whatsapp_pessoal: false }), {
+      empresaId: 'e1',
+      telefone: '(11) 99999-8888',
+      email: '  fulano@promobrindes.com.br ',
+      mensagem: 'oi',
+      env: comZapp,
+    });
+    assertEquals(JSON.parse(String(chamadas[0].init.body)).recipients, [{ email: 'fulano@promobrindes.com.br' }]);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+Deno.test('contato sem id nem e-mail falha sem chamar o Zapp', async () => {
+  let chamou = false;
+  const original = globalThis.fetch;
+  globalThis.fetch = (async () => {
+    chamou = true;
+    return new Response('{}', { status: 200 });
+  }) as typeof fetch;
+  try {
+    const entrega = await entregarWhatsappColaborador(adminFalso({ canal_mensagem: 'zapp', permitir_whatsapp_pessoal: false }), {
+      empresaId: 'e1',
+      telefone: '(11) 99999-8888',
+      mensagem: 'oi',
+      env: comZapp,
+    });
+    assertEquals(entrega.status, 'failed');
+    assertEquals(entrega.errorMessage, 'colaborador sem id ou e-mail para o Zapp');
+    assertEquals(chamou, false);
   } finally {
     globalThis.fetch = original;
   }

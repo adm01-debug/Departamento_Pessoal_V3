@@ -119,9 +119,16 @@ async function postZapp(
   }
 }
 
-/** Telefone já normalizado (DDI 55) — o Zapp recusa número sem país. */
+/**
+ * Destinatario do contato no contrato do Zapp: `collaborator_id` (id do DP
+ * espelhado em `external_collaborators`) ou `email`. Telefone cru NAO e aceito
+ * (a resposta e `telefone_nao_aceito`): a resolucao do numero fica no Zapp,
+ * nunca no chamador.
+ */
+type DestinatarioZapp = { collaborator_id: string } | { email: string };
+
 async function enviarPeloZapp(
-  opts: ZappEnvioBase & { telefoneNormalizado: string },
+  opts: ZappEnvioBase & { destinatario: DestinatarioZapp },
   env: (chave: string) => string | undefined,
 ): Promise<ZappResult> {
   return await postZapp({
@@ -129,7 +136,7 @@ async function enviarPeloZapp(
     project: 'departamento_pessoal',
     audience: 'collaborator',
     text: opts.text,
-    recipients: [{ phone: opts.telefoneNormalizado }],
+    recipients: [opts.destinatario],
     request_id: opts.requestId,
     ...(opts.metadata ? { metadata: opts.metadata } : {}),
   }, env);
@@ -157,6 +164,10 @@ function evolutionResultado(r: EvolutionResult): EntregaWhatsapp {
 export interface EnvioColaborador {
   empresaId: string;
   telefone: string;
+  /** Id do DP (`colaboradores.id`); preferido no contrato do Zapp. */
+  colaboradorId?: string;
+  /** E-mail corporativo; usado quando o id n?o est? dispon?vel. */
+  email?: string;
   mensagem: string;
   /** Chave de idempotência estável do chamador (retry não duplica). */
   requestId?: string;
@@ -187,11 +198,25 @@ export async function entregarWhatsappColaborador(
     );
   }
 
-  const digits = opts.telefone.replace(/\D/g, '');
-  const normalizado = digits.length <= 11 ? `55${digits}` : digits;
+  const colaboradorId = (opts.colaboradorId ?? '').trim();
+  if (!colaboradorId && !(opts.email ?? '').trim()) {
+    // Sem id nem e-mail n?o h? como o Zapp achar o contato: falha claro em vez
+    // de mandar telefone e receber `telefone_nao_aceito`.
+    return {
+      configured: zappConfigurado(env),
+      status: 'failed',
+      mensagemIdExterno: null,
+      errorMessage: 'colaborador sem id ou e-mail para o Zapp',
+      canal: 'zapp',
+      motivoFallback: config.canal === 'auto' ? 'colaborador_sem_identificacao' : null,
+    };
+  }
+  const destinatario: DestinatarioZapp = colaboradorId
+    ? { collaborator_id: colaboradorId }
+    : { email: (opts.email ?? '').trim() };
 
   const zapp = await enviarPeloZapp(
-    { telefoneNormalizado: normalizado, text: opts.mensagem, requestId, metadata: opts.metadata },
+    { destinatario, text: opts.mensagem, requestId, metadata: opts.metadata },
     env,
   );
   if (zapp.ok) {
