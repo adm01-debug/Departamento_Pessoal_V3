@@ -70,3 +70,69 @@ describe('QuickActionsGrid', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/colaboradores/novo');
   });
 });
+
+// Os dois cards fundidos (`SaudeResumoCard`, `AlertasProximasCard`) vieram da
+// branch `muri` e nunca tinham teste. O risco que eles carregam é justamente o
+// de uma fusão: sumir um dos widgets que já estavam no dashboard. Cada caso
+// abaixo trava a presença de um widget DENTRO do card fundido.
+vi.mock('../dashboard/WorkforceHealthScore', () => ({
+  WorkforceHealthScore: ({ bare }: { bare?: boolean }) => <div data-testid="saude-rh" data-bare={String(!!bare)} />,
+}));
+vi.mock('../dashboard/ResumoOperacionalCard', () => ({
+  ResumoOperacionalCard: ({ bare }: { bare?: boolean }) => (
+    <div data-testid="resumo-operacional" data-bare={String(!!bare)} />
+  ),
+}));
+vi.mock('../dashboard/analytics/widgets', () => ({
+  AlertasRHWidget: () => <div data-testid="alertas-rh" />,
+}));
+vi.mock('../dashboard/ProximasAtividadesCard', () => ({
+  ProximasAtividadesCard: ({ maxItems }: { maxItems?: number }) => (
+    <div data-testid="proximas-atividades" data-max-items={String(maxItems)} />
+  ),
+}));
+
+import { SaudeResumoCard } from '../dashboard/SaudeResumoCard';
+import { AlertasProximasCard } from '../dashboard/AlertasProximasCard';
+
+describe('SaudeResumoCard', () => {
+  const props = {
+    turnover: 3,
+    absenteismo: 1.5,
+    cadastrosCompletos: 40,
+    totalColaboradores: 42,
+    feriasPendentes: 2,
+    briefing: undefined,
+    pendencias: undefined,
+  };
+
+  it('mantém os dois widgets juntos: Saúde RH e Resumo Operacional', () => {
+    render(<SaudeResumoCard {...props} />);
+    expect(screen.getByTestId('saude-rh')).toBeInTheDocument();
+    expect(screen.getByTestId('resumo-operacional')).toBeInTheDocument();
+  });
+
+  it('embute os widgets no modo bare, sem o card próprio de cada um', () => {
+    render(<SaudeResumoCard {...props} />);
+    expect(screen.getByTestId('saude-rh')).toHaveAttribute('data-bare', 'true');
+    expect(screen.getByTestId('resumo-operacional')).toHaveAttribute('data-bare', 'true');
+  });
+});
+
+describe('AlertasProximasCard', () => {
+  it('mantém os dois widgets juntos: Alertas de RH e Próximas Atividades', () => {
+    render(<AlertasProximasCard briefing={undefined} />);
+    expect(screen.getByTestId('alertas-rh')).toBeInTheDocument();
+    expect(screen.getByTestId('proximas-atividades')).toBeInTheDocument();
+  });
+
+  it('limita as próximas atividades a 3 para caber no card fundido', () => {
+    render(<AlertasProximasCard briefing={undefined} />);
+    expect(screen.getByTestId('proximas-atividades')).toHaveAttribute('data-max-items', '3');
+  });
+
+  it('expõe o título Alertas de RH', () => {
+    render(<AlertasProximasCard briefing={undefined} />);
+    expect(screen.getByText('Alertas de RH')).toBeInTheDocument();
+  });
+});
