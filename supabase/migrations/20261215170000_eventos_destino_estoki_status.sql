@@ -28,13 +28,25 @@
 -- 1. Visao operacional: o que esta publicado, o que nao tem destino, o que
 --    esta preso e se o despachante tem como ser chamado.
 -- -----------------------------------------------------------------------------
+-- plpgsql (nao SQL) porque `cron.job` so existe onde pg_cron esta instalado: numa
+-- funcao SQL o parser resolve a tabela mesmo dentro de CASE/EXISTS guardado por
+-- pg_extension, e a criacao falha em qualquer banco sem pg_cron (P0 simulado).
 CREATE OR REPLACE FUNCTION public.eventos_status()
 RETURNS jsonb
-LANGUAGE sql
+LANGUAGE plpgsql
 STABLE
 SECURITY DEFINER
 SET search_path = ''
 AS $$
+DECLARE
+  v_status jsonb;
+  v_cron boolean := false;
+BEGIN
+  IF to_regclass('cron.job') IS NOT NULL THEN
+    EXECUTE 'SELECT EXISTS (SELECT 1 FROM cron.job WHERE jobname = $1)'
+      INTO v_cron USING 'eventos-despachante-1min';
+  END IF;
+
   SELECT jsonb_build_object(
     'destinos_ativos', (SELECT count(*) FROM public.evento_destinos d WHERE d.ativo),
     'sem_destino', (
@@ -48,11 +60,12 @@ AS $$
     'mortos', (SELECT count(*) FROM public.outbox_entregas e WHERE e.status = 'morto'),
     'vault_url', EXISTS (SELECT 1 FROM vault.decrypted_secrets WHERE name = 'promo_eventos_despachante_url'),
     'vault_cron_secret', EXISTS (SELECT 1 FROM vault.decrypted_secrets WHERE name = 'promo_eventos_cron_secret'),
-    'cron_agendado', CASE
-      WHEN EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron')
-      THEN EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'eventos-despachante-1min')
-      ELSE false END
-  );
+    'cron_agendado', v_cron,
+    'pg_cron_instalado', EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'pg_cron')
+  ) INTO v_status;
+
+  RETURN v_status;
+END;
 $$;
 REVOKE ALL ON FUNCTION public.eventos_status() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.eventos_status() TO service_role;
