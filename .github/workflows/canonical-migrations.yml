@@ -527,10 +527,9 @@ jobs:
           #    batidas_ponto ligado ? assinatura. Testado em PG16 (8 cen?rios,
           #    incluindo o caso sem usu?rio autenticado).
           #
-          # 15/12/2026: lote isolado da 20261215120000 (auditoria guardada para sempre)
-          # e da 20261215121000 (permissao que deixa o gate live vermelho).
-          # Sairam desta lista, ainda NAO aplicadas, e voltam no lote seguinte:
-          # 20261211190000, 20261214140000, 20261214150000 e 20261214160000.
+          # 15/12/2026: 20261215120000 e 20261215121000 aplicadas em lote isolado (run
+          # 49592123917). As quatro que sairam da lista para isso estao de volta, ainda
+          # NAO aplicadas: o proximo apply as inclui.
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -614,6 +613,7 @@ jobs:
                       20261211100000_ferias_regulariza_status_pendente_legado.sql \
                       20261211160000_fix_rpc_colaboradores_rh_volatile.sql \
                       20261211170000_fix_indices_ordenacao_dropados_por_engano.sql \
+                      20261211190000_replay_atomic_rate_limit_rpc.sql \
                       20261211190500_replay_admissao_documento_upload_rh.sql \
                       20261211200000_ci_auditor_leitura_cron.sql \
                       20261211210000_trct_grrf_criar_tabelas.sql \
@@ -636,6 +636,9 @@ jobs:
                       20261212030000_fila_processamento_status_grafia.sql \
                       20261203090000_webhook_entrada_webhook_id.sql \
                       20261212050000_colaboradores_adicionais_risco.sql \
+                      20261214140000_rls_escopo_authenticated.sql \
+                      20261214150000_revoke_anon_public.sql \
+                      20261214160000_folha_recursao_policies.sql \
                       20261215120000_auditoria_guardada_para_sempre.sql \
                       20261215121000_refresh_passivo_so_rotina_interna.sql
           do
@@ -890,7 +893,8 @@ jobs:
               r.elr_metric_insert_ok === true &&
               r.d5_fn_uses_contexto === true &&
               r.auto_purge_allowed === true &&
-              Number(r.onda3b_jobs_ok) === 15 &&
+              Number(r.onda3b_jobs_ok) === 12 &&
+              r.auditoria_sem_expurgo === true &&
               r.onda3b_dupes_gone === true &&
               Number(r.cron_fix_fns_ok) === 4 &&
               r.ferias_daily_no_direct_concluida === true &&
