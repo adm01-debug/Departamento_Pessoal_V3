@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(ci): baseline do bundle passa a 8664 KB, o tamanho real medido pela CI (#1631)",
    "chore(auditoria): mede de novo os itens do backlog e corrige as situacoes (#1615)",
    "chore(deps): bump the minor-patch group with 10 updates (#1610)",
    "fix(teste): mock de paginacao em avaliacaoAprovacaoService (#1613)",
-   "feat(ux): porta de entrada para notificacoes e backup (#1612)",
-   "fix(deps): reverte framer-motion 15.0.1 para 14.14.0 (#1611)"
+   "feat(ux): porta de entrada para notificacoes e backup (#1612)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

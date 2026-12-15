@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bab0314500fa41f7486dc28d7748afd7293717aa",
+  "sha": "878870be98b02eb148eec81ddb914f6f0fe0f788",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-14 23:15 UTC",
+  "generated_at": "2026-12-15 15:26 UTC",
   "files_total": 5308,
   "code_files": 4592,
-  "code_lines": 674134
+  "code_lines": 674136
  },
  "version": "1.3.2",
- "facts_hash": "2ac601924f2c599d",
+ "facts_hash": "12386121f54cc1aa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -113238,7 +113238,7 @@
   {
    "module": "src/schemas",
    "files": 43,
-   "lines": 10596,
+   "lines": 10598,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -362524,7 +362524,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4457,
+   "lines": 4459,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -398272,10 +398272,21 @@
   }
  },
  "git": {
-  "sha": "bab0314500fa41f7486dc28d7748afd7293717aa",
+  "sha": "878870be98b02eb148eec81ddb914f6f0fe0f788",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "878870b",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(ci): baseline do bundle passa a 8664 KB, o tamanho real medido pela CI (#1631)",
+    "files": [
+     "inventario/estado/rotas.json",
+     "scripts/.bundle-budget.json",
+     "src/schemas/tableColumns.ts"
+    ]
+   },
    {
     "sha": "bab0314",
     "date": "2026-12-14",
@@ -398577,15 +398588,6 @@
      "scripts/audit-rls-tenant-open.mjs",
      "scripts/tests/audit-rls-tenant-open.test.mjs"
     ]
-   },
-   {
-    "sha": "5fb33d2",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(qa): mede no banco as 3 migrations de branch sem par na main (#1592)",
-    "files": [
-     "docs/qa/AUDITORIA-BRANCHES.md"
-    ]
    }
   ],
   "hot_files": [
@@ -398602,6 +398604,10 @@
     3
    ],
    [
+    "inventario/estado/rotas.json",
+    2
+   ],
+   [
     "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     2
    ],
@@ -398610,8 +398616,12 @@
     2
    ],
    [
-    "docs/qa/AUDITORIA-BRANCHES.md",
-    2
+    "scripts/.bundle-budget.json",
+    1
+   ],
+   [
+    "src/schemas/tableColumns.ts",
+    1
    ],
    [
     "src/services/__tests__/avaliacaoAprovacaoService.test.ts",
@@ -398659,14 +398669,6 @@
    ],
    [
     "scripts/ci/notifica-falha.mjs",
-    1
-   ],
-   [
-    "scripts/ci/notifica-falha.unit.mjs",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useESocial.test.ts",
     1
    ]
   ]

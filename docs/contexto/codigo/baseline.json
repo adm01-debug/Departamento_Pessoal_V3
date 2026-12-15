@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bab0314500fa41f7486dc28d7748afd7293717aa",
+  "commit": "878870be98b02eb148eec81ddb914f6f0fe0f788",
   "branch": "main",
-  "data_commit": "2026-12-14T18:12:26-03:00",
+  "data_commit": "2026-12-15T12:23:41-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "878870b",
+    "data": "2026-12-15",
+    "assunto": "chore(ci): baseline do bundle passa a 8664 KB, o tamanho real medido pela CI (#1631)"
+   },
    {
     "sha": "bab0314",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "d2a5e40",
     "data": "2026-12-14",
     "assunto": "chore(auditoria): o que falta no sistema em 14/12 — 163 pendências com evidência (#1584)"
-   },
-   {
-    "sha": "05e2fb5",
-    "data": "2026-12-14",
-    "assunto": "feat(demo): liga os harness de demonstracao ao cliente Supabase (#1585)"
    }
   ],
-  "arquivos_mudados_7d": 681,
+  "arquivos_mudados_7d": 663,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -230,10 +230,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/audit-rls-tenant-open.mjs",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 7
    },
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 5
+   },
+   {
     "arquivo": "src/components/esocial/tabs.tsx",
     "mudancas": 5
    },
    {
     "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5290,
   "arquivos_codigo": 3001,
-  "linhas_codigo": 577709,
+  "linhas_codigo": 577711,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1368,7 +1368,7 @@
   },
   "src/schemas": {
    "arquivos": 43,
-   "linhas": 10596
+   "linhas": 10598
   },
   "src/services": {
    "arquivos": 243,
@@ -1438,7 +1438,7 @@
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4457
+   "linhas": 4459
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
