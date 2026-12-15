@@ -4572,6 +4572,85 @@ export type Database = {
         },
       ]
       }
+      comissao_percentual_autorizados: {
+        Row: {
+          concedido_por: string | null
+          created_at: string
+          empresa_id: string
+          id: string
+          revogado_em: string | null
+          user_email: string | null
+          user_id: string
+        }
+        Insert: {
+          concedido_por?: string | null
+          created_at?: string
+          empresa_id: string
+          id?: string
+          revogado_em?: string | null
+          user_email?: string | null
+          user_id: string
+        }
+        Update: {
+          concedido_por?: string | null
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          revogado_em?: string | null
+          user_email?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comissao_percentual_autorizados_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      comissao_percentual_historico: {
+        Row: {
+          alterado_em: string
+          empresa_id: string
+          id: string
+          papel: string
+          percentual_anterior: number | null
+          percentual_novo: number
+          usuario_email: string | null
+          usuario_id: string | null
+        }
+        Insert: {
+          alterado_em?: string
+          empresa_id: string
+          id?: string
+          papel: string
+          percentual_anterior?: number | null
+          percentual_novo: number
+          usuario_email?: string | null
+          usuario_id?: string | null
+        }
+        Update: {
+          alterado_em?: string
+          empresa_id?: string
+          id?: string
+          papel?: string
+          percentual_anterior?: number | null
+          percentual_novo?: number
+          usuario_email?: string | null
+          usuario_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comissao_percentual_historico_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comunicados: {
         Row: {
           ativo: boolean | null
@@ -24510,6 +24589,33 @@ export type Database = {
       dp_telemetria_purgar: {
         Args: { _antes: string }
         Returns: number
+      }
+      comissao_pode_ajustar: {
+        Args: { _empresa_id: string }
+        Returns: boolean
+      }
+      comissao_percentual_vigente: {
+        Args: { _empresa_id: string; _papel?: string }
+        Returns: {
+          percentual: number
+          origem: string
+        }[]
+      }
+      salvar_comissao_percentual: {
+        Args: { _empresa_id: string; _papel: string; _percentual: number }
+        Returns: {
+          papel: string
+          percentual: number
+          percentual_anterior: number | null
+        }[]
+      }
+      autorizar_comissao_percentual: {
+        Args: { _empresa_id: string; _email: string; _autorizar?: boolean }
+        Returns: {
+          autorizado_user_id: string
+          autorizado_user_email: string
+          autorizado: boolean
+        }[]
       }
       admin_list_pii_access: {
         Args: {
