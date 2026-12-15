@@ -161,6 +161,40 @@ export const whatsappService = {
     return { success: true, logId: result.log_id };
   },
 
+  // Empurra colaboradores (id/e-mail/telefone) e grupos dos times para o
+  // espelho do Zapp (edge zapp-sync-identidades). Sem isso o Zapp nao acha o
+  // destinatario e o envio responde com nenhum destinatario resolvido.
+  async sincronizarIdentidades(empresaId: string): Promise<{
+    ok: boolean;
+    colaboradores: number;
+    semEmail: number;
+    grupos: number;
+    falhas: string[];
+  }> {
+    const { data, error } = await supabase.functions.invoke('zapp-sync-identidades', {
+      body: { empresa_id: empresaId },
+    });
+    if (error) throw new Error(error.message || 'Falha ao sincronizar com o Zapp');
+    const r = data as {
+      ok?: boolean;
+      empresas?: Array<{
+        colaboradores?: { enviados?: number; sem_email?: string[]; falhas?: string[] };
+        grupos?: { enviados?: number; falhas?: string[] };
+      }>;
+    } | null;
+    const empresas = r?.empresas ?? [];
+    return {
+      ok: r?.ok === true,
+      colaboradores: empresas.reduce((t, e) => t + (e.colaboradores?.enviados ?? 0), 0),
+      semEmail: empresas.reduce((t, e) => t + (e.colaboradores?.sem_email?.length ?? 0), 0),
+      grupos: empresas.reduce((t, e) => t + (e.grupos?.enviados ?? 0), 0),
+      falhas: [
+        ...empresas.flatMap((e) => e.colaboradores?.falhas ?? []),
+        ...empresas.flatMap((e) => e.grupos?.falhas ?? []),
+      ],
+    };
+  },
+
   async listTemplates(empresaId: string): Promise<WhatsAppTemplate[]> {
     const { data, error } = await supabase.from('whatsapp_templates').select('*').eq('empresa_id', empresaId);
 
