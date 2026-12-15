@@ -17,8 +17,9 @@
 -- Saida escolhida pelo script de auditoria: (2) REVOKE EXECUTE FROM anon,
 -- authenticated. A funcao continua chamavel pelo pg_cron e por service_role,
 -- que e como ela foi desenhada. Defesa em profundidade: o corpo tambem passa a
--- exigir is_admin(auth.uid()) quando existe sessao de usuario — se um dia
--- alguem reconceder o GRANT, a chamada nao vira um refresh anonimo.
+-- exigir is_admin(auth.uid()) quando ha sessao de usuario e o chamador nao e
+-- postgres/service_role — se um dia alguem reconceder o GRANT, a chamada nao vira
+-- um refresh anonimo.
 -- =============================================================================
 
 -- audit-migration-style: allow-silent-drop reaproveita assinatura identica (RETURNS void, SECURITY DEFINER)
@@ -30,9 +31,12 @@ SET search_path = public
 SECURITY DEFINER
 AS $$
 BEGIN
-  -- Chamador com sessao de usuario (JWT) precisa ser admin da empresa; chamador
-  -- sem sessao (pg_cron, service_role) segue o caminho original.
-  IF auth.uid() IS NOT NULL AND NOT public.is_admin(auth.uid()) THEN
+  -- Chamador com sessao de usuario (JWT) precisa ser admin. pg_cron roda como o
+  -- papel do agendador (postgres), e service_role tem BYPASSRLS mas nao e admin:
+  -- os dois ficam de fora pelo current_user.
+  IF auth.uid() IS NOT NULL
+     AND current_user NOT IN ('postgres', 'service_role')
+     AND NOT public.is_admin(auth.uid()) THEN
     RAISE EXCEPTION 'refresh_passivo_trabalhista: apenas administradores'
       USING ERRCODE = '42501';
   END IF;
