@@ -174,7 +174,9 @@ describe('useMedidasAnalytics', () => {
     });
     chainMedidas = makeChain({ data: [linha({ id: 'm1' }), linha({ id: 'm2', status_workflow: 'rascunho' })] });
     fromMock.mockImplementation((tabela: string) =>
-      tabela === 'colaboradores' ? makeChain({ data: [{ id: 'ges-1', nome_completo: 'Carla Dias' }] }) : chainMedidas
+      tabela === 'colaboradores' || tabela === 'colaboradores_publicos'
+        ? makeChain({ data: [{ id: 'ges-1', nome_completo: 'Carla Dias' }] })
+        : chainMedidas
     );
   });
 

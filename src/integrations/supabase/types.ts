@@ -22796,6 +22796,17 @@ export type Database = {
       }
     }
     Views: {
+      colaboradores_publicos: {
+        Row: {
+          cargo: string
+          departamento_id: string | null
+          empresa_id: string | null
+          id: string
+          nome_completo: string
+          status: Database["public"]["Enums"]["status_colaborador"]
+        }
+        Relationships: []
+      }
       v_colaboradores_pii_projetada: {
         Row: {
           agencia: string | null
