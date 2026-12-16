@@ -17,7 +17,9 @@ const mockRiscos = vi.fn();
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (tabela: string) => {
-      const alvo = tabela === 'colaboradores' ? mockColabs : tabela === 'epis' ? mockEpis : mockRiscos;
+      const alvo = tabela === 'colaboradores' || tabela === 'colaboradores_publicos'
+        ? mockColabs
+        : tabela === 'epis' ? mockEpis : mockRiscos;
       const builder: Record<string, unknown> = {};
       const encadeavel = () => builder;
       builder.select = encadeavel;
