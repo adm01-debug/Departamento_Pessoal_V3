@@ -578,6 +578,7 @@ jobs:
                       20261206051000_colaboradores_pii_access_no_servidor.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
                       20261207090000_rpc_pode_aprovar_colaboradores_lote.sql \
+                      20261207100000_indices_fks_sem_indice.sql \
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261207130000_promo_eventos_kit.sql \
                       20261207130100_colaborador_eventos_e_leitura.sql \
@@ -589,12 +590,14 @@ jobs:
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209080000_folha_itens_bloquear_escrita_paga.sql \
                       20261209120000_reparo_documentos_afastamento_validacao.sql \
+                      20261209125900_colaboradores_pii_access_no_servidor.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209131500_indices_fks_sem_indice.sql \
                       20261209130100_drop_indices_duplicados.sql \
                       20261209140000_rubricas_catalogo_canonico.sql \
                       20261209141000_drop_indices_duplicados_complemento.sql \
                       20261209200000_versiona_funcoes_orfas.sql \
+                      20261209200100_versiona_mcp_query_sql.sql \
                       20261209210000_dp_autorizacao_por_papel.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
                       20261209230000_dp_mcp_config_segredo_no_vault.sql \
