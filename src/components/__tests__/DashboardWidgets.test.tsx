@@ -83,7 +83,10 @@ vi.mock('../dashboard/ResumoOperacionalCard', () => ({
     <div data-testid="resumo-operacional" data-bare={String(!!bare)} />
   ),
 }));
-vi.mock('../dashboard/analytics/widgets', () => ({
+vi.mock('../dashboard/analytics/widgets', async (importOriginal) => ({
+  // O resto do módulo continua real: mockar o módulo inteiro por um export só
+  // derrubaria qualquer outro consumidor dele nesta suíte.
+  ...(await importOriginal<Record<string, unknown>>()),
   AlertasRHWidget: () => <div data-testid="alertas-rh" />,
 }));
 vi.mock('../dashboard/ProximasAtividadesCard', () => ({
@@ -92,8 +95,7 @@ vi.mock('../dashboard/ProximasAtividadesCard', () => ({
   ),
 }));
 
-import { SaudeResumoCard } from '../dashboard/SaudeResumoCard';
-import { AlertasProximasCard } from '../dashboard/AlertasProximasCard';
+import { SaudeResumoCard, AlertasProximasCard } from '../dashboard/SaudeResumoCard';
 
 describe('SaudeResumoCard', () => {
   const props = {
