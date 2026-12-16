@@ -1826,6 +1826,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'status',
   ],
   etnias: ['codigo_esocial', 'created_at', 'id', 'nome'],
+  evento_publicacao_falha: ['motivo', 'tipo'],
   eventos_variaveis: [
     'colaborador_id',
     'competencia',
