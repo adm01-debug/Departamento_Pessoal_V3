@@ -24,12 +24,18 @@ const DEFAULT_PROPS = {
   isLoading: false,
 };
 
+const isoEmDias = (dias: number) => {
+  const d = new Date();
+  d.setDate(d.getDate() + dias);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
 const MOCK_ASOS = [
   {
     id: 'aso-001',
     tipo: 'Admissional',
     data_exame: '2025-01-15',
-    data_validade: '2027-01-15',
+    data_validade: isoEmDias(365),
     medico_nome: 'Dr. Santos',
     colaborador: { nome_completo: 'João Silva' },
   },
