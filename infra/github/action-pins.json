@@ -2,6 +2,10 @@
   "_comment": "Tabela offline: SHA → versão esperada no comentário '# vX'. Manter sincronizado com os workflows.",
   "_updated": "2026-12-10",
   "pins": {
+    "819595899d1cfe1cc8699600736abce75d59edb3": {
+      "action": "github/codeql-action/upload-sarif",
+      "version": "v4"
+    },
     "3d3c42e5aac5ba805825da76410c181273ba90b1": {
       "action": "actions/checkout",
       "version": "v7"
