@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fc4aafd0dc1b09eec022697a10cff2b23f7c830f",
+  "sha": "ef0118cee0477deab1fddd537b048066964a619f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-16 04:01 UTC",
+  "generated_at": "2026-12-16 05:21 UTC",
   "files_total": 5312,
   "code_files": 4596,
   "code_lines": 674275
@@ -398312,10 +398312,19 @@
   }
  },
  "git": {
-  "sha": "fc4aafd0dc1b09eec022697a10cff2b23f7c830f",
+  "sha": "ef0118cee0477deab1fddd537b048066964a619f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "ef0118c",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(ci): baseline do bundle volta a refletir a medicao real da main (8740 KB) (#1655)",
+    "files": [
+     "scripts/.bundle-budget.json"
+    ]
+   },
    {
     "sha": "fc4aafd",
     "date": "2026-12-16",
@@ -398616,16 +398625,6 @@
      "docs/auditoria/atualizacao-2026-12-14/itens.csv",
      "docs/auditoria/atualizacao-2026-12-14/orfaos.md"
     ]
-   },
-   {
-    "sha": "05e2fb5",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(demo): liga os harness de demonstracao ao cliente Supabase (#1585)",
-    "files": [
-     "src/integrations/supabase/client.ts",
-     "src/mocks/__tests__/harnessDemoDesligado.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -398640,6 +398639,10 @@
    [
     "docs/qa/05-PROGRESSO.md",
     3
+   ],
+   [
+    "scripts/.bundle-budget.json",
+    2
    ],
    [
     "inventario/estado/rotas.json",
@@ -398687,10 +398690,6 @@
    ],
    [
     "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.verify.sql",
-    1
-   ],
-   [
-    "scripts/.bundle-budget.json",
     1
    ],
    [
