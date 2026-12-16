@@ -4228,7 +4228,7 @@
   {
    "arquivo": "src/components/__tests__/SSTExamesTab.test.tsx",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 85,
    "testa": [
     "src/components/sst/SSTExamesTab.tsx"
    ],
@@ -10543,11 +10543,11 @@
   {
    "arquivo": "supabase/functions/ingest-ponto-rep/logica.test.ts",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 195,
    "testa": [
     "supabase/functions/ingest-ponto-rep/logica.ts"
    ],
-   "casos": 17
+   "casos": 18
   },
   {
    "arquivo": "supabase/functions/limpeza/triagem.test.ts",

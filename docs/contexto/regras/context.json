@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b18f055d6ab18d2f7fc0d844dde758a7a647e1fe",
+  "sha": "fc4aafd0dc1b09eec022697a10cff2b23f7c830f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-15 17:01 UTC",
+  "generated_at": "2026-12-16 04:01 UTC",
   "files_total": 5312,
   "code_files": 4596,
-  "code_lines": 674226
+  "code_lines": 674275
  },
  "version": "1.3.2",
- "facts_hash": "9801d9a897b8d018",
+ "facts_hash": "c90c19100a8c20dc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112174,7 +112174,7 @@
   {
    "module": "src/components",
    "files": 1307,
-   "lines": 252596,
+   "lines": 252602,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -114065,7 +114065,7 @@
   {
    "module": "supabase/functions",
    "files": 331,
-   "lines": 40975,
+   "lines": 41018,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -238539,6 +238539,10 @@
     "name": "jornada que trocou de dia deixa a linha antiga fora do staging"
    },
    {
+    "file": "supabase/functions/ingest-ponto-rep/logica.test.ts",
+    "name": "lote nao regrava vinculo que outra execucao acabou de atribuir"
+   },
+   {
     "file": "supabase/functions/limpeza/triagem.test.ts",
     "name": "tabela que falhou entra no resultado com sufixo _erro"
    },
@@ -318339,7 +318343,7 @@
   },
   "src/components/__tests__/SSTExamesTab.test.tsx": {
    "path": "src/components/__tests__/SSTExamesTab.test.tsx",
-   "lines": 79,
+   "lines": 85,
    "is_test": true,
    "tests": [
     "SSTExamesTab",
@@ -387176,7 +387180,7 @@
   },
   "supabase/functions/ingest-ponto-rep/index.ts": {
    "path": "supabase/functions/ingest-ponto-rep/index.ts",
-   "lines": 318,
+   "lines": 334,
    "tables": [
     {
      "table": "ponto_rep_dispositivos",
@@ -387224,6 +387228,10 @@
     },
     {
      "table": "colaboradores",
+     "op": "select"
+    },
+    {
+     "table": "ponto_rep_funcionarios",
      "op": "select"
     },
     {
@@ -387365,7 +387373,7 @@
   },
   "supabase/functions/ingest-ponto-rep/logica.test.ts": {
    "path": "supabase/functions/ingest-ponto-rep/logica.test.ts",
-   "lines": 182,
+   "lines": 195,
    "is_test": true,
    "doc": "deno test supabase/functions/ingest-ponto-rep/logica.test.ts",
    "tests": [
@@ -387385,12 +387393,13 @@
     "coletor antigo sem as chaves nao apaga o catalogo gravado",
     "so reconcilia o catalogo quando versao e chave concordam",
     "versao do coletor compara termo a termo, nao como texto",
-    "jornada que trocou de dia deixa a linha antiga fora do staging"
+    "jornada que trocou de dia deixa a linha antiga fora do staging",
+    "lote nao regrava vinculo que outra execucao acabou de atribuir"
    ]
   },
   "supabase/functions/ingest-ponto-rep/logica.ts": {
    "path": "supabase/functions/ingest-ponto-rep/logica.ts",
-   "lines": 248,
+   "lines": 262,
    "exports": [
     "const envioSchema",
     "type Envio",
@@ -387410,7 +387419,8 @@
     "function compararVersao",
     "function paresRemovidos",
     "type ErroVinculo",
-    "function classificaErroVinculo"
+    "function classificaErroVinculo",
+    "function apenasSemVinculo"
    ],
    "zod": [
     {
@@ -398302,10 +398312,22 @@
   }
  },
  "git": {
-  "sha": "b18f055d6ab18d2f7fc0d844dde758a7a647e1fe",
+  "sha": "fc4aafd0dc1b09eec022697a10cff2b23f7c830f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "fc4aafd",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(ponto): nao sobrescreve vinculo recem-criado no lote (#1653)",
+    "files": [
+     "src/components/__tests__/SSTExamesTab.test.tsx",
+     "supabase/functions/ingest-ponto-rep/index.ts",
+     "supabase/functions/ingest-ponto-rep/logica.test.ts",
+     "supabase/functions/ingest-ponto-rep/logica.ts"
+    ]
+   },
    {
     "sha": "b18f055",
     "date": "2026-12-15",
@@ -398604,15 +398626,6 @@
      "src/integrations/supabase/client.ts",
      "src/mocks/__tests__/harnessDemoDesligado.test.ts"
     ]
-   },
-   {
-    "sha": "e317a61",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: anota os DROPs idempotentes da migration de self-service (#1582)",
-    "files": [
-     "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -398639,6 +398652,22 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "src/components/__tests__/SSTExamesTab.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/ingest-ponto-rep/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/ingest-ponto-rep/logica.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/ingest-ponto-rep/logica.ts",
+    1
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -398678,22 +398707,6 @@
    ],
    [
     "src/components/layout/AppSidebar.tsx",
-    1
-   ],
-   [
-    "src/components/ui/notification-center.tsx",
-    1
-   ],
-   [
-    ".github/workflows/settings-guard.yml",
-    1
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    ".github/workflows/canonical-edge-functions.yml",
     1
    ]
   ]

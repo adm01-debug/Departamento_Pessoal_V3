@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ponto): nao sobrescreve vinculo recem-criado no lote (#1653)",
    "fix(banco): auditoria deixa de ser apagada por idade (prazo 17/12 03:00 UTC) (#1633)",
    "fix(ci): regenera tableColumns.ts e destrava gen:table-columns --check (#1629)",
    "fix(inventario): regenera rotas.json e destrava o gate E-077 em toda PR (#1630)",
-   "chore(ci): baseline do bundle passa a 8664 KB, o tamanho real medido pela CI (#1631)",
-   "chore(auditoria): mede de novo os itens do backlog e corrige as situacoes (#1615)"
+   "chore(ci): baseline do bundle passa a 8664 KB, o tamanho real medido pela CI (#1631)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

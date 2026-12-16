@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b18f055d6ab18d2f7fc0d844dde758a7a647e1fe",
+  "commit": "fc4aafd0dc1b09eec022697a10cff2b23f7c830f",
   "branch": "main",
-  "data_commit": "2026-12-15T13:32:25-03:00",
+  "data_commit": "2026-12-16T00:59:47-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "fc4aafd",
+    "data": "2026-12-16",
+    "assunto": "fix(ponto): nao sobrescreve vinculo recem-criado no lote (#1653)"
+   },
    {
     "sha": "b18f055",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "32aa86b",
     "data": "2026-12-14",
     "assunto": "fix(types): declara no vite-env.d.ts toda VITE_* usada em src (#1601)"
-   },
-   {
-    "sha": "50bf1e1",
-    "data": "2026-12-14",
-    "assunto": "fix(ninebox): pagina as quatro leituras que alimentam o motor (#1600)"
    }
   ],
-  "arquivos_mudados_7d": 632,
+  "arquivos_mudados_7d": 603,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 398
+    "mudancas": 399
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 128
+    "mudancas": 127
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "pasta": "src/components/treinamentos",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5294,
   "arquivos_codigo": 3001,
-  "linhas_codigo": 577711,
+  "linhas_codigo": 577760,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1324,7 +1324,7 @@
   },
   "src/components": {
    "arquivos": 1307,
-   "linhas": 252596
+   "linhas": 252602
   },
   "src/constants": {
    "arquivos": 7,
@@ -1400,7 +1400,7 @@
   },
   "supabase/functions": {
    "arquivos": 331,
-   "linhas": 40975
+   "linhas": 41018
   },
   "supabase/tests": {
    "arquivos": 3,

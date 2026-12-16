@@ -2126,7 +2126,7 @@
    "nome": "ingest-ponto-rep",
    "entrada": "supabase/functions/ingest-ponto-rep/index.ts",
    "arquivos": 2,
-   "linhas": 566,
+   "linhas": 596,
    "verify_jwt": false,
    "metodos": [
     "POST"
