@@ -24,12 +24,18 @@ const DEFAULT_PROPS = {
   isLoading: false,
 };
 
-const isoEmDias = (dias: number) => {
+/** Data pura (`YYYY-MM-DD`) deslocada de N dias a partir de hoje, no fuso local. */
+function isoEmDias(n: number): string {
   const d = new Date();
-  d.setDate(d.getDate() + dias);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
+  d.setDate(d.getDate() + n);
+  const mes = String(d.getMonth() + 1).padStart(2, '0');
+  const dia = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${mes}-${dia}`;
+}
 
+// Fixture ancorada em hoje: a data fixa '2027-01-15' cai exatamente na fronteira
+// de 30 dias em 16/12/2026, e o ASO passa a ser "Vencendo" — o teste reprovava
+// sozinho conforme o calendario andava.
 const MOCK_ASOS = [
   {
     id: 'aso-001',
