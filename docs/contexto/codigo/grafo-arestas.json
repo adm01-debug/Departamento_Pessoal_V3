@@ -2252,6 +2252,15 @@
    "src/lib/utils.ts",
    "src/pages/DashboardPage.tsx"
   ],
+  "src/components/dashboard/SaudeResumoCard.tsx": [
+   "src/components/dashboard/ProximasAtividadesCard.tsx",
+   "src/components/dashboard/ResumoOperacionalCard.tsx",
+   "src/components/dashboard/WorkforceHealthScore.tsx",
+   "src/components/dashboard/analytics/widgets.tsx",
+   "src/components/dashboard/useMorningBriefing.ts",
+   "src/components/ui/card.tsx",
+   "src/pages/DashboardPage.tsx"
+  ],
   "src/components/dashboard/SystemStatusCard.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -7788,9 +7797,8 @@
    "src/components/dashboard/HeadcountOverviewCard.tsx",
    "src/components/dashboard/MetricCard.tsx",
    "src/components/dashboard/MorningBriefing.tsx",
-   "src/components/dashboard/ProximasAtividadesCard.tsx",
    "src/components/dashboard/QuickActionsGrid.tsx",
-   "src/components/dashboard/ResumoOperacionalCard.tsx",
+   "src/components/dashboard/SaudeResumoCard.tsx",
    "src/components/dashboard/SystemStatusCard.tsx",
    "src/components/dashboard/WorkforceHealthScore.tsx",
    "src/components/dashboard/entradaDashboard.ts",

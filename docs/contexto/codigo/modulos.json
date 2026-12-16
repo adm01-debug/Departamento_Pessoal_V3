@@ -2274,13 +2274,13 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 31,
+   "arquivos": 32,
    "testes": 2,
-   "linhas": 6454,
+   "linhas": 6494,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 24,
+   "componentes": 25,
    "hooks_locais": [
     "useAlertasPreditivos",
     "useAuth",
@@ -10673,7 +10673,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54571,
+   "linhas": 54578,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

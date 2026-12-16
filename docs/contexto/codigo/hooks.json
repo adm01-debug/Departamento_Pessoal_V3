@@ -147,11 +147,12 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/dashboard/MorningBriefing.tsx",
     "src/components/dashboard/ProximasAtividadesCard.tsx",
     "src/components/dashboard/ResumoOperacionalCard.tsx",
+    "src/components/dashboard/SaudeResumoCard.tsx",
     "src/pages/DashboardPage.tsx"
    ],
    "coberto_por_testes": 0

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef0118cee0477deab1fddd537b048066964a619f",
+  "commit": "0233afb4067760cb456edfc7f003c02b254a977a",
   "branch": "main",
-  "data_commit": "2026-12-16T02:00:34-03:00",
+  "data_commit": "2026-12-16T02:31:48-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0233afb",
+    "data": "2026-12-16",
+    "assunto": "feat(dashboard): resgata os cards fundidos da branch muri (#1654)"
+   },
    {
     "sha": "ef0118c",
     "data": "2026-12-16",
@@ -126,18 +131,13 @@
     "sha": "da37cd6",
     "data": "2026-12-14",
     "assunto": "fix(automacao): registra os 3 scripts orfaos que deixavam o gate Contratos da automacao local vermelho (#1576)"
-   },
-   {
-    "sha": "5f74b33",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): gate SECURITY DEFINER ignora funcoes de gatilho (#1598)"
    }
   ],
-  "arquivos_mudados_7d": 603,
+  "arquivos_mudados_7d": 602,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 399
+    "mudancas": 400
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 87
+    "mudancas": 86
    },
    {
     "pasta": "src/components/recrutamento",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "pasta": "src/components/treinamentos",
@@ -189,17 +189,17 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 42
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5294,
-  "arquivos_codigo": 3001,
-  "linhas_codigo": 577760,
+  "arquivos_total": 5295,
+  "arquivos_codigo": 3002,
+  "linhas_codigo": 577877,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 99,
-  "componentes": 757,
+  "componentes": 758,
   "hooks": 155,
   "edge_functions": 78,
   "tabelas": 451,
@@ -1323,8 +1323,8 @@
    "linhas": 2895
   },
   "src/components": {
-   "arquivos": 1307,
-   "linhas": 252602
+   "arquivos": 1308,
+   "linhas": 252712
   },
   "src/constants": {
    "arquivos": 7,
@@ -1360,7 +1360,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64771
+   "linhas": 64778
   },
   "src/providers": {
    "arquivos": 6,

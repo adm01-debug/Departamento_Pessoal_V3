@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1837,
- "arestas": 8315,
+ "nos": 1838,
+ "arestas": 8321,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 328
+   "importado_por": 329
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -180,9 +180,10 @@
     ]
    },
    {
-    "tamanho": 2,
+    "tamanho": 3,
     "arquivos": [
      "src/components/dashboard/ResumoOperacionalCard.tsx",
+     "src/components/dashboard/SaudeResumoCard.tsx",
      "src/pages/DashboardPage.tsx"
     ]
    },

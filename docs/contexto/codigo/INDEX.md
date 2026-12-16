@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef0118cee0477deab1fddd537b048066964a619f` (2026-12-16T02:00:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0233afb4067760cb456edfc7f003c02b254a977a` (2026-12-16T02:31:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2680), SQL (1597), Markdown (450), JavaScript (313), JSON (64), Shell (64), YAML (57), Python (9)
+- linguagens: TypeScript (2681), SQL (1597), Markdown (450), JavaScript (313), JSON (64), Shell (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5294 |
-| arquivos_codigo | 3001 |
-| linhas_codigo | 577760 |
+| arquivos_total | 5295 |
+| arquivos_codigo | 3002 |
+| linhas_codigo | 577877 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
 | itens_menu | 104 |
 | modulos | 99 |
-| componentes | 757 |
+| componentes | 758 |
 | hooks | 155 |
 | edge_functions | 78 |
 | tabelas | 451 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (117), src/components (1)
-- componentes: src/components (632), src/pages (117), src/contexts (3)
+- componentes: src/components (633), src/pages (117), src/contexts (3)
 - hooks: src/hooks (134), src/components (10), src/contexts (4)
 - servicos_logica: src/services (116), src/utils (47), src/schemas (30)
 - testes: co-localizado (__tests__) (957), co-localizado (*.test) (142), e2e/ (37)
@@ -78,7 +78,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/banco-horas | 0 | 0 | 12 | 5 | 2 | 4 |
 | components/colaborador-detalhes | 0 | 0 | 63 | 159 | 42 | 178 |
 | components/colaboradores | 0 | 0 | 10 | 12 | 2 | 5 |
-| components/dashboard | 0 | 0 | 31 | 18 | 35 | 68 |
+| components/dashboard | 0 | 0 | 32 | 18 | 35 | 68 |
 | components/descontos | 0 | 0 | 9 | 1 | 1 | 2 |
 | components/desligamentos | 0 | 0 | 19 | 4 | 3 | 9 |
 | components/epis | 0 | 0 | 5 | 0 | 0 | 0 |
@@ -427,13 +427,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36296 nós · 82328 arestas · 3344 comunidades · grafo do commit `ef0118ce`
-- comunidades maiores: lucide-react (684), button.tsx (562), @tanstack/react-query (552), ref_node_fs (530), vitest (504), canonical_schema.sql (502), 20260831_corrected_public.sql (492), client.ts (364), cn (317), contract.ts (300), hooks/index.ts (220), @testing-library/user-event (214)
+- 36300 nós · 82352 arestas · 3384 comunidades · grafo do commit `0233afb4`
+- comunidades maiores: button.tsx (654), @tanstack/react-query (533), cn (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (421), client.ts (400), vitest (367), App.tsx (352), contract.ts (313), framer-motion (307), react (213)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (72)
+- docs/qa/05-PROGRESSO.md (71)
 - .github/workflows/canonical-migrations.yml (51)
 - package.json (19)
 - scripts/automation.config.json (12)
@@ -707,6 +707,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-16 `0233afb` feat(dashboard): resgata os cards fundidos da branch muri (#1654)
 - 2026-12-16 `ef0118c` chore(ci): baseline do bundle volta a refletir a medicao real da main (8740 KB) (#1655)
 - 2026-12-16 `fc4aafd` fix(ponto): nao sobrescreve vinculo recem-criado no lote (#1653)
 - 2026-12-15 `b18f055` fix(banco): auditoria deixa de ser apagada por idade (prazo 17/12 03:00 UTC) (#1633)
@@ -721,7 +722,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `d0f603e` chore(deps): bump framer-motion from 14.14.0 to 15.0.1 (#1597)
 - 2026-12-14 `8b70977` chore(deps): bump the radix-ui group with 19 updates (#1593)
 - 2026-12-14 `5fe3812` chore(deps-dev): bump the testing group with 2 updates (#1595)
-- 2026-12-14 `2692eba` chore(deps): bump react-hook-form (#1594)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

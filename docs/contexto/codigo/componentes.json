@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 757,
+ "total": 758,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -2997,7 +2997,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -3255,6 +3255,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/dashboard/SaudeResumoCard.tsx",
+   "exports": [
+    "AlertasProximasCard",
+    "SaudeResumoCard"
+   ],
+   "export_default": null,
+   "linhas": 40,
+   "dominio": "components/dashboard",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/dashboard/SystemStatusCard.tsx",
    "exports": [
     "SystemStatusCard"
@@ -3300,7 +3315,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -9128,7 +9143,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 328,
+   "usado_por": 329,
    "orfao": false
   },
   {
@@ -11011,7 +11026,7 @@
     "Pendencia"
    ],
    "export_default": "DashboardPage",
-   "linhas": 698,
+   "linhas": 705,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11035,7 +11050,7 @@
     "vw_kpi_turnover"
    ],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
