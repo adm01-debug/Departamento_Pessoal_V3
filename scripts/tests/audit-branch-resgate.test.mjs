@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { branchesParaConferir, tagsDeArquivo } from '../audit-branch-resgate.mjs';
+import { blobDe, branchesParaConferir, mapaDeBlobs, reboComGithub, tagsDeArquivo } from '../audit-branch-resgate.mjs';
 
 test('descarta main, master, HEAD e dependabot', () => {
   const refs = [
@@ -27,4 +27,24 @@ test('tagsDeArquivo devolve so as tags arquivo/, sem o refs/tags/', () => {
   for (const t of tagsDeArquivo(process.cwd())) {
     assert.ok(t.startsWith('arquivo/'), `tag inesperada: ${t}`);
   }
+});
+
+test('reboComGithub extrai owner/repo do remoto', () => {
+  assert.equal(reboComGithub(process.cwd()), 'adm01-debug/Departamento_Pessoal_V3');
+});
+
+test('mapaDeBlobs da main devolve caminho -> sha', () => {
+  const mapa = mapaDeBlobs('origin/main', process.cwd());
+  assert.ok(mapa.size > 100, `esperado projeto real, veio ${mapa.size}`);
+  for (const [caminho, sha] of mapa) {
+    assert.ok(!caminho.includes('\\t'), `caminho com tab: ${caminho}`);
+    assert.match(sha, /^[0-9a-f]{40}$/);
+  }
+});
+
+test('arquivo identico em outra ref conta como coberto', () => {
+  const caminho = 'package.json';
+  const sha = blobDe('origin/main', caminho, process.cwd());
+  assert.ok(sha);
+  assert.equal(blobDe('origin/main', 'nao/existe/123', process.cwd()), null);
 });

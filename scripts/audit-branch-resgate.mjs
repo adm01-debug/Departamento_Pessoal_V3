@@ -106,8 +106,11 @@ export function arquivosSemCobertura({ branch, refsPreservadoras, cwd }) {
  * Sem `gh` ou sem rede, devolve vazio -- o script nao pode falhar por isso.
  */
 export function branchesComPrAberta(cwd) {
+  const args = ['pr', 'list', '--state', 'open', '--limit', '200', '--json', 'headRefName'];
+  const repo = reboComGithub(cwd);
+  if (repo) args.push('--repo', repo);
   try {
-    const saida = execFileSync('gh', ['pr', 'list', '--state', 'open', '--limit', '200', '--json', 'headRefName'], {
+    const saida = execFileSync('gh', args, {
       cwd,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
@@ -117,6 +120,13 @@ export function branchesComPrAberta(cwd) {
   } catch {
     return new Set();
   }
+}
+
+/** `owner/repo` do remoto `origin`, para o `gh` nao depender do diretorio. */
+export function reboComGithub(cwd) {
+  const url = git(['remote', 'get-url', 'origin'], cwd);
+  const m = url.match(/github\.com[:/]([^/]+\/[^/.]+)(\.git)?$/);
+  return m ? m[1] : null;
 }
 
 /** Tags de arquivo que preservam branches (`arquivo/<data>/<nome>`). */
@@ -138,6 +148,11 @@ export function branchesEmWorktree(cwd) {
   );
 }
 
+/** Ha alguma branch remota sem PR aberta conhecida? (para avisar sem `gh`) */
+function temBranchComTrabalhoPendente(branches, cwd) {
+  return branches.some((b) => mapaDeBlobs(`origin/${b}`, cwd).size > 0);
+}
+
 function main(argv) {
   // --orfas: so as branches sem PR aberta (as que o prune leva embora hoje).
   const somenteOrfas = argv.includes('--orfas');
@@ -150,6 +165,12 @@ function main(argv) {
   const refs = (git(['for-each-ref', '--format=%(refname)', 'refs/remotes/'], cwd) || '').split('\n').filter(Boolean);
   const branches = branchesParaConferir(refs);
   const comPr = branchesComPrAberta(cwd);
+  if (!comPr.size && temBranchComTrabalhoPendente(branches, cwd)) {
+    console.error(
+      '[branch-resgate] ::warning::`gh` indisponivel ou sem autenticacao -- toda branch sera tratada como orfa. ' +
+        'Rode `gh auth login` ou exporte GH_TOKEN.'
+    );
+  }
   const preservadoras = ['origin/main', ...tagsDeArquivo(cwd).map((t) => `refs/tags/${t}`)];
 
   // Custo: uma passada por preservadora. Monta os blobs uma unica vez.
