@@ -1,6 +1,6 @@
 // deno test supabase/functions/ingest-ponto-rep/logica.test.ts
 import { assert, assertEquals } from 'https://deno.land/std@0.208.0/assert/mod.ts';
-import { classificaErroVinculo, codigosRemovidos, compararVersao, diasAlterados, envioSchema, podeReconciliar, sha256Hex, tokenPlausivel, paresRemovidos, trazCatalogo, vincular } from './logica.ts';
+import { apenasSemVinculo, classificaErroVinculo, codigosRemovidos, compararVersao, diasAlterados, envioSchema, podeReconciliar, sha256Hex, tokenPlausivel, paresRemovidos, trazCatalogo, vincular } from './logica.ts';
 
 const func = (extra: Record<string, unknown> = {}) => ({
   codigo: 7, nome: 'A', matricula: null, cpf: null, pis: null, situacao: 'ATIVO',
@@ -178,4 +178,17 @@ Deno.test('jornada que trocou de dia deixa a linha antiga fora do staging', () =
   assertEquals(paresRemovidos([{ codigo: 1, dia_semana: 2 }], [{ codigo: 1, dia_semana: 2 }]), []);
   // Catalogo vazio com chave presente: o AtecSoft nao tem mais nenhuma jornada.
   assertEquals(paresRemovidos([], [{ codigo: 4, dia_semana: 1 }, { codigo: 4, dia_semana: 7 }]), [{ codigo: 4, dias: [1, 7] }]);
+});
+
+Deno.test('lote nao regrava vinculo que outra execucao acabou de atribuir', () => {
+  // Entre a leitura de `semVinculo` e o upsert em lote, uma execucao
+  // concorrente do coletor pode vincular o colaborador. O upsert nao aceita
+  // filtro, entao a peneira tem que ocorrer antes; sem ela o `colaborador_id`
+  // recem-gravado seria sobrescrito.
+  const lote = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  assertEquals(apenasSemVinculo(lote, new Set(['a', 'c'])), [{ id: 'a' }, { id: 'c' }]);
+  // Ninguem livre: nada a gravar (nao cai no ramo de ambiguidade).
+  assertEquals(apenasSemVinculo(lote, new Set()), []);
+  // Todos livres: lote passa inteiro.
+  assertEquals(apenasSemVinculo(lote, new Set(['a', 'b', 'c'])), lote);
 });
