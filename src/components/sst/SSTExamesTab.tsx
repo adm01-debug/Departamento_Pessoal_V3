@@ -22,8 +22,21 @@ interface SSTExamesTabProps {
   isLoading: boolean;
 }
 
+/**
+ * `data_validade` e data pura (`YYYY-MM-DD`). `new Date('2027-01-15')` e lida
+ * como meia-noite UTC, que no Brasil ainda e o DIA ANTERIOR as 21h: um ASO que
+ * vence hoje aparecia como vencido desde a noite anterior. Ancorar na meia-noite
+ * local compara dia com dia. Mesma convencao de `rescisaoCalc.ts`.
+ */
+function dataLocal(data: string | null | undefined): Date | null {
+  if (!data) return null;
+  const d = new Date(`${data}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
 export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTExamesTabProps) {
   const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
   const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);
 
   return (
@@ -100,8 +113,9 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
                 </TableRow>
               ) : (
                 asos.slice(0, 50).map((aso) => {
-                  const vencido = aso.data_validade && new Date(aso.data_validade) < hoje;
-                  const vencendoBreve = aso.data_validade && !vencido && new Date(aso.data_validade) <= em30dias;
+                  const validade = dataLocal(aso.data_validade);
+                  const vencido = validade !== null && validade < hoje;
+                  const vencendoBreve = validade !== null && !vencido && validade <= em30dias;
                   return (
                     <TableRow key={aso.id} className="hover:bg-accent/30 transition-colors">
                       <TableCell className="font-body font-medium">{aso.colaborador?.nome_completo || '—'}</TableCell>
@@ -111,10 +125,10 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm font-body">
-                        {aso.data_exame ? new Date(aso.data_exame).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_exame ? (dataLocal(aso.data_exame) ?? new Date(aso.data_exame)).toLocaleDateString('pt-BR') : '—'}
                       </TableCell>
                       <TableCell className="text-sm font-body">
-                        {aso.data_validade ? new Date(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_validade ? (dataLocal(aso.data_validade) ?? new Date(aso.data_validade)).toLocaleDateString('pt-BR') : '—'}
                       </TableCell>
                       <TableCell>
                         <Badge
