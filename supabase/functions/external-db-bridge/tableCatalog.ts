@@ -21,6 +21,7 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "cid10", "ciencia_rate_limits", "clinicas_partners", "clinicas_partners_horarios",
   "clinicas_partners_servicos", "cnab_configuracoes", "cnab_itens", "cnab_remessas", "cnae",
   "colaborador_beneficios", "colaborador_lotacoes", "colaboradores",
+  "colaboradores_publicos",
   "competencias_config", "competencias_matriz",
   "comunicados", "comunicados_leituras", "condicoes_ingresso", "config_afastamentos",
   "config_alertas_indicadores", "configuracoes", "configuracoes_alertas", "configuracoes_esocial",
