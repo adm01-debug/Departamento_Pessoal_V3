@@ -20,7 +20,7 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "categorias_trabalhador", "cbo", "centros_custo", "certificados_digitais", "ciclos_avaliacao",
   "cid10", "ciencia_rate_limits", "clinicas_partners", "clinicas_partners_horarios",
   "clinicas_partners_servicos", "cnab_configuracoes", "cnab_itens", "cnab_remessas", "cnae",
-  "colaborador_beneficios", "colaborador_lotacoes", "colaboradores",
+  "colaborador_beneficios", "colaborador_lotacoes", "colaboradores", "colaboradores_publicos",
   "competencias_config", "competencias_matriz",
   "comissao_percentual_autorizados", "comissao_percentual_historico",
   "comunicados", "comunicados_leituras", "condicoes_ingresso", "config_afastamentos",
