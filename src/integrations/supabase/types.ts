@@ -20381,6 +20381,7 @@ export type Database = {
           departamento_id: string | null
           descricao: string | null
           empresa_id: string
+          grupo_key: string | null
           id: string
           lider_id: string | null
           nome: string
@@ -20392,6 +20393,7 @@ export type Database = {
           departamento_id?: string | null
           descricao?: string | null
           empresa_id: string
+          grupo_key?: string | null
           id?: string
           lider_id?: string | null
           nome: string
@@ -20403,6 +20405,7 @@ export type Database = {
           departamento_id?: string | null
           descricao?: string | null
           empresa_id?: string
+          grupo_key?: string | null
           id?: string
           lider_id?: string | null
           nome?: string
@@ -22390,6 +22393,7 @@ export type Database = {
         Row: {
           api_key: string | null
           api_key_encrypted: string | null
+          canal_mensagem: string
           created_at: string
           empresa_id: string
           id: string
@@ -22398,12 +22402,14 @@ export type Database = {
           notificar_ferias: boolean | null
           notificar_holerite: boolean | null
           notificar_ponto: boolean | null
+          permitir_whatsapp_pessoal: boolean
           status: string | null
           updated_at: string
         }
         Insert: {
           api_key?: string | null
           api_key_encrypted?: string | null
+          canal_mensagem?: string
           created_at?: string
           empresa_id: string
           id?: string
@@ -22412,12 +22418,14 @@ export type Database = {
           notificar_ferias?: boolean | null
           notificar_holerite?: boolean | null
           notificar_ponto?: boolean | null
+          permitir_whatsapp_pessoal?: boolean
           status?: string | null
           updated_at?: string
         }
         Update: {
           api_key?: string | null
           api_key_encrypted?: string | null
+          canal_mensagem?: string
           created_at?: string
           empresa_id?: string
           id?: string
@@ -22426,6 +22434,7 @@ export type Database = {
           notificar_ferias?: boolean | null
           notificar_holerite?: boolean | null
           notificar_ponto?: boolean | null
+          permitir_whatsapp_pessoal?: boolean
           status?: string | null
           updated_at?: string
         }
@@ -24692,6 +24701,7 @@ export type Database = {
       salvar_whatsapp_config: {
         Args: {
           _api_key?: string | null
+          _canal_mensagem?: string | null
           _empresa_id: string
           _habilitado?: boolean
           _instancia_nome: string | null
@@ -24699,6 +24709,7 @@ export type Database = {
           _notificar_ferias?: boolean
           _notificar_holerite?: boolean
           _notificar_ponto?: boolean
+          _permitir_whatsapp_pessoal?: boolean | null
         }
         Returns: boolean
       }
@@ -24706,6 +24717,7 @@ export type Database = {
       whatsapp_config_publica: {
         Args: never
         Returns: {
+          canal_mensagem: string
           chave_configurada: boolean
           created_at: string
           empresa_id: string
@@ -24715,6 +24727,7 @@ export type Database = {
           notificar_ferias: boolean | null
           notificar_holerite: boolean | null
           notificar_ponto: boolean | null
+          permitir_whatsapp_pessoal: boolean
           status: string | null
           updated_at: string
         }[]
