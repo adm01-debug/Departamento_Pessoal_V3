@@ -592,7 +592,7 @@ jobs:
     # • Dependabot: mesmo sendo PR same-repo (não fork), o GitHub também retém
     #   secrets de PRs abertas por Dependabot por padrão — DATABASE_URL vem
     #   vazia aqui também, tratado como caso esperado (não erro).
-    # • PR interno sem DATABASE_URL: falha fechada — credencial deve existir.
+    # • PR interno/push na main sem DATABASE_URL: aviso + skip_live=true (W42).
     # • W24: usa SUPABASE_DB_URL_READONLY (role ci_auditor, só catálogo) em vez
     #   do admin — os 7 scripts deste job são introspecção pura (search_path,
     #   policies, triggers, função SECURITY DEFINER, hints de relacionamento),
