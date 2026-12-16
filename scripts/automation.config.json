@@ -423,6 +423,14 @@
       "reason": "Diagnóstico repo × lote do workflow × ledger (etapa 289 do QA), executado por npm run audit:ledger. Só lê arquivos do repositório: não aplica migration e não é gate — o gate continua sendo scripts/audit-schema-drift.mjs."
     },
     {
+      "id": "legacy-audit-branch-resgate",
+      "kind": "legacy",
+      "files": ["scripts/audit-branch-resgate.mjs", "scripts/tests/audit-branch-resgate.test.mjs"],
+      "manual": ["node", "scripts/audit-branch-resgate.mjs"],
+      "triggers": ["manual"],
+      "reason": "Rede de seguranca contra o prune: compara blob SHA de cada branch remota contra origin/main, as tags arquivo/* e as branches com PR aberta. Nasceu depois que a #1650 foi fechada afirmando cobertura que nao existia (3 migrations viviam so naquela branch). Roda por npm run audit:branch-resgate (--orfas para a rotina diaria) e o teste roda no job de scripts. So le git e chama gh pr list: nao altera branch, tag nem remoto."
+    },
+    {
       "id": "legacy-audit-migration-sidecar",
       "kind": "legacy",
       "files": [
