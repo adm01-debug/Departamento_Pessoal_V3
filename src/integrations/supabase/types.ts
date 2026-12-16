@@ -7789,6 +7789,115 @@ export type Database = {
         }
         Relationships: []
       }
+      comissao_percentual_autorizados: {
+        Row: {
+          concedido_por?: string | null
+          created_at?: string
+          empresa_id: string
+          id?: string
+          revogado_em?: string | null
+          user_email?: string | null
+          user_id: string
+        }
+        Insert: {
+          concedido_por?: string | null
+          created_at?: string
+          empresa_id: string
+          id?: string
+          revogado_em?: string | null
+          user_email?: string | null
+          user_id: string
+        }
+        Update: {
+          concedido_por?: string | null
+          created_at?: string
+          empresa_id: string
+          id?: string
+          revogado_em?: string | null
+          user_email?: string | null
+          user_id: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comissao_percentual_autorizados_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      comissao_percentual_historico: {
+        Row: {
+          alterado_em?: string
+          empresa_id: string
+          id?: string
+          papel: string
+          percentual_anterior?: number | null
+          percentual_novo: number
+          usuario_email?: string | null
+          usuario_id?: string | null
+        }
+        Insert: {
+          alterado_em?: string
+          empresa_id: string
+          id?: string
+          papel: string
+          percentual_anterior?: number | null
+          percentual_novo: number
+          usuario_email?: string | null
+          usuario_id?: string | null
+        }
+        Update: {
+          alterado_em?: string
+          empresa_id: string
+          id?: string
+          papel: string
+          percentual_anterior?: number | null
+          percentual_novo: number
+          usuario_email?: string | null
+          usuario_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comissao_percentual_historico_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      evento_publicacao_falha: {
+        Row: {
+          chave_negocio?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          id?: number
+          motivo: string
+          origem?: string | null
+          tipo: string
+        }
+        Insert: {
+          chave_negocio?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          id?: number
+          motivo: string
+          origem?: string | null
+          tipo: string
+        }
+        Update: {
+          chave_negocio?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          id?: number
+          motivo: string
+          origem?: string | null
+          tipo: string
+        }
+        Relationships: []
+      }
       empresas: {
         Row: {
           aliquota_encargos_folha: number | null
