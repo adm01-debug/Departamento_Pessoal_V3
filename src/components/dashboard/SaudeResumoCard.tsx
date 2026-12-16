@@ -6,9 +6,17 @@ import { AlertasRHWidget } from './analytics/widgets';
 import type { BriefingData } from './useMorningBriefing';
 import type { Pendencia } from '@/pages/DashboardPage';
 
-type SaudeProps = Pick<React.ComponentProps<typeof WorkforceHealthScore>, 'turnover' | 'absenteismo' | 'cadastrosCompletos' | 'totalColaboradores' | 'feriasPendentes' | 'passivoTotal'>;
+type SaudeProps = Pick<
+  React.ComponentProps<typeof WorkforceHealthScore>,
+  'turnover' | 'absenteismo' | 'cadastrosCompletos' | 'totalColaboradores' | 'feriasPendentes' | 'passivoTotal'
+>;
 
-export function SaudeResumoCard({ briefing, pendencias, isLoading, ...saude }: SaudeProps & { briefing?: BriefingData; pendencias?: Pendencia[]; isLoading?: boolean }) {
+export function SaudeResumoCard({
+  briefing,
+  pendencias,
+  isLoading,
+  ...saude
+}: SaudeProps & { briefing?: BriefingData; pendencias?: Pendencia[]; isLoading?: boolean }) {
   return (
     <Card className="flex h-full flex-col overflow-hidden">
       <CardContent className="flex flex-1 flex-col gap-3 p-4">
