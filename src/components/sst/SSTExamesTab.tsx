@@ -125,10 +125,14 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm font-body">
-                        {aso.data_exame ? (dataLocal(aso.data_exame) ?? new Date(aso.data_exame)).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_exame
+                          ? (dataLocal(aso.data_exame) ?? new Date(aso.data_exame)).toLocaleDateString('pt-BR')
+                          : '—'}
                       </TableCell>
                       <TableCell className="text-sm font-body">
-                        {aso.data_validade ? (dataLocal(aso.data_validade) ?? new Date(aso.data_validade)).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_validade
+                          ? (dataLocal(aso.data_validade) ?? new Date(aso.data_validade)).toLocaleDateString('pt-BR')
+                          : '—'}
                       </TableCell>
                       <TableCell>
                         <Badge
