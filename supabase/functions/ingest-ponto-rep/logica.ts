@@ -245,3 +245,17 @@ export type ErroVinculo = 'ambiguidade' | 'abortar';
 export function classificaErroVinculo(error: { code?: string } | null): ErroVinculo {
   return error?.code === '23505' ? 'ambiguidade' : 'abortar';
 }
+
+/**
+ * Restringe um lote de vinculos a quem ainda esta sem `colaborador_id`.
+ *
+ * O upsert em lote nao aceita filtro por coluna: sem esta peneira ele grava
+ * por cima de um vinculo que outra execucao do coletor atribuiu entre a
+ * leitura de `semVinculo` e a gravacao (retry, run consecutivo). O UPDATE
+ * original protegia com `.is('colaborador_id', null)`; aqui a guarda volta
+ * para o caminho rapido, que e o que roda na maioria dos envios.
+ */
+export function apenasSemVinculo<T extends { id: string }>(lote: T[], idsLivres: Iterable<string>): T[] {
+  const livres = new Set(idsLivres);
+  return lote.filter((l) => livres.has(l.id));
+}
