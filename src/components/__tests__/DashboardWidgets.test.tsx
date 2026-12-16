@@ -133,8 +133,10 @@ describe('AlertasProximasCard', () => {
     expect(screen.getByTestId('proximas-atividades')).toHaveAttribute('data-max-items', '3');
   });
 
-  it('expõe o título Alertas de RH', () => {
+  it('mantém Alertas de RH acima de Próximas Atividades na mesma coluna', () => {
     render(<AlertasProximasCard briefing={undefined} />);
-    expect(screen.getByText('Alertas de RH')).toBeInTheDocument();
+    const alertas = screen.getByTestId('alertas-rh');
+    const proximas = screen.getByTestId('proximas-atividades');
+    expect(alertas.compareDocumentPosition(proximas) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
