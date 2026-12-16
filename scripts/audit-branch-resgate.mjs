@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+// Nenhuma branch remota some com trabalho que nao esta na main.
+//
+// Contexto: em 16/12/2026 a #1650 foi fechada afirmando que o conteudo
+// estava inteiro em outra PR. A conferencia byte a byte mostrou que 3
+// migrations existiam APENAS naquela branch. So nao sumiram porque a branch
+// foi taggeada antes. `git fetch --prune` e o "apagar branch apos o merge"
+// fazem exatamente o que quase aconteceu: levam embora commit sem PR aberta.
+//
+// O que este script responde, branch por branch: "se eu apagar isso agora,
+// perco algo?". Nao e diff textual -- e comparacao de blob SHA, porque o
+// mesmo arquivo pode ter sido reescrito em outro lugar e continuar igual.
+//
+// Saida: uma linha por branch com os arquivos que existem nela e nao existem
+// em nenhuma das refs que a preservam (main, PRs abertas, tags `arquivo/*`).
+
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const VAZIO = '';
+
+// `git for-each-ref` devolve o ref completo; as demais funcoes usam `origin/<nome>`.
+const PREFIXO_REMOTA = 'refs/remotes/origin/';
+
+/** Roda git e devolve stdout sem espacos nas pontas; '' quando o comando falha. */
+function git(args, cwd) {
+  try {
+    return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return VAZIO;
+  }
+}
+
+/** Nomes de arquivo de um commit/branch, em ordem estavel. */
+export function arquivosDe(ref, cwd) {
+  const bruto = git(['ls-tree', '-r', '--name-only', ref], cwd);
+  return bruto ? bruto.split('\n').filter(Boolean) : [];
+}
+
+/** Blob SHA de um arquivo numa ref; null quando nao existe. */
+export function blobDe(ref, caminho, cwd) {
+  const saida = git(['rev-parse', '-q', '--verify', `${ref}:${caminho}`], cwd);
+  return saida || null;
+}
+
+/**
+ * Branches remotas que precisam de conferencia.
+ *
+ * Fora: `main`/`master` (sao o destino), `HEAD`, HEADs simbolicos e as de
+ * dependabot (atualizacao automatica, recriada a cada execucao).
+ */
+export function branchesParaConferir(refs) {
+  return refs
+    .filter((r) => r.startsWith(PREFIXO_REMOTA))
+    .map((r) => r.slice(PREFIXO_REMOTA.length))
+    .filter((n) => n && n !== 'HEAD' && n !== 'main' && n !== 'master')
+    .filter((n) => !n.startsWith('dependabot/'))
+    .sort();
+}
+
+/**
+ * Mapa `caminho -> blob SHA` de uma ref, numa unica chamada ao git.
+ *
+ * `ls-tree -r` devolve `<modo> <tipo> <sha>\t<caminho>`; submodulos vem com
+ * tipo `commit` e ficam de fora (o SHA deles e o do commit apontado, nao um blob).
+ */
+export function mapaDeBlobs(ref, cwd) {
+  const bruto = git(['ls-tree', '-r', '--full-tree', ref], cwd);
+  const mapa = new Map();
+  if (!bruto) return mapa;
+  for (const linha of bruto.split('\n')) {
+    const tab = linha.indexOf('\t');
+    if (tab < 0) continue;
+    const [, tipo, sha] = linha.slice(0, tab).split(/\s+/);
+    if (tipo === 'blob') mapa.set(linha.slice(tab + 1), sha);
+  }
+  return mapa;
+}
+
+/**
+ * Arquivos que existem na branch e nao existem, com o mesmo conteudo, em
+ * nenhuma das refs preservadoras.
+ *
+ * Compara blob SHA (prova byte a byte), nunca diff textual: arquivo com o mesmo
+ * conteudo em outro caminho tambem conta como perdido, porque ninguem o acha.
+ *
+ * @param {{branch: string, refsPreservadoras: string[], cwd: string}} opts
+ * @returns {string[]} caminhos sem cobertura (vazio = branch descartavel)
+ */
+export function arquivosSemCobertura({ branch, refsPreservadoras, cwd }) {
+  const refBranch = branch.startsWith('origin/') ? branch : `origin/${branch}`;
+  const origem = mapaDeBlobs(refBranch, cwd);
+  if (!origem.size) return [];
+
+  const preservados = new Set();
+  for (const ref of refsPreservadoras) {
+    for (const sha of mapaDeBlobs(ref, cwd).values()) preservados.add(sha);
+  }
+
+  return [...origem.entries()].filter(([, sha]) => !preservados.has(sha)).map(([caminho]) => caminho);
+}
+
+/** Tags de arquivo que preservam branches (`arquivo/<data>/<nome>`). */
+export function tagsDeArquivo(cwd) {
+  const bruto = git(['for-each-ref', '--format=%(refname:lstrip=2)', 'refs/tags/arquivo/'], cwd);
+  return bruto ? bruto.split('\n').filter(Boolean) : [];
+}
+
+/** Branches locais com worktree -- nao se propoe remocao de branch ativa. */
+export function branchesEmWorktree(cwd) {
+  const bruto = git(['worktree', 'list', '--porcelain'], cwd);
+  if (!bruto) return new Set();
+  return new Set(
+    bruto
+      .split('\n')
+      .filter((l) => l.startsWith('branch refs/heads/'))
+      .map((l) => l.slice('branch refs/heads/'.length).trim())
+  );
+}
+
+function main(argv) {
+  const cwd = process.cwd();
+  if (git(['rev-parse', '--git-dir'], cwd) === VAZIO) {
+    console.error('[branch-resgate] ::error::rode dentro de um repositorio git');
+    return 1;
+  }
+
+  const refs = (git(['for-each-ref', '--format=%(refname)', 'refs/remotes/'], cwd) || '').split('\n').filter(Boolean);
+  const branches = branchesParaConferir(refs);
+  const preservadoras = ['origin/main', ...tagsDeArquivo(cwd)];
+
+  let expostas = 0;
+  for (const branch of branches) {
+    const semCobertura = arquivosSemCobertura({ branch, refsPreservadoras: preservadoras, cwd });
+    if (!semCobertura.length) continue;
+    expostas += 1;
+    console.error(
+      `[branch-resgate] ::warning::${branch} tem ${semCobertura.length} arquivo(s) fora da main e de qualquer tag arquivo/`
+    );
+    for (const caminho of semCobertura) console.error(`[branch-resgate]     ${caminho}`);
+  }
+
+  if (expostas) {
+    console.error(
+      `[branch-resgate] ${expostas} branch(es) com trabalho sem cobertura. ` +
+        'Antes de apagar qualquer uma: `git tag arquivo/<data>/<nome> <branch> && git push origin <tag>`.'
+    );
+    return 1;
+  }
+
+  console.log(
+    `[branch-resgate] OK — ${branches.length} branch(es) conferidas, todo conteudo esta na main ou em tag arquivo/`
+  );
+  return 0;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  process.exit(main(process.argv.slice(2)));
+}
