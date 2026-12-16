@@ -100,7 +100,27 @@ export function arquivosSemCobertura({ branch, refsPreservadoras, cwd }) {
   return [...origem.entries()].filter(([, sha]) => !preservados.has(sha)).map(([caminho]) => caminho);
 }
 
+/**
+ * Branches com PR aberta. A PR e a rede de seguranca: fechar a PR exige (pelo
+ * `CLAUDE.md` do repo) taggear a branch primeiro, entao nao se propoe apagar.
+ * Sem `gh` ou sem rede, devolve vazio -- o script nao pode falhar por isso.
+ */
+export function branchesComPrAberta(cwd) {
+  try {
+    const saida = execFileSync('gh', ['pr', 'list', '--state', 'open', '--limit', '200', '--json', 'headRefName'], {
+      cwd,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 20000,
+    });
+    return new Set(JSON.parse(saida).map((p) => p.headRefName));
+  } catch {
+    return new Set();
+  }
+}
+
 /** Tags de arquivo que preservam branches (`arquivo/<data>/<nome>`). */
+
 export function tagsDeArquivo(cwd) {
   const bruto = git(['for-each-ref', '--format=%(refname:lstrip=2)', 'refs/tags/arquivo/'], cwd);
   return bruto ? bruto.split('\n').filter(Boolean) : [];
@@ -119,6 +139,8 @@ export function branchesEmWorktree(cwd) {
 }
 
 function main(argv) {
+  // --orfas: so as branches sem PR aberta (as que o prune leva embora hoje).
+  const somenteOrfas = argv.includes('--orfas');
   const cwd = process.cwd();
   if (git(['rev-parse', '--git-dir'], cwd) === VAZIO) {
     console.error('[branch-resgate] ::error::rode dentro de um repositorio git');
@@ -127,29 +149,51 @@ function main(argv) {
 
   const refs = (git(['for-each-ref', '--format=%(refname)', 'refs/remotes/'], cwd) || '').split('\n').filter(Boolean);
   const branches = branchesParaConferir(refs);
-  const preservadoras = ['origin/main', ...tagsDeArquivo(cwd)];
+  const comPr = branchesComPrAberta(cwd);
+  const preservadoras = ['origin/main', ...tagsDeArquivo(cwd).map((t) => `refs/tags/${t}`)];
 
-  let expostas = 0;
+  // Custo: uma passada por preservadora. Monta os blobs uma unica vez.
+  const blobsPreservados = new Set();
+  for (const ref of preservadoras) {
+    for (const sha of mapaDeBlobs(ref, cwd).values()) blobsPreservados.add(sha);
+  }
+
+  let orfas = 0;
+  let protegidas = 0;
   for (const branch of branches) {
-    const semCobertura = arquivosSemCobertura({ branch, refsPreservadoras: preservadoras, cwd });
+    const refBranch = `origin/${branch}`;
+    const meus = mapaDeBlobs(refBranch, cwd);
+    if (!meus.size) continue;
+    const semCobertura = [...meus.entries()].filter(([, sha]) => !blobsPreservados.has(sha)).map(([c]) => c);
     if (!semCobertura.length) continue;
-    expostas += 1;
+
+    if (comPr.has(branch)) {
+      protegidas += 1;
+      if (somenteOrfas) continue;
+      console.log(
+        `[branch-resgate] protegida (PR aberta): ${branch} -- ${semCobertura.length} arquivo(s) fora da main`
+      );
+      continue;
+    }
+
+    orfas += 1;
     console.error(
-      `[branch-resgate] ::warning::${branch} tem ${semCobertura.length} arquivo(s) fora da main e de qualquer tag arquivo/`
+      `[branch-resgate] ::warning::${branch} tem ${semCobertura.length} arquivo(s) sem cobertura e NENHUMA PR aberta`
     );
     for (const caminho of semCobertura) console.error(`[branch-resgate]     ${caminho}`);
   }
 
-  if (expostas) {
+  if (orfas) {
     console.error(
-      `[branch-resgate] ${expostas} branch(es) com trabalho sem cobertura. ` +
-        'Antes de apagar qualquer uma: `git tag arquivo/<data>/<nome> <branch> && git push origin <tag>`.'
+      `[branch-resgate] ${orfas} branch(es) orfa(s) com trabalho que so existe nelas. ` +
+        'Antes que o prune as apague: `git tag arquivo/<data>/<nome> <branch> && git push origin <tag>`.'
     );
     return 1;
   }
 
   console.log(
-    `[branch-resgate] OK — ${branches.length} branch(es) conferidas, todo conteudo esta na main ou em tag arquivo/`
+    `[branch-resgate] OK — ${branches.length} branch(es) conferidas; ${protegidas} com PR aberta, ` +
+      'nenhuma orfa com trabalho fora da main e das tags arquivo/'
   );
   return 0;
 }
