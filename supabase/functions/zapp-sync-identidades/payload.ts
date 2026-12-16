@@ -131,7 +131,7 @@ export type ResultadoBloco =
 
 /** Le o recibo do Zapp sem confiar em corpo vazio ou HTML. */
 export function lerRecibo(status: number, corpo: string): ResultadoBloco {
-  let payload: Record<string, unknown> | null = null;
+  let payload: Record<string, unknown> | null;
   try {
     payload = corpo ? (JSON.parse(corpo) as Record<string, unknown>) : null;
   } catch {
