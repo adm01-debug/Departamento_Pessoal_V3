@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0233afb4067760cb456edfc7f003c02b254a977a",
+  "commit": "98107fb123d4f333e0aeef206a779c8b1bd2f6b1",
   "branch": "main",
-  "data_commit": "2026-12-16T02:31:48-03:00",
+  "data_commit": "2026-12-16T09:39:30-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "98107fb",
+    "data": "2026-12-16",
+    "assunto": "chore(auditoria): rotina que impede o prune de levar trabalho de branch sem PR (#1656)"
+   },
    {
     "sha": "0233afb",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "2fd383d",
     "data": "2026-12-14",
     "assunto": "chore: inventario do estado real [auto] (#1567)"
-   },
-   {
-    "sha": "da37cd6",
-    "data": "2026-12-14",
-    "assunto": "fix(automacao): registra os 3 scripts orfaos que deixavam o gate Contratos da automacao local vermelho (#1576)"
    }
   ],
-  "arquivos_mudados_7d": 602,
+  "arquivos_mudados_7d": 593,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "pasta": "src/components/treinamentos",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -207,19 +207,19 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5295,
-  "arquivos_codigo": 3002,
-  "linhas_codigo": 577877,
+  "arquivos_total": 5297,
+  "arquivos_codigo": 3004,
+  "linhas_codigo": 578158,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1166,
+  "testes": 1167,
   "workflows": 22,
-  "scripts": 305,
+  "scripts": 306,
   "docs_md": 450
  },
  "por_pasta": {
@@ -1014,6 +1014,10 @@
    "arquivos": 3,
    "linhas": 1631
   },
+  "scripts/audit-branch-resgate.mjs": {
+   "arquivos": 1,
+   "linhas": 230
+  },
   "scripts/audit-bridge-frontend-contract.mjs": {
    "arquivos": 1,
    "linhas": 238
@@ -1275,8 +1279,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 26,
-   "linhas": 3023
+   "arquivos": 27,
+   "linhas": 3074
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1535,7 +1539,7 @@
  ],
  "qualidade": {
   "any": 287,
-  "console_log": 719,
+  "console_log": 721,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0233afb4067760cb456edfc7f003c02b254a977a",
+  "sha": "98107fb123d4f333e0aeef206a779c8b1bd2f6b1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-16 05:34 UTC",
-  "files_total": 5313,
-  "code_files": 4597,
-  "code_lines": 674392
+  "generated_at": "2026-12-16 12:59 UTC",
+  "files_total": 5315,
+  "code_files": 4599,
+  "code_lines": 674673
  },
  "version": "1.3.2",
- "facts_hash": "dfbf9e0abaf051f6",
+ "facts_hash": "91f9487baaf814f3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -186,7 +186,8 @@
    "automation:graph": "node scripts/automation.mjs graph",
    "automation:status": "node scripts/automation.mjs graph status",
    "automation:install-hooks": "node scripts/automation.mjs install-hooks",
-   "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks"
+   "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
+   "audit:branch-resgate": "node scripts/audit-branch-resgate.mjs"
   },
   "infra": [
    {
@@ -405,7 +406,7 @@
    ".sql": 1597,
    ".ts": 1373,
    ".tsx": 1308,
-   ".mjs": 286,
+   ".mjs": 288,
    ".js": 15,
    ".cjs": 12,
    ".py": 9
@@ -111835,8 +111836,8 @@
   },
   {
    "module": "scripts",
-   "files": 332,
-   "lines": 57865,
+   "files": 334,
+   "lines": 58146,
    "tables": [
     "a",
     "anexos",
@@ -111880,6 +111881,7 @@
     "vagas"
    ],
    "exports": [
+    "audit-branch-resgate.mjs: arquivosDe, blobDe, branchesParaConferir, mapaDeBlobs, arquivosSemCobertura, branchesComPrAberta",
     "audit-cron-jobs.mjs: SECOES, avaliar",
     "audit-migration-sidecar.mjs: CORTE_PADRAO, carimboDe, ehMigration, sidecarDe, migrationsSemSidecar, adicionadasNoDiff",
     "audit-migrations-ledger.mjs: carimboDe, lerMigrationsDoRepo, lerLoteDoWorkflow, lerLedger, comparar",
@@ -111918,8 +111920,7 @@
     "validar-funcionalidades.mjs: validar",
     "audit-alvo.mjs: requiresDb, semAlvo",
     "bridge-load.k6.js: options, function",
-    "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
-    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main"
+    "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren"
    ],
    "docs": [
     "_medir-cards.mjs: TEMPORÁRIO — mede a altura real dos três cards analíticos da Gestão de Desempenho. Uso: node scripts/_medir-cards.mjs",
@@ -189017,6 +189018,34 @@
    {
     "file": "scripts/tests/audit-baseline-portabilidade.test.mjs",
     "name": "baseline do bridge usa apenas separador posix"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "descarta main, master, HEAD e dependabot"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "preserva a barra do nome e ordena"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "ignora refs que nao sao remotas"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "tagsDeArquivo devolve so as tags arquivo/, sem o refs/tags/"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "reboComGithub extrai owner/repo do remoto"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "mapaDeBlobs da main devolve caminho -> sha"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "arquivo identico em outra ref conta como coberto"
    },
    {
     "file": "scripts/tests/audit-cron-jobs.test.mjs",
@@ -305471,6 +305500,29 @@
     "await page.locator('[role=\"tablist\"]').first().waitFor({ timeout: 30000 });"
    ]
   },
+  "scripts/audit-branch-resgate.mjs": {
+   "path": "scripts/audit-branch-resgate.mjs",
+   "lines": 230,
+   "exports": [
+    "function arquivosDe",
+    "function blobDe",
+    "function branchesParaConferir",
+    "function mapaDeBlobs",
+    "function arquivosSemCobertura",
+    "function branchesComPrAberta",
+    "function reboComGithub",
+    "function tagsDeArquivo",
+    "function branchesEmWorktree"
+   ],
+   "rule_comments": [
+    "migrations existiam APENAS naquela branch. So nao sumiram porque a branch",
+    "Sem `gh` ou sem rede, devolve vazio -- o script nao pode falhar por isso."
+   ],
+   "doc": "!/usr/bin/env node Nenhuma branch remota some com trabalho que nao esta na main. Contexto: em 16/12/2026 a #1650 foi fechada afirmando que o conteudo estava inteiro em outra PR. A conferencia byte a byte mostrou que 3 migrations existiam APENAS naquela branch. So nao sumiram porque a branch foi tagg …",
+   "temporal": [
+    "timeout: 20000,"
+   ]
+  },
   "scripts/audit-bridge-frontend-contract.mjs": {
    "path": "scripts/audit-bridge-frontend-contract.mjs",
    "lines": 238,
@@ -308862,6 +308914,20 @@
     "ratchet-any mantém o baseline real casando com a chave normalizada",
     "bridge-contract normaliza call.file para posix antes de montar a chave",
     "baseline do bridge usa apenas separador posix"
+   ]
+  },
+  "scripts/tests/audit-branch-resgate.test.mjs": {
+   "path": "scripts/tests/audit-branch-resgate.test.mjs",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "descarta main, master, HEAD e dependabot",
+    "preserva a barra do nome e ordena",
+    "ignora refs que nao sao remotas",
+    "tagsDeArquivo devolve so as tags arquivo/, sem o refs/tags/",
+    "reboComGithub extrai owner/repo do remoto",
+    "mapaDeBlobs da main devolve caminho -> sha",
+    "arquivo identico em outra ref conta como coberto"
    ]
   },
   "scripts/tests/audit-cron-jobs.test.mjs": {
@@ -398355,10 +398421,23 @@
   }
  },
  "git": {
-  "sha": "0233afb4067760cb456edfc7f003c02b254a977a",
+  "sha": "98107fb123d4f333e0aeef206a779c8b1bd2f6b1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "98107fb",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): rotina que impede o prune de levar trabalho de branch sem PR (#1656)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "package.json",
+     "scripts/audit-branch-resgate.mjs",
+     "scripts/automation.config.json",
+     "scripts/tests/audit-branch-resgate.test.mjs"
+    ]
+   },
    {
     "sha": "0233afb",
     "date": "2026-12-16",
@@ -398658,26 +398737,20 @@
     "files": [
      "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql"
     ]
-   },
-   {
-    "sha": "0940054",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): levantamento exaustivo por area, 65 itens (14/12) (#1603)",
-    "files": [
-     "docs/auditoria/atualizacao-2026-12-14/00-resumo.md",
-     "docs/auditoria/atualizacao-2026-12-14/itens-por-area.csv"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "package.json",
+    7
+   ],
    [
     "package-lock.json",
     6
    ],
    [
-    "package.json",
-    6
+    "scripts/automation.config.json",
+    3
    ],
    [
     "docs/qa/05-PROGRESSO.md",
@@ -398692,8 +398765,16 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "scripts/audit-branch-resgate.mjs",
+    1
+   ],
+   [
+    "scripts/tests/audit-branch-resgate.test.mjs",
+    1
    ],
    [
     "src/components/__tests__/DashboardWidgets.test.tsx",
@@ -398737,18 +398818,6 @@
    ],
    [
     "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.verify.sql",
-    1
-   ],
-   [
-    "src/schemas/tableColumns.ts",
-    1
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/itens.csv",
     1
    ]
   ]

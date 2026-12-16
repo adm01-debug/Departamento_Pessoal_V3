@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 305,
+ "total": 306,
  "scripts": [
   {
    "arquivo": "scripts/_medir-cards.mjs",
@@ -1430,6 +1430,17 @@
    "workflows": [
     "contexto.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-branch-resgate.mjs",
+   "descricao": "Nenhuma branch remota some com trabalho que nao esta na main. Contexto: em 16/12/2026 a #1650 foi fechada afirmando que o conteudo",
+   "linhas": 230,
+   "env": [],
+   "npm_scripts": [
+    "audit:branch-resgate"
+   ],
+   "workflows": [],
    "orfao": false
   },
   {

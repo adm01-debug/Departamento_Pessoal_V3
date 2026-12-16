@@ -6,7 +6,7 @@
    "TypeScript (2681)",
    "SQL (1597)",
    "Markdown (450)",
-   "JavaScript (313)",
+   "JavaScript (315)",
    "JSON (64)",
    "Shell (64)",
    "YAML (57)",
@@ -48,6 +48,7 @@
   "nome": "departamento-pessoal",
   "versao": "18.0.1",
   "scripts": {
+   "audit:branch-resgate": "node scripts/audit-branch-resgate.mjs",
    "audit:bridge-contract": "node scripts/audit-bridge-frontend-contract.mjs",
    "audit:bundle": "node scripts/check-bundle-budget.mjs",
    "audit:canonical-db-url": "node scripts/validate-canonical-db-url.mjs",

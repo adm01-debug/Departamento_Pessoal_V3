@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1166,
+ "total": 1167,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 4,
-  "unit": 1117
+  "unit": 1118
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 142
+   "arquivos": 143
   },
   {
    "padrao": "e2e/",
@@ -502,6 +502,15 @@
    "linhas": 61,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "scripts/tests/audit-branch-resgate.test.mjs",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "scripts/audit-branch-resgate.mjs"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "scripts/tests/audit-cron-jobs.test.mjs",
@@ -10835,6 +10844,7 @@
   "supabase/tests/plano100/20_asserts.sql"
  ],
  "cobertura_por_arquivo": {
+  "scripts/audit-branch-resgate.mjs": 1,
   "scripts/audit-cron-jobs.mjs": 1,
   "scripts/audit-migration-sidecar.mjs": 1,
   "scripts/audit-migrations-ledger.mjs": 1,
