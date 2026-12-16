@@ -95,8 +95,7 @@ vi.mock('../dashboard/ProximasAtividadesCard', () => ({
   ),
 }));
 
-import { SaudeResumoCard } from '../dashboard/SaudeResumoCard';
-import { AlertasProximasCard } from '../dashboard/AlertasProximasCard';
+import { SaudeResumoCard, AlertasProximasCard } from '../dashboard/SaudeResumoCard';
 
 describe('SaudeResumoCard', () => {
   const props = {
