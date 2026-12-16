@@ -24,7 +24,10 @@ const LIMITE_PADRAO = 20;
 
 /** Só dígitos, letras (com acento), espaço, hífen, barra e ponto sobrevivem. */
 function sanearTermo(termo: string): string {
-  return termo.replace(/[^\p{L}\p{N}\s\-/.]/gu, ' ').replace(/\s+/g, ' ').trim();
+  return termo
+    .replace(/[^\p{L}\p{N}\s\-/.]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /** Busca por código ou descrição. Termo vazio devolve o início do catálogo. */
@@ -32,7 +35,11 @@ export async function buscarCbo(termo: string, limite: number = LIMITE_PADRAO): 
   const limpo = sanearTermo(termo);
   // Os selects são literais por tabela (não template string): é isso que deixa
   // o cliente tipado do Supabase inferir as colunas.
-  let consulta = supabase.from('cbo').select('codigo, descricao, grupo').order('codigo', { ascending: true }).limit(limite);
+  let consulta = supabase
+    .from('cbo')
+    .select('codigo, descricao, grupo')
+    .order('codigo', { ascending: true })
+    .limit(limite);
   if (limpo) consulta = consulta.or(`codigo.ilike.%${limpo}%,descricao.ilike.%${limpo}%`);
 
   const { data, error } = await consulta;
@@ -48,7 +55,11 @@ export async function buscarCbo(termo: string, limite: number = LIMITE_PADRAO): 
 /** Busca por código ou descrição. Termo vazio devolve o início do catálogo. */
 export async function buscarCnae(termo: string, limite: number = LIMITE_PADRAO): Promise<RegistroCatalogo[]> {
   const limpo = sanearTermo(termo);
-  let consulta = supabase.from('cnae').select('codigo, descricao, subclasse').order('codigo', { ascending: true }).limit(limite);
+  let consulta = supabase
+    .from('cnae')
+    .select('codigo, descricao, subclasse')
+    .order('codigo', { ascending: true })
+    .limit(limite);
   if (limpo) consulta = consulta.or(`codigo.ilike.%${limpo}%,descricao.ilike.%${limpo}%`);
 
   const { data, error } = await consulta;

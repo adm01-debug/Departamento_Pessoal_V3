@@ -286,7 +286,9 @@ export default function CargosPage() {
                     if (!form.nome.trim()) setForm((f) => ({ ...f, nome: registro.descricao }));
                   }}
                 />
-                <p className="text-[11px] text-muted-foreground">Catálogo oficial CBO 2002. Digite para buscar por código ou nome.</p>
+                <p className="text-[11px] text-muted-foreground">
+                  Catálogo oficial CBO 2002. Digite para buscar por código ou nome.
+                </p>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="cargo-nivel">Nível hierárquico</Label>

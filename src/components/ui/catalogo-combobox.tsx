@@ -135,7 +135,11 @@ export function CatalogoCombobox({
           className="pr-9"
         />
         <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">
-          {carregando ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Search className="h-4 w-4" aria-hidden />}
+          {carregando ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+          ) : (
+            <Search className="h-4 w-4" aria-hidden />
+          )}
         </span>
       </div>
 
@@ -146,9 +150,7 @@ export function CatalogoCombobox({
           aria-label={`Resultados de ${rotulo}`}
           className="absolute z-50 mt-1 max-h-64 w-full overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
         >
-          {carregando && total === 0 && (
-            <p className="px-3 py-2 text-sm text-muted-foreground">Buscando {rotulo}…</p>
-          )}
+          {carregando && total === 0 && <p className="px-3 py-2 text-sm text-muted-foreground">Buscando {rotulo}…</p>}
           {!carregando && erro && <p className="px-3 py-2 text-sm text-destructive">{erro}</p>}
           {!carregando && !erro && total === 0 && (
             <p className="px-3 py-2 text-sm text-muted-foreground">
