@@ -50,12 +50,17 @@ export function blobDe(ref, caminho, cwd) {
  * dependabot (atualizacao automatica, recriada a cada execucao).
  */
 export function branchesParaConferir(refs) {
-  return refs
-    .filter((r) => r.startsWith(PREFIXO_REMOTA))
-    .map((r) => r.slice(PREFIXO_REMOTA.length))
-    .filter((n) => n && n !== 'HEAD' && n !== 'main' && n !== 'master')
-    .filter((n) => !n.startsWith('dependabot/'))
-    .sort();
+  return (
+    refs
+      .filter((r) => r.startsWith(PREFIXO_REMOTA))
+      .map((r) => r.slice(PREFIXO_REMOTA.length))
+      .filter((n) => n && n !== 'HEAD' && n !== 'main' && n !== 'master')
+      .filter((n) => !n.startsWith('dependabot/'))
+      // Branch de contexto, regerada a cada push (`chore(contexto): ... @ main [skip ci]`).
+      // Nao carrega trabalho de agente: e indice derivado do proprio codigo.
+      .filter((n) => n !== 'contexto')
+      .sort()
+  );
 }
 
 /**
