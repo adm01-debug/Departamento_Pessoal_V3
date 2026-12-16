@@ -22,8 +22,7 @@ import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { MorningBriefing } from '@/components/dashboard/MorningBriefing';
 import { useMorningBriefing } from '@/components/dashboard/useMorningBriefing';
-import { ResumoOperacionalCard } from '@/components/dashboard/ResumoOperacionalCard';
-import { ProximasAtividadesCard } from '@/components/dashboard/ProximasAtividadesCard';
+import { SaudeResumoCard, AlertasProximasCard } from '@/components/dashboard/SaudeResumoCard';
 import { WorkforceHealthScore } from '@/components/dashboard/WorkforceHealthScore';
 import { QuickActionsGrid } from '@/components/dashboard/QuickActionsGrid';
 import { SystemStatusCard } from '@/components/dashboard/SystemStatusCard';
@@ -602,20 +601,28 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* 3b. Resumo Operacional + Proximas Atividades — resgatados da branch
-             `muri` (PR #546). Nenhuma consulta nova: os dois cards recebem por
-             prop o `briefing` e as `pendencias` que a pagina ja busca. O
-             Resumo mostra presentes/ativos do dia, processos em andamento,
-             documentos pendentes e tarefas do dia; o Proximas Atividades lista
-             nominalmente o que hoje aparece so como contador no MorningBriefing. */}
+      {/* 3b. Saúde + Resumo Operacional e Alertas + Próximas Atividades —
+             resgatados da branch `muri` (PR #546), fundidos por área.
+             `SaudeResumoCard` e `AlertasProximasCard` foram escritos naquela
+             branch mas nunca entraram na main; os 4 widgets que eles envolvem
+             (`WorkforceHealthScore`, `ResumoOperacionalCard`, `AlertasRHWidget`
+             e `ProximasAtividadesCard`) já estavam aqui, só soltos. A fusão
+             reproduz as 3 colunas da referência de layout sem descartar
+             nenhum dos 4 — nenhum dado novo, mesmas props de antes. */}
       {!isEmptySystem && (
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
-          <ResumoOperacionalCard
+          <SaudeResumoCard
+            turnover={stats?.turnover || 0}
+            absenteismo={stats?.absenteismo || 0}
+            cadastrosCompletos={stats?.colaboradoresAtivos || 0}
+            totalColaboradores={stats?.colaboradoresAtivos || 0}
+            feriasPendentes={stats?.feriasPendentes || 0}
+            passivoTotal={stats?.passivoTotal || 0}
             briefing={briefing}
             pendencias={pendencias}
             isLoading={loadingBriefing || loadingPendencias}
           />
-          <ProximasAtividadesCard briefing={briefing} maxItems={4} />
+          <AlertasProximasCard briefing={briefing} />
         </div>
       )}
 
