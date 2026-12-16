@@ -3,14 +3,15 @@ import { cabecalhosAssinados } from "../_shared/promo-tarefas/assinatura.ts";
 import type { CaixaDeEntrada, Envelope } from "../_shared/promo-tarefas/eventos.ts";
 
 /**
- * Contrato de deployment da `eventos-inbox` (verify_jwt = false): sobe no
- * `supabase/config.toml` sem verificacao de JWT porque quem autentica e a
- * assinatura HMAC do corpo. Se alguem trocar o guarda `import.meta.main` ou
- * o `verify_jwt`, o import do modulo quebraria (exigiria SUPABASE_URL) ou o
- * endpoint ficaria aberto a qualquer POST. Este teste fixa as tres garantias:
- *   1. importar o modulo nao sobe porta nem exige SUPABASE_URL;
- *   2. sem segredo configurado, nada passa (fail-closed);
- *   3. com segredo, so uma assinatura valida grava na caixa.
+ * Contrato de deployment da `eventos-inbox` (verify_jwt = false): sobe sem
+ * verificacao de JWT porque quem autentica e a assinatura HMAC do corpo.
+ * Se alguem tirar o guarda `import.meta.main` do index.ts, importar o modulo
+ * passaria a exigir SUPABASE_URL e quebraria os testes. Este arquivo fixa o
+ * comportamento do endpoint ponta a ponta, sem banco:
+ *   - sem segredo configurado nada e aceito (500 = erro de configuracao);
+ *   - assinatura de outro segredo = 401 e nao grava;
+ *   - assinatura valida = 200 e grava o evento normalizado;
+ *   - rotacao de chaves aceita o segredo anterior durante a janela.
  *
  *   deno test --node-modules-dir=none supabase/functions/eventos-inbox/handler_test.ts
  */
@@ -27,7 +28,7 @@ const CORPO = {
   dados: { valor_total: 349.9 },
 };
 
-/** Mesma montagem do index.ts, mas sem ler o ambiente nem subir Deno.serve. */
+/** Mesma montagem do index.ts, sem ler o ambiente nem subir Deno.serve. */
 async function handlerCom(segredos: string[], recebidos: Envelope[]) {
   const { criarHandlerRecebedor } = await import("../_shared/promo-tarefas/eventos.ts");
   const caixa: CaixaDeEntrada = {
@@ -47,18 +48,18 @@ async function postar(handler: (req: Request) => Promise<Response>, headers: Hea
   return { status: res.status, corpo: (await res.json()) as Record<string, unknown> };
 }
 
-Deno.test("importar o handler nao exige ambiente nem sobe servidor", () => {
-  // Se o createClient do index.ts saisse do guarda, este import estouraria.
-  // (o proprio import acima ja prova: fora do guarda ele leria SUPABASE_URL)
+Deno.test("o modulo importa sem ambiente: o createClient fica dentro do guarda", () => {
+  // Se import.meta.main saisse do index.ts, este arquivo nem carregaria.
   assert(typeof Request === "function");
 });
 
-Deno.test("sem segredos configurados nada e aceito (fail-closed)", async () => {
+Deno.test("sem segredo configurado nada e aceito (500 = configuracao, nao 200)", async () => {
   const recebidos: Envelope[] = [];
   const handler = await handlerCom([], recebidos);
   const texto = JSON.stringify(CORPO);
-  const { status } = await postar(handler, await cabecalhosAssinados(SEGREDO, texto, AGORA_MS));
-  assertEquals(status, 401);
+  const { status, corpo } = await postar(handler, await cabecalhosAssinados(SEGREDO, texto, AGORA_MS));
+  assertEquals(status, 500);
+  assertEquals(corpo.erro, "sem_segredo");
   assertEquals(recebidos.length, 0);
 });
 
@@ -78,6 +79,7 @@ Deno.test("assinatura valida grava o evento normalizado na caixa", async () => {
   const { status, corpo } = await postar(handler, await cabecalhosAssinados(SEGREDO, texto, AGORA_MS));
   assertEquals(status, 200);
   assertEquals(corpo.ok, true);
+  assertEquals(corpo.repetido, false);
   assertEquals(recebidos.length, 1);
   assertEquals(recebidos[0].evento_id, CORPO.evento_id);
   assertEquals(recebidos[0].tipo, CORPO.tipo);
