@@ -238,6 +238,7 @@ Deno.test("bridge auth: apenas RPCs públicas por token dispensam sessão", () =
     "contrato_verificar_autenticidade_v2",
     "medida_consultar_por_token",
     "medida_registrar_ciencia_publica",
+    "medida_verificar_ciencia_hash",
   ];
   ok(PUBLIC_RPCS.size === expectedPublic.length, "conjunto público deve permanecer mínimo e explícito");
   for (const rpc of expectedPublic) {
