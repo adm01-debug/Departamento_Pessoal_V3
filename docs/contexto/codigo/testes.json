@@ -8308,12 +8308,12 @@
   {
    "arquivo": "src/services/__tests__/backupService.test.ts",
    "tipo": "unit",
-   "linhas": 154,
+   "linhas": 168,
    "testa": [
     "src/services/backupService.ts",
     "src/utils/dateLocal.ts"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "src/services/__tests__/bancoHorasConfigService.test.ts",

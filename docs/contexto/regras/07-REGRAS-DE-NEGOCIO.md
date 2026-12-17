@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55a2c5ec50` · branch `main` · 2026-12-17 10:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4694776470` · branch `main` · 2026-12-17 10:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6136,7 +6136,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12649 testes em 1115 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12651 testes em 1115 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6313,6 +6313,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useActionStateHelper.test.ts` | 18 | useFormActionState · inicializa com o estado fornecido · transiciona para pending durante execução · captura erros lançados pela action … |
 | `src/hooks/__tests__/useNotificacoes.test.ts` | 18 | useNotificacoes · returns empty notificacoes initially · naoLidas count is 0 when all notificacoes are read · naoLidas counts unread notificacoes … |
 | `src/hooks/ferias/__tests__/useProgramacaoFerias.test.ts` | 18 | useProgramacaoFerias · uses ferias-programacao queryKey with ano and filters · is enabled when empresaId is present · returns data from query … |
+| `src/services/__tests__/backupService.test.ts` | 18 | exportarBackupCSV · returns blob, fileName and stats when data is present · fileName includes date from formatDateLocalISO · inclui linhas globais (empresa_id nulo) em vez de descarta-las … |
 | `src/services/__tests__/baseService.test.ts` | 18 | BaseService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · queries page 2 with correct range offset … |
 | `src/services/__tests__/documentUploadService.test.ts` | 18 | documentUploadService · uploadDocumentFile · valida, envia o arquivo pro bucket e devolve o storage_path/meta · o primeiro segmento do path é sempre a empresa … |
 | `src/services/trainingImages/__tests__/briefing.test.ts` | 18 | briefing por assunto · panificação → padaria, fermentação e pães · segurança do trabalho → proteção e ambiente sinalizado · programação/tecnologia → software e ambiente técnico … |
@@ -6345,7 +6346,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/detectorReactDuplicado.test.ts` | 16 | nomeDoModuloReact · reconhece os arquivos servidos pelo Vite para React e ReactDOM · funciona sem query string (URL limpa) · ignora URLs que não são módulos do React … |
 | `src/pages/__tests__/AmbientesDrPage.test.tsx` | 16 | AmbientesDrPage — ambientes e RPO · lista os ambientes com RTO/RPO e o selo de CI · ambiente com RPO estourado aparece em alerta · erro de leitura mostra estado de erro, não lista vazia … |
 | `src/schemas/esocial/__tests__/rubricaValidator.test.ts` | 16 | validarRubricaESocial · returns valid for unknown codigo with correct required fields · errors when codigo is missing · errors when descricao is missing … |
-| `src/services/__tests__/backupService.test.ts` | 16 | exportarBackupCSV · returns blob, fileName and stats when data is present · fileName includes date from formatDateLocalISO · stats.tabelas equals the number of tables passed … |
 | `src/services/__tests__/contabilidadeService.test.ts` | 16 | contabilidadeService.listLancamentos · returns lancamentos ordered by data_lancamento desc · returns empty array when data is null · throws on DB error … |
 | `src/services/__tests__/folhaService.test.ts` | 16 | folhaService.list · returns folhas from supabase · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/intervaloService.test.ts` | 16 | intervaloService.listar · returns intervalos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |

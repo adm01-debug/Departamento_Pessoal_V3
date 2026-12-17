@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(telemetria+backup): erros de query e linhas globais voltam a ser persistidos (#1692)",
    "feat(afastamentos): centraliza motivos numa constante unica (#1676)",
    "fix(teste): alinha a assercao de motivo ao rotulo padronizado (#1714)",
    "chore: remove 6 módulos órfãos de risco e seus testes (#1675)",
-   "feat(colaborador): centraliza estado civil numa constante unica (#1674)",
-   "feat(timeline): liga o Histórico Profissional ao ritmo único de ui/timelineReveal (#1668)"
+   "feat(colaborador): centraliza estado civil numa constante unica (#1674)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

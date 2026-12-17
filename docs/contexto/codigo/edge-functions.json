@@ -633,7 +633,7 @@
    "nome": "backup-automatico",
    "entrada": "supabase/functions/backup-automatico/index.ts",
    "arquivos": 5,
-   "linhas": 624,
+   "linhas": 647,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1553,7 +1553,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1660,
+   "linhas": 1670,
    "verify_jwt": true,
    "metodos": [
     "POST"

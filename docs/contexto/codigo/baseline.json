@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "55a2c5ec50702077e3cece83a8cd2c510cc8c661",
+  "commit": "46947764705614dce7639ea22d1340c904cf6e3d",
   "branch": "main",
-  "data_commit": "2026-12-17T06:47:39-03:00",
+  "data_commit": "2026-12-17T07:27:05-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4694776",
+    "data": "2026-12-17",
+    "assunto": "fix(telemetria+backup): erros de query e linhas globais voltam a ser persistidos (#1692)"
+   },
    {
     "sha": "55a2c5e",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "2692eba",
     "data": "2026-12-14",
     "assunto": "chore(deps): bump react-hook-form (#1594)"
-   },
-   {
-    "sha": "9698b05",
-    "data": "2026-12-14",
-    "assunto": "fix(governanca): guard do perimetro passa a usar o secret dedicado e fecha 292/299 por medicao (#1561)"
    }
   ],
-  "arquivos_mudados_7d": 524,
+  "arquivos_mudados_7d": 528,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 127
+    "mudancas": 128
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 110
+    "mudancas": 109
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -294,7 +294,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/pages/RubricasPage.tsx",
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5292,
   "arquivos_codigo": 2998,
-  "linhas_codigo": 577243,
+  "linhas_codigo": 577307,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1376,7 +1376,7 @@
   },
   "src/services": {
    "arquivos": 239,
-   "linhas": 50633
+   "linhas": 50664
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 331,
-   "linhas": 41018
+   "linhas": 41051
   },
   "supabase/tests": {
    "arquivos": 3,

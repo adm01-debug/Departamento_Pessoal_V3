@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "55a2c5ec50702077e3cece83a8cd2c510cc8c661",
+  "sha": "46947764705614dce7639ea22d1340c904cf6e3d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 10:13 UTC",
+  "generated_at": "2026-12-17 10:28 UTC",
   "files_total": 5310,
   "code_files": 4593,
-  "code_lines": 673758
+  "code_lines": 673822
  },
  "version": "1.3.2",
- "facts_hash": "4f61f9c641231a40",
+ "facts_hash": "0bc479717090afce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -113351,7 +113351,7 @@
   {
    "module": "src/services",
    "files": 239,
-   "lines": 50633,
+   "lines": 50664,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -114064,7 +114064,7 @@
   {
    "module": "supabase/functions",
    "files": 331,
-   "lines": 41018,
+   "lines": 41051,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -224280,6 +224280,14 @@
    {
     "file": "src/services/__tests__/backupService.test.ts",
     "name": "fileName includes date from formatDateLocalISO"
+   },
+   {
+    "file": "src/services/__tests__/backupService.test.ts",
+    "name": "inclui linhas globais (empresa_id nulo) em vez de descarta-las"
+   },
+   {
+    "file": "src/services/__tests__/backupService.test.ts",
+    "name": "exporta tabelas de folha que estavam fora do recorte"
    },
    {
     "file": "src/services/__tests__/backupService.test.ts",
@@ -363576,7 +363584,7 @@
   },
   "src/services/backupService.ts": {
    "path": "src/services/backupService.ts",
-   "lines": 195,
+   "lines": 212,
    "exports": [
     "interface BackupRecord",
     "function exportarBackupCSV",
@@ -369732,12 +369740,14 @@
   },
   "src/services/__tests__/backupService.test.ts": {
    "path": "src/services/__tests__/backupService.test.ts",
-   "lines": 154,
+   "lines": 168,
    "is_test": true,
    "tests": [
     "exportarBackupCSV",
     "returns blob, fileName and stats when data is present",
     "fileName includes date from formatDateLocalISO",
+    "inclui linhas globais (empresa_id nulo) em vez de descarta-las",
+    "exporta tabelas de folha que estavam fora do recorte",
     "stats.tabelas equals the number of tables passed",
     "stats.registros counts total records across all tables",
     "CSV blob content type is text/csv;charset=utf-8;",
@@ -381611,7 +381621,7 @@
   },
   "supabase/functions/backup-automatico/index.ts": {
    "path": "supabase/functions/backup-automatico/index.ts",
-   "lines": 413,
+   "lines": 436,
    "tables": [
     {
      "table": "audit_log",
@@ -384763,7 +384773,7 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 819,
+   "lines": 829,
    "tables": [
     {
      "table": "query_telemetry",
@@ -397719,10 +397729,22 @@
   }
  },
  "git": {
-  "sha": "55a2c5ec50702077e3cece83a8cd2c510cc8c661",
+  "sha": "46947764705614dce7639ea22d1340c904cf6e3d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4694776",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(telemetria+backup): erros de query e linhas globais voltam a ser persistidos (#1692)",
+    "files": [
+     "src/services/__tests__/backupService.test.ts",
+     "src/services/backupService.ts",
+     "supabase/functions/backup-automatico/index.ts",
+     "supabase/functions/external-db-bridge/index.ts"
+    ]
+   },
    {
     "sha": "55a2c5e",
     "date": "2026-12-17",
@@ -398040,21 +398062,6 @@
      "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
      "src/utils/esocialEventosSST.ts"
     ]
-   },
-   {
-    "sha": "56dd451",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(lgpd): tela da retencao automatica do log de auditoria (#1575)",
-    "files": [
-     "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
-     "src/components/lgpd/__tests__/RetencaoAuditoriaPanel.test.tsx",
-     "src/pages/LGPDPage.tsx",
-     "src/services/edgeFunctionsService.ts",
-     "supabase/config.toml",
-     "supabase/functions/admin-retencao-auditoria/contract_test.ts",
-     "supabase/functions/admin-retencao-auditoria/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -398077,6 +398084,22 @@
    [
     "scripts/.bundle-budget.json",
     2
+   ],
+   [
+    "src/services/__tests__/backupService.test.ts",
+    1
+   ],
+   [
+    "src/services/backupService.ts",
+    1
+   ],
+   [
+    "supabase/functions/backup-automatico/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/external-db-bridge/index.ts",
+    1
    ],
    [
     "src/components/__tests__/AfastamentoForm.test.tsx",
@@ -398120,22 +398143,6 @@
    ],
    [
     "src/calculators/folhaCompleta.ts",
-    1
-   ],
-   [
-    "src/calculators/index.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    1
-   ],
-   [
-    "src/components/ferias/FeriasSaldoReport.tsx",
-    1
-   ],
-   [
-    "src/components/ferias/index.ts",
     1
    ]
   ]
