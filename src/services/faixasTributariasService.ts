@@ -21,13 +21,39 @@ import {
 } from '@/calculators/impostos';
 import { getINSSTable, getIRRFTable } from './dominioService';
 import { loggerService } from './loggerService';
+import { supabase } from '@/integrations/supabase/client';
 
 type TabelaINSS = Parameters<typeof publicarFaixasDoBanco>[0];
 type TabelaIRRF = Parameters<typeof publicarFaixasDoBanco>[1];
 
-/** Exercícios publicados pelo RH, do mais novo para o mais antigo. */
+/**
+ * Exercícios a consultar, do mais novo para o mais antigo: os que o código já
+ * homologa, mais o corrente e o seguinte — que é onde o RH publica antes de o
+ * código ser recompilado. Sem eles, um exercício novo no banco nunca seria lido.
+ */
 function anosDisponiveis(anos: number[]): number[] {
-  return [...new Set(anos)].filter((a) => Number.isFinite(a)).sort((a, b) => b - a);
+  const atual = new Date().getFullYear();
+  return [...new Set([...anos, atual, atual + 1])]
+    .filter((a) => Number.isFinite(a))
+    .sort((a, b) => b - a);
+}
+
+/**
+ * Desconto simplificado do exercício. O banco não guarda esse valor (é regra da
+ * Receita, não faixa); quando o ano é novo, vale o do exercício homologado mais
+ * recente anterior a ele — é assim que a lei migra até ser reeditada.
+ */
+function simplificadoPara(ano: number): number {
+  const direto = IRRF_POR_ANO[ano]?.simplificado;
+  if (direto !== undefined) return direto;
+
+  const anteriores = Object.keys(IRRF_POR_ANO)
+    .map(Number)
+    .filter((a) => a <= ano)
+    .sort((a, b) => b - a);
+
+  const referencia = anteriores[0] ?? Math.max(...Object.keys(IRRF_POR_ANO).map(Number));
+  return IRRF_POR_ANO[referencia].simplificado;
 }
 
 /**
@@ -63,8 +89,7 @@ export async function carregarFaixasDoBanco(): Promise<{
   try {
     for (const ano of anosDisponiveis(Object.keys(IRRF_POR_ANO).map(Number))) {
       const linhas = await getIRRFTable(ano);
-      const simplificado = IRRF_POR_ANO[ano]?.simplificado;
-      const tabela = irrfDoBanco(linhas, simplificado);
+      const tabela = irrfDoBanco(linhas, simplificadoPara(ano));
       if (tabela) {
         irrf[ano] = tabela;
         publicados.irrf.push(ano);
@@ -80,6 +105,34 @@ export async function carregarFaixasDoBanco(): Promise<{
   );
 
   return publicados;
+}
+
+let instalado = false;
+
+/**
+ * Liga a carga das faixas ao ciclo de vida do app: roda uma vez por sessão
+ * autenticada. A edge `tabelas-dominio` exige sessão, então carregar antes do
+ * login só produziria um 401 — por isso o gatilho é a sessão, não o boot puro.
+ *
+ * Idempotente: chamadas repetidas (StrictMode, remontagem) não reassinam.
+ */
+export function instalarFaixasTributarias(): void {
+  if (instalado) return;
+  instalado = true;
+
+  const carregar = () => {
+    void carregarFaixasDoBanco().catch(() => {
+      /* falha já logada dentro do serviço: cálculo segue com a constante */
+    });
+  };
+
+  void supabase.auth.getSession().then(({ data }) => {
+    if (data.session) carregar();
+  });
+
+  supabase.auth.onAuthStateChange((evento, sessao) => {
+    if (evento === 'SIGNED_IN' && sessao) carregar();
+  });
 }
 
 /** Só para teste: volta o cálculo a usar exclusivamente as constantes. */

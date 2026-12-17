@@ -58,15 +58,15 @@ export function limparFaixasDoBanco(): void {
 }
 
 interface FaixaINSSBanco {
-  limite: number;
+  limite?: number | null;
   aliquota: number;
   teto?: number | null;
 }
 
 interface FaixaIRRFBanco {
-  limite: number | null;
+  limite?: number | null;
   aliquota: number;
-  deducao: number | null;
+  deducao?: number | null;
 }
 
 /**
@@ -78,7 +78,10 @@ export function inssDoBanco(linhas: FaixaINSSBanco[]): {
   faixas: typeof FAIXAS_INSS_2026;
   teto: number;
 } | null {
-  const validas = linhas.filter((l) => Number.isFinite(l.limite) && l.limite > 0);
+  const validas = linhas.filter(
+    (l): l is FaixaINSSBanco & { limite: number } =>
+      Number.isFinite(l.limite as number) && (l.limite as number) > 0,
+  );
   if (validas.length === 0) return null;
 
   const faixas = validas
