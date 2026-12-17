@@ -15,6 +15,18 @@ export const ALIQUOTA_ENCARGOS_PROVISAO = 0.348;
 /** Terço constitucional de férias. */
 const TERCO_CONSTITUCIONAL = 1 / 3;
 
+/** Linha de `provisoes_folha` já com o nome do colaborador resolvido para a tela. */
+export interface ProvisaoListada {
+  id: string;
+  colaborador_id: string;
+  colaborador_nome: string;
+  competencia: string;
+  valor_13_salario: number;
+  valor_ferias: number;
+  encargos_provisao: number;
+  valor_total: number;
+}
+
 export interface ProvisaoCalculada {
   empresa_id: string;
   colaborador_id: string;
@@ -48,6 +60,47 @@ export function calcularProvisaoColaborador(
 }
 
 export const provisoesService = {
+  /**
+   * Lê as provisões já persistidas da competência e resolve o nome do colaborador.
+   * O nome não está em `provisoes_folha`: vem da RPC `rpc_colaboradores_rh`, a mesma
+   * fonte usada no cálculo, para não depender de join sob RLS.
+   */
+  async listarProvisoes(empresaId: string, competencia: string): Promise<ProvisaoListada[]> {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    if (!competencia) throw new Error('competência obrigatória');
+
+    const { data: linhas, error } = await supabase
+      .from('provisoes_folha')
+      .select('id, colaborador_id, competencia, valor_13_salario, valor_ferias, encargos_provisao, valor_total')
+      .eq('empresa_id', empresaId)
+      .eq('competencia', competencia);
+    if (error) throw error;
+    if (!linhas || linhas.length === 0) return [];
+
+    const { data: rh, error: rhError } = await supabase.rpc('rpc_colaboradores_rh', {
+      _empresa_id: empresaId,
+    });
+    if (rhError) throw rhError;
+
+    const nomes = new Map<string, string>();
+    for (const c of (rh ?? []) as Array<Record<string, unknown>>) {
+      if (c.id) nomes.set(String(c.id), String(c.nome_completo ?? c.nome ?? ''));
+    }
+
+    return linhas
+      .map((l) => ({
+        id: String(l.id),
+        colaborador_id: String(l.colaborador_id),
+        colaborador_nome: nomes.get(String(l.colaborador_id)) || 'Colaborador não identificado',
+        competencia: String(l.competencia),
+        valor_13_salario: Number(l.valor_13_salario ?? 0),
+        valor_ferias: Number(l.valor_ferias ?? 0),
+        encargos_provisao: Number(l.encargos_provisao ?? 0),
+        valor_total: Number(l.valor_total ?? 0),
+      }))
+      .sort((a, b) => a.colaborador_nome.localeCompare(b.colaborador_nome, 'pt-BR'));
+  },
+
   /**
    * Calcula e persiste as provisões de todos os colaboradores ativos da empresa.
    * Retorna `undefined` quando a consulta não retorna registros (falha/erro de leitura)
@@ -86,3 +139,21 @@ export const provisoesService = {
     return true;
   },
 };
+
+/** Soma as colunas da competência para o rodapé contábil da tela. */
+export function totalizarProvisoes(linhas: ProvisaoListada[]): {
+  valor_13_salario: number;
+  valor_ferias: number;
+  encargos_provisao: number;
+  valor_total: number;
+} {
+  return linhas.reduce(
+    (acc, l) => ({
+      valor_13_salario: round2(acc.valor_13_salario + l.valor_13_salario),
+      valor_ferias: round2(acc.valor_ferias + l.valor_ferias),
+      encargos_provisao: round2(acc.encargos_provisao + l.encargos_provisao),
+      valor_total: round2(acc.valor_total + l.valor_total),
+    }),
+    { valor_13_salario: 0, valor_ferias: 0, encargos_provisao: 0, valor_total: 0 }
+  );
+}

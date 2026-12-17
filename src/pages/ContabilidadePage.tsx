@@ -3,7 +3,7 @@ import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { BookOpen, History, Download, Zap, RefreshCcw, Table as TableIcon, Loader2 } from 'lucide-react';
+import { BookOpen, History, Download, Zap, RefreshCcw, Table as TableIcon, Loader2, Calculator } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { formatDate } from '@/utils/format';
 import { loggerService } from '@/services/loggerService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
+import { ProvisoesTab } from '@/components/contabilidade/ProvisoesTab';
 export default function ContabilidadePage() {
   const { empresaAtual } = useEmpresas();
   /** Espelha `contabil_lancamentos` (campos opcionais = nem sempre projetados) */
@@ -219,9 +220,10 @@ export default function ContabilidadePage() {
           </div>
 
           <Tabs defaultValue="lancamentos" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 max-w-[400px] mb-4">
+            <TabsList className="grid w-full grid-cols-3 max-w-[600px] mb-4">
               <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
               <TabsTrigger value="plano">Plano de Contas</TabsTrigger>
+              <TabsTrigger value="provisoes">Provisões</TabsTrigger>
             </TabsList>
 
             <TabsContent value="lancamentos">
@@ -335,6 +337,23 @@ export default function ContabilidadePage() {
                       ))}
                     </TableBody>
                   </Table>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="provisoes">
+              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+                <CardHeader>
+                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <Calculator className="h-4 w-4 text-primary" /> Provisões de 13º e Férias
+                  </CardTitle>
+                  <CardDescription>
+                    1/12 do salário base por mês (13º) e 1/12 acrescido do terço constitucional (férias), com encargos
+                    patronais de 34,8%.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ProvisoesTab empresaId={empresaId} />
                 </CardContent>
               </Card>
             </TabsContent>
