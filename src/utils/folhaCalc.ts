@@ -1,6 +1,6 @@
 import { Decimal } from 'decimal.js';
 import { calcularINSS as _inss, calcularIRRF as _irrf, calcularFGTS as _fgts } from '@/calculators/impostos';
-import { calcularHorasExtras, calcularDSR, calcular13Salario, calcularAdicionalNoturno } from '@/calculators';
+import { calcularHorasExtras, calcularDSR, calcular13Salario } from '@/calculators';
 import { FAIXAS_INSS_2026, FAIXAS_IRRF_2026, DEDUCAO_DEPENDENTE_IRRF } from '@/calculators/tabelas';
 
 // Configure Decimal for financial precision
@@ -39,9 +39,6 @@ export interface CalculoParams {
   horasExtras50?: number;
   horasExtras100?: number;
   horasNoturnas?: number;
-  // Percentual do adicional noturno (CLT art. 73 fixa 20%; CCT pode elevar a
-  // 30/40%). Ausente = 20%, que preserva o resultado das competências já pagas.
-  percentualNoturno?: number;
   meses13?: number;
   parcela13?: 1 | 2;
   jornada?: number;
@@ -122,7 +119,6 @@ export const folhaCalc = {
       horasExtras50 = 0,
       horasExtras100 = 0,
       horasNoturnas = 0,
-      percentualNoturno = 20,
       meses13 = 0,
       parcela13,
       jornada = 220,
@@ -150,11 +146,16 @@ export const folhaCalc = {
 
     const totalHE = new Decimal(valorHE50).plus(valorHE100).toNumber();
 
-    // 2b. Adicional noturno (CLT art. 73) — horas trabalhadas 22h–05h.
-    // Uma única fórmula no projeto: delega para `calcularAdicionalNoturno`
-    // (que já aplica a hora noturna reduzida, 60/52.5) em vez de manter aqui
-    // uma cópia com o percentual travado em 20% e ignorar a CCT.
-    const valorNoturno = calcularAdicionalNoturno(salarioBase, horasNoturnas, jornada, percentualNoturno);
+    // 2b. Adicional noturno 20% (CLT art. 73) — horas trabalhadas 22h–05h.
+    // Hora noturna é reduzida: 52min30s por hora → cada hora civil noturna
+    // vale 60/52.5 horas para pagamento.
+    const valorNoturno = new Decimal(salarioBase)
+      .div(jornada)
+      .times(horasNoturnas)
+      .times(60 / 52.5)
+      .times(0.2)
+      .toDecimalPlaces(2)
+      .toNumber();
     if (valorNoturno > 0)
       detalheEventos.push({
         codigo: '1004',
