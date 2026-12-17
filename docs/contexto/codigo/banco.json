@@ -66773,6 +66773,11 @@
    "usada_em": 2
   },
   {
+   "nome": "get_audit_trail_by_user",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_company_rh_recipient_emails",
    "definida": true,
    "usada_em": 1

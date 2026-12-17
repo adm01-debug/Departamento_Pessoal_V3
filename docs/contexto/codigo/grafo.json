@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1840,
- "arestas": 8332,
+ "nos": 1842,
+ "arestas": 8341,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 330
+   "importado_por": 331
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 324
+   "importado_por": 325
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 274
+   "importado_por": 275
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 165
+   "importado_por": 166
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 142
+   "importado_por": 143
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 138
+   "importado_por": 139
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -250,13 +250,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 68,
+   "depende_de": 69,
    "importado_por": 1
   },
   {
    "modulo": "components/ui",
    "depende_de": 7,
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "modulo": "utils",
@@ -276,7 +276,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 4,
-   "importado_por": 50
+   "importado_por": 51
   },
   {
    "modulo": "lib",

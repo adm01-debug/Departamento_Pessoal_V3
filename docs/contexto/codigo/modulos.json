@@ -989,6 +989,60 @@
    ]
   },
   {
+   "modulo": "components/auditoria",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 327,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
+   "rpcs": [
+    "get_audit_trail_by_user",
+    "log_frontend_error"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": [
+     "get_audit_trail_by_user"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "integrations/supabase"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react"
+   ]
+  },
+  {
    "modulo": "components/auth",
    "arquivos": 2,
    "testes": 0,
@@ -8390,6 +8444,7 @@
     "components/admissao",
     "components/admissoes",
     "components/afastamentos",
+    "components/auditoria",
     "components/auth",
     "components/avaliacao",
     "components/banco-horas",
@@ -10225,6 +10280,7 @@
     "components/admin",
     "components/admissoes",
     "components/afastamentos",
+    "components/auditoria",
     "components/avaliacao",
     "components/beneficios",
     "components/clinicas",
@@ -10498,7 +10554,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54566,
+   "linhas": 54575,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11415,6 +11471,7 @@
     "gerar_token_coletor_ponto",
     "get_admissao_por_token",
     "get_audit_trail",
+    "get_audit_trail_by_user",
     "get_cron_jobs_health",
     "get_dlq_stats",
     "get_empresa_admin_ids",
@@ -11700,6 +11757,7 @@
     "components/admissao",
     "components/admissoes",
     "components/afastamentos",
+    "components/auditoria",
     "components/avaliacao",
     "components/banco-horas",
     "components/beneficios",

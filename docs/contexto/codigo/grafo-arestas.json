@@ -623,6 +623,15 @@
   "src/components/animate-ui/primitives/effects/highlight.tsx": [
    "src/lib/utils.ts"
   ],
+  "src/components/auditoria/AtividadeUsuarioPanel.tsx": [
+   "src/components/auditoria/atividadeUsuario.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/auth/LoginForm.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -7305,6 +7314,8 @@
   ],
   "src/pages/AuditoriaPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/auditoria/AtividadeUsuarioPanel.tsx",
+   "src/components/auditoria/atividadeUsuario.ts",
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

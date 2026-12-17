@@ -3056,6 +3056,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "get_audit_trail",
+    "get_audit_trail_by_user",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -3119,7 +3120,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,

@@ -515,7 +515,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "auth-gov-br",
@@ -1553,7 +1553,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1687,
+   "linhas": 1692,
    "verify_jwt": true,
    "metodos": [
     "POST"

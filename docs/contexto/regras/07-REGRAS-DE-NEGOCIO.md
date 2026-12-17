@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de8e09961a` · branch `main` · 2026-12-17 12:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b6bb678bc` · branch `main` · 2026-12-17 12:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5124,6 +5124,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `JANELA_RISCO_DIAS` | `3` | `src/components/admissoes/onboardingDerivacoes.ts` |
 | `ORDEM_ONBOARDING_PADRAO` | `'criticos'` | `src/components/admissoes/onboardingDerivacoes.ts` |
 | `MAX_FILE_SIZE` | `10` | `src/components/afastamentos/AfastamentoDocumentManager.tsx` |
+| `CONTADORES` | `'grid grid-cols-2 gap-3 sm:grid-cols-4'` | `src/components/auditoria/AtividadeUsuarioPanel.tsx` |
+| `LIMITE_ATIVIDADE_USUARIO` | `300` | `src/components/auditoria/atividadeUsuario.ts` |
 | `DONUT_PX` | `140` | `src/components/avaliacao/AnaliticosDesempenho.tsx` |
 | `ANIM_DONUT_MS` | `1400` | `src/components/avaliacao/AnaliticosDesempenho.tsx` |
 | `ANIM_LEGENDA_MS` | `550` | `src/components/avaliacao/AnaliticosDesempenho.tsx` |
@@ -5362,9 +5364,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ESCALA_TRIAGEM_INICIAL` | `0.65` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `DURACAO_TRIAGEM_S` | `0.45` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +450 linhas — lista completa em `context.json` | | |
+| … +452 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6139,7 +6139,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12695 testes em 1119 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12709 testes em 1120 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6386,6 +6386,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/PontoCardsMotion.test.tsx` | 14 | crescimento das barras verticais (referência:  · os números são os mesmos do simulador (900 ms / 100 ms / ease-in-out senoidal) · a curva é senoidal, limitada a 0–1 e termina exatamente em 1 · a cascata soma uma barra por intervalo (7 dias = 1,5 s) … |
 | `src/components/__tests__/destinosDossie.test.ts` | 14 | destinoPendencia · ajuste de ponto vai para Jornada > Ponto · onboarding atrasado vai para Profissional > Desenvolvimento, não Trabalho · ASO vencido fica no dossiê, em Profissional > ASO … |
 | `src/components/__tests__/trilhaReveal.test.ts` | 14 | trilhaReveal — preset do Organograma · reusa curva e deslocamento do Organograma (só o ritmo é local) · usa a calibração local de ritmo (700ms por bloco, 150ms de passo) · o passo é menor que a duração: há SOBREPOSIÇÃO entre os eventos … |
+| `src/components/auditoria/__tests__/AtividadeUsuarioPanel.test.tsx` | 14 | atividadeUsuario — regras puras · colapsa o mesmo fato gravado em mais de uma tabela de log · mantém separados fatos com data, registro ou ação diferentes · conta ações e entidades distintas já consolidadas … |
 | `src/components/colaborador-detalhes/__tests__/SSTResumoTab.test.tsx` | 14 | SSTResumoTab · mostra skeleton enquanto qualquer consulta carrega, sem estado vazio · sem nenhum registro mostra o vazio honesto, não conformidade · consulta ainda não resolvida (hook desabilitado) não vira  … |
 | `src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx` | 14 | validarCandidato · exige nome · recusa e-mail inválido · exige 11 dígitos no CPF … |
 | `src/components/recrutamento/__tests__/vagasComum.test.ts` | 14 | vagasComum — contadores, identidade e datas · conta todas/abertas/fechadas pelos status reais · resolve a identidade por departamento e especialidade de dados · preserva YYYY-MM-DD no fuso local e retorna null para data inválida … |
@@ -6442,8 +6443,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/FolhaESocialSync.test.tsx` | 12 | FolhaESocialSync · renders Integração eSocial title · renders refresh button · renders Progresso Geral de Transmissão label … |
 | `src/components/__tests__/MedidasDisciplinares.test.tsx` | 12 | MedidasKPIs · renders Total Registros label · renders all KPI labels · renders stat values … |
 | `src/components/__tests__/MedidasTable.test.tsx` | 12 | MedidasTable · renders table column header Colaborador · renders table column header Tipo · renders table column header Status … |
-| `src/components/__tests__/NovoDepartamentoDialog.test.tsx` | 12 | NovoDepartamentoDialog · renders Novo Departamento title when no departamento prop · renders Editar Departamento title when departamento provided · renders description text … |
-| … +819 linhas — lista completa em `context.json` | | |
+| … +820 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6655,6 +6655,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 2. Validação de Tipo MIME | `src/components/afastamentos/AfastamentoDocumentManager.tsx` |
 | Atenção: Mesma doença (CID) em 60 dias soma-se para o limite de 15 dias. | `src/components/afastamentos/AfastamentoForm.tsx` |
 | rolável esse desconto é somado DE NOVO pelo scroll nativo (o | `src/components/animate-ui/primitives/effects/highlight.tsx` |
+| se encaixa recebe ERRO de permissão, não lista vazia — e o painel separa os | `src/components/auditoria/AtividadeUsuarioPanel.tsx` |
+| dois casos, porque "nenhuma atividade" e "você não pode ver isso" não podem | `src/components/auditoria/AtividadeUsuarioPanel.tsx` |
+| * Teto de linhas pedidas à RPC (a RPC aplica LIMIT antes da deduplicação). */ | `src/components/auditoria/atividadeUsuario.ts` |
 | (metas/PDIs com prazo vencido e ainda não concluídos, ou feedbacks com | `src/components/avaliacao/AlertasDesempenho.tsx` |
 | `AnimatedNumber` é alterado: este card apenas não delega mais o disparo. | `src/components/avaliacao/AnaliticosDesempenho.tsx` |
 | fica só o glifo, na cor da sua família (`corIcone` é apenas a cor agora) e um | `src/components/avaliacao/AnaliticosDesempenho.tsx` |
@@ -6818,7 +6821,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | partir de qualquer tela (formulário de feedback, ações de status, validação | `src/components/avaliacao/escritaOperacional.ts` |
 | • não decide permissão (papel/empresa são validados no banco); | `src/components/avaliacao/escritaOperacional.ts` |
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
-| Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
-| depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| regra recusaria — e, quando recusa, o controle permanece VISÍVEL e | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1472 linhas — lista completa em `context.json` | |
+| … +1475 linhas — lista completa em `context.json` | |

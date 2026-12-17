@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de8e09961ac9880e984fe23e8ab24e7c11ec81b5",
+  "commit": "9b6bb678bc42e45d59691957c97291c8824dccb9",
   "branch": "main",
-  "data_commit": "2026-12-17T09:03:14-03:00",
+  "data_commit": "2026-12-17T09:26:57-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9b6bb67",
+    "data": "2026-12-17",
+    "assunto": "feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)"
+   },
    {
     "sha": "de8e099",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "2656c4a",
     "data": "2026-12-14",
     "assunto": "fix(teste): mock de paginacao em avaliacaoAprovacaoService (#1613)"
-   },
-   {
-    "sha": "4fda335",
-    "data": "2026-12-14",
-    "assunto": "feat(ux): porta de entrada para notificacoes e backup (#1612)"
    }
   ],
-  "arquivos_mudados_7d": 541,
+  "arquivos_mudados_7d": 545,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 86
+    "mudancas": 83
    },
    {
     "pasta": "src/components/recrutamento",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -222,6 +222,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
     "mudancas": 7
    },
@@ -231,10 +235,6 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 7
    },
    {
@@ -251,10 +251,6 @@
    },
    {
     "arquivo": "src/pages/LGPDPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 6
    },
    {
@@ -294,6 +290,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 5
+   },
+   {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 5
    }
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5303,
-  "arquivos_codigo": 3007,
-  "linhas_codigo": 578376,
+  "arquivos_total": 5306,
+  "arquivos_codigo": 3010,
+  "linhas_codigo": 578915,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
-  "modulos": 99,
-  "componentes": 759,
+  "modulos": 100,
+  "componentes": 760,
   "hooks": 156,
   "edge_functions": 78,
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1169,
+  "testes": 1170,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 453
@@ -1327,8 +1327,8 @@
    "linhas": 2478
   },
   "src/components": {
-   "arquivos": 1315,
-   "linhas": 253574
+   "arquivos": 1318,
+   "linhas": 254097
   },
   "src/constants": {
    "arquivos": 11,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64766
+   "linhas": 64775
   },
   "src/providers": {
    "arquivos": 6,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 331,
-   "linhas": 41070
+   "linhas": 41077
   },
   "supabase/tests": {
    "arquivos": 3,
