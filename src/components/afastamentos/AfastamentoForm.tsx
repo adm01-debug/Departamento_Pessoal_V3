@@ -37,6 +37,7 @@ import {
   CommandSeparator,
 } from '@/components/ui/command';
 import { cn } from '@/lib/utils';
+import { TIPOS_AFASTAMENTO } from '@/constants/tiposAfastamento';
 const schema = z.object({
   colaborador_id: z.string().min(1, 'Colaborador é obrigatório'),
   tipo: z.string().min(1, 'Tipo é obrigatório'),
@@ -247,18 +248,11 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
               <SelectValue placeholder="Selecione o motivo" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="doenca">Doença</SelectItem>
-              <SelectItem value="acidente_trabalho">Acidente de Trabalho</SelectItem>
-              <SelectItem value="acidente_trajeto">Acidente de Trajeto</SelectItem>
-              <SelectItem value="licenca_maternidade">Licença Maternidade</SelectItem>
-              <SelectItem value="licenca_paternidade">Licença Paternidade</SelectItem>
-              <SelectItem value="licenca_casamento">Licença Casamento</SelectItem>
-              <SelectItem value="licenca_obito">Licença Óbito</SelectItem>
-              <SelectItem value="licenca_nao_remunerada">Licença Não Remunerada</SelectItem>
-              <SelectItem value="servico_militar">Serviço Militar</SelectItem>
-              <SelectItem value="mandato_sindical">Mandato Sindical</SelectItem>
-              <SelectItem value="suspensao_disciplinar">Suspensão Disciplinar</SelectItem>
-              <SelectItem value="outros">Outros</SelectItem>
+              {TIPOS_AFASTAMENTO.map((t) => (
+                <SelectItem key={t.valor} value={t.valor}>
+                  {t.rotulo}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           {errors.tipo && <p className="text-xs text-destructive">{errors.tipo.message as string}</p>}
