@@ -174,7 +174,9 @@ describe('useMedidasAnalytics', () => {
     });
     chainMedidas = makeChain({ data: [linha({ id: 'm1' }), linha({ id: 'm2', status_workflow: 'rascunho' })] });
     fromMock.mockImplementation((tabela: string) =>
-      tabela === 'colaboradores' ? makeChain({ data: [{ id: 'ges-1', nome_completo: 'Carla Dias' }] }) : chainMedidas
+      tabela === 'colaboradores' || tabela === 'colaboradores_publicos'
+        ? makeChain({ data: [{ id: 'ges-1', nome_completo: 'Carla Dias' }] })
+        : chainMedidas
     );
   });
 
@@ -209,6 +211,9 @@ describe('useMedidasAnalytics', () => {
     expect(result.current.aplicado?.resumo.total_medidas).toBe(1);
     expect(result.current.registrado?.resumo.total_medidas).toBe(9);
     expect(result.current.aplicado?.porColaborador[0].gestor_nome).toBe('Carla Dias');
+    // QA-153: o nome sai da view de diretório; a tabela com CPF/salário não é lida só para nomear.
+    expect(fromMock).toHaveBeenCalledWith('colaboradores_publicos');
+    expect(fromMock).not.toHaveBeenCalledWith('colaboradores');
   });
 
   it('não consulta nada com período invertido', async () => {

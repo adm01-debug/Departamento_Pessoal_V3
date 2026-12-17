@@ -8,7 +8,7 @@ describe('RUBRICAS_PADRAO', () => {
   });
 
   it('has no duplicate codigos', () => {
-    const codigos = RUBRICAS_PADRAO.map(r => r.codigo);
+    const codigos = RUBRICAS_PADRAO.map((r) => r.codigo);
     expect(new Set(codigos).size).toBe(codigos.length);
   });
 
@@ -25,7 +25,7 @@ describe('RUBRICAS_PADRAO', () => {
   });
 
   it('has salary base rubrica (1000)', () => {
-    const base = RUBRICAS_PADRAO.find(r => r.codigo === '1000');
+    const base = RUBRICAS_PADRAO.find((r) => r.codigo === '1000');
     expect(base).toBeDefined();
     expect(base?.tipo).toBe('provento');
     expect(base?.incide_inss).toBe(true);
@@ -34,7 +34,7 @@ describe('RUBRICAS_PADRAO', () => {
   });
 
   it('has INSS discount rubrica (5000) with no incidence flags', () => {
-    const inss = RUBRICAS_PADRAO.find(r => r.codigo === '5000');
+    const inss = RUBRICAS_PADRAO.find((r) => r.codigo === '5000');
     expect(inss).toBeDefined();
     expect(inss?.tipo).toBe('desconto');
     expect(inss?.incide_inss).toBe(false);
@@ -43,7 +43,7 @@ describe('RUBRICAS_PADRAO', () => {
   });
 
   it('Salário Família (1007) has no incidence (isenção legal)', () => {
-    const sf = RUBRICAS_PADRAO.find(r => r.codigo === '1007');
+    const sf = RUBRICAS_PADRAO.find((r) => r.codigo === '1007');
     expect(sf).toBeDefined();
     expect(sf?.incide_inss).toBe(false);
     expect(sf?.incide_irrf).toBe(false);
@@ -51,13 +51,13 @@ describe('RUBRICAS_PADRAO', () => {
   });
 
   it('FGTS informativa (7000) has tipo informativa', () => {
-    const fgts = RUBRICAS_PADRAO.find(r => r.codigo === '7000');
+    const fgts = RUBRICAS_PADRAO.find((r) => r.codigo === '7000');
     expect(fgts).toBeDefined();
     expect(fgts?.tipo).toBe('informativa');
   });
 
   it('desconto rubrics have tipo = desconto', () => {
-    const descontos = RUBRICAS_PADRAO.filter(r => r.codigo.startsWith('5'));
+    const descontos = RUBRICAS_PADRAO.filter((r) => r.codigo.startsWith('5'));
     expect(descontos.length).toBeGreaterThan(0);
     for (const d of descontos) {
       expect(d.tipo).toBe('desconto');
@@ -65,9 +65,35 @@ describe('RUBRICAS_PADRAO', () => {
   });
 
   it('all proventos have codigo starting with 1', () => {
-    const proventos = RUBRICAS_PADRAO.filter(r => r.tipo === 'provento');
+    const proventos = RUBRICAS_PADRAO.filter((r) => r.tipo === 'provento');
     for (const p of proventos) {
       expect(p.codigo).toMatch(/^1/);
     }
+  });
+
+  it('todo codigo emitido pelos motores de folha existe no catalogo padrao', () => {
+    // Codigos literais em supabase/functions/calcular-folha/index.ts e
+    // src/services/folha/calculoLoteService.ts, e os resolvidos por
+    // gerar_rubricas_ferias no banco. Se um motor passar a emitir codigo novo
+    // sem entrada aqui, o validador do eSocial para de checar incidencia.
+    const emitidosPelosMotores = [
+      '1010',
+      '1050',
+      '1051',
+      '1052',
+      '1053',
+      '1054',
+      '1055',
+      '1056',
+      '5005',
+      '5010',
+      '5015',
+      '5016',
+      '5017',
+      '5020',
+      '5099',
+    ];
+    const semEntrada = emitidosPelosMotores.filter((codigo) => !RUBRICAS_PADRAO.some((r) => r.codigo === codigo));
+    expect(semEntrada).toEqual([]);
   });
 });
