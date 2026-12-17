@@ -92,8 +92,7 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
     const padrao = folhaCalc.processar(2200, params);
     const cct = folhaCalc.processar(2200, { ...params, percentualNoturno: 30 });
 
-    const valor = (r: typeof padrao) =>
-      r.detalheEventos!.find((e) => e.codigo === '1004')!.valor;
+    const valor = (r: typeof padrao) => r.detalheEventos!.find((e) => e.codigo === '1004')!.valor;
 
     expect(valor(padrao)).toBeCloseTo(22.86, 2);
     // Mesmas horas, metade do percentual a mais na hora → 22,86 * 1,5 = 34,29
