@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4916f1ebc7` · branch `main` · 2026-12-17 11:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a07d2945b4` · branch `main` · 2026-12-17 11:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5364,7 +5364,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DURACAO_TRIAGEM_S` | `0.45` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +448 linhas — lista completa em `context.json` | | |
+| … +450 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5416,6 +5416,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const DIA_MS = 24 * 60 * 60 * 1000;` | `src/components/recrutamento/analyticsComum.ts` |
 | `const DIA_MS = 24 * 60 * 60 * 1000;` | `src/components/recrutamento/analyticsFiltros.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/seguranca/PolicyAuditPanel.tsx` |
+| `staleTime: 5 * 60 * 1000,` | `src/components/seguranca/SaudeSistemaPanel.tsx` |
 | `return Math.max(0, ms / (1000 * 60 * 60 * 24 * 30.4));` | `src/components/sst/SSTEPIsTab.tsx` |
 | `const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);` | `src/components/sst/SSTExamesTab.tsx` |
 | `onClick={() => setMes((atual) => addMonths(atual, 1))}` | `src/components/treinamentos/CalendarioTurmasDialog.tsx` |
@@ -6136,7 +6137,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12651 testes em 1115 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12663 testes em 1116 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6440,7 +6441,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/NovoDepartamentoDialog.test.tsx` | 12 | NovoDepartamentoDialog · renders Novo Departamento title when no departamento prop · renders Editar Departamento title when departamento provided · renders description text … |
 | `src/components/__tests__/NovoDesligamentoDialog.test.tsx` | 12 | NovoDesligamentoDialog · renders Novo Desligamento title · renders dialog description · renders Colaborador * label … |
 | `src/components/__tests__/RelogiosPanel.test.tsx` | 12 | statusColetor · classifica online, atrasado, nunca e revogado · RelogiosPanel · mostra carregando e depois a lista de coletores com status … |
-| … +815 linhas — lista completa em `context.json` | | |
+| … +816 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6818,4 +6819,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
 | regra recusaria — e, quando recusa, o controle permanece VISÍVEL e | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1464 linhas — lista completa em `context.json` | |
+| … +1467 linhas — lista completa em `context.json` | |

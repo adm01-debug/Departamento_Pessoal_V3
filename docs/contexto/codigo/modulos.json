@@ -6932,13 +6932,13 @@
   },
   {
    "modulo": "components/seguranca",
-   "arquivos": 2,
-   "testes": 2,
-   "linhas": 316,
+   "arquivos": 4,
+   "testes": 3,
+   "linhas": 536,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [
@@ -6946,7 +6946,8 @@
    ],
    "tabelas": [
     "ponto_auditoria",
-    "sec_policy_regressions"
+    "sec_policy_regressions",
+    "v_system_health"
    ],
    "rpcs": [
     "log_frontend_error",
@@ -6970,7 +6971,9 @@
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "v_system_health"
+    ],
     "rpcs": [
      "sec_audit_policies"
     ]
@@ -10487,7 +10490,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54559,
+   "linhas": 54564,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11319,6 +11322,7 @@
     "v_ferias_alerta_pagamento_d2",
     "v_ferias_folha_reconciliacao",
     "v_pii_access_suspeitos",
+    "v_system_health",
     "vagas",
     "vales_alimentacao",
     "vales_transporte",

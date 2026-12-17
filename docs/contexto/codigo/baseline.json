@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4916f1ebc7125013b738712c42745683d6ef6372",
+  "commit": "a07d2945b41db47f025f4e150a90a42268c66f88",
   "branch": "main",
-  "data_commit": "2026-12-17T08:02:04-03:00",
+  "data_commit": "2026-12-17T08:23:23-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a07d294",
+    "data": "2026-12-17",
+    "assunto": "feat(segurança): retrato de saúde do sistema na aba Visão Geral (#1685)"
+   },
    {
     "sha": "4916f1e",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "d0f603e",
     "data": "2026-12-14",
     "assunto": "chore(deps): bump framer-motion from 14.14.0 to 15.0.1 (#1597)"
-   },
-   {
-    "sha": "8b70977",
-    "data": "2026-12-14",
-    "assunto": "chore(deps): bump the radix-ui group with 19 updates (#1593)"
    }
   ],
-  "arquivos_mudados_7d": 530,
+  "arquivos_mudados_7d": 534,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5294,
-  "arquivos_codigo": 2998,
-  "linhas_codigo": 577307,
+  "arquivos_total": 5297,
+  "arquivos_codigo": 3001,
+  "linhas_codigo": 577662,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 99,
-  "componentes": 757,
+  "componentes": 758,
   "hooks": 155,
   "edge_functions": 78,
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1165,
+  "testes": 1166,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 453
@@ -1327,8 +1327,8 @@
    "linhas": 2478
   },
   "src/components": {
-   "arquivos": 1308,
-   "linhas": 252783
+   "arquivos": 1311,
+   "linhas": 253128
   },
   "src/constants": {
    "arquivos": 11,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64759
+   "linhas": 64764
   },
   "src/providers": {
    "arquivos": 6,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 331,
-   "linhas": 41051
+   "linhas": 41056
   },
   "supabase/tests": {
    "arquivos": 3,

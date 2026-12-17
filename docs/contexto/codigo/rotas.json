@@ -30735,6 +30735,7 @@
     "security_alerts",
     "user_sessions",
     "v_colaboradores_pii_projetada",
+    "v_system_health",
     "versao_banco"
    ],
    "rpcs": [
@@ -30801,7 +30802,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,

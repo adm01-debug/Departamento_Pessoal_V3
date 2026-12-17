@@ -4958,6 +4958,13 @@
    "src/services/seguranca/regressoesRlsService.ts",
    "src/utils/format.ts"
   ],
+  "src/components/seguranca/SaudeSistemaPanel.tsx": [
+   "src/components/seguranca/saudeSistema.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/settings/BeneficiosSettingsTab.tsx": [
    "src/components/forms/index.ts",
    "src/components/ui/button.tsx",
@@ -8944,6 +8951,7 @@
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
    "src/components/seguranca/PolicyAuditPanel.tsx",
+   "src/components/seguranca/SaudeSistemaPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
