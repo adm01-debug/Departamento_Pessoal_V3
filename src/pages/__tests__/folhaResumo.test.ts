@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildFolhaResumo } from '../folhaResumo';
+import { buildFolhaResumo, podeEncerrarFolha, podeReabrirFolha } from '../folhaResumo';
 
 describe('buildFolhaResumo', () => {
   it('aggregates only the item rows attached to the selected payroll header', () => {
@@ -79,5 +79,43 @@ describe('buildFolhaResumo — custo patronal pelo cadastro da empresa', () => {
   it('respeita a alíquota efetiva revisada quando informada', () => {
     const resumo = buildFolhaResumo(folha, { regime_tributario: 'lucro_presumido', aliquota_encargos_folha: 0.1 });
     expect(resumo.custoTotalEmpresa).toBeCloseTo(11_800, 2);
+  });
+});
+
+describe('podeEncerrarFolha / podeReabrirFolha', () => {
+  // Regressão: a tela comparava `status.fechamento` com a string 'fechado',
+  // que o enum status_folha não tem ('aberta' | 'calculada' | 'fechada' | 'paga').
+  // O resultado era sempre falso: o botão Encerrar nunca desabilitava e o
+  // ReabrirFolhaDialog nunca aparecia.
+  it('não reconhece a string inexistente "fechado"', () => {
+    expect(podeEncerrarFolha('fechado')).toBe(false);
+    expect(podeReabrirFolha('fechado')).toBe(false);
+  });
+
+  it('permite encerrar só em aberta e calculada', () => {
+    expect(podeEncerrarFolha('aberta')).toBe(true);
+    expect(podeEncerrarFolha('calculada')).toBe(true);
+    expect(podeEncerrarFolha('fechada')).toBe(false);
+    expect(podeEncerrarFolha('paga')).toBe(false);
+  });
+
+  it('permite reabrir só em fechada, que é o que a edge aceita', () => {
+    expect(podeReabrirFolha('fechada')).toBe(true);
+    expect(podeReabrirFolha('paga')).toBe(false);
+    expect(podeReabrirFolha('calculada')).toBe(false);
+    expect(podeReabrirFolha('aberta')).toBe(false);
+  });
+
+  it('trata ausência de status sem quebrar', () => {
+    expect(podeEncerrarFolha(undefined)).toBe(false);
+    expect(podeEncerrarFolha(null)).toBe(false);
+    expect(podeReabrirFolha(undefined)).toBe(false);
+  });
+
+  it('o status que buildFolhaResumo produz casa com os guardas', () => {
+    const resumo = buildFolhaResumo({ id: 'f1', status: 'fechada', folha_itens: [] } as never, null as never);
+    expect(resumo.status.fechamento).toBe('fechada');
+    expect(podeReabrirFolha(resumo.status.fechamento)).toBe(true);
+    expect(podeEncerrarFolha(resumo.status.fechamento)).toBe(false);
   });
 });
