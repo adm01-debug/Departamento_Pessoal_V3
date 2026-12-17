@@ -258,3 +258,60 @@ necessariamente toca esse caminho. Não há atalho, e não deveria haver.
 **Lição para a próxima tela:** antes de abrir PR que lê view nova ou chama RPC nova, rodar
 `node scripts/audit-bridge-frontend-contract.mjs`. Ele reprova localmente em segundos o que a CI reprova
 em ~20 jobs.
+
+## Quarta passagem: views e materialized views (17/12/2026)
+
+Varredura das 68 views e materialized views de `public` contra `src/`, `supabase/functions/`, `e2e/` e
+`scripts/` (ignorando `types.ts`, `tableColumns.ts` e `tableCatalog.ts`, que citam nome sem consumir):
+**28 sem nenhum chamador no repositório**. A maioria é diagnóstico de infra (`v_slow_queries_top50`,
+`v_telemetry_last_hour`, `dp_audit_log_rh`) ou está encadeada no banco. Duas exceções pesam, e as duas são
+**defeito, não falta de tela**.
+
+### A. O cron `refresh-dashboard-mvs-daily` atualiza duas matviews que não existem
+
+`refresh_dashboard_mvs()` dá `REFRESH MATERIALIZED VIEW CONCURRENTLY` em `mv_status_change_daily` e
+`mv_anomalies_hourly`. Medido: **nenhuma das duas existe em schema nenhum** do canônico
+(`select count(*) from pg_class where relname in (...)` → 0 e 0). Cada `REFRESH` está dentro de um
+`EXCEPTION WHEN OTHERS` que acumula o erro num `jsonb` devolvido pela função — e o job roda via
+`SELECT public.refresh_dashboard_mvs()`, que descarta o retorno. Ou seja: todo dia às 05:00 o job termina
+com `refreshed: 0` e dois erros, e **ninguém vê**. A view `v_dashboard_refresh_status`, que existe
+exatamente para relatar isso, também não tem chamador.
+
+### B. A cadeia do passivo trabalhista nunca pôde ser atualizada — e a consolidação conta duplicado
+
+Medições no canônico:
+
+| Fato                                     | Medido                                                                                                                                                             |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Matviews nunca populadas em `public`     | **4**: `mv_saldo_ferias`, `mv_provisao_13`, `mv_fgts_passivo`, `mv_passivo_trabalhista`                                                                            |
+| Leitura de matview não populada          | `select count(*) from public.mv_fgts_passivo` → **`55000 ... has not been populated`** (erro, não "zero linhas")                                                   |
+| Rotina oficial de refresh                | `refresh_passivo_trabalhista()` usa **só** `REFRESH ... CONCURRENTLY`, que o Postgres recusa em matview não populada → nunca conseguiu dar a primeira carga        |
+| Job de cron que a chame                  | **0** (`select count(*) from cron.job where command like '%refresh_passivo_trabalhista%'`)                                                                         |
+| Índice único em `mv_passivo_trabalhista` | **nenhum** (só `idx_mv_passivo_empresa` e `idx_mv_passivo_colab`, ambos não-únicos) → `CONCURRENTLY` nessa matview falha **mesmo depois** de populada              |
+| Fan-out da consolidação                  | `mv_passivo_trabalhista` faz `LEFT JOIN mv_saldo_ferias ON (colaborador_id)`, e `mv_saldo_ferias` é única por **`ferias_id`** (um registro por período aquisitivo) |
+| Impacto hoje                             | 13 colaboradores com férias, **1 com 3 períodos**, 15 linhas → esse colaborador entraria **3 vezes**, com FGTS, 13º e INSS patronal somados em cada linha          |
+
+Ou seja, `total_passivo` por empresa sairia inflado assim que a cadeia fosse populada. **Por isso nada foi
+aplicado nesta passagem:** uma migration que só populasse as quatro matviews trocaria "a tela erra com
+55000" por "a tela mostra número contábil errado", que é pior.
+
+O conserto certo é um só e envolve decisão do dono:
+
+1. agregar `mv_saldo_ferias` por colaborador dentro da consolidação (hoje o join multiplica as linhas);
+2. criar índice único em `mv_passivo_trabalhista` (requisito do `CONCURRENTLY`);
+3. dar a primeira carga, não concorrente, nas quatro, na ordem de dependência;
+4. agendar `refresh_passivo_trabalhista()` no `pg_cron`.
+
+Dois bloqueios de governança, ambos do AGENTS.md:
+
+- **Destrutivo (§5):** matview não aceita `CREATE OR REPLACE`. Trocar a definição de
+  `mv_passivo_trabalhista` exige `DROP MATERIALIZED VIEW`, e ela tem dependente — a view
+  `v_passivo_summary` cairia junto (`CASCADE`) e teria de ser recriada. Derrubar e recriar objeto contábil
+  é decisão do dono.
+- **Conflito com PR de outro agente (§7.8):** a PR aberta **#1648** dá `CREATE OR REPLACE` na mesma
+  `refresh_passivo_trabalhista()` (`20261215160000_refresh_passivo_revoke_api.sql`) e **mantém** os quatro
+  `CONCURRENTLY`, isto é, mantém o defeito. Duas PRs reescrevendo o mesmo objeto em ordem desconhecida é
+  exatamente o que a regra manda levar ao dono.
+
+Não é lacuna de tela: é cadeia de dados que não fecha. Uma tela de passivo trabalhista construída hoje
+mostraria erro ou número errado — fazer a tela antes do conserto seria entregar fachada.
