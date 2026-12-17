@@ -4121,11 +4121,12 @@
     "FeriasActions"
    ],
    "export_default": null,
-   "linhas": 222,
+   "linhas": 235,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useAssinarAvisoFerias",
     "useAuth",
+    "useElegibilidadeAdiantamento13",
     "useSolicitarAdiantamento13"
    ],
    "tabelas": [

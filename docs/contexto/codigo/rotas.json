@@ -17948,6 +17948,7 @@
     "useDataAccessLog",
     "useDebounce",
     "useEffect",
+    "useElegibilidadeAdiantamento13",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -17992,6 +17993,7 @@
     "useConfirmarPagamentoFerias",
     "useDataAccessLog",
     "useDebounce",
+    "useElegibilidadeAdiantamento13",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -18103,6 +18105,7 @@
     "trilhas_cursos",
     "turnos",
     "v_colaboradores_pii_projetada",
+    "v_ferias_adiant13_elegibilidade",
     "v_ferias_alerta_pagamento_d2",
     "v_ferias_folha_reconciliacao",
     "versao_banco",
@@ -18210,7 +18213,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 236
+   "arquivos_puxados": 237
   },
   {
    "protegida": true,

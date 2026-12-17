@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a07d2945b41db47f025f4e150a90a42268c66f88",
+  "sha": "4c665590b1ca99303c7d06762a889b51dadf0177",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 11:24 UTC",
-  "files_total": 5315,
-  "code_files": 4596,
-  "code_lines": 674177
+  "generated_at": "2026-12-17 11:43 UTC",
+  "files_total": 5318,
+  "code_files": 4599,
+  "code_lines": 674584
  },
  "version": "1.3.2",
- "facts_hash": "80e87478939d1c59",
+ "facts_hash": "14d1be2dbe5cd349",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -404,8 +404,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1597,
-   ".ts": 1368,
-   ".tsx": 1310,
+   ".ts": 1370,
+   ".tsx": 1311,
    ".mjs": 288,
    ".js": 15,
    ".cjs": 12,
@@ -101372,6 +101372,7 @@
      "trilhas_cursos",
      "turnos",
      "v_colaboradores_pii_projetada",
+     "v_ferias_adiant13_elegibilidade",
      "v_ferias_alerta_pagamento_d2",
      "v_ferias_folha_reconciliacao",
      "versao_banco",
@@ -101428,7 +101429,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 221
+    "deps_count": 222
    },
    {
     "path": "",
@@ -110263,7 +110264,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1311,
+  "components_count": 1312,
   "hooks": [
    {
     "name": "useContacts",
@@ -110328,6 +110329,10 @@
    {
     "name": "useConfirmarPagamentoFerias",
     "file": "src/hooks/ferias/useAlertasPagamentoD2.ts"
+   },
+   {
+    "name": "useElegibilidadeAdiantamento13",
+    "file": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts"
    },
    {
     "name": "useGerarComunicadoColetivas",
@@ -112163,8 +112168,8 @@
   },
   {
    "module": "src/components",
-   "files": 1311,
-   "lines": 253128,
+   "files": 1312,
+   "lines": 253276,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112514,8 +112519,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 264,
-   "lines": 32594,
+   "files": 266,
+   "lines": 32846,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112564,6 +112569,7 @@
     "v_contratos_assinatura_kpi",
     "v_contratos_tokens_pendentes",
     "v_contratos_vencendo",
+    "v_ferias_adiant13_elegibilidade",
     "v_ferias_alerta_pagamento_d2",
     "v_ferias_folha_reconciliacao",
     "versao_banco",
@@ -114066,7 +114072,7 @@
   {
    "module": "supabase/functions",
    "files": 331,
-   "lines": 41056,
+   "lines": 41063,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -118031,6 +118037,11 @@
      "src/hooks/useContratosVencendo.ts"
     ]
    },
+   "v_ferias_adiant13_elegibilidade": {
+    "select": [
+     "src/hooks/ferias/useElegibilidadeAdiantamento13.ts"
+    ]
+   },
    "v_ferias_alerta_pagamento_d2": {
     "select": [
      "src/hooks/ferias/useAlertasPagamentoD2.ts"
@@ -120028,6 +120039,9 @@
     "empresa_id"
    ],
    "v_contratos_vencendo": [
+    "empresa_id"
+   ],
+   "v_ferias_adiant13_elegibilidade": [
     "empresa_id"
    ],
    "v_ferias_alerta_pagamento_d2": [
@@ -126217,6 +126231,11 @@
     "file": "src/hooks/ferias/useAlertasPagamentoD2.ts",
     "name": "SeveridadePagamento",
     "values": "ok | atencao | critico | violacao_grave"
+   },
+   {
+    "file": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+    "name": "MotivoBloqueio13",
+    "values": "ja_solicitado | enviado_contabilidade | prazo_expirado | duplicidade_no_ano | sem_dados"
    },
    {
     "file": "src/hooks/ferias/useProgramacaoFerias.ts",
@@ -133926,6 +133945,10 @@
     "text": "* `onSaved` deve ser chamado só após salvar com sucesso: fecha e limpa o formulário. */"
    },
    {
+    "file": "src/components/ferias/FeriasActions.tsx",
+    "text": "Elegibilidade vem da view `v_ferias_adiant13_elegibilidade` (prazo legal e"
+   },
+   {
     "file": "src/components/ferias/FeriasAlertasPagamentoCard.tsx",
     "text": "* Exibe ao RH as férias com risco de descumprimento do prazo legal de"
    },
@@ -135444,6 +135467,18 @@
    {
     "file": "src/hooks/ferias/useAlertasPagamentoD2.ts",
     "text": "confirmação, a férias não pode transitar para `em_gozo` — fecha o gap"
+   },
+   {
+    "file": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+    "text": "quando o prazo tinha expirado ou já havia adiantamento no ano."
+   },
+   {
+    "file": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+    "text": "`elegibilidadeAdiantamento13` reproduz a regra da RPC"
+   },
+   {
+    "file": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+    "text": "Mesma regra da RPC: a trava de 31/jan só vale para férias que ainda não"
    },
    {
     "file": "src/integrations/supabase/client.base.ts",
@@ -197819,6 +197854,30 @@
     "name": "calls onAprovarGestor when Aprovar (Gestor) is clicked"
    },
    {
+    "file": "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+    "name": "FeriasActions — gate do adiantamento do 13º"
+   },
+   {
+    "file": "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+    "name": "habilita o botão quando a view diz que é elegível"
+   },
+   {
+    "file": "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+    "name": "desabilita e explica quando o prazo legal expirou"
+   },
+   {
+    "file": "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+    "name": "desabilita e explica quando já houve adiantamento no ano"
+   },
+   {
+    "file": "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+    "name": "esconde o botão quando o adiantamento já foi solicitado"
+   },
+   {
+    "file": "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+    "name": "desabilita enquanto a view não respondeu, em vez de deixar clicar às cegas"
+   },
+   {
     "file": "src/components/__tests__/FeriasAlertasPagamentoCard.test.tsx",
     "name": "FeriasAlertasPagamentoCard"
    },
@@ -218585,6 +218644,58 @@
    {
     "file": "src/hooks/ferias/__tests__/useAlertasPagamentoD2.test.ts",
     "name": "exposes isLoading flag"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "elegibilidadeAdiantamento13"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "permite quando dentro do prazo, sem duplicidade e sem solicitação"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "bloqueia quando já enviado à contabilidade, antes de olhar a view"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "bloqueia quando a view ainda não respondeu"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "bloqueia quando já solicitado"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "bloqueia quando há duplicidade no ano-exercício"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "bloqueia por prazo quando passou de 31/jan e as férias ainda não começaram"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "NÃO bloqueia por prazo quando as férias já começaram — espelha a RPC"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "trata férias que começam hoje como já iniciadas"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "não bloqueia quando a data de início é nula — a RPC também não bloqueia"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "useElegibilidadeAdiantamento13"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "usa a queryKey de elegibilidade por empresa"
+   },
+   {
+    "file": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    "name": "habilita a query quando há empresa"
    },
    {
     "file": "src/hooks/ferias/__tests__/useGerarComunicadoColetivas.test.ts",
@@ -267277,6 +267388,10 @@
     "limit": "500"
    },
    {
+    "file": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+    "limit": "2000"
+   },
+   {
     "file": "src/hooks/ferias/useProgramacaoFerias.ts",
     "limit": "500"
    },
@@ -314482,6 +314597,23 @@
     "calls onAprovarGestor when Aprovar (Gestor) is clicked"
    ]
   },
+  "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx": {
+   "path": "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+   "lines": 135,
+   "is_test": true,
+   "rule_comments": [
+    "prazo legal e duplicidade no ano-exercício, além das flags da própria férias."
+   ],
+   "doc": "Gate do botão de adiantamento do 13º em FeriasActions. Cobre o que a tela passou a ler da view `v_ferias_adiant13_elegibilidade`: prazo legal e duplicidade no ano-exercício, além das flags da própria férias.",
+   "tests": [
+    "FeriasActions — gate do adiantamento do 13º",
+    "habilita o botão quando a view diz que é elegível",
+    "desabilita e explica quando o prazo legal expirou",
+    "desabilita e explica quando já houve adiantamento no ano",
+    "esconde o botão quando o adiantamento já foi solicitado",
+    "desabilita enquanto a view não respondeu, em vez de deixar clicar às cegas"
+   ]
+  },
   "src/components/__tests__/FeriasAlertasPagamentoCard.test.tsx": {
    "path": "src/components/__tests__/FeriasAlertasPagamentoCard.test.tsx",
    "lines": 113,
@@ -328619,7 +328751,7 @@
   },
   "src/components/ferias/FeriasActions.tsx": {
    "path": "src/components/ferias/FeriasActions.tsx",
-   "lines": 222,
+   "lines": 235,
    "exports": [
     "function FeriasActions"
    ],
@@ -328638,6 +328770,9 @@
    ],
    "role_checks": [
     "rh"
+   ],
+   "rule_comments": [
+    "Elegibilidade vem da view `v_ferias_adiant13_elegibilidade` (prazo legal e"
    ]
   },
   "src/components/ferias/FeriasAlertasPagamentoCard.tsx": {
@@ -349516,6 +349651,46 @@
     "500"
    ]
   },
+  "src/hooks/ferias/useElegibilidadeAdiantamento13.ts": {
+   "path": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+   "lines": 113,
+   "exports": [
+    "interface ElegibilidadeAdiant13Row",
+    "type MotivoBloqueio13",
+    "interface Elegibilidade13",
+    "interface EntradaElegibilidade13",
+    "function elegibilidadeAdiantamento13",
+    "function useElegibilidadeAdiantamento13"
+   ],
+   "tables": [
+    {
+     "table": "v_ferias_adiant13_elegibilidade",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "v_ferias_adiant13_elegibilidade": [
+     "empresa_id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "MotivoBloqueio13",
+     "values": "ja_solicitado | enviado_contabilidade | prazo_expirado | duplicidade_no_ano | sem_dados"
+    }
+   ],
+   "rule_comments": [
+    "quando o prazo tinha expirado ou já havia adiantamento no ano.",
+    "`elegibilidadeAdiantamento13` reproduz a regra da RPC",
+    "Mesma regra da RPC: a trava de 31/jan só vale para férias que ainda não"
+   ],
+   "hooks": [
+    "useElegibilidadeAdiantamento13"
+   ],
+   "pagination": [
+    "2000"
+   ]
+  },
   "src/hooks/ferias/useGerarComunicadoColetivas.ts": {
    "path": "src/hooks/ferias/useGerarComunicadoColetivas.ts",
    "lines": 96,
@@ -349734,6 +349909,26 @@
     "uses ferias alertas-pagamento-d2 queryKey",
     "returns data from query",
     "exposes isLoading flag"
+   ]
+  },
+  "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts": {
+   "path": "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+   "lines": 139,
+   "is_test": true,
+   "tests": [
+    "elegibilidadeAdiantamento13",
+    "permite quando dentro do prazo, sem duplicidade e sem solicitação",
+    "bloqueia quando já enviado à contabilidade, antes de olhar a view",
+    "bloqueia quando a view ainda não respondeu",
+    "bloqueia quando já solicitado",
+    "bloqueia quando há duplicidade no ano-exercício",
+    "bloqueia por prazo quando passou de 31/jan e as férias ainda não começaram",
+    "NÃO bloqueia por prazo quando as férias já começaram — espelha a RPC",
+    "trata férias que começam hoje como já iniciadas",
+    "não bloqueia quando a data de início é nula — a RPC também não bloqueia",
+    "useElegibilidadeAdiantamento13",
+    "usa a queryKey de elegibilidade por empresa",
+    "habilita a query quando há empresa"
    ]
   },
   "src/hooks/ferias/__tests__/useGerarComunicadoColetivas.test.ts": {
@@ -385079,7 +385274,7 @@
   },
   "supabase/functions/external-db-bridge/tableCatalog.ts": {
    "path": "supabase/functions/external-db-bridge/tableCatalog.ts",
-   "lines": 134,
+   "lines": 141,
    "exports": [
     "const TABLE_ALLOWLIST"
    ],
@@ -397876,10 +398071,23 @@
   }
  },
  "git": {
-  "sha": "a07d2945b41db47f025f4e150a90a42268c66f88",
+  "sha": "4c665590b1ca99303c7d06762a889b51dadf0177",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4c66559",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)",
+    "files": [
+     "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+     "src/components/ferias/FeriasActions.tsx",
+     "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+     "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+     "supabase/functions/external-db-bridge/tableCatalog.ts"
+    ]
+   },
    {
     "sha": "a07d294",
     "date": "2026-12-17",
@@ -398191,18 +398399,6 @@
      ".github/workflows/settings-guard.yml",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "01d7d45",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(qa): .env.example sem base relativa de Functions e gate do environment Production (etapas 101-102) (#1559)",
-    "files": [
-     ".env.example",
-     ".github/workflows/canonical-edge-functions.yml",
-     "docs/agentes/arquitetura.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -398215,12 +398411,28 @@
     6
    ],
    [
+    "supabase/functions/external-db-bridge/tableCatalog.ts",
+    2
+   ],
+   [
     "scripts/.bundle-budget.json",
     2
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    2
+    "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
+    1
+   ],
+   [
+    "src/components/ferias/FeriasActions.tsx",
+    1
+   ],
+   [
+    "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
+    1
+   ],
+   [
+    "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+    1
    ],
    [
     "src/components/seguranca/SaudeSistemaPanel.tsx",
@@ -398236,10 +398448,6 @@
    ],
    [
     "src/pages/SegurancaPage.tsx",
-    1
-   ],
-   [
-    "supabase/functions/external-db-bridge/tableCatalog.ts",
     1
    ],
    [
@@ -398272,18 +398480,6 @@
    ],
    [
     "src/components/afastamentos/AfastamentoForm.tsx",
-    1
-   ],
-   [
-    "src/components/afastamentos/AfastamentoTable.tsx",
-    1
-   ],
-   [
-    "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
-    1
-   ],
-   [
-    "src/constants/__tests__/tiposAfastamento.test.ts",
     1
    ]
   ]

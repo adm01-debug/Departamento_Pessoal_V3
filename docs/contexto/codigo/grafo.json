@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1837,
- "arestas": 8322,
+ "nos": 1838,
+ "arestas": 8325,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 322
+   "importado_por": 323
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 152
+   "importado_por": 153
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",

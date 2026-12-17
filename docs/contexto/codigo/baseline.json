@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a07d2945b41db47f025f4e150a90a42268c66f88",
+  "commit": "4c665590b1ca99303c7d06762a889b51dadf0177",
   "branch": "main",
-  "data_commit": "2026-12-17T08:23:23-03:00",
+  "data_commit": "2026-12-17T08:43:03-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4c66559",
+    "data": "2026-12-17",
+    "assunto": "feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)"
+   },
    {
     "sha": "a07d294",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "9233701",
     "data": "2026-12-14",
     "assunto": "fix(deps): reverte framer-motion 15.0.1 para 14.14.0 (#1611)"
-   },
-   {
-    "sha": "d0f603e",
-    "data": "2026-12-14",
-    "assunto": "chore(deps): bump framer-motion from 14.14.0 to 15.0.1 (#1597)"
    }
   ],
-  "arquivos_mudados_7d": 534,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 403
+    "mudancas": 404
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -258,6 +258,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 5
-   },
-   {
-    "arquivo": "supabase/functions/calcular-ferias/index.ts",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5297,
-  "arquivos_codigo": 3001,
-  "linhas_codigo": 577662,
+  "arquivos_total": 5300,
+  "arquivos_codigo": 3004,
+  "linhas_codigo": 578069,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 99,
   "componentes": 758,
-  "hooks": 155,
+  "hooks": 156,
   "edge_functions": 78,
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1166,
+  "testes": 1168,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 453
@@ -1327,8 +1327,8 @@
    "linhas": 2478
   },
   "src/components": {
-   "arquivos": 1311,
-   "linhas": 253128
+   "arquivos": 1312,
+   "linhas": 253276
   },
   "src/constants": {
    "arquivos": 11,
@@ -1343,8 +1343,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 264,
-   "linhas": 32594
+   "arquivos": 266,
+   "linhas": 32846
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 331,
-   "linhas": 41056
+   "linhas": 41063
   },
   "supabase/tests": {
    "arquivos": 3,

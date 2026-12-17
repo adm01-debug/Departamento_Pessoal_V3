@@ -2827,6 +2827,7 @@
    "src/components/ui/tooltip.tsx",
    "src/contexts/index.ts",
    "src/hooks/ferias/useAdiantamento13.ts",
+   "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
    "src/hooks/useAssinarAvisoFerias.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
@@ -6132,6 +6133,10 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/ferias/useAlertasPagamentoD2.ts": [
+   "src/hooks/useEmpresas.ts",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/ferias/useElegibilidadeAdiantamento13.ts": [
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts"
   ],

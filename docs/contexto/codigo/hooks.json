@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 155,
+ "total": 156,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -479,6 +479,29 @@
     "src/components/ferias/FeriasAlertasPagamentoCard.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+   "hooks_exportados": [
+    "useElegibilidadeAdiantamento13"
+   ],
+   "linhas": 113,
+   "dominio": "hooks/ferias",
+   "tabelas": [
+    "v_ferias_adiant13_elegibilidade"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEmpresas",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/ferias/FeriasActions.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/ferias/useGerarComunicadoColetivas.ts",
@@ -1992,7 +2015,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 146,
+   "usado_por": 147,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
