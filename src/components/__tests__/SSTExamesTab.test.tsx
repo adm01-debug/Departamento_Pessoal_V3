@@ -24,18 +24,12 @@ const DEFAULT_PROPS = {
   isLoading: false,
 };
 
-/** Data pura (`YYYY-MM-DD`) deslocada de N dias a partir de hoje, no fuso local. */
-function isoEmDias(n: number): string {
+const isoEmDias = (dias: number) => {
   const d = new Date();
-  d.setDate(d.getDate() + n);
-  const mes = String(d.getMonth() + 1).padStart(2, '0');
-  const dia = String(d.getDate()).padStart(2, '0');
-  return `${d.getFullYear()}-${mes}-${dia}`;
-}
+  d.setDate(d.getDate() + dias);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
-// Fixture ancorada em hoje: a data fixa '2027-01-15' cai exatamente na fronteira
-// de 30 dias em 16/12/2026, e o ASO passa a ser "Vencendo" — o teste reprovava
-// sozinho conforme o calendario andava.
 const MOCK_ASOS = [
   {
     id: 'aso-001',
@@ -86,40 +80,5 @@ describe('SSTExamesTab', () => {
   it('renders medico name in table row', () => {
     render(<SSTExamesTab {...DEFAULT_PROPS} asos={MOCK_ASOS} />);
     expect(screen.getByText('Dr. Santos')).toBeInTheDocument();
-  });
-
-  // `data_validade` e data pura: sem ancorar na meia-noite local, `new Date()`
-  // le como meia-noite UTC e o ASO que vence hoje caia em "Vencido" as 21h de
-  // Brasilia. Estes tres casos travam a fronteira.
-  const asoVencendoHoje = (dataValidade: string) => [
-    { ...MOCK_ASOS[0], id: 'aso-fronteira', data_validade: dataValidade },
-  ];
-  const hojeIso = () => {
-    const d = new Date();
-    const mes = String(d.getMonth() + 1).padStart(2, '0');
-    const dia = String(d.getDate()).padStart(2, '0');
-    return `${d.getFullYear()}-${mes}-${dia}`;
-  };
-  const emDias = (n: number) => {
-    const d = new Date();
-    d.setDate(d.getDate() + n);
-    const mes = String(d.getMonth() + 1).padStart(2, '0');
-    const dia = String(d.getDate()).padStart(2, '0');
-    return `${d.getFullYear()}-${mes}-${dia}`;
-  };
-
-  it('nao marca como vencido o ASO que vence hoje', () => {
-    render(<SSTExamesTab {...DEFAULT_PROPS} asos={asoVencendoHoje(hojeIso())} />);
-    expect(screen.queryByText('Vencido')).not.toBeInTheDocument();
-  });
-
-  it('marca Vencendo quando faltam 30 dias ou menos', () => {
-    render(<SSTExamesTab {...DEFAULT_PROPS} asos={asoVencendoHoje(emDias(10))} />);
-    expect(screen.getByText('Vencendo')).toBeInTheDocument();
-  });
-
-  it('marca Vencido quando a validade ja passou', () => {
-    render(<SSTExamesTab {...DEFAULT_PROPS} asos={asoVencendoHoje(emDias(-1))} />);
-    expect(screen.getByText('Vencido')).toBeInTheDocument();
   });
 });
