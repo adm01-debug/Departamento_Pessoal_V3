@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b9fe2a732c8d008bd4b84bdd4034f9b969bdccae",
+  "commit": "b1974325f09d9ae4e7bbaf7f703204cea13fbac0",
   "branch": "main",
-  "data_commit": "2026-12-17T17:43:34-03:00",
+  "data_commit": "2026-12-17T18:11:48-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b197432",
+    "data": "2026-12-17",
+    "assunto": "fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)"
+   },
    {
     "sha": "b9fe2a7",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "b104449",
     "data": "2026-12-17",
     "assunto": "chore: remove 6 módulos órfãos de risco e seus testes (#1675)"
-   },
-   {
-    "sha": "8adf244",
-    "data": "2026-12-17",
-    "assunto": "feat(colaborador): centraliza estado civil numa constante unica (#1674)"
    }
   ],
   "arquivos_mudados_7d": 646,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b9fe2a732c8d008bd4b84bdd4034f9b969bdccae",
+  "sha": "b1974325f09d9ae4e7bbaf7f703204cea13fbac0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 20:55 UTC",
+  "generated_at": "2026-12-17 21:17 UTC",
   "files_total": 5403,
   "code_files": 4677,
-  "code_lines": 689440
+  "code_lines": 689456
  },
  "version": "1.3.2",
- "facts_hash": "8ccac9f92e72fb1a",
+ "facts_hash": "226f717891fa4660",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -116316,7 +116316,7 @@
   {
    "module": "supabase/migrations",
    "files": 1564,
-   "lines": 117277,
+   "lines": 117293,
    "tables": [
     "colaboradores",
     "documentos",
@@ -403600,7 +403600,7 @@
   },
   "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql": {
    "path": "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
-   "lines": 59
+   "lines": 62
   },
   "supabase/migrations/20261214150000_revoke_anon_public.sql": {
    "path": "supabase/migrations/20261214150000_revoke_anon_public.sql",
@@ -403727,7 +403727,7 @@
   },
   "supabase/migrations/20261215131000_canal_mensagem_rpc.verify.sql": {
    "path": "supabase/migrations/20261215131000_canal_mensagem_rpc.verify.sql",
-   "lines": 43
+   "lines": 51
   },
   "supabase/migrations/20261215140000_comissao_percentual_parametro.sql": {
    "path": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
@@ -403772,7 +403772,7 @@
   },
   "supabase/migrations/20261215170000_eventos_destino_estoki_status.verify.sql": {
    "path": "supabase/migrations/20261215170000_eventos_destino_estoki_status.verify.sql",
-   "lines": 66,
+   "lines": 71,
    "uses_service_role": true
   },
   "supabase/migrations/20261215180000_ponto_geofence_no_servidor.sql": {
@@ -404292,10 +404292,21 @@
   }
  },
  "git": {
-  "sha": "b9fe2a732c8d008bd4b84bdd4034f9b969bdccae",
+  "sha": "b1974325f09d9ae4e7bbaf7f703204cea13fbac0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b197432",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)",
+    "files": [
+     "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
+     "supabase/migrations/20261215131000_canal_mensagem_rpc.verify.sql",
+     "supabase/migrations/20261215170000_eventos_destino_estoki_status.verify.sql"
+    ]
+   },
    {
     "sha": "b9fe2a7",
     "date": "2026-12-17",
@@ -404736,17 +404747,6 @@
      "scripts/automation.config.json",
      "scripts/tests/audit-branch-resgate.test.mjs"
     ]
-   },
-   {
-    "sha": "0233afb",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): resgata os cards fundidos da branch muri (#1654)",
-    "files": [
-     "src/components/__tests__/DashboardWidgets.test.tsx",
-     "src/components/dashboard/SaudeResumoCard.tsx",
-     "src/pages/DashboardPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -404761,6 +404761,14 @@
    [
     "supabase/functions/external-db-bridge/validation.ts",
     3
+   ],
+   [
+    "supabase/migrations/20261215131000_canal_mensagem_rpc.verify.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261215170000_eventos_destino_estoki_status.verify.sql",
+    2
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -404807,6 +404815,10 @@
     2
    ],
    [
+    "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
+    1
+   ],
+   [
     "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
     1
    ],
@@ -404816,18 +404828,6 @@
    ],
    [
     "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214150000_revoke_anon_public.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214160000_folha_recursao_policies.sql",
     1
    ]
   ]
