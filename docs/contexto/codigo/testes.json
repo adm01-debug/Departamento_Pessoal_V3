@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 1175,
+ "total": 1176,
  "por_tipo": {
   "contrato": 3,
-  "e2e": 40,
+  "e2e": 41,
   "pytest": 4,
   "unit": 1126
  },
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 37
+   "arquivos": 38
   },
   {
    "padrao": "outro",
@@ -86,6 +86,13 @@
    "linhas": 23,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "e2e/authenticated/colaborador-trabalho-timeline.spec.ts",
+   "tipo": "e2e",
+   "linhas": 77,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "e2e/authenticated/contratos.spec.ts",
