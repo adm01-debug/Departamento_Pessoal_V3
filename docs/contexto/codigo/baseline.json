@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "98107fb123d4f333e0aeef206a779c8b1bd2f6b1",
+  "commit": "7963b454c2872d29fd7fbbc298d89baa70ec658b",
   "branch": "main",
-  "data_commit": "2026-12-16T09:39:30-03:00",
+  "data_commit": "2026-12-16T23:55:39-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7963b45",
+    "data": "2026-12-16",
+    "assunto": "chore(auditoria): registra a varredura de órfãos de src/ com destino de cada um (#1670)"
+   },
    {
     "sha": "98107fb",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "cd9bef7",
     "data": "2026-12-14",
     "assunto": "docs(qa): audita os 1065 commits inalcancaveis e prova que nao ha trabalho sem ref (#1599)"
-   },
-   {
-    "sha": "2fd383d",
-    "data": "2026-12-14",
-    "assunto": "chore: inventario do estado real [auto] (#1567)"
    }
   ],
-  "arquivos_mudados_7d": 593,
+  "arquivos_mudados_7d": 496,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "src/components/treinamentos",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 5
-   },
-   {
     "arquivo": ".github/workflows/notifica-falha-main.yml",
     "mudancas": 5
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
     "mudancas": 5
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5297,
+  "arquivos_total": 5298,
   "arquivos_codigo": 3004,
   "linhas_codigo": 578158,
   "rotas": 123,
@@ -331,7 +331,7 @@
   "testes": 1167,
   "workflows": 22,
   "scripts": 306,
-  "docs_md": 450
+  "docs_md": 451
  },
  "por_pasta": {
   "capacitor.config.ts": {

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "98107fb123d4f333e0aeef206a779c8b1bd2f6b1",
+  "sha": "7963b454c2872d29fd7fbbc298d89baa70ec658b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-16 12:59 UTC",
-  "files_total": 5315,
+  "generated_at": "2026-12-17 03:57 UTC",
+  "files_total": 5316,
   "code_files": 4599,
   "code_lines": 674673
  },
@@ -398421,10 +398421,19 @@
   }
  },
  "git": {
-  "sha": "98107fb123d4f333e0aeef206a779c8b1bd2f6b1",
+  "sha": "7963b454c2872d29fd7fbbc298d89baa70ec658b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "7963b45",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): registra a varredura de órfãos de src/ com destino de cada um (#1670)",
+    "files": [
+     "docs/auditoria/AUDITORIA_ORFAOS_2026-12-17.md"
+    ]
+   },
    {
     "sha": "98107fb",
     "date": "2026-12-16",
@@ -398728,15 +398737,6 @@
      "src/services/__tests__/avaliacaoServicePaginacaoNineBox.test.ts",
      "src/services/avaliacaoService.ts"
     ]
-   },
-   {
-    "sha": "c4e6cb0",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: sidecar de verificacao da replay do rate limit atomico (#1604)",
-    "files": [
-     "supabase/migrations/20261211190000_replay_atomic_rate_limit_rpc.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -398763,6 +398763,10 @@
    [
     "inventario/estado/rotas.json",
     2
+   ],
+   [
+    "docs/auditoria/AUDITORIA_ORFAOS_2026-12-17.md",
+    1
    ],
    [
     ".github/workflows/ci.yml",
@@ -398814,10 +398818,6 @@
    ],
    [
     "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.verify.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.sql",
     1
    ]
   ]
