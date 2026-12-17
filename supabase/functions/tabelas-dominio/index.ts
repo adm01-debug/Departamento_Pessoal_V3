@@ -28,40 +28,6 @@ const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
 const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-// Tipos suportados
-const SUPPORTED_TYPES = ['cbo', 'cnae', 'irrf', 'inss', 'feriados', 'rubricas'] as const;
-type DomainType = typeof SUPPORTED_TYPES[number];
-
-// Mapeamento de tipo para tabela
-const TABLE_MAP: Record<DomainType, string> = {
-  cbo: 'cbo',
-  cnae: 'cnae',
-  irrf: 'faixas_irrf',
-  inss: 'faixas_inss',
-  feriados: 'feriados',
-  rubricas: 'rubricas_folha',
-};
-
-// Colunas por tabela
-const COLUMNS_MAP: Record<DomainType, string> = {
-  cbo: 'codigo, descricao, grupo',
-  cnae: 'codigo, descricao, subclasse',
-  irrf: 'ano, faixa, limite, aliquota, deducao',
-  inss: 'ano, faixa, limite, aliquota, teto',
-  feriados: 'data, nome, tipo, municipio, estado',
-  rubricas: 'codigo, descricao, tipo, natureza',
-};
-
-// Coluna de ordenação por tabela — faixas_irrf/faixas_inss não têm `codigo`.
-const ORDER_MAP: Record<DomainType, string> = {
-  cbo: 'codigo',
-  cnae: 'codigo',
-  irrf: 'ano',
-  inss: 'ano',
-  feriados: 'data',
-  rubricas: 'codigo',
-};
-
 // Desempate da ordenação — as faixas de INSS/IRRF precisam sair na ordem da
 // tabela legal (1ª, 2ª, ...) dentro de cada exercício.
 const ORDER_TIEBREAK: Partial<Record<DomainType, string>> = { irrf: 'id', inss: 'id' };
