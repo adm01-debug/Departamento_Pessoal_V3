@@ -110,10 +110,7 @@ export function separarEncargos(valorPrincipal: number): { inss: number; fgts: n
  * Consolida as linhas por colaborador: `provisoes_mensais` guarda uma linha para
  * `ferias` e outra para `13_salario`, e a tela mostra as duas na mesma linha.
  */
-export function consolidarPorColaborador(
-  linhas: LinhaProvisaoMensal[],
-  nomes: Map<string, string>
-): ProvisaoListada[] {
+export function consolidarPorColaborador(linhas: LinhaProvisaoMensal[], nomes: Map<string, string>): ProvisaoListada[] {
   const porColaborador = new Map<string, ProvisaoListada>();
 
   for (const l of linhas) {
@@ -145,9 +142,7 @@ export function consolidarPorColaborador(
     porColaborador.set(colaboradorId, atual);
   }
 
-  return [...porColaborador.values()].sort((a, b) =>
-    a.colaborador_nome.localeCompare(b.colaborador_nome, 'pt-BR')
-  );
+  return [...porColaborador.values()].sort((a, b) => a.colaborador_nome.localeCompare(b.colaborador_nome, 'pt-BR'));
 }
 
 export const provisoesService = {

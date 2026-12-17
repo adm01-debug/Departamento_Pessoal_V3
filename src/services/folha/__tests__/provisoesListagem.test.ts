@@ -87,10 +87,42 @@ describe('provisoesService.listarProvisoes', () => {
   it('junta 13º e férias do mesmo colaborador numa linha só, ordenado por nome', async () => {
     mockFrom.mockReturnValue(
       chainProvisoes([
-        linha({ id: 'b13', colaborador_id: 'c2', tipo: '13_salario', valor_principal: 100, encargos_inss: 26.8, encargos_fgts: 8, total: 134.8 }),
-        linha({ id: 'bfer', colaborador_id: 'c2', tipo: 'ferias', valor_principal: 133.33, encargos_inss: 35.73, encargos_fgts: 10.67, total: 179.73 }),
-        linha({ id: 'a13', colaborador_id: 'c1', tipo: '13_salario', valor_principal: 250, encargos_inss: 67, encargos_fgts: 20, total: 337 }),
-        linha({ id: 'afer', colaborador_id: 'c1', tipo: 'ferias', valor_principal: 333.33, encargos_inss: 89.33, encargos_fgts: 26.67, total: 449.33 }),
+        linha({
+          id: 'b13',
+          colaborador_id: 'c2',
+          tipo: '13_salario',
+          valor_principal: 100,
+          encargos_inss: 26.8,
+          encargos_fgts: 8,
+          total: 134.8,
+        }),
+        linha({
+          id: 'bfer',
+          colaborador_id: 'c2',
+          tipo: 'ferias',
+          valor_principal: 133.33,
+          encargos_inss: 35.73,
+          encargos_fgts: 10.67,
+          total: 179.73,
+        }),
+        linha({
+          id: 'a13',
+          colaborador_id: 'c1',
+          tipo: '13_salario',
+          valor_principal: 250,
+          encargos_inss: 67,
+          encargos_fgts: 20,
+          total: 337,
+        }),
+        linha({
+          id: 'afer',
+          colaborador_id: 'c1',
+          tipo: 'ferias',
+          valor_principal: 333.33,
+          encargos_inss: 89.33,
+          encargos_fgts: 26.67,
+          total: 449.33,
+        }),
       ])
     );
     mockRpc.mockResolvedValue({
@@ -162,8 +194,26 @@ describe('consolidarPorColaborador', () => {
     const nomes = new Map([['c1', 'Ana']]);
     const r = consolidarPorColaborador(
       [
-        { id: 'a', colaborador_id: 'c1', competencia: '2026-12-01', tipo: '13_salario', valor_principal: 100, encargos_inss: 26.8, encargos_fgts: 8, total: 134.8 },
-        { id: 'b', colaborador_id: 'c1', competencia: '2026-12-01', tipo: 'ferias', valor_principal: 133.33, encargos_inss: 35.73, encargos_fgts: 10.67, total: 179.73 },
+        {
+          id: 'a',
+          colaborador_id: 'c1',
+          competencia: '2026-12-01',
+          tipo: '13_salario',
+          valor_principal: 100,
+          encargos_inss: 26.8,
+          encargos_fgts: 8,
+          total: 134.8,
+        },
+        {
+          id: 'b',
+          colaborador_id: 'c1',
+          competencia: '2026-12-01',
+          tipo: 'ferias',
+          valor_principal: 133.33,
+          encargos_inss: 35.73,
+          encargos_fgts: 10.67,
+          total: 179.73,
+        },
       ],
       nomes
     );
@@ -176,7 +226,18 @@ describe('consolidarPorColaborador', () => {
 
   it('recalcula o total quando o banco não preencheu a coluna', () => {
     const r = consolidarPorColaborador(
-      [{ id: 'a', colaborador_id: 'c1', competencia: '2026-12-01', tipo: '13_salario', valor_principal: 100, encargos_inss: 20, encargos_fgts: 8, total: null }],
+      [
+        {
+          id: 'a',
+          colaborador_id: 'c1',
+          competencia: '2026-12-01',
+          tipo: '13_salario',
+          valor_principal: 100,
+          encargos_inss: 20,
+          encargos_fgts: 8,
+          total: null,
+        },
+      ],
       new Map()
     );
     expect(r[0].valor_total).toBe(128);
