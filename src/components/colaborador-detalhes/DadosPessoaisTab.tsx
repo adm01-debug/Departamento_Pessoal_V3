@@ -3,17 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { IdCard, MapPin } from 'lucide-react';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
+import { rotuloEstadoCivil } from '@/constants/estadosCivis';
 import type { Colaborador } from '@/types/entities';
-
-/** Rótulos do enum `estado_civil` do banco. */
-const ESTADO_CIVIL_LABEL: Record<string, string> = {
-  solteiro: 'Solteiro(a)',
-  casado: 'Casado(a)',
-  divorciado: 'Divorciado(a)',
-  viuvo: 'Viúvo(a)',
-  separado: 'Separado(a)',
-  uniao_estavel: 'União estável',
-};
 
 function formatarData(iso: string | null | undefined): string {
   if (!iso) return '';
@@ -79,11 +70,7 @@ export function DadosPessoaisTab({ colaborador }: { colaborador: Colaborador | n
           <CampoInfo label="Data de nascimento" valor={formatarData(colaborador?.data_nascimento)} />
           <CampoInfo
             label="Estado civil"
-            valor={
-              colaborador?.estado_civil
-                ? (ESTADO_CIVIL_LABEL[colaborador.estado_civil] ?? colaborador.estado_civil)
-                : ''
-            }
+            valor={colaborador?.estado_civil ? rotuloEstadoCivil(colaborador.estado_civil) : ''}
           />
           <CampoInfo label="Matrícula" valor={colaborador?.matricula} />
         </CardContent>

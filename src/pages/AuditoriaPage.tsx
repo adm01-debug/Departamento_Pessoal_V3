@@ -9,6 +9,8 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Spinner } from '@/components/ui/spinner';
 import { Badge } from '@/components/ui/badge';
 import { auditoriaService } from '@/services/auditoriaService';
+import { AtividadeUsuarioPanel } from '@/components/auditoria/AtividadeUsuarioPanel';
+import { usuariosDaTrilha } from '@/components/auditoria/atividadeUsuario';
 import { Shield, Eye, Clock, User, Database, FileSpreadsheet } from 'lucide-react';
 import { useExcelExport } from '@/hooks/useExcelExport';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -36,6 +38,7 @@ interface AuditLogRow {
   registro_id?: string | null;
   acao?: string | null;
   created_at?: string | null;
+  user_id?: string | null;
   user_email?: string | null;
   ip_address?: string | null;
   user_agent?: string | null;
@@ -70,6 +73,10 @@ export default function AuditoriaPage() {
   // O RPC `listar_auditoria` retorna colunas canônicas; campos do log de origem
   // (user_email, ip_address, dados_anteriores, dados_novos...) vivem em `payload`.
   const rows = useMemo<AuditLogRow[]>(() => (logs ?? []).map((l) => ({ ...l, ...(l.payload ?? {}) })), [logs]);
+
+  // Quem aparece na trilha carregada — alimenta o seletor do painel por usuário
+  // sem uma segunda consulta ao banco.
+  const usuarios = useMemo(() => usuariosDaTrilha(rows), [rows]);
 
   const uniqueTables = useMemo((): string[] => {
     return Array.from(new Set(rows.map((l) => l.tabela).filter((t): t is string => typeof t === 'string'))).sort();
@@ -175,6 +182,8 @@ export default function AuditoriaPage() {
             </Select>
           </div>
         </div>
+
+        <AtividadeUsuarioPanel usuarios={usuarios} />
 
         {isLoading ? (
           <div className="flex justify-center p-8">
