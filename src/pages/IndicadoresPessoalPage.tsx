@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { EmptyState } from '@/components/ui/empty-state';
 import { KPICardSkeleton, ChartSkeleton } from '@/components/ui/module-skeleton';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { useIndicadoresPessoal } from '@/hooks/useIndicadoresPessoal';
+import { avaliarFrescorIndicadores, useIndicadoresPessoal } from '@/hooks/useIndicadoresPessoal';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import {
@@ -42,6 +42,13 @@ const TOOLTIP_STYLE = {
   border: '1px solid hsl(var(--border))',
   borderRadius: '12px',
 };
+
+function formatarDataIso(iso?: string | null) {
+  if (!iso) return null;
+  const [ano, mes, dia] = iso.split('-');
+  if (!ano || !mes || !dia) return null;
+  return `${dia}/${mes}/${ano}`;
+}
 
 function formatarDataHora(valor?: string | null) {
   if (!valor) return null;
@@ -89,6 +96,10 @@ export default function IndicadoresPessoalPage() {
 
   const maiorDepartamento = departamentos.reduce((maior, item) => Math.max(maior, item.total), 0);
   const ultimaAtualizacao = formatarDataHora(data?.atualizacao?.ultima_execucao);
+  /* O carimbo do job diz que ele terminou, não que o dado andou — ver
+     `avaliarFrescorIndicadores`. O atraso vem da própria série exibida. */
+  const frescor = useMemo(() => avaliarFrescorIndicadores(data), [data]);
+  const dadoAte = formatarDataIso(frescor.dadoMaisRecente);
 
   const kpis = [
     {
@@ -423,10 +434,28 @@ export default function IndicadoresPessoalPage() {
           </Card>
         </div>
 
+        {frescor.atrasado && (
+          <div
+            className="mt-4 flex items-start gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3"
+            data-testid="indicadores-atrasados"
+            role="status"
+          >
+            <AlertTriangle className="h-4 w-4 shrink-0 text-warning mt-0.5" aria-hidden="true" />
+            <p className="text-xs text-foreground">
+              <span className="font-medium">Estes números não são de hoje.</span> O dado mais recente é de {dadoAte} —{' '}
+              {frescor.diasAtraso} dias atrás.
+              {ultimaAtualizacao
+                ? ` O recálculo automático rodou em ${ultimaAtualizacao} e terminou sem erro, mas não atualizou estas séries.`
+                : ' Não há registro da última execução do recálculo.'}
+            </p>
+          </div>
+        )}
+
         <p className="text-[11px] text-muted-foreground mt-4" data-testid="atualizacao">
           {ultimaAtualizacao
-            ? `Indicadores recalculados em ${ultimaAtualizacao} · agenda ${data?.atualizacao?.agenda ?? 'diária'}`
+            ? `Recálculo automático executado em ${ultimaAtualizacao} · agenda ${data?.atualizacao?.agenda ?? 'diária'}`
             : 'Recálculo automático diário às 05:00 (última execução não registrada).'}
+          {dadoAte ? ` · dados até ${dadoAte}` : ''}
         </p>
       </PageLayout>
     </>
