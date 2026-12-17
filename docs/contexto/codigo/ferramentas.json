@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2696)",
-   "SQL (1597)",
-   "Markdown (453)",
+   "TypeScript (2712)",
+   "SQL (1642)",
+   "Markdown (454)",
    "JavaScript (315)",
+   "Shell (70)",
    "JSON (64)",
-   "Shell (64)",
    "YAML (57)",
    "Python (9)"
   ],
@@ -489,6 +489,7 @@
    ],
    "secrets": [
     "GITHUB_TOKEN",
+    "SUPABASE_DB_URL",
     "SUPABASE_DB_URL_READONLY",
     "TEST_ANON_KEY",
     "TEST_SERVICE_ROLE_KEY",
@@ -1673,7 +1674,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 105
+   "arquivos_md": 106
   },
   {
    "pasta": "docs/_archive",
@@ -1847,7 +1848,10 @@
    "PIX_APROVACAO_DUPLA_CENTAVOS",
    "POINT_COLLECTOR_SECRET",
    "PONTO_HASH_SECRET",
+   "PROMO_EVENTOS_ASSINATURA",
+   "PROMO_EVENTOS_CONTRATO",
    "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_EVENTOS_ENVELOPE",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "REPORT_SCHEDULER_SECRET",
    "RESEND_API_KEY",
@@ -2082,6 +2086,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 2
+   },
+   {
     "host": "fcm.googleapis.com",
     "arquivos": 2
    },
@@ -2207,10 +2215,6 @@
    },
    {
     "host": "exemplo.com",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 1
    },
    {
@@ -2451,12 +2455,12 @@
     "ocorrencias": 19
    },
    {
-    "papel": "group",
+    "papel": "combobox",
     "ocorrencias": 16
    },
    {
-    "papel": "combobox",
-    "ocorrencias": 15
+    "papel": "group",
+    "ocorrencias": 16
    },
    {
     "papel": "progressbar",
@@ -2475,15 +2479,15 @@
     "ocorrencias": 8
    },
    {
+    "papel": "option",
+    "ocorrencias": 7
+   },
+   {
     "papel": "rowgroup",
     "ocorrencias": 7
    },
    {
     "papel": "menuitem",
-    "ocorrencias": 6
-   },
-   {
-    "papel": "option",
     "ocorrencias": 6
    },
    {
@@ -2543,6 +2547,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "closer",
+    "ocorrencias": 2
+   },
+   {
     "papel": "grid",
     "ocorrencias": 2
    },
@@ -2587,7 +2595,15 @@
     "ocorrencias": 1
    },
    {
+    "papel": "listbox",
+    "ocorrencias": 1
+   },
+   {
     "papel": "main",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "padrao",
     "ocorrencias": 1
    },
    {
@@ -2596,6 +2612,10 @@
    },
    {
     "papel": "radiogroup",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "sdr",
     "ocorrencias": 1
    },
    {

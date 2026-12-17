@@ -1687,7 +1687,7 @@
   {
    "arquivo": "scripts/audit-security-config.mjs",
    "descricao": "* E-077 · Gate estático de configuração de segurança (sem acesso a banco).",
-   "linhas": 256,
+   "linhas": 303,
    "env": [
     "EXTRA_ALLOWED_LOCAL_PORTS"
    ],
@@ -1847,7 +1847,7 @@
   {
    "arquivo": "scripts/canonical-invariants.sql",
    "descricao": null,
-   "linhas": 551,
+   "linhas": 556,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -1904,7 +1904,7 @@
   {
    "arquivo": "scripts/check-promo-tarefas.mjs",
    "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
-   "linhas": 89,
+   "linhas": 149,
    "env": [],
    "npm_scripts": [
     "lint:edge"
@@ -2479,7 +2479,7 @@
   {
    "arquivo": "scripts/ratchet-edge-tests.mjs",
    "descricao": "* Edge Function nova não pode nascer sem teste — o número de funções sem",
-   "linhas": 108,
+   "linhas": 139,
    "env": [],
    "npm_scripts": [
     "audit:edge-tests"

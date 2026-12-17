@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `078d091d07` · branch `main` · 2026-12-17 15:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5722662d49` · branch `main` · 2026-12-17 17:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -91,6 +91,8 @@
 | `cbo` | Catálogo CBO (Classificação Brasileira de Ocupações). Carga via importação de domínio. | 3 colunas | migration |
 | `centros_custo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `certificados_digitais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `chave_mestra_alvo` | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. | 3 colunas | migration |
+| `chave_mestra_registro` | Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono. | 6 colunas | migration |
 | `ciclos_avaliacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `cid10` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `ciencia_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -108,6 +110,8 @@
 | `colaboradores_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `colaboradores_pin` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `colaboradores_pin_origem` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `comissao_percentual_autorizados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `comissao_percentual_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `comissoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `competencias_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `competencias_matriz` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -189,15 +193,16 @@
 | `esocial_retornos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `esocial_transmissao_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `etnias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `eventos_rh` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `eventos_variaveis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `exames` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `exames_agendamentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `exames_medicos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `faixas_inss` | Faixas da tabela INSS. Carga via importação de domínio. | 4 colunas | migration |
-| `faixas_irrf` | Faixas da tabela IRRF. Carga via importação de domínio. | 4 colunas | migration |
+| `faixas_inss` | Faixas da tabela INSS. Carga via importação de domínio. | 6 colunas | migration |
+| `faixas_irrf` | Faixas da tabela IRRF. Carga via importação de domínio. | 6 colunas | migration |
 | `faltas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
 | `feedbacks_360` | Criacao EXCLUSIVAMENTE pela RPC public.criar_feedback_seguro (feedback + auditoria na mesma transacao). INSERT direto revogado; correcao por CANCELAMENTO auditado, nunca DELETE. | 15 colunas | migration |
 | `feedbacks_360_aprovacoes_gestor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | types.ts |
@@ -302,12 +307,7 @@
 | `onboarding_kits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `onboarding_tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `onboarding_template_tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `onboarding_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `paises` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `parametros_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| … +519 linhas — lista completa em `context.json` | | | |
+| … +534 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -423,6 +423,8 @@
 | status | valor `encrypt_arquivo` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/upload-certificado/index.ts` |
 | coluna | coluna `metadata` usada no código não existe no schema de `colaboradores` |  |
 | coluna | coluna `empresa_id` usada no código não existe no schema de `bitrix24_config` |  |
+| rls | `cbo`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/catalogoReferenciaService.ts` |
+| rls | `cnae`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/catalogoReferenciaService.ts` |
 | rls | `config_afastamentos`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/tabelas/rhService.ts` |
 | rls | `config_alertas_indicadores`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/InlineTabs.tsx` |
 | rls | `configuracoes`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/ConfiguracoesGeraisTab.tsx` |
@@ -645,9 +647,7 @@
 | segurança | função `trg_medida_contestacao_notify_after` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_medida_esocial_on_aplicada` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `update_extintor_status_vencimento` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `user_empresa_id` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `validar_contrato_clt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +38 linhas — lista completa em `context.json` | | |
+| … +40 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -763,7 +763,7 @@
 - `ponto_rep_funcionarios.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 412/495 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
+- 416/501 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
 
 ## Regras manuais presentes
 

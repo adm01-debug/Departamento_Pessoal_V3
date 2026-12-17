@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `078d091d07` · branch `main` · 2026-12-17 15:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5722662d49` · branch `main` · 2026-12-17 17:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -8,9 +8,9 @@
 `admin`, `assistant`, `auditoria`, `colaborador`, `coordenador`, `dpo`, `gestor`, `granted`, `papel`, `pendente`, `rh`, `role`, `service_role`, `supabase_admin`, `super_admin`, `supervisor`, `user`, `valores`
 
 - Tabelas de perfil/permissão: `controle_acesso`, `dp_user_roles`, `permissao_perfis`, `permissao_recursos`, `permissions`, `role_permissions`, `user_roles`, `ninebox_permissoes_homologacao`
-- Colunas de perfil: `auth.users.role` (character varying(255)), `dp_user_roles.role` ("public"."dp_user_role" NOT NULL), `permissao_perfis.is_admin` (boolean DEFAULT false), `permissions.role` ("public"."app_role" NOT NULL), `role_permissions.role` ("text" NOT NULL), `user_roles.role` (public.app_role NOT NULL DEFAULT 'user')
+- Colunas de perfil: `auth.users.role` (character varying(255)), `dp_user_roles.role` ("public"."dp_user_role" NOT NULL), `permissao_perfis.is_admin` (boolean DEFAULT false), `permissions.role` ("public"."app_role" NOT NULL), `role_permissions.role` ("text" NOT NULL), `user_roles.role` (public.app_role NOT NULL DEFAULT 'user'), `comissao_percentual_historico.papel` (TEXT NOT NULL)
 - Claims do JWT usados em políticas/funções: `role`, `user_metadata`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `candidatura_na_minha_empresa`, `empresa_do_colaborador`, `foldername`, `get_auth_empresa_id`, `get_user_empresa_ids`, `get_user_empresas`, `get_user_scope_empresas`, `has_role`, `is_admin`, `jwt`, `pertence_a_empresa`, `pode_gerir_avaliacoes`, `pode_gerir_config_ponto`, `pode_gerir_pessoas`, `pode_gerir_rh`, `rls_tenant_or_admin`, `role`, `sou_o_colaborador`, `storage_path_admissao_id`, `storage_path_empresa_id`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `uid`, `user_belongs_to_empresa`, `user_can_manage_tenant_storage`, `user_empresa_id`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `candidatura_na_minha_empresa`, `comissao_pode_ajustar`, `dp_e_gestor_ou_rh`, `empresa_do_colaborador`, `foldername`, `get_auth_empresa_id`, `get_user_empresa_ids`, `get_user_empresas`, `get_user_scope_empresas`, `has_role`, `is_admin`, `jwt`, `pertence_a_empresa`, `pode_gerir_avaliacoes`, `pode_gerir_config_ponto`, `pode_gerir_pessoas`, `pode_gerir_rh`, `rls_tenant_or_admin`, `role`, `sou_o_colaborador`, `storage_path_admissao_id`, `storage_path_empresa_id`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `uid`, `user_belongs_to_empresa`, `user_can_manage_tenant_storage`, `user_empresa_id`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -33,8 +33,8 @@
 | `asos` | enabled | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: public.sou_o_colaborador(colaborador_id)<br>authenticated: public.pode_gerir_rh(empresa_id)<br>authenticated: public.pode_gerir_rh(empresa_id)<br>authenticated: public.sou_o_colaborador(colaborador_id) | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: public.pode_gerir_rh(empresa_id)<br>authenticated: public.pode_gerir_rh(empresa_id) | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: public.pode_gerir_rh(empresa_id)<br>authenticated: public.pode_gerir_rh(empresa_id) | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: public.pode_gerir_rh(empresa_id)<br>authenticated: public.pode_gerir_rh(empresa_id) |
 | `atrasos` | enabled | public: auth.uid() IS NOT NULL<br>authenticated: empresa_id = public.get_auth_empresa_id() | public: auth.uid() IS NOT NULL<br>authenticated: empresa_id = public.get_auth_empresa_id() | public: auth.uid() IS NOT NULL<br>authenticated: empresa_id = public.get_auth_empresa_id() | public: auth.uid() IS NOT NULL<br>authenticated: empresa_id = public.get_auth_empresa_id() |
 | `audit_log` | enabled | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: user_id = auth.uid()<br>authenticated: user_id = auth.uid()<br>authenticated: empresa_id IS NOT NULL AND public.pode_gerir_rh(empresa_id)<br>authenticated: "public"."is_admin"("auth"."uid"()) | authenticated: user_id = auth.uid() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'rh'::public.<br>authenticated: user_id = auth.uid() | — | — |
-| `audit_log_unified` | enabled | authenticated: "public"."has_role"("auth"."uid"(), 'admin'::"public"."app_role")<br>service_role: true | service_role: true | service_role: true | service_role: true |
-| `audit_log_unified_archive` | enabled | authenticated: "public"."has_role"("auth"."uid"(), 'admin'::"public"."app_role") | — | — | — |
+| `audit_log_unified` | enabled | authenticated: public.is_admin(auth.uid()) AND ( empresa_id IN (SELECT public.get_user_empresas(auth.uid())) )<br>authenticated: "public"."has_role"("auth"."uid"(), 'admin'::"public"."app_role")<br>service_role: true | service_role: true | service_role: true | service_role: true |
+| `audit_log_unified_archive` | enabled | authenticated: public.is_admin(auth.uid()) AND ( empresa_id IN (SELECT public.get_user_empresas(auth.uid())) )<br>authenticated: "public"."has_role"("auth"."uid"(), 'admin'::"public"."app_role") | — | — | — |
 | `audit_log_unified_falhas` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `audit_logs` | enabled | authenticated: user_id = auth.uid()<br>authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid())) OR is_admin(auth.uid()) | authenticated: user_id = auth.uid()<br>authenticated: (("auth"."uid"() = "user_id") AND ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresa | authenticated: user_id = auth.uid() | authenticated: user_id = auth.uid() |
 | `auditoria` | enabled | public: empresa_id = public.user_empresa_id() AND auth.jwt() ->> 'role' = 'admin'<br>authenticated: empresa_id::uuid IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: public.is_admin(auth.uid()) | authenticated: empresa_id::uuid IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated, anon: false<br>public: usuario_id = auth.uid() | — | — |
@@ -100,6 +100,8 @@
 | `cbo` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `centros_custo` | enabled | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) |
 | `certificados_digitais` | enabled | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresas")) | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresas")) | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresas")) | authenticated: public.rls_tenant_or_admin(empresa_id)<br>authenticated: ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresas")) |
+| `chave_mestra_alvo` | enabled | — | — | — | — |
+| `chave_mestra_registro` | enabled | — | — | — | — |
 | `ciclos_avaliacao` | enabled | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id in (select public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id in (select public.get_user_empresas(auth.uid())) |
 | `cid10` | enabled | authenticated: true<br>authenticated: true | — | — | — |
 | `ciencia_rate_limits` | enabled | authenticated: "public"."has_role"("auth"."uid"(), 'admin'::"public"."app_role") | — | — | — |
@@ -117,6 +119,8 @@
 | `colaboradores_historico` | enabled | public: auth.role() = 'authenticated' | public: auth.role() = 'authenticated' | public: auth.role() = 'authenticated' | — |
 | `colaboradores_pin` | enabled | — | — | — | — |
 | `colaboradores_pin_origem` | enabled | — | — | — | — |
+| `comissao_percentual_autorizados` | forced | authenticated: public.comissao_pode_ajustar(empresa_id) | — | — | — |
+| `comissao_percentual_historico` | forced | authenticated: public.comissao_pode_ajustar(empresa_id) | — | — | — |
 | `comissoes` | enabled | authenticated: empresa_id = public.get_auth_empresa_id()<br>authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: empresa_id = public.get_auth_empresa_id()<br>authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: empresa_id = public.get_auth_empresa_id()<br>authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: empresa_id = public.get_auth_empresa_id()<br>authenticated: empresa_id = public.get_auth_empresa_id() |
 | `competencias_config` | enabled | public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)<br>authenticated: ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresas")) | public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)<br>authenticated: ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresas")) | public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)<br>authenticated: ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresas")) | public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)<br>authenticated: ("empresa_id" IN ( SELECT "public"."get_user_empresas"("auth"."uid"()) AS "get_user_empresas")) |
 | `competencias_matriz` | enabled | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) |
@@ -200,6 +204,7 @@
 | `etnias` | enabled | public: ("auth"."role"() = 'authenticated'::"text") | — | — | — |
 | `evento_destinos` | enabled | — | — | — | — |
 | `evento_inbox` | enabled | — | — | — | — |
+| `evento_publicacao_falha` | enabled | — | — | — | — |
 | `eventos_rh` | enabled | — | — | — | — |
 | `eventos_variaveis` | enabled | authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))<br>authenticated: colaborador_id IN ( SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )<br>authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))<br>authenticated: colaborador_id IN ( SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )<br>authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))<br>authenticated: colaborador_id IN ( SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )<br>authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: colaborador_id IN (SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresas(auth.uid())))<br>authenticated: colaborador_id IN ( SELECT id FROM public.colaboradores WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )<br>authenticated: empresa_id = public.get_auth_empresa_id() |
 | `exames` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) )<br>authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND c.user_id = auth.uid() )<br>authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) )<br>authenticated: public.sou_o_colaborador(colaborador_id) | authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) )<br>authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) ) | authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) )<br>authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) ) | authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) )<br>authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = exames.colaborador_id AND public.pode_gerir_rh(c.empresa_id) ) |
@@ -207,7 +212,7 @@
 | `exames_medicos` | enabled | authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: empresa_id = public.get_auth_empresa_id() |
 | `faixas_inss` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `faixas_irrf` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
-| `faltas` | enabled | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: empresa_id = public.get_auth_empresa_id()<br>authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) OR public.is_admin(auth.uid()) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: empresa_id = public.get_auth_empresa_id() | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: empresa_id = public.get_auth_empresa_id() |
+| `faltas` | enabled | authenticated: public.pode_gerir_pessoas(empresa_id)<br>authenticated: public.sou_o_colaborador(colaborador_id) | authenticated: public.pode_gerir_pessoas(empresa_id) | authenticated: public.pode_gerir_pessoas(empresa_id) | authenticated: public.pode_gerir_pessoas(empresa_id) |
 | `feedbacks_360` | enabled | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) AND ( public.pode_gerir_avaliacoes() OR public.pode_aprovar_colab | authenticated: public.pode_gerir_avaliacoes() and empresa_id is not null and empresa_id in (select public.get_user_empresas(auth.uid())) | — | authenticated: empresa_id in (select public.get_user_empresas(auth.uid())) |
 | `feedbacks_360_aprovacoes_gestor` | enabled | authenticated: empresa_id in (select public.get_user_empresas(auth.uid())) and ( public.pode_gerir_avaliacoes() or public.pode_aprovar_colab | — | — | — |
 | `feedbacks_360_consolidacoes` | enabled | authenticated: empresa_id in (select public.get_user_empresas(auth.uid())) and ( public.pode_gerir_avaliacoes() or public.pode_aprovar_colab | — | — | — |
@@ -227,7 +232,7 @@
 | `ferias_solicitacoes` | enabled | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: public.rls_tenant_or_admin(empresa_id) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: public.rls_tenant_or_admin(empresa_id) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: public.rls_tenant_or_admin(empresa_id) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: public.rls_tenant_or_admin(empresa_id) |
 | `fgts_digital_logs` | enabled | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>public: ("auth"."uid"() IN ( SELECT "user_roles"."user_id" FROM "public"."user_roles" WHERE ("user_roles"."role" = ANY (ARRAY['admin'::"publ | authenticated: public.pode_gerir_rh(empresa_id) | authenticated: public.pode_gerir_rh(empresa_id) | authenticated: public.pode_gerir_rh(empresa_id) |
 | `fila_notificacoes` | enabled | public: ("auth"."uid"() = "user_id") | — | — | — |
-| `fila_processamento` | enabled | public: auth.uid() = usuario_id | — | — | — |
+| `fila_processamento` | enabled | public: auth.uid() = usuario_id<br>authenticated: auth.uid() = usuario_id AND empresa_id IN (SELECT public.get_user_empresas(auth.uid()))<br>authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) AND ( public.is_admin(auth.uid()) OR public.dp_e_gestor_ou_rh(aut<br>authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) AND public.is_admin(auth.uid()) | — | — | — |
 | `folha_assinaturas` | enabled | authenticated: assinante_id = auth.uid() OR EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role::text = 'admin') | — | — | — |
 | `folha_auditoria` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_auditoria.folha_id AND f.empresa_id IN (SELECT public.get<br>public: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_auditoria.folha_id AND (f.empresa_id IS NULL OR public.pertence_ | authenticated: ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'rh'::public.app_role) ) AND EXISTS ( <br>public: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_auditoria.folha_id AND (f.empresa_id IS NULL OR public.pertence_ | — | — |
 | `folha_calculos` | enabled | public: auth.role() = 'authenticated' | public: auth.role() = 'authenticated' | public: auth.role() = 'authenticated' | — |
@@ -311,16 +316,11 @@
 | `onboarding_kits` | enabled | authenticated: ("empresa_id" = "public"."get_auth_empresa_id"()) | authenticated: ("empresa_id" = "public"."get_auth_empresa_id"()) | authenticated: ("empresa_id" = "public"."get_auth_empresa_id"()) | authenticated: ("empresa_id" = "public"."get_auth_empresa_id"()) |
 | `onboarding_tarefas` | enabled | public: (("empresa_id" = "auth"."uid"()) OR (( SELECT "c"."empresa_id" FROM "public"."colaboradores" "c" WHERE ("c"."id" = "auth"."uid"())) <br>authenticated: ("onboarding_id" IN ( SELECT "oc"."id" FROM ("public"."onboarding_colaborador" "oc" JOIN "public"."colaboradores" "c" ON (("c | public: (("empresa_id" = "auth"."uid"()) OR (( SELECT "c"."empresa_id" FROM "public"."colaboradores" "c" WHERE ("c"."id" = "auth"."uid"())) <br>authenticated: ("onboarding_id" IN ( SELECT "oc"."id" FROM ("public"."onboarding_colaborador" "oc" JOIN "public"."colaboradores" "c" ON (("c | public: (("empresa_id" = "auth"."uid"()) OR (( SELECT "c"."empresa_id" FROM "public"."colaboradores" "c" WHERE ("c"."id" = "auth"."uid"())) <br>authenticated: ("onboarding_id" IN ( SELECT "oc"."id" FROM ("public"."onboarding_colaborador" "oc" JOIN "public"."colaboradores" "c" ON (("c | public: (("empresa_id" = "auth"."uid"()) OR (( SELECT "c"."empresa_id" FROM "public"."colaboradores" "c" WHERE ("c"."id" = "auth"."uid"())) <br>authenticated: ("onboarding_id" IN ( SELECT "oc"."id" FROM ("public"."onboarding_colaborador" "oc" JOIN "public"."colaboradores" "c" ON (("c |
 | `onboarding_template_tarefas` | enabled | authenticated: ("template_id" IN ( SELECT "onboarding_templates"."id" FROM "public"."onboarding_templates" WHERE ("onboarding_templates"."em | authenticated: ("template_id" IN ( SELECT "onboarding_templates"."id" FROM "public"."onboarding_templates" WHERE ("onboarding_templates"."em | authenticated: ("template_id" IN ( SELECT "onboarding_templates"."id" FROM "public"."onboarding_templates" WHERE ("onboarding_templates"."em | authenticated: ("template_id" IN ( SELECT "onboarding_templates"."id" FROM "public"."onboarding_templates" WHERE ("onboarding_templates"."em |
-| `onboarding_templates` | enabled | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) | authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) |
-| `outbox` | enabled | — | — | — | — |
-| `outbox_entregas` | enabled | — | — | — | — |
-| `paises` | enabled | public: ("auth"."role"() = 'authenticated'::"text") | — | — | — |
-| `parametros_fiscais` | enabled | authenticated: true | — | — | — |
-| … +195 linhas — lista completa em `context.json` | | | | | |
+| … +201 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 467 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 489 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -333,6 +333,7 @@
 - `scripts/audit-rls-least-privilege.mjs`
 - `scripts/audit-rls-pii.mjs`
 - `scripts/audit-rls-tenant-open.mjs`
+- `scripts/audit-security-config.mjs`
 - `scripts/autofix/regras/dados.mjs`
 - `scripts/autofix/regras/dados.test.mjs`
 - `scripts/canonical-invariants.sql`
@@ -471,8 +472,7 @@
 - `supabase/migrations/20260509173546_411fcf1e-69c1-4ac2-9387-383ecdff070d.sql`
 - `supabase/migrations/20260522142107_56c6019a-7267-4762-abea-bc88fb67baac.sql`
 - `supabase/migrations/20260522151147_134aa53d-d186-4e54-9baf-19e0ee352af6.sql`
-- `supabase/migrations/20260522151224_9c98ea64-2049-4488-bc9c-cb33a697e4a5.sql`
-- … +317 (lista completa em `context.json`)
+- … +339 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -508,6 +508,7 @@
 - `associar_pis_colaborador_afdt`
 - `audit_delete_operation`
 - `auto_vincular_admins_empresa`
+- `autorizar_comissao_percentual`
 - `backfill_training_image_requests`
 - `bloquear_autoatendimento_quem_usa_relogio`
 - `calcular_prazo_cat`
@@ -533,6 +534,8 @@
 - `colaborador_usa_relogio`
 - `colaborador_usa_relogio_por_id`
 - `colaboradores_publicar_evento`
+- `comissao_percentual_vigente`
+- `comissao_pode_ajustar`
 - `consumir_pendencias_medida_no_holerite`
 - `contrato_assinar_por_token`
 - `contrato_consultar_por_token`
@@ -570,6 +573,7 @@
 - `dp_connection_health`
 - `dp_create_next_partition`
 - `dp_decrypt_pii`
+- `dp_e_gestor_ou_rh`
 - `dp_encrypt_pii`
 - `dp_has_role`
 - `dp_hash_pii`
@@ -609,8 +613,13 @@
 - `eventos_finalizar`
 - `eventos_publicar`
 - `eventos_receber`
+- `eventos_reenfileirar`
+- `eventos_reenviar_janela`
+- `eventos_reprocessar_entrada`
 - `eventos_reservar_lote`
+- `eventos_status`
 - `feriados_publicar_evento`
+- `ferias_publicar_evento`
 - `finalizar_feedback`
 - `finish_report_schedule_claim`
 - `finish_training_image_request`
@@ -685,6 +694,7 @@
 - `log_frontend_error`
 - `maintenance_archive_old_audit`
 - `maintenance_weekly_analyze`
+- `mcp_query_sql`
 - `medida_aprovar`
 - `medida_arquivar`
 - `medida_consultar_por_token`
@@ -772,6 +782,7 @@
 - `rls_tenant_or_admin`
 - `rpc_colaboradores_rh`
 - `run_lgpd_purge`
+- `salvar_comissao_percentual`
 - `salvar_whatsapp_config`
 - `seal_enforce`
 - `search_audit_unified`
@@ -799,11 +810,17 @@
 - `tarefas_api_atualizar`
 - `tarefas_api_listar`
 - `tarefas_conferir_checklist`
+- `tarefas_eh_dia_util`
+- `tarefas_horas_uteis_entre`
 - `tarefas_meu_colaborador_id`
 - `tarefas_pode`
+- `tarefas_pode_mudar_prazo`
 - `tarefas_pode_na_tarefa`
+- `tarefas_prazo_horas_uteis`
 - `tarefas_processar_evento`
+- `tarefas_publicar_ponte`
 - `tarefas_registrar_evento`
+- `tarefas_varrer_atrasos`
 - `training_images_track_outcomes`
 - `trct_grrf_validar`
 - `trg_audit_status_change`
@@ -898,32 +915,33 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | delete | `feedbacks_360` |
 | grant | authenticated | execute | `has_role`, `is_admin`, `get_user_roles`, `get_user_default_empresa`, `get_user_empresas`, `user_belongs_to_empresa`, `anonimizar_dados_pessoais`, `fn_link_gov_br_account`, `processar_ajuste_aprovado`, `get_colaborador_banco_horas`, `get_user_empresas`, `get_auth_empresa_id`, `user_belongs_to_empresa`, `get_user_default_empresa`, `has_role` … +173 |
 | grant | authenticated | insert | `feedbacks_360` |
-| grant | authenticated | select | `vw_folha_compliance`, `v_idempotency_metrics`, `v_slow_queries_top50`, `audit_log_unified`, `audit_log_unified_archive`, `holerite_distribuicoes`, `v_audit_legacy`, `v_system_health`, `v_ferias_alerta_pagamento_d2`, `v_ferias_adiant13_elegibilidade`, `v_ferias_folha_reconciliacao`, `ferias_reconciliacao_logs`, `v_contratos_vencendo`, `v_contratos_assinatura_kpi`, `v_contratos_tokens_pendentes` … +46 |
+| grant | authenticated | select | `vw_folha_compliance`, `v_idempotency_metrics`, `v_slow_queries_top50`, `audit_log_unified`, `audit_log_unified_archive`, `holerite_distribuicoes`, `v_audit_legacy`, `v_system_health`, `v_ferias_alerta_pagamento_d2`, `v_ferias_adiant13_elegibilidade`, `v_ferias_folha_reconciliacao`, `ferias_reconciliacao_logs`, `v_contratos_vencendo`, `v_contratos_assinatura_kpi`, `v_contratos_tokens_pendentes` … +50 |
 | grant | authenticated | select, insert | `logs_sistema`, `folha_lock_conflicts`, `despesas_aprovacoes_log`, `aej_geracoes`, `ponto_espelhos_revogacoes`, `epis_fichas_assinaturas`, `sst_regimento_assinaturas`, `medidas_disciplinares_workflow_log`, `audit_log`, `folha_auditoria`, `afd_geracoes`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `login_lockouts`, `contrato_assinatura_tokens` |
 | grant | authenticated | select, insert, update, delete | `contabilidade_contatos`, `contabilidade_threads`, `contabilidade_mensagens`, `afdt_importacoes`, `afdt_registros_raw`, `afdt_divergencias`, `clinicas_partners`, `clinicas_partners_servicos`, `clinicas_partners_horarios`, `exames_agendamentos`, `sst_ordens_servico`, `sst_ltcat_laudos`, `epis_fichas`, `epis_fichas_itens`, `sst_extintores` … +25 |
 | grant | authenticated | update | `feedbacks_360` |
 | grant | authenticated, anon | execute | `distancia_haversine`, `user_empresa_id`, `get_auth_empresa_id` |
-| grant | authenticated, service_role | execute | `registrar_auditoria`, `listar_auditoria`, `get_cron_jobs_health`, `get_security_alerts_summary`, `resolve_security_alert`, `search_audit_unified`, `purge_audit_log_old`, `resolve_security_alert`, `sst_regimento_notificar_pendentes`, `calcular_dias_direito_ferias`, `validar_split_ferias`, `eh_dia_valido_inicio_ferias`, `contrato_token_evento_registrar`, `pertence_a_empresa`, `sec_audit_policies` … +67 |
+| grant | authenticated, service_role | execute | `registrar_auditoria`, `listar_auditoria`, `get_cron_jobs_health`, `get_security_alerts_summary`, `resolve_security_alert`, `search_audit_unified`, `purge_audit_log_old`, `resolve_security_alert`, `sst_regimento_notificar_pendentes`, `calcular_dias_direito_ferias`, `validar_split_ferias`, `eh_dia_valido_inicio_ferias`, `contrato_token_evento_registrar`, `pertence_a_empresa`, `sec_audit_policies` … +81 |
 | grant | authenticated, service_role | select | `v_audit_trail`, `mv_status_change_daily`, `mv_anomalies_hourly`, `v_ferias_alertas_criticos`, `v_pii_access_suspeitos`, `vw_folha_compliance`, `vw_feedbacks_360_versao`, `v_colaboradores_pii_projetada` |
 | grant | authenticated, service_role | select, insert, update, delete | `storage.objects` |
 | grant | ci_auditor | execute | `extensions` |
 | grant | ci_auditor | select | `cron.job`, `supabase_migrations.schema_migrations`, `auditoria_ci.cron_jobs`, `auditoria_ci.cron_job_run_details` |
 | grant | dp_mcp_role | select | `ninebox_permissoes_homologacao` |
-| grant | service_role | all | `logs_sistema`, `login_lockouts`, `idempotency_keys`, `folha_lock_conflicts`, `audit_log_unified`, `audit_log_unified_archive`, `rate_limits`, `rate_limit_logs`, `rate_limit_config`, `despesas_aprovacoes_log`, `contabilidade_contatos`, `contabilidade_threads`, `contabilidade_mensagens`, `holerite_distribuicoes`, `afdt_importacoes` … +79 |
-| grant | service_role | execute | `detectar_fraude_ponto`, `check_brute_force`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_allowed`, `fn_link_gov_br_account`, `processar_ajuste_aprovado`, `purge_expired_idempotency_keys`, `check_idempotency_anomalies`, `enforce_folha_pagamento_hash`, `proibir_delete_folha_fechada`, `enforce_holerite_signed_hash`, `enforce_esocial_evento_hash`, `enforce_cnab_remessa_hash` … +147 |
-| grant | service_role | select | `vw_folha_compliance`, `v_idempotency_metrics`, `feedbacks_360_consolidacoes`, `feedbacks_360_aprovacoes_gestor`, `health_checks`, `mv_folha_summary`, `health_checks`, `qa148_backfill_log`, `dp_mcp_config_safe` |
+| grant | service_role | all | `logs_sistema`, `login_lockouts`, `idempotency_keys`, `folha_lock_conflicts`, `audit_log_unified`, `audit_log_unified_archive`, `rate_limits`, `rate_limit_logs`, `rate_limit_config`, `despesas_aprovacoes_log`, `contabilidade_contatos`, `contabilidade_threads`, `contabilidade_mensagens`, `holerite_distribuicoes`, `afdt_importacoes` … +82 |
+| grant | service_role | execute | `detectar_fraude_ponto`, `check_brute_force`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_allowed`, `fn_link_gov_br_account`, `processar_ajuste_aprovado`, `purge_expired_idempotency_keys`, `check_idempotency_anomalies`, `enforce_folha_pagamento_hash`, `proibir_delete_folha_fechada`, `enforce_holerite_signed_hash`, `enforce_esocial_evento_hash`, `enforce_cnab_remessa_hash` … +163 |
+| grant | service_role | select | `vw_folha_compliance`, `v_idempotency_metrics`, `feedbacks_360_consolidacoes`, `feedbacks_360_aprovacoes_gestor`, `health_checks`, `mv_folha_summary`, `health_checks`, `qa148_backfill_log`, `dp_mcp_config_safe`, `colaboradores_publicos`, `evento_fila_saude`, `vw_chaves_sem_dono`, `evento_fila_saude` |
 | grant | service_role | select, insert, delete | `pii_access_logs`, `pii_access_alerts` |
 | grant | service_role | select, insert, update, delete, truncate, references, trigger | `ninebox_permissoes_homologacao` |
-| revoke | PUBLIC | all | `_is_admin_bypass`, `_purge_audit_log_internal`, `_scan_status_anomalies_global`, `admin_list_security_definer_rpcs`, `admin_list_user_roles`, `admin_set_user_role`, `anonimizar_dados_pessoais`, `aplicar_medida_folha_ponto`, `aprovar_despesa`, `assinar_aviso_ferias`, `assinar_desligamento`, `assinar_espelho_ponto`, `associar_pis_colaborador_afdt`, `auto_vincular_admins_empresa`, `check_idempotency_anomalies` … +352 |
+| grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq` |
+| revoke | PUBLIC | all | `_is_admin_bypass`, `_purge_audit_log_internal`, `_scan_status_anomalies_global`, `admin_list_security_definer_rpcs`, `admin_list_user_roles`, `admin_set_user_role`, `anonimizar_dados_pessoais`, `aplicar_medida_folha_ponto`, `aprovar_despesa`, `assinar_aviso_ferias`, `assinar_desligamento`, `assinar_espelho_ponto`, `associar_pis_colaborador_afdt`, `auto_vincular_admins_empresa`, `check_idempotency_anomalies` … +357 |
 | revoke | PUBLIC | execute | `has_role`, `is_admin`, `get_user_roles`, `get_user_default_empresa`, `get_user_empresas`, `user_belongs_to_empresa`, `anonimizar_dados_pessoais`, `fn_link_gov_br_account`, `processar_ajuste_aprovado`, `get_colaborador_banco_horas`, `check_processamento_timeout`, `fn_alert_severe_disciplinary_measure`, `fn_audit_biometric_failure`, `fn_auto_generate_training_certificate`, `fn_consolidar_batidas` … +39 |
-| revoke | PUBLIC, anon | all | `get_idempotency_health`, `check_idempotency_anomalies`, `v_slow_queries_top50`, `get_query_telemetry`, `get_dlq_stats`, `get_audit_trail_by_user`, `get_audit_trail_by_entity`, `search_audit_unified`, `rate_limit_logs`, `rate_limit_config`, `purge_audit_log_old`, `resolve_security_alert`, `refresh_dashboard_mvs`, `mv_status_change_daily`, `mv_anomalies_hourly` … +134 |
-| revoke | PUBLIC, anon | execute | `get_cron_jobs_health`, `get_security_alerts_summary`, `resolve_security_alert`, `pode_gerir_rh`, `pode_gerir_pessoas`, `sou_o_colaborador`, `empresa_do_colaborador`, `is_admin`, `sou_o_colaborador`, `sou_o_colaborador` |
+| revoke | PUBLIC, anon | all | `get_idempotency_health`, `check_idempotency_anomalies`, `v_slow_queries_top50`, `get_query_telemetry`, `get_dlq_stats`, `get_audit_trail_by_user`, `get_audit_trail_by_entity`, `search_audit_unified`, `rate_limit_logs`, `rate_limit_config`, `purge_audit_log_old`, `resolve_security_alert`, `refresh_dashboard_mvs`, `mv_status_change_daily`, `mv_anomalies_hourly` … +141 |
+| revoke | PUBLIC, anon | execute | `get_cron_jobs_health`, `get_security_alerts_summary`, `resolve_security_alert`, `pode_gerir_rh`, `pode_gerir_pessoas`, `sou_o_colaborador`, `empresa_do_colaborador`, `is_admin`, `sou_o_colaborador`, `sou_o_colaborador`, `dp_e_gestor_ou_rh` |
 | revoke | PUBLIC, anon | select | `v_system_health` |
-| revoke | PUBLIC, anon, authenticated | all | `enforce_batida_ponto_hash`, `enforce_folha_pagamento_hash`, `proibir_delete_folha_fechada`, `enforce_holerite_signed_hash`, `enforce_esocial_evento_hash`, `enforce_cnab_remessa_hash`, `enforce_desligamento_hash`, `enforce_ferias_hash`, `enforce_medida_disciplinar_hash`, `enforce_aso_hash`, `enforce_cat_hash`, `enforce_epi_entrega_hash`, `enforce_documento_assinatura_hash`, `enforce_afastamento_hash`, `purge_old_lock_conflicts` … +119 |
+| revoke | PUBLIC, anon, authenticated | all | `enforce_batida_ponto_hash`, `enforce_folha_pagamento_hash`, `proibir_delete_folha_fechada`, `enforce_holerite_signed_hash`, `enforce_esocial_evento_hash`, `enforce_cnab_remessa_hash`, `enforce_desligamento_hash`, `enforce_ferias_hash`, `enforce_medida_disciplinar_hash`, `enforce_aso_hash`, `enforce_cat_hash`, `enforce_epi_entrega_hash`, `enforce_documento_assinatura_hash`, `enforce_afastamento_hash`, `purge_old_lock_conflicts` … +122 |
 | revoke | PUBLIC, anon, authenticated | execute | `check_processamento_timeout`, `fn_alert_severe_disciplinary_measure`, `fn_audit_biometric_failure`, `fn_auto_generate_training_certificate`, `fn_consolidar_batidas`, `fn_create_default_onboarding_tasks`, `fn_enqueue_notification`, `fn_trigger_whatsapp_on_event`, `fn_update_admissao_checklist`, `fn_update_candidatura_history`, `fn_workflow_admissao_auto`, `handle_new_user`, `handle_new_user_role`, `log_audit_change`, `log_esocial_transmission` … +42 |
 | revoke | PUBLIC, anon, authenticated | select | `v_audit_trail`, `mv_folha_summary`, `health_checks` |
-| revoke | anon | all | `detectar_fraude_ponto`, `contrato_estender_expiracao`, `contrato_estender_expiracao`, `pcs_pode_gerir_plano`, `pcs_pode_ver_plano`, `pcs_gerar_grades`, `pcs_enquadramento`, `pcs_simular_impacto`, `medidas_ciencia_tokens`, `audit_log`, `folha_auditoria`, `sst_regimento_interno`, `dp_audit_log`, `dp_user_roles`, `dp_data_catalog` … +21 |
+| revoke | anon | all | `detectar_fraude_ponto`, `contrato_estender_expiracao`, `contrato_estender_expiracao`, `pcs_pode_gerir_plano`, `pcs_pode_ver_plano`, `pcs_gerar_grades`, `pcs_enquadramento`, `pcs_simular_impacto`, `medidas_ciencia_tokens`, `audit_log`, `folha_auditoria`, `sst_regimento_interno`, `dp_audit_log`, `dp_user_roles`, `dp_data_catalog` … +25 |
 | revoke | anon | delete | `feedbacks_360` |
 | revoke | anon | execute | `has_role`, `is_admin`, `get_user_roles`, `get_user_default_empresa`, `get_user_empresas`, `user_belongs_to_empresa`, `anonimizar_dados_pessoais`, `fn_link_gov_br_account`, `processar_ajuste_aprovado`, `get_colaborador_banco_horas`, `processar_ajuste_aprovado`, `associar_pis_colaborador_afdt`, `criar_batida_da_divergencia_afdt`, `resolver_divergencia_afdt`, `pagar_desligamento` … +2 |
 | revoke | anon | insert | `feedbacks_360`, `feedbacks_360` |
@@ -935,7 +953,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | truncate | `feedbacks_360`, `feedbacks_360`, `public`, `feedbacks_360` |
 | revoke | anon | update | `feedbacks_360` |
 | revoke | anon, PUBLIC | execute | `rls_tenant_or_admin`, `contrato_verificar_autenticidade`, `get_empresa_admin_ids`, `get_empresa_admin_ids` |
-| revoke | anon, authenticated | all | `edge_rate_limit_check`, `purge_rate_limits`, `check_account_lockout`, `record_login_attempt`, `run_lgpd_purge`, `drenar_fila_limpeza_lgpd`, `run_lgpd_purge`, `drenar_fila_limpeza_lgpd`, `process_lgpd_cleanup_queue`, `run_lgpd_purge`, `training_image_settings`, `training_image_requests`, `empresas_folha_automatica`, `acesso_usuario` |
+| revoke | anon, authenticated | all | `edge_rate_limit_check`, `purge_rate_limits`, `check_account_lockout`, `record_login_attempt`, `run_lgpd_purge`, `drenar_fila_limpeza_lgpd`, `run_lgpd_purge`, `drenar_fila_limpeza_lgpd`, `process_lgpd_cleanup_queue`, `run_lgpd_purge`, `training_image_settings`, `training_image_requests`, `empresas_folha_automatica`, `evento_publicacao_falha_id_seq`, `refresh_passivo_trabalhista` … +4 |
 | revoke | anon, authenticated | execute | `maintenance_archive_old_audit`, `_admissao_token_row`, `claim_training_image`, `reconcile_training_image`, `claim_training_image_requests`, `finish_training_image_request`, `set_training_image_autoqueue`, `backfill_training_image_requests`, `edge_rate_limit_check_dual`, `agendar_dreno_fila_notificacoes`, `_admissao_token_row`, `_admissao_token_row` |
 | revoke | anon, authenticated | insert | `login_attempts`, `rate_limit_logs` |
 | revoke | anon, authenticated | insert, update, delete | `training_images` |
@@ -944,7 +962,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon, authenticated, PUBLIC | execute | `check_brute_force`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_allowed`, `fn_link_gov_br_account`, `fwd_to_audit_unified`, `maintenance_weekly_analyze`, `record_failed_login`, `check_login_lock`, `record_failed_login` |
 | revoke | anon, authenticated, public | execute | `fn_validar_medida_disciplinar_clt`, `validar_contrato_clt`, `trg_contrato_token_auditar`, `trg_medida_contestacao_notify`, `trg_medida_contestacao_notify_after` |
 | revoke | anon, public | execute | `medida_contestar`, `medida_responder_contestacao`, `contrato_montar_variaveis`, `contrato_resolver_template` |
-| revoke | authenticated | all | `detectar_fraude_ponto`, `provisoes_competencia_tributaria`, `dp_mcp_config` |
+| revoke | authenticated | all | `detectar_fraude_ponto`, `provisoes_competencia_tributaria`, `mcp_query_sql`, `dp_mcp_config` |
 | revoke | authenticated | delete | `feedbacks_360` |
 | revoke | authenticated | execute | `processar_ajuste_aprovado`, `associar_pis_colaborador_afdt`, `criar_batida_da_divergencia_afdt`, `resolver_divergencia_afdt`, `pagar_desligamento` |
 | revoke | authenticated | insert | `feedbacks_360` |
@@ -963,14 +981,16 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon, PUBLIC | execute | `enforce_afastamento_hash`, `enforce_aso_hash`, `enforce_batida_ponto_hash`, `enforce_cat_hash`, `enforce_cnab_remessa_hash`, `enforce_desligamento_hash`, `enforce_documento_assinatura_hash`, `enforce_epi_entrega_hash`, `enforce_esocial_evento_hash`, `enforce_ferias_hash`, `enforce_folha_pagamento_hash`, `enforce_holerite_signed_hash`, `enforce_log_retention`, `enforce_medida_disciplinar_hash`, `trg_audit_status_change` … +39 |
 | revoke | public | insert | `feedbacks_360` |
 | revoke | public | truncate | `feedbacks_360`, `feedbacks_360`, `feedbacks_360` |
-| revoke | public, anon | all | `versao_avaliacao_feedback`, `vw_feedbacks_360_versao`, `pode_gerir_avaliacoes`, `pode_validar_potencial`, `finalizar_feedback`, `validar_potencial_avaliacao`, `criar_feedback_seguro`, `decidir_aprovacao_gestor`, `colaborador_id_do_usuario`, `pode_aprovar_colaborador`, `enviar_avaliacao_ao_gestor`, `situacao_aprovacao`, `versao_consolidada_avaliacao`, `trg_feedbacks_360_consolidacao`, `validar_potencial_avaliacao` … +29 |
-| revoke | public, anon, authenticated | all | `sincronizar_consolidacao_avaliacao`, `feedbacks_360_consolidacoes`, `feedbacks_360_aprovacoes_gestor`, `finalizar_feedback_base`, `sincronizar_consolidacao_avaliacao`, `versao_consolidada_avaliacao`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `tarefas_registrar_evento` … +4 |
+| revoke | public, anon | all | `versao_avaliacao_feedback`, `vw_feedbacks_360_versao`, `pode_gerir_avaliacoes`, `pode_validar_potencial`, `finalizar_feedback`, `validar_potencial_avaliacao`, `criar_feedback_seguro`, `decidir_aprovacao_gestor`, `colaborador_id_do_usuario`, `pode_aprovar_colaborador`, `enviar_avaliacao_ao_gestor`, `situacao_aprovacao`, `versao_consolidada_avaliacao`, `trg_feedbacks_360_consolidacao`, `validar_potencial_avaliacao` … +33 |
+| revoke | public, anon, authenticated | all | `sincronizar_consolidacao_avaliacao`, `feedbacks_360_consolidacoes`, `feedbacks_360_aprovacoes_gestor`, `finalizar_feedback_base`, `sincronizar_consolidacao_avaliacao`, `versao_consolidada_avaliacao`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar` … +20 |
 | revoke | service_role | delete | `pii_access_logs` |
 
 ## Riscos de acesso detectados
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
+| `cbo` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/catalogoReferenciaService.ts` |
+| `cnae` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/catalogoReferenciaService.ts` |
 | `config_afastamentos` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/tabelas/rhService.ts` |
 | `config_alertas_indicadores` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/InlineTabs.tsx` |
 | `configuracoes` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/ConfiguracoesGeraisTab.tsx` |
@@ -993,7 +1013,7 @@ Middleware matcher (Next.js): nenhum
 
 ## Multi-tenancy
 
-- Chave de tenant: **`empresa_id`** presente em 218 tabela(s): `audit_log`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs`, `batidas_ponto`, `ferias_coletivas`, `adiantamentos_salariais`, `admissoes`, `aej_geracoes`, `afastamentos`, `afdt_divergencias`, `afdt_importacoes`, `afdt_registros_raw`, `asos`, `audit_log_unified`, `audit_log_unified_archive`, `audit_logs`, `auditoria`, `auditoria_logs`, `banco_horas`, `banco_horas_config`, `beneficio_arquivos`, `beneficio_regras_elegibilidade`, `beneficios`, `campos_customizados`, `canal_etica`, `candidatos`, `candidaturas`, `cargos`, `catalogo_cursos`, `catalogo_infracoes`, `centros_custo`, `certificados_digitais`, `ciclos_avaliacao`, `clinicas_partners`, `cnab_configuracoes`, `cnab_remessas`, `colaboradores`, `competencias_config`, `competencias_matriz`, `comunicados`, `configuracoes_esocial`, `configuracoes_intervalo`, `configuracoes_ponto`, `conformidade_ponto_logs`, `contabilidade_contatos`, `contabilidade_mensagens`, `contabilidade_threads`, `contas_bancarias`, `contrato_assinatura_tokens`, `contrato_templates`, `contrato_token_eventos`, `contratos`, `contratos_gerados`, `controle_acesso`, `convenios`, `curriculos_arquivos`, `dados_estagiario`, `dctfweb_declaracoes`, `departamentos`, `despesas_aprovacoes_log`, `documento_templates`, `documentos`, `documentos_assinatura`, `emprestimos_consignados`, `epis`, `epis_entregas`, `epis_fichas`, `escalas`, `escalas_trabalho`, `esocial_eventos`, `esocial_lotes`, `esocial_transmissao_logs`, `eventos_variaveis`, `exames_agendamentos`, `faltas`, `feedbacks_360`, `feriados`, `ferias_audit_log`, `ferias_solicitacoes`, `fgts_digital_logs`, `fila_processamento`, `folha_lock_conflicts`, `folhas_pagamento`, `guias_fgts`, `guias_fgts_digital`, `guias_inss`, `historico_calculos_folha`, `historico_contratos`, `historico_rescisoes`, `historico_salarial`, `ia_provisoes_alertas`, `idempotency_keys`, `inscricoes_cursos`, `jornadas`, `lancamentos_contabeis`, `lgpd_consentimentos`, `lgpd_solicitacoes`, `locais_trabalho`, `logs_sincronizacao`, `lotacoes`, `medidas_ciencia_tokens`, `medidas_disciplinares_contestacao_anexos`, `medidas_disciplinares_integracao`, `medidas_disciplinares_workflow_log`, `metas_okrs`, `notificacoes`, `onboarding_colaborador`, `onboarding_documentos_obrigatorios`, `onboarding_kits`, `onboarding_tarefas`, `onboarding_templates`, `parametros_sistema`, `pdi_plano_desenvolvimento`, `pdis`, `pendencias`, `pensoes`, `periodos_aquisitivos`, `permissao_perfis`, `personnel_budget`, `pesquisas`, `pii_access_alerts`, `pii_access_logs`, `pix_lotes`, `plano_contas`, `planos_saude`, `ponto_espelhos_assinados`, `ponto_regras_aprovacao`, `registros_ponto`, `premiacoes_campanhas`, `premiacoes_cenarios_simulacao`, `provisao_logs`, `provisoes_folha`, `provisoes_mensais`, `query_telemetry`, `recrutamento_agendamentos`, `recrutamento_anotacoes`, `recrutamento_entrevistas`, `recrutamento_testes`, `relatorios_agendados`, `rubricas_folha`, `sefip_arquivos`, `seguros_vida`, `simulacoes_fiscais`, `solicitacoes_ajuste_ponto`, `solicitacoes_hora_extra`, `sst_cat`, `sst_extintores`, `sst_extintores_inspecoes`, `sst_incidentes`, `sst_ltcat_laudos`, `sst_ordens_servico`, `sst_programas`, `sst_regimento_assinaturas`, `sst_regimento_documentos`, `sst_regimento_interno`, `sst_riscos_ambientais`, `times`, `treinamento_certificados`, `treinamento_instancias`, `treinamentos`, `triagem_notas`, `trilhas_aprendizado`, `turnos`, `user_empresas`, `vaga_entrevistas`, `vaga_etapas`, `vagas`, `vales_alimentacao`, `webhooks`, `webhooks_config`, `whatsapp_config`, `whatsapp_mensagens_logs`, `whatsapp_templates`, `workflows_config`, `workflows_definicoes`, `workflows_execucoes`, `rubricas`, `folha_pagamento`, `backup_logs`, `atrasos`, `adicionais`, `gratificacoes`, `comissoes`, `recibos_ferias`, `recibos_rescisao`, `darfs`, `grrf`, `trct`, `homologacoes`, `exames_medicos`, `cas`, `avaliacoes`, `ferias_programacao`, `pcs_planos`, `pcs_pesquisa_salarial`, `feriados_brasileiros`, `report_dispatch_attempts`, `colaborador_lotacoes`, `cnab_sequencias`, `feedbacks_360_operacoes`, `feedbacks_360_validacoes_potencial`, `training_images`, `training_image_requests`, `afd_geracoes`, `provisoes_competencia_tributaria`, `ponto_rep_dispositivos`, `ponto_rep_lotes`, `ponto_rep_funcionarios`, `ponto_rep_dias`, `ponto_rep_justificativas`, `ponto_espelhos_papel`, `ponto_rep_feriados`, `ponto_rep_horarios`, `feedbacks_360_aprovacoes_gestor`, `feedbacks_360_consolidacoes`
+- Chave de tenant: **`empresa_id`** presente em 220 tabela(s): `audit_log`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs`, `batidas_ponto`, `ferias_coletivas`, `adiantamentos_salariais`, `admissoes`, `aej_geracoes`, `afastamentos`, `afdt_divergencias`, `afdt_importacoes`, `afdt_registros_raw`, `asos`, `audit_log_unified`, `audit_log_unified_archive`, `audit_logs`, `auditoria`, `auditoria_logs`, `banco_horas`, `banco_horas_config`, `beneficio_arquivos`, `beneficio_regras_elegibilidade`, `beneficios`, `campos_customizados`, `canal_etica`, `candidatos`, `candidaturas`, `cargos`, `catalogo_cursos`, `catalogo_infracoes`, `centros_custo`, `certificados_digitais`, `ciclos_avaliacao`, `clinicas_partners`, `cnab_configuracoes`, `cnab_remessas`, `colaboradores`, `competencias_config`, `competencias_matriz`, `comunicados`, `configuracoes_esocial`, `configuracoes_intervalo`, `configuracoes_ponto`, `conformidade_ponto_logs`, `contabilidade_contatos`, `contabilidade_mensagens`, `contabilidade_threads`, `contas_bancarias`, `contrato_assinatura_tokens`, `contrato_templates`, `contrato_token_eventos`, `contratos`, `contratos_gerados`, `controle_acesso`, `convenios`, `curriculos_arquivos`, `dados_estagiario`, `dctfweb_declaracoes`, `departamentos`, `despesas_aprovacoes_log`, `documento_templates`, `documentos`, `documentos_assinatura`, `emprestimos_consignados`, `epis`, `epis_entregas`, `epis_fichas`, `escalas`, `escalas_trabalho`, `esocial_eventos`, `esocial_lotes`, `esocial_transmissao_logs`, `eventos_variaveis`, `exames_agendamentos`, `faltas`, `feedbacks_360`, `feriados`, `ferias_audit_log`, `ferias_solicitacoes`, `fgts_digital_logs`, `fila_processamento`, `folha_lock_conflicts`, `folhas_pagamento`, `guias_fgts`, `guias_fgts_digital`, `guias_inss`, `historico_calculos_folha`, `historico_contratos`, `historico_rescisoes`, `historico_salarial`, `ia_provisoes_alertas`, `idempotency_keys`, `inscricoes_cursos`, `jornadas`, `lancamentos_contabeis`, `lgpd_consentimentos`, `lgpd_solicitacoes`, `locais_trabalho`, `logs_sincronizacao`, `lotacoes`, `medidas_ciencia_tokens`, `medidas_disciplinares_contestacao_anexos`, `medidas_disciplinares_integracao`, `medidas_disciplinares_workflow_log`, `metas_okrs`, `notificacoes`, `onboarding_colaborador`, `onboarding_documentos_obrigatorios`, `onboarding_kits`, `onboarding_tarefas`, `onboarding_templates`, `parametros_sistema`, `pdi_plano_desenvolvimento`, `pdis`, `pendencias`, `pensoes`, `periodos_aquisitivos`, `permissao_perfis`, `personnel_budget`, `pesquisas`, `pii_access_alerts`, `pii_access_logs`, `pix_lotes`, `plano_contas`, `planos_saude`, `ponto_espelhos_assinados`, `ponto_regras_aprovacao`, `registros_ponto`, `premiacoes_campanhas`, `premiacoes_cenarios_simulacao`, `provisao_logs`, `provisoes_folha`, `provisoes_mensais`, `query_telemetry`, `recrutamento_agendamentos`, `recrutamento_anotacoes`, `recrutamento_entrevistas`, `recrutamento_testes`, `relatorios_agendados`, `rubricas_folha`, `sefip_arquivos`, `seguros_vida`, `simulacoes_fiscais`, `solicitacoes_ajuste_ponto`, `solicitacoes_hora_extra`, `sst_cat`, `sst_extintores`, `sst_extintores_inspecoes`, `sst_incidentes`, `sst_ltcat_laudos`, `sst_ordens_servico`, `sst_programas`, `sst_regimento_assinaturas`, `sst_regimento_documentos`, `sst_regimento_interno`, `sst_riscos_ambientais`, `times`, `treinamento_certificados`, `treinamento_instancias`, `treinamentos`, `triagem_notas`, `trilhas_aprendizado`, `turnos`, `user_empresas`, `vaga_entrevistas`, `vaga_etapas`, `vagas`, `vales_alimentacao`, `webhooks`, `webhooks_config`, `whatsapp_config`, `whatsapp_mensagens_logs`, `whatsapp_templates`, `workflows_config`, `workflows_definicoes`, `workflows_execucoes`, `rubricas`, `folha_pagamento`, `backup_logs`, `atrasos`, `adicionais`, `gratificacoes`, `comissoes`, `recibos_ferias`, `recibos_rescisao`, `darfs`, `grrf`, `trct`, `homologacoes`, `exames_medicos`, `cas`, `avaliacoes`, `ferias_programacao`, `pcs_planos`, `pcs_pesquisa_salarial`, `feriados_brasileiros`, `report_dispatch_attempts`, `colaborador_lotacoes`, `cnab_sequencias`, `feedbacks_360_operacoes`, `feedbacks_360_validacoes_potencial`, `training_images`, `training_image_requests`, `afd_geracoes`, `provisoes_competencia_tributaria`, `ponto_rep_dispositivos`, `ponto_rep_lotes`, `ponto_rep_funcionarios`, `ponto_rep_dias`, `ponto_rep_justificativas`, `ponto_espelhos_papel`, `ponto_rep_feriados`, `ponto_rep_horarios`, `comissao_percentual_historico`, `comissao_percentual_autorizados`, `feedbacks_360_aprovacoes_gestor`, `feedbacks_360_consolidacoes`
 - Cobertura: 44% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
@@ -1370,7 +1390,7 @@ Middleware matcher (Next.js): nenhum
 | `sindicatos` | `created_at` |
 | `sinistros_seguro` | `created_at` |
 | `solicitacoes_ajuste_ponto` | `created_at`, `updated_at` |
-| … +151 linhas — lista completa em `context.json` | |
+| … +156 linhas — lista completa em `context.json` | |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)
 

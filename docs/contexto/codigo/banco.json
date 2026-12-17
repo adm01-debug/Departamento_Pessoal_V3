@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1518,
+ "migrations": 1562,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "244 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "248 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -156,6 +156,7 @@
  "views": [
   "admin",
   "auditoria_ci",
+  "colaboradores_publicos",
   "contas_bancarias_decrypted",
   "dp_audit_log_colaborador",
   "dp_audit_log_rh",
@@ -163,6 +164,7 @@
   "dp_mcp_config_safe",
   "dp_security_advisors",
   "dp_slow_queries",
+  "evento_fila_saude",
   "excecoes_ponto",
   "mv_absenteismo_mensal",
   "mv_afastamento_summary",
@@ -270,6 +272,7 @@
   "audit_log_append_only",
   "audit_log_unified_default_source",
   "auto_vincular_admins_empresa",
+  "autorizar_comissao_percentual",
   "backfill_training_image_requests",
   "bloquear_aprovacao_ponto_sem_rh",
   "bloquear_autoatendimento_quem_usa_relogio",
@@ -309,6 +312,8 @@
   "colaborador_usa_relogio_por_id",
   "colaboradores_leitura",
   "colaboradores_publicar_evento",
+  "comissao_percentual_vigente",
+  "comissao_pode_ajustar",
   "consumir_pendencias_medida_no_holerite",
   "contrato_assinar_por_token",
   "contrato_consultar_por_token",
@@ -348,6 +353,7 @@
   "dp_connection_health",
   "dp_create_next_partition",
   "dp_decrypt_pii",
+  "dp_e_gestor_ou_rh",
   "dp_encrypt_pii",
   "dp_has_role",
   "dp_hash_pii",
@@ -400,10 +406,15 @@
   "eventos_finalizar",
   "eventos_publicar",
   "eventos_receber",
+  "eventos_reenfileirar",
+  "eventos_reenviar_janela",
+  "eventos_reprocessar_entrada",
   "eventos_reservar_lote",
+  "eventos_status",
   "feriados_publicar_evento",
   "ferias_bloquear_aprovacao_rh_sem_rh",
   "ferias_exigir_vinculo_ativo",
+  "ferias_publicar_evento",
   "fill_recrutamento_child_empresa",
   "fill_treinamento_certificados_empresa",
   "fill_treinamento_instancias_empresa",
@@ -512,6 +523,7 @@
   "maintenance_archive_old_audit",
   "maintenance_weekly_analyze",
   "mask_sensitive_audit_data",
+  "mcp_query_sql",
   "medida_aprovar",
   "medida_arquivar",
   "medida_consultar_por_token",
@@ -553,6 +565,7 @@
   "pode_gerir_rh",
   "pode_gerir_rh_para",
   "pode_validar_potencial",
+  "ponto_distancia_metros",
   "ponto_espelhos_assinados_guard_delete",
   "ponto_espelhos_assinados_guard_update",
   "ponto_espelhos_papel_validar",
@@ -632,6 +645,7 @@
   "rpc_colaboradores_rh",
   "run_lgpd_purge",
   "run_rls_tests",
+  "salvar_comissao_percentual",
   "salvar_whatsapp_config",
   "seal_enforce",
   "search_audit_unified",
@@ -1435,6 +1449,13 @@
    "funcao": "update_colaboradores_historico_updated_at"
   },
   {
+   "nome": "tr_comissao_percentual_hist_append_only",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "comissao_percentual_historico",
+   "funcao": "audit_log_append_only"
+  },
+  {
    "nome": "trigger_comissoes_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1979,6 +2000,13 @@
    "evento": "insert or update",
    "tabela": "ferias",
    "funcao": "ferias_exigir_vinculo_ativo"
+  },
+  {
+   "nome": "trg_ferias_publicar_evento",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "ferias",
+   "funcao": "ferias_publicar_evento"
   },
   {
    "nome": "trg_impedir_alteracao_ferias_concluidas",
@@ -6797,7 +6825,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can view unified audit log",
+     "nome": "audit_log_unified_admin_da_empresa",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -6880,7 +6908,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins podem ler audit archive",
+     "nome": "audit_log_unified_archive_admin_da_empresa",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -7483,6 +7511,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_auditoria_acesso_bancario_user_id",
+     "colunas": "user_id",
+     "unico": false
+    },
     {
      "nome": "idx_auditoria_acesso_bancario_user_id_fk",
      "colunas": "user_id",
@@ -12425,11 +12458,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": true,
-   "nao_usada": true
+   "nao_usada": false
   },
   "centros_custo": {
    "colunas": {
@@ -14041,11 +14074,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": true,
-   "nao_usada": true
+   "nao_usada": false
   },
   "colaborador_beneficios": {
    "colunas": {
@@ -15974,7 +16007,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 12,
+   "usada_no_front": 10,
    "usada_em_edges": [
     "adiantamento-salarial",
     "alertas-dp",
@@ -16130,6 +16163,11 @@
    "policies": [],
    "indices": [
     {
+     "nome": "idx_colaboradores_pin_updated_by",
+     "colunas": "updated_by",
+     "unico": false
+    },
+    {
      "nome": "idx_colaboradores_pin_updated_by_fk",
      "colunas": "updated_by",
      "unico": false
@@ -16207,6 +16245,192 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "comissao_percentual_autorizados": {
+   "colunas": {
+    "concedido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "revogado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "comissao_percentual_autz_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261215140000_comissao_percentual_parametro.sql",
+   "colunas_types": {
+    "concedido_por": "string | null",
+    "created_at": "string",
+    "empresa_id": "string",
+    "id": "string",
+    "revogado_em": "string | null",
+    "user_email": "string | null",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "comissao_percentual_historico": {
+   "colunas": {
+    "alterado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "papel": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "percentual_anterior": {
+     "tipo": "numeric(6,3)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "percentual_novo": {
+     "tipo": "numeric(6,3)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "usuario_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "usuario_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "comissao_percentual_hist_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_comissao_percentual_hist_empresa",
+     "colunas": "empresa_id, papel, alterado_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261215140000_comissao_percentual_parametro.sql",
+   "colunas_types": {
+    "alterado_em": "string",
+    "empresa_id": "string",
+    "id": "string",
+    "papel": "string",
+    "percentual_anterior": "number | null",
+    "percentual_novo": "number",
+    "usuario_email": "string | null",
+    "usuario_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "tr_comissao_percentual_hist_append_only"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "comissoes": {
    "colunas": {
@@ -24884,6 +25108,11 @@
      "unico": false
     },
     {
+     "nome": "idx_dp_user_roles_granted_by",
+     "colunas": "granted_by",
+     "unico": false
+    },
+    {
      "nome": "idx_dp_user_roles_granted_by_fk",
      "colunas": "granted_by",
      "unico": false
@@ -27722,7 +27951,7 @@
      "tipo": "int",
      "nn": true,
      "pk": false,
-     "default": "8",
+     "default": "7",
      "ref": null
     },
     "nome": {
@@ -27730,6 +27959,13 @@
      "nn": false,
      "pk": true,
      "default": null,
+     "ref": null
+    },
+    "nome_chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'ativa'",
      "ref": null
     },
     "segredo_env": {
@@ -27835,6 +28071,88 @@
    ],
    "fks": [],
    "criada_em": "20261207130000_promo_eventos_kit.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "evento_publicacao_falha": {
+   "colunas": {
+    "chave_negocio": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_publicacao_falha_vez_idx",
+     "colunas": "criado_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261215110000_promo_eventos_kit_0155.sql",
+   "colunas_types": {
+    "chave_negocio": "string | null",
+    "criado_em": "string",
+    "evento_id": "string | null",
+    "id": "number",
+    "motivo": "string",
+    "origem": "string | null",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -28581,6 +28899,13 @@
      "default": null,
      "ref": null
     },
+    "ano": {
+     "tipo": "smallint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "faixa": {
      "tipo": "text",
      "nn": true,
@@ -28595,6 +28920,13 @@
      "default": null,
      "ref": null
     },
+    "limite": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "teto": {
      "tipo": "numeric",
      "nn": false,
@@ -28605,7 +28937,13 @@
    },
    "rls": false,
    "policies": [],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "faixas_inss_ano_faixa_uk",
+     "colunas": "ano, faixa",
+     "unico": true
+    }
+   ],
    "fks": [],
    "criada_em": "20261018130000_onda4e_objetos_ausentes.sql",
    "colunas_types": {
@@ -28615,7 +28953,10 @@
     "teto": "number | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "ano",
+     "limite"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -28629,6 +28970,13 @@
     "aliquota": {
      "tipo": "numeric",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ano": {
+     "tipo": "smallint",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -28653,11 +29001,24 @@
      "pk": true,
      "default": null,
      "ref": null
+    },
+    "limite": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": false,
    "policies": [],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "faixas_irrf_ano_faixa_uk",
+     "colunas": "ano, faixa",
+     "unico": true
+    }
+   ],
    "fks": [],
    "criada_em": "20261018130000_onda4e_objetos_ausentes.sql",
    "colunas_types": {
@@ -28667,7 +29028,10 @@
     "id": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "ano",
+     "limite"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -28906,38 +29270,32 @@
    "rls": true,
    "policies": [
     {
-     "nome": "faltas_delete",
+     "nome": "faltas_gestao_delete",
      "comando": "delete",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "faltas_insert",
+     "nome": "faltas_gestao_insert",
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "faltas_select",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "faltas_tenant_all",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "faltas_tenant_select",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "faltas_update",
+     "nome": "faltas_gestao_update",
      "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "faltas_leitura_gestor",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "faltas_leitura_propria",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -29314,8 +29672,18 @@
      "unico": false
     },
     {
+     "nome": "idx_feedbacks_360_aprovacoes_gestor_consolidacao_id",
+     "colunas": "consolidacao_id",
+     "unico": false
+    },
+    {
      "nome": "idx_feedbacks_360_aprovacoes_gestor_consolidacao_id_fk",
      "colunas": "consolidacao_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_feedbacks_360_aprovacoes_gestor_feedback_id",
+     "colunas": "feedback_id",
      "unico": false
     },
     {
@@ -29619,6 +29987,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_feedbacks_360_operacoes_feedback_id",
+     "colunas": "feedback_id",
+     "unico": false
+    },
     {
      "nome": "idx_feedbacks_360_operacoes_feedback_id_fk",
      "colunas": "feedback_id",
@@ -29975,6 +30348,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_ferias_pagamento_confirmado_por",
+     "colunas": "pagamento_confirmado_por",
+     "unico": false
+    },
+    {
      "nome": "idx_ferias_pagamento_confirmado_por_fk",
      "colunas": "pagamento_confirmado_por",
      "unico": false
@@ -30065,6 +30443,7 @@
     "trg_enforce_ferias_hash",
     "trg_ferias_bloquear_aprovacao_rh_sem_rh",
     "trg_ferias_exigir_vinculo_ativo",
+    "trg_ferias_publicar_evento",
     "trg_impedir_alteracao_ferias_concluidas",
     "trg_proibir_delete_ferias_concluidas",
     "update_ferias_updated_at"
@@ -31844,6 +32223,24 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "fila_processamento_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "fila_processamento_autor",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "fila_processamento_gestor_rh",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "Usuários podem ver suas próprias tarefas",
      "comando": "select",
@@ -41022,6 +41419,11 @@
      "unico": false
     },
     {
+     "nome": "idx_medidas_disciplinares_integracao_colaborador_id",
+     "colunas": "colaborador_id",
+     "unico": false
+    },
+    {
      "nome": "idx_medidas_disciplinares_integracao_colaborador_id_fk",
      "colunas": "colaborador_id",
      "unico": false
@@ -41132,6 +41534,11 @@
    "indices": [
     {
      "nome": "idx_medidas_disc_workflow_log_ator_id",
+     "colunas": "ator_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_medidas_disciplinares_workflow_log_ator_id",
      "colunas": "ator_id",
      "unico": false
     },
@@ -42761,7 +43168,7 @@
    "colunas": {
     "chave_unica": {
      "tipo": "text",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -42819,6 +43226,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "outbox_tipo_chave_idx",
+     "colunas": "tipo, chave_unica",
+     "unico": true
+    },
     {
      "nome": "outbox_tipo_idx",
      "colunas": "tipo, ocorrido_em",
@@ -43190,7 +43602,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "adiantamento-salarial"
    ],
@@ -52095,6 +52507,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "query_telemetry_admin_da_empresa",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Service role and admins can view telemetry",
      "comando": "select",
      "para": "authenticated",
@@ -52679,6 +53097,11 @@
      "unico": false
     },
     {
+     "nome": "idx_recibos_ferias_created_by",
+     "colunas": "created_by",
+     "unico": false
+    },
+    {
      "nome": "idx_recibos_ferias_created_by_fk",
      "colunas": "created_by",
      "unico": false
@@ -52696,6 +53119,11 @@
     {
      "nome": "idx_recibos_ferias_status",
      "colunas": "status",
+     "unico": false
+    },
+    {
+     "nome": "idx_recibos_ferias_updated_by",
+     "colunas": "updated_by",
      "unico": false
     },
     {
@@ -60171,6 +60599,13 @@
      "default": null,
      "ref": "empresas"
     },
+    "grupo_key": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
@@ -60264,7 +60699,9 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "grupo_key"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 4,
@@ -63203,6 +63640,18 @@
      "tipo": "permissive"
     },
     {
+     "nome": "user_empresas_admin_da_empresa",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "user_empresas_propria_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Usuários podem ver suas associações",
      "comando": "select",
      "para": "public",
@@ -65451,6 +65900,13 @@
      "default": null,
      "ref": null
     },
+    "canal_mensagem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'auto'",
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -65507,6 +65963,13 @@
      "default": "false",
      "ref": null
     },
+    "permitir_whatsapp_pessoal": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
     "status": {
      "tipo": "text",
      "nn": false,
@@ -65544,7 +66007,10 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "canal_mensagem",
+     "permitir_whatsapp_pessoal"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -66528,6 +66994,11 @@
    "usada_em": 1
   },
   {
+   "nome": "autorizar_comissao_percentual",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "calendario_eh_dia_util",
    "definida": true,
    "usada_em": 1
@@ -66589,6 +67060,11 @@
   },
   {
    "nome": "colaborador_usa_relogio_por_id",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "comissao_pode_ajustar",
    "definida": true,
    "usada_em": 1
   },
@@ -67079,6 +67555,11 @@
   },
   {
    "nome": "run_lgpd_purge",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "salvar_comissao_percentual",
    "definida": true,
    "usada_em": 1
   },

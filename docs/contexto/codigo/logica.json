@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 232,
+ "total": 233,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 30,
-  "services": 114,
+  "services": 115,
   "utils": 46
  },
  "arquivos": [
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 291,
+   "usado_por": 293,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -403,7 +403,7 @@
     "utils",
     "utils/folha"
    ],
-   "coberto_por_testes": 34,
+   "coberto_por_testes": 35,
    "orfao": false
   },
   {
@@ -513,7 +513,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 26685,
+   "linhas": 26805,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1352,7 +1352,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 342,
+   "usado_por": 343,
    "usado_por_modulos": [
     "components/admissao",
     "components/admissoes",
@@ -2346,7 +2346,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4459,
+   "linhas": 4462,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2967,6 +2967,37 @@
    "usado_por_modulos": [
     "hooks",
     "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/catalogoReferenciaService.ts",
+   "camada": "services",
+   "exports": [
+    "CatalogoTabela",
+    "RegistroCatalogo",
+    "buscarCatalogo",
+    "buscarCbo",
+    "buscarCnae"
+   ],
+   "export_default": null,
+   "linhas": 78,
+   "tabelas": [
+    "cbo",
+    "cnae"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ui",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -3612,7 +3643,7 @@
     "invalidateDomainCache"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 168,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3625,7 +3656,7 @@
    "papeis": [],
    "usado_por": 0,
    "usado_por_modulos": [],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": true
   },
   {
@@ -4886,7 +4917,7 @@
     "pontoService"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 177,
    "tabelas": [
     "batidas_ponto",
     "colaboradores",
@@ -7538,7 +7569,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 184,
+   "usado_por": 185,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",

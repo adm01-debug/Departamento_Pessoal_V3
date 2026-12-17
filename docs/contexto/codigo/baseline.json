@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "078d091d07739ccaa7b86950c450b027a7bda133",
+  "commit": "5722662d49097f9bceac08000934ec9ff2951a28",
   "branch": "main",
-  "data_commit": "2026-12-17T11:43:13-03:00",
+  "data_commit": "2026-12-17T14:23:57-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5722662",
+    "data": "2026-12-17",
+    "assunto": "infra(banco): junta dezesseis PRs de banco e aplica as dezessete migrations pendentes na ordem (#1648)"
+   },
    {
     "sha": "078d091",
     "data": "2026-12-17",
@@ -126,38 +131,33 @@
     "sha": "0233afb",
     "data": "2026-12-16",
     "assunto": "feat(dashboard): resgata os cards fundidos da branch muri (#1654)"
-   },
-   {
-    "sha": "ef0118c",
-    "data": "2026-12-16",
-    "assunto": "chore(ci): baseline do bundle volta a refletir a medicao real da main (8740 KB) (#1655)"
    }
   ],
-  "arquivos_mudados_7d": 566,
+  "arquivos_mudados_7d": 644,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 406
+    "mudancas": 408
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 130
+    "mudancas": 133
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "pasta": "src/components/ui",
+    "mudancas": 108
+   },
+   {
+    "pasta": "supabase/functions/_shared",
     "mudancas": 107
    },
    {
     "pasta": "src/components/colaborador-detalhes",
     "mudancas": 93
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 92
    },
    {
     "pasta": "src/components/avaliacao",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "package.json",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "package-lock.json",
@@ -223,10 +223,18 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
     "mudancas": 8
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/audit-security-config.mjs",
     "mudancas": 7
    },
    {
@@ -238,10 +246,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
     "mudancas": 6
    },
@@ -250,11 +254,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/audit-security-config.mjs",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/LGPDPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 6
    },
    {
@@ -274,6 +282,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 5
+   },
+   {
     "arquivo": "docs/agentes/arquitetura.md",
     "mudancas": 5
    },
@@ -283,18 +295,6 @@
    },
    {
     "arquivo": "src/components/esocial/tabs.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 5
    }
   ],
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5315,
-  "arquivos_codigo": 3019,
-  "linhas_codigo": 579909,
+  "arquivos_total": 5383,
+  "arquivos_codigo": 3035,
+  "linhas_codigo": 584219,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 100,
-  "componentes": 761,
+  "componentes": 763,
   "hooks": 157,
   "edge_functions": 78,
-  "tabelas": 451,
-  "migrations": 1518,
+  "tabelas": 454,
+  "migrations": 1562,
   "cron_jobs": 44,
-  "testes": 1176,
+  "testes": 1186,
   "workflows": 22,
   "scripts": 306,
-  "docs_md": 453
+  "docs_md": 454
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -1096,7 +1096,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 256
+   "linhas": 303
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
@@ -1132,7 +1132,7 @@
   },
   "scripts/check-promo-tarefas.mjs": {
    "arquivos": 1,
-   "linhas": 89
+   "linhas": 149
   },
   "scripts/ci": {
    "arquivos": 20,
@@ -1244,7 +1244,7 @@
   },
   "scripts/ratchet-edge-tests.mjs": {
    "arquivos": 1,
-   "linhas": 108
+   "linhas": 139
   },
   "scripts/ratchet-lint-warnings.mjs": {
    "arquivos": 1,
@@ -1327,12 +1327,12 @@
    "linhas": 2478
   },
   "src/components": {
-   "arquivos": 1320,
-   "linhas": 254453
+   "arquivos": 1323,
+   "linhas": 255104
   },
   "src/constants": {
    "arquivos": 11,
-   "linhas": 1027
+   "linhas": 1278
   },
   "src/contexts": {
    "arquivos": 7,
@@ -1344,11 +1344,11 @@
   },
   "src/hooks": {
    "arquivos": 269,
-   "linhas": 33174
+   "linhas": 33179
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28183
+   "linhas": 28303
   },
   "src/lib": {
    "arquivos": 47,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64925
+   "linhas": 64943
   },
   "src/providers": {
    "arquivos": 6,
@@ -1372,11 +1372,11 @@
   },
   "src/schemas": {
    "arquivos": 43,
-   "linhas": 10599
+   "linhas": 10602
   },
   "src/services": {
-   "arquivos": 239,
-   "linhas": 50638
+   "arquivos": 242,
+   "linhas": 50925
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 333,
-   "linhas": 41139
+   "arquivos": 343,
+   "linhas": 43976
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1438,11 +1438,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26685
+   "linhas": 26805
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4459
+   "linhas": 4462
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1543,7 +1543,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,
-  "arquivos_acima_500_linhas": 162
+  "arquivos_acima_500_linhas": 163
  },
  "todos": [
   {
@@ -1825,6 +1825,8 @@
    "escalas",
    "esocial_eventos",
    "esocial_lotes",
+   "faixas_inss",
+   "faixas_irrf",
    "faltas",
    "feedbacks_360",
    "feedbacks_360_consolidacoes",
@@ -1863,11 +1865,13 @@
    "recrutamento_testes",
    "rubricas_folha",
    "sindicatos",
+   "times",
    "treinamento_certificados",
    "treinamento_instancias",
    "treinamentos",
    "trilhas_aprendizado",
    "turnos",
+   "whatsapp_config",
    "workflows_execucoes"
   ],
   "rpcs_sem_definicao": [

@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (636)",
+   "src/components (638)",
    "src/pages (117)",
    "src/contexts (3)"
   ],
@@ -17,13 +17,13 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/services (114)",
+   "src/services (115)",
    "src/utils (46)",
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (964)",
-   "co-localizado (*.test) (144)",
+   "co-localizado (__tests__) (967)",
+   "co-localizado (*.test) (151)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (761)"
+  ".tsx (763)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "infra(banco): junta dezesseis PRs de banco e aplica as dezessete migrations pendentes na ordem (#1648)",
    "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1660)",
    "test(e2e): cobre a aba Trabalho & Hierarquia no app logado (#1718)",
    "fix: monitoramento do ponto passa a registrar de verdade, em vez de ser negado pela RLS (#1703)",
-   "fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)",
-   "fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)"
+   "fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

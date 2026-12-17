@@ -1136,7 +1136,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "usado_por_arquivos": [
     "src/components/AdminRoute.tsx",
     "src/components/MfaGate.tsx",
@@ -1150,6 +1150,7 @@
     "src/components/layout/MobileQuickActions.tsx",
     "src/components/ponto/relogio/RelogiosPanel.tsx",
     "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "src/components/settings/ComissaoConfigTab.tsx",
     "src/components/turnos/TurnosConteudo.tsx",
     "src/hooks/index.ts",
     "src/hooks/useAcessoBancarioAuditoria.ts",
@@ -1166,8 +1167,7 @@
     "src/hooks/usePermissions.ts",
     "src/hooks/useSavedFilters.ts",
     "src/hooks/useTrilhaAuditoriaUnificada.ts",
-    "src/pages/AdminAsoWorkflowPage.tsx",
-    "src/pages/AmbientesDrPage.tsx"
+    "src/pages/AdminAsoWorkflowPage.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -2038,7 +2038,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 148,
+   "usado_por": 149,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
@@ -2824,7 +2824,7 @@
    "linhas": 314,
    "dominio": "hooks",
    "tabelas": [
-    "colaboradores",
+    "colaboradores_publicos",
     "medidas_disciplinares"
    ],
    "rpcs": [

@@ -1,32 +1,32 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1845,
- "arestas": 8350,
+ "nos": 1851,
+ "arestas": 8372,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 451
+   "importado_por": 452
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 343
+   "importado_por": 344
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 332
+   "importado_por": 333
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 325
+   "importado_por": 328
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 276
+   "importado_por": 277
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 212
+   "importado_por": 213
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 185
+   "importado_por": 186
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -46,15 +46,15 @@
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 154
+   "importado_por": 155
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 143
+   "importado_por": 144
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 140
+   "importado_por": 141
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -157,11 +157,11 @@
    "importado_por": 41
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 39
+   "arquivo": "src/hooks/useAuth.ts",
+   "importado_por": 40
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 39
   }
  ],
@@ -223,7 +223,6 @@
   "supabase/functions/enviar-esocial/config.ts",
   "supabase/functions/enviar-esocial/signer.ts",
   "supabase/functions/enviar-relatorio/config.ts",
-  "supabase/functions/eventos-inbox/index_test.ts",
   "supabase/functions/external-db-bridge/debug-test.ts",
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",
@@ -253,7 +252,7 @@
   },
   {
    "modulo": "components/ui",
-   "depende_de": 7,
+   "depende_de": 8,
    "importado_por": 59
   },
   {
@@ -264,7 +263,7 @@
   {
    "modulo": "services",
    "depende_de": 12,
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "modulo": "hooks",

@@ -5906,6 +5906,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -5946,6 +5947,8 @@
     "useTranslation"
    ],
    "tabelas": [
+    "cbo",
+    "cnae",
     "empresas",
     "ferias",
     "notificacoes",
@@ -6009,16 +6012,19 @@
     "admin",
     "alert",
     "banner",
+    "combobox",
     "list",
+    "listbox",
     "listitem",
     "main",
+    "option",
     "rh",
     "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -9814,6 +9820,8 @@
     "cnab_remessas",
     "colaborador_beneficios",
     "colaboradores",
+    "comissao_percentual_autorizados",
+    "comissao_percentual_historico",
     "competencias_config",
     "comunicados",
     "comunicados_leituras",
@@ -9974,7 +9982,9 @@
     "admin_set_user_role",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
+    "autorizar_comissao_percentual",
     "claim_admission_esocial_event",
+    "comissao_pode_ajustar",
     "complete_admission_esocial_event",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
@@ -10006,6 +10016,7 @@
     "registrar_batida_ponto",
     "rejeitar_despesa",
     "rpc_colaboradores_rh",
+    "salvar_comissao_percentual",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao",
@@ -10063,18 +10074,21 @@
     "admin",
     "alert",
     "banner",
+    "closer",
     "coordenador",
     "list",
     "listitem",
     "main",
+    "padrao",
     "rh",
+    "sdr",
     "status",
     "supervisor",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 288
+   "arquivos_puxados": 289
   },
   {
    "protegida": true,
@@ -22777,7 +22791,7 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
+    "colaboradores_publicos",
     "empresas",
     "ferias",
     "medidas_disciplinares",
@@ -31992,7 +32006,7 @@
    "tabelas": [
     "asos",
     "cargos",
-    "colaboradores",
+    "colaboradores_publicos",
     "empresas",
     "epis",
     "epis_entregas",
