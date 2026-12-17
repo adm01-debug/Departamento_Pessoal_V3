@@ -15,6 +15,7 @@ import { PolicyAuditPanel } from '@/components/seguranca/PolicyAuditPanel';
 import { useEmpresa } from '@/contexts/EmpresaContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { safeErrorMessage } from '@/utils/safeError';
+import { SaudeSistemaPanel } from '@/components/seguranca/SaudeSistemaPanel';
 
 import {
   ShieldAlert,
@@ -359,6 +360,10 @@ export default function SegurancaPage() {
                   )}
                 </CardContent>
               </Card>
+            </div>
+
+            <div className="mt-6">
+              <SaudeSistemaPanel />
             </div>
           </TabsContent>
 

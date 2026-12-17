@@ -120,6 +120,11 @@ export const TABLE_ALLOWLIST = new Set<string>([
   // catalogada. Sem esta linha o deny-by-default devolve 403
   // TABLE_NOT_CATALOGED e o card quebra em runtime.
   "v_ferias_alertas_criticos",
+  // Saude do sistema (painel de /admin/security). Medido no canonico: view
+  // com security_invoker=true e SELECT so para authenticated -- as policies
+  // das tabelas de origem valem para quem chama. Sem esta linha o
+  // deny-by-default devolve 403 TABLE_NOT_CATALOGED e o painel quebra.
+  "v_system_health",
   "v_contratos_tokens_pendentes", "v_contratos_vencendo", "v_ferias_alerta_pagamento_d2",
   "v_ferias_folha_reconciliacao", "vaga_entrevistas", "vaga_etapas", "vagas", "vales_alimentacao",
   "vales_transporte", "valores_campos_customizados", "verbas_rescisorias", "verification_tokens",
