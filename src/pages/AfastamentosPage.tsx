@@ -47,21 +47,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
-
-const tipoLabels: Partial<Record<TipoAfastamento, string>> = {
-  doenca: 'Doença',
-  acidente_trabalho: 'Acidente Trabalho',
-  acidente_trajeto: 'Acidente Trajeto',
-  licenca_maternidade: 'L. Maternidade',
-  licenca_paternidade: 'L. Paternidade',
-  licenca_casamento: 'L. Casamento',
-  licenca_obito: 'L. Óbito',
-  licenca_nao_remunerada: 'L. Não Remunerada',
-  servico_militar: 'Serviço Militar',
-  mandato_sindical: 'Mandato Sindical',
-  suspensao_disciplinar: 'Suspensão Disc.',
-  outros: 'Outros',
-};
+import { TIPOS_AFASTAMENTO, rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
 
 export default function AfastamentosPage() {
   const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
@@ -197,7 +183,7 @@ export default function AfastamentosPage() {
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="shadow-xs border-muted-foreground/20 hover:bg-accent">
                   <Filter className="h-4 w-4 mr-2" />
-                  {selectedTipo ? tipoLabels[selectedTipo] : 'Filtrar Tipo'}
+                  {selectedTipo ? rotuloTipoAfastamento(selectedTipo) : 'Filtrar Tipo'}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56 p-2">
@@ -240,7 +226,7 @@ export default function AfastamentosPage() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => setSelectedTipo(null)}>Todos Tipos</DropdownMenuItem>
                 <ScrollArea className="h-48">
-                  {(Object.entries(tipoLabels) as [TipoAfastamento, string][]).map(([key, label]) => (
+                  {TIPOS_AFASTAMENTO.map(({ valor: key, rotulo: label }) => (
                     <DropdownMenuItem key={key} onClick={() => setSelectedTipo(key)} className="text-xs">
                       {label}
                     </DropdownMenuItem>
@@ -280,7 +266,7 @@ export default function AfastamentosPage() {
                   onClick={async () => {
                     const dataToExport = filteredAfastamentos.map((af) => ({
                       colaborador: af.colaborador?.nome_completo || '-',
-                      tipo: tipoLabels[af.tipo as TipoAfastamento] || af.tipo,
+                      tipo: rotuloTipoAfastamento(af.tipo),
                       cid: af.cid || '-',
                       inicio: format(new Date(af.data_inicio), 'dd/MM/yyyy'),
                       fim: format(new Date(af.data_fim_prevista), 'dd/MM/yyyy'),
@@ -364,7 +350,7 @@ export default function AfastamentosPage() {
                             </TableCell>
                             <TableCell>
                               <Badge variant="secondary" className="font-normal">
-                                {tipoLabels[p.afastamento?.tipo as TipoAfastamento] || p.afastamento?.tipo || '-'}
+                                {rotuloTipoAfastamento(p.afastamento?.tipo)}
                               </Badge>
                             </TableCell>
                             <TableCell>

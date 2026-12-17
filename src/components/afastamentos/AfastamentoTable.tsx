@@ -26,6 +26,7 @@ import { useAfastamentos } from '@/hooks/useAfastamentos';
 import type { AfastamentoCrudItem } from '@/types/afastamentos';
 import { format } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { rotuloCompactoTipoAfastamento } from '@/constants/tiposAfastamento';
 
 const statusColors: Record<string, string> = {
   ativo: 'bg-blue-100 text-blue-700 border-blue-200',
@@ -33,21 +34,6 @@ const statusColors: Record<string, string> = {
   finalizado: 'bg-gray-100 text-gray-700 border-gray-200',
   pendente: 'bg-orange-100 text-orange-700 border-orange-200',
   rejeitado: 'bg-red-100 text-red-700 border-red-200',
-};
-
-const tipoLabels: Record<string, string> = {
-  doenca: 'Doença',
-  acidente_trabalho: 'Acidente Trabalho',
-  acidente_trajeto: 'Acidente Trajeto',
-  licenca_maternidade: 'L. Maternidade',
-  licenca_paternidade: 'L. Paternidade',
-  licenca_casamento: 'L. Casamento',
-  licenca_obito: 'L. Óbito',
-  licenca_nao_remunerada: 'L. Não Remunerada',
-  servico_militar: 'Serviço Militar',
-  mandato_sindical: 'Mandato Sindical',
-  suspensao_disciplinar: 'Suspensão Disc.',
-  outros: 'Outros',
 };
 
 type AfastamentoItem = AfastamentoCrudItem & { documentos_count?: number | null };
@@ -102,7 +88,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
               <TableCell>
                 <div className="flex items-center gap-2">
                   <Badge variant="outline" className="font-normal">
-                    {tipoLabels[af.tipo] || af.tipo}
+                    {rotuloCompactoTipoAfastamento(af.tipo)}
                   </Badge>
                   {af.cid && (
                     <TooltipProvider>
