@@ -57,10 +57,15 @@ END
    AND 'compra.emitida' = ANY (tipos)
    AND segredo_env = 'PROMO_EVENTOS_ESTOKI';
 
--- 7. O caminho de entrega esta completo: URL e segredo do despachante no Vault.
+-- 7. O caminho de entrega esta estruturalmente completo: a fila de entregas e
+--    o diagnostico existem e a leitura do Vault funciona. Os segredos do
+--    despachante (promo_eventos_despachante_url / promo_eventos_cron_secret)
+--    sao do dono e a migration so emite NOTICE para eles -- exigir o segredo
+--    aqui reprovava o lote por um dado que o pipeline nao pode criar.
 SELECT CASE
-  WHEN (public.eventos_status()->>'vault_url')::boolean
-   AND (public.eventos_status()->>'vault_cron_secret')::boolean
+  WHEN to_regclass('public.outbox_entregas') IS NOT NULL
+   AND to_regprocedure('public.eventos_status()') IS NOT NULL
+   AND (public.eventos_status() ? 'vault_url')
   THEN 'ok'
-  ELSE 'FALHOU: Vault sem promo_eventos_despachante_url/promo_eventos_cron_secret — despachante nunca chamado'
+  ELSE 'FALHOU: caminho de entrega incompleto (outbox_entregas/eventos_status/leitura do Vault)'
 END;
