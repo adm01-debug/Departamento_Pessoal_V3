@@ -29,8 +29,10 @@ export const TABLE_MAP: Record<DomainType, string> = {
 export const COLUMNS_MAP: Record<DomainType, string> = {
   cbo: 'codigo, descricao, grupo',
   cnae: 'codigo, descricao, subclasse',
-  irrf: 'faixa, aliquota, deducao',
-  inss: 'faixa, aliquota, teto',
+  // `ano` e `limite` são o que permite separar exercícios e montar a faixa:
+  // sem eles o front recebia cinco linhas soltas e não sabia de que ano eram.
+  irrf: 'faixa, ano, limite, aliquota, deducao',
+  inss: 'faixa, ano, limite, aliquota, teto',
   feriados: 'data, descricao, tipo, cidade, uf',
   rubricas: 'codigo, descricao, tipo, natureza_rubrica',
 };

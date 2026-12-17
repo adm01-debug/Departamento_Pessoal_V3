@@ -1,6 +1,7 @@
 // Cálculos base: INSS, IRRF, FGTS
 import {
   FAIXAS_INSS_2026,
+  FAIXAS_IRRF_2026,
   DEDUCAO_DEPENDENTE_IRRF,
   ALIQUOTA_FGTS,
   TETO_INSS_2026,
@@ -15,10 +16,110 @@ import {
 
 // Etapa 111 do QA: a mesma mensagem e o mesmo comportamento de
 // `supabase/functions/_shared/inss.ts` — tabela de outro exercício nunca é usada.
+//
+// As constantes de `./tabelas` são a verdade homologada em código. O banco
+// (`faixas_inss`/`faixas_irrf`) é a mesma verdade publicada pelo RH, e serve de
+// override: quando o exercício existe lá, ele vence. Sem isso o exercício novo
+// entrava no banco e o cálculo continuava lendo a constante — o número na tela
+// ficava parado no ano em que o código foi compilado.
 function tabelaPorAno<T>(tabelas: Record<number, T>, ano: number, imposto: 'INSS' | 'IRRF'): T {
-  const tabela = tabelas[ano];
+  const override = faixasPublicadas[imposto]?.[ano];
+  const tabela = override ?? tabelas[ano];
   if (!tabela) throw new Error(`Tabela ${imposto} não homologada para ${ano}`);
-  return tabela;
+  return tabela as T;
+}
+
+/** Faixas lidas do banco, por imposto e exercício. Ver `carregarFaixasDoBanco`. */
+const faixasPublicadas: {
+  INSS?: Record<number, { faixas: typeof FAIXAS_INSS_2026; teto: number }>;
+  IRRF?: Record<number, { faixas: typeof FAIXAS_IRRF_2026; simplificado: number }>;
+} = {};
+
+/**
+ * Publica no cálculo as faixas de INSS/IRRF que vieram de `faixas_inss` e
+ * `faixas_irrf`. Chamado uma vez no boot (`carregarFaixasDoBanco`); até lá o
+ * cálculo segue com as constantes, que são idênticas às do banco hoje.
+ *
+ * O `simplificado` do IRRF não está em `faixas_irrf` — ele vem de
+ * `IRRF_POR_ANO`, e por isso só o `faixas` é substituído aqui.
+ */
+export function publicarFaixasDoBanco(
+  inss: Record<number, { faixas: typeof FAIXAS_INSS_2026; teto: number }> | undefined,
+  irrf: Record<number, { faixas: typeof FAIXAS_IRRF_2026; simplificado: number }> | undefined,
+): void {
+  if (inss) faixasPublicadas.INSS = inss;
+  if (irrf) faixasPublicadas.IRRF = irrf;
+}
+
+/** Só para teste: volta a usar exclusivamente as constantes de `./tabelas`. */
+export function limparFaixasDoBanco(): void {
+  delete faixasPublicadas.INSS;
+  delete faixasPublicadas.IRRF;
+}
+
+interface FaixaINSSBanco {
+  limite: number;
+  aliquota: number;
+  teto?: number | null;
+}
+
+interface FaixaIRRFBanco {
+  limite: number | null;
+  aliquota: number;
+  deducao: number | null;
+}
+
+/**
+ * Traduz `faixas_inss` (uma linha por faixa, com `ano`) para o formato do
+ * cálculo. `teto` vem repetido em todas as faixas do exercício; vale a maior.
+ * Faixa sem `limite` é ignorada — o INSS tem teto e todas têm limite.
+ */
+export function inssDoBanco(linhas: FaixaINSSBanco[]): {
+  faixas: typeof FAIXAS_INSS_2026;
+  teto: number;
+} | null {
+  const validas = linhas.filter((l) => Number.isFinite(l.limite) && l.limite > 0);
+  if (validas.length === 0) return null;
+
+  const faixas = validas
+    .slice()
+    .sort((a, b) => a.limite - b.limite)
+    .map((l) => ({ limite: l.limite, aliquota: l.aliquota }));
+
+  const tetos = validas.map((l) => l.teto).filter((t): t is number => Number.isFinite(t as number));
+  const teto = tetos.length > 0 ? Math.max(...tetos) : faixas[faixas.length - 1].limite;
+
+  // Sem teto explícito no banco o resultado seria diferente do homologado:
+  // melhor seguir com a constante do que publicar uma tabela incompleta.
+  if (!Number.isFinite(teto) || teto <= 0) return null;
+
+  return { faixas, teto };
+}
+
+/**
+ * Traduz `faixas_irrf` para o formato do cálculo. `limite` nulo significa
+ * "sem teto" e vira `Infinity`, como nas constantes.
+ */
+export function irrfDoBanco(
+  linhas: FaixaIRRFBanco[],
+  simplificado: number,
+): { faixas: typeof FAIXAS_IRRF_2026; simplificado: number } | null {
+  if (linhas.length === 0) return null;
+
+  const faixas = linhas
+    .slice()
+    .sort((a, b) => (a.limite ?? Number.MAX_SAFE_INTEGER) - (b.limite ?? Number.MAX_SAFE_INTEGER))
+    .map((l) => ({
+      limite: l.limite === null || l.limite === undefined ? Infinity : l.limite,
+      aliquota: l.aliquota,
+      deducao: l.deducao ?? 0,
+    }));
+
+  // O cálculo depende de exatamente uma faixa sem teto no topo.
+  const semTeto = faixas.filter((f) => f.limite === Infinity).length;
+  if (semTeto !== 1 || faixas[faixas.length - 1].limite !== Infinity) return null;
+
+  return { faixas, simplificado };
 }
 
 // INSS progressivo em centavos: soma as contribuições das faixas em
