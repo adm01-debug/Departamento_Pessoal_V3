@@ -11,6 +11,14 @@
 -- chama as RPCs (a edge whatsapp-config envia os parametros novos; qualquer
 -- outro chamador pode omiti-los e a configuracao anterior segue valendo).
 
+-- DROP antes do CREATE: 20261215131000 muda o RETURNS TABLE (acrescenta
+-- canal_mensagem e permitir_whatsapp_pessoal), e CREATE OR REPLACE nao
+-- aceita troca de tipo de retorno. Falhou no validate 50121097777:
+--   ERROR: cannot change return type of existing function
+--   HINT: Use DROP FUNCTION whatsapp_config_publica() first.
+-- O DROP e idempotente e o GRANT volta abaixo.
+DROP FUNCTION IF EXISTS public.whatsapp_config_publica();
+
 CREATE OR REPLACE FUNCTION public.whatsapp_config_publica()
 RETURNS TABLE (
   id uuid,
