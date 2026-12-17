@@ -20,6 +20,12 @@
 --
 -- MEDIDO ANTES DE ESCREVER: `grep -rn 'colaboradores_publicos' src/
 -- supabase/functions/` -> 0 referencias. O nome nao colide com nada.
+--
+-- `departamento` e TEXTO LIVRE em `colaboradores`: nao existe `departamento_id`
+-- (a coluna que a primeira versao desta view usava; o lote foi reprovado no
+-- job canonico com `column c.departamento_id does not exist`). O mesmo achado ja
+-- esta registrado em `src/hooks/ferias/useProgramacaoFerias.ts`, que documenta o
+-- 42703 do PostgREST nessa coluna.
 -- =============================================================================
 
 CREATE OR REPLACE VIEW public.colaboradores_publicos
@@ -29,7 +35,7 @@ SELECT
   c.empresa_id,
   c.nome_completo,
   c.cargo,
-  c.departamento_id,
+  c.departamento,
   c.status
 FROM public.colaboradores c;
 
