@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { validarCPF } from '@/lib/documentos';
+import { ESTADOS_CIVIS_VALORES } from '@/constants/estadosCivis';
 
 /**
  * Schema do formulario de colaborador, em arquivo proprio (como
@@ -24,7 +25,7 @@ export const colaboradorFormSchema = z.object({
   celular: z.string().optional(),
   data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'),
   sexo: z.enum(['masculino', 'feminino']).default('masculino'),
-  estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']).default('solteiro'),
+  estado_civil: z.enum(ESTADOS_CIVIS_VALORES).default('solteiro'),
   nome_mae: z.string().min(1, 'Nome da mãe obrigatório'),
   nome_pai: z.string().optional(),
 
