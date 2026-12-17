@@ -215,3 +215,46 @@ A primeira passagem contou `folha-metrics` como órfã por não ter entrada no `
 ela é consumida por `MetricasFolhaDashboard`, renderizado em `src/pages/FolhaCompliancePage.tsx:158`, via
 `supabase.functions.invoke` — que envia o JWT do usuário. Logo o `verify_jwt = true` que vale por padrão,
 na ausência de entrada no `config.toml`, é o comportamento correto, e não há nada a mudar.
+
+## Terceira passagem: a tela não bastava — o contrato da bridge (17/12/2026)
+
+A CI reprovou **7 das 8 PRs de front-end** desta varredura no check obrigatório
+`Config de segurança (E-077, estático)`, com a mesma mensagem:
+
+```
+BRIDGE_FRONTEND_CONTRACT_FAIL (1)
+- Relação fora do TABLE_ALLOWLIST da bridge (403 TABLE_NOT_CATALOGED em runtime): ...
+- RPC de produção fora da allowlist: ...
+```
+
+Causa: a `external-db-bridge` é **deny-by-default**. Toda view nova lida pelo front precisa entrar em
+`TABLE_ALLOWLIST` (`tableCatalog.ts`) e toda RPC nova em `RPC_ALLOWLIST` (`validation.ts`) — mais
+`PUBLIC_RPCS` (`access.ts`) quando a chamada acontece sem sessão. Sem a entrada, a tela monta, consulta e
+recebe **403** em produção: é a diferença entre "componente renderizado" e "funcionalidade integrada ponta
+a ponta".
+
+| PR    | Entrada que faltava                      | Onde                          |
+| ----- | ---------------------------------------- | ----------------------------- |
+| #1678 | `v_ferias_alertas_criticos`              | `tableCatalog.ts`             |
+| #1679 | `v_ferias_adiant13_elegibilidade`        | `tableCatalog.ts`             |
+| #1681 | `medida_verificar_ciencia_hash`          | `validation.ts` + `access.ts` |
+| #1683 | `sec_verify_seals_admin`                 | `validation.ts`               |
+| #1684 | `get_audit_trail_by_user`                | `validation.ts`               |
+| #1685 | `v_system_health`                        | `tableCatalog.ts`             |
+| #1690 | `consumir_pendencias_medida_no_holerite` | `validation.ts`               |
+
+Nenhuma entrada afrouxa controle. Medido no canônico em 17/12/2026: as três views têm
+`security_invoker = true` e `SELECT` só para `authenticated` — o recorte por `empresa_id` continua vindo da
+policy das tabelas de origem, aplicada a quem chama. As quatro RPCs são `SECURITY DEFINER` com autorização
+no próprio corpo e `EXECUTE` só para `authenticated` (`medida_verificar_ciencia_hash` também para `anon`,
+por ser a verificação pública por hash). A bridge executa sempre com o JWT do chamador, nunca com
+`service_role`.
+
+**Consequência de governança:** `/supabase/functions/external-db-bridge/` é caminho de code owner
+(`.github/CODEOWNERS`) e o ruleset de `main` exige `require_code_owner_review: true`. Logo **as 7 PRs
+passam a depender da revisão do dono**, não só da CI — toda tela que estreia uma view ou uma RPC
+necessariamente toca esse caminho. Não há atalho, e não deveria haver.
+
+**Lição para a próxima tela:** antes de abrir PR que lê view nova ou chama RPC nova, rodar
+`node scripts/audit-bridge-frontend-contract.mjs`. Ele reprova localmente em segundos o que a CI reprova
+em ~20 jobs.
