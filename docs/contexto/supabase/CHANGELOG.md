@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 18:12 UTC
+
+- **functions** alterado (23): `public.audit_log_append_only()`, `public.colaborador_contrato(c colaboradores)`, `public.colaboradores_publicar_evento()`, `public.dp_telemetria_listar(_de timestamp with time zone, _ate timestamp with time zone, _severidade text, _limite integer)`, `public.encrypt_dados_bancarios(plaintext text)`, `public.eventos_finalizar(p_evento_id uuid, p_destino text, p_ok boolean, p_erro text)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`, `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.eventos_reservar_lote(p_limite integer)`, `public.get_user_empresas(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_admin(_user_id uuid)`, `public.mcp_query_sql(sql_b64 text, lim integer, allow_all_rows boolean)`, `public.pertence_a_empresa(_empresa_id uuid)`, `public.pode_gerir_pessoas(_empresa_id uuid)`, `public.pode_gerir_rh(_empresa_id uuid)`, `public.record_pii_access(p_empresa_id uuid, p_tabela text, p_acao text, p_registro_id text, p_registro_count integer)`, `public.refresh_passivo_trabalhista()`, `public.registrar_batida_ponto(p_colaborador_id uuid, p_empresa_id uuid, p_data date, p_hora time without time zone, p_tipo text, p_origem text, p_latitude numeric, p_longitude numeric, p_precisao_metros integer, p_dispositivo_id text, p_dentro_raio boolean, p_timezone text, p_hash_integridade text, p_foto_biometria_url text, p_metadata jsonb)`, `public.rpc_colaboradores_rh(_empresa_id uuid)`, `public.salvar_whatsapp_config(_empresa_id uuid, _instancia_url text, _instancia_nome text, _api_key text, _habilitado boolean, _notificar_ponto boolean, _notificar_ferias boolean, _notificar_holerite boolean)`, `public.sou_o_colaborador(_colaborador_id uuid)`, `public.whatsapp_config_publica()`
+
 ## 2026-12-17 13:16 UTC
 
 - **functions** alterado (1): `public.get_audit_trail_by_user(_user_id uuid, _limit integer)`

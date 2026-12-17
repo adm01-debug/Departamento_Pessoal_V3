@@ -98645,9 +98645,13 @@
             {
               "file": "supabase/migrations/20261029120000_whatsapp_pending_trigger_retire.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [],
           "triggers": [
@@ -100091,9 +100095,13 @@
             {
               "file": "supabase/migrations/20261207130100_colaborador_eventos_e_leitura.verify.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.colaboradores_leitura",
@@ -100318,9 +100326,13 @@
             {
               "file": "supabase/migrations/20261207130100_colaborador_eventos_e_leitura.verify.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -102607,9 +102619,13 @@
             {
               "file": "supabase/migrations/20261210040000_telemetria_rpc_admin.verify.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -103153,9 +103169,13 @@
             {
               "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.encrypt_contas_bancarias_fields",
@@ -103993,9 +104013,13 @@
             {
               "file": "supabase/migrations/20261207130000_promo_eventos_kit.verify.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104036,9 +104060,25 @@
             {
               "file": "supabase/migrations/20261207130200_calendario_feriado_eventos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.verify.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215170000_eventos_destino_estoki_status.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.colaboradores_publicar_evento",
@@ -104078,9 +104118,13 @@
             {
               "file": "supabase/migrations/20261207130000_promo_eventos_kit.verify.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104117,9 +104161,13 @@
             {
               "file": "supabase/migrations/20261207130000_promo_eventos_kit.verify.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -107331,7 +107379,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 103,
+          "code_total_files": 107,
           "cron": [],
           "db": [
             "public.aplicar_medida_folha_ponto",
@@ -107708,7 +107756,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 90,
+          "code_total_files": 91,
           "cron": [],
           "db": [
             "public._is_admin_bypass",
@@ -108485,7 +108533,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 88,
+          "code_total_files": 94,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -109113,6 +109161,14 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261209200100_versiona_mcp_query_sql.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209200100_versiona_mcp_query_sql.verify.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261210233000_mcp_query_sql_somente_leitura.sql",
               "hits": 2
             },
@@ -109125,7 +109181,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -110331,7 +110387,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 36,
+          "code_total_files": 37,
           "cron": [],
           "db": [
             "public.clinicas_proximas",
@@ -110873,9 +110929,17 @@
             {
               "file": "supabase/migrations/20261214120000_rls_selfservice_holerite_exames.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215180000_ponto_geofence_no_servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215190000_faltas_rls_por_papel.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 21,
+          "code_total_files": 23,
           "cron": [],
           "db": [
             "public.bloquear_aprovacao_ponto_sem_rh",
@@ -111088,7 +111152,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 65,
+          "code_total_files": 68,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -113533,11 +113597,19 @@
               "hits": 4
             },
             {
+              "file": "supabase/migrations/20261209125900_colaboradores_pii_access_no_servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209125900_colaboradores_pii_access_no_servidor.verify.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.rpc_colaboradores_rh"
@@ -113660,15 +113732,31 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20261214170000_revoke_execute_refresh_passivo_trabalhista.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214170000_revoke_execute_refresh_passivo_trabalhista.verify.sql",
+              "hits": 7
+            },
+            {
               "file": "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.sql",
               "hits": 2
             },
             {
               "file": "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.verify.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261215160000_refresh_passivo_revoke_api.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215160000_refresh_passivo_revoke_api.verify.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113923,9 +114011,13 @@
             {
               "file": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215180000_ponto_geofence_no_servidor.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -114564,11 +114656,15 @@
               "hits": 16
             },
             {
+              "file": "supabase/migrations/20261209125900_colaboradores_pii_access_no_servidor.verify.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261211160000_fix_rpc_colaboradores_rh_volatile.verify.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -114695,9 +114791,13 @@
             {
               "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.whatsapp_config_protege_segredo"
@@ -115452,9 +115552,17 @@
             {
               "file": "supabase/migrations/20261214160000_folha_recursao_policies.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215180000_ponto_geofence_no_servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215190000_faltas_rls_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 17,
           "cron": [],
           "db": [
             "public.colaborador_usa_relogio_por_id",
@@ -118783,9 +118891,13 @@
             {
               "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
