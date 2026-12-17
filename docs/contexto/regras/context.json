@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "46947764705614dce7639ea22d1340c904cf6e3d",
+  "sha": "4916f1ebc7125013b738712c42745683d6ef6372",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 10:28 UTC",
-  "files_total": 5310,
+  "generated_at": "2026-12-17 11:12 UTC",
+  "files_total": 5312,
   "code_files": 4593,
   "code_lines": 673822
  },
@@ -397729,10 +397729,28 @@
   }
  },
  "git": {
-  "sha": "46947764705614dce7639ea22d1340c904cf6e3d",
+  "sha": "4916f1ebc7125013b738712c42745683d6ef6372",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4916f1e",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): laudo das capacidades do banco sem tela (#1687)",
+    "files": [
+     "docs/auditoria/AUDITORIA_CAPACIDADES_SEM_TELA_2026-12-17.md"
+    ]
+   },
+   {
+    "sha": "3aaeb6b",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): laudo do estado real do banco para as 20 migrations pendentes (#1680)",
+    "files": [
+     "docs/auditoria/ESTADO_BANCO_MIGRATIONS_PENDENTES_2026-12-18.md"
+    ]
+   },
    {
     "sha": "4694776",
     "date": "2026-12-17",
@@ -398035,33 +398053,6 @@
      ".github/workflows/security.yml",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "1b6f0c2",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): notificador fecha a issue quando volta a passar e ignora cancelamento superado (#1565)",
-    "files": [
-     ".github/workflows/notifica-falha-main.yml",
-     "scripts/automation.config.json",
-     "scripts/ci/README.md",
-     "scripts/ci/notifica-falha.mjs",
-     "scripts/ci/notifica-falha.unit.mjs"
-    ]
-   },
-   {
-    "sha": "c9c452e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat: liga geração de eventos de SST (S-2210/S-2220) na Central eSocial (#1577)",
-    "files": [
-     "src/hooks/__tests__/useESocial.test.ts",
-     "src/hooks/useESocial.ts",
-     "src/pages/ESocialPage.tsx",
-     "src/pages/__tests__/ESocialPageBotaoSST.test.tsx",
-     "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
-     "src/utils/esocialEventosSST.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -398078,12 +398069,16 @@
     3
    ],
    [
-    "scripts/automation.config.json",
+    "scripts/.bundle-budget.json",
     2
    ],
    [
-    "scripts/.bundle-budget.json",
-    2
+    "docs/auditoria/AUDITORIA_CAPACIDADES_SEM_TELA_2026-12-17.md",
+    1
+   ],
+   [
+    "docs/auditoria/ESTADO_BANCO_MIGRATIONS_PENDENTES_2026-12-18.md",
+    1
    ],
    [
     "src/services/__tests__/backupService.test.ts",
@@ -398139,10 +398134,6 @@
    ],
    [
     "src/calculators/adicionalNoturno.ts",
-    1
-   ],
-   [
-    "src/calculators/folhaCompleta.ts",
     1
    ]
   ]

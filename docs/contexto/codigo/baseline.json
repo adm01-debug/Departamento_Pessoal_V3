@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46947764705614dce7639ea22d1340c904cf6e3d",
+  "commit": "4916f1ebc7125013b738712c42745683d6ef6372",
   "branch": "main",
-  "data_commit": "2026-12-17T07:27:05-03:00",
+  "data_commit": "2026-12-17T08:02:04-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4916f1e",
+    "data": "2026-12-17",
+    "assunto": "chore(auditoria): laudo das capacidades do banco sem tela (#1687)"
+   },
+   {
+    "sha": "3aaeb6b",
+    "data": "2026-12-17",
+    "assunto": "docs(auditoria): laudo do estado real do banco para as 20 migrations pendentes (#1680)"
+   },
    {
     "sha": "4694776",
     "data": "2026-12-17",
@@ -121,19 +131,9 @@
     "sha": "8b70977",
     "data": "2026-12-14",
     "assunto": "chore(deps): bump the radix-ui group with 19 updates (#1593)"
-   },
-   {
-    "sha": "5fe3812",
-    "data": "2026-12-14",
-    "assunto": "chore(deps-dev): bump the testing group with 2 updates (#1595)"
-   },
-   {
-    "sha": "2692eba",
-    "data": "2026-12-14",
-    "assunto": "chore(deps): bump react-hook-form (#1594)"
    }
   ],
-  "arquivos_mudados_7d": 528,
+  "arquivos_mudados_7d": 530,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -148,12 +148,12 @@
     "mudancas": 128
    },
    {
-    "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 118
-   },
-   {
     "pasta": "src/components/ui",
     "mudancas": 109
+   },
+   {
+    "pasta": "src/components/colaborador-detalhes",
+    "mudancas": 93
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
-    "mudancas": 5
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 5
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "supabase/functions/calcular-ferias/index.ts",
     "mudancas": 5
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5292,
+  "arquivos_total": 5294,
   "arquivos_codigo": 2998,
   "linhas_codigo": 577307,
   "rotas": 123,
@@ -331,7 +331,7 @@
   "testes": 1165,
   "workflows": 22,
   "scripts": 306,
-  "docs_md": 451
+  "docs_md": 453
  },
  "por_pasta": {
   "capacitor.config.ts": {
