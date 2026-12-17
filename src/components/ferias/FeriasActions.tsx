@@ -6,6 +6,10 @@ import { feriasPDF } from '@/utils/feriasPDF';
 import { AssinarAvisoDialog } from './AssinarAvisoDialog';
 import { useAssinarAvisoFerias } from '@/hooks/useAssinarAvisoFerias';
 import { useSolicitarAdiantamento13 } from '@/hooks/ferias/useAdiantamento13';
+import {
+  useElegibilidadeAdiantamento13,
+  elegibilidadeAdiantamento13,
+} from '@/hooks/ferias/useElegibilidadeAdiantamento13';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts';
 import { validateTablePayload } from '@/schemas/validate';
@@ -27,6 +31,7 @@ export function FeriasActions(props: FeriasActionsProps) {
   const [assinarOpen, setAssinarOpen] = useState(false);
   const { baixarAvisoAssinado } = useAssinarAvisoFerias();
   const solicitarAdiant13 = useSolicitarAdiantamento13();
+  const { data: elegibilidade13 } = useElegibilidadeAdiantamento13();
   // Espelha a RLS de `recibos_ferias`: só admin ou RH da empresa grava recibo.
   const { isAdmin, hasRole } = useAuth();
   const podeGerirRH = isAdmin || hasRole('rh');
@@ -60,7 +65,15 @@ export function FeriasActions(props: FeriasActionsProps) {
   const podeEnviarContab = solicitacao.aprovado_rh && !solicitacao.enviado_contabilidade;
   const podeRejeitar = !solicitacao.aprovado_gestor;
   const temAvisoAssinado = !!solicitacao.aviso_pdf_url;
-  const podeSolicitar13 = !solicitacao.adiantamento_13o && !solicitacao.enviado_contabilidade;
+  // Elegibilidade vem da view `v_ferias_adiant13_elegibilidade` (prazo legal e
+  // duplicidade no ano), não só das flags da própria férias.
+  const elegivel13 = elegibilidadeAdiantamento13({
+    linha: elegibilidade13?.[solicitacao.id],
+    enviadoContabilidade: !!solicitacao.enviado_contabilidade,
+  });
+  // O botão some quando já foi solicitado ou a férias saiu para a contabilidade;
+  // nos demais bloqueios ele aparece desabilitado com o motivo no tooltip.
+  const podeSolicitar13 = elegivel13.motivo !== 'ja_solicitado' && elegivel13.motivo !== 'enviado_contabilidade';
 
   return (
     <TooltipProvider>
@@ -181,18 +194,18 @@ export function FeriasActions(props: FeriasActionsProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
-                aria-label="Solicitar adiantamento 13º (Lei 4.749/65)"
+                aria-label={elegivel13.explicacao}
                 variant="ghost"
                 size="icon"
                 className="h-7 w-7 rounded-lg hover:bg-warning/10 text-warning"
-                disabled={solicitarAdiant13.isPending}
+                disabled={solicitarAdiant13.isPending || !elegivel13.permitido}
                 onClick={() => solicitarAdiant13.mutate({ feriasId: solicitacao.id })}
               >
                 <Gift className="h-3.5 w-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p className="text-xs">Solicitar adiantamento 13º (Lei 4.749/65)</p>
+              <p className="text-xs">{elegivel13.explicacao}</p>
             </TooltipContent>
           </Tooltip>
         )}

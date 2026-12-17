@@ -36,6 +36,7 @@ import { usePeriodosAquisitivos } from '@/hooks/useColaboradorDetalhes';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { todayLocalISO, formatDateLocalISO } from '@/utils/dateLocal';
 import { cn } from '@/lib/utils';
+import { rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
 import { FalhaConsulta } from './FalhaConsulta';
 
 const STATUS_LABEL: Record<string, string> = {
@@ -60,20 +61,6 @@ const PERIODO_STATUS_LABEL: Record<string, string> = {
   vencido: 'Vencido',
   gozado: 'Gozado',
   pago: 'Pago',
-};
-const TIPO_AFASTAMENTO_LABEL: Record<string, string> = {
-  doenca: 'Doença',
-  acidente_trabalho: 'Acidente de trabalho',
-  acidente_trajeto: 'Acidente de trajeto',
-  licenca_maternidade: 'Licença maternidade',
-  licenca_paternidade: 'Licença paternidade',
-  licenca_casamento: 'Licença casamento',
-  licenca_obito: 'Licença óbito',
-  licenca_nao_remunerada: 'Licença não remunerada',
-  servico_militar: 'Serviço militar',
-  mandato_sindical: 'Mandato sindical',
-  suspensao_disciplinar: 'Suspensão disciplinar',
-  outros: 'Outros',
 };
 const isLicenca = (tipo: string) => tipo.startsWith('licenca_');
 
@@ -510,7 +497,7 @@ export function FeriasResumoTab({
       eventos.push({
         data: inicio,
         titulo: 'Início de afastamento',
-        sub: TIPO_AFASTAMENTO_LABEL[a.tipo] ?? a.tipo,
+        sub: rotuloTipoAfastamento(a.tipo),
         tone: 'destructive',
       });
     }
@@ -519,7 +506,7 @@ export function FeriasResumoTab({
       eventos.push({
         data: fim,
         titulo: fimReal ? 'Fim de afastamento' : 'Previsão de retorno',
-        sub: TIPO_AFASTAMENTO_LABEL[a.tipo] ?? a.tipo,
+        sub: rotuloTipoAfastamento(a.tipo),
         tone: 'info',
       });
     }
@@ -718,11 +705,7 @@ export function FeriasResumoTab({
             icon={Heart}
             iconClassName={afastamentoAtivo ? 'bg-red-500/15 text-red-500' : 'bg-success/10 text-success'}
             titulo="Situação atual"
-            valor={
-              afastamentoAtivo
-                ? (TIPO_AFASTAMENTO_LABEL[afastamentoAtivo.tipo] ?? afastamentoAtivo.tipo)
-                : 'Sem afastamentos ativos'
-            }
+            valor={afastamentoAtivo ? rotuloTipoAfastamento(afastamentoAtivo.tipo) : 'Sem afastamentos ativos'}
             sub={
               afastamentoAtivo
                 ? `Desde ${formatCurtoAno(parseLocalDate(afastamentoAtivo.data_inicio)!)}`
