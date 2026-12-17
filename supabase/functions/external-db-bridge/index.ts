@@ -92,9 +92,13 @@ type TelemetryRow = {
   empresa_id: string | null;
   trace_id: string | null; // P3-064: correlação distribuída
 };
+// P1-019: sinal interno de fila (não é coluna de query_telemetry).
+// Precisa ser removido antes do insert: a coluna não existe e o PostgREST
+// rejeita o lote inteiro, descartando também os erros que ele vinha marcar.
+type BufferedTelemetryRow = TelemetryRow & { _priority?: "high" };
 const TELEMETRY_MAX_BATCH = 25;
 const TELEMETRY_FLUSH_INTERVAL_MS = 2000;
-const telemetryBuffer: TelemetryRow[] = [];
+const telemetryBuffer: BufferedTelemetryRow[] = [];
 let telemetryLastFlush = Date.now();
 let telemetryFlushInFlight: Promise<void> | null = null;
 
@@ -106,6 +110,12 @@ function getServiceClient() {
 }
 
 const TELEMETRY_BUFFER_CAP = 500; // evita crescimento ilimitado em modo degradado
+
+// Remove os campos só de controle de fila antes de enviar ao PostgREST.
+function stripInternalFields({ _priority, ...row }: BufferedTelemetryRow): TelemetryRow {
+  void _priority;
+  return row;
+}
 
 async function flushTelemetry(): Promise<void> {
   if (telemetryBuffer.length === 0) return;
@@ -123,7 +133,7 @@ async function flushTelemetry(): Promise<void> {
 
   telemetryFlushInFlight = (async () => {
     try {
-      const { error } = await client.from("query_telemetry").insert(batch);
+      const { error } = await client.from("query_telemetry").insert(batch.map(stripInternalFields));
       if (error) {
         console.warn("[telemetry-batch] persist falhou:", error.message);
         // Devolve ao buffer para nova tentativa (com cap para evitar OOM)
@@ -141,7 +151,7 @@ async function flushTelemetry(): Promise<void> {
   return telemetryFlushInFlight;
 }
 
-function enqueueTelemetry(row: TelemetryRow) {
+function enqueueTelemetry(row: BufferedTelemetryRow) {
   telemetryBuffer.push(row);
   const sizeReady = telemetryBuffer.length >= TELEMETRY_MAX_BATCH;
   const timeReady = Date.now() - telemetryLastFlush >= TELEMETRY_FLUSH_INTERVAL_MS;
@@ -167,7 +177,7 @@ function emitTelemetry(meta: TelemetryMeta) {
 
   if (meta.status === "ok") return;
 
-  const row: TelemetryRow = {
+  const row: BufferedTelemetryRow = {
     operation: meta.operation,
     table_name: meta.table || null,
     rpc_name: meta.rpcName || null,
@@ -188,7 +198,7 @@ function emitTelemetry(meta: TelemetryMeta) {
   // em cenários de erro em massa. Isso resolve o gap 9 do BRIDGE_PERFORMANCE.md.
   if (meta.status === "error") {
     // Marca como alta prioridade no buffer
-    (row as TelemetryRow & { _priority?: string })._priority = "high";
+    (row as BufferedTelemetryRow)._priority = "high";
     telemetryBuffer.push(row);
     const sizeReady = telemetryBuffer.length >= 10;
     const timeReady = Date.now() - telemetryLastFlush >= 500;

@@ -38,6 +38,8 @@ import { cn } from '@/lib/utils';
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { PontoLeaderboard } from './PontoLeaderboard';
 import { DicaFluxoEntradas } from './PontoFluxoEntradasDica';
+// MOCK VISUAL — ver src/mocks/pontoFluxoMock.ts
+import { HORARIOS_FLUXO_ENTRADAS, serieFluxoEntradasDemonstrativa } from '@/mocks/pontoFluxoMock';
 
 // As barras mantêm o tooltip padrão do Recharts (mesmo visual da referência).
 const TooltipBarras = TooltipGrafico;
@@ -134,9 +136,14 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
   }, [registros]);
 
   // 3. Hourly Distribution
+  // MOCK VISUAL — ver src/mocks/pontoFluxoMock.ts: a vitrine OCUPA O LUGAR da
+  // série real (nunca soma com ela) e só liga em dev com VITE_PONTO_MOCK=true.
   const hourDistribution = useMemo(() => {
+    const vitrine = serieFluxoEntradasDemonstrativa();
+    if (vitrine) return vitrine;
+
     const hours: Record<string, number> = {};
-    for (let i = 6; i <= 20; i++) hours[`${String(i).padStart(2, '0')}:00`] = 0;
+    for (const hora of HORARIOS_FLUXO_ENTRADAS) hours[hora] = 0;
 
     registros.forEach((r) => {
       if (r.entrada_1) {
