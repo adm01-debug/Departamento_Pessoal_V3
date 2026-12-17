@@ -58,8 +58,6 @@
 -- GRANT muda, nenhuma coluna e tocada.
 -- =============================================================================
 
-BEGIN;
-
 -- ---------------------------------------------------------------------------
 -- A. Role das 90 policies `{public}` -> {authenticated, dp_mcp_role}
 -- ---------------------------------------------------------------------------
@@ -181,5 +179,3 @@ BEGIN
   RAISE NOTICE 'escopo: % policies com ramo global endurecidas (admin ou MCP)', n;
 END;
 $global$;
-
-COMMIT;

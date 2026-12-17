@@ -12,17 +12,20 @@
  *   3. conclusão por evento só mexe em tarefa aberta → o segundo "efetuado" não reabre nem duplica.
  */
 import type { BancoTarefas } from './banco.ts';
+import type { ModoAssinatura } from './assinatura.ts';
 import { json, lerPostAssinado } from './http.ts';
 import { lerEnvelope } from './eventos.ts';
 
 export function criarHandlerInbox(opts: {
   segredos: string[];
+  /** 'transicao' aceita também o dialeto sem carimbo (ver assinatura.ts); padrão 'estrito'. */
+  modoAssinatura?: ModoAssinatura;
   banco: BancoTarefas;
   agoraMs?: () => number;
   logErro?: (...args: unknown[]) => void;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
-    const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.());
+    const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.(), opts.modoAssinatura);
     if ('resposta' in lido) return lido.resposta;
     const lidoEnvelope = lerEnvelope(lido.corpo);
     if ('erro' in lidoEnvelope) return json({ erro: lidoEnvelope.erro }, 400);

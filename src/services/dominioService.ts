@@ -7,6 +7,7 @@
 
 import { supabase } from '@/integrations/supabase/client';
 import { loggerService } from './loggerService';
+import { buscarCbo, buscarCnae } from './catalogoReferenciaService';
 
 export type DomainType = 'cbo' | 'cnae' | 'irrf' | 'inss' | 'feriados' | 'rubricas';
 
@@ -23,13 +24,17 @@ export interface CNAERow {
 }
 
 export interface IRRFTable {
+  ano: number | null;
   faixa: string;
+  limite: number | null;
   aliquota: number;
   deducao: number;
 }
 
 export interface INSSTable {
+  ano: number | null;
   faixa: string;
+  limite: number | null;
   aliquota: number;
   teto: number;
 }
@@ -97,10 +102,10 @@ async function fetchDomainData<T>(type: DomainType): Promise<T[]> {
 export async function buscarCBO(termo: string): Promise<CBORow[]> {
   if (!termo || termo.length < 2) return [];
 
-  const todos = await fetchDomainData<CBORow>('cbo');
-  const termoLower = termo.toLowerCase();
-
-  return todos.filter((c) => c.codigo.includes(termo) || c.descricao.toLowerCase().includes(termoLower)).slice(0, 20);
+  // Consulta a tabela direto (servidor filtra e pagina): baixar o catálogo
+  // inteiro pela edge para filtrar em memória custava 2694 linhas por minuto.
+  const linhas = await buscarCbo(termo, 20);
+  return linhas.map((l) => ({ codigo: l.codigo, descricao: l.descricao, grupo: l.complemento }));
 }
 
 /**
@@ -109,24 +114,28 @@ export async function buscarCBO(termo: string): Promise<CBORow[]> {
 export async function buscarCNAE(termo: string): Promise<CNAERow[]> {
   if (!termo || termo.length < 2) return [];
 
-  const todos = await fetchDomainData<CNAERow>('cnae');
-  const termoLower = termo.toLowerCase();
-
-  return todos.filter((c) => c.codigo.includes(termo) || c.descricao.toLowerCase().includes(termoLower)).slice(0, 20);
+  const linhas = await buscarCnae(termo, 20);
+  return linhas.map((l) => ({ codigo: l.codigo, descricao: l.descricao, subclasse: l.complemento }));
 }
 
 /**
- * Retorna tabela de IRRF completa
+ * Retorna tabela de IRRF do exercício (padrão: ano corrente)
  */
-export async function getIRRFTable(): Promise<IRRFTable[]> {
-  return fetchDomainData<IRRFTable>('irrf');
+export async function getIRRFTable(ano?: number): Promise<IRRFTable[]> {
+  const todas = await fetchDomainData<IRRFTable>('irrf');
+  const alvo = ano ?? new Date().getFullYear();
+
+  return todas.filter((f) => f.ano === alvo);
 }
 
 /**
- * Retorna tabela de INSS completa
+ * Retorna tabela de INSS do exercício (padrão: ano corrente)
  */
-export async function getINSSTable(): Promise<INSSTable[]> {
-  return fetchDomainData<INSSTable>('inss');
+export async function getINSSTable(ano?: number): Promise<INSSTable[]> {
+  const todas = await fetchDomainData<INSSTable>('inss');
+  const alvo = ano ?? new Date().getFullYear();
+
+  return todas.filter((f) => f.ano === alvo);
 }
 
 /**
