@@ -24511,6 +24511,23 @@ export type Database = {
         Args: { _antes: string }
         Returns: number
       }
+      admin_list_pii_alerts: {
+        Args: {
+          _empresa_id: string
+          _dias?: number
+          _limite?: number
+        }
+        Returns: {
+          acao: string
+          created_at: string
+          empresa_id: string
+          id: string
+          janela: string
+          tabela: string
+          total_registros: number
+          user_id: string
+        }[]
+      }
       admin_list_pii_access: {
         Args: {
           _empresa_id: string

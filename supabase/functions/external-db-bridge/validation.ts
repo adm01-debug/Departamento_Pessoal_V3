@@ -132,6 +132,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   // tenant) é a mesma da policy pii_access_logs_select_admin, verificada
   // dentro da SECURITY DEFINER. Ver 20261206050000_admin_list_pii_access.sql.
   "admin_list_pii_access",
+  // historico dos alertas de anomalia de PII: pii_access_alerts tambem e
+  // denylisted e nao tem policy nenhuma (RLS ligada, 0 policies), entao a RPC
+  // SECURITY DEFINER e o unico caminho de leitura. Mesma autorizacao de
+  // admin_list_pii_access. Ver 20261217040000_admin_list_pii_alerts.sql.
+  "admin_list_pii_alerts",
   // membership privilegiado da empresa para notificações críticas (user_empresas
   // e user_roles são denylisted; autorização fina dentro da SECURITY DEFINER)
   "get_empresa_admin_ids",
