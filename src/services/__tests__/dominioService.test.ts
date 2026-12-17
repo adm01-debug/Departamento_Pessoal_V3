@@ -24,14 +24,14 @@ describe('dominioService — faixas por exercício', () => {
   });
 
   it('getINSSTable devolve só as faixas do ano pedido', async () => {
-    mockInvoke.mockResolvedValue({
-      data: {
-        data: [
-          { ano: 2025, faixa: '1ª faixa', limite: 1518.0, aliquota: 0.075, teto: null },
-          { ano: 2026, faixa: '1ª faixa', limite: 1621.0, aliquota: 0.075, teto: null },
-        ],
-      },
-      error: null,
+    const todasAsFaixas = [
+      { ano: 2025, faixa: '1ª faixa', limite: 1518.0, aliquota: 0.075, teto: null },
+      { ano: 2026, faixa: '1ª faixa', limite: 1621.0, aliquota: 0.075, teto: null },
+    ];
+    mockInvoke.mockImplementation((_fn: string, opts: { body: { ano?: number } }) => {
+      const ano = opts.body.ano;
+      const filtradas = ano === undefined ? todasAsFaixas : todasAsFaixas.filter((f) => f.ano === ano);
+      return Promise.resolve({ data: { data: filtradas }, error: null });
     });
 
     const faixas = await getINSSTable(2026);

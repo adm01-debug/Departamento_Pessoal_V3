@@ -108,12 +108,26 @@ serve(async (req) => {
     const table = TABLE_MAP[type];
     const columns = COLUMNS_MAP[type];
 
+    // As faixas de INSS/IRRF têm um exercício por linha desde a carga de
+    // 14210000: sem filtrar, 2025 e 2026 vinham na mesma resposta e o front
+    // não tinha como saber de que ano era cada faixa.
+    const anoParam = url.searchParams.get('ano');
+    const filtrarAno = (type === 'inss' || type === 'irrf') && !!anoParam;
+    const ano = filtrarAno ? Number(anoParam) : null;
+    // O cache também precisa do ano na chave: `domain:inss` servia 2025 e 2026
+    // indiscriminadamente para quem pedisse qualquer exercício.
+    const chaveCache = filtrarAno ? `${cacheKey}:${ano}` : cacheKey;
+
     // Usa cachedFetch para evitar queries repetidas
     const data = await cachedFetch(
-      cacheKey,
+      chaveCache,
       async () => {
+        let consulta = supabase.from(table).select(columns);
+        if (filtrarAno && ano !== null && Number.isFinite(ano)) {
+          consulta = consulta.eq('ano', ano);
+        }
+        consulta = consulta.order(ORDER_MAP[type], { ascending: true });
         const tiebreak = ORDER_TIEBREAK[type];
-        let consulta = supabase.from(table).select(columns).order(ORDER_MAP[type], { ascending: true });
         if (tiebreak) consulta = consulta.order(tiebreak, { ascending: true });
         const { data, error } = await consulta;
 
