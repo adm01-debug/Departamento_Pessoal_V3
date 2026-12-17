@@ -527,10 +527,9 @@ jobs:
           #    batidas_ponto ligado ? assinatura. Testado em PG16 (8 cen?rios,
           #    incluindo o caso sem usu?rio autenticado).
           #
-          # 15/12/2026: lote isolado da 20261215120000 (auditoria guardada para sempre)
-          # e da 20261215121000 (permissao que deixa o gate live vermelho).
-          # Sairam desta lista, ainda NAO aplicadas, e voltam no lote seguinte:
-          # 20261211190000, 20261214140000, 20261214150000 e 20261214160000.
+          # 15/12/2026: 20261215120000 e 20261215121000 aplicadas em lote isolado (run
+          # 49592123917). As quatro que sairam da lista para isso estao de volta, ainda
+          # NAO aplicadas: o proximo apply as inclui.
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -579,6 +578,7 @@ jobs:
                       20261206051000_colaboradores_pii_access_no_servidor.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
                       20261207090000_rpc_pode_aprovar_colaboradores_lote.sql \
+                      20261207100000_indices_fks_sem_indice.sql \
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261207130000_promo_eventos_kit.sql \
                       20261207130100_colaborador_eventos_e_leitura.sql \
@@ -590,12 +590,14 @@ jobs:
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209080000_folha_itens_bloquear_escrita_paga.sql \
                       20261209120000_reparo_documentos_afastamento_validacao.sql \
+                      20261209125900_colaboradores_pii_access_no_servidor.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209131500_indices_fks_sem_indice.sql \
                       20261209130100_drop_indices_duplicados.sql \
                       20261209140000_rubricas_catalogo_canonico.sql \
                       20261209141000_drop_indices_duplicados_complemento.sql \
                       20261209200000_versiona_funcoes_orfas.sql \
+                      20261209200100_versiona_mcp_query_sql.sql \
                       20261209210000_dp_autorizacao_por_papel.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
                       20261209230000_dp_mcp_config_segredo_no_vault.sql \
@@ -614,6 +616,7 @@ jobs:
                       20261211100000_ferias_regulariza_status_pendente_legado.sql \
                       20261211160000_fix_rpc_colaboradores_rh_volatile.sql \
                       20261211170000_fix_indices_ordenacao_dropados_por_engano.sql \
+                      20261211190000_replay_atomic_rate_limit_rpc.sql \
                       20261211190500_replay_admissao_documento_upload_rh.sql \
                       20261211200000_ci_auditor_leitura_cron.sql \
                       20261211210000_trct_grrf_criar_tabelas.sql \
@@ -636,8 +639,30 @@ jobs:
                       20261212030000_fila_processamento_status_grafia.sql \
                       20261203090000_webhook_entrada_webhook_id.sql \
                       20261212050000_colaboradores_adicionais_risco.sql \
+                      20261214140000_rls_escopo_authenticated.sql \
+                      20261214150000_revoke_anon_public.sql \
+                      20261214160000_folha_recursao_policies.sql \
                       20261215120000_auditoria_guardada_para_sempre.sql \
-                      20261215121000_refresh_passivo_so_rotina_interna.sql
+                      20261215121000_refresh_passivo_so_rotina_interna.sql \
+                      20261214170000_revoke_execute_refresh_passivo_trabalhista.sql \
+                      20261214170500_qa133_rubricas_ferias_catalogo.sql \
+                      20261214200000_catalogo_cbo_cnae.sql \
+                      20261214210000_catalogo_faixas_inss_irrf.sql \
+                      20261215090000_colaboradores_publicos_view.sql \
+                      20261215093000_status_checks_lote1.sql \
+                      20261215110000_promo_eventos_kit_0155.sql \
+                      20261215130000_canal_mensagem_zapp.sql \
+                      20261215131000_canal_mensagem_rpc.sql \
+                      20261215140000_comissao_percentual_parametro.sql \
+                      20261215150000_colaborador_cargo_e_ferias_eventos.sql \
+                      20261215160000_refresh_passivo_revoke_api.sql \
+                      20261215170000_eventos_destino_estoki_status.sql \
+                      20261215180000_ponto_geofence_no_servidor.sql \
+                      20261215190000_faltas_rls_por_papel.sql \
+                      20261215200000_audit_log_unified_rls_por_empresa.sql \
+                      20261216090000_fila_processamento_rls_por_empresa.sql \
+                      20261216091000_query_telemetry_rls_admin_da_empresa.sql \
+                      20261216092000_user_empresas_rls_por_empresa.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
@@ -890,7 +915,8 @@ jobs:
               r.elr_metric_insert_ok === true &&
               r.d5_fn_uses_contexto === true &&
               r.auto_purge_allowed === true &&
-              Number(r.onda3b_jobs_ok) === 15 &&
+              Number(r.onda3b_jobs_ok) === 12 &&
+              r.auditoria_sem_expurgo === true &&
               r.onda3b_dupes_gone === true &&
               Number(r.cron_fix_fns_ok) === 4 &&
               r.ferias_daily_no_direct_concluida === true &&

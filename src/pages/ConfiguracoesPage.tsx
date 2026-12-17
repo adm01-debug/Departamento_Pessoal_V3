@@ -16,6 +16,7 @@ import { EmpresaSettingsTab } from '@/components/settings/EmpresaSettingsTab';
 import { UserRolesTab } from '@/components/settings/UserRolesTab';
 import { GlobalAuditLogTab } from '@/components/settings/GlobalAuditLogTab';
 import { BeneficiosSettingsTab } from '@/components/settings/BeneficiosSettingsTab';
+import { ComissaoConfigTab } from '@/components/settings/ComissaoConfigTab';
 import {
   AlertasKpiTab,
   FolhaConfigTab,
@@ -35,6 +36,7 @@ export default function ConfiguracoesPage() {
     { value: 'perfis', label: 'Perfis', adminOnly: true },
     { value: 'beneficios', label: 'Benefícios', adminOnly: false },
     { value: 'folha', label: 'Folha', adminOnly: false },
+    { value: 'comissao', label: 'Comissão', adminOnly: false },
     { value: 'ponto', label: 'Ponto', adminOnly: false },
     { value: 'notificacoes', label: 'Notificações', adminOnly: false },
     { value: 'seguranca', label: 'Segurança', adminOnly: false },
@@ -92,6 +94,9 @@ export default function ConfiguracoesPage() {
           </TabsContent>
           <TabsContent value="folha">
             <FolhaConfigTab />
+          </TabsContent>
+          <TabsContent value="comissao">
+            <ComissaoConfigTab />
           </TabsContent>
           <TabsContent value="ponto">
             <PontoConfigTab />
