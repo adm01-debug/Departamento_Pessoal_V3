@@ -19,9 +19,10 @@ function setupSelectLimit(
   count = data?.length ?? 0
 ) {
   const limitFn = vi.fn().mockResolvedValue({ data, error, count });
-  const selectFn = vi.fn().mockReturnValue({ limit: limitFn });
+  const orFn = vi.fn().mockReturnValue({ limit: limitFn });
+  const selectFn = vi.fn().mockReturnValue({ or: orFn });
   mockFrom.mockReturnValue({ select: selectFn });
-  return { limitFn, selectFn };
+  return { limitFn, selectFn, orFn };
 }
 
 // ─── exportarBackupCSV ────────────────────────────────────────────────────────
@@ -48,8 +49,20 @@ describe('exportarBackupCSV', () => {
     expect(fileName).toContain('2026-07-24');
   });
 
-  it('stats.tabelas equals the number of tables passed', async () => {
-    setupSelectLimit([]);
+  it('inclui linhas globais (empresa_id nulo) em vez de descarta-las', async () => {
+    const { orFn } = setupSelectLimit([{ id: '1' }]);
+    await exportarBackupCSV(EMPRESA_ID, ['rubricas_folha']);
+    // Sem o is.null, 16 de 27 rubricas do banco real ficavam fora do backup.
+    expect(orFn).toHaveBeenCalledWith(`empresa_id.eq.${EMPRESA_ID},empresa_id.is.null`);
+  });
+
+  it('exporta tabelas de folha que estavam fora do recorte', async () => {
+    const { limitFn } = setupSelectLimit([]);
+    await exportarBackupCSV(EMPRESA_ID, ['rubricas_folha', 'dependentes', 'plano_contas']);
+    expect(limitFn).toHaveBeenCalledTimes(3);
+  });
+
+  it('stats.tabelas equals the number of tables passed', async () => {    setupSelectLimit([]);
     const { stats } = await exportarBackupCSV(EMPRESA_ID, ['colaboradores', 'departamentos']);
     expect(stats.tabelas).toBe(2);
   });
