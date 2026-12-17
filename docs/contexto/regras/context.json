@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7963b454c2872d29fd7fbbc298d89baa70ec658b",
+  "sha": "e0e1c8a0645f816a9d2a88e0d2fb924941d069d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 03:57 UTC",
-  "files_total": 5316,
-  "code_files": 4599,
-  "code_lines": 674673
+  "generated_at": "2026-12-17 06:40 UTC",
+  "files_total": 5317,
+  "code_files": 4600,
+  "code_lines": 674758
  },
  "version": "1.3.2",
- "facts_hash": "91f9487baaf814f3",
+ "facts_hash": "26618dcdd170e93f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -405,7 +405,7 @@
   "languages": {
    ".sql": 1597,
    ".ts": 1373,
-   ".tsx": 1308,
+   ".tsx": 1309,
    ".mjs": 288,
    ".js": 15,
    ".cjs": 12,
@@ -110268,7 +110268,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1308,
+  "components_count": 1309,
   "hooks": [
    {
     "name": "useContacts",
@@ -112174,8 +112174,8 @@
   },
   {
    "module": "src/components",
-   "files": 1308,
-   "lines": 252712,
+   "files": 1309,
+   "lines": 252797,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -127651,6 +127651,10 @@
    {
     "file": "src/components/folha/RubricasDialog.tsx",
     "msg": "Nenhuma rubrica foi alterada. Verifique se você tem permissão para editar esta rubrica."
+   },
+   {
+    "file": "src/components/forms/FormField.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
@@ -208810,6 +208814,34 @@
    {
     "file": "src/components/folha/__tests__/folhaDashboardData.test.ts",
     "name": "omits zero-valued composition slices instead of presenting mock percentages"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    "name": "FormField — acessibilidade do erro"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    "name": "liga o erro ao input por aria-describedby e marca aria-invalid"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    "name": "sem erro nao anuncia invalidez nem descritor"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    "name": "a descricao vira descritor quando nao ha erro"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    "name": "o erro tem precedencia sobre a descricao"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    "name": "preserva aria-describedby externo somando ao do erro"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    "name": "mantem o htmlFor ligado ao input (QA 251)"
    },
    {
     "file": "src/components/forms/__tests__/FormSelect.test.tsx",
@@ -330393,11 +330425,13 @@
   },
   "src/components/forms/FormField.tsx": {
    "path": "src/components/forms/FormField.tsx",
-   "lines": 31,
+   "lines": 57,
    "exports": [
     "const FormField"
    ],
-   "doc": "V15-198: src/components/forms/FormField.tsx"
+   "errors": [
+    " className="
+   ]
   },
   "src/components/forms/FormSection.tsx": {
    "path": "src/components/forms/FormSection.tsx",
@@ -330429,6 +330463,25 @@
    "path": "src/components/forms/index.ts",
    "lines": 6,
    "doc": "V25: Forms Index - Active exports only"
+  },
+  "src/components/forms/__tests__/FormField.a11y.test.tsx": {
+   "path": "src/components/forms/__tests__/FormField.a11y.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it(",
+    ");\n    expect(erro).toHaveTextContent(",
+    ");\n    expect(input.getAttribute("
+   ],
+   "tests": [
+    "FormField — acessibilidade do erro",
+    "liga o erro ao input por aria-describedby e marca aria-invalid",
+    "sem erro nao anuncia invalidez nem descritor",
+    "a descricao vira descritor quando nao ha erro",
+    "o erro tem precedencia sobre a descricao",
+    "preserva aria-describedby externo somando ao do erro",
+    "mantem o htmlFor ligado ao input (QA 251)"
+   ]
   },
   "src/components/forms/__tests__/FormSelect.test.tsx": {
    "path": "src/components/forms/__tests__/FormSelect.test.tsx",
@@ -398421,10 +398474,20 @@
   }
  },
  "git": {
-  "sha": "7963b454c2872d29fd7fbbc298d89baa70ec658b",
+  "sha": "e0e1c8a0645f816a9d2a88e0d2fb924941d069d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e0e1c8a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(forms): erro de campo passa a ser anunciado por leitor de tela (#1677)",
+    "files": [
+     "src/components/forms/FormField.tsx",
+     "src/components/forms/__tests__/FormField.a11y.test.tsx"
+    ]
+   },
    {
     "sha": "7963b45",
     "date": "2026-12-16",
@@ -398727,16 +398790,6 @@
     "files": [
      "src/vite-env.d.ts"
     ]
-   },
-   {
-    "sha": "50bf1e1",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ninebox): pagina as quatro leituras que alimentam o motor (#1600)",
-    "files": [
-     "src/services/__tests__/avaliacaoServicePaginacaoNineBox.test.ts",
-     "src/services/avaliacaoService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -398763,6 +398816,14 @@
    [
     "inventario/estado/rotas.json",
     2
+   ],
+   [
+    "src/components/forms/FormField.tsx",
+    1
+   ],
+   [
+    "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    1
    ],
    [
     "docs/auditoria/AUDITORIA_ORFAOS_2026-12-17.md",
@@ -398810,14 +398871,6 @@
    ],
    [
     ".github/workflows/canonical-migrations.yml",
-    1
-   ],
-   [
-    "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.verify.sql",
     1
    ]
   ]

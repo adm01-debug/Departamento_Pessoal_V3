@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7963b454c2872d29fd7fbbc298d89baa70ec658b",
+  "commit": "e0e1c8a0645f816a9d2a88e0d2fb924941d069d3",
   "branch": "main",
-  "data_commit": "2026-12-16T23:55:39-03:00",
+  "data_commit": "2026-12-17T02:25:14-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e0e1c8a",
+    "data": "2026-12-17",
+    "assunto": "fix(forms): erro de campo passa a ser anunciado por leitor de tela (#1677)"
+   },
    {
     "sha": "7963b45",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "56dd451",
     "data": "2026-12-14",
     "assunto": "feat(lgpd): tela da retencao automatica do log de auditoria (#1575)"
-   },
-   {
-    "sha": "cd9bef7",
-    "data": "2026-12-14",
-    "assunto": "docs(qa): audita os 1065 commits inalcancaveis e prova que nao ha trabalho sem ref (#1599)"
    }
   ],
-  "arquivos_mudados_7d": 496,
+  "arquivos_mudados_7d": 498,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "pasta": "src/components/treinamentos",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -236,10 +236,6 @@
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/arquitetura.md",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
@@ -282,6 +278,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/agentes/arquitetura.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 5
    },
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5298,
-  "arquivos_codigo": 3004,
-  "linhas_codigo": 578158,
+  "arquivos_total": 5299,
+  "arquivos_codigo": 3005,
+  "linhas_codigo": 578243,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1167,
+  "testes": 1168,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 451
@@ -1327,8 +1327,8 @@
    "linhas": 2895
   },
   "src/components": {
-   "arquivos": 1308,
-   "linhas": 252712
+   "arquivos": 1309,
+   "linhas": 252797
   },
   "src/constants": {
    "arquivos": 7,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7963b454c2` · branch `main` · 2026-12-17 03:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e0e1c8a064` · branch `main` · 2026-12-17 06:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6040,6 +6040,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Nenhum dado encontrado para esta folha. | `src/components/folha/RelatorioContabilDialog.tsx` |
 | Divergência eSocial: ${errorMsg} | `src/components/folha/RubricasDialog.tsx` |
 | Nenhuma rubrica foi alterada. Verifique se você tem permissão para editar esta rubrica. | `src/components/folha/RubricasDialog.tsx` |
+|  className= | `src/components/forms/FormField.tsx` |
 | Arquivo de remessa ainda não disponível | `src/components/integracoes/ConfigPanels.tsx` |
 | Erro ao salvar configuração | `src/components/integracoes/ConfigPanels.tsx` |
 | Preencha código do banco, agência, conta, dígito da conta e convênio. | `src/components/integracoes/ConfigPanels.tsx` |
@@ -6072,8 +6073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | >             {erro}             <Button size= | `src/components/ponto/EspelhosPapelPanel.tsx` |
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAEJDialog.tsx` |
 | Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
-| Informe o período completo | `src/components/ponto/GerarAEJDialog.tsx` |
-| … +915 linhas — lista completa em `context.json` | |
+| … +916 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6160,7 +6160,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12701 testes em 1117 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12708 testes em 1118 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6464,7 +6464,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/FolhaESocialSync.test.tsx` | 12 | FolhaESocialSync · renders Integração eSocial title · renders refresh button · renders Progresso Geral de Transmissão label … |
 | `src/components/__tests__/MedidasDisciplinares.test.tsx` | 12 | MedidasKPIs · renders Total Registros label · renders all KPI labels · renders stat values … |
 | `src/components/__tests__/MedidasTable.test.tsx` | 12 | MedidasTable · renders table column header Colaborador · renders table column header Tipo · renders table column header Status … |
-| … +817 linhas — lista completa em `context.json` | | |
+| … +818 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

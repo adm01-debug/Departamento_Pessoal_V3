@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7963b454c2872d29fd7fbbc298d89baa70ec658b` (2026-12-16T23:55:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e0e1c8a0645f816a9d2a88e0d2fb924941d069d3` (2026-12-17T02:25:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2681), SQL (1597), Markdown (451), JavaScript (315), JSON (64), Shell (64), YAML (57), Python (9)
+- linguagens: TypeScript (2682), SQL (1597), Markdown (451), JavaScript (315), JSON (64), Shell (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5298 |
-| arquivos_codigo | 3004 |
-| linhas_codigo | 578158 |
+| arquivos_total | 5299 |
+| arquivos_codigo | 3005 |
+| linhas_codigo | 578243 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 451 |
 | migrations | 1518 |
 | cron_jobs | 44 |
-| testes | 1167 |
+| testes | 1168 |
 | workflows | 22 |
 | scripts | 306 |
 | docs_md | 451 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (633), src/pages (117), src/contexts (3)
 - hooks: src/hooks (134), src/components (10), src/contexts (4)
 - servicos_logica: src/services (116), src/utils (47), src/schemas (30)
-- testes: co-localizado (__tests__) (957), co-localizado (*.test) (143), e2e/ (37)
+- testes: co-localizado (__tests__) (958), co-localizado (*.test) (143), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -404,7 +404,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, DP_COLABORADORES_API_SECRETS, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
 ## Permissões / papéis
-- papéis no código: dialog (68), rh (38), tablist (36), alert (35), status (30), admin (26), user (21), gestor (19), group (16), combobox (15), progressbar (10), tab (10), alertdialog (8), row (8), rowgroup (7), menuitem (6), option (6), switch (5), table (5), auditoria (4), dpo (4), list (4), service_role (4), tabpanel (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
+- papéis no código: dialog (68), rh (38), alert (36), tablist (36), status (30), admin (26), user (21), gestor (19), group (16), combobox (15), progressbar (10), tab (10), alertdialog (8), row (8), rowgroup (7), menuitem (6), option (6), switch (5), table (5), auditoria (4), dpo (4), list (4), service_role (4), tabpanel (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
 - enums de papel: app_role: admin|moderator|user|supervisor|coordenador; dp_user_role: colaborador|gestor|rh|auditoria|admin|dpo
 - guards: src/components/ProtectedRoute.tsx, src/components/RouteErrorBoundary.tsx · rotas protegidas: 116 · públicas: /assinar-contrato/:token, /ciencia-medida/:token, /contratacao, /login, /redefinir-senha, /verificar-contrato, /verificar-contrato/:hash
 - feature flags: FEATURE_X, nova-tela, novo-inbox
@@ -427,13 +427,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36326 nós · 82407 arestas · 3298 comunidades · grafo do commit `7963b454`
-- comunidades maiores: @tanstack/react-query (701), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (487), ref_node_fs (447), react (443), card.tsx (432), contract.ts (321), utils.ts (252), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251), App.tsx (232), bancoHorasComum.ts (209)
+- 36327 nós · 82411 arestas · 3390 comunidades · grafo do commit `e0e1c8a0`
+- comunidades maiores: @tanstack/react-query (667), lucide-react (545), react (543), vitest (526), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (491), ref_node_fs (425), badge.tsx (400), contract.ts (306), dateLocal.ts (223), AvaliacaoPage.tsx (211)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (69)
+- docs/qa/05-PROGRESSO.md (68)
 - .github/workflows/canonical-migrations.yml (51)
 - package.json (20)
 - scripts/automation.config.json (13)
@@ -443,11 +443,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/PontoPage.tsx (7)
 - src/services/edgeFunctionsService.ts (7)
 - supabase/config.toml (7)
-- docs/agentes/arquitetura.md (6)
 - docs/qa/AUDITORIA-BRANCHES.md (6)
 - scripts/audit-rls-tenant-open.mjs (6)
 - scripts/audit-security-config.mjs (6)
 - src/pages/LGPDPage.tsx (6)
+- src/pages/RubricasPage.tsx (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -708,6 +708,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `e0e1c8a` fix(forms): erro de campo passa a ser anunciado por leitor de tela (#1677)
 - 2026-12-16 `7963b45` chore(auditoria): registra a varredura de órfãos de src/ com destino de cada um (#1670)
 - 2026-12-16 `98107fb` chore(auditoria): rotina que impede o prune de levar trabalho de branch sem PR (#1656)
 - 2026-12-16 `0233afb` feat(dashboard): resgata os cards fundidos da branch muri (#1654)
@@ -722,7 +723,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `2656c4a` fix(teste): mock de paginacao em avaliacaoAprovacaoService (#1613)
 - 2026-12-14 `4fda335` feat(ux): porta de entrada para notificacoes e backup (#1612)
 - 2026-12-14 `9233701` fix(deps): reverte framer-motion 15.0.1 para 14.14.0 (#1611)
-- 2026-12-14 `d0f603e` chore(deps): bump framer-motion from 14.14.0 to 15.0.1 (#1597)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

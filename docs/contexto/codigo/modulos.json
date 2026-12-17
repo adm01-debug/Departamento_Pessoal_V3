@@ -2010,6 +2010,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "group",
     "rh",
     "tab",
@@ -4075,8 +4076,8 @@
   {
    "modulo": "components/forms",
    "arquivos": 5,
-   "testes": 1,
-   "linhas": 173,
+   "testes": 2,
+   "linhas": 199,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4090,7 +4091,9 @@
    "canais_realtime": [],
    "env": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
