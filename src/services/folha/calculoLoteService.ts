@@ -14,6 +14,7 @@ import { loggerService } from '../loggerService';
 import { folhaSchema } from '@/schemas/folha';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { feriadoService } from '@/services/feriadoService';
+import { parametrosFolhaService } from '@/services/folha/parametrosFolhaService';
 
 export interface BatchProgress {
   total: number;
@@ -113,6 +114,9 @@ export const calculoLoteService = {
       const [ano, mes] = competencia.split('-');
       const dataInicio = `${ano}-${mes}-01`;
       const dataFim = formatDateLocalISO(new Date(Number(ano), Number(mes), 0));
+
+      // Percentual do adicional noturno negociado na CCT (piso legal: 20%).
+      const percentualNoturno = await parametrosFolhaService.percentualNoturno(empresaId);
 
       // 1. Buscar colaboradores ativos da empresa
       const { data: colaboradoresData, error: colabError } = await (
@@ -538,6 +542,7 @@ export const calculoLoteService = {
             horasExtras50: totalHE,
             horasExtras100: totalHE100,
             horasNoturnas: totalNoturno,
+            percentualNoturno,
             diasUteis,
             domingosFeriados,
             horasFalta: totalFaltas,
