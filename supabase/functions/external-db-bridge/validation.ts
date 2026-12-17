@@ -149,6 +149,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   // (backup_logs_tenant_all) aplicada ao chamador autenticado.
   "alert_stale_backup",
   "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
+  // Trilha de auditoria recortada por usuario (aba "Por usuario" de
+  // /auditoria). SECURITY DEFINER, EXECUTE so para authenticated, mesma
+  // familia de get_audit_trail ja admitida; a autorizacao fina fica no
+  // corpo da funcao e a bridge usa o JWT do chamador.
+  "get_audit_trail_by_user",
   "log_frontend_error", "record_pii_access", "sec_audit_policies",
   // Selos de integridade da trilha de auditoria (/admin/security).
   // SECURITY DEFINER, EXECUTE so para authenticated e checagem de admin por
