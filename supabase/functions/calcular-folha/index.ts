@@ -18,6 +18,7 @@ import { integrityHash as computeIntegrityHash } from '../_shared/integrityHash.
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
+import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
 
 
@@ -311,7 +312,7 @@ export async function handler(req: Request): Promise<Response> {
     for (let offset = 0; offset < totalColabs; offset += CHUNK_SIZE) {
       const { data: colabs, error: e } = await admin
         .from('colaboradores')
-        .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais')
+        .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais, periculosidade, insalubridade_grau')
         .eq('empresa_id', empresa_id)
         .eq('status', 'ativo')
         .range(offset, offset + CHUNK_SIZE - 1);
@@ -524,9 +525,22 @@ export async function handler(req: Request): Promise<Response> {
           : 0;
         const valorFaltas = round2(valorHora * variaveis.faltas);
 
+        // Adicionais de risco (NR-15 / CLT art. 193): o cadastro já guardava
+        // `periculosidade` e `insalubridade_grau` e a tela anunciava que
+        // entravam na folha, mas o motor nunca lia os campos — quem trabalha
+        // em área insalubre ou perigosa saía sem o adicional devido.
+        const insalubridadeValor = calcularInsalubridade(c.insalubridade_grau, anoComp);
+        const periculosidadeValor = c.periculosidade === true ? calcularPericulosidade(salarioBase) : 0;
+
         const eventos: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number; incideInss?: boolean; incideIrrf?: boolean; incideFgts?: boolean }> = [
           { codigo: '1000', descricao: 'Salário Base', tipo: 'provento', valor: salarioBase },
         ];
+        if (periculosidadeValor > 0) {
+          eventos.push({ codigo: '1012', descricao: 'Adicional de Periculosidade 30%', tipo: 'provento', valor: periculosidadeValor });
+        }
+        if (insalubridadeValor > 0) {
+          eventos.push({ codigo: '1013', descricao: `Adicional de Insalubridade ${c.insalubridade_grau}%`, tipo: 'provento', valor: insalubridadeValor });
+        }
         if (he50Valor > 0) eventos.push({ codigo: '1001', descricao: 'Horas Extras 50%', tipo: 'provento', valor: he50Valor });
         if (he100Valor > 0) eventos.push({ codigo: '1002', descricao: 'Horas Extras 100%', tipo: 'provento', valor: he100Valor });
         if (noturnoValor > 0) eventos.push({ codigo: '1004', descricao: 'Adicional Noturno 20%', tipo: 'provento', valor: noturnoValor });

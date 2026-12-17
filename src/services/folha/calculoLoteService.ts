@@ -2,6 +2,8 @@ import { supabase, type QueryBuilderType } from '@/integrations/supabase/client'
 import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { folhaCalc } from '@/utils/folhaCalc';
 import { SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR } from '@/calculators/tabelas';
+import { calcularInsalubridade, calcularPericulosidade } from '@/calculators/beneficios';
+import type { GrauInsalubridade } from '@/calculators/beneficios';
 // Etapa 116: mesma pol?tica de arredondamento do motor da folha.
 import { roundCents, somaCents } from '@/lib/money';
 import { toast } from 'sonner';
@@ -49,6 +51,10 @@ interface ColaboradorFolha {
   salario_base: number | null;
   jornada_horas_mensais?: string | null;
   tipo_contrato?: string | null;
+  /** NR-15: '10' | '20' | '40' (colaboradores_insalubridade_grau_check). */
+  insalubridade_grau?: string | null;
+  /** CLT art. 193. */
+  periculosidade?: boolean | null;
   dependentes?: Array<{ id: string; para_irrf?: boolean | null; para_salario_familia?: boolean | null }> | null;
 }
 
@@ -56,6 +62,16 @@ export const COLABORADOR_FOLHA_SELECT = `
   *,
   dependentes (id, para_irrf, para_salario_familia)
 `;
+
+/**
+ * Grau de insalubridade gravado em `colaboradores.insalubridade_grau`: o check
+ * `colaboradores_insalubridade_grau_check` aceita só '10', '20' ou '40'.
+ */
+const GRAU_INSALUBRIDADE: Record<string, GrauInsalubridade> = {
+  '10': 'minimo',
+  '20': 'medio',
+  '40': 'maximo',
+};
 
 // Código, descrição e natureza do evento vêm da rubrica, não do lançamento.
 export const EVENTO_VARIAVEL_SELECT =
@@ -532,9 +548,39 @@ export const calculoLoteService = {
             });
           }
 
+          // Adicionais de risco (NR-15 / CLT art. 193): o cadastro do
+          // colaborador já guardava `insalubridade_grau` e `periculosidade`, e a
+          // tela do cadastro anunciava que entravam na folha — mas nenhum motor
+          // lia os campos, então quem trabalha em área insalubre ou perigosa
+          // recebia sem o adicional. Os cálculos vêm de calculators/beneficios.
+          const eventosRisco: EventoFolha[] = [];
+          if (colab.periculosidade === true) {
+            const valor = calcularPericulosidade(salarioBase);
+            if (valor > 0) {
+              eventosRisco.push({
+                codigo: '1012',
+                descricao: 'Adicional de Periculosidade 30%',
+                tipo: 'provento',
+                valor,
+              });
+            }
+          }
+          const grauInsalubridade = GRAU_INSALUBRIDADE[String(colab.insalubridade_grau ?? '')];
+          if (grauInsalubridade) {
+            const valor = calcularInsalubridade(grauInsalubridade);
+            if (valor > 0) {
+              eventosRisco.push({
+                codigo: '1013',
+                descricao: `Adicional de Insalubridade ${String(colab.insalubridade_grau).trim()}%`,
+                tipo: 'provento',
+                valor,
+              });
+            }
+          }
+
           const res = folhaCalc.processar(salarioBase, {
             dependentes: dependentesCount,
-            eventos: [...eventosVariaveis, ...beneficiosEventos, ...cadastroEventos],
+            eventos: [...eventosRisco, ...eventosVariaveis, ...beneficiosEventos, ...cadastroEventos],
             horasExtras50: totalHE,
             horasExtras100: totalHE100,
             horasNoturnas: totalNoturno,
