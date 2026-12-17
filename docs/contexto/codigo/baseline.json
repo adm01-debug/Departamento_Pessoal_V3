@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5db7efd5a2dc6c8a77264c3e4cc6767bd4954b8d",
+  "commit": "b9fe2a732c8d008bd4b84bdd4034f9b969bdccae",
   "branch": "main",
-  "data_commit": "2026-12-17T16:58:11-03:00",
+  "data_commit": "2026-12-17T17:43:34-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b9fe2a7",
+    "data": "2026-12-17",
+    "assunto": "fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)"
+   },
    {
     "sha": "5db7efd",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "8adf244",
     "data": "2026-12-17",
     "assunto": "feat(colaborador): centraliza estado civil numa constante unica (#1674)"
-   },
-   {
-    "sha": "79bdad8",
-    "data": "2026-12-17",
-    "assunto": "feat(timeline): liga o Histórico Profissional ao ritmo único de ui/timelineReveal (#1668)"
    }
   ],
-  "arquivos_mudados_7d": 644,
+  "arquivos_mudados_7d": 646,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 132
+    "mudancas": 131
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "src/utils/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "package.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5383,
+  "arquivos_total": 5385,
   "arquivos_codigo": 3035,
   "linhas_codigo": 584219,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 157,
   "edge_functions": 78,
   "tabelas": 454,
-  "migrations": 1562,
+  "migrations": 1564,
   "cron_jobs": 44,
   "testes": 1186,
   "workflows": 22,

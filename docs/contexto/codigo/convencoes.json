@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)",
    "fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)",
    "fix(banco): whatsapp_config_publica e derrubada antes do CREATE (#1740)",
    "fix(banco): view colaboradores_publicos usa departamento, nao departamento_id (#1735)",
-   "fix(banco): migrations do lote nao abrem transacao propria (#1732)",
-   "infra(banco): junta dezesseis PRs de banco e aplica as dezessete migrations pendentes na ordem (#1648)"
+   "fix(banco): migrations do lote nao abrem transacao propria (#1732)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
