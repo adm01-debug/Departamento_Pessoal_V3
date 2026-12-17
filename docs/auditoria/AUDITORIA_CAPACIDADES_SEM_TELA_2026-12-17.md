@@ -152,6 +152,55 @@ abertas (#1648, #1661, #1662) já o alteram (regra 3 do Fluxo Git), e como nenhu
 ganhar chamador agora, acrescentar tipo sem uso seria código morto (regra da seção 3). Quando aquelas
 PRs entrarem, vale um `npm run` de regeração numa branch própria.
 
+## Segunda passagem: revalidação do método (17/12/2026)
+
+A primeira passagem classificou `folha-metrics` errado. Isso obrigou a refazer a varredura com um teste
+de uso que cobre **todas** as formas de um objeto ser usado no Postgres, não só `pg_proc.prosrc`:
+
+| Fonte de uso verificada     | Como                                                            |
+| --------------------------- | --------------------------------------------------------------- |
+| gatilho                     | `pg_trigger.tgfoid`, ignorando `tgisinternal`                   |
+| view / materialized view    | `pg_views.definition` / `pg_matviews.definition`                |
+| política de RLS             | `pg_policies.qual` + `pg_policies.with_check`                   |
+| job agendado                | `cron.job.command` (37 jobs)                                    |
+| outra função                | `pg_proc.prosrc` de toda função de `public`                     |
+| constraint, default, índice | `pg_get_constraintdef`, `pg_get_expr(adbin)`, `pg_get_indexdef` |
+| código do repositório       | grep em `src/`, `supabase/functions/`, `e2e/`, `scripts/`       |
+
+Duas lacunas do método original apareceram:
+
+1. **Função usada só por view.** `deadline_legal_pagamento_ferias` (CLT Art. 145: pagamento até 2 dias
+   úteis antes do início) é chamada por `v_ferias_alerta_pagamento_d2`, que alimenta
+   `useAlertasPagamentoD2` → `FeriasAlertasPagamentoCard`. Tem tela. O mesmo vale para
+   `decrypt_dados_bancarios_tenant` (view `contas_bancarias_decrypted`).
+2. **Função usada só por cron.** `cleanup_security_logs()` é o corpo do job
+   `cleanup-security-logs-daily`. Não é órfã.
+
+### Resultado final da revalidação
+
+Dos 187 nomes de função executáveis por `anon`/`authenticated`, 49 não aparecem no código do
+repositório. Classificados pelo uso real no banco:
+
+- **25** são rotinas de gatilho com gatilho ativo (hash de ponto, provisão, transições de status,
+  `updated_at`, guardas de imutabilidade) — não são lacuna de tela;
+- **9** são auxiliares chamadas por outras funções (`_is_admin_bypass` em 9 delas, `eh_dia_util_br`,
+  `distancia_haversine`, ...);
+- **2** são chamadas por view e **1** por cron (acima);
+- **12** não têm nenhum uso no banco. Destas, **3 ganharam tela nesta varredura** (#1683, #1684, #1690),
+  **5 têm decisão registrada neste laudo** (`get_audit_trail_by_entity`, `get_colaborador_banco_horas`,
+  `get_my_permissions`, `get_user_tenants`, `reprocessar_ponto_relogio`) e **4 são objetos mortos sem
+  capacidade de negócio por trás**:
+  - `colaborador_id_do_usuario()` — auxiliar superada por `sou_o_colaborador`/`colaborador_id`;
+  - `dp_soft_delete_trigger()` — rotina de gatilho com **zero** gatilhos ligados;
+  - `dp_table_template()` — andaime de desenvolvimento;
+  - `contrato_token_evento_registrar(...)` — registra evento de token de assinatura de contrato;
+    `contrato_assinatura_tokens` e `contrato_token_eventos` têm **0 linhas**, ou seja, nenhum token foi
+    emitido até hoje. Não é lacuna de tela: é fiação de auditoria servidor-a-servidor, a ser ligada
+    quando o fluxo de assinatura por token entrar em uso.
+
+Conclusão medida: **toda função executável pela API que representa capacidade de negócio tem tela ou tem
+motivo registrado para não ter.** O que falta não é tela — é merge das PRs e `apply` das migrations.
+
 ## Edge functions sem chamador no repositório (7)
 
 `calendario-api`, `colaboradores-api`, `disparo-webhooks`, `eventos-despachante`, `eventos-inbox`,
