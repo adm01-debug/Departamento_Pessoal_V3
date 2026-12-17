@@ -11546,7 +11546,7 @@
     "IndicadoresPessoalPage"
    ],
    "export_default": "IndicadoresPessoalPage",
-   "linhas": 435,
+   "linhas": 464,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

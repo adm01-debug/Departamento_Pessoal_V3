@@ -8883,7 +8883,7 @@
    "modulo": "hooks",
    "arquivos": 130,
    "testes": 0,
-   "linhas": 13870,
+   "linhas": 13926,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10047,7 +10047,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 122,
+   "testes": 123,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10561,7 +10561,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54604,
+   "linhas": 54633,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

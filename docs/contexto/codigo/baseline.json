@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77b7fa37993ae634bfb5cdd6e3bf7b0bb17f5100",
+  "commit": "91fa35455c638eedb0852a15abdde79443e604f8",
   "branch": "main",
-  "data_commit": "2026-12-17T10:31:19-03:00",
+  "data_commit": "2026-12-17T10:52:40-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "91fa354",
+    "data": "2026-12-17",
+    "assunto": "fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)"
+   },
    {
     "sha": "77b7fa3",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "9f6a712",
     "data": "2026-12-15",
     "assunto": "fix(inventario): regenera rotas.json e destrava o gate E-077 em toda PR (#1630)"
-   },
-   {
-    "sha": "878870b",
-    "data": "2026-12-15",
-    "assunto": "chore(ci): baseline do bundle passa a 8664 KB, o tamanho real medido pela CI (#1631)"
    }
   ],
-  "arquivos_mudados_7d": 556,
+  "arquivos_mudados_7d": 560,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "pasta": "src/services/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 108
+    "mudancas": 107
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -168,11 +168,11 @@
     "mudancas": 82
    },
    {
-    "pasta": "src/components/recrutamento",
-    "mudancas": 76
+    "pasta": "src/pages/__tests__",
+    "mudancas": 77
    },
    {
-    "pasta": "src/pages/__tests__",
+    "pasta": "src/components/recrutamento",
     "mudancas": 76
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5313,
-  "arquivos_codigo": 3017,
-  "linhas_codigo": 579594,
+  "arquivos_total": 5314,
+  "arquivos_codigo": 3018,
+  "linhas_codigo": 579798,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1174,
+  "testes": 1175,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 453
@@ -1343,8 +1343,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 268,
-   "linhas": 33053
+   "arquivos": 269,
+   "linhas": 33174
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64842
+   "linhas": 64925
   },
   "src/providers": {
    "arquivos": 6,

@@ -2605,7 +2605,7 @@
    "hooks_exportados": [
     "useIndicadoresPessoal"
    ],
-   "linhas": 105,
+   "linhas": 161,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -2620,7 +2620,7 @@
    "usado_por_arquivos": [
     "src/pages/IndicadoresPessoalPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useJornadaOnboarding.ts",

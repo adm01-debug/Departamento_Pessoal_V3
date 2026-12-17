@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1174,
+ "total": 1175,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 4,
-  "unit": 1125
+  "unit": 1126
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 963
+   "arquivos": 964
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -6071,6 +6071,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/hooks/__tests__/frescorIndicadores.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/hooks/useIndicadoresPessoal.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/hooks/__tests__/invalidacaoColaborador.test.ts",
    "tipo": "unit",
    "linhas": 51,
@@ -7862,11 +7871,11 @@
   {
    "arquivo": "src/pages/__tests__/IndicadoresPessoalPage.test.tsx",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 240,
    "testa": [
     "src/pages/IndicadoresPessoalPage.tsx"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/pages/__tests__/LoginPage.google.test.tsx",
@@ -11558,6 +11567,7 @@
   "src/hooks/useHorasExtras.ts": 1,
   "src/hooks/useIdempotencyKey.ts": 1,
   "src/hooks/useImportacaoColaboradores.ts": 1,
+  "src/hooks/useIndicadoresPessoal.ts": 1,
   "src/hooks/useLocaisTrabalho.ts": 2,
   "src/hooks/useLocalStorage.ts": 1,
   "src/hooks/useManutencaoRotinas.ts": 1,
@@ -12053,7 +12063,6 @@
    "src/hooks/useColetoresPonto.ts",
    "src/hooks/useEntradaCardConcluida.ts",
    "src/hooks/useESocialPendencias.ts",
-   "src/hooks/useIndicadoresPessoal.ts",
    "src/hooks/useJornadaOnboarding.ts",
    "src/hooks/useJornadas.ts",
    "src/hooks/usePontoGeofencing.ts",

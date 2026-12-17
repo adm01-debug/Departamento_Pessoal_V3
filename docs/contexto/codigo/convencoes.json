@@ -22,7 +22,7 @@
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (963)",
+   "co-localizado (__tests__) (964)",
    "co-localizado (*.test) (144)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)",
    "fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)",
    "fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)",
    "feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)",
-   "feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)",
-   "feat(segurança): painel de selos de integridade na aba Políticas RLS (#1683)"
+   "feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
