@@ -227,20 +227,6 @@ export async function handler(req: Request): Promise<Response> {
       return createErrorResponse(`Limite excedido (${MAX_COLABORADORES})`, 413, 'PAYLOAD_TOO_LARGE');
     }
 
-    // Percentual do adicional noturno negociado na CCT (piso legal: 20%) —
-    // mesma chave lida pelo front em `parametrosFolhaService`, senão o mesmo
-    // colaborador fecha com valor diferente no lote do front e na edge.
-    const { data: cfgNoturno } = await admin
-      .from('configuracoes')
-      .select('valor')
-      .eq('chave', 'folha.percentual_adicional_noturno')
-      .maybeSingle();
-    const percentualNoturnoBruto = Number(cfgNoturno?.valor);
-    const percentualNoturno =
-      Number.isFinite(percentualNoturnoBruto) && percentualNoturnoBruto > 0 && percentualNoturnoBruto <= 100
-        ? percentualNoturnoBruto
-        : 20;
-
     // DSR real da competência: domingos + feriados (empresa ou nacionais) —
     // mesmo cômputo do cálculo em lote do front (calculoLoteService).
     const { data: feriadosMes, error: feriadosErr } = await admin
@@ -532,7 +518,7 @@ export async function handler(req: Request): Promise<Response> {
         // contrario do front, e a mesma verba fechava diferente nos dois motores).
         const he50Valor = round2(valorHora * 1.5 * variaveis.he50);
         const he100Valor = round2(valorHora * 2 * variaveis.he100);
-        const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * (percentualNoturno / 100));
+        const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * 0.2);
         const dsrValor = diasUteis > 0 && domingosFeriados > 0
           ? round2(((he50Valor + he100Valor) / diasUteis) * domingosFeriados)
           : 0;
@@ -543,13 +529,7 @@ export async function handler(req: Request): Promise<Response> {
         ];
         if (he50Valor > 0) eventos.push({ codigo: '1001', descricao: 'Horas Extras 50%', tipo: 'provento', valor: he50Valor });
         if (he100Valor > 0) eventos.push({ codigo: '1002', descricao: 'Horas Extras 100%', tipo: 'provento', valor: he100Valor });
-        if (noturnoValor > 0)
-          eventos.push({
-            codigo: '1004',
-            descricao: `Adicional Noturno ${percentualNoturno}%`,
-            tipo: 'provento',
-            valor: noturnoValor,
-          });
+        if (noturnoValor > 0) eventos.push({ codigo: '1004', descricao: 'Adicional Noturno 20%', tipo: 'provento', valor: noturnoValor });
         if (dsrValor > 0) eventos.push({ codigo: '1003', descricao: 'DSR sobre Horas Extras', tipo: 'provento', valor: dsrValor });
 
         // Salário-família (Decreto 3.048/99): dependentes marcados para o
