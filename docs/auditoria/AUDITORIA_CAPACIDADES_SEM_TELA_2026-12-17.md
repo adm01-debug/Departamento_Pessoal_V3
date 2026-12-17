@@ -13,7 +13,8 @@ Todas as medidas abaixo foram lidas ao vivo (read-only) em 2026-12-17. Números 
 - **264** funções com `EXECUTE` para `anon`/`authenticated` (de 482 em `public`); **29** sem nenhuma
   citação no repositório.
 - **58** views + **10** materializadas; **16** com grant para `authenticated` e sem chamador.
-- **9 PRs** abertas nesta varredura (#1678, #1679, #1681, #1683, #1684, #1685, #1686, #1689, #1690 — ver tabela).
+- **10 PRs** abertas nesta varredura (#1678, #1679, #1681, #1683, #1684, #1685, #1686, #1689, #1690, #1691
+  — ver tabela).
 - **2 bugs de produção** encontrados e corrigidos: `medida_verificar_ciencia_hash` falhava em 100% das
   chamadas e `verificar_divergencias_folha` lia uma coluna inexistente (por isso o gatilho do alerta de
   folha estava desligado).
@@ -123,6 +124,20 @@ linhas** e `holerites` tem **0 linhas** (contra 12 em `folha_itens`) — o gatil
 `trg_sync_holerite_folha_item` está ativo, mas os 12 itens são anteriores a ele. Falta um backfill
 (`INSERT ... ON CONFLICT DO NOTHING`): DML em produção, decisão do dono.
 
+### C-bis. `holerites` vazia: 12 itens de folha sem demonstrativo
+
+```
+folha_itens = 12  |  holerites = 0
+trg_sync_holerite_folha_item -> tgenabled = 'O' (ativo)
+```
+
+Os 12 itens são da folha 2026-07 (`calculada`) e são **anteriores** ao gatilho-espelho de
+`20261012120000`; o gatilho só dispara em INSERT/DELETE/UPDATE das colunas de valor, então nunca os
+espelhou. Sem a linha em `holerites`, o Portal do Colaborador não mostra o demonstrativo e nada pode ser
+preso ao holerite pela FK `lancamentos_folha.holerite_id`. **Fechado na PR #1691** (backfill com o mesmo
+recorte e o mesmo mapeamento do gatilho, `ON CONFLICT DO NOTHING`), aberta para o dono: escrita em
+produção.
+
 ### C. Pipeline do relógio REP nunca ingeriu nada
 
 `ponto_rep_dias`: **0 linhas**. Por isso `reprocessar_ponto_relogio(_inicio, _fim, _empresa_id)` (que
@@ -137,13 +152,17 @@ abertas (#1648, #1661, #1662) já o alteram (regra 3 do Fluxo Git), e como nenhu
 ganhar chamador agora, acrescentar tipo sem uso seria código morto (regra da seção 3). Quando aquelas
 PRs entrarem, vale um `npm run` de regeração numa branch própria.
 
-## Edge functions sem chamador no repositório (8)
+## Edge functions sem chamador no repositório (7)
 
 `calendario-api`, `colaboradores-api`, `disparo-webhooks`, `eventos-despachante`, `eventos-inbox`,
-`folha-metrics`, `ingest-ponto-rep`, `metrics`. Todas com `verify_jwt = false` no `config.toml` (exceto
-`folha-metrics`, que não tem entrada) e citadas por migrations, não pelo front: são endpoints de
-integração servidor-a-servidor (API externa, webhook, ingestão de relógio, métricas). Não são lacuna de
-tela.
+`ingest-ponto-rep`, `metrics`. Todas com `verify_jwt = false` no `config.toml` e citadas por migrations,
+não pelo front: são endpoints de integração servidor-a-servidor (API externa, webhook, ingestão de
+relógio, métricas). Não são lacuna de tela. (`disparo-webhooks` aparece em
+`src/services/integracaoService.ts:76`, mas só num comentário.)
 
-> `folha-metrics` sem entrada em `supabase/config.toml` fica com `verify_jwt = true` por padrão. Vale
-> conferir se é o pretendido.
+### Correção desta auditoria: `folha-metrics` TEM tela
+
+A primeira passagem contou `folha-metrics` como órfã por não ter entrada no `config.toml`. Está errado:
+ela é consumida por `MetricasFolhaDashboard`, renderizado em `src/pages/FolhaCompliancePage.tsx:158`, via
+`supabase.functions.invoke` — que envia o JWT do usuário. Logo o `verify_jwt = true` que vale por padrão,
+na ausência de entrada no `config.toml`, é o comportamento correto, e não há nada a mudar.
