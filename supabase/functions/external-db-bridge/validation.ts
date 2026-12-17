@@ -150,6 +150,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   "alert_stale_backup",
   "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
   "log_frontend_error", "record_pii_access", "sec_audit_policies",
+  // Selos de integridade da trilha de auditoria (/admin/security).
+  // SECURITY DEFINER, EXECUTE so para authenticated e checagem de admin por
+  // dentro -- a bridge executa com o JWT do chamador, nunca com
+  // service_role, entao a entrada nao amplia exposicao.
+  "sec_verify_seals_admin",
   "claim_admission_esocial_event", "complete_admission_esocial_event", "fail_admission_esocial_event",
   // folha / financeiro
   "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa",
