@@ -702,7 +702,11 @@ jobs:
         # ela anula o isolamento multi-tenant sem que nenhuma política esteja
         # errada. O gate segue o fecho transitivo de chamadas para não reprovar
         # funções que delegam a checagem a um helper.
-        run: node scripts/audit-secdef-authz.mjs --require-db
+        # Em pull_request vira AVISO: o gate lê o banco AO VIVO e a correção de
+        # uma função insegura é uma migration, que só entra via
+        # canonical-migrations.yml a partir de main. Sem o --warn-only, toda PR
+        # que corrige uma função insegura reprovaria por construção.
+        run: node scripts/audit-secdef-authz.mjs --require-db ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
       - name: Integridade das dicas de relacionamento (PostgREST)
         if: steps.db-access.outputs.skip_live != 'true'
         # `.select('*, tabela!constraint(...)')` amarra o código a um nome de
@@ -715,6 +719,12 @@ jobs:
         # migration sem registro reprova em main e vira aviso em PR. É puro
         # (não toca banco), então roda mesmo sem o alvo canônico disponível.
         run: npm run test:drift-gate
+      - name: Contrato do gate secdef-authz (--warn-only em pull_request)
+        # Mesma razão do gate de drift: a correção de uma função SECURITY
+        # DEFINER insegura é uma migration, que só entra via canonical-
+        # migrations a partir de main. Sem o --warn-only em PR, o gate lê o
+        # banco ao vivo (ainda não corrigido) e bloqueia por construção.
+        run: npm run test:secdef-gate
       - name: Migration no repositório sem registro no ledger de produção
         if: steps.db-access.outputs.skip_live != 'true'
         # A-036: o lote de hardening de RLS de 19-31/07/2026 ficou no
