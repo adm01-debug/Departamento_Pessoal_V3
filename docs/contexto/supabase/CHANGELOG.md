@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 12:15 UTC
+
+- **functions** alterado (1): `public.sec_verify_seals_admin()`
+
 ## 2026-12-17 09:15 UTC
 
 - **functions** alterado (1): `public.rpc_colaboradores_rh(_empresa_id uuid)`

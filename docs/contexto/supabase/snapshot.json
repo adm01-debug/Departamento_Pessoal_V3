@@ -114967,11 +114967,19 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/seguranca/SelosIntegridadePanel.tsx",
+              "hits": 1
+            },
+            {
+              "file": "src/components/seguranca/selosIntegridade.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260731151103_1b52d4b0-1caa-4e4f-971d-8125cf1c2d6e.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
