@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b1974325f0` · branch `main` · 2026-12-17 21:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7a1f6c5ae` · branch `main` · 2026-12-17 22:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1156,6 +1156,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `autorizar_comissao_percentual` | somente admin concede a permissao de ajuste de comissao | `supabase/migrations/20261215140000_comissao_percentual_parametro.sql` |
 | `autorizar_comissao_percentual` | usuario nao encontrado: % | `supabase/migrations/20261215140000_comissao_percentual_parametro.sql` |
 | `refresh_passivo_trabalhista` | refresh_passivo_trabalhista: apenas administradores | `supabase/migrations/20261215160000_refresh_passivo_revoke_api.sql` |
+| `comissao_percentual_vigente` | empresa fora do escopo do solicitante | `supabase/migrations/20261217180000_comissao_vigente_authz.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_publicar` | versao_invalida: % v% | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
@@ -1228,8 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `contrato_preview_url_por_token` | Token inválido | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `contrato_preview_url_por_token` | Token não encontrado ou inválido | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `contrato_preview_url_por_token` | Token revogado | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `contrato_preview_url_por_token` | Contrato já assinado | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +259 linhas — lista completa em `context.json` | | |
+| … +260 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -6178,7 +6178,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12904 testes em 1136 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12909 testes em 1137 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6397,6 +6397,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/tabelas/__tests__/beneficiosService.test.ts` | 16 | beneficiariosPlanoService · listar queries beneficiarios_plano · listar returns [] when data is null · criar calls insert … |
 | `src/services/tabelas/__tests__/folhaService.test.ts` | 16 | esocialLotesService · listar queries esocial_lotes · listar returns [] when data is null · criar calls insert on esocial_lotes … |
 | `src/utils/__tests__/passwordPolicy.test.ts` | 16 | validatePassword · returns valid for a strong password · rejects passwords shorter than 8 chars · rejects passwords longer than 128 chars … |
+| `scripts/tests/audit-rls-tenant-open.test.mjs` | 15 | claim app_metadata.empresa_id correlaciona com o solicitante · forma literal do template JWT tambem correla · claim user_metadata continua reprovada (editavel pelo usuario) · predicados que nao isolam continuam reprovados … |
 | `src/components/__tests__/BancoHorasCards.test.tsx` | 15 | BancoHorasKpis · mostra o protagonista e os quatro secundários com número e leitura auxiliar · diz  · avisa quando não existe base no período anterior … |
 | `src/components/__tests__/ESocialEventComponents.test.tsx` | 15 | S2200Admissao (NaoPeriodicos) · renders trabalhador name · renders CPF · renders admissao date … |
 | `src/components/__tests__/EstruturaCards.cicloDeVida.test.tsx` | 15 | MapaEstruturaCard — ciclo de vida (entrada do card → conteúdo) · registra o fim da entrada (onAnimationComplete) e não monta o conteúdo antes · concluída a entrada, monta as 5 estatísticas do zero (montagem = gatilho) · entrada concluída + isLoading: NADA animado (sem animação vazia) … |
@@ -6412,7 +6413,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/consignadoService.test.ts` | 15 | consignadoService · lista os consignados da empresa com o nome do colaborador · colaborador sem nome não esconde o contrato · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/services/__tests__/documentosTecnicosService.test.ts` | 15 | documentosTecnicosService · lista OS da empresa, mais recentes primeiro · lista LTCAT da empresa · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/utils/__tests__/sanitizeHtml.test.ts` | 15 | sanitizeHtml — baseline hardened profile · strips <script> entirely · preserves safe anchors (http, mailto, tel, hash) · forces rel= … |
-| `scripts/tests/audit-rls-tenant-open.test.mjs` | 14 | claim app_metadata.empresa_id correlaciona com o solicitante · forma literal do template JWT tambem correla · claim user_metadata continua reprovada (editavel pelo usuario) · predicados que nao isolam continuam reprovados … |
 | `src/components/__tests__/AlertasPreditivosWidget.test.tsx` | 14 | AlertasPreditivosWidget · nega a análise para quem não é RH nem admin · libera para admin mesmo sem o papel de rh · pede uma empresa específica quando está no modo consolidado … |
 | `src/components/__tests__/BancoHorasCabecalho.test.tsx` | 14 | cabeçalho de Banco de Horas — Exportar em lime · é a única ação preenchida: lime, texto escuro e ícone herdando a cor · hover realça o lime (token oficial) e acende o halo discreto; pressão reduz 2% · continua chamando a exportação da página … |
 | `src/components/__tests__/CampaignWizard.test.tsx` | 14 | CampaignWizard · renders dialog title · renders dialog description · renders Nome da Campanha label on step 1 … |
@@ -6482,7 +6482,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/ColaboradorDocuments.test.tsx` | 12 | ColaboradorDocuments · renders Gestão de Documentos Digitais heading · renders Novo Documento button · renders Adicionar Novo Documento dialog title … |
 | `src/components/__tests__/DesligamentoStatusBadge.test.tsx` | 12 | StatusBadge · renders Pendente for pendente status · renders Em Andamento for em_andamento status · renders Concluído for concluido status … |
 | `src/components/__tests__/ESocialPagamentosAndSST.test.tsx` | 12 | S1210Pagamentos · renders Rendimentos Pagos label · renders payment dates · renders perApur for competência … |
-| … +836 linhas — lista completa em `context.json` | | |
+| … +837 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

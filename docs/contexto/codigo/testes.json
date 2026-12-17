@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1186,
+ "total": 1187,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1136
+  "unit": 1137
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 151
+   "arquivos": 152
   },
   {
    "padrao": "e2e/",
@@ -552,16 +552,23 @@
   {
    "arquivo": "scripts/tests/audit-rls-tenant-open.test.mjs",
    "tipo": "unit",
-   "linhas": 175,
+   "linhas": 186,
    "testa": [
     "scripts/audit-rls-tenant-open.mjs"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
    "tipo": "unit",
    "linhas": 88,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
+   "tipo": "unit",
+   "linhas": 87,
    "testa": [],
    "casos": 4
   },

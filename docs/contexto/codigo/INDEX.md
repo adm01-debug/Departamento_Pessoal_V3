@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1974325f09d9ae4e7bbaf7f703204cea13fbac0` (2026-12-17T18:11:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a7a1f6c5aed2ae814661a93c4acfa97cf745bd9b` (2026-12-17T19:53:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2712), SQL (1644), Markdown (454), JavaScript (315), Shell (70), JSON (64), YAML (57), Python (9)
+- linguagens: TypeScript (2712), SQL (1646), Markdown (454), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5385 |
-| arquivos_codigo | 3035 |
-| linhas_codigo | 584219 |
+| arquivos_total | 5388 |
+| arquivos_codigo | 3036 |
+| linhas_codigo | 584341 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 157 |
 | edge_functions | 78 |
 | tabelas | 454 |
-| migrations | 1564 |
+| migrations | 1566 |
 | cron_jobs | 44 |
-| testes | 1186 |
+| testes | 1187 |
 | workflows | 22 |
 | scripts | 306 |
 | docs_md | 454 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (638), src/pages (117), src/contexts (3)
 - hooks: src/hooks (136), src/components (10), src/contexts (4)
 - servicos_logica: src/services (115), src/utils (46), src/schemas (30)
-- testes: co-localizado (__tests__) (967), co-localizado (*.test) (151), e2e/ (38)
+- testes: co-localizado (__tests__) (967), co-localizado (*.test) (152), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -429,26 +429,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36783 nós · 83255 arestas · 3462 comunidades · grafo do commit `b1974325`
-- comunidades maiores: useEmpresas (782), lucide-react (608), cn (597), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (398), vitest (374), contract.ts (339), App.tsx (320), @tanstack/react-query (268), react (243), Tables (231)
+- 36793 nós · 83268 arestas · 3457 comunidades · grafo do commit `a7a1f6c5`
+- comunidades maiores: useEmpresas (730), lucide-react (605), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (449), ref_node_fs (426), react (416), @tanstack/react-query (379), vitest (333), contract.ts (315), DetalhesAdmissaoDialog.tsx (303), @testing-library/user-event (178)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (55)
-- .github/workflows/canonical-migrations.yml (53)
-- package.json (19)
-- scripts/automation.config.json (14)
-- .github/workflows/ci.yml (12)
+- .github/workflows/canonical-migrations.yml (54)
+- package.json (20)
+- scripts/automation.config.json (15)
+- .github/workflows/ci.yml (13)
 - package-lock.json (11)
 - supabase/functions/external-db-bridge/validation.ts (9)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
+- scripts/audit-rls-tenant-open.mjs (7)
 - scripts/audit-security-config.mjs (7)
 - src/services/edgeFunctionsService.ts (7)
 - supabase/config.toml (7)
 - docs/qa/AUDITORIA-BRANCHES.md (6)
-- scripts/audit-rls-tenant-open.mjs (6)
 - src/integrations/supabase/types.ts (6)
 
 ## Workflows
@@ -520,7 +520,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `typecheck:e2e`: `tsc --noEmit -p tsconfig.e2e.json`
 - `audit:edge-syntax`: `node scripts/audit-edge-syntax.mjs`
 - `typecheck:edge`: `bash scripts/typecheck-edge.sh`
-- `ci:verify`: `npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage`
+- `ci:verify`: `npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run test:secdef-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage`
 - `test`: `vitest`
 - `graph:update`: `graphify update .`
 - `graph:rebuild`: `graphify update . --force`
@@ -537,6 +537,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `test:migrations:p0:auth`: `bash scripts/tests/migrations-p0-auth-lockout.sh`
 - `test:rebaseline`: `node scripts/tests/rebaseline-artifact.test.mjs`
 - `test:drift-gate`: `node --test scripts/tests/audit-schema-drift-warn-only.test.mjs`
+- `test:secdef-gate`: `node --test scripts/tests/audit-secdef-authz-warn-only.test.mjs`
 - `test:rls-tenant-open`: `node --test scripts/tests/audit-rls-tenant-open.test.mjs`
 - `test:db-audit-contract`: `bash scripts/tests/db-audit-fail-closed.sh`
 - `test:deploy-pat`: `bash scripts/tests/deploy-token-pat.test.sh`
@@ -710,6 +711,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `a7a1f6c` fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)
 - 2026-12-17 `b197432` fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)
 - 2026-12-17 `b9fe2a7` fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)
 - 2026-12-17 `5db7efd` fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)
@@ -724,7 +726,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `91fa354` fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)
 - 2026-12-17 `77b7fa3` fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)
 - 2026-12-17 `ee70e46` fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)
-- 2026-12-17 `dbed92a` feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

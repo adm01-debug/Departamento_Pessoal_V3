@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b1974325f09d9ae4e7bbaf7f703204cea13fbac0",
+  "commit": "a7a1f6c5aed2ae814661a93c4acfa97cf745bd9b",
   "branch": "main",
-  "data_commit": "2026-12-17T18:11:48-03:00",
+  "data_commit": "2026-12-17T19:53:32-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a7a1f6c",
+    "data": "2026-12-17",
+    "assunto": "fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)"
+   },
    {
     "sha": "b197432",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "cd3a991",
     "data": "2026-12-17",
     "assunto": "fix(teste): alinha a assercao de motivo ao rotulo padronizado (#1714)"
-   },
-   {
-    "sha": "b104449",
-    "data": "2026-12-17",
-    "assunto": "chore: remove 6 módulos órfãos de risco e seus testes (#1675)"
    }
   ],
   "arquivos_mudados_7d": 646,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 130
+    "mudancas": 129
    },
    {
     "pasta": "src/components/ui",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/utils/__tests__",
@@ -203,19 +203,19 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "package-lock.json",
@@ -234,6 +234,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/audit-rls-tenant-open.mjs",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/audit-security-config.mjs",
     "mudancas": 7
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5385,
-  "arquivos_codigo": 3035,
-  "linhas_codigo": 584219,
+  "arquivos_total": 5388,
+  "arquivos_codigo": 3036,
+  "linhas_codigo": 584341,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 157,
   "edge_functions": 78,
   "tabelas": 454,
-  "migrations": 1564,
+  "migrations": 1566,
   "cron_jobs": 44,
-  "testes": 1186,
+  "testes": 1187,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 454
@@ -1084,7 +1084,7 @@
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "arquivos": 1,
-   "linhas": 510
+   "linhas": 520
   },
   "scripts/audit-schema-drift.mjs": {
    "arquivos": 1,
@@ -1092,7 +1092,7 @@
   },
   "scripts/audit-secdef-authz.mjs": {
    "arquivos": 1,
-   "linhas": 289
+   "linhas": 303
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
@@ -1279,8 +1279,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 27,
-   "linhas": 3074
+   "arquivos": 28,
+   "linhas": 3172
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,

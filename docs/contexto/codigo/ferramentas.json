@@ -4,9 +4,9 @@
  "stack": {
   "linguagens": [
    "TypeScript (2712)",
-   "SQL (1644)",
+   "SQL (1646)",
    "Markdown (454)",
-   "JavaScript (315)",
+   "JavaScript (316)",
    "Shell (70)",
    "JSON (64)",
    "YAML (57)",
@@ -86,7 +86,7 @@
    "build:mobile:android": "./scripts/capacitor-build.sh --apk",
    "cap:check": "./scripts/capacitor-build.sh --check",
    "capturar:referencias": "node scripts/capturar-referencias-protegidas.mjs",
-   "ci:verify": "npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage",
+   "ci:verify": "npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run test:secdef-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
    "dev": "vite",
@@ -127,6 +127,7 @@
    "test:migrations:security-cron": "bash scripts/tests/migrations-p1-security-cron-contract.sh",
    "test:rebaseline": "node scripts/tests/rebaseline-artifact.test.mjs",
    "test:rls-tenant-open": "node --test scripts/tests/audit-rls-tenant-open.test.mjs",
+   "test:secdef-gate": "node --test scripts/tests/audit-secdef-authz-warn-only.test.mjs",
    "typecheck": "tsc --noEmit",
    "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json",
    "typecheck:edge": "bash scripts/typecheck-edge.sh",
@@ -483,6 +484,7 @@
     "test:coverage",
     "test:db-audit-contract",
     "test:drift-gate",
+    "test:secdef-gate",
     "typecheck",
     "typecheck:e2e",
     "typecheck:tests"

@@ -1638,7 +1638,7 @@
   {
    "arquivo": "scripts/audit-rls-tenant-open.mjs",
    "descricao": "* Gate de regressão: política PERMISSIVA irrestrita sobre tabela multi-tenant.",
-   "linhas": 510,
+   "linhas": 520,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1670,7 +1670,7 @@
   {
    "arquivo": "scripts/audit-secdef-authz.mjs",
    "descricao": "* Gate de regressão de funções SECURITY DEFINER.",
-   "linhas": 289,
+   "linhas": 303,
    "env": [
     "DATABASE_URL",
     "PGHOST",

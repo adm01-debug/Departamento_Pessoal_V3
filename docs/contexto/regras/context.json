@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b1974325f09d9ae4e7bbaf7f703204cea13fbac0",
+  "sha": "a7a1f6c5aed2ae814661a93c4acfa97cf745bd9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 21:17 UTC",
-  "files_total": 5403,
-  "code_files": 4677,
-  "code_lines": 689456
+  "generated_at": "2026-12-17 22:54 UTC",
+  "files_total": 5406,
+  "code_files": 4680,
+  "code_lines": 689696
  },
  "version": "1.3.2",
- "facts_hash": "226f717891fa4660",
+ "facts_hash": "2067c0b9d6c7c541",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -147,7 +147,7 @@
    "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json",
    "audit:edge-syntax": "node scripts/audit-edge-syntax.mjs",
    "typecheck:edge": "bash scripts/typecheck-edge.sh",
-   "ci:verify": "npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage",
+   "ci:verify": "npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run test:secdef-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run audit:ratchet-weak && npm run audit:edge-tests && npm run audit:sidecar && npm run lint:edge && npm run test:coverage",
    "test": "vitest",
    "graph:update": "graphify update .",
    "graph:rebuild": "graphify update . --force",
@@ -164,6 +164,7 @@
    "test:migrations:p0:auth": "bash scripts/tests/migrations-p0-auth-lockout.sh",
    "test:rebaseline": "node scripts/tests/rebaseline-artifact.test.mjs",
    "test:drift-gate": "node --test scripts/tests/audit-schema-drift-warn-only.test.mjs",
+   "test:secdef-gate": "node --test scripts/tests/audit-secdef-authz-warn-only.test.mjs",
    "test:rls-tenant-open": "node --test scripts/tests/audit-rls-tenant-open.test.mjs",
    "test:db-audit-contract": "bash scripts/tests/db-audit-fail-closed.sh",
    "test:deploy-pat": "bash scripts/tests/deploy-token-pat.test.sh",
@@ -403,10 +404,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1644,
+   ".sql": 1646,
    ".ts": 1392,
    ".tsx": 1320,
-   ".mjs": 288,
+   ".mjs": 289,
    ".js": 15,
    ".cjs": 12,
    ".py": 9
@@ -69031,12 +69032,14 @@
    "comissao_percentual_vigente": {
     "args": "_empresa_id uuid, _papel text DEFAULT 'padrao'",
     "returns": "TABLE (percentual numeric, origem text)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261217180000_comissao_vigente_authz.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH papel AS ( SELECT nullif(p.valor, '')::numeric AS v FROM public.parametros_sistema p WHERE p.empresa_id = _empresa_id AND p.nome = 'comissao.percentual.' || lower(coalesce(_papel, 'padrao')) ), padrao AS ( SELECT nullif(p.valor, '')::numeric AS v FROM public.parametros_sistema p WHERE p.empresa_id = _empresa_id AND p.nome = 'comissao.percentual_padrao' ) SELECT coalesce((SELECT v FROM papel), (SELECT v FROM padrao), 4)::numeric AS percentual, CASE WHEN (SELECT v FROM papel) IS NOT NULL THEN 'papel' WHEN (SELECT v FROM padrao) IS NOT NULL THEN 'padrao_empresa' ELSE 'padrao_sistema' END AS origem;",
-    "raises": [],
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND NOT public.pertence_a_empresa(_empresa_id) THEN RAISE EXCEPTION 'empresa fora do escopo do solicitante' USING ERRCODE = '42501'; END IF; RETURN QUERY WITH papel AS ( SELECT nullif(p.valor, '')::numeric AS v FROM public.parametros_sistema p WHERE p.empresa_id = _empresa_id AND p.nome = 'comissao.percentual.' || lower(coalesce(_papel, 'padrao')) ), padrao AS ( SELECT nullif(p.valor, '')::numeric AS v FROM public.parametros_sistema p WHERE p.empresa_id = _empresa_id AND p.nome = 'comissao.percentual_padrao' ) SELECT coalesce((SELECT v FROM papel), (SELECT v FROM padrao), 4)::numeric AS percentual, CASE WHEN (SELECT v FROM papel) IS NOT NULL THEN 'papel' WHEN …",
+    "raises": [
+     "empresa fora do escopo do solicitante"
+    ],
     "tables": [
      "padrao",
      "papel",
@@ -78914,6 +78917,8 @@
    "supabase/migrations/20261216092000_user_empresas_rls_por_empresa.verify.sql",
    "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.sql",
    "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.verify.sql",
+   "supabase/migrations/20261217180000_comissao_vigente_authz.sql",
+   "supabase/migrations/20261217180000_comissao_vigente_authz.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -93583,6 +93588,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "comissao_percentual_vigente",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261217180000_comissao_vigente_authz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "comissao_percentual_vigente",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261217180000_comissao_vigente_authz.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -95964,6 +95985,11 @@
     "function": "refresh_passivo_trabalhista",
     "msg": "refresh_passivo_trabalhista: apenas administradores",
     "src": "supabase/migrations/20261215160000_refresh_passivo_revoke_api.sql"
+   },
+   {
+    "function": "comissao_percentual_vigente",
+    "msg": "empresa fora do escopo do solicitante",
+    "src": "supabase/migrations/20261217180000_comissao_vigente_authz.sql"
    },
    {
     "function": "eventos_publicar",
@@ -113807,8 +113833,8 @@
   },
   {
    "module": "scripts",
-   "files": 334,
-   "lines": 58289,
+   "files": 335,
+   "lines": 58411,
    "tables": [
     "a",
     "anexos",
@@ -116315,8 +116341,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1564,
-   "lines": 117293,
+   "files": 1566,
+   "lines": 117411,
    "tables": [
     "colaboradores",
     "documentos",
@@ -122692,6 +122718,7 @@
    "PATH": [
     "scripts/graphify-local.unit.mjs",
     "scripts/tests/audit-schema-drift-warn-only.test.mjs",
+    "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
     "scripts/tests/contexto-publicacao.test.mjs",
     "scripts/tests/run-sql-diag-guard.test.mjs"
    ],
@@ -191646,6 +191673,10 @@
     "name": "helper de folha correlaciona com o solicitante (folha_do_colaborador)"
    },
    {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "helper de comissao correlaciona com o solicitante (comissao_pode_ajustar)"
+   },
+   {
     "file": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
     "name": "sem --warn-only, migration ausente do ledger reprova"
    },
@@ -191660,6 +191691,22 @@
    {
     "file": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
     "name": "ci.yml so ativa --warn-only em pull_request"
+   },
+   {
+    "file": "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
+    "name": "sem --warn-only, função exposta sem autorização reprova"
+   },
+   {
+    "file": "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
+    "name": "com --warn-only, o mesmo achado vira aviso e não reprova"
+   },
+   {
+    "file": "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
+    "name": "sem banco continua falhando fechado com --require-db, mesmo com --warn-only"
+   },
+   {
+    "file": "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
+    "name": "ci.yml só ativa --warn-only em pull_request"
    },
    {
     "file": "scripts/tests/contexto-indice-data.test.mjs",
@@ -267377,12 +267424,14 @@
    "comissao_percentual_vigente": {
     "args": "_empresa_id uuid, _papel text DEFAULT 'padrao'",
     "returns": "TABLE (percentual numeric, origem text)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261217180000_comissao_vigente_authz.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH papel AS ( SELECT nullif(p.valor, '')::numeric AS v FROM public.parametros_sistema p WHERE p.empresa_id = _empresa_id AND p.nome = 'comissao.percentual.' || lower(coalesce(_papel, 'padrao')) ), padrao AS ( SELECT nullif(p.valor, '')::numeric AS v FROM public.parametros_sistema p WHERE p.empresa_id = _empresa_id AND p.nome = 'comissao.percentual_padrao' ) SELECT coalesce((SELECT v FROM papel), (SELECT v FROM padrao), 4)::numeric AS percentual, CASE WHEN (SELECT v FROM papel) IS NOT NULL THEN 'papel' WHEN (SELECT v FROM padrao) IS NOT NULL THEN 'padrao_empresa' ELSE 'padrao_sistema' END AS origem;",
-    "raises": [],
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND NOT public.pertence_a_empresa(_empresa_id) THEN RAISE EXCEPTION 'empresa fora do escopo do solicitante' USING ERRCODE = '42501'; END IF; RETURN QUERY WITH papel AS ( SELECT nullif(p.valor, '')::numeric AS v FROM public.parametros_sistema p WHERE p.empresa_id = _empresa_id AND p.nome = 'comissao.percentual.' || lower(coalesce(_papel, 'padrao')) ), padrao AS ( SELECT nullif(p.valor, '')::numeric AS v FROM public.parametros_sistema p WHERE p.empresa_id = _empresa_id AND p.nome = 'comissao.percentual_padrao' ) SELECT coalesce((SELECT v FROM papel), (SELECT v FROM padrao), 4)::numeric AS percentual, CASE WHEN (SELECT v FROM papel) IS NOT NULL THEN 'papel' WHEN …",
+    "raises": [
+     "empresa fora do escopo do solicitante"
+    ],
     "tables": [
      "padrao",
      "papel",
@@ -269344,6 +269393,11 @@
     "function": "refresh_passivo_trabalhista",
     "msg": "refresh_passivo_trabalhista: apenas administradores",
     "src": "supabase/migrations/20261215160000_refresh_passivo_revoke_api.sql"
+   },
+   {
+    "function": "comissao_percentual_vigente",
+    "msg": "empresa fora do escopo do solicitante",
+    "src": "supabase/migrations/20261217180000_comissao_vigente_authz.sql"
    },
    {
     "function": "eventos_publicar",
@@ -284534,6 +284588,8 @@
    "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql",
    "supabase/migrations/20261216092000_user_empresas_rls_por_empresa.sql",
    "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.sql",
+   "supabase/migrations/20261217180000_comissao_vigente_authz.sql",
+   "supabase/migrations/20261217180000_comissao_vigente_authz.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -299086,6 +299142,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "comissao_percentual_vigente",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261217180000_comissao_vigente_authz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "comissao_percentual_vigente",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261217180000_comissao_vigente_authz.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -310550,7 +310622,7 @@
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "path": "scripts/audit-rls-tenant-open.mjs",
-   "lines": 510,
+   "lines": 520,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -310588,7 +310660,7 @@
   },
   "scripts/audit-secdef-authz.mjs": {
    "path": "scripts/audit-secdef-authz.mjs",
-   "lines": 289,
+   "lines": 303,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -313789,7 +313861,7 @@
   },
   "scripts/tests/audit-rls-tenant-open.test.mjs": {
    "path": "scripts/tests/audit-rls-tenant-open.test.mjs",
-   "lines": 175,
+   "lines": 186,
    "is_test": true,
    "params": [
     {
@@ -313815,7 +313887,8 @@
     "nenhuma isencao entra sem justificativa escrita",
     "tautologia anula o correlacionador (OR true em qualquer posicao)",
     "nome de helper dentro de literal de string nao correlaciona",
-    "helper de folha correlaciona com o solicitante (folha_do_colaborador)"
+    "helper de folha correlaciona com o solicitante (folha_do_colaborador)",
+    "helper de comissao correlaciona com o solicitante (comissao_pode_ajustar)"
    ]
   },
   "scripts/tests/audit-schema-drift-warn-only.test.mjs": {
@@ -313835,6 +313908,30 @@
     "com --warn-only, mesma situação vira aviso e nao reprova",
     "--since invalido continua reprovando mesmo com --warn-only",
     "ci.yml so ativa --warn-only em pull_request"
+   ]
+  },
+  "scripts/tests/audit-secdef-authz-warn-only.test.mjs": {
+   "path": "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
+   "lines": 87,
+   "is_test": true,
+   "env": [
+    "PATH"
+   ],
+   "params": [
+    {
+     "name": "SEP",
+     "value": "'\\u0001'"
+    }
+   ],
+   "rule_comments": [
+    "não pode vazar para o push na main."
+   ],
+   "doc": "Teste do contrato --warn-only do audit-secdef-authz.mjs (gate db-integrity-live). Em pull_request o gate roda com --warn-only. A correção de uma função SECURITY DEFINER insegura é uma migration, e o canonical-migrations.yml só aceita `apply` a partir de main: o gate lê o banco AO VIVO, então a PR tr …",
+   "tests": [
+    "sem --warn-only, função exposta sem autorização reprova",
+    "com --warn-only, o mesmo achado vira aviso e não reprova",
+    "sem banco continua falhando fechado com --require-db, mesmo com --warn-only",
+    "ci.yml só ativa --warn-only em pull_request"
    ]
   },
   "scripts/tests/contexto-ai-context.test.mjs": {
@@ -403844,6 +403941,16 @@
    "path": "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.verify.sql",
    "lines": 33
   },
+  "supabase/migrations/20261217180000_comissao_vigente_authz.sql": {
+   "path": "supabase/migrations/20261217180000_comissao_vigente_authz.sql",
+   "lines": 64,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261217180000_comissao_vigente_authz.verify.sql": {
+   "path": "supabase/migrations/20261217180000_comissao_vigente_authz.verify.sql",
+   "lines": 54,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -404292,10 +404399,28 @@
   }
  },
  "git": {
-  "sha": "b1974325f09d9ae4e7bbaf7f703204cea13fbac0",
+  "sha": "a7a1f6c5aed2ae814661a93c4acfa97cf745bd9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a7a1f6c",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     ".github/workflows/ci.yml",
+     "package.json",
+     "scripts/audit-rls-tenant-open.mjs",
+     "scripts/audit-secdef-authz.mjs",
+     "scripts/automation.config.json",
+     "scripts/tests/audit-rls-tenant-open.test.mjs",
+     "scripts/tests/audit-secdef-authz-warn-only.test.mjs",
+     "supabase/migrations/20261217180000_comissao_vigente_authz.sql",
+     "supabase/migrations/20261217180000_comissao_vigente_authz.verify.sql"
+    ]
+   },
    {
     "sha": "b197432",
     "date": "2026-12-17",
@@ -404734,25 +404859,16 @@
     "files": [
      "docs/auditoria/AUDITORIA_ORFAOS_2026-12-17.md"
     ]
-   },
-   {
-    "sha": "98107fb",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): rotina que impede o prune de levar trabalho de branch sem PR (#1656)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "package.json",
-     "scripts/audit-branch-resgate.mjs",
-     "scripts/automation.config.json",
-     "scripts/tests/audit-branch-resgate.test.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-db-bridge/tableCatalog.ts",
     4
+   ],
+   [
+    ".github/workflows/canonical-migrations.yml",
+    3
    ],
    [
     "supabase/functions/external-db-bridge/validation.test.ts",
@@ -404763,15 +404879,19 @@
     3
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     "supabase/migrations/20261215131000_canal_mensagem_rpc.verify.sql",
     2
    ],
    [
     "supabase/migrations/20261215170000_eventos_destino_estoki_status.verify.sql",
-    2
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
     2
    ],
    [
@@ -404791,14 +404911,6 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
     "src/services/dominioService.ts",
     2
    ],
@@ -404815,19 +404927,19 @@
     2
    ],
    [
-    "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql",
+    "package.json",
     1
    ],
    [
-    "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
+    "scripts/audit-rls-tenant-open.mjs",
     1
    ],
    [
-    "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.sql",
+    "scripts/audit-secdef-authz.mjs",
     1
    ],
    [
-    "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.verify.sql",
+    "scripts/tests/audit-rls-tenant-open.test.mjs",
     1
    ]
   ]
