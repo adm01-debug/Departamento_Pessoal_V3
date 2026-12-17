@@ -29,17 +29,36 @@
 -- acesso de um usuario a tarefa de OUTRA empresa em que ele tambem tem
 -- vinculo e o comportamento pretendido.
 
-DROP POLICY IF EXISTS "Usu?rios podem ver suas pr?prias tarefas" ON public.fila_processamento;
-
+-- O nome no catalogo tem acento ("Usuarios podem ver suas proprias tarefas",
+-- com acento) e a policy se aplica a {authenticated,dp_mcp_role} -- medido via
+-- pg_policies no canonico. O nome literal com `?` (encoding quebrado) NAO
+-- encontra a policy: `DROP POLICY IF EXISTS` de nome inexistente e silencioso e
+-- nao dropa nada. Por isso a remocao e por predicado, nao por nome.
+--
+-- audit-migration-style: allow-silent-drop policy removida nesta migration; DROP e idempotencia do re-run.
 DO $drops$
 DECLARE
+  v_policy record;
   v_sobras text;
 BEGIN
-  SELECT string_agg(tablename || '.' || policyname, ', ') INTO v_sobras
+  FOR v_policy IN
+    SELECT policyname
+    FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'fila_processamento'
+      AND cmd IN ('SELECT', 'ALL')
+      AND COALESCE(qual, '') LIKE '%auth.uid() = usuario_id%'
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.fila_processamento', v_policy.policyname);
+  END LOOP;
+
+  SELECT string_agg(tablename || '.' || policyname || ' roles=' || roles::text, ', ')
+    INTO v_sobras
   FROM pg_policies
   WHERE schemaname = 'public'
     AND tablename = 'fila_processamento'
-    AND policyname = 'Usu?rios podem ver suas pr?prias tarefas';
+    AND cmd IN ('SELECT', 'ALL')
+    AND COALESCE(qual, '') LIKE '%auth.uid() = usuario_id%';
   IF v_sobras IS NOT NULL THEN
     RAISE EXCEPTION 'pos-drop: policy antiga de fila_processamento sobreviveu a migration (%)', v_sobras;
   END IF;
