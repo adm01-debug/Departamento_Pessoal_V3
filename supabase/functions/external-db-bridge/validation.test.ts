@@ -342,11 +342,12 @@ Deno.test("listas: sanidade e disjunção", () => {
   // com admin por dentro) e get_audit_trail_by_user (aba "Por usuario" de
   // /auditoria, mesma familia de get_audit_trail). 135 -> 136:
   // consumir_pendencias_medida_no_holerite (leva ao holerite o desconto
-  // disciplinar que ficava parado na fila). 136 -> 140: as 4 RPCs do parametro
+  // disciplinar que ficava parado na fila; SECURITY DEFINER com
+  // pode_gerir_rh(empresa_id) no corpo). 136 -> 140: as 4 RPCs do parametro
   // de comissao (20261215140000_comissao_percentual_parametro.sql -- leitura
   // vigente, leitura do direito de ajuste, salvar e autorizar; todas checam
-  // comissao_pode_ajustar() por dentro). Subir este numero exige justificar
-  // a RPC nova.
+  // comissao_pode_ajustar() por dentro). Logo 140 e o teto: subir este numero
+  // exige justificar a RPC nova.
   ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 140, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
