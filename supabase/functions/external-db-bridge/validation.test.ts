@@ -338,7 +338,10 @@ Deno.test("listas: sanidade e disjunção", () => {
   // (dp_telemetria_listar/purgar, is_admin por dentro + tenant + teto de 2000)
   // e a versão em lote da aprovação da etapa 248 (delega a
   // pode_aprovar_colaborador). Subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 133, "rpc allowlist com tamanho esperado");
+  // 134: consumir_pendencias_medida_no_holerite (aplica o desconto disciplinar
+  // pendente no holerite aberto; SECURITY DEFINER + pode_gerir_rh por dentro,
+  // JWT do chamador).
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 134, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
