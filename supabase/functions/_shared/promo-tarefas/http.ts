@@ -1,5 +1,10 @@
 /** Peças comuns das duas edges: resposta JSON e leitura do POST assinado. */
-import { CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, conferirAssinatura } from './assinatura.ts';
+import {
+  CABECALHO_ASSINATURA,
+  CABECALHO_TIMESTAMP,
+  conferirAssinaturaCompativel,
+  type ModoAssinatura,
+} from './assinatura.ts';
 
 export function json(corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
@@ -18,11 +23,13 @@ export async function lerPostAssinado(
   req: Request,
   segredos: string[],
   agoraMs?: number,
+  modo?: ModoAssinatura,
 ): Promise<{ corpo: Record<string, unknown> } | { resposta: Response }> {
   if (req.method !== 'POST') return { resposta: json({ erro: 'metodo_nao_permitido' }, 405) };
   const texto = await req.text();
-  const conferida = await conferirAssinatura({
+  const conferida = await conferirAssinaturaCompativel({
     segredos,
+    modo,
     assinatura: req.headers.get(CABECALHO_ASSINATURA),
     timestamp: req.headers.get(CABECALHO_TIMESTAMP),
     corpo: texto,

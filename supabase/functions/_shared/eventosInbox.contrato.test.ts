@@ -1,9 +1,11 @@
 // Contrato do recebedor da malha no DP (eventos-inbox): autenticacao pela
 // assinatura HMAC, fail-closed sem segredo e idempotencia pelo caixa.
 // Sem isso a ponta que recebe evento de outro sistema pode nascer aberta.
+// Morava em eventos-inbox/index_test.ts; saiu de lá porque a pasta passou a ser
+// cópia do kit (vendor-sync 0.15.5, travada por .promo-tarefas.lock).
 import { assertEquals } from 'https://deno.land/std@0.208.0/assert/mod.ts';
-import { cabecalhosAssinados } from '../_shared/promo-tarefas/assinatura.ts';
-import { criarHandlerRecebedor, type Envelope } from '../_shared/promo-tarefas/eventos.ts';
+import { cabecalhosAssinados } from './promo-tarefas/assinatura.ts';
+import { criarHandlerRecebedor, type Envelope } from './promo-tarefas/eventos.ts';
 
 const AGORA_MS = Date.UTC(2026, 11, 12, 5, 0, 0);
 const SEGREDO = 'segredo-de-teste';
@@ -40,7 +42,7 @@ async function postAssinado(corpo: string, segredo = SEGREDO) {
 }
 
 Deno.test('index.ts usa o segredo certo e o recebedor do kit', async () => {
-  const fonte = await Deno.readTextFile(new URL('./index.ts', import.meta.url));
+  const fonte = await Deno.readTextFile(new URL('../eventos-inbox/index.ts', import.meta.url));
   assertEquals(fonte.includes('PROMO_EVENTOS_WEBHOOK_SECRETS'), true);
   assertEquals(fonte.includes('criarHandlerRecebedor'), true);
 });

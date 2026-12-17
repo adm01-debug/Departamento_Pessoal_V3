@@ -216,6 +216,29 @@ describe('pontoService.registrar', () => {
     expect(mockRpc).toHaveBeenCalledWith('registrar_batida_ponto', expect.any(Object));
   });
 
+  it('DP-0001: nao envia veredito de geofence — quem decide dentro_raio e a RPC', async () => {
+    mockFrom.mockReturnValueOnce(
+      createQueryBuilder({
+        data: { id: 'c1', empresa_id: 'emp-1', local_trabalho_id: 'l1', locais_trabalho: null },
+        error: null,
+      })
+    );
+    mockFrom.mockReturnValueOnce(
+      createQueryBuilder({
+        data: { empresa_id: 'emp-1', exige_geolocalizacao: true, raio_maximo_metros: 200 },
+        error: null,
+      })
+    );
+    mockRpc.mockResolvedValueOnce({ data: { id: 'b1' }, error: null });
+
+    await pontoService.registrar('entrada', 'c1', { latitude: -23.55, longitude: -46.63 });
+
+    const [, payload] = mockRpc.mock.calls[0] as [string, Record<string, unknown>];
+    expect(payload.p_dentro_raio).toBeUndefined();
+    expect(payload.p_latitude).toBe(-23.55);
+    expect(payload.p_longitude).toBe(-46.63);
+  });
+
   it('throws when colaborador is not found', async () => {
     // Call 1: no duplicate (null)
     const noDupMaybe = vi.fn().mockResolvedValue({ data: null, error: null });
