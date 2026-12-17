@@ -1,4 +1,5 @@
 import { aliquotasPatronais, type EncargosEmpresa } from '@/lib/encargosPatronais';
+import { parseAlertaCalculo, type AlertaCalculoFolha } from '@/components/folha/alertaCalculoFolha';
 
 export interface FolhaItemResumo {
   folha_id: string;
@@ -12,6 +13,8 @@ export interface FolhaItemResumo {
 export interface FolhaCabecalhoResumo {
   id: string;
   status: string;
+  /** jsonb gravado pelo gatilho trigger_alerta_divergencia. */
+  alerta_calculo?: unknown;
   folha_itens: FolhaItemResumo[] | null;
 }
 
@@ -26,6 +29,7 @@ export interface FolhaResumo {
   irrf: number;
   custoTotalEmpresa: number;
   status: Record<string, string>;
+  alertaCalculo: AlertaCalculoFolha | null;
 }
 
 const sum = (items: FolhaItemResumo[], key: keyof FolhaItemResumo): number =>
@@ -69,6 +73,7 @@ export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null, empresa?: E
       conferencia: 'pendente',
       fechamento: folha?.status ?? 'aberto',
     },
+    alertaCalculo: parseAlertaCalculo(folha?.alerta_calculo),
   };
 }
 

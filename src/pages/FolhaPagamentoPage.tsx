@@ -96,6 +96,7 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
           `
           id,
           status,
+          alerta_calculo,
           folha_itens(
             folha_id,
             total_proventos,
