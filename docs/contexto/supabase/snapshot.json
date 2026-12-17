@@ -101125,25 +101125,33 @@
             {
               "file": "supabase/migrations/20261215140000_comissao_percentual_parametro.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217180000_comissao_vigente_authz.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217180000_comissao_vigente_authz.verify.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "DD-32: percentual de comissao vigente para consumidores (Champions). papel padrao = 'padrao'.",
+        "comment": "DD-32: percentual de comissao vigente para consumidores (Champions). papel padrao = 'padrao'. Com sessao, exige public.pertence_a_empresa(_empresa_id).",
         "config": [
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "30ed9ff87edb7dcc",
+        "definition_sha": "f07502939aec874b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "sql",
+        "language": "plpgsql",
         "leakproof": false,
         "name": "comissao_percentual_vigente",
         "owner": "postgres",
@@ -109488,6 +109496,10 @@
               "hits": 3
             },
             {
+              "file": "scripts/audit-rls-tenant-open.mjs",
+              "hits": 1
+            },
+            {
               "file": "scripts/canonical-invariants.sql",
               "hits": 1
             },
@@ -109598,13 +109610,9 @@
             {
               "file": "supabase/migrations/20260523154556_61536354-b74b-4775-a1f1-ada966620321.sql",
               "hits": 3
-            },
-            {
-              "file": "supabase/migrations/20260711145433_9ec8a43a-f6a7-47f9-a876-6c6788f8701d.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 94,
+          "code_total_files": 95,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -111461,10 +111469,11 @@
               "hits": 4
             }
           ],
-          "code_total_files": 37,
+          "code_total_files": 38,
           "cron": [],
           "db": [
             "public.clinicas_proximas",
+            "public.comissao_percentual_vigente",
             "public.definir_tipo_dia_justificativa_relogio",
             "public.desvincular_funcionario_relogio",
             "public.dp_telemetria_listar",
@@ -160791,6 +160800,12 @@
         "statements": 1,
         "statements_sha": "5126ca19f4e52d14",
         "version": "20261216093000"
+      },
+      {
+        "name": "comissao_vigente_authz",
+        "statements": 1,
+        "statements_sha": "4d70ec431b72637a",
+        "version": "20261217180000"
       }
     ],
     "policies": [

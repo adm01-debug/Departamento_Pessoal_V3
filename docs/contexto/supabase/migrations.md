@@ -1303,3 +1303,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261216091000 | [query_telemetry_rls_admin_da_empresa](migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql) | 1 |
 | 20261216092000 | [user_empresas_rls_por_empresa](migrations/20261216092000_user_empresas_rls_por_empresa.sql) | 1 |
 | 20261216093000 | [v_audit_events_unified_no_fim_do_lote](migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.sql) | 1 |
+| 20261217180000 | [comissao_vigente_authz](migrations/20261217180000_comissao_vigente_authz.sql) | 1 |

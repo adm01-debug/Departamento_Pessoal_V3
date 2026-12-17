@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 23:26 UTC
+
+- **functions** alterado (3): `public.comissao_percentual_vigente(_empresa_id uuid, _papel text)`, `public.is_admin(_user_id uuid)`, `public.pertence_a_empresa(_empresa_id uuid)`
+- **migrations** adicionado (1): `20261217180000_comissao_vigente_authz`
+
 ## 2026-12-17 22:10 UTC
 
 - **colunas** adicionado (43): `public.colaboradores_publicos.cargo`, `public.colaboradores_publicos.departamento`, `public.colaboradores_publicos.empresa_id`, `public.colaboradores_publicos.id`, `public.colaboradores_publicos.nome_completo`, `public.colaboradores_publicos.status`, `public.comissao_percentual_autorizados.concedido_por`, `public.comissao_percentual_autorizados.created_at`, `public.comissao_percentual_autorizados.empresa_id`, `public.comissao_percentual_autorizados.id`, `public.comissao_percentual_autorizados.revogado_em`, `public.comissao_percentual_autorizados.user_email`, `public.comissao_percentual_autorizados.user_id`, `public.comissao_percentual_historico.alterado_em`, `public.comissao_percentual_historico.empresa_id`, `public.comissao_percentual_historico.id`, `public.comissao_percentual_historico.papel`, `public.comissao_percentual_historico.percentual_anterior`, `public.comissao_percentual_historico.percentual_novo`, `public.comissao_percentual_historico.usuario_email`, `public.comissao_percentual_historico.usuario_id`, `public.evento_destinos.nome_chave`, `public.evento_fila_saude.ativo`, `public.evento_fila_saude.com_erro`, `public.evento_fila_saude.destino`, `public.evento_fila_saude.idade_minutos`, `public.evento_fila_saude.mortos`, `public.evento_fila_saude.pendentes`, `public.evento_fila_saude.sem_destino`, `public.evento_publicacao_falha.chave_negocio`, `public.evento_publicacao_falha.criado_em`, `public.evento_publicacao_falha.evento_id`, `public.evento_publicacao_falha.id`, `public.evento_publicacao_falha.motivo`, `public.evento_publicacao_falha.origem`, `public.evento_publicacao_falha.tipo`, `public.faixas_inss.ano`, `public.faixas_inss.limite`, `public.faixas_irrf.ano`, `public.faixas_irrf.limite` … (+3)
