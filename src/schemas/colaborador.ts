@@ -3,6 +3,7 @@ import { uuidPg } from './common';
 import { validarCPF, validarPIS } from '@/lib/documentos';
 import { SALARIO_MINIMO_2026 } from '@/calculators/tabelas';
 import { faixaIdade, idadeNaAdmissao } from '@/lib/regrasTrabalhistas';
+import { ESTADOS_CIVIS_VALORES } from '@/constants/estadosCivis';
 
 /**
  * Etapa 140 do QA: contrato parcial (CLT art. 58-A) e aprendiz (CLT art. 428)
@@ -32,7 +33,7 @@ export const colaboradorSchema = z
       .refine((v) => validarCPF(v), 'CPF inválido'),
     data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'),
     sexo: z.enum(['masculino', 'feminino']),
-    estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']),
+    estado_civil: z.enum(ESTADOS_CIVIS_VALORES),
     nome_mae: z.string().min(3, 'Nome da mãe obrigatório'),
     nome_pai: z.string().optional(),
     rg: z.string().optional(),
