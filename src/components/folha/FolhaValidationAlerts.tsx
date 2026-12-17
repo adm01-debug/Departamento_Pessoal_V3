@@ -1,7 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertTriangle, CheckCircle, Info, Shield, AlertCircle, Percent } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Info, Shield, AlertCircle, Percent, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { avaliarVariacaoProventos, LIMITE_VARIACAO_PROVENTOS } from './variacaoProventos';
 
 interface FolhaResumo {
   colaboradores: number;
@@ -13,7 +14,16 @@ interface FolhaResumo {
   irrf: number;
 }
 
-export function FolhaValidationAlerts({ resumo, competencia }: { resumo: FolhaResumo; competencia?: string }) {
+export function FolhaValidationAlerts({
+  resumo,
+  competencia,
+  proventosAnteriores = [],
+}: {
+  resumo: FolhaResumo;
+  competencia?: string;
+  /** Totais de proventos das competências finalizadas, da mais recente para a mais antiga. */
+  proventosAnteriores?: readonly number[];
+}) {
   const alerts: { type: 'warning' | 'info' | 'success' | 'critical'; msg: string; icon?: React.ElementType }[] = [];
   let score = 100;
 
@@ -50,6 +60,18 @@ export function FolhaValidationAlerts({ resumo, competencia }: { resumo: FolhaRe
       icon: Percent,
     });
     score -= 5;
+  }
+
+  // Variação atípica de proventos contra as competências anteriores (30%).
+  const variacao = avaliarVariacaoProventos(resumo.totalProventos, proventosAnteriores);
+  if (variacao.excedeLimite && variacao.variacaoPercentual !== null) {
+    const sinal = variacao.variacaoPercentual > 0 ? 'acima' : 'abaixo';
+    alerts.push({
+      type: 'warning',
+      msg: `Variação de proventos de ${Math.abs(variacao.variacaoPercentual).toFixed(1)}% ${sinal} da média das últimas competências (limite ${LIMITE_VARIACAO_PROVENTOS * 100}%).`,
+      icon: TrendingUp,
+    });
+    score -= 15;
   }
 
   const finalScore = Math.max(0, score);
