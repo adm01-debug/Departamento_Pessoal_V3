@@ -3240,6 +3240,22 @@
       "reason": "Contrato do gate de drift (--warn-only). Referências literais: package.json (test:drift-gate, ci:verify) e .github/workflows/ci.yml (passo Contrato do gate de drift). O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-3d7e91b4c6a08552",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/audit-secdef-authz-warn-only.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/audit-secdef-authz-warn-only.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato do gate secdef-authz (--warn-only). Referências literais: package.json (test:secdef-gate, ci:verify) e .github/workflows/ci.yml (passo Contrato do gate secdef-authz). O dispatcher não executa esta operação."
+    },
+    {
       "id": "diagnosticos-descartaveis",
       "kind": "legacy",
       "files": [
