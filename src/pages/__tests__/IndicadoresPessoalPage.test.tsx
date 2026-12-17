@@ -120,6 +120,54 @@ describe('IndicadoresPessoalPage', () => {
     });
   });
 
+  /* O carimbo do job ('succeeded') dizia que o recálculo tinha terminado bem
+     enquanto a série diária parava semanas antes. A tela afirmava um frescor
+     que o dado não tinha — este é o aviso que faltava.
+
+     Sem timers falsos de propósito: react-query e o waitFor do testing-library
+     dependem de timer real, e congelar o relógio trava o arquivo inteiro. As
+     datas são derivadas do dia de execução, o que mantém a asserção exata. */
+  function diasAtras(n: number) {
+    const d = new Date();
+    d.setUTCDate(d.getUTCDate() - n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function ptBr(iso: string) {
+    const [ano, mes, dia] = iso.split('-');
+    return `${dia}/${mes}/${ano}`;
+  }
+
+  it('avisa que os números não são de hoje quando a série diária está parada', async () => {
+    const parado = diasAtras(63);
+    rpcMock.mockResolvedValue({
+      data: { ...payload, cadastros_diarios: [{ ...payload.cadastros_diarios[0], data: parado }] },
+      error: null,
+    });
+
+    renderPage();
+
+    const aviso = await screen.findByTestId('indicadores-atrasados');
+    expect(aviso).toHaveTextContent('Estes números não são de hoje.');
+    expect(aviso).toHaveTextContent(ptBr(parado));
+    expect(aviso).toHaveTextContent('63 dias atrás');
+    expect(aviso).toHaveTextContent('terminou sem erro, mas não atualizou estas séries');
+  });
+
+  it('não avisa nada quando a série diária está em dia', async () => {
+    const hoje = diasAtras(0);
+    rpcMock.mockResolvedValue({
+      data: { ...payload, cadastros_diarios: [{ ...payload.cadastros_diarios[0], data: hoje }] },
+      error: null,
+    });
+
+    renderPage();
+
+    expect(await screen.findByText('Férias acima de 30 dias')).toBeInTheDocument();
+    expect(screen.queryByTestId('indicadores-atrasados')).not.toBeInTheDocument();
+    expect(screen.getByTestId('atualizacao')).toHaveTextContent(`dados até ${ptBr(hoje)}`);
+  });
+
   it('renderiza os indicadores vindos do banco', async () => {
     renderPage();
 
@@ -142,11 +190,17 @@ describe('IndicadoresPessoalPage', () => {
     expect(screen.getByText('42 dias corridos')).toBeInTheDocument();
   });
 
-  it('exibe a última execução do refresh diário', async () => {
+  /* O texto mudou de "Indicadores recalculados em X" para "Recálculo automático
+     executado em X": o carimbo é do JOB, não dos indicadores -- afirmar que os
+     números foram recalculados era justamente a parte falsa. */
+  it('exibe a última execução do refresh diário, sem afirmar que o dado mudou', async () => {
     renderPage();
 
-    await waitFor(() => expect(screen.getByTestId('atualizacao')).toHaveTextContent('Indicadores recalculados em'));
+    await waitFor(() =>
+      expect(screen.getByTestId('atualizacao')).toHaveTextContent('Recálculo automático executado em')
+    );
     expect(screen.getByTestId('atualizacao')).toHaveTextContent('0 5 * * *');
+    expect(screen.getByTestId('atualizacao')).not.toHaveTextContent('Indicadores recalculados');
   });
 
   it('mostra estado vazio quando não há dados no período', async () => {

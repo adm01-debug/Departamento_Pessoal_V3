@@ -79,17 +79,17 @@ export const pontoService = {
       if (!colab) throw new Error('Colaborador não encontrado.');
       if (!colab.empresa_id) throw new Error('Colaborador sem empresa associada.');
 
+      // O geofence e conferido no servidor (registrar_batida_ponto). Aqui so
+      // sinalizamos a falha provavel para o monitor; o veredito gravado vem da RPC.
       const settingsRes = await this.getSettings(colab.empresa_id);
       const settings = settingsRes ?? null;
-      let dentroRaio = true;
 
-      if (settings?.exige_geolocalizacao && colab.locais_trabalho) {
+      if (settings?.exige_geolocalizacao && colab.locais_trabalho && options?.latitude && options?.longitude) {
         const workplace = colab.locais_trabalho as Pick<Tables<'locais_trabalho'>, 'latitude' | 'longitude'>;
-        if (workplace.latitude && workplace.longitude && options?.latitude && options?.longitude) {
+        if (workplace.latitude && workplace.longitude) {
           const distance = getDistance(workplace.latitude, workplace.longitude, options.latitude, options.longitude);
-          dentroRaio = distance <= (settings.raio_maximo_metros || 200);
 
-          if (!dentroRaio && settings.exige_geolocalizacao) {
+          if (distance > (settings.raio_maximo_metros || 200)) {
             await pontoMonitorService.trackGeofenceFailure(
               colaboradorId,
               options.latitude,
@@ -118,7 +118,8 @@ export const pontoService = {
         p_longitude: options?.longitude ?? null,
         p_precisao_metros: options?.precisao ?? null,
         p_dispositivo_id: options?.dispositivoId || 'web-browser',
-        p_dentro_raio: dentroRaio,
+        // Ignorado no servidor desde 20261215180000: quem decide e a RPC.
+        p_dentro_raio: undefined,
         p_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         p_hash_integridade: hashIntegridade,
         p_foto_biometria_url: options?.foto_biometria_url ?? undefined,

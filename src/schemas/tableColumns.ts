@@ -1001,6 +1001,8 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'whatsapp',
   ],
   colaboradores_pin_origem: ['colaborador_id', 'failed_attempts', 'locked_until', 'origem', 'updated_at'],
+  comissao_percentual_autorizados: ['empresa_id', 'user_id'],
+  comissao_percentual_historico: ['empresa_id', 'papel', 'percentual_novo'],
   competencias_config: ['ativo', 'categoria', 'created_at', 'descricao', 'empresa_id', 'id', 'nivel_esperado', 'nome'],
   competencias_matriz: [
     'ativo',
@@ -1826,6 +1828,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'status',
   ],
   etnias: ['codigo_esocial', 'created_at', 'id', 'nome'],
+  evento_publicacao_falha: ['motivo', 'tipo'],
   eventos_variaveis: [
     'colaborador_id',
     'competencia',

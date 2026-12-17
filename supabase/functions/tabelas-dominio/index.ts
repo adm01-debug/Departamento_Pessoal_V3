@@ -19,6 +19,7 @@ import { cachePublic, cachedFetch, getCacheStats } from '../_shared/cache.ts';
 import { getCorsHeaders, handlePreflight } from '../_shared/contract.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
+import { COLUMNS_MAP, ORDER_MAP, SUPPORTED_TYPES, TABLE_MAP, type DomainType } from './mapas.ts';
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos
 
@@ -27,39 +28,9 @@ const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
 const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-// Tipos suportados
-const SUPPORTED_TYPES = ['cbo', 'cnae', 'irrf', 'inss', 'feriados', 'rubricas'] as const;
-type DomainType = typeof SUPPORTED_TYPES[number];
-
-// Mapeamento de tipo para tabela
-const TABLE_MAP: Record<DomainType, string> = {
-  cbo: 'cbo',
-  cnae: 'cnae',
-  irrf: 'faixas_irrf',
-  inss: 'faixas_inss',
-  feriados: 'feriados',
-  rubricas: 'rubricas_folha',
-};
-
-// Colunas por tabela
-const COLUMNS_MAP: Record<DomainType, string> = {
-  cbo: 'codigo, descricao, grupo',
-  cnae: 'codigo, descricao, subclasse',
-  irrf: 'faixa, aliquota, deducao',
-  inss: 'faixa, aliquota, teto',
-  feriados: 'data, nome, tipo, municipio, estado',
-  rubricas: 'codigo, descricao, tipo, natureza',
-};
-
-// Coluna de ordenação por tabela — faixas_irrf/faixas_inss não têm `codigo`.
-const ORDER_MAP: Record<DomainType, string> = {
-  cbo: 'codigo',
-  cnae: 'codigo',
-  irrf: 'id',
-  inss: 'id',
-  feriados: 'data',
-  rubricas: 'codigo',
-};
+// Desempate da ordenação — as faixas de INSS/IRRF precisam sair na ordem da
+// tabela legal (1ª, 2ª, ...) dentro de cada exercício.
+const ORDER_TIEBREAK: Partial<Record<DomainType, string>> = { irrf: 'id', inss: 'id' };
 
 serve(async (req) => {
   const url = new URL(req.url);
@@ -141,10 +112,10 @@ serve(async (req) => {
     const data = await cachedFetch(
       cacheKey,
       async () => {
-        const { data, error } = await supabase
-          .from(table)
-          .select(columns)
-          .order(ORDER_MAP[type], { ascending: true });
+        const tiebreak = ORDER_TIEBREAK[type];
+        let consulta = supabase.from(table).select(columns).order(ORDER_MAP[type], { ascending: true });
+        if (tiebreak) consulta = consulta.order(tiebreak, { ascending: true });
+        const { data, error } = await consulta;
 
         if (error) throw error;
         return data || [];

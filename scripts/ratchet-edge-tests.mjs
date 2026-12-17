@@ -10,6 +10,12 @@
  * baseline versionado. Regra do script é "existe arquivo de teste": a
  * qualidade do teste é problema da etapa 275, não daqui.
  *
+ * Um teste em `_shared/` também conta quando seu nome começa pelo nome da
+ * função normalizado em camelCase (`_shared/eventosInbox.contrato.test.ts`
+ * testa a edge `eventos-inbox`). Sem isso, mover para fora uma pasta que
+ * passou a ser cópia vendorizada do promo-tarefas derrubaria o teste só
+ * para satisfazer o gate.
+ *
  * Uso:
  *   node scripts/ratchet-edge-tests.mjs            # falha se o número subiu
  *   node scripts/ratchet-edge-tests.mjs --write    # grava o baseline (só após revisar a redução)
@@ -20,6 +26,7 @@ import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const functionsDir = resolve(root, 'supabase/functions');
+const sharedDir = join(functionsDir, '_shared');
 const baselinePath = resolve(root, 'scripts/.edge-tests-baseline.json');
 const write = process.argv.includes('--write');
 const listOnly = process.argv.includes('--list');
@@ -56,12 +63,36 @@ if (functions.length === 0) {
   process.exit(1);
 }
 
+/** `eventos-inbox` -> `eventosInbox`: como o teste em `_shared/` é nomeado. */
+function emCamelCase(nome) {
+  return nome.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+}
+
+/**
+ * Testes soltos em `_shared/` que cobrem uma edge pelo nome. A pasta da edge
+ * pode ser cópia vendorizada (travada por `.promo-tarefas.lock`), e aí o teste
+ * dela mora ao lado do kit.
+ */
+async function nomesDeTestesEmShared() {
+  try {
+    const entries = await readdir(sharedDir, { withFileTypes: true });
+    return entries.filter((e) => e.isFile() && /(_test|\.test)\.ts$/.test(e.name)).map((e) => e.name);
+  } catch {
+    return [];
+  }
+}
+
+const testesEmShared = await nomesDeTestesEmShared();
+
 /** @type {string[]} */
 const semTeste = [];
 for (const name of functions) {
   const dir = join(functionsDir, name);
   if (!(await stat(dir).catch(() => null))) continue;
-  if (!(await hasTestFiles(dir))) semTeste.push(name);
+  if (await hasTestFiles(dir)) continue;
+  const padrao = new RegExp(`^${emCamelCase(name)}(_test|\\.test|_|\\.)`);
+  if (testesEmShared.some((arquivo) => padrao.test(arquivo))) continue;
+  semTeste.push(name);
 }
 
 if (listOnly) {
