@@ -233,7 +233,6 @@ export async function handler(req: Request): Promise<Response> {
     const { data: cfgNoturno } = await admin
       .from('configuracoes')
       .select('valor')
-      .eq('empresa_id', empresa_id)
       .eq('chave', 'folha.percentual_adicional_noturno')
       .maybeSingle();
     const percentualNoturnoBruto = Number(cfgNoturno?.valor);

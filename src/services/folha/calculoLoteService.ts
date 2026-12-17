@@ -116,7 +116,7 @@ export const calculoLoteService = {
       const dataFim = formatDateLocalISO(new Date(Number(ano), Number(mes), 0));
 
       // Percentual do adicional noturno negociado na CCT (piso legal: 20%).
-      const percentualNoturno = await parametrosFolhaService.percentualNoturno(empresaId);
+      const percentualNoturno = await parametrosFolhaService.percentualNoturno();
 
       // 1. Buscar colaboradores ativos da empresa
       const { data: colaboradoresData, error: colabError } = await (

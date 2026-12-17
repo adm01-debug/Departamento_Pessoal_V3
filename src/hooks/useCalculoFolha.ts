@@ -38,7 +38,7 @@ export function useCalculoFolha() {
         const res = folhaCalc.processar(salarioBase, {
           ...params,
           percentualNoturno:
-            params?.percentualNoturno ?? (await parametrosFolhaService.percentualNoturno(empresaId)),
+            params?.percentualNoturno ?? (await parametrosFolhaService.percentualNoturno()),
         });
         setResultado(res);
 

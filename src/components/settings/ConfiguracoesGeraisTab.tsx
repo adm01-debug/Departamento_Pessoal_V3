@@ -15,10 +15,7 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
-import {
-  CHAVE_PERCENTUAL_NOTURNO,
-  normalizarPercentualNoturno,
-} from '@/services/folha/parametrosFolhaService';
+import { CHAVE_PERCENTUAL_NOTURNO, normalizarPercentualNoturno } from '@/services/folha/parametrosFolhaService';
 
 export function ConfiguracoesGeraisTab() {
   const idCampo1 = useId();
@@ -31,44 +28,6 @@ export function ConfiguracoesGeraisTab() {
   const [form, setForm] = useState({ chave: '', valor: '' });
   // seguranca--0079: editar o valor de uma chave existente
   const [editando, setEditando] = useState<{ id: string; chave: string; valor: string } | null>(null);
-
-  // Adicional noturno: o percentual é global (a tabela `configuracoes` em
-  // produção é chave/valor sem coluna de empresa).
-  const [percentualNoturnoForm, setPercentualNoturnoForm] = useState('');
-  const percentualNoturnoAtual = normalizarPercentualNoturno(
-    configs.find((c) => c.chave === CHAVE_PERCENTUAL_NOTURNO)?.valor
-  );
-  const percentualNoturnoNum = Number(percentualNoturnoForm.replace(',', '.'));
-  const percentualNoturnoValido =
-    percentualNoturnoForm.trim() !== '' &&
-    Number.isFinite(percentualNoturnoNum) &&
-    percentualNoturnoNum > 0 &&
-    percentualNoturnoNum <= 100;
-
-  const salvarPercentualNoturno = useMutation({
-    mutationFn: async (valor: string) => {
-      const n = Number(valor.replace(',', '.'));
-      if (!Number.isFinite(n) || n <= 0 || n > 100) throw new Error('Percentual deve estar entre 1 e 100.');
-
-      const { error } = await supabase.from('configuracoes').upsert(
-        validateTablePayload(
-          'configuracoes',
-          {
-            chave: CHAVE_PERCENTUAL_NOTURNO,
-            valor: String(n),
-          },
-          'ConfiguracoesGeraisTab:percentual_noturno'
-        ),
-        { onConflict: 'chave' }
-      );
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ['configuracoes'] });
-      toast.success('Percentual do adicional noturno atualizado.');
-    },
-    onError: (error: Error) => toast.error(safeErrorMessage(error, 'Falha ao salvar o percentual.')),
-  });
 
   const { data: configs = [], isLoading } = useQuery({
     queryKey: ['configuracoes'],
@@ -138,6 +97,44 @@ export function ConfiguracoesGeraisTab() {
     },
   });
 
+  // Adicional noturno: o percentual é global (a tabela `configuracoes` em
+  // produção é chave/valor sem coluna de empresa).
+  const [percentualNoturnoForm, setPercentualNoturnoForm] = useState('');
+  const percentualNoturnoAtual = normalizarPercentualNoturno(
+    configs.find((c) => c.chave === CHAVE_PERCENTUAL_NOTURNO)?.valor
+  );
+  const percentualNoturnoNum = Number(percentualNoturnoForm.replace(',', '.'));
+  const percentualNoturnoValido =
+    percentualNoturnoForm.trim() !== '' &&
+    Number.isFinite(percentualNoturnoNum) &&
+    percentualNoturnoNum > 0 &&
+    percentualNoturnoNum <= 100;
+
+  const salvarPercentualNoturno = useMutation({
+    mutationFn: async (valor: string) => {
+      const n = Number(valor.replace(',', '.'));
+      if (!Number.isFinite(n) || n <= 0 || n > 100) throw new Error('Percentual deve estar entre 1 e 100.');
+
+      const { error } = await supabase.from('configuracoes').upsert(
+        validateTablePayload(
+          'configuracoes',
+          {
+            chave: CHAVE_PERCENTUAL_NOTURNO,
+            valor: String(n),
+          },
+          'ConfiguracoesGeraisTab:percentual_noturno'
+        ),
+        { onConflict: 'chave' }
+      );
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['configuracoes'] });
+      toast.success('Percentual do adicional noturno atualizado.');
+    },
+    onError: (error: Error) => toast.error(safeErrorMessage(error, 'Falha ao salvar o percentual.')),
+  });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -181,11 +178,7 @@ export function ConfiguracoesGeraisTab() {
               }
               className="rounded-xl shadow-glow h-10 gap-2"
             >
-              {salvarPercentualNoturno.isPending ? (
-                <Spinner size="sm" />
-              ) : (
-                <Save className="h-4 w-4" />
-              )}
+              {salvarPercentualNoturno.isPending ? <Spinner size="sm" /> : <Save className="h-4 w-4" />}
               Salvar
             </Button>
           </div>
