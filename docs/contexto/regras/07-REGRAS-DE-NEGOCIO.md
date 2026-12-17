@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c665590b1` · branch `main` · 2026-12-17 11:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de8e09961a` · branch `main` · 2026-12-17 12:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5417,6 +5417,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const DIA_MS = 24 * 60 * 60 * 1000;` | `src/components/recrutamento/analyticsFiltros.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/seguranca/PolicyAuditPanel.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/seguranca/SaudeSistemaPanel.tsx` |
+| `staleTime: 5 * 60 * 1000,` | `src/components/seguranca/SelosIntegridadePanel.tsx` |
 | `return Math.max(0, ms / (1000 * 60 * 60 * 24 * 30.4));` | `src/components/sst/SSTEPIsTab.tsx` |
 | `const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);` | `src/components/sst/SSTExamesTab.tsx` |
 | `onClick={() => setMes((atual) => addMonths(atual, 1))}` | `src/components/treinamentos/CalendarioTurmasDialog.tsx` |
@@ -6138,7 +6139,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12682 testes em 1118 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12695 testes em 1119 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6418,6 +6419,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/desligamento-badges.test.tsx` | 13 | StatusBadge · renders  · renders  · renders  … |
 | `src/components/admin/__tests__/UnifiedAuditSection.test.tsx` | 13 | UnifiedAuditSection — integração · não dispara a RPC no mount (lazy loading — evita custo por default) · ao clicar em Buscar sem filtro, chama RPC com _source_table=null e _limit=100 · propaga filtro por tabela para a RPC (_source_table) … |
 | `src/components/recrutamento/__tests__/PipelineBoard.test.tsx` | 13 | PipelineBoard — cinco etapas e cards ricos · renderiza as cinco colunas com a contagem e o card completo · abre o dossiê pelo card e pelo menu de ações · move a etapa pelo menu do card sem perder as opções … |
+| `src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx` | 13 | resumirSelos · soma selados e divergentes de todas as tabelas · devolve zeros para lista vazia · ordenarSelos … |
 | `src/components/treinamentos/__tests__/AgendaSemanal.test.tsx` | 13 | AgendaSemanal — minicards · renderiza o evento da semana como minicard com horário e local · mostra os dias sem turma com texto discreto e não cria navegação fictícia · abre o calendário no mês correspondente ao evento da semana exibida … |
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
@@ -6441,8 +6443,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/MedidasDisciplinares.test.tsx` | 12 | MedidasKPIs · renders Total Registros label · renders all KPI labels · renders stat values … |
 | `src/components/__tests__/MedidasTable.test.tsx` | 12 | MedidasTable · renders table column header Colaborador · renders table column header Tipo · renders table column header Status … |
 | `src/components/__tests__/NovoDepartamentoDialog.test.tsx` | 12 | NovoDepartamentoDialog · renders Novo Departamento title when no departamento prop · renders Editar Departamento title when departamento provided · renders description text … |
-| `src/components/__tests__/NovoDesligamentoDialog.test.tsx` | 12 | NovoDesligamentoDialog · renders Novo Desligamento title · renders dialog description · renders Colaborador * label … |
-| … +818 linhas — lista completa em `context.json` | | |
+| … +819 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6820,4 +6821,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
 | regra recusaria — e, quando recusa, o controle permanece VISÍVEL e | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1471 linhas — lista completa em `context.json` | |
+| … +1472 linhas — lista completa em `context.json` | |

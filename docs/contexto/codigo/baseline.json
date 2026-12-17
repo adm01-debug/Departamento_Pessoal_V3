@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c665590b1ca99303c7d06762a889b51dadf0177",
+  "commit": "de8e09961ac9880e984fe23e8ab24e7c11ec81b5",
   "branch": "main",
-  "data_commit": "2026-12-17T08:43:03-03:00",
+  "data_commit": "2026-12-17T09:03:14-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "de8e099",
+    "data": "2026-12-17",
+    "assunto": "feat(segurança): painel de selos de integridade na aba Políticas RLS (#1683)"
+   },
    {
     "sha": "4c66559",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "4fda335",
     "data": "2026-12-14",
     "assunto": "feat(ux): porta de entrada para notificacoes e backup (#1612)"
-   },
-   {
-    "sha": "9233701",
-    "data": "2026-12-14",
-    "assunto": "fix(deps): reverte framer-motion 15.0.1 para 14.14.0 (#1611)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 541,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -231,6 +231,10 @@
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 7
    },
    {
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5300,
-  "arquivos_codigo": 3004,
-  "linhas_codigo": 578069,
+  "arquivos_total": 5303,
+  "arquivos_codigo": 3007,
+  "linhas_codigo": 578376,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 99,
-  "componentes": 758,
+  "componentes": 759,
   "hooks": 156,
   "edge_functions": 78,
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1168,
+  "testes": 1169,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 453
@@ -1327,8 +1327,8 @@
    "linhas": 2478
   },
   "src/components": {
-   "arquivos": 1312,
-   "linhas": 253276
+   "arquivos": 1315,
+   "linhas": 253574
   },
   "src/constants": {
    "arquivos": 11,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64764
+   "linhas": 64766
   },
   "src/providers": {
    "arquivos": 6,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 331,
-   "linhas": 41063
+   "linhas": 41070
   },
   "supabase/tests": {
    "arquivos": 3,

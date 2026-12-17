@@ -67093,6 +67093,11 @@
    "usada_em": 1
   },
   {
+   "nome": "sec_verify_seals_admin",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "set_own_default_empresa",
    "definida": true,
    "usada_em": 1

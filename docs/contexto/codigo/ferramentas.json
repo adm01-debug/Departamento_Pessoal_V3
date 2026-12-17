@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2681)",
+   "TypeScript (2684)",
    "SQL (1597)",
    "Markdown (453)",
    "JavaScript (315)",
@@ -2656,7 +2656,8 @@
    "get_user_roles",
    "has_role",
    "is_admin",
-   "report_destination_is_allowed"
+   "report_destination_is_allowed",
+   "sec_verify_seals_admin"
   ],
   "guards": [
    "src/components/ProtectedRoute.tsx",

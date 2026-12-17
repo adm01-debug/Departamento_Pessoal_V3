@@ -4966,6 +4966,14 @@
    "src/components/ui/spinner.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/seguranca/SelosIntegridadePanel.tsx": [
+   "src/components/seguranca/selosIntegridade.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/settings/BeneficiosSettingsTab.tsx": [
    "src/components/forms/index.ts",
    "src/components/ui/button.tsx",
@@ -8957,6 +8965,7 @@
    "src/components/layout/index.ts",
    "src/components/seguranca/PolicyAuditPanel.tsx",
    "src/components/seguranca/SaudeSistemaPanel.tsx",
+   "src/components/seguranca/SelosIntegridadePanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

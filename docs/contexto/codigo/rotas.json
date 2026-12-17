@@ -30751,6 +30751,7 @@
     "resolve_security_alert",
     "rpc_colaboradores_rh",
     "sec_audit_policies",
+    "sec_verify_seals_admin",
     "set_own_default_empresa"
    ],
    "edges": [
@@ -30805,7 +30806,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 111
   },
   {
    "protegida": true,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 758,
+ "total": 759,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -7700,6 +7700,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/seguranca/SelosIntegridadePanel.tsx",
+   "exports": [
+    "SelosIntegridadePanel"
+   ],
+   "export_default": "SelosIntegridadePanel",
+   "linhas": 138,
+   "dominio": "components/seguranca",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
    "exports": [
     "BeneficiosSettingsTab"
@@ -9095,7 +9109,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 273,
+   "usado_por": 274,
    "orfao": false
   },
   {
@@ -9145,7 +9159,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 329,
+   "usado_por": 330,
    "orfao": false
   },
   {
@@ -9834,7 +9848,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 141,
+   "usado_por": 142,
    "orfao": false
   },
   {
@@ -9912,7 +9926,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 137,
+   "usado_por": 138,
    "orfao": false
   },
   {
@@ -12112,7 +12126,7 @@
     "SegurancaPage"
    ],
    "export_default": "SegurancaPage",
-   "linhas": 611,
+   "linhas": 613,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

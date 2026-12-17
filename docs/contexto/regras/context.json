@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c665590b1ca99303c7d06762a889b51dadf0177",
+  "sha": "de8e09961ac9880e984fe23e8ab24e7c11ec81b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 11:43 UTC",
-  "files_total": 5318,
-  "code_files": 4599,
-  "code_lines": 674584
+  "generated_at": "2026-12-17 12:03 UTC",
+  "files_total": 5321,
+  "code_files": 4602,
+  "code_lines": 674891
  },
  "version": "1.3.2",
- "facts_hash": "14d1be2dbe5cd349",
+ "facts_hash": "4c512e57db24114b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -404,8 +404,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1597,
-   ".ts": 1370,
-   ".tsx": 1311,
+   ".ts": 1371,
+   ".tsx": 1313,
    ".mjs": 288,
    ".js": 15,
    ".cjs": 12,
@@ -105374,9 +105374,10 @@
      "resolve_security_alert",
      "rpc_colaboradores_rh",
      "sec_audit_policies",
+     "sec_verify_seals_admin",
      "set_own_default_empresa"
     ],
-    "deps_count": 92
+    "deps_count": 94
    },
    {
     "path": "",
@@ -110264,7 +110265,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1312,
+  "components_count": 1315,
   "hooks": [
    {
     "name": "useContacts",
@@ -112168,8 +112169,8 @@
   },
   {
    "module": "src/components",
-   "files": 1312,
-   "lines": 253276,
+   "files": 1315,
+   "lines": 253574,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112964,7 +112965,7 @@
   {
    "module": "src/pages",
    "files": 188,
-   "lines": 64764,
+   "lines": 64766,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -114072,7 +114073,7 @@
   {
    "module": "supabase/functions",
    "files": 331,
-   "lines": 41063,
+   "lines": 41070,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -121779,6 +121780,9 @@
    ],
    "sec_audit_policies": [
     "src/components/seguranca/PolicyAuditPanel.tsx"
+   ],
+   "sec_verify_seals_admin": [
+    "src/components/seguranca/SelosIntegridadePanel.tsx"
    ],
    "set_own_default_empresa": [
     "src/hooks/useEmpresas.ts"
@@ -134687,6 +134691,10 @@
    {
     "file": "src/components/seguranca/saudeSistema.ts",
     "text": "painel precisa dizer isso — em tela de segurança, ausência de dado não pode"
+   },
+   {
+    "file": "src/components/seguranca/selosIntegridade.ts",
+    "text": "* Em arquivo próprio para o painel exportar só o componente (regra"
    },
    {
     "file": "src/components/settings/BeneficiosSettingsTab.tsx",
@@ -185498,6 +185506,10 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/components/seguranca/SelosIntegridadePanel.tsx",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/components/sst/SSTEPIsTab.tsx",
     "line": "return Math.max(0, ms / (1000 * 60 * 60 * 24 * 30.4));"
    },
@@ -211304,6 +211316,58 @@
    {
     "file": "src/components/seguranca/__tests__/SaudeSistemaPanel.test.tsx",
     "name": "erro na consulta também não vira retrato verde"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "resumirSelos"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "soma selados e divergentes de todas as tabelas"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "devolve zeros para lista vazia"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "ordenarSelos"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "põe as tabelas com divergência primeiro"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "desempata por nome quando selos e divergências empatam"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "não muta a entrada"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "SelosIntegridadePanel"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "usa a RPC de verificação de selos restrita a admin"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "mostra o total de registros selados e zero divergências"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "destaca a tabela com selo divergente"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "distingue falta de permissão de lista vazia"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    "name": "explica quando nenhuma tabela selada tem registro"
    },
    {
     "file": "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx",
@@ -337640,6 +337704,19 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/components/seguranca/SelosIntegridadePanel.tsx": {
+   "path": "src/components/seguranca/SelosIntegridadePanel.tsx",
+   "lines": 138,
+   "exports": [
+    "function SelosIntegridadePanel"
+   ],
+   "rpc": [
+    "sec_verify_seals_admin"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/components/seguranca/saudeSistema.ts": {
    "path": "src/components/seguranca/saudeSistema.ts",
    "lines": 85,
@@ -337661,6 +337738,20 @@
     "painel precisa dizer isso — em tela de segurança, ausência de dado não pode"
    ],
    "doc": "SAÚDE DO SISTEMA — leitura de `public.v_system_health`. A view é um retrato único (uma linha) e termina com `WHERE has_role(auth.uid(), 'admin'::app_role)`: quem não é admin recebe ZERO LINHAS, não erro. Por isso \"sem linha\" significa \"sem permissão\", e o painel precisa dizer isso — em tela de segur …"
+  },
+  "src/components/seguranca/selosIntegridade.ts": {
+   "path": "src/components/seguranca/selosIntegridade.ts",
+   "lines": 42,
+   "exports": [
+    "interface SeloIntegridadeRow",
+    "interface ResumoSelos",
+    "function resumirSelos",
+    "function ordenarSelos"
+   ],
+   "rule_comments": [
+    "* Em arquivo próprio para o painel exportar só o componente (regra"
+   ],
+   "doc": "Regras puras do painel de selos de integridade. Em arquivo próprio para o painel exportar só o componente (regra `react-refresh/only-export-components`, que o `lint:ci` reprova com mais de um aviso)."
   },
   "src/components/seguranca/__tests__/PolicyAuditPanel.test.tsx": {
    "path": "src/components/seguranca/__tests__/PolicyAuditPanel.test.tsx",
@@ -337718,6 +337809,26 @@
     "marca atenção quando falta RLS e há alerta em aberto",
     "view sem linha é falta de permissão, não ",
     "erro na consulta também não vira retrato verde"
+   ]
+  },
+  "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx": {
+   "path": "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+   "lines": 118,
+   "is_test": true,
+   "tests": [
+    "resumirSelos",
+    "soma selados e divergentes de todas as tabelas",
+    "devolve zeros para lista vazia",
+    "ordenarSelos",
+    "põe as tabelas com divergência primeiro",
+    "desempata por nome quando selos e divergências empatam",
+    "não muta a entrada",
+    "SelosIntegridadePanel",
+    "usa a RPC de verificação de selos restrita a admin",
+    "mostra o total de registros selados e zero divergências",
+    "destaca a tabela com selo divergente",
+    "distingue falta de permissão de lista vazia",
+    "explica quando nenhuma tabela selada tem registro"
    ]
   },
   "src/components/settings/BeneficiosSettingsTab.tsx": {
@@ -359684,7 +359795,7 @@
   },
   "src/pages/SegurancaPage.tsx": {
    "path": "src/pages/SegurancaPage.tsx",
-   "lines": 611,
+   "lines": 613,
    "exports": [
     "function SegurancaPage"
    ],
@@ -385324,7 +385435,7 @@
   },
   "supabase/functions/external-db-bridge/validation.test.ts": {
    "path": "supabase/functions/external-db-bridge/validation.test.ts",
-   "lines": 476,
+   "lines": 478,
    "is_test": true,
    "errors": [
     "FALHOU: ",
@@ -385383,7 +385494,7 @@
   },
   "supabase/functions/external-db-bridge/validation.ts": {
    "path": "supabase/functions/external-db-bridge/validation.ts",
-   "lines": 478,
+   "lines": 483,
    "exports": [
     "const IDENTIFIER_RE",
     "const COLUMNS_RE",
@@ -398071,10 +398182,24 @@
   }
  },
  "git": {
-  "sha": "4c665590b1ca99303c7d06762a889b51dadf0177",
+  "sha": "de8e09961ac9880e984fe23e8ab24e7c11ec81b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "de8e099",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(segurança): painel de selos de integridade na aba Políticas RLS (#1683)",
+    "files": [
+     "src/components/seguranca/SelosIntegridadePanel.tsx",
+     "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+     "src/components/seguranca/selosIntegridade.ts",
+     "src/pages/SegurancaPage.tsx",
+     "supabase/functions/external-db-bridge/validation.test.ts",
+     "supabase/functions/external-db-bridge/validation.ts"
+    ]
+   },
    {
     "sha": "4c66559",
     "date": "2026-12-17",
@@ -398389,16 +398514,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "9698b05",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(governanca): guard do perimetro passa a usar o secret dedicado e fecha 292/299 por medicao (#1561)",
-    "files": [
-     ".github/workflows/settings-guard.yml",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -398411,12 +398526,36 @@
     6
    ],
    [
+    "src/pages/SegurancaPage.tsx",
+    2
+   ],
+   [
     "supabase/functions/external-db-bridge/tableCatalog.ts",
     2
    ],
    [
     "scripts/.bundle-budget.json",
     2
+   ],
+   [
+    "src/components/seguranca/SelosIntegridadePanel.tsx",
+    1
+   ],
+   [
+    "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
+    1
+   ],
+   [
+    "src/components/seguranca/selosIntegridade.ts",
+    1
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.ts",
+    1
    ],
    [
     "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
@@ -398447,10 +398586,6 @@
     1
    ],
    [
-    "src/pages/SegurancaPage.tsx",
-    1
-   ],
-   [
     "docs/auditoria/AUDITORIA_CAPACIDADES_SEM_TELA_2026-12-17.md",
     1
    ],
@@ -398460,26 +398595,6 @@
    ],
    [
     "src/services/__tests__/backupService.test.ts",
-    1
-   ],
-   [
-    "src/services/backupService.ts",
-    1
-   ],
-   [
-    "supabase/functions/backup-automatico/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/external-db-bridge/index.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/AfastamentoForm.test.tsx",
-    1
-   ],
-   [
-    "src/components/afastamentos/AfastamentoForm.tsx",
     1
    ]
   ]

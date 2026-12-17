@@ -6934,13 +6934,13 @@
   },
   {
    "modulo": "components/seguranca",
-   "arquivos": 4,
-   "testes": 3,
-   "linhas": 536,
+   "arquivos": 6,
+   "testes": 4,
+   "linhas": 716,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 4,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [
@@ -6953,7 +6953,8 @@
    ],
    "rpcs": [
     "log_frontend_error",
-    "sec_audit_policies"
+    "sec_audit_policies",
+    "sec_verify_seals_admin"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6977,7 +6978,8 @@
      "v_system_health"
     ],
     "rpcs": [
-     "sec_audit_policies"
+     "sec_audit_policies",
+     "sec_verify_seals_admin"
     ]
    },
    "importado_por_outros_modulos": [
@@ -10496,7 +10498,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54564,
+   "linhas": 54566,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11465,6 +11467,7 @@
     "rpc_colaboradores_rh",
     "search_audit_unified",
     "sec_audit_policies",
+    "sec_verify_seals_admin",
     "set_own_default_empresa",
     "solicitar_adiantamento_13_ferias",
     "sst_cat_dashboard",
