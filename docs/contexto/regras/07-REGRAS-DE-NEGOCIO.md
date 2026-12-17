@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b10444969a` · branch `main` · 2026-12-17 08:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cd3a9911b8` · branch `main` · 2026-12-17 09:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6136,7 +6136,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12640 testes em 1114 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12649 testes em 1115 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6440,7 +6440,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/NovoDepartamentoDialog.test.tsx` | 12 | NovoDepartamentoDialog · renders Novo Departamento title when no departamento prop · renders Editar Departamento title when departamento provided · renders description text … |
 | `src/components/__tests__/NovoDesligamentoDialog.test.tsx` | 12 | NovoDesligamentoDialog · renders Novo Desligamento title · renders dialog description · renders Colaborador * label … |
 | `src/components/__tests__/RelogiosPanel.test.tsx` | 12 | statusColetor · classifica online, atrasado, nunca e revogado · RelogiosPanel · mostra carregando e depois a lista de coletores com status … |
-| … +814 linhas — lista completa em `context.json` | | |
+| … +815 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6818,4 +6818,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
 | regra recusaria — e, quando recusa, o controle permanece VISÍVEL e | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1463 linhas — lista completa em `context.json` | |
+| … +1464 linhas — lista completa em `context.json` | |

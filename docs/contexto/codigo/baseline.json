@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b10444969a76c6ddff11d9a512fff7d23b341cd8",
+  "commit": "cd3a9911b844947dc39a401befde0cb3de662a07",
   "branch": "main",
-  "data_commit": "2026-12-17T05:39:56-03:00",
+  "data_commit": "2026-12-17T06:21:37-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "cd3a991",
+    "data": "2026-12-17",
+    "assunto": "fix(teste): alinha a assercao de motivo ao rotulo padronizado (#1714)"
+   },
    {
     "sha": "b104449",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "01d7d45",
     "data": "2026-12-14",
     "assunto": "fix(qa): .env.example sem base relativa de Functions e gate do environment Production (etapas 101-102) (#1559)"
-   },
-   {
-    "sha": "290d308",
-    "data": "2026-12-14",
-    "assunto": "ci(security): scorecard duplicado sai do job obrigatorio (etapa 297) (#1558)"
    }
   ],
-  "arquivos_mudados_7d": 517,
+  "arquivos_mudados_7d": 524,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 402
+    "mudancas": 403
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 117
+    "mudancas": 118
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 111
+    "mudancas": 110
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 43
+    "mudancas": 42
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5290,
-  "arquivos_codigo": 2996,
-  "linhas_codigo": 577156,
+  "arquivos_total": 5292,
+  "arquivos_codigo": 2998,
+  "linhas_codigo": 577243,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1164,
+  "testes": 1165,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 451
@@ -1328,11 +1328,11 @@
   },
   "src/components": {
    "arquivos": 1308,
-   "linhas": 252820
+   "linhas": 252783
   },
   "src/constants": {
-   "arquivos": 9,
-   "linhas": 889
+   "arquivos": 11,
+   "linhas": 1027
   },
   "src/contexts": {
    "arquivos": 7,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64773
+   "linhas": 64759
   },
   "src/providers": {
    "arquivos": 6,
@@ -1530,7 +1530,7 @@
   },
   {
    "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
-   "linhas": 1030
+   "linhas": 1013
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

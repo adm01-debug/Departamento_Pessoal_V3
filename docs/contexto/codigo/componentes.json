@@ -523,7 +523,7 @@
     "AfastamentoForm"
    ],
    "export_default": null,
-   "linhas": 453,
+   "linhas": 447,
    "dominio": "components/afastamentos",
    "hooks_locais": [
     "useAfastamentos",
@@ -555,7 +555,7 @@
     "AfastamentoTable"
    ],
    "export_default": null,
-   "linhas": 259,
+   "linhas": 245,
    "dominio": "components/afastamentos",
    "hooks_locais": [
     "useAfastamentos"
@@ -2282,7 +2282,7 @@
     "FeriasResumoTab"
    ],
    "export_default": null,
-   "linhas": 1030,
+   "linhas": 1013,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useAfastamentosRecentes",
@@ -10468,7 +10468,7 @@
     "AfastamentosPage"
    ],
    "export_default": "AfastamentosPage",
-   "linhas": 533,
+   "linhas": 519,
    "dominio": "pages",
    "hooks_locais": [
     "useAfastamentos",

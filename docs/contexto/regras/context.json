@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b10444969a76c6ddff11d9a512fff7d23b341cd8",
+  "sha": "cd3a9911b844947dc39a401befde0cb3de662a07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 08:42 UTC",
-  "files_total": 5308,
-  "code_files": 4591,
-  "code_lines": 673671
+  "generated_at": "2026-12-17 09:26 UTC",
+  "files_total": 5310,
+  "code_files": 4593,
+  "code_lines": 673758
  },
  "version": "1.3.2",
- "facts_hash": "d792193e2808b548",
+ "facts_hash": "4f61f9c641231a40",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -404,7 +404,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1597,
-   ".ts": 1365,
+   ".ts": 1367,
    ".tsx": 1308,
    ".mjs": 288,
    ".js": 15,
@@ -96603,7 +96603,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -98378,7 +98378,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 345
+    "deps_count": 346
    },
    {
     "path": "",
@@ -112163,7 +112163,7 @@
   {
    "module": "src/components",
    "files": 1308,
-   "lines": 252820,
+   "lines": 252783,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112400,13 +112400,14 @@
   },
   {
    "module": "src/constants",
-   "files": 9,
-   "lines": 889,
+   "files": 11,
+   "lines": 1027,
    "tables": [],
    "exports": [
     "estadosCivis.ts: ESTADOS_CIVIS, EstadoCivil, ESTADOS_CIVIS_VALORES, ESTADOS_CIVIS_OPCOES, rotuloEstadoCivil",
     "regimes.ts: RegimeTributario, RegimeInfo, REGIMES_TRIBUTARIOS, REGIMES_OPTIONS, getRegimeInfo",
     "rubricas.ts: TipoRubrica, RubricaPadrao, RUBRICAS_PADRAO",
+    "tiposAfastamento.ts: TipoAfastamentoDef, TIPOS_AFASTAMENTO, TIPOS_AFASTAMENTO_VALORES, TIPOS_AFASTAMENTO_OPCOES, rotuloTipoAfastamento, rotuloCompactoTipoAfastamento",
     "tooltips.ts: dashboardTooltips",
     "workflow-status.ts: FERIAS_STATUS, FeriasStatus, FERIAS_STATUS_LABELS, CICLO_AVALIACAO_STATUS, CicloAvaliacaoStatus, CICLO_AVALIACAO_TIPO"
    ],
@@ -112414,24 +112415,28 @@
     "estadosCivis.ts: Estado civil — fonte única de valores e rótulos. Antes desta constante a mesma lista vivia em quatro lugares e já divergia: `colaboradorFormSchema.ts:27` e `schemas/colaborador.ts:35` repetiam o enum, `ColaboradorFormPage.tsx:299` repetia os rótulos e `colaborador-detalhes/DadosPessoaisTab.tsx:10` m …",
     "regimes.ts: Constantes e helpers para regimes tributários brasileiros. Fonte legal: - Simples Nacional: LC 123/2006 (alíquotas variáveis por faixa de receita) - Lucro Presumido: Lei 9.249/1995 - Lucro Real: Lei 8.981/1995 - MEI: LC 128/2008 Para encargos patronais sobre folha: - Simples Nacional: CPP normalment …",
     "rubricas.ts: Rubricas padrão de folha de pagamento (conforme eSocial). Centralizado para sincronizar Frontend, Backend e Migrations.",
+    "tiposAfastamento.ts: Fonte unica dos motivos de afastamento (`tipo_afastamento` no banco). Antes conviviam cinco copias divergentes desta lista: o formulario gravava \"Acidente de Trabalho\" e a tabela exibia \"Acidente Trabalho\" para o mesmo registro. `rotulo` e o texto humano padrao; `rotuloCompacto` existe apenas para c …",
     "tooltips.ts: Textos de todos os tooltips informativos do dashboard, centralizados para facilitar manutenção/tradução.",
-    "workflow-status.ts: @fileoverview Constantes canônicas de status/tipo — fonte única de verdade espelhando os CHECK constraints aplicados no banco de dados (Melhoria #19). IMPORTANTE: Qualquer alteração nestes valores DEVE ser acompanhada de migração SQL correspondente atualizando o CHECK constraint da tabela relacionad …",
-    "workflow-status.test.ts: @fileoverview Testes de sanidade — garantem que as constantes de workflow-status permanecem sincronizadas com os CHECK constraints do banco (Melhoria #19). Se um valor for adicionado/removido aqui sem migração SQL correspondente, este teste passará mas o INSERT falhará em runtime — por isso os teste …"
+    "workflow-status.ts: @fileoverview Constantes canônicas de status/tipo — fonte única de verdade espelhando os CHECK constraints aplicados no banco de dados (Melhoria #19). IMPORTANTE: Qualquer alteração nestes valores DEVE ser acompanhada de migração SQL correspondente atualizando o CHECK constraint da tabela relacionad …"
    ],
    "deps": [
     "vitest",
     "zod"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "src/types"
+   ],
    "file_list": [
     "src/constants/estadosCivis.ts",
     "src/constants/regimes.ts",
     "src/constants/rubricas.ts",
+    "src/constants/tiposAfastamento.ts",
     "src/constants/tooltips.ts",
     "src/constants/workflow-status.ts",
     "src/constants/__tests__/estadosCivis.test.ts",
     "src/constants/__tests__/regimes.test.ts",
     "src/constants/__tests__/rubricas.test.ts",
+    "src/constants/__tests__/tiposAfastamento.test.ts",
     "src/constants/__tests__/workflow-status.test.ts"
    ]
   },
@@ -112951,7 +112956,7 @@
   {
    "module": "src/pages",
    "files": 188,
-   "lines": 64773,
+   "lines": 64759,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -135040,6 +135045,10 @@
    {
     "file": "src/components/workflows/WorkflowDesigner.tsx",
     "text": "Validation summary */}"
+   },
+   {
+    "file": "src/constants/tiposAfastamento.ts",
+    "text": "registro. `rotulo` e o texto humano padrao; `rotuloCompacto` existe apenas"
    },
    {
     "file": "src/constants/tooltips.ts",
@@ -190978,7 +190987,7 @@
    },
    {
     "file": "src/components/__tests__/AfastamentoForm.test.tsx",
-    "name": "renders Acidente de Trabalho option in tipo select"
+    "name": "renders Acidente de trabalho option in tipo select"
    },
    {
     "file": "src/components/__tests__/AfastamentoForm.test.tsx",
@@ -213023,6 +213032,42 @@
    {
     "file": "src/constants/__tests__/rubricas.test.ts",
     "name": "all proventos have codigo starting with 1"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "tiposAfastamento"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "cobre exatamente o enum tipo_afastamento do banco"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "nao tem valor duplicado"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "toda entrada tem rotulo e rotulo compacto preenchidos"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "rotulo compacto nunca e maior que o completo"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "traduz os valores conhecidos"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "devolve o valor cru quando nao reconhece, sem esconder o registro"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "rotulo compacto cai para o valor cru em registro legado"
+   },
+   {
+    "file": "src/constants/__tests__/tiposAfastamento.test.ts",
+    "name": "as opcoes do formulario usam a mesma grafia do rotulo"
    },
    {
     "file": "src/constants/__tests__/workflow-status.test.ts",
@@ -311349,7 +311394,7 @@
     "renders Concluir Registro submit button when no initialData",
     "renders Salvar Alterações button when initialData provided",
     "renders Doença option in tipo select",
-    "renders Acidente de Trabalho option in tipo select",
+    "renders Acidente de trabalho option in tipo select",
     "renders CIDs Frequentes heading",
     "AfastamentoForm — rótulo acessível (etapa 251)",
     "não gera id repetido quando o formulário aparece duas vezes na tela"
@@ -320333,7 +320378,7 @@
   },
   "src/components/afastamentos/AfastamentoForm.tsx": {
    "path": "src/components/afastamentos/AfastamentoForm.tsx",
-   "lines": 453,
+   "lines": 447,
    "exports": [
     "function AfastamentoForm"
    ],
@@ -320376,7 +320421,7 @@
   },
   "src/components/afastamentos/AfastamentoTable.tsx": {
    "path": "src/components/afastamentos/AfastamentoTable.tsx",
-   "lines": 259,
+   "lines": 245,
    "exports": [
     "function AfastamentoTable"
    ],
@@ -324594,7 +324639,7 @@
   },
   "src/components/colaborador-detalhes/FeriasResumoTab.tsx": {
    "path": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
-   "lines": 1030,
+   "lines": 1013,
    "exports": [
     "function FeriasResumoTab"
    ],
@@ -342163,6 +342208,22 @@
    ],
    "doc": "Rubricas padrão de folha de pagamento (conforme eSocial). Centralizado para sincronizar Frontend, Backend e Migrations."
   },
+  "src/constants/tiposAfastamento.ts": {
+   "path": "src/constants/tiposAfastamento.ts",
+   "lines": 59,
+   "exports": [
+    "interface TipoAfastamentoDef",
+    "const TIPOS_AFASTAMENTO",
+    "const TIPOS_AFASTAMENTO_VALORES",
+    "const TIPOS_AFASTAMENTO_OPCOES",
+    "function rotuloTipoAfastamento",
+    "function rotuloCompactoTipoAfastamento"
+   ],
+   "rule_comments": [
+    "registro. `rotulo` e o texto humano padrao; `rotuloCompacto` existe apenas"
+   ],
+   "doc": "Fonte unica dos motivos de afastamento (`tipo_afastamento` no banco). Antes conviviam cinco copias divergentes desta lista: o formulario gravava \"Acidente de Trabalho\" e a tabela exibia \"Acidente Trabalho\" para o mesmo registro. `rotulo` e o texto humano padrao; `rotuloCompacto` existe apenas para c …"
+  },
   "src/constants/tooltips.ts": {
    "path": "src/constants/tooltips.ts",
    "lines": 206,
@@ -342344,6 +342405,22 @@
     "FGTS informativa (7000) has tipo informativa",
     "desconto rubrics have tipo = desconto",
     "all proventos have codigo starting with 1"
+   ]
+  },
+  "src/constants/__tests__/tiposAfastamento.test.ts": {
+   "path": "src/constants/__tests__/tiposAfastamento.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "tiposAfastamento",
+    "cobre exatamente o enum tipo_afastamento do banco",
+    "nao tem valor duplicado",
+    "toda entrada tem rotulo e rotulo compacto preenchidos",
+    "rotulo compacto nunca e maior que o completo",
+    "traduz os valores conhecidos",
+    "devolve o valor cru quando nao reconhece, sem esconder o registro",
+    "rotulo compacto cai para o valor cru em registro legado",
+    "as opcoes do formulario usam a mesma grafia do rotulo"
    ]
   },
   "src/constants/__tests__/workflow-status.test.ts": {
@@ -354856,7 +354933,7 @@
   },
   "src/pages/AfastamentosPage.tsx": {
    "path": "src/pages/AfastamentosPage.tsx",
-   "lines": 533,
+   "lines": 519,
    "exports": [
     "function AfastamentosPage"
    ],
@@ -397642,10 +397719,25 @@
   }
  },
  "git": {
-  "sha": "b10444969a76c6ddff11d9a512fff7d23b341cd8",
+  "sha": "cd3a9911b844947dc39a401befde0cb3de662a07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "cd3a991",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(teste): alinha a assercao de motivo ao rotulo padronizado (#1714)",
+    "files": [
+     "src/components/__tests__/AfastamentoForm.test.tsx",
+     "src/components/afastamentos/AfastamentoForm.tsx",
+     "src/components/afastamentos/AfastamentoTable.tsx",
+     "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
+     "src/constants/__tests__/tiposAfastamento.test.ts",
+     "src/constants/tiposAfastamento.ts",
+     "src/pages/AfastamentosPage.tsx"
+    ]
+   },
    {
     "sha": "b104449",
     "date": "2026-12-17",
@@ -397965,18 +398057,6 @@
     "files": [
      "docs/qa/AUDITORIA-BRANCHES.md"
     ]
-   },
-   {
-    "sha": "2fd383d",
-    "date": "2026-12-14",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#1567)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/funcionalidades.json",
-     "inventario/estado/rotas.json"
-    ]
    }
   ],
   "hot_files": [
@@ -398001,8 +398081,32 @@
     2
    ],
    [
-    "inventario/estado/rotas.json",
-    2
+    "src/components/__tests__/AfastamentoForm.test.tsx",
+    1
+   ],
+   [
+    "src/components/afastamentos/AfastamentoForm.tsx",
+    1
+   ],
+   [
+    "src/components/afastamentos/AfastamentoTable.tsx",
+    1
+   ],
+   [
+    "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
+    1
+   ],
+   [
+    "src/constants/__tests__/tiposAfastamento.test.ts",
+    1
+   ],
+   [
+    "src/constants/tiposAfastamento.ts",
+    1
+   ],
+   [
+    "src/pages/AfastamentosPage.tsx",
+    1
    ],
    [
     "src/calculators/__tests__/adicionalNoturno.test.ts",
@@ -398034,30 +398138,6 @@
    ],
    [
     "src/components/ferias/index.ts",
-    1
-   ],
-   [
-    "src/services/__tests__/automacaoService.test.ts",
-    1
-   ],
-   [
-    "src/services/automacaoService.ts",
-    1
-   ],
-   [
-    "src/services/folha/__tests__/provisoesService.test.ts",
-    1
-   ],
-   [
-    "src/services/folha/provisoesService.ts",
-    1
-   ],
-   [
-    "src/utils/__tests__/cursorPagination.test.ts",
-    1
-   ],
-   [
-    "src/utils/cursorPagination.ts",
     1
    ]
   ]

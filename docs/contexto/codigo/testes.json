@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1164,
+ "total": 1165,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 4,
-  "unit": 1115
+  "unit": 1116
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 954
+   "arquivos": 955
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5958,6 +5958,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/constants/__tests__/tiposAfastamento.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/constants/tiposAfastamento.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/constants/__tests__/workflow-status.test.ts",
    "tipo": "unit",
    "linhas": 59,
@@ -11378,6 +11387,7 @@
   "src/constants/estadosCivis.ts": 1,
   "src/constants/regimes.ts": 1,
   "src/constants/rubricas.ts": 3,
+  "src/constants/tiposAfastamento.ts": 1,
   "src/constants/workflow-status.ts": 3,
   "src/contexts/AuthContext.tsx": 3,
   "src/contexts/EmpresaContext.tsx": 1,

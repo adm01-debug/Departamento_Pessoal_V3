@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b10444969a76c6ddff11d9a512fff7d23b341cd8` (2026-12-17T05:39:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cd3a9911b844947dc39a401befde0cb3de662a07` (2026-12-17T06:21:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2673), SQL (1597), Markdown (451), JavaScript (315), JSON (64), Shell (64), YAML (57), Python (9)
+- linguagens: TypeScript (2675), SQL (1597), Markdown (451), JavaScript (315), JSON (64), Shell (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5290 |
-| arquivos_codigo | 2996 |
-| linhas_codigo | 577156 |
+| arquivos_total | 5292 |
+| arquivos_codigo | 2998 |
+| linhas_codigo | 577243 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 451 |
 | migrations | 1518 |
 | cron_jobs | 44 |
-| testes | 1164 |
+| testes | 1165 |
 | workflows | 22 |
 | scripts | 306 |
 | docs_md | 451 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (632), src/pages (117), src/contexts (3)
 - hooks: src/hooks (134), src/components (10), src/contexts (4)
 - servicos_logica: src/services (114), src/utils (46), src/schemas (30)
-- testes: co-localizado (__tests__) (954), co-localizado (*.test) (143), e2e/ (37)
+- testes: co-localizado (__tests__) (955), co-localizado (*.test) (143), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -105,7 +105,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/turnos | 0 | 0 | 22 | 152 | 42 | 139 |
 | components/ui | 0 | 0 | 77 | 15 | 4 | 7 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
-| constants | 0 | 0 | 5 | 0 | 0 | 0 |
+| constants | 0 | 0 | 6 | 0 | 0 | 0 |
 | hooks | 0 | 0 | 130 | 251 | 46 | 190 |
 | hooks/ferias | 0 | 0 | 6 | 11 | 2 | 9 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 1 | 1 |
@@ -428,13 +428,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36297 nós · 82319 arestas · 3328 comunidades · grafo do commit `b1044496`
-- comunidades maiores: lucide-react (643), button.tsx (515), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (459), useEmpresas (432), vitest (415), App.tsx (346), @tanstack/react-query (321), react (300), cn (296), contract.ts (215)
+- 36305 nós · 82347 arestas · 3357 comunidades · grafo do commit `cd3a9911`
+- comunidades maiores: @tanstack/react-query (781), cn (696), button.tsx (548), ref_node_fs (510), canonical_schema.sql (502), 20260831_corrected_public.sql (492), contract.ts (331), vitest (279), react (269), AvaliacaoPage.tsx (269), DetalhesAdmissaoDialog.tsx (267), ref_node_path (236)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (65)
+- docs/qa/05-PROGRESSO.md (64)
 - .github/workflows/canonical-migrations.yml (51)
 - package.json (20)
 - scripts/automation.config.json (13)
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `cd3a991` fix(teste): alinha a assercao de motivo ao rotulo padronizado (#1714)
 - 2026-12-17 `b104449` chore: remove 6 módulos órfãos de risco e seus testes (#1675)
 - 2026-12-17 `8adf244` feat(colaborador): centraliza estado civil numa constante unica (#1674)
 - 2026-12-17 `79bdad8` feat(timeline): liga o Histórico Profissional ao ritmo único de ui/timelineReveal (#1668)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `9f6a712` fix(inventario): regenera rotas.json e destrava o gate E-077 em toda PR (#1630)
 - 2026-12-15 `878870b` chore(ci): baseline do bundle passa a 8664 KB, o tamanho real medido pela CI (#1631)
 - 2026-12-14 `bab0314` chore(auditoria): mede de novo os itens do backlog e corrige as situacoes (#1615)
-- 2026-12-14 `91a306f` chore(deps): bump the minor-patch group with 10 updates (#1610)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

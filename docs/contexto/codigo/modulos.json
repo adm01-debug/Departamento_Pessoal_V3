@@ -854,7 +854,7 @@
    "modulo": "components/afastamentos",
    "arquivos": 6,
    "testes": 1,
-   "linhas": 1412,
+   "linhas": 1392,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -925,6 +925,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "constants",
     "hooks",
     "integrations/supabase",
     "lib",
@@ -1453,7 +1454,7 @@
    "modulo": "components/colaborador-detalhes",
    "arquivos": 63,
    "testes": 10,
-   "linhas": 11814,
+   "linhas": 11797,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8599,9 +8600,9 @@
   },
   {
    "modulo": "constants",
-   "arquivos": 5,
-   "testes": 4,
-   "linhas": 612,
+   "arquivos": 6,
+   "testes": 5,
+   "linhas": 671,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8622,6 +8623,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/afastamentos",
     "components/colaborador-detalhes",
     "components/dashboard",
     "components/folha",
@@ -8632,7 +8634,9 @@
     "schemas/esocial",
     "services"
    ],
-   "depende_de_modulos": [],
+   "depende_de_modulos": [
+    "types"
+   ],
    "pacotes_externos": []
   },
   {
@@ -10483,7 +10487,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54573,
+   "linhas": 54559,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -13404,6 +13408,7 @@
     "components/pcs",
     "components/recrutamento",
     "components/sst",
+    "constants",
     "hooks",
     "mocks",
     "pages",

@@ -569,6 +569,7 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
+   "src/constants/tiposAfastamento.ts",
    "src/hooks/useAfastamentos.ts",
    "src/hooks/useColaboradores.ts",
    "src/hooks/useEmpresas.ts",
@@ -591,6 +592,7 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/constants/tiposAfastamento.ts",
    "src/hooks/useAfastamentos.ts",
    "src/types/afastamentos.ts"
   ],
@@ -1590,6 +1592,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progressMotion.ts",
    "src/components/ui/spinner.tsx",
+   "src/constants/tiposAfastamento.ts",
    "src/hooks/index.ts",
    "src/hooks/useColaboradorDetalhes.ts",
    "src/hooks/useEmpresas.ts",
@@ -6084,6 +6087,9 @@
   "src/components/workflows/ordenarEtapas.ts": [
    "src/components/workflows/workflowTypes.ts"
   ],
+  "src/constants/tiposAfastamento.ts": [
+   "src/types/afastamentos.ts"
+  ],
   "src/contexts/AuthContext.tsx": [
    "src/integrations/supabase/client.ts",
    "src/lib/papeisDevOverride.ts",
@@ -7208,6 +7214,7 @@
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltipGrafico.tsx",
+   "src/constants/tiposAfastamento.ts",
    "src/hooks/useAfastamentos.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/afastamentoService.ts",
