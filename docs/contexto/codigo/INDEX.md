@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5722662d49097f9bceac08000934ec9ff2951a28` (2026-12-17T14:23:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `408c09847e7577fa94453962b358732ebc0175c1` (2026-12-17T14:41:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -429,8 +429,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36778 nós · 83253 arestas · 3431 comunidades · grafo do commit `5722662d`
-- comunidades maiores: @tanstack/react-query (687), vitest (538), lucide-react (518), canonical_schema.sql (502), cn (501), react (494), 20260831_corrected_public.sql (492), ref_node_fs (430), contract.ts (299), framer-motion (287), react-router-dom (219), hooks/index.ts (212)
+- 36780 nós · 83255 arestas · 3353 comunidades · grafo do commit `408c0984`
+- comunidades maiores: @tanstack/react-query (800), lucide-react (728), button.tsx (562), cn (535), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (438), vitest (407), App.tsx (296), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251), contract.ts (242), react (215)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `408c098` fix(banco): migrations do lote nao abrem transacao propria (#1732)
 - 2026-12-17 `5722662` infra(banco): junta dezesseis PRs de banco e aplica as dezessete migrations pendentes na ordem (#1648)
 - 2026-12-17 `078d091` docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1660)
 - 2026-12-17 `0aea229` test(e2e): cobre a aba Trabalho & Hierarquia no app logado (#1718)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `4c66559` feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)
 - 2026-12-17 `a07d294` feat(segurança): retrato de saúde do sistema na aba Visão Geral (#1685)
 - 2026-12-17 `4916f1e` chore(auditoria): laudo das capacidades do banco sem tela (#1687)
-- 2026-12-17 `3aaeb6b` docs(auditoria): laudo do estado real do banco para as 20 migrations pendentes (#1680)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

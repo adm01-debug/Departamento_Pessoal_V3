@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5722662d49097f9bceac08000934ec9ff2951a28",
+  "commit": "408c09847e7577fa94453962b358732ebc0175c1",
   "branch": "main",
-  "data_commit": "2026-12-17T14:23:57-03:00",
+  "data_commit": "2026-12-17T14:41:12-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "408c098",
+    "data": "2026-12-17",
+    "assunto": "fix(banco): migrations do lote nao abrem transacao propria (#1732)"
+   },
    {
     "sha": "5722662",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "98107fb",
     "data": "2026-12-16",
     "assunto": "chore(auditoria): rotina que impede o prune de levar trabalho de branch sem PR (#1656)"
-   },
-   {
-    "sha": "0233afb",
-    "data": "2026-12-16",
-    "assunto": "feat(dashboard): resgata os cards fundidos da branch muri (#1654)"
    }
   ],
   "arquivos_mudados_7d": 644,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 133
+    "mudancas": 132
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -258,10 +258,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/LGPDPage.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/esocial/tabs.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/pages/LGPDPage.tsx",
     "mudancas": 5
    }
   ],

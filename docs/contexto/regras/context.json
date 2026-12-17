@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5722662d49097f9bceac08000934ec9ff2951a28",
+  "sha": "408c09847e7577fa94453962b358732ebc0175c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 17:25 UTC",
+  "generated_at": "2026-12-17 17:42 UTC",
   "files_total": 5401,
   "code_files": 4675,
-  "code_lines": 689293
+  "code_lines": 689286
  },
  "version": "1.3.2",
- "facts_hash": "e1252234ec26a62b",
+ "facts_hash": "e9a587b559496510",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -116306,7 +116306,7 @@
   {
    "module": "supabase/migrations",
    "files": 1562,
-   "lines": 117130,
+   "lines": 117123,
    "tables": [
     "colaboradores",
     "documentos",
@@ -403575,7 +403575,7 @@
   },
   "supabase/migrations/20261214140000_rls_escopo_authenticated.sql": {
    "path": "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
-   "lines": 185,
+   "lines": 182,
    "uses_service_role": true
   },
   "supabase/migrations/20261214140000_rls_escopo_authenticated.verify.sql": {
@@ -403584,7 +403584,7 @@
   },
   "supabase/migrations/20261214150000_revoke_anon_public.sql": {
    "path": "supabase/migrations/20261214150000_revoke_anon_public.sql",
-   "lines": 46
+   "lines": 44
   },
   "supabase/migrations/20261214150000_revoke_anon_public.verify.sql": {
    "path": "supabase/migrations/20261214150000_revoke_anon_public.verify.sql",
@@ -403592,7 +403592,7 @@
   },
   "supabase/migrations/20261214160000_folha_recursao_policies.sql": {
    "path": "supabase/migrations/20261214160000_folha_recursao_policies.sql",
-   "lines": 83,
+   "lines": 81,
    "uses_service_role": true
   },
   "supabase/migrations/20261214160000_folha_recursao_policies.verify.sql": {
@@ -404262,10 +404262,21 @@
   }
  },
  "git": {
-  "sha": "5722662d49097f9bceac08000934ec9ff2951a28",
+  "sha": "408c09847e7577fa94453962b358732ebc0175c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "408c098",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(banco): migrations do lote nao abrem transacao propria (#1732)",
+    "files": [
+     "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
+     "supabase/migrations/20261214150000_revoke_anon_public.sql",
+     "supabase/migrations/20261214160000_folha_recursao_policies.sql"
+    ]
+   },
    {
     "sha": "5722662",
     "date": "2026-12-17",
@@ -404707,13 +404718,6 @@
     "author": "adm01-debug",
     "subject": "fix(ci): regenera tableColumns.ts e destrava gen:table-columns --check (#1629)",
     "files": []
-   },
-   {
-    "sha": "9f6a712",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(inventario): regenera rotas.json e destrava o gate E-077 em toda PR (#1630)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -404758,6 +404762,18 @@
     2
    ],
    [
+    "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261214150000_revoke_anon_public.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261214160000_folha_recursao_policies.sql",
+    1
+   ],
+   [
     ".github/workflows/canonical-sql-diag.yml",
     1
    ],
@@ -404783,18 +404799,6 @@
    ],
    [
     "scripts/audit-security-config.mjs",
-    1
-   ],
-   [
-    "scripts/canonical-invariants.sql",
-    1
-   ],
-   [
-    "scripts/check-promo-tarefas.mjs",
-    1
-   ],
-   [
-    "scripts/ratchet-edge-tests.mjs",
     1
    ]
   ]
