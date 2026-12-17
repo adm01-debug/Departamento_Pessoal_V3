@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 13:16 UTC
+
+- **functions** alterado (1): `public.get_audit_trail_by_user(_user_id uuid, _limit integer)`
+
 ## 2026-12-17 12:15 UTC
 
 - **functions** alterado (1): `public.sec_verify_seals_admin()`

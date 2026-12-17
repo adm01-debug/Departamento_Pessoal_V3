@@ -106488,8 +106488,13 @@
       {
         "args": "_user_id uuid, _limit integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/components/auditoria/AtividadeUsuarioPanel.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
