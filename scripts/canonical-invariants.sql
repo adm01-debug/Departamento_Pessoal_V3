@@ -66,14 +66,19 @@ SELECT jsonb_build_object(
   ),
   'onda3b_jobs_ok', (
     SELECT count(*) FROM cron.job WHERE jobname IN (
-      'audit_log_monthly_purge','cleanup-ciencia-rate-limits',
+      'cleanup-ciencia-rate-limits',
       'cleanup-logs-sistema-daily','dp-health-snapshot',
       'dp-log-rotation-check','dp-partition-monthly',
       'dp-retention-anonymize-90d','dp-retention-delete-730d',
       'ferias-recalcular-dobra-diario','gerar-alertas-preditivos-ia-daily',
-      'lovable-audit-retention-daily','lovable-log-retention',
       'notificar-ferias-pagamento-d5','purgar_ferias_reconciliacao_logs_diario',
       'lgpd-retention-dry-run'
+    )
+  ),
+  'auditoria_sem_expurgo', NOT EXISTS (
+    SELECT 1 FROM cron.job WHERE jobname IN (
+      'audit_log_monthly_purge','lovable-audit-retention-daily',
+      'lovable-log-retention','purge-pii-access-logs-daily'
     )
   ),
   'onda3b_dupes_gone', NOT EXISTS (

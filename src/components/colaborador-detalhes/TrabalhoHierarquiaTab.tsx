@@ -26,6 +26,14 @@ import {
   IdCard,
   Check,
 } from 'lucide-react';
+import {
+  atrasoMarcadorTimeline,
+  propsInfoTimeline,
+  propsMarcadorTimeline,
+  propsTracoTimeline,
+  type RitmoTimeline,
+} from '@/components/ui/timelineReveal';
+import { useMovimentoReduzido } from '@/lib/motionMode';
 import { colaboradorService } from '@/services';
 import { cargoService } from '@/services/cargoService';
 import { localTrabalhoService } from '@/services/localTrabalhoService';
@@ -58,11 +66,11 @@ export const hierarquiaItemVariants = {
   }),
 };
 
-// "Histórico Profissional": intervalo entre cada marcador sendo revelado
-// pela linha que se desenha da direita pra esquerda — usado tanto no delay
-// de cada `ItemHistorico` (revealDelay) quanto na duração total da linha,
-// pra ficarem sincronizados.
-const HISTORICO_REVEAL_GAP = 0.45;
+// "Histórico Profissional": o ritmo (duração do traço, passo entre marcadores,
+// easings) mora em `ui/timelineReveal` — fonte única de toda linha do tempo
+// horizontal. Aqui só se declara a GEOMETRIA desta linha: 4 etapas (3 passos)
+// e último marcador a 84% do traço, medido com `justify-between`.
+const RITMO_HISTORICO: RitmoTimeline = { passos: 3 };
 
 // Mesmo mapeamento usado no card "Informações Profissionais" do Resumo
 // (ColaboradorDetalhesPage.tsx) — não é o mesmo domínio de
@@ -243,10 +251,11 @@ function ItemHistorico({
   valor: React.ReactNode;
   sub?: React.ReactNode;
   corIcone?: string;
-  /** Atraso (s) sincronizado com a linha sendo "desenhada" da direita pra
-   * esquerda — o marcador mais à direita (Situação atual) tem delay 0 e
-   * "pisca" primeiro; os demais entram na sequência em que a linha os
-   * alcança, terminando no mais à esquerda (Admissão inicial). */
+  /** Atraso (s) sincronizado com a linha sendo "desenhada" da esquerda pra
+   * direita — o marcador mais à esquerda (Admissão inicial) tem delay 0 e
+   * nasce primeiro; os demais entram na sequência em que a ponta do traço os
+   * alcança, terminando no mais à direita (Situação atual). Vem de
+   * `atrasoMarcadorTimeline` (`ui/timelineReveal`), não de número solto. */
   revealDelay?: number;
 }) {
   return (
@@ -258,23 +267,16 @@ function ItemHistorico({
             transparecer se só a "rosca" ao redor fosse coberta. */}
         <div className="hidden sm:block absolute -inset-2 rounded-full bg-card" />
         {/* "De dentro para fora": escala de 0 → 1 a partir do centro, no
-            instante em que a linha (desenhada da direita pra esquerda)
-            alcança este marcador. */}
+            instante em que a linha (desenhada da esquerda pra direita)
+            alcança este marcador. Ritmo em `ui/timelineReveal`. */}
         <motion.div
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: revealDelay, duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}
+          {...propsMarcadorTimeline(true, revealDelay)}
           className={`relative z-10 h-9 w-9 rounded-full flex items-center justify-center ${corIcone}`}
         >
           <Icon className="h-4.5 w-4.5" />
         </motion.div>
       </div>
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: revealDelay + 0.2, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="min-w-0 sm:max-w-[12rem]"
-      >
+      <motion.div {...propsInfoTimeline(true, revealDelay)} className="min-w-0 sm:max-w-[12rem]">
         <p className="text-[11px] text-muted-foreground">{label}</p>
         <div className="text-sm font-semibold mt-0.5 break-words">{valor}</div>
         {sub && <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>}
@@ -371,6 +373,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
   // na primeira renderização e as duas telas compartilham um único cache.
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
+  const reduzirMovimento = useMovimentoReduzido();
 
   const { data: colaborador, isLoading: isLoadingColaborador } = useQuery({
     queryKey: ['colaborador', colaboradorId, empresaId],
@@ -733,14 +736,12 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
               {/* Uma única linha contínua atravessando a faixa inteira — os
                   respiros em volta de cada ícone (dentro de ItemHistorico)
                   é que "recortam" essa linha, não pedaços separados dela.
-                  "Desenhada" da direita pra esquerda (scaleX 0→1 ancorado
-                  na direita) — o mesmo ritmo (HISTORICO_REVEAL_GAP) que
-                  sincroniza o revealDelay de cada marcador abaixo. */}
+                  "Desenhada" da esquerda pra direita em ritmo constante
+                  (`linear`, obrigatório): é o mesmo traço de onde sai o passo
+                  dos marcadores abaixo, então a ponta chega na bolinha no
+                  instante em que ela nasce. */}
               <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: HISTORICO_REVEAL_GAP * 3 + 0.4, ease: 'easeInOut' }}
-                style={{ transformOrigin: 'right' }}
+                {...propsTracoTimeline(true, reduzirMovimento)}
                 className="hidden sm:block absolute top-4 left-4 right-4 h-1 bg-border"
               />
               <div className="flex flex-col gap-5 sm:flex-row sm:justify-between sm:gap-2">
@@ -750,7 +751,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                   valor={formatData(admissaoInicial?.data_inicio)}
                   sub="Ingresso na empresa"
                   corIcone="bg-blue-500/10 text-blue-500"
-                  revealDelay={HISTORICO_REVEAL_GAP * 3}
+                  revealDelay={atrasoMarcadorTimeline(0, RITMO_HISTORICO, reduzirMovimento)}
                 />
                 <ItemHistorico
                   icon={ArrowLeftRight}
@@ -762,7 +763,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                       : 'Desde a admissão'
                   }
                   corIcone="bg-violet-500/10 text-violet-500"
-                  revealDelay={HISTORICO_REVEAL_GAP * 2}
+                  revealDelay={atrasoMarcadorTimeline(1, RITMO_HISTORICO, reduzirMovimento)}
                 />
                 <ItemHistorico
                   icon={MapPin}
@@ -770,7 +771,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                   valor={localTrabalhoDetalhe?.nome ?? colaborador?.local_trabalho ?? 'Não definido'}
                   sub={localTrabalhoDetalhe?.nome || colaborador?.local_trabalho ? 'Unidade de lotação' : undefined}
                   corIcone="bg-emerald-500/10 text-emerald-500"
-                  revealDelay={HISTORICO_REVEAL_GAP * 1}
+                  revealDelay={atrasoMarcadorTimeline(2, RITMO_HISTORICO, reduzirMovimento)}
                 />
                 <ItemHistorico
                   icon={Activity}
@@ -782,7 +783,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                       : 'Sem mudanças de unidade ou vínculo desde a admissão.'
                   }
                   corIcone="bg-amber-500/10 text-amber-500"
-                  revealDelay={0}
+                  revealDelay={atrasoMarcadorTimeline(3, RITMO_HISTORICO, reduzirMovimento)}
                 />
               </div>
             </div>
