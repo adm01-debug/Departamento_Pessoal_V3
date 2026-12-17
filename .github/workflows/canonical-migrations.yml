@@ -662,7 +662,8 @@ jobs:
                       20261215200000_audit_log_unified_rls_por_empresa.sql \
                       20261216090000_fila_processamento_rls_por_empresa.sql \
                       20261216091000_query_telemetry_rls_admin_da_empresa.sql \
-                      20261216092000_user_empresas_rls_por_empresa.sql
+                      20261216092000_user_empresas_rls_por_empresa.sql \
+                      20261216093000_v_audit_events_unified_no_fim_do_lote.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
