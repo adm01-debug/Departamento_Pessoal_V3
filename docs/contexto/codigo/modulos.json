@@ -45,9 +45,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error",
     "registrar_auditoria"
@@ -155,7 +153,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -271,7 +268,6 @@
    ],
    "tabelas": [
     "backup_logs",
-    "ponto_auditoria",
     "versao_banco"
    ],
    "rpcs": [
@@ -683,7 +679,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -881,7 +876,6 @@
     "config_afastamentos",
     "documentos_afastamento",
     "empresas",
-    "ponto_auditoria",
     "prorrogacoes_afastamento",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
@@ -1002,9 +996,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "get_audit_trail_by_user",
     "log_frontend_error"
@@ -1105,7 +1097,6 @@
     "feedbacks_360_validacoes_potencial",
     "metas_okrs",
     "pdi_plano_desenvolvimento",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "vw_feedbacks_360_versao"
@@ -1213,7 +1204,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -1314,7 +1304,6 @@
     "onboarding_template_tarefas",
     "onboarding_templates",
     "periodos_ponto",
-    "ponto_auditoria",
     "relatorios_agendados",
     "rubricas_folha",
     "saved_filters",
@@ -1401,9 +1390,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error",
     "registrar_auditoria"
@@ -1461,8 +1448,7 @@
    ],
    "tabelas": [
     "clinicas_partners_horarios",
-    "clinicas_partners_servicos",
-    "ponto_auditoria"
+    "clinicas_partners_servicos"
    ],
    "rpcs": [
     "log_frontend_error"
@@ -1839,7 +1825,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "promocoes",
@@ -2035,7 +2020,6 @@
    "tabelas": [
     "empresas",
     "notificacoes",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -2115,9 +2099,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "get_admissao_por_token",
     "log_frontend_error"
@@ -2183,7 +2165,6 @@
     "contrato_token_eventos",
     "contratos_gerados",
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "v_contrato_token_timeline",
@@ -2287,8 +2268,7 @@
    "tabelas": [
     "colaboradores",
     "convenios",
-    "emprestimos_consignados",
-    "ponto_auditoria"
+    "emprestimos_consignados"
    ],
    "rpcs": [
     "log_frontend_error",
@@ -2442,7 +2422,6 @@
     "periodos_aquisitivos",
     "periodos_ponto",
     "personnel_budget",
-    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "rubricas_folha",
@@ -2578,7 +2557,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -2646,7 +2624,6 @@
     "processar-ponto-offline"
    ],
    "tabelas": [
-    "ponto_auditoria",
     "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
@@ -2714,7 +2691,6 @@
     "empresas",
     "homologacoes_rescisao",
     "notificacoes",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "verbas_rescisorias"
@@ -2795,8 +2771,7 @@
    "tabelas": [
     "despesas",
     "despesas_aprovacoes_log",
-    "folhas_pagamento",
-    "ponto_auditoria"
+    "folhas_pagamento"
    ],
    "rpcs": [
     "aprovar_despesa",
@@ -2849,8 +2824,7 @@
     "processar-ponto-offline"
    ],
    "tabelas": [
-    "documentos_historico",
-    "ponto_auditoria"
+    "documentos_historico"
    ],
    "rpcs": [
     "log_frontend_error"
@@ -2912,7 +2886,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -3026,7 +2999,6 @@
     "esocial_eventos",
     "esocial_transmissao_logs",
     "folha_itens",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -3261,7 +3233,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -3421,7 +3392,6 @@
     "bitrix24_sync_logs",
     "empresas",
     "log_envio_relatorios",
-    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "saved_filters",
@@ -3787,7 +3757,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -4115,7 +4084,6 @@
     "onboarding_templates",
     "periodos_aquisitivos",
     "periodos_ponto",
-    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "rubricas_folha",
@@ -4303,7 +4271,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -4438,7 +4405,6 @@
     "lgpd_consentimentos",
     "lgpd_retencao_logs",
     "lgpd_solicitacoes",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "v_pii_access_suspeitos"
@@ -4839,7 +4805,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -4985,9 +4950,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -5050,7 +5013,6 @@
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -5141,9 +5103,7 @@
     "rateLimit",
     "sincronizar-bitrix"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error",
     "registrar_auditoria"
@@ -5244,7 +5204,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -5324,7 +5283,6 @@
     "pcs_grades",
     "pcs_pesquisa_salarial",
     "pcs_planos",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -5506,7 +5464,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -5944,7 +5901,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "ponto_espelhos_assinados",
     "ponto_espelhos_papel",
     "ponto_espelhos_revogacoes",
@@ -6257,7 +6213,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "portal_notificacoes_settings",
     "profiles",
@@ -6689,7 +6644,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "premiacoes_auditoria",
     "premiacoes_campanhas",
@@ -6854,7 +6808,6 @@
     "candidatos",
     "candidaturas",
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "recrutamento_anotacoes",
     "recrutamento_entrevistas",
@@ -6943,7 +6896,6 @@
    ],
    "tabelas": [
     "log_envio_relatorios",
-    "ponto_auditoria",
     "relatorios_agendados"
    ],
    "rpcs": [
@@ -7004,7 +6956,6 @@
     "processar-ponto-offline"
    ],
    "tabelas": [
-    "ponto_auditoria",
     "sec_policy_regressions",
     "v_system_health"
    ],
@@ -7382,7 +7333,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "portal_notificacoes_settings",
     "profiles",
@@ -7600,7 +7550,6 @@
     "locais_trabalho",
     "notificacoes",
     "periodos_aquisitivos",
-    "ponto_auditoria",
     "push_subscriptions",
     "sst_incidentes",
     "sst_ltcat_laudos",
@@ -7795,7 +7744,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -8224,7 +8172,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -8393,7 +8340,6 @@
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -8583,9 +8529,7 @@
     "rateLimit",
     "sincronizar-bitrix"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error",
     "registrar_auditoria"
@@ -8739,7 +8683,6 @@
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -8848,9 +8791,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -9758,7 +9699,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "ponto_rep_dispositivos",
     "ponto_rep_lotes",
     "pontos_abertos",
@@ -10117,7 +10057,6 @@
     "ferias_coletivas",
     "ferias_programacao",
     "ferias_reconciliacao_logs",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "v_ferias_adiant13_elegibilidade",
@@ -10210,9 +10149,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -10257,9 +10194,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -10374,7 +10309,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -11315,7 +11249,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "ponto_espelhos_assinados",
     "ponto_espelhos_papel",
     "ponto_espelhos_revogacoes",
@@ -11894,9 +11827,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -11974,9 +11905,7 @@
    "edges": [
     "processar-ponto-offline"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -12099,7 +12028,7 @@
    "modulo": "services",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 18306,
+   "linhas": 18304,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12293,7 +12222,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "premiacoes_auditoria",
     "premiacoes_campanhas",
@@ -12603,7 +12531,6 @@
      "pix_lotes",
      "plano_contas",
      "planos_saude",
-     "ponto_auditoria",
      "pontos_abertos",
      "premiacoes_auditoria",
      "premiacoes_campanhas",
@@ -12827,7 +12754,6 @@
     "folha_itens",
     "folhas_pagamento",
     "pensoes",
-    "ponto_auditoria",
     "registros_ponto",
     "solicitacoes_hora_extra",
     "v_colaboradores_pii_projetada",
@@ -12902,7 +12828,6 @@
     "processar-ponto-offline"
    ],
    "tabelas": [
-    "ponto_auditoria",
     "v_pii_access_suspeitos"
    ],
    "rpcs": [
@@ -12958,7 +12883,6 @@
     "processar-ponto-offline"
    ],
    "tabelas": [
-    "ponto_auditoria",
     "ponto_espelhos_assinados",
     "ponto_espelhos_revogacoes",
     "v_colaboradores_pii_projetada"
@@ -13020,7 +12944,6 @@
     "aej_geracoes",
     "afd_geracoes",
     "afdt_importacoes",
-    "ponto_auditoria",
     "ponto_espelhos_papel",
     "ponto_rep_dispositivos",
     "ponto_rep_funcionarios",
@@ -13097,7 +13020,6 @@
     "processar-ponto-offline"
    ],
    "tabelas": [
-    "ponto_auditoria",
     "sec_policy_regressions"
    ],
    "rpcs": [
@@ -13150,7 +13072,6 @@
    "tabelas": [
     "cargos",
     "epis",
-    "ponto_auditoria",
     "sst_ltcat_laudos",
     "sst_ordens_servico",
     "sst_riscos_ambientais",
@@ -13234,7 +13155,6 @@
     "onboarding_template_tarefas",
     "onboarding_templates",
     "periodos_ponto",
-    "ponto_auditoria",
     "relatorios_agendados",
     "rubricas_folha",
     "saved_filters",
@@ -13357,7 +13277,6 @@
     "processar-ponto-offline"
    ],
    "tabelas": [
-    "ponto_auditoria",
     "training_images"
    ],
    "rpcs": [
@@ -13560,7 +13479,6 @@
     "esocial_transmissao_logs",
     "folha_itens",
     "notificacoes",
-    "ponto_auditoria",
     "sst_incidentes"
    ],
    "rpcs": [
@@ -13719,7 +13637,6 @@
    ],
    "tabelas": [
     "folha_itens",
-    "ponto_auditoria",
     "rubricas_folha"
    ],
    "rpcs": [

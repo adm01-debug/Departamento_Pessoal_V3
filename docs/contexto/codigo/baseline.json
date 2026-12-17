@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "433c65de00de92d33170f92ab2cea07f61b21445",
+  "commit": "bd104689d46922d7cdc544e1a395ab88d065c76d",
   "branch": "main",
-  "data_commit": "2026-12-17T11:05:30-03:00",
+  "data_commit": "2026-12-17T11:18:13-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "bd10468",
+    "data": "2026-12-17",
+    "assunto": "fix: monitoramento do ponto passa a registrar de verdade, em vez de ser negado pela RLS (#1703)"
+   },
    {
     "sha": "433c65d",
     "data": "2026-12-17",
@@ -126,25 +131,20 @@
     "sha": "b18f055",
     "data": "2026-12-15",
     "assunto": "fix(banco): auditoria deixa de ser apagada por idade (prazo 17/12 03:00 UTC) (#1633)"
-   },
-   {
-    "sha": "561534e",
-    "data": "2026-12-15",
-    "assunto": "fix(ci): regenera tableColumns.ts e destrava gen:table-columns --check (#1629)"
    }
   ],
-  "arquivos_mudados_7d": 562,
+  "arquivos_mudados_7d": 564,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
     "mudancas": 406
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 129
+    "pasta": "src/services/__tests__",
+    "mudancas": 130
    },
    {
-    "pasta": "src/services/__tests__",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 129
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5314,
   "arquivos_codigo": 3018,
-  "linhas_codigo": 579863,
+  "linhas_codigo": 579832,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1376,7 +1376,7 @@
   },
   "src/services": {
    "arquivos": 239,
-   "linhas": 50669
+   "linhas": 50638
   },
   "src/setupTests.ts": {
    "arquivos": 1,

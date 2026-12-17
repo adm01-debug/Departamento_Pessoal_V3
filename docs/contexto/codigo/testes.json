@@ -9016,11 +9016,11 @@
   {
    "arquivo": "src/services/__tests__/pontoMonitorService.test.ts",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 100,
    "testa": [
     "src/services/pontoMonitorService.ts"
    ],
-   "casos": 8
+   "casos": 7
   },
   {
    "arquivo": "src/services/__tests__/pontoOfflineRetencao.test.ts",

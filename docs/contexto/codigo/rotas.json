@@ -79,7 +79,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -280,7 +279,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -424,7 +422,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -513,9 +510,7 @@
     "useQuery"
    ],
    "hooks_locais": [],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "get_idempotency_health",
     "log_frontend_error"
@@ -526,7 +521,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -613,7 +608,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_audit_events_unified",
     "v_colaboradores_pii_projetada",
@@ -708,8 +702,7 @@
    ],
    "hooks_locais": [],
    "tabelas": [
-    "backup_logs",
-    "ponto_auditoria"
+    "backup_logs"
    ],
    "rpcs": [
     "alert_stale_backup",
@@ -731,7 +724,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -773,7 +766,6 @@
    "tabelas": [
     "afdt_divergencias",
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -827,7 +819,6 @@
    ],
    "hooks_locais": [],
    "tabelas": [
-    "ponto_auditoria",
     "sec_policy_regressions",
     "security_alerts"
    ],
@@ -843,7 +834,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -918,7 +909,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -1027,7 +1017,6 @@
    "tabelas": [
     "asos",
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -1088,7 +1077,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "sst_cat",
     "v_colaboradores_pii_projetada"
@@ -1187,7 +1175,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -1292,7 +1279,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -1358,7 +1344,6 @@
     "epis_fichas",
     "epis_fichas_assinaturas",
     "epis_fichas_itens",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -1419,7 +1404,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "sst_extintores",
     "sst_extintores_inspecoes",
@@ -1483,7 +1467,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "sst_regimento_documentos",
     "v_colaboradores_pii_projetada"
@@ -1534,9 +1517,7 @@
     "useState"
    ],
    "hooks_locais": [],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "dp_telemetria_listar",
     "dp_telemetria_purgar",
@@ -1548,7 +1529,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -1630,7 +1611,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -2179,7 +2159,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -2433,7 +2412,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "prorrogacoes_afastamento",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
@@ -2530,9 +2508,7 @@
    "hooks_locais": [
     "useNoReferrer"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "contrato_assinar_por_token",
     "contrato_consultar_por_token",
@@ -2547,7 +2523,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -2691,7 +2667,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -2904,7 +2879,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -3048,7 +3022,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -3140,9 +3113,7 @@
     "useSearchParams"
    ],
    "hooks_locais": [],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -3153,7 +3124,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -3620,7 +3591,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -3806,7 +3776,6 @@
     "feedbacks_360_validacoes_potencial",
     "metas_okrs",
     "pdi_plano_desenvolvimento",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "vw_feedbacks_360_versao"
@@ -3910,7 +3879,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -4438,7 +4406,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -4739,7 +4706,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -4952,7 +4918,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -5096,7 +5061,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -5251,7 +5215,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -5776,7 +5739,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -5989,7 +5951,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -6147,7 +6108,6 @@
     "pcs_planos",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -6671,7 +6631,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -6836,9 +6795,7 @@
    "hooks_locais": [
     "useNoReferrer"
    ],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error",
     "medida_consultar_por_token",
@@ -6852,7 +6809,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -6946,7 +6903,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "saved_filters",
@@ -7520,7 +7476,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "promocoes",
@@ -8142,7 +8097,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -8741,7 +8695,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -9337,7 +9290,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -9955,7 +9907,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "portal_notificacoes_settings",
     "profiles",
@@ -10174,7 +10125,6 @@
     "contrato_token_eventos",
     "contratos_gerados",
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "v_contrato_token_timeline",
@@ -10337,7 +10287,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -10909,7 +10858,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -11091,7 +11039,6 @@
     "esocial_transmissao_logs",
     "folha_itens",
     "notificacoes_admissao",
-    "ponto_auditoria",
     "whatsapp_config",
     "whatsapp_mensagens_logs",
     "whatsapp_templates"
@@ -11165,7 +11112,6 @@
     "contrato_token_eventos",
     "contratos_gerados",
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -11645,7 +11591,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -12242,7 +12187,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -12491,7 +12435,6 @@
     "periodos_aquisitivos",
     "periodos_ponto",
     "personnel_budget",
-    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "rubricas_folha",
@@ -12711,7 +12654,6 @@
     "periodos_ponto",
     "permissions",
     "personnel_budget",
-    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "rubricas_folha",
@@ -12886,7 +12828,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -13411,7 +13352,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -13661,7 +13601,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "verbas_rescisorias",
@@ -14189,7 +14128,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -14468,7 +14406,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -14658,7 +14595,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -14867,7 +14803,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -15127,7 +15062,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -15699,7 +15633,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -16293,7 +16226,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -16519,7 +16451,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "sst_incidentes",
     "v_colaboradores_pii_projetada",
@@ -17047,7 +16978,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -17639,7 +17569,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -17853,7 +17782,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -18091,7 +18019,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -18269,7 +18196,6 @@
     "empresas",
     "ferias_programacao",
     "periodos_aquisitivos",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -18435,7 +18361,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -18654,7 +18579,6 @@
     "permissions",
     "pix_itens",
     "pix_lotes",
-    "ponto_auditoria",
     "push_subscriptions",
     "registros_ponto",
     "rubricas_folha",
@@ -19201,7 +19125,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -19419,7 +19342,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco",
@@ -19561,7 +19483,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -19711,7 +19632,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -19856,7 +19776,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -20005,7 +19924,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "solicitacoes_hora_extra",
     "v_colaboradores_pii_projetada",
@@ -20149,7 +20067,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -20290,7 +20207,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -20469,7 +20385,6 @@
     "periodos_aquisitivos",
     "periodos_ponto",
     "permissions",
-    "ponto_auditoria",
     "ponto_rep_dispositivos",
     "ponto_rep_funcionarios",
     "ponto_rep_justificativas",
@@ -20720,7 +20635,6 @@
     "periodos_aquisitivos",
     "periodos_ponto",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "registros_ponto",
     "v_colaboradores_pii_projetada",
@@ -21257,7 +21171,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -21475,7 +21388,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -21578,7 +21490,6 @@
    ],
    "tabelas": [
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -22051,7 +21962,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -22655,7 +22565,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -22875,7 +22784,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -23400,7 +23308,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "promocoes",
@@ -23614,7 +23521,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -24139,7 +24045,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -24371,7 +24276,6 @@
     "onboarding_kits",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "profiles",
     "push_subscriptions",
     "tarefas_onboarding",
@@ -24518,7 +24422,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -24659,7 +24562,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "provisoes_mensais",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
@@ -25183,7 +25085,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -25397,7 +25298,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "profiles",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
@@ -25920,7 +25820,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -26526,7 +26425,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -27162,7 +27060,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "ponto_espelhos_assinados",
     "ponto_espelhos_papel",
     "ponto_espelhos_revogacoes",
@@ -27366,7 +27263,6 @@
     "colaboradores",
     "configuracoes_ponto",
     "empresas",
-    "ponto_auditoria",
     "push_subscriptions",
     "registros_ponto",
     "v_colaboradores_pii_projetada"
@@ -27534,7 +27430,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "portal_notificacoes_settings",
     "profiles",
@@ -28122,7 +28017,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "premiacoes_auditoria",
     "premiacoes_campanhas",
@@ -28724,7 +28618,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "promo_brindes",
@@ -28937,7 +28830,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "promo_brindes",
     "push_subscriptions",
     "times",
@@ -29143,7 +29035,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "prorrogacoes_afastamento",
     "provisao_logs",
@@ -29732,7 +29623,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -29901,9 +29791,7 @@
     "useState"
    ],
    "hooks_locais": [],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -29913,7 +29801,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,
@@ -29996,7 +29884,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "v_colaboradores_pii_projetada",
@@ -30520,7 +30407,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -30736,7 +30622,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "rate_limit_logs",
     "security_alerts",
@@ -31277,7 +31162,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -31892,7 +31776,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -32118,7 +32001,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "sst_incidentes",
     "sst_ltcat_laudos",
@@ -32647,7 +32529,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -33244,7 +33125,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -33856,7 +33736,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -34071,7 +33950,6 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
-    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -34594,7 +34472,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -34757,9 +34634,7 @@
     "useState"
    ],
    "hooks_locais": [],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "contrato_verificar_autenticidade_v2",
     "log_frontend_error"
@@ -34772,7 +34647,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,
@@ -34794,9 +34669,7 @@
     "useState"
    ],
    "hooks_locais": [],
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "tabelas": [],
    "rpcs": [
     "contrato_verificar_autenticidade_v2",
     "log_frontend_error"
@@ -34809,7 +34682,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -35263,7 +35136,6 @@
     "pix_lotes",
     "plano_contas",
     "planos_saude",
-    "ponto_auditoria",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",

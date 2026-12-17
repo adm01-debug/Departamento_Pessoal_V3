@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `433c65de00de92d33170f92ab2cea07f61b21445` (2026-12-17T11:05:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd104689d46922d7cdc544e1a395ab88d065c76d` (2026-12-17T11:18:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5314 |
 | arquivos_codigo | 3018 |
-| linhas_codigo | 579863 |
+| linhas_codigo | 579832 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -69,58 +69,58 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| calculators | 0 | 0 | 8 | 0 | 1 | 1 |
-| components | 0 | 0 | 8 | 18 | 34 | 9 |
-| components/admin | 0 | 0 | 9 | 1 | 1 | 3 |
-| components/admissoes | 0 | 0 | 21 | 148 | 43 | 174 |
-| components/afastamentos | 0 | 0 | 6 | 9 | 2 | 9 |
-| components/avaliacao | 0 | 0 | 84 | 5 | 2 | 13 |
-| components/banco-horas | 0 | 0 | 12 | 5 | 2 | 4 |
-| components/colaborador-detalhes | 0 | 0 | 63 | 159 | 42 | 178 |
-| components/colaboradores | 0 | 0 | 10 | 12 | 2 | 5 |
-| components/dashboard | 0 | 0 | 32 | 18 | 35 | 68 |
-| components/descontos | 0 | 0 | 9 | 1 | 1 | 2 |
-| components/desligamentos | 0 | 0 | 19 | 4 | 3 | 9 |
+| calculators | 0 | 0 | 8 | 0 | 1 | 0 |
+| components | 0 | 0 | 8 | 18 | 34 | 8 |
+| components/admin | 0 | 0 | 9 | 1 | 1 | 2 |
+| components/admissoes | 0 | 0 | 21 | 148 | 43 | 173 |
+| components/afastamentos | 0 | 0 | 6 | 9 | 2 | 8 |
+| components/avaliacao | 0 | 0 | 84 | 5 | 2 | 12 |
+| components/banco-horas | 0 | 0 | 12 | 5 | 2 | 3 |
+| components/colaborador-detalhes | 0 | 0 | 63 | 159 | 42 | 177 |
+| components/colaboradores | 0 | 0 | 10 | 12 | 2 | 4 |
+| components/dashboard | 0 | 0 | 32 | 18 | 35 | 67 |
+| components/descontos | 0 | 0 | 9 | 1 | 1 | 1 |
+| components/desligamentos | 0 | 0 | 19 | 4 | 3 | 8 |
 | components/epis | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/esocial | 0 | 0 | 22 | 5 | 4 | 11 |
+| components/esocial | 0 | 0 | 22 | 5 | 4 | 10 |
 | components/exames | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/ferias | 0 | 0 | 22 | 21 | 37 | 97 |
-| components/folha | 0 | 0 | 23 | 150 | 46 | 151 |
+| components/ferias | 0 | 0 | 22 | 21 | 37 | 96 |
+| components/folha | 0 | 0 | 23 | 150 | 46 | 150 |
 | components/forms | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/horas-extras | 0 | 0 | 10 | 1 | 0 | 0 |
-| components/layout | 0 | 1 | 15 | 17 | 34 | 9 |
-| components/lgpd | 0 | 0 | 5 | 3 | 34 | 8 |
-| components/medidas-disciplinares | 0 | 0 | 15 | 150 | 42 | 138 |
-| components/obrigacoes | 0 | 0 | 7 | 0 | 33 | 1 |
-| components/organograma | 0 | 0 | 10 | 2 | 2 | 4 |
-| components/pcs | 0 | 0 | 6 | 9 | 2 | 10 |
-| components/pesquisas | 0 | 0 | 8 | 7 | 37 | 89 |
-| components/ponto | 0 | 0 | 63 | 159 | 45 | 150 |
-| components/portal | 0 | 0 | 7 | 8 | 37 | 94 |
-| components/premiacoes | 0 | 0 | 24 | 148 | 42 | 143 |
-| components/recrutamento | 0 | 0 | 42 | 5 | 2 | 10 |
-| components/seguranca | 0 | 0 | 6 | 0 | 1 | 3 |
-| components/settings | 0 | 0 | 12 | 150 | 42 | 180 |
-| components/sst | 0 | 0 | 13 | 9 | 4 | 16 |
-| components/treinamentos | 0 | 0 | 47 | 1 | 36 | 89 |
-| components/turnos | 0 | 0 | 22 | 152 | 42 | 139 |
-| components/ui | 0 | 0 | 77 | 15 | 4 | 7 |
+| components/layout | 0 | 1 | 15 | 17 | 34 | 8 |
+| components/lgpd | 0 | 0 | 5 | 3 | 34 | 7 |
+| components/medidas-disciplinares | 0 | 0 | 15 | 150 | 42 | 137 |
+| components/obrigacoes | 0 | 0 | 7 | 0 | 33 | 0 |
+| components/organograma | 0 | 0 | 10 | 2 | 2 | 3 |
+| components/pcs | 0 | 0 | 6 | 9 | 2 | 9 |
+| components/pesquisas | 0 | 0 | 8 | 7 | 37 | 88 |
+| components/ponto | 0 | 0 | 63 | 159 | 45 | 149 |
+| components/portal | 0 | 0 | 7 | 8 | 37 | 93 |
+| components/premiacoes | 0 | 0 | 24 | 148 | 42 | 142 |
+| components/recrutamento | 0 | 0 | 42 | 5 | 2 | 9 |
+| components/seguranca | 0 | 0 | 6 | 0 | 1 | 2 |
+| components/settings | 0 | 0 | 12 | 150 | 42 | 179 |
+| components/sst | 0 | 0 | 13 | 9 | 4 | 15 |
+| components/treinamentos | 0 | 0 | 47 | 1 | 36 | 88 |
+| components/turnos | 0 | 0 | 22 | 152 | 42 | 138 |
+| components/ui | 0 | 0 | 77 | 15 | 4 | 6 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
 | constants | 0 | 0 | 6 | 0 | 0 | 0 |
-| hooks | 0 | 0 | 130 | 251 | 46 | 190 |
-| hooks/ferias | 0 | 0 | 8 | 13 | 2 | 11 |
-| integrations/supabase | 0 | 0 | 6 | 0 | 1 | 1 |
-| lib | 0 | 0 | 28 | 4 | 2 | 4 |
+| hooks | 0 | 0 | 130 | 251 | 46 | 189 |
+| hooks/ferias | 0 | 0 | 8 | 13 | 2 | 10 |
+| integrations/supabase | 0 | 0 | 6 | 0 | 1 | 0 |
+| lib | 0 | 0 | 28 | 4 | 2 | 3 |
 | mocks | 0 | 0 | 16 | 0 | 0 | 0 |
-| pages | 103 | 121 | 122 | 270 | 58 | 306 |
-| schemas | 0 | 0 | 24 | 0 | 1 | 1 |
+| pages | 103 | 121 | 122 | 270 | 58 | 305 |
+| schemas | 0 | 0 | 24 | 0 | 1 | 0 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
-| services | 0 | 0 | 87 | 0 | 47 | 205 |
+| services | 0 | 0 | 87 | 0 | 47 | 204 |
 | services/__tests__ | 0 | 3 | 0 | 0 | 0 | 0 |
-| services/tabelas | 0 | 0 | 8 | 0 | 1 | 48 |
-| services/trainingImages | 0 | 0 | 10 | 0 | 1 | 2 |
+| services/tabelas | 0 | 0 | 8 | 0 | 1 | 47 |
+| services/trainingImages | 0 | 0 | 10 | 0 | 1 | 1 |
 | types | 0 | 0 | 13 | 0 | 0 | 0 |
-| utils | 0 | 0 | 37 | 0 | 3 | 11 |
+| utils | 0 | 0 | 37 | 0 | 3 | 10 |
 | utils/importacao | 0 | 0 | 6 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -429,8 +429,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36444 nós · 82715 arestas · 3332 comunidades · grafo do commit `433c65de`
-- comunidades maiores: @tanstack/react-query (549), vitest (526), canonical_schema.sql (502), button.tsx (495), 20260831_corrected_public.sql (492), lucide-react (402), ref_node_fs (383), cn (370), contract.ts (319), useEmpresas (275), PremiacoesPage.tsx (225), services/index.ts (216)
+- 36443 nós · 82708 arestas · 3386 comunidades · grafo do commit `bd104689`
+- comunidades maiores: @tanstack/react-query (720), cn (594), card.tsx (540), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (438), ref_node_fs (391), contract.ts (284), App.tsx (274), ref_node_path (266), DashboardExecutivoPage.tsx (238), AvaliacaoPage.tsx (225)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `bd10468` fix: monitoramento do ponto passa a registrar de verdade, em vez de ser negado pela RLS (#1703)
 - 2026-12-17 `433c65d` fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)
 - 2026-12-17 `91fa354` fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)
 - 2026-12-17 `77b7fa3` fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `4694776` fix(telemetria+backup): erros de query e linhas globais voltam a ser persistidos (#1692)
 - 2026-12-17 `55a2c5e` feat(afastamentos): centraliza motivos numa constante unica (#1676)
 - 2026-12-17 `cd3a991` fix(teste): alinha a assercao de motivo ao rotulo padronizado (#1714)
-- 2026-12-17 `b104449` chore: remove 6 módulos órfãos de risco e seus testes (#1675)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 292,
+   "usado_por": 291,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -2383,7 +2383,7 @@
    "zod_schemas": 1,
    "flags": [],
    "papeis": [],
-   "usado_por": 121,
+   "usado_por": 120,
    "usado_por_modulos": [
     "components/beneficios",
     "components/clinicas",
@@ -4817,10 +4817,8 @@
     "pontoMonitorService"
    ],
    "export_default": null,
-   "linhas": 55,
-   "tabelas": [
-    "ponto_auditoria"
-   ],
+   "linhas": 53,
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],

@@ -9802,9 +9802,7 @@
    "src/utils/auditLogger.ts"
   ],
   "src/services/pontoMonitorService.ts": [
-   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
-   "src/schemas/validate.ts",
    "src/services/loggerService.ts"
   ],
   "src/services/pontoOfflineService.ts": [

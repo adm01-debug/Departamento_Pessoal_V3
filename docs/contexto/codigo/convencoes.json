@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: monitoramento do ponto passa a registrar de verdade, em vez de ser negado pela RLS (#1703)",
    "fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)",
    "fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)",
    "fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)",
-   "fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)",
-   "feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)"
+   "fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
