@@ -113,6 +113,13 @@ export const TABLE_ALLOWLIST = new Set<string>([
   // nenhum valor de PII sai daqui. Sem esta linha o deny-by-default da
   // bridge devolve 403 TABLE_NOT_CATALOGED e a tela quebra em runtime.
   "v_pii_access_suspeitos",
+  // Alertas criticos de ferias (useAlertasCriticosFerias.ts). Medido no
+  // canonico: view com security_invoker=true e SELECT so para authenticated,
+  // logo a policy de ferias/colaboradores vale para quem chama e o recorte
+  // por empresa_id vem dela -- igual a v_ferias_alerta_pagamento_d2, ja
+  // catalogada. Sem esta linha o deny-by-default devolve 403
+  // TABLE_NOT_CATALOGED e o card quebra em runtime.
+  "v_ferias_alertas_criticos",
   // Saude do sistema (painel de /admin/security). Medido no canonico: view
   // com security_invoker=true e SELECT so para authenticated -- as policies
   // das tabelas de origem valem para quem chama. Sem esta linha o
