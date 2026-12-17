@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "91fa35455c638eedb0852a15abdde79443e604f8",
+  "commit": "433c65de00de92d33170f92ab2cea07f61b21445",
   "branch": "main",
-  "data_commit": "2026-12-17T10:52:40-03:00",
+  "data_commit": "2026-12-17T11:05:30-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "433c65d",
+    "data": "2026-12-17",
+    "assunto": "fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)"
+   },
    {
     "sha": "91fa354",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "561534e",
     "data": "2026-12-15",
     "assunto": "fix(ci): regenera tableColumns.ts e destrava gen:table-columns --check (#1629)"
-   },
-   {
-    "sha": "9f6a712",
-    "data": "2026-12-15",
-    "assunto": "fix(inventario): regenera rotas.json e destrava o gate E-077 em toda PR (#1630)"
    }
   ],
-  "arquivos_mudados_7d": 560,
+  "arquivos_mudados_7d": 562,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 405
+    "mudancas": 406
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "pasta": "src/components/ui",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5314,
   "arquivos_codigo": 3018,
-  "linhas_codigo": 579798,
+  "linhas_codigo": 579863,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1320,
-   "linhas": 254393
+   "linhas": 254453
   },
   "src/constants": {
    "arquivos": 11,
@@ -1376,7 +1376,7 @@
   },
   "src/services": {
    "arquivos": 239,
-   "linhas": 50664
+   "linhas": 50669
   },
   "src/setupTests.ts": {
    "arquivos": 1,

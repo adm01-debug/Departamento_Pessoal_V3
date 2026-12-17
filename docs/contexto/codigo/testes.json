@@ -1169,12 +1169,12 @@
   {
    "arquivo": "src/components/__tests__/AuditoriaComum.test.ts",
    "tipo": "unit",
-   "linhas": 196,
+   "linhas": 249,
    "testa": [
     "src/components/premiacoes/auditoriaComum.ts",
     "src/components/premiacoes/premiacoesComum.ts"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/components/__tests__/auditoriaDerivacoes.test.ts",
@@ -9112,11 +9112,11 @@
   {
    "arquivo": "src/services/__tests__/premiacoesService.test.ts",
    "tipo": "unit",
-   "linhas": 595,
+   "linhas": 606,
    "testa": [
     "src/services/premiacoesService.ts"
    ],
-   "casos": 40
+   "casos": 41
   },
   {
    "arquivo": "src/services/__tests__/provisaoService.test.ts",

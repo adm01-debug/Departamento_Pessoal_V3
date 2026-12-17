@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `91fa35455c638eedb0852a15abdde79443e604f8` (2026-12-17T10:52:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `433c65de00de92d33170f92ab2cea07f61b21445` (2026-12-17T11:05:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5314 |
 | arquivos_codigo | 3018 |
-| linhas_codigo | 579798 |
+| linhas_codigo | 579863 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -429,13 +429,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36444 nós · 82715 arestas · 3332 comunidades · grafo do commit `91fa3545`
+- 36444 nós · 82715 arestas · 3332 comunidades · grafo do commit `433c65de`
 - comunidades maiores: @tanstack/react-query (549), vitest (526), canonical_schema.sql (502), button.tsx (495), 20260831_corrected_public.sql (492), lucide-react (402), ref_node_fs (383), cn (370), contract.ts (319), useEmpresas (275), PremiacoesPage.tsx (225), services/index.ts (216)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (55)
+- docs/qa/05-PROGRESSO.md (54)
 - .github/workflows/canonical-migrations.yml (51)
 - package.json (19)
 - scripts/automation.config.json (13)
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `433c65d` fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)
 - 2026-12-17 `91fa354` fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)
 - 2026-12-17 `77b7fa3` fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)
 - 2026-12-17 `ee70e46` fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `55a2c5e` feat(afastamentos): centraliza motivos numa constante unica (#1676)
 - 2026-12-17 `cd3a991` fix(teste): alinha a assercao de motivo ao rotulo padronizado (#1714)
 - 2026-12-17 `b104449` chore: remove 6 módulos órfãos de risco e seus testes (#1675)
-- 2026-12-17 `8adf244` feat(colaborador): centraliza estado civil numa constante unica (#1674)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

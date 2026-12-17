@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "91fa35455c638eedb0852a15abdde79443e604f8",
+  "sha": "433c65de00de92d33170f92ab2cea07f61b21445",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 13:53 UTC",
+  "generated_at": "2026-12-17 14:06 UTC",
   "files_total": 5332,
   "code_files": 4613,
-  "code_lines": 676313
+  "code_lines": 676378
  },
  "version": "1.3.2",
- "facts_hash": "cf3e43a81790673f",
+ "facts_hash": "180eda4f0d913b08",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112176,7 +112176,7 @@
   {
    "module": "src/components",
    "files": 1320,
-   "lines": 254393,
+   "lines": 254453,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -113368,7 +113368,7 @@
   {
    "module": "src/services",
    "files": 239,
-   "lines": 50664,
+   "lines": 50669,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -117180,9 +117180,6 @@
     ]
    },
    "premiacoes_auditoria": {
-    "insert": [
-     "src/services/premiacoesService.ts"
-    ],
     "select": [
      "src/services/premiacoesService.ts"
     ]
@@ -192358,6 +192355,14 @@
    },
    {
     "file": "src/components/__tests__/AuditoriaComum.test.ts",
+    "name": "mostra a justificativa da conciliação gravada pelo gatilho, não "
+   },
+   {
+    "file": "src/components/__tests__/AuditoriaComum.test.ts",
+    "name": "ainda prefere o motivo próprio da linha quando ele existe"
+   },
+   {
+    "file": "src/components/__tests__/AuditoriaComum.test.ts",
     "name": "não inventa valor quando não há campo nem citação monetária"
    },
    {
@@ -230883,6 +230888,10 @@
    {
     "file": "src/services/__tests__/premiacoesService.test.ts",
     "name": "sets status conciliado when valores match"
+   },
+   {
+    "file": "src/services/__tests__/premiacoesService.test.ts",
+    "name": "não escreve em premiacoes_auditoria pelo cliente (quem audita é o gatilho)"
    },
    {
     "file": "src/services/__tests__/premiacoesService.test.ts",
@@ -312528,12 +312537,14 @@
   },
   "src/components/__tests__/AuditoriaComum.test.ts": {
    "path": "src/components/__tests__/AuditoriaComum.test.ts",
-   "lines": 196,
+   "lines": 249,
    "is_test": true,
    "tests": [
     "auditoriaComum — normalização fiel aos dados",
     "resolve valor anterior/posterior, entidade, colaborador e responsável",
     "lida com data/entidade/valor ausentes sem inventar informação",
+    "mostra a justificativa da conciliação gravada pelo gatilho, não ",
+    "ainda prefere o motivo próprio da linha quando ele existe",
     "não inventa valor quando não há campo nem citação monetária",
     "distingue aprovação, campanha, regra e conciliação",
     "auditoriaComum — agrupamento e filtros",
@@ -335450,7 +335461,7 @@
   },
   "src/components/premiacoes/auditoriaComum.ts": {
    "path": "src/components/premiacoes/auditoriaComum.ts",
-   "lines": 594,
+   "lines": 601,
    "exports": [
     "type CategoriaAuditoriaId",
     "interface CategoriaAuditoria",
@@ -368982,7 +368993,7 @@
   },
   "src/services/premiacoesService.ts": {
    "path": "src/services/premiacoesService.ts",
-   "lines": 538,
+   "lines": 532,
    "exports": [
     "const PERIODO_SEM_DATA",
     "interface CenarioROIInput",
@@ -369039,10 +369050,6 @@
     {
      "table": "premiacoes_pagamentos",
      "op": "ref"
-    },
-    {
-     "table": "premiacoes_auditoria",
-     "op": "insert"
     },
     {
      "table": "premiacoes_auditoria",
@@ -372947,7 +372954,7 @@
   },
   "src/services/__tests__/premiacoesService.test.ts": {
    "path": "src/services/__tests__/premiacoesService.test.ts",
-   "lines": 595,
+   "lines": 606,
    "is_test": true,
    "rule_comments": [
     "* Builder mínimo com `range` que resolve uma página diferente por chamada. */"
@@ -372983,6 +372990,7 @@
     "sends notification for rejeitado status",
     "premiacoesService.reconciliarFolha",
     "sets status conciliado when valores match",
+    "não escreve em premiacoes_auditoria pelo cliente (quem audita é o gatilho)",
     "throws when fetch fails",
     "premiacoesService.listarAuditoria",
     "returns auditoria records filtradas por tenant (ids de pagamento da empresa)",
@@ -398791,10 +398799,22 @@
   }
  },
  "git": {
-  "sha": "91fa35455c638eedb0852a15abdde79443e604f8",
+  "sha": "433c65de00de92d33170f92ab2cea07f61b21445",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "433c65d",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)",
+    "files": [
+     "src/components/__tests__/AuditoriaComum.test.ts",
+     "src/components/premiacoes/auditoriaComum.ts",
+     "src/services/__tests__/premiacoesService.test.ts",
+     "src/services/premiacoesService.ts"
+    ]
+   },
    {
     "sha": "91fa354",
     "date": "2026-12-17",
@@ -399128,17 +399148,6 @@
     "files": [
      "src/services/__tests__/avaliacaoAprovacaoService.test.ts"
     ]
-   },
-   {
-    "sha": "4fda335",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(ux): porta de entrada para notificacoes e backup (#1612)",
-    "files": [
-     "src/components/__tests__/NotificationCenter.test.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/ui/notification-center.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -399169,6 +399178,22 @@
    [
     "scripts/.bundle-budget.json",
     2
+   ],
+   [
+    "src/components/__tests__/AuditoriaComum.test.ts",
+    1
+   ],
+   [
+    "src/components/premiacoes/auditoriaComum.ts",
+    1
+   ],
+   [
+    "src/services/__tests__/premiacoesService.test.ts",
+    1
+   ],
+   [
+    "src/services/premiacoesService.ts",
+    1
    ],
    [
     "src/hooks/__tests__/frescorIndicadores.test.ts",
@@ -399204,22 +399229,6 @@
    ],
    [
     "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
-    1
-   ],
-   [
-    "src/services/dominioService.ts",
-    1
-   ],
-   [
-    "supabase/functions/tabelas-dominio/colunas.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/tabelas-dominio/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/tabelas-dominio/mapas.ts",
     1
    ]
   ]

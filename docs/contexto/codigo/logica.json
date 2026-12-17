@@ -4952,7 +4952,7 @@
     "premiacoesService"
    ],
    "export_default": null,
-   "linhas": 538,
+   "linhas": 532,
    "tabelas": [
     "notificacoes",
     "premiacoes_auditoria",
