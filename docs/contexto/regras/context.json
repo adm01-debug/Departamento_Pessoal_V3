@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dbed92ae8cb40b8c38a7b751866fefac1f78ef24",
+  "sha": "ee70e468c67eecb443c62f9b9bbf5eff5689e465",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 12:40 UTC",
-  "files_total": 5328,
-  "code_files": 4609,
-  "code_lines": 675935
+  "generated_at": "2026-12-17 13:13 UTC",
+  "files_total": 5331,
+  "code_files": 4612,
+  "code_lines": 676044
  },
  "version": "1.3.2",
- "facts_hash": "c67caafe47f9293b",
+ "facts_hash": "97267c54c3445d0c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -404,7 +404,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1597,
-   ".ts": 1374,
+   ".ts": 1377,
    ".tsx": 1317,
    ".mjs": 288,
    ".js": 15,
@@ -104206,7 +104206,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 339
+    "deps_count": 340
    },
    {
     "path": "",
@@ -112176,7 +112176,7 @@
   {
    "module": "src/components",
    "files": 1320,
-   "lines": 254386,
+   "lines": 254393,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112907,8 +112907,8 @@
   },
   {
    "module": "src/mocks",
-   "files": 21,
-   "lines": 10250,
+   "files": 22,
+   "lines": 10297,
    "tables": [],
    "exports": [
     "colaboradoresMock.ts: isColaboradoresMockEnabled, MOCK_EMPRESA, getMockUserEmpresas, mockOr, isMockEmpresaId, MOCK_COLABORADORES",
@@ -112957,6 +112957,7 @@
     "src/mocks/__tests__/harnessDemoDesligado.test.ts",
     "src/mocks/__tests__/layoutMockAjustes.test.ts",
     "src/mocks/__tests__/pontoFluxoMock.test.ts",
+    "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
     "src/mocks/__tests__/pontoGeoDistribuicao.test.ts",
     "src/mocks/gestaoMock/dados.ts",
     "src/mocks/gestaoMock/esquema.ts",
@@ -114079,8 +114080,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 331,
-   "lines": 41084,
+   "files": 333,
+   "lines": 41139,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -126626,6 +126627,11 @@
     "values": "'entrada', 'saida_almoco', 'retorno_almoco', 'saida'"
    },
    {
+    "file": "supabase/functions/tabelas-dominio/mapas.ts",
+    "name": "SUPPORTED_TYPES",
+    "values": "'cbo', 'cnae', 'irrf', 'inss', 'feriados', 'rubricas'"
+   },
+   {
     "file": "supabase/functions/validar-biometria/decisaoBiometria.ts",
     "name": "StatusBiometria",
     "values": "pendente | valido | invalido"
@@ -138751,6 +138757,10 @@
    {
     "file": "supabase/functions/tabelas-dominio/index.ts",
     "text": "no-store: resposta autenticada não pode ser replayada por cache"
+   },
+   {
+    "file": "supabase/functions/tabelas-dominio/mapas.ts",
+    "text": "teste derruba o runner (Deno.getEnv sem permissão). Separando, o contrato de"
    },
    {
     "file": "supabase/functions/training-image-dispatch/index.ts",
@@ -220532,6 +220542,22 @@
     "name": "o gate mantém a vitrine fora do Vitest (e longe do banco em produção)"
    },
    {
+    "file": "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
+    "name": "mock do Fluxo de Entradas — gate ligado"
+   },
+   {
+    "file": "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
+    "name": "devolve a vitrine quando DEV e VITE_PONTO_MOCK=true"
+   },
+   {
+    "file": "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
+    "name": "devolve cópia — ordenar/filtrar não altera a constante"
+   },
+   {
+    "file": "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
+    "name": "continua desligado sem a flag, mesmo em DEV"
+   },
+   {
     "file": "src/mocks/__tests__/pontoGeoDistribuicao.test.ts",
     "name": "layoutMock · distribuição por distância da vitrine"
    },
@@ -239134,6 +239160,22 @@
    {
     "file": "supabase/functions/reabrir-folha/guardas.test.ts",
     "name": "reabertura: data de fechamento corrompida não vira passe livre"
+   },
+   {
+    "file": "supabase/functions/tabelas-dominio/colunas.test.ts",
+    "name": "feriados: colunas existem no schema real"
+   },
+   {
+    "file": "supabase/functions/tabelas-dominio/colunas.test.ts",
+    "name": "rubricas: usa natureza_rubrica, não a coluna inexistente "
+   },
+   {
+    "file": "supabase/functions/tabelas-dominio/colunas.test.ts",
+    "name": "nenhum mapa pede coluna que o banco não tem"
+   },
+   {
+    "file": "supabase/functions/tabelas-dominio/colunas.test.ts",
+    "name": "faixas_irrf e faixas_inss mantêm a ordem por id"
    },
    {
     "file": "supabase/functions/upload-certificado/certParser.test.ts",
@@ -333289,7 +333331,7 @@
   },
   "src/components/ponto/GestaoPontoAnalytics.tsx": {
    "path": "src/components/ponto/GestaoPontoAnalytics.tsx",
-   "lines": 510,
+   "lines": 517,
    "exports": [
     "function GestaoPontoAnalytics"
    ],
@@ -353241,6 +353283,17 @@
     "preenche o expediente com 24 entradas inteiras e não negativas",
     "o pico é 08:00 com 6 entradas = 25% do total",
     "o gate mantém a vitrine fora do Vitest (e longe do banco em produção)"
+   ]
+  },
+  "src/mocks/__tests__/pontoFluxoMockLigado.test.ts": {
+   "path": "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "mock do Fluxo de Entradas — gate ligado",
+    "devolve a vitrine quando DEV e VITE_PONTO_MOCK=true",
+    "devolve cópia — ordenar/filtrar não altera a constante",
+    "continua desligado sem a flag, mesmo em DEV"
    ]
   },
   "src/mocks/__tests__/pontoGeoDistribuicao.test.ts": {
@@ -390612,9 +390665,20 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/tabelas-dominio/colunas.test.ts": {
+   "path": "supabase/functions/tabelas-dominio/colunas.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "feriados: colunas existem no schema real",
+    "rubricas: usa natureza_rubrica, não a coluna inexistente ",
+    "nenhum mapa pede coluna que o banco não tem",
+    "faixas_irrf e faixas_inss mantêm a ordem por id"
+   ]
+  },
   "supabase/functions/tabelas-dominio/index.ts": {
    "path": "supabase/functions/tabelas-dominio/index.ts",
-   "lines": 219,
+   "lines": 186,
    "dyn_from": 1,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -390647,6 +390711,27 @@
     "string"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/tabelas-dominio/mapas.ts": {
+   "path": "supabase/functions/tabelas-dominio/mapas.ts",
+   "lines": 47,
+   "exports": [
+    "const SUPPORTED_TYPES",
+    "type DomainType",
+    "const TABLE_MAP",
+    "const COLUMNS_MAP",
+    "const ORDER_MAP"
+   ],
+   "enums": [
+    {
+     "name": "SUPPORTED_TYPES",
+     "values": "'cbo', 'cnae', 'irrf', 'inss', 'feriados', 'rubricas'"
+    }
+   ],
+   "rule_comments": [
+    "teste derruba o runner (Deno.getEnv sem permissão). Separando, o contrato de"
+   ],
+   "doc": "Mapas de acesso às tabelas de domínio (tipo → tabela, colunas, ordenação). Ficam fora do `index.ts` porque ele chama `serve()` no topo: importá-lo num teste derruba o runner (Deno.getEnv sem permissão). Separando, o contrato de nomes de coluna vira testável."
   },
   "supabase/functions/training-image-dispatch/index.ts": {
    "path": "supabase/functions/training-image-dispatch/index.ts",
@@ -398531,10 +398616,24 @@
   }
  },
  "git": {
-  "sha": "dbed92ae8cb40b8c38a7b751866fefac1f78ef24",
+  "sha": "ee70e468c67eecb443c62f9b9bbf5eff5689e465",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "ee70e46",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)",
+    "files": [
+     "src/components/ponto/GestaoPontoAnalytics.tsx",
+     "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
+     "src/services/dominioService.ts",
+     "supabase/functions/tabelas-dominio/colunas.test.ts",
+     "supabase/functions/tabelas-dominio/index.ts",
+     "supabase/functions/tabelas-dominio/mapas.ts"
+    ]
+   },
    {
     "sha": "dbed92a",
     "date": "2026-12-17",
@@ -398862,29 +398961,19 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "8b70977",
-    "date": "2026-12-14",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the radix-ui group with 19 updates (#1593)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "package.json",
-    5
-   ],
-   [
-    "package-lock.json",
     4
    ],
    [
     "supabase/functions/external-db-bridge/tableCatalog.ts",
+    3
+   ],
+   [
+    "package-lock.json",
     3
    ],
    [
@@ -398908,6 +398997,30 @@
     2
    ],
    [
+    "src/components/ponto/GestaoPontoAnalytics.tsx",
+    1
+   ],
+   [
+    "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
+    1
+   ],
+   [
+    "src/services/dominioService.ts",
+    1
+   ],
+   [
+    "supabase/functions/tabelas-dominio/colunas.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/tabelas-dominio/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/tabelas-dominio/mapas.ts",
+    1
+   ],
+   [
     "src/components/__tests__/FeriasAlertasCriticosCard.test.tsx",
     1
    ],
@@ -398929,30 +399042,6 @@
    ],
    [
     "src/components/auditoria/AtividadeUsuarioPanel.tsx",
-    1
-   ],
-   [
-    "src/components/auditoria/__tests__/AtividadeUsuarioPanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/auditoria/atividadeUsuario.ts",
-    1
-   ],
-   [
-    "src/pages/AuditoriaPage.tsx",
-    1
-   ],
-   [
-    "src/components/seguranca/SelosIntegridadePanel.tsx",
-    1
-   ],
-   [
-    "src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/seguranca/selosIntegridade.ts",
     1
    ]
   ]

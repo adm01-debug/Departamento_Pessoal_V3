@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbed92ae8cb40b8c38a7b751866fefac1f78ef24",
+  "commit": "ee70e468c67eecb443c62f9b9bbf5eff5689e465",
   "branch": "main",
-  "data_commit": "2026-12-17T09:39:19-03:00",
+  "data_commit": "2026-12-17T10:12:38-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ee70e46",
+    "data": "2026-12-17",
+    "assunto": "fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)"
+   },
    {
     "sha": "dbed92a",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "bab0314",
     "data": "2026-12-14",
     "assunto": "chore(auditoria): mede de novo os itens do backlog e corrige as situacoes (#1615)"
-   },
-   {
-    "sha": "91a306f",
-    "data": "2026-12-14",
-    "assunto": "chore(deps): bump the minor-patch group with 10 updates (#1610)"
    }
   ],
-  "arquivos_mudados_7d": 549,
+  "arquivos_mudados_7d": 554,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5310,
-  "arquivos_codigo": 3014,
-  "linhas_codigo": 579420,
+  "arquivos_total": 5313,
+  "arquivos_codigo": 3017,
+  "linhas_codigo": 579529,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1172,
+  "testes": 1174,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 453
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1320,
-   "linhas": 254386
+   "linhas": 254393
   },
   "src/constants": {
    "arquivos": 11,
@@ -1359,8 +1359,8 @@
    "linhas": 262
   },
   "src/mocks": {
-   "arquivos": 21,
-   "linhas": 10250
+   "arquivos": 22,
+   "linhas": 10297
   },
   "src/pages": {
    "arquivos": 188,
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 331,
-   "linhas": 41084
+   "arquivos": 333,
+   "linhas": 41139
   },
   "supabase/tests": {
    "arquivos": 3,

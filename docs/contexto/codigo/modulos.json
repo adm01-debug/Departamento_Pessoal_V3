@@ -5623,7 +5623,7 @@
    "modulo": "components/ponto",
    "arquivos": 63,
    "testes": 6,
-   "linhas": 15424,
+   "linhas": 15431,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10504,7 +10504,7 @@
   {
    "modulo": "mocks",
    "arquivos": 16,
-   "testes": 5,
+   "testes": 6,
    "linhas": 9903,
    "itens_menu": [],
    "telas": [],

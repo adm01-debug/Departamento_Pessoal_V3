@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1172,
+ "total": 1174,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 4,
-  "unit": 1123
+  "unit": 1125
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 962
+   "arquivos": 963
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 143
+   "arquivos": 144
   },
   {
    "padrao": "e2e/",
@@ -7491,6 +7491,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/mocks/pontoFluxoMock.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/mocks/__tests__/pontoGeoDistribuicao.test.ts",
    "tipo": "unit",
    "linhas": 68,
@@ -10809,6 +10818,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/tabelas-dominio/colunas.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "supabase/functions/tabelas-dominio/mapas.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/upload-certificado/certParser.test.ts",
    "tipo": "unit",
    "linhas": 29,
@@ -11627,7 +11645,7 @@
   "src/mocks/layoutMock/dados.ts": 2,
   "src/mocks/layoutMock/index.ts": 1,
   "src/mocks/pontoAuditoriaMock.ts": 1,
-  "src/mocks/pontoFluxoMock.ts": 1,
+  "src/mocks/pontoFluxoMock.ts": 2,
   "src/mocks/pontoGeoMock.ts": 2,
   "src/pages/AdminAgendamentoExamesPage.tsx": 1,
   "src/pages/AdminExtintoresPage.tsx": 1,
@@ -11951,6 +11969,7 @@
   "supabase/functions/processar-ponto/logica.ts": 2,
   "supabase/functions/processar-ponto/tetoBancoHoras.ts": 1,
   "supabase/functions/reabrir-folha/guardaReabertura.ts": 1,
+  "supabase/functions/tabelas-dominio/mapas.ts": 1,
   "supabase/functions/upload-certificado/certParser.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1,
   "supabase/functions/upload-certificado/duplicata.ts": 1,
@@ -12075,7 +12094,6 @@
    "process-document-ocr",
    "relatorio",
    "sincronizar-bitrix",
-   "tabelas-dominio",
    "training-image-dispatch",
    "training-image-generate",
    "webpush-key",

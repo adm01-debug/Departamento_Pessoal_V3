@@ -4081,7 +4081,8 @@
    "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/types.ts",
    "src/lib/motionMode.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/mocks/pontoFluxoMock.ts"
   ],
   "src/components/ponto/GestaoRegistrosPonto.tsx": [
    "src/components/ponto/GestaoPontoAnalytics.tsx",
@@ -10916,7 +10917,8 @@
    "supabase/functions/_shared/cache.ts",
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
-   "supabase/functions/_shared/rateLimit.ts"
+   "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/tabelas-dominio/mapas.ts"
   ],
   "supabase/functions/training-image-dispatch/index.ts": [
    "supabase/functions/_shared/contract.ts",

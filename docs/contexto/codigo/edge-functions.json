@@ -2925,8 +2925,8 @@
   {
    "nome": "tabelas-dominio",
    "entrada": "supabase/functions/tabelas-dominio/index.ts",
-   "arquivos": 1,
-   "linhas": 219,
+   "arquivos": 2,
+   "linhas": 233,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2952,7 +2952,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "training-image-dispatch",

@@ -22,8 +22,8 @@
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (962)",
-   "co-localizado (*.test) (143)",
+   "co-localizado (__tests__) (963)",
+   "co-localizado (*.test) (144)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)",
    "feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)",
    "feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)",
    "feat(segurança): painel de selos de integridade na aba Políticas RLS (#1683)",
-   "feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)",
-   "feat(segurança): retrato de saúde do sistema na aba Visão Geral (#1685)"
+   "feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

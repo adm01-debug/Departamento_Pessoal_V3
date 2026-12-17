@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1844,
- "arestas": 8350,
+ "nos": 1845,
+ "arestas": 8352,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -207,7 +207,6 @@
   "src/hooks/useActionStateHelper.ts",
   "src/integrations/supabase/index.ts",
   "src/lib/tracedService.ts",
-  "src/mocks/pontoFluxoMock.ts",
   "src/services/cnabLayoutService.ts",
   "src/services/dominioAlterdataService.ts",
   "src/services/dominioService.ts",
