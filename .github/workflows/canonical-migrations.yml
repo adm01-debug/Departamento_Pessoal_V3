@@ -651,6 +651,8 @@ jobs:
                       20261215090000_colaboradores_publicos_view.sql \
                       20261215093000_status_checks_lote1.sql \
                       20261215110000_promo_eventos_kit_0155.sql \
+                      20261215130000_canal_mensagem_zapp.sql \
+                      20261215131000_canal_mensagem_rpc.sql \
                       20261215140000_comissao_percentual_parametro.sql \
                       20261215150000_colaborador_cargo_e_ferias_eventos.sql \
                       20261215160000_refresh_passivo_revoke_api.sql \
