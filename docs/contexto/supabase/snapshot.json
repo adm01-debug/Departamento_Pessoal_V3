@@ -114551,10 +114551,6 @@
               "hits": 1
             },
             {
-              "file": "src/services/folha/provisoesService.ts",
-              "hits": 1
-            },
-            {
               "file": "src/services/folhaPagamentoService.ts",
               "hits": 1
             },
@@ -114567,7 +114563,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],

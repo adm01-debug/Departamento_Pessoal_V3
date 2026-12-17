@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 09:15 UTC
+
+- **functions** alterado (1): `public.rpc_colaboradores_rh(_empresa_id uuid)`
+
 ## 2026-12-15 17:28 UTC
 
 - **functions** alterado (5): `public._purge_audit_log_internal(_dias integer)`, `public.enforce_log_retention()`, `public.maintenance_archive_old_audit(_days integer, _batch integer)`, `public.purge_pii_access_logs(p_dias integer)`, `public.refresh_passivo_trabalhista()`
