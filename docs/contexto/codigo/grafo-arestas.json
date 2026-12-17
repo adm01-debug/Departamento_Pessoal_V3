@@ -225,15 +225,10 @@
    "src/calculators/trabalhista-base.ts",
    "src/lib/money.ts"
   ],
-  "src/calculators/folhaCompleta.ts": [
-   "src/calculators/beneficios.ts",
-   "src/calculators/impostos.ts"
-  ],
   "src/calculators/impostos.ts": [
    "src/calculators/tabelas.ts"
   ],
   "src/calculators/index.ts": [
-   "src/calculators/adicionalNoturno.ts",
    "src/calculators/trabalhistas.ts"
   ],
   "src/calculators/rescisao.ts": [
@@ -1463,6 +1458,7 @@
   ],
   "src/components/colaborador-detalhes/DadosPessoaisTab.tsx": [
    "src/components/ui/card.tsx",
+   "src/constants/estadosCivis.ts",
    "src/hooks/usePiiMask.ts",
    "src/services/piiAccessLogService.ts",
    "src/types/entities.ts"
@@ -1718,12 +1714,14 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/status-badge.tsx",
+   "src/components/ui/timelineReveal.ts",
    "src/hooks/useColaboradorDetalhes.ts",
    "src/hooks/useColaboradorLotacao.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useTabelasReferencia.ts",
    "src/hooks/useVinculos.ts",
+   "src/lib/motionMode.ts",
    "src/services/cargoService.ts",
    "src/services/index.ts",
    "src/services/localTrabalhoService.ts"
@@ -2922,15 +2920,6 @@
    "src/types/entities.ts",
    "src/utils/feriasPDF.ts"
   ],
-  "src/components/ferias/FeriasSaldoReport.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/progress.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/table.tsx",
-   "src/hooks/index.ts"
-  ],
   "src/components/ferias/FeriasTable.tsx": [
    "src/components/ferias/FeriasActions.tsx",
    "src/components/ferias/FeriasAuditTimeline.tsx",
@@ -2976,7 +2965,6 @@
    "src/components/ferias/FeriasReconciliacaoCard.tsx",
    "src/components/ferias/FeriasReconciliacaoHistoricoCard.tsx",
    "src/components/ferias/FeriasRelatorioDialog.tsx",
-   "src/components/ferias/FeriasSaldoReport.tsx",
    "src/components/ferias/FeriasTable.tsx",
    "src/components/ferias/FeriasWorkflowStepper.tsx",
    "src/components/ferias/GerenciamentoPeriodos.tsx"
@@ -7568,6 +7556,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
+   "src/constants/estadosCivis.ts",
    "src/contexts/index.ts",
    "src/hooks/index.ts",
    "src/hooks/useCargos.ts",
@@ -9163,6 +9152,7 @@
    "src/utils/dateLocal.ts"
   ],
   "src/pages/colaboradorFormSchema.ts": [
+   "src/constants/estadosCivis.ts",
    "src/lib/documentos.ts"
   ],
   "src/pages/folhaResumo.ts": [
@@ -9241,6 +9231,7 @@
   ],
   "src/schemas/colaborador.ts": [
    "src/calculators/tabelas.ts",
+   "src/constants/estadosCivis.ts",
    "src/lib/documentos.ts",
    "src/lib/regrasTrabalhistas.ts",
    "src/schemas/common.ts"
@@ -9369,12 +9360,6 @@
   "src/services/authService.ts": [
    "src/integrations/supabase/client.ts",
    "src/utils/passwordPolicy.ts"
-  ],
-  "src/services/automacaoService.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/services/notificacoesService.ts",
-   "src/services/whatsappService.ts",
-   "src/utils/dateLocal.ts"
   ],
   "src/services/avaliacaoService.ts": [
    "src/components/avaliacao/escritaOperacional.ts",
@@ -9612,9 +9597,6 @@
    "src/utils/folha/pontoIntegracaoUtils.ts",
    "src/utils/folhaCalc.ts",
    "src/utils/safeError.ts"
-  ],
-  "src/services/folha/provisoesService.ts": [
-   "src/integrations/supabase/client.ts"
   ],
   "src/services/folhaPagamentoService.ts": [
    "src/integrations/supabase/client.ts",

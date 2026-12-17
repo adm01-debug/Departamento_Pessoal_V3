@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 235,
+ "total": 232,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,8 +9,8 @@
   "providers": 1,
   "python": 5,
   "schemas": 30,
-  "services": 116,
-  "utils": 47
+  "services": 114,
+  "utils": 46
  },
  "arquivos": [
   {
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 289,
+   "usado_por": 287,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -967,10 +967,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_modulos": [
     "components/avaliacao",
     "components/banco-horas",
+    "components/colaborador-detalhes",
     "components/colaboradores",
     "components/dashboard",
     "components/desligamentos",
@@ -1559,7 +1560,7 @@
     "colaboradorSchema"
    ],
    "export_default": null,
-   "linhas": 88,
+   "linhas": 89,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2621,31 +2622,6 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/services/automacaoService.ts",
-   "camada": "services",
-   "exports": [
-    "automacaoService"
-   ],
-   "export_default": null,
-   "linhas": 131,
-   "tabelas": [
-    "asos",
-    "periodos_experiencia",
-    "v_colaboradores_pii_projetada"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
   },
   {
    "arquivo": "src/services/avaliacaoService.ts",
@@ -4049,34 +4025,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/services/folha/provisoesService.ts",
-   "camada": "services",
-   "exports": [
-    "ALIQUOTA_ENCARGOS_PROVISAO",
-    "ProvisaoCalculada",
-    "calcularProvisaoColaborador",
-    "provisoesService"
-   ],
-   "export_default": null,
-   "linhas": 89,
-   "tabelas": [
-    "provisoes_folha"
-   ],
-   "rpcs": [
-    "rpc_colaboradores_rh"
-   ],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
-  },
-  {
    "arquivo": "src/services/folhaPagamentoService.ts",
    "camada": "services",
    "exports": [
@@ -4616,11 +4564,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/ponto",
-    "hooks",
-    "services"
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -6362,7 +6309,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/integracoes",
     "services"
@@ -6598,30 +6545,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/utils/cursorPagination.ts",
-   "camada": "utils",
-   "exports": [
-    "CursorFilter",
-    "cursorToFilter",
-    "decodeCursor",
-    "encodeCursor"
-   ],
-   "export_default": null,
-   "linhas": 78,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
-  },
-  {
    "arquivo": "src/utils/dateLocal.ts",
    "camada": "utils",
    "exports": [
@@ -6643,7 +6566,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 85,
+   "usado_por": 84,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -6670,7 +6593,7 @@
     "utils",
     "utils/importacao"
    ],
-   "coberto_por_testes": 12,
+   "coberto_por_testes": 11,
    "orfao": false
   },
   {

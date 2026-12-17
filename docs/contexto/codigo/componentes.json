@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 758,
+ "total": 757,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -1859,7 +1859,7 @@
     "DadosPessoaisTab"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 100,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "usePiiMask"
@@ -2662,7 +2662,7 @@
     "TrabalhoHierarquiaTab"
    ],
    "export_default": null,
-   "linhas": 795,
+   "linhas": 796,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCentrosCusto",
@@ -2670,6 +2670,7 @@
     "useEmpresas",
     "useLotacaoPrincipal",
     "useLotacoesCatalogo",
+    "useMovimentoReduzido",
     "usePermissions",
     "useTimes",
     "useVinculosColaborador"
@@ -4293,22 +4294,6 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/ferias/FeriasSaldoReport.tsx",
-   "exports": [
-    "FeriasSaldoReport"
-   ],
-   "export_default": null,
-   "linhas": 86,
-   "dominio": "components/ferias",
-   "hooks_locais": [
-    "useColaboradores"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
    "orfao": false
   },
   {
@@ -9093,7 +9078,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 273,
+   "usado_por": 272,
    "orfao": false
   },
   {
@@ -9143,7 +9128,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 329,
+   "usado_por": 328,
    "orfao": false
   },
   {
@@ -9625,7 +9610,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -9671,7 +9656,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -9772,7 +9757,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -9910,7 +9895,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 138,
+   "usado_por": 137,
    "orfao": false
   },
   {
@@ -10841,7 +10826,7 @@
     "ColaboradorFormPage"
    ],
    "export_default": "ColaboradorFormPage",
-   "linhas": 548,
+   "linhas": 542,
    "dominio": "pages",
    "hooks_locais": [
     "useCargos",

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e0e1c8a0645f816a9d2a88e0d2fb924941d069d3",
+  "commit": "b10444969a76c6ddff11d9a512fff7d23b341cd8",
   "branch": "main",
-  "data_commit": "2026-12-17T02:25:14-03:00",
+  "data_commit": "2026-12-17T05:39:56-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b104449",
+    "data": "2026-12-17",
+    "assunto": "chore: remove 6 módulos órfãos de risco e seus testes (#1675)"
+   },
+   {
+    "sha": "8adf244",
+    "data": "2026-12-17",
+    "assunto": "feat(colaborador): centraliza estado civil numa constante unica (#1674)"
+   },
+   {
+    "sha": "79bdad8",
+    "data": "2026-12-17",
+    "assunto": "feat(timeline): liga o Histórico Profissional ao ritmo único de ui/timelineReveal (#1668)"
+   },
    {
     "sha": "e0e1c8a",
     "data": "2026-12-17",
@@ -116,28 +131,13 @@
     "sha": "290d308",
     "data": "2026-12-14",
     "assunto": "ci(security): scorecard duplicado sai do job obrigatorio (etapa 297) (#1558)"
-   },
-   {
-    "sha": "1b6f0c2",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): notificador fecha a issue quando volta a passar e ignora cancelamento superado (#1565)"
-   },
-   {
-    "sha": "c9c452e",
-    "data": "2026-12-14",
-    "assunto": "feat: liga geração de eventos de SST (S-2210/S-2220) na Central eSocial (#1577)"
-   },
-   {
-    "sha": "56dd451",
-    "data": "2026-12-14",
-    "assunto": "feat(lgpd): tela da retencao automatica do log de auditoria (#1575)"
    }
   ],
-  "arquivos_mudados_7d": 498,
+  "arquivos_mudados_7d": 517,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 400
+    "mudancas": 402
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 126
+    "mudancas": 127
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 115
+    "mudancas": 117
    },
    {
     "pasta": "src/components/ui",
@@ -176,12 +176,12 @@
     "mudancas": 75
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "src/components/treinamentos",
     "mudancas": 68
    },
    {
-    "pasta": "src/components/treinamentos",
-    "mudancas": 68
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 65
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 65
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -223,10 +223,6 @@
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 7
    },
    {
@@ -254,7 +250,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/RubricasPage.tsx",
+    "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 6
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 5
+   },
+   {
+    "arquivo": "src/pages/RubricasPage.tsx",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5299,
-  "arquivos_codigo": 3005,
-  "linhas_codigo": 578243,
+  "arquivos_total": 5290,
+  "arquivos_codigo": 2996,
+  "linhas_codigo": 577156,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 99,
-  "componentes": 758,
+  "componentes": 757,
   "hooks": 155,
   "edge_functions": 78,
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1168,
+  "testes": 1164,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 451
@@ -1323,16 +1323,16 @@
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 29,
-   "linhas": 2895
+   "arquivos": 25,
+   "linhas": 2478
   },
   "src/components": {
-   "arquivos": 1309,
-   "linhas": 252797
+   "arquivos": 1308,
+   "linhas": 252820
   },
   "src/constants": {
-   "arquivos": 7,
-   "linhas": 803
+   "arquivos": 9,
+   "linhas": 889
   },
   "src/contexts": {
    "arquivos": 7,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64778
+   "linhas": 64773
   },
   "src/providers": {
    "arquivos": 6,
@@ -1372,11 +1372,11 @@
   },
   "src/schemas": {
    "arquivos": 43,
-   "linhas": 10598
+   "linhas": 10599
   },
   "src/services": {
-   "arquivos": 243,
-   "linhas": 51196
+   "arquivos": 239,
+   "linhas": 50633
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1395,8 +1395,8 @@
    "linhas": 1054
   },
   "src/utils": {
-   "arquivos": 94,
-   "linhas": 11946
+   "arquivos": 92,
+   "linhas": 11734
   },
   "stylelint.config.js": {
    "arquivos": 1,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e0e1c8a0645f816a9d2a88e0d2fb924941d069d3",
+  "sha": "b10444969a76c6ddff11d9a512fff7d23b341cd8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 06:40 UTC",
-  "files_total": 5317,
-  "code_files": 4600,
-  "code_lines": 674758
+  "generated_at": "2026-12-17 08:42 UTC",
+  "files_total": 5308,
+  "code_files": 4591,
+  "code_lines": 673671
  },
  "version": "1.3.2",
- "facts_hash": "26618dcdd170e93f",
+ "facts_hash": "d792193e2808b548",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -404,8 +404,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1597,
-   ".ts": 1373,
-   ".tsx": 1309,
+   ".ts": 1365,
+   ".tsx": 1308,
    ".mjs": 288,
    ".js": 15,
    ".cjs": 12,
@@ -96139,7 +96139,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 56
+    "deps_count": 57
    },
    {
     "path": "",
@@ -97101,7 +97101,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 336
+    "deps_count": 337
    },
    {
     "path": "",
@@ -97324,7 +97324,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 259
+    "deps_count": 260
    },
    {
     "path": "",
@@ -97540,7 +97540,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 187
+    "deps_count": 188
    },
    {
     "path": "",
@@ -98378,7 +98378,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 342
+    "deps_count": 345
    },
    {
     "path": "",
@@ -98573,7 +98573,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 246
+    "deps_count": 247
    },
    {
     "path": "",
@@ -98605,7 +98605,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -99142,7 +99142,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 164
+    "deps_count": 165
    },
    {
     "path": "",
@@ -99427,7 +99427,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "",
@@ -99664,7 +99664,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 155
+    "deps_count": 156
    },
    {
     "path": "",
@@ -100126,7 +100126,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 236
+    "deps_count": 237
    },
    {
     "path": "",
@@ -100267,7 +100267,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 178
+    "deps_count": 179
    },
    {
     "path": "",
@@ -100460,7 +100460,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 235
+    "deps_count": 236
    },
    {
     "path": "",
@@ -100646,7 +100646,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 198
+    "deps_count": 199
    },
    {
     "path": "",
@@ -101056,7 +101056,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 241
+    "deps_count": 242
    },
    {
     "path": "",
@@ -101249,7 +101249,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 229
+    "deps_count": 230
    },
    {
     "path": "",
@@ -101286,8 +101286,6 @@
     "file": "src/pages/FeriasPage.tsx",
     "component": "FeriasPage",
     "tables_transitive": [
-     "admissao_tokens",
-     "admissoes",
      "afastamentos",
      "auditoria",
      "banco_horas",
@@ -101316,7 +101314,6 @@
      "dependentes",
      "despesas",
      "despesas_aprovacoes_log",
-     "documentos",
      "documentos_afastamento",
      "empresas",
      "epis",
@@ -101367,9 +101364,6 @@
      "recibos_ferias",
      "registros_ponto",
      "solicitacoes_hora_extra",
-     "sst_cat",
-     "sst_exposicao_riscos",
-     "sst_incidentes",
      "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -101434,7 +101428,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 261
+    "deps_count": 221
    },
    {
     "path": "",
@@ -101464,7 +101458,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "",
@@ -101604,7 +101598,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 168
+    "deps_count": 169
    },
    {
     "path": "",
@@ -101711,7 +101705,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 201
+    "deps_count": 200
    },
    {
     "path": "",
@@ -101769,7 +101763,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 132
+    "deps_count": 131
    },
    {
     "path": "",
@@ -101895,7 +101889,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -102305,7 +102299,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 249
+    "deps_count": 250
    },
    {
     "path": "",
@@ -102750,7 +102744,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 258
+    "deps_count": 259
    },
    {
     "path": "",
@@ -102941,7 +102935,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 234
+    "deps_count": 235
    },
    {
     "path": "",
@@ -103491,7 +103485,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 235
+    "deps_count": 236
    },
    {
     "path": "",
@@ -104209,7 +104203,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 338
+    "deps_count": 339
    },
    {
     "path": "",
@@ -104880,7 +104874,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 168
+    "deps_count": 169
    },
    {
     "path": "",
@@ -106183,7 +106177,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 307
+    "deps_count": 308
    },
    {
     "path": "",
@@ -110268,7 +110262,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1309,
+  "components_count": 1308,
   "hooks": [
    {
     "name": "useContacts",
@@ -112109,14 +112103,12 @@
   },
   {
    "module": "src/calculators",
-   "files": 29,
-   "lines": 2895,
+   "files": 25,
+   "lines": 2478,
    "tables": [],
    "exports": [
-    "adicionalNoturno.ts: HORA_NOTURNA_INICIO_MIN, HORA_NOTURNA_FIM_MIN, FATOR_HORA_REDUZIDA, horaParaMinutos, minutosNoturnos, ResultadoAdicionalNoturno",
     "auditHelper.ts: serializarCanonico, signCalculation, auditCalculation, verifyCalculationIntegrity",
     "beneficios.ts: ParamsDecimo13, calcularDecimo13, calcularFerias, calcularHorasExtrasComDsr, calcularDSR, calcularAdicionalNoturno",
-    "folhaCompleta.ts: ParamsFolhaCompleta, calcularFolhaCompleta, calcularSalarioLiquido",
     "impostos.ts: calcularINSS, calcularIRRF, calcularFGTS",
     "rescisao.ts: TipoRescisao, calcularRescisao, calcularSeguroDesemprego, calcularEncargos, calcularProRata, calcularPLR",
     "tabelas.ts: SALARIO_MINIMO_2026, FAIXAS_INSS_2026, TETO_INSS_2026, FAIXAS_INSS_2025, TETO_INSS_2025, INSS_POR_ANO",
@@ -112124,11 +112116,11 @@
    ],
    "docs": [
     "beneficios.ts: Cálculos de benefícios e adicionais QA 186: saíram daqui as cópias de regra sem consumidor. Onde cada uma roda: salário-família -> `calculoLoteService.ts:437` (dependente com `para_salario_familia`); banco de horas -> `bancoHorasService.ts`; consignado -> `useMargemConsignavel` + `MARGEM_CONSIGNAVEL …",
-    "folhaCompleta.ts: Cálculo completo de folha e salário líquido",
     "impostos.ts: Cálculos base: INSS, IRRF, FGTS",
     "rescisao.ts: Cálculos de rescisão, provisões e encargos QA 185: as cópias de regra de rescisão saíram daqui — quem roda de verdade: multa FGTS 40%/20%, aviso indenizado e multa do art. 477 -> `calcularRescisao` em `@/utils/rescisaoCalc` (motor único, campos `multaFGTS`/`avisoIndenizado`/ `multa477`); provisões d …",
     "tabelas.ts: Tabelas e constantes trabalhistas 2026",
-    "trabalhista-base.ts: Cálculos base para Verbas Trabalhistas Complementares: Horas Extras, DSR, 13º Salário Etapa 116: provento de folha arredonda half-up pela pol?tica ?nica (docs/agentes/arredondamento.md). Antes esta base truncava, e a mesma hora extra fechava diferente do motor da folha."
+    "trabalhista-base.ts: Cálculos base para Verbas Trabalhistas Complementares: Horas Extras, DSR, 13º Salário Etapa 116: provento de folha arredonda half-up pela pol?tica ?nica (docs/agentes/arredondamento.md). Antes esta base truncava, e a mesma hora extra fechava diferente do motor da folha.",
+    "trabalhistas.ts: @fileoverview Barrel re-export — mantém compatibilidade com imports existentes. Módulos movidos para arquivos separados dentro de src/calculators/"
    ],
    "deps": [
     "node:fs",
@@ -112141,17 +112133,14 @@
     "supabase/functions"
    ],
    "file_list": [
-    "src/calculators/adicionalNoturno.ts",
     "src/calculators/auditHelper.ts",
     "src/calculators/beneficios.ts",
-    "src/calculators/folhaCompleta.ts",
     "src/calculators/impostos.ts",
     "src/calculators/index.ts",
     "src/calculators/rescisao.ts",
     "src/calculators/tabelas.ts",
     "src/calculators/trabalhista-base.ts",
     "src/calculators/trabalhistas.ts",
-    "src/calculators/__tests__/adicionalNoturno.test.ts",
     "src/calculators/__tests__/auditHelper.test.ts",
     "src/calculators/__tests__/barrel-beneficios.test.ts",
     "src/calculators/__tests__/beneficios.test.ts",
@@ -112159,7 +112148,6 @@
     "src/calculators/__tests__/dsr-unificado-346.test.ts",
     "src/calculators/__tests__/ferias-dobra-137.test.ts",
     "src/calculators/__tests__/ferias-paridade-115.test.ts",
-    "src/calculators/__tests__/folhaCompleta.test.ts",
     "src/calculators/__tests__/impostos-falha-fechada-111.test.ts",
     "src/calculators/__tests__/impostos.test.ts",
     "src/calculators/__tests__/noturno-horas-extras-134.test.ts",
@@ -112174,8 +112162,8 @@
   },
   {
    "module": "src/components",
-   "files": 1309,
-   "lines": 252797,
+   "files": 1308,
+   "lines": 252820,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -112412,16 +112400,18 @@
   },
   {
    "module": "src/constants",
-   "files": 7,
-   "lines": 803,
+   "files": 9,
+   "lines": 889,
    "tables": [],
    "exports": [
+    "estadosCivis.ts: ESTADOS_CIVIS, EstadoCivil, ESTADOS_CIVIS_VALORES, ESTADOS_CIVIS_OPCOES, rotuloEstadoCivil",
     "regimes.ts: RegimeTributario, RegimeInfo, REGIMES_TRIBUTARIOS, REGIMES_OPTIONS, getRegimeInfo",
     "rubricas.ts: TipoRubrica, RubricaPadrao, RUBRICAS_PADRAO",
     "tooltips.ts: dashboardTooltips",
     "workflow-status.ts: FERIAS_STATUS, FeriasStatus, FERIAS_STATUS_LABELS, CICLO_AVALIACAO_STATUS, CicloAvaliacaoStatus, CICLO_AVALIACAO_TIPO"
    ],
    "docs": [
+    "estadosCivis.ts: Estado civil — fonte única de valores e rótulos. Antes desta constante a mesma lista vivia em quatro lugares e já divergia: `colaboradorFormSchema.ts:27` e `schemas/colaborador.ts:35` repetiam o enum, `ColaboradorFormPage.tsx:299` repetia os rótulos e `colaborador-detalhes/DadosPessoaisTab.tsx:10` m …",
     "regimes.ts: Constantes e helpers para regimes tributários brasileiros. Fonte legal: - Simples Nacional: LC 123/2006 (alíquotas variáveis por faixa de receita) - Lucro Presumido: Lei 9.249/1995 - Lucro Real: Lei 8.981/1995 - MEI: LC 128/2008 Para encargos patronais sobre folha: - Simples Nacional: CPP normalment …",
     "rubricas.ts: Rubricas padrão de folha de pagamento (conforme eSocial). Centralizado para sincronizar Frontend, Backend e Migrations.",
     "tooltips.ts: Textos de todos os tooltips informativos do dashboard, centralizados para facilitar manutenção/tradução.",
@@ -112429,14 +112419,17 @@
     "workflow-status.test.ts: @fileoverview Testes de sanidade — garantem que as constantes de workflow-status permanecem sincronizadas com os CHECK constraints do banco (Melhoria #19). Se um valor for adicionado/removido aqui sem migração SQL correspondente, este teste passará mas o INSERT falhará em runtime — por isso os teste …"
    ],
    "deps": [
-    "vitest"
+    "vitest",
+    "zod"
    ],
    "imports_modules": [],
    "file_list": [
+    "src/constants/estadosCivis.ts",
     "src/constants/regimes.ts",
     "src/constants/rubricas.ts",
     "src/constants/tooltips.ts",
     "src/constants/workflow-status.ts",
+    "src/constants/__tests__/estadosCivis.test.ts",
     "src/constants/__tests__/regimes.test.ts",
     "src/constants/__tests__/rubricas.test.ts",
     "src/constants/__tests__/workflow-status.test.ts"
@@ -112958,7 +112951,7 @@
   {
    "module": "src/pages",
    "files": 188,
-   "lines": 64778,
+   "lines": 64773,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -113116,6 +113109,7 @@
    "imports_modules": [
     "src/assets",
     "src/components",
+    "src/constants",
     "src/contexts",
     "src/hooks",
     "src/integrations",
@@ -113249,7 +113243,7 @@
   {
    "module": "src/schemas",
    "files": 43,
-   "lines": 10598,
+   "lines": 10599,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -113351,8 +113345,8 @@
   },
   {
    "module": "src/services",
-   "files": 243,
-   "lines": 51196,
+   "files": 239,
+   "lines": 50633,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113518,7 +113512,6 @@
     "profiles",
     "promocoes",
     "prorrogacoes_afastamento",
-    "provisoes_folha",
     "provisoes_mensais",
     "push_subscriptions",
     "rate_limit_logs",
@@ -113593,7 +113586,6 @@
     "auditoriaAdmissoesService.ts: TABELAS_TRILHA_ADMISSAO, statusDoEvento, detalheDoEvento, mapearEvento, listarTrilhaAdmissoes",
     "auditoriaService.ts: AuditoriaFiltros, AuditoriaRegistro, TrilhaAuditoriaFiltros, TrilhaAuditoriaRegistro, auditoriaService, notificacaoService",
     "authService.ts: authService",
-    "automacaoService.ts: automacaoService",
     "avaliacaoService.ts: CompetenciaNova, avaliacaoService",
     "backupService.ts: BackupRecord, exportarBackupCSV, exportarBackupJSON, downloadBlob",
     "bancoHorasConfigService.ts: bancoHorasConfigService",
@@ -113626,7 +113618,8 @@
     "dominioService.ts: DomainType, CBORow, CNAERow, IRRFTable, INSSTable, FeriadoRow",
     "edgeFunctionsService.ts: EdgeFunctionInvokeError, isDefinitiveIdempotencyFailure, ItemCnabRemessa, CnabRemessaResult, TipoChavePix, ItemPixLote",
     "empresaService.ts: empresaService",
-    "encryptionService.ts: validateCPF, validateCNPJ, maskCNPJ, maskContaBancaria, sanitizeForLogging"
+    "encryptionService.ts: validateCPF, validateCNPJ, maskCNPJ, maskContaBancaria, sanitizeForLogging",
+    "episService.ts: episService, episEntregasService"
    ],
    "docs": [
     "assistenteIAService.ts: P5-081: Assistente IA — service layer Simulação de cenários: 1. Edge function timeout (30s) → AbortController + friendly error 2. Request em andamento → cancela anterior (same-key cancellation) 3. 401 Unauthorized → refresh token + retry 4. Resposta malformada → fallback com mensagem CLT 5. Offline …",
@@ -113673,7 +113666,6 @@
     "src/services/auditoriaAdmissoesService.ts",
     "src/services/auditoriaService.ts",
     "src/services/authService.ts",
-    "src/services/automacaoService.ts",
     "src/services/avaliacaoService.ts",
     "src/services/backupService.ts",
     "src/services/bancoHorasConfigService.ts",
@@ -113746,7 +113738,8 @@
     "src/services/securityService.ts",
     "src/services/sstProgramaService.ts",
     "src/services/sstRiscoService.ts",
-    "src/services/tabelasComplementaresService.ts"
+    "src/services/tabelasComplementaresService.ts",
+    "src/services/tabelasReferenciaService.ts"
    ]
   },
   {
@@ -113863,8 +113856,8 @@
   },
   {
    "module": "src/utils",
-   "files": 94,
-   "lines": 11946,
+   "files": 92,
+   "lines": 11734,
    "tables": [
     "asos",
     "colaboradores",
@@ -113881,7 +113874,6 @@
     "cofreLocal.ts: cifrarCompativel, decifrarCompativel, TAMANHO_DO_BLOCO",
     "comunicadoFeriasColetivasPDF.ts: ComunicadoColetivasInput, ComunicadoResult, gerarComunicadoMTE, gerarComunicadoSindicato",
     "csv.ts: csvSafeValue, csvEscapeCell, toCsv",
-    "cursorPagination.ts: encodeCursor, decodeCursor, CursorFilter, cursorToFilter",
     "dateLocal.ts: formatDateLocalISO, todayLocalISO, parseDateLocalISO, addDaysLocal, formatCompetenciaLocal, currentCompetenciaLocal",
     "desligamentoExcel.ts: exportarDesligamentosExcel",
     "documentFileType.ts: DocFileKind, DOC_KIND_STYLE, getUrlExtension, getDocumentFileType",
@@ -113913,15 +113905,16 @@
     "toError.ts: toError, toErrorMessage",
     "uploadValidation.ts: validateUploadFile, sanitizeFileName",
     "mensagensFechamento.ts: CodigoFechamento, mensagemFechamento, codigoDoErro",
-    "pontoIntegracaoUtils.ts: pontoIntegracaoUtils"
+    "pontoIntegracaoUtils.ts: pontoIntegracaoUtils",
+    "validadorFolha.ts: AlertaConsistencia, validadorFolha"
    ],
    "docs": [
     "cofreLocal.ts: Criptografia AES da fila local de ponto, sem `crypto-js`. O formato é byte a byte o mesmo do `CryptoJS.AES.encrypt(texto, senha)`, então filas já gravadas no navegador continuam legíveis e nada precisa ser migrado: `OpenSSL` + `Salted__` + 8 bytes de sal + corpo `AES-256-CBC`. A chave sai de EVP_Byt …",
     "csv.ts: Neutralização de CSV para exportações do navegador. Uma célula iniciada por `= + - @` (ou tab/CR antes deles) é interpretada como fórmula por Excel/LibreOffice/Sheets. Como o texto exportado carrega dados digitados pelo usuário (nome, observação etc.), isso é injeção de fórmula. Prefixar com `'` for …",
-    "cursorPagination.ts: Cursor-based pagination helpers (consumidor do P1-020 parseCursor). Tabelas com >100K linhas degradam severamente com OFFSET — keyset pagination (WHERE id > last_id ORDER BY id LIMIT N) mantém performance constante. Estes helpers são re-exportados para que hooks de listagem possam converter page/pag …",
     "esocialXmlGenerator.ts: Gerador de XML para o eSocial Gera a estrutura básica seguindo os esquemas XSD do governo",
     "fileSignature.ts: Verificação de magic bytes (assinatura real do arquivo) — §6.14. O MIME type declarado pelo navegador é auto-referido: um .exe renomeado para .pdf passa na checagem de extensão. Aqui comparamos os primeiros bytes com as assinaturas conhecidas. Qualquer upload do app deve passar por esta validação an …",
-    "md5Legado.ts: MD5 para o KDF da fila local de ponto (EVP_BytesToKey, o mesmo do OpenSSL e do `crypto-js`). Não é usado como prova de integridade — só para derivar chave e IV do AES de um blob que já existe no navegador. Por isso um MD5 aqui é legado aceitável: trocar o KDF exigiria regravar todas as filas em disc …"
+    "md5Legado.ts: MD5 para o KDF da fila local de ponto (EVP_BytesToKey, o mesmo do OpenSSL e do `crypto-js`). Não é usado como prova de integridade — só para derivar chave e IV do AES de um blob que já existe no navegador. Por isso um MD5 aqui é legado aceitável: trocar o KDF exigiria regravar todas as filas em disc …",
+    "postgrestSearch.ts: Sanitiza um termo digitado pelo usuário antes de interpolá-lo num filtro `.or()` do PostgREST. Os caracteres `% _ . , ( )` têm significado na gramática do filtro (curinga de LIKE e separadores da cláusula), então um termo livre poderia ampliar a consulta e trazer dado fora do escopo do usuário."
    ],
    "deps": [
     "date-fns",
@@ -113953,7 +113946,6 @@
     "src/utils/cofreLocal.ts",
     "src/utils/comunicadoFeriasColetivasPDF.ts",
     "src/utils/csv.ts",
-    "src/utils/cursorPagination.ts",
     "src/utils/dateLocal.ts",
     "src/utils/desligamentoExcel.ts",
     "src/utils/documentFileType.ts",
@@ -113993,7 +113985,6 @@
     "src/utils/__tests__/comunicadoFeriasColetivasPDF.test.ts",
     "src/utils/__tests__/criptografia-b64-chunking.test.ts",
     "src/utils/__tests__/csv.test.ts",
-    "src/utils/__tests__/cursorPagination.test.ts",
     "src/utils/__tests__/dateLocal.test.ts",
     "src/utils/__tests__/desligamentoExcel.test.ts",
     "src/utils/__tests__/esocialEventos.test.ts",
@@ -114025,7 +114016,9 @@
     "src/utils/__tests__/uploadValidation.test.ts",
     "src/utils/folha/mensagensFechamento.ts",
     "src/utils/folha/pontoIntegracaoUtils.ts",
-    "src/utils/folha/validadorFolha.ts"
+    "src/utils/folha/validadorFolha.ts",
+    "src/utils/folha/__tests__/pontoIntegracaoUtils.test.ts",
+    "src/utils/folha/__tests__/validadorFolha.test.ts"
    ]
   },
   {
@@ -114708,7 +114701,6 @@
      "src/hooks/useESocialPendencias.ts",
      "src/pages/AdminAsoWorkflowPage.tsx",
      "src/pages/SSTPage.tsx",
-     "src/services/automacaoService.ts",
      "src/services/colaboradorDetalhesService.ts",
      "src/utils/esocialEventosSST.ts",
      "supabase/functions/alertas-dp/index.ts"
@@ -116926,7 +116918,6 @@
    },
    "periodos_experiencia": {
     "select": [
-     "src/services/automacaoService.ts",
      "src/services/colaboradorDetalhesService.ts"
     ],
     "update": [
@@ -117291,11 +117282,6 @@
    "provisoes_competencia_tributaria": {
     "select": [
      "supabase/functions/calcular-provisoes/index.ts"
-    ]
-   },
-   "provisoes_folha": {
-    "upsert": [
-     "src/services/folha/provisoesService.ts"
     ]
    },
    "provisoes_mensais": {
@@ -117997,7 +117983,6 @@
      "src/pages/RelatoriosPage.tsx",
      "src/pages/SegurosVidaPage.tsx",
      "src/pages/ValesPage.tsx",
-     "src/services/automacaoService.ts",
      "src/services/avaliacaoService.ts",
      "src/services/calculoBeneficiosService.ts",
      "src/services/colaboradorService.ts",
@@ -120017,7 +120002,6 @@
     "salario_proj",
     "status",
     "supervisor_id",
-    "telefone",
     "tipo_contrato",
     "uf",
     "user_id"
@@ -121753,7 +121737,6 @@
     "src/components/ui/command-palette.tsx",
     "src/hooks/useImportacaoColaboradores.ts",
     "src/services/calculoBeneficiosService.ts",
-    "src/services/folha/provisoesService.ts",
     "src/services/folhaPagamentoService.ts"
    ],
    "run_lgpd_purge": [
@@ -122890,6 +122873,7 @@
    "premiacoes_alertas",
    "premiacoes_cenarios_simulacao",
    "provisao_auditoria",
+   "provisoes_folha",
    "qa148_backfill_log",
    "rate_limit_config",
    "rate_limits",
@@ -122992,7 +122976,7 @@
     "file": "src/pages/colaboradorFormSchema.ts",
     "name": "colaboradorFormSchema",
     "kind": "object",
-    "body": "{ // Geral nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'), nome_social: z.string().optional(), // Item colaborado-0312: contava só 11 caracteres, então um CPF com dígito // verificador errado passava no formulário. Mesmo validador de `colaboradorSchema`. cpf: z .string() .length(11, 'CPF inválido') .refine((v) => validarCPF(v), 'CPF inválido'), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), celular: z.string().optional(), data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'), sexo: z.enum(['masculino', 'feminino']).default('masculino'), estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']).default('solteiro'), nome_mae: z.string().min(1, 'Nome da mãe …",
+    "body": "{ // Geral nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'), nome_social: z.string().optional(), // Item colaborado-0312: contava só 11 caracteres, então um CPF com dígito // verificador errado passava no formulário. Mesmo validador de `colaboradorSchema`. cpf: z .string() .length(11, 'CPF inválido') .refine((v) => validarCPF(v), 'CPF inválido'), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), celular: z.string().optional(), data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'), sexo: z.enum(['masculino', 'feminino']).default('masculino'), estado_civil: z.enum(ESTADOS_CIVIS_VALORES).default('solteiro'), nome_mae: z.string().min(1, 'Nome da mãe obrigatório'), nome_pai: z.string().optional(), // E …",
     "refines": [
      "CPF inválido"
     ],
@@ -123036,7 +123020,7 @@
     "file": "src/schemas/colaborador.ts",
     "name": "colaboradorSchema",
     "kind": "object",
-    "body": "{ nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'), // Etapa 139 do QA: valida os dois dígitos verificadores (antes só contava 11 caracteres). cpf: z .string() .min(11, 'CPF inválido') .refine((v) => validarCPF(v), 'CPF inválido'), data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'), sexo: z.enum(['masculino', 'feminino']), estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']), nome_mae: z.string().min(3, 'Nome da mãe obrigatório'), nome_pai: z.string().optional(), rg: z.string().optional(), // PIS é opcional, mas quando preenchido precisa ser válido. pis_pasep: z .string() .optional() .refine((v) => !v || validarPIS(v), 'PIS/PASEP inválido'), email: z.string().email('Email inválido').optional().or(z.litera …",
+    "body": "{ nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'), // Etapa 139 do QA: valida os dois dígitos verificadores (antes só contava 11 caracteres). cpf: z .string() .min(11, 'CPF inválido') .refine((v) => validarCPF(v), 'CPF inválido'), data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'), sexo: z.enum(['masculino', 'feminino']), estado_civil: z.enum(ESTADOS_CIVIS_VALORES), nome_mae: z.string().min(3, 'Nome da mãe obrigatório'), nome_pai: z.string().optional(), rg: z.string().optional(), // PIS é opcional, mas quando preenchido precisa ser válido. pis_pasep: z .string() .optional() .refine((v) => !v || validarPIS(v), 'PIS/PASEP inválido'), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), celular: z.s …",
     "refines": [
      "CPF inválido",
      "PIS/PASEP inválido"
@@ -125973,6 +125957,11 @@
     "values": "start | end | aprovador | gateway_xor | gateway_and | email | delay | webhook"
    },
    {
+    "file": "src/constants/estadosCivis.ts",
+    "name": "ESTADOS_CIVIS",
+    "values": "{ value: 'solteiro', label: 'Solteiro(a)' }, { value: 'casado', label: 'Casado(a)' }, { value: 'divorciado', label: 'Divorciado(a)' }, { value: 'viuvo', label: 'Viúvo(a)' }, { value: 'separado', label: 'Separado(a)' }, { value: 'uniao_estavel', label: 'União estável' },"
+   },
+   {
     "file": "src/constants/regimes.ts",
     "name": "RegimeTributario",
     "values": "simples_nacional | lucro_presumido | lucro_real | mei"
@@ -127123,10 +127112,6 @@
    {
     "file": "src/main.tsx",
     "msg": "[BOOT] Variáveis Supabase ausentes — inicialização abortada."
-   },
-   {
-    "file": "src/calculators/adicionalNoturno.ts",
-    "msg": "Horário inválido: ${hora}"
    },
    {
     "file": "src/calculators/impostos.ts",
@@ -130505,14 +130490,6 @@
     "msg": "Nenhum colaborador ativo encontrado para esta empresa."
    },
    {
-    "file": "src/services/folha/provisoesService.ts",
-    "msg": "competência obrigatória"
-   },
-   {
-    "file": "src/services/folha/provisoesService.ts",
-    "msg": "empresa_id obrigatório para isolamento de tenant"
-   },
-   {
     "file": "src/services/ponto/espelhosAssinadosService.ts",
     "msg": "A verificação não devolveu resultado."
    },
@@ -131855,14 +131832,6 @@
    {
     "file": "src/vite-env.d.ts",
     "text": "* 'true' somente se o provider Google estiver habilitado no Supabase Auth. */"
-   },
-   {
-    "file": "src/calculators/adicionalNoturno.ts",
-    "text": "* Antes a regra vivia só dentro de `utils/folhaCalc.ts` e da edge"
-   },
-   {
-    "file": "src/calculators/adicionalNoturno.ts",
-    "text": "* Regra (CLT art. 73):"
    },
    {
     "file": "src/calculators/beneficios.ts",
@@ -136821,10 +136790,6 @@
     "text": "Cadastros → eventos (mesma regra da edge calcular-folha):"
    },
    {
-    "file": "src/services/folha/provisoesService.ts",
-    "text": "* Regra contábil (CPC 25 / CLT):"
-   },
-   {
     "file": "src/services/lgpd/trilhaAcessoPiiService.ts",
     "text": "* Teto de linhas por consulta: a trilha cresce sem limite (5k eventos em 3"
    },
@@ -137003,14 +136968,6 @@
    {
     "file": "src/utils/comunicadoFeriasColetivasPDF.ts",
     "text": "* O empregador deve comunicar, com antecedência mínima de 15 dias:"
-   },
-   {
-    "file": "src/utils/cursorPagination.ts",
-    "text": "(WHERE id > last_id ORDER BY id LIMIT N) mantém performance constante."
-   },
-   {
-    "file": "src/utils/cursorPagination.ts",
-    "text": "Retorna null em caso de cursor malformado — o caller deve descartar"
    },
    {
     "file": "src/utils/dateLocal.ts",
@@ -163534,21 +163491,6 @@
     "value": "'v5'"
    },
    {
-    "file": "src/calculators/adicionalNoturno.ts",
-    "name": "HORA_NOTURNA_INICIO_MIN",
-    "value": "22"
-   },
-   {
-    "file": "src/calculators/adicionalNoturno.ts",
-    "name": "HORA_NOTURNA_FIM_MIN",
-    "value": "5"
-   },
-   {
-    "file": "src/calculators/adicionalNoturno.ts",
-    "name": "FATOR_HORA_REDUZIDA",
-    "value": "60"
-   },
-   {
     "file": "src/calculators/tabelas.ts",
     "name": "SALARIO_MINIMO_2026",
     "value": "1621.0"
@@ -164237,11 +164179,6 @@
     "file": "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
     "name": "BUCKET",
     "value": "'documentos-colaboradores'"
-   },
-   {
-    "file": "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
-    "name": "HISTORICO_REVEAL_GAP",
-    "value": "0.45"
    },
    {
     "file": "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
@@ -166219,16 +166156,6 @@
     "value": "1000"
    },
    {
-    "file": "src/services/folha/provisoesService.ts",
-    "name": "ALIQUOTA_ENCARGOS_PROVISAO",
-    "value": "0.348"
-   },
-   {
-    "file": "src/services/folha/provisoesService.ts",
-    "name": "TERCO_CONSTITUCIONAL",
-    "value": "1"
-   },
-   {
     "file": "src/services/lgpd/trilhaAcessoPiiService.ts",
     "name": "LIMITE_TRILHA",
     "value": "200"
@@ -167417,78 +167344,6 @@
     "file": "public/sw-custom.js",
     "field": "type",
     "value": "window",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "field": "tipo",
-    "value": "desconto",
     "kind": "escreve"
    },
    {
@@ -178874,30 +178729,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/services/automacaoService.ts",
-    "field": "tipo",
-    "value": "info",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/services/automacaoService.ts",
-    "field": "tipo",
-    "value": "alerta",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/services/automacaoService.ts",
-    "field": "tipo",
-    "value": "alerta",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/services/automacaoService.ts",
-    "field": "status",
-    "value": "ativo",
-    "kind": "filtra"
-   },
-   {
     "file": "src/services/avaliacaoService.ts",
     "field": "tipo",
     "value": "gestor",
@@ -179802,12 +179633,6 @@
     "field": "status",
     "value": "aprovada",
     "kind": "filtra"
-   },
-   {
-    "file": "src/services/folha/provisoesService.ts",
-    "field": "status",
-    "value": "ativo",
-    "kind": "compara"
    },
    {
     "file": "src/services/ponto/espelhosAssinadosService.ts",
@@ -182716,12 +182541,6 @@
   ],
   "calc_fns": [
    {
-    "file": "src/calculators/adicionalNoturno.ts",
-    "name": "calcularAdicionalNoturnoPorJanela",
-    "params": "params: { salarioBase: number; jornadaMensal?: number; percentual?: number; /** Uma ou mais faixas trabalhadas; cada fai",
-    "body": "const { salarioBase, jornadaMensal = 220, percentual = 20, faixas } = params; const minutos = faixas.reduce((acc, f) => acc + minutosNoturnos(f.inicio, f.fim), 0); const horasRelogio = minutos / 60; const horasReduzidas = horasRelogio * FATOR_HORA_REDUZIDA; const valorHora = jornadaMensal > 0 ? salarioBase / jornadaMensal : 0; const adicional = Math.round(valorHora * horasReduzidas * (percentual / 100) * 100) / 100; return { minutosNoturnos: minutos, horasRelogio, horasReduzidas, valorHora, adic …"
-   },
-   {
     "file": "src/calculators/auditHelper.ts",
     "name": "signCalculation",
     "params": "data: unknown",
@@ -182870,18 +182689,6 @@
     "name": "calcularAdicionalTransferencia",
     "params": "salarioBase: number, percentual = 25",
     "body": "return Math.round(salarioBase * (percentual / 100) * 100) / 100;"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "name": "calcularFolhaCompleta",
-    "params": "params: ParamsFolhaCompleta",
-    "body": "const { salarioBase, horasExtras50 = 0, horasExtras100 = 0, horasNoturnas = 0, adicionalNoturnoPerc = 20, insalubridade = null, periculosidade = false, dependentes = 0, valeTransporte = 0, pensaoPercentual = 0, outrosDescontos = 0, outrosProventos = 0, diasUteis = 26, domingosEFeriados = 4, } = params; const he = calcularHorasExtrasComDsr(salarioBase, horasExtras50, horasExtras100, 220, diasUteis, domingosEFeriados); const adNoturno = horasNoturnas > 0 ? calcularAdicionalNoturno(salarioBase, hor …"
-   },
-   {
-    "file": "src/calculators/folhaCompleta.ts",
-    "name": "calcularSalarioLiquido",
-    "params": "params: { salarioBruto: number; dependentes?: number; outrasDeducoes?: number; valeTransporte?: number; }",
-    "body": "const { salarioBruto, dependentes = 0, outrasDeducoes = 0, valeTransporte = 0 } = params; const inss = calcularINSS(salarioBruto); const irrf = calcularIRRF(salarioBruto, dependentes, outrasDeducoes); const fgts = calcularFGTS(salarioBruto); const descontoVT = valeTransporte > 0 ? calcularDescontoVT(salarioBruto, valeTransporte) : 0; const totalDescontos = inss + irrf + descontoVT; const liquido = Math.trunc((salarioBruto - totalDescontos) * 100) / 100; return { salarioBruto, inss, irrf, fgts, d …"
    },
    {
     "file": "src/calculators/impostos.ts",
@@ -184894,24 +184701,6 @@
     "body": "const config = etapa.config ?? {}; const slaHoras = config.sla_horas ?? 48; const started = execucao.sla_iniciado_em ?? execucao.updated_at; const deadlineMs = new Date(started).getTime() + slaHoras * 60 * 60 * 1000; const nowMs = Date.now(); const hoursRemaining = (deadlineMs - nowMs) / (60 * 60 * 1000); return { expired: nowMs > deadlineMs, hoursRemaining: Math.round(hoursRemaining * 10) / 10, deadlineUtc: new Date(deadlineMs).toISOString(), };"
    },
    {
-    "file": "src/services/folha/provisoesService.ts",
-    "name": "round2",
-    "params": "value: number",
-    "body": "return Math.round((value + Number.EPSILON) * 100) / 100;"
-   },
-   {
-    "file": "src/services/folha/provisoesService.ts",
-    "name": "calcularProvisaoColaborador",
-    "params": "salarioBase: number",
-    "body": "const base = Number.isFinite(salarioBase) && salarioBase > 0 ? salarioBase : 0; const valor13 = round2(base / 12); const valorFerias = round2((base / 12) * (1 + TERCO_CONSTITUCIONAL)); const encargos = round2((valor13 + valorFerias) * ALIQUOTA_ENCARGOS_PROVISAO); return { valor_13_salario: valor13, valor_ferias: valorFerias, encargos_provisao: encargos, valor_total: round2(valor13 + valorFerias + encargos), };"
-   },
-   {
-    "file": "src/services/folha/provisoesService.ts",
-    "name": "calcularProvisoesMensais",
-    "params": "empresaId: string, competencia: string",
-    "body": "if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant'); if (!competencia) throw new Error('competência obrigatória'); // Provisao e salario x 1/12 + terco: precisa do valor real. const { data: rh, error } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: empresaId, }); const colaboradores = rh?.filter((c) => c.status === 'ativo'); if (error) throw error; if (!colaboradores) return undefined; for (const colaborador of colaboradores as Array<Record<string, un …"
-   },
-   {
     "file": "src/services/relogio/coletoresService.ts",
     "name": "gerarToken",
     "params": "empresaId: string, unidade: string, nome: string",
@@ -186458,10 +186247,6 @@
   ],
   "percents": [
    {
-    "file": "src/calculators/adicionalNoturno.ts",
-    "line": "* - adicional de 20%, salvo percentual diferente em convenção coletiva."
-   },
-   {
     "file": "src/calculators/beneficios.ts",
     "line": "const beneficio = mediaSalarial * 0.91;"
    },
@@ -186832,6 +186617,10 @@
    {
     "file": "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
     "line": "* `bg-muted/10`, que soma só ~2% de luminosidade ao card. Resultado: os subcards"
+   },
+   {
+    "file": "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
+    "line": "// e último marcador a 84% do traço, medido com `justify-between`."
    },
    {
     "file": "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
@@ -189524,50 +189313,6 @@
     "name": "aceita com allow_pii: coluna com nome reservado entre aspas"
    },
    {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "minutosNoturnos (janela 22h-5h)"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "conta o turno inteiro das 22h às 5h"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "conta só a parte dentro da janela quando o turno começa antes"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "conta só a parte dentro da janela quando o turno termina depois"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "não conta nada no turno diurno"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "lança em horário inválido"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "calcularAdicionalNoturnoPorJanela"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "aplica a hora reduzida de 52min30s sobre as horas noturnas"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "soma faixas diferentes do mesmo mês"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "respeita percentual de convenção coletiva"
-   },
-   {
-    "file": "src/calculators/__tests__/adicionalNoturno.test.ts",
-    "name": "devolve zero sem faixas noturnas"
-   },
-   {
     "file": "src/calculators/__tests__/auditHelper.test.ts",
     "name": "signCalculation"
    },
@@ -190030,82 +189775,6 @@
    {
     "file": "src/calculators/__tests__/ferias-paridade-115.test.ts",
     "name": "sem abono o bruto é a soma exata de férias + 1/3"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "calcularFolhaCompleta"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "returns all top-level keys"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "proventos.totalProventos equals salarioBase when no extras"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "proventos.salarioBase is the original base"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "fgts is 8% of totalProventos"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "INSS is deducted from totalProventos"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "salarioLiquido = totalProventos - totalDescontos"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "periculosidade adds 30% of base"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "insalubridade adds a non-zero adicional for grau "
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "lancamentos contains at least the Salário Base entry"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "lancamentos includes INSS entry"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "valeTransporte is deducted when provided"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "horasExtras50 adds extra proventos"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "calcularSalarioLiquido"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "returns all expected fields"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "fgts is 8% of bruto"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "liquido = salarioBruto - totalDescontos"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "valeTransporte reduces liquido"
-   },
-   {
-    "file": "src/calculators/__tests__/folhaCompleta.test.ts",
-    "name": "dependentes reduces IRRF"
    },
    {
     "file": "src/calculators/__tests__/impostos-falha-fechada-111.test.ts",
@@ -198548,42 +198217,6 @@
     "name": "com férias aprovada no futuro, o card "
    },
    {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "FeriasSaldoReport"
-   },
-   {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "renders Saldo de Férias por Colaborador title"
-   },
-   {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "renders table header Colaborador"
-   },
-   {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "renders table header Dias Disponíveis"
-   },
-   {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "renders table header Progresso"
-   },
-   {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "renders table header Status"
-   },
-   {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "shows skeleton when loading"
-   },
-   {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "renders colaborador name when data provided"
-   },
-   {
-    "file": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-    "name": "renders departamento name when data provided"
-   },
-   {
     "file": "src/components/__tests__/FeriasTable.test.tsx",
     "name": "FeriasTable"
    },
@@ -206604,6 +206237,34 @@
     "name": "troca de Unidade São Paulo/SP para Unidade Campinas/SP quando a fonte muda (simula reabrir após salvar)"
    },
    {
+    "file": "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+    "name": "TrabalhoHierarquiaTab — linha do tempo ligada a ui/timelineReveal"
+   },
+   {
+    "file": "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+    "name": "pede o atraso de cada etapa ao módulo, nas posições 0..3 e com a geometria da linha"
+   },
+   {
+    "file": "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+    "name": "deriva o passo da duração do traço, em vez de um número solto no card"
+   },
+   {
+    "file": "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+    "name": "usa as props do módulo no traço, nos marcadores e nas informações"
+   },
+   {
+    "file": "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+    "name": "ancora o traço à esquerda — era à direita antes da ligação"
+   },
+   {
+    "file": "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+    "name": "monta as 4 etapas da linha, na ordem da esquerda para a direita"
+   },
+   {
+    "file": "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+    "name": "passa o modo de movimento do app para o módulo, que é quem zera o traço"
+   },
+   {
     "file": "src/components/__tests__/TrilhaAuditoriaDesligamentos.test.tsx",
     "name": "TrilhaAuditoriaDesligamentos — coluna de ações uniforme"
    },
@@ -213230,6 +212891,26 @@
    {
     "file": "src/components/workflows/__tests__/ordenarEtapas.test.ts",
     "name": "rejeita ciclo"
+   },
+   {
+    "file": "src/constants/__tests__/estadosCivis.test.ts",
+    "name": "estados civis"
+   },
+   {
+    "file": "src/constants/__tests__/estadosCivis.test.ts",
+    "name": "rotula todos os valores e não repete valor"
+   },
+   {
+    "file": "src/constants/__tests__/estadosCivis.test.ts",
+    "name": "o enum do zod aceita exatamente os valores da constante"
+   },
+   {
+    "file": "src/constants/__tests__/estadosCivis.test.ts",
+    "name": "as opções do formulário têm a mesma grafia que os rótulos"
+   },
+   {
+    "file": "src/constants/__tests__/estadosCivis.test.ts",
+    "name": "valor vazio ou desconhecido não quebra a tela"
    },
    {
     "file": "src/constants/__tests__/regimes.test.ts",
@@ -224144,74 +223825,6 @@
     "name": "throws when supabase auth returns error"
    },
    {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "automacaoService.notificarAniversariantes"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "does nothing when no aniversariantes found"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "creates notification for each aniversariante"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "sends WhatsApp message when colaborador has telefone"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "does not send WhatsApp when telefone is null"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "automacaoService.notificarASOVencendo"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "does nothing when no ASOs found"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "creates notification for each ASO with colaborador"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "skips ASO entries where colaborador is null"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "sends WhatsApp when colaborador has telefone"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "automacaoService.notificarTerminoExperiencia"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "does nothing when no periodos found"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "creates notification for periodos matching empresa_id"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "skips periodos from a different empresa_id"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "skips periodos where colaborador is null"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "automacaoService.processarAutomacoes"
-   },
-   {
-    "file": "src/services/__tests__/automacaoService.test.ts",
-    "name": "calls all three notification methods"
-   },
-   {
     "file": "src/services/__tests__/avaliacaoAprovacaoService.test.ts",
     "name": "avaliação — RPCs reais de aprovação do gestor"
    },
@@ -232656,34 +232269,6 @@
     "name": "uses the folha/colaborador compound conflict target for batch item writes"
    },
    {
-    "file": "src/services/folha/__tests__/provisoesService.test.ts",
-    "name": "provisoesService.calcularProvisoesMensais"
-   },
-   {
-    "file": "src/services/folha/__tests__/provisoesService.test.ts",
-    "name": "returns undefined when no colaboradores found"
-   },
-   {
-    "file": "src/services/folha/__tests__/provisoesService.test.ts",
-    "name": "returns true when colaboradores is empty array"
-   },
-   {
-    "file": "src/services/folha/__tests__/provisoesService.test.ts",
-    "name": "processes colaboradores and returns true"
-   },
-   {
-    "file": "src/services/folha/__tests__/provisoesService.test.ts",
-    "name": "upserts correct provisão values for a 3000 salary"
-   },
-   {
-    "file": "src/services/folha/__tests__/provisoesService.test.ts",
-    "name": "queries colaboradores via RPC de RH with empresa_id"
-   },
-   {
-    "file": "src/services/folha/__tests__/provisoesService.test.ts",
-    "name": "handles colaborador with no salario_base (defaults to 0)"
-   },
-   {
     "file": "src/services/relogio/__tests__/espelhosPapelService.test.ts",
     "name": "espelhosPapelService — rollback do upload"
    },
@@ -234434,74 +234019,6 @@
    {
     "file": "src/utils/__tests__/csv.test.ts",
     "name": "devolve só o cabeçalho quando não há linhas"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "cursorPagination"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "encodeCursor/decodeCursor round-trip"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "round-trip: ${c.column}=${c.value}"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "numeric value is preserved as number"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "string value is preserved as string"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "decodeCursor rejects malformed cursors"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "rejects: ${m.slice(0, 16)}"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "decodeCursor rejects injection attempts"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "rejects injection: ${inj.slice(0, 32)}"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "cursorToFilter"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "returns null for null cursor"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "returns null for malformed cursor"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "forward direction uses gt operator"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "backward direction uses lt operator"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "default direction is forward"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "fuzz: cursors adversarial"
-   },
-   {
-    "file": "src/utils/__tests__/cursorPagination.test.ts",
-    "name": "rejects 50 fuzzed payloads"
    },
    {
     "file": "src/utils/__tests__/dateLocal.test.ts",
@@ -270042,1003 +269559,6 @@
       "compara:supabase/functions/tabelas-dominio/index.ts"
      ]
     },
-    "tipo": {
-     "provento": [
-      "compara:src/components/desligamentos/DesligamentoDetailSheet.tsx",
-      "compara:src/components/folha/RelatorioContabilDialog.tsx",
-      "compara:src/components/folha/RubricasDialog.tsx",
-      "compara:src/services/folha/calculoLoteService.ts",
-      "compara:src/services/folhaPagamentoService.ts",
-      "compara:src/utils/folhaCalc.ts",
-      "compara:supabase/functions/calcular-folha/index.ts",
-      "compara:supabase/functions/gerar-holerite/montar.ts",
-      "escreve:src/calculators/folhaCompleta.ts",
-      "escreve:src/components/folha/RubricasDialog.tsx",
-      "escreve:src/constants/rubricas.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/pages/RubricasPage.tsx",
-      "escreve:src/services/dominioService.ts",
-      "escreve:src/services/folha/calculoLoteService.ts",
-      "escreve:src/services/folhaPagamentoService.ts",
-      "escreve:src/utils/folhaCalc.ts",
-      "escreve:src/utils/rescisaoVerbas.ts",
-      "escreve:supabase/functions/calcular-folha/index.ts",
-      "escreve:supabase/functions/gerar-holerite/montar.ts"
-     ],
-     "desconto": [
-      "compara:src/components/desligamentos/DesligamentoDetailSheet.tsx",
-      "compara:src/components/folha/LancamentosDialog.tsx",
-      "compara:src/services/folha/calculoLoteService.ts",
-      "compara:src/services/folhaPagamentoService.ts",
-      "compara:src/services/rescisaoService.ts",
-      "compara:src/utils/folhaCalc.ts",
-      "compara:supabase/functions/calcular-folha/index.ts",
-      "compara:supabase/functions/gerar-holerite/montar.ts",
-      "escreve:src/calculators/folhaCompleta.ts",
-      "escreve:src/constants/rubricas.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/services/folha/calculoLoteService.ts",
-      "escreve:src/utils/folhaCalc.ts",
-      "escreve:src/utils/rescisaoVerbas.ts",
-      "escreve:supabase/functions/calcular-folha/index.ts"
-     ],
-     "Documento": [
-      "escreve:src/components/admissoes/ArquivosAdmissaoLista.tsx"
-     ],
-     "string": [
-      "compara:src/components/admissoes/ArquivosAdmissaoLista.tsx",
-      "compara:src/schemas/medidasIntegracao.ts",
-      "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
-     ],
-     "cancelado": [
-      "compara:src/components/avaliacao/historicoFeedback.ts"
-     ],
-     "risco": [
-      "escreve:src/components/avaliacao/nineBoxComum.ts"
-     ],
-     "pdi": [
-      "escreve:src/components/avaliacao/nineBoxComum.ts",
-      "escreve:src/pages/AvaliacaoPage.tsx"
-     ],
-     "potencial": [
-      "escreve:src/components/avaliacao/nineBoxComum.ts"
-     ],
-     "oportunidade": [
-      "escreve:src/components/avaliacao/nineBoxComum.ts"
-     ],
-     "historico": [
-      "escreve:src/components/avaliacao/nineBoxComum.ts"
-     ],
-     "gestor": [
-      "escreve:src/components/avaliacao/nineBoxMock.ts",
-      "escreve:src/mocks/desempenhoMock.ts",
-      "escreve:src/pages/NineBoxPreviewPage.tsx",
-      "escreve:src/services/avaliacaoService.ts"
-     ],
-     "todos": [
-      "compara:src/components/banco-horas/bancoHorasComum.ts",
-      "compara:src/components/desligamentos/GestaoDesligamentos.tsx",
-      "compara:src/components/pesquisas/pesquisasComum.ts",
-      "compara:src/components/premiacoes/auditoriaComum.ts",
-      "compara:src/pages/PesquisasClimaPage.tsx",
-      "escreve:src/components/banco-horas/ExtratoBancoHoras.tsx",
-      "escreve:src/components/banco-horas/bancoHorasComum.ts",
-      "escreve:src/components/premiacoes/auditoriaComum.ts",
-      "escreve:src/pages/ObrigacoesFiscaisPage.tsx"
-     ],
-     "debito": [
-      "compara:src/components/banco-horas/ExtratoBancoHoras.tsx",
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "negativos": [
-      "compara:src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
-      "compara:src/components/banco-horas/bancoHorasComum.ts"
-     ],
-     "credito": [
-      "compara:src/mocks/layoutMock/dados.ts",
-      "compara:src/pages/DashboardPage.tsx",
-      "compara:src/pages/PontoPage.tsx",
-      "compara:src/services/bancoHorasService.ts",
-      "compara:supabase/functions/processar-ponto/tetoBancoHoras.ts",
-      "escreve:src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
-      "escreve:src/components/ponto/PontoBancoHorasCard.tsx",
-      "escreve:src/mocks/layoutMock/dados.ts",
-      "escreve:src/pages/PontoPage.tsx",
-      "escreve:supabase/functions/processar-ponto/index.ts",
-      "filtra:supabase/functions/processar-ponto/index.ts"
-     ],
-     "geral": [
-      "escreve:src/components/colaborador-detalhes/AnotacoesTab.tsx",
-      "escreve:src/components/colaborador-detalhes/documentos/AnotacoesInternasCard.tsx",
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "textarea": [
-      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "numero": [
-      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
-      "compara:src/components/premiacoes/RewardsSimulator.tsx",
-      "compara:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
-     ],
-     "data": [
-      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
-      "compara:src/mocks/gestaoMock/dados.ts"
-     ],
-     "checkbox": [
-      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx"
-     ],
-     "selecao": [
-      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
-      "compara:src/components/settings/CamposCustomizadosTab.tsx",
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "Outros": [
-      "escreve:src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-      "escreve:src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "aso": [
-      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
-      "escreve:src/hooks/useProximosEventos.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "ferias_vencimento": [
-      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
-      "escreve:src/hooks/useProximosEventos.ts"
-     ],
-     "ferias_inicio": [
-      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
-      "escreve:src/hooks/useProximosEventos.ts"
-     ],
-     "onboarding": [
-      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
-      "escreve:src/hooks/useProximosEventos.ts"
-     ],
-     "documento": [
-      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
-      "escreve:src/hooks/useProximosEventos.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "experiencia": [
-      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
-      "escreve:src/hooks/useProximosEventos.ts",
-      "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "ponto": [
-      "compara:src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
-      "compara:supabase/functions/relatorio/index.ts",
-      "escreve:src/components/dashboard/AnalyticsSection.tsx",
-      "escreve:src/pages/DashboardExecutivoPage.tsx",
-      "escreve:src/pages/DashboardPage.tsx"
-     ],
-     "ponto_aprovado": [
-      "compara:src/components/dashboard/AnalyticsSection.tsx",
-      "compara:src/components/dashboard/analytics/NotificationsDialog.tsx"
-     ],
-     "assinaturas": [
-      "compara:src/components/dashboard/ResumoOperacionalCard.tsx",
-      "compara:src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
-      "escreve:src/pages/DashboardExecutivoPage.tsx",
-      "escreve:src/pages/DashboardPage.tsx"
-     ],
-     "exame": [
-      "escreve:src/components/dashboard/useMorningBriefing.ts"
-     ],
-     "ponto_recusado": [
-      "compara:src/components/dashboard/analytics/NotificationsDialog.tsx"
-     ],
-     "ferias": [
-      "compara:src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
-      "compara:src/pages/ProvisoesPage.tsx",
-      "compara:supabase/functions/relatorio/index.ts",
-      "escreve:src/hooks/usePendencias.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/pages/DashboardExecutivoPage.tsx",
-      "escreve:src/pages/DashboardPage.tsx",
-      "escreve:src/pages/WorkflowsPage.tsx",
-      "escreve:supabase/functions/calcular-provisoes/index.ts"
-     ],
-     "alta": [
-      "compara:src/components/dashboard/analytics/widgets.tsx"
-     ],
-     "media": [
-      "compara:src/components/dashboard/analytics/widgets.tsx"
-     ],
-     "sem_justa_causa": [
-      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
-      "compara:src/pages/CalculadoraRescisaoPage.tsx",
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts",
-      "escreve:src/components/desligamentos/NovoDesligamentoDialog.tsx",
-      "escreve:src/pages/CalculadoraRescisaoPage.tsx"
-     ],
-     "linha": [
-      "escreve:src/components/desligamentos/TurnoverChart.tsx"
-     ],
-     "total": [
-      "compara:src/components/desligamentos/TurnoverChart.tsx",
-      "escreve:src/components/desligamentos/TurnoverChart.tsx"
-     ],
-     "justa_causa": [
-      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
-      "compara:src/hooks/useMedidasAnalytics.ts",
-      "compara:src/pages/CalculadoraRescisaoPage.tsx",
-      "compara:src/pages/MedidasDisciplinaresPage.tsx",
-      "compara:src/schemas/medidasIntegracao.ts",
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts",
-      "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx"
-     ],
-     "pedido_demissao": [
-      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
-      "compara:src/pages/CalculadoraRescisaoPage.tsx",
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts"
-     ],
-     "acordo": [
-      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts"
-     ],
-     "fim_contrato": [
-      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts"
-     ],
-     "Motivo": [
-      "escreve:src/components/desligamentos/trilhaDerivacoes.ts"
-     ],
-     "fgts_digital": [
-      "escreve:src/components/folha/FGTSDigitalDashboard.tsx"
-     ],
-     "mensal": [
-      "compara:supabase/functions/gerar-holerite/index.ts",
-      "escreve:src/hooks/useCalculoFolha.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/pages/ObrigacoesFiscaisPage.tsx",
-      "escreve:src/services/edgeFunctionsService.ts",
-      "escreve:src/services/folha/calculoLoteService.ts",
-      "escreve:supabase/functions/processar-agendamentos/folhaAutomatica.ts",
-      "filtra:src/components/folha/FolhaDashboard.tsx",
-      "filtra:src/hooks/useCalculoFolha.ts",
-      "filtra:src/pages/FolhaPagamentoPage.tsx",
-      "filtra:src/pages/ObrigacoesFiscaisPage.tsx",
-      "filtra:src/services/folha/calculoLoteService.ts",
-      "filtra:supabase/functions/gerar-guias/index.ts",
-      "filtra:supabase/functions/processar-agendamentos/folhaAutomatica.ts"
-     ],
-     "informativa": [
-      "compara:src/components/folha/RubricasDialog.tsx",
-      "compara:src/schemas/esocial/rubricaValidator.ts",
-      "escreve:src/constants/rubricas.ts"
-     ],
-     "suspensao": [
-      "compara:src/components/medidas-disciplinares/MedidaFormFields.tsx",
-      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
-      "compara:src/components/medidas-disciplinares/MedidasTable.tsx",
-      "compara:src/hooks/useMedidasAnalytics.ts",
-      "compara:src/pages/MedidasDisciplinaresPage.tsx",
-      "compara:src/schemas/medidasIntegracao.ts",
-      "compara:supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
-      "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx"
-     ],
-     "advertencia_verbal": [
-      "compara:src/hooks/useMedidasAnalytics.ts",
-      "compara:src/pages/MedidasDisciplinaresPage.tsx",
-      "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx",
-      "escreve:src/components/medidas-disciplinares/medidaFormConstants.ts"
-     ],
-     "advertencia_escrita": [
-      "compara:src/hooks/useMedidasAnalytics.ts",
-      "compara:src/pages/MedidasDisciplinaresPage.tsx",
-      "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx"
-     ],
-     "texto_livre": [
-      "compara:src/components/pesquisas/ResponderPesquisaDialog.tsx",
-      "compara:src/components/pesquisas/ResultadosPesquisa.tsx"
-     ],
-     "sim_nao": [
-      "compara:src/components/pesquisas/ResponderPesquisaDialog.tsx",
-      "compara:src/components/pesquisas/ResultadosPesquisa.tsx"
-     ],
-     "enps": [
-      "compara:src/components/pesquisas/pesquisasComum.ts",
-      "escreve:src/mocks/pesquisasClimaMock.ts"
-     ],
-     "entrada": [
-      "compara:src/pages/ControleAcessoPage.tsx",
-      "compara:supabase/functions/processar-ponto-offline/index.ts",
-      "compara:supabase/functions/processar-ponto/index.ts",
-      "compara:supabase/functions/processar-ponto/logica.ts",
-      "escreve:src/components/ponto/PontoClockRegister.tsx",
-      "escreve:src/hooks/usePonto.ts",
-      "escreve:src/hooks/usePontoOffline.ts",
-      "escreve:src/mocks/layoutMock/dados.ts",
-      "escreve:src/mocks/pontoAuditoriaMock.ts",
-      "escreve:src/mocks/pontoGeoMock.ts",
-      "escreve:src/pages/ControleAcessoPage.tsx",
-      "escreve:src/pages/PontoKioskPage.tsx",
-      "escreve:src/pages/PontoPage.tsx",
-      "escreve:src/services/pontoOfflineService.ts",
-      "escreve:src/services/pontoService.ts"
-     ],
-     "saida_almoco": [
-      "compara:src/utils/pontoEquipe.ts",
-      "escreve:src/components/ponto/PontoClockRegister.tsx",
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "retorno_almoco": [
-      "compara:supabase/functions/processar-ponto-offline/index.ts",
-      "escreve:src/components/ponto/PontoClockRegister.tsx",
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "saida": [
-      "compara:src/pages/ControleAcessoPage.tsx",
-      "compara:src/utils/pontoEquipe.ts",
-      "compara:supabase/functions/processar-ponto/index.ts",
-      "compara:supabase/functions/processar-ponto/logica.ts",
-      "escreve:src/components/ponto/PontoClockRegister.tsx",
-      "escreve:src/mocks/layoutMock/dados.ts",
-      "escreve:src/mocks/pontoAuditoriaMock.ts"
-     ],
-     "forgotten_out": [
-      "compara:src/components/ponto/PontoInconsistencyPanel.tsx",
-      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
-     ],
-     "short_break": [
-      "compara:src/components/ponto/PontoInconsistencyPanel.tsx",
-      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
-     ],
-     "excessive_overtime": [
-      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
-     ],
-     "fatigue_risk": [
-      "compara:src/components/ponto/PontoInconsistencyPanel.tsx",
-      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
-     ],
-     "alerta": [
-      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx",
-      "escreve:src/services/automacaoService.ts"
-     ],
-     "atraso": [
-      "compara:src/components/ponto/PontoOcorrenciasCard.tsx",
-      "escreve:src/components/ponto/PontoOcorrenciasCard.tsx"
-     ],
-     "falta": [
-      "escreve:src/components/ponto/PontoOcorrenciasCard.tsx"
-     ],
-     "rotacionar": [
-      "compara:src/components/ponto/relogio/RelogiosPanel.tsx",
-      "escreve:src/components/ponto/relogio/RelogiosPanel.tsx"
-     ],
-     "revogar": [
-      "compara:src/components/ponto/relogio/RelogiosPanel.tsx",
-      "escreve:src/components/ponto/relogio/RelogiosPanel.tsx"
-     ],
-     "Contrato": [
-      "compara:src/components/portal/PortalDocumentosTab.tsx"
-     ],
-     "detalhes": [
-      "compara:src/components/premiacoes/PagamentosTab.tsx",
-      "compara:src/components/premiacoes/PagamentosTabela.tsx",
-      "escreve:src/components/premiacoes/pagamentosComum.ts"
-     ],
-     "conciliar": [
-      "compara:src/components/premiacoes/PagamentosTab.tsx",
-      "compara:src/components/premiacoes/PagamentosTabela.tsx",
-      "escreve:src/components/premiacoes/pagamentosComum.ts"
-     ],
-     "reiniciar": [
-      "compara:src/components/premiacoes/PagamentosTab.tsx",
-      "compara:src/components/premiacoes/PagamentosTabela.tsx",
-      "escreve:src/components/premiacoes/pagamentosComum.ts"
-     ],
-     "rejeitar": [
-      "compara:src/components/premiacoes/PagamentosTab.tsx"
-     ],
-     "avancar": [
-      "compara:src/components/premiacoes/PagamentosTabela.tsx",
-      "escreve:src/components/premiacoes/pagamentosComum.ts"
-     ],
-     "integer": [
-      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
-     ],
-     "currency": [
-      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
-     ],
-     "percentage": [
-      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
-     ],
-     "moeda": [
-      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
-     ],
-     "pp": [
-      "compara:src/components/premiacoes/RewardsSimulator.tsx",
-      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
-     ],
-     "percentual": [
-      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
-     ],
-     "configuracao": [
-      "escreve:src/components/premiacoes/premiacoesComum.ts"
-     ],
-     "aprovacao": [
-      "escreve:src/components/premiacoes/premiacoesComum.ts"
-     ],
-     "conciliacao": [
-      "escreve:src/components/premiacoes/premiacoesComum.ts"
-     ],
-     "remoto": [
-      "compara:src/components/recrutamento/CandidatoTimeline.tsx"
-     ],
-     "telefone": [
-      "compara:src/components/recrutamento/CandidatoTimeline.tsx",
-      "compara:supabase/functions/pix-lote/index.ts"
-     ],
-     "entrevista": [
-      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
-     ],
-     "teste": [
-      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
-     ],
-     "anotacao": [
-      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
-     ],
-     "gargalo": [
-      "escreve:src/components/recrutamento/analyticsComum.ts"
-     ],
-     "vaga": [
-      "escreve:src/components/recrutamento/analyticsComum.ts"
-     ],
-     "conversao": [
-      "escreve:src/components/recrutamento/analyticsComum.ts"
-     ],
-     "desistencia": [
-      "escreve:src/components/recrutamento/analyticsComum.ts"
-     ],
-     "aberta": [
-      "compara:src/components/recrutamento/vagasComum.ts",
-      "escreve:src/components/recrutamento/vagasComum.ts"
-     ],
-     "texto": [
-      "escreve:src/components/settings/CamposCustomizadosTab.tsx"
-     ],
-     "os": [
-      "compara:src/components/sst/GerarLtcatOsButton.tsx",
-      "compara:supabase/functions/gerar-ltcat-os/index.ts",
-      "escreve:src/components/sst/GerarLtcatOsButton.tsx"
-     ],
-     "ltcat": [
-      "compara:src/components/sst/GerarLtcatOsButton.tsx",
-      "escreve:src/components/sst/GerarLtcatOsButton.tsx"
-     ],
-     "PGR": [
-      "compara:src/components/sst/SSTProgramasTab.tsx",
-      "escreve:supabase/functions/gerar-pgr/index.ts",
-      "filtra:src/components/sst/GerarPgrButton.tsx",
-      "filtra:supabase/functions/gerar-pgr/index.ts"
-     ],
-     "acidente_leve": [
-      "compara:src/components/sst/SSTIncidentesTab.tsx"
-     ],
-     "acidente_grave": [
-      "compara:src/components/sst/SSTIncidentesTab.tsx"
-     ],
-     "quase_acidente": [
-      "compara:src/components/sst/SSTIncidentesTab.tsx",
-      "escreve:src/pages/SSTPage.tsx"
-     ],
-     "PCMSO": [
-      "compara:src/components/sst/SSTProgramasTab.tsx",
-      "escreve:src/components/sst/SSTProgramasTab.tsx"
-     ],
-     "LTCAT": [
-      "compara:src/components/sst/SSTProgramasTab.tsx"
-     ],
-     "PPP": [
-      "compara:src/components/sst/SSTProgramasTab.tsx"
-     ],
-     "fixo": [
-      "escreve:src/components/workflows/WorkflowDesigner.tsx"
-     ],
-     "ferias_aprovada": [
-      "escreve:src/hooks/useFeriasAprovacao.ts"
-     ],
-     "ferias_rejeitada": [
-      "escreve:src/hooks/useFeriasAprovacao.ts"
-     ],
-     "periodo_aquisitivo": [
-      "compara:src/hooks/useNotificacoes.ts",
-      "escreve:src/hooks/useNotificacoes.ts"
-     ],
-     "contrato_vencendo": [
-      "compara:src/hooks/useNotificacoes.ts",
-      "escreve:src/hooks/useNotificacoes.ts"
-     ],
-     "documento_vencendo": [
-      "compara:src/hooks/useNotificacoes.ts",
-      "escreve:src/hooks/useNotificacoes.ts"
-     ],
-     "ferias_vencendo": [
-      "compara:src/hooks/useNotificacoes.ts",
-      "escreve:src/hooks/useNotificacoes.ts"
-     ],
-     "Admissional": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "Periódico": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "elogio": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "feedback": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "advertencia": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "alimentacao": [
-      "escreve:src/mocks/colaboradoresMock.ts",
-      "escreve:src/pages/BeneficioFormPage.tsx"
-     ],
-     "saude": [
-      "escreve:src/mocks/colaboradoresMock.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/pages/PlanosSaudePage.tsx"
-     ],
-     "transporte": [
-      "compara:src/services/calculoBeneficiosService.ts",
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "seguro": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "Auditiva": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "Física": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "vida": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "Admissão": [
-      "escreve:src/mocks/colaboradoresMock.ts",
-      "escreve:src/services/vinculoService.ts"
-     ],
-     "Readmissão": [
-      "escreve:src/mocks/colaboradoresMock.ts"
-     ],
-     "anual": [
-      "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "semestral": [
-      "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "individual": [
-      "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "equipe": [
-      "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "empresa": [
-      "compara:src/mocks/layoutMock/dados.ts",
-      "escreve:src/mocks/desempenhoMock.ts",
-      "escreve:src/services/rescisaoService.ts"
-     ],
-     "par": [
-      "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "auto": [
-      "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "subordinado": [
-      "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "clima": [
-      "escreve:src/mocks/pesquisasClimaMock.ts",
-      "escreve:src/pages/PesquisasClimaPage.tsx"
-     ],
-     "satisfacao": [
-      "escreve:src/mocks/pesquisasClimaMock.ts"
-     ],
-     "custom": [
-      "escreve:src/mocks/pesquisasClimaMock.ts"
-     ],
-     "mensalista": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "turno": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "estagiario": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "13": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "inss": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "irrf": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "plano_saude": [
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "filtra:src/services/calculoBeneficiosService.ts"
-     ],
-     "plano_odontologico": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "vale_transporte": [
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "filtra:src/services/calculoBeneficiosService.ts"
-     ],
-     "vale_alimentacao": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "vale_refeicao": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "seguro_vida": [
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "filtra:src/services/calculoBeneficiosService.ts"
-     ],
-     "auxilio_creche": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "ativo": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "passivo": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "despesa": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "rg": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "cpf": [
-      "compara:supabase/functions/pix-lote/index.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "ctps": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "contrato": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "comprovante_endereco": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "S-2200": [
-      "compara:src/utils/esocialXmlGenerator.ts",
-      "compara:supabase/functions/enviar-esocial/index.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "S-1200": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "S-1280": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "S-2230": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "S-2299": [
-      "compara:supabase/functions/enviar-esocial/index.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "previdenciario": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "odontologico": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "farmacia": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "bem_estar": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "folha": [
-      "compara:supabase/functions/relatorio/index.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "sst": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "esocial": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "politica": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
-     ],
-     "id": [
-      "compara:src/mocks/gestaoMock/dados.ts"
-     ],
-     "competencia": [
-      "compara:src/mocks/gestaoMock/dados.ts"
-     ],
-     "booleano": [
-      "compara:src/mocks/gestaoMock/dados.ts"
-     ],
-     "json": [
-      "compara:src/mocks/gestaoMock/dados.ts"
-     ],
-     "lista": [
-      "compara:src/mocks/gestaoMock/dados.ts"
-     ],
-     "5x2": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "6x1": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "12x36": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "4x2": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "personalizada": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "doenca": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "acidente_trabalho": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "licenca_maternidade": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "licenca_paternidade": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "licenca_casamento": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "licenca_obito": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "acidente_trajeto": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "licenca_nao_remunerada": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "suspensao_disciplinar": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "servico_militar": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "mandato_sindical": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "outros": [
-      "escreve:src/mocks/layoutMock/dados.ts"
-     ],
-     "remarcar": [
-      "compara:src/pages/AdminAgendamentoExamesPage.tsx",
-      "escreve:src/pages/AdminAgendamentoExamesPage.tsx"
-     ],
-     "cancelar": [
-      "compara:src/pages/AdminAgendamentoExamesPage.tsx",
-      "escreve:src/pages/AdminAgendamentoExamesPage.tsx"
-     ],
-     "PO_QUIMICO_ABC": [
-      "escreve:src/pages/AdminExtintoresPage.tsx"
-     ],
-     "sem_colaborador": [
-      "compara:src/pages/AdminPontoDivergenciasPage.tsx"
-     ],
-     "sem_batida": [
-      "compara:src/pages/AdminPontoDivergenciasPage.tsx"
-     ],
-     "meta": [
-      "compara:src/pages/AvaliacaoPage.tsx",
-      "escreve:src/pages/AvaliacaoPage.tsx"
-     ],
-     "termino_contrato": [
-      "compara:src/pages/CalculadoraRescisaoPage.tsx",
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts"
-     ],
-     "acordo_mutuo": [
-      "compara:src/pages/CalculadoraRescisaoPage.tsx",
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts"
-     ],
-     "falecimento": [
-      "compara:src/pages/CalculadoraRescisaoPage.tsx"
-     ],
-     "aviso": [
-      "escreve:src/pages/ComunicacaoInternaPage.tsx"
-     ],
-     "afastamentos": [
-      "escreve:src/pages/DashboardPage.tsx"
-     ],
-     "admissoes": [
-      "escreve:src/pages/DashboardPage.tsx"
-     ],
-     "reembolso": [
-      "escreve:src/pages/DespesasPage.tsx"
-     ],
-     "injustificada": [
-      "compara:src/pages/FaltasPage.tsx",
-      "escreve:src/pages/FaltasPage.tsx"
-     ],
-     "justificada": [
-      "compara:src/pages/FaltasPage.tsx"
-     ],
-     "atestado_medico": [
-      "compara:src/pages/FaltasPage.tsx"
-     ],
-     "padrao": [
-      "escreve:src/pages/JornadasPage.tsx"
-     ],
-     "acesso": [
-      "escreve:src/pages/LGPDPage.tsx"
-     ],
-     "fgts": [
-      "compara:src/pages/ObrigacoesFiscaisPage.tsx",
-      "escreve:src/pages/ObrigacoesFiscaisPage.tsx"
-     ],
-     "alimenticia": [
-      "escreve:src/pages/PensoesPage.tsx"
-     ],
-     "dependente": [
-      "escreve:src/pages/PlanosSaudePage.tsx"
-     ],
-     "VA": [
-      "escreve:src/pages/ValesPage.tsx"
-     ],
-     "info": [
-      "escreve:src/services/automacaoService.ts"
-     ],
-     "Manual": [
-      "escreve:src/services/backupService.ts"
-     ],
-     "whatsapp": [
-      "escreve:src/services/contratacaoService.ts"
-     ],
-     "dominio": [
-      "escreve:src/services/dominioAlterdataService.ts"
-     ],
-     "alterdata": [
-      "escreve:src/services/dominioAlterdataService.ts"
-     ],
-     "darf": [
-      "escreve:src/services/edgeFunctionsService.ts"
-     ],
-     "sucesso": [
-      "escreve:src/services/notificacoesService.ts"
-     ],
-     "premiacao_critica": [
-      "escreve:src/services/premiacoesService.ts"
-     ],
-     "course": [
-      "compara:src/services/trainingImages/briefing.ts",
-      "compara:supabase/functions/_shared/trainingImages/briefing.ts"
-     ],
-     "learning_path": [
-      "compara:src/services/trainingImages/briefing.ts",
-      "compara:supabase/functions/_shared/trainingImages/briefing.ts"
-     ],
-     "training_session": [
-      "compara:src/services/trainingImages/briefing.ts",
-      "compara:supabase/functions/_shared/trainingImages/briefing.ts"
-     ],
-     "certificate": [
-      "compara:src/services/trainingImages/briefing.ts",
-      "compara:supabase/functions/_shared/trainingImages/briefing.ts"
-     ],
-     "S-1000": [
-      "compara:src/utils/esocialXmlGenerator.ts",
-      "compara:supabase/functions/enviar-esocial/index.ts"
-     ],
-     "culpa_reciproca": [
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts"
-     ],
-     "com_justa_causa": [
-      "compara:src/utils/rescisaoCalc.ts",
-      "compara:supabase/functions/calcular-rescisao/motor.ts"
-     ],
-     "variacao_salarial": [
-      "escreve:src/utils/folha/validadorFolha.ts"
-     ],
-     "liquido_negativo": [
-      "escreve:src/utils/folha/validadorFolha.ts"
-     ],
-     "desconto_excessivo": [
-      "escreve:src/utils/folha/validadorFolha.ts"
-     ],
-     "divergencia_esocial": [
-      "escreve:src/utils/folha/validadorFolha.ts"
-     ],
-     "falta_informacao": [
-      "escreve:src/utils/folha/validadorFolha.ts"
-     ],
-     "ok": [
-      "escreve:supabase/functions/_shared/janelaPontoOffline.ts"
-     ],
-     "futuro": [
-      "compara:supabase/functions/processar-ponto-offline/index.ts",
-      "escreve:supabase/functions/_shared/janelaPontoOffline.ts"
-     ],
-     "fora_da_janela": [
-      "compara:supabase/functions/processar-ponto-offline/index.ts",
-      "escreve:supabase/functions/_shared/janelaPontoOffline.ts"
-     ],
-     "absenteismo": [
-      "escreve:supabase/functions/alertas-preditivos/index.ts"
-     ],
-     "turnover": [
-      "compara:supabase/functions/alertas-preditivos/index.ts",
-      "escreve:supabase/functions/alertas-preditivos/index.ts"
-     ],
-     "13_salario": [
-      "escreve:supabase/functions/calcular-provisoes/index.ts"
-     ],
-     "holerite_disponivel": [
-      "escreve:supabase/functions/distribuir-holerites/index.ts"
-     ],
-     "email": [
-      "compara:supabase/functions/pix-lote/index.ts",
-      "compara:supabase/functions/processar-agendamentos/filaNotificacoes.ts",
-      "escreve:supabase/functions/enviar-email-admissao/index.ts",
-      "escreve:supabase/functions/notificacao/fila_098_test.ts",
-      "escreve:supabase/functions/notificacao/index.ts"
-     ],
-     "lista_colaboradores": [
-      "compara:supabase/functions/enviar-relatorio/index.ts"
-     ],
-     "folha_resumo": [
-      "compara:supabase/functions/enviar-relatorio/index.ts"
-     ],
-     "ferias_proximas": [
-      "compara:supabase/functions/enviar-relatorio/index.ts"
-     ],
-     "afastamentos_ativos": [
-      "compara:supabase/functions/enviar-relatorio/index.ts"
-     ],
-     "indicadores_dp": [
-      "compara:supabase/functions/enviar-relatorio/index.ts"
-     ],
-     "TODAS": [
-      "compara:supabase/functions/gerar-guias/index.ts"
-     ],
-     "push": [
-      "compara:supabase/functions/notificacao/fila_098_test.ts",
-      "compara:supabase/functions/processar-agendamentos/filaNotificacoes.ts",
-      "escreve:supabase/functions/notificacao/fila_098_test.ts"
-     ],
-     "cnpj": [
-      "compara:supabase/functions/pix-lote/index.ts"
-     ],
-     "evp": [
-      "compara:supabase/functions/pix-lote/index.ts"
-     ],
-     "aleatoria": [
-      "compara:supabase/functions/pix-lote/index.ts"
-     ],
-     "relatorio": [
-      "escreve:supabase/functions/processar-agendamentos/tentativasEntrega.ts"
-     ],
-     "colaboradores": [
-      "compara:supabase/functions/relatorio/index.ts"
-     ],
-     "auditoria": [
-      "compara:supabase/functions/relatorio/index.ts"
-     ]
-    },
     "status": {
      "verified": [
       "compara:src/components/MfaGate.tsx",
@@ -271350,7 +269870,6 @@
       "compara:src/pages/ColaboradorDetalhesPage.tsx",
       "compara:src/pages/RelatoriosPage.tsx",
       "compara:src/services/consignadoService.ts",
-      "compara:src/services/folha/provisoesService.ts",
       "compara:src/utils/folha/validadorFolha.ts",
       "compara:supabase/functions/adiantamento-salarial/index.ts",
       "compara:supabase/functions/emprestimo-consignado/index.ts",
@@ -271406,7 +269925,6 @@
       "filtra:src/pages/SegurosVidaPage.tsx",
       "filtra:src/pages/ValesPage.tsx",
       "filtra:src/services/afastamentoService.ts",
-      "filtra:src/services/automacaoService.ts",
       "filtra:src/services/calculoBeneficiosService.ts",
       "filtra:src/services/consignadoService.ts",
       "filtra:src/services/folha/calculoLoteService.ts",
@@ -272387,6 +270905,997 @@
      ],
      "concluido": [
       "escreve:src/services/rescisaoService.ts"
+     ]
+    },
+    "tipo": {
+     "Documento": [
+      "escreve:src/components/admissoes/ArquivosAdmissaoLista.tsx"
+     ],
+     "string": [
+      "compara:src/components/admissoes/ArquivosAdmissaoLista.tsx",
+      "compara:src/schemas/medidasIntegracao.ts",
+      "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
+     ],
+     "cancelado": [
+      "compara:src/components/avaliacao/historicoFeedback.ts"
+     ],
+     "risco": [
+      "escreve:src/components/avaliacao/nineBoxComum.ts"
+     ],
+     "pdi": [
+      "escreve:src/components/avaliacao/nineBoxComum.ts",
+      "escreve:src/pages/AvaliacaoPage.tsx"
+     ],
+     "potencial": [
+      "escreve:src/components/avaliacao/nineBoxComum.ts"
+     ],
+     "oportunidade": [
+      "escreve:src/components/avaliacao/nineBoxComum.ts"
+     ],
+     "historico": [
+      "escreve:src/components/avaliacao/nineBoxComum.ts"
+     ],
+     "gestor": [
+      "escreve:src/components/avaliacao/nineBoxMock.ts",
+      "escreve:src/mocks/desempenhoMock.ts",
+      "escreve:src/pages/NineBoxPreviewPage.tsx",
+      "escreve:src/services/avaliacaoService.ts"
+     ],
+     "todos": [
+      "compara:src/components/banco-horas/bancoHorasComum.ts",
+      "compara:src/components/desligamentos/GestaoDesligamentos.tsx",
+      "compara:src/components/pesquisas/pesquisasComum.ts",
+      "compara:src/components/premiacoes/auditoriaComum.ts",
+      "compara:src/pages/PesquisasClimaPage.tsx",
+      "escreve:src/components/banco-horas/ExtratoBancoHoras.tsx",
+      "escreve:src/components/banco-horas/bancoHorasComum.ts",
+      "escreve:src/components/premiacoes/auditoriaComum.ts",
+      "escreve:src/pages/ObrigacoesFiscaisPage.tsx"
+     ],
+     "debito": [
+      "compara:src/components/banco-horas/ExtratoBancoHoras.tsx",
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "negativos": [
+      "compara:src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
+      "compara:src/components/banco-horas/bancoHorasComum.ts"
+     ],
+     "credito": [
+      "compara:src/mocks/layoutMock/dados.ts",
+      "compara:src/pages/DashboardPage.tsx",
+      "compara:src/pages/PontoPage.tsx",
+      "compara:src/services/bancoHorasService.ts",
+      "compara:supabase/functions/processar-ponto/tetoBancoHoras.ts",
+      "escreve:src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
+      "escreve:src/components/ponto/PontoBancoHorasCard.tsx",
+      "escreve:src/mocks/layoutMock/dados.ts",
+      "escreve:src/pages/PontoPage.tsx",
+      "escreve:supabase/functions/processar-ponto/index.ts",
+      "filtra:supabase/functions/processar-ponto/index.ts"
+     ],
+     "geral": [
+      "escreve:src/components/colaborador-detalhes/AnotacoesTab.tsx",
+      "escreve:src/components/colaborador-detalhes/documentos/AnotacoesInternasCard.tsx",
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "textarea": [
+      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "numero": [
+      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
+      "compara:src/components/premiacoes/RewardsSimulator.tsx",
+      "compara:src/mocks/gestaoMock/dados.ts",
+      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
+     ],
+     "data": [
+      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
+      "compara:src/mocks/gestaoMock/dados.ts"
+     ],
+     "checkbox": [
+      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx"
+     ],
+     "selecao": [
+      "compara:src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
+      "compara:src/components/settings/CamposCustomizadosTab.tsx",
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "Outros": [
+      "escreve:src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
+      "escreve:src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "aso": [
+      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
+      "escreve:src/hooks/useProximosEventos.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "ferias_vencimento": [
+      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
+      "escreve:src/hooks/useProximosEventos.ts"
+     ],
+     "ferias_inicio": [
+      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
+      "escreve:src/hooks/useProximosEventos.ts"
+     ],
+     "onboarding": [
+      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
+      "escreve:src/hooks/useProximosEventos.ts"
+     ],
+     "documento": [
+      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
+      "escreve:src/hooks/useProximosEventos.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "experiencia": [
+      "compara:src/components/colaborador-detalhes/destinosDossie.ts",
+      "escreve:src/hooks/useProximosEventos.ts",
+      "escreve:src/mocks/desempenhoMock.ts"
+     ],
+     "ponto": [
+      "compara:src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
+      "compara:supabase/functions/relatorio/index.ts",
+      "escreve:src/components/dashboard/AnalyticsSection.tsx",
+      "escreve:src/pages/DashboardExecutivoPage.tsx",
+      "escreve:src/pages/DashboardPage.tsx"
+     ],
+     "ponto_aprovado": [
+      "compara:src/components/dashboard/AnalyticsSection.tsx",
+      "compara:src/components/dashboard/analytics/NotificationsDialog.tsx"
+     ],
+     "assinaturas": [
+      "compara:src/components/dashboard/ResumoOperacionalCard.tsx",
+      "compara:src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
+      "escreve:src/pages/DashboardExecutivoPage.tsx",
+      "escreve:src/pages/DashboardPage.tsx"
+     ],
+     "exame": [
+      "escreve:src/components/dashboard/useMorningBriefing.ts"
+     ],
+     "ponto_recusado": [
+      "compara:src/components/dashboard/analytics/NotificationsDialog.tsx"
+     ],
+     "ferias": [
+      "compara:src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
+      "compara:src/pages/ProvisoesPage.tsx",
+      "compara:supabase/functions/relatorio/index.ts",
+      "escreve:src/hooks/usePendencias.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "escreve:src/pages/DashboardExecutivoPage.tsx",
+      "escreve:src/pages/DashboardPage.tsx",
+      "escreve:src/pages/WorkflowsPage.tsx",
+      "escreve:supabase/functions/calcular-provisoes/index.ts"
+     ],
+     "alta": [
+      "compara:src/components/dashboard/analytics/widgets.tsx"
+     ],
+     "media": [
+      "compara:src/components/dashboard/analytics/widgets.tsx"
+     ],
+     "provento": [
+      "compara:src/components/desligamentos/DesligamentoDetailSheet.tsx",
+      "compara:src/components/folha/RelatorioContabilDialog.tsx",
+      "compara:src/components/folha/RubricasDialog.tsx",
+      "compara:src/services/folha/calculoLoteService.ts",
+      "compara:src/services/folhaPagamentoService.ts",
+      "compara:src/utils/folhaCalc.ts",
+      "compara:supabase/functions/calcular-folha/index.ts",
+      "compara:supabase/functions/gerar-holerite/montar.ts",
+      "escreve:src/components/folha/RubricasDialog.tsx",
+      "escreve:src/constants/rubricas.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "escreve:src/pages/RubricasPage.tsx",
+      "escreve:src/services/dominioService.ts",
+      "escreve:src/services/folha/calculoLoteService.ts",
+      "escreve:src/services/folhaPagamentoService.ts",
+      "escreve:src/utils/folhaCalc.ts",
+      "escreve:src/utils/rescisaoVerbas.ts",
+      "escreve:supabase/functions/calcular-folha/index.ts",
+      "escreve:supabase/functions/gerar-holerite/montar.ts"
+     ],
+     "desconto": [
+      "compara:src/components/desligamentos/DesligamentoDetailSheet.tsx",
+      "compara:src/components/folha/LancamentosDialog.tsx",
+      "compara:src/services/folha/calculoLoteService.ts",
+      "compara:src/services/folhaPagamentoService.ts",
+      "compara:src/services/rescisaoService.ts",
+      "compara:src/utils/folhaCalc.ts",
+      "compara:supabase/functions/calcular-folha/index.ts",
+      "compara:supabase/functions/gerar-holerite/montar.ts",
+      "escreve:src/constants/rubricas.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "escreve:src/services/folha/calculoLoteService.ts",
+      "escreve:src/utils/folhaCalc.ts",
+      "escreve:src/utils/rescisaoVerbas.ts",
+      "escreve:supabase/functions/calcular-folha/index.ts"
+     ],
+     "sem_justa_causa": [
+      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
+      "compara:src/pages/CalculadoraRescisaoPage.tsx",
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts",
+      "escreve:src/components/desligamentos/NovoDesligamentoDialog.tsx",
+      "escreve:src/pages/CalculadoraRescisaoPage.tsx"
+     ],
+     "linha": [
+      "escreve:src/components/desligamentos/TurnoverChart.tsx"
+     ],
+     "total": [
+      "compara:src/components/desligamentos/TurnoverChart.tsx",
+      "escreve:src/components/desligamentos/TurnoverChart.tsx"
+     ],
+     "justa_causa": [
+      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
+      "compara:src/hooks/useMedidasAnalytics.ts",
+      "compara:src/pages/CalculadoraRescisaoPage.tsx",
+      "compara:src/pages/MedidasDisciplinaresPage.tsx",
+      "compara:src/schemas/medidasIntegracao.ts",
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts",
+      "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx"
+     ],
+     "pedido_demissao": [
+      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
+      "compara:src/pages/CalculadoraRescisaoPage.tsx",
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts"
+     ],
+     "acordo": [
+      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts"
+     ],
+     "fim_contrato": [
+      "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts"
+     ],
+     "Motivo": [
+      "escreve:src/components/desligamentos/trilhaDerivacoes.ts"
+     ],
+     "fgts_digital": [
+      "escreve:src/components/folha/FGTSDigitalDashboard.tsx"
+     ],
+     "mensal": [
+      "compara:supabase/functions/gerar-holerite/index.ts",
+      "escreve:src/hooks/useCalculoFolha.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "escreve:src/pages/ObrigacoesFiscaisPage.tsx",
+      "escreve:src/services/edgeFunctionsService.ts",
+      "escreve:src/services/folha/calculoLoteService.ts",
+      "escreve:supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+      "filtra:src/components/folha/FolhaDashboard.tsx",
+      "filtra:src/hooks/useCalculoFolha.ts",
+      "filtra:src/pages/FolhaPagamentoPage.tsx",
+      "filtra:src/pages/ObrigacoesFiscaisPage.tsx",
+      "filtra:src/services/folha/calculoLoteService.ts",
+      "filtra:supabase/functions/gerar-guias/index.ts",
+      "filtra:supabase/functions/processar-agendamentos/folhaAutomatica.ts"
+     ],
+     "informativa": [
+      "compara:src/components/folha/RubricasDialog.tsx",
+      "compara:src/schemas/esocial/rubricaValidator.ts",
+      "escreve:src/constants/rubricas.ts"
+     ],
+     "suspensao": [
+      "compara:src/components/medidas-disciplinares/MedidaFormFields.tsx",
+      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+      "compara:src/components/medidas-disciplinares/MedidasTable.tsx",
+      "compara:src/hooks/useMedidasAnalytics.ts",
+      "compara:src/pages/MedidasDisciplinaresPage.tsx",
+      "compara:src/schemas/medidasIntegracao.ts",
+      "compara:supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
+      "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx"
+     ],
+     "advertencia_verbal": [
+      "compara:src/hooks/useMedidasAnalytics.ts",
+      "compara:src/pages/MedidasDisciplinaresPage.tsx",
+      "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx",
+      "escreve:src/components/medidas-disciplinares/medidaFormConstants.ts"
+     ],
+     "advertencia_escrita": [
+      "compara:src/hooks/useMedidasAnalytics.ts",
+      "compara:src/pages/MedidasDisciplinaresPage.tsx",
+      "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx"
+     ],
+     "texto_livre": [
+      "compara:src/components/pesquisas/ResponderPesquisaDialog.tsx",
+      "compara:src/components/pesquisas/ResultadosPesquisa.tsx"
+     ],
+     "sim_nao": [
+      "compara:src/components/pesquisas/ResponderPesquisaDialog.tsx",
+      "compara:src/components/pesquisas/ResultadosPesquisa.tsx"
+     ],
+     "enps": [
+      "compara:src/components/pesquisas/pesquisasComum.ts",
+      "escreve:src/mocks/pesquisasClimaMock.ts"
+     ],
+     "entrada": [
+      "compara:src/pages/ControleAcessoPage.tsx",
+      "compara:supabase/functions/processar-ponto-offline/index.ts",
+      "compara:supabase/functions/processar-ponto/index.ts",
+      "compara:supabase/functions/processar-ponto/logica.ts",
+      "escreve:src/components/ponto/PontoClockRegister.tsx",
+      "escreve:src/hooks/usePonto.ts",
+      "escreve:src/hooks/usePontoOffline.ts",
+      "escreve:src/mocks/layoutMock/dados.ts",
+      "escreve:src/mocks/pontoAuditoriaMock.ts",
+      "escreve:src/mocks/pontoGeoMock.ts",
+      "escreve:src/pages/ControleAcessoPage.tsx",
+      "escreve:src/pages/PontoKioskPage.tsx",
+      "escreve:src/pages/PontoPage.tsx",
+      "escreve:src/services/pontoOfflineService.ts",
+      "escreve:src/services/pontoService.ts"
+     ],
+     "saida_almoco": [
+      "compara:src/utils/pontoEquipe.ts",
+      "escreve:src/components/ponto/PontoClockRegister.tsx",
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "retorno_almoco": [
+      "compara:supabase/functions/processar-ponto-offline/index.ts",
+      "escreve:src/components/ponto/PontoClockRegister.tsx",
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "saida": [
+      "compara:src/pages/ControleAcessoPage.tsx",
+      "compara:src/utils/pontoEquipe.ts",
+      "compara:supabase/functions/processar-ponto/index.ts",
+      "compara:supabase/functions/processar-ponto/logica.ts",
+      "escreve:src/components/ponto/PontoClockRegister.tsx",
+      "escreve:src/mocks/layoutMock/dados.ts",
+      "escreve:src/mocks/pontoAuditoriaMock.ts"
+     ],
+     "forgotten_out": [
+      "compara:src/components/ponto/PontoInconsistencyPanel.tsx",
+      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
+     ],
+     "short_break": [
+      "compara:src/components/ponto/PontoInconsistencyPanel.tsx",
+      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
+     ],
+     "excessive_overtime": [
+      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
+     ],
+     "fatigue_risk": [
+      "compara:src/components/ponto/PontoInconsistencyPanel.tsx",
+      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
+     ],
+     "alerta": [
+      "escreve:src/components/ponto/PontoInconsistencyPanel.tsx"
+     ],
+     "atraso": [
+      "compara:src/components/ponto/PontoOcorrenciasCard.tsx",
+      "escreve:src/components/ponto/PontoOcorrenciasCard.tsx"
+     ],
+     "falta": [
+      "escreve:src/components/ponto/PontoOcorrenciasCard.tsx"
+     ],
+     "rotacionar": [
+      "compara:src/components/ponto/relogio/RelogiosPanel.tsx",
+      "escreve:src/components/ponto/relogio/RelogiosPanel.tsx"
+     ],
+     "revogar": [
+      "compara:src/components/ponto/relogio/RelogiosPanel.tsx",
+      "escreve:src/components/ponto/relogio/RelogiosPanel.tsx"
+     ],
+     "Contrato": [
+      "compara:src/components/portal/PortalDocumentosTab.tsx"
+     ],
+     "detalhes": [
+      "compara:src/components/premiacoes/PagamentosTab.tsx",
+      "compara:src/components/premiacoes/PagamentosTabela.tsx",
+      "escreve:src/components/premiacoes/pagamentosComum.ts"
+     ],
+     "conciliar": [
+      "compara:src/components/premiacoes/PagamentosTab.tsx",
+      "compara:src/components/premiacoes/PagamentosTabela.tsx",
+      "escreve:src/components/premiacoes/pagamentosComum.ts"
+     ],
+     "reiniciar": [
+      "compara:src/components/premiacoes/PagamentosTab.tsx",
+      "compara:src/components/premiacoes/PagamentosTabela.tsx",
+      "escreve:src/components/premiacoes/pagamentosComum.ts"
+     ],
+     "rejeitar": [
+      "compara:src/components/premiacoes/PagamentosTab.tsx"
+     ],
+     "avancar": [
+      "compara:src/components/premiacoes/PagamentosTabela.tsx",
+      "escreve:src/components/premiacoes/pagamentosComum.ts"
+     ],
+     "integer": [
+      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
+     ],
+     "currency": [
+      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
+     ],
+     "percentage": [
+      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
+     ],
+     "moeda": [
+      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
+     ],
+     "pp": [
+      "compara:src/components/premiacoes/RewardsSimulator.tsx",
+      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
+     ],
+     "percentual": [
+      "escreve:src/components/premiacoes/RewardsSimulator.tsx"
+     ],
+     "configuracao": [
+      "escreve:src/components/premiacoes/premiacoesComum.ts"
+     ],
+     "aprovacao": [
+      "escreve:src/components/premiacoes/premiacoesComum.ts"
+     ],
+     "conciliacao": [
+      "escreve:src/components/premiacoes/premiacoesComum.ts"
+     ],
+     "remoto": [
+      "compara:src/components/recrutamento/CandidatoTimeline.tsx"
+     ],
+     "telefone": [
+      "compara:src/components/recrutamento/CandidatoTimeline.tsx",
+      "compara:supabase/functions/pix-lote/index.ts"
+     ],
+     "entrevista": [
+      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
+     ],
+     "teste": [
+      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
+     ],
+     "anotacao": [
+      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
+     ],
+     "gargalo": [
+      "escreve:src/components/recrutamento/analyticsComum.ts"
+     ],
+     "vaga": [
+      "escreve:src/components/recrutamento/analyticsComum.ts"
+     ],
+     "conversao": [
+      "escreve:src/components/recrutamento/analyticsComum.ts"
+     ],
+     "desistencia": [
+      "escreve:src/components/recrutamento/analyticsComum.ts"
+     ],
+     "aberta": [
+      "compara:src/components/recrutamento/vagasComum.ts",
+      "escreve:src/components/recrutamento/vagasComum.ts"
+     ],
+     "texto": [
+      "escreve:src/components/settings/CamposCustomizadosTab.tsx"
+     ],
+     "os": [
+      "compara:src/components/sst/GerarLtcatOsButton.tsx",
+      "compara:supabase/functions/gerar-ltcat-os/index.ts",
+      "escreve:src/components/sst/GerarLtcatOsButton.tsx"
+     ],
+     "ltcat": [
+      "compara:src/components/sst/GerarLtcatOsButton.tsx",
+      "escreve:src/components/sst/GerarLtcatOsButton.tsx"
+     ],
+     "PGR": [
+      "compara:src/components/sst/SSTProgramasTab.tsx",
+      "escreve:supabase/functions/gerar-pgr/index.ts",
+      "filtra:src/components/sst/GerarPgrButton.tsx",
+      "filtra:supabase/functions/gerar-pgr/index.ts"
+     ],
+     "acidente_leve": [
+      "compara:src/components/sst/SSTIncidentesTab.tsx"
+     ],
+     "acidente_grave": [
+      "compara:src/components/sst/SSTIncidentesTab.tsx"
+     ],
+     "quase_acidente": [
+      "compara:src/components/sst/SSTIncidentesTab.tsx",
+      "escreve:src/pages/SSTPage.tsx"
+     ],
+     "PCMSO": [
+      "compara:src/components/sst/SSTProgramasTab.tsx",
+      "escreve:src/components/sst/SSTProgramasTab.tsx"
+     ],
+     "LTCAT": [
+      "compara:src/components/sst/SSTProgramasTab.tsx"
+     ],
+     "PPP": [
+      "compara:src/components/sst/SSTProgramasTab.tsx"
+     ],
+     "fixo": [
+      "escreve:src/components/workflows/WorkflowDesigner.tsx"
+     ],
+     "ferias_aprovada": [
+      "escreve:src/hooks/useFeriasAprovacao.ts"
+     ],
+     "ferias_rejeitada": [
+      "escreve:src/hooks/useFeriasAprovacao.ts"
+     ],
+     "periodo_aquisitivo": [
+      "compara:src/hooks/useNotificacoes.ts",
+      "escreve:src/hooks/useNotificacoes.ts"
+     ],
+     "contrato_vencendo": [
+      "compara:src/hooks/useNotificacoes.ts",
+      "escreve:src/hooks/useNotificacoes.ts"
+     ],
+     "documento_vencendo": [
+      "compara:src/hooks/useNotificacoes.ts",
+      "escreve:src/hooks/useNotificacoes.ts"
+     ],
+     "ferias_vencendo": [
+      "compara:src/hooks/useNotificacoes.ts",
+      "escreve:src/hooks/useNotificacoes.ts"
+     ],
+     "Admissional": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "Periódico": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "elogio": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "feedback": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "advertencia": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "alimentacao": [
+      "escreve:src/mocks/colaboradoresMock.ts",
+      "escreve:src/pages/BeneficioFormPage.tsx"
+     ],
+     "saude": [
+      "escreve:src/mocks/colaboradoresMock.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "escreve:src/pages/PlanosSaudePage.tsx"
+     ],
+     "transporte": [
+      "compara:src/services/calculoBeneficiosService.ts",
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "seguro": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "Auditiva": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "Física": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "vida": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "Admissão": [
+      "escreve:src/mocks/colaboradoresMock.ts",
+      "escreve:src/services/vinculoService.ts"
+     ],
+     "Readmissão": [
+      "escreve:src/mocks/colaboradoresMock.ts"
+     ],
+     "anual": [
+      "escreve:src/mocks/desempenhoMock.ts"
+     ],
+     "semestral": [
+      "escreve:src/mocks/desempenhoMock.ts"
+     ],
+     "individual": [
+      "escreve:src/mocks/desempenhoMock.ts"
+     ],
+     "equipe": [
+      "escreve:src/mocks/desempenhoMock.ts"
+     ],
+     "empresa": [
+      "compara:src/mocks/layoutMock/dados.ts",
+      "escreve:src/mocks/desempenhoMock.ts",
+      "escreve:src/services/rescisaoService.ts"
+     ],
+     "par": [
+      "escreve:src/mocks/desempenhoMock.ts"
+     ],
+     "auto": [
+      "escreve:src/mocks/desempenhoMock.ts"
+     ],
+     "subordinado": [
+      "escreve:src/mocks/desempenhoMock.ts"
+     ],
+     "clima": [
+      "escreve:src/mocks/pesquisasClimaMock.ts",
+      "escreve:src/pages/PesquisasClimaPage.tsx"
+     ],
+     "satisfacao": [
+      "escreve:src/mocks/pesquisasClimaMock.ts"
+     ],
+     "custom": [
+      "escreve:src/mocks/pesquisasClimaMock.ts"
+     ],
+     "mensalista": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "turno": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "estagiario": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "13": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "inss": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "irrf": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "plano_saude": [
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "filtra:src/services/calculoBeneficiosService.ts"
+     ],
+     "plano_odontologico": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "vale_transporte": [
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "filtra:src/services/calculoBeneficiosService.ts"
+     ],
+     "vale_alimentacao": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "vale_refeicao": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "seguro_vida": [
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "filtra:src/services/calculoBeneficiosService.ts"
+     ],
+     "auxilio_creche": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "ativo": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "passivo": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "despesa": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "rg": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "cpf": [
+      "compara:supabase/functions/pix-lote/index.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "ctps": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "contrato": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "comprovante_endereco": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "S-2200": [
+      "compara:src/utils/esocialXmlGenerator.ts",
+      "compara:supabase/functions/enviar-esocial/index.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "S-1200": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "S-1280": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "S-2230": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "S-2299": [
+      "compara:supabase/functions/enviar-esocial/index.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "previdenciario": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "odontologico": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "farmacia": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "bem_estar": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "folha": [
+      "compara:supabase/functions/relatorio/index.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "sst": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "esocial": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "politica": [
+      "escreve:src/mocks/gestaoMock/dados.ts"
+     ],
+     "id": [
+      "compara:src/mocks/gestaoMock/dados.ts"
+     ],
+     "competencia": [
+      "compara:src/mocks/gestaoMock/dados.ts"
+     ],
+     "booleano": [
+      "compara:src/mocks/gestaoMock/dados.ts"
+     ],
+     "json": [
+      "compara:src/mocks/gestaoMock/dados.ts"
+     ],
+     "lista": [
+      "compara:src/mocks/gestaoMock/dados.ts"
+     ],
+     "5x2": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "6x1": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "12x36": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "4x2": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "personalizada": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "doenca": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "acidente_trabalho": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "licenca_maternidade": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "licenca_paternidade": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "licenca_casamento": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "licenca_obito": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "acidente_trajeto": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "licenca_nao_remunerada": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "suspensao_disciplinar": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "servico_militar": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "mandato_sindical": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "outros": [
+      "escreve:src/mocks/layoutMock/dados.ts"
+     ],
+     "remarcar": [
+      "compara:src/pages/AdminAgendamentoExamesPage.tsx",
+      "escreve:src/pages/AdminAgendamentoExamesPage.tsx"
+     ],
+     "cancelar": [
+      "compara:src/pages/AdminAgendamentoExamesPage.tsx",
+      "escreve:src/pages/AdminAgendamentoExamesPage.tsx"
+     ],
+     "PO_QUIMICO_ABC": [
+      "escreve:src/pages/AdminExtintoresPage.tsx"
+     ],
+     "sem_colaborador": [
+      "compara:src/pages/AdminPontoDivergenciasPage.tsx"
+     ],
+     "sem_batida": [
+      "compara:src/pages/AdminPontoDivergenciasPage.tsx"
+     ],
+     "meta": [
+      "compara:src/pages/AvaliacaoPage.tsx",
+      "escreve:src/pages/AvaliacaoPage.tsx"
+     ],
+     "termino_contrato": [
+      "compara:src/pages/CalculadoraRescisaoPage.tsx",
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts"
+     ],
+     "acordo_mutuo": [
+      "compara:src/pages/CalculadoraRescisaoPage.tsx",
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts"
+     ],
+     "falecimento": [
+      "compara:src/pages/CalculadoraRescisaoPage.tsx"
+     ],
+     "aviso": [
+      "escreve:src/pages/ComunicacaoInternaPage.tsx"
+     ],
+     "afastamentos": [
+      "escreve:src/pages/DashboardPage.tsx"
+     ],
+     "admissoes": [
+      "escreve:src/pages/DashboardPage.tsx"
+     ],
+     "reembolso": [
+      "escreve:src/pages/DespesasPage.tsx"
+     ],
+     "injustificada": [
+      "compara:src/pages/FaltasPage.tsx",
+      "escreve:src/pages/FaltasPage.tsx"
+     ],
+     "justificada": [
+      "compara:src/pages/FaltasPage.tsx"
+     ],
+     "atestado_medico": [
+      "compara:src/pages/FaltasPage.tsx"
+     ],
+     "padrao": [
+      "escreve:src/pages/JornadasPage.tsx"
+     ],
+     "acesso": [
+      "escreve:src/pages/LGPDPage.tsx"
+     ],
+     "fgts": [
+      "compara:src/pages/ObrigacoesFiscaisPage.tsx",
+      "escreve:src/pages/ObrigacoesFiscaisPage.tsx"
+     ],
+     "alimenticia": [
+      "escreve:src/pages/PensoesPage.tsx"
+     ],
+     "dependente": [
+      "escreve:src/pages/PlanosSaudePage.tsx"
+     ],
+     "VA": [
+      "escreve:src/pages/ValesPage.tsx"
+     ],
+     "Manual": [
+      "escreve:src/services/backupService.ts"
+     ],
+     "whatsapp": [
+      "escreve:src/services/contratacaoService.ts"
+     ],
+     "dominio": [
+      "escreve:src/services/dominioAlterdataService.ts"
+     ],
+     "alterdata": [
+      "escreve:src/services/dominioAlterdataService.ts"
+     ],
+     "darf": [
+      "escreve:src/services/edgeFunctionsService.ts"
+     ],
+     "sucesso": [
+      "escreve:src/services/notificacoesService.ts"
+     ],
+     "premiacao_critica": [
+      "escreve:src/services/premiacoesService.ts"
+     ],
+     "course": [
+      "compara:src/services/trainingImages/briefing.ts",
+      "compara:supabase/functions/_shared/trainingImages/briefing.ts"
+     ],
+     "learning_path": [
+      "compara:src/services/trainingImages/briefing.ts",
+      "compara:supabase/functions/_shared/trainingImages/briefing.ts"
+     ],
+     "training_session": [
+      "compara:src/services/trainingImages/briefing.ts",
+      "compara:supabase/functions/_shared/trainingImages/briefing.ts"
+     ],
+     "certificate": [
+      "compara:src/services/trainingImages/briefing.ts",
+      "compara:supabase/functions/_shared/trainingImages/briefing.ts"
+     ],
+     "S-1000": [
+      "compara:src/utils/esocialXmlGenerator.ts",
+      "compara:supabase/functions/enviar-esocial/index.ts"
+     ],
+     "culpa_reciproca": [
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts"
+     ],
+     "com_justa_causa": [
+      "compara:src/utils/rescisaoCalc.ts",
+      "compara:supabase/functions/calcular-rescisao/motor.ts"
+     ],
+     "variacao_salarial": [
+      "escreve:src/utils/folha/validadorFolha.ts"
+     ],
+     "liquido_negativo": [
+      "escreve:src/utils/folha/validadorFolha.ts"
+     ],
+     "desconto_excessivo": [
+      "escreve:src/utils/folha/validadorFolha.ts"
+     ],
+     "divergencia_esocial": [
+      "escreve:src/utils/folha/validadorFolha.ts"
+     ],
+     "falta_informacao": [
+      "escreve:src/utils/folha/validadorFolha.ts"
+     ],
+     "ok": [
+      "escreve:supabase/functions/_shared/janelaPontoOffline.ts"
+     ],
+     "futuro": [
+      "compara:supabase/functions/processar-ponto-offline/index.ts",
+      "escreve:supabase/functions/_shared/janelaPontoOffline.ts"
+     ],
+     "fora_da_janela": [
+      "compara:supabase/functions/processar-ponto-offline/index.ts",
+      "escreve:supabase/functions/_shared/janelaPontoOffline.ts"
+     ],
+     "absenteismo": [
+      "escreve:supabase/functions/alertas-preditivos/index.ts"
+     ],
+     "turnover": [
+      "compara:supabase/functions/alertas-preditivos/index.ts",
+      "escreve:supabase/functions/alertas-preditivos/index.ts"
+     ],
+     "13_salario": [
+      "escreve:supabase/functions/calcular-provisoes/index.ts"
+     ],
+     "holerite_disponivel": [
+      "escreve:supabase/functions/distribuir-holerites/index.ts"
+     ],
+     "email": [
+      "compara:supabase/functions/pix-lote/index.ts",
+      "compara:supabase/functions/processar-agendamentos/filaNotificacoes.ts",
+      "escreve:supabase/functions/enviar-email-admissao/index.ts",
+      "escreve:supabase/functions/notificacao/fila_098_test.ts",
+      "escreve:supabase/functions/notificacao/index.ts"
+     ],
+     "lista_colaboradores": [
+      "compara:supabase/functions/enviar-relatorio/index.ts"
+     ],
+     "folha_resumo": [
+      "compara:supabase/functions/enviar-relatorio/index.ts"
+     ],
+     "ferias_proximas": [
+      "compara:supabase/functions/enviar-relatorio/index.ts"
+     ],
+     "afastamentos_ativos": [
+      "compara:supabase/functions/enviar-relatorio/index.ts"
+     ],
+     "indicadores_dp": [
+      "compara:supabase/functions/enviar-relatorio/index.ts"
+     ],
+     "TODAS": [
+      "compara:supabase/functions/gerar-guias/index.ts"
+     ],
+     "push": [
+      "compara:supabase/functions/notificacao/fila_098_test.ts",
+      "compara:supabase/functions/processar-agendamentos/filaNotificacoes.ts",
+      "escreve:supabase/functions/notificacao/fila_098_test.ts"
+     ],
+     "cnpj": [
+      "compara:supabase/functions/pix-lote/index.ts"
+     ],
+     "evp": [
+      "compara:supabase/functions/pix-lote/index.ts"
+     ],
+     "aleatoria": [
+      "compara:supabase/functions/pix-lote/index.ts"
+     ],
+     "relatorio": [
+      "escreve:supabase/functions/processar-agendamentos/tentativasEntrega.ts"
+     ],
+     "colaboradores": [
+      "compara:supabase/functions/relatorio/index.ts"
+     ],
+     "auditoria": [
+      "compara:supabase/functions/relatorio/index.ts"
      ]
     },
     "situacao": {
@@ -310615,50 +310124,6 @@
    "lines": 3,
    "doc": "Assets index - only export what exists"
   },
-  "src/calculators/adicionalNoturno.ts": {
-   "path": "src/calculators/adicionalNoturno.ts",
-   "lines": 73,
-   "exports": [
-    "const HORA_NOTURNA_INICIO_MIN",
-    "const HORA_NOTURNA_FIM_MIN",
-    "const FATOR_HORA_REDUZIDA",
-    "function horaParaMinutos",
-    "function minutosNoturnos",
-    "interface ResultadoAdicionalNoturno",
-    "function calcularAdicionalNoturnoPorJanela"
-   ],
-   "errors": [
-    "Horário inválido: ${hora}"
-   ],
-   "params": [
-    {
-     "name": "HORA_NOTURNA_INICIO_MIN",
-     "value": "22"
-    },
-    {
-     "name": "HORA_NOTURNA_FIM_MIN",
-     "value": "5"
-    },
-    {
-     "name": "FATOR_HORA_REDUZIDA",
-     "value": "60"
-    }
-   ],
-   "rule_comments": [
-    "* Antes a regra vivia só dentro de `utils/folhaCalc.ts` e da edge",
-    "* Regra (CLT art. 73):"
-   ],
-   "calc_fns": [
-    {
-     "name": "calcularAdicionalNoturnoPorJanela",
-     "params": "params: { salarioBase: number; jornadaMensal?: number; percentual?: number; /** Uma ou mais faixas trabalhadas; cada fai",
-     "body": "const { salarioBase, jornadaMensal = 220, percentual = 20, faixas } = params; const minutos = faixas.reduce((acc, f) => acc + minutosNoturnos(f.inicio, f.fim), 0); const horasRelogio = minutos / 60; const horasReduzidas = horasRelogio * FATOR_HORA_REDUZIDA; const valorHora = jornadaMensal > 0 ? salarioBase / jornadaMensal : 0; const adicional = Math.round(valorHora * horasReduzidas * (percentual / 100) * 100) / 100; return { minutosNoturnos: minutos, horasRelogio, horasReduzidas, valorHora, adic …"
-    }
-   ],
-   "percents": [
-    "* - adicional de 20%, salvo percentual diferente em convenção coletiva."
-   ]
-  },
   "src/calculators/auditHelper.ts": {
    "path": "src/calculators/auditHelper.ts",
    "lines": 81,
@@ -310847,90 +310312,6 @@
     "return Math.round(salarioBase * 0.3 * 100) / 100;"
    ]
   },
-  "src/calculators/folhaCompleta.ts": {
-   "path": "src/calculators/folhaCompleta.ts",
-   "lines": 153,
-   "exports": [
-    "interface ParamsFolhaCompleta",
-    "function calcularFolhaCompleta",
-    "function calcularSalarioLiquido"
-   ],
-   "status_values": [
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "Cálculo completo de folha e salário líquido",
-   "calc_fns": [
-    {
-     "name": "calcularFolhaCompleta",
-     "params": "params: ParamsFolhaCompleta",
-     "body": "const { salarioBase, horasExtras50 = 0, horasExtras100 = 0, horasNoturnas = 0, adicionalNoturnoPerc = 20, insalubridade = null, periculosidade = false, dependentes = 0, valeTransporte = 0, pensaoPercentual = 0, outrosDescontos = 0, outrosProventos = 0, diasUteis = 26, domingosEFeriados = 4, } = params; const he = calcularHorasExtrasComDsr(salarioBase, horasExtras50, horasExtras100, 220, diasUteis, domingosEFeriados); const adNoturno = horasNoturnas > 0 ? calcularAdicionalNoturno(salarioBase, hor …"
-    },
-    {
-     "name": "calcularSalarioLiquido",
-     "params": "params: { salarioBruto: number; dependentes?: number; outrasDeducoes?: number; valeTransporte?: number; }",
-     "body": "const { salarioBruto, dependentes = 0, outrasDeducoes = 0, valeTransporte = 0 } = params; const inss = calcularINSS(salarioBruto); const irrf = calcularIRRF(salarioBruto, dependentes, outrasDeducoes); const fgts = calcularFGTS(salarioBruto); const descontoVT = valeTransporte > 0 ? calcularDescontoVT(salarioBruto, valeTransporte) : 0; const totalDescontos = inss + irrf + descontoVT; const liquido = Math.trunc((salarioBruto - totalDescontos) * 100) / 100; return { salarioBruto, inss, irrf, fgts, d …"
-    }
-   ]
-  },
   "src/calculators/impostos.ts": {
    "path": "src/calculators/impostos.ts",
    "lines": 118,
@@ -310961,7 +310342,7 @@
   },
   "src/calculators/index.ts": {
    "path": "src/calculators/index.ts",
-   "lines": 3
+   "lines": 2
   },
   "src/calculators/rescisao.ts": {
    "path": "src/calculators/rescisao.ts",
@@ -311155,24 +310536,6 @@
    "lines": 32,
    "doc": "@fileoverview Barrel re-export — mantém compatibilidade com imports existentes. Módulos movidos para arquivos separados dentro de src/calculators/"
   },
-  "src/calculators/__tests__/adicionalNoturno.test.ts": {
-   "path": "src/calculators/__tests__/adicionalNoturno.test.ts",
-   "lines": 76,
-   "is_test": true,
-   "tests": [
-    "minutosNoturnos (janela 22h-5h)",
-    "conta o turno inteiro das 22h às 5h",
-    "conta só a parte dentro da janela quando o turno começa antes",
-    "conta só a parte dentro da janela quando o turno termina depois",
-    "não conta nada no turno diurno",
-    "lança em horário inválido",
-    "calcularAdicionalNoturnoPorJanela",
-    "aplica a hora reduzida de 52min30s sobre as horas noturnas",
-    "soma faixas diferentes do mesmo mês",
-    "respeita percentual de convenção coletiva",
-    "devolve zero sem faixas noturnas"
-   ]
-  },
   "src/calculators/__tests__/auditHelper.test.ts": {
    "path": "src/calculators/__tests__/auditHelper.test.ts",
    "lines": 111,
@@ -311358,32 +310721,6 @@
     "férias — front e edge fecham no centavo",
     "R$ ${salario} · ${dias} dias · abono ${abono}",
     "sem abono o bruto é a soma exata de férias + 1/3"
-   ]
-  },
-  "src/calculators/__tests__/folhaCompleta.test.ts": {
-   "path": "src/calculators/__tests__/folhaCompleta.test.ts",
-   "lines": 114,
-   "is_test": true,
-   "tests": [
-    "calcularFolhaCompleta",
-    "returns all top-level keys",
-    "proventos.totalProventos equals salarioBase when no extras",
-    "proventos.salarioBase is the original base",
-    "fgts is 8% of totalProventos",
-    "INSS is deducted from totalProventos",
-    "salarioLiquido = totalProventos - totalDescontos",
-    "periculosidade adds 30% of base",
-    "insalubridade adds a non-zero adicional for grau ",
-    "lancamentos contains at least the Salário Base entry",
-    "lancamentos includes INSS entry",
-    "valeTransporte is deducted when provided",
-    "horasExtras50 adds extra proventos",
-    "calcularSalarioLiquido",
-    "returns all expected fields",
-    "fgts is 8% of bruto",
-    "liquido = salarioBruto - totalDescontos",
-    "valeTransporte reduces liquido",
-    "dependentes reduces IRRF"
    ]
   },
   "src/calculators/__tests__/impostos-falha-fechada-111.test.ts": {
@@ -315232,22 +314569,6 @@
     "com férias aprovada no futuro, o card "
    ]
   },
-  "src/components/__tests__/FeriasSaldoReport.test.tsx": {
-   "path": "src/components/__tests__/FeriasSaldoReport.test.tsx",
-   "lines": 84,
-   "is_test": true,
-   "tests": [
-    "FeriasSaldoReport",
-    "renders Saldo de Férias por Colaborador title",
-    "renders table header Colaborador",
-    "renders table header Dias Disponíveis",
-    "renders table header Progresso",
-    "renders table header Status",
-    "shows skeleton when loading",
-    "renders colaborador name when data provided",
-    "renders departamento name when data provided"
-   ]
-  },
   "src/components/__tests__/FeriasTable.test.tsx": {
    "path": "src/components/__tests__/FeriasTable.test.tsx",
    "lines": 110,
@@ -318895,6 +318216,20 @@
     "mostra a lotação principal vinda de colaborador_lotacoes.principal = true",
     "mostra ",
     "troca de Unidade São Paulo/SP para Unidade Campinas/SP quando a fonte muda (simula reabrir após salvar)"
+   ]
+  },
+  "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx": {
+   "path": "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+   "lines": 206,
+   "is_test": true,
+   "tests": [
+    "TrabalhoHierarquiaTab — linha do tempo ligada a ui/timelineReveal",
+    "pede o atraso de cada etapa ao módulo, nas posições 0..3 e com a geometria da linha",
+    "deriva o passo da duração do traço, em vez de um número solto no card",
+    "usa as props do módulo no traço, nos marcadores e nas informações",
+    "ancora o traço à esquerda — era à direita antes da ligação",
+    "monta as 4 etapas da linha, na ordem da esquerda para a direita",
+    "passa o modo de movimento do app para o módulo, que é quem zera o traço"
    ]
   },
   "src/components/__tests__/TrilhaAuditoriaDesligamentos.test.tsx": {
@@ -325123,7 +324458,7 @@
   },
   "src/components/colaborador-detalhes/DadosPessoaisTab.tsx": {
    "path": "src/components/colaborador-detalhes/DadosPessoaisTab.tsx",
-   "lines": 113,
+   "lines": 100,
    "exports": [
     "function DadosPessoaisTab"
    ],
@@ -325451,7 +324786,7 @@
   },
   "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx": {
    "path": "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
-   "lines": 795,
+   "lines": 796,
    "exports": [
     "const hierarquiaItemVariants",
     "function TrabalhoHierarquiaTab"
@@ -325459,13 +324794,8 @@
    "navigates": [
     "/colaboradores/editar/"
    ],
-   "params": [
-    {
-     "name": "HISTORICO_REVEAL_GAP",
-     "value": "0.45"
-    }
-   ],
    "percents": [
+    "// e último marcador a 84% do traço, medido com `justify-between`.",
     "transition: { delay: i * 0.18, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] as const },"
    ]
   },
@@ -329440,13 +328770,6 @@
     "const sixMonthsAgo = subMonths(now, 6);"
    ]
   },
-  "src/components/ferias/FeriasSaldoReport.tsx": {
-   "path": "src/components/ferias/FeriasSaldoReport.tsx",
-   "lines": 86,
-   "exports": [
-    "function FeriasSaldoReport"
-   ]
-  },
   "src/components/ferias/FeriasTable.tsx": {
    "path": "src/components/ferias/FeriasTable.tsx",
    "lines": 192,
@@ -329540,7 +328863,7 @@
   },
   "src/components/ferias/index.ts": {
    "path": "src/components/ferias/index.ts",
-   "lines": 16
+   "lines": 15
   },
   "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts": {
    "path": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
@@ -342697,6 +342020,24 @@
     "rejeita ciclo"
    ]
   },
+  "src/constants/estadosCivis.ts": {
+   "path": "src/constants/estadosCivis.ts",
+   "lines": 48,
+   "exports": [
+    "const ESTADOS_CIVIS",
+    "type EstadoCivil",
+    "const ESTADOS_CIVIS_VALORES",
+    "const ESTADOS_CIVIS_OPCOES",
+    "function rotuloEstadoCivil"
+   ],
+   "enums": [
+    {
+     "name": "ESTADOS_CIVIS",
+     "values": "{ value: 'solteiro', label: 'Solteiro(a)' }, { value: 'casado', label: 'Casado(a)' }, { value: 'divorciado', label: 'Divorciado(a)' }, { value: 'viuvo', label: 'Viúvo(a)' }, { value: 'separado', label: 'Separado(a)' }, { value: 'uniao_estavel', label: 'União estável' },"
+    }
+   ],
+   "doc": "Estado civil — fonte única de valores e rótulos. Antes desta constante a mesma lista vivia em quatro lugares e já divergia: `colaboradorFormSchema.ts:27` e `schemas/colaborador.ts:35` repetiam o enum, `ColaboradorFormPage.tsx:299` repetia os rótulos e `colaborador-detalhes/DadosPessoaisTab.tsx:10` m …"
+  },
   "src/constants/regimes.ts": {
    "path": "src/constants/regimes.ts",
    "lines": 71,
@@ -342941,6 +342282,27 @@
     "* IMPORTANTE: Qualquer alteração nestes valores DEVE ser acompanhada de migração"
    ],
    "doc": "@fileoverview Constantes canônicas de status/tipo — fonte única de verdade espelhando os CHECK constraints aplicados no banco de dados (Melhoria #19). IMPORTANTE: Qualquer alteração nestes valores DEVE ser acompanhada de migração SQL correspondente atualizando o CHECK constraint da tabela relacionad …"
+  },
+  "src/constants/__tests__/estadosCivis.test.ts": {
+   "path": "src/constants/__tests__/estadosCivis.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "zod": [
+    {
+     "name": "schema",
+     "kind": "enum",
+     "body": "ESTADOS_CIVIS_VALORES",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "tests": [
+    "estados civis",
+    "rotula todos os valores e não repete valor",
+    "o enum do zod aceita exatamente os valores da constante",
+    "as opções do formulário têm a mesma grafia que os rótulos",
+    "valor vazio ou desconhecido não quebra a tela"
+   ]
   },
   "src/constants/__tests__/regimes.test.ts": {
    "path": "src/constants/__tests__/regimes.test.ts",
@@ -356238,7 +355600,7 @@
   },
   "src/pages/ColaboradorFormPage.tsx": {
    "path": "src/pages/ColaboradorFormPage.tsx",
-   "lines": 548,
+   "lines": 542,
    "exports": [
     "function ColaboradorFormPage"
    ],
@@ -360525,7 +359887,7 @@
   },
   "src/pages/colaboradorFormSchema.ts": {
    "path": "src/pages/colaboradorFormSchema.ts",
-   "lines": 75,
+   "lines": 76,
    "exports": [
     "const colaboradorFormSchema",
     "type ColaboradorFormData",
@@ -360535,7 +359897,7 @@
     {
      "name": "colaboradorFormSchema",
      "kind": "object",
-     "body": "{ // Geral nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'), nome_social: z.string().optional(), // Item colaborado-0312: contava só 11 caracteres, então um CPF com dígito // verificador errado passava no formulário. Mesmo validador de `colaboradorSchema`. cpf: z .string() .length(11, 'CPF inválido') .refine((v) => validarCPF(v), 'CPF inválido'), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), celular: z.string().optional(), data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'), sexo: z.enum(['masculino', 'feminino']).default('masculino'), estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']).default('solteiro'), nome_mae: z.string().min(1, 'Nome da mãe …",
+     "body": "{ // Geral nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'), nome_social: z.string().optional(), // Item colaborado-0312: contava só 11 caracteres, então um CPF com dígito // verificador errado passava no formulário. Mesmo validador de `colaboradorSchema`. cpf: z .string() .length(11, 'CPF inválido') .refine((v) => validarCPF(v), 'CPF inválido'), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), celular: z.string().optional(), data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'), sexo: z.enum(['masculino', 'feminino']).default('masculino'), estado_civil: z.enum(ESTADOS_CIVIS_VALORES).default('solteiro'), nome_mae: z.string().min(1, 'Nome da mãe obrigatório'), nome_pai: z.string().optional(), // E …",
      "refines": [
       "CPF inválido"
      ],
@@ -361770,7 +361132,7 @@
   },
   "src/schemas/colaborador.ts": {
    "path": "src/schemas/colaborador.ts",
-   "lines": 88,
+   "lines": 89,
    "exports": [
     "const colaboradorSchema",
     "type ColaboradorSchema"
@@ -361779,7 +361141,7 @@
     {
      "name": "colaboradorSchema",
      "kind": "object",
-     "body": "{ nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'), // Etapa 139 do QA: valida os dois dígitos verificadores (antes só contava 11 caracteres). cpf: z .string() .min(11, 'CPF inválido') .refine((v) => validarCPF(v), 'CPF inválido'), data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'), sexo: z.enum(['masculino', 'feminino']), estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']), nome_mae: z.string().min(3, 'Nome da mãe obrigatório'), nome_pai: z.string().optional(), rg: z.string().optional(), // PIS é opcional, mas quando preenchido precisa ser válido. pis_pasep: z .string() .optional() .refine((v) => !v || validarPIS(v), 'PIS/PASEP inválido'), email: z.string().email('Email inválido').optional().or(z.litera …",
+     "body": "{ nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'), // Etapa 139 do QA: valida os dois dígitos verificadores (antes só contava 11 caracteres). cpf: z .string() .min(11, 'CPF inválido') .refine((v) => validarCPF(v), 'CPF inválido'), data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'), sexo: z.enum(['masculino', 'feminino']), estado_civil: z.enum(ESTADOS_CIVIS_VALORES), nome_mae: z.string().min(3, 'Nome da mãe obrigatório'), nome_pai: z.string().optional(), rg: z.string().optional(), // PIS é opcional, mas quando preenchido precisa ser válido. pis_pasep: z .string() .optional() .refine((v) => !v || validarPIS(v), 'PIS/PASEP inválido'), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), celular: z.s …",
      "refines": [
       "CPF inválido",
       "PIS/PASEP inválido"
@@ -363950,62 +363312,6 @@
     "Sessão inválida ou expirada"
    ],
    "doc": "V25: Auth Service - Result Pattern & Enhanced Security"
-  },
-  "src/services/automacaoService.ts": {
-   "path": "src/services/automacaoService.ts",
-   "lines": 131,
-   "exports": [
-    "const automacaoService"
-   ],
-   "tables": [
-    {
-     "table": "v_colaboradores_pii_projetada",
-     "op": "select"
-    },
-    {
-     "table": "asos",
-     "op": "select"
-    },
-    {
-     "table": "periodos_experiencia",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "v_colaboradores_pii_projetada": [
-     "empresa_id",
-     "id",
-     "nome_completo",
-     "status",
-     "telefone"
-    ],
-    "asos": [
-     "data_validade",
-     "empresa_id"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "tipo",
-     "value": "info",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "alerta",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "alerta",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ativo",
-     "kind": "filtra"
-    }
-   ]
   },
   "src/services/avaliacaoService.ts": {
    "path": "src/services/avaliacaoService.ts",
@@ -370206,30 +369512,6 @@
     "throws when supabase auth returns error"
    ]
   },
-  "src/services/__tests__/automacaoService.test.ts": {
-   "path": "src/services/__tests__/automacaoService.test.ts",
-   "lines": 228,
-   "is_test": true,
-   "tests": [
-    "automacaoService.notificarAniversariantes",
-    "does nothing when no aniversariantes found",
-    "creates notification for each aniversariante",
-    "sends WhatsApp message when colaborador has telefone",
-    "does not send WhatsApp when telefone is null",
-    "automacaoService.notificarASOVencendo",
-    "does nothing when no ASOs found",
-    "creates notification for each ASO with colaborador",
-    "skips ASO entries where colaborador is null",
-    "sends WhatsApp when colaborador has telefone",
-    "automacaoService.notificarTerminoExperiencia",
-    "does nothing when no periodos found",
-    "creates notification for periodos matching empresa_id",
-    "skips periodos from a different empresa_id",
-    "skips periodos where colaborador is null",
-    "automacaoService.processarAutomacoes",
-    "calls all three notification methods"
-   ]
-  },
   "src/services/__tests__/avaliacaoAprovacaoService.test.ts": {
    "path": "src/services/__tests__/avaliacaoAprovacaoService.test.ts",
    "lines": 249,
@@ -373509,66 +372791,6 @@
     "const descontoMaximoVT = Number(colab.salario_base || 0) * 0.06;"
    ]
   },
-  "src/services/folha/provisoesService.ts": {
-   "path": "src/services/folha/provisoesService.ts",
-   "lines": 89,
-   "exports": [
-    "const ALIQUOTA_ENCARGOS_PROVISAO",
-    "interface ProvisaoCalculada",
-    "function calcularProvisaoColaborador",
-    "const provisoesService"
-   ],
-   "tables": [
-    {
-     "table": "provisoes_folha",
-     "op": "upsert"
-    }
-   ],
-   "rpc": [
-    "rpc_colaboradores_rh"
-   ],
-   "errors": [
-    "competência obrigatória",
-    "empresa_id obrigatório para isolamento de tenant"
-   ],
-   "params": [
-    {
-     "name": "ALIQUOTA_ENCARGOS_PROVISAO",
-     "value": "0.348"
-    },
-    {
-     "name": "TERCO_CONSTITUCIONAL",
-     "value": "1"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "ativo",
-     "kind": "compara"
-    }
-   ],
-   "rule_comments": [
-    "* Regra contábil (CPC 25 / CLT):"
-   ],
-   "calc_fns": [
-    {
-     "name": "round2",
-     "params": "value: number",
-     "body": "return Math.round((value + Number.EPSILON) * 100) / 100;"
-    },
-    {
-     "name": "calcularProvisaoColaborador",
-     "params": "salarioBase: number",
-     "body": "const base = Number.isFinite(salarioBase) && salarioBase > 0 ? salarioBase : 0; const valor13 = round2(base / 12); const valorFerias = round2((base / 12) * (1 + TERCO_CONSTITUCIONAL)); const encargos = round2((valor13 + valorFerias) * ALIQUOTA_ENCARGOS_PROVISAO); return { valor_13_salario: valor13, valor_ferias: valorFerias, encargos_provisao: encargos, valor_total: round2(valor13 + valorFerias + encargos), };"
-    },
-    {
-     "name": "calcularProvisoesMensais",
-     "params": "empresaId: string, competencia: string",
-     "body": "if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant'); if (!competencia) throw new Error('competência obrigatória'); // Provisao e salario x 1/12 + terco: precisa do valor real. const { data: rh, error } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: empresaId, }); const colaboradores = rh?.filter((c) => c.status === 'ativo'); if (error) throw error; if (!colaboradores) return undefined; for (const colaborador of colaboradores as Array<Record<string, un …"
-    }
-   ]
-  },
   "src/services/folha/__tests__/calculoLoteService.pagamento.test.ts": {
    "path": "src/services/folha/__tests__/calculoLoteService.pagamento.test.ts",
    "lines": 147,
@@ -373609,20 +372831,6 @@
     "increments errors when colaborador processing fails",
     "counts an item upsert failure as an error instead of reporting false success",
     "uses the folha/colaborador compound conflict target for batch item writes"
-   ]
-  },
-  "src/services/folha/__tests__/provisoesService.test.ts": {
-   "path": "src/services/folha/__tests__/provisoesService.test.ts",
-   "lines": 115,
-   "is_test": true,
-   "tests": [
-    "provisoesService.calcularProvisoesMensais",
-    "returns undefined when no colaboradores found",
-    "returns true when colaboradores is empty array",
-    "processes colaboradores and returns true",
-    "upserts correct provisão values for a 3000 salary",
-    "queries colaboradores via RPC de RH with empresa_id",
-    "handles colaborador with no salario_base (defaults to 0)"
    ]
   },
   "src/services/lgpd/trilhaAcessoPiiService.ts": {
@@ -376122,21 +375330,6 @@
    ],
    "doc": "Neutralização de CSV para exportações do navegador. Uma célula iniciada por `= + - @` (ou tab/CR antes deles) é interpretada como fórmula por Excel/LibreOffice/Sheets. Como o texto exportado carrega dados digitados pelo usuário (nome, observação etc.), isso é injeção de fórmula. Prefixar com `'` for …"
   },
-  "src/utils/cursorPagination.ts": {
-   "path": "src/utils/cursorPagination.ts",
-   "lines": 78,
-   "exports": [
-    "function encodeCursor",
-    "function decodeCursor",
-    "interface CursorFilter",
-    "function cursorToFilter"
-   ],
-   "rule_comments": [
-    "(WHERE id > last_id ORDER BY id LIMIT N) mantém performance constante.",
-    "Retorna null em caso de cursor malformado — o caller deve descartar"
-   ],
-   "doc": "Cursor-based pagination helpers (consumidor do P1-020 parseCursor). Tabelas com >100K linhas degradam severamente com OFFSET — keyset pagination (WHERE id > last_id ORDER BY id LIMIT N) mantém performance constante. Estes helpers são re-exportados para que hooks de listagem possam converter page/pag …"
-  },
   "src/utils/dateLocal.ts": {
    "path": "src/utils/dateLocal.ts",
    "lines": 91,
@@ -377318,31 +376511,6 @@
     "monta cabeçalho e linhas respeitando a ordem das colunas",
     "escapa cada célula com o delimitador informado",
     "devolve só o cabeçalho quando não há linhas"
-   ]
-  },
-  "src/utils/__tests__/cursorPagination.test.ts": {
-   "path": "src/utils/__tests__/cursorPagination.test.ts",
-   "lines": 134,
-   "is_test": true,
-   "doc": "Bateria adversarial do cursorPagination helper. Cobre: encode/decode round-trip, malformed inputs, injection attempts.",
-   "tests": [
-    "cursorPagination",
-    "encodeCursor/decodeCursor round-trip",
-    "round-trip: ${c.column}=${c.value}",
-    "numeric value is preserved as number",
-    "string value is preserved as string",
-    "decodeCursor rejects malformed cursors",
-    "rejects: ${m.slice(0, 16)}",
-    "decodeCursor rejects injection attempts",
-    "rejects injection: ${inj.slice(0, 32)}",
-    "cursorToFilter",
-    "returns null for null cursor",
-    "returns null for malformed cursor",
-    "forward direction uses gt operator",
-    "backward direction uses lt operator",
-    "default direction is forward",
-    "fuzz: cursors adversarial",
-    "rejects 50 fuzzed payloads"
    ]
   },
   "src/utils/__tests__/dateLocal.test.ts": {
@@ -398474,10 +397642,56 @@
   }
  },
  "git": {
-  "sha": "e0e1c8a0645f816a9d2a88e0d2fb924941d069d3",
+  "sha": "b10444969a76c6ddff11d9a512fff7d23b341cd8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b104449",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore: remove 6 módulos órfãos de risco e seus testes (#1675)",
+    "files": [
+     "src/calculators/__tests__/adicionalNoturno.test.ts",
+     "src/calculators/__tests__/folhaCompleta.test.ts",
+     "src/calculators/adicionalNoturno.ts",
+     "src/calculators/folhaCompleta.ts",
+     "src/calculators/index.ts",
+     "src/components/__tests__/FeriasSaldoReport.test.tsx",
+     "src/components/ferias/FeriasSaldoReport.tsx",
+     "src/components/ferias/index.ts",
+     "src/services/__tests__/automacaoService.test.ts",
+     "src/services/automacaoService.ts",
+     "src/services/folha/__tests__/provisoesService.test.ts",
+     "src/services/folha/provisoesService.ts",
+     "src/utils/__tests__/cursorPagination.test.ts",
+     "src/utils/cursorPagination.ts"
+    ]
+   },
+   {
+    "sha": "8adf244",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(colaborador): centraliza estado civil numa constante unica (#1674)",
+    "files": [
+     "src/components/colaborador-detalhes/DadosPessoaisTab.tsx",
+     "src/constants/__tests__/estadosCivis.test.ts",
+     "src/constants/estadosCivis.ts",
+     "src/pages/ColaboradorFormPage.tsx",
+     "src/pages/colaboradorFormSchema.ts",
+     "src/schemas/colaborador.ts"
+    ]
+   },
+   {
+    "sha": "79bdad8",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(timeline): liga o Histórico Profissional ao ritmo único de ui/timelineReveal (#1668)",
+    "files": [
+     "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
+     "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx"
+    ]
+   },
    {
     "sha": "e0e1c8a",
     "date": "2026-12-17",
@@ -398763,33 +397977,6 @@
      "inventario/estado/funcionalidades.json",
      "inventario/estado/rotas.json"
     ]
-   },
-   {
-    "sha": "da37cd6",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(automacao): registra os 3 scripts orfaos que deixavam o gate Contratos da automacao local vermelho (#1576)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
-   },
-   {
-    "sha": "5f74b33",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): gate SECURITY DEFINER ignora funcoes de gatilho (#1598)",
-    "files": [
-     "scripts/audit-secdef-authz.mjs"
-    ]
-   },
-   {
-    "sha": "32aa86b",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(types): declara no vite-env.d.ts toda VITE_* usada em src (#1601)",
-    "files": [
-     "src/vite-env.d.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -398802,12 +397989,12 @@
     6
    ],
    [
-    "scripts/automation.config.json",
+    "docs/qa/05-PROGRESSO.md",
     3
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    3
+    "scripts/automation.config.json",
+    2
    ],
    [
     "scripts/.bundle-budget.json",
@@ -398818,59 +398005,59 @@
     2
    ],
    [
-    "src/components/forms/FormField.tsx",
+    "src/calculators/__tests__/adicionalNoturno.test.ts",
     1
    ],
    [
-    "src/components/forms/__tests__/FormField.a11y.test.tsx",
+    "src/calculators/__tests__/folhaCompleta.test.ts",
     1
    ],
    [
-    "docs/auditoria/AUDITORIA_ORFAOS_2026-12-17.md",
+    "src/calculators/adicionalNoturno.ts",
     1
    ],
    [
-    ".github/workflows/ci.yml",
+    "src/calculators/folhaCompleta.ts",
     1
    ],
    [
-    "scripts/audit-branch-resgate.mjs",
+    "src/calculators/index.ts",
     1
    ],
    [
-    "scripts/tests/audit-branch-resgate.test.mjs",
+    "src/components/__tests__/FeriasSaldoReport.test.tsx",
     1
    ],
    [
-    "src/components/__tests__/DashboardWidgets.test.tsx",
+    "src/components/ferias/FeriasSaldoReport.tsx",
     1
    ],
    [
-    "src/components/dashboard/SaudeResumoCard.tsx",
+    "src/components/ferias/index.ts",
     1
    ],
    [
-    "src/pages/DashboardPage.tsx",
+    "src/services/__tests__/automacaoService.test.ts",
     1
    ],
    [
-    "src/components/__tests__/SSTExamesTab.test.tsx",
+    "src/services/automacaoService.ts",
     1
    ],
    [
-    "supabase/functions/ingest-ponto-rep/index.ts",
+    "src/services/folha/__tests__/provisoesService.test.ts",
     1
    ],
    [
-    "supabase/functions/ingest-ponto-rep/logica.test.ts",
+    "src/services/folha/provisoesService.ts",
     1
    ],
    [
-    "supabase/functions/ingest-ponto-rep/logica.ts",
+    "src/utils/__tests__/cursorPagination.test.ts",
     1
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
+    "src/utils/cursorPagination.ts",
     1
    ]
   ]

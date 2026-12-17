@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e0e1c8a064` · branch `main` · 2026-12-17 06:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b10444969a` · branch `main` · 2026-12-17 08:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `paises` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `parametros_fiscais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| … +514 linhas — lista completa em `context.json` | | | |
+| … +515 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

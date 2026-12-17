@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1839,
- "arestas": 8321,
+ "nos": 1834,
+ "arestas": 8311,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 329
+   "importado_por": 328
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 323
+   "importado_por": 321
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 273
+   "importado_por": 272
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 138
+   "importado_por": 137
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 97
+   "importado_por": 95
   },
   {
    "arquivo": "src/components/PageTitle.tsx",
@@ -101,12 +101,12 @@
    "importado_por": 66
   },
   {
-   "arquivo": "src/hooks/index.ts",
-   "importado_por": 65
-  },
-  {
    "arquivo": "supabase/functions/_shared/csrf.ts",
    "importado_por": 64
+  },
+  {
+   "arquivo": "src/hooks/index.ts",
+   "importado_por": 63
   },
   {
    "arquivo": "src/utils/format.ts",
@@ -142,7 +142,7 @@
   },
   {
    "arquivo": "src/lib/motionMode.ts",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
@@ -157,11 +157,11 @@
    "importado_por": 41
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 39
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/hooks/useAuth.ts",
    "importado_por": 39
   }
  ],
@@ -200,24 +200,19 @@
   "lighthouserc.cjs",
   "public/sw-custom.js",
   "src/assets/index.ts",
-  "src/calculators/folhaCompleta.ts",
   "src/components/auth/index.ts",
   "src/components/colaboradores/index.ts",
   "src/components/index.ts",
   "src/components/notifications/index.ts",
-  "src/components/ui/timelineReveal.ts",
   "src/hooks/useActionStateHelper.ts",
   "src/integrations/supabase/index.ts",
   "src/lib/tracedService.ts",
   "src/mocks/pontoFluxoMock.ts",
-  "src/services/automacaoService.ts",
   "src/services/cnabLayoutService.ts",
   "src/services/dominioAlterdataService.ts",
   "src/services/dominioService.ts",
   "src/services/encryptionService.ts",
-  "src/services/folha/provisoesService.ts",
   "src/setupTests.ts",
-  "src/utils/cursorPagination.ts",
   "supabase/functions/admin-retencao-auditoria/contract_test.ts",
   "supabase/functions/admissao-publica/contract_test.ts",
   "supabase/functions/backup-automatico/config.ts",
@@ -255,7 +250,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 67,
+   "depende_de": 68,
    "importado_por": 1
   },
   {
@@ -319,14 +314,14 @@
    "importado_por": 3
   },
   {
+   "modulo": "components/colaborador-detalhes",
+   "depende_de": 13,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/admissoes",
    "depende_de": 11,
    "importado_por": 3
-  },
-  {
-   "modulo": "components/colaborador-detalhes",
-   "depende_de": 12,
-   "importado_por": 2
   },
   {
    "modulo": "components/folha",

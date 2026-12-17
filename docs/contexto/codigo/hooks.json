@@ -753,7 +753,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 60,
+   "usado_por": 59,
    "usado_por_arquivos": [
     "scripts/ai-context/cenarios.mjs",
     "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
@@ -772,7 +772,6 @@
     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
     "src/components/colaborador-detalhes/documentos/PrazosAlertasCard.tsx",
     "src/components/colaborador-detalhes/documentos/StatusComplianceCard.tsx",
-    "src/components/ferias/FeriasSaldoReport.tsx",
     "src/components/folha/FolhaESocialSync.tsx",
     "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx",
     "src/components/ponto/GestaoRegistrosPonto.tsx",
@@ -784,9 +783,10 @@
     "src/pages/AvaliacaoPage.tsx",
     "src/pages/BancoHorasPage.tsx",
     "src/pages/CanalContabilidadePage.tsx",
-    "src/pages/CanalEticaPage.tsx"
+    "src/pages/CanalEticaPage.tsx",
+    "src/pages/CentrosCustoPage.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
@@ -4118,7 +4118,7 @@
     "useReducedMotion"
    ],
    "canais_realtime": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_arquivos": [
     "src/components/avaliacao/AnaliticosDesempenho.tsx",
     "src/components/avaliacao/CicloAtivoPanel.tsx",
@@ -4133,6 +4133,7 @@
     "src/components/banco-horas/ExtratoBancoHoras.tsx",
     "src/components/banco-horas/SituacaoSaldosCard.tsx",
     "src/components/banco-horas/TotaisHorasCard.tsx",
+    "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
     "src/components/colaboradores/ColaboradorViewSwitcher.tsx",
     "src/components/dashboard/DepartmentsCard.tsx",
     "src/components/dashboard/DonutChart.tsx",
@@ -4148,8 +4149,7 @@
     "src/components/ponto/PontoHorasSemanaCard.tsx",
     "src/components/premiacoes/AuditoriaTab.tsx",
     "src/components/premiacoes/RewardsSimulator.tsx",
-    "src/components/recrutamento/AnalyticsFunil.tsx",
-    "src/components/recrutamento/AnalyticsOrigens.tsx"
+    "src/components/recrutamento/AnalyticsFunil.tsx"
    ],
    "coberto_por_testes": 1
   },
