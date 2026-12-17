@@ -2844,6 +2844,14 @@
    "src/utils/feriasPDF.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/ferias/FeriasAlertasCriticosCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/ferias/useAlertasCriticosFerias.ts"
+  ],
   "src/components/ferias/FeriasAlertasPagamentoCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2969,6 +2977,7 @@
   "src/components/ferias/index.ts": [
    "src/components/ferias/CalendarioFerias.tsx",
    "src/components/ferias/FeriasActions.tsx",
+   "src/components/ferias/FeriasAlertasCriticosCard.tsx",
    "src/components/ferias/FeriasAlertasPagamentoCard.tsx",
    "src/components/ferias/FeriasAuditTimeline.tsx",
    "src/components/ferias/FeriasDashboard.tsx",
@@ -6147,6 +6156,10 @@
    "src/errors/types.ts"
   ],
   "src/hooks/ferias/useAdiantamento13.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/ferias/useAlertasCriticosFerias.ts": [
+   "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/ferias/useAlertasPagamentoD2.ts": [

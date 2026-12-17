@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b6bb678bc42e45d59691957c97291c8824dccb9",
+  "commit": "dbed92ae8cb40b8c38a7b751866fefac1f78ef24",
   "branch": "main",
-  "data_commit": "2026-12-17T09:26:57-03:00",
+  "data_commit": "2026-12-17T09:39:19-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dbed92a",
+    "data": "2026-12-17",
+    "assunto": "feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)"
+   },
    {
     "sha": "9b6bb67",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "91a306f",
     "data": "2026-12-14",
     "assunto": "chore(deps): bump the minor-patch group with 10 updates (#1610)"
-   },
-   {
-    "sha": "2656c4a",
-    "data": "2026-12-14",
-    "assunto": "fix(teste): mock de paginacao em avaliacaoAprovacaoService (#1613)"
    }
   ],
-  "arquivos_mudados_7d": 545,
+  "arquivos_mudados_7d": 549,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 404
+    "mudancas": 405
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "pasta": "src/components/recrutamento",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -238,6 +238,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
     "mudancas": 6
    },
@@ -255,10 +259,6 @@
    },
    {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5306,
-  "arquivos_codigo": 3010,
-  "linhas_codigo": 578915,
+  "arquivos_total": 5310,
+  "arquivos_codigo": 3014,
+  "linhas_codigo": 579420,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 100,
-  "componentes": 760,
-  "hooks": 156,
+  "componentes": 761,
+  "hooks": 157,
   "edge_functions": 78,
   "tabelas": 451,
   "migrations": 1518,
   "cron_jobs": 44,
-  "testes": 1170,
+  "testes": 1172,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 453
@@ -1327,8 +1327,8 @@
    "linhas": 2478
   },
   "src/components": {
-   "arquivos": 1318,
-   "linhas": 254097
+   "arquivos": 1320,
+   "linhas": 254386
   },
   "src/constants": {
    "arquivos": 11,
@@ -1343,8 +1343,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 266,
-   "linhas": 32846
+   "arquivos": 268,
+   "linhas": 33053
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64775
+   "linhas": 64777
   },
   "src/providers": {
    "arquivos": 6,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 331,
-   "linhas": 41077
+   "linhas": 41084
   },
   "supabase/tests": {
    "arquivos": 3,

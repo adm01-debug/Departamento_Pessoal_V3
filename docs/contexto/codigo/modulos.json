@@ -228,7 +228,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 375,
+   "testes": 376,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3120,14 +3120,15 @@
   },
   {
    "modulo": "components/ferias",
-   "arquivos": 21,
+   "arquivos": 22,
    "testes": 1,
-   "linhas": 3481,
+   "linhas": 3637,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 20,
+   "componentes": 21,
    "hooks_locais": [
+    "useAlertasCriticosFerias",
     "useAlertasPagamentoD2",
     "useAssinarAvisoFerias",
     "useAuth",
@@ -3279,6 +3280,7 @@
     "v_colaboradores_pii_projetada",
     "v_ferias_adiant13_elegibilidade",
     "v_ferias_alerta_pagamento_d2",
+    "v_ferias_alertas_criticos",
     "v_ferias_folha_reconciliacao",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -3391,6 +3393,7 @@
     "date-fns",
     "framer-motion",
     "lucide-react",
+    "react-router-dom",
     "recharts",
     "sonner"
    ]
@@ -10071,14 +10074,15 @@
   },
   {
    "modulo": "hooks/ferias",
-   "arquivos": 7,
-   "testes": 7,
-   "linhas": 648,
+   "arquivos": 8,
+   "testes": 8,
+   "linhas": 745,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
+    "useAlertasCriticosFerias",
     "useAlertasPagamentoD2",
     "useAuth",
     "useConfirmarPagamentoFerias",
@@ -10094,6 +10098,7 @@
    ],
    "hooks_definidos": [
     "useSolicitarAdiantamento13",
+    "useAlertasCriticosFerias",
     "useAlertasPagamentoD2",
     "useConfirmarPagamentoFerias",
     "useElegibilidadeAdiantamento13",
@@ -10117,6 +10122,7 @@
     "v_colaboradores_pii_projetada",
     "v_ferias_adiant13_elegibilidade",
     "v_ferias_alerta_pagamento_d2",
+    "v_ferias_alertas_criticos",
     "v_ferias_folha_reconciliacao"
    ],
    "rpcs": [
@@ -10161,6 +10167,7 @@
      "v_colaboradores_pii_projetada",
      "v_ferias_adiant13_elegibilidade",
      "v_ferias_alerta_pagamento_d2",
+     "v_ferias_alertas_criticos",
      "v_ferias_folha_reconciliacao"
     ],
     "rpcs": [
@@ -10554,7 +10561,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54575,
+   "linhas": 54577,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10792,6 +10799,7 @@
     "useAdmissoes",
     "useAfastamentos",
     "useAfastamentosRecentes",
+    "useAlertasCriticosFerias",
     "useAlertasPagamentoD2",
     "useAlertasPreditivos",
     "useAnotacoes",
@@ -11386,6 +11394,7 @@
     "v_contratos_vencendo",
     "v_ferias_adiant13_elegibilidade",
     "v_ferias_alerta_pagamento_d2",
+    "v_ferias_alertas_criticos",
     "v_ferias_folha_reconciliacao",
     "v_pii_access_suspeitos",
     "v_system_health",

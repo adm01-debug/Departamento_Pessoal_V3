@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1842,
- "arestas": 8341,
+ "nos": 1844,
+ "arestas": 8350,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 450
+   "importado_por": 451
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 331
+   "importado_por": 332
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 325
+   "importado_por": 326
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 275
+   "importado_por": 276
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 153
+   "importado_por": 154
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 139
+   "importado_por": 140
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -157,11 +157,11 @@
    "importado_por": 41
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 39
   },
   {
-   "arquivo": "src/hooks/useAuth.ts",
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 39
   }
  ],

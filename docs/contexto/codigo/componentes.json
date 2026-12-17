@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 760,
+ "total": 761,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -4148,6 +4148,22 @@
    ],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ferias/FeriasAlertasCriticosCard.tsx",
+   "exports": [
+    "FeriasAlertasCriticosCard"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "dominio": "components/ferias",
+   "hooks_locais": [
+    "useAlertasCriticosFerias"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -9123,7 +9139,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 275,
+   "usado_por": 276,
    "orfao": false
   },
   {
@@ -9138,7 +9154,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 449,
+   "usado_por": 450,
    "orfao": false
   },
   {
@@ -9173,7 +9189,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 331,
+   "usado_por": 332,
    "orfao": false
   },
   {
@@ -9802,7 +9818,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -9940,7 +9956,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 139,
+   "usado_por": 140,
    "orfao": false
   },
   {
@@ -11328,7 +11344,7 @@
     "FeriasPage"
    ],
    "export_default": "FeriasPage",
-   "linhas": 528,
+   "linhas": 530,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

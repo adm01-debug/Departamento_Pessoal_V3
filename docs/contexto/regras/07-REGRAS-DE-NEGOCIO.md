@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b6bb678bc` · branch `main` · 2026-12-17 12:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbed92ae8c` · branch `main` · 2026-12-17 12:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1983,6 +1983,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TIPOS_PROGRAMA_SST | 'PGR', 'PCMSO', 'LTCAT', 'PPP' | `src/hooks/useSstProgramas.ts` |
 | CATEGORIAS_RISCO | 'Físico', 'Químico', 'Biológico', 'Ergonômico', 'Acidente' | `src/hooks/useSstRiscos.ts` |
 | Locale | pt-BR \| en-US \| es-ES | `src/hooks/useTranslation.ts` |
+| SEVERIDADES_CRITICAS_FERIAS | 'DOBRA_VENCIDA', 'DOBRA_IMINENTE_30', 'DOBRA_IMINENTE_60', 'PAGAMENTO_ATRASADO_ART_145', | `src/hooks/ferias/useAlertasCriticosFerias.ts` |
 | SeveridadePagamento | ok \| atencao \| critico \| violacao_grave | `src/hooks/ferias/useAlertasPagamentoD2.ts` |
 | MotivoBloqueio13 | ja_solicitado \| enviado_contabilidade \| prazo_expirado \| duplicidade_no_ano \| sem_dados | `src/hooks/ferias/useElegibilidadeAdiantamento13.ts` |
 | ProgramacaoStatus | rascunho \| sugerido_gestor \| aprovado_gestor \| aprovado_rh \| convertido \| rejeitado \| cancelado | `src/hooks/ferias/useProgramacaoFerias.ts` |
@@ -2036,8 +2037,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PeriodoGeo | hoje \| 7d \| 30d \| personalizado | `src/utils/pontoGeofencing.ts` |
 | OrigemCalculoRescisao | local \| servidor | `src/utils/rescisaoPDF.ts` |
 | TipoVerbaRescisoria | provento \| desconto | `src/utils/rescisaoVerbas.ts` |
-| CodigoFechamento | FOLHA_EMPTY \| ITENS_MISSING \| INTEGRITY_MISMATCH_HEADER \| INTEGRITY_MISMATCH_CROSS \| PAYROLL_ITEM_PAID | `src/utils/folha/mensagensFechamento.ts` |
-| … +21 linhas — lista completa em `context.json` | | |
+| … +22 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -5658,6 +5658,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 5000 | `src/hooks/usePontoDashboard.ts` |
 | 1 | `src/hooks/useSystemHealth.ts` |
 | 1 | `src/hooks/useSystemHealthHistory.ts` |
+| 500 | `src/hooks/ferias/useAlertasCriticosFerias.ts` |
 | 500 | `src/hooks/ferias/useAlertasPagamentoD2.ts` |
 | 2000 | `src/hooks/ferias/useElegibilidadeAdiantamento13.ts` |
 | 500 | `src/hooks/ferias/useProgramacaoFerias.ts` |
@@ -6139,7 +6140,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12709 testes em 1120 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12727 testes em 1122 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6443,7 +6444,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/FolhaESocialSync.test.tsx` | 12 | FolhaESocialSync · renders Integração eSocial title · renders refresh button · renders Progresso Geral de Transmissão label … |
 | `src/components/__tests__/MedidasDisciplinares.test.tsx` | 12 | MedidasKPIs · renders Total Registros label · renders all KPI labels · renders stat values … |
 | `src/components/__tests__/MedidasTable.test.tsx` | 12 | MedidasTable · renders table column header Colaborador · renders table column header Tipo · renders table column header Status … |
-| … +820 linhas — lista completa em `context.json` | | |
+| … +822 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6821,4 +6822,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | partir de qualquer tela (formulário de feedback, ações de status, validação | `src/components/avaliacao/escritaOperacional.ts` |
 | • não decide permissão (papel/empresa são validados no banco); | `src/components/avaliacao/escritaOperacional.ts` |
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
-| … +1475 linhas — lista completa em `context.json` | |
+| … +1480 linhas — lista completa em `context.json` | |

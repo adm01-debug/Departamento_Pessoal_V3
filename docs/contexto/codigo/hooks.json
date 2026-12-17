@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 156,
+ "total": 157,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -451,6 +451,29 @@
     "src/components/ferias/FeriasActions.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/ferias/useAlertasCriticosFerias.ts",
+   "hooks_exportados": [
+    "useAlertasCriticosFerias"
+   ],
+   "linhas": 97,
+   "dominio": "hooks/ferias",
+   "tabelas": [
+    "v_ferias_alertas_criticos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEmpresas",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/ferias/FeriasAlertasCriticosCard.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/ferias/useAlertasPagamentoD2.ts",
@@ -2015,7 +2038,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 147,
+   "usado_por": 148,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",

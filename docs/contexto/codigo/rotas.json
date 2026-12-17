@@ -17937,6 +17937,7 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useAlertasCriticosFerias",
     "useAlertasPagamentoD2",
     "useAssinarAvisoFerias",
     "useAuth",
@@ -17985,6 +17986,7 @@
     "useTranslation"
    ],
    "hooks_locais": [
+    "useAlertasCriticosFerias",
     "useAlertasPagamentoD2",
     "useAssinarAvisoFerias",
     "useAuth",
@@ -18108,6 +18110,7 @@
     "v_colaboradores_pii_projetada",
     "v_ferias_adiant13_elegibilidade",
     "v_ferias_alerta_pagamento_d2",
+    "v_ferias_alertas_criticos",
     "v_ferias_folha_reconciliacao",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -18214,7 +18217,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 237
+   "arquivos_puxados": 239
   },
   {
    "protegida": true,

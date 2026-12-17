@@ -7,12 +7,12 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (635)",
+   "src/components (636)",
    "src/pages (117)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (135)",
+   "src/hooks (136)",
    "src/components (10)",
    "src/contexts (4)"
   ],
@@ -22,7 +22,7 @@
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (960)",
+   "co-localizado (__tests__) (962)",
    "co-localizado (*.test) (143)",
    "e2e/ (37)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (760)"
+  ".tsx (761)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)",
    "feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)",
    "feat(segurança): painel de selos de integridade na aba Políticas RLS (#1683)",
    "feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)",
-   "feat(segurança): retrato de saúde do sistema na aba Visão Geral (#1685)",
-   "chore(auditoria): laudo das capacidades do banco sem tela (#1687)"
+   "feat(segurança): retrato de saúde do sistema na aba Visão Geral (#1685)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
