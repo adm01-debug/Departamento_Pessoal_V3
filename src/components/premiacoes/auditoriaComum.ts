@@ -395,9 +395,16 @@ export function normalizarEventosAuditoria(
     const entidadeTipo = texto(registro.entidade_tipo).toLowerCase();
     const entidadeId = texto(registro.entidade_id);
     const acao = acaoCanonica(registro.acao);
-    const motivo = texto(registro.motivo);
     const dadosAnteriores = objeto(registro.dados_anteriores);
     const dadosNovos = objeto(registro.dados_novos);
+    /* `premiacoes_auditoria.motivo` chega vazio nos eventos gravados pelo
+       gatilho do banco (`tr_auditoria_premiacoes_pagamentos`), que registra o
+       snapshot da linha mas não tem onde pôr um texto próprio. A justificativa
+       que o usuário digitou está DENTRO do snapshot, na coluna da própria
+       tabela (`justificativa_divergencia` em pagamentos). Sem esta leitura a
+       timeline mostrava "Sem descrição registrada." em toda conciliação. */
+    const motivo =
+      texto(registro.motivo) || texto(dadosNovos?.justificativa_divergencia) || texto(dadosNovos?.justificativa);
     const pagamento = entidadeTipo.includes('pagamento') ? pagamentoPorId.get(entidadeId) : undefined;
     const campanha = entidadeTipo.includes('campanha')
       ? campanhaPorId.get(entidadeId)

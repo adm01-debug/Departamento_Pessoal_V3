@@ -52,7 +52,13 @@ import {
   FolhaDashboard,
   FolhaESocialSync,
 } from '@/components/folha';
-import { buildFolhaResumo, type FolhaCabecalhoResumo, type FolhaResumo } from './folhaResumo';
+import {
+  buildFolhaResumo,
+  podeEncerrarFolha,
+  podeReabrirFolha,
+  type FolhaCabecalhoResumo,
+  type FolhaResumo,
+} from './folhaResumo';
 import { ReabrirFolhaDialog } from '@/components/folha/ReabrirFolhaDialog';
 
 /* ─── Helpers ─── */
@@ -254,7 +260,7 @@ export default function FolhaPagamentoPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  disabled={encerrarFolha.isPending || resumo?.status?.fechamento === 'fechado'}
+                  disabled={encerrarFolha.isPending || !podeEncerrarFolha(resumo?.status?.fechamento)}
                   className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
                 >
                   {encerrarFolha.isPending ? (
@@ -279,7 +285,7 @@ export default function FolhaPagamentoPage() {
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
-            {resumo?.id && resumo.status?.fechamento === 'fechado' && (
+            {resumo?.id && podeReabrirFolha(resumo.status?.fechamento) && (
               <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
             )}
             {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}

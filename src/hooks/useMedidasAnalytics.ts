@@ -230,7 +230,7 @@ export interface UseMedidasAnalyticsParams {
 /** Nome do gestor sai de `colaboradores.gestor_ferias_id`, resolvido em lote. */
 async function buscarNomesGestores(ids: string[]): Promise<Record<string, string>> {
   if (ids.length === 0) return {};
-  const { data, error } = await supabase.from('colaboradores').select('id, nome_completo').in('id', ids);
+  const { data, error } = await supabase.from('colaboradores_publicos').select('id, nome_completo').in('id', ids);
   if (error) throw error;
   const mapa: Record<string, string> = {};
   for (const gestor of data ?? []) mapa[gestor.id] = gestor.nome_completo;

@@ -150,13 +150,47 @@ for (const h of ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy',
 }
 sectionClean('security headers presentes');
 
-// ── 4. Segredo hardcoded (padrão A-015) ────────────────────────────────────
-section('4. Segredos hardcoded em edge functions');
-const secretAssign = /(?:KEY|SECRET|TOKEN|PASSWORD)\s*(?::\s*[\w.<>[\]| ]+?)?\s*=\s*["'`][0-9a-f]{32,}["'`]/i;
-for (const { rel, src } of edgeSources) {
-  if (secretAssign.test(src)) fail(`possível segredo hardcoded em ${rel} (padrão A-015)`);
+// ── 4. Segredo hardcoded (padrão A-015, ampliado na QA-060) ────────────────
+section('4. Segredos hardcoded no código-fonte');
+// A versão anterior reconhecia só `NOME = "<hex32>"` dentro de supabase/functions —
+// foi por isso que o `service_role` versionado no histórico (etapa 059) nunca foi
+// barrado: JWT (`eyJ...`), chave nova do Supabase (`sb_secret_`/`sbp_`) e PEM
+// passavam limpos, em qualquer pasta.
+const PADROES_SEGREDO = [
+  ['JWT', /\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\./],
+  ['chave Supabase (sb_secret_/sb_publishable_/sbp_)', /\bsb(?:p|_secret|_publishable)_[A-Za-z0-9_-]{16,}/],
+  [
+    'atribuição KEY/SECRET/TOKEN/PASSWORD com hex longo',
+    /(?:KEY|SECRET|TOKEN|PASSWORD)\s*(?::\s*[\w.<>[\]| ]+?)?\s*=\s*["'`][0-9a-f]{32,}["'`]/i,
+  ],
+  ['cabeçalho PEM de chave privada', /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/],
+];
+// Fixtures sintéticos já auditados (JWT expirado ou com assinatura falsa, chave
+// publishable fictícia). Qualquer arquivo novo cai na varredura.
+const SEGREDO_SINTETICO_PERMITIDO = new Set([
+  'e2e/public/api-auth-errors.spec.ts', // JWT expirado montado no próprio teste
+  'scripts/ai-context/cenarios.mjs', // cenário do detector de segredos
+  'scripts/supabase_snapshot/test_snapshot.py', // fixture de snapshot (assinatura falsa)
+  'scripts/maintenance/config.example.json', // exemplo com publishable fictícia
+  'scripts/maintenance/maintenance.unit.mjs', // teste do config.example
+]);
+const RAIZES_DE_CODIGO = ['supabase/functions', 'src', 'scripts', 'e2e'];
+const EXT_SEGREDO = /\.(?:ts|tsx|js|jsx|mjs|cjs|json|sh|py|yml|yaml)$/;
+let arquivosVarridos = 0;
+for (const raiz of RAIZES_DE_CODIGO) {
+  const base = join(ROOT, raiz);
+  if (!existsSync(base)) continue;
+  for (const file of walkArquivos(base, EXT_SEGREDO)) {
+    const rel = relative(ROOT, file).split(sep).join('/');
+    if (SEGREDO_SINTETICO_PERMITIDO.has(rel)) continue;
+    arquivosVarridos++;
+    const src = readFileSync(file, 'utf8');
+    for (const [nome, re] of PADROES_SEGREDO) {
+      if (re.test(src)) fail(`possível segredo hardcoded (${nome}) em ${rel}`);
+    }
+  }
 }
-sectionClean('nenhum segredo hardcoded detectado');
+sectionClean(`nenhum segredo hardcoded em ${arquivosVarridos} arquivo(s) de código`);
 
 // ── 5. Service Worker não cacheia PII (E-037) ──────────────────────────────
 section('5. Service Worker (E-037)');
@@ -194,6 +228,19 @@ function* walkTs(dir) {
       if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
       yield* walkTs(p);
     } else if (/\.(ts|tsx)$/.test(e.name) && !/\.(test|spec|d)\./.test(e.name)) {
+      yield p;
+    }
+  }
+}
+// Varredura por extensão arbitrária (seção 4): inclui os próprios testes, porque
+// fixture de teste também é lugar onde segredo real já vazou.
+function* walkArquivos(dir, filtro) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
+      yield* walkArquivos(p, filtro);
+    } else if (filtro.test(e.name)) {
       yield p;
     }
   }
