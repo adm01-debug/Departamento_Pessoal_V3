@@ -36,17 +36,17 @@ export interface INSSTable {
 
 export interface FeriadoRow {
   data: string;
-  nome: string;
+  descricao: string;
   tipo: string;
-  municipio: string | null;
-  estado: string | null;
+  cidade: string | null;
+  uf: string | null;
 }
 
 export interface RubricaRow {
   codigo: string;
   descricao: string;
   tipo: 'provento' | 'desconto' | 'informativo';
-  natureza: string;
+  natureza_rubrica: string | null;
 }
 
 // Cache local em memória (para uso no frontend)
