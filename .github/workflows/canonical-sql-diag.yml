@@ -157,12 +157,15 @@ jobs:
         # 'SYSTEM_ACTION' é o valor do enum reservado para eventos de sistema como este;
         # tabela/registro_id (NOT NULL) descrevem a origem sintética do evento, e o
         # payload de diagnóstico vai em dados_novos (jsonb).
+        # QA-060/CI-26: SEM `|| true`. Antes, qualquer falha do INSERT (URL errada,
+        # RLS, coluna renomeada) sumia em silêncio e a consulta a produção ficava sem
+        # rastro na trilha. O step fica vermelho no run para a falha aparecer.
         env:
           RUN_ACTOR: ${{ github.actor }}
           RUN_ID: ${{ github.run_id }}
         run: |
           QUERY_HASH="$(sha256sum <<< "$DIAG_QUERY" | awk '{print $1}')"
-          psql "$AUDIT_DB_URL" -X -v ON_ERROR_STOP=1 -q <<SQL || true
+          if ! psql "$AUDIT_DB_URL" -X -v ON_ERROR_STOP=1 -q <<SQL
           INSERT INTO audit_log(acao, tabela, registro_id, dados_novos)
           VALUES (
             'SYSTEM_ACTION',
@@ -175,3 +178,11 @@ jobs:
             )
           );
           SQL
+          then
+            echo '::error::Registro da consulta no audit_log FALHOU — esta execução rodou sem trilha de auditoria. Corrija o AUDIT_DB_URL/permissão antes do próximo diagnóstico.'
+            echo '### ⚠️ Consulta sem registro no audit_log' >> "$GITHUB_STEP_SUMMARY"
+            echo 'O POST do diagnóstico rodou, mas o registro de auditoria falhou. Ver o step "Registrar execução no audit_log".' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo '### ✅ Consulta registrada no audit_log' >> "$GITHUB_STEP_SUMMARY"
+          echo "query_sha256=$QUERY_HASH run_id=$RUN_ID" >> "$GITHUB_STEP_SUMMARY"

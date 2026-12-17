@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { EntityPageContainer } from '@/components/layout/EntityPageContainer';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { CatalogoCombobox } from '@/components/ui/catalogo-combobox';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
@@ -271,11 +272,23 @@ export default function CargosPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="cargo-cbo">CBO</Label>
-                <Input
+                <CatalogoCombobox
                   id="cargo-cbo"
+                  tabela="cbo"
+                  rotulo="ocupação"
+                  placeholder="Ex.: 2524-05 ou Analista de RH"
                   value={form.cbo}
-                  onChange={(e) => setForm((f) => ({ ...f, cbo: e.target.value }))}
+                  onChange={(cbo) => setForm((f) => ({ ...f, cbo }))}
+                  onSelect={(registro) => {
+                    // Escolher no catálogo preenche o nome só quando o cargo
+                    // ainda está sendo criado — evita sobrescrever o nome já
+                    // digitado pelo RH.
+                    if (!form.nome.trim()) setForm((f) => ({ ...f, nome: registro.descricao }));
+                  }}
                 />
+                <p className="text-[11px] text-muted-foreground">
+                  Catálogo oficial CBO 2002. Digite para buscar por código ou nome.
+                </p>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="cargo-nivel">Nível hierárquico</Label>
