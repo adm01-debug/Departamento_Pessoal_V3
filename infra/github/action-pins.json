@@ -4,7 +4,7 @@
   "pins": {
     "819595899d1cfe1cc8699600736abce75d59edb3": {
       "action": "github/codeql-action",
-      "version": "v4"
+      "version": "v4.39.6"
     },
     "3d3c42e5aac5ba805825da76410c181273ba90b1": {
       "action": "actions/checkout",
@@ -16,7 +16,7 @@
     },
     "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce": {
       "action": "actions/setup-node",
-      "version": "v7"
+      "version": "v7.1.0"
     },
     "cf430e030ddbb5b0abf93d22962f4752f3646cd9": {
       "action": "actions/upload-artifact",
