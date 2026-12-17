@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cd3a9911b844947dc39a401befde0cb3de662a07",
+  "commit": "55a2c5ec50702077e3cece83a8cd2c510cc8c661",
   "branch": "main",
-  "data_commit": "2026-12-17T06:21:37-03:00",
+  "data_commit": "2026-12-17T06:47:39-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "55a2c5e",
+    "data": "2026-12-17",
+    "assunto": "feat(afastamentos): centraliza motivos numa constante unica (#1676)"
+   },
    {
     "sha": "cd3a991",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "9698b05",
     "data": "2026-12-14",
     "assunto": "fix(governanca): guard do perimetro passa a usar o secret dedicado e fecha 292/299 por medicao (#1561)"
-   },
-   {
-    "sha": "01d7d45",
-    "data": "2026-12-14",
-    "assunto": "fix(qa): .env.example sem base relativa de Functions e gate do environment Production (etapas 101-102) (#1559)"
    }
   ],
   "arquivos_mudados_7d": 524,
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",

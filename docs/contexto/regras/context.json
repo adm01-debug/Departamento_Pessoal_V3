@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "cd3a9911b844947dc39a401befde0cb3de662a07",
+  "sha": "55a2c5ec50702077e3cece83a8cd2c510cc8c661",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 09:26 UTC",
+  "generated_at": "2026-12-17 10:13 UTC",
   "files_total": 5310,
   "code_files": 4593,
   "code_lines": 673758
@@ -397719,10 +397719,17 @@
   }
  },
  "git": {
-  "sha": "cd3a9911b844947dc39a401befde0cb3de662a07",
+  "sha": "55a2c5ec50702077e3cece83a8cd2c510cc8c661",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "55a2c5e",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(afastamentos): centraliza motivos numa constante unica (#1676)",
+    "files": []
+   },
    {
     "sha": "cd3a991",
     "date": "2026-12-17",
@@ -398047,15 +398054,6 @@
      "supabase/config.toml",
      "supabase/functions/admin-retencao-auditoria/contract_test.ts",
      "supabase/functions/admin-retencao-auditoria/index.ts"
-    ]
-   },
-   {
-    "sha": "cd9bef7",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(qa): audita os 1065 commits inalcancaveis e prova que nao ha trabalho sem ref (#1599)",
-    "files": [
-     "docs/qa/AUDITORIA-BRANCHES.md"
     ]
    }
   ],
