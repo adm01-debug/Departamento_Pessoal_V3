@@ -17,12 +17,11 @@ export function normalizarPercentualNoturno(valor: unknown): number {
 }
 
 export const parametrosFolhaService = {
-  /** Percentual vigente para a empresa (ou o piso legal de 20%). */
-  async percentualNoturno(empresaId: string): Promise<number> {
+  /** Percentual vigente (ou o piso legal de 20%). */
+  async percentualNoturno(): Promise<number> {
     const { data, error } = await supabase
       .from('configuracoes')
       .select('valor')
-      .eq('empresa_id', empresaId)
       .eq('chave', CHAVE_PERCENTUAL_NOTURNO)
       .maybeSingle();
     // Falha de leitura não pode travar a folha: cai no piso legal.
