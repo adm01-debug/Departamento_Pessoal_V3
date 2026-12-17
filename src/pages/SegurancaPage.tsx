@@ -12,9 +12,11 @@ import { Spinner } from '@/components/ui/spinner';
 import { securityService } from '@/services/securityService';
 import { supabase } from '@/integrations/supabase/client';
 import { PolicyAuditPanel } from '@/components/seguranca/PolicyAuditPanel';
+import { SelosIntegridadePanel } from '@/components/seguranca/SelosIntegridadePanel';
 import { useEmpresa } from '@/contexts/EmpresaContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { safeErrorMessage } from '@/utils/safeError';
+import { SaudeSistemaPanel } from '@/components/seguranca/SaudeSistemaPanel';
 
 import {
   ShieldAlert,
@@ -203,7 +205,7 @@ export default function SegurancaPage() {
               Geo-Firewall
             </TabsTrigger>
             <TabsTrigger value="policies" className="rounded-lg py-2">
-              Políticas RLS
+              Políticas RLS e Selos
             </TabsTrigger>
           </TabsList>
 
@@ -359,6 +361,10 @@ export default function SegurancaPage() {
                   )}
                 </CardContent>
               </Card>
+            </div>
+
+            <div className="mt-6">
+              <SaudeSistemaPanel />
             </div>
           </TabsContent>
 
@@ -595,8 +601,9 @@ export default function SegurancaPage() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="policies">
+          <TabsContent value="policies" className="space-y-6">
             <PolicyAuditPanel />
+            <SelosIntegridadePanel />
           </TabsContent>
         </Tabs>
       </PageLayout>
