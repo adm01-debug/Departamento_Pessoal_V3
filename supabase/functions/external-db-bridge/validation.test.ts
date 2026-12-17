@@ -337,8 +337,10 @@ Deno.test("listas: sanidade e disjunção", () => {
   // CPF/PIS/salário reais). 129 → 133: as 2 RPCs de telemetria da etapa 236
   // (dp_telemetria_listar/purgar, is_admin por dentro + tenant + teto de 2000)
   // e a versão em lote da aprovação da etapa 248 (delega a
-  // pode_aprovar_colaborador). Subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 133, "rpc allowlist com tamanho esperado");
+  // pode_aprovar_colaborador). 133 -> 134: get_audit_trail_by_user (aba
+  // "Por usuario" de /auditoria, mesma familia de get_audit_trail).
+  // Subir este número exige justificar a RPC nova.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 134, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
