@@ -319,20 +319,14 @@ export const premiacoesService = {
 
     if (error) throw error;
 
-    // Log to audit table
-    await supabase.from('premiacoes_auditoria').insert(
-      validateTablePayload(
-        'premiacoes_auditoria',
-        {
-          entidade_tipo: 'pagamento',
-          entidade_id: id,
-          acao: 'conciliacao_folha',
-          motivo: justificativa,
-          dados_novos: { valor_aprovado: valorAprovado, valor_folha: valorFolha, status_conciliacao },
-        } as TablesInsert<'premiacoes_auditoria'>,
-        'premiacoesService:premiacoes_auditoria'
-      )
-    );
+    /* A trilha deste evento é gravada NO SERVIDOR, pelo gatilho
+       `tr_auditoria_premiacoes_pagamentos` (SECURITY DEFINER), no mesmo UPDATE
+       acima — inclusive a `justificativa_divergencia`, que entra no snapshot
+       `dados_novos`. O insert que existia aqui nunca gravou nada: `authenticated`
+       não tem GRANT de INSERT em `premiacoes_auditoria` (tabela append-only,
+       com gatilhos que barram UPDATE e DELETE), então a chamada voltava 42501 —
+       e o erro nem era lido, o que fazia a conciliação parecer auditada pelo
+       cliente quando quem auditava era o banco. */
 
     if (status_conciliacao === 'divergente') {
       await this.enviarNotificacaoCritica('conciliacao_divergente', { id, valorAprovado, valorFolha, justificativa });
