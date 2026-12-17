@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -57,14 +57,34 @@
 
 ## Policies (RLS)
 
-### `Usuários podem ver suas próprias tarefas`
+### `fila_processamento_admin`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | authenticated, dp_mcp_role |
-| USING | `(auth.uid() = usuario_id)` |
+| roles | authenticated |
+| USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND is_admin(auth.uid()))` |
+| WITH CHECK |  |
+
+### `fila_processamento_autor`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((auth.uid() = usuario_id) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |
+| WITH CHECK |  |
+
+### `fila_processamento_gestor_rh`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (is_admin(auth.uid()) OR dp_e_gestor_ou_rh(auth.uid())))` |
 | WITH CHECK |  |
 
 

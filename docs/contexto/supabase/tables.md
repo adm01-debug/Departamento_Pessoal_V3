@@ -71,6 +71,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.colaboradores](tables/public/colaboradores.md) | table | sim | 4 | 152 | sim |  |
 | [public.colaboradores_pin](tables/public/colaboradores_pin.md) | table | sim | 0 | 6 | não |  |
 | [public.colaboradores_pin_origem](tables/public/colaboradores_pin_origem.md) | table | sim | 0 | 5 | não |  |
+| [public.comissao_percentual_autorizados](tables/public/comissao_percentual_autorizados.md) | table | sim | 1 | 7 | não |  |
+| [public.comissao_percentual_historico](tables/public/comissao_percentual_historico.md) | table | sim | 1 | 8 | não |  |
 | [public.competencias_config](tables/public/competencias_config.md) | table | sim | 1 | 8 | não |  |
 | [public.competencias_matriz](tables/public/competencias_matriz.md) | table | sim | 4 | 9 | não |  |
 | [public.comunicados](tables/public/comunicados.md) | table | sim | 4 | 11 | sim |  |
@@ -148,13 +150,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.esocial_lotes](tables/public/esocial_lotes.md) | table | sim | 1 | 9 | não |  |
 | [public.esocial_transmissao_logs](tables/public/esocial_transmissao_logs.md) | table | sim | 4 | 9 | não |  |
 | [public.etnias](tables/public/etnias.md) | table | sim | 1 | 4 | não |  |
-| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 7 | não |  |
+| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
 | [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 7 | não |  |
 | [public.eventos_variaveis](tables/public/eventos_variaveis.md) | table | sim | 1 | 11 | não |  |
 | [public.exames](tables/public/exames.md) | table | sim | 2 | 10 | não |  |
 | [public.exames_agendamentos](tables/public/exames_agendamentos.md) | table | sim | 1 | 15 | não |  |
-| [public.faixas_inss](tables/public/faixas_inss.md) | table | sim | 1 | 4 | não | Faixas da tabela INSS. Carga via importação de domínio. |
-| [public.faixas_irrf](tables/public/faixas_irrf.md) | table | sim | 1 | 4 | não | Faixas da tabela IRRF. Carga via importação de domínio. |
+| [public.faixas_inss](tables/public/faixas_inss.md) | table | sim | 1 | 6 | não | Faixas da tabela INSS. Carga via importação de domínio. |
+| [public.faixas_irrf](tables/public/faixas_irrf.md) | table | sim | 1 | 6 | não | Faixas da tabela IRRF. Carga via importação de domínio. |
 | [public.faltas](tables/public/faltas.md) | table | sim | 5 | 26 | não |  |
 | [public.feedbacks_360](tables/public/feedbacks_360.md) | table | sim | 1 | 16 | não | Criacao EXCLUSIVAMENTE pela RPC public.criar_feedback_seguro (feedback + auditoria na mesma transacao). INSERT direto revogado; correcao por CANCELAMENTO auditado, nunca DELETE. |
 | [public.feedbacks_360_aprovacoes_gestor](tables/public/feedbacks_360_aprovacoes_gestor.md) | table | sim | 1 | 14 | não | Historico append-only das decisoes do GESTOR, ancoradas na versao canonica da avaliacao do gestor. |
@@ -173,7 +176,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ferias_solicitacoes](tables/public/ferias_solicitacoes.md) | table | sim | 1 | 13 | não |  |
 | [public.fgts_digital_logs](tables/public/fgts_digital_logs.md) | table | sim | 4 | 7 | não |  |
 | [public.fila_notificacoes](tables/public/fila_notificacoes.md) | table | sim | 1 | 11 | não |  |
-| [public.fila_processamento](tables/public/fila_processamento.md) | table | sim | 1 | 17 | não |  |
+| [public.fila_processamento](tables/public/fila_processamento.md) | table | sim | 3 | 17 | não |  |
 | [public.folha_assinaturas](tables/public/folha_assinaturas.md) | table | sim | 1 | 9 | não |  |
 | [public.folha_auditoria](tables/public/folha_auditoria.md) | table | sim | 2 | 9 | não |  |
 | [public.folha_eventos_auditoria](tables/public/folha_eventos_auditoria.md) | table | sim | 1 | 6 | não |  |
@@ -362,7 +365,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tarefas_onboarding](tables/public/tarefas_onboarding.md) | table | sim | 1 | 9 | não |  |
 | [public.taxas_cambio](tables/public/taxas_cambio.md) | table | sim | 1 | 6 | não |  |
 | [public.tempos_residencia](tables/public/tempos_residencia.md) | table | sim | 1 | 3 | não |  |
-| [public.times](tables/public/times.md) | table | sim | 5 | 9 | não |  |
+| [public.times](tables/public/times.md) | table | sim | 5 | 10 | não |  |
 | [public.times_brindes](tables/public/times_brindes.md) | table | sim | 4 | 5 | não |  |
 | [public.tipos_admissao](tables/public/tipos_admissao.md) | table | sim | 1 | 4 | não |  |
 | [public.tipos_aviso_previo](tables/public/tipos_aviso_previo.md) | table | sim | 1 | 3 | não |  |
@@ -409,7 +412,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.webhooks](tables/public/webhooks.md) | table | sim | 1 | 17 | não |  |
 | [public.webhooks_config](tables/public/webhooks_config.md) | table | sim | 1 | 10 | não |  |
 | [public.webhooks_logs](tables/public/webhooks_logs.md) | table | sim | 1 | 7 | não |  |
-| [public.whatsapp_config](tables/public/whatsapp_config.md) | table | sim | 1 | 12 | não |  |
+| [public.whatsapp_config](tables/public/whatsapp_config.md) | table | sim | 1 | 14 | não |  |
 | [public.whatsapp_mensagens_logs](tables/public/whatsapp_mensagens_logs.md) | table | sim | 4 | 10 | não |  |
 | [public.whatsapp_templates](tables/public/whatsapp_templates.md) | table | sim | 4 | 7 | não |  |
 | [public.workflows_config](tables/public/workflows_config.md) | table | sim | 2 | 8 | não |  |

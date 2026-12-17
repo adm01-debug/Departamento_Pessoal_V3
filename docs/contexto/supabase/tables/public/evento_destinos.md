@@ -10,6 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.evento_fila_saude |
 
 
 ## Colunas
@@ -21,8 +22,9 @@
 | 3 | `tipos` | `text[]` | não | `'{}'::text[]` |  |  |
 | 4 | `segredo_env` | `text` | não |  |  |  |
 | 5 | `ativo` | `boolean` | não | `true` |  |  |
-| 6 | `max_tentativas` | `integer` | não | `8` |  |  |
+| 6 | `max_tentativas` | `integer` | não | `7` |  |  |
 | 7 | `criado_em` | `timestamp with time zone` | não | `now()` |  |  |
+| 8 | `nome_chave` | `text` | não | `'ativa'::text` |  |  |
 
 
 ## Constraints

@@ -22,6 +22,8 @@
 | 2 | `faixa` | `text` | não |  |  |  |
 | 3 | `aliquota` | `numeric` | não |  |  |  |
 | 4 | `teto` | `numeric` | sim |  |  |  |
+| 5 | `ano` | `smallint` | sim |  |  | Ano-calendário da tabela (INSS_POR_ANO em src/calculators/tabelas.ts). |
+| 6 | `limite` | `numeric` | sim |  |  | Limite superior da faixa em reais. |
 
 
 ## Constraints
@@ -35,6 +37,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| faixas_inss_ano_faixa_uk | btree | ano, faixa | sim | sim |  | `CREATE UNIQUE INDEX faixas_inss_ano_faixa_uk ON public.faixas_inss USING btree (ano, faixa)` |
 | faixas_inss_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX faixas_inss_pkey ON public.faixas_inss USING btree (id)` |
 
 

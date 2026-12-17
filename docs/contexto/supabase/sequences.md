@@ -6,6 +6,7 @@
 | public.categorias_trabalhador_id_seq | integer | 1 | 1 | não | public.onboarding_templates.created_at |
 | public.condicoes_ingresso_id_seq | integer | 1 | 1 | não | public.onboarding_templates.updated_at |
 | public.descricoes_logradouro_id_seq | integer | 1 | 1 | não | public.paises.id |
+| public.evento_publicacao_falha_id_seq | bigint | 1 | 1 | não | public.evento_publicacao_falha.id |
 | public.faixas_inss_id_seq | bigint | 1 | 1 | não | public.faixas_inss.id |
 | public.faixas_irrf_id_seq | bigint | 1 | 1 | não | public.faixas_irrf.id |
 | public.generos_documento_id_seq | integer | 1 | 1 | não | public.paises.created_at |

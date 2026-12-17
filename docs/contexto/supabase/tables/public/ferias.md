@@ -128,6 +128,7 @@
 | idx_ferias_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_ferias_empresa_id ON public.ferias USING btree (empresa_id)` |
 | idx_ferias_empresa_inicio | btree | empresa_id, data_inicio | não | sim |  | `CREATE INDEX idx_ferias_empresa_inicio ON public.ferias USING btree (empresa_id, data_inicio DESC)` |
 | idx_ferias_empresa_status | btree | empresa_id, status | não | sim |  | `CREATE INDEX idx_ferias_empresa_status ON public.ferias USING btree (empresa_id, status)` |
+| idx_ferias_pagamento_confirmado_por | btree | pagamento_confirmado_por | não | sim |  | `CREATE INDEX idx_ferias_pagamento_confirmado_por ON public.ferias USING btree (pagamento_confirmado_por)` |
 | idx_ferias_pagamento_confirmado_por_fk | btree | pagamento_confirmado_por | não | sim |  | `CREATE INDEX idx_ferias_pagamento_confirmado_por_fk ON public.ferias USING btree (pagamento_confirmado_por)` |
 | idx_ferias_pagamento_pend | btree | empresa_id, data_inicio | não | sim | `((pagamento_confirmado_em IS NULL) AND ((status)::text = ANY (ARRAY[('aprovada'::character varying)::text, ('programada'::character varying)::text])))` | `CREATE INDEX idx_ferias_pagamento_pend ON public.ferias USING btree (empresa_id, data_inicio) WHERE ((pagamento_confirmado_em IS NULL) AND ((status)::text = ANY (ARRAY[('aprovada'::character varying)::text, ('programada'::character varying)::text])))` |
 | idx_ferias_periodo_aquisitivo_id | btree | periodo_aquisitivo_id | não | sim |  | `CREATE INDEX idx_ferias_periodo_aquisitivo_id ON public.ferias USING btree (periodo_aquisitivo_id)` |
@@ -182,6 +183,7 @@
 | trg_ferias_bloquear_aprovacao_rh_sem_rh | BEFORE | UPDATE | ROW | enabled | public.ferias_bloquear_aprovacao_rh_sem_rh |
 | trg_ferias_exigir_vinculo_ativo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.ferias_exigir_vinculo_ativo |
 | trg_ferias_gerar_rubricas | AFTER | UPDATE | ROW | enabled | public.trg_ferias_gerar_rubricas |
+| trg_ferias_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.ferias_publicar_evento |
 | trg_ferias_validar_aquisitivo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.trg_ferias_validar_aquisitivo |
 | trg_ferias_validar_inicio | BEFORE | INSERT OR UPDATE | ROW | enabled | public.trg_ferias_validar_inicio |
 | trg_ferias_validar_split | BEFORE | INSERT OR UPDATE | ROW | enabled | public.trg_ferias_validar_split |

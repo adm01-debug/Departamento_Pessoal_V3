@@ -12,6 +12,7 @@ DECLARE
   v_chave   text;
   v_dados   jsonb;
   v_ids     jsonb;
+  v_cargo_mudou boolean;
 BEGIN
   IF TG_OP = 'DELETE' THEN
     v_row := OLD;
@@ -31,10 +32,18 @@ BEGIN
       IF v_novo = v_velho THEN
         RETURN NULL;                                   -- nada do recorte mudou
       END IF;
+      v_cargo_mudou := (v_novo ->> 'cargo_id') IS DISTINCT FROM (v_velho ->> 'cargo_id')
+                    OR (v_novo ->> 'cargo') IS DISTINCT FROM (v_velho ->> 'cargo')
+                    OR (v_novo ->> 'cargo_nivel') IS DISTINCT FROM (v_velho ->> 'cargo_nivel')
+                    OR (v_novo ->> 'departamento_id') IS DISTINCT FROM (v_velho ->> 'departamento_id')
+                    OR (v_novo ->> 'departamento') IS DISTINCT FROM (v_velho ->> 'departamento');
       IF NEW.status::text = 'desligado' AND OLD.status::text IS DISTINCT FROM 'desligado' THEN
         v_tipo := 'colaborador.desligado';
         v_chave := 'dp:colaborador:' || NEW.id || ':desligado:'
                    || coalesce(NEW.data_desligamento::text, to_char(now(), 'YYYY-MM-DD'));
+      ELSIF v_cargo_mudou THEN
+        v_tipo := 'colaborador.cargo.alterado';
+        v_chave := 'dp:colaborador:' || NEW.id || ':cargo:' || NEW.updated_at::text;
       ELSE
         v_tipo := 'colaborador.atualizado';
         v_chave := NULL;
@@ -43,7 +52,13 @@ BEGIN
         'campos_alterados',
         coalesce((SELECT jsonb_agg(n.key ORDER BY n.key)
                     FROM jsonb_each(v_novo) n
-                   WHERE n.value IS DISTINCT FROM v_velho -> n.key), '[]'::jsonb));
+                   WHERE n.value IS DISTINCT FROM v_velho -> n.key), '[]'::jsonb))
+        || CASE WHEN v_cargo_mudou THEN jsonb_build_object(
+             'cargo_anterior',             v_velho -> 'cargo',
+             'cargo_id_anterior',          v_velho -> 'cargo_id',
+             'departamento_anterior',      v_velho -> 'departamento',
+             'departamento_id_anterior',   v_velho -> 'departamento_id')
+           ELSE '{}'::jsonb END;
     END IF;
     v_dados := v_dados || jsonb_build_object('atualizado_em', NEW.updated_at);
   END IF;

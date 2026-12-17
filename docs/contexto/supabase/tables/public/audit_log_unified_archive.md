@@ -46,14 +46,14 @@ _nenhum_
 
 ## Policies (RLS)
 
-### `Admins podem ler audit archive`
+### `audit_log_unified_archive_admin_da_empresa`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| USING | `(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |
 | WITH CHECK |  |
 
 

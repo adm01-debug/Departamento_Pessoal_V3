@@ -36,6 +36,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| chk_cnab_remessas_status | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'processando'::text, 'enviado'::text, 'finalizado'::text, 'erro'::text])) NOT VALID` |  |  | não |
 | cnab_remessas_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | cnab_remessas_folha_id_fkey | FOREIGN KEY | `FOREIGN KEY (folha_id) REFERENCES folhas_pagamento(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | cnab_remessas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |

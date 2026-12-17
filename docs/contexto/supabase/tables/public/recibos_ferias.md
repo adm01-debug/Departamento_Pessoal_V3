@@ -49,8 +49,10 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_recibos_ferias_colaborador | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_recibos_ferias_colaborador ON public.recibos_ferias USING btree (colaborador_id)` |
+| idx_recibos_ferias_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_recibos_ferias_created_by ON public.recibos_ferias USING btree (created_by)` |
 | idx_recibos_ferias_created_by_fk | btree | created_by | não | sim |  | `CREATE INDEX idx_recibos_ferias_created_by_fk ON public.recibos_ferias USING btree (created_by)` |
 | idx_recibos_ferias_empresa_data | btree | empresa_id, data_inicio | não | sim |  | `CREATE INDEX idx_recibos_ferias_empresa_data ON public.recibos_ferias USING btree (empresa_id, data_inicio DESC)` |
+| idx_recibos_ferias_updated_by | btree | updated_by | não | sim |  | `CREATE INDEX idx_recibos_ferias_updated_by ON public.recibos_ferias USING btree (updated_by)` |
 | idx_recibos_ferias_updated_by_fk | btree | updated_by | não | sim |  | `CREATE INDEX idx_recibos_ferias_updated_by_fk ON public.recibos_ferias USING btree (updated_by)` |
 | recibos_ferias_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX recibos_ferias_pkey ON public.recibos_ferias USING btree (id)` |
 

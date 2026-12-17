@@ -25,6 +25,7 @@
 | 7 | `ativo` | `boolean` | sim | `true` |  |  |
 | 8 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 9 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 10 | `grupo_key` | `text` | sim |  |  | Chave do grupo de trabalho no Zapp (external_groups.group_key). O grupo em si vive no Zapp; aqui so a referencia. |
 
 
 ## Constraints

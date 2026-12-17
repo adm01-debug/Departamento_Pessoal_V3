@@ -94,6 +94,8 @@
 | public.colaborador_beneficios | colaborador_beneficios_empresa_id_fkey | empresa_id | NO ACTION |
 | public.colaborador_lotacoes | colaborador_lotacoes_empresa_id_fkey | empresa_id | CASCADE |
 | public.colaboradores | colaboradores_empresa_id_fkey | empresa_id | NO ACTION |
+| public.comissao_percentual_autorizados | comissao_percentual_autorizados_empresa_id_fkey | empresa_id | CASCADE |
+| public.comissao_percentual_historico | comissao_percentual_historico_empresa_id_fkey | empresa_id | CASCADE |
 | public.competencias_config | competencias_config_empresa_id_fkey | empresa_id | CASCADE |
 | public.competencias_matriz | competencias_matriz_empresa_id_fkey | empresa_id | NO ACTION |
 | public.comunicados | comunicados_empresa_id_fkey | empresa_id | NO ACTION |

@@ -40,6 +40,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_medidas_disciplinares_workflow_log_ator_id | btree | ator_id | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_workflow_log_ator_id ON public.medidas_disciplinares_workflow_log USING btree (ator_id)` |
 | idx_medidas_disciplinares_workflow_log_ator_id_fk | btree | ator_id | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_workflow_log_ator_id_fk ON public.medidas_disciplinares_workflow_log USING btree (ator_id)` |
 | idx_medidas_wf_log_medida | btree | medida_id, created_at | não | sim |  | `CREATE INDEX idx_medidas_wf_log_medida ON public.medidas_disciplinares_workflow_log USING btree (medida_id, created_at DESC)` |
 | medidas_disciplinares_workflow_log_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX medidas_disciplinares_workflow_log_pkey ON public.medidas_disciplinares_workflow_log USING btree (id)` |

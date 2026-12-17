@@ -49,6 +49,7 @@
 |---|---|---|---|---|---|---|
 | idx_med_integ_medida | btree | medida_id | não | sim |  | `CREATE INDEX idx_med_integ_medida ON public.medidas_disciplinares_integracao USING btree (medida_id)` |
 | idx_med_integ_pendentes | btree | empresa_id, colaborador_id | não | sim | `(status = 'pendente'::text)` | `CREATE INDEX idx_med_integ_pendentes ON public.medidas_disciplinares_integracao USING btree (empresa_id, colaborador_id) WHERE (status = 'pendente'::text)` |
+| idx_medidas_disciplinares_integracao_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_integracao_colaborador_id ON public.medidas_disciplinares_integracao USING btree (colaborador_id)` |
 | idx_medidas_disciplinares_integracao_colaborador_id_fk | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_medidas_disciplinares_integracao_colaborador_id_fk ON public.medidas_disciplinares_integracao USING btree (colaborador_id)` |
 | medidas_disciplinares_integracao_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX medidas_disciplinares_integracao_pkey ON public.medidas_disciplinares_integracao USING btree (id)` |
 

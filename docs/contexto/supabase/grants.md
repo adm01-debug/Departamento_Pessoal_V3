@@ -205,6 +205,15 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.colaboradores_pin | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores_pin_origem | dp_mcp_role | SELECT |
 | public.colaboradores_pin_origem | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.colaboradores_publicos | authenticated | SELECT |
+| public.colaboradores_publicos | dp_mcp_role | SELECT |
+| public.colaboradores_publicos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.comissao_percentual_autorizados | authenticated | SELECT |
+| public.comissao_percentual_autorizados | dp_mcp_role | SELECT |
+| public.comissao_percentual_autorizados | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.comissao_percentual_historico | authenticated | SELECT |
+| public.comissao_percentual_historico | dp_mcp_role | SELECT |
+| public.comissao_percentual_historico | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.competencias_config | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.competencias_config | dp_mcp_role | SELECT |
 | public.competencias_config | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -448,8 +457,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.etnias | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_destinos | dp_mcp_role | SELECT |
 | public.evento_destinos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_fila_saude | dp_mcp_role | SELECT |
+| public.evento_fila_saude | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_inbox | dp_mcp_role | SELECT |
 | public.evento_inbox | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_publicacao_falha | dp_mcp_role | SELECT |
+| public.evento_publicacao_falha | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.eventos_variaveis | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.eventos_variaveis | dp_mcp_role | SELECT |
 | public.eventos_variaveis | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1482,6 +1495,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.descricoes_logradouro_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.descricoes_logradouro_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.descricoes_logradouro_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.evento_publicacao_falha_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.faixas_inss_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.faixas_inss_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.faixas_inss_id_seq | service_role | USAGE, SELECT, UPDATE |

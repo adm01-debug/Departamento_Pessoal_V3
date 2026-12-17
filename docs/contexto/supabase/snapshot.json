@@ -12578,6 +12578,279 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "colaboradores_publicos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "colaboradores_publicos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_completo",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "colaboradores_publicos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "colaboradores_publicos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "departamento",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "colaboradores_publicos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": true,
+        "name": "status",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "colaboradores_publicos",
+        "type": "status_colaborador"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_email",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "concedido_por",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revogado_em",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "papel",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "percentual_anterior",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "numeric(6,3)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "percentual_novo",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "numeric(6,3)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "usuario_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "usuario_email",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "alterado_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -25136,7 +25409,7 @@
       },
       {
         "comment": null,
-        "default": "8",
+        "default": "7",
         "generated": null,
         "identity": null,
         "is_enum": false,
@@ -25159,6 +25432,110 @@
         "schema": "public",
         "table": "evento_destinos",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'ativa'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_chave",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destino",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pendentes",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "com_erro",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mortos",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sem_destino",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "idade_minutos",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "numeric"
       },
       {
         "comment": null,
@@ -25262,6 +25639,97 @@
         "position": 8,
         "schema": "public",
         "table": "evento_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "nextval('evento_publicacao_falha_id_seq'::regclass)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_negocio",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
         "type": "timestamp with time zone"
       },
       {
@@ -25850,6 +26318,32 @@
         "type": "numeric"
       },
       {
+        "comment": "Ano-calendário da tabela (INSS_POR_ANO em src/calculators/tabelas.ts).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ano",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "faixas_inss",
+        "type": "smallint"
+      },
+      {
+        "comment": "Limite superior da faixa em reais.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "limite",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "faixas_inss",
+        "type": "numeric"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -25897,6 +26391,32 @@
         "name": "deducao",
         "nullable": true,
         "position": 4,
+        "schema": "public",
+        "table": "faixas_irrf",
+        "type": "numeric"
+      },
+      {
+        "comment": "Ano-calendário da tabela (IRRF_POR_ANO em src/calculators/tabelas.ts).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ano",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "faixas_irrf",
+        "type": "smallint"
+      },
+      {
+        "comment": "Limite superior da faixa em reais; nulo na última faixa (sem teto).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "limite",
+        "nullable": true,
+        "position": 6,
         "schema": "public",
         "table": "faixas_irrf",
         "type": "numeric"
@@ -41261,7 +41781,7 @@
         "identity": null,
         "is_enum": false,
         "name": "chave_unica",
-        "nullable": true,
+        "nullable": false,
         "position": 8,
         "schema": "public",
         "table": "outbox",
@@ -41619,7 +42139,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Valor do parametro como texto. Chaves em uso: folha.* e comissao.percentual_padrao / comissao.percentual.<papel> (DD-32, RD:8/RD:17).",
         "default": null,
         "generated": null,
         "identity": null,
@@ -58077,6 +58597,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Chave do grupo de trabalho no Zapp (external_groups.group_key). O grupo em si vive no Zapp; aqui so a referencia.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "grupo_key",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "times",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -70414,6 +70947,32 @@
         "type": "text"
       },
       {
+        "comment": "Canal de entrega ao colaborador: zapp (so Zapp, falha fechado), auto (Zapp e WhatsApp pessoal como reserva) ou evolution (legado, WhatsApp pessoal direto).",
+        "default": "'auto'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "canal_mensagem",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "whatsapp_config",
+        "type": "text"
+      },
+      {
+        "comment": "Quando false, o DP nunca entrega no WhatsApp pessoal do colaborador: em auto, a reserva fica desligada e a mensagem falha se o Zapp recusar.",
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "permitir_whatsapp_pessoal",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "whatsapp_config",
+        "type": "boolean"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -74710,6 +75269,23 @@
       },
       {
         "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'processando'::text, 'enviado'::text, 'finalizado'::text, 'erro'::text])) NOT VALID",
+        "name": "chk_cnab_remessas_status",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cnab_remessas",
+        "type": "CHECK",
+        "validated": false
+      },
+      {
+        "columns": [
           "empresa_id"
         ],
         "deferrable": false,
@@ -75487,6 +76063,113 @@
         "ref_table": null,
         "schema": "public",
         "table": "colaboradores_pin_origem",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE",
+        "name": "comissao_percentual_autorizados_empresa_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "comissao_percentual_autorizados_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (empresa_id, user_id)",
+        "name": "comissao_percentual_autorizados_uniq",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "percentual_novo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (percentual_novo >= 0::numeric AND percentual_novo <= 100::numeric)",
+        "name": "comissao_percentual_hist_valor_chk",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE",
+        "name": "comissao_percentual_historico_empresa_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "empresas",
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "comissao_percentual_historico_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comissao_percentual_historico",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -81206,6 +81889,23 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "evento_publicacao_falha_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "colaborador_id"
         ],
         "deferrable": false,
@@ -86832,23 +87532,6 @@
       },
       {
         "columns": [
-          "chave_unica"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (chave_unica)",
-        "name": "outbox_chave_unica_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "outbox",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
           "dados"
         ],
         "deferrable": false,
@@ -86976,7 +87659,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'entregue'::text, 'morto'::text]))",
+        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text, 'entregue'::text, 'morto'::text]))",
         "name": "outbox_entregas_status_check",
         "on_delete": null,
         "on_update": null,
@@ -90435,6 +91118,23 @@
         "table": "premiacoes_cenarios_simulacao",
         "type": "PRIMARY KEY",
         "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['calculado'::text, 'revisando'::text, 'aprovado_gestor'::text, 'aprovado_rh'::text, 'aprovado_financeiro'::text, 'pago'::text, 'divergente_em_revisao'::text, 'rejeitado'::text, 'cancelado'::text])) NOT VALID",
+        "name": "chk_premiacoes_pagamentos_status",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "premiacoes_pagamentos",
+        "type": "CHECK",
+        "validated": false
       },
       {
         "columns": [
@@ -96679,6 +97379,23 @@
       },
       {
         "columns": [
+          "canal_mensagem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (canal_mensagem = ANY (ARRAY['zapp'::text, 'evolution'::text, 'auto'::text]))",
+        "name": "whatsapp_config_canal_mensagem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "whatsapp_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "empresa_id"
         ],
         "deferrable": false,
@@ -98675,6 +99392,7 @@
             "public.automacao_logs.trg_automacao_logs_no_update",
             "public.bitrix24_sync_logs.trg_bitrix24_sync_logs_no_delete",
             "public.bitrix24_sync_logs.trg_bitrix24_sync_logs_no_update",
+            "public.comissao_percentual_historico.tr_comissao_percentual_hist_append_only",
             "public.conformidade_ponto_logs.trg_conformidade_ponto_logs_append_only",
             "public.conformidade_ponto_logs.trg_conformidade_ponto_logs_no_delete",
             "public.conformidade_ponto_logs.trg_conformidade_ponto_logs_no_update",
@@ -98783,6 +99501,41 @@
         "name": "auto_vincular_admins_empresa",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_empresa_id uuid, _email text, _autorizar boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/settings/ComissaoConfigTab.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RD:17: admin concede/revoga, por email, quem ajusta o percentual de comissao (Diretora Financeira).",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "27c8732aa51fdbec",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "autorizar_comissao_percentual",
+        "owner": "postgres",
+        "returns": "TABLE(autorizado_user_id uuid, autorizado_user_email text, autorizado boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -100105,7 +100858,8 @@
           "cron": [],
           "db": [
             "public.colaboradores_leitura",
-            "public.colaboradores_publicar_evento"
+            "public.colaboradores_publicar_evento",
+            "public.ferias_publicar_evento"
           ],
           "triggers": [],
           "views": []
@@ -100340,12 +101094,12 @@
           ],
           "views": []
         },
-        "comment": "RB-006: gatilho AFTER em colaboradores que publica o evento #39 na outbox do kit (promo-tarefas RB-004).",
+        "comment": "RB-006/TAREFA-29: gatilho AFTER em colaboradores que publica colaborador.criado|desligado|cargo.alterado|atualizado na outbox do kit (promo-tarefas RB-004).",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "84c88a2ce75f2568",
+        "definition_sha": "f3777e2baaaec15c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -100359,6 +101113,86 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "_empresa_id uuid, _papel text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215140000_comissao_percentual_parametro.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DD-32: percentual de comissao vigente para consumidores (Champions). papel padrao = 'padrao'.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "30ed9ff87edb7dcc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "comissao_percentual_vigente",
+        "owner": "postgres",
+        "returns": "TABLE(percentual numeric, origem text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_empresa_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/settings/ComissaoConfigTab.tsx",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215140000_comissao_percentual_parametro.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.salvar_comissao_percentual"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RD:17: true para admin ou usuario autorizado em comissao_percentual_autorizados (Diretora Financeira).",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "c439f499cd664e5d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "comissao_pode_ajustar",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_admissao_id uuid, p_empresa_id uuid, p_evento_id uuid, p_claim_token uuid, p_protocolo text, p_recibo text",
@@ -101988,6 +102822,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "_user_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Gestor/rh do usuario, com auto-escopo (so responde sobre o proprio auth.uid()). Existe para policies de fila por empresa; has_role e global e esta revogada para authenticated.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "8579ef264d58fc8c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "dp_e_gestor_ou_rh",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_plaintext text, p_key text",
         "callers": {
           "code": [
@@ -102823,7 +103696,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Atomic, service-role-only sliding-window rate limit for Edge Functions.",
+        "comment": "Atomic sliding-window rate limit check. Uses pg_advisory_xact_lock to serialize concurrent requests for the same key, eliminating the SELECT+INSERT TOCTOU race. Replay em 20261211190000: o original (20260724120000) nunca rodou por colisao de versao do ledger com p3_064_query_telemetry_trace_id.",
         "config": [
           "search_path=pg_catalog, public, pg_temp"
         ],
@@ -104030,7 +104903,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "41db6f9f475bef6d",
+        "definition_sha": "9248b90860591342",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104046,7 +104919,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text",
+        "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer",
         "callers": {
           "code": [
             {
@@ -104082,7 +104955,8 @@
           "cron": [],
           "db": [
             "public.colaboradores_publicar_evento",
-            "public.feriados_publicar_evento"
+            "public.feriados_publicar_evento",
+            "public.ferias_publicar_evento"
           ],
           "triggers": [],
           "views": []
@@ -104092,7 +104966,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "79d6f4085a152636",
+        "definition_sha": "e4cd98635e4c914b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104151,6 +105025,123 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_evento_id uuid, p_destino text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "576bb2b0acb80304",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reenfileirar",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_destino text, p_de timestamp with time zone, p_ate timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "029ac3a6afae3092",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reenviar_janela",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "f7f7d854277e4e5e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reprocessar_entrada",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_limite integer",
         "callers": {
           "code": [
@@ -104178,7 +105169,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "58854ddac7af11b3",
+        "definition_sha": "19a685f6f3628d99",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104192,6 +105183,45 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215170000_eventos_destino_estoki_status.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215170000_eventos_destino_estoki_status.verify.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RB-004: estado operacional do barramento (destinos, entregas por status, Vault e cron). So service_role.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "91cacbb6d2458572",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_status",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_admissao_id uuid, p_empresa_id uuid, p_evento_id uuid, p_claim_token uuid",
@@ -104344,6 +105374,43 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.ferias.trg_ferias_publicar_evento"
+          ],
+          "views": []
+        },
+        "comment": "TAREFA-29: gatilho AFTER em ferias que publica ferias.solicitada|aprovada|iniciada|concluida|cancelada|alterada na outbox do kit (promo-tarefas RB-004).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "9263edb40e3292fd",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ferias_publicar_evento",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -108547,6 +109614,8 @@
             "public.admin_set_user_role",
             "public.anonimizar_dados_pessoais",
             "public.assinar_desligamento",
+            "public.autorizar_comissao_percentual",
+            "public.comissao_pode_ajustar",
             "public.decrypt_dados_bancarios_tenant",
             "public.dp_telemetria_listar",
             "public.dp_telemetria_purgar",
@@ -108559,6 +109628,7 @@
             "public.pcs_pode_ver_plano",
             "public.pode_gerir_pessoas_para",
             "public.pode_gerir_rh_para",
+            "public.refresh_passivo_trabalhista",
             "public.registrar_auditoria",
             "public.report_destination_is_allowed",
             "public.resolve_security_alert",
@@ -109191,12 +110261,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Somente-leitura desde 20261210233000. O ramo de escrita foi removido e a transacao e marcada read-only: escrita neste banco passa pelo canonical-migrations.yml. Objeto criado fora do fluxo de migrations; versionado aqui para parar de ser orfao.",
+        "comment": "Gateway do conector MCP: executa SQL arbitrario (base64) como SECURITY DEFINER. NAO conceder a anon nem a authenticated. Versionada em 20261209200100 a partir de pg_get_functiondef do canonico.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "350eeb3f4896ada6",
+        "definition_sha": "0b1f2fe61d752057",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -111332,6 +112402,47 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_lat1 numeric, p_lon1 numeric, p_lat2 numeric, p_lon2 numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215180000_ponto_geofence_no_servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215180000_ponto_geofence_no_servidor.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.registrar_batida_ponto"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7edf889d31178c18",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ponto_distancia_metros",
+        "owner": "postgres",
+        "returns": "numeric",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "",
@@ -113766,12 +114877,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "P5-077: Atualiza todas as MVs de passivo trabalhista. Agendar via pg_cron (diário às 23h BRT). Não bloqueia leituras (CONCURRENTLY).",
+        "comment": "P5-077: Atualiza todas as MVs de passivo trabalhista. Agendar via pg_cron (diario as 23h BRT). Nao bloqueia leituras (CONCURRENTLY). Rotina interna: EXECUTE revogado de anon/authenticated em 20261215160000.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d8f2bfb5438ad19d",
+        "definition_sha": "992b48cc48a9c399",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -114032,7 +115143,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "78c02ccbd71050d8",
+        "definition_sha": "7b52fb5061548775",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -114679,7 +115790,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "43dcb2591ca2a362",
+        "definition_sha": "42c8ab0f4e4e1a6e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -114785,7 +115896,42 @@
         "volatility": "volatile"
       },
       {
-        "args": "_empresa_id uuid, _instancia_url text, _instancia_nome text, _api_key text, _habilitado boolean, _notificar_ponto boolean, _notificar_ferias boolean, _notificar_holerite boolean",
+        "args": "_empresa_id uuid, _papel text, _percentual numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/settings/ComissaoConfigTab.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "RD:8/RD:17: grava comissao.percentual_padrao|comissao.percentual.<papel> e registra no historico append-only. Restrito a admin/Diretora Financeira.",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "f145f5089deba640",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "salvar_comissao_percentual",
+        "owner": "postgres",
+        "returns": "TABLE(papel text, percentual numeric, percentual_anterior numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_empresa_id uuid, _instancia_url text, _instancia_nome text, _api_key text, _habilitado boolean, _notificar_ponto boolean, _notificar_ferias boolean, _notificar_holerite boolean, _canal_mensagem text, _permitir_whatsapp_pessoal boolean",
         "callers": {
           "code": [
             {
@@ -114814,7 +115960,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "74f0079098bfd7ce",
+        "definition_sha": "7f12c6bef43ffecb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -118912,7 +120058,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "af9f9783bfc75d04",
+        "definition_sha": "41de057c5fd0729e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -118921,7 +120067,7 @@
         "leakproof": false,
         "name": "whatsapp_config_publica",
         "owner": "postgres",
-        "returns": "TABLE(id uuid, empresa_id uuid, instancia_url text, instancia_nome text, status text, notificar_ponto boolean, notificar_ferias boolean, notificar_holerite boolean, chave_configurada boolean, updated_at timestamp with time zone)",
+        "returns": "TABLE(id uuid, empresa_id uuid, instancia_url text, instancia_nome text, status text, notificar_ponto boolean, notificar_ferias boolean, notificar_holerite boolean, chave_configurada boolean, canal_mensagem text, permitir_whatsapp_pessoal boolean, updated_at timestamp with time zone)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -119735,6 +120881,12 @@
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
           "sequence": "descricoes_logradouro_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "evento_publicacao_falha_id_seq"
         },
         {
           "grantee": "anon",
@@ -121198,6 +122350,60 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "colaboradores_publicos"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "colaboradores_publicos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "colaboradores_publicos"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "comissao_percentual_autorizados"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "comissao_percentual_autorizados"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "comissao_percentual_autorizados"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "comissao_percentual_historico"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "comissao_percentual_historico"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "comissao_percentual_historico"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "competencias_config"
@@ -122658,6 +123864,18 @@
           "grantee": "dp_mcp_role",
           "privileges": "SELECT",
           "schema": "public",
+          "table": "evento_fila_saude"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_fila_saude"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
           "table": "evento_inbox"
         },
         {
@@ -122665,6 +123883,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "evento_inbox"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "evento_publicacao_falha"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_publicacao_falha"
         },
         {
           "grantee": "authenticated",
@@ -129673,6 +130903,20 @@
         "columns": [
           "user_id"
         ],
+        "definition": "CREATE INDEX idx_auditoria_acesso_bancario_user_id ON public.auditoria_acesso_bancario USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_auditoria_acesso_bancario_user_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "auditoria_acesso_bancario"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
         "definition": "CREATE INDEX idx_auditoria_acesso_bancario_user_id_fk ON public.auditoria_acesso_bancario USING btree (user_id)",
         "is_primary": false,
         "is_unique": false,
@@ -132253,6 +133497,20 @@
         "columns": [
           "updated_by"
         ],
+        "definition": "CREATE INDEX idx_colaboradores_pin_updated_by ON public.colaboradores_pin USING btree (updated_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_colaboradores_pin_updated_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "colaboradores_pin"
+      },
+      {
+        "columns": [
+          "updated_by"
+        ],
         "definition": "CREATE INDEX idx_colaboradores_pin_updated_by_fk ON public.colaboradores_pin USING btree (updated_by)",
         "is_primary": false,
         "is_unique": false,
@@ -132277,6 +133535,65 @@
         "predicate": null,
         "schema": "public",
         "table": "colaboradores_pin_origem"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX comissao_percentual_autorizados_pkey ON public.comissao_percentual_autorizados USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comissao_percentual_autorizados_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "user_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX comissao_percentual_autorizados_uniq ON public.comissao_percentual_autorizados USING btree (empresa_id, user_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comissao_percentual_autorizados_uniq",
+        "predicate": null,
+        "schema": "public",
+        "table": "comissao_percentual_autorizados"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX comissao_percentual_historico_pkey ON public.comissao_percentual_historico USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comissao_percentual_historico_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "comissao_percentual_historico"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "papel",
+          "alterado_em"
+        ],
+        "definition": "CREATE INDEX idx_comissao_percentual_hist_empresa ON public.comissao_percentual_historico USING btree (empresa_id, papel, alterado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_comissao_percentual_hist_empresa",
+        "predicate": null,
+        "schema": "public",
+        "table": "comissao_percentual_historico"
       },
       {
         "columns": [
@@ -132972,6 +134289,20 @@
         "columns": [
           "created_by"
         ],
+        "definition": "CREATE INDEX idx_contrato_assinatura_tokens_created_by ON public.contrato_assinatura_tokens USING btree (created_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contrato_assinatura_tokens_created_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "contrato_assinatura_tokens"
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
         "definition": "CREATE INDEX idx_contrato_assinatura_tokens_created_by_fk ON public.contrato_assinatura_tokens USING btree (created_by)",
         "is_primary": false,
         "is_unique": false,
@@ -132986,12 +134317,40 @@
         "columns": [
           "empresa_id"
         ],
+        "definition": "CREATE INDEX idx_contrato_assinatura_tokens_empresa_id ON public.contrato_assinatura_tokens USING btree (empresa_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contrato_assinatura_tokens_empresa_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "contrato_assinatura_tokens"
+      },
+      {
+        "columns": [
+          "empresa_id"
+        ],
         "definition": "CREATE INDEX idx_contrato_assinatura_tokens_empresa_id_fk ON public.contrato_assinatura_tokens USING btree (empresa_id)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_contrato_assinatura_tokens_empresa_id_fk",
+        "predicate": null,
+        "schema": "public",
+        "table": "contrato_assinatura_tokens"
+      },
+      {
+        "columns": [
+          "revogado_por"
+        ],
+        "definition": "CREATE INDEX idx_contrato_assinatura_tokens_revogado_por ON public.contrato_assinatura_tokens USING btree (revogado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contrato_assinatura_tokens_revogado_por",
         "predicate": null,
         "schema": "public",
         "table": "contrato_assinatura_tokens"
@@ -133098,12 +134457,40 @@
         "columns": [
           "created_by"
         ],
+        "definition": "CREATE INDEX idx_contrato_templates_created_by ON public.contrato_templates USING btree (created_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contrato_templates_created_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "contrato_templates"
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
         "definition": "CREATE INDEX idx_contrato_templates_created_by_fk ON public.contrato_templates USING btree (created_by)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_contrato_templates_created_by_fk",
+        "predicate": null,
+        "schema": "public",
+        "table": "contrato_templates"
+      },
+      {
+        "columns": [
+          "departamento_id"
+        ],
+        "definition": "CREATE INDEX idx_contrato_templates_departamento_id ON public.contrato_templates USING btree (departamento_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contrato_templates_departamento_id",
         "predicate": null,
         "schema": "public",
         "table": "contrato_templates"
@@ -133161,6 +134548,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "contrato_token_eventos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "contrato_token_eventos"
+      },
+      {
+        "columns": [
+          "ator_id"
+        ],
+        "definition": "CREATE INDEX idx_contrato_token_eventos_ator_id ON public.contrato_token_eventos USING btree (ator_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contrato_token_eventos_ator_id",
         "predicate": null,
         "schema": "public",
         "table": "contrato_token_eventos"
@@ -133328,6 +134729,20 @@
         "columns": [
           "contrato_anterior_id"
         ],
+        "definition": "CREATE INDEX idx_contratos_gerados_contrato_anterior_id ON public.contratos_gerados USING btree (contrato_anterior_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contratos_gerados_contrato_anterior_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "contratos_gerados"
+      },
+      {
+        "columns": [
+          "contrato_anterior_id"
+        ],
         "definition": "CREATE INDEX idx_contratos_gerados_contrato_anterior_id_fk ON public.contratos_gerados USING btree (contrato_anterior_id)",
         "is_primary": false,
         "is_unique": false,
@@ -133356,6 +134771,20 @@
         "columns": [
           "gerado_por"
         ],
+        "definition": "CREATE INDEX idx_contratos_gerados_gerado_por ON public.contratos_gerados USING btree (gerado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contratos_gerados_gerado_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "contratos_gerados"
+      },
+      {
+        "columns": [
+          "gerado_por"
+        ],
         "definition": "CREATE INDEX idx_contratos_gerados_gerado_por_fk ON public.contratos_gerados USING btree (gerado_por)",
         "is_primary": false,
         "is_unique": false,
@@ -133376,6 +134805,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_contratos_gerados_hash",
+        "predicate": null,
+        "schema": "public",
+        "table": "contratos_gerados"
+      },
+      {
+        "columns": [
+          "template_id"
+        ],
+        "definition": "CREATE INDEX idx_contratos_gerados_template_id ON public.contratos_gerados USING btree (template_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_contratos_gerados_template_id",
         "predicate": null,
         "schema": "public",
         "table": "contratos_gerados"
@@ -136043,6 +137486,20 @@
         "columns": [
           "granted_by"
         ],
+        "definition": "CREATE INDEX idx_dp_user_roles_granted_by ON public.dp_user_roles USING btree (granted_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_dp_user_roles_granted_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "dp_user_roles"
+      },
+      {
+        "columns": [
+          "granted_by"
+        ],
         "definition": "CREATE INDEX idx_dp_user_roles_granted_by_fk ON public.dp_user_roles USING btree (granted_by)",
         "is_primary": false,
         "is_unique": false,
@@ -136734,6 +138191,34 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX evento_publicacao_falha_pkey ON public.evento_publicacao_falha USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_publicacao_falha_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_publicacao_falha"
+      },
+      {
+        "columns": [
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX evento_publicacao_falha_vez_idx ON public.evento_publicacao_falha USING btree (criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_publicacao_falha_vez_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_publicacao_falha"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX eventos_variaveis_pkey ON public.eventos_variaveis USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -136916,6 +138401,21 @@
       },
       {
         "columns": [
+          "ano",
+          "faixa"
+        ],
+        "definition": "CREATE UNIQUE INDEX faixas_inss_ano_faixa_uk ON public.faixas_inss USING btree (ano, faixa)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "faixas_inss_ano_faixa_uk",
+        "predicate": null,
+        "schema": "public",
+        "table": "faixas_inss"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX faixas_inss_pkey ON public.faixas_inss USING btree (id)",
@@ -136927,6 +138427,21 @@
         "predicate": null,
         "schema": "public",
         "table": "faixas_inss"
+      },
+      {
+        "columns": [
+          "ano",
+          "faixa"
+        ],
+        "definition": "CREATE UNIQUE INDEX faixas_irrf_ano_faixa_uk ON public.faixas_irrf USING btree (ano, faixa)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "faixas_irrf_ano_faixa_uk",
+        "predicate": null,
+        "schema": "public",
+        "table": "faixas_irrf"
       },
       {
         "columns": [
@@ -137147,12 +138662,40 @@
         "columns": [
           "consolidacao_id"
         ],
+        "definition": "CREATE INDEX idx_feedbacks_360_aprovacoes_gestor_consolidacao_id ON public.feedbacks_360_aprovacoes_gestor USING btree (consolidacao_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_feedbacks_360_aprovacoes_gestor_consolidacao_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "feedbacks_360_aprovacoes_gestor"
+      },
+      {
+        "columns": [
+          "consolidacao_id"
+        ],
         "definition": "CREATE INDEX idx_feedbacks_360_aprovacoes_gestor_consolidacao_id_fk ON public.feedbacks_360_aprovacoes_gestor USING btree (consolidacao_id)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_feedbacks_360_aprovacoes_gestor_consolidacao_id_fk",
+        "predicate": null,
+        "schema": "public",
+        "table": "feedbacks_360_aprovacoes_gestor"
+      },
+      {
+        "columns": [
+          "feedback_id"
+        ],
+        "definition": "CREATE INDEX idx_feedbacks_360_aprovacoes_gestor_feedback_id ON public.feedbacks_360_aprovacoes_gestor USING btree (feedback_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_feedbacks_360_aprovacoes_gestor_feedback_id",
         "predicate": null,
         "schema": "public",
         "table": "feedbacks_360_aprovacoes_gestor"
@@ -137226,6 +138769,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "feedbacks_360_operacoes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "feedbacks_360_operacoes"
+      },
+      {
+        "columns": [
+          "feedback_id"
+        ],
+        "definition": "CREATE INDEX idx_feedbacks_360_operacoes_feedback_id ON public.feedbacks_360_operacoes USING btree (feedback_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_feedbacks_360_operacoes_feedback_id",
         "predicate": null,
         "schema": "public",
         "table": "feedbacks_360_operacoes"
@@ -137429,6 +138986,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_ferias_empresa_status",
+        "predicate": null,
+        "schema": "public",
+        "table": "ferias"
+      },
+      {
+        "columns": [
+          "pagamento_confirmado_por"
+        ],
+        "definition": "CREATE INDEX idx_ferias_pagamento_confirmado_por ON public.ferias USING btree (pagamento_confirmado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ferias_pagamento_confirmado_por",
         "predicate": null,
         "schema": "public",
         "table": "ferias"
@@ -137706,6 +139277,20 @@
         "columns": [
           "comunicado_gerado_por"
         ],
+        "definition": "CREATE INDEX idx_ferias_coletivas_comunicado_gerado_por ON public.ferias_coletivas USING btree (comunicado_gerado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ferias_coletivas_comunicado_gerado_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "ferias_coletivas"
+      },
+      {
+        "columns": [
+          "comunicado_gerado_por"
+        ],
         "definition": "CREATE INDEX idx_ferias_coletivas_comunicado_gerado_por_fk ON public.ferias_coletivas USING btree (comunicado_gerado_por)",
         "is_primary": false,
         "is_unique": false,
@@ -137748,12 +139333,40 @@
         "columns": [
           "aprovado_gestor_por"
         ],
+        "definition": "CREATE INDEX idx_ferias_programacao_aprovado_gestor_por ON public.ferias_programacao USING btree (aprovado_gestor_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ferias_programacao_aprovado_gestor_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "ferias_programacao"
+      },
+      {
+        "columns": [
+          "aprovado_gestor_por"
+        ],
         "definition": "CREATE INDEX idx_ferias_programacao_aprovado_gestor_por_fk ON public.ferias_programacao USING btree (aprovado_gestor_por)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_ferias_programacao_aprovado_gestor_por_fk",
+        "predicate": null,
+        "schema": "public",
+        "table": "ferias_programacao"
+      },
+      {
+        "columns": [
+          "aprovado_rh_por"
+        ],
+        "definition": "CREATE INDEX idx_ferias_programacao_aprovado_rh_por ON public.ferias_programacao USING btree (aprovado_rh_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ferias_programacao_aprovado_rh_por",
         "predicate": null,
         "schema": "public",
         "table": "ferias_programacao"
@@ -137776,6 +139389,20 @@
         "columns": [
           "criado_por"
         ],
+        "definition": "CREATE INDEX idx_ferias_programacao_criado_por ON public.ferias_programacao USING btree (criado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ferias_programacao_criado_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "ferias_programacao"
+      },
+      {
+        "columns": [
+          "criado_por"
+        ],
         "definition": "CREATE INDEX idx_ferias_programacao_criado_por_fk ON public.ferias_programacao USING btree (criado_por)",
         "is_primary": false,
         "is_unique": false,
@@ -137790,12 +139417,40 @@
         "columns": [
           "periodo_aquisitivo_id"
         ],
+        "definition": "CREATE INDEX idx_ferias_programacao_periodo_aquisitivo_id ON public.ferias_programacao USING btree (periodo_aquisitivo_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ferias_programacao_periodo_aquisitivo_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "ferias_programacao"
+      },
+      {
+        "columns": [
+          "periodo_aquisitivo_id"
+        ],
         "definition": "CREATE INDEX idx_ferias_programacao_periodo_aquisitivo_id_fk ON public.ferias_programacao USING btree (periodo_aquisitivo_id)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_ferias_programacao_periodo_aquisitivo_id_fk",
+        "predicate": null,
+        "schema": "public",
+        "table": "ferias_programacao"
+      },
+      {
+        "columns": [
+          "rejeitado_por"
+        ],
+        "definition": "CREATE INDEX idx_ferias_programacao_rejeitado_por ON public.ferias_programacao USING btree (rejeitado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ferias_programacao_rejeitado_por",
         "predicate": null,
         "schema": "public",
         "table": "ferias_programacao"
@@ -140566,12 +142221,40 @@
         "columns": [
           "aprovado_gestor_por"
         ],
+        "definition": "CREATE INDEX idx_medidas_disciplinares_aprovado_gestor_por ON public.medidas_disciplinares USING btree (aprovado_gestor_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_medidas_disciplinares_aprovado_gestor_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "medidas_disciplinares"
+      },
+      {
+        "columns": [
+          "aprovado_gestor_por"
+        ],
         "definition": "CREATE INDEX idx_medidas_disciplinares_aprovado_gestor_por_fk ON public.medidas_disciplinares USING btree (aprovado_gestor_por)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_medidas_disciplinares_aprovado_gestor_por_fk",
+        "predicate": null,
+        "schema": "public",
+        "table": "medidas_disciplinares"
+      },
+      {
+        "columns": [
+          "aprovado_juridico_por"
+        ],
+        "definition": "CREATE INDEX idx_medidas_disciplinares_aprovado_juridico_por ON public.medidas_disciplinares USING btree (aprovado_juridico_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_medidas_disciplinares_aprovado_juridico_por",
         "predicate": null,
         "schema": "public",
         "table": "medidas_disciplinares"
@@ -140594,12 +142277,40 @@
         "columns": [
           "aprovado_rh_por"
         ],
+        "definition": "CREATE INDEX idx_medidas_disciplinares_aprovado_rh_por ON public.medidas_disciplinares USING btree (aprovado_rh_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_medidas_disciplinares_aprovado_rh_por",
+        "predicate": null,
+        "schema": "public",
+        "table": "medidas_disciplinares"
+      },
+      {
+        "columns": [
+          "aprovado_rh_por"
+        ],
         "definition": "CREATE INDEX idx_medidas_disciplinares_aprovado_rh_por_fk ON public.medidas_disciplinares USING btree (aprovado_rh_por)",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_medidas_disciplinares_aprovado_rh_por_fk",
+        "predicate": null,
+        "schema": "public",
+        "table": "medidas_disciplinares"
+      },
+      {
+        "columns": [
+          "arquivado_por"
+        ],
+        "definition": "CREATE INDEX idx_medidas_disciplinares_arquivado_por ON public.medidas_disciplinares USING btree (arquivado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_medidas_disciplinares_arquivado_por",
         "predicate": null,
         "schema": "public",
         "table": "medidas_disciplinares"
@@ -140642,6 +142353,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_medidas_disciplinares_empresa_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "medidas_disciplinares"
+      },
+      {
+        "columns": [
+          "rejeitado_por"
+        ],
+        "definition": "CREATE INDEX idx_medidas_disciplinares_rejeitado_por ON public.medidas_disciplinares USING btree (rejeitado_por)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_medidas_disciplinares_rejeitado_por",
         "predicate": null,
         "schema": "public",
         "table": "medidas_disciplinares"
@@ -140835,6 +142560,20 @@
         "columns": [
           "colaborador_id"
         ],
+        "definition": "CREATE INDEX idx_medidas_disciplinares_integracao_colaborador_id ON public.medidas_disciplinares_integracao USING btree (colaborador_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_medidas_disciplinares_integracao_colaborador_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "medidas_disciplinares_integracao"
+      },
+      {
+        "columns": [
+          "colaborador_id"
+        ],
         "definition": "CREATE INDEX idx_medidas_disciplinares_integracao_colaborador_id_fk ON public.medidas_disciplinares_integracao USING btree (colaborador_id)",
         "is_primary": false,
         "is_unique": false,
@@ -140858,6 +142597,20 @@
         "predicate": null,
         "schema": "public",
         "table": "medidas_disciplinares_integracao"
+      },
+      {
+        "columns": [
+          "ator_id"
+        ],
+        "definition": "CREATE INDEX idx_medidas_disciplinares_workflow_log_ator_id ON public.medidas_disciplinares_workflow_log USING btree (ator_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_medidas_disciplinares_workflow_log_ator_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "medidas_disciplinares_workflow_log"
       },
       {
         "columns": [
@@ -141769,20 +143522,6 @@
       },
       {
         "columns": [
-          "chave_unica"
-        ],
-        "definition": "CREATE UNIQUE INDEX outbox_chave_unica_key ON public.outbox USING btree (chave_unica)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "outbox_chave_unica_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "outbox"
-      },
-      {
-        "columns": [
           "evento_id"
         ],
         "definition": "CREATE UNIQUE INDEX outbox_pkey ON public.outbox USING btree (evento_id)",
@@ -141792,6 +143531,21 @@
         "method": "btree",
         "name": "outbox_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "outbox"
+      },
+      {
+        "columns": [
+          "tipo",
+          "chave_unica"
+        ],
+        "definition": "CREATE UNIQUE INDEX outbox_tipo_chave_idx ON public.outbox USING btree (tipo, chave_unica) WHERE (chave_unica IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "outbox_tipo_chave_idx",
+        "predicate": "(chave_unica IS NOT NULL)",
         "schema": "public",
         "table": "outbox"
       },
@@ -141843,13 +143597,13 @@
         "columns": [
           "proxima_tentativa_em"
         ],
-        "definition": "CREATE INDEX outbox_entregas_vez_idx ON public.outbox_entregas USING btree (proxima_tentativa_em) WHERE (status = ANY (ARRAY['pendente'::text, 'enviando'::text]))",
+        "definition": "CREATE INDEX outbox_entregas_vez_idx ON public.outbox_entregas USING btree (proxima_tentativa_em) WHERE (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "outbox_entregas_vez_idx",
-        "predicate": "(status = ANY (ARRAY['pendente'::text, 'enviando'::text]))",
+        "predicate": "(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))",
         "schema": "public",
         "table": "outbox_entregas"
       },
@@ -144699,6 +146453,20 @@
         "columns": [
           "created_by"
         ],
+        "definition": "CREATE INDEX idx_recibos_ferias_created_by ON public.recibos_ferias USING btree (created_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_recibos_ferias_created_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "recibos_ferias"
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
         "definition": "CREATE INDEX idx_recibos_ferias_created_by_fk ON public.recibos_ferias USING btree (created_by)",
         "is_primary": false,
         "is_unique": false,
@@ -144720,6 +146488,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_recibos_ferias_empresa_data",
+        "predicate": null,
+        "schema": "public",
+        "table": "recibos_ferias"
+      },
+      {
+        "columns": [
+          "updated_by"
+        ],
+        "definition": "CREATE INDEX idx_recibos_ferias_updated_by ON public.recibos_ferias USING btree (updated_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_recibos_ferias_updated_by",
         "predicate": null,
         "schema": "public",
         "table": "recibos_ferias"
@@ -148815,6 +150597,12 @@
       {
         "code": "view_security_definer",
         "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.evento_fila_saude",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
         "object": "public.v_dashboard_refresh_status",
         "severity": "ALTA"
       },
@@ -148876,6 +150664,12 @@
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.evento_inbox",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.evento_publicacao_falha",
         "severity": "MÉDIA"
       },
       {
@@ -149049,13 +150843,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.audit_log_unified.Admins can view unified audit log",
+        "object": "public.audit_log_unified.audit_log_unified_admin_da_empresa",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.audit_log_unified_archive.Admins podem ler audit archive",
+        "object": "public.audit_log_unified_archive.audit_log_unified_archive_admin_da_empresa",
         "severity": "BAIXA"
       },
       {
@@ -149961,36 +151755,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.faltas.faltas_delete",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.faltas.faltas_insert",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.faltas.faltas_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.faltas.faltas_tenant_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.faltas.faltas_update",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.feedbacks_360.feedbacks_360_select",
         "severity": "BAIXA"
       },
@@ -150105,7 +151869,19 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.fila_processamento.Usuários podem ver suas próprias tarefas",
+        "object": "public.fila_processamento.fila_processamento_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.fila_processamento.fila_processamento_autor",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.fila_processamento.fila_processamento_gestor_rh",
         "severity": "BAIXA"
       },
       {
@@ -151071,7 +152847,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.query_telemetry.Telemetria visível apenas para admins",
+        "object": "public.query_telemetry.query_telemetry_admin_da_empresa",
         "severity": "BAIXA"
       },
       {
@@ -151581,13 +153357,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_empresas.Admins podem gerenciar associações",
+        "object": "public.user_empresas.user_empresas_admin_da_empresa",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_empresas.Usuários podem ver suas associações",
+        "object": "public.user_empresas.user_empresas_propria_leitura",
         "severity": "BAIXA"
       },
       {
@@ -158513,6 +160289,12 @@
         "version": "20261207090000"
       },
       {
+        "name": "indices_fks_sem_indice",
+        "statements": 1,
+        "statements_sha": "714582b11300f745",
+        "version": "20261207100000"
+      },
+      {
         "name": "drop_indices_duplicados_ponto_folha",
         "statements": 1,
         "statements_sha": "03202772063af3ea",
@@ -158579,6 +160361,12 @@
         "version": "20261209120000"
       },
       {
+        "name": "colaboradores_pii_access_no_servidor",
+        "statements": 1,
+        "statements_sha": "b46f85bc02e7b72e",
+        "version": "20261209125900"
+      },
+      {
         "name": "rls_roles_public_para_authenticated",
         "statements": 1,
         "statements_sha": "9d13f75af3081b46",
@@ -158613,6 +160401,12 @@
         "statements": 1,
         "statements_sha": "d8c9d7e2be2eccf7",
         "version": "20261209200000"
+      },
+      {
+        "name": "versiona_mcp_query_sql",
+        "statements": 1,
+        "statements_sha": "de1b7e019aea9b22",
+        "version": "20261209200100"
       },
       {
         "name": "dp_autorizacao_por_papel",
@@ -158735,6 +160529,12 @@
         "version": "20261211170000"
       },
       {
+        "name": "replay_atomic_rate_limit_rpc",
+        "statements": 1,
+        "statements_sha": "d2d09234f879a77f",
+        "version": "20261211190000"
+      },
+      {
         "name": "replay_admissao_documento_upload_rh",
         "statements": 1,
         "statements_sha": "c7dba7753bbe8877",
@@ -158843,6 +160643,66 @@
         "version": "20261214130000"
       },
       {
+        "name": "rls_escopo_authenticated",
+        "statements": 1,
+        "statements_sha": "292d175980ce9cf7",
+        "version": "20261214140000"
+      },
+      {
+        "name": "revoke_anon_public",
+        "statements": 1,
+        "statements_sha": "61a1e75b3dde5615",
+        "version": "20261214150000"
+      },
+      {
+        "name": "folha_recursao_policies",
+        "statements": 1,
+        "statements_sha": "ed70c4ade4f47fcd",
+        "version": "20261214160000"
+      },
+      {
+        "name": "revoke_execute_refresh_passivo_trabalhista",
+        "statements": 1,
+        "statements_sha": "618b7e44e170c535",
+        "version": "20261214170000"
+      },
+      {
+        "name": "qa133_rubricas_ferias_catalogo",
+        "statements": 1,
+        "statements_sha": "9dfc43477b1fbfb5",
+        "version": "20261214170500"
+      },
+      {
+        "name": "catalogo_cbo_cnae",
+        "statements": 1,
+        "statements_sha": "3c306d2c4355c7b5",
+        "version": "20261214200000"
+      },
+      {
+        "name": "catalogo_faixas_inss_irrf",
+        "statements": 1,
+        "statements_sha": "7d64ee65e97cec77",
+        "version": "20261214210000"
+      },
+      {
+        "name": "colaboradores_publicos_view",
+        "statements": 1,
+        "statements_sha": "a036545935976f54",
+        "version": "20261215090000"
+      },
+      {
+        "name": "status_checks_lote1",
+        "statements": 1,
+        "statements_sha": "9343f078a40668ff",
+        "version": "20261215093000"
+      },
+      {
+        "name": "promo_eventos_kit_0155",
+        "statements": 1,
+        "statements_sha": "beba69eb34ed0a17",
+        "version": "20261215110000"
+      },
+      {
         "name": "auditoria_guardada_para_sempre",
         "statements": 1,
         "statements_sha": "3d4d71592522d4bb",
@@ -158853,6 +160713,84 @@
         "statements": 1,
         "statements_sha": "bed86eae7f5995f1",
         "version": "20261215121000"
+      },
+      {
+        "name": "canal_mensagem_zapp",
+        "statements": 1,
+        "statements_sha": "d1eb23f81cb03632",
+        "version": "20261215130000"
+      },
+      {
+        "name": "canal_mensagem_rpc",
+        "statements": 1,
+        "statements_sha": "027fee790fcf12fe",
+        "version": "20261215131000"
+      },
+      {
+        "name": "comissao_percentual_parametro",
+        "statements": 1,
+        "statements_sha": "586f815d27dfa6c6",
+        "version": "20261215140000"
+      },
+      {
+        "name": "colaborador_cargo_e_ferias_eventos",
+        "statements": 1,
+        "statements_sha": "7ae630cda7d166c9",
+        "version": "20261215150000"
+      },
+      {
+        "name": "refresh_passivo_revoke_api",
+        "statements": 1,
+        "statements_sha": "09a37b23137ad6fd",
+        "version": "20261215160000"
+      },
+      {
+        "name": "eventos_destino_estoki_status",
+        "statements": 1,
+        "statements_sha": "a294561e172a1eb1",
+        "version": "20261215170000"
+      },
+      {
+        "name": "ponto_geofence_no_servidor",
+        "statements": 1,
+        "statements_sha": "a9e5d055a618871e",
+        "version": "20261215180000"
+      },
+      {
+        "name": "faltas_rls_por_papel",
+        "statements": 1,
+        "statements_sha": "c82bc2f012df4793",
+        "version": "20261215190000"
+      },
+      {
+        "name": "audit_log_unified_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "413790077c9649eb",
+        "version": "20261215200000"
+      },
+      {
+        "name": "fila_processamento_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "3e0d5d81b899c028",
+        "version": "20261216090000"
+      },
+      {
+        "name": "query_telemetry_rls_admin_da_empresa",
+        "statements": 1,
+        "statements_sha": "8dabadda3a69fcad",
+        "version": "20261216091000"
+      },
+      {
+        "name": "user_empresas_rls_por_empresa",
+        "statements": 1,
+        "statements_sha": "983ac49a3c1c411f",
+        "version": "20261216092000"
+      },
+      {
+        "name": "v_audit_events_unified_no_fim_do_lote",
+        "statements": 1,
+        "statements_sha": "5126ca19f4e52d14",
+        "version": "20261216093000"
       }
     ],
     "policies": [
@@ -159146,18 +161084,6 @@
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "Admins can view unified audit log",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "audit_log_unified",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "ALL",
         "name": "Service role manages unified audit log",
         "permissive": "PERMISSIVE",
@@ -159171,14 +161097,26 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Admins podem ler audit archive",
+        "name": "audit_log_unified_admin_da_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "audit_log_unified",
+        "using": "(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "audit_log_unified_archive_admin_da_empresa",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "audit_log_unified_archive",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "using": "(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))",
         "with_check": null
       },
       {
@@ -160160,6 +162098,30 @@
         "schema": "public",
         "table": "colaboradores",
         "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "comissao_percentual_autz_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "comissao_percentual_autorizados",
+        "using": "comissao_pode_ajustar(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "comissao_percentual_hist_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "comissao_percentual_historico",
+        "using": "comissao_pode_ajustar(empresa_id)",
         "with_check": null
       },
       {
@@ -161830,19 +163792,19 @@
       },
       {
         "cmd": "DELETE",
-        "name": "faltas_delete",
+        "name": "faltas_gestao_delete",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "faltas",
-        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "using": "pode_gerir_pessoas(empresa_id)",
         "with_check": null
       },
       {
         "cmd": "INSERT",
-        "name": "faltas_insert",
+        "name": "faltas_gestao_insert",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -161850,42 +163812,42 @@
         "schema": "public",
         "table": "faltas",
         "using": null,
-        "with_check": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "faltas_select",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "faltas",
-        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "faltas_tenant_select",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "faltas",
-        "using": "((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) OR is_admin(auth.uid()))",
-        "with_check": null
+        "with_check": "pode_gerir_pessoas(empresa_id)"
       },
       {
         "cmd": "UPDATE",
-        "name": "faltas_update",
+        "name": "faltas_gestao_update",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "faltas",
-        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "using": "pode_gerir_pessoas(empresa_id)",
+        "with_check": "pode_gerir_pessoas(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "faltas_leitura_gestor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "faltas",
+        "using": "pode_gerir_pessoas(empresa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "faltas_leitura_propria",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "faltas",
+        "using": "sou_o_colaborador(colaborador_id)",
         "with_check": null
       },
       {
@@ -162193,15 +164155,38 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Usuários podem ver suas próprias tarefas",
+        "name": "fila_processamento_admin",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "dp_mcp_role"
+          "authenticated"
         ],
         "schema": "public",
         "table": "fila_processamento",
-        "using": "(auth.uid() = usuario_id)",
+        "using": "((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND is_admin(auth.uid()))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "fila_processamento_autor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fila_processamento",
+        "using": "((auth.uid() = usuario_id) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "fila_processamento_gestor_rh",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fila_processamento",
+        "using": "((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (is_admin(auth.uid()) OR dp_e_gestor_ou_rh(auth.uid())))",
         "with_check": null
       },
       {
@@ -165049,15 +167034,14 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Telemetria visível apenas para admins",
+        "name": "query_telemetry_admin_da_empresa",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "dp_mcp_role"
+          "authenticated"
         ],
         "schema": "public",
         "table": "query_telemetry",
-        "using": "((auth.jwt() ->> 'role'::text) = 'admin'::text)",
+        "using": "(is_admin(auth.uid()) AND pertence_a_empresa(empresa_id))",
         "with_check": null
       },
       {
@@ -166796,24 +168780,22 @@
       },
       {
         "cmd": "ALL",
-        "name": "Admins podem gerenciar associações",
+        "name": "user_empresas_admin_da_empresa",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "dp_mcp_role"
+          "authenticated"
         ],
         "schema": "public",
         "table": "user_empresas",
-        "using": "is_admin(auth.uid())",
-        "with_check": "is_admin(auth.uid())"
+        "using": "(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))",
+        "with_check": "(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))"
       },
       {
         "cmd": "SELECT",
-        "name": "Usuários podem ver suas associações",
+        "name": "user_empresas_propria_leitura",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "dp_mcp_role"
+          "authenticated"
         ],
         "schema": "public",
         "table": "user_empresas",
@@ -168588,6 +170570,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "evento_publicacao_falha_id_seq",
+        "owned_by": "public.evento_publicacao_falha.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "faixas_inss_id_seq",
         "owned_by": "public.faixas_inss.id",
         "schema": "public",
@@ -169742,6 +171733,36 @@
         "replica_identity": "default",
         "rls_enabled": true,
         "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "comissao_percentual_autorizados",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "comissao_percentual_historico",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": true,
         "schema": "public"
       },
       {
@@ -170920,6 +172941,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "evento_inbox",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "evento_publicacao_falha",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -176235,6 +178271,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER tr_comissao_percentual_hist_append_only BEFORE DELETE OR UPDATE ON comissao_percentual_historico FOR EACH ROW EXECUTE FUNCTION audit_log_append_only()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.audit_log_append_only",
+        "level": "ROW",
+        "name": "tr_comissao_percentual_hist_append_only",
+        "schema": "public",
+        "status": "enabled",
+        "table": "comissao_percentual_historico",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_competencias_matriz_updated_at BEFORE UPDATE ON competencias_matriz FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -177648,6 +179695,17 @@
         "function": "public.trg_ferias_gerar_rubricas",
         "level": "ROW",
         "name": "trg_ferias_gerar_rubricas",
+        "schema": "public",
+        "status": "enabled",
+        "table": "ferias",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_ferias_publicar_evento AFTER INSERT OR DELETE OR UPDATE ON ferias FOR EACH ROW EXECUTE FUNCTION ferias_publicar_evento()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.ferias_publicar_evento",
+        "level": "ROW",
+        "name": "trg_ferias_publicar_evento",
         "schema": "public",
         "status": "enabled",
         "table": "ferias",
@@ -180652,6 +182710,22 @@
         "security_invoker": false
       },
       {
+        "comment": "QA-153: diretorio de colaboradores sem dado sensivel (sem CPF, salario, PIS ou nascimento). security_invoker: a RLS de colaboradores continua valendo.",
+        "definition": " SELECT id,\n    empresa_id,\n    nome_completo,\n    cargo,\n    departamento,\n    status\n   FROM colaboradores c;",
+        "depends_on": [
+          "public.colaboradores"
+        ],
+        "kind": "view",
+        "name": "colaboradores_publicos",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
         "comment": "Leitura descriptografada de contas bancárias, restrita às empresas do usuário (ou admin).",
         "definition": " SELECT id,\n    colaborador_id,\n    empresa_id,\n    banco_nome,\n    banco_codigo,\n    decrypt_dados_bancarios_tenant(agencia_encrypted, empresa_id) AS agencia,\n    decrypt_dados_bancarios_tenant(conta_encrypted, empresa_id) AS conta,\n    decrypt_dados_bancarios_tenant(digito_encrypted, empresa_id) AS digito,\n    tipo_conta,\n    decrypt_dados_bancarios_tenant(pix_chave_encrypted, empresa_id) AS pix_chave,\n    pix_tipo,\n    modalidade,\n    principal,\n    ativo,\n    created_at,\n    updated_at\n   FROM contas_bancarias\n  WHERE pode_gerir_rh(empresa_id) OR is_admin(auth.uid());",
         "depends_on": [
@@ -180762,6 +182836,23 @@
         "populated": null,
         "schema": "public",
         "security_invoker": true
+      },
+      {
+        "comment": null,
+        "definition": " SELECT d.nome AS destino,\n    d.ativo,\n    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,\n    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,\n    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,\n    ( SELECT count(*) AS count\n           FROM evento_publicacao_falha f\n          WHERE f.motivo = 'sem_destino'::text) AS sem_destino,\n    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos\n   FROM evento_destinos d\n     LEFT JOIN outbox_entregas e ON e.destino = d.nome\n     LEFT JOIN outbox o ON o.evento_id = e.evento_id\n  GROUP BY d.nome, d.ativo;",
+        "depends_on": [
+          "public.evento_destinos",
+          "public.evento_publicacao_falha",
+          "public.outbox",
+          "public.outbox_entregas"
+        ],
+        "kind": "view",
+        "name": "evento_fila_saude",
+        "options": null,
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
       },
       {
         "comment": null,

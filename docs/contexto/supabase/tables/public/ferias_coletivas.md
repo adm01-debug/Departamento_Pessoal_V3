@@ -51,6 +51,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | ferias_coletivas_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX ferias_coletivas_pkey ON public.ferias_coletivas USING btree (id)` |
+| idx_ferias_coletivas_comunicado_gerado_por | btree | comunicado_gerado_por | não | sim |  | `CREATE INDEX idx_ferias_coletivas_comunicado_gerado_por ON public.ferias_coletivas USING btree (comunicado_gerado_por)` |
 | idx_ferias_coletivas_comunicado_gerado_por_fk | btree | comunicado_gerado_por | não | sim |  | `CREATE INDEX idx_ferias_coletivas_comunicado_gerado_por_fk ON public.ferias_coletivas USING btree (comunicado_gerado_por)` |
 | idx_ferias_coletivas_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_ferias_coletivas_empresa_id ON public.ferias_coletivas USING btree (empresa_id)` |
 

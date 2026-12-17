@@ -14,6 +14,8 @@ BEGIN
     RAISE EXCEPTION 'SEM_ACESSO_AO_RH' USING ERRCODE = '42501';
   END IF;
 
+  -- QA-056(a): registro antes da entrega. `registro_count` respeita o CHECK da
+  -- tabela (1..100000); empresa sem colaborador nao gera linha de trilha.
   SELECT count(*)::integer INTO v_total
   FROM public.colaboradores c
   WHERE c.empresa_id = _empresa_id;

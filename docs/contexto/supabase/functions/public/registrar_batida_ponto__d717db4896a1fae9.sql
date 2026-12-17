@@ -8,16 +8,44 @@ DECLARE
   v_ordem integer;
   v_batida public.batidas_ponto;
   v_real_empresa_id uuid;
+  v_config public.configuracoes_ponto;
+  v_local public.locais_trabalho;
+  v_local_id uuid;
+  v_dentro boolean := true;
+  v_distancia numeric;
 BEGIN
-  SELECT empresa_id INTO v_real_empresa_id FROM public.colaboradores WHERE id = p_colaborador_id;
+  SELECT empresa_id, local_trabalho_id INTO v_real_empresa_id, v_local_id
+    FROM public.colaboradores WHERE id = p_colaborador_id;
   IF v_real_empresa_id IS NULL OR v_real_empresa_id <> p_empresa_id THEN
-    RAISE EXCEPTION 'Empresa informada não corresponde ao colaborador';
+    RAISE EXCEPTION 'Empresa informada nao corresponde ao colaborador';
   END IF;
 
   IF NOT (public.sou_o_colaborador(p_colaborador_id)
           OR public.pode_gerir_rh(p_empresa_id)
           OR public.pode_gerir_pessoas(p_empresa_id)) THEN
-    RAISE EXCEPTION 'Sem permissão para registrar ponto deste colaborador';
+    RAISE EXCEPTION 'Sem permissao para registrar ponto deste colaborador';
+  END IF;
+
+  -- Geofence conferido aqui, nunca confiando em p_dentro_raio.
+  SELECT * INTO v_config FROM public.configuracoes_ponto WHERE empresa_id = p_empresa_id LIMIT 1;
+
+  IF COALESCE(v_config.exige_geolocalizacao, false) THEN
+    IF p_latitude IS NULL OR p_longitude IS NULL THEN
+      v_dentro := false;
+    ELSE
+      SELECT * INTO v_local FROM public.locais_trabalho WHERE id = v_local_id;
+
+      IF v_local.id IS NULL OR v_local.latitude IS NULL OR v_local.longitude IS NULL THEN
+        INSERT INTO public.conformidade_ponto_logs (empresa_id, tipo_alerta, descricao, severidade)
+        VALUES (p_empresa_id, 'geofencing',
+                'Local de trabalho do colaborador sem coordenada cadastrada; geofence nao pode ser conferido.',
+                'media');
+      ELSE
+        v_distancia := public.ponto_distancia_metros(
+          v_local.latitude, v_local.longitude, p_latitude, p_longitude);
+        v_dentro := v_distancia <= COALESCE(v_config.raio_maximo_metros, 200);
+      END IF;
+    END IF;
   END IF;
 
   PERFORM pg_advisory_xact_lock(
@@ -38,7 +66,7 @@ BEGIN
   ) VALUES (
     p_colaborador_id, p_empresa_id, p_data, p_hora, v_ordem, p_tipo, p_origem,
     p_latitude, p_longitude, p_precisao_metros, p_dispositivo_id,
-    p_dentro_raio, p_timezone, p_hash_integridade, p_hash_integridade,
+    v_dentro, p_timezone, p_hash_integridade, p_hash_integridade,
     true, p_foto_biometria_url, p_metadata
   )
   RETURNING * INTO v_batida;

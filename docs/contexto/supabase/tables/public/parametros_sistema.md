@@ -19,7 +19,7 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `empresa_id` | `uuid` | não |  |  |  |
 | 3 | `nome` | `text` | não |  |  |  |
-| 4 | `valor` | `text` | sim |  |  |  |
+| 4 | `valor` | `text` | sim |  |  | Valor do parametro como texto. Chaves em uso: folha.* e comissao.percentual_padrao / comissao.percentual.<papel> (DD-32, RD:8/RD:17). |
 | 5 | `tipo_dado` | `text` | sim | `'string'::text` |  |  |
 | 6 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
 | 7 | `updated_at` | `timestamp with time zone` | sim | `now()` |  |  |

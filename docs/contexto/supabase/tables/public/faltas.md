@@ -71,17 +71,17 @@
 
 ## Policies (RLS)
 
-### `faltas_delete`
+### `faltas_gestao_delete`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
+| USING | `pode_gerir_pessoas(empresa_id)` |
 | WITH CHECK |  |
 
-### `faltas_insert`
+### `faltas_gestao_insert`
 
 | campo | valor |
 |---|---|
@@ -89,36 +89,36 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
+| WITH CHECK | `pode_gerir_pessoas(empresa_id)` |
 
-### `faltas_select`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
-| WITH CHECK |  |
-
-### `faltas_tenant_select`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) OR is_admin(auth.uid()))` |
-| WITH CHECK |  |
-
-### `faltas_update`
+### `faltas_gestao_update`
 
 | campo | valor |
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
+| USING | `pode_gerir_pessoas(empresa_id)` |
+| WITH CHECK | `pode_gerir_pessoas(empresa_id)` |
+
+### `faltas_leitura_gestor`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `pode_gerir_pessoas(empresa_id)` |
+| WITH CHECK |  |
+
+### `faltas_leitura_propria`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `sou_o_colaborador(colaborador_id)` |
 | WITH CHECK |  |
 
 

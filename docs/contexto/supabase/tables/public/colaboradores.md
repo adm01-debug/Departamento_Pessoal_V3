@@ -10,7 +10,7 @@
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
-| usada por views | public.excecoes_ponto, public.mv_ferias_balance, public.mv_fgts_passivo, public.mv_headcount_daily, public.mv_provisao_13, public.mv_saldo_ferias, public.mv_turnover_rate, public.pontos_abertos, public.v_colaboradores_pii_projetada, public.v_contratos_tokens_pendentes, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_alertas_compensacao, public.vw_banco_horas_saldo, public.vw_batidas_dia, public.vw_batidas_resumo, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_dashboard_time, public.vw_espelho_ponto_mensal, public.vw_ferias_resumo, public.vw_folha_ponto_mensal, public.vw_kpi_ponto_resumo, public.vw_kpi_turnover, public.vw_matriz_nine_box, public.vw_passivo_trabalhista_consolidado, public.vw_saldo_compensacao_mensal |
+| usada por views | public.colaboradores_publicos, public.excecoes_ponto, public.mv_ferias_balance, public.mv_fgts_passivo, public.mv_headcount_daily, public.mv_provisao_13, public.mv_saldo_ferias, public.mv_turnover_rate, public.pontos_abertos, public.v_colaboradores_pii_projetada, public.v_contratos_tokens_pendentes, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_alertas_compensacao, public.vw_banco_horas_saldo, public.vw_batidas_dia, public.vw_batidas_resumo, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_dashboard_time, public.vw_espelho_ponto_mensal, public.vw_ferias_resumo, public.vw_folha_ponto_mensal, public.vw_kpi_ponto_resumo, public.vw_kpi_turnover, public.vw_matriz_nine_box, public.vw_passivo_trabalhista_consolidado, public.vw_saldo_compensacao_mensal |
 
 
 ## Colunas

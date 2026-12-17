@@ -11,7 +11,7 @@ begin
     select e.evento_id, e.destino
       from public.outbox_entregas e
       join public.evento_destinos d on d.nome = e.destino and d.ativo
-     where (e.status = 'pendente' and e.proxima_tentativa_em <= now())
+     where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now())
         or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')
      order by e.proxima_tentativa_em
      limit greatest(coalesce(p_limite, 25), 1)
@@ -29,6 +29,7 @@ begin
            'tentativas', r.tentativas,
            'url', d.url,
            'segredo_env', d.segredo_env,
+           'nome_chave', d.nome_chave,
            'envelope', jsonb_build_object(
              'evento_id', o.evento_id, 'tipo', o.tipo, 'versao', o.versao, 'origem', o.origem,
              'ocorrido_em', o.ocorrido_em, 'ids', o.ids, 'dados', o.dados)

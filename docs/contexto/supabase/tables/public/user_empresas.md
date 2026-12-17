@@ -45,23 +45,23 @@
 
 ## Policies (RLS)
 
-### `Admins podem gerenciar associações`
+### `user_empresas_admin_da_empresa`
 
 | campo | valor |
 |---|---|
 | comando | ALL |
 | tipo | PERMISSIVE |
-| roles | authenticated, dp_mcp_role |
-| USING | `is_admin(auth.uid())` |
-| WITH CHECK | `is_admin(auth.uid())` |
+| roles | authenticated |
+| USING | `(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |
+| WITH CHECK | `(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |
 
-### `Usuários podem ver suas associações`
+### `user_empresas_propria_leitura`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | authenticated, dp_mcp_role |
+| roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
 

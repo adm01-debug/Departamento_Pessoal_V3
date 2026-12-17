@@ -10,6 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.evento_fila_saude |
 
 
 ## Colunas
@@ -23,14 +24,13 @@
 | 5 | `ocorrido_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 6 | `ids` | `jsonb` | não | `'{}'::jsonb` |  |  |
 | 7 | `dados` | `jsonb` | não | `'{}'::jsonb` |  |  |
-| 8 | `chave_unica` | `text` | sim |  |  |  |
+| 8 | `chave_unica` | `text` | não |  |  |  |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| outbox_chave_unica_key | UNIQUE | `UNIQUE (chave_unica)` |  |  | sim |
 | outbox_dados_check | CHECK | `CHECK (jsonb_typeof(dados) = 'object'::text)` |  |  | sim |
 | outbox_ids_check | CHECK | `CHECK (jsonb_typeof(ids) = 'object'::text)` |  |  | sim |
 | outbox_pkey | PRIMARY KEY | `PRIMARY KEY (evento_id)` |  |  | sim |
@@ -48,8 +48,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| outbox_chave_unica_key | btree | chave_unica | sim | sim |  | `CREATE UNIQUE INDEX outbox_chave_unica_key ON public.outbox USING btree (chave_unica)` |
 | outbox_pkey | btree | evento_id | sim | sim |  | `CREATE UNIQUE INDEX outbox_pkey ON public.outbox USING btree (evento_id)` |
+| outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` | `CREATE UNIQUE INDEX outbox_tipo_chave_idx ON public.outbox USING btree (tipo, chave_unica) WHERE (chave_unica IS NOT NULL)` |
 | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  | `CREATE INDEX outbox_tipo_idx ON public.outbox USING btree (tipo, ocorrido_em)` |
 
 

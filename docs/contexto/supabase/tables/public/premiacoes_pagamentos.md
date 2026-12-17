@@ -41,6 +41,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| chk_premiacoes_pagamentos_status | CHECK | `CHECK (status = ANY (ARRAY['calculado'::text, 'revisando'::text, 'aprovado_gestor'::text, 'aprovado_rh'::text, 'aprovado_financeiro'::text, 'pago'::text, 'divergente_em_revisao'::text, 'rejeitado'::text, 'cancelado'::text])) NOT VALID` |  |  | não |
 | prem_pag_valor_aprovado_positivo | CHECK | `CHECK (valor_aprovado IS NULL OR valor_aprovado >= 0::numeric)` |  |  | sim |
 | prem_pag_valor_calculado_positivo | CHECK | `CHECK (valor_calculado IS NULL OR valor_calculado >= 0::numeric)` |  |  | sim |
 | prem_pag_valor_folha_positivo | CHECK | `CHECK (valor_folha_real IS NULL OR valor_folha_real >= 0::numeric)` |  |  | sim |

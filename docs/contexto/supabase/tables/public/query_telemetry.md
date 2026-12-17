@@ -75,14 +75,14 @@
 | USING |  |
 | WITH CHECK | `true` |
 
-### `Telemetria visível apenas para admins`
+### `query_telemetry_admin_da_empresa`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | authenticated, dp_mcp_role |
-| USING | `((auth.jwt() ->> 'role'::text) = 'admin'::text)` |
+| roles | authenticated |
+| USING | `(is_admin(auth.uid()) AND pertence_a_empresa(empresa_id))` |
 | WITH CHECK |  |
 
 

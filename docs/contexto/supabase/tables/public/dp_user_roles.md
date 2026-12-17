@@ -48,6 +48,7 @@ Exemplo de hook SQL: SELECT role FROM dp_user_roles WHERE user_id = uid AND acti
 | dp_user_roles_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX dp_user_roles_pkey ON public.dp_user_roles USING btree (id)` |
 | dp_user_roles_user_id_role_key | btree | user_id, role | sim | sim |  | `CREATE UNIQUE INDEX dp_user_roles_user_id_role_key ON public.dp_user_roles USING btree (user_id, role)` |
 | dp_user_roles_user_idx | btree | user_id | não | sim | `(active = true)` | `CREATE INDEX dp_user_roles_user_idx ON public.dp_user_roles USING btree (user_id) WHERE (active = true)` |
+| idx_dp_user_roles_granted_by | btree | granted_by | não | sim |  | `CREATE INDEX idx_dp_user_roles_granted_by ON public.dp_user_roles USING btree (granted_by)` |
 | idx_dp_user_roles_granted_by_fk | btree | granted_by | não | sim |  | `CREATE INDEX idx_dp_user_roles_granted_by_fk ON public.dp_user_roles USING btree (granted_by)` |
 
 

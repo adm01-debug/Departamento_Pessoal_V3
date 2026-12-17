@@ -47,6 +47,28 @@ SELECT jobid,
    FROM cron.job j;
 ```
 
+## public.colaboradores_publicos (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.colaboradores |
+| populada | n/a |
+| comentário | QA-153: diretorio de colaboradores sem dado sensivel (sem CPF, salario, PIS ou nascimento). security_invoker: a RLS de colaboradores continua valendo. |
+
+
+```sql
+SELECT id,
+    empresa_id,
+    nome_completo,
+    cargo,
+    departamento,
+    status
+   FROM colaboradores c;
+```
+
 ## public.contas_bancarias_decrypted (view)
 
 | campo | valor |
@@ -244,6 +266,34 @@ SELECT "left"(query, 200) AS query_snippet,
    FROM extensions.pg_stat_statements
   WHERE mean_exec_time > 100::double precision AND query !~~ '%pg_stat_statements%'::text
   ORDER BY mean_exec_time DESC;
+```
+
+## public.evento_fila_saude (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_destinos, public.evento_publicacao_falha, public.outbox, public.outbox_entregas |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT d.nome AS destino,
+    d.ativo,
+    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,
+    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,
+    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,
+    ( SELECT count(*) AS count
+           FROM evento_publicacao_falha f
+          WHERE f.motivo = 'sem_destino'::text) AS sem_destino,
+    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos
+   FROM evento_destinos d
+     LEFT JOIN outbox_entregas e ON e.destino = d.nome
+     LEFT JOIN outbox o ON o.evento_id = e.evento_id
+  GROUP BY d.nome, d.ativo;
 ```
 
 ## public.excecoes_ponto (view)

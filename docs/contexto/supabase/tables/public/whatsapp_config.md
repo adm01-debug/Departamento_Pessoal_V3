@@ -28,12 +28,15 @@
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 12 | `api_key_encrypted` | `text` | sim |  |  | api_key da Evolution API cifrada (QA-042). A coluna legada api_key fica NULL depois da parte 2 da migração. |
+| 13 | `canal_mensagem` | `text` | não | `'auto'::text` |  | Canal de entrega ao colaborador: zapp (so Zapp, falha fechado), auto (Zapp e WhatsApp pessoal como reserva) ou evolution (legado, WhatsApp pessoal direto). |
+| 14 | `permitir_whatsapp_pessoal` | `boolean` | não | `true` |  | Quando false, o DP nunca entrega no WhatsApp pessoal do colaborador: em auto, a reserva fica desligada e a mensagem falha se o Zapp recusar. |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| whatsapp_config_canal_mensagem_check | CHECK | `CHECK (canal_mensagem = ANY (ARRAY['zapp'::text, 'evolution'::text, 'auto'::text]))` |  |  | sim |
 | whatsapp_config_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | whatsapp_config_empresa_id_key | UNIQUE | `UNIQUE (empresa_id)` |  |  | sim |
 | whatsapp_config_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
