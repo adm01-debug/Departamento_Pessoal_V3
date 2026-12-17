@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "32cf2b0b40b7a9311deb38bfbdff443ad4cc31ee",
+  "commit": "3beeeaf6795d3b719237dae8a4d72868eea69527",
   "branch": "main",
-  "data_commit": "2026-12-17T15:01:43-03:00",
+  "data_commit": "2026-12-17T16:10:31-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "3beeeaf",
+    "data": "2026-12-17",
+    "assunto": "fix(banco): whatsapp_config_publica e derrubada antes do CREATE (#1740)"
+   },
    {
     "sha": "32cf2b0",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "e0e1c8a",
     "data": "2026-12-17",
     "assunto": "fix(forms): erro de campo passa a ser anunciado por leitor de tela (#1677)"
-   },
-   {
-    "sha": "7963b45",
-    "data": "2026-12-16",
-    "assunto": "chore(auditoria): registra a varredura de órfãos de src/ com destino de cada um (#1670)"
    }
   ],
   "arquivos_mudados_7d": 644,
@@ -282,10 +282,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/agentes/arquitetura.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 5
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/LGPDPage.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 5
    }
   ],

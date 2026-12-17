@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "32cf2b0b40b7a9311deb38bfbdff443ad4cc31ee",
+  "sha": "3beeeaf6795d3b719237dae8a4d72868eea69527",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 18:02 UTC",
+  "generated_at": "2026-12-17 19:29 UTC",
   "files_total": 5401,
   "code_files": 4675,
-  "code_lines": 689292
+  "code_lines": 689300
  },
  "version": "1.3.2",
- "facts_hash": "72cb88f27da3eb60",
+ "facts_hash": "47ba9b1e23a2c9cd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -68449,19 +68449,6 @@
      "admissao_tokens"
     ]
    },
-   "whatsapp_config_publica": {
-    "args": "",
-    "returns": "TABLE (\n  id uuid,\n  empresa_id uuid,\n  instancia_url text,\n  instancia_nome text,\n  status text,\n  notificar_ponto boolean,\n  notificar_ferias boolean,\n  notificar_holerite boolean,\n  chave_configurada boolean,\n  canal_mensagem text,\n  permitir_whatsapp_pessoal boolean,\n  updated_at timestamptz\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "SELECT c.id, c.empresa_id, c.instancia_url, c.instancia_nome, c.status, c.notificar_ponto, c.notificar_ferias, c.notificar_holerite, (COALESCE(c.api_key_encrypted, c.api_key) IS NOT NULL) AS chave_configurada, c.canal_mensagem, c.permitir_whatsapp_pessoal, c.updated_at FROM public.whatsapp_config c;",
-    "raises": [],
-    "tables": [
-     "whatsapp_config"
-    ]
-   },
    "whatsapp_config_chave": {
     "args": "_empresa_id uuid",
     "returns": "text",
@@ -68995,6 +68982,19 @@
     ],
     "tables": [
      "outbox_entregas"
+    ]
+   },
+   "whatsapp_config_publica": {
+    "args": "",
+    "returns": "TABLE (\n  id uuid,\n  empresa_id uuid,\n  instancia_url text,\n  instancia_nome text,\n  status text,\n  notificar_ponto boolean,\n  notificar_ferias boolean,\n  notificar_holerite boolean,\n  chave_configurada boolean,\n  canal_mensagem text,\n  permitir_whatsapp_pessoal boolean,\n  updated_at timestamptz\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT c.id, c.empresa_id, c.instancia_url, c.instancia_nome, c.status, c.notificar_ponto, c.notificar_ferias, c.notificar_holerite, (COALESCE(c.api_key_encrypted, c.api_key) IS NOT NULL) AS chave_configurada, c.canal_mensagem, c.permitir_whatsapp_pessoal, c.updated_at FROM public.whatsapp_config c;",
+    "raises": [],
+    "tables": [
+     "whatsapp_config"
     ]
    },
    "salvar_whatsapp_config": {
@@ -116306,7 +116306,7 @@
   {
    "module": "supabase/migrations",
    "files": 1562,
-   "lines": 117129,
+   "lines": 117137,
    "tables": [
     "colaboradores",
     "documentos",
@@ -266785,19 +266785,6 @@
      "admissao_tokens"
     ]
    },
-   "whatsapp_config_publica": {
-    "args": "",
-    "returns": "TABLE (\n  id uuid,\n  empresa_id uuid,\n  instancia_url text,\n  instancia_nome text,\n  status text,\n  notificar_ponto boolean,\n  notificar_ferias boolean,\n  notificar_holerite boolean,\n  chave_configurada boolean,\n  canal_mensagem text,\n  permitir_whatsapp_pessoal boolean,\n  updated_at timestamptz\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "SELECT c.id, c.empresa_id, c.instancia_url, c.instancia_nome, c.status, c.notificar_ponto, c.notificar_ferias, c.notificar_holerite, (COALESCE(c.api_key_encrypted, c.api_key) IS NOT NULL) AS chave_configurada, c.canal_mensagem, c.permitir_whatsapp_pessoal, c.updated_at FROM public.whatsapp_config c;",
-    "raises": [],
-    "tables": [
-     "whatsapp_config"
-    ]
-   },
    "whatsapp_config_chave": {
     "args": "_empresa_id uuid",
     "returns": "text",
@@ -267331,6 +267318,19 @@
     ],
     "tables": [
      "outbox_entregas"
+    ]
+   },
+   "whatsapp_config_publica": {
+    "args": "",
+    "returns": "TABLE (\n  id uuid,\n  empresa_id uuid,\n  instancia_url text,\n  instancia_nome text,\n  status text,\n  notificar_ponto boolean,\n  notificar_ferias boolean,\n  notificar_holerite boolean,\n  chave_configurada boolean,\n  canal_mensagem text,\n  permitir_whatsapp_pessoal boolean,\n  updated_at timestamptz\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT c.id, c.empresa_id, c.instancia_url, c.instancia_nome, c.status, c.notificar_ponto, c.notificar_ferias, c.notificar_holerite, (COALESCE(c.api_key_encrypted, c.api_key) IS NOT NULL) AS chave_configurada, c.canal_mensagem, c.permitir_whatsapp_pessoal, c.updated_at FROM public.whatsapp_config c;",
+    "raises": [],
+    "tables": [
+     "whatsapp_config"
     ]
    },
    "salvar_whatsapp_config": {
@@ -403702,7 +403702,7 @@
   },
   "supabase/migrations/20261215131000_canal_mensagem_rpc.sql": {
    "path": "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
-   "lines": 121,
+   "lines": 129,
    "uses_service_role": true
   },
   "supabase/migrations/20261215131000_canal_mensagem_rpc.verify.sql": {
@@ -404262,10 +404262,19 @@
   }
  },
  "git": {
-  "sha": "32cf2b0b40b7a9311deb38bfbdff443ad4cc31ee",
+  "sha": "3beeeaf6795d3b719237dae8a4d72868eea69527",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "3beeeaf",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(banco): whatsapp_config_publica e derrubada antes do CREATE (#1740)",
+    "files": [
+     "supabase/migrations/20261215131000_canal_mensagem_rpc.sql"
+    ]
+   },
    {
     "sha": "32cf2b0",
     "date": "2026-12-17",
@@ -404707,19 +404716,6 @@
      "supabase/functions/ingest-ponto-rep/logica.test.ts",
      "supabase/functions/ingest-ponto-rep/logica.ts"
     ]
-   },
-   {
-    "sha": "b18f055",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(banco): auditoria deixa de ser apagada por idade (prazo 17/12 03:00 UTC) (#1633)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.sql",
-     "supabase/migrations/20261215120000_auditoria_guardada_para_sempre.verify.sql",
-     "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.sql",
-     "supabase/migrations/20261215121000_refresh_passivo_so_rotina_interna.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -404736,11 +404732,11 @@
     3
    ],
    [
-    "supabase/migrations/20261215090000_colaboradores_publicos_view.sql",
+    "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
     2
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
+    "supabase/migrations/20261215090000_colaboradores_publicos_view.sql",
     2
    ],
    [
@@ -404780,6 +404776,10 @@
     1
    ],
    [
+    ".github/workflows/canonical-migrations.yml",
+    1
+   ],
+   [
     ".github/workflows/canonical-sql-diag.yml",
     1
    ],
@@ -404797,10 +404797,6 @@
    ],
    [
     "docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md",
-    1
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
     1
    ]
   ]

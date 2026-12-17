@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(banco): whatsapp_config_publica e derrubada antes do CREATE (#1740)",
    "fix(banco): view colaboradores_publicos usa departamento, nao departamento_id (#1735)",
    "fix(banco): migrations do lote nao abrem transacao propria (#1732)",
    "infra(banco): junta dezesseis PRs de banco e aplica as dezessete migrations pendentes na ordem (#1648)",
-   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1660)",
-   "test(e2e): cobre a aba Trabalho & Hierarquia no app logado (#1718)"
+   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1660)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
