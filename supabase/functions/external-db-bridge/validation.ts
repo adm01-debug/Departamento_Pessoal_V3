@@ -149,11 +149,27 @@ export const RPC_ALLOWLIST = new Set<string>([
   // (backup_logs_tenant_all) aplicada ao chamador autenticado.
   "alert_stale_backup",
   "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
+  // Trilha de auditoria recortada por usuario (aba "Por usuario" de
+  // /auditoria). SECURITY DEFINER, EXECUTE so para authenticated, mesma
+  // familia de get_audit_trail ja admitida; a autorizacao fina fica no
+  // corpo da funcao e a bridge usa o JWT do chamador.
+  "get_audit_trail_by_user",
   "log_frontend_error", "record_pii_access", "sec_audit_policies",
+  // Selos de integridade da trilha de auditoria (/admin/security).
+  // SECURITY DEFINER, EXECUTE so para authenticated e checagem de admin por
+  // dentro -- a bridge executa com o JWT do chamador, nunca com
+  // service_role, entao a entrada nao amplia exposicao.
+  "sec_verify_seals_admin",
   "claim_admission_esocial_event", "complete_admission_esocial_event", "fail_admission_esocial_event",
   // folha / financeiro
   "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa",
   "next_cnab_sequencial", "processar_ajuste_aprovado",
+  // Comissao (DD-32): percentual de 4% ajustavel pela Diretora Financeira.
+  // salvar/ /autorizar_ checam comissao_pode_ajustar() por dentro (admin ou
+  // e-mail autorizado) e gravam historico append-only. Ver
+  // 20261215140000_comissao_percentual_parametro.sql.
+  "comissao_pode_ajustar", "comissao_percentual_vigente",
+  "salvar_comissao_percentual", "autorizar_comissao_percentual",
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",

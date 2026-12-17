@@ -17,7 +17,7 @@ function useDadosEmpresaNr(empresaId: string | undefined) {
     queryFn: async (): Promise<DadosEmpresaNr> => {
       const head = { count: 'exact' as const, head: true };
       const [colabs, epis, riscos] = await Promise.all([
-        supabase.from('colaboradores').select('id', head).eq('empresa_id', empresaId!).eq('status', 'ativo'),
+        supabase.from('colaboradores_publicos').select('id', head).eq('empresa_id', empresaId!).eq('status', 'ativo'),
         supabase.from('epis').select('id', head).eq('empresa_id', empresaId!),
         supabase.from('sst_riscos_ambientais').select('categoria').eq('empresa_id', empresaId!),
       ]);
