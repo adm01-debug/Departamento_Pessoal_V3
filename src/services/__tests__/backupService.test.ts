@@ -62,7 +62,8 @@ describe('exportarBackupCSV', () => {
     expect(limitFn).toHaveBeenCalledTimes(3);
   });
 
-  it('stats.tabelas equals the number of tables passed', async () => {    setupSelectLimit([]);
+  it('stats.tabelas equals the number of tables passed', async () => {
+    setupSelectLimit([]);
     const { stats } = await exportarBackupCSV(EMPRESA_ID, ['colaboradores', 'departamentos']);
     expect(stats.tabelas).toBe(2);
   });
