@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7a1f6c5ae` · branch `main` · 2026-12-17 22:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bca40ba9c6` · branch `main` · 2026-12-17 23:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -512,6 +512,7 @@
 - `backfill_training_image_requests`
 - `bloquear_autoatendimento_quem_usa_relogio`
 - `calcular_prazo_cat`
+- `calcular_provisao_do_holerite`
 - `candidatura_na_minha_empresa`
 - `check_account_lockout`
 - `check_brute_force`
@@ -742,6 +743,7 @@
 - `programacao_ferias_mover`
 - `programacao_ferias_rejeitar`
 - `provisao_auditoria_set_empresa`
+- `provisionar_holerite`
 - `purgar_ferias_reconciliacao_logs_antigos`
 - `purge_audit_log_old`
 - `purge_expired_idempotency_keys`

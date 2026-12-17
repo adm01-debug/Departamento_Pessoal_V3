@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a7a1f6c5aed2ae814661a93c4acfa97cf745bd9b` (2026-12-17T19:53:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bca40ba9c6702de851ae2d4d8c990241c85b83c4` (2026-12-17T20:41:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2712), SQL (1646), Markdown (454), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
+- linguagens: TypeScript (2712), SQL (1648), Markdown (454), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5388 |
+| arquivos_total | 5390 |
 | arquivos_codigo | 3036 |
 | linhas_codigo | 584341 |
 | rotas | 123 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 157 |
 | edge_functions | 78 |
 | tabelas | 454 |
-| migrations | 1566 |
+| migrations | 1568 |
 | cron_jobs | 44 |
 | testes | 1187 |
 | workflows | 22 |
@@ -429,8 +429,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36793 nós · 83268 arestas · 3457 comunidades · grafo do commit `a7a1f6c5`
-- comunidades maiores: useEmpresas (730), lucide-react (605), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (449), ref_node_fs (426), react (416), @tanstack/react-query (379), vitest (333), contract.ts (315), DetalhesAdmissaoDialog.tsx (303), @testing-library/user-event (178)
+- 36802 nós · 83275 arestas · 3428 comunidades · grafo do commit `bca40ba9`
+- comunidades maiores: button.tsx (556), useEmpresas (531), canonical_schema.sql (502), 20260831_corrected_public.sql (492), App.tsx (417), vitest (390), lucide-react (384), ref_node_fs (377), cn (371), contract.ts (328), client.ts (327), react (262)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -711,6 +711,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `bca40ba` fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)
 - 2026-12-17 `a7a1f6c` fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)
 - 2026-12-17 `b197432` fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)
 - 2026-12-17 `b9fe2a7` fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)
@@ -725,7 +726,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `433c65d` fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)
 - 2026-12-17 `91fa354` fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)
 - 2026-12-17 `77b7fa3` fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)
-- 2026-12-17 `ee70e46` fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

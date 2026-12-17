@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a7a1f6c5aed2ae814661a93c4acfa97cf745bd9b",
+  "sha": "bca40ba9c6702de851ae2d4d8c990241c85b83c4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 22:54 UTC",
-  "files_total": 5406,
-  "code_files": 4680,
-  "code_lines": 689696
+  "generated_at": "2026-12-17 23:42 UTC",
+  "files_total": 5408,
+  "code_files": 4682,
+  "code_lines": 689913
  },
  "version": "1.3.2",
- "facts_hash": "2067c0b9d6c7c541",
+ "facts_hash": "c0994ddc3f250e59",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -404,7 +404,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1646,
+   ".sql": 1648,
    ".ts": 1392,
    ".tsx": 1320,
    ".mjs": 289,
@@ -57548,6 +57548,15 @@
     "src": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql"
    },
    {
+    "name": "trigger_provisao_holerite",
+    "when": "AFTER INSERT OR UPDATE OF TOTAL_PROVENTOS",
+    "table": "holerites",
+    "function": "calcular_provisao_do_holerite",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -69148,6 +69157,34 @@
      "user_roles"
     ]
    },
+   "provisionar_holerite": {
+    "args": "p_holerite_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_empresa_id uuid; v_colaborador_id uuid; v_competencia text; v_base numeric; v_13 numeric; v_ferias numeric; v_encargos numeric; BEGIN SELECT f.empresa_id, h.colaborador_id, f.competencia, h.total_proventos INTO v_empresa_id, v_colaborador_id, v_competencia, v_base FROM public.holerites h JOIN public.folhas_pagamento f ON f.id = h.folha_id WHERE h.id = p_holerite_id; IF v_empresa_id IS NULL THEN RETURN; END IF; v_base := GREATEST(COALESCE(v_base, 0), 0); v_13 := ROUND(v_base / 12, 2); v_ferias := ROUND((v_base / 12) * (1 + 1.0 / 3.0), 2); v_encargos := ROUND((v_13 + v_ferias) * 0.348, 2); IF v_13 = 0 AND v_ferias = 0 THEN RETURN; END IF; INSERT INTO public.provisoes_folha ( empresa_ …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "folhas_pagamento",
+     "holerites",
+     "provisoes_folha",
+     "v_empresa_id"
+    ]
+   },
+   "calcular_provisao_do_holerite": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN BEGIN PERFORM public.provisionar_holerite(NEW.id); EXCEPTION WHEN OTHERS THEN RAISE WARNING '[folha] provisão falhou para holerite_id=%: %', NEW.id, SQLERRM; END; RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -78919,6 +78956,8 @@
    "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.verify.sql",
    "supabase/migrations/20261217180000_comissao_vigente_authz.sql",
    "supabase/migrations/20261217180000_comissao_vigente_authz.verify.sql",
+   "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+   "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -116341,8 +116380,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1566,
-   "lines": 117411,
+   "files": 1568,
+   "lines": 117628,
    "tables": [
     "colaboradores",
     "documentos",
@@ -255940,6 +255979,15 @@
     "src": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql"
    },
    {
+    "name": "trigger_provisao_holerite",
+    "when": "AFTER INSERT OR UPDATE OF TOTAL_PROVENTOS",
+    "table": "holerites",
+    "function": "calcular_provisao_do_holerite",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql"
+   },
+   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -267539,6 +267587,34 @@
     "tables": [
      "user_roles"
     ]
+   },
+   "provisionar_holerite": {
+    "args": "p_holerite_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_empresa_id uuid; v_colaborador_id uuid; v_competencia text; v_base numeric; v_13 numeric; v_ferias numeric; v_encargos numeric; BEGIN SELECT f.empresa_id, h.colaborador_id, f.competencia, h.total_proventos INTO v_empresa_id, v_colaborador_id, v_competencia, v_base FROM public.holerites h JOIN public.folhas_pagamento f ON f.id = h.folha_id WHERE h.id = p_holerite_id; IF v_empresa_id IS NULL THEN RETURN; END IF; v_base := GREATEST(COALESCE(v_base, 0), 0); v_13 := ROUND(v_base / 12, 2); v_ferias := ROUND((v_base / 12) * (1 + 1.0 / 3.0), 2); v_encargos := ROUND((v_13 + v_ferias) * 0.348, 2); IF v_13 = 0 AND v_ferias = 0 THEN RETURN; END IF; INSERT INTO public.provisoes_folha ( empresa_ …",
+    "raises": [],
+    "tables": [
+     "SET",
+     "folhas_pagamento",
+     "holerites",
+     "provisoes_folha",
+     "v_empresa_id"
+    ]
+   },
+   "calcular_provisao_do_holerite": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN BEGIN PERFORM public.provisionar_holerite(NEW.id); EXCEPTION WHEN OTHERS THEN RAISE WARNING '[folha] provisão falhou para holerite_id=%: %', NEW.id, SQLERRM; END; RETURN NEW; END;",
+    "raises": [],
+    "tables": []
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -284642,6 +284718,7 @@
    "backfill_training_image_requests",
    "bloquear_autoatendimento_quem_usa_relogio",
    "calcular_prazo_cat",
+   "calcular_provisao_do_holerite",
    "candidatura_na_minha_empresa",
    "check_account_lockout",
    "check_brute_force",
@@ -284872,6 +284949,7 @@
    "programacao_ferias_mover",
    "programacao_ferias_rejeitar",
    "provisao_auditoria_set_empresa",
+   "provisionar_holerite",
    "purgar_ferias_reconciliacao_logs_antigos",
    "purge_audit_log_old",
    "purge_expired_idempotency_keys",
@@ -403951,6 +404029,14 @@
    "lines": 54,
    "uses_service_role": true
   },
+  "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql": {
+   "path": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+   "lines": 149
+  },
+  "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql": {
+   "path": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql",
+   "lines": 68
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -404399,10 +404485,20 @@
   }
  },
  "git": {
-  "sha": "a7a1f6c5aed2ae814661a93c4acfa97cf745bd9b",
+  "sha": "bca40ba9c6702de851ae2d4d8c990241c85b83c4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "bca40ba",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)",
+    "files": [
+     "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+     "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql"
+    ]
+   },
    {
     "sha": "a7a1f6c",
     "date": "2026-12-17",
@@ -404850,15 +404946,6 @@
      "src/components/forms/FormField.tsx",
      "src/components/forms/__tests__/FormField.a11y.test.tsx"
     ]
-   },
-   {
-    "sha": "7963b45",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): registra a varredura de órfãos de src/ com destino de cada um (#1670)",
-    "files": [
-     "docs/auditoria/AUDITORIA_ORFAOS_2026-12-17.md"
-    ]
    }
   ],
   "hot_files": [
@@ -404927,19 +405014,19 @@
     2
    ],
    [
+    "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql",
+    1
+   ],
+   [
     "package.json",
     1
    ],
    [
     "scripts/audit-rls-tenant-open.mjs",
-    1
-   ],
-   [
-    "scripts/audit-secdef-authz.mjs",
-    1
-   ],
-   [
-    "scripts/tests/audit-rls-tenant-open.test.mjs",
     1
    ]
   ]

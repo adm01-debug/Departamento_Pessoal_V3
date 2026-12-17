@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)",
    "fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)",
    "fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)",
    "fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)",
-   "fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)",
-   "fix(banco): whatsapp_config_publica e derrubada antes do CREATE (#1740)"
+   "fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

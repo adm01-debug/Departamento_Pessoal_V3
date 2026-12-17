@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7a1f6c5ae` · branch `main` · 2026-12-17 22:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bca40ba9c6` · branch `main` · 2026-12-17 23:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -736,6 +736,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tr_comissao_percentual_hist_append_only | BEFORE UPDATE OR DELETE | `comissao_percentual_historico` | `audit_log_append_only` |  |
 | trg_colaboradores_publicar_evento | AFTER INSERT OR UPDATE OR DELETE | `colaboradores` | `colaboradores_publicar_evento` |  |
 | trg_ferias_publicar_evento | AFTER INSERT OR UPDATE OR DELETE | `ferias` | `ferias_publicar_evento` |  |
+| trigger_provisao_holerite | AFTER INSERT OR UPDATE OF TOTAL_PROVENTOS | `holerites` | `calcular_provisao_do_holerite` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -922,8 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_ferias_aprovacoes_log_no_update | BEFORE UPDATE | `ferias_aprovacoes_log` | `audit_log_append_only` |  |
 | trg_ferias_audit_log_append_only | BEFORE DELETE OR UPDATE | `ferias_audit_log` | `audit_log_append_only` |  |
 | trg_ferias_audit_no_delete | BEFORE DELETE | `ferias_audit_log` | `audit_log_append_only` |  |
-| trg_ferias_audit_no_update | BEFORE UPDATE | `ferias_audit_log` | `audit_log_append_only` |  |
-| … +194 linhas — lista completa em `context.json` | | | | |
+| … +195 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 

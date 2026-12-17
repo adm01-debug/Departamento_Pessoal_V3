@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1566,
+ "migrations": 1568,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -280,6 +280,7 @@
   "calcular_dias_direito_ferias",
   "calcular_dias_ferias",
   "calcular_prazo_cat",
+  "calcular_provisao_do_holerite",
   "calcular_provisao_mensal",
   "calcular_total_provisao",
   "calculate_lockout_duration",
@@ -604,6 +605,7 @@
   "protect_esocial_transport_fields",
   "proteger_batida_relogio",
   "provisao_auditoria_set_empresa",
+  "provisionar_holerite",
   "purgar_ferias_reconciliacao_logs_antigos",
   "purge_audit_log_old",
   "purge_expired_idempotency_keys",
@@ -2226,13 +2228,6 @@
    "funcao": "verificar_divergencias_folha"
   },
   {
-   "nome": "trigger_gerar_provisao",
-   "quando": "after",
-   "evento": "insert or update",
-   "tabela": "folhas_pagamento",
-   "funcao": "calcular_provisao_mensal"
-  },
-  {
    "nome": "trigger_protecao_folha_fechada",
    "quando": "before",
    "evento": "update",
@@ -2329,6 +2324,13 @@
    "evento": "update",
    "tabela": "holerites",
    "funcao": "update_holerites_updated_at"
+  },
+  {
+   "nome": "trigger_provisao_holerite",
+   "quando": "after",
+   "evento": "insert or update of total_proventos",
+   "tabela": "holerites",
+   "funcao": "calcular_provisao_do_holerite"
   },
   {
    "nome": "update_holerites_updated_at",
@@ -33779,7 +33781,6 @@
     "trg_impedir_alteracao_folha_fechada",
     "trg_proibir_delete_folha_fechada",
     "trigger_alerta_divergencia",
-    "trigger_gerar_provisao",
     "trigger_protecao_folha_fechada",
     "update_folhas_pagamento_updated_at"
    ],
@@ -36838,6 +36839,7 @@
     "trg_impedir_alteracao_holerite_assinado",
     "trg_proibir_delete_holerite_assinado",
     "trigger_holerites_updated_at",
+    "trigger_provisao_holerite",
     "update_holerites_updated_at"
    ],
    "sem_rls": false,

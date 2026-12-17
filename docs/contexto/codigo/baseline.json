@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a7a1f6c5aed2ae814661a93c4acfa97cf745bd9b",
+  "commit": "bca40ba9c6702de851ae2d4d8c990241c85b83c4",
   "branch": "main",
-  "data_commit": "2026-12-17T19:53:32-03:00",
+  "data_commit": "2026-12-17T20:41:23-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "bca40ba",
+    "data": "2026-12-17",
+    "assunto": "fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)"
+   },
    {
     "sha": "a7a1f6c",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "55a2c5e",
     "data": "2026-12-17",
     "assunto": "feat(afastamentos): centraliza motivos numa constante unica (#1676)"
-   },
-   {
-    "sha": "cd3a991",
-    "data": "2026-12-17",
-    "assunto": "fix(teste): alinha a assercao de motivo ao rotulo padronizado (#1714)"
    }
   ],
-  "arquivos_mudados_7d": 646,
+  "arquivos_mudados_7d": 629,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -156,12 +156,12 @@
     "mudancas": 107
    },
    {
-    "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 93
-   },
-   {
     "pasta": "src/components/avaliacao",
     "mudancas": 90
+   },
+   {
+    "pasta": "src/components/colaborador-detalhes",
+    "mudancas": 89
    },
    {
     "pasta": "src/components/ponto",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5388,
+  "arquivos_total": 5390,
   "arquivos_codigo": 3036,
   "linhas_codigo": 584341,
   "rotas": 123,
@@ -326,7 +326,7 @@
   "hooks": 157,
   "edge_functions": 78,
   "tabelas": 454,
-  "migrations": 1566,
+  "migrations": 1568,
   "cron_jobs": 44,
   "testes": 1187,
   "workflows": 22,
