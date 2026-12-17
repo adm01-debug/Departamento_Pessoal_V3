@@ -51,3 +51,47 @@ SELECT CASE
     THEN 'FALHOU: run_rls_tests() passou a ser funcao de gatilho'
   ELSE 'ok' END
 WHERE to_regprocedure('public.run_rls_tests()') IS NOT NULL;
+
+-- Mais duas rotinas mortas cobertas por esta migration.
+
+SELECT CASE
+  WHEN to_regprocedure('public.dp_soft_delete_trigger()') IS NULL
+    THEN 'FALHOU: funcao dp_soft_delete_trigger() ausente (nao deveria ter sido dropada)'
+  ELSE 'ok' END;
+
+SELECT CASE
+  WHEN EXISTS (
+    SELECT 1 FROM unnest(ARRAY['public', 'anon', 'authenticated']) AS papel(nome)
+    WHERE has_function_privilege(papel.nome, to_regprocedure('public.dp_soft_delete_trigger()'), 'EXECUTE')
+  )
+    THEN 'FALHOU: dp_soft_delete_trigger() ainda executavel por PUBLIC/anon/authenticated'
+  ELSE 'ok' END
+WHERE to_regprocedure('public.dp_soft_delete_trigger()') IS NOT NULL;
+
+SELECT CASE
+  WHEN to_regprocedure('public.dp_table_template(text)') IS NULL
+    THEN 'FALHOU: funcao dp_table_template(text) ausente (nao deveria ter sido dropada)'
+  ELSE 'ok' END;
+
+SELECT CASE
+  WHEN EXISTS (
+    SELECT 1 FROM unnest(ARRAY['public', 'anon', 'authenticated']) AS papel(nome)
+    WHERE has_function_privilege(papel.nome, to_regprocedure('public.dp_table_template(text)'), 'EXECUTE')
+  )
+    THEN 'FALHOU: dp_table_template(text) ainda executavel por PUBLIC/anon/authenticated'
+  ELSE 'ok' END
+WHERE to_regprocedure('public.dp_table_template(text)') IS NOT NULL;
+
+-- service_role nao pode perder EXECUTE nas duas (regressao de grant).
+SELECT CASE
+  WHEN has_function_privilege('service_role', to_regprocedure('public.dp_soft_delete_trigger()'), 'EXECUTE') IS NOT TRUE
+    OR has_function_privilege('service_role', to_regprocedure('public.dp_table_template(text)'), 'EXECUTE') IS NOT TRUE
+    THEN 'FALHOU: service_role perdeu EXECUTE em dp_soft_delete_trigger()/dp_table_template(text)'
+  ELSE 'ok' END;
+
+-- O grant de colaborador_id_do_usuario(uuid) e mantido de proposito.
+SELECT CASE
+  WHEN has_function_privilege('authenticated', to_regprocedure('public.colaborador_id_do_usuario(uuid)'), 'EXECUTE') IS NOT TRUE
+    THEN 'FALHOU: colaborador_id_do_usuario(uuid) perdeu EXECUTE para authenticated'
+  ELSE 'ok' END
+WHERE to_regprocedure('public.colaborador_id_do_usuario(uuid)') IS NOT NULL;
