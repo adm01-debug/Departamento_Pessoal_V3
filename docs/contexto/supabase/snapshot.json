@@ -104313,9 +104313,13 @@
             {
               "file": "supabase/migrations/20261211080000_ferias_exigir_vinculo_ativo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
