@@ -341,8 +341,10 @@ Deno.test("listas: sanidade e disjunção", () => {
   // sec_verify_seals_admin (painel de selos de integridade, SECURITY DEFINER
   // com admin por dentro) e get_audit_trail_by_user (aba "Por usuario" de
   // /auditoria, mesma familia de get_audit_trail). 133 -> 135 no total.
+  // 135 -> 136: admin_list_pii_alerts (historico da aba de trilha de PII;
+  // SECURITY DEFINER, admin global ou gestor do tenant, nega com 42501).
   // Subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 135, "rpc allowlist com tamanho esperado");
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 136, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
