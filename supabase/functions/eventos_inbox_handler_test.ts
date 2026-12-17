@@ -1,6 +1,6 @@
 import { assert, assertEquals } from "jsr:@std/assert@1";
-import { cabecalhosAssinados } from "../_shared/promo-tarefas/assinatura.ts";
-import type { CaixaDeEntrada, Envelope } from "../_shared/promo-tarefas/eventos.ts";
+import { cabecalhosAssinados } from "./_shared/promo-tarefas/assinatura.ts";
+import type { CaixaDeEntrada, Envelope } from "./_shared/promo-tarefas/eventos.ts";
 
 /**
  * Contrato de deployment da `eventos-inbox` (verify_jwt = false): sobe sem
@@ -13,7 +13,7 @@ import type { CaixaDeEntrada, Envelope } from "../_shared/promo-tarefas/eventos.
  *   - assinatura valida = 200 e grava o evento normalizado;
  *   - rotacao de chaves aceita o segredo anterior durante a janela.
  *
- *   deno test --node-modules-dir=none supabase/functions/eventos-inbox/handler_test.ts
+ *   deno test --node-modules-dir=none supabase/functions/eventos_inbox_handler_test.ts
  */
 
 const SEGREDO = "segredo-de-teste-da-malha-de-eventos";
@@ -30,7 +30,7 @@ const CORPO = {
 
 /** Mesma montagem do index.ts, sem ler o ambiente nem subir Deno.serve. */
 async function handlerCom(segredos: string[], recebidos: Envelope[]) {
-  const { criarHandlerRecebedor } = await import("../_shared/promo-tarefas/eventos.ts");
+  const { criarHandlerRecebedor } = await import("./_shared/promo-tarefas/eventos.ts");
   const caixa: CaixaDeEntrada = {
     receber(e) {
       recebidos.push(JSON.parse(JSON.stringify(e)) as Envelope);
