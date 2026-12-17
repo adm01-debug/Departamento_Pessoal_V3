@@ -1,0 +1,138 @@
+# Auditoria: capacidades do banco canônico sem tela — 2026-12-17
+
+Varredura de **toda** função executável pela API (`anon`/`authenticated`) e de **toda** view com grant
+para `authenticated` no canônico `frjbfeamybqsejlvmqbl`, cruzada com `src/`, `supabase/functions/` e
+`e2e/`. Objetivo: achar capacidade de back-end sem tela e fechar cada lacuna, ou registrar por que ela
+**não deve** virar tela.
+
+Todas as medidas abaixo foram lidas ao vivo (read-only) em 2026-12-17. Números de linha são do commit
+`98107fb` da `main`.
+
+## Resumo
+
+- **264** funções com `EXECUTE` para `anon`/`authenticated` (de 482 em `public`); **29** sem nenhuma
+  citação no repositório.
+- **58** views + **10** materializadas; **16** com grant para `authenticated` e sem chamador.
+- **6 PRs** abertas nesta varredura (#1678, #1679, #1681, #1683, #1684, #1685, #1686 — ver tabela).
+- **1 bug de produção** encontrado e corrigido: `medida_verificar_ciencia_hash` falhava em 100% das
+  chamadas.
+- **5 capacidades deliberadamente sem tela**, cada uma com a medida que justifica a decisão.
+
+## O que virou tela
+
+| PR    | Capacidade                        | Evidência da lacuna                                                                                                          |
+| ----- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| #1678 | `v_ferias_alertas_criticos`       | 12 colaboradores em `DOBRA_VENCIDA` (até **-855 dias**) + 1 `DOBRA_IMINENTE_30`, sem nenhuma tela                            |
+| #1679 | `v_ferias_adiant13_elegibilidade` | botão do adiantamento do 13º só checava 2 condições das 4 da RPC                                                             |
+| #1681 | `medida_verificar_ciencia_hash`   | **42703** em toda chamada: a função lê `mct.hash_comprovante`, coluna que não existe (o hash é gravado em `assinatura_hash`) |
+| #1683 | `sec_verify_seals_admin`          | 10 linhas seladas em 14 tabelas probatórias, 0 divergências — invisível                                                      |
+| #1684 | `get_audit_trail_by_user`         | "tudo o que esta conta fez" não tinha tela; a view une 2 tabelas de log (1.322 linhas = 625 fatos)                           |
+| #1685 | `v_system_health`                 | 413/413 tabelas com RLS, 45.605 eventos, último em 2026-12-16 23:40 — nenhum painel                                          |
+| #1686 | `run_rls_tests`                   | `EXECUTE` para **PUBLIC/anon** numa função que levanta **42883** em toda chamada                                             |
+
+## O que NÃO virou tela, e por quê
+
+### 1. `get_colaborador_banco_horas` — devolveria 0 para todo mundo
+
+Soma `horas_extras - horas_falta` de `registros_ponto`. Medido:
+
+```
+select horas_extras::text, horas_falta::text, count(*) from registros_ponto group by 1,2;
+ 00:00:00 | 00:00:00 | 121        <- 121 de 121 linhas
+```
+
+Nenhum gatilho em `registros_ponto` calcula essas colunas (7 gatilhos: auditoria, hash, versão,
+`updated_at`, bloqueio de aprovação, empresa) e nenhum código do repositório as escreve fora de teste.
+O saldo real vive em `banco_horas` (25 movimentos, 12 pessoas, 1,5 h a 7 h) e `/banco-horas` já o
+mostra certo. Dar tela à RPC publicaria **0 h** ao lado do número correto.
+
+> **Lacuna de verdade:** o saldo diário de ponto não é calculado. Virar gatilho é regra de negócio +
+> DDL em produção = decisão do dono.
+
+### 2. `get_audit_trail_by_entity` — redundante e mais pobre
+
+A aba Histórico do colaborador já lê a trilha do registro por `get_audit_trail`
+(`src/hooks/useHistoricoColaborador.ts:226`), que devolve `user_email`, `user_nome` e
+`campos_alterados` e não é restrita a admin. A `_by_entity` devolve 6 colunas e exige admin.
+
+### 3. `vw_matriz_nine_box` — contradiz o motor aprovado
+
+A view faz `avg(performance)` / `avg(potencial)` sobre **todos** os feedbacks concluídos. O front
+consolida pelo motor `motorAvaliacao360.consolidar360`, que escolhe **um representante por categoria**
+(gestor, pares, auto, subordinados), aplica elegibilidade e lê a versão do banco
+(`vw_feedbacks_360_versao`). Dar tela à view mostraria um segundo nine box, diferente do aprovado.
+
+### 4. `contas_bancarias_decrypted` / `decrypt_dados_bancarios_tenant` — dado bancário em claro
+
+View de conta bancária descriptografada. Não tem tela **por segurança**, não por esquecimento.
+
+### 5. Views sem conteúdo (6) e passa-direto (1)
+
+`v_alertas_timeout`, `vw_metricas_fila`, `v_idempotency_metrics`, `dp_data_catalog_public`,
+`dp_audit_log_rh`, `vw_passivo_trabalhista_consolidado`: **0 linhas**. `v_audit_legacy` é
+`SELECT * FROM audit_log_unified` — passa-direto do que `get_audit_trail` já lê.
+`vw_espelho_ponto_mensal` é `min(entrada)/max(saida)/count` por dia: agregado mais pobre do que as
+telas de ponto já mostram.
+
+## Classificação das 29 funções órfãs
+
+| grupo                                        | qtd | exemplos                                                                                                                                                                                                                                       |
+| -------------------------------------------- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Viraram tela / decisão nesta varredura       | 6   | ver tabelas acima                                                                                                                                                                                                                              |
+| Funções de **gatilho** (`RETURNS trigger`)   | 7   | `agendar_limpeza_pos_desligamento`, `asos_validar_restricoes`, `calcular_provisao_mensal`, `calcular_total_provisao`, `registrar_auditoria_sst`, `gerar_relatorio_conformidade_ponto`, `verificar_divergencias_folha`                          |
+| Usadas por outras funções, policies ou views | 8   | `get_user_empresas` (**22 funções + 225 policies**), `versao_avaliacao_feedback` (3+1), `gerar_rubricas_ferias` (2), `deadline_legal_pagamento_ferias` (1 view), `decrypt_dados_bancarios_tenant` (1 view)                                     |
+| Duplicata legada de uma versão em uso        | 3   | `calcular_dias_ferias` (vs `calcular_dias_direito_ferias`), `contrato_verificar_autenticidade` (vs `_v2`, essa usada), `get_user_default_empresa` (o setter `set_own_default_empresa` é usado)                                                 |
+| Equivalente já existe no front               | 3   | `get_my_permissions` (devolve o papel DUAS vezes: `ur.role::text` em `permissao` e em `papel`; `usePermissions` lê a tabela `permissions`), `get_user_tenants` (uuid cru; o seletor de empresa já lista com nome), `colaborador_id_do_usuario` |
+| Lacuna latente, **sem dado em produção**     | 2   | ver abaixo                                                                                                                                                                                                                                     |
+
+## Achados que dependem do dono
+
+### A. Gatilho de divergência da folha está DESLIGADO
+
+```
+trigger_alerta_divergencia em folhas_pagamento -> tgenabled = 'D'
+folhas_pagamento: 4 linhas, 0 com alerta_calculo
+```
+
+`verificar_divergencias_folha` carimbaria `alerta_calculo = {tipo: VARIACAO_SALARIAL_ALTA, ...}` quando
+os proventos variam mais de 30% contra a média dos 3 meses fechados anteriores. Está desligado, e
+nenhuma tela lê `alerta_calculo`.
+
+Ligar é `ALTER TABLE ... ENABLE TRIGGER` (DDL em produção) **e** decisão de negócio: 30% de variação
+pega férias e 13º legítimos. Precisa da sua palavra sobre a regra antes do gatilho e da tela.
+
+### B. Desconto de suspensão disciplinar nunca chega ao holerite
+
+`consumir_pendencias_medida_no_holerite(p_holerite_id, p_colaborador_id, p_competencia)` transforma
+pendências `lancamento_folha_pendente` em `lancamentos_folha` ("Desconto por Suspensão Disciplinar") e
+marca como aplicado. **Ninguém a chama**: nem o front, nem edge function, nem outra função do banco,
+nem gatilho. O elo anterior (`aplicar_medida_folha_ponto`, que CRIA a pendência) está integrado ponta a
+ponta (`src/services/medidasDisciplinaresService.ts:244`).
+
+Hoje sem efeito visível: `medidas_disciplinares_integracao` tem **0 linhas**. A correção é chamar essa
+função dentro do cálculo da folha — mexe em folha de pagamento em produção.
+
+### C. Pipeline do relógio REP nunca ingeriu nada
+
+`ponto_rep_dias`: **0 linhas**. Por isso `reprocessar_ponto_relogio(_inicio, _fim, _empresa_id)` (que
+zera `processado_em` para reprocessar) não ganhou botão: ele responderia "0 dias" sempre. A lacuna é a
+ingestão (`ingest-ponto-rep`), não a tela.
+
+### D. `types.ts` atrás do banco
+
+Existem no banco e faltam em `src/integrations/supabase/types.ts`: `reprocessar_ponto_relogio`,
+`folha_do_colaborador`, `get_my_permissions`, `get_user_tenants`. **Não regeramos** o arquivo: três PRs
+abertas (#1648, #1661, #1662) já o alteram (regra 3 do Fluxo Git), e como nenhuma dessas quatro vai
+ganhar chamador agora, acrescentar tipo sem uso seria código morto (regra da seção 3). Quando aquelas
+PRs entrarem, vale um `npm run` de regeração numa branch própria.
+
+## Edge functions sem chamador no repositório (8)
+
+`calendario-api`, `colaboradores-api`, `disparo-webhooks`, `eventos-despachante`, `eventos-inbox`,
+`folha-metrics`, `ingest-ponto-rep`, `metrics`. Todas com `verify_jwt = false` no `config.toml` (exceto
+`folha-metrics`, que não tem entrada) e citadas por migrations, não pelo front: são endpoints de
+integração servidor-a-servidor (API externa, webhook, ingestão de relógio, métricas). Não são lacuna de
+tela.
+
+> `folha-metrics` sem entrada em `supabase/config.toml` fica com `verify_jwt = true` por padrão. Vale
+> conferir se é o pretendido.
