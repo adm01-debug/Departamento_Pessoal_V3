@@ -10,5 +10,6 @@ export * from './FeriasAuditTimeline';
 export * from './FeriasForm';
 export * from './FeriasRelatorioDialog';
 export * from './FeriasAlertasPagamentoCard';
+export * from './FeriasAlertasCriticosCard';
 export * from './FeriasReconciliacaoCard';
 export * from './FeriasReconciliacaoHistoricoCard';
