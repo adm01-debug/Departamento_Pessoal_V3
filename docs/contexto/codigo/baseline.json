@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3beeeaf6795d3b719237dae8a4d72868eea69527",
+  "commit": "5db7efd5a2dc6c8a77264c3e4cc6767bd4954b8d",
   "branch": "main",
-  "data_commit": "2026-12-17T16:10:31-03:00",
+  "data_commit": "2026-12-17T16:58:11-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5db7efd",
+    "data": "2026-12-17",
+    "assunto": "fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)"
+   },
    {
     "sha": "3beeeaf",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "79bdad8",
     "data": "2026-12-17",
     "assunto": "feat(timeline): liga o Histórico Profissional ao ritmo único de ui/timelineReveal (#1668)"
-   },
-   {
-    "sha": "e0e1c8a",
-    "data": "2026-12-17",
-    "assunto": "fix(forms): erro de campo passa a ser anunciado por leitor de tela (#1677)"
    }
   ],
   "arquivos_mudados_7d": 644,
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/esocial/tabs.tsx",
-    "mudancas": 5
-   },
-   {
     "arquivo": "src/pages/LGPDPage.tsx",
     "mudancas": 5
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/services/premiacoesService.ts",
     "mudancas": 5
    }
   ],

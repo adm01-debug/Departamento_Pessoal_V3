@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3beeeaf6795d3b719237dae8a4d72868eea69527",
+  "sha": "5db7efd5a2dc6c8a77264c3e4cc6767bd4954b8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 19:29 UTC",
+  "generated_at": "2026-12-17 19:59 UTC",
   "files_total": 5401,
   "code_files": 4675,
-  "code_lines": 689300
+  "code_lines": 689353
  },
  "version": "1.3.2",
- "facts_hash": "47ba9b1e23a2c9cd",
+ "facts_hash": "aaea73e570211484",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -116306,7 +116306,7 @@
   {
    "module": "supabase/migrations",
    "files": 1562,
-   "lines": 117137,
+   "lines": 117190,
    "tables": [
     "colaboradores",
     "documentos",
@@ -284521,6 +284521,7 @@
    "supabase/migrations/20261215190000_faltas_rls_por_papel.sql",
    "supabase/migrations/20261215200000_audit_log_unified_rls_por_empresa.sql",
    "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.sql",
+   "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql",
    "supabase/migrations/20261216092000_user_empresas_rls_por_empresa.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -403787,7 +403788,7 @@
   },
   "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.sql": {
    "path": "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.sql",
-   "lines": 137,
+   "lines": 156,
    "uses_service_role": true
   },
   "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.verify.sql": {
@@ -403796,7 +403797,8 @@
   },
   "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql": {
    "path": "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql",
-   "lines": 83
+   "lines": 117,
+   "uses_service_role": true
   },
   "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.verify.sql": {
    "path": "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.verify.sql",
@@ -404262,10 +404264,20 @@
   }
  },
  "git": {
-  "sha": "3beeeaf6795d3b719237dae8a4d72868eea69527",
+  "sha": "5db7efd5a2dc6c8a77264c3e4cc6767bd4954b8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "5db7efd",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)",
+    "files": [
+     "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.sql",
+     "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql"
+    ]
+   },
    {
     "sha": "3beeeaf",
     "date": "2026-12-17",
@@ -404704,18 +404716,6 @@
     "files": [
      "scripts/.bundle-budget.json"
     ]
-   },
-   {
-    "sha": "fc4aafd",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(ponto): nao sobrescreve vinculo recem-criado no lote (#1653)",
-    "files": [
-     "src/components/__tests__/SSTExamesTab.test.tsx",
-     "supabase/functions/ingest-ponto-rep/index.ts",
-     "supabase/functions/ingest-ponto-rep/logica.test.ts",
-     "supabase/functions/ingest-ponto-rep/logica.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -404730,6 +404730,14 @@
    [
     "supabase/functions/external-db-bridge/validation.ts",
     3
+   ],
+   [
+    "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql",
+    2
    ],
    [
     "supabase/migrations/20261215131000_canal_mensagem_rpc.sql",
@@ -404789,14 +404797,6 @@
    ],
    [
     ".promo-tarefas.lock",
-    1
-   ],
-   [
-    "deno.lock",
-    1
-   ],
-   [
-    "docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md",
     1
    ]
   ]

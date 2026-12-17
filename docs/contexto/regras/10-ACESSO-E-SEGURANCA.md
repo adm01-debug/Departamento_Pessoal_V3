@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3beeeaf679` · branch `main` · 2026-12-17 19:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5db7efd5a2` · branch `main` · 2026-12-17 19:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 489 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 490 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -472,7 +472,7 @@
 - `supabase/migrations/20260509173546_411fcf1e-69c1-4ac2-9387-383ecdff070d.sql`
 - `supabase/migrations/20260522142107_56c6019a-7267-4762-abea-bc88fb67baac.sql`
 - `supabase/migrations/20260522151147_134aa53d-d186-4e54-9baf-19e0ee352af6.sql`
-- … +339 (lista completa em `context.json`)
+- … +340 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

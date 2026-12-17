@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3beeeaf6795d3b719237dae8a4d72868eea69527` (2026-12-17T16:10:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5db7efd5a2dc6c8a77264c3e4cc6767bd4954b8d` (2026-12-17T16:58:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -429,7 +429,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36780 nós · 83255 arestas · 3353 comunidades · grafo do commit `3beeeaf6`
+- 36780 nós · 83255 arestas · 3353 comunidades · grafo do commit `5db7efd5`
 - comunidades maiores: @tanstack/react-query (800), lucide-react (728), button.tsx (562), cn (535), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (438), vitest (407), App.tsx (296), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251), contract.ts (242), react (215)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `5db7efd` fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)
 - 2026-12-17 `3beeeaf` fix(banco): whatsapp_config_publica e derrubada antes do CREATE (#1740)
 - 2026-12-17 `32cf2b0` fix(banco): view colaboradores_publicos usa departamento, nao departamento_id (#1735)
 - 2026-12-17 `408c098` fix(banco): migrations do lote nao abrem transacao propria (#1732)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `dbed92a` feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)
 - 2026-12-17 `9b6bb67` feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)
 - 2026-12-17 `de8e099` feat(segurança): painel de selos de integridade na aba Políticas RLS (#1683)
-- 2026-12-17 `4c66559` feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
