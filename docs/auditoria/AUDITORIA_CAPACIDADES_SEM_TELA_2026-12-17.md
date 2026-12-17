@@ -13,22 +13,25 @@ Todas as medidas abaixo foram lidas ao vivo (read-only) em 2026-12-17. Números 
 - **264** funções com `EXECUTE` para `anon`/`authenticated` (de 482 em `public`); **29** sem nenhuma
   citação no repositório.
 - **58** views + **10** materializadas; **16** com grant para `authenticated` e sem chamador.
-- **6 PRs** abertas nesta varredura (#1678, #1679, #1681, #1683, #1684, #1685, #1686 — ver tabela).
-- **1 bug de produção** encontrado e corrigido: `medida_verificar_ciencia_hash` falhava em 100% das
-  chamadas.
+- **9 PRs** abertas nesta varredura (#1678, #1679, #1681, #1683, #1684, #1685, #1686, #1689, #1690 — ver tabela).
+- **2 bugs de produção** encontrados e corrigidos: `medida_verificar_ciencia_hash` falhava em 100% das
+  chamadas e `verificar_divergencias_folha` lia uma coluna inexistente (por isso o gatilho do alerta de
+  folha estava desligado).
 - **5 capacidades deliberadamente sem tela**, cada uma com a medida que justifica a decisão.
 
 ## O que virou tela
 
-| PR    | Capacidade                        | Evidência da lacuna                                                                                                          |
-| ----- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| #1678 | `v_ferias_alertas_criticos`       | 12 colaboradores em `DOBRA_VENCIDA` (até **-855 dias**) + 1 `DOBRA_IMINENTE_30`, sem nenhuma tela                            |
-| #1679 | `v_ferias_adiant13_elegibilidade` | botão do adiantamento do 13º só checava 2 condições das 4 da RPC                                                             |
-| #1681 | `medida_verificar_ciencia_hash`   | **42703** em toda chamada: a função lê `mct.hash_comprovante`, coluna que não existe (o hash é gravado em `assinatura_hash`) |
-| #1683 | `sec_verify_seals_admin`          | 10 linhas seladas em 14 tabelas probatórias, 0 divergências — invisível                                                      |
-| #1684 | `get_audit_trail_by_user`         | "tudo o que esta conta fez" não tinha tela; a view une 2 tabelas de log (1.322 linhas = 625 fatos)                           |
-| #1685 | `v_system_health`                 | 413/413 tabelas com RLS, 45.605 eventos, último em 2026-12-16 23:40 — nenhum painel                                          |
-| #1686 | `run_rls_tests`                   | `EXECUTE` para **PUBLIC/anon** numa função que levanta **42883** em toda chamada                                             |
+| PR    | Capacidade                               | Evidência da lacuna                                                                                                          |
+| ----- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| #1678 | `v_ferias_alertas_criticos`              | 12 colaboradores em `DOBRA_VENCIDA` (até **-855 dias**) + 1 `DOBRA_IMINENTE_30`, sem nenhuma tela                            |
+| #1679 | `v_ferias_adiant13_elegibilidade`        | botão do adiantamento do 13º só checava 2 condições das 4 da RPC                                                             |
+| #1681 | `medida_verificar_ciencia_hash`          | **42703** em toda chamada: a função lê `mct.hash_comprovante`, coluna que não existe (o hash é gravado em `assinatura_hash`) |
+| #1683 | `sec_verify_seals_admin`                 | 10 linhas seladas em 14 tabelas probatórias, 0 divergências — invisível                                                      |
+| #1684 | `get_audit_trail_by_user`                | "tudo o que esta conta fez" não tinha tela; a view une 2 tabelas de log (1.322 linhas = 625 fatos)                           |
+| #1685 | `v_system_health`                        | 413/413 tabelas com RLS, 45.605 eventos, último em 2026-12-16 23:40 — nenhum painel                                          |
+| #1686 | `run_rls_tests`                          | `EXECUTE` para **PUBLIC/anon** numa função que levanta **42883** em toda chamada                                             |
+| #1689 | `verificar_divergencias_folha`           | gatilho `tgenabled = 'D'` e função lendo `NEW.colaborador_id` (**42703**): o alerta nunca funcionou                          |
+| #1690 | `consumir_pendencias_medida_no_holerite` | desconto disciplinar enfileirado pelo banco e sem nenhum consumidor: nunca chegava ao holerite                               |
 
 ## O que NÃO virou tela, e por quê
 
@@ -85,7 +88,7 @@ telas de ponto já mostram.
 | Equivalente já existe no front               | 3   | `get_my_permissions` (devolve o papel DUAS vezes: `ur.role::text` em `permissao` e em `papel`; `usePermissions` lê a tabela `permissions`), `get_user_tenants` (uuid cru; o seletor de empresa já lista com nome), `colaborador_id_do_usuario` |
 | Lacuna latente, **sem dado em produção**     | 2   | ver abaixo                                                                                                                                                                                                                                     |
 
-## Achados que dependem do dono
+## Achados: o que foi fechado aqui e o que depende do dono
 
 ### A. Gatilho de divergência da folha está DESLIGADO
 
@@ -98,8 +101,12 @@ folhas_pagamento: 4 linhas, 0 com alerta_calculo
 os proventos variam mais de 30% contra a média dos 3 meses fechados anteriores. Está desligado, e
 nenhuma tela lê `alerta_calculo`.
 
-Ligar é `ALTER TABLE ... ENABLE TRIGGER` (DDL em produção) **e** decisão de negócio: 30% de variação
-pega férias e 13º legítimos. Precisa da sua palavra sobre a regra antes do gatilho e da tela.
+**Fechado na PR #1689**, depois de medir a causa: a função lê `NEW.colaborador_id`, coluna que
+`folhas_pagamento` não tem (**42703**). Como é gatilho `BEFORE` sem `EXCEPTION`, religar sem corrigir
+derrubaria todo cálculo de folha — é por isso que está desligado. A PR corrige a função (comparação de
+proventos **por colaborador**, filtro de empresa e tipo, base de 3 competências de fato, guarda de
+divisão por zero, bloco `EXCEPTION`), religa o gatilho e exibe `alerta_calculo` em "Audit Smart
+Validation". Fica aberta para o dono: carrega DDL em produção.
 
 ### B. Desconto de suspensão disciplinar nunca chega ao holerite
 
@@ -109,8 +116,12 @@ marca como aplicado. **Ninguém a chama**: nem o front, nem edge function, nem o
 nem gatilho. O elo anterior (`aplicar_medida_folha_ponto`, que CRIA a pendência) está integrado ponta a
 ponta (`src/services/medidasDisciplinaresService.ts:244`).
 
-Hoje sem efeito visível: `medidas_disciplinares_integracao` tem **0 linhas**. A correção é chamar essa
-função dentro do cálculo da folha — mexe em folha de pagamento em produção.
+**Fechado na PR #1690**: card em `/holerites` lista a fila da competência, cruza com o holerite da
+folha **mensal** e chama a RPC; sem holerite calculado ou sem papel de RH mostra o motivo em vez de um
+botão morto. Hoje sem efeito visível porque não há dados: `medidas_disciplinares_integracao` tem **0
+linhas** e `holerites` tem **0 linhas** (contra 12 em `folha_itens`) — o gatilho-espelho
+`trg_sync_holerite_folha_item` está ativo, mas os 12 itens são anteriores a ele. Falta um backfill
+(`INSERT ... ON CONFLICT DO NOTHING`): DML em produção, decisão do dono.
 
 ### C. Pipeline do relógio REP nunca ingeriu nada
 
