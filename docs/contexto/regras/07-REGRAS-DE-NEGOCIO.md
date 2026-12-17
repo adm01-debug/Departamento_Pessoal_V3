@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee70e468c6` · branch `main` · 2026-12-17 13:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `77b7fa3799` · branch `main` · 2026-12-17 13:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1996,6 +1996,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ROTAS_GESTAO_EXCLUIDAS | '/sst/colaborador', // dossiê do colaborador → já vem do colaboradoresMock '/sst/portal', | `src/mocks/gestaoMock/gate.ts` |
 | ROTAS_LAYOUT_MOCK | '/ponto', '/horas-extras', '/banco-horas', '/turnos', '/escalas', '/ferias', '/afastamentos', '/feriados', '/controle-acesso', | `src/mocks/layoutMock/index.ts` |
 | NULLABLE_TEXT_FIELDS | 'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie', 'insalubridade_grau', | `src/pages/colaboradorPayload.ts` |
+| STATUS_ENCERRAVEIS | 'aberta', 'calculada' | `src/pages/folhaResumo.ts` |
 | EstadoConexaoGateway | ativo \| pronto_para_ativar \| pendente \| desconhecido | `src/schemas/gatewayMcp.ts` |
 | PADROES_CHAVE_SENSIVEL | 'token', 'key', 'api_key', 'secret', 'password', 'senha', 'pwd', 'bearer', 'credential', 'credencial', 'url', | `src/schemas/gatewayMcp.ts` |
 | SENSIBILIDADES_PII | 'publico', 'interno', 'confidencial', 'sensivel', 'critico' | `src/schemas/governancaDados.ts` |
@@ -2036,8 +2037,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SignedFileType | application/pdf \| image/jpeg \| image/png \| image/webp \| image/heic \| application/x-pkcs12 | `src/utils/fileSignature.ts` |
 | PeriodoGeo | hoje \| 7d \| 30d \| personalizado | `src/utils/pontoGeofencing.ts` |
 | OrigemCalculoRescisao | local \| servidor | `src/utils/rescisaoPDF.ts` |
-| TipoVerbaRescisoria | provento \| desconto | `src/utils/rescisaoVerbas.ts` |
-| … +23 linhas — lista completa em `context.json` | | |
+| … +24 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4047,6 +4047,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return c.status_esocial === 'pendente' && !c.protocolo_esocial && !c.data_envio_esocial;
   ```
+- **podeEncerrarFolha(statusFechamento?: string | null)** — `src/pages/folhaResumo.ts`
+  ```
+  return (STATUS_ENCERRAVEIS as readonly string[]).includes(statusFechamento ?? '');
+  ```
+- **podeReabrirFolha(statusFechamento?: string | null)** — `src/pages/folhaResumo.ts`
+  ```
+  return statusFechamento === STATUS_REABRIVEL;
+  ```
 - **valorDe(chave: string)** — `src/schemas/gatewayMcp.ts`
   ```
   const item = itens.find((i) => i.config_key === chave); return item?.config_val?.trim() ?? '';
@@ -5364,7 +5372,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ESCALA_TRIAGEM_INICIAL` | `0.65` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +452 linhas — lista completa em `context.json` | | |
+| … +453 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6140,7 +6148,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12735 testes em 1124 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12741 testes em 1124 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6426,6 +6434,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
+| `src/pages/__tests__/folhaResumo.test.ts` | 13 | buildFolhaResumo · aggregates only the item rows attached to the selected payroll header · keeps the selected header identity and state when it has no item rows · buildFolhaResumo — custo patronal pelo cadastro da empresa … |
 | `src/services/__tests__/empresaService.test.ts` | 13 | empresaService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
 | `src/services/__tests__/historicoContratoService.test.ts` | 13 | historicoContratoService.listar · returns historico for given colaboradorId · returns empty array when data is null · filters by colaborador_id … |
 | `src/utils/__tests__/feriasPDF.test.ts` | 13 | feriasPDF.gerarRecibo · creates a jsPDF document · saves the PDF file · includes colaborador name in text calls … |
@@ -6443,7 +6452,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/EscritaOperacional.test.ts` | 12 | escritaOperacional.idFicticio · reconhece identificadores de demonstração · não trata vazio/nulo como fictício · escritaOperacional.camposFicticios … |
 | `src/components/__tests__/FolhaESocialSync.test.tsx` | 12 | FolhaESocialSync · renders Integração eSocial title · renders refresh button · renders Progresso Geral de Transmissão label … |
 | `src/components/__tests__/MedidasDisciplinares.test.tsx` | 12 | MedidasKPIs · renders Total Registros label · renders all KPI labels · renders stat values … |
-| `src/components/__tests__/MedidasTable.test.tsx` | 12 | MedidasTable · renders table column header Colaborador · renders table column header Tipo · renders table column header Status … |
 | … +824 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -6822,4 +6830,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | partir de qualquer tela (formulário de feedback, ações de status, validação | `src/components/avaliacao/escritaOperacional.ts` |
 | • não decide permissão (papel/empresa são validados no banco); | `src/components/avaliacao/escritaOperacional.ts` |
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
-| … +1481 linhas — lista completa em `context.json` | |
+| … +1484 linhas — lista completa em `context.json` | |

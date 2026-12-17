@@ -11418,7 +11418,7 @@
     "FolhaPagamentoPage"
    ],
    "export_default": "FolhaPagamentoPage",
-   "linhas": 332,
+   "linhas": 338,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee70e468c67eecb443c62f9b9bbf5eff5689e465` (2026-12-17T10:12:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77b7fa37993ae634bfb5cdd6e3bf7b0bb17f5100` (2026-12-17T10:31:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5313 |
 | arquivos_codigo | 3017 |
-| linhas_codigo | 579529 |
+| linhas_codigo | 579594 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -429,13 +429,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36431 nós · 82690 arestas · 3344 comunidades · grafo do commit `ee70e468`
-- comunidades maiores: lucide-react (635), vitest (565), @tanstack/react-query (560), canonical_schema.sql (502), 20260831_corrected_public.sql (492), button.tsx (487), cn (459), ref_node_fs (385), client.ts (278), contract.ts (254), react (254), ref_node_path (243)
+- 36435 nós · 82700 arestas · 3407 comunidades · grafo do commit `77b7fa37`
+- comunidades maiores: ref_node_fs (531), @tanstack/react-query (526), cn (519), canonical_schema.sql (502), vitest (493), 20260831_corrected_public.sql (492), react (463), card.tsx (461), useEmpresas (423), contract.ts (324), App.tsx (254), @testing-library/user-event (224)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (56)
+- docs/qa/05-PROGRESSO.md (55)
 - .github/workflows/canonical-migrations.yml (51)
 - package.json (19)
 - scripts/automation.config.json (13)
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `77b7fa3` fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)
 - 2026-12-17 `ee70e46` fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)
 - 2026-12-17 `dbed92a` feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)
 - 2026-12-17 `9b6bb67` feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `b104449` chore: remove 6 módulos órfãos de risco e seus testes (#1675)
 - 2026-12-17 `8adf244` feat(colaborador): centraliza estado civil numa constante unica (#1674)
 - 2026-12-17 `79bdad8` feat(timeline): liga o Histórico Profissional ao ritmo único de ui/timelineReveal (#1668)
-- 2026-12-17 `e0e1c8a` fix(forms): erro de campo passa a ser anunciado por leitor de tela (#1677)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

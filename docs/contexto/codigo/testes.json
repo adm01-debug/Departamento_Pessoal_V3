@@ -7835,11 +7835,11 @@
   {
    "arquivo": "src/pages/__tests__/folhaResumo.test.ts",
    "tipo": "unit",
-   "linhas": 84,
+   "linhas": 122,
    "testa": [
     "src/pages/folhaResumo.ts"
    ],
-   "casos": 5
+   "casos": 10
   },
   {
    "arquivo": "src/pages/__tests__/GovernancaDadosPage.test.tsx",

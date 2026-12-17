@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee70e468c67eecb443c62f9b9bbf5eff5689e465",
+  "commit": "77b7fa37993ae634bfb5cdd6e3bf7b0bb17f5100",
   "branch": "main",
-  "data_commit": "2026-12-17T10:12:38-03:00",
+  "data_commit": "2026-12-17T10:31:19-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "77b7fa3",
+    "data": "2026-12-17",
+    "assunto": "fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)"
+   },
    {
     "sha": "ee70e46",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "878870b",
     "data": "2026-12-15",
     "assunto": "chore(ci): baseline do bundle passa a 8664 KB, o tamanho real medido pela CI (#1631)"
-   },
-   {
-    "sha": "bab0314",
-    "data": "2026-12-14",
-    "assunto": "chore(auditoria): mede de novo os itens do backlog e corrige as situacoes (#1615)"
    }
   ],
-  "arquivos_mudados_7d": 554,
+  "arquivos_mudados_7d": 556,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 109
+    "mudancas": 108
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 91
+    "mudancas": 90
    },
    {
     "pasta": "src/components/ponto",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "pasta": "src/components/treinamentos",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5313,
   "arquivos_codigo": 3017,
-  "linhas_codigo": 579529,
+  "linhas_codigo": 579594,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 64777
+   "linhas": 64842
   },
   "src/providers": {
    "arquivos": 6,
