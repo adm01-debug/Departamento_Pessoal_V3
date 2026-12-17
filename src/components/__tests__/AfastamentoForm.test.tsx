@@ -187,9 +187,10 @@ describe('AfastamentoForm', () => {
     expect(screen.getByText('Doença')).toBeInTheDocument();
   });
 
-  it('renders Acidente de Trabalho option in tipo select', () => {
+  it('renders Acidente de trabalho option in tipo select', () => {
     renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
-    expect(screen.getByText('Acidente de Trabalho')).toBeInTheDocument();
+    // TIPOS_AFASTAMENTO usa rotulo em caixa de frase ("Acidente de trabalho").
+    expect(screen.getByText('Acidente de trabalho')).toBeInTheDocument();
   });
 
   it('renders CIDs Frequentes heading', () => {
