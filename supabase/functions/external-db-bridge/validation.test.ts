@@ -328,12 +328,26 @@ Deno.test("fuzz: payloads combinatórios de injeção sempre rejeitados", () => 
 // ---------------------------------------------------------------------------
 Deno.test("listas: sanidade e disjunção", () => {
   ok(TABLE_DENYLIST.size >= 15, "denylist com tamanho esperado");
-  // pode_aprovar_colaborador). 137 ? 141: as 4 RPCs do par?metro de
-  // comiss?o (20261215140000_comissao_percentual_parametro.sql ? leitura
+  // A lista cobre o contrato de produção do frontend, mas continua fechada:
+  // rotinas de lockout, IP, rate-limit e manutenção não atravessam o bridge.
+  // Teto = alarme de crescimento da lista aberta, não orçamento a gastar:
+  // 126 entradas: 121 desde alert_stale_backup (painel de backup do Admin
+  // Operação) + as 3 RPCs de triagem de PII do QA (RH anexa documento à
+  // admissão, whatsapp_config_publica sem o segredo, rpc_colaboradores_rh com
+  // CPF/PIS/salário reais). 129 → 133: as 2 RPCs de telemetria da etapa 236
+  // (dp_telemetria_listar/purgar, is_admin por dentro + tenant + teto de 2000)
+  // e a versão em lote da aprovação da etapa 248 (delega a
+  // pode_aprovar_colaborador). 134: duas RPCs com o mesmo ciclo de release --
+  // sec_verify_seals_admin (painel de selos de integridade, SECURITY DEFINER
+  // com admin por dentro) e get_audit_trail_by_user (aba "Por usuario" de
+  // /auditoria, mesma familia de get_audit_trail). 135 -> 136:
+  // consumir_pendencias_medida_no_holerite (leva ao holerite o desconto
+  // disciplinar que ficava parado na fila). 136 -> 140: as 4 RPCs do parametro
+  // de comissao (20261215140000_comissao_percentual_parametro.sql -- leitura
   // vigente, leitura do direito de ajuste, salvar e autorizar; todas checam
-  // comissao_pode_ajustar() por dentro). Subir este n?mero exige justificar
+  // comissao_pode_ajustar() por dentro). Subir este numero exige justificar
   // a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 141, "rpc allowlist com tamanho esperado");
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 140, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

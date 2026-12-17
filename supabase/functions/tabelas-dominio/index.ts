@@ -19,6 +19,7 @@ import { cachePublic, cachedFetch, getCacheStats } from '../_shared/cache.ts';
 import { getCorsHeaders, handlePreflight } from '../_shared/contract.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
+import { COLUMNS_MAP, ORDER_MAP, SUPPORTED_TYPES, TABLE_MAP, type DomainType } from './mapas.ts';
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos
 
