@@ -11,7 +11,7 @@ Migracao para Docker Secrets requer modificacao do MCP para ler _FILE suffix.
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -47,6 +47,26 @@ Migracao para Docker Secrets requer modificacao do MCP para ler _FILE suffix.
 
 
 ## Policies (RLS)
+
+### `dp_backup_runbook_select_admin`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))` |
+| WITH CHECK |  |
+
+### `dp_backup_runbook_update_admin`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))` |
+| WITH CHECK | `(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))` |
 
 ### `service_role_full_runbook`
 

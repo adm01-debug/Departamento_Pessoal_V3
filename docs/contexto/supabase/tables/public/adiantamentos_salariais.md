@@ -51,6 +51,7 @@
 | idx_adiantamentos_salariais_aprovado_por | btree | aprovado_por | não | sim |  | `CREATE INDEX idx_adiantamentos_salariais_aprovado_por ON public.adiantamentos_salariais USING btree (aprovado_por)` |
 | idx_adiantamentos_salariais_colaborador_id | btree | colaborador_id | não | sim |  | `CREATE INDEX idx_adiantamentos_salariais_colaborador_id ON public.adiantamentos_salariais USING btree (colaborador_id)` |
 | idx_adiantamentos_salariais_empresa_id | btree | empresa_id | não | sim |  | `CREATE INDEX idx_adiantamentos_salariais_empresa_id ON public.adiantamentos_salariais USING btree (empresa_id)` |
+| ux_adiantamentos_ativos_competencia | btree | empresa_id, colaborador_id, competencia_desconto | sim | sim | `(status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'pago'::text]))` | `CREATE UNIQUE INDEX ux_adiantamentos_ativos_competencia ON public.adiantamentos_salariais USING btree (empresa_id, colaborador_id, competencia_desconto) WHERE (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'pago'::text]))` |
 
 
 ## Policies (RLS)

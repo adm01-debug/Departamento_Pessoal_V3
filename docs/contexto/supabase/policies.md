@@ -30,8 +30,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.audit_log | audit_log_self_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.audit_log | audit_log_self_read | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.audit_log_unified | Service role manages unified audit log | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.audit_log_unified | audit_log_unified_admin_da_empresa | SELECT | PERMISSIVE | authenticated | `(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |  |
-| public.audit_log_unified_archive | audit_log_unified_archive_admin_da_empresa | SELECT | PERMISSIVE | authenticated | `(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |  |
+| public.audit_log_unified | audit_log_unified_quem_tem_auditoria_read | SELECT | PERMISSIVE | authenticated | `((is_admin(auth.uid()) OR tem_permissao(auth.uid(), 'auditoria'::text, 'read'::text)) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |  |
+| public.audit_log_unified_archive | audit_log_unified_archive_quem_tem_auditoria_read | SELECT | PERMISSIVE | authenticated | `((is_admin(auth.uid()) OR tem_permissao(auth.uid(), 'auditoria'::text, 'read'::text)) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |  |
 | public.audit_log_unified_falhas | Admins leem falhas do encaminhamento de auditoria | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.audit_logs | Users can insert their own logs (authenticated) | INSERT | PERMISSIVE | authenticated |  | `((auth.uid() = user_id) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |
 | public.audit_logs | Users can view logs of their companies (authenticated) | SELECT | PERMISSIVE | authenticated | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) OR is_admin(auth.uid()))` |  |
@@ -98,7 +98,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.ciclos_avaliacao | ciclos_avaliacao_update | UPDATE | PERMISSIVE | authenticated | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |  |
 | public.cid10 | Leitura CID10 publica | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.ciencia_rate_limits | Admins podem auditar rate limits | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.clinicas_partners | clinicas_partners_delete_rh_empresa | DELETE | PERMISSIVE | authenticated | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id)))))` |  |
+| public.clinicas_partners | clinicas_partners_insert_rh_empresa | INSERT | PERMISSIVE | authenticated |  | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id)))))` |
 | public.clinicas_partners | clinicas_partners_select_empresa | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id))))` |  |
+| public.clinicas_partners | clinicas_partners_update_rh_empresa | UPDATE | PERMISSIVE | authenticated | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id)))))` | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1    FROM user_empresas ue   WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id)))))` |
 | public.clinicas_partners_horarios | clinicas_horarios_via_clinica | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM (clinicas_partners c      JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))   WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND (ue.user_id = auth.uid()))))` | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1    FROM (clinicas_partners c      JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))   WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND (ue.user_id = auth.uid())))))` |
 | public.clinicas_partners_servicos | clinicas_servicos_via_clinica | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM (clinicas_partners c      JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))   WHERE ((c.id = clinicas_partners_servicos.clinica_id) AND (ue.user_id = auth.uid()))))` | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1    FROM (clinicas_partners c      JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))   WHERE ((c.id = clinicas_partners_servicos.clinica_id) AND (ue.user_id = auth.uid())))))` |
 | public.cnab_configuracoes | CNAB config scoped by empresa | ALL | PERMISSIVE | authenticated | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
@@ -133,10 +136,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.config_alertas_indicadores | Admins can insert config_alertas | INSERT | PERMISSIVE | authenticated |  | `is_admin(auth.uid())` |
 | public.config_alertas_indicadores | Admins can update config_alertas | UPDATE | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
 | public.config_alertas_indicadores | Authenticated users can view config_alertas | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.config_alertas_indicadores | config_alertas_indicadores_delete_admin | DELETE | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
 | public.config_retencao | config_retencao_empresa_leitura | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role))` |  |
 | public.configuracoes | Admins can insert configuracoes | INSERT | PERMISSIVE | authenticated |  | `is_admin(auth.uid())` |
 | public.configuracoes | Admins can read configuracoes | SELECT | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
 | public.configuracoes | Admins can update configuracoes | UPDATE | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
+| public.configuracoes | configuracoes_delete_admin | DELETE | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
 | public.configuracoes_alertas | Admins can manage alert configs | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND ((user_roles.role)::text = 'admin'::text))))` |  |
 | public.configuracoes_esocial | Empresas podem gerenciar suas configurações de eSocial | ALL | PERMISSIVE | authenticated, dp_mcp_role | `(auth.uid() IN ( SELECT user_empresas.user_id    FROM user_empresas   WHERE (user_empresas.empresa_id = configuracoes_esocial.empresa_id)))` |  |
 | public.configuracoes_intervalo | tenant_configuracoes_intervalo | ALL | PERMISSIVE | authenticated | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
@@ -204,6 +209,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.dp_audit_log | auth_own_events | SELECT | PERMISSIVE | authenticated | `(actor_user_id = auth.uid())` |  |
 | public.dp_audit_log | service_role_insert_only | INSERT | PERMISSIVE | service_role |  | `true` |
 | public.dp_audit_log | service_role_select | SELECT | PERMISSIVE | service_role | `true` |  |
+| public.dp_backup_runbook | dp_backup_runbook_select_admin | SELECT | PERMISSIVE | authenticated | `(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))` |  |
+| public.dp_backup_runbook | dp_backup_runbook_update_admin | UPDATE | PERMISSIVE | authenticated | `(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))` | `(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))` |
 | public.dp_backup_runbook | service_role_full_runbook | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.dp_data_catalog | dpo_admin_delete | DELETE | PERMISSIVE | authenticated | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |  |
 | public.dp_data_catalog | dpo_admin_insert | INSERT | PERMISSIVE | authenticated |  | `(dp_has_role('dpo'::dp_user_role) OR dp_has_role('admin'::dp_user_role))` |
@@ -211,6 +218,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.dp_data_catalog | dpo_readonly | SELECT | PERMISSIVE | authenticated | `dp_has_role('dpo'::dp_user_role)` |  |
 | public.dp_data_catalog | rh_readonly | SELECT | PERMISSIVE | authenticated | `(dp_has_role('rh'::dp_user_role) OR dp_has_role('admin'::dp_user_role) OR dp_has_role('auditoria'::dp_user_role))` |  |
 | public.dp_data_catalog | service_role_full | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.dp_environments | dp_environments_select_admin | SELECT | PERMISSIVE | authenticated | `(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))` |  |
 | public.dp_environments | service_role_env | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.dp_mcp_config | service_role_mcp_config | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.dp_retention_policy | service_role_only_retention | ALL | PERMISSIVE | service_role | `true` | `true` |
@@ -342,6 +350,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.jornadas | tenant_jornadas | ALL | PERMISSIVE | authenticated | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
 | public.jornadas_horarios | jh_mod | ALL | PERMISSIVE | authenticated | `(jornada_id IN ( SELECT jornadas.id    FROM jornadas   WHERE (jornadas.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))` | `(jornada_id IN ( SELECT jornadas.id    FROM jornadas   WHERE (jornadas.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))` |
 | public.lancamentos_contabeis | Empresas can view their own lancamentos | SELECT | PERMISSIVE | authenticated, dp_mcp_role | `pertence_a_empresa(empresa_id)` |  |
+| public.lancamentos_contabeis | lancamentos_contabeis_insert_empresa | INSERT | PERMISSIVE | authenticated |  | `pertence_a_empresa(empresa_id)` |
 | public.lancamentos_folha | lancamentos_folha_rh_manage | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM (holerites h      JOIN colaboradores c ON ((c.id = h.colaborador_id)))   WHERE ((h.id = lancamentos_folha.holerite_id) AND pode_gerir_rh(c.empresa_id))))` | `(EXISTS ( SELECT 1    FROM (holerites h      JOIN colaboradores c ON ((c.id = h.colaborador_id)))   WHERE ((h.id = lancamentos_folha.holerite_id) AND pode_gerir_rh(c.empresa_id))))` |
 | public.lgpd_consentimentos | empresa_lgpd_consentimentos | ALL | PERMISSIVE | authenticated | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
 | public.lgpd_fila_limpeza | Service role only for cleanup queue | ALL | PERMISSIVE | authenticated | `((auth.jwt() ->> 'role'::text) = 'service_role'::text)` |  |
@@ -362,7 +371,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.logs_sistema | Apenas administradores veem logs do sistema | SELECT | PERMISSIVE | authenticated, dp_mcp_role | `(auth.uid() IN ( SELECT user_roles.user_id    FROM user_roles   WHERE (user_roles.role = 'admin'::app_role)))` |  |
 | public.logs_sistema | Users can insert their own logs | INSERT | PERMISSIVE | authenticated, dp_mcp_role |  | `(auth.uid() = user_id)` |
 | public.logs_sistema | admin_select_logs | SELECT | PERMISSIVE | authenticated | `is_admin(auth.uid())` |  |
-| public.logs_sistema | authenticated_insert_logs | INSERT | PERMISSIVE | authenticated |  | `((empresa_id = ((((current_setting('request.jwt.claims'::text, true))::jsonb -> 'app_metadata'::text) ->> 'empresa_id'::text))::uuid) OR (empresa_id IS NULL))` |
+| public.logs_sistema | authenticated_insert_logs | INSERT | PERMISSIVE | authenticated |  | `(empresa_id = ((((current_setting('request.jwt.claims'::text, true))::jsonb -> 'app_metadata'::text) ->> 'empresa_id'::text))::uuid)` |
 | public.lotacoes | tenant_lotacoes | ALL | PERMISSIVE | authenticated | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
 | public.medidas_disciplinares | medidas_disciplinares_manage | ALL | PERMISSIVE | authenticated | `(pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id))` | `(pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id))` |
 | public.medidas_disciplinares_anexos | Gestores e RH gerenciam anexos disciplinares | ALL | PERMISSIVE | authenticated, dp_mcp_role | `(auth.uid() IN ( SELECT user_roles.user_id    FROM user_roles   WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'rh'::app_role, 'gestor'::app_role]))))` |  |

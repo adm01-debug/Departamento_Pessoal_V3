@@ -65,14 +65,14 @@
 | USING | `true` |
 | WITH CHECK | `true` |
 
-### `audit_log_unified_admin_da_empresa`
+### `audit_log_unified_quem_tem_auditoria_read`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |
+| USING | `((is_admin(auth.uid()) OR tem_permissao(auth.uid(), 'auditoria'::text, 'read'::text)) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))` |
 | WITH CHECK |  |
 
 

@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -65,6 +65,16 @@
 | roles | authenticated, dp_mcp_role |
 | USING | `pertence_a_empresa(empresa_id)` |
 | WITH CHECK |  |
+
+### `lancamentos_contabeis_insert_empresa`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `pertence_a_empresa(empresa_id)` |
 
 
 ## Triggers

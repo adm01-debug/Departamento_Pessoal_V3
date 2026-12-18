@@ -8,6 +8,7 @@ Uso e tamanho em `stats.md`.
 | public.adiantamentos_salariais | idx_adiantamentos_salariais_aprovado_por | btree | aprovado_por | não | sim |  |
 | public.adiantamentos_salariais | idx_adiantamentos_salariais_colaborador_id | btree | colaborador_id | não | sim |  |
 | public.adiantamentos_salariais | idx_adiantamentos_salariais_empresa_id | btree | empresa_id | não | sim |  |
+| public.adiantamentos_salariais | ux_adiantamentos_ativos_competencia | btree | empresa_id, colaborador_id, competencia_desconto | sim | sim | `(status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'pago'::text]))` |
 | public.admissao_tokens | admissao_tokens_pkey | btree | id | sim | sim |  |
 | public.admissao_tokens | admissao_tokens_token_hash_uidx | btree | token_hash | sim | sim | `(token_hash IS NOT NULL)` |
 | public.admissao_tokens | admissao_tokens_token_key | btree | token | sim | sim |  |
@@ -561,6 +562,7 @@ Uso e tamanho em `stats.md`.
 | public.empresas | empresas_cnpj_key | btree | cnpj | sim | sim |  |
 | public.empresas | empresas_pkey | btree | id | sim | sim |  |
 | public.empresas | idx_empresas_ativa | btree | ativa | não | sim | `(ativa = true)` |
+| public.empresas | idx_empresas_encerrada_em | btree | encerrada_em | não | sim | `(encerrada_em IS NOT NULL)` |
 | public.empresas | idx_empresas_ordem_exibicao | btree | ordem_exibicao | não | sim |  |
 | public.empresas | idx_empresas_razao_social | btree | razao_social | não | sim |  |
 | public.emprestimos_consignados | emprestimos_consignados_pkey | btree | id | sim | sim |  |
@@ -937,6 +939,7 @@ Uso e tamanho em `stats.md`.
 | public.mv_headcount_daily | idx_mv_headcount_daily_pk | btree | empresa_id, snapshot_date, status, departamento | sim | sim |  |
 | public.mv_passivo_trabalhista | idx_mv_passivo_colab | btree | colaborador_id | não | sim |  |
 | public.mv_passivo_trabalhista | idx_mv_passivo_empresa | btree | empresa_id, total_passivo | não | sim |  |
+| public.mv_passivo_trabalhista | idx_mv_passivo_pk | btree | colaborador_id | sim | sim |  |
 | public.mv_provisao_13 | idx_mv_provisao_13_empresa | btree | empresa_id | não | sim |  |
 | public.mv_provisao_13 | idx_mv_provisao_13_pk | btree | colaborador_id | sim | sim |  |
 | public.mv_saldo_ferias | idx_mv_saldo_ferias_colab | btree | colaborador_id, periodo_aquisitivo_fim | não | sim |  |

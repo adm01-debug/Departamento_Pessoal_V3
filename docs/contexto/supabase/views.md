@@ -387,7 +387,7 @@ SELECT empresa_id,
 | security_invoker | n/a |
 | opções |  |
 | depende de | public.colaboradores |
-| populada | não |
+| populada | sim |
 | comentário |  |
 
 
@@ -473,8 +473,8 @@ SELECT empresa_id,
 | security_invoker | n/a |
 | opções |  |
 | depende de | public.mv_fgts_passivo, public.mv_provisao_13, public.mv_saldo_ferias |
-| populada | não |
-| comentário |  |
+| populada | sim |
+| comentário | Passivo trabalhista por colaborador. Uma linha por colaborador: mv_saldo_ferias e agregada por colaborador antes do join (SUM do saldo dos periodos, MAX da provisao mensal), senao o FGTS/13o/INSS entram uma vez por periodo aquisitivo. |
 
 
 ```sql
@@ -504,7 +504,11 @@ SELECT fgts.empresa_id,
     fgts.computed_at,
     now() AS updated_at
    FROM mv_fgts_passivo fgts
-     LEFT JOIN mv_saldo_ferias sf ON sf.colaborador_id = fgts.colaborador_id
+     LEFT JOIN ( SELECT s.colaborador_id,
+            sum(s.valor_provisao_ferias) AS valor_provisao_ferias,
+            max(s.provisao_mensal_ferias) AS provisao_mensal_ferias
+           FROM mv_saldo_ferias s
+          GROUP BY s.colaborador_id) sf ON sf.colaborador_id = fgts.colaborador_id
      LEFT JOIN mv_provisao_13 t13 ON t13.colaborador_id = fgts.colaborador_id;
 ```
 
@@ -516,7 +520,7 @@ SELECT fgts.empresa_id,
 | security_invoker | n/a |
 | opções |  |
 | depende de | public.colaboradores |
-| populada | não |
+| populada | sim |
 | comentário |  |
 
 
@@ -550,7 +554,7 @@ SELECT id AS colaborador_id,
 | security_invoker | n/a |
 | opções |  |
 | depende de | public.colaboradores, public.ferias |
-| populada | não |
+| populada | sim |
 | comentário |  |
 
 
@@ -1198,60 +1202,17 @@ SELECT cg.id,
 
 
 ```sql
-SELECT 'mv_headcount_daily'::text AS view_name,
-    pg_class.relname AS table_name,
-    pg_stat_user_tables.n_live_tup AS row_count,
-    pg_stat_user_tables.last_vacuum,
-    pg_stat_user_tables.last_autovacuum,
-    pg_stat_user_tables.last_analyze,
-    pg_stat_user_tables.last_autoanalyze,
-    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint
-   FROM pg_stat_user_tables
-     JOIN pg_class ON pg_class.relname = 'mv_headcount_daily'::name
-UNION ALL
- SELECT 'mv_folha_summary'::text AS view_name,
-    pg_class.relname AS table_name,
-    pg_stat_user_tables.n_live_tup AS row_count,
-    pg_stat_user_tables.last_vacuum,
-    pg_stat_user_tables.last_autovacuum,
-    pg_stat_user_tables.last_analyze,
-    pg_stat_user_tables.last_autoanalyze,
-    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint
-   FROM pg_stat_user_tables
-     JOIN pg_class ON pg_class.relname = 'mv_folha_summary'::name
-UNION ALL
- SELECT 'mv_turnover_rate'::text AS view_name,
-    pg_class.relname AS table_name,
-    pg_stat_user_tables.n_live_tup AS row_count,
-    pg_stat_user_tables.last_vacuum,
-    pg_stat_user_tables.last_autovacuum,
-    pg_stat_user_tables.last_analyze,
-    pg_stat_user_tables.last_autoanalyze,
-    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint
-   FROM pg_stat_user_tables
-     JOIN pg_class ON pg_class.relname = 'mv_turnover_rate'::name
-UNION ALL
- SELECT 'mv_ferias_balance'::text AS view_name,
-    pg_class.relname AS table_name,
-    pg_stat_user_tables.n_live_tup AS row_count,
-    pg_stat_user_tables.last_vacuum,
-    pg_stat_user_tables.last_autovacuum,
-    pg_stat_user_tables.last_analyze,
-    pg_stat_user_tables.last_autoanalyze,
-    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint
-   FROM pg_stat_user_tables
-     JOIN pg_class ON pg_class.relname = 'mv_ferias_balance'::name
-UNION ALL
- SELECT 'mv_afastamento_summary'::text AS view_name,
-    pg_class.relname AS table_name,
-    pg_stat_user_tables.n_live_tup AS row_count,
-    pg_stat_user_tables.last_vacuum,
-    pg_stat_user_tables.last_autovacuum,
-    pg_stat_user_tables.last_analyze,
-    pg_stat_user_tables.last_autoanalyze,
-    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint
-   FROM pg_stat_user_tables
-     JOIN pg_class ON pg_class.relname = 'mv_afastamento_summary'::name;
+SELECT c.relname::text COLLATE "default" AS view_name,
+    c.relname AS table_name,
+    s.n_live_tup AS row_count,
+    s.last_vacuum,
+    s.last_autovacuum,
+    s.last_analyze,
+    s.last_autoanalyze,
+    GREATEST(COALESCE(s.last_autovacuum, s.last_vacuum), COALESCE(s.last_autoanalyze, s.last_analyze)) AS last_refresh_hint
+   FROM pg_class c
+     LEFT JOIN pg_stat_user_tables s ON s.relid = c.oid
+  WHERE c.relnamespace = 'public'::regnamespace::oid AND c.relkind = 'm'::"char" AND (c.relname = ANY (ARRAY['mv_headcount_daily'::name, 'mv_folha_summary'::name, 'mv_turnover_rate'::name, 'mv_ferias_balance'::name, 'mv_afastamento_summary'::name]));
 ```
 
 ## public.v_ferias_adiant13_elegibilidade (view)
@@ -1556,7 +1517,7 @@ SELECT ip_address,
 | opções |  |
 | depende de | public.mv_passivo_trabalhista |
 | populada | n/a |
-| comentário | P5-077: Resumo consolidado de passivo trabalhista por empresa. Atualizar junto com refresh_passivo_trabalhista(). |
+| comentário |  |
 
 
 ```sql

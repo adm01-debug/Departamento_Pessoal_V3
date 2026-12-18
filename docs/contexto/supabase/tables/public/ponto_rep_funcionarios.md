@@ -87,29 +87,6 @@
 
 | role | privilégios |
 |---|---|
+| authenticated | SELECT |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-
-
-Grants por coluna:
-
-| coluna | role | privilégios |
-|---|---|---|
-| codigo | authenticated | SELECT |
-| colaborador_id | authenticated | SELECT |
-| cpf_last4 | authenticated | SELECT |
-| created_at | authenticated | SELECT |
-| data_admissao | authenticated | SELECT |
-| data_desligamento | authenticated | SELECT |
-| dispositivo_id | authenticated | SELECT |
-| empresa_codigo | authenticated | SELECT |
-| empresa_id | authenticated | SELECT |
-| hash_conteudo | authenticated | SELECT |
-| horario_codigo | authenticated | SELECT |
-| id | authenticated | SELECT |
-| matricula | authenticated | SELECT |
-| nome | authenticated | SELECT |
-| situacao | authenticated | SELECT |
-| updated_at | authenticated | SELECT |
-| vinculado_em | authenticated | SELECT |
-| vinculo_metodo | authenticated | SELECT |

@@ -25,7 +25,7 @@ BEGIN
   FROM public.medidas_ciencia_tokens mct
   JOIN public.medidas_disciplinares md ON md.id = mct.medida_id
   JOIN public.empresas e ON e.id = md.empresa_id
-  WHERE mct.hash_comprovante = p_hash
+  WHERE mct.assinatura_hash = p_hash
     AND mct.used_at IS NOT NULL;
 
   IF v_result IS NULL THEN

@@ -192,11 +192,14 @@
 | colaboradores_intervalo_positivo | CHECK | `CHECK (intervalo_minutos IS NULL OR intervalo_minutos >= 0)` |  |  | sim |
 | colaboradores_matricula_key | UNIQUE | `UNIQUE (matricula)` |  |  | sim |
 | colaboradores_nacionalidade_id_fkey | FOREIGN KEY | `FOREIGN KEY (nacionalidade_id) REFERENCES nacionalidades(id)` | NO ACTION | NO ACTION | sim |
+| colaboradores_nome_completo_minimo | CHECK | `CHECK (nome_completo IS NULL OR length(btrim(nome_completo)) >= 3) NOT VALID` |  |  | não |
 | colaboradores_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| colaboradores_salario_base_nao_negativo | CHECK | `CHECK (salario_base IS NULL OR salario_base >= 0::numeric)` |  |  | sim |
 | colaboradores_salario_nao_negativo | CHECK | `CHECK (salario_base >= 0::numeric)` |  |  | sim |
 | colaboradores_supervisor_id_fkey | FOREIGN KEY | `FOREIGN KEY (supervisor_id) REFERENCES colaboradores(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_tipo_pagamento_id_fkey | FOREIGN KEY | `FOREIGN KEY (tipo_pagamento_id) REFERENCES tipos_pagamento(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_tipo_salario_id_fkey | FOREIGN KEY | `FOREIGN KEY (tipo_salario_id) REFERENCES tipos_salario(id)` | NO ACTION | NO ACTION | sim |
+| colaboradores_uf_duas_letras | CHECK | `CHECK (uf IS NULL OR length(btrim(uf)) <= 2)` |  |  | sim |
 | colaboradores_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
 
@@ -400,7 +403,6 @@
 | tr_audit_colaboradores | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
 | tr_auto_start_workflow_on_hiring | AFTER | INSERT | ROW | enabled | public.fn_start_workflow_on_colaborador_create |
 | tr_increment_version_colab | BEFORE | UPDATE | ROW | enabled | public.increment_version |
-| trg_audit_colaboradores | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
 | trg_audit_delete_colaboradores | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
 | trg_colab_cpf_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colab_cpf_hash |
 | trg_colaboradores_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.colaboradores_publicar_evento |

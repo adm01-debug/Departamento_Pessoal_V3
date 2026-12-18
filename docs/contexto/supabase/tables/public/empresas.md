@@ -46,6 +46,9 @@
 | 27 | `simples_anexo` | `text` | sim |  |  | Anexo tributário vigente; obrigatório no cálculo quando regime=simples_nacional e não houver alíquota efetiva. |
 | 28 | `aliquota_encargos_folha` | `numeric` | sim |  |  | Alíquota efetiva empresarial revisada (fração 0..1), usada como override explícito nas provisões. |
 | 29 | `exigir_pin_quiosque` | `boolean` | não | `false` |  |  |
+| 30 | `encerrada_em` | `timestamp with time zone` | sim |  |  | QA-154: carimbo do encerramento. Preenchido por public.qa154_encerrar_empresa; a empresa passa a ativa=false na mesma transacao. |
+| 31 | `encerrada_motivo` | `text` | sim |  |  | QA-154: motivo informado pelo administrador no encerramento. |
+| 32 | `encerrada_por` | `uuid` | sim |  |  | QA-154: usuario administrador que executou o encerramento. |
 
 
 ## Constraints
@@ -54,6 +57,7 @@
 |---|---|---|---|---|---|
 | empresas_cnpj_key | UNIQUE | `UNIQUE (cnpj)` |  |  | sim |
 | empresas_encargos_folha_fraction_check | CHECK | `CHECK (aliquota_encargos_folha IS NULL OR aliquota_encargos_folha >= 0::numeric AND aliquota_encargos_folha <= 1::numeric)` |  |  | sim |
+| empresas_encerrada_consistente | CHECK | `CHECK (encerrada_em IS NULL AND encerrada_por IS NULL OR encerrada_em IS NOT NULL AND COALESCE(ativa, true) = false)` |  |  | sim |
 | empresas_fap_multiplier_check | CHECK | `CHECK (fap >= 0::numeric AND fap <= 2::numeric)` |  |  | sim |
 | empresas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | empresas_rat_fraction_check | CHECK | `CHECK (rat >= 0::numeric AND rat <= 0.03)` |  |  | sim |
@@ -235,6 +239,7 @@
 | empresas_cnpj_key | btree | cnpj | sim | sim |  | `CREATE UNIQUE INDEX empresas_cnpj_key ON public.empresas USING btree (cnpj)` |
 | empresas_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX empresas_pkey ON public.empresas USING btree (id)` |
 | idx_empresas_ativa | btree | ativa | não | sim | `(ativa = true)` | `CREATE INDEX idx_empresas_ativa ON public.empresas USING btree (ativa) WHERE (ativa = true)` |
+| idx_empresas_encerrada_em | btree | encerrada_em | não | sim | `(encerrada_em IS NOT NULL)` | `CREATE INDEX idx_empresas_encerrada_em ON public.empresas USING btree (encerrada_em) WHERE (encerrada_em IS NOT NULL)` |
 | idx_empresas_ordem_exibicao | btree | ordem_exibicao | não | sim |  | `CREATE INDEX idx_empresas_ordem_exibicao ON public.empresas USING btree (ordem_exibicao)` |
 | idx_empresas_razao_social | btree | razao_social | não | sim |  | `CREATE INDEX idx_empresas_razao_social ON public.empresas USING btree (razao_social)` |
 

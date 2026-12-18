@@ -88,23 +88,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
+| authenticated | SELECT |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-
-
-Grants por coluna:
-
-| coluna | role | privilégios |
-|---|---|---|
-| ativo | authenticated | SELECT |
-| created_at | authenticated | SELECT |
-| empresa_id | authenticated | SELECT |
-| id | authenticated | SELECT |
-| nome | authenticated | SELECT |
-| revogado_em | authenticated | SELECT |
-| token_prefixo | authenticated | SELECT |
-| ultima_marcacao_em | authenticated | SELECT |
-| ultimo_contato_em | authenticated | SELECT |
-| unidade | authenticated | SELECT |
-| updated_at | authenticated | SELECT |
-| versao_coletor | authenticated | SELECT |

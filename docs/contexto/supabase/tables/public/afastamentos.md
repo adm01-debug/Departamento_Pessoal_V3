@@ -38,7 +38,7 @@
 | 19 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 20 | `created_by` | `uuid` | sim |  |  |  |
 | 21 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
-| 22 | `empresa_id` | `uuid` | sim |  |  |  |
+| 22 | `empresa_id` | `uuid` | não |  |  | QA-149: NOT NULL desde 20261219130000. Preenchido na 148 por colaborador_id. |
 | 23 | `aprovado_por` | `uuid` | sim |  |  |  |
 | 24 | `aprovado_em` | `timestamp with time zone` | sim |  |  |  |
 | 25 | `rejeitado_por` | `uuid` | sim |  |  |  |

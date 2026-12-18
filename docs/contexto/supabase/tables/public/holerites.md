@@ -114,6 +114,7 @@
 | trg_enforce_holerite_signed_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_holerite_signed_hash |
 | trg_impedir_alteracao_holerite_assinado | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_holerite_assinado |
 | trg_proibir_delete_holerite_assinado | BEFORE | DELETE | ROW | enabled | public.proibir_delete_holerite_assinado |
+| trigger_provisao_holerite | AFTER | INSERT OR UPDATE | ROW | enabled | public.calcular_provisao_do_holerite |
 
 
 ## Grants

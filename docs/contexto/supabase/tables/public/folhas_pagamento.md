@@ -43,6 +43,7 @@
 | 24 | `motivo_reabertura` | `text` | sim |  |  |  |
 | 25 | `esocial_status` | `text` | não | `'nao_enviado'::text` |  |  |
 | 26 | `hash_integridade` | `text` | sim |  |  |  |
+| 27 | `metadata` | `jsonb` | não | `'{}'::jsonb` |  | QA-198: metadados da folha. qa198_gravacao_completa=true marca a gravacao transacional concluida. |
 
 
 ## Constraints
@@ -141,8 +142,7 @@
 | trg_impedir_alteracao_folha_fechada | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_folha_fechada |
 | trg_prevent_empty_empresa_folhas_pagamento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
 | trg_proibir_delete_folha_fechada | BEFORE | DELETE | ROW | enabled | public.proibir_delete_folha_fechada |
-| trigger_alerta_divergencia | BEFORE | INSERT OR UPDATE | ROW | disabled | public.verificar_divergencias_folha |
-| trigger_gerar_provisao | AFTER | INSERT OR UPDATE | ROW | disabled | public.calcular_provisao_mensal |
+| trigger_alerta_divergencia | BEFORE | INSERT OR UPDATE | ROW | enabled | public.verificar_divergencias_folha |
 | trigger_protecao_folha_fechada | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_folha_fechada |
 | update_folhas_pagamento_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

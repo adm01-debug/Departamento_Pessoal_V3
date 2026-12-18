@@ -58,7 +58,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ciclos_avaliacao](tables/public/ciclos_avaliacao.md) | table | sim | 4 | 10 | não |  |
 | [public.cid10](tables/public/cid10.md) | table | sim | 1 | 4 | não |  |
 | [public.ciencia_rate_limits](tables/public/ciencia_rate_limits.md) | table | sim | 1 | 6 | não |  |
-| [public.clinicas_partners](tables/public/clinicas_partners.md) | table | sim | 1 | 28 | não |  |
+| [public.clinicas_partners](tables/public/clinicas_partners.md) | table | sim | 4 | 28 | não |  |
 | [public.clinicas_partners_horarios](tables/public/clinicas_partners_horarios.md) | table | sim | 1 | 10 | não |  |
 | [public.clinicas_partners_servicos](tables/public/clinicas_partners_servicos.md) | table | sim | 1 | 8 | não |  |
 | [public.cnab_configuracoes](tables/public/cnab_configuracoes.md) | table | sim | 1 | 12 | não |  |
@@ -79,9 +79,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.comunicados_leituras](tables/public/comunicados_leituras.md) | table | sim | 4 | 4 | não |  |
 | [public.condicoes_ingresso](tables/public/condicoes_ingresso.md) | table | sim | 1 | 3 | não |  |
 | [public.config_afastamentos](tables/public/config_afastamentos.md) | table | sim | 1 | 10 | não |  |
-| [public.config_alertas_indicadores](tables/public/config_alertas_indicadores.md) | table | sim | 3 | 6 | não |  |
+| [public.config_alertas_indicadores](tables/public/config_alertas_indicadores.md) | table | sim | 4 | 6 | não |  |
 | [public.config_retencao](tables/public/config_retencao.md) | table | sim | 1 | 11 | não | P3-065: politica de retencao por tabela. legal_hold=true bloqueia purge. |
-| [public.configuracoes](tables/public/configuracoes.md) | table | sim | 3 | 7 | não |  |
+| [public.configuracoes](tables/public/configuracoes.md) | table | sim | 4 | 7 | não |  |
 | [public.configuracoes_alertas](tables/public/configuracoes_alertas.md) | table | sim | 1 | 5 | não |  |
 | [public.configuracoes_esocial](tables/public/configuracoes_esocial.md) | table | sim | 1 | 6 | não |  |
 | [public.configuracoes_intervalo](tables/public/configuracoes_intervalo.md) | table | sim | 1 | 11 | não |  |
@@ -131,13 +131,13 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dp_audit_log_2027_01](tables/public/dp_audit_log_2027_01.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_audit_log_2027_02](tables/public/dp_audit_log_2027_02.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_audit_log_default](tables/public/dp_audit_log_default.md) | table (partição) | sim | 0 | 10 | não |  |
-| [public.dp_backup_runbook](tables/public/dp_backup_runbook.md) | table | sim | 1 | 7 | não | Runbook de backup/restore E migracao de secrets. Ver steps 10-14 para Item 7. STATUS Item 7: Chave PII migrada para Vault (vault.secrets.dp_pii_master_key). PENDENTE: DATABASE_URL e SERVICE_ROLE_KEY ainda em plaintext no compose da stack 182. Migracao para Docker Secrets requer modificacao do MCP para ler _FILE suffix. |
+| [public.dp_backup_runbook](tables/public/dp_backup_runbook.md) | table | sim | 3 | 7 | não | Runbook de backup/restore E migracao de secrets. Ver steps 10-14 para Item 7. STATUS Item 7: Chave PII migrada para Vault (vault.secrets.dp_pii_master_key). PENDENTE: DATABASE_URL e SERVICE_ROLE_KEY ainda em plaintext no compose da stack 182. Migracao para Docker Secrets requer modificacao do MCP para ler _FILE suffix. |
 | [public.dp_data_catalog](tables/public/dp_data_catalog.md) | table | sim | 6 | 13 | não | Inventário de dados pessoais (Data Map) — LGPD Art. 37. Obrigatório manter atualizado. Auditado pelo Encarregado (DPO). |
-| [public.dp_environments](tables/public/dp_environments.md) | table | sim | 1 | 10 | não | Definicao de ambientes e suas politicas de RTO/RPO. REGRA: apenas production tem is_production=true. CI so pode apontar para ci_allowed=true. |
+| [public.dp_environments](tables/public/dp_environments.md) | table | sim | 2 | 10 | não | Definicao de ambientes e suas politicas de RTO/RPO. REGRA: apenas production tem is_production=true. CI so pode apontar para ci_allowed=true. |
 | [public.dp_mcp_config](tables/public/dp_mcp_config.md) | table | sim | 1 | 5 | não | Configuracao e versoes do MCP e schema. Usar como fonte de verdade para CI/CD. Item 13: antes de cada deploy, verificar: SELECT config_val FROM dp_mcp_config WHERE config_key='schema_version' |
 | [public.dp_retention_policy](tables/public/dp_retention_policy.md) | table | sim | 1 | 12 | não | Politicas retencao LGPD. dry_run+disabled por padrao — ativar somente apos validar. |
 | [public.dp_user_roles](tables/public/dp_user_roles.md) | table | sim | 3 | 8 | não | Atribuicao de roles a usuarios. Gerenciado pelo role rh ou admin. Integracao: JWT claims devem incluir role via custom claim (Supabase Auth hook). Exemplo de hook SQL: SELECT role FROM dp_user_roles WHERE user_id = uid AND active = true LIMIT 1. |
-| [public.empresas](tables/public/empresas.md) | table | sim | 2 | 29 | não |  |
+| [public.empresas](tables/public/empresas.md) | table | sim | 2 | 32 | não |  |
 | [public.emprestimos_consignados](tables/public/emprestimos_consignados.md) | table | sim | 1 | 14 | não |  |
 | [public.epis](tables/public/epis.md) | table | sim | 5 | 15 | não |  |
 | [public.epis_entregas](tables/public/epis_entregas.md) | table | sim | 4 | 13 | não |  |
@@ -182,7 +182,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.folha_eventos_auditoria](tables/public/folha_eventos_auditoria.md) | table | sim | 1 | 6 | não |  |
 | [public.folha_itens](tables/public/folha_itens.md) | table | sim | 2 | 13 | não |  |
 | [public.folha_lock_conflicts](tables/public/folha_lock_conflicts.md) | table | sim | 2 | 8 | não |  |
-| [public.folhas_pagamento](tables/public/folhas_pagamento.md) | table | sim | 3 | 26 | sim |  |
+| [public.folhas_pagamento](tables/public/folhas_pagamento.md) | table | sim | 3 | 27 | sim |  |
 | [public.formacoes_academicas](tables/public/formacoes_academicas.md) | table | sim | 1 | 9 | não |  |
 | [public.generos_documento](tables/public/generos_documento.md) | table | sim | 1 | 4 | não |  |
 | [public.geo_allowed_countries](tables/public/geo_allowed_countries.md) | table | sim | 1 | 5 | não |  |
@@ -214,7 +214,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.itens_folha](tables/public/itens_folha.md) | table | sim | 1 | 8 | não |  |
 | [public.jornadas](tables/public/jornadas.md) | table | sim | 1 | 11 | não |  |
 | [public.jornadas_horarios](tables/public/jornadas_horarios.md) | table | sim | 1 | 9 | não |  |
-| [public.lancamentos_contabeis](tables/public/lancamentos_contabeis.md) | table | sim | 1 | 12 | não |  |
+| [public.lancamentos_contabeis](tables/public/lancamentos_contabeis.md) | table | sim | 2 | 12 | não |  |
 | [public.lancamentos_folha](tables/public/lancamentos_folha.md) | table | sim | 1 | 10 | não |  |
 | [public.lgpd_consentimentos](tables/public/lgpd_consentimentos.md) | table | sim | 1 | 11 | não |  |
 | [public.lgpd_fila_limpeza](tables/public/lgpd_fila_limpeza.md) | table | sim | 1 | 8 | não |  |

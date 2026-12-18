@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -70,6 +70,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `true` |
+| WITH CHECK |  |
+
+### `config_alertas_indicadores_delete_admin`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `is_admin(auth.uid())` |
 | WITH CHECK |  |
 
 

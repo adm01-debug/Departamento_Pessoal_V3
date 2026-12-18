@@ -1410,13 +1410,13 @@
         "type": "timestamp with time zone"
       },
       {
-        "comment": null,
+        "comment": "QA-149: NOT NULL desde 20261219130000. Preenchido na 148 por colaborador_id.",
         "default": null,
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "empresa_id",
-        "nullable": true,
+        "nullable": false,
         "position": 22,
         "schema": "public",
         "table": "afastamentos",
@@ -23458,6 +23458,45 @@
         "type": "boolean"
       },
       {
+        "comment": "QA-154: carimbo do encerramento. Preenchido por public.qa154_encerrar_empresa; a empresa passa a ativa=false na mesma transacao.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_em",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "empresas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "QA-154: motivo informado pelo administrador no encerramento.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_motivo",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "empresas",
+        "type": "text"
+      },
+      {
+        "comment": "QA-154: usuario administrador que executou o encerramento.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "encerrada_por",
+        "nullable": true,
+        "position": 32,
+        "schema": "public",
+        "table": "empresas",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -31243,6 +31282,19 @@
         "schema": "public",
         "table": "folhas_pagamento",
         "type": "text"
+      },
+      {
+        "comment": "QA-198: metadados da folha. qa198_gravacao_completa=true marca a gravacao transacional concluida.",
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metadata",
+        "nullable": false,
+        "position": 27,
+        "schema": "public",
+        "table": "folhas_pagamento",
+        "type": "jsonb"
       },
       {
         "comment": null,
@@ -75866,6 +75918,23 @@
       },
       {
         "columns": [
+          "nome_completo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (nome_completo IS NULL OR length(btrim(nome_completo)) >= 3) NOT VALID",
+        "name": "colaboradores_nome_completo_minimo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores",
+        "type": "CHECK",
+        "validated": false
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -75879,6 +75948,23 @@
         "schema": "public",
         "table": "colaboradores",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "salario_base"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (salario_base IS NULL OR salario_base >= 0::numeric)",
+        "name": "colaboradores_salario_base_nao_negativo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -75953,6 +76039,23 @@
         "schema": "public",
         "table": "colaboradores",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "uf"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (uf IS NULL OR length(btrim(uf)) <= 2)",
+        "name": "colaboradores_uf_duas_letras",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -80849,6 +80952,25 @@
         "deferrable": false,
         "definition": "CHECK (aliquota_encargos_folha IS NULL OR aliquota_encargos_folha >= 0::numeric AND aliquota_encargos_folha <= 1::numeric)",
         "name": "empresas_encargos_folha_fraction_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "empresas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "encerrada_em",
+          "encerrada_por",
+          "ativa"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (encerrada_em IS NULL AND encerrada_por IS NULL OR encerrada_em IS NOT NULL AND COALESCE(ativa, true) = false)",
+        "name": "empresas_encerrada_consistente",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -98276,6 +98398,45 @@
         "volatility": "stable"
       },
       {
+        "args": "_empresa_id uuid, _dias integer, _limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/lgpd/trilhaAcessoPiiService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217040000_admin_list_pii_alerts.verify.sql",
+              "hits": 8
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Historico de alertas de anomalia de acesso a PII (pii_access_alerts, gravada pelo cron pii-access-anomaly-daily). Autorizacao igual a admin_list_pii_access: admin global ou gestor do tenant; nega com 42501 em vez de lista vazia.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "8a1379095e932280",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_list_pii_alerts",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, user_id uuid, empresa_id uuid, tabela text, acao text, janela timestamp with time zone, total_registros bigint, created_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -98772,7 +98933,9 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.notificar_backup_parado"
+          ],
           "triggers": [],
           "views": []
         },
@@ -99833,6 +99996,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.holerites.trigger_provisao_holerite"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a972a30fe508c152",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "calcular_provisao_do_holerite",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260511141842_16270fe4-a92f-422c-ab3e-292568e6fadc.sql",
               "hits": 1
             },
@@ -99852,9 +100052,7 @@
           "code_total_files": 4,
           "cron": [],
           "db": [],
-          "triggers": [
-            "public.folhas_pagamento.trigger_gerar_provisao"
-          ],
+          "triggers": [],
           "views": []
         },
         "comment": null,
@@ -99862,7 +100060,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "cf0c8784f72ae459",
+        "definition_sha": "49d3ab8d37903c72",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": true,
@@ -99873,7 +100071,7 @@
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -103421,14 +103619,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Trigger de soft-delete padrao dp_*. Preenche deleted_at e deleted_by.\nUsar em tabelas com dados pessoais: nunca DELETE real, sempre soft-delete para audit trail.",
+        "comment": "Rotina de gatilho de soft delete (NEW.deleted_at / NEW.deleted_by). Sem nenhum gatilho ligado desde que existe. Sem EXECUTE para PUBLIC/anon/authenticated desde 20261217025000; ligar um gatilho nao depende desse grant.",
         "config": [
           "search_path=pg_catalog, public, extensions"
         ],
         "definition": null,
         "definition_sha": "c3dec36ca6ef85d0",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -103513,14 +103711,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Gera DDL template para nova tabela dp_*. Padrao: UUID PK, timestamps, soft-delete, RLS.\nUso: SELECT dp_table_template('dp_colaboradores');",
+        "comment": "Andaime de desenvolvimento: devolve o texto-modelo de uma tabela. Sem uso no banco nem no repositorio. Sem EXECUTE para PUBLIC/anon/authenticated desde 20261217025000.",
         "config": [
           "search_path=pg_catalog, public, extensions"
         ],
         "definition": null,
         "definition_sha": "8c3cc6682560a864",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -108900,6 +109098,7 @@
           "db": [
             "public._is_admin_bypass",
             "public.admin_list_pii_access",
+            "public.admin_list_pii_alerts",
             "public.admin_list_security_definer_rpcs",
             "public.assinar_aviso_ferias",
             "public.contrato_gerar_token_assinatura",
@@ -109696,6 +109895,8 @@
             "public.pcs_pode_ver_plano",
             "public.pode_gerir_pessoas_para",
             "public.pode_gerir_rh_para",
+            "public.qa154_encerrar_empresa",
+            "public.qa154_status_empresa",
             "public.refresh_passivo_trabalhista",
             "public.registrar_auditoria",
             "public.report_destination_is_allowed",
@@ -110736,7 +110937,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0bb70b02f04e4977",
+        "definition_sha": "dc9b812c242cb246",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -110834,6 +111035,84 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "next_cnab_sequencial",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.verify.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f18981209d57651c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "notificar_asos_vencendo",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217100000_cron_aso_e_backup_stale.verify.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b685f327d10e3f80",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "notificar_backup_parado",
         "owner": "postgres",
         "returns": "integer",
         "schema": "public",
@@ -113015,7 +113294,6 @@
           "db": [],
           "triggers": [
             "public.colaboradores.tr_audit_colaboradores",
-            "public.colaboradores.trg_audit_colaboradores",
             "public.folhas_pagamento.trg_audit_folha"
           ],
           "views": []
@@ -114105,6 +114383,47 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_holerite_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.calcular_provisao_do_holerite"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Provisão mensal de 13º/férias/encargos de UM holerite (CPC 25). Substitui o trigger quebrado de folhas_pagamento, que lia NEW.colaborador_id — coluna inexistente — e falhava em 100% das execuções.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a15619e3282189a2",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "provisionar_holerite",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -114426,6 +114745,270 @@
         "name": "purge_rate_limits",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa_id uuid, p_colaborador_id uuid, p_instituicao_financeira text, p_valor_parcela numeric, p_numero_parcelas integer, p_taxa_juros numeric, p_valor_total numeric, p_percentual_margem numeric, p_observacoes text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/emprestimo-consignado/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219140100_consignado_margem_rpc.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "def78aaae2cb1d87",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "qa145_criar_consignado_com_margem",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa_id uuid, p_motivo text, p_user_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/empresaService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "4a18f15579c04bd6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "qa154_encerrar_empresa",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_empresa_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "ce02caeff2278cd0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "qa154_status_empresa",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_empresa_id uuid, p_competencia text, p_tipo text, p_payload jsonb, p_expected_version integer, p_folha_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/calcular-folha/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e756f3bbc323a436",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "qa198_folha_cabecalho",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_folha_id uuid, p_totais jsonb, p_total_colaboradores integer, p_itens_removidos integer, p_user_id uuid, p_auditoria jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/calcular-folha/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "a5732aee68bb6075",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "qa198_folha_consolidar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_folha_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5a35f824911d5e1e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "qa198_folha_esta_completa",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_folha_id uuid, p_itens jsonb, p_remover uuid[]",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/calcular-folha/index.ts",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "bb72fa2cde7ce537",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "qa198_folha_itens",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -116004,14 +116587,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Suite de testes de RLS em pgtap. INATIVA: o pgtap nao esta instalado neste banco, entao toda chamada levanta 42883. Sem EXECUTE para PUBLIC/anon/authenticated desde 20261217025000; para reativar, instale o pgtap e conceda EXECUTE ao papel que for rodar a suite.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "ff88faeacc3780ed",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -117387,6 +117970,41 @@
         "name": "sugerir_proxima_medida",
         "owner": "postgres",
         "returns": "TABLE(tipo_sugerido text, justificativa text, historico_12m jsonb)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_user_id uuid, _recurso text, _acao text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "f3d9b0229a3a754e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "tem_permissao",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -119301,7 +119919,8 @@
           "code_total_files": 6,
           "cron": [],
           "db": [
-            "public.admin_list_pii_access"
+            "public.admin_list_pii_access",
+            "public.admin_list_pii_alerts"
           ],
           "triggers": [],
           "views": []
@@ -119747,12 +120366,12 @@
           ],
           "views": []
         },
-        "comment": null,
+        "comment": "Trigger BEFORE de folhas_pagamento: grava alerta_calculo quando os proventos por colaborador variam mais de 30% contra a media das 3 ultimas folhas fechadas da mesma empresa e tipo. Corrigido em 20261217030000 (lia NEW.colaborador_id, coluna inexistente).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2c2e589d1feed89b",
+        "definition_sha": "9c1285e5acfaf72e",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": true,
@@ -120328,216 +120947,6 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "colaboradores"
-        },
-        {
-          "column": "ativo",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "created_at",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "empresa_id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "nome",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "revogado_em",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "token_prefixo",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "ultima_marcacao_em",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "ultimo_contato_em",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "unidade",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "updated_at",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "versao_coletor",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_dispositivos"
-        },
-        {
-          "column": "codigo",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "colaborador_id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "cpf_last4",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "created_at",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "data_admissao",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "data_desligamento",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "dispositivo_id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "empresa_codigo",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "empresa_id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "hash_conteudo",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "horario_codigo",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "matricula",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "nome",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "situacao",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "updated_at",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "vinculado_em",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
-        },
-        {
-          "column": "vinculo_metodo",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "ponto_rep_funcionarios"
         },
         {
           "column": "created_at",
@@ -126528,6 +126937,12 @@
           "table": "ponto_rep_dias"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "ponto_rep_dispositivos"
+        },
+        {
           "grantee": "dp_mcp_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -126556,6 +126971,12 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "ponto_rep_feriados"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "ponto_rep_funcionarios"
         },
         {
           "grantee": "dp_mcp_role",
@@ -129805,6 +130226,22 @@
         "method": "btree",
         "name": "idx_adiantamentos_salariais_empresa_id",
         "predicate": null,
+        "schema": "public",
+        "table": "adiantamentos_salariais"
+      },
+      {
+        "columns": [
+          "empresa_id",
+          "colaborador_id",
+          "competencia_desconto"
+        ],
+        "definition": "CREATE UNIQUE INDEX ux_adiantamentos_ativos_competencia ON public.adiantamentos_salariais USING btree (empresa_id, colaborador_id, competencia_desconto) WHERE (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'pago'::text]))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_adiantamentos_ativos_competencia",
+        "predicate": "(status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'pago'::text]))",
         "schema": "public",
         "table": "adiantamentos_salariais"
       },
@@ -137695,6 +138132,20 @@
       },
       {
         "columns": [
+          "encerrada_em"
+        ],
+        "definition": "CREATE INDEX idx_empresas_encerrada_em ON public.empresas USING btree (encerrada_em) WHERE (encerrada_em IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_empresas_encerrada_em",
+        "predicate": "(encerrada_em IS NOT NULL)",
+        "schema": "public",
+        "table": "empresas"
+      },
+      {
+        "columns": [
           "ordem_exibicao"
         ],
         "definition": "CREATE INDEX idx_empresas_ordem_exibicao ON public.empresas USING btree (ordem_exibicao)",
@@ -143039,6 +143490,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_mv_passivo_empresa",
+        "predicate": null,
+        "schema": "public",
+        "table": "mv_passivo_trabalhista"
+      },
+      {
+        "columns": [
+          "colaborador_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX idx_mv_passivo_pk ON public.mv_passivo_trabalhista USING btree (colaborador_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_mv_passivo_pk",
         "predicate": null,
         "schema": "public",
         "table": "mv_passivo_trabalhista"
@@ -150984,13 +151449,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.audit_log_unified.audit_log_unified_admin_da_empresa",
+        "object": "public.audit_log_unified.audit_log_unified_quem_tem_auditoria_read",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.audit_log_unified_archive.audit_log_unified_archive_admin_da_empresa",
+        "object": "public.audit_log_unified_archive.audit_log_unified_archive_quem_tem_auditoria_read",
         "severity": "BAIXA"
       },
       {
@@ -151332,7 +151797,25 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.clinicas_partners.clinicas_partners_delete_rh_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.clinicas_partners.clinicas_partners_insert_rh_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.clinicas_partners.clinicas_partners_select_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.clinicas_partners.clinicas_partners_update_rh_empresa",
         "severity": "BAIXA"
       },
       {
@@ -151446,6 +151929,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.config_alertas_indicadores.config_alertas_indicadores_delete_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.config_retencao.config_retencao_empresa_leitura",
         "severity": "BAIXA"
       },
@@ -151465,6 +151954,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.configuracoes.Admins can update configuracoes",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.configuracoes.configuracoes_delete_admin",
         "severity": "BAIXA"
       },
       {
@@ -151711,6 +152206,24 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.dp_audit_log.auth_own_events",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.dp_backup_runbook.dp_backup_runbook_select_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.dp_backup_runbook.dp_backup_runbook_update_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.dp_environments.dp_environments_select_admin",
         "severity": "BAIXA"
       },
       {
@@ -154153,6 +154666,12 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.medida_verificar_ciencia_hash(p_hash text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.provisionar_holerite(p_holerite_id uuid)",
         "severity": "INFO"
       }
     ],
@@ -160934,10 +161453,166 @@
         "version": "20261216093000"
       },
       {
+        "name": "fix_medida_verificar_ciencia_hash",
+        "statements": 1,
+        "statements_sha": "f23e00df47757705",
+        "version": "20261217021000"
+      },
+      {
+        "name": "revoke_execute_run_rls_tests",
+        "statements": 1,
+        "statements_sha": "6fbe08286ccb7e99",
+        "version": "20261217025000"
+      },
+      {
+        "name": "fix_alerta_divergencia_folha",
+        "statements": 1,
+        "statements_sha": "6ce05f168126f222",
+        "version": "20261217030000"
+      },
+      {
+        "name": "backfill_holerites_espelho",
+        "statements": 1,
+        "statements_sha": "f49bb977cc673408",
+        "version": "20261217033000"
+      },
+      {
+        "name": "admin_list_pii_alerts",
+        "statements": 1,
+        "statements_sha": "52aebb6fe4663988",
+        "version": "20261217040000"
+      },
+      {
+        "name": "cron_dashboard_mvs_funcao_certa",
+        "statements": 1,
+        "statements_sha": "44186e80848902a5",
+        "version": "20261217043000"
+      },
+      {
+        "name": "passivo_trabalhista_sem_fanout",
+        "statements": 1,
+        "statements_sha": "c11cbe3d03461aa7",
+        "version": "20261217045000"
+      },
+      {
+        "name": "auditoria_colaboradores_sem_duplicata",
+        "statements": 1,
+        "statements_sha": "7c75d78e20ac6cdc",
+        "version": "20261217051000"
+      },
+      {
+        "name": "clinicas_partners_rls_escrita",
+        "statements": 1,
+        "statements_sha": "c081718b5f8a47de",
+        "version": "20261217052000"
+      },
+      {
+        "name": "ambientes_dr_rls_admin",
+        "statements": 1,
+        "statements_sha": "58646ef5d42a3ccf",
+        "version": "20261217053500"
+      },
+      {
+        "name": "lancamentos_contabeis_insert_policy",
+        "statements": 1,
+        "statements_sha": "edd6342ac3357ba5",
+        "version": "20261217054500"
+      },
+      {
+        "name": "configuracoes_delete_policy",
+        "statements": 1,
+        "statements_sha": "8124a5fcabc35733",
+        "version": "20261217060000"
+      },
+      {
+        "name": "dashboard_refresh_status_join",
+        "statements": 1,
+        "statements_sha": "e5892f9cc80b5a46",
+        "version": "20261217074000"
+      },
+      {
+        "name": "ponto_rep_grant_select_authenticated",
+        "statements": 1,
+        "statements_sha": "b25500dcfb519621",
+        "version": "20261217081000"
+      },
+      {
+        "name": "cron_aso_e_backup_stale",
+        "statements": 1,
+        "statements_sha": "237b705ffead6445",
+        "version": "20261217100000"
+      },
+      {
         "name": "comissao_vigente_authz",
         "statements": 1,
         "statements_sha": "4d70ec431b72637a",
         "version": "20261217180000"
+      },
+      {
+        "name": "logs_sistema_fecha_escape_empresa_null",
+        "statements": 1,
+        "statements_sha": "38100d2b21a05913",
+        "version": "20261218080000"
+      },
+      {
+        "name": "admissao_tokens_policy_digest_schema",
+        "statements": 1,
+        "statements_sha": "5d587441fa84316c",
+        "version": "20261218090000"
+      },
+      {
+        "name": "fix_trigger_provisao_nivel_holerite",
+        "statements": 1,
+        "statements_sha": "1c1cbed2fcf9dec2",
+        "version": "20261218110000"
+      },
+      {
+        "name": "rubrica_1004_descricao_sem_percentual_fixo",
+        "statements": 1,
+        "statements_sha": "3ff240f86604116f",
+        "version": "20261219100000"
+      },
+      {
+        "name": "auditoria_rls_pela_matriz_de_permissoes",
+        "statements": 1,
+        "statements_sha": "84a3f488f56c7ae6",
+        "version": "20261219110000"
+      },
+      {
+        "name": "colaboradores_check_valores",
+        "statements": 1,
+        "statements_sha": "d74ccd59c1360506",
+        "version": "20261219120000"
+      },
+      {
+        "name": "afastamentos_empresa_id_not_null",
+        "statements": 1,
+        "statements_sha": "f3090606eb05c7cb",
+        "version": "20261219130000"
+      },
+      {
+        "name": "adiantamentos_unique_competencia",
+        "statements": 1,
+        "statements_sha": "9de1c5e5d12c6559",
+        "version": "20261219140000"
+      },
+      {
+        "name": "consignado_margem_rpc",
+        "statements": 1,
+        "statements_sha": "b8c0faa2c54147b5",
+        "version": "20261219140100"
+      },
+      {
+        "name": "rpc_substituir_folha_transacional",
+        "statements": 1,
+        "statements_sha": "597f81e9e75154d9",
+        "version": "20261219150000"
+      },
+      {
+        "name": "encerramento_empresa_lgpd",
+        "statements": 1,
+        "statements_sha": "2ddc25db82c0afd1",
+        "version": "20261219170000"
       }
     ],
     "policies": [
@@ -161244,26 +161919,26 @@
       },
       {
         "cmd": "SELECT",
-        "name": "audit_log_unified_admin_da_empresa",
+        "name": "audit_log_unified_quem_tem_auditoria_read",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "audit_log_unified",
-        "using": "(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))",
+        "using": "((is_admin(auth.uid()) OR tem_permissao(auth.uid(), 'auditoria'::text, 'read'::text)) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))",
         "with_check": null
       },
       {
         "cmd": "SELECT",
-        "name": "audit_log_unified_archive_admin_da_empresa",
+        "name": "audit_log_unified_archive_quem_tem_auditoria_read",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "audit_log_unified_archive",
-        "using": "(is_admin(auth.uid()) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))",
+        "using": "((is_admin(auth.uid()) OR tem_permissao(auth.uid(), 'auditoria'::text, 'read'::text)) AND (empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))",
         "with_check": null
       },
       {
@@ -162068,6 +162743,30 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "clinicas_partners_delete_rh_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clinicas_partners",
+        "using": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id)))))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "clinicas_partners_insert_rh_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clinicas_partners",
+        "using": null,
+        "with_check": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id)))))"
+      },
+      {
         "cmd": "SELECT",
         "name": "clinicas_partners_select_empresa",
         "permissive": "PERMISSIVE",
@@ -162078,6 +162777,18 @@
         "table": "clinicas_partners",
         "using": "(EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id))))",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "clinicas_partners_update_rh_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clinicas_partners",
+        "using": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id)))))",
+        "with_check": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1\n   FROM user_empresas ue\n  WHERE ((ue.user_id = auth.uid()) AND (ue.empresa_id = clinicas_partners.empresa_id)))))"
       },
       {
         "cmd": "ALL",
@@ -162489,6 +163200,18 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "config_alertas_indicadores_delete_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "config_alertas_indicadores",
+        "using": "is_admin(auth.uid())",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "config_retencao_empresa_leitura",
         "permissive": "PERMISSIVE",
@@ -162527,6 +163250,18 @@
       {
         "cmd": "UPDATE",
         "name": "Admins can update configuracoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "configuracoes",
+        "using": "is_admin(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "configuracoes_delete_admin",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -163348,6 +164083,30 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "dp_backup_runbook_select_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "dp_backup_runbook",
+        "using": "(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "dp_backup_runbook_update_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "dp_backup_runbook",
+        "using": "(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))",
+        "with_check": "(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))"
+      },
+      {
         "cmd": "ALL",
         "name": "service_role_full_runbook",
         "permissive": "PERMISSIVE",
@@ -163430,6 +164189,18 @@
         "table": "dp_data_catalog",
         "using": "true",
         "with_check": "true"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "dp_environments_select_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "dp_environments",
+        "using": "(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -165017,6 +165788,18 @@
         "with_check": null
       },
       {
+        "cmd": "INSERT",
+        "name": "lancamentos_contabeis_insert_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lancamentos_contabeis",
+        "using": null,
+        "with_check": "pertence_a_empresa(empresa_id)"
+      },
+      {
         "cmd": "ALL",
         "name": "lancamentos_folha_rh_manage",
         "permissive": "PERMISSIVE",
@@ -165271,7 +166054,7 @@
         "schema": "public",
         "table": "logs_sistema",
         "using": null,
-        "with_check": "((empresa_id = ((((current_setting('request.jwt.claims'::text, true))::jsonb -> 'app_metadata'::text) ->> 'empresa_id'::text))::uuid) OR (empresa_id IS NULL))"
+        "with_check": "(empresa_id = ((((current_setting('request.jwt.claims'::text, true))::jsonb -> 'app_metadata'::text) ->> 'empresa_id'::text))::uuid)"
       },
       {
         "cmd": "ALL",
@@ -178341,17 +179124,6 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER trg_audit_colaboradores AFTER INSERT OR DELETE OR UPDATE ON colaboradores FOR EACH ROW EXECUTE FUNCTION process_audit_log()",
-        "events": "INSERT OR DELETE OR UPDATE",
-        "function": "public.process_audit_log",
-        "level": "ROW",
-        "name": "trg_audit_colaboradores",
-        "schema": "public",
-        "status": "enabled",
-        "table": "colaboradores",
-        "timing": "AFTER"
-      },
-      {
         "definition": "CREATE TRIGGER trg_audit_delete_colaboradores BEFORE DELETE ON colaboradores FOR EACH ROW EXECUTE FUNCTION audit_delete_operation()",
         "events": "DELETE",
         "function": "public.audit_delete_operation",
@@ -180393,20 +181165,9 @@
         "level": "ROW",
         "name": "trigger_alerta_divergencia",
         "schema": "public",
-        "status": "disabled",
+        "status": "enabled",
         "table": "folhas_pagamento",
         "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trigger_gerar_provisao AFTER INSERT OR UPDATE ON folhas_pagamento FOR EACH ROW WHEN (new.tipo = 'mensal'::text AND new.status = 'calculada'::status_folha) EXECUTE FUNCTION calcular_provisao_mensal()",
-        "events": "INSERT OR UPDATE",
-        "function": "public.calcular_provisao_mensal",
-        "level": "ROW",
-        "name": "trigger_gerar_provisao",
-        "schema": "public",
-        "status": "disabled",
-        "table": "folhas_pagamento",
-        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trigger_protecao_folha_fechada BEFORE UPDATE ON folhas_pagamento FOR EACH ROW EXECUTE FUNCTION impedir_alteracao_folha_fechada()",
@@ -180561,6 +181322,17 @@
         "status": "enabled",
         "table": "holerites",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trigger_provisao_holerite AFTER INSERT OR UPDATE OF total_proventos ON holerites FOR EACH ROW EXECUTE FUNCTION calcular_provisao_do_holerite()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.calcular_provisao_do_holerite",
+        "level": "ROW",
+        "name": "trigger_provisao_holerite",
+        "schema": "public",
+        "status": "enabled",
+        "table": "holerites",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER tr_auto_generate_certificate AFTER UPDATE ON inscricoes_cursos FOR EACH ROW EXECUTE FUNCTION fn_auto_generate_training_certificate()",
@@ -183061,7 +183833,7 @@
         "name": "mv_fgts_passivo",
         "options": null,
         "owner": "postgres",
-        "populated": false,
+        "populated": true,
         "schema": "public",
         "security_invoker": false
       },
@@ -183098,8 +183870,8 @@
         "security_invoker": false
       },
       {
-        "comment": null,
-        "definition": " SELECT fgts.empresa_id,\n    fgts.colaborador_id,\n    fgts.colaborador_nome,\n    COALESCE(sf.valor_provisao_ferias, 0::numeric) AS provisao_ferias,\n    COALESCE(sf.provisao_mensal_ferias, 0::numeric) AS provisao_mensal_ferias,\n    COALESCE(t13.valor_acumulado_13, 0::numeric) AS provisao_13,\n    COALESCE(t13.provisao_mensal_13, 0::numeric) AS provisao_mensal_13,\n    COALESCE(fgts.provisao_mensal_fgts, 0::numeric) AS provisao_mensal_fgts,\n        CASE\n            WHEN fgts.is_desligado THEN COALESCE(fgts.provisao_multa_estimada, 0::numeric)\n            ELSE 0::numeric\n        END AS provisao_multa_fgts,\n    COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric) AS provisao_inss_patronal,\n    (COALESCE(sf.valor_provisao_ferias, 0::numeric) + COALESCE(t13.valor_acumulado_13, 0::numeric) + COALESCE(fgts.provisao_mensal_fgts, 0::numeric) +\n        CASE\n            WHEN fgts.is_desligado THEN COALESCE(fgts.provisao_multa_estimada, 0::numeric)\n            ELSE 0::numeric\n        END + COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric))::numeric(15,2) AS total_passivo,\n    (COALESCE(sf.provisao_mensal_ferias, 0::numeric) + COALESCE(t13.provisao_mensal_13, 0::numeric) + COALESCE(fgts.provisao_mensal_fgts, 0::numeric) + COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric))::numeric(15,2) AS total_provisao_mensal,\n    fgts.data_admissao,\n    fgts.salario_base,\n    fgts.data_desligamento,\n    fgts.is_desligado,\n    fgts.computed_at,\n    now() AS updated_at\n   FROM mv_fgts_passivo fgts\n     LEFT JOIN mv_saldo_ferias sf ON sf.colaborador_id = fgts.colaborador_id\n     LEFT JOIN mv_provisao_13 t13 ON t13.colaborador_id = fgts.colaborador_id;",
+        "comment": "Passivo trabalhista por colaborador. Uma linha por colaborador: mv_saldo_ferias e agregada por colaborador antes do join (SUM do saldo dos periodos, MAX da provisao mensal), senao o FGTS/13o/INSS entram uma vez por periodo aquisitivo.",
+        "definition": " SELECT fgts.empresa_id,\n    fgts.colaborador_id,\n    fgts.colaborador_nome,\n    COALESCE(sf.valor_provisao_ferias, 0::numeric) AS provisao_ferias,\n    COALESCE(sf.provisao_mensal_ferias, 0::numeric) AS provisao_mensal_ferias,\n    COALESCE(t13.valor_acumulado_13, 0::numeric) AS provisao_13,\n    COALESCE(t13.provisao_mensal_13, 0::numeric) AS provisao_mensal_13,\n    COALESCE(fgts.provisao_mensal_fgts, 0::numeric) AS provisao_mensal_fgts,\n        CASE\n            WHEN fgts.is_desligado THEN COALESCE(fgts.provisao_multa_estimada, 0::numeric)\n            ELSE 0::numeric\n        END AS provisao_multa_fgts,\n    COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric) AS provisao_inss_patronal,\n    (COALESCE(sf.valor_provisao_ferias, 0::numeric) + COALESCE(t13.valor_acumulado_13, 0::numeric) + COALESCE(fgts.provisao_mensal_fgts, 0::numeric) +\n        CASE\n            WHEN fgts.is_desligado THEN COALESCE(fgts.provisao_multa_estimada, 0::numeric)\n            ELSE 0::numeric\n        END + COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric))::numeric(15,2) AS total_passivo,\n    (COALESCE(sf.provisao_mensal_ferias, 0::numeric) + COALESCE(t13.provisao_mensal_13, 0::numeric) + COALESCE(fgts.provisao_mensal_fgts, 0::numeric) + COALESCE(fgts.provisao_inss_patronal_mensal, 0::numeric))::numeric(15,2) AS total_provisao_mensal,\n    fgts.data_admissao,\n    fgts.salario_base,\n    fgts.data_desligamento,\n    fgts.is_desligado,\n    fgts.computed_at,\n    now() AS updated_at\n   FROM mv_fgts_passivo fgts\n     LEFT JOIN ( SELECT s.colaborador_id,\n            sum(s.valor_provisao_ferias) AS valor_provisao_ferias,\n            max(s.provisao_mensal_ferias) AS provisao_mensal_ferias\n           FROM mv_saldo_ferias s\n          GROUP BY s.colaborador_id) sf ON sf.colaborador_id = fgts.colaborador_id\n     LEFT JOIN mv_provisao_13 t13 ON t13.colaborador_id = fgts.colaborador_id;",
         "depends_on": [
           "public.mv_fgts_passivo",
           "public.mv_provisao_13",
@@ -183109,7 +183881,7 @@
         "name": "mv_passivo_trabalhista",
         "options": null,
         "owner": "postgres",
-        "populated": false,
+        "populated": true,
         "schema": "public",
         "security_invoker": false
       },
@@ -183123,7 +183895,7 @@
         "name": "mv_provisao_13",
         "options": null,
         "owner": "postgres",
-        "populated": false,
+        "populated": true,
         "schema": "public",
         "security_invoker": false
       },
@@ -183138,7 +183910,7 @@
         "name": "mv_saldo_ferias",
         "options": null,
         "owner": "postgres",
-        "populated": false,
+        "populated": true,
         "schema": "public",
         "security_invoker": false
       },
@@ -183366,7 +184138,7 @@
       },
       {
         "comment": null,
-        "definition": " SELECT 'mv_headcount_daily'::text AS view_name,\n    pg_class.relname AS table_name,\n    pg_stat_user_tables.n_live_tup AS row_count,\n    pg_stat_user_tables.last_vacuum,\n    pg_stat_user_tables.last_autovacuum,\n    pg_stat_user_tables.last_analyze,\n    pg_stat_user_tables.last_autoanalyze,\n    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint\n   FROM pg_stat_user_tables\n     JOIN pg_class ON pg_class.relname = 'mv_headcount_daily'::name\nUNION ALL\n SELECT 'mv_folha_summary'::text AS view_name,\n    pg_class.relname AS table_name,\n    pg_stat_user_tables.n_live_tup AS row_count,\n    pg_stat_user_tables.last_vacuum,\n    pg_stat_user_tables.last_autovacuum,\n    pg_stat_user_tables.last_analyze,\n    pg_stat_user_tables.last_autoanalyze,\n    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint\n   FROM pg_stat_user_tables\n     JOIN pg_class ON pg_class.relname = 'mv_folha_summary'::name\nUNION ALL\n SELECT 'mv_turnover_rate'::text AS view_name,\n    pg_class.relname AS table_name,\n    pg_stat_user_tables.n_live_tup AS row_count,\n    pg_stat_user_tables.last_vacuum,\n    pg_stat_user_tables.last_autovacuum,\n    pg_stat_user_tables.last_analyze,\n    pg_stat_user_tables.last_autoanalyze,\n    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint\n   FROM pg_stat_user_tables\n     JOIN pg_class ON pg_class.relname = 'mv_turnover_rate'::name\nUNION ALL\n SELECT 'mv_ferias_balance'::text AS view_name,\n    pg_class.relname AS table_name,\n    pg_stat_user_tables.n_live_tup AS row_count,\n    pg_stat_user_tables.last_vacuum,\n    pg_stat_user_tables.last_autovacuum,\n    pg_stat_user_tables.last_analyze,\n    pg_stat_user_tables.last_autoanalyze,\n    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint\n   FROM pg_stat_user_tables\n     JOIN pg_class ON pg_class.relname = 'mv_ferias_balance'::name\nUNION ALL\n SELECT 'mv_afastamento_summary'::text AS view_name,\n    pg_class.relname AS table_name,\n    pg_stat_user_tables.n_live_tup AS row_count,\n    pg_stat_user_tables.last_vacuum,\n    pg_stat_user_tables.last_autovacuum,\n    pg_stat_user_tables.last_analyze,\n    pg_stat_user_tables.last_autoanalyze,\n    GREATEST(COALESCE(pg_stat_user_tables.last_autovacuum, pg_stat_user_tables.last_vacuum), COALESCE(pg_stat_user_tables.last_autoanalyze, pg_stat_user_tables.last_analyze)) AS last_refresh_hint\n   FROM pg_stat_user_tables\n     JOIN pg_class ON pg_class.relname = 'mv_afastamento_summary'::name;",
+        "definition": " SELECT c.relname::text COLLATE \"default\" AS view_name,\n    c.relname AS table_name,\n    s.n_live_tup AS row_count,\n    s.last_vacuum,\n    s.last_autovacuum,\n    s.last_analyze,\n    s.last_autoanalyze,\n    GREATEST(COALESCE(s.last_autovacuum, s.last_vacuum), COALESCE(s.last_autoanalyze, s.last_analyze)) AS last_refresh_hint\n   FROM pg_class c\n     LEFT JOIN pg_stat_user_tables s ON s.relid = c.oid\n  WHERE c.relnamespace = 'public'::regnamespace::oid AND c.relkind = 'm'::\"char\" AND (c.relname = ANY (ARRAY['mv_headcount_daily'::name, 'mv_folha_summary'::name, 'mv_turnover_rate'::name, 'mv_ferias_balance'::name, 'mv_afastamento_summary'::name]));",
         "depends_on": [
           "pg_catalog.pg_stat_user_tables"
         ],
@@ -183506,7 +184278,7 @@
         "security_invoker": false
       },
       {
-        "comment": "P5-077: Resumo consolidado de passivo trabalhista por empresa. Atualizar junto com refresh_passivo_trabalhista().",
+        "comment": null,
         "definition": " SELECT empresa_id,\n    count(*) AS total_colaboradores,\n    sum(total_passivo)::numeric(15,2) AS total_passivo_empresa,\n    sum(provisao_ferias)::numeric(15,2) AS total_ferias,\n    sum(provisao_13)::numeric(15,2) AS total_13,\n    sum(provisao_mensal_fgts)::numeric(15,2) AS total_fgts_mensal,\n    sum(provisao_multa_fgts)::numeric(15,2) AS total_multa_fgts,\n    sum(provisao_inss_patronal)::numeric(15,2) AS total_inss_patronal,\n    sum(total_provisao_mensal)::numeric(15,2) AS total_provisao_mensal,\n    avg(total_passivo / NULLIF(salario_base, 0::numeric))::numeric(5,2) AS meses_salarios_passivo,\n    max(updated_at) AS ultimo_calculo,\n    count(\n        CASE\n            WHEN is_desligado THEN 1\n            ELSE NULL::integer\n        END) AS desligados_com_passivo\n   FROM mv_passivo_trabalhista\n  GROUP BY empresa_id;",
         "depends_on": [
           "public.mv_passivo_trabalhista"

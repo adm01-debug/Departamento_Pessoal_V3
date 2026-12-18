@@ -9,7 +9,7 @@ REGRA: apenas production tem is_production=true. CI so pode apontar para ci_allo
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -48,6 +48,16 @@ REGRA: apenas production tem is_production=true. CI so pode apontar para ci_allo
 
 
 ## Policies (RLS)
+
+### `dp_environments_select_admin`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(is_admin(auth.uid()) OR dp_has_role('admin'::dp_user_role))` |
+| WITH CHECK |  |
 
 ### `service_role_env`
 
