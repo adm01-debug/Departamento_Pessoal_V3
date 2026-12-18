@@ -2,11 +2,11 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 123,
-    "telas": 117,
+    "urls": 125,
+    "telas": 118,
     "itens_de_menu": 98,
     "urls_admin": 25,
-    "urls_publicas": 8,
+    "urls_publicas": 10,
     "hooks_distintos": 209,
     "problemas": 0
   },
@@ -1088,6 +1088,24 @@
       "arquivo": "src/pages/ValesPage.tsx",
       "layout": false,
       "protegida": true,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/verificar-ciencia",
+      "componente": "VerificarCienciaPage",
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "layout": false,
+      "protegida": false,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/verificar-ciencia/:hash",
+      "componente": "VerificarCienciaPage",
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "layout": false,
+      "protegida": false,
       "admin": false,
       "redireciona": null
     },
@@ -8451,7 +8469,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 67,
+      "arquivos_lidos": 68,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -20901,6 +20919,24 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "componente": "VerificarCienciaPage",
+      "urls": [
+        "/verificar-ciencia",
+        "/verificar-ciencia/:hash"
+      ],
+      "menu": [],
+      "arquivos_lidos": 2,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "medida_verificar_ciencia_hash"
+      ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
