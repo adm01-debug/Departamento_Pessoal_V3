@@ -4999,7 +4999,7 @@
     "WhatsAppConfigPanel"
    ],
    "export_default": null,
-   "linhas": 978,
+   "linhas": 1056,
    "dominio": "components/integracoes",
    "hooks_locais": [
     "useAuth",
@@ -8072,7 +8072,7 @@
     "SSTExamesTab"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 165,
    "dominio": "components/sst",
    "hooks_locais": [],
    "tabelas": [],
@@ -12272,7 +12272,7 @@
     "TimesPage"
    ],
    "export_default": "TimesPage",
-   "linhas": 203,
+   "linhas": 276,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

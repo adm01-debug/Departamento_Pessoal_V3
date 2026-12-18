@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f414d2e4451dca0c604060c03b807ee694eddac8",
+  "sha": "a44e94fd87090ec1fa2dd4be1ca4a7255e84d3a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-18 00:45 UTC",
-  "files_total": 5408,
-  "code_files": 4682,
-  "code_lines": 689913
+  "generated_at": "2026-12-18 01:10 UTC",
+  "files_total": 5414,
+  "code_files": 4688,
+  "code_lines": 691253
  },
  "version": "1.3.2",
- "facts_hash": "c0994ddc3f250e59",
+ "facts_hash": "56ce1396211de0c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -405,8 +405,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1648,
-   ".ts": 1392,
-   ".tsx": 1320,
+   ".ts": 1397,
+   ".tsx": 1321,
    ".mjs": 289,
    ".js": 15,
    ".cjs": 12,
@@ -32606,6 +32606,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/rebaseline/20260831_corrected_public.sql"
+     },
+     {
+      "name": "grupo_key",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -35480,6 +35487,20 @@
      {
       "name": "api_key_encrypted",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "canal_mensagem",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "permitir_whatsapp_pessoal",
+      "type": "boolean not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -104079,7 +104100,8 @@
      "sincronizar-bitrix",
      "webpush-key",
      "whatsapp-config",
-     "whatsapp-send"
+     "whatsapp-send",
+     "zapp-sync-identidades"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -107963,6 +107985,9 @@
      "vw_feedbacks_360_versao",
      "webhook_logs",
      "webhooks_config",
+     "whatsapp_config",
+     "whatsapp_mensagens_logs",
+     "whatsapp_templates",
      "workflows_definicoes",
      "workflows_etapas",
      "workflows_execucoes",
@@ -107975,7 +108000,10 @@
      "metricas",
      "processar-ponto-offline",
      "upload-certificado",
-     "webpush-key"
+     "webpush-key",
+     "whatsapp-config",
+     "whatsapp-send",
+     "zapp-sync-identidades"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -108015,9 +108043,10 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa",
      "sugerir_proxima_medida",
-     "validar_potencial_avaliacao"
+     "validar_potencial_avaliacao",
+     "whatsapp_config_publica"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -109644,8 +109673,7 @@
     "doc": "",
     "errors": [],
     "side_effects": [
-     "sendEmail",
-     "sendWhatsappEvolution"
+     "sendEmail"
     ],
     "webhook_events": [],
     "idempotency": true
@@ -110964,6 +110992,8 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "colaboradores",
+     "times",
      "whatsapp_config",
      "whatsapp_mensagens_logs",
      "whatsapp_templates"
@@ -110977,9 +111007,33 @@
     "invokes": [],
     "doc": "",
     "errors": [],
-    "side_effects": [
-     "sendWhatsappEvolution"
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "zapp-sync-identidades",
+    "file": "supabase/functions/zapp-sync-identidades/index.ts",
+    "methods": [
+     "OPTIONS"
     ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "colaboradores",
+     "times"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL",
+     "ZAPP_MENSAGENS_SECRET",
+     "ZAPP_MENSAGENS_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Edge `zapp-sync-identidades`: DP -> Zapp Web V2 (`external-send-message`). Por que existe: o Zapp resolve colaborador por e-mail/`collaborator_id` e grupo por `group_key` cadastrada em `external_groups`. Sem esse cadastro o envio responde `nenhum destinatario resolvido` e o RH nao tem como saber dis …",
+    "errors": [],
+    "side_effects": [],
     "webhook_events": [],
     "idempotency": false
    }
@@ -114205,7 +114259,7 @@
   {
    "module": "src/components",
    "files": 1323,
-   "lines": 255104,
+   "lines": 255274,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -115004,8 +115058,8 @@
   },
   {
    "module": "src/pages",
-   "files": 188,
-   "lines": 64943,
+   "files": 189,
+   "lines": 65092,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -115297,7 +115351,7 @@
   {
    "module": "src/schemas",
    "files": 43,
-   "lines": 10602,
+   "lines": 10615,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -115400,7 +115454,7 @@
   {
    "module": "src/services",
    "files": 242,
-   "lines": 50925,
+   "lines": 50991,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -116113,8 +116167,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 343,
-   "lines": 43976,
+   "files": 348,
+   "lines": 44918,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -116217,6 +116271,7 @@
     "sst_ordens_servico",
     "sst_programas",
     "sst_riscos_ambientais",
+    "times",
     "training_images",
     "trilhas_aprendizado",
     "trilhas_cursos",
@@ -116242,6 +116297,7 @@
     "authz.ts: AdminClient, AuthzResult, isAdmin, podeGerirRh, podeGerirPessoas, requireDonoDoColaboradorOuRh",
     "bigint-arredondamento.ts: dividirHalfUp, aplicarBps",
     "cache.ts: CachePolicy, cachePublic, cachePrivate, cacheNone, computeETag, CacheStats",
+    "canalWhatsapp.ts: CanalMensagem, EntregaWhatsapp, zappConfigurado, lerConfigCanal, EnvioColaborador, entregarWhatsappColaborador",
     "circuitBreaker.ts: CircuitState, CircuitOptions, CircuitBreaker, hostDoEndpoint, breakerDoPushService, resetarBreakersDePush",
     "clientIp.ts: getClientIp",
     "contract.ts: StandardErrorResponse, AmbienteCors, ehAmbienteLocal, origensExtrasPermitidas, securityHeaders, getCorsHeaders",
@@ -116273,8 +116329,7 @@
     "timestamp.ts: TimestampSeparado, separarTimestampDataHora, ehDataISO",
     "trace.ts: TraceContext, getOrCreateTraceId, getTraceContext",
     "webPush.ts: RS_RECORD, b64uParaBytes, bytesParaB64u, VapidConfig, vapidDoAmbiente, gerarParVapid",
-    "api.ts: criarHandlerApi",
-    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura"
+    "api.ts: criarHandlerApi"
    ],
    "docs": [
     "index.ts: Remediação de auditoria (achado E3 / CRÍTICO): • JWT obrigatório (antes: sem autenticação alguma, service_role exposto) • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket) • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao host do projeto Supabase + `/s …",
@@ -116310,6 +116365,8 @@
     "supabase/functions/_shared/bigint-arredondamento.test.ts",
     "supabase/functions/_shared/bigint-arredondamento.ts",
     "supabase/functions/_shared/cache.ts",
+    "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "supabase/functions/_shared/canalWhatsapp.ts",
     "supabase/functions/_shared/circuitBreaker.test.ts",
     "supabase/functions/_shared/circuitBreaker.ts",
     "supabase/functions/_shared/clientIp.test.ts",
@@ -116373,9 +116430,7 @@
     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    "supabase/functions/_shared/promo-tarefas/contrato.ts",
-    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-    "supabase/functions/_shared/promo-tarefas/envelope.test.ts"
+    "supabase/functions/_shared/promo-tarefas/contrato.ts"
    ]
   },
   {
@@ -117311,6 +117366,8 @@
      "supabase/functions/processar-ponto/index.ts",
      "supabase/functions/relatorio/index.ts",
      "supabase/functions/validar-biometria/index.ts",
+     "supabase/functions/whatsapp-send/index.ts",
+     "supabase/functions/zapp-sync-identidades/index.ts",
      "supabase/tests/ferias_embed.test.ts"
     ],
     "update": [
@@ -119802,7 +119859,9 @@
      "src/pages/DashboardExecutivoPage.tsx",
      "src/pages/TimesPage.tsx",
      "src/pages/VinculosPromoPage.tsx",
-     "src/services/colaboradorDetalhesService.ts"
+     "src/services/colaboradorDetalhesService.ts",
+     "supabase/functions/whatsapp-send/index.ts",
+     "supabase/functions/zapp-sync-identidades/index.ts"
     ],
     "update": [
      "src/pages/TimesPage.tsx"
@@ -120344,6 +120403,7 @@
    "whatsapp_config": {
     "select": [
      "src/services/whatsappService.ts",
+     "supabase/functions/_shared/canalWhatsapp.ts",
      "supabase/functions/_shared/outboundDelivery.ts"
     ]
    },
@@ -122006,6 +122066,7 @@
    ],
    "times": [
     "empresa_id",
+    "grupo_key",
     "id",
     "lider_id",
     "nome"
@@ -122240,10 +122301,12 @@
     "webhook_id"
    ],
    "whatsapp_config": [
+    "canal_mensagem",
     "empresa_id",
     "id",
     "instancia_nome",
     "instancia_url",
+    "permitir_whatsapp_pessoal",
     "status"
    ],
    "whatsapp_mensagens_logs": [
@@ -122974,7 +123037,8 @@
     "supabase/functions/upload-certificado/index.ts",
     "supabase/functions/validar-biometria/index.ts",
     "supabase/functions/whatsapp-config/index.ts",
-    "supabase/functions/whatsapp-send/index.ts"
+    "supabase/functions/whatsapp-send/index.ts",
+    "supabase/functions/zapp-sync-identidades/index.ts"
    ],
    "SUPABASE_API_URL": [
     "scripts/inventario/gerar-banco.mjs"
@@ -123088,6 +123152,7 @@
     "supabase/functions/validar-biometria/index.ts",
     "supabase/functions/whatsapp-config/index.ts",
     "supabase/functions/whatsapp-send/index.ts",
+    "supabase/functions/zapp-sync-identidades/index.ts",
     "supabase/tests/ferias_embed.test.ts"
    ],
    "SUPABASE_SNAPSHOT_PUBLICACAO": [
@@ -123181,6 +123246,7 @@
     "supabase/functions/validar-biometria/index.ts",
     "supabase/functions/whatsapp-config/index.ts",
     "supabase/functions/whatsapp-send/index.ts",
+    "supabase/functions/zapp-sync-identidades/index.ts",
     "supabase/tests/ferias_embed.test.ts"
    ],
    "TEST_ANON_KEY": [
@@ -123405,6 +123471,12 @@
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
+   ],
+   "ZAPP_MENSAGENS_SECRET": [
+    "supabase/functions/zapp-sync-identidades/index.ts"
+   ],
+   "ZAPP_MENSAGENS_URL": [
+    "supabase/functions/zapp-sync-identidades/index.ts"
    ]
   },
   "rpc": {
@@ -123697,7 +123769,8 @@
     "src/pages/MedidasDisciplinaresPage.tsx"
    ],
    "get_user_scope_empresas": [
-    "src/tests/rpc-permissions.test.ts"
+    "src/tests/rpc-permissions.test.ts",
+    "supabase/functions/zapp-sync-identidades/index.ts"
    ],
    "ghost_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -124117,6 +124190,9 @@
     "src/services/whatsappService.ts"
    ],
    "whatsapp-send": [
+    "src/services/whatsappService.ts"
+   ],
+   "zapp-sync-identidades": [
     "src/services/whatsappService.ts"
    ]
   },
@@ -126422,7 +126498,7 @@
     "file": "supabase/functions/whatsapp-config/index.ts",
     "name": "bodySchema",
     "kind": "object",
-    "body": "{ action: z.enum(['status', 'salvar']), empresa_id: uuidPg(), instancia_url: z.string().url().max(500).nullable().optional(), instancia_nome: z.string().max(200).nullable().optional(), api_key: z.string().max(500).optional(), habilitado: z.boolean().optional(), notificar_ponto: z.boolean().optional(), notificar_ferias: z.boolean().optional(), notificar_holerite: z.boolean().optional(), }",
+    "body": "{ action: z.enum(['status', 'salvar']), empresa_id: uuidPg(), instancia_url: z.string().url().max(500).nullable().optional(), instancia_nome: z.string().max(200).nullable().optional(), api_key: z.string().max(500).optional(), habilitado: z.boolean().optional(), notificar_ponto: z.boolean().optional(), notificar_ferias: z.boolean().optional(), notificar_holerite: z.boolean().optional(), // Canal de mensagem ao colaborador: Zapp Web V2 é o padrão; o WhatsApp // pessoal só entra como reserva autorizada (decisão do dono, 14/12/2026). canal_mensagem: z.enum(['zapp', 'evolution', 'auto']).optional(), permitir_whatsapp_pessoal: z.boolean().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -126430,9 +126506,11 @@
     "file": "supabase/functions/whatsapp-send/index.ts",
     "name": "bodySchema",
     "kind": "object",
-    "body": "{ empresa_id: uuidPg(), telefone: z.string().min(8).max(20), mensagem: z.string().min(1).max(4096).optional(), colaborador_id: uuidPg().optional(), template_id: uuidPg().optional(), }",
+    "body": "{ empresa_id: uuidPg(), telefone: z.string().min(8).max(20).optional(), time_id: uuidPg().optional(), mensagem: z.string().min(1).max(4096).optional(), colaborador_id: uuidPg().optional(), template_id: uuidPg().optional(), }",
     "refines": [
-     "mensagem ou template_id obrigatório"
+     "mensagem ou template_id obrigatório",
+     "telefone ou time_id obrigatório",
+     "informe telefone ou time_id, não os dois"
     ],
     "chain": [
      "refine"
@@ -128670,6 +128748,11 @@
     "values": "'João Silva', '123.456.789-00', 'joao@email.com', '(11)99999-9999', 'Analista', 'TI', '5000', '01/03/2024', '15/06/1990', '123.45678.90-1', '12.345.678-9',"
    },
    {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "name": "CanalMensagem",
+    "values": "zapp | evolution | auto"
+   },
+   {
     "file": "supabase/functions/_shared/circuitBreaker.ts",
     "name": "CircuitState",
     "values": "CLOSED | OPEN | HALF_OPEN"
@@ -129894,6 +129977,10 @@
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
     "msg": "Selecione uma empresa para sincronizar."
+   },
+   {
+    "file": "src/components/integracoes/ConfigPanels.tsx",
+    "msg": "Sincronizacao parcial: ${r.falhas.slice(0, 2).join("
    },
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
@@ -139604,6 +139691,10 @@
     "text": "Loader é chamado no máximo 1x por key TTL window."
    },
    {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "text": "Ausência de configuração não pode virar \"envia no pessoal\": o padrão do"
+   },
+   {
     "file": "supabase/functions/_shared/circuitBreaker.ts",
     "text": "* A chamada pode ser tentada agora? Devolve a geracao da permissao (para"
    },
@@ -141074,6 +141165,10 @@
    {
     "file": "supabase/functions/webhook/webhook_test.ts",
     "text": "Nota: Este teste assume que a função está rodando localmente ou simula a lógica de validação"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.ts",
+    "text": "* Limite do contrato do Zapp por chamada. */"
    },
    {
     "file": "supabase/migrations/20251231120416_293f2d4e-53ba-4d3c-8a07-7d30d7e7627e.sql",
@@ -161407,6 +161502,16 @@
    },
    {
     "table": "whatsapp_config",
+    "column": "canal_mensagem",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "whatsapp_config",
+    "column": "permitir_whatsapp_pessoal",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "whatsapp_config",
     "column": "(tabela)",
     "rule": "constraint whatsapp_config_empresa_id_key UNIQUE (\"empresa_id\")"
    },
@@ -169841,6 +169946,16 @@
     "file": "supabase/functions/webhook/index.ts",
     "name": "IP_RATE_WINDOW_SEC",
     "value": "60"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.ts",
+    "name": "MAX_POR_CHAMADA",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.ts",
+    "name": "PROJETO_NO_ZAPP",
+    "value": "'departamento_pessoal'"
    }
   ],
   "transition_maps": [
@@ -182870,6 +182985,66 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "duplicate",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/circuitBreaker.ts",
     "field": "state",
     "value": "CLOSED",
@@ -187640,6 +187815,12 @@
     "name": "invalidateCache",
     "params": "keyOrPrefix: string",
     "body": "let removed = 0; for (const key of cache.keys()) { if (key === keyOrPrefix || key.startsWith(`${keyOrPrefix}:`)) { cache.delete(key); removed++; } } return removed;"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "name": "canalValido",
+    "params": "valor: unknown",
+    "body": "return typeof valor === 'string' && (CANAIS as readonly string[]).includes(valor) ? (valor as CanalMensagem) : 'auto';"
    },
    {
     "file": "supabase/functions/_shared/contract.ts",
@@ -208228,6 +208409,18 @@
     "name": "renders medico name in table row"
    },
    {
+    "file": "src/components/__tests__/SSTExamesTab.test.tsx",
+    "name": "nao marca como vencido o ASO que vence hoje"
+   },
+   {
+    "file": "src/components/__tests__/SSTExamesTab.test.tsx",
+    "name": "marca Vencendo quando faltam 30 dias ou menos"
+   },
+   {
+    "file": "src/components/__tests__/SSTExamesTab.test.tsx",
+    "name": "marca Vencido quando a validade ja passou"
+   },
+   {
     "file": "src/components/__tests__/SSTIncidentesTab.test.tsx",
     "name": "SSTIncidentesTab"
    },
@@ -212078,6 +212271,14 @@
    {
     "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
     "name": "Substituir chave libera o campo e a nova api_key é enviada"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+    "name": "canal de mensagem: lê do banco e devolve no salvar (Zapp com WhatsApp pessoal liberado)"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+    "name": "canal de mensagem: sem valor no banco assume Zapp com reserva liberada"
    },
    {
     "file": "src/components/integracoes/__tests__/webhook-selo-086.test.tsx",
@@ -224886,6 +225087,18 @@
    {
     "file": "src/pages/__tests__/SegurosVidaPage.test.tsx",
     "name": "usuário sem papel RH/admin não vê Novo, Editar nem Excluir"
+   },
+   {
+    "file": "src/pages/__tests__/TimesPage-canal-zapp.test.tsx",
+    "name": "TimesPage — aviso ao grupo do time"
+   },
+   {
+    "file": "src/pages/__tests__/TimesPage-canal-zapp.test.tsx",
+    "name": "só mostra o botão de aviso para time com grupo cadastrado"
+   },
+   {
+    "file": "src/pages/__tests__/TimesPage-canal-zapp.test.tsx",
+    "name": "envia a mensagem pela edge com o id do time"
    },
    {
     "file": "src/pages/__tests__/UsuariosPage.test.tsx",
@@ -239932,6 +240145,38 @@
     "name": "truncamento antigo perdia centavo neste caso real"
    },
    {
+    "file": "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "name": "sem config no banco o canal e auto e o pessoal fica permitido (padrao do banco)"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "name": "canal desconhecido no banco cai em auto em vez de quebrar o envio"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "name": "zapp configurado so existe com URL e segredo juntos"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "name": "mensagem de grupo sai pelo Zapp com audience group e a chave do time"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "name": "grupo sem Zapp configurado falha fechado, sem cair no WhatsApp pessoal"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "name": "contato do colaborador sai pelo Zapp com collaborator_id, nunca telefone"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "name": "contato sem id usa e-mail como destinatario"
+   },
+   {
+    "file": "supabase/functions/_shared/canalWhatsapp.test.ts",
+    "name": "contato sem id nem e-mail falha sem chamar o Zapp"
+   },
+   {
     "file": "supabase/functions/_shared/circuitBreaker.test.ts",
     "name": "circuito comeca fechado e permanece fechado sob sucesso"
    },
@@ -242574,6 +242819,38 @@
    {
     "file": "supabase/functions/webhook/index.test.ts",
     "name": "fail-closed: com secret e assinatura válida retorna 200"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "colaborador ativo vai com id do DP, e-mail e telefone em digitos"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "e-mail corporativo tem precedencia sobre o pessoal"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "colaborador desligado vai como active=false e nada e apagado"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "sem e-mail o colaborador fica fora do lote e e reportado"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "telefone invalido nao entra no espelho"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "time sem grupo_key nao entra no espelho de grupos"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "blocos respeitam o limite de 200 do contrato"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "recibo: ok do Zapp conta espelhados; erro vira motivo legivel"
    }
   ],
   "webhook_events": [
@@ -242776,6 +243053,10 @@
     "call": "invoke("
    },
    {
+    "file": "supabase/functions/_shared/canalWhatsapp.ts",
+    "call": "sendWhatsappEvolution"
+   },
+   {
     "file": "supabase/functions/_shared/outboundDelivery.ts",
     "call": "sendEmail"
    },
@@ -242786,10 +243067,6 @@
    {
     "file": "supabase/functions/distribuir-holerites/index.ts",
     "call": "sendEmail"
-   },
-   {
-    "file": "supabase/functions/distribuir-holerites/index.ts",
-    "call": "sendWhatsappEvolution"
    },
    {
     "file": "supabase/functions/enviar-email-admissao/index.ts",
@@ -242798,10 +243075,6 @@
    {
     "file": "supabase/functions/processar-agendamentos/filaNotificacoes.ts",
     "call": "sendEmail"
-   },
-   {
-    "file": "supabase/functions/whatsapp-send/index.ts",
-    "call": "sendWhatsappEvolution"
    },
    {
     "file": "supabase/migrations/20251231131249_a44794d3-9ff9-45af-bdf9-68bc1af6d101.sql",
@@ -271953,6 +272226,10 @@
    {
     "file": "supabase/functions/upload-certificado/duplicata.ts",
     "limit": "1"
+   },
+   {
+    "file": "supabase/functions/whatsapp-send/index.ts",
+    "limit": "1"
    }
   ],
   "state_machines": {
@@ -274724,8 +275001,10 @@
      ],
      "sent": [
       "compara:src/components/folha/FolhaESocialSync.tsx",
+      "compara:supabase/functions/_shared/canalWhatsapp.ts",
       "compara:supabase/functions/distribuir-holerites/index.ts",
       "compara:supabase/functions/whatsapp-send/index.ts",
+      "escreve:supabase/functions/_shared/canalWhatsapp.ts",
       "escreve:supabase/functions/_shared/outboundDelivery.ts",
       "escreve:supabase/functions/whatsapp-send/index.ts"
      ],
@@ -275124,17 +275403,22 @@
       "compara:src/utils/importacao/resumo.ts",
       "compara:supabase/functions/importacao/resultado.ts"
      ],
-     "in_progress": [
-      "compara:supabase/functions/_shared/idempotency.ts",
-      "escreve:supabase/functions/_shared/idempotency.ts"
-     ],
      "failed": [
+      "compara:supabase/functions/_shared/canalWhatsapp.ts",
       "compara:supabase/functions/_shared/trainingImages/estadoCapa.ts",
+      "escreve:supabase/functions/_shared/canalWhatsapp.ts",
       "escreve:supabase/functions/_shared/idempotency.ts",
       "escreve:supabase/functions/_shared/outboundDelivery.ts",
       "escreve:supabase/functions/_shared/trainingImages/estadoCapa.ts",
       "escreve:supabase/functions/_shared/trainingImages/supabaseDeps.ts",
       "escreve:supabase/functions/whatsapp-send/index.ts"
+     ],
+     "duplicate": [
+      "compara:supabase/functions/_shared/canalWhatsapp.ts"
+     ],
+     "in_progress": [
+      "compara:supabase/functions/_shared/idempotency.ts",
+      "escreve:supabase/functions/_shared/idempotency.ts"
      ],
      "completed": [
       "compara:supabase/functions/_shared/idempotency.ts",
@@ -284247,6 +284531,7 @@
    "supabase/functions/OCR/index.ts",
    "supabase/functions/_shared/aal2.test.ts",
    "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/canalWhatsapp.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/monitor.ts",
    "supabase/functions/_shared/ocr.ts",
@@ -284334,6 +284619,7 @@
    "supabase/functions/validar-biometria/index.ts",
    "supabase/functions/whatsapp-config/index.ts",
    "supabase/functions/whatsapp-send/index.ts",
+   "supabase/functions/zapp-sync-identidades/index.ts",
    "supabase/migrations/20260509173546_411fcf1e-69c1-4ac2-9387-383ecdff070d.sql",
    "supabase/migrations/20260522142107_56c6019a-7267-4762-abea-bc88fb67baac.sql",
    "supabase/migrations/20260522151147_134aa53d-d186-4e54-9baf-19e0ee352af6.sql",
@@ -304488,9 +304774,9 @@
     "msg": "valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/folha/FolhaESocialSync.tsx",
+     "compara:supabase/functions/_shared/canalWhatsapp.ts",
      "compara:supabase/functions/distribuir-holerites/index.ts",
-     "compara:supabase/functions/whatsapp-send/index.ts",
-     "escreve:supabase/functions/_shared/outboundDelivery.ts"
+     "compara:supabase/functions/whatsapp-send/index.ts"
     ]
    },
    {
@@ -304698,6 +304984,13 @@
     "msg": "valor `desabilitado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/services/whatsappService.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `duplicate` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/_shared/canalWhatsapp.ts"
     ]
    },
    {
@@ -323246,7 +323539,7 @@
   },
   "src/components/__tests__/SSTExamesTab.test.tsx": {
    "path": "src/components/__tests__/SSTExamesTab.test.tsx",
-   "lines": 85,
+   "lines": 126,
    "is_test": true,
    "tests": [
     "SSTExamesTab",
@@ -323257,7 +323550,10 @@
     "shows empty state when no asos",
     "renders colaborador name when asos provided",
     "renders Válido badge for non-expired ASO",
-    "renders medico name in table row"
+    "renders medico name in table row",
+    "nao marca como vencido o ASO que vence hoje",
+    "marca Vencendo quando faltam 30 dias ou menos",
+    "marca Vencido quando a validade ja passou"
    ]
   },
   "src/components/__tests__/SSTIncidentesTab.test.tsx": {
@@ -335884,7 +336180,7 @@
   },
   "src/components/integracoes/ConfigPanels.tsx": {
    "path": "src/components/integracoes/ConfigPanels.tsx",
-   "lines": 978,
+   "lines": 1056,
    "exports": [
     "function Bitrix24ConfigPanel",
     "function CnabConfigPanel",
@@ -335899,6 +336195,7 @@
     "Erro ao salvar configuração",
     "Preencha código do banco, agência, conta, dígito da conta e convênio.",
     "Selecione uma empresa para sincronizar.",
+    "Sincronizacao parcial: ${r.falhas.slice(0, 2).join(",
     "URL do webhook deve usar https.",
     "URL do webhook inválida.",
     "URL do webhook não pode apontar para host local."
@@ -335935,7 +336232,7 @@
   },
   "src/components/integracoes/__tests__/ConfigPanels.test.tsx": {
    "path": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
-   "lines": 366,
+   "lines": 399,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -335960,7 +336257,9 @@
     "admin sem papel rh também gerencia",
     "preenche o formulário com a config que chega da query depois da montagem",
     "salvar sem digitar api_key não manda o campo no upsert",
-    "Substituir chave libera o campo e a nova api_key é enviada"
+    "Substituir chave libera o campo e a nova api_key é enviada",
+    "canal de mensagem: lê do banco e devolve no salvar (Zapp com WhatsApp pessoal liberado)",
+    "canal de mensagem: sem valor no banco assume Zapp com reserva liberada"
    ]
   },
   "src/components/integracoes/__tests__/webhook-selo-086.test.tsx": {
@@ -343739,7 +344038,7 @@
   },
   "src/components/sst/SSTExamesTab.tsx": {
    "path": "src/components/sst/SSTExamesTab.tsx",
-   "lines": 147,
+   "lines": 165,
    "exports": [
     "function SSTExamesTab"
    ],
@@ -365420,7 +365719,7 @@
   },
   "src/pages/TimesPage.tsx": {
    "path": "src/pages/TimesPage.tsx",
-   "lines": 203,
+   "lines": 276,
    "exports": [
     "function TimesPage"
    ],
@@ -366896,6 +367195,16 @@
     "usuário sem papel RH/admin não vê Novo, Editar nem Excluir"
    ]
   },
+  "src/pages/__tests__/TimesPage-canal-zapp.test.tsx": {
+   "path": "src/pages/__tests__/TimesPage-canal-zapp.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "TimesPage — aviso ao grupo do time",
+    "só mostra o botão de aviso para time com grupo cadastrado",
+    "envia a mensagem pela edge com o id do time"
+   ]
+  },
   "src/pages/__tests__/UsuariosPage.test.tsx": {
    "path": "src/pages/__tests__/UsuariosPage.test.tsx",
    "lines": 166,
@@ -368109,7 +368418,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4462,
+   "lines": 4475,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -375096,7 +375405,7 @@
   },
   "src/services/whatsappService.ts": {
    "path": "src/services/whatsappService.ts",
-   "lines": 183,
+   "lines": 249,
    "exports": [
     "type WhatsAppConfig",
     "type WhatsAppLog",
@@ -375139,7 +375448,8 @@
    ],
    "invokes": [
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "errors": [
     "Falha ao enviar mensagem de template do WhatsApp"
@@ -384189,6 +384499,120 @@
     "const DEFAULT_TTL_MS = 5 * 60 * 1000; // 5 min"
    ]
   },
+  "supabase/functions/_shared/canalWhatsapp.test.ts": {
+   "path": "supabase/functions/_shared/canalWhatsapp.test.ts",
+   "lines": 158,
+   "is_test": true,
+   "tests": [
+    "sem config no banco o canal e auto e o pessoal fica permitido (padrao do banco)",
+    "canal desconhecido no banco cai em auto em vez de quebrar o envio",
+    "zapp configurado so existe com URL e segredo juntos",
+    "mensagem de grupo sai pelo Zapp com audience group e a chave do time",
+    "grupo sem Zapp configurado falha fechado, sem cair no WhatsApp pessoal",
+    "contato do colaborador sai pelo Zapp com collaborator_id, nunca telefone",
+    "contato sem id usa e-mail como destinatario",
+    "contato sem id nem e-mail falha sem chamar o Zapp"
+   ]
+  },
+  "supabase/functions/_shared/canalWhatsapp.ts": {
+   "path": "supabase/functions/_shared/canalWhatsapp.ts",
+   "lines": 294,
+   "exports": [
+    "type CanalMensagem",
+    "interface EntregaWhatsapp",
+    "function zappConfigurado",
+    "function lerConfigCanal",
+    "interface EnvioColaborador",
+    "function entregarWhatsappColaborador",
+    "interface EnvioGrupo",
+    "function entregarWhatsappGrupo"
+   ],
+   "tables": [
+    {
+     "table": "whatsapp_config",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "whatsapp_config": [
+     "canal_mensagem",
+     "empresa_id",
+     "permitir_whatsapp_pessoal"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CanalMensagem",
+     "values": "zapp | evolution | auto"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Ausência de configuração não pode virar \"envia no pessoal\": o padrão do"
+   ],
+   "calc_fns": [
+    {
+     "name": "canalValido",
+     "params": "valor: unknown",
+     "body": "return typeof valor === 'string' && (CANAIS as readonly string[]).includes(valor) ? (valor as CanalMensagem) : 'auto';"
+    }
+   ],
+   "side_effects": [
+    "sendWhatsappEvolution"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/circuitBreaker.test.ts": {
    "path": "supabase/functions/_shared/circuitBreaker.test.ts",
    "lines": 137,
@@ -390082,7 +390506,7 @@
   },
   "supabase/functions/distribuir-holerites/index.ts": {
    "path": "supabase/functions/distribuir-holerites/index.ts",
-   "lines": 418,
+   "lines": 424,
    "tables": [
     {
      "table": "holerite_distribuicoes",
@@ -390253,8 +390677,7 @@
     }
    ],
    "side_effects": [
-    "sendEmail",
-    "sendWhatsappEvolution"
+    "sendEmail"
    ],
    "uses_service_role": true
   },
@@ -396852,7 +397275,7 @@
   },
   "supabase/functions/whatsapp-config/index.ts": {
    "path": "supabase/functions/whatsapp-config/index.ts",
-   "lines": 133,
+   "lines": 141,
    "rpc": [
     "salvar_whatsapp_config",
     "whatsapp_config_publica"
@@ -396866,7 +397289,7 @@
     {
      "name": "bodySchema",
      "kind": "object",
-     "body": "{ action: z.enum(['status', 'salvar']), empresa_id: uuidPg(), instancia_url: z.string().url().max(500).nullable().optional(), instancia_nome: z.string().max(200).nullable().optional(), api_key: z.string().max(500).optional(), habilitado: z.boolean().optional(), notificar_ponto: z.boolean().optional(), notificar_ferias: z.boolean().optional(), notificar_holerite: z.boolean().optional(), }",
+     "body": "{ action: z.enum(['status', 'salvar']), empresa_id: uuidPg(), instancia_url: z.string().url().max(500).nullable().optional(), instancia_nome: z.string().max(200).nullable().optional(), api_key: z.string().max(500).optional(), habilitado: z.boolean().optional(), notificar_ponto: z.boolean().optional(), notificar_ferias: z.boolean().optional(), notificar_holerite: z.boolean().optional(), // Canal de mensagem ao colaborador: Zapp Web V2 é o padrão; o WhatsApp // pessoal só entra como reserva autorizada (decisão do dono, 14/12/2026). canal_mensagem: z.enum(['zapp', 'evolution', 'auto']).optional(), permitir_whatsapp_pessoal: z.boolean().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -396879,7 +397302,7 @@
   },
   "supabase/functions/whatsapp-send/index.ts": {
    "path": "supabase/functions/whatsapp-send/index.ts",
-   "lines": 140,
+   "lines": 202,
    "tables": [
     {
      "table": "whatsapp_mensagens_logs",
@@ -396887,6 +397310,14 @@
     },
     {
      "table": "whatsapp_templates",
+     "op": "select"
+    },
+    {
+     "table": "times",
+     "op": "select"
+    },
+    {
+     "table": "colaboradores",
      "op": "select"
     }
    ],
@@ -396898,6 +397329,22 @@
      "conteudo",
      "empresa_id",
      "id"
+    ],
+    "times": [
+     "empresa_id",
+     "grupo_key",
+     "id",
+     "nome"
+    ],
+    "colaboradores": [
+     "celular",
+     "email",
+     "email_corporativo",
+     "email_pessoal",
+     "empresa_id",
+     "id",
+     "telefone",
+     "whatsapp"
     ]
    },
    "env": [
@@ -396909,9 +397356,11 @@
     {
      "name": "bodySchema",
      "kind": "object",
-     "body": "{ empresa_id: uuidPg(), telefone: z.string().min(8).max(20), mensagem: z.string().min(1).max(4096).optional(), colaborador_id: uuidPg().optional(), template_id: uuidPg().optional(), }",
+     "body": "{ empresa_id: uuidPg(), telefone: z.string().min(8).max(20).optional(), time_id: uuidPg().optional(), mensagem: z.string().min(1).max(4096).optional(), colaborador_id: uuidPg().optional(), template_id: uuidPg().optional(), }",
      "refines": [
-      "mensagem ou template_id obrigatório"
+      "mensagem ou template_id obrigatório",
+      "telefone ou time_id obrigatório",
+      "informe telefone ou time_id, não os dois"
      ],
      "chain": [
       "refine"
@@ -396940,10 +397389,96 @@
      "kind": "compara"
     }
    ],
-   "side_effects": [
-    "sendWhatsappEvolution"
+   "pagination": [
+    "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/zapp-sync-identidades/index.ts": {
+   "path": "supabase/functions/zapp-sync-identidades/index.ts",
+   "lines": 181,
+   "tables": [
+    {
+     "table": "colaboradores",
+     "op": "select"
+    },
+    {
+     "table": "times",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "colaboradores": [
+     "empresa_id"
+    ],
+    "times": [
+     "empresa_id",
+     "grupo_key",
+     "id",
+     "nome"
+    ]
+   },
+   "rpc": [
+    "get_user_scope_empresas"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "ZAPP_MENSAGENS_SECRET",
+    "ZAPP_MENSAGENS_URL"
+   ],
+   "doc": "Edge `zapp-sync-identidades`: DP -> Zapp Web V2 (`external-send-message`). Por que existe: o Zapp resolve colaborador por e-mail/`collaborator_id` e grupo por `group_key` cadastrada em `external_groups`. Sem esse cadastro o envio responde `nenhum destinatario resolvido` e o RH nao tem como saber dis …",
+   "uses_service_role": true
+  },
+  "supabase/functions/zapp-sync-identidades/payload.test.ts": {
+   "path": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "colaborador ativo vai com id do DP, e-mail e telefone em digitos",
+    "e-mail corporativo tem precedencia sobre o pessoal",
+    "colaborador desligado vai como active=false e nada e apagado",
+    "sem e-mail o colaborador fica fora do lote e e reportado",
+    "telefone invalido nao entra no espelho",
+    "time sem grupo_key nao entra no espelho de grupos",
+    "blocos respeitam o limite de 200 do contrato",
+    "recibo: ok do Zapp conta espelhados; erro vira motivo legivel"
+   ]
+  },
+  "supabase/functions/zapp-sync-identidades/payload.ts": {
+   "path": "supabase/functions/zapp-sync-identidades/payload.ts",
+   "lines": 151,
+   "exports": [
+    "interface ColaboradorOrigem",
+    "interface ColaboradorEspelho",
+    "const MAX_POR_CHAMADA",
+    "function emailDoColaborador",
+    "function estaDesligado",
+    "function montarEspelho",
+    "function montarLote",
+    "function emBlocos",
+    "interface GrupoOrigem",
+    "interface GrupoEspelho",
+    "const PROJETO_NO_ZAPP",
+    "function montarGrupo",
+    "type ResultadoBloco",
+    "function lerRecibo"
+   ],
+   "params": [
+    {
+     "name": "MAX_POR_CHAMADA",
+     "value": "200"
+    },
+    {
+     "name": "PROJETO_NO_ZAPP",
+     "value": "'departamento_pessoal'"
+    }
+   ],
+   "rule_comments": [
+    "* Limite do contrato do Zapp por chamada. */"
+   ],
+   "doc": "Espelho de identidades do DP no Zapp Web V2 (`external-send-message`). O Zapp resolve o destinatario por `email`/`collaborator_id` e o grupo por `group_key`; sem essas chaves cadastradas do lado dele o envio falha com `nenhum destinatario resolvido`. Quem tem o dado e o DP, entao e o DP que empurra: …"
   },
   "supabase/migrations/001_core_tables.sql": {
    "path": "supabase/migrations/001_core_tables.sql",
@@ -404485,10 +405020,37 @@
   }
  },
  "git": {
-  "sha": "f414d2e4451dca0c604060c03b807ee694eddac8",
+  "sha": "a44e94fd87090ec1fa2dd4be1ca4a7255e84d3a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a44e94f",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)",
+    "files": [
+     "deno.lock",
+     "src/components/__tests__/SSTExamesTab.test.tsx",
+     "src/components/integracoes/ConfigPanels.tsx",
+     "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+     "src/components/sst/SSTExamesTab.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/pages/TimesPage.tsx",
+     "src/pages/__tests__/TimesPage-canal-zapp.test.tsx",
+     "src/schemas/tableColumns.ts",
+     "src/services/whatsappService.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/canalWhatsapp.test.ts",
+     "supabase/functions/_shared/canalWhatsapp.ts",
+     "supabase/functions/distribuir-holerites/index.ts",
+     "supabase/functions/whatsapp-config/index.ts",
+     "supabase/functions/whatsapp-send/index.ts",
+     "supabase/functions/zapp-sync-identidades/index.ts",
+     "supabase/functions/zapp-sync-identidades/payload.test.ts",
+     "supabase/functions/zapp-sync-identidades/payload.ts"
+    ]
+   },
    {
     "sha": "f414d2e",
     "date": "2026-12-17",
@@ -404946,20 +405508,6 @@
      "src/utils/__tests__/cursorPagination.test.ts",
      "src/utils/cursorPagination.ts"
     ]
-   },
-   {
-    "sha": "8adf244",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(colaborador): centraliza estado civil numa constante unica (#1674)",
-    "files": [
-     "src/components/colaborador-detalhes/DadosPessoaisTab.tsx",
-     "src/constants/__tests__/estadosCivis.test.ts",
-     "src/constants/estadosCivis.ts",
-     "src/pages/ColaboradorFormPage.tsx",
-     "src/pages/colaboradorFormSchema.ts",
-     "src/schemas/colaborador.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -404982,6 +405530,18 @@
    [
     "supabase/functions/external-db-bridge/validation.ts",
     3
+   ],
+   [
+    "deno.lock",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/schemas/tableColumns.ts",
+    2
    ],
    [
     ".github/workflows/canonical-sql-diag.yml",
@@ -405030,18 +405590,6 @@
    [
     "supabase/functions/tabelas-dominio/index.ts",
     2
-   ],
-   [
-    "src/components/ferias/index.ts",
-    2
-   ],
-   [
-    "src/pages/SegurancaPage.tsx",
-    2
-   ],
-   [
-    ".github/workflows/automation-local.yml",
-    1
    ]
   ]
  }

@@ -558,7 +558,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "admissao_tokens",
@@ -1703,7 +1704,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "admissao_tokens",
@@ -3643,7 +3645,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "adiantamentos_salariais",
@@ -4030,7 +4033,7 @@
    "modulo": "components/integracoes",
    "arquivos": 1,
    "testes": 2,
-   "linhas": 978,
+   "linhas": 1056,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4049,7 +4052,8 @@
     "sincronizar-bitrix",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "ajustes_ponto",
@@ -4700,7 +4704,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "admissao_tokens",
@@ -5792,7 +5797,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "admissao_tokens",
@@ -6539,7 +6545,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "admissao_tokens",
@@ -7209,7 +7216,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "admissao_tokens",
@@ -7531,7 +7539,7 @@
    "modulo": "components/sst",
    "arquivos": 13,
    "testes": 2,
-   "linhas": 2753,
+   "linhas": 2771,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8079,7 +8087,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "admissao_tokens",
@@ -9579,7 +9588,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "adiantamentos_salariais",
@@ -10205,7 +10215,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 6,
    "testes": 5,
-   "linhas": 27573,
+   "linhas": 27586,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10516,7 +10526,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54651,
+   "linhas": 54724,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11078,7 +11088,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "adiantamentos_salariais",
@@ -11815,7 +11826,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 66,
+   "testes": 67,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -11928,7 +11939,7 @@
    "modulo": "schemas",
    "arquivos": 24,
    "testes": 0,
-   "linhas": 6507,
+   "linhas": 6520,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12061,7 +12072,7 @@
    "modulo": "services",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 18392,
+   "linhas": 18458,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12115,7 +12126,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "tabelas": [
     "admissao_tokens",
@@ -12446,7 +12458,8 @@
      "validar-biometria",
      "webpush-key",
      "whatsapp-config",
-     "whatsapp-send"
+     "whatsapp-send",
+     "zapp-sync-identidades"
     ],
     "tabelas": [
      "admissao_tokens",

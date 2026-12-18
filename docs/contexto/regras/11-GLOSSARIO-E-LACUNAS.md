@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f414d2e445` · branch `main` · 2026-12-18 00:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a44e94fd87` · branch `main` · 2026-12-18 01:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `onboarding_kits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `onboarding_tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `onboarding_template_tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| … +534 linhas — lista completa em `context.json` | | | |
+| … +535 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -361,7 +361,7 @@
 | status | valor `comunicado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/desligamentosDerivacoes.ts`<br>`compara:src/components/desligamentos/trilhaDerivacoes.ts` |
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts` |
 | status | valor `aprovado_parcial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/CNABDialog.tsx`<br>`compara:supabase/functions/pix-lote/index.ts` |
-| status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/FolhaESocialSync.tsx`<br>`compara:supabase/functions/distribuir-holerites/index.ts`<br>`compara:supabase/functions/whatsapp-send/index.ts`<br>`escreve:supabase/functions/_shared/outboundDelivery.ts` |
+| status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/FolhaESocialSync.tsx`<br>`compara:supabase/functions/_shared/canalWhatsapp.ts`<br>`compara:supabase/functions/distribuir-holerites/index.ts`<br>`compara:supabase/functions/whatsapp-send/index.ts` |
 | status | valor `healthy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/SystemHealthTab.tsx`<br>`escreve:src/components/settings/SystemHealthTab.tsx` |
 | status | valor `investigacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sst/SSTIncidentesTab.tsx` |
 | status | valor `em_investigacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sst/SSTIncidentesTab.tsx` |
@@ -389,6 +389,7 @@
 | status | valor `CONCLUIDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts`<br>`filtra:src/pages/ProvisoesPage.tsx` |
 | status | valor `PROCESSANDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts` |
 | status | valor `desabilitado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/whatsappService.ts` |
+| status | valor `duplicate` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/canalWhatsapp.ts` |
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/trainingImages/pipeline.ts` |
 | status | valor `ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/consultarCNPJ/index.ts` |
 | status | valor `simulado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enviar-esocial/index.ts` |
@@ -646,8 +647,7 @@
 | segurança | função `trg_medida_contestacao_notify` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_medida_contestacao_notify_after` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_medida_esocial_on_aplicada` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `update_extintor_status_vencimento` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +40 linhas — lista completa em `context.json` | | |
+| … +41 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -9077,6 +9077,7 @@
    "src/hooks/index.ts",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
+   "src/services/whatsappService.ts",
    "src/types/db.ts",
    "src/utils/safeError.ts"
   ],
@@ -10178,6 +10179,11 @@
   "supabase/functions/_shared/authz.ts": [
    "supabase/functions/_shared/contract.ts"
   ],
+  "supabase/functions/_shared/canalWhatsapp.ts": [
+   "supabase/functions/_shared/outboundDelivery.ts",
+   "supabase/functions/_shared/safe-fetch.ts",
+   "supabase/functions/_shared/sanitize.ts"
+  ],
   "supabase/functions/_shared/csrf.ts": [
    "supabase/functions/_shared/contract.ts"
   ],
@@ -10550,6 +10556,7 @@
   ],
   "supabase/functions/distribuir-holerites/index.ts": [
    "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/canalWhatsapp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/idempotency.ts",
@@ -11025,12 +11032,19 @@
   "supabase/functions/whatsapp-send/index.ts": [
    "src/integrations/supabase/types.ts",
    "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/canalWhatsapp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
-   "supabase/functions/_shared/outboundDelivery.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts",
    "supabase/functions/_shared/sentry.ts"
+  ],
+  "supabase/functions/zapp-sync-identidades/index.ts": [
+   "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/safe-fetch.ts",
+   "supabase/functions/_shared/sanitize.ts",
+   "supabase/functions/zapp-sync-identidades/payload.ts"
   ]
  }
 }

@@ -2304,7 +2304,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -2800,7 +2801,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -3711,7 +3713,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -4526,7 +4529,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -5859,7 +5863,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -6757,7 +6762,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -7625,7 +7631,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -8225,7 +8232,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -8823,7 +8831,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -9416,7 +9425,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "comunicados-realtime-${crypto.randomUUID()}",
@@ -10064,7 +10074,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -10992,7 +11003,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -11077,7 +11089,8 @@
     "processar-ponto-offline",
     "upload-certificado",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -11725,7 +11738,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -12321,7 +12335,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -13486,7 +13501,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -14262,7 +14278,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -15767,7 +15784,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -16360,7 +16378,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -17112,7 +17131,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -17703,7 +17723,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -19266,7 +19287,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -20485,7 +20507,8 @@
     "sincronizar-bitrix",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -21308,7 +21331,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -22096,7 +22120,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -22700,7 +22725,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -23444,7 +23470,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -24181,7 +24208,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -25219,7 +25247,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -25954,7 +25983,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -26580,7 +26610,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -27208,7 +27239,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "audit-changes-${crypto.randomUUID()}",
@@ -28156,7 +28188,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -28753,7 +28786,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -29761,7 +29795,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -30542,7 +30577,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -31318,7 +31354,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -31911,7 +31948,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -32663,7 +32701,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -33261,7 +33300,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -33870,7 +33910,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -34608,7 +34649,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -35270,7 +35312,8 @@
     "validar-biometria",
     "webpush-key",
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"

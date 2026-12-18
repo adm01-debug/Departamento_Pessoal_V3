@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f414d2e445` · branch `main` · 2026-12-18 00:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a44e94fd87` · branch `main` · 2026-12-18 01:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4664 linhas — lista completa em `context.json` | | |
+| … +4666 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1575,6 +1575,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `divergente_em_revisao` | compara | `src/components/premiacoes/PagamentosTabela.tsx`<br>`src/components/premiacoes/pagamentosComum.ts` |
 | `status` | `done` | escreve | `supabase/functions/training-image-dispatch/index.ts` |
 | `status` | `duplicado` | compara | `src/pages/ImportacaoPage.tsx` |
+| `status` | `duplicate` | compara | `supabase/functions/_shared/canalWhatsapp.ts` |
 | `status` | `efetivado` | compara | `src/hooks/useProximosEventos.ts` |
 | `status` | `em_analise` | compara, escreve | `src/components/dashboard/AnalyticsSection.tsx`<br>`src/components/dashboard/analytics/PendenciasDetailDialog.tsx`<br>`src/components/ferias/CalendarioFerias.tsx`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/FeriasPage.tsx`<br>… +1 |
 | `status` | `em_andamento` | compara, escreve | `src/components/avaliacao/nineBoxMock.ts`<br>`src/components/desligamentos/DesligamentoKPIs.tsx`<br>`src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/hooks/useAdmissaoWorkflow.ts`<br>`src/mocks/colaboradoresMock.ts`<br>… +5 |
@@ -1596,7 +1597,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `excluido` | compara, escreve | `src/pages/PlanosSaudePage.tsx`<br>`src/services/tabelas/beneficiosService.ts` |
 | `status` | `expirado` | compara | `src/hooks/useAssinaturas.ts` |
 | `status` | `fail` | compara, escreve | `src/pages/AdminDiagnosticoMigracaoPage.tsx` |
-| `status` | `failed` | compara, escreve | `supabase/functions/_shared/idempotency.ts`<br>`supabase/functions/_shared/outboundDelivery.ts`<br>`supabase/functions/_shared/trainingImages/estadoCapa.ts`<br>`supabase/functions/_shared/trainingImages/supabaseDeps.ts`<br>`supabase/functions/whatsapp-send/index.ts` |
+| `status` | `failed` | compara, escreve | `supabase/functions/_shared/canalWhatsapp.ts`<br>`supabase/functions/_shared/idempotency.ts`<br>`supabase/functions/_shared/outboundDelivery.ts`<br>`supabase/functions/_shared/trainingImages/estadoCapa.ts`<br>`supabase/functions/_shared/trainingImages/supabaseDeps.ts`<br>… +1 |
 | `status` | `falha` | compara, escreve | `src/components/admissoes/auditoriaDerivacoes.ts`<br>`supabase/functions/processar-agendamentos/filaNotificacoes.ts` |
 | `status` | `falhou` | compara, filtra | `src/components/folha/DistribuirHoleritesButton.tsx`<br>`supabase/functions/distribuir-holerites/index.ts`<br>`supabase/functions/distribuir-holerites/retentativa.ts` |
 | `status` | `fechada` | compara, escreve, filtra | `src/components/recrutamento/vagasComum.ts`<br>`src/services/folhaPagamentoService.ts`<br>`supabase/functions/fechar-folha/index.ts`<br>`supabase/functions/gerar-guias/baseDarf.ts`<br>`supabase/functions/reabrir-folha/index.ts` |
@@ -1664,7 +1665,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `sem_colaboradores` | compara, escreve | `src/components/dashboard/analytics/AlertasPreditivosWidget.tsx`<br>`src/hooks/useAlertasPreditivos.ts`<br>`supabase/functions/alertas-preditivos/index.ts` |
 | `status` | `sem_gestor` | compara | `src/components/avaliacao/aprovacaoGestor.ts` |
 | `status` | `sem_registro` | compara, escreve | `supabase/functions/processar-ponto/index.ts` |
-| `status` | `sent` | compara, escreve | `src/components/folha/FolhaESocialSync.tsx`<br>`supabase/functions/_shared/outboundDelivery.ts`<br>`supabase/functions/distribuir-holerites/index.ts`<br>`supabase/functions/whatsapp-send/index.ts` |
+| `status` | `sent` | compara, escreve | `src/components/folha/FolhaESocialSync.tsx`<br>`supabase/functions/_shared/canalWhatsapp.ts`<br>`supabase/functions/_shared/outboundDelivery.ts`<br>`supabase/functions/distribuir-holerites/index.ts`<br>`supabase/functions/whatsapp-send/index.ts` |
 | `status` | `simulado` | escreve | `supabase/functions/enviar-esocial/index.ts` |
 | `status` | `skipped` | compara, escreve | `supabase/functions/processar-agendamentos/index.ts`<br>`supabase/functions/processar-agendamentos/scheduleContract.ts` |
 | `status` | `slow` | compara, escreve | `src/components/admin/HealthTrendCard.tsx`<br>`src/components/dashboard/SystemStatusCard.tsx`<br>`src/components/layout/Header.tsx`<br>`src/hooks/useSystemHealthHistory.ts`<br>`src/pages/AdminDiagnosticoMigracaoPage.tsx`<br>… +1 |
@@ -1730,8 +1731,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `13` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `13_salario` | escreve | `supabase/functions/calcular-provisoes/index.ts` |
 | `tipo` | `4x2` | escreve | `src/mocks/layoutMock/dados.ts` |
-| `tipo` | `5x2` | escreve | `src/mocks/layoutMock/dados.ts` |
-| … +312 linhas — lista completa em `context.json` | | | |
+| … +313 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2037,7 +2037,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DocFileKind | pdf \| image \| word \| excel \| archive \| unknown | `src/utils/documentFileType.ts` |
 | SignedFileType | application/pdf \| image/jpeg \| image/png \| image/webp \| image/heic \| application/x-pkcs12 | `src/utils/fileSignature.ts` |
 | PeriodoGeo | hoje \| 7d \| 30d \| personalizado | `src/utils/pontoGeofencing.ts` |
-| … +33 linhas — lista completa em `context.json` | | |
+| … +34 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2681,13 +2681,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **bodySchema** (`supabase/functions/whatsapp-config/index.ts`, z.object):
   ```ts
-  { action: z.enum(['status', 'salvar']), empresa_id: uuidPg(), instancia_url: z.string().url().max(500).nullable().optional(), instancia_nome: z.string().max(200).nullable().optional(), api_key: z.string().max(500).optional(), habilitado: z.boolean().optional(), notificar_ponto: z.boolean().optional(), notificar_ferias: z.boolean().optional(), notificar_holerite: z.boolean().optional(), }
+  { action: z.enum(['status', 'salvar']), empresa_id: uuidPg(), instancia_url: z.string().url().max(500).nullable().optional(), instancia_nome: z.string().max(200).nullable().optional(), api_key: z.string().max(500).optional(), habilitado: z.boolean().optional(), notificar_ponto: z.boolean().optional(), notificar_ferias: z.boolean().optional(), notificar_holerite: z.boolean().optional(), // Canal de mensagem ao colaborador: Zapp Web V2 é o padrão; o WhatsApp // pessoal só entra como reserva autorizada (decisão do dono, 14/12/2026). canal_mensagem: z.enum(['zapp', 'evolution', 'auto']).optional(), permitir_whatsapp_pessoal: z.boolean().optional(), }
   ```
 - **bodySchema** (`supabase/functions/whatsapp-send/index.ts`, z.object, encadeia refine):
   ```ts
-  { empresa_id: uuidPg(), telefone: z.string().min(8).max(20), mensagem: z.string().min(1).max(4096).optional(), colaborador_id: uuidPg().optional(), template_id: uuidPg().optional(), }
+  { empresa_id: uuidPg(), telefone: z.string().min(8).max(20).optional(), time_id: uuidPg().optional(), mensagem: z.string().min(1).max(4096).optional(), colaborador_id: uuidPg().optional(), template_id: uuidPg().optional(), }
   ```
-  - Regras cruzadas (refine): “mensagem ou template_id obrigatório”
+  - Regras cruzadas (refine): “mensagem ou template_id obrigatório” · “telefone ou time_id obrigatório” · “informe telefone ou time_id, não os dois”
 
 ### F.2 react-hook-form (register/rules)
 
@@ -4563,6 +4563,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   let removed = 0; for (const key of cache.keys()) { if (key === keyOrPrefix || key.startsWith(`${keyOrPrefix}:`)) { cache.delete(key); removed++; } } return removed;
   ```
+- **canalValido(valor: unknown)** — `supabase/functions/_shared/canalWhatsapp.ts`
+  ```
+  return typeof valor === 'string' && (CANAIS as readonly string[]).includes(valor) ? (valor as CanalMensagem) : 'auto';
+  ```
 - **createValidationErrorResponse(zodError: z.ZodError, req?: Request)** — `supabase/functions/_shared/contract.ts`
   ```
   const fields = zodError.errors.map((err) => ({ field: err.path.join('.'), message: err.message, })); return createErrorResponse( 'Erro de validação nos dados fornecidos', 422, 'VALIDATION_ERROR', fields, req, );
@@ -5392,7 +5396,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ESCALA_TRIAGEM_INICIAL` | `0.65` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +459 linhas — lista completa em `context.json` | | |
+| … +461 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5786,6 +5790,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1 | `supabase/functions/reabrir-folha/index.ts` |
 | 1 | `supabase/functions/sincronizar-bitrix/index.ts` |
 | 1 | `supabase/functions/upload-certificado/duplicata.ts` |
+| 1 | `supabase/functions/whatsapp-send/index.ts` |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -6062,6 +6067,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Erro ao salvar configuração | `src/components/integracoes/ConfigPanels.tsx` |
 | Preencha código do banco, agência, conta, dígito da conta e convênio. | `src/components/integracoes/ConfigPanels.tsx` |
 | Selecione uma empresa para sincronizar. | `src/components/integracoes/ConfigPanels.tsx` |
+| Sincronizacao parcial: ${r.falhas.slice(0, 2).join( | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook deve usar https. | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook inválida. | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook não pode apontar para host local. | `src/components/integracoes/ConfigPanels.tsx` |
@@ -6090,8 +6096,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | >             {erro}             <Button size= | `src/components/ponto/EspelhosPapelPanel.tsx` |
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAEJDialog.tsx` |
 | Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
-| Informe o período completo | `src/components/ponto/GerarAEJDialog.tsx` |
-| … +921 linhas — lista completa em `context.json` | |
+| … +922 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6178,7 +6183,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12909 testes em 1137 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12933 testes em 1140 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6309,6 +6314,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `scripts/autofix/regras/dados.test.mjs` | 21 | tokenizador: comentário de bloco aninhado e dollar-quote aninhado · tokenizador: em E · CREATE POLICY  · DO que só VERIFICA (cita pg_class e  … |
 | `src/components/__tests__/FeriasForm.test.tsx` | 21 | FeriasForm · mostra a estimativa do c\u00e1lculo em tempo real com o mesmo motor do envio · sem sal\u00e1rio base cadastrado n\u00e3o exibe estimativa · não renderiza quando fechado … |
 | `src/components/__tests__/PontoClockRegister.test.tsx` | 21 | PontoClockRegister · renders Registrar Ponto title · renders Entrada button · renders Saída Almoço button … |
+| `src/components/integracoes/__tests__/ConfigPanels.test.tsx` | 21 | CnabConfigPanel · Salvar Configurações grava os dados editados e invalida a configuração · não salva sem os campos obrigatórios · Salvar Configurações fica desabilitado enquanto a config carrega … |
 | `src/components/recrutamento/__tests__/desempenhoVagasModal.test.tsx` | 21 | filtros da tabela de desempenho · busca por vaga, departamento e situação, sem acento e sem caixa · recorta por situação e ordena pelas quatro opções · só considera filtro ativo o que sai do padrão … |
 | `src/components/treinamentos/__tests__/turmasDerivacoes.test.ts` | 21 | turmasDerivacoes — datas · lê YYYY-MM-DD no fuso local sem recuar um dia · expõe horário apenas quando o timestamp tem hora · inicia a semana na segunda-feira e formata o intervalo … |
 | `src/pages/__tests__/OrganogramaPage.test.tsx` | 21 | OrganogramaPage · shows a loading spinner while data is loading · shows the sync error state and allows retry · shows the empty state when there is no structure … |
@@ -6338,7 +6344,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
 | `src/components/__tests__/PendenciasAprovacao.test.tsx` | 19 | fila de aprovação — controles padronizados por vínculo · registro REAL com vínculo provado: Ver, Devolver e Aprovar habilitados (nesta ordem) · registro REAL SEM o vínculo: os controles continuam VISÍVEIS, porém desabilitados · registro REAL com vínculo não avaliável ( … |
 | `src/components/horas-extras/__tests__/HistoricoSolicitacoes.test.tsx` | 19 | AprovacoesPendentes · mostra quem pediu, o que pediu e o selo de status · conta as solicitações no cabeçalho da fila · mostra o PERÍODO no cabeçalho da seção e devolve a escolha à página … |
-| `src/components/integracoes/__tests__/ConfigPanels.test.tsx` | 19 | CnabConfigPanel · Salvar Configurações grava os dados editados e invalida a configuração · não salva sem os campos obrigatórios · Salvar Configurações fica desabilitado enquanto a config carrega … |
 | `src/components/recrutamento/__tests__/analyticsComum.test.ts` | 19 | analyticsComum · usa a movimentação mais recente da base como referência · monta o funil com volume e retenção sobre a entrada · calcula a conversão entre etapas consecutivas … |
 | `src/components/treinamentos/__tests__/TrainingCover.test.tsx` | 19 | TrainingCover — imagem real · exibe a URL válida com enquadramento cover e overlays de CSS · URL indisponível cai no fallback e não deixa a capa vazia · não usa URL externa quando não recebe imagem … |
 | `src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx` | 19 | AdminManutencaoObservabilidadePage — observabilidade · mostra advisor com severidade e o que fazer · o gatilho rls_auto_enable é apresentado pelo efeito, não como botão · mostra as consultas lentas com média e cache … |
@@ -6482,7 +6487,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/ColaboradorDocuments.test.tsx` | 12 | ColaboradorDocuments · renders Gestão de Documentos Digitais heading · renders Novo Documento button · renders Adicionar Novo Documento dialog title … |
 | `src/components/__tests__/DesligamentoStatusBadge.test.tsx` | 12 | StatusBadge · renders Pendente for pendente status · renders Em Andamento for em_andamento status · renders Concluído for concluido status … |
 | `src/components/__tests__/ESocialPagamentosAndSST.test.tsx` | 12 | S1210Pagamentos · renders Rendimentos Pagos label · renders payment dates · renders perApur for competência … |
-| … +837 linhas — lista completa em `context.json` | | |
+| … +840 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6542,13 +6547,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invoke(` | `src/services/pushNotificationService.ts` |
 | `invoke(` | `src/services/rescisaoService.ts` |
 | `invoke(` | `src/services/whatsappService.ts` |
+| `sendWhatsappEvolution` | `supabase/functions/_shared/canalWhatsapp.ts` |
 | `sendEmail` | `supabase/functions/_shared/outboundDelivery.ts` |
 | `sendWhatsappEvolution` | `supabase/functions/_shared/outboundDelivery.ts` |
 | `sendEmail` | `supabase/functions/distribuir-holerites/index.ts` |
-| `sendWhatsappEvolution` | `supabase/functions/distribuir-holerites/index.ts` |
 | `sendEmail` | `supabase/functions/enviar-email-admissao/index.ts` |
 | `sendEmail` | `supabase/functions/processar-agendamentos/filaNotificacoes.ts` |
-| `sendWhatsappEvolution` | `supabase/functions/whatsapp-send/index.ts` |
 | `notify_admins` | `supabase/migrations/20251231131249_a44794d3-9ff9-45af-bdf9-68bc1af6d101.sql` |
 | `notify_user_on_approval` | `supabase/migrations/20251231131249_a44794d3-9ff9-45af-bdf9-68bc1af6d101.sql` |
 | `notify_user_on_rejection` | `supabase/migrations/20251231131249_a44794d3-9ff9-45af-bdf9-68bc1af6d101.sql` |
@@ -6860,4 +6864,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | partir de qualquer tela (formulário de feedback, ações de status, validação | `src/components/avaliacao/escritaOperacional.ts` |
 | • não decide permissão (papel/empresa são validados no banco); | `src/components/avaliacao/escritaOperacional.ts` |
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
-| … +1501 linhas — lista completa em `context.json` | |
+| … +1503 linhas — lista completa em `context.json` | |

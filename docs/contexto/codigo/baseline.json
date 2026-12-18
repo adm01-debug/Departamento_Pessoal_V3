@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f414d2e4451dca0c604060c03b807ee694eddac8",
+  "commit": "a44e94fd87090ec1fa2dd4be1ca4a7255e84d3a2",
   "branch": "main",
-  "data_commit": "2026-12-17T21:33:36-03:00",
+  "data_commit": "2026-12-18T00:58:11Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a44e94f",
+    "data": "2026-12-18",
+    "assunto": "feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)"
+   },
    {
     "sha": "f414d2e",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "4916f1e",
     "data": "2026-12-17",
     "assunto": "chore(auditoria): laudo das capacidades do banco sem tela (#1687)"
-   },
-   {
-    "sha": "3aaeb6b",
-    "data": "2026-12-17",
-    "assunto": "docs(auditoria): laudo do estado real do banco para as 20 migrations pendentes (#1680)"
    }
   ],
-  "arquivos_mudados_7d": 629,
+  "arquivos_mudados_7d": 643,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 107
+    "mudancas": 109
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 106
+    "mudancas": 102
    },
    {
     "pasta": "src/components/avaliacao",
@@ -161,15 +161,15 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 89
+    "mudancas": 80
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 82
+    "mudancas": 80
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 77
+    "mudancas": 78
    },
    {
     "pasta": "src/components/recrutamento",
@@ -185,15 +185,15 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 42
+    "mudancas": 41
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "arquivo": "package.json",
@@ -226,6 +226,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
     "mudancas": 8
    },
@@ -246,7 +250,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 7
    },
    {
@@ -254,15 +262,11 @@
     "mudancas": 6
    },
    {
+    "arquivo": "deno.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 6
    },
    {
@@ -290,10 +294,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": "deno.lock",
-    "mudancas": 5
-   },
-   {
     "arquivo": "infra/github/action-pins.json",
     "mudancas": 5
    }
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5390,
-  "arquivos_codigo": 3036,
-  "linhas_codigo": 584341,
+  "arquivos_total": 5396,
+  "arquivos_codigo": 3042,
+  "linhas_codigo": 585694,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -324,11 +324,11 @@
   "modulos": 100,
   "componentes": 763,
   "hooks": 157,
-  "edge_functions": 78,
+  "edge_functions": 79,
   "tabelas": 454,
   "migrations": 1568,
   "cron_jobs": 44,
-  "testes": 1187,
+  "testes": 1190,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 454
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1323,
-   "linhas": 255104
+   "linhas": 255274
   },
   "src/constants": {
    "arquivos": 11,
@@ -1348,7 +1348,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28303
+   "linhas": 28316
   },
   "src/lib": {
    "arquivos": 47,
@@ -1363,8 +1363,8 @@
    "linhas": 10297
   },
   "src/pages": {
-   "arquivos": 188,
-   "linhas": 64943
+   "arquivos": 189,
+   "linhas": 65092
   },
   "src/providers": {
    "arquivos": 6,
@@ -1372,11 +1372,11 @@
   },
   "src/schemas": {
    "arquivos": 43,
-   "linhas": 10602
+   "linhas": 10615
   },
   "src/services": {
    "arquivos": 242,
-   "linhas": 50925
+   "linhas": 50991
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1403,8 +1403,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 343,
-   "linhas": 43976
+   "arquivos": 348,
+   "linhas": 44918
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1438,11 +1438,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26805
+   "linhas": 26818
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4462
+   "linhas": 4475
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1517,6 +1517,10 @@
    "linhas": 1057
   },
   {
+   "arquivo": "src/components/integracoes/ConfigPanels.tsx",
+   "linhas": 1056
+  },
+  {
    "arquivo": "src/components/avaliacao/nineBoxConsolidacao.ts",
    "linhas": 1044
   },
@@ -1531,10 +1535,6 @@
   {
    "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
    "linhas": 1013
-  },
-  {
-   "arquivo": "scripts/graphify-local.mjs",
-   "linhas": 997
   }
  ],
  "qualidade": {
@@ -1865,13 +1865,11 @@
    "recrutamento_testes",
    "rubricas_folha",
    "sindicatos",
-   "times",
    "treinamento_certificados",
    "treinamento_instancias",
    "treinamentos",
    "trilhas_aprendizado",
    "turnos",
-   "whatsapp_config",
    "workflows_execucoes"
   ],
   "rpcs_sem_definicao": [

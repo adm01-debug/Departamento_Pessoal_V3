@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1187,
+ "total": 1190,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1137
+  "unit": 1140
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 967
+   "arquivos": 968
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 152
+   "arquivos": 154
   },
   {
    "padrao": "e2e/",
@@ -4253,11 +4253,11 @@
   {
    "arquivo": "src/components/__tests__/SSTExamesTab.test.tsx",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 126,
    "testa": [
     "src/components/sst/SSTExamesTab.tsx"
    ],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "src/components/__tests__/SSTIncidentesTab.test.tsx",
@@ -4976,11 +4976,11 @@
   {
    "arquivo": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
    "tipo": "unit",
-   "linhas": 366,
+   "linhas": 399,
    "testa": [
     "src/components/integracoes/ConfigPanels.tsx"
    ],
-   "casos": 16
+   "casos": 18
   },
   {
    "arquivo": "src/components/integracoes/__tests__/webhook-selo-086.test.tsx",
@@ -8149,6 +8149,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/pages/__tests__/TimesPage-canal-zapp.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/pages/TimesPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/__tests__/UsuariosPage.test.tsx",
    "tipo": "unit",
    "linhas": 166,
@@ -10058,6 +10067,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/_shared/canalWhatsapp.test.ts",
+   "tipo": "unit",
+   "linhas": 158,
+   "testa": [
+    "supabase/functions/_shared/canalWhatsapp.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/_shared/circuitBreaker.test.ts",
    "tipo": "unit",
    "linhas": 137,
@@ -10990,6 +11008,15 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "supabase/functions/zapp-sync-identidades/payload.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/tests/ferias_embed.test.ts",
    "tipo": "unit",
    "linhas": 79,
@@ -11821,6 +11848,7 @@
   "src/pages/RedefinirSenhaPage.tsx": 1,
   "src/pages/SegurancaPage.tsx": 1,
   "src/pages/SegurosVidaPage.tsx": 1,
+  "src/pages/TimesPage.tsx": 1,
   "src/pages/UsuariosPage.tsx": 3,
   "src/pages/ValesPage.tsx": 1,
   "src/pages/adminCatEdicao.ts": 1,
@@ -12002,6 +12030,7 @@
   "supabase/functions/_shared/arquivoPeriodo.ts": 1,
   "supabase/functions/_shared/authz.ts": 1,
   "supabase/functions/_shared/bigint-arredondamento.ts": 1,
+  "supabase/functions/_shared/canalWhatsapp.ts": 1,
   "supabase/functions/_shared/circuitBreaker.ts": 2,
   "supabase/functions/_shared/clientIp.ts": 1,
   "supabase/functions/_shared/contract.ts": 2,
@@ -12102,7 +12131,8 @@
   "supabase/functions/upload-certificado/certParser.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1,
   "supabase/functions/upload-certificado/duplicata.ts": 1,
-  "supabase/functions/validar-biometria/decisaoBiometria.ts": 1
+  "supabase/functions/validar-biometria/decisaoBiometria.ts": 1,
+  "supabase/functions/zapp-sync-identidades/payload.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -12163,7 +12193,6 @@
    "src/pages/RubricasPage.tsx",
    "src/pages/SSTPage.tsx",
    "src/pages/SindicatosPage.tsx",
-   "src/pages/TimesPage.tsx",
    "src/pages/TreinamentosPage.tsx",
    "src/pages/TurnosPage.tsx",
    "src/pages/VerificarContratoPage.tsx",

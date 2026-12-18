@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2712)",
+   "TypeScript (2718)",
    "SQL (1648)",
    "Markdown (454)",
    "JavaScript (316)",
@@ -1877,7 +1877,9 @@
    "TURNSTILE_SECRET_KEY",
    "WEBHOOK_DISPATCH_KEY",
    "WEBHOOK_REQUIRE_TIMESTAMP",
-   "WEBHOOK_SECRET"
+   "WEBHOOK_SECRET",
+   "ZAPP_MENSAGENS_SECRET",
+   "ZAPP_MENSAGENS_URL"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -2395,7 +2397,8 @@
    "VITE_SENTRY_RELEASE",
    "WEBHOOK_DISPATCH_KEY",
    "WEBHOOK_REQUIRE_TIMESTAMP",
-   "WEBHOOK_SECRET"
+   "WEBHOOK_SECRET",
+   "ZAPP_MENSAGENS_SECRET"
   ],
   "webhooks_recebidos": [
    "admissao-publica",

@@ -16036,7 +16036,9 @@
     "processar-ponto-offline",
     "relatorio",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "triggers": [
     "audit_colaboradores",
@@ -60695,19 +60697,21 @@
     "departamento_id": "string | null",
     "descricao": "string | null",
     "empresa_id": "string",
+    "grupo_key": "string | null",
     "id": "string",
     "lider_id": "string | null",
     "nome": "string",
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "grupo_key"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 4,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "whatsapp-send",
+    "zapp-sync-identidades"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -65997,6 +66001,7 @@
    "colunas_types": {
     "api_key": "string | null",
     "api_key_encrypted": "string | null",
+    "canal_mensagem": "string",
     "created_at": "string",
     "empresa_id": "string",
     "id": "string",
@@ -66005,14 +66010,12 @@
     "notificar_ferias": "boolean | null",
     "notificar_holerite": "boolean | null",
     "notificar_ponto": "boolean | null",
+    "permitir_whatsapp_pessoal": "boolean",
     "status": "string | null",
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "canal_mensagem",
-     "permitir_whatsapp_pessoal"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -67309,6 +67312,11 @@
    "nome": "get_user_roles",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "get_user_scope_empresas",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "has_role",

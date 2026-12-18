@@ -513,7 +513,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 26805,
+   "linhas": 26818,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2346,7 +2346,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4462,
+   "linhas": 4475,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6321,7 +6321,7 @@
     "whatsappService"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 249,
    "tabelas": [
     "whatsapp_config",
     "whatsapp_mensagens_logs",
@@ -6332,16 +6332,18 @@
    ],
    "edges": [
     "whatsapp-config",
-    "whatsapp-send"
+    "whatsapp-send",
+    "zapp-sync-identidades"
    ],
    "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/integracoes",
+    "pages",
     "services"
    ],
    "coberto_por_testes": 1,

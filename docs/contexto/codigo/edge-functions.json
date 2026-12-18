@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 78,
+ "total": 79,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
@@ -30,6 +30,8 @@
   "supabase/functions/_shared/bigint-arredondamento.test.ts",
   "supabase/functions/_shared/bigint-arredondamento.ts",
   "supabase/functions/_shared/cache.ts",
+  "supabase/functions/_shared/canalWhatsapp.test.ts",
+  "supabase/functions/_shared/canalWhatsapp.ts",
   "supabase/functions/_shared/circuitBreaker.test.ts",
   "supabase/functions/_shared/circuitBreaker.ts",
   "supabase/functions/_shared/clientIp.test.ts",
@@ -1243,7 +1245,7 @@
    "nome": "distribuir-holerites",
    "entrada": "supabase/functions/distribuir-holerites/index.ts",
    "arquivos": 5,
-   "linhas": 599,
+   "linhas": 605,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1264,6 +1266,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "canalWhatsapp.ts",
     "contract.ts",
     "csrf.ts",
     "idempotency.ts",
@@ -3202,7 +3205,7 @@
    "nome": "whatsapp-config",
    "entrada": "supabase/functions/whatsapp-config/index.ts",
    "arquivos": 1,
-   "linhas": 133,
+   "linhas": 141,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3241,12 +3244,14 @@
    "nome": "whatsapp-send",
    "entrada": "supabase/functions/whatsapp-send/index.ts",
    "arquivos": 1,
-   "linhas": 140,
+   "linhas": 202,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "colaboradores",
+    "times",
     "whatsapp_mensagens_logs",
     "whatsapp_templates"
    ],
@@ -3261,10 +3266,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "canalWhatsapp.ts",
     "common.ts",
     "contract.ts",
     "csrf.ts",
-    "outboundDelivery.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -3275,6 +3280,46 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "zapp-sync-identidades",
+   "entrada": "supabase/functions/zapp-sync-identidades/index.ts",
+   "arquivos": 2,
+   "linhas": 332,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "colaboradores",
+    "times"
+   ],
+   "rpcs": [
+    "get_user_scope_empresas"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "ZAPP_MENSAGENS_SECRET",
+    "ZAPP_MENSAGENS_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "authz.ts",
+    "contract.ts",
+    "safe-fetch.ts",
+    "sanitize.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/services/whatsappService.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   }
  ],
  "chamadas_sem_pasta": []
