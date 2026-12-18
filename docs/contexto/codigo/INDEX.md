@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a44e94fd87090ec1fa2dd4be1ca4a7255e84d3a2` (2026-12-18T00:58:11Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `13734841d2e67b6e98fa3ec7a114d67eef653642` (2026-12-17T23:55:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2718), SQL (1648), Markdown (454), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
+- linguagens: TypeScript (2720), SQL (1648), Markdown (454), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5396 |
-| arquivos_codigo | 3042 |
-| linhas_codigo | 585694 |
+| arquivos_total | 5398 |
+| arquivos_codigo | 3044 |
+| linhas_codigo | 585880 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 454 |
 | migrations | 1568 |
 | cron_jobs | 44 |
-| testes | 1190 |
+| testes | 1191 |
 | workflows | 22 |
 | scripts | 306 |
 | docs_md | 454 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (638), src/pages (117), src/contexts (3)
 - hooks: src/hooks (136), src/components (10), src/contexts (4)
 - servicos_logica: src/services (115), src/utils (46), src/schemas (30)
-- testes: co-localizado (__tests__) (968), co-localizado (*.test) (154), e2e/ (38)
+- testes: co-localizado (__tests__) (969), co-localizado (*.test) (154), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -85,7 +85,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/esocial | 0 | 0 | 22 | 5 | 4 | 10 |
 | components/exames | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/ferias | 0 | 0 | 22 | 21 | 37 | 96 |
-| components/folha | 0 | 0 | 23 | 150 | 47 | 150 |
+| components/folha | 0 | 0 | 24 | 150 | 47 | 150 |
 | components/forms | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/horas-extras | 0 | 0 | 10 | 1 | 0 | 0 |
 | components/layout | 0 | 1 | 15 | 17 | 34 | 8 |
@@ -430,14 +430,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36850 nós · 83397 arestas · 3383 comunidades · grafo do commit `a44e94fd`
-- comunidades maiores: ref_node_fs (514), useEmpresas (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), lucide-react (489), button.tsx (470), client.ts (408), vitest (408), react (366), cn (335), contract.ts (311), analyticsComum.ts (302)
+- 36857 nós · 83414 arestas · 3470 comunidades · grafo do commit `13734841`
+- comunidades maiores: canonical_schema.sql (502), @tanstack/react-query (497), 20260831_corrected_public.sql (492), client.ts (484), button.tsx (476), vitest (411), ref_node_fs (409), cn (356), lucide-react (356), contract.ts (298), AvaliacaoPage.tsx (252), PontoPage.tsx (244)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (54)
-- docs/qa/05-PROGRESSO.md (52)
+- docs/qa/05-PROGRESSO.md (51)
 - package.json (20)
 - scripts/automation.config.json (15)
 - .github/workflows/ci.yml (14)
@@ -712,6 +712,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `1373484` feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)
 - 2026-12-18 `a44e94f` feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)
 - 2026-12-17 `f414d2e` chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)
 - 2026-12-17 `2f26d7c` fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)
@@ -726,7 +727,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `5722662` infra(banco): junta dezesseis PRs de banco e aplica as dezessete migrations pendentes na ordem (#1648)
 - 2026-12-17 `078d091` docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1660)
 - 2026-12-17 `0aea229` test(e2e): cobre a aba Trabalho & Hierarquia no app logado (#1718)
-- 2026-12-17 `bd10468` fix: monitoramento do ponto passa a registrar de verdade, em vez de ser negado pela RLS (#1703)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

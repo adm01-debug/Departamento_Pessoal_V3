@@ -3130,6 +3130,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/folha/FolhaValidationAlerts.tsx": [
+   "src/components/folha/variacaoProventos.ts",
    "src/components/ui/card.tsx",
    "src/lib/utils.ts"
   ],
@@ -8207,6 +8208,7 @@
    "src/components/folha/LancamentosDialog.tsx",
    "src/components/folha/ReabrirFolhaDialog.tsx",
    "src/components/folha/index.ts",
+   "src/components/folha/variacaoProventos.ts",
    "src/components/layout/index.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",

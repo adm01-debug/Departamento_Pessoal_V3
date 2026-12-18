@@ -22,7 +22,7 @@
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (968)",
+   "co-localizado (__tests__) (969)",
    "co-localizado (*.test) (154)",
    "e2e/ (38)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)",
    "feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)",
    "chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)",
    "fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)",
-   "fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)",
-   "fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)"
+   "fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

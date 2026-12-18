@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a44e94fd87` · branch `main` · 2026-12-18 01:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13734841d2` · branch `main` · 2026-12-18 03:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1600,7 +1600,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `failed` | compara, escreve | `supabase/functions/_shared/canalWhatsapp.ts`<br>`supabase/functions/_shared/idempotency.ts`<br>`supabase/functions/_shared/outboundDelivery.ts`<br>`supabase/functions/_shared/trainingImages/estadoCapa.ts`<br>`supabase/functions/_shared/trainingImages/supabaseDeps.ts`<br>… +1 |
 | `status` | `falha` | compara, escreve | `src/components/admissoes/auditoriaDerivacoes.ts`<br>`supabase/functions/processar-agendamentos/filaNotificacoes.ts` |
 | `status` | `falhou` | compara, filtra | `src/components/folha/DistribuirHoleritesButton.tsx`<br>`supabase/functions/distribuir-holerites/index.ts`<br>`supabase/functions/distribuir-holerites/retentativa.ts` |
-| `status` | `fechada` | compara, escreve, filtra | `src/components/recrutamento/vagasComum.ts`<br>`src/services/folhaPagamentoService.ts`<br>`supabase/functions/fechar-folha/index.ts`<br>`supabase/functions/gerar-guias/baseDarf.ts`<br>`supabase/functions/reabrir-folha/index.ts` |
+| `status` | `fechada` | compara, escreve, filtra | `src/components/recrutamento/vagasComum.ts`<br>`src/pages/FolhaPagamentoPage.tsx`<br>`src/services/folhaPagamentoService.ts`<br>`supabase/functions/fechar-folha/index.ts`<br>`supabase/functions/gerar-guias/baseDarf.ts`<br>… +1 |
 | `status` | `fechado` | escreve | `src/services/batidasPontoService.ts`<br>`src/services/tabelas/pontoService.ts` |
 | `status` | `ferias` | compara, escreve | `src/mocks/colaboradoresMock.ts`<br>`supabase/functions/metricas/index.ts` |
 | `status` | `finalizado` | compara, escreve | `src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/desligamentos/DesligamentoKPIs.tsx`<br>`src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/components/desligamentos/trilhaDerivacoes.ts`<br>`src/components/folha/CNABDialog.tsx`<br>… +4 |
@@ -5288,6 +5288,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `LOTE_CALENDARIO` | `200` | `src/components/ferias/CalendarioFerias.tsx` |
 | `LIMITE_CALENDARIO` | `10` | `src/components/ferias/CalendarioFerias.tsx` |
 | `SLA_ALERT_THRESHOLD` | `80` | `src/components/ferias/FeriasReconciliacaoHistoricoCard.tsx` |
+| `LIMITE_VARIACAO_PROVENTOS` | `0.3` | `src/components/folha/variacaoProventos.ts` |
+| `COMPETENCIAS_COMPARADAS` | `3` | `src/components/folha/variacaoProventos.ts` |
 | `LIMITE_CARTOES` | `3` | `src/components/horas-extras/AprovacoesPendentes.tsx` |
 | `POR_PAGINA_PADRAO` | `10` | `src/components/horas-extras/HistoricoSolicitacoes.tsx` |
 | `GRADE` | `'grid grid-cols-1 gap-[13px] sm:grid-cols-2 xl:grid-cols-4'` | `src/components/horas-extras/HorasExtrasKpis.tsx` |
@@ -5394,9 +5396,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `VAGA_TODAS` | `'todas'` | `src/components/recrutamento/analyticsFiltros.ts` |
 | `DIA_MS` | `24` | `src/components/recrutamento/analyticsFiltros.ts` |
 | `ESCALA_TRIAGEM_INICIAL` | `0.65` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +461 linhas — lista completa em `context.json` | | |
+| … +463 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5495,6 +5495,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `staleTime: 5 * 60 * 1000,` | `src/pages/DashboardPage.tsx` |
 | `return isBefore(venc, addMonths(now, 1)) && !isBefore(venc, now);` | `src/pages/EPIsPage.tsx` |
 | `staleTime: 2 * 60 * 1000,` | `src/pages/FolhaPagamentoPage.tsx` |
+| `staleTime: 5 * 60 * 1000,` | `src/pages/FolhaPagamentoPage.tsx` |
 | `(new Date(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;` | `src/pages/LGPDPage.tsx` |
 | `? `${format(addMonths(new Date(ultFim), 1), 'MMM/yy', { locale: ptBR })} → ${format(vencimento, 'MMM/yy', { locale: ptBR })}`` | `src/pages/PassivoTrabalhistaPage.tsx` |
 | `const vencimento = addMonths(periodoInicio, 12);` | `src/pages/PassivoTrabalhistaPage.tsx` |
@@ -6183,7 +6184,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12933 testes em 1140 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12944 testes em 1141 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6487,7 +6488,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/ColaboradorDocuments.test.tsx` | 12 | ColaboradorDocuments · renders Gestão de Documentos Digitais heading · renders Novo Documento button · renders Adicionar Novo Documento dialog title … |
 | `src/components/__tests__/DesligamentoStatusBadge.test.tsx` | 12 | StatusBadge · renders Pendente for pendente status · renders Em Andamento for em_andamento status · renders Concluído for concluido status … |
 | `src/components/__tests__/ESocialPagamentosAndSST.test.tsx` | 12 | S1210Pagamentos · renders Rendimentos Pagos label · renders payment dates · renders perApur for competência … |
-| … +840 linhas — lista completa em `context.json` | | |
+| … +841 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6864,4 +6865,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | partir de qualquer tela (formulário de feedback, ações de status, validação | `src/components/avaliacao/escritaOperacional.ts` |
 | • não decide permissão (papel/empresa são validados no banco); | `src/components/avaliacao/escritaOperacional.ts` |
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
-| … +1503 linhas — lista completa em `context.json` | |
+| … +1506 linhas — lista completa em `context.json` | |

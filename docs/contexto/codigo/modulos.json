@@ -3439,9 +3439,9 @@
   },
   {
    "modulo": "components/folha",
-   "arquivos": 23,
-   "testes": 2,
-   "linhas": 4647,
+   "arquivos": 24,
+   "testes": 3,
+   "linhas": 4716,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10526,7 +10526,7 @@
    "modulo": "pages",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 54724,
+   "linhas": 54762,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

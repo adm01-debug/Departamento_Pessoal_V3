@@ -4634,7 +4634,7 @@
     "FolhaValidationAlerts"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 160,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [],
@@ -11453,7 +11453,7 @@
     "FolhaPagamentoPage"
    ],
    "export_default": "FolhaPagamentoPage",
-   "linhas": 338,
+   "linhas": 376,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",

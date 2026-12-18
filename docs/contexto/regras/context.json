@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a44e94fd87090ec1fa2dd4be1ca4a7255e84d3a2",
+  "sha": "13734841d2e67b6e98fa3ec7a114d67eef653642",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-18 01:10 UTC",
-  "files_total": 5414,
-  "code_files": 4688,
-  "code_lines": 691253
+  "generated_at": "2026-12-18 03:00 UTC",
+  "files_total": 5416,
+  "code_files": 4690,
+  "code_lines": 691439
  },
  "version": "1.3.2",
- "facts_hash": "56ce1396211de0c2",
+ "facts_hash": "52bb9a42f6c09c6d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -405,7 +405,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1648,
-   ".ts": 1397,
+   ".ts": 1399,
    ".tsx": 1321,
    ".mjs": 289,
    ".js": 15,
@@ -103777,7 +103777,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 200
+    "deps_count": 201
    },
    {
     "path": "",
@@ -112349,7 +112349,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1323,
+  "components_count": 1325,
   "hooks": [
    {
     "name": "useContacts",
@@ -114258,8 +114258,8 @@
   },
   {
    "module": "src/components",
-   "files": 1323,
-   "lines": 255274,
+   "files": 1325,
+   "lines": 255422,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -115059,7 +115059,7 @@
   {
    "module": "src/pages",
    "files": 189,
-   "lines": 65092,
+   "lines": 65130,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -136333,6 +136333,18 @@
    {
     "file": "src/components/folha/RelatorioContabilDialog.tsx",
     "text": "Lançamento de Desconto (D: Salários a Pagar, C: Conta de Passivo/Desconto)"
+   },
+   {
+    "file": "src/components/folha/variacaoProventos.ts",
+    "text": "cujo gatilho está desabilitado e não pode ser ligado: a função lê"
+   },
+   {
+    "file": "src/components/folha/variacaoProventos.ts",
+    "text": "`NEW.colaborador_id`, coluna que `folhas_pagamento` não tem. A regra de"
+   },
+   {
+    "file": "src/components/folha/variacaoProventos.ts",
+    "text": "negócio (30%) foi preservada e passou para o cliente, onde a tela de folha"
    },
    {
     "file": "src/components/horas-extras/AcoesDaLinha.tsx",
@@ -167113,6 +167125,16 @@
     "value": "80"
    },
    {
+    "file": "src/components/folha/variacaoProventos.ts",
+    "name": "LIMITE_VARIACAO_PROVENTOS",
+    "value": "0.3"
+   },
+   {
+    "file": "src/components/folha/variacaoProventos.ts",
+    "name": "COMPETENCIAS_COMPARADAS",
+    "value": "3"
+   },
+   {
     "file": "src/components/horas-extras/AprovacoesPendentes.tsx",
     "name": "LIMITE_CARTOES",
     "value": "3"
@@ -173094,6 +173116,12 @@
     "file": "src/components/folha/FolhaValidationAlerts.tsx",
     "field": "type",
     "value": "info",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/folha/FolhaValidationAlerts.tsx",
+    "field": "type",
+    "value": "warning",
     "kind": "escreve"
    },
    {
@@ -180534,6 +180562,18 @@
     "file": "src/pages/FolhaPagamentoPage.tsx",
     "field": "tipo",
     "value": "mensal",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/pages/FolhaPagamentoPage.tsx",
+    "field": "tipo",
+    "value": "mensal",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/pages/FolhaPagamentoPage.tsx",
+    "field": "status",
+    "value": "fechada",
     "kind": "filtra"
    },
    {
@@ -188519,6 +188559,10 @@
    {
     "file": "src/pages/FolhaPagamentoPage.tsx",
     "line": "staleTime: 2 * 60 * 1000,"
+   },
+   {
+    "file": "src/pages/FolhaPagamentoPage.tsx",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/pages/LGPDPage.tsx",
@@ -201681,6 +201725,14 @@
     "name": "does not raise a salary variation alert without a previous payroll to compare"
    },
    {
+    "file": "src/components/__tests__/FolhaValidationAlerts.test.tsx",
+    "name": "alerta quando os proventos variam mais de 30% sobre a média anterior"
+   },
+   {
+    "file": "src/components/__tests__/FolhaValidationAlerts.test.tsx",
+    "name": "não alerta de variação quando não há competência anterior"
+   },
+   {
     "file": "src/components/__tests__/FormacaoTab.test.tsx",
     "name": "FormacaoTab"
    },
@@ -211627,6 +211679,42 @@
    {
     "file": "src/components/folha/__tests__/folhaDashboardData.test.ts",
     "name": "omits zero-valued composition slices instead of presenting mock percentages"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "avaliarVariacaoProventos"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "não alerta sem histórico"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "não alerta quando a folha atual está zerada"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "ignora competências sem valor em vez de puxar a média para baixo"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "usa no máximo ${COMPETENCIAS_COMPARADAS} competências"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "alerta na variação para cima acima do limite"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "alerta na variação para baixo acima do limite"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "não alerta exatamente no limite (comparação é estritamente maior)"
+   },
+   {
+    "file": "src/components/folha/__tests__/variacaoProventos.test.ts",
+    "name": "não alerta com os valores reais de 05, 06 e 07/2026"
    },
    {
     "file": "src/components/forms/__tests__/FormField.a11y.test.tsx",
@@ -275123,6 +275211,7 @@
       "compara:supabase/functions/reabrir-folha/index.ts",
       "escreve:supabase/functions/fechar-folha/index.ts",
       "escreve:supabase/functions/reabrir-folha/index.ts",
+      "filtra:src/pages/FolhaPagamentoPage.tsx",
       "filtra:supabase/functions/reabrir-folha/index.ts"
      ],
      "ok": [
@@ -320476,7 +320565,7 @@
   },
   "src/components/__tests__/FolhaValidationAlerts.test.tsx": {
    "path": "src/components/__tests__/FolhaValidationAlerts.test.tsx",
-   "lines": 64,
+   "lines": 76,
    "is_test": true,
    "tests": [
     "FolhaValidationAlerts",
@@ -320487,7 +320576,9 @@
     "renders critical alert when liquido is negative",
     "renders Bloqueia Encerramento when critical",
     "renders discount alert when descontos exceed 40%",
-    "does not raise a salary variation alert without a previous payroll to compare"
+    "does not raise a salary variation alert without a previous payroll to compare",
+    "alerta quando os proventos variam mais de 30% sobre a média anterior",
+    "não alerta de variação quando não há competência anterior"
    ]
   },
   "src/components/__tests__/FormacaoTab.test.tsx": {
@@ -335176,7 +335267,7 @@
   },
   "src/components/folha/FolhaValidationAlerts.tsx": {
    "path": "src/components/folha/FolhaValidationAlerts.tsx",
-   "lines": 138,
+   "lines": 160,
    "exports": [
     "function FolhaValidationAlerts"
    ],
@@ -335204,6 +335295,11 @@
     {
      "field": "type",
      "value": "info",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "warning",
      "kind": "escreve"
     },
     {
@@ -335549,6 +335645,32 @@
    "path": "src/components/folha/index.ts",
    "lines": 15
   },
+  "src/components/folha/variacaoProventos.ts": {
+   "path": "src/components/folha/variacaoProventos.ts",
+   "lines": 47,
+   "exports": [
+    "const LIMITE_VARIACAO_PROVENTOS",
+    "const COMPETENCIAS_COMPARADAS",
+    "interface VariacaoProventos",
+    "function avaliarVariacaoProventos"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_VARIACAO_PROVENTOS",
+     "value": "0.3"
+    },
+    {
+     "name": "COMPETENCIAS_COMPARADAS",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "cujo gatilho está desabilitado e não pode ser ligado: a função lê",
+    "`NEW.colaborador_id`, coluna que `folhas_pagamento` não tem. A regra de",
+    "negócio (30%) foi preservada e passou para o cliente, onde a tela de folha"
+   ],
+   "doc": "Variação de proventos da folha contra as competências anteriores já finalizadas (MTP/CLT: variação atípica é indício de erro de cálculo). Esta checagem existia só no banco, na função `verificar_divergencias_folha`, cujo gatilho está desabilitado e não pode ser ligado: a função lê `NEW.colaborador_id …"
+  },
   "src/components/folha/__tests__/ReabrirFolhaDialog.test.tsx": {
    "path": "src/components/folha/__tests__/ReabrirFolhaDialog.test.tsx",
    "lines": 47,
@@ -335568,6 +335690,28 @@
     "normalizes UI competences and crosses year boundaries safely",
     "builds trend data from the database rows instead of fixed chart values",
     "omits zero-valued composition slices instead of presenting mock percentages"
+   ]
+  },
+  "src/components/folha/__tests__/variacaoProventos.test.ts": {
+   "path": "src/components/folha/__tests__/variacaoProventos.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "rule_comments": [
+    "* Testes da variação de proventos da folha (regra dos 30%).",
+    "* A regra vinha da função de banco `verificar_divergencias_folha`, cujo gatilho",
+    "está desabilitado e não pode ser ligado (lê `NEW.colaborador_id`, coluna que"
+   ],
+   "doc": "Testes da variação de proventos da folha (regra dos 30%). A regra vinha da função de banco `verificar_divergencias_folha`, cujo gatilho está desabilitado e não pode ser ligado (lê `NEW.colaborador_id`, coluna que `folhas_pagamento` não tem). Aqui ela é verificada no cliente.",
+   "tests": [
+    "avaliarVariacaoProventos",
+    "não alerta sem histórico",
+    "não alerta quando a folha atual está zerada",
+    "ignora competências sem valor em vez de puxar a média para baixo",
+    "usa no máximo ${COMPETENCIAS_COMPARADAS} competências",
+    "alerta na variação para cima acima do limite",
+    "alerta na variação para baixo acima do limite",
+    "não alerta exatamente no limite (comparação é estritamente maior)",
+    "não alerta com os valores reais de 05, 06 e 07/2026"
    ]
   },
   "src/components/forms/FormField.tsx": {
@@ -363274,11 +363418,15 @@
   },
   "src/pages/FolhaPagamentoPage.tsx": {
    "path": "src/pages/FolhaPagamentoPage.tsx",
-   "lines": 338,
+   "lines": 376,
    "exports": [
     "function FolhaPagamentoPage"
    ],
    "tables": [
+    {
+     "table": "folhas_pagamento",
+     "op": "select"
+    },
     {
      "table": "folhas_pagamento",
      "op": "select"
@@ -363290,7 +363438,8 @@
      "empresa_id",
      "id",
      "status",
-     "tipo"
+     "tipo",
+     "total_proventos"
     ]
    },
    "navigates": [
@@ -363305,6 +363454,16 @@
     {
      "field": "tipo",
      "value": "mensal",
+     "kind": "filtra"
+    },
+    {
+     "field": "tipo",
+     "value": "mensal",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "fechada",
      "kind": "filtra"
     }
    ],
@@ -363321,7 +363480,8 @@
     }
    ],
    "temporal": [
-    "staleTime: 2 * 60 * 1000,"
+    "staleTime: 2 * 60 * 1000,",
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/pages/FolhaPage.tsx": {
@@ -405020,10 +405180,23 @@
   }
  },
  "git": {
-  "sha": "a44e94fd87090ec1fa2dd4be1ca4a7255e84d3a2",
+  "sha": "13734841d2e67b6e98fa3ec7a114d67eef653642",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1373484",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)",
+    "files": [
+     "src/components/__tests__/FolhaValidationAlerts.test.tsx",
+     "src/components/folha/FolhaValidationAlerts.tsx",
+     "src/components/folha/__tests__/variacaoProventos.test.ts",
+     "src/components/folha/variacaoProventos.ts",
+     "src/pages/FolhaPagamentoPage.tsx"
+    ]
+   },
    {
     "sha": "a44e94f",
     "date": "2026-12-17",
@@ -405486,28 +405659,6 @@
      "src/constants/tiposAfastamento.ts",
      "src/pages/AfastamentosPage.tsx"
     ]
-   },
-   {
-    "sha": "b104449",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore: remove 6 módulos órfãos de risco e seus testes (#1675)",
-    "files": [
-     "src/calculators/__tests__/adicionalNoturno.test.ts",
-     "src/calculators/__tests__/folhaCompleta.test.ts",
-     "src/calculators/adicionalNoturno.ts",
-     "src/calculators/folhaCompleta.ts",
-     "src/calculators/index.ts",
-     "src/components/__tests__/FeriasSaldoReport.test.tsx",
-     "src/components/ferias/FeriasSaldoReport.tsx",
-     "src/components/ferias/index.ts",
-     "src/services/__tests__/automacaoService.test.ts",
-     "src/services/automacaoService.ts",
-     "src/services/folha/__tests__/provisoesService.test.ts",
-     "src/services/folha/provisoesService.ts",
-     "src/utils/__tests__/cursorPagination.test.ts",
-     "src/utils/cursorPagination.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -405530,6 +405681,10 @@
    [
     "supabase/functions/external-db-bridge/validation.ts",
     3
+   ],
+   [
+    "src/pages/FolhaPagamentoPage.tsx",
+    2
    ],
    [
     "deno.lock",
@@ -405585,10 +405740,6 @@
    ],
    [
     "src/services/dominioService.ts",
-    2
-   ],
-   [
-    "supabase/functions/tabelas-dominio/index.ts",
     2
    ]
   ]

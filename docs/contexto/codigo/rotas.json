@@ -18847,6 +18847,7 @@
     "usePrefersDarkMode",
     "usePrefersReducedMotion",
     "useProrrogacoesAfastamento",
+    "useProventosAnteriores",
     "useQuery",
     "useQueryClient",
     "useRecontratarColaborador",
@@ -19306,7 +19307,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 308
+   "arquivos_puxados": 309
   },
   {
    "protegida": true,
