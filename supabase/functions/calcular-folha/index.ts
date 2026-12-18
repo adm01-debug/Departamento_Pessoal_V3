@@ -696,56 +696,50 @@ export async function handler(req: Request): Promise<Response> {
       if (itens.length >= CHUNK_SIZE) await gravarItens(itens.splice(0, itens.length));
     }
 
+    // Etapa 198 (ER-01): cabecalho, itens, remocao dos orfaos e auditoria saem
+    // de transacao unica no banco (RPC `qa198_*`), e nao de quatro caminhos
+    // PostgREST com quatro commits. Ver a migration 20261219150000.
     async function gravarCabecalho(): Promise<Response | null> {
-      if (folhaExistente) {
-        const expectedVersion = Number(folhaExistente.version ?? 1);
-        const res = await db
-          .from('folhas_pagamento')
-          .update({ ...folhaPayload, version: expectedVersion + 1 })
-          .eq('id', folhaExistente.id as string)
-          .eq('version', expectedVersion)
-          .select('id');
-        if (res.error) throw res.error;
-        upserted = res.data?.[0] ?? null;
-        if (!upserted) {
-          try {
-            await db.from('folha_lock_conflicts').insert({
-              folha_id: folhaExistente.id,
-              empresa_id,
-              competencia,
-              version_esperada: expectedVersion,
-              version_atual: expectedVersion + 1,
-              user_id: userId,
-            });
-          } catch { /* auditoria best-effort */ }
-          await failIdempotency(db, idempotencyId);
-          return createErrorResponse(
-            'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
-            409,
-            'PAYROLL_RACE'
-          );
-        }
-      } else {
-        const res = await db
-          .from('folhas_pagamento')
-          .insert({ ...folhaPayload, version: 1 })
-          .select('id')
-          .single();
-        // Duas execuções novas na mesma competência: a segunda perde na unique
-        // (empresa_id,competencia,tipo) → 409 em vez de corrida silenciosa.
-        if (res.error && String((res.error as { code?: string }).code) === '23505') {
-          await failIdempotency(db, idempotencyId);
-          return createErrorResponse(
-            'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
-            409,
-            'PAYROLL_RACE'
-          );
-        }
-        if (res.error) throw res.error;
-        upserted = res.data;
-    }
-    if (!upserted) throw new Error('Falha ao gravar cabeçalho da folha');
-    return null;
+      const expectedVersion = folhaExistente ? Number(folhaExistente.version ?? 1) : 0;
+      const res = await db.rpc('qa198_folha_cabecalho', {
+        p_empresa_id: empresa_id,
+        p_competencia: competencia,
+        p_tipo: PAYROLL_TYPE,
+        p_payload: folhaPayload,
+        p_expected_version: expectedVersion,
+        p_folha_id: folhaExistente?.id ?? null,
+      });
+      const codigo = String((res.error as { code?: string } | null)?.code ?? '');
+      const conflito = res.error && (
+        codigo === '23505'
+        || String(res.error.message ?? '').includes('qa198_version_conflict')
+      );
+      if (conflito) {
+        // Duas execucoes na mesma competencia: uma cria/atualiza, a outra perde
+        // aqui. Antes o perdedor so descobria no `version` errado; agora o lock
+        // e o lock otimista estao na mesma transacao.
+        try {
+          await db.from('folha_lock_conflicts').insert({
+            folha_id: folhaExistente?.id ?? null,
+            empresa_id,
+            competencia,
+            version_esperada: expectedVersion,
+            version_atual: folhaExistente ? expectedVersion + 1 : null,
+            user_id: userId,
+          });
+        } catch { /* auditoria best-effort */ }
+        await failIdempotency(db, idempotencyId);
+        return createErrorResponse(
+          'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
+          409,
+          'PAYROLL_RACE'
+        );
+      }
+      if (res.error) throw res.error;
+      const retorno = res.data as { id?: string } | null;
+      if (!retorno?.id) throw new Error('Falha ao gravar cabeçalho da folha');
+      upserted = { id: retorno.id };
+      return null;
     }
 
     // Persist the same canonical item-level result returned to the caller.
@@ -773,9 +767,10 @@ export async function handler(req: Request): Promise<Response> {
           detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
         },
       }));
-      const { error: itemUpsertError } = await db
-        .from('folha_itens')
-        .upsert(itemRows, { onConflict: 'folha_id,colaborador_id' });
+      const { error: itemUpsertError } = await db.rpc('qa198_folha_itens', {
+        p_folha_id: folha.id,
+        p_itens: itemRows,
+      });
       if (itemUpsertError) throw itemUpsertError;
 
       // E-FLX-02: o holerite é a fonte de verdade financeira do colaborador e o
