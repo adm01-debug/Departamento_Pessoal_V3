@@ -2085,6 +2085,10 @@
     "arquivos": 2
    },
    {
+    "host": "app.zappweb.app.br",
+    "arquivos": 2
+   },
+   {
     "host": "brasilapi.com.br",
     "arquivos": 2
    },
@@ -2122,10 +2126,6 @@
    },
    {
     "host": "x.supabase.co",
-    "arquivos": 2
-   },
-   {
-    "host": "zapp-web-v2.vercel.app",
     "arquivos": 2
    },
    {

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1784)",
    "fix(banco): destrava o lote canônico (remove BEGIN;/COMMIT; de 4 migrations) e cria guarda estática (#1781)",
    "feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)",
    "feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)",
-   "feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)",
-   "chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)"
+   "feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

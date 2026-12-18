@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f1a509d3f9d5ebcc264857964a79790de41c9a9b",
+  "commit": "cc9f5cad8cd5d9b28b271fdb0364f810bb3742bf",
   "branch": "main",
-  "data_commit": "2026-12-18T05:18:25-03:00",
+  "data_commit": "2026-12-18T05:57:56-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "cc9f5ca",
+    "data": "2026-12-18",
+    "assunto": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1784)"
+   },
    {
     "sha": "f1a509d",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "9b6bb67",
     "data": "2026-12-17",
     "assunto": "feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)"
-   },
-   {
-    "sha": "de8e099",
-    "data": "2026-12-17",
-    "assunto": "feat(segurança): painel de selos de integridade na aba Políticas RLS (#1683)"
    }
   ],
   "arquivos_mudados_7d": 742,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 410
+    "mudancas": 408
    },
    {
     "pasta": "src/services/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "pasta": "src/utils/__tests__",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "package-lock.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5480,
   "arquivos_codigo": 3076,
-  "linhas_codigo": 590869,
+  "linhas_codigo": 590871,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1352,7 +1352,7 @@
   },
   "src/lib": {
    "arquivos": 47,
-   "linhas": 4689
+   "linhas": 4691
   },
   "src/main.tsx": {
    "arquivos": 1,
