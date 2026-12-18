@@ -61,7 +61,7 @@ END
 $guarda$;
 
 CREATE OR REPLACE VIEW public.v_dashboard_refresh_status AS
-  SELECT c.relname::text AS view_name,
+  SELECT c.relname::text COLLATE "default" AS view_name,
          c.relname AS table_name,
          s.n_live_tup AS row_count,
          s.last_vacuum,
