@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 123,
-    "telas": 117,
+    "urls": 125,
+    "telas": 118,
     "itens_de_menu": 98,
     "urls_admin": 25,
-    "urls_publicas": 8,
-    "hooks_distintos": 209,
+    "urls_publicas": 10,
+    "hooks_distintos": 211,
     "problemas": 0
   },
   "urls": [
@@ -1088,6 +1088,24 @@
       "arquivo": "src/pages/ValesPage.tsx",
       "layout": false,
       "protegida": true,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/verificar-ciencia",
+      "componente": "VerificarCienciaPage",
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "layout": false,
+      "protegida": false,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/verificar-ciencia/:hash",
+      "componente": "VerificarCienciaPage",
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "layout": false,
+      "protegida": false,
       "admin": false,
       "redireciona": null
     },
@@ -2829,7 +2847,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -3378,7 +3395,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -3530,7 +3546,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3607,6 +3623,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_audit_trail",
+        "get_audit_trail_by_user",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -3891,7 +3908,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -4290,7 +4306,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -4641,7 +4656,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -5042,7 +5056,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -5328,7 +5341,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -5659,7 +5671,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -5728,7 +5739,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 227,
+      "arquivos_lidos": 228,
       "hooks": [
         {
           "nome": "useAfastamentosRecentes",
@@ -5949,6 +5960,10 @@
         {
           "nome": "useMedidasDisciplinaresColaborador",
           "arquivo": "src/hooks/index.ts"
+        },
+        {
+          "nome": "useMovimentoReduzido",
+          "arquivo": "src/lib/motionMode.ts"
         },
         {
           "nome": "useOnboardingColaborador",
@@ -6259,7 +6274,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "promocoes",
@@ -6637,7 +6651,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -6923,7 +6936,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -6974,7 +6986,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 200,
+      "arquivos_lidos": 201,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7093,7 +7105,9 @@
         "admin_set_user_role",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "autorizar_comissao_percentual",
         "claim_admission_esocial_event",
+        "comissao_pode_ajustar",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -7124,6 +7138,7 @@
         "registrar_batida_ponto",
         "rejeitar_despesa",
         "rpc_colaboradores_rh",
+        "salvar_comissao_percentual",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao",
@@ -7159,6 +7174,8 @@
         "cnab_remessas",
         "colaborador_beneficios",
         "colaboradores",
+        "comissao_percentual_autorizados",
+        "comissao_percentual_historico",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -7251,7 +7268,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "portal_notificacoes_settings",
         "profiles",
@@ -7503,7 +7519,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -7944,7 +7959,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -8233,7 +8247,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -8451,7 +8464,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 67,
+      "arquivos_lidos": 68,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -8934,7 +8947,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -9354,7 +9366,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -9593,7 +9604,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -9816,7 +9826,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -10124,7 +10133,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -10411,7 +10419,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -10821,7 +10828,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -11107,7 +11113,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -11255,8 +11260,12 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 207,
+      "arquivos_lidos": 144,
       "hooks": [
+        {
+          "nome": "useAlertasCriticosFerias",
+          "arquivo": "src/hooks/ferias/useAlertasCriticosFerias.ts"
+        },
         {
           "nome": "useAlertasPagamentoD2",
           "arquivo": "src/hooks/ferias/useAlertasPagamentoD2.ts"
@@ -11290,8 +11299,8 @@
           "arquivo": "src/hooks/useDataAccessLog.ts"
         },
         {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/EmpresaContext.tsx"
+          "nome": "useElegibilidadeAdiantamento13",
+          "arquivo": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts"
         },
         {
           "nome": "useEmpresas",
@@ -11346,10 +11355,6 @@
           "arquivo": "src/hooks/ferias/useReconciliacaoLogs.ts"
         },
         {
-          "nome": "useServerValidation",
-          "arquivo": "src/hooks/useServerValidation.ts"
-        },
-        {
           "nome": "useSolicitarAdiantamento13",
           "arquivo": "src/hooks/ferias/useAdiantamento13.ts"
         },
@@ -11384,8 +11389,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-email-admissao",
-        "enviar-esocial",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11401,27 +11404,20 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "processar-ponto-offline",
         "rateLimit",
         "sincronizar-bitrix",
-        "upload-certificado",
-        "validar-biometria",
-        "whatsapp-config",
-        "whatsapp-send"
+        "validar-biometria"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "assinar_aviso_ferias",
-        "claim_admission_esocial_event",
-        "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
         "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
-        "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
         "get_empresa_admin_ids",
@@ -11450,15 +11446,10 @@
         "set_own_default_empresa",
         "solicitar_adiantamento_13_ferias",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao",
-        "whatsapp_config_publica"
+        "validar_potencial_avaliacao"
       ],
       "tabelas": [
-        "admissao_tokens",
-        "admissoes",
         "afastamentos",
-        "anotacoes_colaborador",
-        "asos",
         "auditoria",
         "banco_horas",
         "banco_horas_config",
@@ -11466,11 +11457,8 @@
         "beneficiarios_plano",
         "beneficios",
         "beneficios_colaborador",
-        "campos_customizados",
         "canal_etica",
         "catalogo_cursos",
-        "centros_custo",
-        "certificados_digitais",
         "ciclos_avaliacao",
         "cid10",
         "cnab_configuracoes",
@@ -11481,51 +11469,32 @@
         "comunicados",
         "comunicados_leituras",
         "config_afastamentos",
-        "configuracoes_esocial",
         "configuracoes_intervalo",
         "configuracoes_ponto",
         "contas_bancarias",
-        "contatos_emergencia",
         "contratos",
         "controle_acesso",
-        "dados_estagiario",
-        "dados_estrangeiro",
-        "deficiencias",
         "dependentes",
-        "dependentes_beneficios",
         "despesas",
         "despesas_aprovacoes_log",
-        "documentos",
         "documentos_afastamento",
-        "documentos_pessoais_arquivos",
         "empresas",
         "epis",
         "epis_entregas",
         "escalas_trabalho",
         "esocial_eventos",
-        "esocial_transmissao_logs",
-        "etnias",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
         "ferias",
-        "ferias_aprovacoes",
         "ferias_aprovacoes_log",
-        "ferias_arquivos",
         "ferias_coletivas",
         "ferias_reconciliacao_logs",
-        "ferias_solicitacoes",
         "folha_itens",
         "folhas_pagamento",
-        "formacoes_academicas",
-        "historico_cargo",
         "historico_contratos",
-        "historico_ferias",
-        "historico_salarial",
-        "holerites",
-        "identidades_genero",
         "inscricoes_cursos",
         "jornadas",
         "jornadas_horarios",
@@ -11533,22 +11502,14 @@
         "lgpd_consentimentos",
         "lgpd_retencao_logs",
         "lgpd_solicitacoes",
-        "linhas_transporte",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
         "medidas_disciplinares_integracao",
         "medidas_disciplinares_workflow_log",
         "metas_okrs",
         "notificacoes",
-        "notificacoes_admissao",
-        "onboarding_colaborador",
-        "onboarding_kits",
-        "onboarding_tarefas",
-        "onboarding_template_tarefas",
-        "onboarding_templates",
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
-        "periodos_experiencia",
         "periodos_ponto",
         "pesquisas",
         "pesquisas_perguntas",
@@ -11557,41 +11518,28 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
-        "profiles",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
         "recargas_vale",
         "recibos_ferias",
         "registros_ponto",
         "solicitacoes_hora_extra",
-        "sst_cat",
-        "sst_exposicao_riscos",
-        "sst_incidentes",
-        "tarefas_onboarding",
-        "times",
-        "tipos_admissao",
         "tipos_beneficio",
-        "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
-        "treinamento_participantes",
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
         "v_colaboradores_pii_projetada",
+        "v_ferias_adiant13_elegibilidade",
         "v_ferias_alerta_pagamento_d2",
+        "v_ferias_alertas_criticos",
         "v_ferias_folha_reconciliacao",
-        "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
-        "webhooks_config",
-        "whatsapp_config",
-        "whatsapp_mensagens_logs",
-        "whatsapp_templates",
         "workflows_definicoes",
         "workflows_etapas",
         "workflows_execucoes",
@@ -11850,7 +11798,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -11980,7 +11927,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 219,
+      "arquivos_lidos": 218,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12250,7 +12197,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -12305,7 +12251,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 74,
+      "arquivos_lidos": 73,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13367,7 +13313,6 @@
         "medidas_disciplinares_integracao",
         "medidas_disciplinares_workflow_log",
         "periodos_ponto",
-        "ponto_auditoria",
         "registros_ponto",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -13632,7 +13577,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -13995,7 +13939,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -14129,7 +14072,7 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
+        "colaboradores_publicos",
         "empresas",
         "medidas_disciplinares",
         "v_colaboradores_pii_projetada",
@@ -14410,7 +14353,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -14698,7 +14640,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "promocoes",
@@ -15143,7 +15084,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -15754,7 +15694,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -16140,7 +16079,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -16569,7 +16507,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -16670,7 +16607,6 @@
         "colaboradores",
         "configuracoes_ponto",
         "empresas",
-        "ponto_auditoria",
         "registros_ponto",
         "v_colaboradores_pii_projetada"
       ],
@@ -16978,7 +16914,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "ponto_espelhos_assinados",
         "ponto_espelhos_papel",
         "ponto_espelhos_revogacoes",
@@ -17224,7 +17159,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "portal_notificacoes_settings",
         "profiles",
@@ -17508,7 +17442,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "premiacoes_auditoria",
         "premiacoes_campanhas",
@@ -17803,7 +17736,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "promo_brindes",
@@ -18033,7 +17965,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisao_logs",
@@ -18324,7 +18255,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -18745,7 +18675,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -18792,7 +18721,7 @@
         "/seguranca"
       ],
       "menu": [],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18869,6 +18798,7 @@
         "log_frontend_error",
         "resolve_security_alert",
         "sec_audit_policies",
+        "sec_verify_seals_admin",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -18880,6 +18810,7 @@
         "security_alerts",
         "user_sessions",
         "v_colaboradores_pii_projetada",
+        "v_system_health",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -19148,7 +19079,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -19456,7 +19386,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -19614,7 +19543,7 @@
       "tabelas": [
         "asos",
         "cargos",
-        "colaboradores",
+        "colaboradores_publicos",
         "empresas",
         "epis",
         "epis_entregas",
@@ -19876,7 +19805,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -20170,7 +20098,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -20479,7 +20406,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -20862,7 +20788,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -20901,6 +20826,24 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "componente": "VerificarCienciaPage",
+      "urls": [
+        "/verificar-ciencia",
+        "/verificar-ciencia/:hash"
+      ],
+      "menu": [],
+      "arquivos_lidos": 2,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "medida_verificar_ciencia_hash"
+      ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -21267,7 +21210,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -21344,6 +21286,12 @@
       "arquivo": "src/hooks/index.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useAlertasCriticosFerias": {
+      "arquivo": "src/hooks/ferias/useAlertasCriticosFerias.ts",
+      "telas": [
+        "src/pages/FeriasPage.tsx"
       ]
     },
     "useAlertasPagamentoD2": {
@@ -21972,6 +21920,12 @@
         "src/pages/AmbientesDrPage.tsx"
       ]
     },
+    "useElegibilidadeAdiantamento13": {
+      "arquivo": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+      "telas": [
+        "src/pages/FeriasPage.tsx"
+      ]
+    },
     "useEmpresa": {
       "arquivo": "src/contexts/EmpresaContext.tsx",
       "telas": [
@@ -21995,7 +21949,6 @@
         "src/pages/ExamesPage.tsx",
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
-        "src/pages/FeriasPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -22629,6 +22582,7 @@
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
         "src/pages/BancoHorasPage.tsx",
+        "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/DashboardPage.tsx",
@@ -23177,7 +23131,6 @@
         "src/pages/EscalasPage.tsx",
         "src/pages/ExamesPage.tsx",
         "src/pages/FaltasPage.tsx",
-        "src/pages/FeriasPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
