@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-18 08:42 UTC
+
+- **functions** alterado (24): `public.alert_stale_backup()`, `public.check_ciencia_rate_limit(p_rpc_name text, p_identifier text, p_max_requests integer, p_window_minutes integer)`, `public.colaborador_id_do_usuario(p_empresa_id uuid)`, `public.consumir_pendencias_medida_no_holerite(p_holerite_id uuid, p_colaborador_id uuid, p_competencia text)`, `public.dp_has_role(p_role dp_user_role)`, `public.dp_soft_delete_trigger()`, `public.dp_table_template(p_name text)`, `public.fn_sync_holerite_from_folha_item()`, `public.get_indicadores_pessoal(p_empresa_id uuid, p_dias integer, p_meses integer)`, `public.get_user_empresas(_user_id uuid)`, `public.get_user_roles(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_admin(_user_id uuid)`, `public.log_audit_change()`, `public.medida_verificar_ciencia_hash(p_hash text)`, `public.pertence_a_empresa(_empresa_id uuid)`, `public.process_audit_log()`, `public.refresh_dashboard_mvs()`, `public.refresh_dashboard_views()`, `public.refresh_passivo_trabalhista()`, `public.rpc_colaboradores_rh(_empresa_id uuid)`, `public.run_rls_tests()`, `public.user_can_manage_tenant_storage(p_user_id uuid, p_empresa_id uuid)`, `public.verificar_divergencias_folha()`
+
 ## 2026-12-18 01:31 UTC
 
 - **functions** alterado (1): `public.get_user_scope_empresas(_user_id uuid)`
