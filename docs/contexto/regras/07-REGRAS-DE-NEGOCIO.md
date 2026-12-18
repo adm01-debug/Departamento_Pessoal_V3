@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `537f739cc8` · branch `main` · 2026-12-18 10:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ce9635acb` · branch `main` · 2026-12-18 11:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6240,7 +6240,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13121 testes em 1156 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13136 testes em 1157 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6499,6 +6499,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/auditoria/__tests__/AtividadeUsuarioPanel.test.tsx` | 14 | atividadeUsuario — regras puras · colapsa o mesmo fato gravado em mais de uma tabela de log · mantém separados fatos com data, registro ou ação diferentes · conta ações e entidades distintas já consolidadas … |
 | `src/components/colaborador-detalhes/__tests__/SSTResumoTab.test.tsx` | 14 | SSTResumoTab · mostra skeleton enquanto qualquer consulta carrega, sem estado vazio · sem nenhum registro mostra o vazio honesto, não conformidade · consulta ainda não resolvida (hook desabilitado) não vira  … |
 | `src/components/folha/__tests__/alertaCalculoFolha.test.tsx` | 14 | parseAlertaCalculo · lê o jsonb gravado pelo gatilho trigger_alerta_divergencia · aceita números em texto, como o jsonb de numeric costuma chegar · devolve null para ausência de alerta, tipos errados e objeto sem tipo nem mensagem … |
+| `src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx` | 14 | CandidatoDetalhesDialog · mostra identificação, cargo, departamento e etapa atual · destaca SOMENTE a etapa efetiva do candidato no indicador · não inventa contato ausente (nem  … |
 | `src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx` | 14 | validarCandidato · exige nome · recusa e-mail inválido · exige 11 dígitos no CPF … |
 | `src/components/recrutamento/__tests__/vagasComum.test.ts` | 14 | vagasComum — contadores, identidade e datas · conta todas/abertas/fechadas pelos status reais · resolve a identidade por departamento e especialidade de dados · preserva YYYY-MM-DD no fuso local e retorna null para data inválida … |
 | `src/hooks/__tests__/useESocial.test.ts` | 14 | useESocial · returns empty eventos initially · returns default stats when empty · calls listarEventos … |
@@ -6543,8 +6544,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/feriasPDF.test.ts` | 13 | feriasPDF.gerarRecibo · creates a jsPDF document · saves the PDF file · includes colaborador name in text calls … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 13 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
 | `supabase/functions/_shared/circuitBreaker.test.ts` | 13 | circuito comeca fechado e permanece fechado sob sucesso · abre no limiar de falhas e recusa chamadas enquanto aberto · falha isolada nao abre o circuito (acumulado zera no primeiro sucesso) · apos resetTimeoutMs libera uma sonda (HALF_OPEN) … |
-| `supabase/functions/_shared/rateLimit.test.ts` | 13 | permite quando abaixo do limite e insere marcador · bloqueia quando count >= limit e não insere · isolamento por chave — outra chave não conta contra a atual · ignora rows fora da janela (timestamp < windowStart) … |
-| … +856 linhas — lista completa em `context.json` | | |
+| … +857 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6921,4 +6921,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | exclusões) e PRESERVA a trilha — é o "reinicializar apenas os dados alterados | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * CANCELADO É SOMENTE LEITURA. A edição demonstrativa não pode “reabrir por | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1539 linhas — lista completa em `context.json` | |
+| … +1540 linhas — lista completa em `context.json` | |

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `537f739cc8dd7d72635125cb46f196ff36f351a8` (2026-12-18T07:45:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7ce9635acb009cf3f7793c4b70cd486271acaa85` (2026-12-18T08:21:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2752), SQL (1698), Markdown (454), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
+- linguagens: TypeScript (2754), SQL (1698), Markdown (454), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5480 |
-| arquivos_codigo | 3076 |
-| linhas_codigo | 590871 |
+| arquivos_total | 5482 |
+| arquivos_codigo | 3078 |
+| linhas_codigo | 591018 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 454 |
 | migrations | 1618 |
 | cron_jobs | 45 |
-| testes | 1206 |
+| testes | 1207 |
 | workflows | 22 |
 | scripts | 306 |
 | docs_md | 454 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (641), src/pages (118), src/contexts (3)
 - hooks: src/hooks (136), src/components (10), src/contexts (4)
 - servicos_logica: src/services (119), src/utils (47), src/schemas (30)
-- testes: co-localizado (__tests__) (982), co-localizado (*.test) (156), e2e/ (38)
+- testes: co-localizado (__tests__) (983), co-localizado (*.test) (156), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -110,7 +110,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 130 | 251 | 47 | 191 |
 | hooks/ferias | 0 | 0 | 8 | 13 | 2 | 10 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 1 | 0 |
-| lib | 0 | 0 | 28 | 4 | 2 | 3 |
+| lib | 0 | 0 | 29 | 4 | 2 | 3 |
 | mocks | 0 | 0 | 16 | 0 | 0 | 0 |
 | pages | 103 | 123 | 124 | 270 | 59 | 311 |
 | schemas | 0 | 0 | 24 | 0 | 1 | 0 |
@@ -405,7 +405,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, hooks.test, tile.openstreetmap.org, api.deepseek.com, app.zappweb.app.br, brasilapi.com.br, exemplo.invalid
+- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, hello-v3.vercel.app, hooks.test, tile.openstreetmap.org, api.deepseek.com, app.zappweb.app.br, brasilapi.com.br
 - webhooks recebidos: admissao-publica, auth-gov-br, auth-login, calendario-api, colaboradores-api, disparo-webhooks, eventos-despachante, eventos-inbox, healthcheck, ingest-ponto-rep, metrics, webhook, webpush-key
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, DP_COLABORADORES_API_SECRETS, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET, ZAPP_MENSAGENS_SECRET
 
@@ -433,14 +433,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37129 nós · 84052 arestas · 3520 comunidades · grafo do commit `537f739c`
-- comunidades maiores: cn (738), @tanstack/react-query (623), button.tsx (548), ref_node_fs (520), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (463), client.ts (371), contract.ts (333), ref_node_path (227), GestaoCandidatos.tsx (203), FeedbackAcoesRodape.tsx (185)
+- 37133 nós · 84065 arestas · 3477 comunidades · grafo do commit `7ce9635a`
+- comunidades maiores: lucide-react (665), @tanstack/react-query (634), button.tsx (544), cn (520), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (438), ref_node_fs (428), App.tsx (325), contract.ts (317), PremiacoesPage.tsx (263), @testing-library/user-event (213)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (55)
-- docs/qa/05-PROGRESSO.md (47)
+- docs/qa/05-PROGRESSO.md (46)
 - package.json (18)
 - scripts/automation.config.json (14)
 - .github/workflows/ci.yml (13)
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-18 `7ce9635` feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)
 - 2026-12-18 `537f739` fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)
 - 2026-12-18 `47f1560` fix(banco): criar folhas_pagamento.metadata que as RPCs qa198_* exigem (#1788)
 - 2026-12-18 `5ddd986` fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `a7a1f6c` fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)
 - 2026-12-17 `b197432` fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)
 - 2026-12-17 `b9fe2a7` fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)
-- 2026-12-17 `5db7efd` fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

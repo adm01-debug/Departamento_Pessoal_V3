@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "537f739cc8dd7d72635125cb46f196ff36f351a8",
+  "sha": "7ce9635acb009cf3f7793c4b70cd486271acaa85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-18 10:57 UTC",
-  "files_total": 5498,
-  "code_files": 4772,
-  "code_lines": 700477
+  "generated_at": "2026-12-18 11:23 UTC",
+  "files_total": 5500,
+  "code_files": 4774,
+  "code_lines": 700624
  },
  "version": "1.3.2",
- "facts_hash": "efed429271a33bd8",
+ "facts_hash": "a98606a887aaace5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -405,7 +405,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1698,
-   ".ts": 1422,
+   ".ts": 1424,
    ".tsx": 1330,
    ".mjs": 289,
    ".js": 15,
@@ -108013,7 +108013,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 295
+    "deps_count": 296
    },
    {
     "path": "",
@@ -115195,7 +115195,7 @@
   {
    "module": "src/components",
    "files": 1334,
-   "lines": 256889,
+   "lines": 256941,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -115821,8 +115821,8 @@
   },
   {
    "module": "src/lib",
-   "files": 47,
-   "lines": 4691,
+   "files": 49,
+   "lines": 4786,
    "tables": [],
    "exports": [
     "avatarTons.ts: TONS_AVATAR, tomDoAvatar",
@@ -115835,6 +115835,7 @@
     "e2eBypassMfa.ts: bypassMfaAtivo, decidirBypass, bypassMfaInvalidoEmProducao, decidirInvalido, avisarBypassMfaInvalido",
     "encargosPatronais.ts: EncargosEmpresa, AliquotasPatronais, aliquotasPatronais",
     "functionsUrl.ts: ABSOLUTE_FUNCTIONS_BASE, FUNCTIONS_BASE, functionUrl, rewriteFunctionsUrl",
+    "helloWeb.ts: helloBaseUrl, buildHelloChamadaUrl",
     "masks.ts: formatarCpfDigitacao, maskCNPJ, maskPhone, maskCEP, maskPIS, maskCurrency",
     "money.ts: Centavos, centavos, reais, truncCents, roundCents, somaCents",
     "motionMode.ts: MotionReducedMode, FORCE_MOTION_KEY, FORCE_MOTION_CLASS, MOTION_REDUCED_MODE, deveReduzirMovimento, useMovimentoReduzido",
@@ -115893,6 +115894,7 @@
     "src/lib/encargosPatronais.ts",
     "src/lib/functionsUrl.ts",
     "src/lib/get-strict-context.tsx",
+    "src/lib/helloWeb.ts",
     "src/lib/masks.ts",
     "src/lib/money.ts",
     "src/lib/motionMode.ts",
@@ -115914,6 +115916,7 @@
     "src/lib/__tests__/csrf.test.ts",
     "src/lib/__tests__/documentos.test.ts",
     "src/lib/__tests__/e2eBypassMfa.test.ts",
+    "src/lib/__tests__/helloWeb.test.ts",
     "src/lib/__tests__/masks.test.ts",
     "src/lib/__tests__/money.test.ts",
     "src/lib/__tests__/organogramaTree.test.ts",
@@ -139044,6 +139047,10 @@
    {
     "file": "src/lib/e2eBypassMfa.ts",
     "text": "* Regra pura, separada das constantes de build para poder ser testada. */"
+   },
+   {
+    "file": "src/lib/helloWeb.ts",
+    "text": "isso reaproveita `normalizarTelefoneZapp` em vez de duplicar a regra."
    },
    {
     "file": "src/lib/money.ts",
@@ -215059,6 +215066,18 @@
    },
    {
     "file": "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
+    "name": "o botão Ligar abre a central do Hello com o telefone, a candidatura e o nome"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
+    "name": "não oferece Ligar para quem não pode ver o telefone inteiro"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
+    "name": "não oferece Ligar quando o candidato não tem telefone"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
     "name": "não renderiza conteúdo com a janela fechada"
    },
    {
@@ -224444,6 +224463,54 @@
    {
     "file": "src/lib/__tests__/e2eBypassMfa.test.ts",
     "name": "sinaliza configuração inválida só quando o build não é de desenvolvimento"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "helloBaseUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "cai no endereço de produção sem VITE_HELLO_URL"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "buildHelloChamadaUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "monta a rota da central com o telefone normalizado"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "não duplica o 55 de quem já vem com o país"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "aceita telefone fixo de 10 dígitos"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "leva a referência do registro de origem"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "leva o nome do contato com encode"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "omite ref e nome quando não informados"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "null para número incompleto"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "null para vazio, null e undefined"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "null para número com dígitos demais"
    },
    {
     "file": "src/lib/__tests__/masks.test.ts",
@@ -344631,7 +344698,7 @@
   },
   "src/components/recrutamento/CandidatoDetalhesDialog.tsx": {
    "path": "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
-   "lines": 251,
+   "lines": 275,
    "exports": [
     "function CandidatoDetalhesDialog"
    ],
@@ -345935,7 +346002,7 @@
   },
   "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx": {
    "path": "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
-   "lines": 146,
+   "lines": 174,
    "is_test": true,
    "tests": [
     "CandidatoDetalhesDialog",
@@ -345948,6 +346015,9 @@
     "não oferece avanço na última etapa",
     "aciona fechar e avançar pelos mesmos callbacks da página",
     "mascara e-mail e telefone para quem não é admin/rh",
+    "o botão Ligar abre a central do Hello com o telefone, a candidatura e o nome",
+    "não oferece Ligar para quem não pode ver o telefone inteiro",
+    "não oferece Ligar quando o candidato não tem telefone",
     "não renderiza conteúdo com a janela fechada"
    ]
   },
@@ -359987,6 +360057,17 @@
     "useContext must be used within ${name ?? "
    ]
   },
+  "src/lib/helloWeb.ts": {
+   "path": "src/lib/helloWeb.ts",
+   "lines": 50,
+   "exports": [
+    "const helloBaseUrl",
+    "const buildHelloChamadaUrl"
+   ],
+   "rule_comments": [
+    "isso reaproveita `normalizarTelefoneZapp` em vez de duplicar a regra."
+   ]
+  },
   "src/lib/masks.ts": {
    "path": "src/lib/masks.ts",
    "lines": 185,
@@ -360450,6 +360531,25 @@
     "bypass de MFA (QA-058)",
     "ativa somente em desenvolvimento com a variável ",
     "sinaliza configuração inválida só quando o build não é de desenvolvimento"
+   ]
+  },
+  "src/lib/__tests__/helloWeb.test.ts": {
+   "path": "src/lib/__tests__/helloWeb.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "helloBaseUrl",
+    "cai no endereço de produção sem VITE_HELLO_URL",
+    "buildHelloChamadaUrl",
+    "monta a rota da central com o telefone normalizado",
+    "não duplica o 55 de quem já vem com o país",
+    "aceita telefone fixo de 10 dígitos",
+    "leva a referência do registro de origem",
+    "leva o nome do contato com encode",
+    "omite ref e nome quando não informados",
+    "null para número incompleto",
+    "null para vazio, null e undefined",
+    "null para número com dígitos demais"
    ]
   },
   "src/lib/__tests__/masks.test.ts": {
@@ -409247,10 +409347,22 @@
   }
  },
  "git": {
-  "sha": "537f739cc8dd7d72635125cb46f196ff36f351a8",
+  "sha": "7ce9635acb009cf3f7793c4b70cd486271acaa85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "7ce9635",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)",
+    "files": [
+     "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
+     "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
+     "src/lib/__tests__/helloWeb.test.ts",
+     "src/lib/helloWeb.ts"
+    ]
+   },
    {
     "sha": "537f739",
     "date": "2026-12-18",
@@ -409840,19 +409952,6 @@
      "supabase/functions/external-db-bridge/validation.test.ts",
      "supabase/functions/external-db-bridge/validation.ts"
     ]
-   },
-   {
-    "sha": "4c66559",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)",
-    "files": [
-     "src/components/__tests__/FeriasActionsAdiantamento13.test.tsx",
-     "src/components/ferias/FeriasActions.tsx",
-     "src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts",
-     "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
-     "supabase/functions/external-db-bridge/tableCatalog.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -409886,10 +409985,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    "supabase/functions/external-db-bridge/tableCatalog.ts",
     3
    ],
    [
@@ -409934,6 +410029,10 @@
    ],
    [
     "src/components/ferias/index.ts",
+    2
+   ],
+   [
+    "src/components/folha/FolhaValidationAlerts.tsx",
     2
    ]
   ]

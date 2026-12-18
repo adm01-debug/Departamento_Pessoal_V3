@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2752)",
+   "TypeScript (2754)",
    "SQL (1698)",
    "Markdown (454)",
    "JavaScript (316)",
@@ -2070,6 +2070,10 @@
    },
    {
     "host": "example.invalid",
+    "arquivos": 3
+   },
+   {
+    "host": "hello-v3.vercel.app",
     "arquivos": 3
    },
    {

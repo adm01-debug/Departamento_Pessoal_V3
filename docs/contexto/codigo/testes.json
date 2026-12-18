@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1206,
+ "total": 1207,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1156
+  "unit": 1157
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 982
+   "arquivos": 983
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5407,12 +5407,12 @@
   {
    "arquivo": "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 146,
+   "linhas": 174,
    "testa": [
     "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
     "src/contexts/AuthContext.tsx"
    ],
-   "casos": 10
+   "casos": 13
   },
   {
    "arquivo": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
@@ -7430,6 +7430,15 @@
     "src/lib/e2eBypassMfa.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/lib/__tests__/helloWeb.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/lib/helloWeb.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/lib/__tests__/masks.test.ts",
@@ -11932,6 +11941,7 @@
   "src/lib/detectorReactDuplicado.ts": 1,
   "src/lib/documentos.ts": 1,
   "src/lib/e2eBypassMfa.ts": 1,
+  "src/lib/helloWeb.ts": 1,
   "src/lib/masks.ts": 1,
   "src/lib/money.ts": 1,
   "src/lib/motionMode.ts": 1,

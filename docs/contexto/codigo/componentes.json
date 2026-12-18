@@ -7456,7 +7456,7 @@
     "CandidatoDetalhesDialog"
    ],
    "export_default": null,
-   "linhas": 251,
+   "linhas": 275,
    "dominio": "components/recrutamento",
    "hooks_locais": [
     "usePiiMask"

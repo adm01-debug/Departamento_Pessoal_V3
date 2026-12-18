@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "537f739cc8dd7d72635125cb46f196ff36f351a8",
+  "commit": "7ce9635acb009cf3f7793c4b70cd486271acaa85",
   "branch": "main",
-  "data_commit": "2026-12-18T07:45:55-03:00",
+  "data_commit": "2026-12-18T08:21:15-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7ce9635",
+    "data": "2026-12-18",
+    "assunto": "feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)"
+   },
    {
     "sha": "537f739",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "91fa354",
     "data": "2026-12-17",
     "assunto": "fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)"
-   },
-   {
-    "sha": "77b7fa3",
-    "data": "2026-12-17",
-    "assunto": "fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)"
    }
   ],
-  "arquivos_mudados_7d": 741,
+  "arquivos_mudados_7d": 739,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 76
+    "mudancas": 78
    },
    {
     "pasta": "src/components/treinamentos",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5480,
-  "arquivos_codigo": 3076,
-  "linhas_codigo": 590871,
+  "arquivos_total": 5482,
+  "arquivos_codigo": 3078,
+  "linhas_codigo": 591018,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 454,
   "migrations": 1618,
   "cron_jobs": 45,
-  "testes": 1206,
+  "testes": 1207,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 454
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1334,
-   "linhas": 256889
+   "linhas": 256941
   },
   "src/constants": {
    "arquivos": 11,
@@ -1351,8 +1351,8 @@
    "linhas": 28316
   },
   "src/lib": {
-   "arquivos": 47,
-   "linhas": 4691
+   "arquivos": 49,
+   "linhas": 4786
   },
   "src/main.tsx": {
    "arquivos": 1,

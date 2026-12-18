@@ -4799,6 +4799,7 @@
    "src/components/ui/cascade-dialog.tsx",
    "src/components/ui/cascade-motion.ts",
    "src/hooks/usePiiMask.ts",
+   "src/lib/helloWeb.ts",
    "src/lib/utils.ts",
    "src/types/recrutamento.ts"
   ],
@@ -6957,6 +6958,9 @@
   "src/integrations/supabase/index.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/lib/helloWeb.ts": [
+   "src/lib/zappWeb.ts"
   ],
   "src/lib/papeisDevOverride.ts": [
    "src/contexts/AuthContext.tsx"
