@@ -18,6 +18,7 @@ import { toast } from 'sonner';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { DistribuirHoleritesButton } from '@/components/folha/DistribuirHoleritesButton';
+import { DescontosDisciplinaresPendentesCard } from '@/components/folha/DescontosDisciplinaresPendentesCard';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
@@ -190,6 +191,8 @@ export default function HoleritesPage() {
                 </motion.div>
               ))}
             </div>
+
+            <DescontosDisciplinaresPendentesCard empresaId={empresaAtualId} competencia={mesFiltro} />
 
             {/* Holerites List */}
             <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated bg-card">

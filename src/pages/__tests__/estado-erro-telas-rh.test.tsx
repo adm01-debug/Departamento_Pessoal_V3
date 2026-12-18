@@ -37,6 +37,9 @@ vi.mock('@/components/layout', () => ({
 }));
 vi.mock('@/components/PageTitle', () => ({ PageTitle: () => <div /> }));
 vi.mock('@/components/folha/DistribuirHoleritesButton', () => ({ DistribuirHoleritesButton: () => <div /> }));
+// O card de descontos disciplinares lê o usuário do AuthProvider (papel
+// admin/rh). Aqui o objetivo é a leitura da tela falhando, não a sessão.
+vi.mock('@/hooks', () => ({ useAuth: () => ({ user: { id: 'u-1' }, session: null, loading: false }) }));
 vi.mock('@/utils/holeritePDF', () => ({ gerarPDFHolerite: vi.fn() }));
 vi.mock('@/utils/dateLocal', () => ({
   currentCompetenciaLocal: () => '2026-11',
