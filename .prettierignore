@@ -6,6 +6,10 @@ coverage
 playwright-report
 test-results
 src/integrations/supabase/types.ts
+
+# inventario gerado por script (scripts/inventario/*): o formato e do gerador,
+# reformatar aqui briga com o inventario-estado-semanal.yml a cada regeracao
+inventario/estado/*.json
 supabase/functions/**/*.ts
 public
 *.min.*
