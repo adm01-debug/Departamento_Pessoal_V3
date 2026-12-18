@@ -33623,7 +33623,7 @@
     },
     "metadata": {
      "tipo": "jsonb",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": "'{}'::jsonb",
      "ref": null

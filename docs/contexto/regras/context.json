@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5ddd9865b554788b24be4de13192eced33c956ab",
+  "sha": "47f156088842eaf55e82eb38610c69a3bbae8e47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-18 09:51 UTC",
+  "generated_at": "2026-12-18 10:22 UTC",
   "files_total": 5498,
   "code_files": 4772,
-  "code_lines": 700407
+  "code_lines": 700432
  },
  "version": "1.3.2",
- "facts_hash": "55ef165c999f1bbf",
+ "facts_hash": "35d7c50c2a5958e5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -98771,6 +98771,7 @@
    "column:times.grupo_key": "Chave do grupo de trabalho no Zapp (external_groups.group_key). O grupo em si vive no Zapp; aqui so a referencia.",
    "column:parametros_sistema.valor": "Valor do parametro como texto. Chaves em uso: folha.* e comissao.percentual_padrao / comissao.percentual.<papel> (DD-32, RD:8/RD:17).",
    "column:afastamentos.empresa_id": "QA-149: NOT NULL desde 20261219130000. Preenchido na 148 por colaborador_id.",
+   "column:folhas_pagamento.metadata": "QA-198: metadados da folha. qa198_gravacao_completa=true marca a gravacao transacional concluida.",
    "column:empresas.encerrada_em": "QA-154: carimbo do encerramento. Preenchido por public.qa154_encerrar_empresa; a empresa passa a ativa=false na mesma transacao.",
    "column:empresas.encerrada_motivo": "QA-154: motivo informado pelo administrador no encerramento.",
    "column:empresas.encerrada_por": "QA-154: usuario administrador que executou o encerramento.",
@@ -117376,7 +117377,7 @@
   {
    "module": "supabase/migrations",
    "files": 1618,
-   "lines": 121605,
+   "lines": 121630,
    "tables": [
     "colaboradores",
     "documentos",
@@ -408769,12 +408770,12 @@
   },
   "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql": {
    "path": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql",
-   "lines": 260,
+   "lines": 272,
    "uses_service_role": true
   },
   "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql": {
    "path": "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
-   "lines": 32,
+   "lines": 45,
    "uses_service_role": true
   },
   "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql": {
@@ -409234,10 +409235,20 @@
   }
  },
  "git": {
-  "sha": "5ddd9865b554788b24be4de13192eced33c956ab",
+  "sha": "47f156088842eaf55e82eb38610c69a3bbae8e47",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "47f1560",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(banco): criar folhas_pagamento.metadata que as RPCs qa198_* exigem (#1788)",
+    "files": [
+     "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql",
+     "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql"
+    ]
+   },
    {
     "sha": "5ddd986",
     "date": "2026-12-18",
@@ -409833,15 +409844,6 @@
      "src/pages/SegurancaPage.tsx",
      "supabase/functions/external-db-bridge/tableCatalog.ts"
     ]
-   },
-   {
-    "sha": "4916f1e",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): laudo das capacidades do banco sem tela (#1687)",
-    "files": [
-     "docs/auditoria/AUDITORIA_CAPACIDADES_SEM_TELA_2026-12-17.md"
-    ]
    }
   ],
   "hot_files": [
@@ -409882,6 +409884,14 @@
     3
    ],
    [
+    "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
+    2
+   ],
+   [
     "scripts/audit-migration-style.mjs",
     2
    ],
@@ -409915,14 +409925,6 @@
    ],
    [
     "src/pages/FeriasPage.tsx",
-    2
-   ],
-   [
-    "src/pages/folhaResumo.ts",
-    2
-   ],
-   [
-    "supabase/functions/tabelas-dominio/colunas.test.ts",
     2
    ]
   ]

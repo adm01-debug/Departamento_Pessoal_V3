@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(banco): criar folhas_pagamento.metadata que as RPCs qa198_* exigem (#1788)",
    "fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)",
    "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1784)",
    "fix(banco): destrava o lote canônico (remove BEGIN;/COMMIT; de 4 migrations) e cria guarda estática (#1781)",
-   "feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)",
-   "feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)"
+   "feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
