@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7ce9635acb009cf3f7793c4b70cd486271acaa85` (2026-12-18T08:21:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0ad47d5cbb455a538197d3780f183137b2b3f68` (2026-12-18T11:42:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5482 |
 | arquivos_codigo | 3078 |
-| linhas_codigo | 591018 |
+| linhas_codigo | 591041 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,14 +433,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37133 nós · 84065 arestas · 3477 comunidades · grafo do commit `7ce9635a`
+- 37133 nós · 84065 arestas · 3477 comunidades · grafo do commit `b0ad47d5`
 - comunidades maiores: lucide-react (665), @tanstack/react-query (634), button.tsx (544), cn (520), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (438), ref_node_fs (428), App.tsx (325), contract.ts (317), PremiacoesPage.tsx (263), @testing-library/user-event (213)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (55)
-- docs/qa/05-PROGRESSO.md (46)
+- docs/qa/05-PROGRESSO.md (45)
 - package.json (18)
 - scripts/automation.config.json (14)
 - .github/workflows/ci.yml (13)
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-18 `b0ad47d` fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)
 - 2026-12-18 `7ce9635` feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)
 - 2026-12-18 `537f739` fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)
 - 2026-12-18 `47f1560` fix(banco): criar folhas_pagamento.metadata que as RPCs qa198_* exigem (#1788)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `bca40ba` fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)
 - 2026-12-17 `a7a1f6c` fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)
 - 2026-12-17 `b197432` fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)
-- 2026-12-17 `b9fe2a7` fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

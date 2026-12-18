@@ -7777,7 +7777,7 @@
   {
    "arquivo": "src/pages/__tests__/CienciaMedidaPage.test.tsx",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 109,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/pages/CienciaMedidaPage.tsx"

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)",
    "feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)",
    "fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)",
    "fix(banco): criar folhas_pagamento.metadata que as RPCs qa198_* exigem (#1788)",
-   "fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)",
-   "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1784)"
+   "fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

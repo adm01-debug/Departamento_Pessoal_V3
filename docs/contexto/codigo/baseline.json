@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ce9635acb009cf3f7793c4b70cd486271acaa85",
+  "commit": "b0ad47d5cbb455a538197d3780f183137b2b3f68",
   "branch": "main",
-  "data_commit": "2026-12-18T08:21:15-03:00",
+  "data_commit": "2026-12-18T11:42:09Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b0ad47d",
+    "data": "2026-12-18",
+    "assunto": "fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)"
+   },
    {
     "sha": "7ce9635",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "433c65d",
     "data": "2026-12-17",
     "assunto": "fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)"
-   },
-   {
-    "sha": "91fa354",
-    "data": "2026-12-17",
-    "assunto": "fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)"
    }
   ],
-  "arquivos_mudados_7d": 739,
+  "arquivos_mudados_7d": 737,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -157,19 +157,19 @@
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 90
+    "mudancas": 86
    },
    {
-    "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 80
+    "pasta": "src/pages/__tests__",
+    "mudancas": 81
    },
    {
     "pasta": "src/components/ponto",
     "mudancas": 80
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 80
+    "pasta": "src/components/colaborador-detalhes",
+    "mudancas": 79
    },
    {
     "pasta": "src/components/recrutamento",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "package.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5482,
   "arquivos_codigo": 3078,
-  "linhas_codigo": 591018,
+  "linhas_codigo": 591041,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65645
+   "linhas": 65668
   },
   "src/providers": {
    "arquivos": 6,
