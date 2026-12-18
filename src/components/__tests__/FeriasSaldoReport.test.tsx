@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const mockListPeriodos = vi.fn();
 const mockListarUso = vi.fn();
@@ -18,16 +18,17 @@ vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: () => ({ empresaAtual: { id: 'emp-1' } }),
 }));
 
-vi.mock('@/components/ui/scroll-area', () => ({
-  ScrollArea: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
-}));
-
-vi.mock('@/components/ui/skeleton', () => ({
-  Skeleton: ({ className }: { className?: string }) => <div data-testid="skeleton" className={className} />,
-}));
-
-import { wrapper } from '@/test/queryWrapper';
 import { FeriasSaldoReport } from '../ferias/FeriasSaldoReport';
+
+/** Monta o componente com um QueryClient exclusivo (sem cache entre testes). */
+function montar() {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+  return render(
+    <QueryClientProvider client={qc}>
+      <FeriasSaldoReport />
+    </QueryClientProvider>
+  );
+}
 
 const COLAB = { id: 'col-001', nome_completo: 'João Silva', departamento: 'TI' };
 
@@ -45,6 +46,7 @@ function periodo(over: Record<string, unknown> = {}) {
 }
 
 beforeEach(() => {
+  cleanup();
   vi.clearAllMocks();
   mockColaboradorList.mockResolvedValue([COLAB]);
   mockListPeriodos.mockResolvedValue([periodo()]);
@@ -53,7 +55,7 @@ beforeEach(() => {
 
 describe('FeriasSaldoReport', () => {
   it('mostra o título do relatório', async () => {
-    render(<FeriasSaldoReport />, { wrapper });
+    montar();
     expect(await screen.findByText(/Saldo de F.*rias por Colaborador/i)).toBeInTheDocument();
   });
 
@@ -61,16 +63,17 @@ describe('FeriasSaldoReport', () => {
     mockListarUso.mockResolvedValue([
       { periodo_aquisitivo_id: 'p-1', dias_gozo: 10, dias_abono: 0, status: 'aprovada' },
     ]);
-    render(<FeriasSaldoReport />, { wrapper });
+    montar();
     expect(await screen.findByText('João Silva')).toBeInTheDocument();
     expect(screen.getByText('20')).toBeInTheDocument();
   });
 
-  it('não inventa saldo quando não há período aquisitivo', async () => {
+  it('não inventa saldo quando o colaborador não tem período aquisitivo', async () => {
     mockListPeriodos.mockResolvedValue([]);
-    render(<FeriasSaldoReport />, { wrapper });
-    expect(
-      await screen.findByText(/Nenhum período aquisitivo aberto/i)
-    ).toBeInTheDocument();
+    montar();
+    // Sem período, o saldo é 0 — nunca um número derivado do UUID.
+    expect(await screen.findByText('João Silva')).toBeInTheDocument();
+    expect(screen.getByText('0')).toBeInTheDocument();
+    expect(screen.getByText(/0% de 0 dias/)).toBeInTheDocument();
   });
 });
