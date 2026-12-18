@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertTriangle, CheckCircle, Info, Shield, AlertCircle, Percent, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { descreverAlertaCalculo, type AlertaCalculoFolha } from './alertaCalculoFolha';
 import { avaliarVariacaoProventos, LIMITE_VARIACAO_PROVENTOS } from './variacaoProventos';
 
 interface FolhaResumo {
@@ -12,6 +13,8 @@ interface FolhaResumo {
   inss: number;
   fgts: number;
   irrf: number;
+  /** Alerta gravado pelo banco em folhas_pagamento.alerta_calculo. */
+  alertaCalculo?: AlertaCalculoFolha | null;
 }
 
 export function FolhaValidationAlerts({
@@ -26,6 +29,15 @@ export function FolhaValidationAlerts({
 }) {
   const alerts: { type: 'warning' | 'info' | 'success' | 'critical'; msg: string; icon?: React.ElementType }[] = [];
   let score = 100;
+
+  // O banco é a fonte da verdade: o gatilho trigger_alerta_divergencia compara
+  // a folha com as últimas fechadas, o que o cálculo no cliente não enxerga.
+  // 'warning' e não 'critical': divergência não bloqueia o encerramento da
+  // folha, e o cartão de 'critical' afirma que bloqueia.
+  if (resumo.alertaCalculo) {
+    alerts.push({ type: 'warning', msg: descreverAlertaCalculo(resumo.alertaCalculo), icon: AlertCircle });
+    score -= 30;
+  }
 
   if (resumo.colaboradores === 0) {
     alerts.push({ type: 'warning', msg: 'Nenhum colaborador processado nesta competência.' });

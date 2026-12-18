@@ -54,6 +54,45 @@ export async function listarAcessosPii(
   return data ?? [];
 }
 
+/** Alerta de anomalia já persistido pelo cron `pii-access-anomaly-daily`. */
+export interface AlertaPii {
+  id: string;
+  user_id: string;
+  empresa_id: string;
+  tabela: string;
+  acao: string;
+  janela: string;
+  total_registros: number;
+  created_at: string;
+}
+
+/** Janela padrão do histórico de alertas, em dias. */
+export const DIAS_ALERTAS_PII = 90;
+
+/**
+ * Histórico de alertas de anomalia de acesso a PII.
+ *
+ * `v_pii_access_suspeitos` só enxerga a janela viva: medido no canônico em
+ * 17/12/2026, a view devolvia **0 linhas** enquanto `pii_access_alerts` tinha
+ * **7 alertas** de 18–19/11. Sem este histórico a aba afirma em silêncio que
+ * não houve anomalia. A tabela tem RLS ligada e **zero policies** e está na
+ * denylist do gateway, então o único caminho de leitura é a RPC
+ * `admin_list_pii_alerts` (SECURITY DEFINER, admin global ou gestor do tenant,
+ * nega com erro em vez de lista vazia).
+ */
+export async function listarAlertasPii(empresaId: string, dias = DIAS_ALERTAS_PII): Promise<AlertaPii[]> {
+  // A RPC ainda não está em src/integrations/supabase/types.ts (é gerado a
+  // partir do banco), então o retorno chega como `{}` e precisa ser afirmado
+  // como a linha real de admin_list_pii_alerts: id/user_id/empresa_id são
+  // uuid e total_registros é bigint.
+  const { data, error } = await supabase.rpc('admin_list_pii_alerts', {
+    _empresa_id: empresaId,
+    _dias: dias,
+  });
+  if (error) throw error;
+  return (data as unknown as AlertaPii[] | null) ?? [];
+}
+
 /** Janelas suspeitas das últimas 24 h (view com `security_invoker=true`, logo
  * já restrita pela policy da tabela). */
 export async function listarSuspeitosPii(empresaId: string): Promise<SuspeitoPii[]> {

@@ -34,6 +34,7 @@ import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { safeErrorMessage } from '@/utils/safeError';
 import { EdgeFunctionInvokeError } from '@/services/edgeFunctionsService';
+import { COMPETENCIAS_COMPARADAS } from '@/components/folha/variacaoProventos';
 import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
 import { formatCurrency } from '@/utils/format';
 import { Card, CardContent } from '@/components/ui/card';
@@ -97,6 +98,7 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
           `
           id,
           status,
+          alerta_calculo,
           folha_itens(
             folha_id,
             total_proventos,

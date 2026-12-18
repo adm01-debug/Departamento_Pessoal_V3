@@ -14,6 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { StatusBadge } from '@/components/ui/status-badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { formatDate } from '@/utils/format';
+import { ProvisoesTab } from '@/components/contabilidade/ProvisoesTab';
 import { loggerService } from '@/services/loggerService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 export default function ContabilidadePage() {
@@ -219,9 +220,10 @@ export default function ContabilidadePage() {
           </div>
 
           <Tabs defaultValue="lancamentos" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 max-w-[400px] mb-4">
+            <TabsList className="grid w-full grid-cols-3 max-w-[560px] mb-4">
               <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
               <TabsTrigger value="plano">Plano de Contas</TabsTrigger>
+              <TabsTrigger value="provisoes">Provisões</TabsTrigger>
             </TabsList>
 
             <TabsContent value="lancamentos">
@@ -337,6 +339,10 @@ export default function ContabilidadePage() {
                   </Table>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            <TabsContent value="provisoes">
+              <ProvisoesTab empresaId={empresaId} />
             </TabsContent>
           </Tabs>
         </div>

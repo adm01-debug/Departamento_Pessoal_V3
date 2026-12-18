@@ -664,7 +664,21 @@ jobs:
                       20261216091000_query_telemetry_rls_admin_da_empresa.sql \
                       20261216092000_user_empresas_rls_por_empresa.sql \
                       20261216093000_v_audit_events_unified_no_fim_do_lote.sql \
-                      20261217180000_comissao_vigente_authz.sql
+                      20261217025000_revoke_execute_run_rls_tests.sql \
+                      20261217033000_backfill_holerites_espelho.sql \
+                      20261217040000_admin_list_pii_alerts.sql \
+                      20261217043000_cron_dashboard_mvs_funcao_certa.sql \
+                      20261217045000_passivo_trabalhista_sem_fanout.sql \
+                      20261217051000_auditoria_colaboradores_sem_duplicata.sql \
+                      20261217052000_clinicas_partners_rls_escrita.sql \
+                      20261217053500_ambientes_dr_rls_admin.sql \
+                      20261217054500_lancamentos_contabeis_insert_policy.sql \
+                      20261217060000_configuracoes_delete_policy.sql \
+                      20261217074000_dashboard_refresh_status_join.sql \
+                      20261217081000_ponto_rep_grant_select_authenticated.sql \
+                      20261217100000_cron_aso_e_backup_stale.sql \
+                      20261217180000_comissao_vigente_authz.sql \
+                      20261218110000_fix_trigger_provisao_nivel_holerite.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
