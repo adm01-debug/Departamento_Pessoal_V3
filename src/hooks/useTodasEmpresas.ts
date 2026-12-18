@@ -27,9 +27,7 @@ export function useTodasEmpresas() {
       void queryClient.invalidateQueries({ queryKey: ['todas-empresas-list'] });
       void queryClient.invalidateQueries({ queryKey: ['todas-empresas'] });
       void queryClient.invalidateQueries({ queryKey: ['user-empresas'] });
-      toast.success(
-        `Empresa encerrada. ${r?.vinculos_revogados ?? 0} vínculo(s) de acesso revogado(s).`
-      );
+      toast.success(`Empresa encerrada. ${r?.vinculos_revogados ?? 0} vínculo(s) de acesso revogado(s).`);
     },
     onError: (error: Error) => {
       toast.error(safeErrorMessage(error, 'Erro ao encerrar empresa.'));

@@ -65,7 +65,10 @@ export interface CursorFilter {
   value: string | number;
 }
 
-export function cursorToFilter(cursor: string | null, direction: 'forward' | 'backward' = 'forward'): CursorFilter | null {
+export function cursorToFilter(
+  cursor: string | null,
+  direction: 'forward' | 'backward' = 'forward'
+): CursorFilter | null {
   if (!cursor) return null;
   const decoded = decodeCursor(cursor);
   if (!decoded) return null;
