@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74cd0f3e701867f9d3764c85ef6427e5c607ec47",
+  "commit": "f1a509d3f9d5ebcc264857964a79790de41c9a9b",
   "branch": "main",
-  "data_commit": "2026-12-18T04:36:56-03:00",
+  "data_commit": "2026-12-18T05:18:25-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f1a509d",
+    "data": "2026-12-18",
+    "assunto": "fix(banco): destrava o lote canônico (remove BEGIN;/COMMIT; de 4 migrations) e cria guarda estática (#1781)"
+   },
    {
     "sha": "74cd0f3",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "de8e099",
     "data": "2026-12-17",
     "assunto": "feat(segurança): painel de selos de integridade na aba Políticas RLS (#1683)"
-   },
-   {
-    "sha": "4c66559",
-    "data": "2026-12-17",
-    "assunto": "feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)"
    }
   ],
   "arquivos_mudados_7d": 742,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/utils/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "package.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5480,
   "arquivos_codigo": 3076,
-  "linhas_codigo": 590828,
+  "linhas_codigo": 590869,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1060,7 +1060,7 @@
   },
   "scripts/audit-migration-style.mjs": {
    "arquivos": 1,
-   "linhas": 666
+   "linhas": 707
   },
   "scripts/audit-migrations-ledger.mjs": {
    "arquivos": 1,

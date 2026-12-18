@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "74cd0f3e701867f9d3764c85ef6427e5c607ec47",
+  "sha": "f1a509d3f9d5ebcc264857964a79790de41c9a9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-18 07:48 UTC",
+  "generated_at": "2026-12-18 08:50 UTC",
   "files_total": 5498,
   "code_files": 4772,
-  "code_lines": 700372
+  "code_lines": 700405
  },
  "version": "1.3.2",
- "facts_hash": "d553a02925b6ed18",
+ "facts_hash": "383f719ff4bfa255",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -114855,7 +114855,7 @@
   {
    "module": "scripts",
    "files": 335,
-   "lines": 58531,
+   "lines": 58572,
    "tables": [
     "a",
     "anexos",
@@ -117376,7 +117376,7 @@
   {
    "module": "supabase/migrations",
    "files": 1618,
-   "lines": 121613,
+   "lines": 121605,
    "tables": [
     "colaboradores",
     "documentos",
@@ -313790,7 +313790,7 @@
   },
   "scripts/audit-migration-style.mjs": {
    "path": "scripts/audit-migration-style.mjs",
-   "lines": 666,
+   "lines": 707,
    "exports": [
     "function hasCascadeGuard"
    ],
@@ -313798,6 +313798,10 @@
     {
      "name": "CUTOFF_VERSION",
      "value": "'20260924300000'"
+    },
+    {
+     "name": "TRANSACAO_PROPRIA_CORTE",
+     "value": "'20261217000000'"
     }
    ],
    "rule_comments": [
@@ -408627,7 +408631,7 @@
   },
   "supabase/migrations/20261217054500_lancamentos_contabeis_insert_policy.sql": {
    "path": "supabase/migrations/20261217054500_lancamentos_contabeis_insert_policy.sql",
-   "lines": 90,
+   "lines": 88,
    "tables": [
     {
      "table": "lancamentos_contabeis",
@@ -408641,7 +408645,7 @@
   },
   "supabase/migrations/20261217060000_configuracoes_delete_policy.sql": {
    "path": "supabase/migrations/20261217060000_configuracoes_delete_policy.sql",
-   "lines": 103
+   "lines": 101
   },
   "supabase/migrations/20261217060000_configuracoes_delete_policy.verify.sql": {
    "path": "supabase/migrations/20261217060000_configuracoes_delete_policy.verify.sql",
@@ -408649,7 +408653,7 @@
   },
   "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql": {
    "path": "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
-   "lines": 86
+   "lines": 84
   },
   "supabase/migrations/20261217074000_dashboard_refresh_status_join.verify.sql": {
    "path": "supabase/migrations/20261217074000_dashboard_refresh_status_join.verify.sql",
@@ -408657,7 +408661,7 @@
   },
   "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.sql": {
    "path": "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.sql",
-   "lines": 99,
+   "lines": 97,
    "uses_service_role": true
   },
   "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.verify.sql": {
@@ -409230,10 +409234,23 @@
   }
  },
  "git": {
-  "sha": "74cd0f3e701867f9d3764c85ef6427e5c607ec47",
+  "sha": "f1a509d3f9d5ebcc264857964a79790de41c9a9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f1a509d",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(banco): destrava o lote canônico (remove BEGIN;/COMMIT; de 4 migrations) e cria guarda estática (#1781)",
+    "files": [
+     "scripts/audit-migration-style.mjs",
+     "supabase/migrations/20261217054500_lancamentos_contabeis_insert_policy.sql",
+     "supabase/migrations/20261217060000_configuracoes_delete_policy.sql",
+     "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
+     "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.sql"
+    ]
+   },
    {
     "sha": "74cd0f3",
     "date": "2026-12-18",
@@ -409827,13 +409844,6 @@
      "supabase/functions/backup-automatico/index.ts",
      "supabase/functions/external-db-bridge/index.ts"
     ]
-   },
-   {
-    "sha": "55a2c5e",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(afastamentos): centraliza motivos numa constante unica (#1676)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -409870,6 +409880,26 @@
     3
    ],
    [
+    "scripts/audit-migration-style.mjs",
+    2
+   ],
+   [
+    "supabase/migrations/20261217054500_lancamentos_contabeis_insert_policy.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261217060000_configuracoes_delete_policy.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.sql",
+    2
+   ],
+   [
     ".github/workflows/branch-hygiene-audit.yml",
     2
    ],
@@ -409895,26 +409925,6 @@
    ],
    [
     "supabase/functions/tabelas-dominio/colunas.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/tabelas-dominio/mapas.ts",
-    2
-   ],
-   [
-    "deno.lock",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/schemas/tableColumns.ts",
-    2
-   ],
-   [
-    ".github/workflows/canonical-sql-diag.yml",
     2
    ]
   ]
