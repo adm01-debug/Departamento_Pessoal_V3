@@ -1,5 +1,5 @@
 -- =============================================================================
--- Sidecar de verificacao da 20261215120000_canal_mensagem_zapp.sql
+-- Sidecar de verificacao da 20261215130000_canal_mensagem_zapp.sql
 -- Contrato do pipeline: toda linha nao-vazia e 'ok' ou 'FALHOU: <motivo>'.
 -- =============================================================================
 

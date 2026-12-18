@@ -23,6 +23,21 @@ const BACKUP_TABLES = [
   'cargos',
   'afastamentos',
   'treinamentos',
+  // Tabelas que existem no banco com dado de cliente e ficavam de fora da
+  // exportação. A lista acompanha a allowlist do backup server-side.
+  'dependentes',
+  'rubricas_folha',
+  'plano_contas',
+  'contas_bancarias',
+  'despesas',
+  'asos',
+  'epis',
+  'epis_entregas',
+  'emprestimos_consignados',
+  'adiantamentos_salariais',
+  'solicitacoes_hora_extra',
+  'turnos',
+  'locais_trabalho',
 ] as const;
 
 type BackupTable = (typeof BACKUP_TABLES)[number];
@@ -59,7 +74,9 @@ async function fetchTableData(
   const { data, error, count } = await supabase
     .from(table)
     .select('*', { count: 'exact' })
-    .eq('empresa_id', empresaId)
+    // Linhas com empresa_id nulo são registros globais legítimos (rubricas,
+    // feriados, webhooks). Filtrar só pela empresa as descartava em silêncio.
+    .or(`empresa_id.eq.${empresaId},empresa_id.is.null`)
     .limit(MAX_RECORDS_PER_TABLE);
 
   if (error) throw new Error(`Erro ao exportar ${table}: ${error.message}`);

@@ -1,5 +1,5 @@
 -- =============================================================================
--- Sidecar de verificacao da 20261215121000_canal_mensagem_rpc.sql
+-- Sidecar de verificacao da 20261215131000_canal_mensagem_rpc.sql
 -- Contrato do pipeline: toda linha nao-vazia e 'ok' ou 'FALHOU: <motivo>'.
 -- =============================================================================
 

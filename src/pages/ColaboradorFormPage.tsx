@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { ESTADOS_CIVIS_OPCOES } from '@/constants/estadosCivis';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -295,14 +296,7 @@ export default function ColaboradorFormPage() {
                     <FormSelect
                       label="Estado Civil"
                       value={watch('estado_civil')}
-                      options={[
-                        { value: 'solteiro', label: 'Solteiro(a)' },
-                        { value: 'casado', label: 'Casado(a)' },
-                        { value: 'divorciado', label: 'Divorciado(a)' },
-                        { value: 'viuvo', label: 'Viúvo(a)' },
-                        { value: 'separado', label: 'Separado(a)' },
-                        { value: 'uniao_estavel', label: 'União Estável' },
-                      ]}
+                      options={ESTADOS_CIVIS_OPCOES}
                       onChange={(v) => setValue('estado_civil', v as FormData['estado_civil'])}
                     />
                     <FormField label="Matrícula Interna" {...register('matricula')} placeholder="Ex: 0001" />

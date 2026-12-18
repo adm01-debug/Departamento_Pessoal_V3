@@ -5,7 +5,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { paginar } from '../_shared/paginar.ts';
-import { type ColaboradorChave, type FuncionarioEnvio, classificaErroVinculo, codigosRemovidos, diasAlterados, paresRemovidos, podeReconciliar, envioSchema, sha256Hex, tokenPlausivel, trazCatalogo, vincular } from './logica.ts';
+import { type ColaboradorChave, type FuncionarioEnvio, apenasSemVinculo, classificaErroVinculo, codigosRemovidos, diasAlterados, paresRemovidos, podeReconciliar, envioSchema, sha256Hex, tokenPlausivel, trazCatalogo, vincular } from './logica.ts';
 
 /**
  * ingest-ponto-rep — recebe o envio do coletor do Ponto AtecSoft (um por
@@ -198,7 +198,19 @@ serve(async (req: Request): Promise<Response> => {
         const LOTE_VINCULO = 500;
         for (let inicio = 0; inicio < vinculos.length; inicio += LOTE_VINCULO) {
           const lote = vinculos.slice(inicio, inicio + LOTE_VINCULO);
-          const { error } = await admin.from('ponto_rep_funcionarios').upsert(lote, { onConflict: 'id' });
+          // Grava só quem ainda está sem vínculo. O upsert sozinho
+          // sobrescreveria um `colaborador_id` que outra execução acabou de
+          // atribuir entre a leitura de `semVinculo` e esta gravação (retry do
+          // coletor, run consecutivo). O filtro devolve exatamente as linhas
+          // que estavam livres, então o contador não mente.
+          const idsLivres = new Set(
+            ((await admin.from('ponto_rep_funcionarios')
+              .select('id').in('id', lote.map((l) => l.id))
+              .is('colaborador_id', null)).data ?? []).map((r) => r.id as string),
+          );
+          const loteLivre = apenasSemVinculo(lote, idsLivres);
+          if (loteLivre.length === 0) continue;
+          const { error } = await admin.from('ponto_rep_funcionarios').upsert(loteLivre, { onConflict: 'id' });
           // 23505 = colaborador já vinculado a outro funcionario_codigo
           // (ux_ponto_rep_funcionarios_colaborador_por_empresa, dentro do
           // próprio lote ou de um anterior): é ambiguidade real (código
@@ -206,7 +218,11 @@ serve(async (req: Request): Promise<Response> => {
           // inteiro, então este pedaço volta a ser gravado linha por linha
           // para que só os ambíguos fiquem pendentes.
           if (classificaErroVinculo(error) === 'ambiguidade') {
-            for (const linha of lote) {
+            // O upsert não filtra `colaborador_id IS NULL`: entre a leitura de
+            // `semVinculo` e a gravação, outra execução (retry do coletor) pode
+            // ter vinculado a linha. O caminho linha a linha preserva a guarda
+            // do UPDATE original, igual ao `.is('colaborador_id', null)` de antes.
+            for (const linha of loteLivre) {
               const { error: erroLinha } = await admin.from('ponto_rep_funcionarios')
                 .update({
                   colaborador_id: linha.colaborador_id,
@@ -221,7 +237,7 @@ serve(async (req: Request): Promise<Response> => {
             continue;
           }
           if (error) throw new Error(`vinculo: ${error.code ?? 'erro'}`);
-          pendentesVinculo -= lote.length;
+          pendentesVinculo -= loteLivre.length;
         }
       }
 
