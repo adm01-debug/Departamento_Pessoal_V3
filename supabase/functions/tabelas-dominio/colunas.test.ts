@@ -1,5 +1,5 @@
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
-import { COLUMNS_MAP } from './mapas.ts';
+import { ANO_COLUNA, COLUMNS_MAP } from './mapas.ts';
 
 /**
  * Contrato de colunas da edge `tabelas-dominio`.
@@ -37,4 +37,22 @@ Deno.test('faixas_irrf e faixas_inss mantêm a ordem por id', () => {
   // derrubaria a query.
   assertEquals(COLUMNS_MAP.irrf.includes('codigo'), false);
   assertEquals(COLUMNS_MAP.inss.includes('codigo'), false);
+});
+
+Deno.test('faixas_irrf e faixas_inss devolvem o exercicio (coluna `ano`)', () => {
+  // O frontend filtra por `ano` desde 20261214210000_catalogo_faixas_inss_irrf.
+  // Enquanto o mapa não pedia a coluna, `f.ano` chegava `undefined` e as duas
+  // tabelas voltavam VAZIAS para toda competência.
+  for (const tipo of ['irrf', 'inss'] as const) {
+    const colunas = COLUMNS_MAP[tipo].split(',').map((c) => c.trim());
+    assertEquals(colunas.includes('ano'), true, `${tipo} precisa projetar a coluna ano`);
+    assertEquals(colunas.includes('limite'), true, `${tipo} precisa projetar a coluna limite`);
+    assertEquals(ANO_COLUNA[tipo], true, `${tipo} precisa aceitar o filtro por ano`);
+  }
+});
+
+Deno.test('tipos sem exercicio por linha ignoram o ano', () => {
+  for (const tipo of ['cbo', 'cnae', 'feriados', 'rubricas'] as const) {
+    assertEquals(ANO_COLUNA[tipo], undefined, `${tipo} não é particionado por ano`);
+  }
 });

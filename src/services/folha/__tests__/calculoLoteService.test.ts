@@ -180,13 +180,59 @@ describe('calculoLoteService.processarLote', () => {
     );
   });
 
+  // NR-15 / CLT art. 193: o cadastro guardava `insalubridade_grau` e
+  // `periculosidade` e a tela anunciava que entravam na folha, mas nenhum motor
+  // lia os campos — o colaborador em área de risco saía sem o adicional.
+  it('lê insalubridade e periculosidade do cadastro e lança os adicionais', async () => {
+    const { folhaCalc } = await import('@/utils/folhaCalc');
+    mockFrom.mockImplementation(
+      buildSupabaseChain({
+        v_colaboradores_pii_projetada: {
+          data: [{ ...colaboradoresMock[0], periculosidade: true, insalubridade_grau: '20' }],
+          error: null,
+        },
+      })
+    );
+
+    await calculoLoteService.processarLote('emp-1', '2024-07');
+
+    const eventos = vi.mocked(folhaCalc.processar).mock.calls[0][1]?.eventos ?? [];
+    expect(eventos).toEqual(
+      expect.arrayContaining([
+        // 30% do salário contratual (3000) = 900
+        expect.objectContaining({ codigo: '1012', tipo: 'provento', valor: 900 }),
+        // 20% do salário mínimo de 2024 (1412) = 282,40
+        expect.objectContaining({ codigo: '1013', tipo: 'provento', valor: 282.4 }),
+      ])
+    );
+  });
+
+  it('não lança adicional de risco quando o cadastro não tem grau nem periculosidade', async () => {
+    const { folhaCalc } = await import('@/utils/folhaCalc');
+    mockFrom.mockImplementation(
+      buildSupabaseChain({
+        v_colaboradores_pii_projetada: {
+          data: [{ ...colaboradoresMock[0], periculosidade: false, insalubridade_grau: null }],
+          error: null,
+        },
+      })
+    );
+
+    await calculoLoteService.processarLote('emp-1', '2024-07');
+
+    const eventos = vi.mocked(folhaCalc.processar).mock.calls[0][1]?.eventos ?? [];
+    expect(eventos.some((e) => e.codigo === '1012' || e.codigo === '1013')).toBe(false);
+  });
+
   it('usa somente relações existentes e lê jornada do colaborador canônico', () => {
     expect(COLABORADOR_FOLHA_SELECT).not.toContain('contratos_trabalho');
     // dependentes não tem coluna `tipo` e eventos_variaveis não tem codigo/descricao/tipo
     // (vêm da rubrica): o embed antigo dava 42703 e derrubava o lote inteiro.
     expect(COLABORADOR_FOLHA_SELECT).not.toContain('eventos_variaveis');
     expect(COLABORADOR_FOLHA_SELECT).toContain('dependentes (id, para_irrf, para_salario_familia)');
-    expect(EVENTO_VARIAVEL_SELECT).toContain('rubrica:rubricas_folha(codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts)');
+    expect(EVENTO_VARIAVEL_SELECT).toContain(
+      'rubrica:rubricas_folha(codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts)'
+    );
   });
 
   it('aplica eventos variáveis da competência via rubrica e dependentes de IRRF', async () => {
