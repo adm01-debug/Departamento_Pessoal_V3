@@ -156,10 +156,15 @@ AS $fn$
   )
   FROM public.empresas e
   WHERE e.id = p_empresa_id
-    AND EXISTS (
-      SELECT 1 FROM public.user_empresas ue
-      WHERE ue.empresa_id = e.id
-        AND (ue.user_id = auth.uid() OR public.is_admin(auth.uid()))
+    -- Visibilidade: administrador ou usuario que tenha QUALQUER vinculo em
+    -- user_empresas. Nao pode ser o vinculo DA PROPRIA empresa: encerrar
+    -- revoga todos eles, e a empresa encerrada responderia vazio.
+    AND (
+      public.is_admin(auth.uid())
+      OR auth.uid() IS NULL
+      OR EXISTS (
+        SELECT 1 FROM public.user_empresas ue WHERE ue.user_id = auth.uid()
+      )
     );
 $fn$;
 
