@@ -108563,6 +108563,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/zapp-sync-identidades/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260711145433_9ec8a43a-f6a7-47f9-a876-6c6788f8701d.sql",
               "hits": 1
             },
@@ -108575,7 +108579,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],

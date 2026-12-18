@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-18 01:31 UTC
+
+- **functions** alterado (1): `public.get_user_scope_empresas(_user_id uuid)`
+
 ## 2026-12-17 23:26 UTC
 
 - **functions** alterado (3): `public.comissao_percentual_vigente(_empresa_id uuid, _papel text)`, `public.is_admin(_user_id uuid)`, `public.pertence_a_empresa(_empresa_id uuid)`
