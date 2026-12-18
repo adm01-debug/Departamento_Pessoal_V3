@@ -689,7 +689,8 @@ jobs:
                       20261219120000_colaboradores_check_valores.sql \
                       20261219130000_afastamentos_empresa_id_not_null.sql \
                       20261219140000_adiantamentos_unique_competencia.sql \
-                      20261219140100_consignado_margem_rpc.sql
+                      20261219140100_consignado_margem_rpc.sql \
+          20261219150000_rpc_substituir_folha_transacional.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
