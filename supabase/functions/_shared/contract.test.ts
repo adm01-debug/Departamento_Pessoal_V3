@@ -1,6 +1,35 @@
 import { assertEquals } from "https://deno.land/std@0.208.0/assert/mod.ts";
-import { parseJsonBody, validateRequest } from "./contract.ts";
+import { ehAmbienteLocal, origensExtrasPermitidas, parseJsonBody, validateRequest } from "./contract.ts";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
+
+const PROD_URL = "https://projeto.supabase.co";
+
+// QA-057 (CI-18): o modo "dev local" só pode ligar com sinal POSITIVO de
+// ambiente. Antes, bastava DEFINIR `EXTRA_ALLOWED_LOCAL_PORTS` no projeto de
+// produção para `IS_LOCAL_DEV` virar `true` e `http://localhost:<porta>`
+// passar a ser origem aceita — porta de entrada para roubo de sessão.
+Deno.test("QA-057: URL de produção sem sinal de ambiente não liga o modo local", () => {
+  assertEquals(ehAmbienteLocal({ supabaseUrl: PROD_URL, supabaseEnv: "", dpEnv: "" }), false);
+  assertEquals(ehAmbienteLocal({ supabaseUrl: PROD_URL, supabaseEnv: "production", dpEnv: "production" }), false);
+});
+
+Deno.test("QA-057: URL do Supabase em localhost é sinal positivo", () => {
+  assertEquals(ehAmbienteLocal({ supabaseUrl: "http://localhost:54321", supabaseEnv: "", dpEnv: "" }), true);
+  assertEquals(ehAmbienteLocal({ supabaseUrl: "http://127.0.0.1:54321", supabaseEnv: "", dpEnv: "" }), true);
+});
+
+Deno.test("QA-057: DP_ENV=local e SUPABASE_ENV=local são sinais positivos mesmo com URL de produção", () => {
+  assertEquals(ehAmbienteLocal({ supabaseUrl: PROD_URL, supabaseEnv: "local", dpEnv: "" }), true);
+  assertEquals(ehAmbienteLocal({ supabaseUrl: PROD_URL, supabaseEnv: "", dpEnv: "local" }), true);
+});
+
+Deno.test("QA-057: EXTRA_ALLOWED_ORIGINS só vale fora de produção", () => {
+  assertEquals(origensExtrasPermitidas("production"), false);
+  assertEquals(origensExtrasPermitidas(""), false);
+  assertEquals(origensExtrasPermitidas("local"), true);
+  assertEquals(origensExtrasPermitidas("staging"), true);
+  assertEquals(origensExtrasPermitidas("test"), true);
+});
 
 Deno.test("parseJsonBody limita bytes UTF-8 mesmo sem Content-Length", async () => {
   const request = new Request("https://example.invalid", {
