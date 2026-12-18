@@ -19,6 +19,7 @@ export const PUBLIC_RPCS = new Set<string>([
   "contrato_verificar_autenticidade_v2",
   "medida_consultar_por_token",
   "medida_registrar_ciencia_publica",
+  "medida_verificar_ciencia_hash",
 ]);
 
 /** Generic reads/writes and all non-public RPCs require a verified user JWT. */
