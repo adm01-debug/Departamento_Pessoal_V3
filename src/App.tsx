@@ -60,6 +60,7 @@ const ContratacaoPage = lazy(() => import('@/pages/ContratacaoPage'));
 const AssinarContratoPage = lazy(() => import('@/pages/AssinarContratoPage'));
 const VerificarContratoPage = lazy(() => import('@/pages/VerificarContratoPage'));
 const CienciaMedidaPage = lazy(() => import('@/pages/CienciaMedidaPage'));
+const VerificarCienciaPage = lazy(() => import('@/pages/VerificarCienciaPage'));
 
 const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'));
 const AssinaturasPage = lazy(() => import('@/pages/AssinaturasPage'));
@@ -218,6 +219,8 @@ export default function App() {
       <Route path="/verificar-contrato" element={<LazyPage Component={VerificarContratoPage} />} />
       <Route path="/verificar-contrato/:hash" element={<LazyPage Component={VerificarContratoPage} />} />
       <Route path="/ciencia-medida/:token" element={<LazyPage Component={CienciaMedidaPage} />} />
+      <Route path="/verificar-ciencia" element={<LazyPage Component={VerificarCienciaPage} />} />
+      <Route path="/verificar-ciencia/:hash" element={<LazyPage Component={VerificarCienciaPage} />} />
 
       <Route
         path="/"

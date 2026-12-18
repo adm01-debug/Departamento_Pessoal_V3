@@ -238,6 +238,7 @@ Deno.test("bridge auth: apenas RPCs públicas por token dispensam sessão", () =
     "contrato_verificar_autenticidade_v2",
     "medida_consultar_por_token",
     "medida_registrar_ciencia_publica",
+    "medida_verificar_ciencia_hash",
   ];
   ok(PUBLIC_RPCS.size === expectedPublic.length, "conjunto público deve permanecer mínimo e explícito");
   for (const rpc of expectedPublic) {
@@ -348,9 +349,11 @@ Deno.test("listas: sanidade e disjunção", () => {
   // comissao_pode_ajustar() por dentro). 140 -> 141: admin_list_pii_alerts
   // (historico dos alertas de anomalia de PII; pii_access_alerts esta
   // denylisted e sem policy, entao a RPC SECURITY DEFINER com a mesma
-  // autorizacao de admin_list_pii_access e o unico caminho de leitura).
-  // Subir este numero exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 141, "rpc allowlist com tamanho esperado");
+  // autorizacao de admin_list_pii_access e o unico caminho de leitura). 141 ->
+  // 142: medida_verificar_ciencia_hash (verificacao publica do comprovante de
+  // ciencia por hash, EXECUTE para anon, lookup exato). Subir este numero exige
+  // justificar a RPC nova.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 142, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

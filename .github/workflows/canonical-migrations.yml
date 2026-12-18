@@ -663,8 +663,11 @@ jobs:
                       20261216090000_fila_processamento_rls_por_empresa.sql \
                       20261216091000_query_telemetry_rls_admin_da_empresa.sql \
                       20261216092000_user_empresas_rls_por_empresa.sql \
+                      20261203160000_admissao_documento_upload_rh.sql \
                       20261216093000_v_audit_events_unified_no_fim_do_lote.sql \
+                      20261217021000_fix_medida_verificar_ciencia_hash.sql \
                       20261217025000_revoke_execute_run_rls_tests.sql \
+                      20261217030000_fix_alerta_divergencia_folha.sql \
                       20261217033000_backfill_holerites_espelho.sql \
                       20261217040000_admin_list_pii_alerts.sql \
                       20261217043000_cron_dashboard_mvs_funcao_certa.sql \
@@ -677,7 +680,6 @@ jobs:
                       20261217074000_dashboard_refresh_status_join.sql \
                       20261217081000_ponto_rep_grant_select_authenticated.sql \
                       20261217100000_cron_aso_e_backup_stale.sql \
-                      20261203160000_admissao_documento_upload_rh.sql \
                       20261217180000_comissao_vigente_authz.sql \
                       20261218110000_fix_trigger_provisao_nivel_holerite.sql
           do

@@ -336,7 +336,11 @@ export default function FolhaPagamentoPage() {
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
 
             {!isLoading && resumo && (
-              <FolhaValidationAlerts resumo={resumo} competencia={competencia} proventosAnteriores={proventosAnteriores ?? []} />
+              <FolhaValidationAlerts
+                resumo={resumo}
+                competencia={competencia}
+                proventosAnteriores={proventosAnteriores ?? []}
+              />
             )}
 
             {!isLoading && resumo && resumo.colaboradores > 0 && (
