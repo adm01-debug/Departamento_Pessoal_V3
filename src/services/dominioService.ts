@@ -64,7 +64,7 @@ const LOCAL_CACHE_TTL_MS = 60_000; // 1 minuto no frontend
  */
 async function fetchDomainData<T>(type: DomainType, ano?: number): Promise<T[]> {
   const now = Date.now();
-  // Faixas de INSS/IRRF existem por exercício: sem o ano na chave, 2025 e 2026
+  // Faixas de INSS/IRRF existem por exercicio: sem o ano na chave, 2025 e 2026
   // se sobrescreviam no cache local.
   const chave = ano === undefined ? type : (`${type}:${ano}` as DomainType);
 
@@ -125,14 +125,15 @@ export async function buscarCNAE(termo: string): Promise<CNAERow[]> {
  * Retorna tabela de IRRF do exercício (padrão: ano corrente)
  */
 export async function getIRRFTable(ano?: number): Promise<IRRFTable[]> {
-  return fetchDomainData<IRRFTable>('irrf', ano);
+  // Padrao: ano corrente (mesma semantica de antes). O filtro roda no servidor.
+  return fetchDomainData<IRRFTable>('irrf', ano ?? new Date().getFullYear());
 }
 
 /**
  * Retorna tabela de INSS do exercício (padrão: ano corrente)
  */
 export async function getINSSTable(ano?: number): Promise<INSSTable[]> {
-  return fetchDomainData<INSSTable>('inss', ano);
+  return fetchDomainData<INSSTable>('inss', ano ?? new Date().getFullYear());
 }
 
 /**

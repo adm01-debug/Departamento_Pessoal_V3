@@ -29,10 +29,8 @@ export const TABLE_MAP: Record<DomainType, string> = {
 export const COLUMNS_MAP: Record<DomainType, string> = {
   cbo: 'codigo, descricao, grupo',
   cnae: 'codigo, descricao, subclasse',
-  // `ano` e `limite` são o que permite separar exercícios e montar a faixa:
-  // sem eles o front recebia cinco linhas soltas e não sabia de que ano eram.
-  irrf: 'faixa, ano, limite, aliquota, deducao',
-  inss: 'faixa, ano, limite, aliquota, teto',
+  irrf: 'ano, faixa, limite, aliquota, deducao',
+  inss: 'ano, faixa, limite, aliquota, teto',
   feriados: 'data, descricao, tipo, cidade, uf',
   rubricas: 'codigo, descricao, tipo, natureza_rubrica',
 };
@@ -46,3 +44,8 @@ export const ORDER_MAP: Record<DomainType, string> = {
   feriados: 'data',
   rubricas: 'codigo',
 };
+
+// Tipos cuja tabela guarda um exercicio por linha (20261214210000 acrescentou
+// a coluna `ano` em faixas_irrf/faixas_inss). Para eles o `ano` vindo do front
+// vira filtro no servidor; nos demais é ignorado.
+export const ANO_COLUNA: Partial<Record<DomainType, true>> = { irrf: true, inss: true };
