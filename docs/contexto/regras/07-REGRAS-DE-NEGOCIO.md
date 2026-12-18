@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cc9f5cad8c` · branch `main` · 2026-12-18 09:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ddd9865b5` · branch `main` · 2026-12-18 09:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2937,7 +2937,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `mv_turnover_rate` | `WITH meses AS ( SELECT generate_series( DATE_TRUNC('month', NOW() - INTERVAL '3 years')::date, DATE_TRUNC('month', NOW())::date, '1 month'::interval )::date AS mes ), mensal AS ( SELECT e.empresa_id, m.mes, (SELECT COUNT(*) FROM public.colaboradores c WHERE c.empresa_id = e.empresa_id AND DATE_TRUNC …` |
 | `mv_ferias_balance` | `SELECT c.empresa_id, c.departamento, c.id AS colaborador_id, c.nome_completo AS colaborador_nome, c.data_admissao, GREATEST(0, (EXTRACT(YEAR FROM AGE(NOW(), c.data_admissao)) * 30 - COALESCE( (SELECT SUM(f.dias_gozo) FROM public.ferias f WHERE f.colaborador_id = c.id AND f.status IN ('aprovada','age …` |
 | `mv_afastamento_summary` | `SELECT a.empresa_id, DATE_TRUNC('month', a.data_inicio)::DATE AS mes, a.tipo AS tipo_afastamento, COUNT(*) AS total_afastamentos, SUM(a.dias_total) FILTER (WHERE a.dias_total IS NOT NULL) AS dias_totais, AVG(a.dias_total) FILTER (WHERE a.dias_total IS NOT NULL) AS media_dias, COUNT(*) FILTER (WHERE …` |
-| `v_dashboard_refresh_status` | `SELECT c.relname::text AS view_name, c.relname AS table_name, s.n_live_tup AS row_count, s.last_vacuum, s.last_autovacuum, s.last_analyze, s.last_autoanalyze, GREATEST( COALESCE(s.last_autovacuum, s.last_vacuum), COALESCE(s.last_autoanalyze, s.last_analyze) ) AS last_refresh_hint FROM pg_class c LEF …` |
+| `v_dashboard_refresh_status` | `SELECT c.relname::text COLLATE "default" AS view_name, c.relname AS table_name, s.n_live_tup AS row_count, s.last_vacuum, s.last_autovacuum, s.last_analyze, s.last_autoanalyze, GREATEST( COALESCE(s.last_autovacuum, s.last_vacuum), COALESCE(s.last_autoanalyze, s.last_analyze) ) AS last_refresh_hint F …` |
 | `mv_saldo_ferias` | `SELECT f.id AS ferias_id, f.colaborador_id, c.empresa_id, c.nome_completo AS colaborador_nome, c.data_admissao, f.periodo_aquisitivo_inicio, f.periodo_aquisitivo_fim, f.dias_gozo AS dias_totais, GREATEST(0, 30 - COALESCE(f.dias_gozo, 0))::INTEGER AS dias_saldo, ROUND( (c.salario_base / 12) * (1 + 1. …` |
 | `mv_provisao_13` | `SELECT c.id AS colaborador_id, c.empresa_id, c.nome_completo AS colaborador_nome, c.salario_base, ROUND(c.salario_base / 12, 2) AS provisao_mensal_13, GREATEST(0, EXTRACT(MONTH FROM CURRENT_DATE) - 1) AS meses_devidos, ROUND( c.salario_base / 12 * GREATEST(0, EXTRACT(MONTH FROM CURRENT_DATE) - 1) , …` |
 | `mv_fgts_passivo` | `SELECT c.id AS colaborador_id, c.empresa_id, c.nome_completo AS colaborador_nome, c.salario_base, ROUND(c.salario_base * 0.08, 2) AS fgts_mensal, ROUND(c.salario_base * 0.08 / 12, 2) AS provisao_mensal_fgts, ROUND(c.salario_base * 3.2, 2) AS provisao_multa_estimada, ROUND(c.salario_base * 0.31 / 12, …` |

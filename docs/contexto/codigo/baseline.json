@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cc9f5cad8cd5d9b28b271fdb0364f810bb3742bf",
+  "commit": "5ddd9865b554788b24be4de13192eced33c956ab",
   "branch": "main",
-  "data_commit": "2026-12-18T05:57:56-03:00",
+  "data_commit": "2026-12-18T06:38:34-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5ddd986",
+    "data": "2026-12-18",
+    "assunto": "fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)"
+   },
    {
     "sha": "cc9f5ca",
     "data": "2026-12-18",
@@ -126,11 +131,6 @@
     "sha": "dbed92a",
     "data": "2026-12-17",
     "assunto": "feat(ferias): painel de férias em dobra (Art. 137 CLT) na tela de Férias (#1721)"
-   },
-   {
-    "sha": "9b6bb67",
-    "data": "2026-12-17",
-    "assunto": "feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)"
    }
   ],
   "arquivos_mudados_7d": 742,
@@ -184,12 +184,12 @@
     "mudancas": 55
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "src/utils/__tests__",
     "mudancas": 49
    },
    {
-    "pasta": "src/utils/__tests__",
-    "mudancas": 49
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 48
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "arquivo": "package.json",
