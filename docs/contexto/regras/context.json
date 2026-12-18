@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2f26d7c8af600a84a4aaa3621df5af8a1dc1cd7e",
+  "sha": "f414d2e4451dca0c604060c03b807ee694eddac8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-18 00:08 UTC",
+  "generated_at": "2026-12-18 00:45 UTC",
   "files_total": 5408,
   "code_files": 4682,
   "code_lines": 689913
@@ -404485,10 +404485,33 @@
   }
  },
  "git": {
-  "sha": "2f26d7c8af600a84a4aaa3621df5af8a1dc1cd7e",
+  "sha": "f414d2e4451dca0c604060c03b807ee694eddac8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f414d2e",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)",
+    "files": [
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/branch-hygiene-audit.yml",
+     ".github/workflows/canonical-probes.yml",
+     ".github/workflows/canonical-sql-diag.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/deploy.yml",
+     ".github/workflows/e2e.yml",
+     ".github/workflows/healthcheck.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/post-deploy-smoke.yml",
+     ".github/workflows/ruleset-sync.yml",
+     ".github/workflows/security.yml",
+     ".github/workflows/workflows-report.yml",
+     "infra/github/action-pins.json"
+    ]
+   },
    {
     "sha": "2f26d7c",
     "date": "2026-12-17",
@@ -404937,22 +404960,16 @@
      "src/pages/colaboradorFormSchema.ts",
      "src/schemas/colaborador.ts"
     ]
-   },
-   {
-    "sha": "79bdad8",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(timeline): liga o Histórico Profissional ao ritmo único de ui/timelineReveal (#1668)",
-    "files": [
-     "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
-     "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/external-db-bridge/tableCatalog.ts",
     4
+   ],
+   [
+    ".github/workflows/ci.yml",
+    3
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -404967,7 +404984,15 @@
     3
    ],
    [
-    ".github/workflows/ci.yml",
+    ".github/workflows/canonical-sql-diag.yml",
+    2
+   ],
+   [
+    ".github/workflows/security.yml",
+    2
+   ],
+   [
+    "infra/github/action-pins.json",
     2
    ],
    [
@@ -405015,19 +405040,7 @@
     2
    ],
    [
-    ".github/workflows/ossf-scorecard.yml",
-    1
-   ],
-   [
-    ".github/workflows/security.yml",
-    1
-   ],
-   [
-    "infra/github/action-pins.json",
-    1
-   ],
-   [
-    "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
+    ".github/workflows/automation-local.yml",
     1
    ]
   ]

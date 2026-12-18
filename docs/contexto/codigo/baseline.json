@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2f26d7c8af600a84a4aaa3621df5af8a1dc1cd7e",
+  "commit": "f414d2e4451dca0c604060c03b807ee694eddac8",
   "branch": "main",
-  "data_commit": "2026-12-17T21:06:07-03:00",
+  "data_commit": "2026-12-17T21:33:36-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f414d2e",
+    "data": "2026-12-17",
+    "assunto": "chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)"
+   },
    {
     "sha": "2f26d7c",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "3aaeb6b",
     "data": "2026-12-17",
     "assunto": "docs(auditoria): laudo do estado real do banco para as 20 migrations pendentes (#1680)"
-   },
-   {
-    "sha": "4694776",
-    "data": "2026-12-17",
-    "assunto": "fix(telemetria+backup): erros de query e linhas globais voltam a ser persistidos (#1692)"
    }
   ],
   "arquivos_mudados_7d": 629,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "src/utils/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "arquivo": "package.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "package-lock.json",
@@ -230,6 +230,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/security.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
     "mudancas": 7
    },
@@ -242,15 +246,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/security.yml",
+    "arquivo": ".github/workflows/post-deploy-smoke.yml",
     "mudancas": 6
    },
    {
@@ -266,15 +266,27 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/canonical-sql-diag.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/healthcheck.yml",
+    "mudancas": 5
    },
    {
     "arquivo": ".github/workflows/notifica-falha-main.yml",
     "mudancas": 5
    },
    {
-    "arquivo": ".github/workflows/post-deploy-smoke.yml",
+    "arquivo": ".github/workflows/ruleset-sync.yml",
     "mudancas": 5
    },
    {
@@ -282,19 +294,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/pages/LGPDPage.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/services/premiacoesService.ts",
+    "arquivo": "infra/github/action-pins.json",
     "mudancas": 5
    }
   ],
