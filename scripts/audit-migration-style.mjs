@@ -60,6 +60,38 @@ const DROP_POLICY_RE =
   /^\s*DROP\s+POLICY\s+IF\s+EXISTS\s+"?([A-Za-z0-9_]+)"?\s+ON\s+(?:"?[A-Za-z0-9_]+"?\.)?"?([A-Za-z0-9_]+)"?/i;
 const ALLOW_ANNOTATION_RE = /^\s*--\s*audit-migration-style:\s*allow-silent-drop\b/i;
 
+// ── DROP TABLE ... CASCADE sem guarda (etapa 155, achado DB-22) ─────────────
+// `20260723104000_77b7944b-....sql:2` fez `DROP TABLE IF EXISTS
+// public.ferias_programacao CASCADE;` com o comentário "Drop stub table if
+// empty" — mas o SQL não verifica a contagem. `CASCADE` leva junto tudo que
+// depende da tabela, e `IF EXISTS` só silencia a ausência: se houvesse
+// programação cadastrada, foi embora sem aviso e sem cópia. É o único DDL
+// destrutivo do diretório, e não havia nenhum gate olhando para ele.
+//
+// A partir deste gate, migration nova com `DROP TABLE ... CASCADE` precisa de:
+//   1. uma contagem fail-closed NO MESMO ARQUIVO antes do DROP — `SELECT
+//      count(*)`/`EXISTS` citando a tabela E `RAISE EXCEPTION` (o caminho de
+//      `_template.sql`), ou
+//   2. exceção anotada: `-- audit-migration-style: allow-cascade-drop <motivo>`
+const DROP_TABLE_CASCADE_RE =
+  /^\s*DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:"?[A-Za-z0-9_]+"?\.)?"?([A-Za-z0-9_]+)"?[^;]*\bCASCADE\b/i;
+const ALLOW_CASCADE_ANNOTATION_RE = /^\s*--\s*audit-migration-style:\s*allow-cascade-drop\b/i;
+
+/**
+ * O arquivo conta as linhas da tabela antes de derrubá-la?
+ * Aceita `SELECT count(*)` ou `SELECT EXISTS` cujo corpo cite a tabela
+ * dropada, acompanhado de `RAISE EXCEPTION` — sem a contagem, o DROP só
+ * confia no comentário de quem escreveu.
+ */
+export function hasCascadeGuard(contentWithoutDrop, tableName) {
+  const limpo = contentWithoutDrop;
+  const conta = /SELECT\s+count\s*\(\s*\*\s*\)|SELECT\s+EXISTS\b/i.test(limpo);
+  if (!conta) return false;
+  if (!/RAISE\s+EXCEPTION/i.test(limpo)) return false;
+  const tabelaRe = new RegExp(`(?:public\\.)?${escapeRegex(tableName)}\\b`, 'i');
+  return tabelaRe.test(limpo);
+}
+
 // Duas portas de RLS permissiva, derivadas de uma migration real que ficou fora
 // da `main` justamente por reabrir isto (docs/auditoria/sql-preservado/README.md):
 //
@@ -453,6 +485,42 @@ const migrationFiles = entries
   .filter((name) => name.split('_')[0] >= CUTOFF_VERSION)
   .sort();
 
+// ── Nome e versão: nada novo pode nascer duplicado ou fora do padrão ──────
+// As 58 migrations antigas fora de `^\d{14}_` e as 5 versões duplicadas já
+// estão aplicadas em produção. Renomeá-las mudaria a linha do ledger
+// `supabase_migrations.schema_migrations` e poderia reaplicar em cima do
+// estado real, então elas ficam como estão (registro em
+// docs/qa/05-PROGRESSO.md, etapa 264). Este bloco só barra o que ainda nasce.
+const NOME_PADRAO_RE = /^\d{14}_[a-z0-9_]+\.sql$/;
+// Versoes duplicadas anteriores a este gate, com as duas metades dentro do lote
+// do canonical-migrations.yml (rodam em ordem alfabetica, o ledger fica com a
+// ultima). Renomear mudaria a linha de uma migration ja aplicada -- ver
+// docs/qa/05-PROGRESSO.md, etapa 264. Qualquer versao nova duplicada reprova.
+const VERSOES_DUPLICADAS_HISTORICAS = new Set(['20261203160000']);
+const nomePadraoFalha = (name) => !NOME_PADRAO_RE.test(name);
+const novasEntries = entries
+  .filter((name) => name.endsWith('.sql'))
+  .filter((name) => !/\.verify\.sql$/.test(name))
+  .filter((name) => /^\d+/.test(name))
+  .filter((name) => (name.split('_')[0] || '') >= CUTOFF_VERSION)
+  .sort();
+const versoes = new Map();
+for (const name of novasEntries) {
+  const versao = name.split('_')[0];
+  versoes.set(versao, [...(versoes.get(versao) || []), name]);
+}
+const problemasDeNome = [];
+for (const [versao, nomes] of versoes) {
+  if (nomes.length > 1 && !VERSOES_DUPLICADAS_HISTORICAS.has(versao)) {
+    problemasDeNome.push({ versao, nomes, motivo: 'versao duplicada — o ledger grava so a versao, uma das migrations nunca roda' });
+  }
+}
+for (const name of novasEntries) {
+  if (nomePadraoFalha(name)) {
+    problemasDeNome.push({ versao: name.split('_')[0], nomes: [name], motivo: 'nome fora do padrao ^\d{14}_[a-z0-9_]+\.sql$' });
+  }
+}
+
 // Guard de falso verde: o corte é histórico, então 0 migrations avaliadas
 // significa diretório esvaziado ou padrão de nome quebrado -- não "tudo limpo".
 if (migrationFiles.length === 0) {
@@ -504,6 +572,46 @@ for (const fileName of migrationFiles) {
   );
 }
 
+// ── Primeira passada B: DROP TABLE ... CASCADE sem contagem (etapa 155) ─────
+let cascadeFailures = 0;
+for (const fileName of migrationFiles) {
+  const path = resolve(migrationsDir, fileName);
+  const content = await readFile(path, 'utf8');
+  const lines = content.split('\n');
+
+  const semGuarda = [];
+  lines.forEach((line, i) => {
+    const match = DROP_TABLE_CASCADE_RE.exec(line);
+    if (!match) return;
+    if (ALLOW_CASCADE_ANNOTATION_RE.test(lines[i - 1] ?? '')) return;
+    const [, tableName] = match;
+    // A própria linha do DROP é removida da busca: ela contém o nome da tabela,
+    // então contar no arquivo inteiro faria a checagem se auto-satisfazer.
+    const semEsta = lines.filter((_, idx) => idx !== i).join('\n');
+    if (hasCascadeGuard(semEsta, tableName)) return;
+    semGuarda.push({ lineNo: i + 1, text: line.trim(), tableName });
+  });
+
+  if (semGuarda.length === 0) continue;
+  cascadeFailures += 1;
+  console.error(`❌ ${fileName}`);
+  for (const d of semGuarda) {
+    console.error(`   linha ${d.lineNo}: ${d.text}`);
+  }
+  console.error(
+    '   DROP TABLE ... CASCADE sem contagem fail-closed da tabela antes do DROP (SELECT count(*)/EXISTS ' +
+      '+ RAISE EXCEPTION citando a tabela) e sem "-- audit-migration-style: allow-cascade-drop <motivo>".'
+  );
+}
+
+if (cascadeFailures > 0) {
+  console.error(
+    `\n${cascadeFailures} migration(s) nova(s) com DROP TABLE ... CASCADE sem guarda de contagem ` +
+      `(${migrationFiles.length} migrations avaliadas desde ${CUTOFF_VERSION}).`
+  );
+  process.exit(1);
+}
+
 if (failures > 0) {
   console.error(
     `\n${failures} migration(s) nova(s) com DROP POLICY IF EXISTS solto ` +
@@ -534,6 +642,18 @@ if (rlsFailures > 0) {
   console.error(
     `\n${rlsFailures} migration(s) nova(s) com policy permissiva ` +
       `(de ${policiesAvaliadas} CREATE POLICY avaliadas desde ${CUTOFF_VERSION}).`
+  );
+  process.exit(1);
+}
+
+if (problemasDeNome.length > 0) {
+  for (const p of problemasDeNome) {
+    console.error(`❌ ${p.nomes.join(', ')}`);
+    console.error(`   ${p.motivo}`);
+  }
+  console.error(
+    `\n${problemasDeNome.length} problema(s) de nome/versao em migration nova desde ${CUTOFF_VERSION}. ` +
+      'Use versao unica de 14 digitos e nome <versao14>_<assunto_minusculo>.sql.'
   );
   process.exit(1);
 }

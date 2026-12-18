@@ -132,6 +132,16 @@ export const RPC_ALLOWLIST = new Set<string>([
   // tenant) é a mesma da policy pii_access_logs_select_admin, verificada
   // dentro da SECURITY DEFINER. Ver 20261206050000_admin_list_pii_access.sql.
   "admin_list_pii_access",
+  // historico dos alertas de anomalia de PII: pii_access_alerts tambem e
+  // denylisted e nao tem policy nenhuma (RLS ligada, 0 policies), entao a RPC
+  // SECURITY DEFINER e o unico caminho de leitura. Mesma autorizacao de
+  // admin_list_pii_access. Ver 20261217040000_admin_list_pii_alerts.sql.
+  "admin_list_pii_alerts",
+  // historico dos alertas de anomalia de PII: pii_access_alerts tambem e
+  // denylisted e nao tem policy nenhuma (RLS ligada, 0 policies), entao a RPC
+  // SECURITY DEFINER e o unico caminho de leitura. Mesma autorizacao de
+  // admin_list_pii_access. Ver 20261217040000_admin_list_pii_alerts.sql.
+  "admin_list_pii_alerts",
   // membership privilegiado da empresa para notificações críticas (user_empresas
   // e user_roles são denylisted; autorização fina dentro da SECURITY DEFINER)
   "get_empresa_admin_ids",
@@ -200,8 +210,24 @@ export const RPC_ALLOWLIST = new Set<string>([
   // medidas disciplinares
   "medida_consultar_por_token", "medida_registrar_ciencia_publica",
   "medida_gerar_link_ciencia", "medida_enviar_aprovacao", "medida_aprovar",
+  // Verificacao publica do comprovante de ciencia por hash
+  // (/verificar-ciencia). SECURITY DEFINER com EXECUTE para anon, lookup
+  // exato pelo hash de assinatura -- nao lista nem pagina nada. Entra junto
+  // em PUBLIC_RPCS (access.ts) porque a pagina roda sem sessao.
+  "medida_verificar_ciencia_hash",
+  // QA-154 -- encerramento de empresa (LGPD/arquivamento): carimba data e
+  // motivo, desativa, revoga os vinculos em `user_empresas` e grava a
+  // auditoria numa transacao. SECURITY DEFINER com guarda is_admin() por
+  // dentro; a empresa nao e apagada (prazo legal de guarda do dado
+  // trabalhista). Chamada so pela tela /empresas, por admin.
+  "qa154_encerrar_empresa",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
+  // Consome a pendencia de desconto disciplinar no holerite da competencia
+  // (card de /holerites). SECURITY DEFINER, guarda pode_gerir_rh por dentro;
+  // a bridge executa com o JWT do chamador. Sem a entrada o botao
+  // "Aplicar desconto" recebe 403.
+  "consumir_pendencias_medida_no_holerite",
   // SECURITY DEFINER com checagem de empresa_id do chamador por dentro
   // (get_user_empresas), verificada contra o corpo real em
   // supabase/baseline/20260831_canonical/canonical_schema.sql:3127. Sem

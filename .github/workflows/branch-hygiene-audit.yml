@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: agendado (semanal) e dispatch
-#   prova: branches podaveis, PRs paradas ha mais de 7 dias e SLA dos alertas de code scanning
+#   prova: branches podaveis, branches orfas (trabalho fora da main), PRs paradas ha mais de 7 dias e SLA dos alertas de code scanning
 #   falha: SLA vencido deixa o job vermelho e publica o diagnostico se o relatorio foi gerado
 #   avisa: issue `[branch-hygiene]` no repositorio
 #   origem: pacote "scripts autônomos" do Zapp Web V2 (branch-hygiene-audit.yml), adaptado ao DP V3
@@ -9,6 +9,7 @@
 # ==================================================================
 # Nao deleta nada. Publica um relatorio no Job Summary com:
 #   - branches remotos patch-equivalentes a main (candidatos a poda)
+#   - branches orfas: arquivo que existe so' nelas (blob SHA vs main/PRs/tags)
 #   - branches sem commit ha mais de 30 dias
 #   - PRs sem atualizacao ha mais de 7 dias
 #   - comandos de poda revisaveis, sem executar exclusoes
@@ -91,6 +92,22 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/ci/actions-kpi.mjs
+
+      - name: Resgate — nenhuma branch sai com trabalho que nao esta na main
+        # O relatorio abaixo lista candidatos a poda por patch-equivalencia
+        # (`git cherry` = 0 commits unicos). Isso NAO prova que o conteudo esta
+        # em main: em 16/12/2026 a #1650 foi fechada afirmando cobertura total e
+        # 3 migrations existiam apenas naquela branch — `git cherry` as via como
+        # equivalentes porque o commit ja' tinha sido reescrito. Este passo
+        # compara blob SHA contra main, PRs abertas e tags `arquivo/*`, e e' o
+        # que impede o `git fetch --prune` de levar trabalho embora.
+        # `--orfas` mostra so' as branches SEM PR aberta: sao exatamente as que
+        # o prune apaga sem ninguem perceber.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/audit-branch-resgate.mjs --orfas
 
       - name: Gerar relatorio
         id: relatorio

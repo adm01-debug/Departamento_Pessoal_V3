@@ -62,18 +62,21 @@ const LOCAL_CACHE_TTL_MS = 60_000; // 1 minuto no frontend
  * Busca dados de tabela de domínio via edge function
  * Com cache local em memória para evitar chamadas repetidas
  */
-async function fetchDomainData<T>(type: DomainType): Promise<T[]> {
+async function fetchDomainData<T>(type: DomainType, ano?: number): Promise<T[]> {
   const now = Date.now();
+  // Faixas de INSS/IRRF existem por exercicio: sem o ano na chave, 2025 e 2026
+  // se sobrescreviam no cache local.
+  const chave = ano === undefined ? type : (`${type}:${ano}` as DomainType);
 
   // Verifica cache local primeiro
-  const cached = localCache.get(type);
+  const cached = localCache.get(chave);
   if (cached && cached.expiresAt > now) {
     return cached.data as T[];
   }
 
   // Busca do backend (que tem cachedFetch)
   const { data, error } = await supabase.functions.invoke('tabelas-dominio', {
-    body: { type },
+    body: { type, ano },
   });
 
   if (error) {
@@ -85,10 +88,17 @@ async function fetchDomainData<T>(type: DomainType): Promise<T[]> {
     throw error;
   }
 
-  const result = (data as { data: T[] })?.data ?? [];
+  let result = (data as { data: T[] })?.data ?? [];
+
+  // A edge já filtra por ano, mas uma versão antiga (ou um cache quente) pode
+  // devolver todos os exercícios. Filtrar aqui garante que 2025 nunca entre na
+  // tabela de 2026, que é o que causa recolhimento errado na folha.
+  if (ano !== undefined) {
+    result = result.filter((linha) => (linha as { ano?: number }).ano === ano);
+  }
 
   // Armazena no cache local
-  localCache.set(type, {
+  localCache.set(chave, {
     data: result,
     expiresAt: now + LOCAL_CACHE_TTL_MS,
   });
@@ -122,20 +132,15 @@ export async function buscarCNAE(termo: string): Promise<CNAERow[]> {
  * Retorna tabela de IRRF do exercício (padrão: ano corrente)
  */
 export async function getIRRFTable(ano?: number): Promise<IRRFTable[]> {
-  const todas = await fetchDomainData<IRRFTable>('irrf');
-  const alvo = ano ?? new Date().getFullYear();
-
-  return todas.filter((f) => f.ano === alvo);
+  // Padrao: ano corrente (mesma semantica de antes). O filtro roda no servidor.
+  return fetchDomainData<IRRFTable>('irrf', ano ?? new Date().getFullYear());
 }
 
 /**
  * Retorna tabela de INSS do exercício (padrão: ano corrente)
  */
 export async function getINSSTable(ano?: number): Promise<INSSTable[]> {
-  const todas = await fetchDomainData<INSSTable>('inss');
-  const alvo = ano ?? new Date().getFullYear();
-
-  return todas.filter((f) => f.ano === alvo);
+  return fetchDomainData<INSSTable>('inss', ano ?? new Date().getFullYear());
 }
 
 /**

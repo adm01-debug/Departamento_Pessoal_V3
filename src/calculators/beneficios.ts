@@ -147,9 +147,27 @@ export function calcularPericulosidade(salarioBase: number): number {
 }
 
 export type GrauInsalubridade = 'minimo' | 'medio' | 'maximo';
-export function calcularInsalubridade(grau: GrauInsalubridade): number {
+
+/**
+ * Salário mínimo por exercício — base do adicional de insalubridade (CLT art.
+ * 192). Sem tabela por ano o cálculo aplicaria o mínimo de 2026 a qualquer
+ * competência. Espelho de `supabase/functions/_shared/adicionaisRisco.ts`.
+ */
+export const SALARIO_MINIMO_POR_ANO: Record<string, number> = {
+  '2024': 1412.0,
+  '2025': 1518.0,
+  '2026': SALARIO_MINIMO_2026,
+};
+
+export function calcularInsalubridade(grau: GrauInsalubridade, ano = 2026): number {
   const percentuais = { minimo: 0.1, medio: 0.2, maximo: 0.4 };
-  return Math.round(SALARIO_MINIMO_2026 * percentuais[grau] * 100) / 100;
+  const minimo = SALARIO_MINIMO_POR_ANO[String(ano)];
+  if (!minimo) {
+    // Fail-closed como o motor da rescisão: exercício sem mínimo homologado é
+    // erro explícito, nunca o valor do ano errado.
+    throw new Error(`Salário mínimo não homologado para o exercício ${ano}`);
+  }
+  return Math.round(minimo * percentuais[grau] * 100) / 100;
 }
 
 export function calcularValeAlimentacao(
