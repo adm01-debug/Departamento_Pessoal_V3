@@ -40,6 +40,5 @@ describe('buildHelloChamadaUrl', () => {
     expect(buildHelloChamadaUrl(undefined)).toBeNull();
   });
 
-  it('null para número com dígitos demais', () =>
-    expect(buildHelloChamadaUrl('5511987654321999')).toBeNull());
+  it('null para número com dígitos demais', () => expect(buildHelloChamadaUrl('5511987654321999')).toBeNull());
 });
