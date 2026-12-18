@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "47f156088842eaf55e82eb38610c69a3bbae8e47",
+  "sha": "537f739cc8dd7d72635125cb46f196ff36f351a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-18 10:22 UTC",
+  "generated_at": "2026-12-18 10:57 UTC",
   "files_total": 5498,
   "code_files": 4772,
-  "code_lines": 700432
+  "code_lines": 700477
  },
  "version": "1.3.2",
- "facts_hash": "35d7c50c2a5958e5",
+ "facts_hash": "efed429271a33bd8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -117377,7 +117377,7 @@
   {
    "module": "supabase/migrations",
    "files": 1618,
-   "lines": 121630,
+   "lines": 121675,
    "tables": [
     "colaboradores",
     "documentos",
@@ -190672,6 +190672,14 @@
    {
     "file": "supabase/migrations/20261215110000_promo_eventos_kit_0155.sql",
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql",
+    "line": "where created_at >= now() - interval '3 years'"
+   },
+   {
+    "file": "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql",
+    "line": "where created_at >= now() - interval '3 years')"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -408591,7 +408599,11 @@
   },
   "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql": {
    "path": "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql",
-   "lines": 54
+   "lines": 70,
+   "temporal": [
+    "where created_at >= now() - interval '3 years'",
+    "where created_at >= now() - interval '3 years')"
+   ]
   },
   "supabase/migrations/20261217045000_passivo_trabalhista_sem_fanout.sql": {
    "path": "supabase/migrations/20261217045000_passivo_trabalhista_sem_fanout.sql",
@@ -408705,7 +408717,7 @@
   },
   "supabase/migrations/20261218090000_admissao_tokens_policy_digest_schema.verify.sql": {
    "path": "supabase/migrations/20261218090000_admissao_tokens_policy_digest_schema.verify.sql",
-   "lines": 13
+   "lines": 42
   },
   "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql": {
    "path": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
@@ -409235,10 +409247,20 @@
   }
  },
  "git": {
-  "sha": "47f156088842eaf55e82eb38610c69a3bbae8e47",
+  "sha": "537f739cc8dd7d72635125cb46f196ff36f351a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "537f739",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)",
+    "files": [
+     "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql",
+     "supabase/migrations/20261218090000_admissao_tokens_policy_digest_schema.verify.sql"
+    ]
+   },
    {
     "sha": "47f1560",
     "date": "2026-12-18",
@@ -409831,19 +409853,6 @@
      "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
      "supabase/functions/external-db-bridge/tableCatalog.ts"
     ]
-   },
-   {
-    "sha": "a07d294",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(segurança): retrato de saúde do sistema na aba Visão Geral (#1685)",
-    "files": [
-     "src/components/seguranca/SaudeSistemaPanel.tsx",
-     "src/components/seguranca/__tests__/SaudeSistemaPanel.test.tsx",
-     "src/components/seguranca/saudeSistema.ts",
-     "src/pages/SegurancaPage.tsx",
-     "supabase/functions/external-db-bridge/tableCatalog.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -409857,10 +409866,6 @@
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
-    4
-   ],
-   [
-    "supabase/functions/external-db-bridge/tableCatalog.ts",
     4
    ],
    [
@@ -409882,6 +409887,18 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "supabase/functions/external-db-bridge/tableCatalog.ts",
+    3
+   ],
+   [
+    "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261218090000_admissao_tokens_policy_digest_schema.verify.sql",
+    2
    ],
    [
     "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql",
@@ -409917,14 +409934,6 @@
    ],
    [
     "src/components/ferias/index.ts",
-    2
-   ],
-   [
-    "src/components/folha/FolhaValidationAlerts.tsx",
-    2
-   ],
-   [
-    "src/pages/FeriasPage.tsx",
     2
    ]
   ]

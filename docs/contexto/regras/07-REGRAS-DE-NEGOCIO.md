@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `47f1560888` · branch `main` · 2026-12-18 10:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `537f739cc8` · branch `main` · 2026-12-18 10:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5709,6 +5709,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `OR (e.status = 'enviando' AND e.reservado_em < now() - interval '5 minutes'))` | `supabase/migrations/20261215110000_promo_eventos_kit_0155.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261215110000_promo_eventos_kit_0155.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261215110000_promo_eventos_kit_0155.sql` |
+| `where created_at >= now() - interval '3 years'` | `supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql` |
+| `where created_at >= now() - interval '3 years')` | `supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |

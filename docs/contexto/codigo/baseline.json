@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "47f156088842eaf55e82eb38610c69a3bbae8e47",
+  "commit": "537f739cc8dd7d72635125cb46f196ff36f351a8",
   "branch": "main",
-  "data_commit": "2026-12-18T07:10:13-03:00",
+  "data_commit": "2026-12-18T07:45:55-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "537f739",
+    "data": "2026-12-18",
+    "assunto": "fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)"
+   },
    {
     "sha": "47f1560",
     "data": "2026-12-18",
@@ -126,26 +131,21 @@
     "sha": "77b7fa3",
     "data": "2026-12-17",
     "assunto": "fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)"
-   },
-   {
-    "sha": "ee70e46",
-    "data": "2026-12-17",
-    "assunto": "fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)"
    }
   ],
-  "arquivos_mudados_7d": 742,
+  "arquivos_mudados_7d": 741,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 408
+    "mudancas": 405
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 134
+    "mudancas": 131
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 130
+    "mudancas": 129
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -239,10 +239,6 @@
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 7
    },
    {
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
    {
