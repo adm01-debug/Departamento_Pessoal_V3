@@ -29,7 +29,8 @@ export function dvMod10(digitos: string): string {
     const produto = Number(digitos[i]) * peso;
     soma += produto > 9 ? produto - 9 : produto;
   }
-  return String((10 - (soma % 10)) % 10);
+  const resto = soma % 10;
+  return resto === 0 ? '0' : String(10 - resto);
 }
 
 /** DV modulo 11 (FEBRABAN): resto < 2 vira 1; resto 10 e 0 viram 1. */
@@ -46,13 +47,13 @@ export function dvMod11(digitos: string): string {
   return String(11 - resto);
 }
 
-/** 40 digitos do campo livre a partir dos dados da guia, de forma determinística. */
+/** 25 digitos do campo livre a partir dos dados da guia, de forma determinística. */
 export function campoLivre(seed: { empresaId: string; competencia: string; tipo: string; protocolo: string }): string {
   const bruto = [seed.empresaId, seed.competencia, seed.tipo, seed.protocolo].join('|');
   let h1 = 0x811c9dc5;
   let h2 = 0x01000193;
   const nums: number[] = [];
-  for (let bloco = 0; bloco < 40; bloco++) {
+  for (let bloco = 0; bloco < 25; bloco++) {
     for (let k = 0; k < bruto.length; k++) {
       const c = bruto.charCodeAt(k) + bloco * 31;
       h1 = (h1 ^ c) >>> 0;
@@ -60,7 +61,7 @@ export function campoLivre(seed: { empresaId: string; competencia: string; tipo:
       h2 = (h2 + c) >>> 0;
       h2 = Math.imul(h2, 2246822519) >>> 0;
     }
-    nums.push((h1 ^ h2) % 10);
+    nums.push(((h1 ^ h2) >>> 0) % 10);
   }
   return nums.join('');
 }

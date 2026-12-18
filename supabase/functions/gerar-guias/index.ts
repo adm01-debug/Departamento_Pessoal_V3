@@ -18,6 +18,7 @@ import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { baseDaDarf, competenciaTemFolha } from './baseDarf.ts';
+import { gerarArrecadacao } from './arrecadacao.ts';
 import { aliquotasPatronaisBp, type EmpresaEncargos } from './aliquotasPatronais.ts';
 
 const CHUNK = 500;
@@ -310,6 +311,15 @@ serve(async (req: Request): Promise<Response> => {
       const venc = calcularVencimento(competencia, dia);
       // Etapa 089 do QA: identificador interno, sem cara de recibo do órgão.
       const protocolo = `LOCAL-GUIA-${t}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+      // Etapa 091 do QA: codigo de barras/linha digitavel FEBRABAN da guia.
+      // Sem ele a guia nasce "sem codigo de barras — nao pagavel" (etapa 090).
+      const arrecadacao = gerarArrecadacao({
+        empresaId: empresa_id,
+        competencia,
+        tipo: t,
+        valorTotal: centsToReais(valorTotalCents),
+        protocolo,
+      });
       const payload = {
         tipo: t,
         competencia,
@@ -320,6 +330,8 @@ serve(async (req: Request): Promise<Response> => {
         vencimento: venc.data,
         alerta_dia_nao_util: venc.alertaDiaUtil,
         protocolo,
+        codigo_barras: arrecadacao?.codigoBarras ?? null,
+        linha_digitavel: arrecadacao?.linhaDigitavel ?? null,
       };
       const hash = await sha256Hex(JSON.stringify(payload));
       if (tabela) guias.push({ ...payload, hash_sha256: hash, status: 'pendente' });
@@ -348,6 +360,7 @@ serve(async (req: Request): Promise<Response> => {
           valor_total: guia.valor_total,
           data_vencimento: guia.vencimento,
           status: 'pendente',
+          codigo_barras: guia.codigo_barras,
           ...especificas,
         });
         if (insertErr) throw insertErr;
