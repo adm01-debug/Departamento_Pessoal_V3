@@ -686,7 +686,8 @@ jobs:
                       20261218110000_fix_trigger_provisao_nivel_holerite.sql \
                       20261219100000_rubrica_1004_descricao_sem_percentual_fixo.sql \
                       20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql \
-                      20261219120000_colaboradores_check_valores.sql
+                      20261219120000_colaboradores_check_valores.sql \
+                      20261219130000_afastamentos_empresa_id_not_null.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
