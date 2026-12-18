@@ -208,6 +208,7 @@
    "src/pages/TurnosPage.tsx",
    "src/pages/UsuariosPage.tsx",
    "src/pages/ValesPage.tsx",
+   "src/pages/VerificarCienciaPage.tsx",
    "src/pages/VerificarContratoPage.tsx",
    "src/pages/VinculosPromoPage.tsx",
    "src/pages/WorkflowsPage.tsx"
@@ -225,10 +226,16 @@
    "src/calculators/trabalhista-base.ts",
    "src/lib/money.ts"
   ],
+  "src/calculators/folhaCompleta.ts": [
+   "src/calculators/beneficios.ts",
+   "src/calculators/impostos.ts"
+  ],
   "src/calculators/impostos.ts": [
    "src/calculators/tabelas.ts"
   ],
   "src/calculators/index.ts": [
+   "src/calculators/adicionalNoturno.ts",
+   "src/calculators/beneficios.ts",
    "src/calculators/trabalhistas.ts"
   ],
   "src/calculators/rescisao.ts": [
@@ -2104,6 +2111,17 @@
    "src/components/colaboradores/ColaboradorFilters.tsx",
    "src/components/colaboradores/ColaboradorHistory.tsx"
   ],
+  "src/components/contabilidade/ProvisoesTab.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/services/folha/provisoesService.ts",
+   "src/utils/dateLocal.ts",
+   "src/utils/format.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/components/contratacao/TokenInput.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2941,6 +2959,17 @@
    "src/types/entities.ts",
    "src/utils/feriasPDF.ts"
   ],
+  "src/components/ferias/FeriasSaldoReport.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/progress.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useEmpresas.ts",
+   "src/services/index.ts",
+   "src/utils/dateLocal.ts"
+  ],
   "src/components/ferias/FeriasTable.tsx": [
    "src/components/ferias/FeriasActions.tsx",
    "src/components/ferias/FeriasAuditTimeline.tsx",
@@ -2987,6 +3016,7 @@
    "src/components/ferias/FeriasReconciliacaoCard.tsx",
    "src/components/ferias/FeriasReconciliacaoHistoricoCard.tsx",
    "src/components/ferias/FeriasRelatorioDialog.tsx",
+   "src/components/ferias/FeriasSaldoReport.tsx",
    "src/components/ferias/FeriasTable.tsx",
    "src/components/ferias/FeriasWorkflowStepper.tsx",
    "src/components/ferias/GerenciamentoPeriodos.tsx"
@@ -3064,6 +3094,18 @@
    "src/utils/safeError.ts",
    "src/utils/safeUrl.ts"
   ],
+  "src/components/folha/DescontosDisciplinaresPendentesCard.tsx": [
+   "src/components/folha/descontosDisciplinares.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/index.ts",
+   "src/integrations/supabase/client.ts",
+   "src/utils/format.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/components/folha/DistribuirHoleritesButton.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
@@ -3130,6 +3172,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/folha/FolhaValidationAlerts.tsx": [
+   "src/components/folha/alertaCalculoFolha.ts",
    "src/components/folha/variacaoProventos.ts",
    "src/components/ui/card.tsx",
    "src/lib/utils.ts"
@@ -3233,6 +3276,9 @@
    "src/schemas/validate.ts",
    "src/types/uiRecord.ts",
    "src/utils/safeError.ts"
+  ],
+  "src/components/folha/alertaCalculoFolha.ts": [
+   "src/utils/format.ts"
   ],
   "src/components/folha/index.ts": [
    "src/components/folha/CNABDialog.tsx",
@@ -5052,6 +5098,7 @@
    "src/components/ui/table.tsx",
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
+   "src/services/folha/parametrosFolhaService.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/settings/EmpresaSettingsTab.tsx": [
@@ -6354,6 +6401,7 @@
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts",
    "src/services/folha/calculoLoteService.ts",
+   "src/services/folha/parametrosFolhaService.ts",
    "src/services/loggerService.ts",
    "src/utils/folhaCalc.ts",
    "src/utils/safeError.ts"
@@ -6859,7 +6907,8 @@
   "src/hooks/useTodasEmpresas.ts": [
    "src/hooks/useGenericCrud.ts",
    "src/services/empresaService.ts",
-   "src/types/entities.ts"
+   "src/types/entities.ts",
+   "src/utils/safeError.ts"
   ],
   "src/hooks/useTrainingImages.ts": [
    "src/services/trainingImages/index.ts"
@@ -6938,6 +6987,7 @@
    "src/index.css",
    "src/lib/detectorReactDuplicado.ts",
    "src/providers/index.ts",
+   "src/services/faixasTributariasService.ts",
    "src/services/loggerService.ts"
   ],
   "src/mocks/colaboradoresMock.ts": [
@@ -7712,6 +7762,7 @@
   ],
   "src/pages/ContabilidadePage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/contabilidade/ProvisoesTab.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8051,6 +8102,10 @@
    "src/components/layout/EntityGridPageContainer.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/contexts/AuthContext.tsx",
    "src/hooks/useTodasEmpresas.ts",
    "src/lib/utils.ts",
    "src/types/entities.ts"
@@ -8131,6 +8186,7 @@
    "src/components/ferias/CalendarioFerias.tsx",
    "src/components/ferias/FeriasColetivasTab.tsx",
    "src/components/ferias/FeriasRelatorioDialog.tsx",
+   "src/components/ferias/FeriasSaldoReport.tsx",
    "src/components/ferias/GerenciamentoPeriodos.tsx",
    "src/components/ferias/index.ts",
    "src/components/layout/index.ts",
@@ -8295,6 +8351,7 @@
   "src/pages/HoleritesPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/dashboard/AnimatedNumber.tsx",
+   "src/components/folha/DescontosDisciplinaresPendentesCard.tsx",
    "src/components/folha/DistribuirHoleritesButton.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
@@ -9173,6 +9230,15 @@
    "src/utils/dateLocal.ts",
    "src/utils/safeError.ts"
   ],
+  "src/pages/VerificarCienciaPage.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/pages/verificarCiencia.ts"
+  ],
   "src/pages/VerificarContratoPage.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -9232,6 +9298,7 @@
    "src/lib/documentos.ts"
   ],
   "src/pages/folhaResumo.ts": [
+   "src/components/folha/alertaCalculoFolha.ts",
    "src/lib/encargosPatronais.ts"
   ],
   "src/pages/index.ts": [
@@ -9437,6 +9504,12 @@
    "src/integrations/supabase/client.ts",
    "src/utils/passwordPolicy.ts"
   ],
+  "src/services/automacaoService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/services/notificacoesService.ts",
+   "src/services/whatsappService.ts",
+   "src/utils/dateLocal.ts"
+  ],
   "src/services/avaliacaoService.ts": [
    "src/components/avaliacao/escritaOperacional.ts",
    "src/integrations/supabase/client.ts",
@@ -9619,6 +9692,7 @@
    "src/utils/rescisaoCalc.ts"
   ],
   "src/services/empresaService.ts": [
+   "src/integrations/supabase/client.ts",
    "src/services/baseService.ts",
    "src/types/entities.ts",
    "src/utils/postgrestSearch.ts"
@@ -9642,6 +9716,13 @@
    "src/services/loggerService.ts",
    "src/utils/toError.ts"
   ],
+  "src/services/faixasTributariasService.ts": [
+   "src/calculators/impostos.ts",
+   "src/calculators/tabelas.ts",
+   "src/integrations/supabase/client.ts",
+   "src/services/dominioService.ts",
+   "src/services/loggerService.ts"
+  ],
   "src/services/faltasService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
@@ -9664,6 +9745,7 @@
    "src/types/entities.ts"
   ],
   "src/services/folha/calculoLoteService.ts": [
+   "src/calculators/beneficios.ts",
    "src/calculators/tabelas.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
@@ -9671,12 +9753,19 @@
    "src/schemas/folha.ts",
    "src/schemas/validate.ts",
    "src/services/feriadoService.ts",
+   "src/services/folha/parametrosFolhaService.ts",
    "src/services/horasExtrasFolha.ts",
    "src/services/loggerService.ts",
    "src/utils/dateLocal.ts",
    "src/utils/folha/pontoIntegracaoUtils.ts",
    "src/utils/folhaCalc.ts",
    "src/utils/safeError.ts"
+  ],
+  "src/services/folha/parametrosFolhaService.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/services/folha/provisoesService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/folhaPagamentoService.ts": [
    "src/integrations/supabase/client.ts",
@@ -10175,6 +10264,9 @@
   "supabase/functions/_shared/aal2.ts": [
    "supabase/functions/_shared/contract.ts"
   ],
+  "supabase/functions/_shared/adicionaisRisco.ts": [
+   "supabase/functions/_shared/money.ts"
+  ],
   "supabase/functions/_shared/arquivoPeriodo.ts": [
    "supabase/functions/_shared/timestamp.ts"
   ],
@@ -10445,6 +10537,7 @@
   "supabase/functions/calcular-folha/index.ts": [
    "src/integrations/supabase/types.ts",
    "supabase/functions/_shared/aal2.ts",
+   "supabase/functions/_shared/adicionaisRisco.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
@@ -10627,6 +10720,10 @@
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts"
   ],
+  "supabase/functions/eventos_inbox_handler_test.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts"
+  ],
   "supabase/functions/exportacao/index.ts": [
    "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/authz.ts",
@@ -10712,6 +10809,7 @@
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/gerar-guias/index.ts": [
+   "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
@@ -10720,6 +10818,7 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/gerar-guias/aliquotasPatronais.ts",
+   "supabase/functions/gerar-guias/arrecadacao.ts",
    "supabase/functions/gerar-guias/baseDarf.ts"
   ],
   "supabase/functions/gerar-holerite/index.ts": [

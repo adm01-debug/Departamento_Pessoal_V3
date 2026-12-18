@@ -3,12 +3,12 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (117)",
+   "src/pages (118)",
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (638)",
-   "src/pages (117)",
+   "src/components (641)",
+   "src/pages (118)",
    "src/contexts (3)"
   ],
   "hooks": [
@@ -17,13 +17,13 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/services (115)",
-   "src/utils (46)",
+   "src/services (119)",
+   "src/utils (47)",
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (969)",
-   "co-localizado (*.test) (154)",
+   "co-localizado (__tests__) (982)",
+   "co-localizado (*.test) (156)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,9 +46,9 @@
   "edge_functions": "kebab-case (75%)",
   "tabelas": "snake_case (85%)"
  },
- "barrels_index": 25,
+ "barrels_index": 26,
  "extensao_componentes": [
-  ".tsx (763)"
+  ".tsx (767)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)",
    "feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)",
    "feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)",
    "chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)",
-   "fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)",
-   "fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)"
+   "fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

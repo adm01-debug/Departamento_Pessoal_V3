@@ -21,6 +21,8 @@
  "shared": [
   "supabase/functions/_shared/aal2.test.ts",
   "supabase/functions/_shared/aal2.ts",
+  "supabase/functions/_shared/adicionaisRisco.test.ts",
+  "supabase/functions/_shared/adicionaisRisco.ts",
   "supabase/functions/_shared/aiProvider.test.ts",
   "supabase/functions/_shared/aiProvider.ts",
   "supabase/functions/_shared/arquivoPeriodo.test.ts",
@@ -165,7 +167,7 @@
    "nome": "adiantamento-salarial",
    "entrada": "supabase/functions/adiantamento-salarial/index.ts",
    "arquivos": 2,
-   "linhas": 194,
+   "linhas": 203,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -809,7 +811,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 943,
+   "linhas": 982,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -819,6 +821,7 @@
     "audit_log",
     "beneficios_colaborador",
     "colaboradores",
+    "configuracoes",
     "dependentes",
     "emprestimos_consignados",
     "eventos_variaveis",
@@ -832,7 +835,11 @@
     "vales_alimentacao",
     "vales_transporte"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "qa198_folha_cabecalho",
+    "qa198_folha_consolidar",
+    "qa198_folha_itens"
+   ],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -843,6 +850,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "aal2.ts",
+    "adicionaisRisco.ts",
     "authz.ts",
     "common.ts",
     "contract.ts",
@@ -1287,7 +1295,7 @@
    "nome": "emprestimo-consignado",
    "entrada": "supabase/functions/emprestimo-consignado/index.ts",
    "arquivos": 1,
-   "linhas": 206,
+   "linhas": 199,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1295,10 +1303,11 @@
    "tabelas": [
     "auditoria",
     "colaboradores",
-    "convenios",
-    "emprestimos_consignados"
+    "convenios"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "qa145_criar_consignado_com_margem"
+   ],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -1569,7 +1578,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1706,
+   "linhas": 1733,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1865,8 +1874,8 @@
   {
    "nome": "gerar-guias",
    "entrada": "supabase/functions/gerar-guias/index.ts",
-   "arquivos": 4,
-   "linhas": 498,
+   "arquivos": 5,
+   "linhas": 627,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1890,6 +1899,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "aal2.ts",
     "authz.ts",
     "contract.ts",
     "csrf.ts",
@@ -1904,7 +1914,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "gerar-holerite",
@@ -2942,7 +2952,7 @@
    "nome": "tabelas-dominio",
    "entrada": "supabase/functions/tabelas-dominio/index.ts",
    "arquivos": 2,
-   "linhas": 237,
+   "linhas": 256,
    "verify_jwt": true,
    "metodos": [
     "POST"

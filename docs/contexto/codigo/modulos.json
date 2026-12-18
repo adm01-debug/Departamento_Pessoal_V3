@@ -33,9 +33,9 @@
   },
   {
    "modulo": "calculators",
-   "arquivos": 8,
-   "testes": 17,
-   "linhas": 785,
+   "arquivos": 10,
+   "testes": 20,
+   "linhas": 1145,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -71,6 +71,7 @@
    },
    "importado_por_outros_modulos": [
     "schemas",
+    "services",
     "services/folha",
     "utils",
     "utils/folha"
@@ -225,7 +226,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 377,
+   "testes": 378,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -770,6 +771,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -1916,6 +1918,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -2085,6 +2088,60 @@
     "framer-motion",
     "lucide-react",
     "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/contabilidade",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 137,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "provisoes_folha"
+   ],
+   "rpcs": [
+    "log_frontend_error",
+    "rpc_colaboradores_rh"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
+    "VITE_GESTAO_MOCK",
+    "VITE_LAYOUT_MOCK",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "services/folha",
+    "utils"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -3094,13 +3151,13 @@
   },
   {
    "modulo": "components/ferias",
-   "arquivos": 22,
+   "arquivos": 23,
    "testes": 1,
-   "linhas": 3637,
+   "linhas": 3799,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 21,
+   "componentes": 22,
    "hooks_locais": [
     "useAlertasCriticosFerias",
     "useAlertasPagamentoD2",
@@ -3295,6 +3352,7 @@
     "programacao_ferias_converter",
     "programacao_ferias_mover",
     "programacao_ferias_rejeitar",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -3439,13 +3497,13 @@
   },
   {
    "modulo": "components/folha",
-   "arquivos": 24,
-   "testes": 3,
-   "linhas": 4716,
+   "arquivos": 27,
+   "testes": 5,
+   "linhas": 5128,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 21,
+   "componentes": 22,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -3677,6 +3735,7 @@
     "comunicados",
     "comunicados_leituras",
     "config_afastamentos",
+    "configuracoes",
     "configuracoes_esocial",
     "configuracoes_intervalo",
     "configuracoes_ponto",
@@ -3806,6 +3865,7 @@
     "aprovar_despesa",
     "claim_admission_esocial_event",
     "complete_admission_esocial_event",
+    "consumir_pendencias_medida_no_holerite",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
@@ -3830,6 +3890,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -3876,12 +3937,17 @@
      "folha_itens",
      "folhas_pagamento",
      "holerite_distribuicoes",
+     "holerites",
+     "medidas_disciplinares_integracao",
      "registros_ponto",
      "rubricas_folha",
      "simulacoes_fiscais",
      "v_colaboradores_pii_projetada"
     ],
-    "rpcs": []
+    "rpcs": [
+     "consumir_pendencias_medida_no_holerite",
+     "get_user_roles"
+    ]
    },
    "importado_por_outros_modulos": [
     "pages"
@@ -4357,7 +4423,7 @@
    "modulo": "components/lgpd",
    "arquivos": 5,
    "testes": 4,
-   "linhas": 925,
+   "linhas": 971,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4416,6 +4482,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "admin_list_pii_access",
+    "admin_list_pii_alerts",
     "admin_list_profiles",
     "get_my_user_empresas",
     "get_user_roles",
@@ -4877,6 +4944,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -5518,6 +5586,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -5988,6 +6057,7 @@
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
     "processar_ajuste_aprovado",
+    "qa154_encerrar_empresa",
     "reconciliar_afdt",
     "record_pii_access",
     "registrar_auditoria",
@@ -6272,6 +6342,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -6722,6 +6793,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -7016,7 +7088,7 @@
    "modulo": "components/settings",
    "arquivos": 13,
    "testes": 1,
-   "linhas": 4165,
+   "linhas": 4262,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7437,6 +7509,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -7524,6 +7597,7 @@
     "providers",
     "schemas",
     "services",
+    "services/folha",
     "utils"
    ],
    "pacotes_externos": [
@@ -7811,6 +7885,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -8260,6 +8335,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -8429,6 +8505,7 @@
     "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/contabilidade",
     "components/contratacao",
     "components/contratos",
     "components/convenios",
@@ -8852,7 +8929,7 @@
    "modulo": "hooks",
    "arquivos": 130,
    "testes": 0,
-   "linhas": 13926,
+   "linhas": 13965,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9625,6 +9702,7 @@
     "comunicados",
     "comunicados_leituras",
     "config_afastamentos",
+    "configuracoes",
     "configuracoes_esocial",
     "configuracoes_intervalo",
     "configuracoes_ponto",
@@ -9826,6 +9904,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -10524,9 +10603,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 122,
+   "arquivos": 124,
    "testes": 0,
-   "linhas": 54762,
+   "linhas": 55144,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10751,12 +10830,14 @@
     "/turnos",
     "/usuarios",
     "/vales",
+    "/verificar-ciencia",
+    "/verificar-ciencia/:hash",
     "/verificar-contrato",
     "/verificar-contrato/:hash",
     "/workflows"
    ],
    "rotas_http": [],
-   "componentes": 117,
+   "componentes": 118,
    "hooks_locais": [
     "useASOs",
     "useAcessoBancarioAuditoria",
@@ -11305,6 +11386,7 @@
     "promocoes",
     "prorrogacoes_afastamento",
     "provisao_logs",
+    "provisoes_folha",
     "provisoes_mensais",
     "push_subscriptions",
     "rate_limit_logs",
@@ -11407,6 +11489,7 @@
     "admin_associar_usuario_empresa",
     "admin_definir_pin_quiosque",
     "admin_list_pii_access",
+    "admin_list_pii_alerts",
     "admin_list_profiles",
     "admin_list_user_roles",
     "admin_remove_user_role",
@@ -11429,6 +11512,7 @@
     "colaborador_usa_relogio_por_id",
     "comissao_pode_ajustar",
     "complete_admission_esocial_event",
+    "consumir_pendencias_medida_no_holerite",
     "contrato_assinar_por_token",
     "contrato_consultar_por_token",
     "contrato_estender_expiracao",
@@ -11475,6 +11559,7 @@
     "medida_registrar_ciencia_publica",
     "medida_rejeitar",
     "medida_responder_contestacao",
+    "medida_verificar_ciencia_hash",
     "medidas_analytics_reincidencia",
     "next_cnab_sequencial",
     "notificar_divergencias_afdt",
@@ -11491,6 +11576,7 @@
     "programacao_ferias_converter",
     "programacao_ferias_mover",
     "programacao_ferias_rejeitar",
+    "qa154_encerrar_empresa",
     "reconciliar_afdt",
     "record_pii_access",
     "registrar_auditoria",
@@ -11721,6 +11807,7 @@
      "get_user_roles",
      "medida_consultar_por_token",
      "medida_registrar_ciencia_publica",
+     "medida_verificar_ciencia_hash",
      "resolve_security_alert",
      "resolver_divergencia_afdt",
      "sst_cat_dashboard",
@@ -11751,6 +11838,7 @@
     "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/contabilidade",
     "components/contratacao",
     "components/contratos",
     "components/convenios",
@@ -11826,7 +11914,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 67,
+   "testes": 68,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12070,9 +12158,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 88,
+   "arquivos": 90,
    "testes": 0,
-   "linhas": 18458,
+   "linhas": 18859,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12374,6 +12462,7 @@
     "pode_aprovar_colaborador",
     "pode_aprovar_colaboradores",
     "pode_gerir_avaliacoes",
+    "qa154_encerrar_empresa",
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
@@ -12665,6 +12754,7 @@
      "pode_aprovar_colaborador",
      "pode_aprovar_colaboradores",
      "pode_gerir_avaliacoes",
+     "qa154_encerrar_empresa",
      "record_pii_access",
      "registrar_auditoria",
      "registrar_batida_ponto",
@@ -12725,6 +12815,7 @@
     "utils"
    ],
    "depende_de_modulos": [
+    "calculators",
     "components/admissoes",
     "components/avaliacao",
     "constants",
@@ -12752,7 +12843,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 108,
+   "testes": 110,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -12783,9 +12874,9 @@
   },
   {
    "modulo": "services/folha",
-   "arquivos": 1,
-   "testes": 2,
-   "linhas": 661,
+   "arquivos": 3,
+   "testes": 4,
+   "linhas": 904,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12798,6 +12889,7 @@
    "tabelas": [
     "adiantamentos_salariais",
     "beneficios_colaborador",
+    "configuracoes",
     "emprestimos_consignados",
     "eventos_variaveis",
     "feriados",
@@ -12805,6 +12897,7 @@
     "folha_itens",
     "folhas_pagamento",
     "pensoes",
+    "provisoes_folha",
     "registros_ponto",
     "solicitacoes_hora_extra",
     "v_colaboradores_pii_projetada",
@@ -12813,7 +12906,8 @@
    ],
    "rpcs": [
     "log_frontend_error",
-    "registrar_auditoria"
+    "registrar_auditoria",
+    "rpc_colaboradores_rh"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -12834,21 +12928,27 @@
     "tabelas": [
      "adiantamentos_salariais",
      "beneficios_colaborador",
+     "configuracoes",
      "emprestimos_consignados",
      "eventos_variaveis",
      "folha_auditoria",
      "folha_itens",
      "folhas_pagamento",
      "pensoes",
+     "provisoes_folha",
      "registros_ponto",
      "solicitacoes_hora_extra",
      "v_colaboradores_pii_projetada",
      "vales_alimentacao",
      "vales_transporte"
     ],
-    "rpcs": []
+    "rpcs": [
+     "rpc_colaboradores_rh"
+    ]
    },
    "importado_por_outros_modulos": [
+    "components/contabilidade",
+    "components/settings",
     "hooks"
    ],
    "depende_de_modulos": [
@@ -12868,7 +12968,7 @@
    "modulo": "services/lgpd",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 120,
+   "linhas": 159,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12883,6 +12983,7 @@
    ],
    "rpcs": [
     "admin_list_pii_access",
+    "admin_list_pii_alerts",
     "admin_list_profiles",
     "log_frontend_error"
    ],
@@ -12907,6 +13008,7 @@
     ],
     "rpcs": [
      "admin_list_pii_access",
+     "admin_list_pii_alerts",
      "admin_list_profiles"
     ]
    },
@@ -13427,7 +13529,7 @@
    "modulo": "types",
    "arquivos": 13,
    "testes": 0,
-   "linhas": 1036,
+   "linhas": 1040,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13506,9 +13608,9 @@
   },
   {
    "modulo": "utils",
-   "arquivos": 37,
+   "arquivos": 38,
    "testes": 0,
-   "linhas": 5248,
+   "linhas": 5328,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13579,6 +13681,7 @@
     "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/contabilidade",
     "components/contratos",
     "components/convenios",
     "components/dashboard",
@@ -13647,7 +13750,7 @@
   {
    "modulo": "utils/__tests__",
    "arquivos": 0,
-   "testes": 38,
+   "testes": 39,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

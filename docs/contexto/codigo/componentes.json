@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 763,
+ "total": 767,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -94,7 +94,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 787,
+   "linhas": 790,
    "dominio": null,
    "hooks_locais": [
     "useEmpresaTabSync",
@@ -2839,6 +2839,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/contabilidade/ProvisoesTab.tsx",
+   "exports": [
+    "ProvisoesTab"
+   ],
+   "export_default": null,
+   "linhas": 137,
+   "dominio": "components/contabilidade",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/contratacao/TokenInput.tsx",
    "exports": [
     "TokenInput"
@@ -4328,6 +4342,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ferias/FeriasSaldoReport.tsx",
+   "exports": [
+    "FeriasSaldoReport"
+   ],
+   "export_default": null,
+   "linhas": 161,
+   "dominio": "components/ferias",
+   "hooks_locais": [
+    "useEmpresas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/ferias/FeriasTable.tsx",
    "exports": [
     "FeriasTable"
@@ -4488,6 +4518,25 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/folha/DescontosDisciplinaresPendentesCard.tsx",
+   "exports": [
+    "DescontosDisciplinaresPendentesCard"
+   ],
+   "export_default": null,
+   "linhas": 201,
+   "dominio": "components/folha",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "holerites",
+    "medidas_disciplinares_integracao"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/folha/DistribuirHoleritesButton.tsx",
    "exports": [
     "DistribuirHoleritesButton"
@@ -4634,7 +4683,7 @@
     "FolhaValidationAlerts"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 172,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [],
@@ -5284,7 +5333,7 @@
     "TrilhaAcessoPiiTab"
    ],
    "export_default": null,
-   "linhas": 345,
+   "linhas": 391,
    "dominio": "components/lgpd",
    "hooks_locais": [
     "useEmpresas"
@@ -7806,7 +7855,7 @@
     "ConfiguracoesGeraisTab"
    ],
    "export_default": null,
-   "linhas": 308,
+   "linhas": 405,
    "dominio": "components/settings",
    "hooks_locais": [],
    "tabelas": [
@@ -9081,7 +9130,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -9160,7 +9209,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 277,
+   "usado_por": 280,
    "orfao": false
   },
   {
@@ -9175,7 +9224,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 451,
+   "usado_por": 454,
    "orfao": false
   },
   {
@@ -9210,7 +9259,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 333,
+   "usado_por": 336,
    "orfao": false
   },
   {
@@ -9459,7 +9508,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 189,
+   "usado_por": 190,
    "orfao": false
   },
   {
@@ -9501,7 +9550,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -9594,7 +9643,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 213,
+   "usado_por": 215,
    "orfao": false
   },
   {
@@ -9608,7 +9657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 191,
+   "usado_por": 192,
    "orfao": false
   },
   {
@@ -9706,7 +9755,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -9752,7 +9801,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -9853,7 +9902,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -9913,7 +9962,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 144,
+   "usado_por": 146,
    "orfao": false
   },
   {
@@ -9991,7 +10040,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 141,
+   "usado_por": 144,
    "orfao": false
   },
   {
@@ -10023,7 +10072,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "orfao": false
   },
   {
@@ -10208,7 +10257,7 @@
     "v_colaboradores_pii_projetada"
    ],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -10977,7 +11026,7 @@
     "ContabilidadePage"
    ],
    "export_default": "ContabilidadePage",
-   "linhas": 347,
+   "linhas": 353,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -11260,9 +11309,10 @@
     "EmpresasPage"
    ],
    "export_default": "EmpresasPage",
-   "linhas": 119,
+   "linhas": 241,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuth",
     "useTodasEmpresas"
    ],
    "tabelas": [],
@@ -11379,7 +11429,7 @@
     "FeriasPage"
    ],
    "export_default": "FeriasPage",
-   "linhas": 530,
+   "linhas": 532,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11453,7 +11503,7 @@
     "FolhaPagamentoPage"
    ],
    "export_default": "FolhaPagamentoPage",
-   "linhas": 376,
+   "linhas": 377,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",
@@ -11528,7 +11578,7 @@
     "HoleritesPage"
    ],
    "export_default": "HoleritesPage",
-   "linhas": 290,
+   "linhas": 293,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -12351,6 +12401,20 @@
     "vales_alimentacao",
     "vales_transporte"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/VerificarCienciaPage.tsx",
+   "exports": [
+    "VerificarCienciaPage"
+   ],
+   "export_default": "VerificarCienciaPage",
+   "linhas": 206,
+   "dominio": "pages",
+   "hooks_locais": [],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

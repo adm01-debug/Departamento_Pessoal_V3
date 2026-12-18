@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1855,
- "arestas": 8384,
+ "nos": 1872,
+ "arestas": 8459,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 452
+   "importado_por": 455
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,31 +14,31 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 333
+   "importado_por": 336
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 328
+   "importado_por": 335
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 277
+   "importado_por": 280
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 213
+   "importado_por": 215
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 191
+   "importado_por": 192
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 189
+   "importado_por": 190
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 186
+   "importado_por": 189
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -46,15 +46,15 @@
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 155
+   "importado_por": 156
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 144
+   "importado_por": 146
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 141
+   "importado_por": 144
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -65,12 +65,12 @@
    "importado_por": 118
   },
   {
-   "arquivo": "src/integrations/supabase/database.types.ts",
-   "importado_por": 97
+   "arquivo": "src/utils/dateLocal.ts",
+   "importado_por": 99
   },
   {
-   "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 95
+   "arquivo": "src/integrations/supabase/database.types.ts",
+   "importado_por": 97
   },
   {
    "arquivo": "src/components/PageTitle.tsx",
@@ -90,27 +90,27 @@
   },
   {
    "arquivo": "src/services/loggerService.ts",
-   "importado_por": 70
+   "importado_por": 71
+  },
+  {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 67
   },
   {
    "arquivo": "src/components/ui/confirm-dialog.tsx",
    "importado_por": 66
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 66
+   "arquivo": "src/hooks/index.ts",
+   "importado_por": 64
   },
   {
    "arquivo": "supabase/functions/_shared/csrf.ts",
    "importado_por": 64
   },
   {
-   "arquivo": "src/hooks/index.ts",
-   "importado_por": 63
-  },
-  {
    "arquivo": "src/utils/format.ts",
-   "importado_por": 60
+   "importado_por": 63
   },
   {
    "arquivo": "supabase/functions/_shared/sentry.ts",
@@ -134,7 +134,7 @@
   },
   {
    "arquivo": "src/services/index.ts",
-   "importado_por": 46
+   "importado_por": 47
   },
   {
    "arquivo": "supabase/functions/_shared/authz.ts",
@@ -157,12 +157,12 @@
    "importado_por": 41
   },
   {
-   "arquivo": "src/hooks/useAuth.ts",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 40
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 39
+   "arquivo": "src/hooks/useAuth.ts",
+   "importado_por": 40
   }
  ],
  "ciclos": {
@@ -199,6 +199,7 @@
   "lighthouserc.cjs",
   "public/sw-custom.js",
   "src/assets/index.ts",
+  "src/calculators/folhaCompleta.ts",
   "src/components/auth/index.ts",
   "src/components/colaboradores/index.ts",
   "src/components/index.ts",
@@ -206,11 +207,12 @@
   "src/hooks/useActionStateHelper.ts",
   "src/integrations/supabase/index.ts",
   "src/lib/tracedService.ts",
+  "src/services/automacaoService.ts",
   "src/services/cnabLayoutService.ts",
   "src/services/dominioAlterdataService.ts",
-  "src/services/dominioService.ts",
   "src/services/encryptionService.ts",
   "src/setupTests.ts",
+  "src/utils/cursorPagination.ts",
   "supabase/functions/admin-retencao-auditoria/contract_test.ts",
   "supabase/functions/admissao-publica/contract_test.ts",
   "supabase/functions/backup-automatico/config.ts",
@@ -223,6 +225,7 @@
   "supabase/functions/enviar-esocial/config.ts",
   "supabase/functions/enviar-esocial/signer.ts",
   "supabase/functions/enviar-relatorio/config.ts",
+  "supabase/functions/eventos_inbox_handler_test.ts",
   "supabase/functions/external-db-bridge/debug-test.ts",
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",
@@ -247,22 +250,22 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 69,
+   "depende_de": 70,
    "importado_por": 1
   },
   {
    "modulo": "components/ui",
    "depende_de": 8,
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "modulo": "utils",
    "depende_de": 7,
-   "importado_por": 56
+   "importado_por": 57
   },
   {
    "modulo": "services",
-   "depende_de": 12,
+   "depende_de": 13,
    "importado_por": 46
   },
   {
@@ -332,7 +335,7 @@
   },
   {
    "modulo": "components/settings",
-   "depende_de": 11,
+   "depende_de": 12,
    "importado_por": 1
   },
   {

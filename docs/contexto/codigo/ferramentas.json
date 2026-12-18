@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2720)",
-   "SQL (1648)",
+   "TypeScript (2752)",
+   "SQL (1698)",
    "Markdown (454)",
    "JavaScript (316)",
    "Shell (70)",
@@ -272,6 +272,7 @@
     "pull-requests: read"
    ],
    "scripts_usados": [
+    "scripts/audit-branch-resgate.mjs",
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/branch-podaveis.mjs",
     "scripts/ci/bump-toolchain.mjs",
@@ -643,12 +644,10 @@
    ],
    "scripts_usados": [],
    "npm_scripts": [],
-   "secrets": [
-    "GITHUB_TOKEN"
-   ],
+   "secrets": [],
    "actions": [
     "actions/checkout",
-    "gitleaks/gitleaks-action"
+    "actions/upload-artifact"
    ]
   },
   {
@@ -2302,6 +2301,10 @@
     "arquivos": 1
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "promo.bitrix24.com.br",
     "arquivos": 1
    },
@@ -2671,6 +2674,7 @@
    "admin_associar_usuario_empresa",
    "admin_definir_pin_quiosque",
    "admin_list_pii_access",
+   "admin_list_pii_alerts",
    "admin_list_profiles",
    "admin_list_user_roles",
    "admin_remove_user_role",
@@ -2695,6 +2699,8 @@
    "/contratacao",
    "/login",
    "/redefinir-senha",
+   "/verificar-ciencia",
+   "/verificar-ciencia/:hash",
    "/verificar-contrato",
    "/verificar-contrato/:hash"
   ],

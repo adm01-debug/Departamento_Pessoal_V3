@@ -302,7 +302,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/components/layout/MainLayout.tsx",
     "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
@@ -323,6 +323,7 @@
     "src/pages/AssistenteIAPage.tsx",
     "src/pages/ComunicacaoInternaPage.tsx",
     "src/pages/DashboardPage.tsx",
+    "src/pages/EmpresasPage.tsx",
     "src/pages/LoginPage.tsx",
     "src/pages/NotificacoesPage.tsx",
     "src/pages/PerfilPage.tsx",
@@ -799,7 +800,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "usado_por_arquivos": [
     "scripts/ai-context/cenarios.mjs",
     "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
@@ -818,6 +819,7 @@
     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
     "src/components/colaborador-detalhes/documentos/PrazosAlertasCard.tsx",
     "src/components/colaborador-detalhes/documentos/StatusComplianceCard.tsx",
+    "src/components/folha/DescontosDisciplinaresPendentesCard.tsx",
     "src/components/folha/FolhaESocialSync.tsx",
     "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx",
     "src/components/ponto/GestaoRegistrosPonto.tsx",
@@ -829,8 +831,7 @@
     "src/pages/AvaliacaoPage.tsx",
     "src/pages/BancoHorasPage.tsx",
     "src/pages/CanalContabilidadePage.tsx",
-    "src/pages/CanalEticaPage.tsx",
-    "src/pages/CentrosCustoPage.tsx"
+    "src/pages/CanalEticaPage.tsx"
    ],
    "coberto_por_testes": 4
   },
@@ -1360,7 +1361,7 @@
    "hooks_exportados": [
     "useCalculoFolha"
    ],
-   "linhas": 165,
+   "linhas": 169,
    "dominio": "hooks",
    "tabelas": [
     "folha_auditoria",
@@ -2038,7 +2039,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 149,
+   "usado_por": 150,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
@@ -2065,11 +2066,11 @@
     "src/components/ferias/FeriasColetivasTab.tsx",
     "src/components/ferias/FeriasForm.tsx",
     "src/components/ferias/FeriasRelatorioDialog.tsx",
+    "src/components/ferias/FeriasSaldoReport.tsx",
     "src/components/ferias/GerenciamentoPeriodos.tsx",
     "src/components/folha/CNABDialog.tsx",
     "src/components/folha/CalculoFolhaWizard.tsx",
-    "src/components/folha/DistribuirHoleritesButton.tsx",
-    "src/components/folha/LancamentosDialog.tsx"
+    "src/components/folha/DistribuirHoleritesButton.tsx"
    ],
    "coberto_por_testes": 6
   },
@@ -3982,12 +3983,15 @@
    "hooks_exportados": [
     "useTodasEmpresas"
    ],
-   "linhas": 23,
+   "linhas": 58,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "hooks_internos": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [

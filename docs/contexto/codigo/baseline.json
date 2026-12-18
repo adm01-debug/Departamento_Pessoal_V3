@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "13734841d2e67b6e98fa3ec7a114d67eef653642",
+  "commit": "74cd0f3e701867f9d3764c85ef6427e5c607ec47",
   "branch": "main",
-  "data_commit": "2026-12-17T23:55:55-03:00",
+  "data_commit": "2026-12-18T04:36:56-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "74cd0f3",
+    "data": "2026-12-18",
+    "assunto": "feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)"
+   },
    {
     "sha": "1373484",
     "data": "2026-12-17",
@@ -126,30 +131,25 @@
     "sha": "4c66559",
     "data": "2026-12-17",
     "assunto": "feat(ferias): gate do adiantamento do 13º pela elegibilidade do banco (#1679)"
-   },
-   {
-    "sha": "a07d294",
-    "data": "2026-12-17",
-    "assunto": "feat(segurança): retrato de saúde do sistema na aba Visão Geral (#1685)"
    }
   ],
-  "arquivos_mudados_7d": 647,
+  "arquivos_mudados_7d": 742,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 409
+    "mudancas": 410
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 131
+    "mudancas": 134
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 129
+    "mudancas": 131
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 109
+    "mudancas": 112
    },
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 78
+    "mudancas": 80
    },
    {
     "pasta": "src/components/recrutamento",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 47
+    "mudancas": 49
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/config.toml",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/post-deploy-smoke.yml",
     "mudancas": 6
    },
@@ -270,11 +274,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/calcular-folha/index.ts",
+    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
     "mudancas": 6
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": ".github/workflows/notifica-falha-main.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/ruleset-sync.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "infra/github/action-pins.json",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5398,
-  "arquivos_codigo": 3044,
-  "linhas_codigo": 585880,
-  "rotas": 123,
+  "arquivos_total": 5480,
+  "arquivos_codigo": 3076,
+  "linhas_codigo": 590828,
+  "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 104,
-  "modulos": 100,
-  "componentes": 763,
+  "modulos": 101,
+  "componentes": 767,
   "hooks": 157,
   "edge_functions": 79,
   "tabelas": 454,
-  "migrations": 1568,
-  "cron_jobs": 44,
-  "testes": 1191,
+  "migrations": 1618,
+  "cron_jobs": 45,
+  "testes": 1206,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 454
@@ -1060,7 +1060,7 @@
   },
   "scripts/audit-migration-style.mjs": {
    "arquivos": 1,
-   "linhas": 546
+   "linhas": 666
   },
   "scripts/audit-migrations-ledger.mjs": {
    "arquivos": 1,
@@ -1316,19 +1316,19 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 787
+   "linhas": 790
   },
   "src/assets": {
    "arquivos": 1,
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 25,
-   "linhas": 2478
+   "arquivos": 30,
+   "linhas": 3117
   },
   "src/components": {
-   "arquivos": 1325,
-   "linhas": 255422
+   "arquivos": 1334,
+   "linhas": 256889
   },
   "src/constants": {
    "arquivos": 11,
@@ -1344,7 +1344,7 @@
   },
   "src/hooks": {
    "arquivos": 269,
-   "linhas": 33179
+   "linhas": 33284
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1356,15 +1356,15 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 262
+   "linhas": 268
   },
   "src/mocks": {
    "arquivos": 22,
    "linhas": 10297
   },
   "src/pages": {
-   "arquivos": 189,
-   "linhas": 65130
+   "arquivos": 192,
+   "linhas": 65645
   },
   "src/providers": {
    "arquivos": 6,
@@ -1375,8 +1375,8 @@
    "linhas": 10615
   },
   "src/services": {
-   "arquivos": 242,
-   "linhas": 50991
+   "arquivos": 250,
+   "linhas": 52291
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1392,19 +1392,19 @@
   },
   "src/types": {
    "arquivos": 14,
-   "linhas": 1054
+   "linhas": 1058
   },
   "src/utils": {
-   "arquivos": 92,
-   "linhas": 11734
+   "arquivos": 94,
+   "linhas": 11979
   },
   "stylelint.config.js": {
    "arquivos": 1,
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 348,
-   "linhas": 44918
+   "arquivos": 353,
+   "linhas": 45462
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1538,12 +1538,12 @@
   }
  ],
  "qualidade": {
-  "any": 287,
+  "any": 288,
   "console_log": 721,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,
-  "arquivos_acima_500_linhas": 163
+  "arquivos_acima_500_linhas": 164
  },
  "todos": [
   {

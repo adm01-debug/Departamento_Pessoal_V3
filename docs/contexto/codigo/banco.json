@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1568,
+ "migrations": 1618,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "250 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "255 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -244,6 +244,7 @@
   "admin_associar_usuario_empresa",
   "admin_definir_pin_quiosque",
   "admin_list_pii_access",
+  "admin_list_pii_alerts",
   "admin_list_profiles",
   "admin_list_security_definer_rpcs",
   "admin_list_user_roles",
@@ -538,6 +539,8 @@
   "medidas_analytics_reincidencia",
   "mv_refresh_all",
   "next_cnab_sequencial",
+  "notificar_asos_vencendo",
+  "notificar_backup_parado",
   "notificar_divergencias_afdt",
   "notificar_ferias_pagamento_d5",
   "notificar_ferias_reconciliacao_sla_baixo",
@@ -614,6 +617,13 @@
   "purge_old_records",
   "purge_pii_access_logs",
   "purge_rate_limits",
+  "qa145_criar_consignado_com_margem",
+  "qa154_encerrar_empresa",
+  "qa154_status_empresa",
+  "qa198_folha_cabecalho",
+  "qa198_folha_consolidar",
+  "qa198_folha_esta_completa",
+  "qa198_folha_itens",
   "recibos_ferias_validar",
   "reconcile_training_image",
   "reconciliar_afdt",
@@ -677,6 +687,7 @@
   "storage_path_admissao_id",
   "storage_path_empresa_id",
   "sugerir_proxima_medida",
+  "tem_permissao",
   "tg_audit_log_enriquecer_feedback",
   "tg_catalogo_infracoes_updated_at",
   "tg_feedbacks_360_revisao",
@@ -1400,13 +1411,6 @@
    "evento": "update",
    "tabela": "colaboradores",
    "funcao": "increment_version"
-  },
-  {
-   "nome": "trg_audit_colaboradores",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "colaboradores",
-   "funcao": "process_audit_log"
   },
   {
    "nome": "trg_colab_cpf_hash",
@@ -3351,6 +3355,11 @@
    "migration": "20261018130000_onda4e_objetos_ausentes.sql"
   },
   {
+   "nome": "refresh-passivo-trabalhista-daily",
+   "agenda": "40 5 * * *",
+   "migration": "20261217045000_passivo_trabalhista_sem_fanout.sql"
+  },
+  {
    "nome": "refresh-telemetry-mv",
    "agenda": "*/30 * * * *",
    "migration": "20261013130000_fix_broken_cron_jobs.sql"
@@ -3602,6 +3611,11 @@
      "nome": "idx_adiantamentos_empresa_status",
      "colunas": "empresa_id, status",
      "unico": false
+    },
+    {
+     "nome": "ux_adiantamentos_ativos_competencia",
+     "colunas": "empresa_id, colaborador_id, competencia_desconto",
+     "unico": true
     }
    ],
    "fks": [
@@ -4691,7 +4705,7 @@
     },
     "empresa_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
      "default": null,
      "ref": "empresas"
@@ -6238,7 +6252,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "alertas-dp"
    ],
@@ -6827,7 +6841,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "audit_log_unified_admin_da_empresa",
+     "nome": "audit_log_unified_quem_tem_auditoria_read",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -6910,7 +6924,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "audit_log_unified_archive_admin_da_empresa",
+     "nome": "audit_log_unified_archive_quem_tem_auditoria_read",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -13179,6 +13193,18 @@
    "rls": true,
    "policies": [
     {
+     "nome": "clinicas_partners_delete_rh_empresa",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "clinicas_partners_insert_rh_empresa",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "clinicas_partners_manage_admin_rh",
      "comando": "all",
      "para": "authenticated",
@@ -13187,6 +13213,12 @@
     {
      "nome": "clinicas_partners_select_empresa",
      "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "clinicas_partners_update_rh_empresa",
+     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -16046,7 +16078,6 @@
     "tr_audit_colaboradores",
     "tr_auto_start_workflow_on_hiring",
     "tr_increment_version_colab",
-    "trg_audit_colaboradores",
     "trg_colab_cpf_hash",
     "trg_colaborador_sync_cargo_texto",
     "trg_colaboradores_publicar_evento",
@@ -17283,6 +17314,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "config_alertas_indicadores_delete_admin",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
    "indices": [],
@@ -17504,6 +17541,12 @@
      "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "configuracoes_delete_admin",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -17534,8 +17577,10 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_no_front": 2,
+   "usada_em_edges": [
+    "calcular-folha"
+   ],
    "triggers": [
     "tr_updated_at_configuracoes"
    ],
@@ -24535,6 +24580,18 @@
    "rls": true,
    "policies": [
     {
+     "nome": "dp_backup_runbook_select_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "dp_backup_runbook_update_admin",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "service_role_full_runbook",
      "comando": "all",
      "para": "service_role",
@@ -24813,6 +24870,12 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "dp_environments_select_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
     {
      "nome": "service_role_env",
      "comando": "all",
@@ -25275,6 +25338,27 @@
      "default": null,
      "ref": null
     },
+    "encerrada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrada_motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "esocial_ambiente": {
      "tipo": "varchar(20)",
      "nn": false,
@@ -25492,6 +25576,11 @@
      "unico": false
     },
     {
+     "nome": "idx_empresas_encerrada_em",
+     "colunas": "encerrada_em",
+     "unico": false
+    },
+    {
      "nome": "idx_empresas_ordem_exibicao",
      "colunas": "ordem_exibicao",
      "unico": false
@@ -25557,11 +25646,14 @@
      "esocial_processo",
      "status",
      "created_by",
-     "updated_by"
+     "updated_by",
+     "encerrada_em",
+     "encerrada_motivo",
+     "encerrada_por"
     ],
     "so_no_types": []
    },
-   "usada_no_front": 9,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "calcular-provisoes",
     "gerar-aej",
@@ -25810,8 +25902,7 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [
-    "calcular-folha",
-    "emprestimo-consignado"
+    "calcular-folha"
    ],
    "triggers": [
     "trg_consignado_valida_margem",
@@ -36827,7 +36918,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "_shared",
     "calcular-folha",
@@ -38384,6 +38475,12 @@
     {
      "nome": "Lancamentos contabeis por empresa",
      "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "lancamentos_contabeis_insert_empresa",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -41454,7 +41551,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -45701,7 +45798,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -51989,11 +52086,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "provisoes_mensais": {
    "colunas": {
@@ -66914,6 +67011,11 @@
    "usada_em": 1
   },
   {
+   "nome": "admin_list_pii_alerts",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "admin_list_profiles",
    "definida": true,
    "usada_em": 2
@@ -67076,6 +67178,11 @@
   {
    "nome": "complete_admission_esocial_event",
    "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "consumir_pendencias_medida_no_holerite",
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -67311,7 +67418,7 @@
   {
    "nome": "get_user_roles",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 3
   },
   {
    "nome": "get_user_scope_empresas",
@@ -67385,6 +67492,11 @@
   },
   {
    "nome": "medida_responder_contestacao",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "medida_verificar_ciencia_hash",
    "definida": true,
    "usada_em": 1
   },
@@ -67484,6 +67596,31 @@
    "usada_em": 1
   },
   {
+   "nome": "qa145_criar_consignado_com_margem",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "qa154_encerrar_empresa",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "qa198_folha_cabecalho",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "qa198_folha_consolidar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "qa198_folha_itens",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "reconciliar_afdt",
    "definida": true,
    "usada_em": 1
@@ -67561,7 +67698,7 @@
   {
    "nome": "rpc_colaboradores_rh",
    "definida": true,
-   "usada_em": 4
+   "usada_em": 5
   },
   {
    "nome": "run_lgpd_purge",

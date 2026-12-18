@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 233,
+ "total": 238,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,8 +9,8 @@
   "providers": 1,
   "python": 5,
   "schemas": 30,
-  "services": 115,
-  "utils": 46
+  "services": 119,
+  "utils": 47
  },
  "arquivos": [
   {
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 293,
+   "usado_por": 300,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -2625,6 +2625,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/automacaoService.ts",
+   "camada": "services",
+   "exports": [
+    "automacaoService"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "tabelas": [
+    "asos",
+    "periodos_experiencia",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
    "arquivo": "src/services/avaliacaoService.ts",
    "camada": "services",
    "exports": [
@@ -3291,11 +3316,13 @@
    "camada": "services",
    "exports": [
     "LancamentoComContas",
-    "contabilidadeService"
+    "contabilidadeService",
+    "montarSpedEcd"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 203,
    "tabelas": [
+    "empresas",
     "folhas_pagamento",
     "lancamentos_contabeis",
     "plano_contas"
@@ -3643,7 +3670,7 @@
     "invalidateDomainCache"
    ],
    "export_default": null,
-   "linhas": 168,
+   "linhas": 173,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3654,10 +3681,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/services/edgeFunctionsService.ts",
@@ -3753,9 +3782,13 @@
     "empresaService"
    ],
    "export_default": null,
-   "linhas": 41,
-   "tabelas": [],
-   "rpcs": [],
+   "linhas": 75,
+   "tabelas": [
+    "empresas"
+   ],
+   "rpcs": [
+    "qa154_encerrar_empresa"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -3931,6 +3964,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/faixasTributariasService.ts",
+   "camada": "services",
+   "exports": [
+    "carregarFaixasDoBanco",
+    "instalarFaixasTributarias",
+    "resetarFaixasTributarias"
+   ],
+   "export_default": null,
+   "linhas": 132,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/faltasService.ts",
    "camada": "services",
    "exports": [
@@ -4024,7 +4080,7 @@
     "calculoLoteService"
    ],
    "export_default": null,
-   "linhas": 661,
+   "linhas": 712,
    "tabelas": [
     "adiantamentos_salariais",
     "beneficios_colaborador",
@@ -4054,6 +4110,68 @@
     "hooks"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/folha/parametrosFolhaService.ts",
+   "camada": "services",
+   "exports": [
+    "CHAVE_PERCENTUAL_NOTURNO",
+    "PERCENTUAL_NOTURNO_PADRAO",
+    "normalizarPercentualNoturno",
+    "parametrosFolhaService"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [
+    "configuracoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/settings",
+    "hooks",
+    "services/folha"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/folha/provisoesService.ts",
+   "camada": "services",
+   "exports": [
+    "ALIQUOTA_ENCARGOS_PROVISAO",
+    "ProvisaoCalculada",
+    "ProvisaoListada",
+    "calcularProvisaoColaborador",
+    "provisoesService",
+    "totalizarProvisoes"
+   ],
+   "export_default": null,
+   "linhas": 160,
+   "tabelas": [
+    "provisoes_folha"
+   ],
+   "rpcs": [
+    "rpc_colaboradores_rh"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/contabilidade"
+   ],
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -4261,7 +4379,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_modulos": [
     "components/colaborador-detalhes",
     "components/ferias",
@@ -4391,6 +4509,8 @@
    "camada": "services",
    "exports": [
     "AcessoPii",
+    "AlertaPii",
+    "DIAS_ALERTAS_PII",
     "FiltroTrilhaPii",
     "LIMITE_TRILHA",
     "OperadorTrilha",
@@ -4398,17 +4518,19 @@
     "SuspeitoPii",
     "acaoEhSaidaDeDados",
     "listarAcessosPii",
+    "listarAlertasPii",
     "listarOperadores",
     "listarSuspeitosPii",
     "trilhaParaCsv"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 159,
    "tabelas": [
     "v_pii_access_suspeitos"
    ],
    "rpcs": [
     "admin_list_pii_access",
+    "admin_list_pii_alerts",
     "admin_list_profiles"
    ],
    "edges": [],
@@ -4506,7 +4628,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "usado_por_modulos": [
     "components",
     "components/afastamentos",
@@ -4596,10 +4718,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/ponto",
-    "hooks"
+    "hooks",
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -6340,7 +6463,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/integracoes",
     "pages",
@@ -6577,6 +6700,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/utils/cursorPagination.ts",
+   "camada": "utils",
+   "exports": [
+    "CursorFilter",
+    "cursorToFilter",
+    "decodeCursor",
+    "encodeCursor"
+   ],
+   "export_default": null,
+   "linhas": 81,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
    "arquivo": "src/utils/dateLocal.ts",
    "camada": "utils",
    "exports": [
@@ -6598,7 +6745,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 84,
+   "usado_por": 87,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -6606,9 +6753,11 @@
     "components/beneficios",
     "components/colaborador-detalhes",
     "components/colaboradores",
+    "components/contabilidade",
     "components/contratos",
     "components/descontos",
     "components/desligamentos",
+    "components/ferias",
     "components/folha",
     "components/pcs",
     "components/ponto",
@@ -6625,7 +6774,7 @@
     "utils",
     "utils/importacao"
    ],
-   "coberto_por_testes": 11,
+   "coberto_por_testes": 12,
    "orfao": false
   },
   {
@@ -6903,7 +7052,7 @@
     "folhaCalc"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 270,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6950,12 +7099,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 57,
+   "usado_por": 60,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
     "components/beneficios",
     "components/colaborador-detalhes",
+    "components/contabilidade",
     "components/convenios",
     "components/desligamentos",
     "components/despesas",
@@ -7571,7 +7721,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 185,
+   "usado_por": 188,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",
@@ -7579,6 +7729,7 @@
     "components/beneficios",
     "components/clinicas",
     "components/colaborador-detalhes",
+    "components/contabilidade",
     "components/convenios",
     "components/dashboard",
     "components/departamentos",
