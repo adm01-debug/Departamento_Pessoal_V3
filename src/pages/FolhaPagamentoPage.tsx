@@ -23,6 +23,7 @@ import { folhaPagamentoService } from '@/services/folhaPagamentoService';
 import { PageLayout } from '@/components/layout';
 import { LancamentosDialog } from '@/components/folha/LancamentosDialog';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { COMPETENCIAS_COMPARADAS } from '@/components/folha/variacaoProventos';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';

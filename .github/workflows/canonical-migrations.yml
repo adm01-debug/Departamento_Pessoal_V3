@@ -681,8 +681,10 @@ jobs:
                       20261217081000_ponto_rep_grant_select_authenticated.sql \
                       20261217100000_cron_aso_e_backup_stale.sql \
                       20261217180000_comissao_vigente_authz.sql \
-                      20261218110000_fix_trigger_provisao_nivel_holerite.sql
-                      20261219100000_rubrica_1004_descricao_sem_percentual_fixo.sql \
+                      20261218080000_logs_sistema_fecha_escape_empresa_null.sql \
+                      20261218090000_admissao_tokens_policy_digest_schema.sql \
+                      20261218110000_fix_trigger_provisao_nivel_holerite.sql \
+                      20261219100000_rubrica_1004_descricao_sem_percentual_fixo.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
