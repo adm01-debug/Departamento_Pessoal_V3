@@ -83,18 +83,48 @@ export function mapaDeBlobs(ref, cwd) {
 }
 
 /**
+ * Commit-base comum entre `origin/main` e a branch (`''` quando nao ha ancestral
+ * comum, ex.: clone raso ou historico sem relacao).
+ */
+export function baseComum(branch, cwd) {
+  const refBranch = branch.startsWith('origin/') ? branch : `origin/${branch}`;
+  return git(['merge-base', 'origin/main', refBranch], cwd);
+}
+
+/**
+ * Arquivos que sao trabalho DA BRANCH: os que ela criou (ausentes no commit-base)
+ * ou alterou (blob diferente do commit-base).
+ *
+ * Arquivo identico ao commit-base e copia antiga herdada da main: a main evoluiu
+ * depois e ele difere dela hoje, mas a branch nao mudou nem uma linha. Sem este
+ * filtro o script acusa toda branch velha como orfa por arquivos que ninguem
+ * tocou nela. Sem commit-base conhecido, confere tudo (conservador).
+ *
+ * @returns {Map<string, string>} caminho -> blob SHA do trabalho proprio da branch
+ */
+export function arquivosDaBranch(branch, cwd) {
+  const refBranch = branch.startsWith('origin/') ? branch : `origin/${branch}`;
+  const meus = mapaDeBlobs(refBranch, cwd);
+  if (!meus.size) return meus;
+  const base = baseComum(branch, cwd);
+  if (!base) return meus;
+  const blobsBase = mapaDeBlobs(base, cwd);
+  return new Map([...meus.entries()].filter(([caminho, sha]) => blobsBase.get(caminho) !== sha));
+}
+
+/**
  * Arquivos que existem na branch e nao existem, com o mesmo conteudo, em
  * nenhuma das refs preservadoras.
  *
  * Compara blob SHA (prova byte a byte), nunca diff textual: arquivo com o mesmo
  * conteudo em outro caminho tambem conta como perdido, porque ninguem o acha.
+ * So entram os arquivos que a branch criou ou alterou (ver `arquivosDaBranch`).
  *
  * @param {{branch: string, refsPreservadoras: string[], cwd: string}} opts
  * @returns {string[]} caminhos sem cobertura (vazio = branch descartavel)
  */
 export function arquivosSemCobertura({ branch, refsPreservadoras, cwd }) {
-  const refBranch = branch.startsWith('origin/') ? branch : `origin/${branch}`;
-  const origem = mapaDeBlobs(refBranch, cwd);
+  const origem = arquivosDaBranch(branch, cwd);
   if (!origem.size) return [];
 
   const preservados = new Set();
@@ -188,7 +218,7 @@ function main(argv) {
   let protegidas = 0;
   for (const branch of branches) {
     const refBranch = `origin/${branch}`;
-    const meus = mapaDeBlobs(refBranch, cwd);
+    const meus = arquivosDaBranch(branch, cwd);
     if (!meus.size) continue;
     const semCobertura = [...meus.entries()].filter(([, sha]) => !blobsPreservados.has(sha)).map(([c]) => c);
     if (!semCobertura.length) continue;
