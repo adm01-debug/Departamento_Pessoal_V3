@@ -34,7 +34,10 @@ $$;
 REVOKE ALL ON FUNCTION public.tem_permissao(uuid, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.tem_permissao(uuid, text, text) TO authenticated, service_role;
 
+-- audit-migration-style: allow-silent-drop substituicao idempotente — a policy antiga e recriada logo abaixo no estado final, e o sidecar exige que a policy nova exista nas duas tabelas (pg_policies + RAISE EXCEPTION), entao uma substituicao que nao deixe a policy no lugar reprova o lote inteiro.
 DROP POLICY IF EXISTS "audit_log_unified_admin_da_empresa" ON public.audit_log_unified;
+-- audit-migration-style: allow-silent-drop reaplicavel: remove a propria policy antes de recriar, para que um segundo ciclo do lote nao aborte no meio e deixe o banco pela metade.
+DROP POLICY IF EXISTS "audit_log_unified_quem_tem_auditoria_read" ON public.audit_log_unified;
 CREATE POLICY "audit_log_unified_quem_tem_auditoria_read" ON public.audit_log_unified
   FOR SELECT TO authenticated
   USING (
@@ -45,7 +48,10 @@ CREATE POLICY "audit_log_unified_quem_tem_auditoria_read" ON public.audit_log_un
     AND empresa_id IN (SELECT public.get_user_empresas(auth.uid()))
   );
 
+-- audit-migration-style: allow-silent-drop substituicao idempotente — a policy antiga e recriada logo abaixo no estado final, e o sidecar exige que a policy nova exista nas duas tabelas (pg_policies + RAISE EXCEPTION), entao uma substituicao que nao deixe a policy no lugar reprova o lote inteiro.
 DROP POLICY IF EXISTS "audit_log_unified_archive_admin_da_empresa" ON public.audit_log_unified_archive;
+-- audit-migration-style: allow-silent-drop reaplicavel: remove a propria policy antes de recriar, para que um segundo ciclo do lote nao aborte no meio e deixe o banco pela metade.
+DROP POLICY IF EXISTS "audit_log_unified_archive_quem_tem_auditoria_read" ON public.audit_log_unified_archive;
 CREATE POLICY "audit_log_unified_archive_quem_tem_auditoria_read" ON public.audit_log_unified_archive
   FOR SELECT TO authenticated
   USING (
