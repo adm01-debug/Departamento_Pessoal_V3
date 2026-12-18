@@ -29,3 +29,16 @@ BEGIN
   END IF;
 END
 $verify$;
+
+DO $verify_metadata$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_attribute
+     WHERE attrelid = 'public.folhas_pagamento'::regclass
+       AND attname = 'metadata'
+       AND NOT attisdropped
+  ) THEN
+    RAISE EXCEPTION 'QA-198: coluna public.folhas_pagamento.metadata ausente';
+  END IF;
+END
+$verify_metadata$;
