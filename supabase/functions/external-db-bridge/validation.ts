@@ -215,6 +215,12 @@ export const RPC_ALLOWLIST = new Set<string>([
   // exato pelo hash de assinatura -- nao lista nem pagina nada. Entra junto
   // em PUBLIC_RPCS (access.ts) porque a pagina roda sem sessao.
   "medida_verificar_ciencia_hash",
+  // QA-154 -- encerramento de empresa (LGPD/arquivamento): carimba data e
+  // motivo, desativa, revoga os vinculos em `user_empresas` e grava a
+  // auditoria numa transacao. SECURITY DEFINER com guarda is_admin() por
+  // dentro; a empresa nao e apagada (prazo legal de guarda do dado
+  // trabalhista). Chamada so pela tela /empresas, por admin.
+  "qa154_encerrar_empresa",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
   // Consome a pendencia de desconto disciplinar no holerite da competencia

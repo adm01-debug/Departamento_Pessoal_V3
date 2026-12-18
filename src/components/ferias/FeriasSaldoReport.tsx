@@ -83,10 +83,7 @@ export function FeriasSaldoReport() {
     },
   });
 
-  const ordenadas = useMemo(
-    () => [...(saldos ?? [])].sort((a, b) => b.diasDisponiveis - a.diasDisponiveis),
-    [saldos]
-  );
+  const ordenadas = useMemo(() => [...(saldos ?? [])].sort((a, b) => b.diasDisponiveis - a.diasDisponiveis), [saldos]);
 
   if (loadingColab || loadingSaldos) return <Skeleton className="h-[400px] w-full rounded-2xl" />;
 

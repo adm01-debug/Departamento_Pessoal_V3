@@ -60,6 +60,38 @@ const DROP_POLICY_RE =
   /^\s*DROP\s+POLICY\s+IF\s+EXISTS\s+"?([A-Za-z0-9_]+)"?\s+ON\s+(?:"?[A-Za-z0-9_]+"?\.)?"?([A-Za-z0-9_]+)"?/i;
 const ALLOW_ANNOTATION_RE = /^\s*--\s*audit-migration-style:\s*allow-silent-drop\b/i;
 
+// ── DROP TABLE ... CASCADE sem guarda (etapa 155, achado DB-22) ─────────────
+// `20260723104000_77b7944b-....sql:2` fez `DROP TABLE IF EXISTS
+// public.ferias_programacao CASCADE;` com o comentário "Drop stub table if
+// empty" — mas o SQL não verifica a contagem. `CASCADE` leva junto tudo que
+// depende da tabela, e `IF EXISTS` só silencia a ausência: se houvesse
+// programação cadastrada, foi embora sem aviso e sem cópia. É o único DDL
+// destrutivo do diretório, e não havia nenhum gate olhando para ele.
+//
+// A partir deste gate, migration nova com `DROP TABLE ... CASCADE` precisa de:
+//   1. uma contagem fail-closed NO MESMO ARQUIVO antes do DROP — `SELECT
+//      count(*)`/`EXISTS` citando a tabela E `RAISE EXCEPTION` (o caminho de
+//      `_template.sql`), ou
+//   2. exceção anotada: `-- audit-migration-style: allow-cascade-drop <motivo>`
+const DROP_TABLE_CASCADE_RE =
+  /^\s*DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:"?[A-Za-z0-9_]+"?\.)?"?([A-Za-z0-9_]+)"?[^;]*\bCASCADE\b/i;
+const ALLOW_CASCADE_ANNOTATION_RE = /^\s*--\s*audit-migration-style:\s*allow-cascade-drop\b/i;
+
+/**
+ * O arquivo conta as linhas da tabela antes de derrubá-la?
+ * Aceita `SELECT count(*)` ou `SELECT EXISTS` cujo corpo cite a tabela
+ * dropada, acompanhado de `RAISE EXCEPTION` — sem a contagem, o DROP só
+ * confia no comentário de quem escreveu.
+ */
+export function hasCascadeGuard(contentWithoutDrop, tableName) {
+  const limpo = contentWithoutDrop;
+  const conta = /SELECT\s+count\s*\(\s*\*\s*\)|SELECT\s+EXISTS\b/i.test(limpo);
+  if (!conta) return false;
+  if (!/RAISE\s+EXCEPTION/i.test(limpo)) return false;
+  const tabelaRe = new RegExp(`(?:public\\.)?${escapeRegex(tableName)}\\b`, 'i');
+  return tabelaRe.test(limpo);
+}
+
 // Duas portas de RLS permissiva, derivadas de uma migration real que ficou fora
 // da `main` justamente por reabrir isto (docs/auditoria/sql-preservado/README.md):
 //
@@ -538,6 +570,46 @@ for (const fileName of migrationFiles) {
       'RAISE EXCEPTION + nome entre aspas, ver supabase/migrations/_template.sql) e sem ' +
       '"-- audit-migration-style: allow-silent-drop <motivo>" na linha imediatamente acima.'
   );
+}
+
+// ── Primeira passada B: DROP TABLE ... CASCADE sem contagem (etapa 155) ─────
+let cascadeFailures = 0;
+for (const fileName of migrationFiles) {
+  const path = resolve(migrationsDir, fileName);
+  const content = await readFile(path, 'utf8');
+  const lines = content.split('\n');
+
+  const semGuarda = [];
+  lines.forEach((line, i) => {
+    const match = DROP_TABLE_CASCADE_RE.exec(line);
+    if (!match) return;
+    if (ALLOW_CASCADE_ANNOTATION_RE.test(lines[i - 1] ?? '')) return;
+    const [, tableName] = match;
+    // A própria linha do DROP é removida da busca: ela contém o nome da tabela,
+    // então contar no arquivo inteiro faria a checagem se auto-satisfazer.
+    const semEsta = lines.filter((_, idx) => idx !== i).join('\n');
+    if (hasCascadeGuard(semEsta, tableName)) return;
+    semGuarda.push({ lineNo: i + 1, text: line.trim(), tableName });
+  });
+
+  if (semGuarda.length === 0) continue;
+  cascadeFailures += 1;
+  console.error(`❌ ${fileName}`);
+  for (const d of semGuarda) {
+    console.error(`   linha ${d.lineNo}: ${d.text}`);
+  }
+  console.error(
+    '   DROP TABLE ... CASCADE sem contagem fail-closed da tabela antes do DROP (SELECT count(*)/EXISTS ' +
+      '+ RAISE EXCEPTION citando a tabela) e sem "-- audit-migration-style: allow-cascade-drop <motivo>".'
+  );
+}
+
+if (cascadeFailures > 0) {
+  console.error(
+    `\n${cascadeFailures} migration(s) nova(s) com DROP TABLE ... CASCADE sem guarda de contagem ` +
+      `(${migrationFiles.length} migrations avaliadas desde ${CUTOFF_VERSION}).`
+  );
+  process.exit(1);
 }
 
 if (failures > 0) {
