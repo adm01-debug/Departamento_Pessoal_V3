@@ -26,7 +26,7 @@ function renderPage(token = TOKEN) {
       <Routes>
         <Route path="/ciencia-medida/:token" element={<CienciaMedidaPage />} />
       </Routes>
-    </MemoryRouter>,
+    </MemoryRouter>
   );
 }
 
@@ -39,12 +39,10 @@ describe('CienciaMedidaPage', () => {
   });
 
   it('exibe a medida e registra a ciência com o token da URL', async () => {
-    rpc
-      .mockResolvedValueOnce({ data: MEDIDA_VALIDA, error: null } as never)
-      .mockResolvedValueOnce({
-        data: { success: true, acao: 'ciencia', hash: 'deadbeef', registrado_em: '2026-07-28' },
-        error: null,
-      } as never);
+    rpc.mockResolvedValueOnce({ data: MEDIDA_VALIDA, error: null } as never).mockResolvedValueOnce({
+      data: { success: true, acao: 'ciencia', hash: 'deadbeef', registrado_em: '2026-07-28' },
+      error: null,
+    } as never);
 
     renderPage();
 
