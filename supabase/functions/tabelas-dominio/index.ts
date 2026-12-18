@@ -19,7 +19,7 @@ import { cachePublic, cachedFetch, getCacheStats } from '../_shared/cache.ts';
 import { getCorsHeaders, handlePreflight } from '../_shared/contract.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
-import { COLUMNS_MAP, ORDER_MAP, SUPPORTED_TYPES, TABLE_MAP, type DomainType } from './mapas.ts';
+import { ANO_COLUNA, COLUMNS_MAP, ORDER_MAP, SUPPORTED_TYPES, TABLE_MAP, type DomainType } from './mapas.ts';
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos
 
@@ -37,7 +37,15 @@ serve(async (req) => {
   // `type` vem da querystring (GET) ou do body — o frontend chama via
   // functions.invoke com `body: { type }`.
   let type = url.searchParams.get('type')?.toLowerCase() as DomainType | null;
-  if (!type && req.method === 'POST') {
+  // Exercicio: faixas de INSS/IRRF existem por ano-calendario. Sem isso o
+  // frontend recebia a tabela inteira e filtrava em memoria.
+  let ano: number | undefined;
+  const anoParam = url.searchParams.get('ano');
+  if (anoParam !== null) {
+    const n = Number(anoParam);
+    if (Number.isInteger(n) && n >= 2000 && n <= 2100) ano = n;
+  }
+  if ((!type || ano === undefined) && req.method === 'POST') {
     // Body só carrega {type} — leitura bounded: soma bytes reais e cancela acima
     // de 1KB mesmo em chunked sem Content-Length (antes do rate-limit).
     try {
@@ -61,6 +69,10 @@ serve(async (req) => {
         const body = JSON.parse(text);
         if (body && typeof body.type === 'string') {
           type = body.type.toLowerCase() as DomainType;
+        }
+        if (body && (typeof body.ano === 'number' || typeof body.ano === 'string')) {
+          const n = Number(body.ano);
+          if (Number.isInteger(n) && n >= 2000 && n <= 2100) ano = n;
         }
       }
     } catch {
@@ -104,7 +116,8 @@ serve(async (req) => {
     });
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
-    const cacheKey = `domain:${type}`;
+    const anoFiltro = ANO_COLUNA[type] ? ano : undefined;
+    const cacheKey = anoFiltro === undefined ? `domain:${type}` : `domain:${type}:${anoFiltro}`;
     const table = TABLE_MAP[type];
     const columns = COLUMNS_MAP[type];
 
@@ -115,6 +128,7 @@ serve(async (req) => {
         const tiebreak = ORDER_TIEBREAK[type];
         let consulta = supabase.from(table).select(columns).order(ORDER_MAP[type], { ascending: true });
         if (tiebreak) consulta = consulta.order(tiebreak, { ascending: true });
+        if (anoFiltro !== undefined) consulta = consulta.eq('ano', anoFiltro);
         const { data, error } = await consulta;
 
         if (error) throw error;

@@ -18,6 +18,7 @@ import { integrityHash as computeIntegrityHash } from '../_shared/integrityHash.
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
+import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
 
 
@@ -227,6 +228,20 @@ export async function handler(req: Request): Promise<Response> {
       return createErrorResponse(`Limite excedido (${MAX_COLABORADORES})`, 413, 'PAYLOAD_TOO_LARGE');
     }
 
+    // Percentual do adicional noturno negociado na CCT (piso legal: 20%) —
+    // mesma chave lida pelo front em `parametrosFolhaService`, senão o mesmo
+    // colaborador fecha com valor diferente no lote do front e na edge.
+    const { data: cfgNoturno } = await admin
+      .from('configuracoes')
+      .select('valor')
+      .eq('chave', 'folha.percentual_adicional_noturno')
+      .maybeSingle();
+    const percentualNoturnoBruto = Number(cfgNoturno?.valor);
+    const percentualNoturno =
+      Number.isFinite(percentualNoturnoBruto) && percentualNoturnoBruto > 0 && percentualNoturnoBruto <= 100
+        ? percentualNoturnoBruto
+        : 20;
+
     // DSR real da competência: domingos + feriados (empresa ou nacionais) —
     // mesmo cômputo do cálculo em lote do front (calculoLoteService).
     const { data: feriadosMes, error: feriadosErr } = await admin
@@ -311,7 +326,7 @@ export async function handler(req: Request): Promise<Response> {
     for (let offset = 0; offset < totalColabs; offset += CHUNK_SIZE) {
       const { data: colabs, error: e } = await admin
         .from('colaboradores')
-        .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais')
+        .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais, periculosidade, insalubridade_grau')
         .eq('empresa_id', empresa_id)
         .eq('status', 'ativo')
         .range(offset, offset + CHUNK_SIZE - 1);
@@ -518,18 +533,37 @@ export async function handler(req: Request): Promise<Response> {
         // contrario do front, e a mesma verba fechava diferente nos dois motores).
         const he50Valor = round2(valorHora * 1.5 * variaveis.he50);
         const he100Valor = round2(valorHora * 2 * variaveis.he100);
-        const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * 0.2);
+        const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * (percentualNoturno / 100));
         const dsrValor = diasUteis > 0 && domingosFeriados > 0
           ? round2(((he50Valor + he100Valor) / diasUteis) * domingosFeriados)
           : 0;
         const valorFaltas = round2(valorHora * variaveis.faltas);
 
+        // Adicionais de risco (NR-15 / CLT art. 193): o cadastro já guardava
+        // `periculosidade` e `insalubridade_grau` e a tela anunciava que
+        // entravam na folha, mas o motor nunca lia os campos — quem trabalha
+        // em área insalubre ou perigosa saía sem o adicional devido.
+        const insalubridadeValor = calcularInsalubridade(c.insalubridade_grau, anoComp);
+        const periculosidadeValor = c.periculosidade === true ? calcularPericulosidade(salarioBase) : 0;
+
         const eventos: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number; incideInss?: boolean; incideIrrf?: boolean; incideFgts?: boolean }> = [
           { codigo: '1000', descricao: 'Salário Base', tipo: 'provento', valor: salarioBase },
         ];
+        if (periculosidadeValor > 0) {
+          eventos.push({ codigo: '1012', descricao: 'Adicional de Periculosidade 30%', tipo: 'provento', valor: periculosidadeValor });
+        }
+        if (insalubridadeValor > 0) {
+          eventos.push({ codigo: '1013', descricao: `Adicional de Insalubridade ${c.insalubridade_grau}%`, tipo: 'provento', valor: insalubridadeValor });
+        }
         if (he50Valor > 0) eventos.push({ codigo: '1001', descricao: 'Horas Extras 50%', tipo: 'provento', valor: he50Valor });
         if (he100Valor > 0) eventos.push({ codigo: '1002', descricao: 'Horas Extras 100%', tipo: 'provento', valor: he100Valor });
-        if (noturnoValor > 0) eventos.push({ codigo: '1004', descricao: 'Adicional Noturno 20%', tipo: 'provento', valor: noturnoValor });
+        if (noturnoValor > 0)
+          eventos.push({
+            codigo: '1004',
+            descricao: `Adicional Noturno ${percentualNoturno}%`,
+            tipo: 'provento',
+            valor: noturnoValor,
+          });
         if (dsrValor > 0) eventos.push({ codigo: '1003', descricao: 'DSR sobre Horas Extras', tipo: 'provento', valor: dsrValor });
 
         // Salário-família (Decreto 3.048/99): dependentes marcados para o

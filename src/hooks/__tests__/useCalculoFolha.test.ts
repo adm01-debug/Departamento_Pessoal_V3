@@ -24,6 +24,12 @@ vi.mock('@/services/folha/calculoLoteService', () => ({
   },
 }));
 
+vi.mock('@/services/folha/parametrosFolhaService', () => ({
+  parametrosFolhaService: {
+    percentualNoturno: vi.fn().mockResolvedValue(20),
+  },
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => {
@@ -110,7 +116,24 @@ describe('useCalculoFolha', () => {
     expect(typeof result.current.executarCalculoLote).toBe('function');
   });
 
-  it('calls folhaCalc.processar with salary and params', async () => {
+  it('aplica o percentual de noturno configurado e repassa os params recebidos', async () => {
+    const { result } = renderHook(() => useCalculoFolha(), { wrapper });
+
+    await act(async () => {
+      await result.current.executarCalculo({
+        colaboradorId: 'c1',
+        empresaId: 'e1',
+        competencia: '2026-01',
+        salarioBase: 3000,
+        params: { horasNoturnas: 10, percentualNoturno: 40 },
+      });
+    });
+
+    // Percentual informado no params vence a leitura da configuração.
+    expect(mockProcessar).toHaveBeenCalledWith(3000, { horasNoturnas: 10, percentualNoturno: 40 });
+  });
+
+  it('cai em 20% quando não há percentual configurado nem nos params', async () => {
     const { result } = renderHook(() => useCalculoFolha(), { wrapper });
 
     await act(async () => {
@@ -122,7 +145,8 @@ describe('useCalculoFolha', () => {
       });
     });
 
-    expect(mockProcessar).toHaveBeenCalledWith(3000, undefined);
+    // Sem params, o hook injeta o piso legal em vez de deixar o motor decidir.
+    expect(mockProcessar).toHaveBeenCalledWith(3000, { percentualNoturno: 20 });
   });
 
   it('sets resultado after successful calculation', async () => {
