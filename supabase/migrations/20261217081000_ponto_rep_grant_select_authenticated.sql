@@ -36,7 +36,6 @@
 --   REVOKE SELECT ON public.ponto_rep_dispositivos FROM authenticated;
 --   REVOKE SELECT ON public.ponto_rep_funcionarios FROM authenticated;
 
-BEGIN;
 
 DO $guarda$
 DECLARE
@@ -95,4 +94,3 @@ $guarda$;
 GRANT SELECT ON public.ponto_rep_dispositivos TO authenticated;
 GRANT SELECT ON public.ponto_rep_funcionarios TO authenticated;
 
-COMMIT;

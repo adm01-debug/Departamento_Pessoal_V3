@@ -31,7 +31,6 @@
 -- Rollback:
 --   DROP POLICY IF EXISTS lancamentos_contabeis_insert_empresa ON public.lancamentos_contabeis;
 
-BEGIN;
 
 DO $guarda$
 DECLARE
@@ -86,4 +85,3 @@ CREATE POLICY lancamentos_contabeis_insert_empresa
   TO authenticated
   WITH CHECK (public.pertence_a_empresa(empresa_id));
 
-COMMIT;
