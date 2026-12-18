@@ -94,7 +94,11 @@ BEGIN
   )
   RETURNING id INTO _id;
 
-  RETURN jsonb_build_object('ok', true, 'codigo', 'CRIADO', 'id', _id);
+  RETURN jsonb_build_object(
+    'ok', true, 'codigo', 'CRIADO', 'id', _id,
+    'margem_centavos', _margem_centavos,
+    'comprometido_centavos', _parcelas_centavos + _nova_centavos
+  );
 END
 $fn$;
 
