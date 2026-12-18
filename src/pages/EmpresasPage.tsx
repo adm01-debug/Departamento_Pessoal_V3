@@ -1,16 +1,28 @@
-import { useCallback } from 'react';
-import { Building2, Edit, Users, Ban } from 'lucide-react';
+import { useCallback, useState } from 'react';
+import { Building2, Edit, Users, Ban, ArchiveRestore, Archive } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTodasEmpresas } from '@/hooks/useTodasEmpresas';
+import { useAuth } from '@/contexts/AuthContext';
 import { EntityGridPageContainer } from '@/components/layout/EntityGridPageContainer';
 import type { Empresa } from '@/types/entities';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
 
 export default function EmpresasPage() {
   const navigate = useNavigate();
+  const { isAdmin } = useAuth();
   const {
     empresas,
     total,
@@ -24,7 +36,26 @@ export default function EmpresasPage() {
     setSearch,
     refetch,
     isRefreshing,
+    encerrarEmpresa,
+    reativarEmpresa,
+    isEncerrando,
   } = useTodasEmpresas();
+
+  // QA-154: encerrar pede o motivo e confirma; reativar desfaz o carimbo.
+  const [empresaAEncerrar, setEmpresaAEncerrar] = useState<Empresa | null>(null);
+  const [motivo, setMotivo] = useState('');
+
+  const handleConfirmarEncerramento = useCallback(async () => {
+    if (!empresaAEncerrar) return;
+    try {
+      await encerrarEmpresa.mutateAsync({ id: empresaAEncerrar.id, motivo });
+      setEmpresaAEncerrar(null);
+      setMotivo('');
+    } catch {
+      // o erro já é exibido pelo onError da mutação; o diálogo fica aberto
+      // para o administrador corrigir o motivo e tentar de novo.
+    }
+  }, [empresaAEncerrar, encerrarEmpresa, motivo]);
 
   const handleSearchChange = useCallback(
     (val: string) => {
@@ -42,6 +73,7 @@ export default function EmpresasPage() {
   );
 
   return (
+    <>
     <EntityGridPageContainer<Empresa>
       pageTitle="Empresas"
       pageDescription="Gestão de empresas"
@@ -97,22 +129,112 @@ export default function EmpresasPage() {
                   )}
                 >
                   {empresa.ativa !== false ? <Users className="h-4 w-4" /> : <Ban className="h-4 w-4" />}
-                  <span>Status: {empresa.ativa !== false ? 'Ativa' : 'Inativa'}</span>
+                  <span>
+                    Status:{' '}
+                    {empresa.encerrada_em
+                      ? `Encerrada em ${new Date(empresa.encerrada_em).toLocaleDateString('pt-BR')}`
+                      : empresa.ativa !== false
+                        ? 'Ativa'
+                        : 'Inativa'}
+                  </span>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => navigate(`/empresas/editar/${empresa.id}`)}
-                  className="rounded-xl hover:bg-primary/10 font-body"
-                >
-                  <Edit className="h-4 w-4 mr-1" />
-                  Editar
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => navigate(`/empresas/editar/${empresa.id}`)}
+                    className="rounded-xl hover:bg-primary/10 font-body"
+                  >
+                    <Edit className="h-4 w-4 mr-1" />
+                    Editar
+                  </Button>
+                  {isAdmin &&
+                    (empresa.encerrada_em ? (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={isEncerrando}
+                        onClick={() => reativarEmpresa.mutate(empresa.id)}
+                        className="rounded-xl hover:bg-primary/10 font-body"
+                        title="Reativar empresa encerrada"
+                      >
+                        <ArchiveRestore className="h-4 w-4 mr-1" />
+                        Reativar
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={isEncerrando}
+                        onClick={() => {
+                          setMotivo('');
+                          setEmpresaAEncerrar(empresa);
+                        }}
+                        className="rounded-xl hover:bg-destructive/10 text-destructive font-body"
+                        title="Encerrar a empresa (arquiva, não apaga)"
+                      >
+                        <Archive className="h-4 w-4 mr-1" />
+                        Encerrar
+                      </Button>
+                    ))}
+                </div>
               </div>
             </CardContent>
           </Card>
         </motion.div>
       )}
     />
+
+      <Dialog
+        open={!!empresaAEncerrar}
+        onOpenChange={(aberto) => {
+          if (!aberto) {
+            setEmpresaAEncerrar(null);
+            setMotivo('');
+          }
+        }}
+      >
+        <DialogContent className="rounded-2xl">
+          <DialogHeader>
+            <DialogTitle>Encerrar empresa</DialogTitle>
+            <DialogDescription>
+              {empresaAEncerrar?.nome_fantasia || empresaAEncerrar?.razao_social} sai dos seletores e os
+              acessos vinculados são revogados. <strong>A empresa não é apagada</strong> — histórico de
+              folha, eSocial e documentos continuam guardados pelo prazo legal. Você pode reativá-la depois.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2">
+            <Label htmlFor="motivo-encerramento">Motivo (opcional)</Label>
+            <Textarea
+              id="motivo-encerramento"
+              value={motivo}
+              onChange={(e) => setMotivo(e.target.value)}
+              placeholder="Ex.: encerramento das atividades da filial"
+              maxLength={500}
+            />
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setEmpresaAEncerrar(null);
+                setMotivo('');
+              }}
+              className="rounded-xl"
+            >
+              Cancelar
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={handleConfirmarEncerramento}
+              disabled={isEncerrando}
+              className="rounded-xl"
+            >
+              {isEncerrando ? 'Encerrando…' : 'Encerrar empresa'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
