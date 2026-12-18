@@ -30,7 +30,6 @@
 --   DROP POLICY IF EXISTS configuracoes_delete_admin ON public.configuracoes;
 --   DROP POLICY IF EXISTS config_alertas_indicadores_delete_admin ON public.config_alertas_indicadores;
 
-BEGIN;
 
 DO $guarda$
 DECLARE
@@ -99,4 +98,3 @@ CREATE POLICY config_alertas_indicadores_delete_admin
   TO authenticated
   USING (public.is_admin(auth.uid()));
 
-COMMIT;
