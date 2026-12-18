@@ -2,113 +2,109 @@
   "_comment": "Tabela offline: SHA → versão esperada no comentário '# vX'. Manter sincronizado com os workflows.",
   "_updated": "2026-12-17",
   "pins": {
-    "3d3c42e5aac5ba805825da76410c181273ba90b1": {
-      "action": "actions/checkout",
-      "version": "v7"
+    "1b4550e929643b8b26a62303c6bd64814271a4f1": {
+      "action": "zizmorcore/zizmor-action",
+      "version": "v0.9.2"
     },
-    "949feb2413d6458794dcd2491c4babbbce0c15c1": {
-      "action": "actions/setup-node",
-      "version": "v7.1.0"
-    },
-    "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce": {
-      "action": "actions/setup-node",
-      "version": "v7"
-    },
-    "cf430e030ddbb5b0abf93d22962f4752f3646cd9": {
-      "action": "actions/upload-artifact",
-      "version": "v7"
-    },
-    "55cc8345863c7cc4c66a329aec7e433d2d1c52a9": {
-      "action": "actions/cache",
-      "version": "v6"
+    "1bd86f2fdb4b86187fa4059f16f31a3202acc9ea": {
+      "action": "github/codeql-action/*",
+      "version": "v4.39.4"
     },
     "22d081ff2d3a40755e97629de92e3bcbfa7cf2ed": {
       "action": "denoland/setup-deno",
       "version": "v2.0.5"
     },
+    "23f22cd43608bae7a1f1fa2603d7314dee9538a5": {
+      "action": "ossf/scorecard-action",
+      "version": "v2.6.0"
+    },
     "24c54180a607b1449ed407dd24f251e4e9147c8d": {
       "action": "github/codeql-action/*",
       "version": "v4.38.3"
+    },
+    "37930b1c2abaa49bbe596cd826c3c89aef350131": {
+      "action": "actions/download-artifact",
+      "version": "v7"
+    },
+    "3d3c42e5aac5ba805825da76410c181273ba90b1": {
+      "action": "actions/checkout",
+      "version": "v7"
     },
     "45a513f8c64c0bc8e0e3dfe572b5c95be85f6359": {
       "action": "supabase/setup-cli",
       "version": "v3.0.1"
     },
-    "bbc44d14a204704ccc493733616cd1e93a0321ec": {
-      "action": "actions/dependency-review-action",
-      "version": "v5.0.1"
-    },
-    "23f22cd43608bae7a1f1fa2603d7314dee9538a5": {
-      "action": "ossf/scorecard-action",
-      "version": "v2.6.0"
-    },
     "4d101475d8b20a2381f78447822ac1eab6504dd8": {
       "action": "actions/attest-build-provenance",
       "version": "v4.2.2"
-    },
-    "ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d": {
-      "action": "dorny/paths-filter",
-      "version": "v4.0.3"
-    },
-    "cc914d7f3750a2d13d75c7f184a1060aa0e9d482": {
-      "action": "zizmorcore/zizmor-action",
-      "version": "v0.6.4"
-    },
-    "66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c": {
-      "action": "anchore/sbom-action",
-      "version": "v0.24.3"
-    },
-    "ff98106e4c7b2bc287b24eaf42907196329070c7": {
-      "action": "gitleaks/gitleaks-action",
-      "version": "v2.3.9"
-    },
-    "9b3254085494b55a0f7c4c2b3d2d52cc712ce370": {
-      "action": "github/codeql-action/*",
-      "version": "v4.39.1"
     },
     "53290badfa369cb0bf7ad16342cb62c2fa47ac7b": {
       "action": "zizmorcore/zizmor-action",
       "version": "v0.8.0"
     },
-    "37930b1c2abaa49bbe596cd826c3c89aef350131": {
+    "55cc8345863c7cc4c66a329aec7e433d2d1c52a9": {
+      "action": "actions/cache",
+      "version": "v6"
+    },
+    "66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c": {
+      "action": "anchore/sbom-action",
+      "version": "v0.24.3"
+    },
+    "689adcfb80d947100a1eab127289b97d1fb07b13": {
+      "action": "supabase/setup-cli",
+      "version": "v3.2.0"
+    },
+    "819595899d1cfe1cc8699600736abce75d59edb3": {
+      "action": "github/codeql-action/*",
+      "version": "v4.39.6"
+    },
+    "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce": {
+      "action": "actions/setup-node",
+      "version": "v7.2.0"
+    },
+    "9000827ccba6bdab643e8b6fd33ac0654aef8333": {
       "action": "actions/download-artifact",
+      "version": "v8.0.2"
+    },
+    "9b3254085494b55a0f7c4c2b3d2d52cc712ce370": {
+      "action": "github/codeql-action/*",
+      "version": "v4.39.1"
+    },
+    "a818f16177a5395fc11d3c73577caabaa7119391": {
+      "action": "zizmorcore/zizmor-action",
+      "version": "v0.9.1"
+    },
+    "bbc44d14a204704ccc493733616cd1e93a0321ec": {
+      "action": "actions/dependency-review-action",
+      "version": "v5.0.1"
+    },
+    "cc914d7f3750a2d13d75c7f184a1060aa0e9d482": {
+      "action": "zizmorcore/zizmor-action",
+      "version": "v0.6.4"
+    },
+    "ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d": {
+      "action": "dorny/paths-filter",
+      "version": "v4.0.3"
+    },
+    "cf430e030ddbb5b0abf93d22962f4752f3646cd9": {
+      "action": "actions/upload-artifact",
       "version": "v7"
     },
     "d239d1052f6f024a8d746d7e5aeddead63b9cb53": {
       "action": "supabase/setup-cli",
       "version": "v3.1.0"
     },
-    "9000827ccba6bdab643e8b6fd33ac0654aef8333": {
-      "action": "actions/download-artifact",
-      "version": "v8.0.2"
+    "dfcb83b97731532d72be422cbc51ee64adb6fd56": {
+      "action": "anchore/sbom-action",
+      "version": "v0.24.4"
     },
     "e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e": {
       "action": "gitleaks/gitleaks-action",
       "version": "v3.0.0"
     },
-    "689adcfb80d947100a1eab127289b97d1fb07b13": {
-      "action": "supabase/setup-cli",
-      "version": "v3.2.0"
-    },
-    "1bd86f2fdb4b86187fa4059f16f31a3202acc9ea": {
-      "action": "github/codeql-action/*",
-      "version": "v4.39.4"
-    },
-    "a818f16177a5395fc11d3c73577caabaa7119391": {
-      "action": "zizmorcore/zizmor-action",
-      "version": "v0.9.1"
-    },
-    "dfcb83b97731532d72be422cbc51ee64adb6fd56": {
-      "action": "anchore/sbom-action",
-      "version": "v0.24.4"
-    },
-    "1b4550e929643b8b26a62303c6bd64814271a4f1": {
-      "action": "zizmorcore/zizmor-action",
-      "version": "v0.9.2"
-    },
-    "819595899d1cfe1cc8699600736abce75d59edb3": {
-      "action": "github/codeql-action/*",
-      "version": "v4.39.6"
+    "ff98106e4c7b2bc287b24eaf42907196329070c7": {
+      "action": "gitleaks/gitleaks-action",
+      "version": "v2.3.9"
     }
   }
 }
