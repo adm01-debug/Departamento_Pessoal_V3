@@ -110,6 +110,9 @@ export async function handler(req: Request): Promise<Response> {
     // propaga o narrowing de `admin` (variável externa) para dentro delas, então
     // o resto do fluxo usa a constante abaixo.
     const db = admin;
+    // Etapa 198: ver o comentario de `gravarCabecalho` — RPC nova passa por
+    // aqui enquanto `types.ts` nao a conhece.
+    const dbUntyped = userClient;
 
     // Rate limit — cálculo de folha é pesado: 20 req / min / usuário
     const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
@@ -699,15 +702,21 @@ export async function handler(req: Request): Promise<Response> {
     // Etapa 198 (ER-01): cabecalho, itens, remocao dos orfaos e auditoria saem
     // de transacao unica no banco (RPC `qa198_*`), e nao de quatro caminhos
     // PostgREST com quatro commits. Ver a migration 20261219150000.
+    //
+    // `admin` (alias de createClient<Database>) e tipado pelo
+    // `src/integrations/supabase/types.ts`, que so ganha as RPCs novas quando
+    // forem aplicadas em producao e o arquivo for regenerado. Ate la a chamada
+    // e feita pelo `userClient` sem generico — mesmo idioma usado no
+    // `rpc(...)` da etapa 145 em emprestimo-consignado.
     async function gravarCabecalho(): Promise<Response | null> {
       const expectedVersion = folhaExistente ? Number(folhaExistente.version ?? 1) : 0;
-      const res = await db.rpc('qa198_folha_cabecalho', {
+      const res = await dbUntyped.rpc('qa198_folha_cabecalho', {
         p_empresa_id: empresa_id,
         p_competencia: competencia,
         p_tipo: PAYROLL_TYPE,
         p_payload: folhaPayload,
         p_expected_version: expectedVersion,
-        p_folha_id: folhaExistente?.id ?? null,
+        p_folha_id: folhaExistente ? String(folhaExistente.id) : undefined,
       });
       const codigo = String((res.error as { code?: string } | null)?.code ?? '');
       const conflito = res.error && (
@@ -720,11 +729,11 @@ export async function handler(req: Request): Promise<Response> {
         // e o lock otimista estao na mesma transacao.
         try {
           await db.from('folha_lock_conflicts').insert({
-            folha_id: folhaExistente?.id ?? null,
+            folha_id: folhaExistente?.id as string,
             empresa_id,
             competencia,
             version_esperada: expectedVersion,
-            version_atual: folhaExistente ? expectedVersion + 1 : null,
+            version_atual: expectedVersion + 1,
             user_id: userId,
           });
         } catch { /* auditoria best-effort */ }
@@ -736,7 +745,7 @@ export async function handler(req: Request): Promise<Response> {
         );
       }
       if (res.error) throw res.error;
-      const retorno = res.data as { id?: string } | null;
+      const retorno = res.data as unknown as { id?: string } | null;
       if (!retorno?.id) throw new Error('Falha ao gravar cabeçalho da folha');
       upserted = { id: retorno.id };
       return null;
@@ -767,7 +776,7 @@ export async function handler(req: Request): Promise<Response> {
           detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
         },
       }));
-      const { error: itemUpsertError } = await db.rpc('qa198_folha_itens', {
+      const { error: itemUpsertError } = await dbUntyped.rpc('qa198_folha_itens', {
         p_folha_id: folha.id,
         p_itens: itemRows,
       });
@@ -824,17 +833,9 @@ export async function handler(req: Request): Promise<Response> {
     // Etapa 241 (ER-22): o cabeçalho é gravado antes do cálculo (os itens
     // dependem do `folha_id`), então os totais dele são acertados aqui, depois
     // de somar tudo — mesma instrução, só que em dois momentos.
-    const { error: totaisError } = await db
-      .from('folhas_pagamento')
-      .update({
-        total_proventos: totais.bruto,
-        total_descontos: totais.descontos,
-        total_liquido: totais.liquido,
-        total_fgts: totais.fgts,
-        total_colaboradores: totalColabs,
-      })
-      .eq('id', folha.id);
-    if (totaisError) throw totaisError;
+    // Etapa 198: totais finais e auditoria entram juntos na consolidação (ver
+    // abaixo, depois da reconciliação) — assim a auditoria cobre o conjunto
+    // final de itens, e não um retrato do meio do caminho.
 
     // Reconciliação do conjunto de itens. O recálculo precisa significar "o
     // conteúdo da folha é exatamente este conjunto", não "insere/atualiza o que
@@ -877,13 +878,13 @@ export async function handler(req: Request): Promise<Response> {
     let itensRemovidos = 0;
     for (let i = 0; i < aRemover.length; i += CHUNK_SIZE) {
       const lote = aRemover.slice(i, i + CHUNK_SIZE).map((r) => r.colaborador_id);
-      const { error: itemDeleteError } = await db
-        .from('folha_itens')
-        .delete()
-        .eq('folha_id', folha.id)
-        .in('colaborador_id', lote);
+      const { data: removidos, error: itemDeleteError } = await dbUntyped.rpc('qa198_folha_itens', {
+        p_folha_id: folha.id,
+        p_itens: [],
+        p_remover: lote,
+      });
       if (itemDeleteError) throw itemDeleteError;
-      itensRemovidos += lote.length;
+      itensRemovidos += Number((removidos as { removidos?: number } | null)?.removidos ?? 0);
     }
 
     // Snapshot canônico dos totais + contagem de itens → SHA-256 (integridade financeira não-repudiável).
@@ -898,18 +899,26 @@ export async function handler(req: Request): Promise<Response> {
     };
     const integrityHash = await computeIntegrityHash(integritySnapshot);
 
-    // Auditoria detalhada (financeira + idempotência + integridade)
-    await db.from('audit_log').insert({
-      tabela: 'folhas_pagamento',
-      registro_id: folha.id,
-      acao: 'PAYROLL_CALC',
-      user_id: userId,
-      dados_novos: {
+    // Auditoria detalhada (financeira + idempotência + integridade) — etapa
+    // 198: vai junto com os totais finais numa transação só. Se a auditoria
+    // falhar, os totais e a marca de "gravação completa" desfazem junto, em vez
+    // de deixar a folha calculada sem registro de quem calculou.
+    const { error: consolidarError } = await dbUntyped.rpc('qa198_folha_consolidar', {
+      p_folha_id: folha.id,
+      p_totais: {
+        bruto: totais.bruto,
+        descontos: totais.descontos,
+        liquido: totais.liquido,
+        fgts: totais.fgts,
+      },
+      p_total_colaboradores: totalColabs,
+      p_itens_removidos: itensRemovidos,
+      p_user_id: userId,
+      p_auditoria: {
         empresa_id,
         competencia,
         total_colaboradores: totalColabs,
         itens_count: totalItens,
-        itens_removidos: itensRemovidos,
         idempotency_id: idempotencyId ?? null,
         integrity_hash: integrityHash,
         integrity_alg: 'sha256-canonical',
@@ -917,6 +926,7 @@ export async function handler(req: Request): Promise<Response> {
         ...Object.fromEntries(Object.entries(totais).map(([k, v]) => [`total_${k}`, v])),
       },
     });
+    if (consolidarError) throw consolidarError;
 
 
     // Etapa 241 (ER-22): a resposta devolvia a folha inteira (`itens`) e o
