@@ -42,9 +42,25 @@ select case when (select count(distinct c.relname) from pg_class c
                                       'mv_ferias_balance','mv_afastamento_summary')) = 5
             then 'ok' else 'FALHOU a7: matview de dashboard sem indice unico' end;
 
--- a8: a carga de recuperacao funcionou -- o headcount deixou de estar atrasado.
-select case when (select max(snapshot_date) from public.mv_headcount_daily) >= current_date - 2
-            then 'ok' else 'FALHOU a8: mv_headcount_daily segue atrasada apos o refresh' end;
+-- a8: a carga de recuperacao funcionou -- a matview foi recalculada a partir da
+-- fonte. `snapshot_date` e o dia de `colaboradores.created_at` (nao a data do
+-- refresh), entao "atrasada" se mede contra a fonte, nao contra current_date:
+-- no canonico o colaborador mais novo foi criado em 2026-10-15 e o refresh
+-- legitimo mantem essa data (por isso o run 50273309392 reprovou aqui).
+select case when
+              (select count(*) from public.mv_headcount_daily) =
+              (select count(*) from (
+                 select 1 from public.colaboradores
+                  where created_at >= now() - interval '3 years'
+                  group by empresa_id, date_trunc('day', created_at)::date, status, departamento
+               ) fonte)
+          and (select sum(headcount) from public.mv_headcount_daily) =
+              (select count(*) from public.colaboradores
+                where created_at >= now() - interval '3 years')
+          and (select max(snapshot_date) from public.mv_headcount_daily) is not distinct from
+              (select max(date_trunc('day', created_at)::date) from public.colaboradores
+                where created_at >= now() - interval '3 years')
+            then 'ok' else 'FALHOU a8: mv_headcount_daily nao reflete os colaboradores atuais' end;
 
 -- a9: a RPC que a tela usa continua de pe.
 select case when exists (
