@@ -137,6 +137,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   // SECURITY DEFINER e o unico caminho de leitura. Mesma autorizacao de
   // admin_list_pii_access. Ver 20261217040000_admin_list_pii_alerts.sql.
   "admin_list_pii_alerts",
+  // historico dos alertas de anomalia de PII: pii_access_alerts tambem e
+  // denylisted e nao tem policy nenhuma (RLS ligada, 0 policies), entao a RPC
+  // SECURITY DEFINER e o unico caminho de leitura. Mesma autorizacao de
+  // admin_list_pii_access. Ver 20261217040000_admin_list_pii_alerts.sql.
+  "admin_list_pii_alerts",
   // membership privilegiado da empresa para notificações críticas (user_empresas
   // e user_roles são denylisted; autorização fina dentro da SECURITY DEFINER)
   "get_empresa_admin_ids",
@@ -205,6 +210,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   // medidas disciplinares
   "medida_consultar_por_token", "medida_registrar_ciencia_publica",
   "medida_gerar_link_ciencia", "medida_enviar_aprovacao", "medida_aprovar",
+  // Verificacao publica do comprovante de ciencia por hash
+  // (/verificar-ciencia). SECURITY DEFINER com EXECUTE para anon, lookup
+  // exato pelo hash de assinatura -- nao lista nem pagina nada. Entra junto
+  // em PUBLIC_RPCS (access.ts) porque a pagina roda sem sessao.
+  "medida_verificar_ciencia_hash",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
   // SECURITY DEFINER com checagem de empresa_id do chamador por dentro
