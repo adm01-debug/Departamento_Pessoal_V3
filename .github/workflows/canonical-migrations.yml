@@ -682,6 +682,7 @@ jobs:
                       20261217100000_cron_aso_e_backup_stale.sql \
                       20261217180000_comissao_vigente_authz.sql \
                       20261218110000_fix_trigger_provisao_nivel_holerite.sql
+                      20261219100000_rubrica_1004_descricao_sem_percentual_fixo.sql \
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then

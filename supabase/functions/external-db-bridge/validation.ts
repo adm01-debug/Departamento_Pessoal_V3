@@ -217,6 +217,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   "medida_verificar_ciencia_hash",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
+  // Consome a pendencia de desconto disciplinar no holerite da competencia
+  // (card de /holerites). SECURITY DEFINER, guarda pode_gerir_rh por dentro;
+  // a bridge executa com o JWT do chamador. Sem a entrada o botao
+  // "Aplicar desconto" recebe 403.
+  "consumir_pendencias_medida_no_holerite",
   // SECURITY DEFINER com checagem de empresa_id do chamador por dentro
   // (get_user_empresas), verificada contra o corpo real em
   // supabase/baseline/20260831_canonical/canonical_schema.sql:3127. Sem
