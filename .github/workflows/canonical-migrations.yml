@@ -664,7 +664,10 @@ jobs:
                       20261216091000_query_telemetry_rls_admin_da_empresa.sql \
                       20261216092000_user_empresas_rls_por_empresa.sql \
                       20261216093000_v_audit_events_unified_no_fim_do_lote.sql \
-                      20261217180000_comissao_vigente_authz.sql
+                      20261217021000_fix_medida_verificar_ciencia_hash.sql \
+                      20261217040000_admin_list_pii_alerts.sql \
+                      20261217180000_comissao_vigente_authz.sql \
+                      20261218110000_fix_trigger_provisao_nivel_holerite.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
