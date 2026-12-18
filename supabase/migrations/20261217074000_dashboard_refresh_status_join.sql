@@ -30,7 +30,6 @@
 -- (supabase/baseline/20260831_canonical/canonical_schema.sql); reaplicar aquele
 -- CREATE VIEW restaura o comportamento antigo -- que e o defeito.
 
-BEGIN;
 
 DO $guarda$
 DECLARE
@@ -82,4 +81,3 @@ CREATE OR REPLACE VIEW public.v_dashboard_refresh_status AS
      AND c.relname IN ('mv_headcount_daily', 'mv_folha_summary', 'mv_turnover_rate',
                        'mv_ferias_balance', 'mv_afastamento_summary');
 
-COMMIT;

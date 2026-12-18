@@ -77,6 +77,20 @@ const DROP_TABLE_CASCADE_RE =
   /^\s*DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?(?:"?[A-Za-z0-9_]+"?\.)?"?([A-Za-z0-9_]+)"?[^;]*\bCASCADE\b/i;
 const ALLOW_CASCADE_ANNOTATION_RE = /^\s*--\s*audit-migration-style:\s*allow-cascade-drop\b/i;
 
+// ── Transacao propria dentro de migration (etapa canônica) ──────────────────
+// O lote do `canonical-migrations.yml` roda TODAS as migrations numa transacao
+// so. Uma migration com `BEGIN;`/`COMMIT;` solto faz COMMIT parcial: se a
+// seguinte falhar, o banco fica meio aplicado e o rollback do lote nao existe
+// mais. Aconteceu com quatro arquivos trazidos na #1768 e o job canonico
+// recusou o lote inteiro. A guarda e' estatica para o erro aparecer na PR.
+//
+// Corte: migrations anteriores a 20261217000000 que trazem BEGIN;/COMMIT; ja
+// estao aplicadas no ledger canonico (o workflow as pula) e nao passam mais
+// pelo lote — mexer nelas seria churn. Quatro antigas (20261001, 20261026,
+// 20261126, 20261212) tem o par e sao ignoradas por isso.
+const TRANSACAO_PROPRIA_CORTE = '20261217000000';
+const TRANSACAO_PROPRIA_RE = /^\s*(?:BEGIN|COMMIT|START\s+TRANSACTION|ROLLBACK)\s*;/i;
+
 /**
  * O arquivo conta as linhas da tabela antes de derrubá-la?
  * Aceita `SELECT count(*)` ou `SELECT EXISTS` cujo corpo cite a tabela
@@ -602,6 +616,33 @@ for (const fileName of migrationFiles) {
     '   DROP TABLE ... CASCADE sem contagem fail-closed da tabela antes do DROP (SELECT count(*)/EXISTS ' +
       '+ RAISE EXCEPTION citando a tabela) e sem "-- audit-migration-style: allow-cascade-drop <motivo>".'
   );
+}
+
+// ── Primeira passada C: transacao propria dentro de migration ──────────────
+let transacaoFailures = 0;
+for (const fileName of migrationFiles) {
+  if (fileName < TRANSACAO_PROPRIA_CORTE) continue;
+  const path = resolve(migrationsDir, fileName);
+  const lines = (await readFile(path, 'utf8')).split('\n');
+  const achados = [];
+  lines.forEach((line, i) => {
+    if (TRANSACAO_PROPRIA_RE.test(line)) achados.push({ lineNo: i + 1, text: line.trim() });
+  });
+  if (achados.length === 0) continue;
+  transacaoFailures += 1;
+  console.error(`❌ ${fileName}`);
+  for (const a of achados) console.error(`   linha ${a.lineNo}: ${a.text}`);
+  console.error(
+    '   Migration nao pode abrir/fechar transacao propria: o lote canonico roda tudo numa transacao so ' +
+      'e um COMMIT no meio deixa o banco meio aplicado se a proxima falhar.'
+  );
+}
+
+if (transacaoFailures > 0) {
+  console.error(
+    `\n${transacaoFailures} migration(s) nova(s) com BEGIN;/COMMIT; proprios (${migrationFiles.length} avaliadas).`
+  );
+  process.exit(1);
 }
 
 if (cascadeFailures > 0) {
