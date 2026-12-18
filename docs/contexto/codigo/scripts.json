@@ -1435,7 +1435,7 @@
   {
    "arquivo": "scripts/audit-branch-resgate.mjs",
    "descricao": "Nenhuma branch remota some com trabalho que nao esta na main. Contexto: em 16/12/2026 a #1650 foi fechada afirmando que o conteudo",
-   "linhas": 230,
+   "linhas": 260,
    "env": [],
    "npm_scripts": [
     "audit:branch-resgate"

@@ -513,11 +513,11 @@
   {
    "arquivo": "scripts/tests/audit-branch-resgate.test.mjs",
    "tipo": "unit",
-   "linhas": 51,
+   "linhas": 146,
    "testa": [
     "scripts/audit-branch-resgate.mjs"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "scripts/tests/audit-cron-jobs.test.mjs",

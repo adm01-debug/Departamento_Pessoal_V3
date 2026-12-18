@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b0ad47d5cbb455a538197d3780f183137b2b3f68",
+  "sha": "cf38755f8ebc6de50bcfe79f0964310c150f36d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-18 11:43 UTC",
+  "generated_at": "2026-12-18 12:17 UTC",
   "files_total": 5500,
   "code_files": 4774,
-  "code_lines": 700647
+  "code_lines": 700772
  },
  "version": "1.3.2",
- "facts_hash": "a74f7824cd5144dd",
+ "facts_hash": "6e21b6afb6da25e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -114856,7 +114856,7 @@
   {
    "module": "scripts",
    "files": 335,
-   "lines": 58572,
+   "lines": 58697,
    "tables": [
     "a",
     "anexos",
@@ -114900,7 +114900,7 @@
     "vagas"
    ],
    "exports": [
-    "audit-branch-resgate.mjs: arquivosDe, blobDe, branchesParaConferir, mapaDeBlobs, arquivosSemCobertura, branchesComPrAberta",
+    "audit-branch-resgate.mjs: arquivosDe, blobDe, branchesParaConferir, mapaDeBlobs, baseComum, arquivosDaBranch",
     "audit-cron-jobs.mjs: SECOES, avaliar",
     "audit-migration-sidecar.mjs: CORTE_PADRAO, carimboDe, ehMigration, sidecarDe, migrationsSemSidecar, adicionadasNoDiff",
     "audit-migration-style.mjs: hasCascadeGuard",
@@ -193371,6 +193371,18 @@
    {
     "file": "scripts/tests/audit-branch-resgate.test.mjs",
     "name": "arquivo identico em outra ref conta como coberto"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "arquivo herdado da main e nao tocado pela branch nao conta como trabalho"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "arquivo que a branch alterou continua contando mesmo existindo na main em outra versao"
+   },
+   {
+    "file": "scripts/tests/audit-branch-resgate.test.mjs",
+    "name": "trabalho da branch ja presente na main nao acusa nada"
    },
    {
     "file": "scripts/tests/audit-cron-jobs.test.mjs",
@@ -313698,12 +313710,14 @@
   },
   "scripts/audit-branch-resgate.mjs": {
    "path": "scripts/audit-branch-resgate.mjs",
-   "lines": 230,
+   "lines": 260,
    "exports": [
     "function arquivosDe",
     "function blobDe",
     "function branchesParaConferir",
     "function mapaDeBlobs",
+    "function baseComum",
+    "function arquivosDaBranch",
     "function arquivosSemCobertura",
     "function branchesComPrAberta",
     "function reboComGithub",
@@ -317126,7 +317140,7 @@
   },
   "scripts/tests/audit-branch-resgate.test.mjs": {
    "path": "scripts/tests/audit-branch-resgate.test.mjs",
-   "lines": 51,
+   "lines": 146,
    "is_test": true,
    "tests": [
     "descarta main, master, HEAD e dependabot",
@@ -317135,7 +317149,10 @@
     "tagsDeArquivo devolve so as tags arquivo/, sem o refs/tags/",
     "reboComGithub extrai owner/repo do remoto",
     "mapaDeBlobs da main devolve caminho -> sha",
-    "arquivo identico em outra ref conta como coberto"
+    "arquivo identico em outra ref conta como coberto",
+    "arquivo herdado da main e nao tocado pela branch nao conta como trabalho",
+    "arquivo que a branch alterou continua contando mesmo existindo na main em outra versao",
+    "trabalho da branch ja presente na main nao acusa nada"
    ]
   },
   "scripts/tests/audit-cron-jobs.test.mjs": {
@@ -409354,10 +409371,20 @@
   }
  },
  "git": {
-  "sha": "b0ad47d5cbb455a538197d3780f183137b2b3f68",
+  "sha": "cf38755f8ebc6de50bcfe79f0964310c150f36d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "cf38755",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(ci): auditoria de resgate para de acusar copia antiga da main como trabalho da branch (#1795)",
+    "files": [
+     "scripts/audit-branch-resgate.mjs",
+     "scripts/tests/audit-branch-resgate.test.mjs"
+    ]
+   },
    {
     "sha": "b0ad47d",
     "date": "2026-12-18",
@@ -409942,20 +409969,6 @@
      "src/pages/FeriasPage.tsx",
      "supabase/functions/external-db-bridge/tableCatalog.ts"
     ]
-   },
-   {
-    "sha": "9b6bb67",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): painel de atividade por usuário na tela de Auditoria (#1684)",
-    "files": [
-     "src/components/auditoria/AtividadeUsuarioPanel.tsx",
-     "src/components/auditoria/__tests__/AtividadeUsuarioPanel.test.tsx",
-     "src/components/auditoria/atividadeUsuario.ts",
-     "src/pages/AuditoriaPage.tsx",
-     "supabase/functions/external-db-bridge/validation.test.ts",
-     "supabase/functions/external-db-bridge/validation.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -409973,14 +409986,6 @@
    ],
    [
     "src/services/dominioService.ts",
-    3
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.test.ts",
-    3
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.ts",
     3
    ],
    [
@@ -410037,6 +410042,14 @@
    ],
    [
     "src/components/ferias/index.ts",
+    2
+   ],
+   [
+    "src/components/folha/FolhaValidationAlerts.tsx",
+    2
+   ],
+   [
+    "src/pages/FeriasPage.tsx",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b0ad47d5cbb455a538197d3780f183137b2b3f68",
+  "commit": "cf38755f8ebc6de50bcfe79f0964310c150f36d8",
   "branch": "main",
-  "data_commit": "2026-12-18T11:42:09Z",
+  "data_commit": "2026-12-18T11:57:00Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "cf38755",
+    "data": "2026-12-18",
+    "assunto": "fix(ci): auditoria de resgate para de acusar copia antiga da main como trabalho da branch (#1795)"
+   },
    {
     "sha": "b0ad47d",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "bd10468",
     "data": "2026-12-17",
     "assunto": "fix: monitoramento do ponto passa a registrar de verdade, em vez de ser negado pela RLS (#1703)"
-   },
-   {
-    "sha": "433c65d",
-    "data": "2026-12-17",
-    "assunto": "fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)"
    }
   ],
-  "arquivos_mudados_7d": 737,
+  "arquivos_mudados_7d": 735,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5482,
   "arquivos_codigo": 3078,
-  "linhas_codigo": 591041,
+  "linhas_codigo": 591166,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1016,7 +1016,7 @@
   },
   "scripts/audit-branch-resgate.mjs": {
    "arquivos": 1,
-   "linhas": 230
+   "linhas": 260
   },
   "scripts/audit-bridge-frontend-contract.mjs": {
    "arquivos": 1,
@@ -1280,7 +1280,7 @@
   },
   "scripts/tests": {
    "arquivos": 28,
-   "linhas": 3172
+   "linhas": 3267
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
