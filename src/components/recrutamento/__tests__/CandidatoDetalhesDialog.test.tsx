@@ -136,6 +136,34 @@ describe('CandidatoDetalhesDialog', () => {
     expect(screen.getByText('\u2022'.repeat(11) + '0000')).toBeInTheDocument();
   });
 
+  // Ligação sai pela central do Hello: fila, gravação e histórico no sistema,
+  // em vez do celular pessoal de quem está na tela.
+  it('o botão Ligar abre a central do Hello com o telefone, a candidatura e o nome', () => {
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    montar();
+
+    fireEvent.click(screen.getByRole('button', { name: /Ligar/ }));
+
+    expect(open).toHaveBeenCalledWith(
+      'https://hello-v3.vercel.app/calls?tel=5511999990000&origem=dp&ref=cand-1&nome=Ana+Souza',
+      '_blank',
+      'noopener,noreferrer'
+    );
+    open.mockRestore();
+  });
+
+  it('não oferece Ligar para quem não pode ver o telefone inteiro', () => {
+    montar(criarCandidatura(), vi.fn(), vi.fn(), ['user']);
+    expect(screen.queryByRole('button', { name: /Ligar/ })).not.toBeInTheDocument();
+  });
+
+  it('não oferece Ligar quando o candidato não tem telefone', () => {
+    const semTelefone = criarCandidatura();
+    semTelefone.candidato = { ...semTelefone.candidato!, telefone: null };
+    montar(semTelefone);
+    expect(screen.queryByRole('button', { name: /Ligar/ })).not.toBeInTheDocument();
+  });
+
   it('não renderiza conteúdo com a janela fechada', () => {
     render(
       <CandidatoDetalhesDialog open={false} candidatura={criarCandidatura()} onClose={vi.fn()} onAvancar={vi.fn()} />
