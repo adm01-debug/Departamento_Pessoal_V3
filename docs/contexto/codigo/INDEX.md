@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bca40ba9c6702de851ae2d4d8c990241c85b83c4` (2026-12-17T20:41:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2f26d7c8af600a84a4aaa3621df5af8a1dc1cd7e` (2026-12-17T21:06:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -429,14 +429,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 36802 nós · 83275 arestas · 3428 comunidades · grafo do commit `bca40ba9`
+- 36802 nós · 83275 arestas · 3428 comunidades · grafo do commit `2f26d7c8`
 - comunidades maiores: button.tsx (556), useEmpresas (531), canonical_schema.sql (502), 20260831_corrected_public.sql (492), App.tsx (417), vitest (390), lucide-react (384), ref_node_fs (377), cn (371), contract.ts (328), client.ts (327), react (262)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (55)
 - .github/workflows/canonical-migrations.yml (54)
+- docs/qa/05-PROGRESSO.md (54)
 - package.json (20)
 - scripts/automation.config.json (15)
 - .github/workflows/ci.yml (13)
@@ -448,8 +448,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/audit-security-config.mjs (7)
 - src/services/edgeFunctionsService.ts (7)
 - supabase/config.toml (7)
+- .github/workflows/security.yml (6)
 - docs/qa/AUDITORIA-BRANCHES.md (6)
-- src/integrations/supabase/types.ts (6)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -711,6 +711,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-17 `2f26d7c` fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)
 - 2026-12-17 `bca40ba` fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)
 - 2026-12-17 `a7a1f6c` fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)
 - 2026-12-17 `b197432` fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)
@@ -725,7 +726,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `bd10468` fix: monitoramento do ponto passa a registrar de verdade, em vez de ser negado pela RLS (#1703)
 - 2026-12-17 `433c65d` fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)
 - 2026-12-17 `91fa354` fix: tela de Indicadores para de afirmar que os numeros sao de hoje (#1705)
-- 2026-12-17 `77b7fa3` fix: reabertura de folha inalcancavel por status comparado com string errada (#1710)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

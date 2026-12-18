@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bca40ba9c6702de851ae2d4d8c990241c85b83c4",
+  "sha": "2f26d7c8af600a84a4aaa3621df5af8a1dc1cd7e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-17 23:42 UTC",
+  "generated_at": "2026-12-18 00:08 UTC",
   "files_total": 5408,
   "code_files": 4682,
   "code_lines": 689913
@@ -404485,10 +404485,21 @@
   }
  },
  "git": {
-  "sha": "bca40ba9c6702de851ae2d4d8c990241c85b83c4",
+  "sha": "2f26d7c8af600a84a4aaa3621df5af8a1dc1cd7e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "2f26d7c",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)",
+    "files": [
+     ".github/workflows/ossf-scorecard.yml",
+     ".github/workflows/security.yml",
+     "infra/github/action-pins.json"
+    ]
+   },
    {
     "sha": "bca40ba",
     "date": "2026-12-17",
@@ -404936,16 +404947,6 @@
      "src/components/__tests__/TrabalhoHierarquiaTabTimeline.test.tsx",
      "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx"
     ]
-   },
-   {
-    "sha": "e0e1c8a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(forms): erro de campo passa a ser anunciado por leitor de tela (#1677)",
-    "files": [
-     "src/components/forms/FormField.tsx",
-     "src/components/forms/__tests__/FormField.a11y.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -405014,19 +405015,19 @@
     2
    ],
    [
+    ".github/workflows/ossf-scorecard.yml",
+    1
+   ],
+   [
+    ".github/workflows/security.yml",
+    1
+   ],
+   [
+    "infra/github/action-pins.json",
+    1
+   ],
+   [
     "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "scripts/audit-rls-tenant-open.mjs",
     1
    ]
   ]

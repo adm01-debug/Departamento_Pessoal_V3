@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bca40ba9c6702de851ae2d4d8c990241c85b83c4",
+  "commit": "2f26d7c8af600a84a4aaa3621df5af8a1dc1cd7e",
   "branch": "main",
-  "data_commit": "2026-12-17T20:41:23-03:00",
+  "data_commit": "2026-12-17T21:06:07-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "2f26d7c",
+    "data": "2026-12-17",
+    "assunto": "fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)"
+   },
    {
     "sha": "bca40ba",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "4694776",
     "data": "2026-12-17",
     "assunto": "fix(telemetria+backup): erros de query e linhas globais voltam a ser persistidos (#1692)"
-   },
-   {
-    "sha": "55a2c5e",
-    "data": "2026-12-17",
-    "assunto": "feat(afastamentos): centraliza motivos numa constante unica (#1676)"
    }
   ],
   "arquivos_mudados_7d": 629,
@@ -148,12 +148,12 @@
     "mudancas": 129
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 108
-   },
-   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 107
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 106
    },
    {
     "pasta": "src/components/avaliacao",
@@ -180,11 +180,11 @@
     "mudancas": 68
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "pasta": ".github/workflows/canonical-migrations.yml",
+    "mudancas": 54
    },
    {
-    "pasta": ".github/workflows/canonical-migrations.yml",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 54
    },
    {
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 55
+    "arquivo": ".github/workflows/canonical-migrations.yml",
+    "mudancas": 54
    },
    {
-    "arquivo": ".github/workflows/canonical-migrations.yml",
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 54
    },
    {
@@ -250,6 +250,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/security.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
     "mudancas": 6
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": ".github/workflows/post-deploy-smoke.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/security.yml",
     "mudancas": 5
    },
    {

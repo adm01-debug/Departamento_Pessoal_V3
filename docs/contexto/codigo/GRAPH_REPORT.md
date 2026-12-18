@@ -1,4 +1,4 @@
-# Graph Report - Departamento_Pessoal_V3  (2026-12-17)
+# Graph Report - Departamento_Pessoal_V3  (2026-12-18)
 
 ## Corpus Check
 - 5278 files · ~5,967,397 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bca40ba9`
+- Built from commit: `2f26d7c8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
