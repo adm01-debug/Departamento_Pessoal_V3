@@ -34,6 +34,18 @@
 --
 -- Reverter: DROP FUNCTION IF EXISTS das tres funcoes + a funcao de leitura.
 
+-- 0) Coluna de metadata da folha ---------------------------------------------
+-- As funcoes abaixo marcam a gravacao completa em `folhas_pagamento.metadata`
+-- (`qa198_gravacao_completa`), mas o canonico nao tem essa coluna: o dry-run do
+-- lote (run 50268156910) falhou com `column "metadata" does not exist` ao criar
+-- `qa198_folha_esta_completa`. Ela nasce aqui, idempotente e com default para
+-- as linhas existentes.
+ALTER TABLE public.folhas_pagamento
+  ADD COLUMN IF NOT EXISTS metadata jsonb NOT NULL DEFAULT '{}'::jsonb;
+
+COMMENT ON COLUMN public.folhas_pagamento.metadata IS
+  'QA-198: metadados da folha. qa198_gravacao_completa=true marca a gravacao transacional concluida.';
+
 -- 1) Cabecalho ---------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.qa198_folha_cabecalho(
   p_empresa_id uuid,
