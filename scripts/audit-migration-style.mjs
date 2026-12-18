@@ -460,9 +460,15 @@ const migrationFiles = entries
 // estado real, então elas ficam como estão (registro em
 // docs/qa/05-PROGRESSO.md, etapa 264). Este bloco só barra o que ainda nasce.
 const NOME_PADRAO_RE = /^\d{14}_[a-z0-9_]+\.sql$/;
+// Versoes duplicadas anteriores a este gate, com as duas metades dentro do lote
+// do canonical-migrations.yml (rodam em ordem alfabetica, o ledger fica com a
+// ultima). Renomear mudaria a linha de uma migration ja aplicada -- ver
+// docs/qa/05-PROGRESSO.md, etapa 264. Qualquer versao nova duplicada reprova.
+const VERSOES_DUPLICADAS_HISTORICAS = new Set(['20261203160000']);
 const nomePadraoFalha = (name) => !NOME_PADRAO_RE.test(name);
 const novasEntries = entries
   .filter((name) => name.endsWith('.sql'))
+  .filter((name) => !/\.verify\.sql$/.test(name))
   .filter((name) => /^\d+/.test(name))
   .filter((name) => (name.split('_')[0] || '') >= CUTOFF_VERSION)
   .sort();
@@ -473,7 +479,7 @@ for (const name of novasEntries) {
 }
 const problemasDeNome = [];
 for (const [versao, nomes] of versoes) {
-  if (nomes.length > 1) {
+  if (nomes.length > 1 && !VERSOES_DUPLICADAS_HISTORICAS.has(versao)) {
     problemasDeNome.push({ versao, nomes, motivo: 'versao duplicada — o ledger grava so a versao, uma das migrations nunca roda' });
   }
 }
@@ -575,7 +581,7 @@ if (problemasDeNome.length > 0) {
   }
   console.error(
     `\n${problemasDeNome.length} problema(s) de nome/versao em migration nova desde ${CUTOFF_VERSION}. ` +
-      'Use versao unica de 14 digitos e nome ^\\d{14}_[a-z0-9_]+\\.sql$.'
+      'Use versao unica de 14 digitos e nome <versao14>_<assunto_minusculo>.sql.'
   );
   process.exit(1);
 }
