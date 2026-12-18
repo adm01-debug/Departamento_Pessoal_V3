@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTodasEmpresas } from '@/hooks/useTodasEmpresas';
+import { useAuth } from '@/contexts/AuthContext';
 import { EntityGridPageContainer } from '@/components/layout/EntityGridPageContainer';
 import type { Empresa } from '@/types/entities';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,6 +22,7 @@ import { Label } from '@/components/ui/label';
 
 export default function EmpresasPage() {
   const navigate = useNavigate();
+  const { isAdmin } = useAuth();
   const {
     empresas,
     total,
@@ -34,7 +36,6 @@ export default function EmpresasPage() {
     setSearch,
     refetch,
     isRefreshing,
-    isAdmin,
     encerrarEmpresa,
     reativarEmpresa,
     isEncerrando,
@@ -182,6 +183,7 @@ export default function EmpresasPage() {
           </Card>
         </motion.div>
       )}
+    />
 
       <Dialog
         open={!!empresaAEncerrar}

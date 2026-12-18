@@ -2,13 +2,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useGenericCrud } from './useGenericCrud';
 import { empresaService } from '@/services/empresaService';
-import { useAuth } from '@/contexts/AuthContext';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Empresa } from '@/types/entities';
 
 export function useTodasEmpresas() {
   const queryClient = useQueryClient();
-  const { isAdmin } = useAuth();
   const crud = useGenericCrud<Empresa>({
     queryKey: 'todas-empresas-list',
     service: empresaService,
@@ -54,7 +52,6 @@ export function useTodasEmpresas() {
   return {
     ...crud,
     empresas: crud.items,
-    isAdmin,
     encerrarEmpresa,
     reativarEmpresa,
     isEncerrando: encerrarEmpresa.isPending || reativarEmpresa.isPending,

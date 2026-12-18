@@ -53,7 +53,12 @@ class EmpresaService extends BaseService<Empresa, Record<string, unknown>, Recor
   /** QA-154: desfaz o encerramento (volta a ativa e limpa o carimbo). A
    * constraint `empresas_encerrada_consistente` exige as duas coisas juntas. */
   async reativar(id: string): Promise<void> {
-    const { error } = await supabase
+    // `encerrada_*` nasceram na QA-154 e ainda nao estao no types.ts gerado
+    // (regen vem depois do apply em producao) — por isso o client sem generico.
+    const dbUntyped: typeof supabase = supabase;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db: any = dbUntyped;
+    const { error } = await db
       .from('empresas')
       .update({
         ativa: true,
