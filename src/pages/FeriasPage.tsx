@@ -51,6 +51,7 @@ import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
+import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
 import { calculoFerias, toFeriasCalcView } from '@/utils/calculoFerias';
 import type { UiRecord } from '@/types/uiRecord';
 const statusOptions = [
@@ -357,6 +358,7 @@ export default function FeriasPage() {
               <FeriasReconciliacaoCard />
             </div>
             <FeriasReconciliacaoHistoricoCard />
+            <FeriasSaldoReport />
             <FeriasDashboard data={ferias} />
           </TabsContent>
 
