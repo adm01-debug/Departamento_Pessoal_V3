@@ -58,6 +58,10 @@ describe('CienciaMedidaPage', () => {
     await waitFor(() => expect(screen.getByText(/Ciência registrada/i)).toBeInTheDocument());
     expect(screen.getByText('deadbeef')).toBeInTheDocument();
 
+    // O comprovante aponta para a verificação pública (rota /verificar-ciencia/:hash).
+    const conferir = screen.getByRole('link', { name: /página pública de verificação/i });
+    expect(conferir).toHaveAttribute('href', '/verificar-ciencia/deadbeef');
+
     expect(rpc).toHaveBeenLastCalledWith('medida_registrar_ciencia_publica', {
       p_token: TOKEN,
       p_acao: 'ciencia',
