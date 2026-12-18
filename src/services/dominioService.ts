@@ -88,7 +88,14 @@ async function fetchDomainData<T>(type: DomainType, ano?: number): Promise<T[]> 
     throw error;
   }
 
-  const result = (data as { data: T[] })?.data ?? [];
+  let result = (data as { data: T[] })?.data ?? [];
+
+  // A edge já filtra por ano, mas uma versão antiga (ou um cache quente) pode
+  // devolver todos os exercícios. Filtrar aqui garante que 2025 nunca entre na
+  // tabela de 2026, que é o que causa recolhimento errado na folha.
+  if (ano !== undefined) {
+    result = result.filter((linha) => (linha as { ano?: number }).ano === ano);
+  }
 
   // Armazena no cache local
   localCache.set(chave, {

@@ -12,6 +12,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
@@ -114,6 +115,14 @@ serve(async (req: Request): Promise<Response> => {
       if (!permitidos.includes(codigo_receita)) {
         return json({ success: false, error: 'Código de receita inválido para o tipo', code: 'INVALID_RECEITA' }, 422);
       }
+    }
+
+    // Etapa 212: geração de guia de arrecadação é função fiscal sensível —
+    // exige o mesmo step-up AAL2 de dctfweb/fgts-digital, antes do rate limit
+    // e da autorização, para não gastar claim em requisição recusada.
+    {
+      const aal = requireAal2(req);
+      if (!aal.ok) return aal.response!;
     }
 
     // Tenant scope
