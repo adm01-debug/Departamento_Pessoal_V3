@@ -11,7 +11,8 @@ import type { CaixaDeEntrada, Envelope } from "./_shared/promo-tarefas/eventos.t
  *   - sem segredo configurado nada e aceito (500 = erro de configuracao);
  *   - assinatura de outro segredo = 401 e nao grava;
  *   - assinatura valida = 200 e grava o evento normalizado;
- *   - rotacao de chaves aceita o segredo anterior durante a janela.
+ *   - rotacao de chaves aceita o segredo anterior durante a janela;
+ *   - reenvio do mesmo evento (idempotencia pelo caixa) nao duplica.
  *
  *   deno test --node-modules-dir=none supabase/functions/eventos_inbox_handler_test.ts
  */
@@ -29,12 +30,12 @@ const CORPO = {
 };
 
 /** Mesma montagem do index.ts, sem ler o ambiente nem subir Deno.serve. */
-async function handlerCom(segredos: string[], recebidos: Envelope[]) {
+async function handlerCom(segredos: string[], recebidos: Envelope[], novo = true) {
   const { criarHandlerRecebedor } = await import("./_shared/promo-tarefas/eventos.ts");
   const caixa: CaixaDeEntrada = {
     receber(e) {
       recebidos.push(JSON.parse(JSON.stringify(e)) as Envelope);
-      return Promise.resolve(true);
+      return Promise.resolve(novo);
     },
   };
   return criarHandlerRecebedor({ segredos, caixa, agoraMs: () => AGORA_MS, logErro: () => {} });
@@ -92,5 +93,17 @@ Deno.test("rotacao de chaves: o segredo anterior continua aceito", async () => {
   const texto = JSON.stringify(CORPO);
   const { status } = await postar(handler, await cabecalhosAssinados(SEGREDO, texto, AGORA_MS));
   assertEquals(status, 200);
+  assertEquals(recebidos.length, 1);
+});
+
+Deno.test("reenvio do mesmo evento devolve repetido=true sem duplicar", async () => {
+  const recebidos: Envelope[] = [];
+  // `receber` devolvendo `false` e o caixa dizendo "ja vi este evento_id".
+  const handler = await handlerCom([SEGREDO], recebidos, false);
+  const texto = JSON.stringify(CORPO);
+  const { status, corpo } = await postar(handler, await cabecalhosAssinados(SEGREDO, texto, AGORA_MS));
+  assertEquals(status, 200);
+  assertEquals(corpo.ok, true);
+  assertEquals(corpo.repetido, true);
   assertEquals(recebidos.length, 1);
 });
