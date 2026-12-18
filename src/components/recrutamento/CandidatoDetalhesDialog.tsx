@@ -1,10 +1,11 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { motion } from 'framer-motion';
-import { ArrowRight, Building2, Mail, Phone, Star } from 'lucide-react';
+import { ArrowRight, Building2, Mail, Phone, PhoneCall, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CascadeDialogFrame } from '@/components/ui/cascade-dialog';
 import { cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 import { cn } from '@/lib/utils';
 import type { CandidaturaComRelacoes } from '@/types/recrutamento';
 import { CandidatoTimeline } from './CandidatoTimeline';
@@ -77,6 +78,17 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
   const cargo = limpar(exibida?.vaga?.titulo);
   const departamento = limpar(exibida?.vaga?.departamento);
   const temContato = Boolean(email || telefone);
+  // Ligar sai pela central do Hello (fila, gravação e histórico), não pelo
+  // celular de quem está na tela. O número vai cru para o link — o mascarado
+  // da exibição não disca —, por isso o botão só existe para quem já pode ver
+  // o telefone inteiro (`canViewPii`); `null` também quando o cadastro não traz
+  // telefone brasileiro completo.
+  const urlChamada = pii.canViewPii
+    ? buildHelloChamadaUrl(exibida?.candidato?.telefone, {
+        ref: exibida?.id,
+        nome: exibida?.candidato?.nome,
+      })
+    : null;
 
   return (
     <CascadeDialogFrame
@@ -166,6 +178,18 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                 <span className="inline-flex items-center gap-2">
                   <Phone className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   <span className="tabular-nums text-foreground/85">{telefone}</span>
+                  {urlChamada && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 gap-1 px-2 text-[11px]"
+                      onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
+                    >
+                      <PhoneCall className="h-3 w-3" aria-hidden />
+                      Ligar
+                    </Button>
+                  )}
                 </span>
               )}
             </motion.div>
