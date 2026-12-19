@@ -6,8 +6,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 149.7 MB |
-| schema public | 83.5 MB |
+| tamanho | 150.0 MB |
+| schema public | 83.6 MB |
 
 
 ## Tabelas (ordenadas por tamanho)
@@ -17,10 +17,10 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.audit_log_unified | ~51.7k | 44.4 MB | 29.1 MB | 15.0 MB | ~280 | ~20 | ~250 | 2026-12-14 |
 | public.pii_access_logs | ~8.5k | 4.6 MB | 2.4 MB | 2.2 MB | 0 | 8 | ~50 | 2026-12-11 |
 | public.login_attempts | ~6k | 3.1 MB | 696.0 KB | 2.4 MB | 0 | ~160 | ~30 | 2026-12-17 |
-| public.query_telemetry | ~4.4k | 2.2 MB | 1.2 MB | 1008.0 KB | 0 | ~1k | ~111.2k | 2026-12-18 |
+| public.query_telemetry | ~4.4k | 2.2 MB | 1.2 MB | 1008.0 KB | 0 | ~1k | ~111.3k | 2026-12-18 |
 | public.audit_log | ~1.4k | 2.2 MB | 1.2 MB | 728.0 KB | ~60 | ~40 | ~5k | 2026-12-17 |
-| public.rate_limits | ~2.4k | 1.5 MB | 480.0 KB | 984.0 KB | ~200 | ~1.2k | ~961.4k | 2026-12-19 |
-| public.sec_policy_regressions | ~4.9k | 1.1 MB | 768.0 KB | 328.0 KB | 0 | 3 | ~10 |  |
+| public.rate_limits | ~2.4k | 1.5 MB | 480.0 KB | 984.0 KB | ~210 | ~1.3k | ~961.4k | 2026-12-19 |
+| public.sec_policy_regressions | ~4.9k | 1.1 MB | 776.0 KB | 336.0 KB | 0 | 3 | ~10 |  |
 | public.auditoria_logs | ~670 | 1.1 MB | 680.0 KB | 264.0 KB | ~20 | ~50 | ~20 |  |
 | public.cbo | ~2.7k | 872.0 KB | 672.0 KB | 160.0 KB | 0 | ~20 | ~21.6k | 2026-12-17 |
 | public.colaboradores | ~20 | 488.0 KB | 16.0 KB | 440.0 KB | 7 | ~50.2k | ~66k |  |
@@ -117,10 +117,10 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.emprestimos_consignados | 7 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~90 | 0 |  |
 | public.faixas_irrf | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~10 | ~170 | ~10 | 2026-12-17 |
 | public.feedbacks_360_consolidacoes | 4 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~450 | ~3.2k |  |
-| public.fila_notificacoes | 1 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~400 | 0 |  |
+| public.fila_notificacoes | 1 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~410 | 0 |  |
 | public.onboarding_templates | 4 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~40 | 0 |  |
 | public.pdi_plano_desenvolvimento | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~3.7k | 0 |  |
-| public.periodos_aquisitivos | ~10 | 64.0 KB | 8.0 KB | 48.0 KB | ~50 | ~140 | ~830 |  |
+| public.periodos_aquisitivos | ~10 | 64.0 KB | 8.0 KB | 48.0 KB | ~50 | ~140 | ~840 |  |
 | public.permissions | ~40 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~8.7k | 0 |  |
 | public.ponto_rep_dispositivos | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~840 | 0 |  |
 | public.ponto_rep_justificativas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | 9 | 0 |  |
@@ -140,9 +140,9 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.clinicas_partners_horarios | 5 | 56.0 KB | 8.0 KB | 48.0 KB | 0 | ~10 | 0 |  |
 | public.cnab_itens | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~80 | 0 |  |
 | public.contrato_token_eventos | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~50 | 0 |  |
-| public.dp_retention_policy | 2 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~80 | 0 |  |
+| public.dp_retention_policy | 2 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~90 | 0 |  |
 | public.faltas | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~2k | 0 |  |
-| public.logs_sistema | ~10 | 56.0 KB | 8.0 KB | 40.0 KB | ~50 | ~40 | ~20 |  |
+| public.logs_sistema | ~10 | 56.0 KB | 8.0 KB | 40.0 KB | ~50 | ~50 | ~20 |  |
 | public.security_alerts | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~19.8k | 0 |  |
 | public.times_brindes | 1 | 56.0 KB | 8.0 KB | 48.0 KB | 0 | ~10 | 0 |  |
 | public.training_images | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~10 | 0 |  |
@@ -172,7 +172,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.medidas_disciplinares_integracao | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~130 | 0 |  |
 | public.metricas_processamento | 5 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~36k | ~16.3k |  |
 | public.notificacoes_admissao | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 2 | 5 | 4 |  |
-| public.parametros_sistema | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~30 | ~440 | 0 |  |
+| public.parametros_sistema | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~30 | ~450 | 0 |  |
 | public.password_reset_requests | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~10 | 0 |  |
 | public.pesquisas | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | 0 |  |
 | public.pii_access_alerts | 7 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~30 | 0 |  |
@@ -258,7 +258,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.ferias_solicitacoes | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~90 | 0 |  |
 | public.folha_assinaturas | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~80 | 0 |  |
 | public.folha_eventos_auditoria | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~80 | 0 |  |
-| public.govbr_auth_state | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
+| public.govbr_auth_state | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | 0 |  |
 | public.historico_contratos | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~90 | 0 |  |
 | public.ip_whitelist | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 9 | 0 |  |
 | public.itens_folha | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~190 | 0 |  |
@@ -467,17 +467,17 @@ _nenhum_
 | ci_auditor | ~1.8k | ~155.7k | 86.86 | `WITH pii_tables AS ( -- Codex review (P1, PR #238): information_schema.columns só lista colunas -- de tabelas em que o role atual tem ALGUM privilégio concedido (regra do -- padrão SQL, aplicada pelo Postgres). ci_audito` |
 | ci_auditor | ~1.6k | ~110.6k | 70.55 | `SELECT p.tablename, p.policyname, p.cmd, array_to_string(p.roles, $1), replace(coalesce(p.qual, $2) \|\| $3 \|\| coalesce(p.with_check, $4), $5, $6) FROM pg_policies p WHERE p.schemaname = $7 ORDER BY p.tablename, p.policyna` |
 | ci_auditor | ~1.6k | ~76.5k | 48.93 | `WITH RECURSIVE alcanca_tenant(oid, profundidade) AS ( -- base: a tabela carrega o próprio tenant SELECT c.oid, $1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace JOIN pg_attribute a ON a.attrelid = c.oid AN` |
-| ci_auditor | ~160 | ~29.8k | 184.05 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| ci_auditor | ~160 | ~22.2k | 136.74 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| ci_auditor | ~160 | ~21.9k | 135.17 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
-| ci_auditor | ~160 | ~20.1k | 124.25 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| ci_auditor | ~160 | ~29.9k | 182.07 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| ci_auditor | ~160 | ~22.4k | 136.47 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| ci_auditor | ~160 | ~22.1k | 134.90 | `SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.` |
+| ci_auditor | ~160 | ~20.4k | 124.24 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
 | ci_auditor | ~3.4k | ~19.4k | 5.78 | `SELECT p.proname, replace(p.prosrc, $1, $2) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = $3 AND p.prokind = $4` |
 | ci_auditor | ~960 | ~18.5k | 19.26 | `SELECT p.proname, p.prosecdef::text, has_function_privilege($1, p.oid, $2)::text, has_function_privilege($3, p.oid, $4)::text, replace(coalesce(p.prosrc, $5), $6, $7) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.prona` |
-| ci_auditor | ~160 | ~16.8k | 103.67 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c` |
-| ci_auditor | ~160 | ~15.9k | 98.08 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
-| ci_auditor | ~160 | ~10.9k | 67.26 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
-| ci_auditor | ~160 | ~7.6k | 46.71 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
-| ci_auditor | ~160 | ~7.2k | 44.71 | `SELECT schemaname AS schema, tablename AS "table", policyname AS name, permissive, roles, cmd, qual AS "using", with_check FROM pg_policies WHERE schemaname NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,` |
+| ci_auditor | ~160 | ~17k | 103.47 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c` |
+| ci_auditor | ~160 | ~16.1k | 98.06 | `SELECT n.nspname AS schema, t.relname AS "table", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth` |
+| ci_auditor | ~160 | ~11k | 67.31 | `SELECT n.nspname AS schema, c.relname AS "table", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai` |
+| ci_auditor | ~160 | ~7.7k | 46.69 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| ci_auditor | ~160 | ~7.3k | 44.69 | `SELECT schemaname AS schema, tablename AS "table", policyname AS name, permissive, roles, cmd, qual AS "using", with_check FROM pg_policies WHERE schemaname NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,` |
 
 
 ## Conexões
