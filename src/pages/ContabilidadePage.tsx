@@ -342,7 +342,20 @@ export default function ContabilidadePage() {
             </TabsContent>
 
             <TabsContent value="provisoes">
-              <ProvisoesTab empresaId={empresaId} />
+              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+                <CardHeader>
+                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                    Provisões de 13º e Férias
+                  </CardTitle>
+                  <CardDescription>
+                    1/12 do salário base por mês (13º) e 1/12 acrescido do terço constitucional (férias), com encargos
+                    patronais de 34,8%.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ProvisoesTab empresaId={empresaId} />
+                </CardContent>
+              </Card>
             </TabsContent>
           </Tabs>
         </div>
