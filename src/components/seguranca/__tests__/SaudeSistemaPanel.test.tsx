@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { wrapper as queryWrapper } from '@/test/queryWrapper';
 import { SaudeSistemaPanel } from '../SaudeSistemaPanel';
@@ -84,6 +84,16 @@ describe('saudeSistema — regras puras', () => {
 });
 
 describe('SaudeSistemaPanel', () => {
+  // O painel avalia com `new Date()`: sem relógio fixo, a trilha do fixture
+  // (16/12 23:40) passa de HORAS_TRILHA_PARADA e o teste quebra só pela data.
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(AGORA);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('mostra os quatro indicadores do retrato', async () => {
     mockMaybeSingle.mockResolvedValue({ data: linha(), error: null });
     render(<SaudeSistemaPanel />, { wrapper: queryWrapper });
