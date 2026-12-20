@@ -78,15 +78,23 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
   });
 
   it('lê e exibe as guias de guias_fgts_digital com o protocolo GFD', async () => {
-    renderPage();
-    const user = userEvent.setup();
-    await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
-    // O protocolo é renderizado truncado; a competência e o tipo identificam a linha.
-    await waitFor(() => expect(screen.getByText('2026-11')).toBeInTheDocument());
-    expect(screen.getByText('FGD-17637792')).toBeInTheDocument();
-    // Etapa 089 do QA: `gerada` não é mais exibido como se a guia tivesse sido
-    // transmitida — o rótulo diz que só foi calculada.
-    expect(screen.getByText('Calculada (não transmitida)')).toBeInTheDocument();
+    // Relógio fixo antes do vencimento (2026-12-20): depois dele a tabela
+    // mostra "Vencida" no lugar do status e o teste quebrava só pela data.
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date('2026-12-01T12:00:00Z'));
+    try {
+      renderPage();
+      const user = userEvent.setup();
+      await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
+      // O protocolo é renderizado truncado; a competência e o tipo identificam a linha.
+      await waitFor(() => expect(screen.getByText('2026-11')).toBeInTheDocument());
+      expect(screen.getByText('FGD-17637792')).toBeInTheDocument();
+      // Etapa 089 do QA: `gerada` não é mais exibido como se a guia tivesse sido
+      // transmitida — o rótulo diz que só foi calculada.
+      expect(screen.getByText('Calculada (não transmitida)')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('mostra estado de erro em vez de lista vazia quando a leitura falha', async () => {
