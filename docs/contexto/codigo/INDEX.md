@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf38755f8ebc6de50bcfe79f0964310c150f36d8` (2026-12-18T11:57:00Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `47678df31fe685949bbf2c17e1cb93c3d8afcbdd` (2026-12-20T14:07:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5482 |
 | arquivos_codigo | 3078 |
-| linhas_codigo | 591166 |
+| linhas_codigo | 591184 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37136 nós · 84081 arestas · 3459 comunidades · grafo do commit `cf38755f`
+- 37136 nós · 84081 arestas · 3459 comunidades · grafo do commit `47678df3`
 - comunidades maiores: canonical_schema.sql (502), useEmpresas (492), 20260831_corrected_public.sql (492), vitest (474), react (471), ref_node_fs (442), cn (438), lucide-react (431), @tanstack/react-query (348), App.tsx (328), contract.ts (315), @testing-library/user-event (228)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-20 `47678df` fix: testes de FGTS Digital e Saúde do Sistema com relógio fixo (#1799)
 - 2026-12-18 `cf38755` fix(ci): auditoria de resgate para de acusar copia antiga da main como trabalho da branch (#1795)
 - 2026-12-18 `b0ad47d` fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)
 - 2026-12-18 `7ce9635` feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `f414d2e` chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)
 - 2026-12-17 `2f26d7c` fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)
 - 2026-12-17 `bca40ba` fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)
-- 2026-12-17 `a7a1f6c` fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

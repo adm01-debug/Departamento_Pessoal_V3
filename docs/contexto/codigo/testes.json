@@ -5613,7 +5613,7 @@
   {
    "arquivo": "src/components/seguranca/__tests__/SaudeSistemaPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 135,
    "testa": [
     "src/components/seguranca/SaudeSistemaPanel.tsx",
     "src/components/seguranca/saudeSistema.ts"
@@ -8027,7 +8027,7 @@
   {
    "arquivo": "src/pages/__tests__/ObrigacoesFiscaisPage.fgtsDigital.test.tsx",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 173,
    "testa": [
     "src/pages/ObrigacoesFiscaisPage.tsx"
    ],

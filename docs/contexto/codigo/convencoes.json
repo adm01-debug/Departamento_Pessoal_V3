@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: testes de FGTS Digital e Saúde do Sistema com relógio fixo (#1799)",
    "fix(ci): auditoria de resgate para de acusar copia antiga da main como trabalho da branch (#1795)",
    "fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)",
    "feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)",
-   "fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)",
-   "fix(banco): criar folhas_pagamento.metadata que as RPCs qa198_* exigem (#1788)"
+   "fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
