@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-20 18:14 UTC
+
+- **functions** alterado (4): `public.colaborador_contrato(c colaboradores)`, `public.colaboradores_publicar_evento()`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.ferias_publicar_evento()`
+- **migrations** adicionado (2): `20261220170000_fix_chave_evento_colaborador_atualizado`, `20261220180000_fix_ferias_evento_sem_coluna_tipo`
+
 ## 2026-12-18 11:11 UTC
 
 - **colunas** adicionado (4): `public.empresas.encerrada_em`, `public.empresas.encerrada_motivo`, `public.empresas.encerrada_por`, `public.folhas_pagamento.metadata`

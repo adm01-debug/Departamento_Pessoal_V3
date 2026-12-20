@@ -50,6 +50,10 @@ BEGIN
     IF v_tipo <> 'ferias.alterada' THEN
       v_chave := 'dp:ferias:' || NEW.id || ':' || replace(v_tipo, 'ferias.', '')
                  || ':' || coalesce(NEW.status::text, 'sem_status');
+    ELSE
+      v_chave := 'dp:ferias:' || NEW.id || ':alterada:' || NEW.updated_at::text || ':'
+                 || md5(row(NEW.status, NEW.cancelado, NEW.status_aprovacao_gestor,
+                            NEW.status_aprovacao_rh, NEW.data_inicio, NEW.data_fim)::text);
     END IF;
   END IF;
 
@@ -68,7 +72,6 @@ BEGIN
                   'data_inicio',            v_row.data_inicio,
                   'data_fim',               v_row.data_fim,
                   'dias_gozo',              v_row.dias_gozo,
-                  'tipo',                   v_row.tipo,
                   'status',                 v_row.status,
                   'cancelado',              v_row.cancelado,
                   'aprovado_em',            v_row.aprovado_em,

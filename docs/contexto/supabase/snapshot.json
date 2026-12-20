@@ -101058,9 +101058,17 @@
             {
               "file": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.colaboradores_leitura",
@@ -101313,7 +101321,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "f3777e2baaaec15c",
+        "definition_sha": "b638ecb9754eb159",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -105199,9 +105207,17 @@
             {
               "file": "supabase/migrations/20261215170000_eventos_destino_estoki_status.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.colaboradores_publicar_evento",
@@ -105634,9 +105650,13 @@
             {
               "file": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -105649,7 +105669,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "9263edb40e3292fd",
+        "definition_sha": "241132c1605d2188",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -161613,6 +161633,18 @@
         "statements": 1,
         "statements_sha": "2ddc25db82c0afd1",
         "version": "20261219170000"
+      },
+      {
+        "name": "fix_chave_evento_colaborador_atualizado",
+        "statements": 1,
+        "statements_sha": "724bb711d776b15c",
+        "version": "20261220170000"
+      },
+      {
+        "name": "fix_ferias_evento_sem_coluna_tipo",
+        "statements": 1,
+        "statements_sha": "6f74615203da8d2e",
+        "version": "20261220180000"
       }
     ],
     "policies": [

@@ -46,7 +46,10 @@ BEGIN
         v_chave := 'dp:colaborador:' || NEW.id || ':cargo:' || NEW.updated_at::text;
       ELSE
         v_tipo := 'colaborador.atualizado';
-        v_chave := NULL;
+        -- updated_at + hash do recorte: edicoes distintas nunca colidem; a mesma
+        -- edicao repetida na mesma transacao vira um evento so (on conflict).
+        v_chave := 'dp:colaborador:' || NEW.id || ':atualizado:'
+                   || NEW.updated_at::text || ':' || md5(v_novo::text);
       END IF;
       v_dados := v_novo || jsonb_build_object(
         'campos_alterados',
