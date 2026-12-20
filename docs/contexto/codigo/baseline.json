@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "47678df31fe685949bbf2c17e1cb93c3d8afcbdd",
+  "commit": "ee7bc2308f7e9f046e04d7404b5428bd583aa724",
   "branch": "main",
-  "data_commit": "2026-12-20T14:07:59-03:00",
+  "data_commit": "2026-12-20T14:22:04-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ee7bc23",
+    "data": "2026-12-20",
+    "assunto": "fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)"
+   },
    {
     "sha": "47678df",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "078d091",
     "data": "2026-12-17",
     "assunto": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1660)"
-   },
-   {
-    "sha": "0aea229",
-    "data": "2026-12-17",
-    "assunto": "test(e2e): cobre a aba Trabalho & Hierarquia no app logado (#1718)"
    }
   ],
-  "arquivos_mudados_7d": 409,
+  "arquivos_mudados_7d": 411,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5482,
+  "arquivos_total": 5484,
   "arquivos_codigo": 3078,
   "linhas_codigo": 591184,
   "rotas": 125,
@@ -326,7 +326,7 @@
   "hooks": 157,
   "edge_functions": 79,
   "tabelas": 454,
-  "migrations": 1618,
+  "migrations": 1620,
   "cron_jobs": 45,
   "testes": 1207,
   "workflows": 22,

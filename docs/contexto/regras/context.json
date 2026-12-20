@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "47678df31fe685949bbf2c17e1cb93c3d8afcbdd",
+  "sha": "ee7bc2308f7e9f046e04d7404b5428bd583aa724",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-20 17:08 UTC",
-  "files_total": 5500,
-  "code_files": 4774,
-  "code_lines": 700790
+  "generated_at": "2026-12-20 17:22 UTC",
+  "files_total": 5502,
+  "code_files": 4776,
+  "code_lines": 701006
  },
  "version": "1.3.2",
- "facts_hash": "69b9e4f9e473ac5e",
+ "facts_hash": "f62e1ed87c2a6368",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -404,7 +404,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1698,
+   ".sql": 1700,
    ".ts": 1424,
    ".tsx": 1330,
    ".mjs": 289,
@@ -68794,7 +68794,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
+    "src": "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_row public.colaboradores; v_novo jsonb; v_velho jsonb; v_tipo text; v_chave text; v_dados jsonb; v_ids jsonb; v_cargo_mudou boolean; BEGIN IF TG_OP = 'DELETE' THEN v_row := OLD; v_tipo := 'colaborador.desligado'; v_chave := 'dp:colaborador:' || OLD.id || ':removido'; v_dados := public.colaborador_contrato(OLD) || jsonb_build_object('ativo', false, 'motivo', 'removido', 'atualizado_em', now()); ELSE v_row := NEW; v_novo := public.colaborador_contrato(NEW); IF TG_OP = 'INSERT' THEN v_tipo := 'colaborador.criado'; v_chave := 'dp:colaborador:' || NEW.id || ':criado'; v_dados := v_novo; ELSE v_velho := public.colaborador_contrato(OLD); IF v_novo = v_velho THEN RETURN NULL; END IF; v_car …",
@@ -69213,7 +69213,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
+    "src": "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_row public.ferias; v_col public.colaboradores; v_dados jsonb; v_tipo text; v_chave text; v_motivo text; v_tem_col boolean := false; v_empresa uuid; BEGIN v_row := CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END; IF TG_OP = 'INSERT' THEN v_tipo := 'ferias.solicitada'; v_chave := 'dp:ferias:' || NEW.id || ':solicitada'; ELSIF TG_OP = 'DELETE' THEN v_tipo := 'ferias.cancelada'; v_chave := 'dp:ferias:' || OLD.id || ':removida'; v_motivo := 'removida'; ELSE IF NEW.status IS NOT DISTINCT FROM OLD.status AND NEW.cancelado IS NOT DISTINCT FROM OLD.cancelado AND NEW.status_aprovacao_gestor IS NOT DISTINCT FROM OLD.status_aprovacao_gestor AND NEW.status_aprovacao_rh IS NOT DISTINCT FROM OLD …",
@@ -79360,6 +79360,8 @@
    "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
    "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql",
    "supabase/migrations/20261219170000_encerramento_empresa_lgpd.verify.sql",
+   "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
+   "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -117379,8 +117381,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1618,
-   "lines": 121675,
+   "files": 1620,
+   "lines": 121891,
    "tables": [
     "colaboradores",
     "documentos",
@@ -269861,7 +269863,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
+    "src": "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_row public.colaboradores; v_novo jsonb; v_velho jsonb; v_tipo text; v_chave text; v_dados jsonb; v_ids jsonb; v_cargo_mudou boolean; BEGIN IF TG_OP = 'DELETE' THEN v_row := OLD; v_tipo := 'colaborador.desligado'; v_chave := 'dp:colaborador:' || OLD.id || ':removido'; v_dados := public.colaborador_contrato(OLD) || jsonb_build_object('ativo', false, 'motivo', 'removido', 'atualizado_em', now()); ELSE v_row := NEW; v_novo := public.colaborador_contrato(NEW); IF TG_OP = 'INSERT' THEN v_tipo := 'colaborador.criado'; v_chave := 'dp:colaborador:' || NEW.id || ':criado'; v_dados := v_novo; ELSE v_velho := public.colaborador_contrato(OLD); IF v_novo = v_velho THEN RETURN NULL; END IF; v_car …",
@@ -270280,7 +270282,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
+    "src": "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_row public.ferias; v_col public.colaboradores; v_dados jsonb; v_tipo text; v_chave text; v_motivo text; v_tem_col boolean := false; v_empresa uuid; BEGIN v_row := CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END; IF TG_OP = 'INSERT' THEN v_tipo := 'ferias.solicitada'; v_chave := 'dp:ferias:' || NEW.id || ':solicitada'; ELSIF TG_OP = 'DELETE' THEN v_tipo := 'ferias.cancelada'; v_chave := 'dp:ferias:' || OLD.id || ':removida'; v_motivo := 'removida'; ELSE IF NEW.status IS NOT DISTINCT FROM OLD.status AND NEW.cancelado IS NOT DISTINCT FROM OLD.cancelado AND NEW.status_aprovacao_gestor IS NOT DISTINCT FROM OLD.status_aprovacao_gestor AND NEW.status_aprovacao_rh IS NOT DISTINCT FROM OLD …",
@@ -408924,6 +408926,14 @@
    "path": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.verify.sql",
    "lines": 59
   },
+  "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql": {
+   "path": "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
+   "lines": 191
+  },
+  "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.verify.sql": {
+   "path": "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.verify.sql",
+   "lines": 25
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -409372,10 +409382,21 @@
   }
  },
  "git": {
-  "sha": "47678df31fe685949bbf2c17e1cb93c3d8afcbdd",
+  "sha": "ee7bc2308f7e9f046e04d7404b5428bd583aa724",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "ee7bc23",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
+     "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.verify.sql"
+    ]
+   },
    {
     "sha": "47678df",
     "date": "2026-12-20",
@@ -409951,26 +409972,12 @@
      "src/pages/__tests__/folhaResumo.test.ts",
      "src/pages/folhaResumo.ts"
     ]
-   },
-   {
-    "sha": "ee70e46",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(dominio): tabelas-dominio responde 500 em feriados e rubricas + liga vitrine do Ponto (#1671)",
-    "files": [
-     "src/components/ponto/GestaoPontoAnalytics.tsx",
-     "src/mocks/__tests__/pontoFluxoMockLigado.test.ts",
-     "src/services/dominioService.ts",
-     "supabase/functions/tabelas-dominio/colunas.test.ts",
-     "supabase/functions/tabelas-dominio/index.ts",
-     "supabase/functions/tabelas-dominio/mapas.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    4
+    5
    ],
    [
     "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
@@ -409978,14 +409985,6 @@
    ],
    [
     "src/pages/FolhaPagamentoPage.tsx",
-    3
-   ],
-   [
-    "src/services/dominioService.ts",
-    3
-   ],
-   [
-    "supabase/functions/tabelas-dominio/index.ts",
     3
    ],
    [
@@ -410045,7 +410044,15 @@
     2
    ],
    [
+    "src/services/dominioService.ts",
+    2
+   ],
+   [
     "supabase/functions/external-db-bridge/validation.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.ts",
     2
    ]
   ]

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)",
    "fix: testes de FGTS Digital e Saúde do Sistema com relógio fixo (#1799)",
    "fix(ci): auditoria de resgate para de acusar copia antiga da main como trabalho da branch (#1795)",
    "fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)",
-   "feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)",
-   "fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)"
+   "feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
