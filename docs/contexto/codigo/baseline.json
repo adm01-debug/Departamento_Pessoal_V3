@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fa50a8263b7d78ca3951248cfbcb260ce5fbeeb8",
+  "commit": "828d71ac371b2a0d0b586d28377afb135467a986",
   "branch": "main",
-  "data_commit": "2026-12-21T11:50:42-03:00",
+  "data_commit": "2026-12-21T16:03:38Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "828d71a",
+    "data": "2026-12-21",
+    "assunto": "chore(seguranca): gate de CI veda bypass de MFA do E2E em producao (QA-058) (#1818)"
+   },
+   {
+    "sha": "0c26ad4",
+    "data": "2026-12-21",
+    "assunto": "docs(qa): registra a etapa 058 e funde a linha duplicada da 313 no progresso (#1819)"
+   },
    {
     "sha": "fa50a82",
     "data": "2026-12-21",
@@ -121,16 +131,6 @@
     "sha": "2f26d7c",
     "data": "2026-12-17",
     "assunto": "fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)"
-   },
-   {
-    "sha": "bca40ba",
-    "data": "2026-12-17",
-    "assunto": "fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)"
-   },
-   {
-    "sha": "a7a1f6c",
-    "data": "2026-12-17",
-    "assunto": "fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)"
    }
   ],
   "arquivos_mudados_7d": 432,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "package.json",
@@ -250,15 +250,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/audit-security-config.mjs",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 7
    },
    {
@@ -274,7 +274,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/audit-security-config.mjs",
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 6
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "github-actions[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5487,
   "arquivos_codigo": 3078,
-  "linhas_codigo": 590585,
+  "linhas_codigo": 590642,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1096,7 +1096,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 303
+   "linhas": 360
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,

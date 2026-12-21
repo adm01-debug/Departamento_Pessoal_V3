@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(seguranca): gate de CI veda bypass de MFA do E2E em producao (QA-058) (#1818)",
+   "docs(qa): registra a etapa 058 e funde a linha duplicada da 313 no progresso (#1819)",
    "fix(edge): remove entrada duplicada de admin_list_pii_alerts (#1814)",
    "fix(faixas): ano e limite nos tipos do banco e cache por exercicio (resgate #1731) (#1813)",
-   "fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)",
-   "chore(deps): bump the minor-patch group with 11 updates (#1811)",
-   "chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)"
+   "fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
