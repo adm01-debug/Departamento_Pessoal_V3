@@ -98,17 +98,12 @@ vi.mock('react-router-dom', () => ({
   useNavigate: () => captured.navigate,
 }));
 
-vi.mock('@/services/edgeFunctionsService', () => ({
-  edgeFunctionsService: { sincronizarBitrix: vi.fn(async () => ({ data: null, error: null })) },
-}));
-
 vi.mock('@/utils/safeError', () => ({
   safeErrorMessage: vi.fn((e: unknown, d: string) => d),
 }));
 
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import {
   PreferenciasTab,
   FolhaConfigTab,
@@ -422,27 +417,23 @@ describe('IntegracoesTab', () => {
     { id: 'i2', nome: 'Legado', tipo: null, ativa: false, ultima_sincronizacao: null },
   ];
 
-  it('renderiza card do Bitrix24 sem placeholders "EM BREVE"', () => {
+  it('renderiza o card do Cadastro Interno de Pessoas sem placeholders "EM BREVE"', () => {
     render(<IntegracoesTab />);
-    expect(screen.getByText('Bitrix24 CRM')).toBeInTheDocument();
-    expect(screen.queryByText('RD Station')).not.toBeInTheDocument();
-    expect(screen.queryByText('Google Workspace')).not.toBeInTheDocument();
+    expect(screen.getByText('Cadastro Interno de Pessoas')).toBeInTheDocument();
+    expect(screen.queryByText('Bitrix24 CRM')).not.toBeInTheDocument();
     expect(screen.queryByText('EM BREVE')).not.toBeInTheDocument();
   });
 
-  it('status do Bitrix24 vem da configuração real', () => {
+  it('Abrir Colaboradores leva para o cadastro próprio de colaboradores', () => {
     render(<IntegracoesTab />);
-    expect(screen.getByText('Não configurado')).toBeInTheDocument();
-    expect(screen.queryByText('Conectado')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Abrir Colaboradores/ }));
+    expect(captured.navigate).toHaveBeenCalledWith('/colaboradores');
   });
 
-  it('Bitrix24 habilitado com webhook aparece como Conectado', () => {
-    captured.queryData.set('bitrix24_config', {
-      data: { habilitado: true, webhook_url: 'https://bitrix.test/hook' },
-      isLoading: false,
-    });
+  it('Importar Planilha leva para a importação em massa do DP', () => {
     render(<IntegracoesTab />);
-    expect(screen.getByText('Conectado')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Importar Planilha/ }));
+    expect(captured.navigate).toHaveBeenCalledWith('/importacao');
   });
 
   it('Webhook de Mudanças leva para a página de Integrações', () => {
@@ -469,20 +460,6 @@ describe('IntegracoesTab', () => {
   it('mostra estado vazio sem integrações', () => {
     render(<IntegracoesTab />);
     expect(screen.getByText('Nenhuma integração personalizada ativa.')).toBeInTheDocument();
-  });
-
-  it('Sincronizar Agora chama sincronizarBitrix e confirma', async () => {
-    render(<IntegracoesTab />);
-    fireEvent.click(screen.getByRole('button', { name: /Sincronizar Agora/i }));
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Sincronização Bitrix24 iniciada!'));
-    expect(edgeFunctionsService.sincronizarBitrix).toHaveBeenCalledWith({ action: 'sync_all', empresaId: 'empresa-1' });
-  });
-
-  it('erro na sincronização mostra toast.error', async () => {
-    vi.mocked(edgeFunctionsService.sincronizarBitrix).mockRejectedValue(new Error('edge down'));
-    render(<IntegracoesTab />);
-    fireEvent.click(screen.getByRole('button', { name: /Sincronizar Agora/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro na sincronização.'));
   });
 
   it('queryFn retorna dados e tolera tabela ausente (42P01)', async () => {
