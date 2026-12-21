@@ -9465,20 +9465,26 @@ export type Database = {
       faixas_inss: {
         Row: {
           aliquota: number
+          ano: number | null
           faixa: string
           id: number
+          limite: number | null
           teto: number | null
         }
         Insert: {
           aliquota: number
+          ano?: number | null
           faixa: string
           id?: never
+          limite?: number | null
           teto?: number | null
         }
         Update: {
           aliquota?: number
+          ano?: number | null
           faixa?: string
           id?: number
+          limite?: number | null
           teto?: number | null
         }
         Relationships: []
@@ -9486,21 +9492,27 @@ export type Database = {
       faixas_irrf: {
         Row: {
           aliquota: number
+          ano: number | null
           deducao: number | null
           faixa: string
           id: number
+          limite: number | null
         }
         Insert: {
           aliquota: number
+          ano?: number | null
           deducao?: number | null
           faixa: string
           id?: never
+          limite?: number | null
         }
         Update: {
           aliquota?: number
+          ano?: number | null
           deducao?: number | null
           faixa?: string
           id?: number
+          limite?: number | null
         }
         Relationships: []
       }
