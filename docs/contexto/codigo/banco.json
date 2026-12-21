@@ -29033,15 +29033,14 @@
    "criada_em": "20261018130000_onda4e_objetos_ausentes.sql",
    "colunas_types": {
     "aliquota": "number",
+    "ano": "number | null",
     "faixa": "string",
     "id": "number",
+    "limite": "number | null",
     "teto": "number | null"
    },
    "drift": {
-    "so_na_migration": [
-     "ano",
-     "limite"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -29108,15 +29107,14 @@
    "criada_em": "20261018130000_onda4e_objetos_ausentes.sql",
    "colunas_types": {
     "aliquota": "number",
+    "ano": "number | null",
     "deducao": "number | null",
     "faixa": "string",
-    "id": "number"
+    "id": "number",
+    "limite": "number | null"
    },
    "drift": {
-    "so_na_migration": [
-     "ano",
-     "limite"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,

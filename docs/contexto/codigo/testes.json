@@ -8853,11 +8853,11 @@
   {
    "arquivo": "src/services/__tests__/dominioService.test.ts",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 105,
    "testa": [
     "src/services/dominioService.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",

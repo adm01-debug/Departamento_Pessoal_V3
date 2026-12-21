@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `28ffc91c7d` · branch `main` · 2026-12-21 13:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41de08aa78` · branch `main` · 2026-12-21 14:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4377,7 +4377,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **invalidateDomainCache(type?: DomainType)** — `src/services/dominioService.ts`
   ```
-  if (type) { localCache.delete(type); } else { localCache.clear(); }
+  if (type) { // Limpa também as chaves por exercício (`inss:2026`): invalidar o tipo // tem que valer para todas as faixas dele, não só para a entrada sem ano. for (const chave of Array.from(localCache.keys())) { if (chave === type || chave.startsWith(`${type}:`)) localCache.delete(chave); } } else { localCache.clear(); }
   ```
 - **validateCPF(cpf: string)** — `src/services/encryptionService.ts`
   ```
@@ -6232,7 +6232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13133 testes em 1157 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13135 testes em 1157 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

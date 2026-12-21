@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "28ffc91c7d8f0ed96f75df7f3eefb96991e2c565",
+  "commit": "41de08aa7884cf19f053fbe05f26b66ccd87cfd1",
   "branch": "main",
-  "data_commit": "2026-12-21T10:53:36-03:00",
+  "data_commit": "2026-12-21T11:21:40-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "41de08a",
+    "data": "2026-12-21",
+    "assunto": "fix(faixas): ano e limite nos tipos do banco e cache por exercicio (resgate #1731) (#1813)"
+   },
    {
     "sha": "28ffc91",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "b197432",
     "data": "2026-12-17",
     "assunto": "fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)"
-   },
-   {
-    "sha": "b9fe2a7",
-    "data": "2026-12-17",
-    "assunto": "fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)"
    }
   ],
   "arquivos_mudados_7d": 432,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 134
+    "mudancas": 135
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -219,23 +219,23 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
+    "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 8
+    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/security.yml",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5487,
   "arquivos_codigo": 3078,
-  "linhas_codigo": 590554,
+  "linhas_codigo": 590590,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1348,7 +1348,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 28316
+   "linhas": 28328
   },
   "src/lib": {
    "arquivos": 49,
@@ -1376,7 +1376,7 @@
   },
   "src/services": {
    "arquivos": 250,
-   "linhas": 52200
+   "linhas": 52224
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1438,7 +1438,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26818
+   "linhas": 26830
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
@@ -1826,8 +1826,6 @@
    "escalas",
    "esocial_eventos",
    "esocial_lotes",
-   "faixas_inss",
-   "faixas_irrf",
    "faltas",
    "feedbacks_360",
    "feedbacks_360_consolidacoes",
