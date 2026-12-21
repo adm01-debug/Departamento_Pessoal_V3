@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, useReducedMotion, type Transition, type Variants } from 'framer-motion';
 import { Outlet, useLocation, useOutlet } from 'react-router-dom';
-import { isValidElement, type ReactNode, useState, useMemo, useRef } from 'react';
+import { isValidElement, type ReactNode, useState, useMemo } from 'react';
 
 /**
  * Sistema de transições de página avançadas.
@@ -181,14 +181,13 @@ export function PageTransition({ children, config }: PageTransitionProps) {
   // a pagina nova e as duas copias conviviam no DOM durante a saida (0.35 s).
   // Foi o que derrubou o E2E `colaborador-trabalho-timeline` na main em 21/12 —
   // dois botoes "Carreira", dois tabpanels, `registrar_auditoria` e consultas
-  // em dobro. Aqui cada filho guarda a rota de QUANDO ele foi montado.
+  // em dobro. Resolvendo o outlet aqui, cada `<motion.div>` guarda a pagina de
+  // QUANDO ele foi montado e a que sai continua mostrando a tela antiga.
   const outlet = useOutlet();
-  const elementos = useRef(new Map<string, ReactNode>());
   // `<PageTransition><Outlet /></PageTransition>` (como o MainLayout fazia) e
-  // o mesmo bug com outra roupa: o elemento `<Outlet />` guardado resolve
-  // dinamicamente para a rota atual. Normaliza para o outlet ja resolvido.
+  // o mesmo bug com outra roupa: o elemento `<Outlet />` resolve dinamicamente
+  // para a rota atual. Normaliza para o outlet ja resolvido.
   const conteudo = isValidElement(children) && children.type === Outlet ? outlet : (children ?? outlet);
-  elementos.current.set(location.key, conteudo);
 
   return (
     <AnimatePresence mode="popLayout" initial={false}>
@@ -202,7 +201,7 @@ export function PageTransition({ children, config }: PageTransitionProps) {
         className="flex-1 w-full"
         style={{ willChange: 'transform, opacity', transformOrigin: 'center center' }}
       >
-        {elementos.current.get(location.key)}
+        {conteudo}
       </motion.div>
     </AnimatePresence>
   );
