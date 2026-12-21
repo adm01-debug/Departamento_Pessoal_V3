@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41de08aa7884cf19f053fbe05f26b66ccd87cfd1` (2026-12-21T11:21:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa50a8263b7d78ca3951248cfbcb260ce5fbeeb8` (2026-12-21T11:50:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5487 |
 | arquivos_codigo | 3078 |
-| linhas_codigo | 590590 |
+| linhas_codigo | 590585 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37136 nós · 84043 arestas · 3408 comunidades · grafo do commit `41de08aa`
+- 37136 nós · 84043 arestas · 3408 comunidades · grafo do commit `fa50a826`
 - comunidades maiores: useEmpresas (848), lucide-react (579), canonical_schema.sql (502), @tanstack/react-query (493), 20260831_corrected_public.sql (492), cn (439), ref_node_fs (439), react (393), ColaboradorDetalhesPage.tsx (316), vitest (306), contract.ts (284), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -441,11 +441,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (57)
 - docs/qa/05-PROGRESSO.md (44)
-- package.json (17)
+- package.json (16)
 - scripts/automation.config.json (13)
 - .github/workflows/ci.yml (12)
-- package-lock.json (10)
-- supabase/functions/external-db-bridge/validation.ts (10)
+- supabase/functions/external-db-bridge/validation.ts (11)
+- package-lock.json (9)
 - src/integrations/supabase/types.ts (9)
 - src/schemas/tableColumns.ts (9)
 - supabase/functions/external-db-bridge/tableCatalog.ts (9)
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-21 `fa50a82` fix(edge): remove entrada duplicada de admin_list_pii_alerts (#1814)
 - 2026-12-21 `41de08a` fix(faixas): ano e limite nos tipos do banco e cache por exercicio (resgate #1731) (#1813)
 - 2026-12-21 `28ffc91` fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)
 - 2026-12-21 `b65d77b` chore(deps): bump the minor-patch group with 11 updates (#1811)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `7ce9635` feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)
 - 2026-12-18 `537f739` fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)
 - 2026-12-18 `47f1560` fix(banco): criar folhas_pagamento.metadata que as RPCs qa198_* exigem (#1788)
-- 2026-12-18 `5ddd986` fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

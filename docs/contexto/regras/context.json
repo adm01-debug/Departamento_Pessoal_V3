@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "41de08aa7884cf19f053fbe05f26b66ccd87cfd1",
+  "sha": "fa50a8263b7d78ca3951248cfbcb260ce5fbeeb8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-21 14:52 UTC",
+  "generated_at": "2026-12-21 15:15 UTC",
   "files_total": 5505,
   "code_files": 4778,
-  "code_lines": 700527
+  "code_lines": 700522
  },
  "version": "1.3.2",
- "facts_hash": "31d4e58f81697317",
+ "facts_hash": "a870bdf200ac974b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -117007,7 +117007,7 @@
   {
    "module": "supabase/functions",
    "files": 353,
-   "lines": 45238,
+   "lines": 45233,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -395698,7 +395698,7 @@
   },
   "supabase/functions/external-db-bridge/validation.ts": {
    "path": "supabase/functions/external-db-bridge/validation.ts",
-   "lines": 520,
+   "lines": 515,
    "exports": [
     "const IDENTIFIER_RE",
     "const COLUMNS_RE",
@@ -409008,10 +409008,19 @@
   }
  },
  "git": {
-  "sha": "41de08aa7884cf19f053fbe05f26b66ccd87cfd1",
+  "sha": "fa50a8263b7d78ca3951248cfbcb260ce5fbeeb8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "fa50a82",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(edge): remove entrada duplicada de admin_list_pii_alerts (#1814)",
+    "files": [
+     "supabase/functions/external-db-bridge/validation.ts"
+    ]
+   },
    {
     "sha": "41de08a",
     "date": "2026-12-21",
@@ -409507,17 +409516,6 @@
     "files": [
      "supabase/migrations/20261215090000_colaboradores_publicos_view.sql"
     ]
-   },
-   {
-    "sha": "408c098",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(banco): migrations do lote nao abrem transacao propria (#1732)",
-    "files": [
-     "supabase/migrations/20261214140000_rls_escopo_authenticated.sql",
-     "supabase/migrations/20261214150000_revoke_anon_public.sql",
-     "supabase/migrations/20261214160000_folha_recursao_policies.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -409540,6 +409538,10 @@
    [
     "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
     3
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.ts",
+    2
    ],
    [
     "src/services/dominioService.ts",
@@ -409595,10 +409597,6 @@
    ],
    [
     ".github/workflows/branch-hygiene-audit.yml",
-    2
-   ],
-   [
-    "src/components/folha/FolhaValidationAlerts.tsx",
     2
    ]
   ]

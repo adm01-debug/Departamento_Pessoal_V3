@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41de08aa7884cf19f053fbe05f26b66ccd87cfd1",
+  "commit": "fa50a8263b7d78ca3951248cfbcb260ce5fbeeb8",
   "branch": "main",
-  "data_commit": "2026-12-21T11:21:40-03:00",
+  "data_commit": "2026-12-21T11:50:42-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "fa50a82",
+    "data": "2026-12-21",
+    "assunto": "fix(edge): remove entrada duplicada de admin_list_pii_alerts (#1814)"
+   },
    {
     "sha": "41de08a",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "a7a1f6c",
     "data": "2026-12-17",
     "assunto": "fix(comissao): auditoria de RLS reconhece o predicado e a funcao prova authzestes (#1752)"
-   },
-   {
-    "sha": "b197432",
-    "data": "2026-12-17",
-    "assunto": "fix(migrations): corrigir pos-condicoes de sidecar que reprovavam o lote canonico (#1745)"
    }
   ],
   "arquivos_mudados_7d": 432,
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -218,12 +218,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 10
+    "arquivo": "package-lock.json",
+    "mudancas": 9
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 7
    },
    {
     "autor": "github-actions[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5487,
   "arquivos_codigo": 3078,
-  "linhas_codigo": 590590,
+  "linhas_codigo": 590585,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 353,
-   "linhas": 45238
+   "linhas": 45233
   },
   "supabase/tests": {
    "arquivos": 3,
