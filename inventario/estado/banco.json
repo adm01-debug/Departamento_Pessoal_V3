@@ -16,6 +16,7 @@
         "dp_audit_log_default",
         "evento_destinos",
         "evento_inbox",
+        "evento_publicacao_falha",
         "medidas_ciencia_tokens",
         "ninebox_permissoes_homologacao",
         "outbox",
@@ -30,15 +31,17 @@
     },
     {
       "detalhe": [
-        "audit_log_unified",
-        "audit_log_unified_archive",
-        "fila_processamento",
         "idempotency_keys",
-        "premiacoes_cenarios_simulacao",
-        "query_telemetry",
-        "user_empresas"
+        "premiacoes_cenarios_simulacao"
       ],
       "tipo": "empresa_id_fora_das_policies"
+    },
+    {
+      "detalhe": [
+        "notificar-asos-vencendo-diario (100% em 7d)",
+        "notificar-backup-parado-diario (100% em 7d)"
+      ],
+      "tipo": "cron_falhando"
     }
   ],
   "coleta": {
@@ -46,9 +49,9 @@
   },
   "cron_execucoes": {
     "historico": {
-      "bytes": 11976704,
-      "linhas": 45209,
-      "mais_de_7_dias": 41268
+      "bytes": 37527552,
+      "linhas": 59238,
+      "mais_de_7_dias": 46604
     },
     "horas_paradas_7d": [],
     "por_job": [
@@ -59,16 +62,6 @@
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "alertar-coletores-ponto-parados",
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "duracao_max_s_7d": null,
-        "execucoes_24h": 0,
-        "execucoes_7d": 0,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "audit_log_monthly_purge",
         "taxa_falha_7d_pct": 0,
         "ultima_falha": null
       },
@@ -204,8 +197,8 @@
       },
       {
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1368,
-        "execucoes_7d": 1368,
+        "execucoes_24h": 1440,
+        "execucoes_7d": 5106,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "eventos-despachante-1min",
@@ -283,24 +276,24 @@
         "ultima_falha": null
       },
       {
-        "duracao_max_s_7d": 0,
+        "duracao_max_s_7d": null,
         "execucoes_24h": 1,
-        "execucoes_7d": 7,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "lovable-audit-retention-daily",
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
+        "execucoes_7d": 3,
+        "falhas_24h": 1,
+        "falhas_7d": 3,
+        "nome": "notificar-asos-vencendo-diario",
+        "taxa_falha_7d_pct": 100,
+        "ultima_falha": "2026-12-21T06:10:00Z"
       },
       {
-        "duracao_max_s_7d": 0,
+        "duracao_max_s_7d": null,
         "execucoes_24h": 1,
-        "execucoes_7d": 7,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "lovable-log-retention",
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
+        "execucoes_7d": 3,
+        "falhas_24h": 1,
+        "falhas_7d": 3,
+        "nome": "notificar-backup-parado-diario",
+        "taxa_falha_7d_pct": 100,
+        "ultima_falha": "2026-12-21T06:20:00Z"
       },
       {
         "duracao_max_s_7d": 0,
@@ -354,16 +347,6 @@
       },
       {
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "purge-pii-access-logs-daily",
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
@@ -403,7 +386,17 @@
         "ultima_falha": null
       },
       {
-        "duracao_max_s_7d": 30,
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 1,
+        "execucoes_7d": 3,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "refresh-passivo-trabalhista-daily",
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 48,
         "execucoes_7d": 336,
         "falhas_24h": 0,
@@ -424,7 +417,7 @@
       },
       {
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
+        "execucoes_24h": 0,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -434,7 +427,7 @@
       },
       {
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 0,
+        "execucoes_24h": 1,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -443,7 +436,7 @@
         "ultima_falha": null
       },
       {
-        "duracao_max_s_7d": 119,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 144,
         "execucoes_7d": 1008,
         "falhas_24h": 0,
@@ -453,8 +446,8 @@
         "ultima_falha": null
       },
       {
-        "duracao_max_s_7d": 1,
-        "execucoes_24h": 1,
+        "duracao_max_s_7d": 4,
+        "execucoes_24h": 0,
         "execucoes_7d": 1,
         "falhas_24h": 0,
         "falhas_7d": 0,
@@ -476,14 +469,6 @@
           "public.alertar_coletores_ponto_parados"
         ],
         "nome": "alertar-coletores-ponto-parados"
-      },
-      {
-        "agenda": "0 3 1 * *",
-        "ativo": true,
-        "chama": [
-          "public._purge_audit_log_internal"
-        ],
-        "nome": "audit_log_monthly_purge"
       },
       {
         "agenda": "5 * * * *",
@@ -655,20 +640,20 @@
         "nome": "lgpd-retention-dry-run"
       },
       {
-        "agenda": "0 3 * * *",
+        "agenda": "10 6 * * *",
         "ativo": true,
         "chama": [
-          "public.maintenance_archive_old_audit"
+          "public.notificar_asos_vencendo"
         ],
-        "nome": "lovable-audit-retention-daily"
+        "nome": "notificar-asos-vencendo-diario"
       },
       {
-        "agenda": "0 3 * * *",
+        "agenda": "20 6 * * *",
         "ativo": true,
         "chama": [
-          "public.enforce_log_retention"
+          "public.notificar_backup_parado"
         ],
-        "nome": "lovable-log-retention"
+        "nome": "notificar-backup-parado-diario"
       },
       {
         "agenda": "0 11 * * 1-5",
@@ -711,14 +696,6 @@
         "nome": "purge-lock-conflicts-daily"
       },
       {
-        "agenda": "20 3 * * *",
-        "ativo": true,
-        "chama": [
-          "public.purge_pii_access_logs"
-        ],
-        "nome": "purge-pii-access-logs-daily"
-      },
-      {
         "agenda": "7 * * * *",
         "ativo": true,
         "chama": [
@@ -738,7 +715,7 @@
         "agenda": "0 5 * * *",
         "ativo": true,
         "chama": [
-          "public.refresh_dashboard_mvs"
+          "public.refresh_dashboard_views"
         ],
         "nome": "refresh-dashboard-mvs-daily"
       },
@@ -747,6 +724,14 @@
         "ativo": true,
         "chama": [],
         "nome": "refresh-mv-folha"
+      },
+      {
+        "agenda": "40 5 * * *",
+        "ativo": true,
+        "chama": [
+          "public.refresh_passivo_trabalhista"
+        ],
+        "nome": "refresh-passivo-trabalhista-daily"
       },
       {
         "agenda": "*/30 * * * *",
@@ -798,7 +783,7 @@
     "visivel": true
   },
   "edge_functions": {
-    "no_repo": 77,
+    "no_repo": 79,
     "no_repo_sem_deploy": null,
     "publicadas": null,
     "publicadas_sem_codigo_no_repo": null
@@ -806,17 +791,17 @@
   "fonte": "scripts/inventario/banco.sql (por secao) + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
   "ledger": {
-    "registros": 1269,
-    "versao_max": "20261214130000"
+    "registros": 1328,
+    "versao_max": "20261220180000"
   },
-  "medido_em": "2026-12-13T15:56:14Z",
+  "medido_em": "2026-12-21T10:25:03Z",
   "origem": {
     "ledger_conferido": true,
-    "ledger_defasado_pct": 2.5,
-    "ledger_registros": 1269,
-    "migrations_no_repo": 1301,
-    "tabelas_do_types_ts_presentes": 390,
-    "tabelas_no_types_ts": 390
+    "ledger_defasado_pct": 2,
+    "ledger_registros": 1328,
+    "migrations_no_repo": 1355,
+    "tabelas_do_types_ts_presentes": 393,
+    "tabelas_no_types_ts": 393
   },
   "resumo": {
     "extensoes": [
@@ -831,22 +816,22 @@
       "supabase_vault",
       "uuid-ossp"
     ],
-    "funcoes_public": 482,
-    "funcoes_security_definer": 344,
+    "funcoes_public": 506,
+    "funcoes_security_definer": 368,
     "max_connections": 60,
     "papel": "ci_auditor",
     "papel_ignora_rls": false,
-    "policies": 706,
+    "policies": 719,
     "postgres": "17.12",
-    "tabelas_public": 413,
+    "tabelas_public": 416,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 123909811,
-    "triggers_public": 483,
-    "views_public": 68
+    "tamanho_bytes": 164157107,
+    "triggers_public": 484,
+    "views_public": 70
   },
   "tabelas": [
     {
-      "bytes": 81920,
+      "bytes": 98304,
       "citada_no_banco": false,
       "linhas": 4,
       "linhas_exatas": false,
@@ -1058,13 +1043,13 @@
       "triggers": 8,
       "uso_no_codigo": {
         "edges": 2,
-        "src": 7
+        "src": 8
       }
     },
     {
-      "bytes": 2138112,
+      "bytes": 2277376,
       "citada_no_banco": true,
-      "linhas": 1205,
+      "linhas": 1432,
       "linhas_exatas": false,
       "nome": "audit_log",
       "policies": 4,
@@ -1075,18 +1060,18 @@
       "tem_empresa_id": true,
       "triggers": 7,
       "uso_no_codigo": {
-        "edges": 33,
+        "edges": 32,
         "src": 0
       }
     },
     {
-      "bytes": 39206912,
+      "bytes": 46891008,
       "citada_no_banco": true,
-      "linhas": 42322,
+      "linhas": 51888,
       "linhas_exatas": false,
       "nome": "audit_log_unified",
       "policies": 2,
-      "policy_cita_empresa_id": false,
+      "policy_cita_empresa_id": true,
       "rls": true,
       "rls_forcado": false,
       "soft_delete": false,
@@ -1104,7 +1089,7 @@
       "linhas_exatas": false,
       "nome": "audit_log_unified_archive",
       "policies": 1,
-      "policy_cita_empresa_id": false,
+      "policy_cita_empresa_id": true,
       "rls": true,
       "rls_forcado": false,
       "soft_delete": false,
@@ -1170,7 +1155,7 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 32768,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": false,
@@ -1206,9 +1191,9 @@
       }
     },
     {
-      "bytes": 1024000,
+      "bytes": 1138688,
       "citada_no_banco": true,
-      "linhas": 566,
+      "linhas": 673,
       "linhas_exatas": false,
       "nome": "auditoria_logs",
       "policies": 4,
@@ -1602,7 +1587,7 @@
       }
     },
     {
-      "bytes": 368640,
+      "bytes": 434176,
       "citada_no_banco": true,
       "linhas": 16,
       "linhas_exatas": false,
@@ -1710,9 +1695,9 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 892928,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 2694,
       "linhas_exatas": false,
       "nome": "cbo",
       "policies": 1,
@@ -1724,7 +1709,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -1823,7 +1808,7 @@
       "linhas": 3,
       "linhas_exatas": false,
       "nome": "clinicas_partners",
-      "policies": 1,
+      "policies": 4,
       "policy_cita_empresa_id": true,
       "rls": true,
       "rls_forcado": false,
@@ -1944,9 +1929,9 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 458752,
       "citada_no_banco": false,
-      "linhas": 0,
+      "linhas": 1332,
       "linhas_exatas": false,
       "nome": "cnae",
       "policies": 1,
@@ -1958,7 +1943,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -2009,14 +1994,14 @@
       "rls_forcado": false,
       "soft_delete": false,
       "tem_empresa_id": true,
-      "triggers": 11,
+      "triggers": 10,
       "uso_no_codigo": {
-        "edges": 36,
-        "src": 12
+        "edges": 38,
+        "src": 11
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 32768,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -2049,6 +2034,42 @@
       "uso_no_codigo": {
         "edges": 0,
         "src": 0
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": null,
+      "linhas_exatas": false,
+      "nome": "comissao_percentual_autorizados",
+      "policies": 1,
+      "policy_cita_empresa_id": true,
+      "rls": true,
+      "rls_forcado": true,
+      "soft_delete": false,
+      "tem_empresa_id": true,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": null,
+      "linhas_exatas": false,
+      "nome": "comissao_percentual_historico",
+      "policies": 1,
+      "policy_cita_empresa_id": true,
+      "rls": true,
+      "rls_forcado": true,
+      "soft_delete": false,
+      "tem_empresa_id": true,
+      "triggers": 1,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 1
       }
     },
     {
@@ -2165,7 +2186,7 @@
       "linhas": 0,
       "linhas_exatas": false,
       "nome": "config_alertas_indicadores",
-      "policies": 3,
+      "policies": 4,
       "policy_cita_empresa_id": false,
       "rls": true,
       "rls_forcado": false,
@@ -2201,7 +2222,7 @@
       "linhas": 0,
       "linhas_exatas": false,
       "nome": "configuracoes",
-      "policies": 3,
+      "policies": 4,
       "policy_cita_empresa_id": false,
       "rls": true,
       "rls_forcado": false,
@@ -2209,8 +2230,8 @@
       "tem_empresa_id": false,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 0,
-        "src": 4
+        "edges": 1,
+        "src": 6
       }
     },
     {
@@ -2394,7 +2415,7 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 106496,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -2412,7 +2433,7 @@
       }
     },
     {
-      "bytes": 114688,
+      "bytes": 147456,
       "citada_no_banco": true,
       "linhas": 5,
       "linhas_exatas": false,
@@ -2430,7 +2451,7 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 57344,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -2466,7 +2487,7 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 106496,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -3024,7 +3045,7 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 139264,
       "citada_no_banco": false,
       "linhas": 1,
       "linhas_exatas": false,
@@ -3101,7 +3122,7 @@
       "linhas": 24,
       "linhas_exatas": false,
       "nome": "dp_backup_runbook",
-      "policies": 1,
+      "policies": 3,
       "policy_cita_empresa_id": false,
       "rls": true,
       "rls_forcado": false,
@@ -3137,7 +3158,7 @@
       "linhas": 4,
       "linhas_exatas": false,
       "nome": "dp_environments",
-      "policies": 1,
+      "policies": 2,
       "policy_cita_empresa_id": false,
       "rls": true,
       "rls_forcado": false,
@@ -3181,14 +3202,14 @@
       "tem_empresa_id": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 0,
+        "edges": 1,
         "src": 0
       }
     },
     {
-      "bytes": 114688,
+      "bytes": 131072,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 9,
       "linhas_exatas": false,
       "nome": "dp_user_roles",
       "policies": 3,
@@ -3204,7 +3225,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 139264,
       "citada_no_banco": true,
       "linhas": 2,
       "linhas_exatas": false,
@@ -3218,7 +3239,7 @@
       "triggers": 2,
       "uso_no_codigo": {
         "edges": 7,
-        "src": 14
+        "src": 16
       }
     },
     {
@@ -3235,7 +3256,7 @@
       "tem_empresa_id": true,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 3,
+        "edges": 1,
         "src": 7
       }
     },
@@ -3380,7 +3401,7 @@
       "triggers": 6,
       "uso_no_codigo": {
         "edges": 3,
-        "src": 8
+        "src": 9
       }
     },
     {
@@ -3438,7 +3459,7 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 32768,
       "citada_no_banco": true,
       "linhas": null,
       "linhas_exatas": false,
@@ -3461,6 +3482,24 @@
       "linhas": null,
       "linhas_exatas": false,
       "nome": "evento_inbox",
+      "policies": 0,
+      "policy_cita_empresa_id": false,
+      "rls": true,
+      "rls_forcado": false,
+      "soft_delete": false,
+      "tem_empresa_id": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 49152,
+      "citada_no_banco": true,
+      "linhas": null,
+      "linhas_exatas": false,
+      "nome": "evento_publicacao_falha",
       "policies": 0,
       "policy_cita_empresa_id": false,
       "rls": true,
@@ -3528,9 +3567,9 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 81920,
       "citada_no_banco": false,
-      "linhas": 0,
+      "linhas": 8,
       "linhas_exatas": false,
       "nome": "faixas_inss",
       "policies": 1,
@@ -3546,7 +3585,7 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 65536,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": false,
@@ -3600,7 +3639,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 131072,
       "citada_no_banco": true,
       "linhas": 3,
       "linhas_exatas": false,
@@ -3636,7 +3675,7 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 21,
       "linhas_exatas": false,
@@ -3690,7 +3729,7 @@
       }
     },
     {
-      "bytes": 229376,
+      "bytes": 245760,
       "citada_no_banco": true,
       "linhas": 15,
       "linhas_exatas": false,
@@ -3701,7 +3740,7 @@
       "rls_forcado": false,
       "soft_delete": false,
       "tem_empresa_id": true,
-      "triggers": 16,
+      "triggers": 17,
       "uso_no_codigo": {
         "edges": 2,
         "src": 11
@@ -3780,7 +3819,7 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 40960,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -3798,7 +3837,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 139264,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -3893,8 +3932,8 @@
       "linhas": 0,
       "linhas_exatas": false,
       "nome": "fila_processamento",
-      "policies": 1,
-      "policy_cita_empresa_id": false,
+      "policies": 3,
+      "policy_cita_empresa_id": true,
       "rls": true,
       "rls_forcado": false,
       "soft_delete": false,
@@ -3973,7 +4012,7 @@
       "tem_empresa_id": false,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 7,
+        "edges": 5,
         "src": 19
       }
     },
@@ -4007,10 +4046,10 @@
       "rls_forcado": false,
       "soft_delete": false,
       "tem_empresa_id": true,
-      "triggers": 16,
+      "triggers": 15,
       "uso_no_codigo": {
-        "edges": 16,
-        "src": 27
+        "edges": 13,
+        "src": 28
       }
     },
     {
@@ -4356,9 +4395,9 @@
       }
     },
     {
-      "bytes": 172032,
+      "bytes": 212992,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 12,
       "linhas_exatas": false,
       "nome": "holerites",
       "policies": 2,
@@ -4367,10 +4406,10 @@
       "rls_forcado": false,
       "soft_delete": false,
       "tem_empresa_id": false,
-      "triggers": 5,
+      "triggers": 6,
       "uso_no_codigo": {
         "edges": 5,
-        "src": 4
+        "src": 5
       }
     },
     {
@@ -4577,7 +4616,7 @@
       "linhas": 5,
       "linhas_exatas": false,
       "nome": "lancamentos_contabeis",
-      "policies": 1,
+      "policies": 2,
       "policy_cita_empresa_id": true,
       "rls": true,
       "rls_forcado": false,
@@ -4735,7 +4774,7 @@
     },
     {
       "bytes": 49152,
-      "citada_no_banco": false,
+      "citada_no_banco": true,
       "linhas": 5,
       "linhas_exatas": false,
       "nome": "locais_trabalho",
@@ -4770,9 +4809,9 @@
       }
     },
     {
-      "bytes": 2891776,
+      "bytes": 3293184,
       "citada_no_banco": true,
-      "linhas": 5360,
+      "linhas": 5977,
       "linhas_exatas": false,
       "nome": "login_attempts",
       "policies": 1,
@@ -4914,7 +4953,7 @@
       }
     },
     {
-      "bytes": 106496,
+      "bytes": 147456,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -4968,7 +5007,7 @@
       }
     },
     {
-      "bytes": 40960,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -4982,11 +5021,11 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 1
+        "src": 2
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 40960,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -5094,9 +5133,9 @@
       }
     },
     {
-      "bytes": 376832,
+      "bytes": 409600,
       "citada_no_banco": true,
-      "linhas": 336,
+      "linhas": 416,
       "linhas_exatas": false,
       "nome": "notificacoes",
       "policies": 4,
@@ -5238,7 +5277,7 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": null,
       "linhas_exatas": false,
@@ -5256,9 +5295,9 @@
       }
     },
     {
-      "bytes": 32768,
+      "bytes": 65536,
       "citada_no_banco": true,
-      "linhas": null,
+      "linhas": 16,
       "linhas_exatas": false,
       "nome": "outbox_entregas",
       "policies": 0,
@@ -5310,7 +5349,7 @@
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 49152,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -5324,7 +5363,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
-        "src": 2
+        "src": 3
       }
     },
     {
@@ -5653,7 +5692,7 @@
     },
     {
       "bytes": 65536,
-      "citada_no_banco": false,
+      "citada_no_banco": true,
       "linhas": 42,
       "linhas_exatas": false,
       "nome": "permissions",
@@ -5760,9 +5799,9 @@
       }
     },
     {
-      "bytes": 4587520,
+      "bytes": 4882432,
       "citada_no_banco": true,
-      "linhas": 6900,
+      "linhas": 8458,
       "linhas_exatas": false,
       "nome": "pii_access_logs",
       "policies": 1,
@@ -5882,7 +5921,7 @@
       "triggers": 4,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 1
+        "src": 0
       }
     },
     {
@@ -6043,7 +6082,7 @@
       "tem_empresa_id": true,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 4,
+        "edges": 5,
         "src": 1
       }
     },
@@ -6170,7 +6209,7 @@
       "triggers": 4,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 2
+        "src": 1
       }
     },
     {
@@ -6390,7 +6429,7 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 98304,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": false,
@@ -6404,7 +6443,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 1
+        "src": 2
       }
     },
     {
@@ -6462,13 +6501,13 @@
       }
     },
     {
-      "bytes": 262144,
+      "bytes": 2506752,
       "citada_no_banco": true,
-      "linhas": 86,
+      "linhas": 4355,
       "linhas_exatas": false,
       "nome": "query_telemetry",
       "policies": 3,
-      "policy_cita_empresa_id": false,
+      "policy_cita_empresa_id": true,
       "rls": true,
       "rls_forcado": false,
       "soft_delete": false,
@@ -6516,9 +6555,9 @@
       }
     },
     {
-      "bytes": 1449984,
+      "bytes": 1253376,
       "citada_no_banco": true,
-      "linhas": 1177,
+      "linhas": 748,
       "linhas_exatas": false,
       "nome": "rate_limits",
       "policies": 1,
@@ -6552,7 +6591,7 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 65536,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": false,
@@ -6750,9 +6789,9 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 98304,
       "citada_no_banco": true,
-      "linhas": 18,
+      "linhas": 27,
       "linhas_exatas": false,
       "nome": "rubricas_folha",
       "policies": 7,
@@ -6786,9 +6825,9 @@
       }
     },
     {
-      "bytes": 1097728,
+      "bytes": 1196032,
       "citada_no_banco": true,
-      "linhas": 4860,
+      "linhas": 5398,
       "linhas_exatas": false,
       "nome": "sec_policy_regressions",
       "policies": 1,
@@ -7106,7 +7145,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 4
+        "src": 5
       }
     },
     {
@@ -7303,7 +7342,7 @@
       "tem_empresa_id": true,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 0,
+        "edges": 2,
         "src": 8
       }
     },
@@ -7782,7 +7821,7 @@
       "linhas_exatas": false,
       "nome": "user_empresas",
       "policies": 2,
-      "policy_cita_empresa_id": false,
+      "policy_cita_empresa_id": true,
       "rls": true,
       "rls_forcado": false,
       "soft_delete": false,
@@ -8149,7 +8188,7 @@
       "tem_empresa_id": true,
       "triggers": 2,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 1
       }
     },
@@ -8291,7 +8330,6 @@
       "cargo_faixas_salariais",
       "catalogo_infracoes",
       "categorias_trabalhador",
-      "cnae",
       "competencias_matriz",
       "condicoes_ingresso",
       "configuracoes_alertas",
@@ -8300,7 +8338,6 @@
       "dp_audit_log_2027_01",
       "dp_audit_log_2027_02",
       "dp_audit_log_default",
-      "faixas_inss",
       "faixas_irrf",
       "folha_assinaturas",
       "folha_eventos_auditoria",
