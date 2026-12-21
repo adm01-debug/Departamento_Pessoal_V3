@@ -30,13 +30,13 @@ test.describe('Colaborador — aba Trabalho & Hierarquia', () => {
     await expect(page).not.toHaveURL(/\/login/);
 
     // Com dados vem a tabela; vazio vem o empty-state. Ambos provam que carregou.
-    const listagem = page
-      .locator('table tbody tr')
-      .or(page.getByText(/nenhum colaborador/i))
-      .first();
+    // O esqueleto de carregamento (TableSkeleton) também desenha `table tbody tr`;
+    // só a linha da ColaboradorRow tem o botão "Visualizar" — sem esse filtro o
+    // clique cai numa linha de esqueleto e a navegação nunca acontece.
+    const linhas = page.locator('table tbody tr').filter({ has: page.getByRole('button', { name: 'Visualizar' }) });
+    const listagem = linhas.first().or(page.getByText(/nenhum colaborador/i).first());
     await expect(listagem).toBeVisible({ timeout: 15_000 });
 
-    const linhas = page.locator('table tbody tr');
     const total = await linhas.count();
     test.skip(total === 0, 'empresa E2E sem colaboradores — não há detalhe para abrir');
 
