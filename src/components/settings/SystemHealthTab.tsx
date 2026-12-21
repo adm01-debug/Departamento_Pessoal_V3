@@ -15,7 +15,6 @@ import {
   XCircle,
   Trash2,
   Download,
-  RefreshCw,
   Loader2,
   Bell,
   Zap,
@@ -143,23 +142,6 @@ export function SystemHealthTab() {
     }
   };
 
-  const runSincronizarBitrix = async () => {
-    if (!empresaAtualId) {
-      toast.error('Selecione uma empresa para sincronizar.');
-      return;
-    }
-    setLoading('bitrix');
-    try {
-      await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all', empresaId: empresaAtualId });
-      toast.success('Sincronização Bitrix24 iniciada!');
-    } catch (err: unknown) {
-      const error = err instanceof Error ? err : new Error(String(err));
-      toast.error(safeErrorMessage(error, 'Erro na operação.'));
-    } finally {
-      setLoading(null);
-    }
-  };
-
   const runLimparCache = async () => {
     setLoading('cache');
     try {
@@ -206,13 +188,6 @@ export function SystemHealthTab() {
                 icon: Clock,
                 action: runAgendamentos,
                 color: 'text-indigo-500',
-              },
-              {
-                id: 'bitrix',
-                label: 'Sync Bitrix',
-                icon: RefreshCw,
-                action: runSincronizarBitrix,
-                color: 'text-[#00AEEF]',
               },
               { id: 'cache', label: 'Limpar Cache', icon: Database, action: runLimparCache, color: 'text-destructive' },
             ].map((btn) => (

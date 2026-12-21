@@ -1,9 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EdgeFunctionInvokeError, edgeFunctionsService, isDefinitiveIdempotencyFailure } from '../edgeFunctionsService';
 
-const { mockInvoke, mockBitrixExecute, mockResendExecute, mockGenericExecute, mockGetSession } = vi.hoisted(() => ({
+const { mockInvoke, mockResendExecute, mockGenericExecute, mockGetSession } = vi.hoisted(() => ({
   mockInvoke: vi.fn(),
-  mockBitrixExecute: vi.fn(),
   mockResendExecute: vi.fn(),
   mockGenericExecute: vi.fn(),
   mockGetSession: vi.fn(),
@@ -18,7 +17,6 @@ vi.mock('@/lib/functionsUrl', () => ({
 }));
 
 vi.mock('@/lib/circuitBreaker', () => ({
-  bitrixBreaker: { execute: mockBitrixExecute },
   resendBreaker: { execute: mockResendExecute },
   genericBreaker: { execute: mockGenericExecute },
 }));
@@ -50,7 +48,6 @@ describe('edgeFunctionsService.dispararAlertasDP', () => {
     await edgeFunctionsService.dispararAlertasDP('empresa-1');
     expect(mockGenericExecute).toHaveBeenCalled();
     expect(mockResendExecute).not.toHaveBeenCalled();
-    expect(mockBitrixExecute).not.toHaveBeenCalled();
   });
 });
 
@@ -87,27 +84,11 @@ describe('edgeFunctionsService.enviarRelatorioEmail', () => {
   });
 });
 
-// ─── sincronizarBitrix ────────────────────────────────────────────────────────
+// ─── corte do Bitrix24 (RB-206) ───────────────────────────────────────────────
 
-describe('edgeFunctionsService.sincronizarBitrix', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockBitrixExecute.mockImplementation((fn: (v?: unknown) => unknown) => fn());
-  });
-
-  it('calls invoke with "sincronizar-bitrix" and uses bitrixBreaker', async () => {
-    mockInvoke.mockResolvedValue({ data: { synced: 10 }, error: null });
-    const result = await edgeFunctionsService.sincronizarBitrix({
-      action: 'sync_all',
-      empresaId: '11111111-1111-4111-8111-111111111111',
-    });
-    expect(mockInvoke).toHaveBeenCalledWith('sincronizar-bitrix', {
-      body: { action: 'sync_all', empresaId: '11111111-1111-4111-8111-111111111111' },
-      headers: { 'x-csrf-token': expect.any(String) },
-    });
-    expect(mockBitrixExecute).toHaveBeenCalled();
-    expect(mockGenericExecute).not.toHaveBeenCalled();
-    expect(result).toEqual({ synced: 10 });
+describe('corte do Bitrix24 (RB-206)', () => {
+  it('o servico nao expoe mais sincronizarBitrix', () => {
+    expect('sincronizarBitrix' in edgeFunctionsService).toBe(false);
   });
 });
 

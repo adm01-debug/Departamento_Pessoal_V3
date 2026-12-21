@@ -21,7 +21,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { ExternalLink, RefreshCw, XCircle, Settings, History, Plus, Zap } from 'lucide-react';
+import { ExternalLink, RefreshCw, XCircle, Plus, Zap } from 'lucide-react';
 import { cnabService, webhookService } from '@/services/integracaoService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';

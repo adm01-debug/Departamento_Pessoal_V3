@@ -10,7 +10,6 @@ import { Plug, ExternalLink, CheckCircle, XCircle, Settings, Zap, RefreshCw } fr
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import {
-  Bitrix24ConfigPanel,
   CnabConfigPanel,
   WebhookConfigPanel,
   WhatsAppConfigPanel,
@@ -65,7 +64,6 @@ const statusConfig: Record<string, { label: string; color: string; icon: React.E
 };
 
 export default function IntegracoesPage() {
-  const [bitrixOpen, setBitrixOpen] = useState(false);
   const [cnabOpen, setCnabOpen] = useState(false);
   const [webhookOpen, setWebhookOpen] = useState(false);
   const [whatsappOpen, setWhatsappOpen] = useState(false);
@@ -83,41 +81,34 @@ export default function IntegracoesPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
             <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-success to-success/60" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">🔗</span>
-                    <CardTitle className="font-display text-base">Bitrix24</CardTitle>
+                    <span className="text-2xl">👥</span>
+                    <CardTitle className="font-display text-base">Cadastro Interno de Pessoas</CardTitle>
                   </div>
-                  <Badge variant="outline" className="text-[10px] gap-1 bg-muted text-muted-foreground">
-                    <Settings className="h-3 w-3" />
-                    Configurável
+                  <Badge variant="outline" className="text-[10px] gap-1 bg-success/10 text-success">
+                    <CheckCircle className="h-3 w-3" />
+                    Pronto
                   </Badge>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground font-body mb-4">
-                  Sincronização de colaboradores, cargos e departamentos com o CRM
+                  O DP é a origem de colaboradores, cargos e departamentos — cadastro direto ou importação em massa
                 </p>
-                <Dialog open={bitrixOpen} onOpenChange={setBitrixOpen}>
-                  <DialogTrigger asChild>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full rounded-xl font-body gap-2 group-hover:border-primary/30"
-                    >
-                      <Settings className="h-3.5 w-3.5" />
-                      Configurar
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
-                    <DialogHeader>
-                      <DialogTitle>Bitrix24 — Configuração</DialogTitle>
-                    </DialogHeader>
-                    <Bitrix24ConfigPanel />
-                  </DialogContent>
-                </Dialog>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="w-full rounded-xl font-body gap-2 group-hover:border-primary/30"
+                >
+                  <Link to="/importacao">
+                    <Settings className="h-3.5 w-3.5" />
+                    Importar Dados
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </motion.div>

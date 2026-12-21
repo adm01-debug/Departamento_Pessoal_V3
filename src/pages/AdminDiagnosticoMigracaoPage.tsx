@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Activity, CheckCircle2, XCircle, Loader2, RefreshCw, AlertTriangle } from 'lucide-react';
 import { useSystemHealthHistory } from '@/hooks/useSystemHealthHistory';
-import { bitrixBreaker, resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
+import { resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 
 type Status = 'idle' | 'running' | 'ok' | 'warn' | 'fail';
@@ -69,7 +69,6 @@ export default function AdminDiagnosticoMigracaoPage() {
   const [checks, setChecks] = useState<Check[]>(initialChecks());
   const [running, setRunning] = useState(false);
   const [breakers, setBreakers] = useState(() => ({
-    bitrix: bitrixBreaker.snapshot(),
     resend: resendBreaker.snapshot(),
     generic: genericBreaker.snapshot(),
   }));
@@ -77,8 +76,7 @@ export default function AdminDiagnosticoMigracaoPage() {
 
   const refreshBreakers = () =>
     setBreakers({
-      bitrix: bitrixBreaker.snapshot(),
-      resend: resendBreaker.snapshot(),
+        resend: resendBreaker.snapshot(),
       generic: genericBreaker.snapshot(),
     });
 
@@ -327,7 +325,7 @@ export default function AdminDiagnosticoMigracaoPage() {
               <CardTitle className="text-base">Circuit breakers</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              {(['bitrix', 'resend', 'generic'] as const).map((k) => {
+              {(['resend', 'generic'] as const).map((k) => {
                 const b = breakers[k];
                 const tone = b.state === 'CLOSED' ? 'ok' : b.state === 'HALF_OPEN' ? 'warn' : 'fail';
                 return (
@@ -350,7 +348,6 @@ export default function AdminDiagnosticoMigracaoPage() {
                         size="sm"
                         variant="ghost"
                         onClick={() => {
-                          if (k === 'bitrix') bitrixBreaker.reset();
                           if (k === 'resend') resendBreaker.reset();
                           if (k === 'generic') genericBreaker.reset();
                           refreshBreakers();

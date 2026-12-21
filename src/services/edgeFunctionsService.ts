@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-import { bitrixBreaker, resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
+import { resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
 import { retryWithIdempotency } from '@/lib/retry';
 import { CSRF_HEADER_NAME, getCsrfToken } from '@/lib/csrf';
 import { loggerService } from '@/services/loggerService';
@@ -741,13 +741,6 @@ export const edgeFunctionsService = {
     dados?: unknown;
     empresaId?: string;
   }) => handleInvoke('importacao', { body: params }),
-
-  /** Sincronizar Bitrix24 */
-  sincronizarBitrix: async (params: {
-    action: 'sync_departamentos' | 'sync_colaboradores' | 'sync_cargos' | 'sync_all' | 'status';
-    /** Etapa 213: obrigatório — a Edge recusa sem ele (EMPRESA_OBRIGATORIA). */
-    empresaId: string;
-  }) => handleInvoke('sincronizar-bitrix', { body: params }, bitrixBreaker),
 
   /** Verifica rate limit */
   checkRateLimit: async (key: string, limit = 100, windowSeconds = 60) =>

@@ -3,10 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Bell, Plug, Plus, RefreshCw, Save, Settings, Trash2, Webhook } from 'lucide-react';
+import { Bell, Plug, Plus, Save, Settings, Trash2, Webhook } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { edgeFunctionsService } from '@/services/edgeFunctionsService';
-import { bitrix24Service } from '@/services/tabelasComplementaresService';
 import { useTheme } from '@/providers/ThemeProvider';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -586,12 +584,6 @@ export function AlertasKpiTab() {
 
 export function IntegracoesTab() {
   const navigate = useNavigate();
-  const { empresaAtual } = useEmpresas();
-  const { data: bitrixConfig } = useQuery({
-    queryKey: ['bitrix24_config'],
-    queryFn: () => bitrix24Service.getConfig(),
-  });
-  const bitrixConectado = !!(bitrixConfig?.habilitado && bitrixConfig.webhook_url);
   const { data: integracoes = [], isLoading } = useQuery({
     queryKey: ['integracoes'],
     queryFn: async () => {
@@ -608,55 +600,43 @@ export function IntegracoesTab() {
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated bg-card">
-          <div className="h-[2px] bg-[#00AEEF]" />
+          <div className="h-[2px] bg-gradient-to-r from-success to-success/60" />
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
               <CardTitle className="text-sm font-display flex items-center gap-2">
-                <div className="w-6 h-6 rounded bg-[#00AEEF]/10 flex items-center justify-center">
-                  <Plug className="w-3.5 h-3.5 text-[#00AEEF]" />
+                <div className="w-6 h-6 rounded bg-success/10 flex items-center justify-center">
+                  <Plug className="w-3.5 h-3.5 text-success" />
                 </div>
-                Bitrix24 CRM
+                Cadastro Interno de Pessoas
               </CardTitle>
-              {bitrixConectado ? (
-                <Badge
-                  variant="outline"
-                  className="text-success border-success/30 bg-success/5 text-[9px] uppercase font-bold px-2 py-0"
-                >
-                  Conectado
-                </Badge>
-              ) : (
-                <Badge variant="secondary" className="text-[9px] uppercase font-bold px-2 py-0">
-                  Não configurado
-                </Badge>
-              )}
+              <Badge
+                variant="outline"
+                className="text-success border-success/30 bg-success/5 text-[9px] uppercase font-bold px-2 py-0"
+              >
+                Ativo
+              </Badge>
             </div>
-            <CardDescription className="text-[11px]">Sincronização de talentos e estrutura</CardDescription>
+            <CardDescription className="text-[11px]">
+              Colaboradores, cargos e departamentos cadastrados no próprio DP — sem sincronização externa
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 pt-0">
             <div className="flex flex-col gap-2">
               <Button
                 variant="outline"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9 hover:bg-[#00AEEF]/5 hover:border-[#00AEEF]/30 transition-all"
-                onClick={async () => {
-                  try {
-                    if (!empresaAtual?.id) throw new Error('Selecione uma empresa para sincronizar.');
-                    await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all', empresaId: empresaAtual.id });
-                    toast.success('Sincronização Bitrix24 iniciada!');
-                  } catch (err) {
-                    toast.error(safeErrorMessage(err, 'Erro na sincronização.'));
-                  }
-                }}
+                className="rounded-xl gap-2 font-body text-xs justify-start h-9 hover:bg-success/5 hover:border-success/30 transition-all"
+                onClick={() => navigate('/colaboradores')}
               >
-                <RefreshCw className="h-3.5 w-3.5" /> Sincronizar Agora
+                <Plug className="h-3.5 w-3.5" /> Abrir Colaboradores
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
                 className="rounded-xl gap-2 font-body text-xs justify-start h-9"
-                onClick={() => navigate('/integracoes')}
+                onClick={() => navigate('/importacao')}
               >
-                <Settings className="h-3.5 w-3.5" /> Webhook de Mudanças
+                <Settings className="h-3.5 w-3.5" /> Importar Planilha
               </Button>
             </div>
           </CardContent>
