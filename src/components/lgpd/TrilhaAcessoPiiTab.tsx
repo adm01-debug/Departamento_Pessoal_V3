@@ -16,9 +16,11 @@ import { safeErrorMessage } from '@/utils/safeError';
 import {
   acaoEhSaidaDeDados,
   listarAcessosPii,
+  listarAlertasPii,
   listarOperadores,
   listarSuspeitosPii,
   trilhaParaCsv,
+  DIAS_ALERTAS_PII,
   LIMITE_TRILHA,
   ROTULO_ACAO,
   type FiltroTrilhaPii,
@@ -79,6 +81,13 @@ export function TrilhaAcessoPiiTab() {
     enabled: !!empresaId,
     queryFn: () => listarSuspeitosPii(empresaId as string),
   });
+  // A view só enxerga a janela viva; o cron `pii-access-anomaly-daily` persiste
+  // o histórico em `pii_access_alerts`, que sem esta consulta ninguém lê.
+  const alertas = useQuery({
+    queryKey: ['pii-access-alertas', empresaId],
+    enabled: !!empresaId,
+    queryFn: () => listarAlertasPii(empresaId as string),
+  });
   // Falha aqui não é falha da trilha: sem a RPC de admin a tela mostra o id
   // curto do operador em vez de esconder os eventos.
   const operadores = useQuery({
@@ -93,6 +102,15 @@ export function TrilhaAcessoPiiTab() {
     [operadores.data]
   );
   const nomeOperador = (userId: string) => nomePorUsuario.get(userId) ?? `${userId.slice(0, 8)}…`;
+
+  // O alerta persistido repete a janela que a view ainda mostra como viva: sem
+  // esta exclusão o mesmo evento apareceria duas vezes na tela.
+  const alertasHistoricos = useMemo(() => {
+    const vivos = new Set(
+      (suspeitos.data ?? []).map((s) => `${s.user_id ?? ''}|${s.tabela ?? ''}|${s.acao ?? ''}|${s.janela ?? ''}`)
+    );
+    return (alertas.data ?? []).filter((a) => !vivos.has(`${a.user_id}|${a.tabela}|${a.acao}|${a.janela}`));
+  }, [alertas.data, suspeitos.data]);
 
   const tabelasVistas = useMemo(
     () => Array.from(new Set((eventos.data ?? []).map((e) => e.tabela))).sort(),
@@ -151,6 +169,33 @@ export function TrilhaAcessoPiiTab() {
         </Card>
       ) : null}
 
+      {alertas.isError ? (
+        <EstadoErroConsulta
+          variante="compacto"
+          titulo="Não foi possível carregar o histórico de alertas"
+          descricao="Os alertas já registrados não responderam; a ausência de alerta acima não significa que não houve."
+          onTentarNovamente={() => void alertas.refetch()}
+          data-testid="erro-alertas-pii"
+        />
+      ) : alertasHistoricos.length > 0 ? (
+        <Card className="rounded-2xl border border-[hsl(var(--warning)/0.4)]">
+          <CardHeader className="pb-2">
+            <CardTitle className="flex items-center gap-2 font-display text-sm">
+              <AlertTriangle className="h-4 w-4 text-[hsl(var(--warning))]" />
+              Alertas já registrados nos últimos {DIAS_ALERTAS_PII} dias ({alertasHistoricos.length})
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1" data-testid="historico-alertas-pii">
+            {alertasHistoricos.map((a) => (
+              <p key={a.id} className="text-sm font-body">
+                <strong>{nomeOperador(a.user_id)}</strong> — {a.total_registros} registro(s) de {a.tabela} por{' '}
+                {ROTULO_ACAO[a.acao] ?? a.acao} em {dataHoraBr(a.janela)}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
+
       <Card className="rounded-2xl border border-border/30">
         <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
           <div>
@@ -168,6 +213,7 @@ export function TrilhaAcessoPiiTab() {
               onClick={() => {
                 void eventos.refetch();
                 void suspeitos.refetch();
+                void alertas.refetch();
               }}
               disabled={eventos.isFetching}
               data-testid="recarregar-trilha"

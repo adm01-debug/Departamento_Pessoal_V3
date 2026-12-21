@@ -44,9 +44,12 @@ Deno.test("o motor apaga DEPOIS do upsert e barra item já pago", () => {
   // Ordem: apagar antes do upsert deixaria a folha sem item nenhum se o upsert falhasse.
   // Aceita as duas formas: upsert direto ou fatiado em lotes pela etapa 241
   // (`upsertEmLotes(..., itemRows)`). O que importa é a ordem, não o literal.
+  // Etapa 198: o upsert saiu do PostgREST e passou para a RPC transacional
+  // `qa198_folha_itens` (lote em `p_itens`).
   const posUpsert = Math.max(
     FONTE.indexOf(".upsert(itemRows, { onConflict: 'folha_id,colaborador_id' })"),
     FONTE.indexOf("upsertEmLotes(") >= 0 ? FONTE.indexOf("itemRows,") : -1,
+    FONTE.indexOf("p_itens: itemRows"),
   );
   const posRemocao = FONTE.indexOf("const aRemover = existentes.filter");
   assert(posUpsert > 0, "upsert de folha_itens não encontrado");
@@ -60,9 +63,11 @@ Deno.test("o motor apaga DEPOIS do upsert e barra item já pago", () => {
   const posTrava = FONTE.indexOf("const pagos = aRemover.filter");
   // Etapa 241: o cabeçalho passou a ser gravado antes do cálculo e o `folha`
   // aponta para ele; o delete continua sobre o mesmo id.
+  // Etapa 198: a remoção também é a RPC, com o lote em `p_remover`.
   const posDelete = Math.max(
     FONTE.indexOf(".delete()\n        .eq('folha_id', upserted.id)"),
     FONTE.indexOf(".delete()\n        .eq('folha_id', folha.id)"),
+    FONTE.indexOf("p_remover: lote"),
   );
   assert(posTrava > 0, "trava de item pago não encontrada");
   assert(posDelete > 0, "delete dos órfãos não encontrado");
@@ -80,7 +85,7 @@ Deno.test("o motor apaga DEPOIS do upsert e barra item já pago", () => {
 
   // Apaga em lotes: a lista de 50.000 colaboradores não cabe numa cláusula só.
   assert(
-    FONTE.includes(".in('colaborador_id', lote)"),
+    FONTE.includes(".in('colaborador_id', lote)") || FONTE.includes("p_remover: lote"),
     "o delete precisa ser por lote, não com a lista inteira",
   );
   assertFalse(

@@ -14,6 +14,9 @@ concurrency:
   group: gitleaks-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  GITLEAKS_VERSION: 8.24.3
+
 jobs:
   gitleaks:
     name: Secret scanning (gitleaks)
@@ -24,9 +27,43 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Scan segredos no histórico
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+      - name: Instalar gitleaks
+        run: |
+          set -euo pipefail
+          url="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location "$url" | tar -xz -C /usr/local/bin gitleaks
+          gitleaks version
+      - name: Definir escopo do scan
+        id: escopo
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_COMMENTS: 'true'
-          GITLEAKS_ENABLE_SUMMARY: 'true'
+          EVENTO: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "pull_request" ] \
+            && git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null \
+            && git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+            echo "log_opts=${BASE_SHA}..${HEAD_SHA}" >> "$GITHUB_OUTPUT"
+            echo "::notice::gitleaks restrito a ${BASE_SHA}..${HEAD_SHA}"
+          else
+            echo "log_opts=" >> "$GITHUB_OUTPUT"
+            echo "::notice::gitleaks no histórico completo"
+          fi
+      - name: Scan segredos
+        env:
+          LOG_OPTS: ${{ steps.escopo.outputs.log_opts }}
+        run: |
+          set -euo pipefail
+          args=(detect --redact --no-banner --exit-code=2 --report-format=sarif --report-path=results.sarif)
+          if [ -n "$LOG_OPTS" ]; then
+            args+=(--log-opts="$LOG_OPTS")
+          fi
+          gitleaks "${args[@]}"
+      - name: Publicar relatório
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: gitleaks-sarif
+          path: results.sarif
+          if-no-files-found: ignore

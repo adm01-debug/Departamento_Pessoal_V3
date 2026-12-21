@@ -138,6 +138,15 @@ Deno.serve(async (req) => {
       })
       .select('id')
       .single();
+    // Etapa 145 do QA: o indice unico parcial ux_adiantamentos_ativos_competencia
+    // e a rede definitiva — dois cliques simultaneos passam pelo SELECT acima e
+    // o segundo morre aqui. 23505 aqui e duplicata, nao erro de servidor.
+    if (insErr && (insErr as { code?: string }).code === '23505') {
+      return createErrorResponse(
+        'Já existe adiantamento ativo para esta competência',
+        409, 'DUPLICATE_ADVANCE',
+      );
+    }
     if (insErr || !adi) throw insErr ?? new Error('Falha ao criar adiantamento');
 
     await mustWrite('auditoria:ADIANTAMENTO_CRIADO', service.from('auditoria').insert({

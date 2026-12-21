@@ -27,13 +27,13 @@ const BodySchema = z.discriminatedUnion('action', [
   z.object({
     action: z.literal('sync'),
     empresaId: z.string().uuid(),
-    provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']),
+    provider: z.enum(['esocial', 'resend', 'webhook_generic']),
     payload: z.record(z.unknown()).optional(),
   }),
   z.object({
     action: z.literal('status'),
     empresaId: z.string().uuid(),
-    provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']).optional(),
+    provider: z.enum(['esocial', 'resend', 'webhook_generic']).optional(),
   }),
 ]);
 
@@ -122,7 +122,8 @@ serve(async (req: Request): Promise<Response> => {
     // provedor implementado. Antes a rota respondia queued:true e o chamador
     // acreditava que havia sincronizado. Agora ela diz a verdade (501).
     // Falta, para virar funcionalidade: consumidor da fila, provedor
-    // (Bitrix24 etc.) e contrato de payload do sincronismo.
+    // e contrato de payload do sincronismo. O Bitrix24 foi descontinuado
+    // (RB-206) e nao e mais aceito como provedor.
     const { error: logErr } = await admin.from('integracao_logs').insert({
       empresa_id: body.empresaId,
       tipo: body.provider,

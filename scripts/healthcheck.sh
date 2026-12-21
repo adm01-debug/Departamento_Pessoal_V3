@@ -31,6 +31,15 @@ E2E_NON_ADMIN_EMAIL="${E2E_NON_ADMIN_EMAIL:-}"
 E2E_NON_ADMIN_PASSWORD="${E2E_NON_ADMIN_PASSWORD:-}"
 REQUIRE_LOGIN="${REQUIRE_LOGIN:-0}"
 REQUIRE_BUILD_SHA="${REQUIRE_BUILD_SHA:-0}"
+# QA-271: o painel de erros de produção (Sentry) é configurado só por variável
+# de ambiente (`VITE_SENTRY_DSN` no build da Vercel). Sem ela o `Sentry.init`
+# do `src/main.tsx` é removido pelo tree-shaking e NENHUM erro de usuário sai
+# da tela — o defeito fica invisível justamente onde mais importa. Medido em
+# 19/12/2026: o bundle publicado não tinha `VITE_SENTRY_DSN` nem o marcador do
+# init. Este canário transforma esse silêncio em falha do healthcheck (que já
+# abre issue com label `healthcheck`). REQUIRE_SENTRY=0 desliga, caso exista
+# um deploy deliberadamente sem observabilidade.
+REQUIRE_SENTRY="${REQUIRE_SENTRY:-1}"
 REQUIRE_METRICS="${REQUIRE_METRICS:-0}"
 # W97: preflight da bridge com o Origin real do app é fatal por padrão — o
 # apagão de CORS não pode mais passar como ambiente saudável. BRIDGE_CORS_ORIGIN
@@ -103,6 +112,41 @@ check_build_sha() {
     else
       echo "⚠️  build-sha → $found (esperado $expected) — possível deploy desatualizado (REQUIRE_BUILD_SHA=0 — não bloqueante)"
     fi
+  fi
+}
+
+# QA-271: o Sentry de produção está realmente no bundle publicado?
+# Lê o `GET /`, acha o chunk de entrada (`assets/index-*.js`, o mesmo que
+# `src/main.tsx` alimenta) e procura o marcador que SÓ existe quando
+# `VITE_SENTRY_DSN` estava definido no build: o `dsn:` passado ao
+# `Sentry.init` e a `release` padrão. Procurar a string "sentry" não serve —
+# o `vendor-sentry-*.js` é carregado sob demanda pelo detector de CSP e
+# aparece no HTML mesmo sem DSN, o que daria falso verde (foi o que a
+# inspeção de 19/12/2026 mostrou: 200 no chunk, 0 no init).
+check_sentry() {
+  local base="$1" html bundle js
+  html=$(curl -sS --max-time "$TIMEOUT" "$base" 2>/dev/null)
+  if [[ -z "$html" ]]; then
+    echo "⚠️  sentry → não foi possível ler o HTML de $base"
+    return 0
+  fi
+  bundle=$(printf '%s' "$html" | grep -oE 'assets/index-[A-Za-z0-9_-]+\.js' | head -1)
+  if [[ -z "$bundle" ]]; then
+    echo "⚠️  sentry → chunk de entrada (assets/index-*.js) não encontrado no HTML de $base"
+    return 0
+  fi
+  js=$(curl -sS --max-time "$((TIMEOUT * 6))" "${base%/}/$bundle" 2>/dev/null)
+  if [[ -z "$js" ]]; then
+    echo "⚠️  sentry → não foi possível baixar $bundle"
+    return 0
+  fi
+  if printf '%s' "$js" | grep -q 'dp-v2@unknown'; then
+    echo "✅ sentry → inicializado no bundle publicado ($bundle)"
+  elif [[ "$REQUIRE_SENTRY" = "1" ]]; then
+    echo "❌ sentry → init ausente em $bundle: VITE_SENTRY_DSN não está definida no build da Vercel (Production). Erros de usuário NÃO são reportados."
+    FAILURES=$((FAILURES + 1))
+  else
+    echo "⚠️  sentry → init ausente em $bundle (REQUIRE_SENTRY=0 — não bloqueante)"
   fi
 }
 
@@ -224,6 +268,8 @@ if [[ -n "$APP_URL" ]]; then
   check "web app" "${APP_URL%/}/"
   # W91a: build-sha — ver comentário na definição de check_build_sha.
   check_build_sha "${APP_URL%/}/" "$EXPECTED_BUILD_SHA"
+  # QA-271: observabilidade de erro do front — ver check_sentry.
+  check_sentry "${APP_URL%/}/"
 fi
 
 # 2. Backend Supabase (se configurado)

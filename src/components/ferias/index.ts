@@ -13,3 +13,4 @@ export * from './FeriasAlertasPagamentoCard';
 export * from './FeriasAlertasCriticosCard';
 export * from './FeriasReconciliacaoCard';
 export * from './FeriasReconciliacaoHistoricoCard';
+export * from './FeriasSaldoReport';

@@ -18,6 +18,7 @@ import { integrityHash as computeIntegrityHash } from '../_shared/integrityHash.
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
+import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
 
 
@@ -109,6 +110,9 @@ export async function handler(req: Request): Promise<Response> {
     // propaga o narrowing de `admin` (variável externa) para dentro delas, então
     // o resto do fluxo usa a constante abaixo.
     const db = admin;
+    // Etapa 198: ver o comentario de `gravarCabecalho` — RPC nova passa por
+    // aqui enquanto `types.ts` nao a conhece.
+    const dbUntyped = userClient;
 
     // Rate limit — cálculo de folha é pesado: 20 req / min / usuário
     const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
@@ -227,6 +231,20 @@ export async function handler(req: Request): Promise<Response> {
       return createErrorResponse(`Limite excedido (${MAX_COLABORADORES})`, 413, 'PAYLOAD_TOO_LARGE');
     }
 
+    // Percentual do adicional noturno negociado na CCT (piso legal: 20%) —
+    // mesma chave lida pelo front em `parametrosFolhaService`, senão o mesmo
+    // colaborador fecha com valor diferente no lote do front e na edge.
+    const { data: cfgNoturno } = await admin
+      .from('configuracoes')
+      .select('valor')
+      .eq('chave', 'folha.percentual_adicional_noturno')
+      .maybeSingle();
+    const percentualNoturnoBruto = Number(cfgNoturno?.valor);
+    const percentualNoturno =
+      Number.isFinite(percentualNoturnoBruto) && percentualNoturnoBruto > 0 && percentualNoturnoBruto <= 100
+        ? percentualNoturnoBruto
+        : 20;
+
     // DSR real da competência: domingos + feriados (empresa ou nacionais) —
     // mesmo cômputo do cálculo em lote do front (calculoLoteService).
     const { data: feriadosMes, error: feriadosErr } = await admin
@@ -311,7 +329,7 @@ export async function handler(req: Request): Promise<Response> {
     for (let offset = 0; offset < totalColabs; offset += CHUNK_SIZE) {
       const { data: colabs, error: e } = await admin
         .from('colaboradores')
-        .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais')
+        .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais, periculosidade, insalubridade_grau')
         .eq('empresa_id', empresa_id)
         .eq('status', 'ativo')
         .range(offset, offset + CHUNK_SIZE - 1);
@@ -518,18 +536,37 @@ export async function handler(req: Request): Promise<Response> {
         // contrario do front, e a mesma verba fechava diferente nos dois motores).
         const he50Valor = round2(valorHora * 1.5 * variaveis.he50);
         const he100Valor = round2(valorHora * 2 * variaveis.he100);
-        const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * 0.2);
+        const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * (percentualNoturno / 100));
         const dsrValor = diasUteis > 0 && domingosFeriados > 0
           ? round2(((he50Valor + he100Valor) / diasUteis) * domingosFeriados)
           : 0;
         const valorFaltas = round2(valorHora * variaveis.faltas);
 
+        // Adicionais de risco (NR-15 / CLT art. 193): o cadastro já guardava
+        // `periculosidade` e `insalubridade_grau` e a tela anunciava que
+        // entravam na folha, mas o motor nunca lia os campos — quem trabalha
+        // em área insalubre ou perigosa saía sem o adicional devido.
+        const insalubridadeValor = calcularInsalubridade(c.insalubridade_grau, anoComp);
+        const periculosidadeValor = c.periculosidade === true ? calcularPericulosidade(salarioBase) : 0;
+
         const eventos: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number; incideInss?: boolean; incideIrrf?: boolean; incideFgts?: boolean }> = [
           { codigo: '1000', descricao: 'Salário Base', tipo: 'provento', valor: salarioBase },
         ];
+        if (periculosidadeValor > 0) {
+          eventos.push({ codigo: '1012', descricao: 'Adicional de Periculosidade 30%', tipo: 'provento', valor: periculosidadeValor });
+        }
+        if (insalubridadeValor > 0) {
+          eventos.push({ codigo: '1013', descricao: `Adicional de Insalubridade ${c.insalubridade_grau}%`, tipo: 'provento', valor: insalubridadeValor });
+        }
         if (he50Valor > 0) eventos.push({ codigo: '1001', descricao: 'Horas Extras 50%', tipo: 'provento', valor: he50Valor });
         if (he100Valor > 0) eventos.push({ codigo: '1002', descricao: 'Horas Extras 100%', tipo: 'provento', valor: he100Valor });
-        if (noturnoValor > 0) eventos.push({ codigo: '1004', descricao: 'Adicional Noturno 20%', tipo: 'provento', valor: noturnoValor });
+        if (noturnoValor > 0)
+          eventos.push({
+            codigo: '1004',
+            descricao: `Adicional Noturno ${percentualNoturno}%`,
+            tipo: 'provento',
+            valor: noturnoValor,
+          });
         if (dsrValor > 0) eventos.push({ codigo: '1003', descricao: 'DSR sobre Horas Extras', tipo: 'provento', valor: dsrValor });
 
         // Salário-família (Decreto 3.048/99): dependentes marcados para o
@@ -662,56 +699,56 @@ export async function handler(req: Request): Promise<Response> {
       if (itens.length >= CHUNK_SIZE) await gravarItens(itens.splice(0, itens.length));
     }
 
+    // Etapa 198 (ER-01): cabecalho, itens, remocao dos orfaos e auditoria saem
+    // de transacao unica no banco (RPC `qa198_*`), e nao de quatro caminhos
+    // PostgREST com quatro commits. Ver a migration 20261219150000.
+    //
+    // `admin` (alias de createClient<Database>) e tipado pelo
+    // `src/integrations/supabase/types.ts`, que so ganha as RPCs novas quando
+    // forem aplicadas em producao e o arquivo for regenerado. Ate la a chamada
+    // e feita pelo `userClient` sem generico — mesmo idioma usado no
+    // `rpc(...)` da etapa 145 em emprestimo-consignado.
     async function gravarCabecalho(): Promise<Response | null> {
-      if (folhaExistente) {
-        const expectedVersion = Number(folhaExistente.version ?? 1);
-        const res = await db
-          .from('folhas_pagamento')
-          .update({ ...folhaPayload, version: expectedVersion + 1 })
-          .eq('id', folhaExistente.id as string)
-          .eq('version', expectedVersion)
-          .select('id');
-        if (res.error) throw res.error;
-        upserted = res.data?.[0] ?? null;
-        if (!upserted) {
-          try {
-            await db.from('folha_lock_conflicts').insert({
-              folha_id: folhaExistente.id,
-              empresa_id,
-              competencia,
-              version_esperada: expectedVersion,
-              version_atual: expectedVersion + 1,
-              user_id: userId,
-            });
-          } catch { /* auditoria best-effort */ }
-          await failIdempotency(db, idempotencyId);
-          return createErrorResponse(
-            'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
-            409,
-            'PAYROLL_RACE'
-          );
-        }
-      } else {
-        const res = await db
-          .from('folhas_pagamento')
-          .insert({ ...folhaPayload, version: 1 })
-          .select('id')
-          .single();
-        // Duas execuções novas na mesma competência: a segunda perde na unique
-        // (empresa_id,competencia,tipo) → 409 em vez de corrida silenciosa.
-        if (res.error && String((res.error as { code?: string }).code) === '23505') {
-          await failIdempotency(db, idempotencyId);
-          return createErrorResponse(
-            'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
-            409,
-            'PAYROLL_RACE'
-          );
-        }
-        if (res.error) throw res.error;
-        upserted = res.data;
-    }
-    if (!upserted) throw new Error('Falha ao gravar cabeçalho da folha');
-    return null;
+      const expectedVersion = folhaExistente ? Number(folhaExistente.version ?? 1) : 0;
+      const res = await dbUntyped.rpc('qa198_folha_cabecalho', {
+        p_empresa_id: empresa_id,
+        p_competencia: competencia,
+        p_tipo: PAYROLL_TYPE,
+        p_payload: folhaPayload,
+        p_expected_version: expectedVersion,
+        p_folha_id: folhaExistente ? String(folhaExistente.id) : undefined,
+      });
+      const codigo = String((res.error as { code?: string } | null)?.code ?? '');
+      const conflito = res.error && (
+        codigo === '23505'
+        || String(res.error.message ?? '').includes('qa198_version_conflict')
+      );
+      if (conflito) {
+        // Duas execucoes na mesma competencia: uma cria/atualiza, a outra perde
+        // aqui. Antes o perdedor so descobria no `version` errado; agora o lock
+        // e o lock otimista estao na mesma transacao.
+        try {
+          await db.from('folha_lock_conflicts').insert({
+            folha_id: folhaExistente?.id as string,
+            empresa_id,
+            competencia,
+            version_esperada: expectedVersion,
+            version_atual: expectedVersion + 1,
+            user_id: userId,
+          });
+        } catch { /* auditoria best-effort */ }
+        await failIdempotency(db, idempotencyId);
+        return createErrorResponse(
+          'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
+          409,
+          'PAYROLL_RACE'
+        );
+      }
+      if (res.error) throw res.error;
+      const retorno = res.data as unknown as { id?: string } | null;
+      if (!retorno?.id) throw new Error('Falha ao gravar cabeçalho da folha');
+      upserted = { id: retorno.id };
+      return null;
     }
 
     // Persist the same canonical item-level result returned to the caller.
@@ -739,9 +776,10 @@ export async function handler(req: Request): Promise<Response> {
           detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
         },
       }));
-      const { error: itemUpsertError } = await db
-        .from('folha_itens')
-        .upsert(itemRows, { onConflict: 'folha_id,colaborador_id' });
+      const { error: itemUpsertError } = await dbUntyped.rpc('qa198_folha_itens', {
+        p_folha_id: folha.id,
+        p_itens: itemRows,
+      });
       if (itemUpsertError) throw itemUpsertError;
 
       // E-FLX-02: o holerite é a fonte de verdade financeira do colaborador e o
@@ -795,17 +833,9 @@ export async function handler(req: Request): Promise<Response> {
     // Etapa 241 (ER-22): o cabeçalho é gravado antes do cálculo (os itens
     // dependem do `folha_id`), então os totais dele são acertados aqui, depois
     // de somar tudo — mesma instrução, só que em dois momentos.
-    const { error: totaisError } = await db
-      .from('folhas_pagamento')
-      .update({
-        total_proventos: totais.bruto,
-        total_descontos: totais.descontos,
-        total_liquido: totais.liquido,
-        total_fgts: totais.fgts,
-        total_colaboradores: totalColabs,
-      })
-      .eq('id', folha.id);
-    if (totaisError) throw totaisError;
+    // Etapa 198: totais finais e auditoria entram juntos na consolidação (ver
+    // abaixo, depois da reconciliação) — assim a auditoria cobre o conjunto
+    // final de itens, e não um retrato do meio do caminho.
 
     // Reconciliação do conjunto de itens. O recálculo precisa significar "o
     // conteúdo da folha é exatamente este conjunto", não "insere/atualiza o que
@@ -848,13 +878,13 @@ export async function handler(req: Request): Promise<Response> {
     let itensRemovidos = 0;
     for (let i = 0; i < aRemover.length; i += CHUNK_SIZE) {
       const lote = aRemover.slice(i, i + CHUNK_SIZE).map((r) => r.colaborador_id);
-      const { error: itemDeleteError } = await db
-        .from('folha_itens')
-        .delete()
-        .eq('folha_id', folha.id)
-        .in('colaborador_id', lote);
+      const { data: removidos, error: itemDeleteError } = await dbUntyped.rpc('qa198_folha_itens', {
+        p_folha_id: folha.id,
+        p_itens: [],
+        p_remover: lote,
+      });
       if (itemDeleteError) throw itemDeleteError;
-      itensRemovidos += lote.length;
+      itensRemovidos += Number((removidos as { removidos?: number } | null)?.removidos ?? 0);
     }
 
     // Snapshot canônico dos totais + contagem de itens → SHA-256 (integridade financeira não-repudiável).
@@ -869,18 +899,26 @@ export async function handler(req: Request): Promise<Response> {
     };
     const integrityHash = await computeIntegrityHash(integritySnapshot);
 
-    // Auditoria detalhada (financeira + idempotência + integridade)
-    await db.from('audit_log').insert({
-      tabela: 'folhas_pagamento',
-      registro_id: folha.id,
-      acao: 'PAYROLL_CALC',
-      user_id: userId,
-      dados_novos: {
+    // Auditoria detalhada (financeira + idempotência + integridade) — etapa
+    // 198: vai junto com os totais finais numa transação só. Se a auditoria
+    // falhar, os totais e a marca de "gravação completa" desfazem junto, em vez
+    // de deixar a folha calculada sem registro de quem calculou.
+    const { error: consolidarError } = await dbUntyped.rpc('qa198_folha_consolidar', {
+      p_folha_id: folha.id,
+      p_totais: {
+        bruto: totais.bruto,
+        descontos: totais.descontos,
+        liquido: totais.liquido,
+        fgts: totais.fgts,
+      },
+      p_total_colaboradores: totalColabs,
+      p_itens_removidos: itensRemovidos,
+      p_user_id: userId,
+      p_auditoria: {
         empresa_id,
         competencia,
         total_colaboradores: totalColabs,
         itens_count: totalItens,
-        itens_removidos: itensRemovidos,
         idempotency_id: idempotencyId ?? null,
         integrity_hash: integrityHash,
         integrity_alg: 'sha256-canonical',
@@ -888,6 +926,7 @@ export async function handler(req: Request): Promise<Response> {
         ...Object.fromEntries(Object.entries(totais).map(([k, v]) => [`total_${k}`, v])),
       },
     });
+    if (consolidarError) throw consolidarError;
 
 
     // Etapa 241 (ER-22): a resposta devolvia a folha inteira (`itens`) e o

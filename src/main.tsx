@@ -7,6 +7,7 @@ import { QueryProvider, ThemeProvider, ToastProvider } from '@/providers';
 import { AuthProvider, NotificationProvider, EmpresaProvider } from '@/contexts';
 import { ErrorBoundary } from '@/errors';
 import { loggerService } from '@/services/loggerService';
+import { instalarFaixasTributarias } from '@/services/faixasTributariasService';
 import App from './App';
 import './index.css';
 
@@ -235,6 +236,11 @@ if (import.meta.env.DEV) {
       /* guarda de diagnóstico: falhar aqui não pode impedir o app de abrir */
     });
 }
+
+// Faixas de INSS/IRRF publicadas pelo RH (faixas_inss/faixas_irrf) alimentam o
+// cálculo em vez das constantes compiladas. O serviço existia sem chamador:
+// um exercício novo entrava no banco e a folha continuava no ano do build.
+instalarFaixasTributarias();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

@@ -21,8 +21,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { ExternalLink, RefreshCw, XCircle, Settings, History, Plus, Zap } from 'lucide-react';
-import { bitrix24Service } from '@/services/tabelasComplementaresService';
+import { ExternalLink, RefreshCw, XCircle, Plus, Zap } from 'lucide-react';
 import { cnabService, webhookService } from '@/services/integracaoService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -31,250 +30,6 @@ import type { Insertable } from '@/integrations/supabase/database.types';
 import { whatsappService } from '@/services/whatsappService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useAuth } from '@/contexts';
-
-export function Bitrix24ConfigPanel() {
-  const qc = useQueryClient();
-  const { empresaAtual } = useEmpresas();
-  const [tab, setTab] = useState('config');
-
-  const { data: config, isLoading: loadConfig } = useQuery({
-    queryKey: ['bitrix24_config'],
-    queryFn: () => bitrix24Service.getConfig(),
-  });
-
-  const { data: logs = [], isLoading: loadLogs } = useQuery({
-    queryKey: ['bitrix24_sync_logs'],
-    queryFn: () => bitrix24Service.getLogs(),
-  });
-
-  const [form, setForm] = useState({
-    webhook_url: '',
-    habilitado: false,
-    sync_colaboradores: true,
-    sync_departamentos: true,
-    sync_cargos: true,
-    intervalo_minutos: 60,
-  });
-
-  const [initialized, setInitialized] = useState(false);
-  if (config && !initialized) {
-    setForm({
-      webhook_url: config.webhook_url || '',
-      habilitado: config.habilitado || false,
-      sync_colaboradores: config.sync_colaboradores ?? true,
-      sync_departamentos: config.sync_departamentos ?? true,
-      sync_cargos: config.sync_cargos ?? true,
-      intervalo_minutos: config.intervalo_minutos || 60,
-    });
-    setInitialized(true);
-  }
-
-  const salvar = useMutation({
-    mutationFn: () => {
-      // E50-37: checagem de forma só para feedback imediato — a validação
-      // que importa (resolução de IP privado/loopback) roda no servidor a
-      // cada sincronização, porque essa é a fronteira de segurança real.
-      if (form.webhook_url) {
-        let parsed: URL;
-        try {
-          parsed = new URL(form.webhook_url);
-        } catch {
-          throw new Error('URL do webhook inválida.');
-        }
-        if (parsed.protocol !== 'https:') {
-          throw new Error('URL do webhook deve usar https.');
-        }
-        if (['localhost', '127.0.0.1', '0.0.0.0', '::1'].includes(parsed.hostname.toLowerCase())) {
-          throw new Error('URL do webhook não pode apontar para host local.');
-        }
-      }
-      return bitrix24Service.saveConfig({ ...form, id: config?.id || undefined });
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['bitrix24_config'] });
-      toast.success('Configuração salva!');
-    },
-    onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Erro ao salvar')),
-  });
-
-  const sincronizar = useMutation({
-    mutationFn: async () => {
-      // Etapa 213: a empresa vai explícita — sem ela a Edge recusa
-      // (EMPRESA_OBRIGATORIA) em vez de sincronizar para uma empresa qualquer.
-      if (!empresaAtual?.id) throw new Error('Selecione uma empresa para sincronizar.');
-      const { data, error } = await supabase.functions.invoke('sincronizar-bitrix', {
-        body: { action: 'sync_all', empresaId: empresaAtual.id },
-      });
-      if (error) throw error;
-      return data;
-    },
-    onSuccess: (res) => {
-      qc.invalidateQueries({ queryKey: ['bitrix24_sync_logs'] });
-      const { success: sucessos, errors: erros } = res.data.totals;
-      // E50-36: a Edge agora reporta falha parcial de verdade (207/502) em
-      // vez de sempre success:true — refletir isso na UI em vez do toast de
-      // conclusão genérico.
-      if (res.success === false || erros > 0) {
-        toast.error(`Sincronização com falhas: ${sucessos} sucesso(s), ${erros} erro(s).`);
-      } else {
-        toast.success(`Sincronização concluída: ${sucessos} sucessos.`);
-      }
-    },
-    onError: (err) => toast.error(safeErrorMessage(err, 'Falha no Sync.')),
-  });
-
-  if (loadConfig)
-    return (
-      <div className="flex justify-center py-8">
-        <Spinner />
-      </div>
-    );
-
-  return (
-    <Tabs value={tab} onValueChange={setTab}>
-      <TabsList className="mb-4">
-        <TabsTrigger value="config">
-          <Settings className="h-3.5 w-3.5 mr-1" />
-          Configuração
-        </TabsTrigger>
-        <TabsTrigger value="logs">
-          <History className="h-3.5 w-3.5 mr-1" />
-          Logs de Sincronização
-        </TabsTrigger>
-      </TabsList>
-
-      <TabsContent value="config">
-        <div className="grid gap-4 max-w-lg">
-          <div>
-            <Label htmlFor="integracoes-webhook-url">Webhook URL *</Label>
-            <Input
-              id="integracoes-webhook-url"
-              value={form.webhook_url}
-              onChange={(e) => setForm((p) => ({ ...p, webhook_url: e.target.value }))}
-              placeholder="https://seu-bitrix.bitrix24.com.br/rest/..."
-            />
-          </div>
-          <div className="flex items-center gap-3">
-            <Switch
-              id="integracoes-integracao-habilitada"
-              checked={form.habilitado}
-              onCheckedChange={(v) => setForm((p) => ({ ...p, habilitado: v }))}
-            />
-            <Label htmlFor="integracoes-integracao-habilitada">Integração Habilitada</Label>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            <div className="flex items-center gap-2">
-              <Switch
-                id="integracoes-colaboradores"
-                checked={form.sync_colaboradores}
-                onCheckedChange={(v) => setForm((p) => ({ ...p, sync_colaboradores: v }))}
-              />
-              <Label htmlFor="integracoes-colaboradores" className="text-sm">
-                Colaboradores
-              </Label>
-            </div>
-            <div className="flex items-center gap-2">
-              <Switch
-                id="integracoes-departamentos"
-                checked={form.sync_departamentos}
-                onCheckedChange={(v) => setForm((p) => ({ ...p, sync_departamentos: v }))}
-              />
-              <Label htmlFor="integracoes-departamentos" className="text-sm">
-                Departamentos
-              </Label>
-            </div>
-            <div className="flex items-center gap-2">
-              <Switch
-                id="integracoes-cargos"
-                checked={form.sync_cargos}
-                onCheckedChange={(v) => setForm((p) => ({ ...p, sync_cargos: v }))}
-              />
-              <Label htmlFor="integracoes-cargos" className="text-sm">
-                Cargos
-              </Label>
-            </div>
-          </div>
-          <div>
-            <Label htmlFor="integracoes-intervalo-minutos">Intervalo de Sincronização (min)</Label>
-            <Input
-              id="integracoes-intervalo-minutos"
-              type="number"
-              value={form.intervalo_minutos}
-              onChange={(e) => setForm((p) => ({ ...p, intervalo_minutos: Number(e.target.value) }))}
-            />
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={() => salvar.mutate()} disabled={!form.webhook_url || salvar.isPending} className="flex-1">
-              {salvar.isPending ? 'Salvando...' : 'Salvar Configuração'}
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => sincronizar.mutate()}
-              disabled={!config?.habilitado || !empresaAtual?.id || sincronizar.isPending}
-              title={!empresaAtual?.id ? 'Selecione uma empresa para sincronizar' : 'Sincronizar agora'}
-            >
-              {sincronizar.isPending ? (
-                <RefreshCw className="h-4 w-4 animate-spin" />
-              ) : (
-                <RefreshCw className="h-4 w-4 mr-2" />
-              )}
-              Sync Agora
-            </Button>
-          </div>
-        </div>
-      </TabsContent>
-
-      <TabsContent value="logs">
-        {loadLogs ? (
-          <div className="flex justify-center py-8">
-            <Spinner />
-          </div>
-        ) : (
-          <Card>
-            <CardContent className="p-0">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Data</TableHead>
-                    <TableHead>Tipo</TableHead>
-                    <TableHead>Direção</TableHead>
-                    <TableHead>Processados</TableHead>
-                    <TableHead>Sucesso</TableHead>
-                    <TableHead>Erros</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {logs.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                        Nenhum log de sincronização
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    logs.map((l) => (
-                      <TableRow key={l.id}>
-                        <TableCell className="text-xs">
-                          {l.created_at ? new Date(l.created_at).toLocaleString('pt-BR') : '—'}
-                        </TableCell>
-                        <TableCell>
-                          <Badge variant="outline">{l.tipo}</Badge>
-                        </TableCell>
-                        <TableCell>{l.direcao}</TableCell>
-                        <TableCell>{l.registros_processados ?? 0}</TableCell>
-                        <TableCell className="text-success">{l.registros_sucesso ?? l.sucesso ?? 0}</TableCell>
-                        <TableCell className="text-destructive">{l.registros_erro ?? l.erros ?? 0}</TableCell>
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-        )}
-      </TabsContent>
-    </Tabs>
-  );
-}
 
 type CnabRemessa = Awaited<ReturnType<typeof cnabService.getRemessas>>[number];
 
@@ -833,6 +588,7 @@ export function WhatsAppConfigPanel() {
   const podeGerir = isAdmin || hasRole('rh');
   const [loading, setLoading] = useState(false);
   const [trocarApiKey, setTrocarApiKey] = useState(false);
+  const [sincronizando, setSincronizando] = useState(false);
   const [config, setConfig] = useState<Partial<WhatsAppConfig>>({
     instancia_url: '',
     api_key: '',
@@ -840,6 +596,8 @@ export function WhatsAppConfigPanel() {
     notificar_ponto: true,
     notificar_ferias: true,
     notificar_holerite: true,
+    canal_mensagem: 'auto',
+    permitir_whatsapp_pessoal: true,
   });
 
   const { data: existingConfig, isLoading } = useQuery({
@@ -877,6 +635,29 @@ export function WhatsAppConfigPanel() {
       toast.error('Erro ao salvar configuração');
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Sem o espelho no Zapp (colaborador por e-mail, grupo por chave) o envio
+  // falha com "nenhum destinatario resolvido". O botao empurra o dado do DP
+  // antes da primeira mensagem e sempre que colaborador ou time mudar.
+  const sincronizar = async () => {
+    if (!empresaAtual?.id) return;
+    setSincronizando(true);
+    try {
+      const r = await whatsappService.sincronizarIdentidades(empresaAtual.id);
+      if (r.ok) {
+        toast.success(
+          `Zapp sincronizado: ${r.colaboradores} colaborador(es) e ${r.grupos} grupo(s).` +
+            (r.semEmail ? ` ${r.semEmail} sem e-mail ficaram de fora.` : '')
+        );
+      } else {
+        toast.warning(`Sincronizacao parcial: ${r.falhas.slice(0, 2).join('; ') || 'veja os logs'}`);
+      }
+    } catch (e) {
+      toast.error(safeErrorMessage(e, 'Falha ao sincronizar com o Zapp'));
+    } finally {
+      setSincronizando(false);
     }
   };
 
@@ -938,6 +719,58 @@ export function WhatsAppConfigPanel() {
             onChange={(e) => setConfig((p) => ({ ...p, instancia_nome: e.target.value }))}
             placeholder="default"
           />
+        </div>
+
+        <div className="pt-4 space-y-4">
+          <h4 className="text-sm font-semibold border-b pb-2">Canal de mensagem ao colaborador</h4>
+          <p className="text-xs text-muted-foreground">
+            Toda mensagem a colaborador sai pelo WhatsApp do Zapp Web V2 — contato e grupo de trabalho do time. O
+            WhatsApp pessoal é usado só como reserva, e só quando liberado abaixo.
+          </p>
+          <div className="space-y-2">
+            <Label htmlFor="whatsapp-canal-mensagem">Canal</Label>
+            <select
+              id="whatsapp-canal-mensagem"
+              className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+              value={config.canal_mensagem ?? 'auto'}
+              onChange={(e) =>
+                setConfig((p) => ({ ...p, canal_mensagem: e.target.value as WhatsAppConfig['canal_mensagem'] }))
+              }
+            >
+              <option value="auto">Zapp Web V2 (WhatsApp pessoal como reserva)</option>
+              <option value="zapp">Somente Zapp Web V2 (falha se o Zapp recusar)</option>
+              <option value="evolution">Somente WhatsApp pessoal (legado)</option>
+            </select>
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="space-y-1 pr-4">
+              <Label htmlFor="whatsapp-permitir-pessoal">Permitir WhatsApp pessoal como reserva</Label>
+              <p className="text-xs text-muted-foreground">
+                Desligue quando o colaborador não pode receber no número pessoal: aí a mensagem só sai pelo Zapp.
+              </p>
+            </div>
+            <Switch
+              id="whatsapp-permitir-pessoal"
+              checked={config.permitir_whatsapp_pessoal !== false}
+              onCheckedChange={(v) => setConfig((p) => ({ ...p, permitir_whatsapp_pessoal: v }))}
+            />
+          </div>
+          <div className="space-y-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full rounded-xl"
+              onClick={sincronizar}
+              disabled={sincronizando || !empresaAtual?.id}
+            >
+              <RefreshCw className={`h-4 w-4 mr-2 ${sincronizando ? 'animate-spin' : ''}`} />
+              {sincronizando ? 'Sincronizando com o Zapp...' : 'Sincronizar colaboradores e grupos com o Zapp'}
+            </Button>
+            <p className="text-xs text-muted-foreground">
+              Envia o cadastro de colaboradores e os grupos dos times para o Zapp. Faca isso antes da primeira mensagem
+              e sempre que alguem entrar, sair ou trocar de time.
+            </p>
+          </div>
         </div>
 
         <div className="pt-4 space-y-4">

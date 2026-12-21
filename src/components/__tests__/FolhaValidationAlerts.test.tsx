@@ -60,4 +60,16 @@ describe('FolhaValidationAlerts', () => {
     render(<FolhaValidationAlerts resumo={BASE_RESUMO} />);
     expect(screen.queryByText(/Variação salarial atípica/)).not.toBeInTheDocument();
   });
+
+  it('alerta quando os proventos variam mais de 30% sobre a média anterior', () => {
+    render(
+      <FolhaValidationAlerts resumo={{ ...BASE_RESUMO, totalProventos: 15000 }} proventosAnteriores={[10000, 10000]} />
+    );
+    expect(screen.getByText(/Variação de proventos de 50,?0?%?.*acima/i)).toBeInTheDocument();
+  });
+
+  it('não alerta de variação quando não há competência anterior', () => {
+    render(<FolhaValidationAlerts resumo={BASE_RESUMO} proventosAnteriores={[]} />);
+    expect(screen.queryByText(/Variação de proventos/i)).not.toBeInTheDocument();
+  });
 });

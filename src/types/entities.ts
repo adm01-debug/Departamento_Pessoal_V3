@@ -40,6 +40,10 @@ export interface Empresa {
   logo_url?: string | null;
   ativa?: boolean;
   ativo?: boolean; // added both for compatibility
+  /** QA-154: carimbo do encerramento (empresa arquivada, nunca apagada). */
+  encerrada_em?: string | null;
+  encerrada_motivo?: string | null;
+  encerrada_por?: string | null;
   created_at?: string;
   updated_at?: string;
 }

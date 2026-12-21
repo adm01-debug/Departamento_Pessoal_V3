@@ -84,6 +84,23 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
     expect(noturno!.valor).toBeCloseTo(22.86, 2);
   });
 
+  it('deve respeitar o percentual de noturno da CCT acima de 20%', () => {
+    // ponto-jorn-0101: o percentual era travado em 20% dentro do motor, então
+    // CCT que fixa 30%/40% (empregadas domésticas, vigilância, etc.) pagava a
+    // menos e o RH só descobria na reclamação.
+    const params = { horasNoturnas: 10, jornada: 220 };
+    const padrao = folhaCalc.processar(2200, params);
+    const cct = folhaCalc.processar(2200, { ...params, percentualNoturno: 30 });
+
+    const valor = (r: typeof padrao) => r.detalheEventos!.find((e) => e.codigo === '1004')!.valor;
+
+    expect(valor(padrao)).toBeCloseTo(22.86, 2);
+    // Mesmas horas, metade do percentual a mais na hora → 22,86 * 1,5 = 34,29
+    expect(valor(cct)).toBeCloseTo(valor(padrao) * 1.5, 2);
+    // A hora reduzida (60/52.5) é aplicada uma única vez, nunca em dobro.
+    expect(valor(cct)).toBeCloseTo(34.29, 2);
+  });
+
   it('deve calcular horas extras 50% e 100% simultaneamente', () => {
     const salarioBase = 2200.0;
     const resultado = folhaCalc.processar(salarioBase, {

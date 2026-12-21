@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 123,
-    "telas": 117,
+    "urls": 125,
+    "telas": 118,
     "itens_de_menu": 98,
     "urls_admin": 25,
-    "urls_publicas": 8,
-    "hooks_distintos": 209,
+    "urls_publicas": 10,
+    "hooks_distintos": 211,
     "problemas": 0
   },
   "urls": [
@@ -1088,6 +1088,24 @@
       "arquivo": "src/pages/ValesPage.tsx",
       "layout": false,
       "protegida": true,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/verificar-ciencia",
+      "componente": "VerificarCienciaPage",
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "layout": false,
+      "protegida": false,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/verificar-ciencia/:hash",
+      "componente": "VerificarCienciaPage",
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "layout": false,
+      "protegida": false,
       "admin": false,
       "redireciona": null
     },
@@ -2664,7 +2682,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -2700,6 +2719,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -2829,7 +2849,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -3235,7 +3254,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3270,6 +3290,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -3378,7 +3399,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -3530,7 +3550,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3607,6 +3627,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_audit_trail",
+        "get_audit_trail_by_user",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -3746,7 +3767,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -3778,6 +3800,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -3891,7 +3914,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -4145,7 +4167,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -4177,6 +4200,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -4290,7 +4314,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -4540,6 +4563,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -4641,7 +4665,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -4894,7 +4917,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -4926,6 +4950,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -5042,7 +5067,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -5183,7 +5207,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -5215,6 +5240,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -5328,7 +5354,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -5514,7 +5539,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -5546,6 +5572,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -5659,7 +5686,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -5728,7 +5754,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 227,
+      "arquivos_lidos": 228,
       "hooks": [
         {
           "nome": "useAfastamentosRecentes",
@@ -5951,6 +5977,10 @@
           "arquivo": "src/hooks/index.ts"
         },
         {
+          "nome": "useMovimentoReduzido",
+          "arquivo": "src/lib/motionMode.ts"
+        },
+        {
           "nome": "useOnboardingColaborador",
           "arquivo": "src/hooks/useDesenvolvimentoColaborador.ts"
         },
@@ -6110,7 +6140,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -6142,6 +6173,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -6259,7 +6291,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "promocoes",
@@ -6491,7 +6522,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -6524,6 +6556,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -6637,7 +6670,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -6778,7 +6810,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -6810,6 +6843,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -6923,7 +6957,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -6974,7 +7007,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 200,
+      "arquivos_lidos": 202,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7084,7 +7117,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -7093,7 +7127,9 @@
         "admin_set_user_role",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
+        "autorizar_comissao_percentual",
         "claim_admission_esocial_event",
+        "comissao_pode_ajustar",
         "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
@@ -7119,11 +7155,13 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
         "rpc_colaboradores_rh",
+        "salvar_comissao_percentual",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao",
@@ -7159,6 +7197,8 @@
         "cnab_remessas",
         "colaborador_beneficios",
         "colaboradores",
+        "comissao_percentual_autorizados",
+        "comissao_percentual_historico",
         "competencias_config",
         "comunicados",
         "comunicados_leituras",
@@ -7251,7 +7291,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "portal_notificacoes_settings",
         "profiles",
@@ -7325,7 +7364,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 101,
+      "arquivos_lidos": 103,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7426,6 +7465,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -7503,9 +7543,9 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
+        "provisoes_folha",
         "provisoes_mensais",
         "recargas_vale",
         "registros_ponto",
@@ -7549,7 +7589,8 @@
         "enviar-esocial",
         "upload-certificado",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admissao_assinar_contrato",
@@ -7799,7 +7840,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -7831,6 +7873,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -7944,7 +7987,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -8085,7 +8127,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -8117,6 +8160,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -8233,7 +8277,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -8451,7 +8494,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 67,
+      "arquivos_lidos": 68,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -8787,7 +8830,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -8819,6 +8863,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -8934,7 +8979,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -9209,7 +9253,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -9241,6 +9286,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -9354,7 +9400,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -9515,6 +9560,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -9593,7 +9639,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -9739,6 +9784,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -9816,7 +9862,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -9856,6 +9901,10 @@
       "arquivos_lidos": 15,
       "hooks": [
         {
+          "nome": "useAuth",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
           "nome": "useGenericCrud",
           "arquivo": "src/hooks/useGenericCrud.ts"
         },
@@ -9868,9 +9917,12 @@
       "edges": [],
       "rpcs": [
         "log_frontend_error",
+        "qa154_encerrar_empresa",
         "registrar_auditoria"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "empresas"
+      ],
       "imports_quebrados": []
     },
     {
@@ -9979,7 +10031,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -10011,6 +10064,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -10124,7 +10178,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -10265,7 +10318,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -10297,6 +10351,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -10411,7 +10466,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -10675,7 +10729,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -10707,6 +10762,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -10821,7 +10877,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -10962,7 +11017,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -10994,6 +11050,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -11107,7 +11164,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -11255,8 +11311,12 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 207,
+      "arquivos_lidos": 145,
       "hooks": [
+        {
+          "nome": "useAlertasCriticosFerias",
+          "arquivo": "src/hooks/ferias/useAlertasCriticosFerias.ts"
+        },
         {
           "nome": "useAlertasPagamentoD2",
           "arquivo": "src/hooks/ferias/useAlertasPagamentoD2.ts"
@@ -11290,8 +11350,8 @@
           "arquivo": "src/hooks/useDataAccessLog.ts"
         },
         {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/EmpresaContext.tsx"
+          "nome": "useElegibilidadeAdiantamento13",
+          "arquivo": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts"
         },
         {
           "nome": "useEmpresas",
@@ -11346,10 +11406,6 @@
           "arquivo": "src/hooks/ferias/useReconciliacaoLogs.ts"
         },
         {
-          "nome": "useServerValidation",
-          "arquivo": "src/hooks/useServerValidation.ts"
-        },
-        {
           "nome": "useSolicitarAdiantamento13",
           "arquivo": "src/hooks/ferias/useAdiantamento13.ts"
         },
@@ -11384,8 +11440,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-email-admissao",
-        "enviar-esocial",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11401,27 +11455,20 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "processar-ponto-offline",
         "rateLimit",
         "sincronizar-bitrix",
-        "upload-certificado",
-        "validar-biometria",
-        "whatsapp-config",
-        "whatsapp-send"
+        "validar-biometria"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "assinar_aviso_ferias",
-        "claim_admission_esocial_event",
-        "complete_admission_esocial_event",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
         "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
-        "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
         "get_empresa_admin_ids",
@@ -11440,6 +11487,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -11450,15 +11498,10 @@
         "set_own_default_empresa",
         "solicitar_adiantamento_13_ferias",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao",
-        "whatsapp_config_publica"
+        "validar_potencial_avaliacao"
       ],
       "tabelas": [
-        "admissao_tokens",
-        "admissoes",
         "afastamentos",
-        "anotacoes_colaborador",
-        "asos",
         "auditoria",
         "banco_horas",
         "banco_horas_config",
@@ -11466,11 +11509,8 @@
         "beneficiarios_plano",
         "beneficios",
         "beneficios_colaborador",
-        "campos_customizados",
         "canal_etica",
         "catalogo_cursos",
-        "centros_custo",
-        "certificados_digitais",
         "ciclos_avaliacao",
         "cid10",
         "cnab_configuracoes",
@@ -11481,51 +11521,32 @@
         "comunicados",
         "comunicados_leituras",
         "config_afastamentos",
-        "configuracoes_esocial",
         "configuracoes_intervalo",
         "configuracoes_ponto",
         "contas_bancarias",
-        "contatos_emergencia",
         "contratos",
         "controle_acesso",
-        "dados_estagiario",
-        "dados_estrangeiro",
-        "deficiencias",
         "dependentes",
-        "dependentes_beneficios",
         "despesas",
         "despesas_aprovacoes_log",
-        "documentos",
         "documentos_afastamento",
-        "documentos_pessoais_arquivos",
         "empresas",
         "epis",
         "epis_entregas",
         "escalas_trabalho",
         "esocial_eventos",
-        "esocial_transmissao_logs",
-        "etnias",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
         "ferias",
-        "ferias_aprovacoes",
         "ferias_aprovacoes_log",
-        "ferias_arquivos",
         "ferias_coletivas",
         "ferias_reconciliacao_logs",
-        "ferias_solicitacoes",
         "folha_itens",
         "folhas_pagamento",
-        "formacoes_academicas",
-        "historico_cargo",
         "historico_contratos",
-        "historico_ferias",
-        "historico_salarial",
-        "holerites",
-        "identidades_genero",
         "inscricoes_cursos",
         "jornadas",
         "jornadas_horarios",
@@ -11533,22 +11554,14 @@
         "lgpd_consentimentos",
         "lgpd_retencao_logs",
         "lgpd_solicitacoes",
-        "linhas_transporte",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
         "medidas_disciplinares_integracao",
         "medidas_disciplinares_workflow_log",
         "metas_okrs",
         "notificacoes",
-        "notificacoes_admissao",
-        "onboarding_colaborador",
-        "onboarding_kits",
-        "onboarding_tarefas",
-        "onboarding_template_tarefas",
-        "onboarding_templates",
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
-        "periodos_experiencia",
         "periodos_ponto",
         "pesquisas",
         "pesquisas_perguntas",
@@ -11557,41 +11570,28 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
-        "profiles",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
         "recargas_vale",
         "recibos_ferias",
         "registros_ponto",
         "solicitacoes_hora_extra",
-        "sst_cat",
-        "sst_exposicao_riscos",
-        "sst_incidentes",
-        "tarefas_onboarding",
-        "times",
-        "tipos_admissao",
         "tipos_beneficio",
-        "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
-        "treinamento_participantes",
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
         "v_colaboradores_pii_projetada",
+        "v_ferias_adiant13_elegibilidade",
         "v_ferias_alerta_pagamento_d2",
+        "v_ferias_alertas_criticos",
         "v_ferias_folha_reconciliacao",
-        "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
-        "webhooks_config",
-        "whatsapp_config",
-        "whatsapp_mensagens_logs",
-        "whatsapp_templates",
         "workflows_definicoes",
         "workflows_etapas",
         "workflows_execucoes",
@@ -11773,6 +11773,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -11850,7 +11851,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -11980,7 +11980,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 219,
+      "arquivos_lidos": 222,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12097,7 +12097,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -12129,6 +12130,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -12168,6 +12170,7 @@
         "comunicados",
         "comunicados_leituras",
         "config_afastamentos",
+        "configuracoes",
         "configuracoes_esocial",
         "configuracoes_intervalo",
         "configuracoes_ponto",
@@ -12250,7 +12253,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -12305,7 +12307,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 74,
+      "arquivos_lidos": 75,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12415,6 +12417,7 @@
         "cnab_itens",
         "cnab_remessas",
         "colaboradores",
+        "configuracoes",
         "contas_bancarias",
         "empresas",
         "emprestimos_consignados",
@@ -12659,19 +12662,27 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/contexts/AuthContext.tsx"
+          "arquivo": "src/hooks/index.ts"
         },
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
+          "nome": "useEmpresa",
+          "arquivo": "src/contexts/EmpresaContext.tsx"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGenericCrud",
+          "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
           "nome": "useGrupo",
@@ -12690,11 +12701,20 @@
           "arquivo": "src/hooks/usePWA.ts"
         },
         {
+          "nome": "useServerValidation",
+          "arquivo": "src/hooks/useServerValidation.ts"
+        },
+        {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
-      "buckets": [],
+      "buckets": [
+        "afastamentos",
+        "comprovantes-despesas",
+        "medidas-contestacoes",
+        "medidas-disciplinares"
+      ],
       "edges": [
         "OCR",
         "adiantamento-salarial",
@@ -12707,18 +12727,22 @@
         "cache",
         "calcular-ferias",
         "calcular-folha",
+        "calcular-provisoes",
         "calcular-rescisao",
         "cnab-remessa",
         "criptografia",
         "dctfweb",
         "distribuir-holerites",
         "emprestimo-consignado",
+        "enviar-email-admissao",
+        "enviar-esocial",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
+        "gerar-medida-disciplinar-pdf",
         "importacao",
         "limpeza",
         "manutencao-observabilidade",
@@ -12727,24 +12751,197 @@
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
+        "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix"
+        "sincronizar-bitrix",
+        "upload-certificado",
+        "validar-biometria",
+        "whatsapp-config",
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "aplicar_medida_folha_ponto",
+        "aprovar_despesa",
+        "claim_admission_esocial_event",
+        "complete_admission_esocial_event",
+        "consumir_pendencias_medida_no_holerite",
+        "criar_feedback_seguro",
+        "decidir_aprovacao_gestor",
+        "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
+        "enviar_avaliacao_ao_gestor",
+        "fail_admission_esocial_event",
+        "finalizar_feedback",
+        "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
+        "get_user_roles",
+        "listar_auditoria",
+        "listar_historico_feedback",
         "log_frontend_error",
+        "medida_aprovar",
+        "medida_arquivar",
+        "medida_contestar",
+        "medida_enviar_aprovacao",
+        "medida_rejeitar",
+        "medida_responder_contestacao",
+        "next_cnab_sequencial",
+        "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
+        "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
-        "set_own_default_empresa"
+        "registrar_auditoria",
+        "registrar_batida_ponto",
+        "rejeitar_despesa",
+        "rpc_colaboradores_rh",
+        "set_own_default_empresa",
+        "sugerir_proxima_medida",
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
+        "admissao_tokens",
+        "admissoes",
+        "afastamentos",
+        "anotacoes_colaborador",
+        "asos",
+        "auditoria",
+        "banco_horas",
+        "banco_horas_config",
+        "batidas_ponto",
+        "beneficiarios_plano",
+        "beneficios",
+        "beneficios_colaborador",
+        "campos_customizados",
+        "canal_etica",
+        "catalogo_cursos",
+        "centros_custo",
+        "certificados_digitais",
+        "ciclos_avaliacao",
+        "cid10",
+        "cnab_configuracoes",
+        "cnab_itens",
+        "cnab_remessas",
+        "colaboradores",
+        "competencias_config",
+        "comunicados",
+        "comunicados_leituras",
+        "config_afastamentos",
+        "configuracoes_esocial",
+        "configuracoes_intervalo",
+        "configuracoes_ponto",
+        "contas_bancarias",
+        "contatos_emergencia",
+        "contratos",
+        "controle_acesso",
+        "dados_estagiario",
+        "dados_estrangeiro",
+        "deficiencias",
+        "dependentes",
+        "dependentes_beneficios",
+        "despesas",
+        "despesas_aprovacoes_log",
+        "documentos",
+        "documentos_afastamento",
+        "documentos_pessoais_arquivos",
         "empresas",
+        "epis",
+        "epis_entregas",
+        "escalas_trabalho",
+        "esocial_eventos",
+        "esocial_transmissao_logs",
+        "etnias",
+        "faltas",
+        "feedbacks_360",
+        "feedbacks_360_aprovacoes_gestor",
+        "feedbacks_360_consolidacoes",
+        "feedbacks_360_validacoes_potencial",
+        "ferias",
+        "ferias_aprovacoes",
+        "ferias_aprovacoes_log",
+        "ferias_arquivos",
+        "ferias_coletivas",
+        "ferias_solicitacoes",
         "folha_itens",
         "folhas_pagamento",
+        "formacoes_academicas",
+        "historico_cargo",
+        "historico_contratos",
+        "historico_ferias",
+        "historico_salarial",
         "holerite_distribuicoes",
+        "holerites",
+        "identidades_genero",
+        "inscricoes_cursos",
+        "jornadas",
+        "jornadas_horarios",
+        "lancamentos_contabeis",
+        "lgpd_consentimentos",
+        "lgpd_retencao_logs",
+        "lgpd_solicitacoes",
+        "linhas_transporte",
+        "medidas_disciplinares",
+        "medidas_disciplinares_contestacao_anexos",
+        "medidas_disciplinares_integracao",
+        "medidas_disciplinares_workflow_log",
+        "metas_okrs",
+        "notificacoes",
+        "notificacoes_admissao",
+        "onboarding_colaborador",
+        "onboarding_kits",
+        "onboarding_tarefas",
+        "onboarding_template_tarefas",
+        "onboarding_templates",
+        "pdi_plano_desenvolvimento",
+        "periodos_aquisitivos",
+        "periodos_experiencia",
+        "periodos_ponto",
+        "pesquisas",
+        "pesquisas_perguntas",
+        "pesquisas_respostas",
+        "pix_itens",
+        "pix_lotes",
+        "plano_contas",
+        "planos_saude",
+        "pontos_abertos",
+        "profiles",
+        "prorrogacoes_afastamento",
+        "provisoes_mensais",
+        "recargas_vale",
+        "registros_ponto",
+        "solicitacoes_hora_extra",
+        "sst_cat",
+        "sst_exposicao_riscos",
+        "sst_incidentes",
+        "tarefas_onboarding",
+        "times",
+        "tipos_admissao",
+        "tipos_beneficio",
+        "tipos_estabilidade",
+        "treinamento_certificados",
+        "treinamento_feedback",
+        "treinamento_instancias",
+        "treinamento_participantes",
+        "trilhas_aprendizado",
+        "trilhas_cursos",
+        "turnos",
         "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "valores_campos_customizados",
+        "versao_banco",
+        "vw_feedbacks_360_versao",
+        "webhook_logs",
+        "webhooks_config",
+        "whatsapp_config",
+        "whatsapp_mensagens_logs",
+        "whatsapp_templates",
+        "workflows_definicoes",
+        "workflows_etapas",
+        "workflows_execucoes",
+        "workflows_historico"
       ],
       "imports_quebrados": []
     },
@@ -13156,7 +13353,8 @@
         "rateLimit",
         "sincronizar-bitrix",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -13367,7 +13565,6 @@
         "medidas_disciplinares_integracao",
         "medidas_disciplinares_workflow_log",
         "periodos_ponto",
-        "ponto_auditoria",
         "registros_ponto",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -13484,11 +13681,13 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "admin_list_pii_access",
+        "admin_list_pii_alerts",
         "admin_list_profiles",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
@@ -13518,6 +13717,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -13632,7 +13832,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -13849,7 +14048,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -13881,6 +14081,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -13995,7 +14196,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -14129,7 +14329,7 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
+        "colaboradores_publicos",
         "empresas",
         "medidas_disciplinares",
         "v_colaboradores_pii_projetada",
@@ -14263,7 +14463,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -14297,6 +14498,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -14410,7 +14612,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -14551,7 +14752,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -14583,6 +14785,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -14698,7 +14901,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "promocoes",
@@ -14994,7 +15196,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15026,6 +15229,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -15143,7 +15347,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -15608,7 +15811,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15640,6 +15844,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -15754,7 +15959,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -15995,7 +16199,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -16027,6 +16232,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -16140,7 +16346,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -16411,7 +16616,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -16443,6 +16649,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -16569,7 +16776,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -16670,7 +16876,6 @@
         "colaboradores",
         "configuracoes_ponto",
         "empresas",
-        "ponto_auditoria",
         "registros_ponto",
         "v_colaboradores_pii_projetada"
       ],
@@ -16822,7 +17027,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -16858,6 +17064,7 @@
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "processar_ajuste_aprovado",
+        "qa154_encerrar_empresa",
         "reconciliar_afdt",
         "record_pii_access",
         "registrar_auditoria",
@@ -16978,7 +17185,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "ponto_espelhos_assinados",
         "ponto_espelhos_papel",
         "ponto_espelhos_revogacoes",
@@ -17143,6 +17349,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -17224,7 +17431,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "portal_notificacoes_settings",
         "profiles",
@@ -17363,7 +17569,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -17395,6 +17602,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -17508,7 +17716,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "premiacoes_auditoria",
         "premiacoes_campanhas",
@@ -17658,7 +17865,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -17690,6 +17898,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -17803,7 +18012,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "promo_brindes",
@@ -17956,6 +18164,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -18033,7 +18242,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
         "provisao_logs",
@@ -18071,7 +18279,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 215,
+      "arquivos_lidos": 216,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18177,7 +18385,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -18209,6 +18418,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -18324,7 +18534,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -18600,7 +18809,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -18632,6 +18842,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -18745,7 +18956,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -18792,7 +19002,7 @@
         "/seguranca"
       ],
       "menu": [],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18869,6 +19079,7 @@
         "log_frontend_error",
         "resolve_security_alert",
         "sec_audit_policies",
+        "sec_verify_seals_admin",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -18880,6 +19091,7 @@
         "security_alerts",
         "user_sessions",
         "v_colaboradores_pii_projetada",
+        "v_system_health",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -18990,7 +19202,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -19022,6 +19235,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -19148,7 +19362,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -19311,7 +19524,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -19343,6 +19557,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -19456,7 +19671,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -19614,7 +19828,7 @@
       "tabelas": [
         "asos",
         "cargos",
-        "colaboradores",
+        "colaboradores_publicos",
         "empresas",
         "epis",
         "epis_entregas",
@@ -19731,7 +19945,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -19763,6 +19978,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -19876,7 +20092,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -20025,7 +20240,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -20057,6 +20273,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -20170,7 +20387,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -20333,7 +20549,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -20365,6 +20582,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -20479,7 +20697,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -20717,7 +20934,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -20749,6 +20967,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -20862,7 +21081,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -20901,6 +21119,24 @@
         "workflows_execucoes",
         "workflows_historico"
       ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/VerificarCienciaPage.tsx",
+      "componente": "VerificarCienciaPage",
+      "urls": [
+        "/verificar-ciencia",
+        "/verificar-ciencia/:hash"
+      ],
+      "menu": [],
+      "arquivos_lidos": 2,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "medida_verificar_ciencia_hash"
+      ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -21122,7 +21358,8 @@
         "upload-certificado",
         "validar-biometria",
         "whatsapp-config",
-        "whatsapp-send"
+        "whatsapp-send",
+        "zapp-sync-identidades"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -21154,6 +21391,7 @@
         "pode_aprovar_colaborador",
         "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
+        "qa154_encerrar_empresa",
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
@@ -21267,7 +21505,6 @@
         "pix_lotes",
         "plano_contas",
         "planos_saude",
-        "ponto_auditoria",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -21344,6 +21581,12 @@
       "arquivo": "src/hooks/index.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useAlertasCriticosFerias": {
+      "arquivo": "src/hooks/ferias/useAlertasCriticosFerias.ts",
+      "telas": [
+        "src/pages/FeriasPage.tsx"
       ]
     },
     "useAlertasPagamentoD2": {
@@ -21469,6 +21712,7 @@
         "src/pages/EPIsPage.tsx",
         "src/pages/ESocialPage.tsx",
         "src/pages/EmpresaFormPage.tsx",
+        "src/pages/EmpresasPage.tsx",
         "src/pages/EscalasPage.tsx",
         "src/pages/ExamesPage.tsx",
         "src/pages/FaltasPage.tsx",
@@ -21972,6 +22216,12 @@
         "src/pages/AmbientesDrPage.tsx"
       ]
     },
+    "useElegibilidadeAdiantamento13": {
+      "arquivo": "src/hooks/ferias/useElegibilidadeAdiantamento13.ts",
+      "telas": [
+        "src/pages/FeriasPage.tsx"
+      ]
+    },
     "useEmpresa": {
       "arquivo": "src/contexts/EmpresaContext.tsx",
       "telas": [
@@ -21995,9 +22245,9 @@
         "src/pages/ExamesPage.tsx",
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
-        "src/pages/FeriasPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/HoleritesPage.tsx",
         "src/pages/ImportacaoPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
@@ -22338,6 +22588,7 @@
         "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
+        "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LocaisTrabalhoPage.tsx",
@@ -22629,6 +22880,7 @@
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
         "src/pages/BancoHorasPage.tsx",
+        "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/DashboardPage.tsx",
@@ -23177,8 +23429,8 @@
         "src/pages/EscalasPage.tsx",
         "src/pages/ExamesPage.tsx",
         "src/pages/FaltasPage.tsx",
-        "src/pages/FeriasPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
+        "src/pages/HoleritesPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",

@@ -23,6 +23,7 @@ import { folhaPagamentoService } from '@/services/folhaPagamentoService';
 import { PageLayout } from '@/components/layout';
 import { LancamentosDialog } from '@/components/folha/LancamentosDialog';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { COMPETENCIAS_COMPARADAS } from '@/components/folha/variacaoProventos';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -96,6 +97,7 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
           `
           id,
           status,
+          alerta_calculo,
           folha_itens(
             folha_id,
             total_proventos,
@@ -120,6 +122,36 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
   });
 }
 
+/**
+ * Totais de proventos das competências anteriores já finalizadas (`fechada` ou
+ * `paga`), da mais recente para a mais antiga. Alimenta o alerta de variação
+ * atípica em FolhaValidationAlerts.
+ */
+function useProventosAnteriores(competencia: string, empresaId?: string) {
+  return useQuery<number[]>({
+    queryKey: ['folha-proventos-anteriores', competencia, empresaId],
+    queryFn: async () => {
+      const [mes, ano] = competencia.split('/');
+      const competenciaDB = `${ano}-${mes}`;
+
+      const { data, error } = await supabase
+        .from('folhas_pagamento')
+        .select('competencia, total_proventos')
+        .eq('empresa_id', empresaId!)
+        .eq('tipo', 'mensal')
+        .in('status', ['fechada', 'paga'])
+        .lt('competencia', competenciaDB)
+        .order('competencia', { ascending: false })
+        .limit(COMPETENCIAS_COMPARADAS);
+
+      if (error) throw error;
+      return (data ?? []).map((f) => Number(f.total_proventos ?? 0)).filter((v) => Number.isFinite(v) && v > 0);
+    },
+    enabled: !!empresaId,
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
 /* ─── Main Page ─── */
 export default function FolhaPagamentoPage() {
   const { empresaAtual } = useEmpresas();
@@ -127,6 +159,7 @@ export default function FolhaPagamentoPage() {
   const competencias = useMemo(() => gerarCompetencias(), []);
   const [competencia, setCompetencia] = useState(getCompetenciaAtual());
   const { data: resumo, isLoading, refetch } = useFolhaResumo(competencia, empresaAtual?.id, empresaAtual);
+  const { data: proventosAnteriores } = useProventosAnteriores(competencia, empresaAtual?.id);
   const queryClient = useQueryClient();
   const [calcServidor, setCalcServidor] = useState(false);
 
@@ -302,7 +335,13 @@ export default function FolhaPagamentoPage() {
           <div className="lg:col-span-2">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
 
-            {!isLoading && resumo && <FolhaValidationAlerts resumo={resumo} competencia={competencia} />}
+            {!isLoading && resumo && (
+              <FolhaValidationAlerts
+                resumo={resumo}
+                competencia={competencia}
+                proventosAnteriores={proventosAnteriores ?? []}
+              />
+            )}
 
             {!isLoading && resumo && resumo.colaboradores > 0 && (
               <FolhaComposicao
