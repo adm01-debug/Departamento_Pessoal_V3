@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e808e999d0` · branch `main` · 2026-12-21 11:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b65d77b20e` · branch `main` · 2026-12-21 12:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados

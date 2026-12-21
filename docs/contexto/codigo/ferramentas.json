@@ -2022,7 +2022,7 @@
    {
     "pacote": "@sentry/react",
     "servico": "Sentry",
-    "versao": "11.24.0"
+    "versao": "11.27.0"
    },
    {
     "pacote": "@supabase/supabase-js",

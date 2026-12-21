@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e808e999d06785ca1a212054af098e82af2c660b",
+  "commit": "b65d77b20e4cb74b78fa4905f4d0648dc104629c",
   "branch": "main",
-  "data_commit": "2026-12-21T11:56:02Z",
+  "data_commit": "2026-12-21T09:33:49-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b65d77b",
+    "data": "2026-12-21",
+    "assunto": "chore(deps): bump the minor-patch group with 11 updates (#1811)"
+   },
    {
     "sha": "e808e99",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "5db7efd",
     "data": "2026-12-17",
     "assunto": "fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)"
-   },
-   {
-    "sha": "3beeeaf",
-    "data": "2026-12-17",
-    "assunto": "fix(banco): whatsapp_config_publica e derrubada antes do CREATE (#1740)"
    }
   ],
   "arquivos_mudados_7d": 431,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,23 +203,23 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 19
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 13
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "package-lock.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 9
    },
    {
     "autor": "github-actions[bot]",

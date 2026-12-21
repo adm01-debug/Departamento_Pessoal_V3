@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e808e999d06785ca1a212054af098e82af2c660b` (2026-12-21T11:56:02Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b65d77b20e4cb74b78fa4905f4d0648dc104629c` (2026-12-21T09:33:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -433,18 +433,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37136 nós · 84043 arestas · 3408 comunidades · grafo do commit `e808e999`
+- 37136 nós · 84043 arestas · 3408 comunidades · grafo do commit `b65d77b2`
 - comunidades maiores: useEmpresas (848), lucide-react (579), canonical_schema.sql (502), @tanstack/react-query (493), 20260831_corrected_public.sql (492), cn (439), ref_node_fs (439), react (393), ColaboradorDetalhesPage.tsx (316), vitest (306), contract.ts (284), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (57)
-- docs/qa/05-PROGRESSO.md (45)
-- package.json (18)
-- .github/workflows/ci.yml (13)
+- docs/qa/05-PROGRESSO.md (44)
+- package.json (19)
 - scripts/automation.config.json (13)
-- package-lock.json (11)
+- .github/workflows/ci.yml (12)
+- package-lock.json (12)
 - supabase/functions/external-db-bridge/validation.ts (10)
 - supabase/functions/external-db-bridge/tableCatalog.ts (9)
 - .github/workflows/security.yml (7)
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-21 `b65d77b` chore(deps): bump the minor-patch group with 11 updates (#1811)
 - 2026-12-21 `e808e99` chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)
 - 2026-12-21 `9c3cf2b` feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)
 - 2026-12-21 `492585f` chore: inventario do estado real [auto] (#1804)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `5ddd986` fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)
 - 2026-12-18 `cc9f5ca` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1784)
 - 2026-12-18 `f1a509d` fix(banco): destrava o lote canônico (remove BEGIN;/COMMIT; de 4 migrations) e cria guarda estática (#1781)
-- 2026-12-18 `74cd0f3` feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
