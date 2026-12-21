@@ -1,3 +1,10 @@
+> **RETRATADO em 21/12/2026 — este laudo está errado, não use.**
+> As 21 migrations que a PR #1648 carregava estão aplicadas em produção, e o lote
+> `canonical-migrations.yml` fecha 50/50 versões presentes. Os dois erros de método:
+> `GET /rest/v1/rpc/<nome>` devolve 404 mesmo quando a função existe (PostgREST só aceita
+> `POST`), e funções `RETURNS trigger` não aparecem no OpenAPI. Verificação refeita em
+> [`ESTADO_BANCO_MIGRATIONS_VERIFICADO_2026-12-21.md`](./ESTADO_BANCO_MIGRATIONS_VERIFICADO_2026-12-21.md).
+
 # Laudo de estado do banco — migrations pendentes
 
 Medido em produção (`frjbfeamybqsejlvmqbl`) via PostgREST, com a chave
