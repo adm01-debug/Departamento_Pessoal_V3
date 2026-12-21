@@ -48,7 +48,7 @@ function montar(rotaInicial: string, usarChildOutlet = false) {
           <Route path="/b" element={<PaginaB />} />
         </Route>
       </Routes>
-    </MemoryRouter>,
+    </MemoryRouter>
   );
 }
 
