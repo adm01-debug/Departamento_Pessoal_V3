@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)",
    "docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)",
    "fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)",
    "fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)",
-   "chore(seguranca): gate de CI veda bypass de MFA do E2E em producao (QA-058) (#1818)",
-   "docs(qa): registra a etapa 058 e funde a linha duplicada da 313 no progresso (#1819)"
+   "chore(seguranca): gate de CI veda bypass de MFA do E2E em producao (QA-058) (#1818)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

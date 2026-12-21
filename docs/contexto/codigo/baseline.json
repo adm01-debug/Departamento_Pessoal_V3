@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5faf18c5ce823da0493e3dba626d12dc68babd35",
+  "commit": "18a3e7dc0fdf4242f0d85f027e1879bd488060d5",
   "branch": "main",
-  "data_commit": "2026-12-21T16:05:02-03:00",
+  "data_commit": "2026-12-21T17:33:07-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "18a3e7d",
+    "data": "2026-12-21",
+    "assunto": "chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)"
+   },
    {
     "sha": "5faf18c",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "74cd0f3",
     "data": "2026-12-18",
     "assunto": "feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)"
-   },
-   {
-    "sha": "1373484",
-    "data": "2026-12-17",
-    "assunto": "feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)"
    }
   ],
-  "arquivos_mudados_7d": 396,
+  "arquivos_mudados_7d": 393,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "package.json",

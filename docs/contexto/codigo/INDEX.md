@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5faf18c5ce823da0493e3dba626d12dc68babd35` (2026-12-21T16:05:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18a3e7dc0fdf4242f0d85f027e1879bd488060d5` (2026-12-21T17:33:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -433,14 +433,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37144 nós · 84051 arestas · 3497 comunidades · grafo do commit `5faf18c5`
+- 37144 nós · 84051 arestas · 3497 comunidades · grafo do commit `18a3e7dc`
 - comunidades maiores: react (633), card.tsx (560), ref_node_fs (519), client.ts (502), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (434), cn (415), vitest (342), RecrutamentoPage.tsx (226), utils.ts (222), framer-motion (216)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (57)
-- docs/qa/05-PROGRESSO.md (46)
+- docs/qa/05-PROGRESSO.md (45)
 - package.json (16)
 - scripts/automation.config.json (13)
 - .github/workflows/ci.yml (12)
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-21 `18a3e7d` chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)
 - 2026-12-21 `5faf18c` docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)
 - 2026-12-21 `5e67a7d` fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)
 - 2026-12-21 `dd094bd` fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `492585f` chore: inventario do estado real [auto] (#1804)
 - 2026-12-20 `e1b9a64` fix: evento de férias lia coluna tipo inexistente (#1801)
 - 2026-12-20 `ee7bc23` fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)
-- 2026-12-20 `47678df` fix: testes de FGTS Digital e Saúde do Sistema com relógio fixo (#1799)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
