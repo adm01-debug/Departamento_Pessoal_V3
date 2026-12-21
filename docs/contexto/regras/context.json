@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b65d77b20e4cb74b78fa4905f4d0648dc104629c",
+  "sha": "28ffc91c7d8f0ed96f75df7f3eefb96991e2c565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-21 12:49 UTC",
+  "generated_at": "2026-12-21 13:59 UTC",
   "files_total": 5505,
   "code_files": 4778,
-  "code_lines": 700484
+  "code_lines": 700503
  },
  "version": "1.3.2",
- "facts_hash": "01231c3e901dcfad",
+ "facts_hash": "e23b0a46909ca9fb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -114754,7 +114754,7 @@
   {
    "module": "scripts",
    "files": 335,
-   "lines": 58697,
+   "lines": 58699,
    "tables": [
     "a",
     "anexos",
@@ -116190,7 +116190,7 @@
   {
    "module": "src/schemas",
    "files": 43,
-   "lines": 10615,
+   "lines": 10632,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -314003,7 +314003,7 @@
   },
   "scripts/gen-table-columns.mjs": {
    "path": "scripts/gen-table-columns.mjs",
-   "lines": 84,
+   "lines": 86,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -371789,7 +371789,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4475,
+   "lines": 4492,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -408998,10 +408998,21 @@
   }
  },
  "git": {
-  "sha": "b65d77b20e4cb74b78fa4905f4d0648dc104629c",
+  "sha": "28ffc91c7d8f0ed96f75df7f3eefb96991e2c565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "28ffc91",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)",
+    "files": [
+     "scripts/gen-table-columns.mjs",
+     "src/integrations/supabase/types.ts",
+     "src/schemas/tableColumns.ts"
+    ]
+   },
    {
     "sha": "b65d77b",
     "date": "2026-12-21",
@@ -409599,21 +409610,20 @@
      "supabase/promo-tarefas/promo_eventos_modelo.sql",
      "supabase/promo-tarefas/promo_tarefas_modelo.sql"
     ]
-   },
-   {
-    "sha": "078d091",
-    "date": "2026-12-17",
-    "author": "github-actions[bot]",
-    "subject": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1660)",
-    "files": [
-     "docs/auditoria/estado/WORKFLOWS_STATUS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
     6
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "src/schemas/tableColumns.ts",
+    3
    ],
    [
     "package.json",
@@ -409681,14 +409691,6 @@
    ],
    [
     ".github/workflows/branch-hygiene-audit.yml",
-    2
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    2
-   ],
-   [
-    "src/components/folha/FolhaValidationAlerts.tsx",
     2
    ]
   ]

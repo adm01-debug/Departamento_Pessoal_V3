@@ -2143,7 +2143,7 @@
   {
    "arquivo": "scripts/gen-table-columns.mjs",
    "descricao": "* Gera src/schemas/tableColumns.ts a partir dos tipos do Supabase",
-   "linhas": 84,
+   "linhas": 86,
    "env": [],
    "npm_scripts": [
     "gen:table-columns"

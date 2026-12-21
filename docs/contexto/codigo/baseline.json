@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b65d77b20e4cb74b78fa4905f4d0648dc104629c",
+  "commit": "28ffc91c7d8f0ed96f75df7f3eefb96991e2c565",
   "branch": "main",
-  "data_commit": "2026-12-21T09:33:49-03:00",
+  "data_commit": "2026-12-21T10:53:36-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "28ffc91",
+    "data": "2026-12-21",
+    "assunto": "fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)"
+   },
    {
     "sha": "b65d77b",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "b9fe2a7",
     "data": "2026-12-17",
     "assunto": "fix(migrations): mover v_audit_events_unified para o fim do lote canonico (#1744)"
-   },
-   {
-    "sha": "5db7efd",
-    "data": "2026-12-17",
-    "assunto": "fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)"
    }
   ],
-  "arquivos_mudados_7d": 431,
+  "arquivos_mudados_7d": 432,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
@@ -228,6 +228,14 @@
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/security.yml",
@@ -239,14 +247,6 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5487,
   "arquivos_codigo": 3078,
-  "linhas_codigo": 590535,
+  "linhas_codigo": 590554,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1160,7 +1160,7 @@
   },
   "scripts/gen-table-columns.mjs": {
    "arquivos": 1,
-   "linhas": 84
+   "linhas": 86
   },
   "scripts/generate-audit-pdf.js": {
    "arquivos": 1,
@@ -1372,7 +1372,7 @@
   },
   "src/schemas": {
    "arquivos": 43,
-   "linhas": 10615
+   "linhas": 10632
   },
   "src/services": {
    "arquivos": 250,
@@ -1442,7 +1442,7 @@
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4475
+   "linhas": 4492
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
