@@ -31,7 +31,6 @@ vi.mock('@/services/edgeFunctionsService', () => ({
     }),
     dispararAlertasDP: vi.fn().mockResolvedValue({}),
     processarAgendamentos: vi.fn().mockResolvedValue({ processados: 3 }),
-    sincronizarBitrix: vi.fn().mockResolvedValue({}),
     cache: vi.fn().mockResolvedValue({}),
   },
 }));
