@@ -101,12 +101,20 @@ ba190fa55db7c39ca0ce51677cfd0313176fb86a:.gitleaksignore:generic-api-key:19
 0698372db72195b04d36f64b704e1025e72abe99:SECURITY_AUDIT_REPORT.md:jwt:373
 
 # docs/contexto/codigo/banco.json
+9a0518547f0b2d0ed2c40d9356cf3dea1f50f1b4:docs/contexto/codigo/banco.json:generic-api-key:185
 
 # docs/contexto/codigo/grafo-graphify.json
+97e82c2905f1927b1c6c59525f8ed404d48e6430:docs/contexto/codigo/grafo-graphify.json:generic-api-key:3009
+ae4b8db416de35aeebf0a578a7603665f914459d:docs/contexto/codigo/grafo-graphify.json:generic-api-key:3086
+9a0518547f0b2d0ed2c40d9356cf3dea1f50f1b4:docs/contexto/codigo/grafo-graphify.json:generic-api-key:4521
 
 # docs/contexto/regras/context.json
+9a0518547f0b2d0ed2c40d9356cf3dea1f50f1b4:docs/contexto/regras/context.json:generic-api-key:61349
+9a0518547f0b2d0ed2c40d9356cf3dea1f50f1b4:docs/contexto/regras/context.json:generic-api-key:193454
+907b113be7a3eaa34d40f625ca135e1781798f70:docs/contexto/regras/context.json:generic-api-key:239664
 
 # docs/contexto/supabase/functions/public/encrypt_dados_bancarios__fd4f656189f814cf.sql
+58e2cdc01e9f92fbbda220617e5ea9bae855ab1e:docs/contexto/supabase/functions/public/encrypt_dados_bancarios__fd4f656189f814cf.sql:generic-api-key:28
 
 # inventario/ia/grafo-graphify.json
 0e4f470a9a0cff26f683b4799dfbafb126a042ab:inventario/ia/grafo-graphify.json:generic-api-key:4457
@@ -139,6 +147,7 @@ ca910119674b51a07495f88f471cef567dc7ef35:src/tests/validateBridgeContract.ts:jwt
 
 # supabase/functions/external-db-bridge/access.ts
 ab97dc67d4e7cf501e9a7f9afd0485628fbe8e2a:supabase/functions/external-db-bridge/access.ts:generic-api-key:12
+fd7f3ccee0b64b65613d6fd7a656661b3306a8f3:supabase/functions/external-db-bridge/access.ts:generic-api-key:18
 
 # supabase/functions/external-db-bridge/validation.ts
 ab97dc67d4e7cf501e9a7f9afd0485628fbe8e2a:supabase/functions/external-db-bridge/validation.ts:generic-api-key:139
@@ -148,18 +157,26 @@ ab97dc67d4e7cf501e9a7f9afd0485628fbe8e2a:supabase/functions/external-db-bridge/v
 
 # supabase/migrations/20261013152000_onda4b_vinculo_documentos_lgpd_crypto.sql
 8c644d1ca12f7f9dc92d7cace2df06498dac508f:supabase/migrations/20261013152000_onda4b_vinculo_documentos_lgpd_crypto.sql:generic-api-key:468
+fd7f3ccee0b64b65613d6fd7a656661b3306a8f3:supabase/migrations/20261013152000_onda4b_vinculo_documentos_lgpd_crypto.sql:generic-api-key:473
 
 # supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.sql
 b042714b9233207f69ca7b0c01cac3feabb084ac:supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.sql:generic-api-key:96
+fd7f3ccee0b64b65613d6fd7a656661b3306a8f3:supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.sql:generic-api-key:96
 
 # tmp-acoes-por-etapa/perfil-demo.json
+380e44a31281020f92ae9c24ff551ec15c2f71f2:tmp-acoes-por-etapa/perfil-demo.json:jwt:13
 
 # tmp-alinhamento-animacao/perfil-demo-pos-aprovacao.json
+380e44a31281020f92ae9c24ff551ec15c2f71f2:tmp-alinhamento-animacao/perfil-demo-pos-aprovacao.json:jwt:13
 
 # tmp-encaminhamento-alinhamento/perfil-admin.json
+380e44a31281020f92ae9c24ff551ec15c2f71f2:tmp-encaminhamento-alinhamento/perfil-admin.json:jwt:13
 
 # tmp-encaminhamento-alinhamento/perfil-pos-decisao.json
+380e44a31281020f92ae9c24ff551ec15c2f71f2:tmp-encaminhamento-alinhamento/perfil-pos-decisao.json:jwt:9
 
 # tmp-encaminhamento-automatico/perfil-admin.json
+380e44a31281020f92ae9c24ff551ec15c2f71f2:tmp-encaminhamento-automatico/perfil-admin.json:jwt:13
 
 # tmp-roteiro-demo/estado-demo.json
+380e44a31281020f92ae9c24ff551ec15c2f71f2:tmp-roteiro-demo/estado-demo.json:jwt:25
