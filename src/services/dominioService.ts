@@ -55,7 +55,7 @@ export interface RubricaRow {
 }
 
 // Cache local em memória (para uso no frontend)
-const localCache = new Map<DomainType, { data: unknown; expiresAt: number }>();
+const localCache = new Map<string, { data: unknown; expiresAt: number }>();
 const LOCAL_CACHE_TTL_MS = 60_000; // 1 minuto no frontend
 
 /**
@@ -66,7 +66,7 @@ async function fetchDomainData<T>(type: DomainType, ano?: number): Promise<T[]> 
   const now = Date.now();
   // Faixas de INSS/IRRF existem por exercicio: sem o ano na chave, 2025 e 2026
   // se sobrescreviam no cache local.
-  const chave = ano === undefined ? type : (`${type}:${ano}` as DomainType);
+  const chave = ano === undefined ? type : `${type}:${ano}`;
 
   // Verifica cache local primeiro
   const cached = localCache.get(chave);
@@ -165,7 +165,11 @@ export async function getRubricas(): Promise<RubricaRow[]> {
  */
 export function invalidateDomainCache(type?: DomainType): void {
   if (type) {
-    localCache.delete(type);
+    // Limpa também as chaves por exercício (`inss:2026`): invalidar o tipo
+    // tem que valer para todas as faixas dele, não só para a entrada sem ano.
+    for (const chave of Array.from(localCache.keys())) {
+      if (chave === type || chave.startsWith(`${type}:`)) localCache.delete(chave);
+    }
   } else {
     localCache.clear();
   }
