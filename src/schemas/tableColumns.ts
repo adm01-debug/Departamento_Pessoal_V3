@@ -1888,8 +1888,8 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'tipo_exame',
     'updated_at',
   ],
-  faixas_inss: ['aliquota', 'faixa', 'id', 'teto'],
-  faixas_irrf: ['aliquota', 'deducao', 'faixa', 'id'],
+  faixas_inss: ['aliquota', 'ano', 'faixa', 'id', 'limite', 'teto'],
+  faixas_irrf: ['aliquota', 'ano', 'deducao', 'faixa', 'id', 'limite'],
   faltas: [
     'aprovado_em',
     'aprovado_por',
