@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, useReducedMotion, type Transition, type Variants } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
-import { type ReactNode, useState, useMemo } from 'react';
+import { Outlet, useLocation, useOutlet } from 'react-router-dom';
+import { isValidElement, type ReactNode, useState, useMemo, useRef } from 'react';
 
 /**
  * Sistema de transições de página avançadas.
@@ -126,7 +126,12 @@ function getRouteIndex(path: string): number {
 }
 
 interface PageTransitionProps {
-  children: ReactNode;
+  /**
+   * Conteudo a animar. Sem `children`, a transicao resolve a rota ativa
+   * (`useOutlet`) FORA do `<motion.div key={location.key}>` — ver o
+   * comentario de `conteudo` em `PageTransition`.
+   */
+  children?: ReactNode;
   /** Sobrescreve a configuração padrão e a do mapeamento de rota. */
   config?: PageTransitionConfig;
 }
@@ -170,6 +175,21 @@ export function PageTransition({ children, config }: PageTransitionProps) {
     duration: resolved.duration,
   };
 
+  // O Outlet tem de ser resolvido AQUI, que fica FORA da chave de presenca.
+  // Resolvido dentro do `<AnimatePresence>` (ex.: `<PageTransition><Outlet /></PageTransition>`),
+  // o filho que esta SAINDO resolve para a rota NOVA: a tela antiga redesenhava
+  // a pagina nova e as duas copias conviviam no DOM durante a saida (0.35 s).
+  // Foi o que derrubou o E2E `colaborador-trabalho-timeline` na main em 21/12 —
+  // dois botoes "Carreira", dois tabpanels, `registrar_auditoria` e consultas
+  // em dobro. Aqui cada filho guarda a rota de QUANDO ele foi montado.
+  const outlet = useOutlet();
+  const elementos = useRef(new Map<string, ReactNode>());
+  // `<PageTransition><Outlet /></PageTransition>` (como o MainLayout fazia) e
+  // o mesmo bug com outra roupa: o elemento `<Outlet />` guardado resolve
+  // dinamicamente para a rota atual. Normaliza para o outlet ja resolvido.
+  const conteudo = isValidElement(children) && children.type === Outlet ? outlet : (children ?? outlet);
+  elementos.current.set(location.key, conteudo);
+
   return (
     <AnimatePresence mode="popLayout" initial={false}>
       <motion.div
@@ -182,7 +202,7 @@ export function PageTransition({ children, config }: PageTransitionProps) {
         className="flex-1 w-full"
         style={{ willChange: 'transform, opacity', transformOrigin: 'center center' }}
       >
-        {children}
+        {elementos.current.get(location.key)}
       </motion.div>
     </AnimatePresence>
   );
