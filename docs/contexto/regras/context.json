@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "828d71ac371b2a0d0b586d28377afb135467a986",
+  "sha": "dd094bda8edabf97c63a0beea72dd6804c412213",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-21 16:29 UTC",
+  "generated_at": "2026-12-21 18:25 UTC",
   "files_total": 5505,
   "code_files": 4778,
   "code_lines": 700579
@@ -409024,10 +409024,19 @@
   }
  },
  "git": {
-  "sha": "828d71ac371b2a0d0b586d28377afb135467a986",
+  "sha": "dd094bda8edabf97c63a0beea72dd6804c412213",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "dd094bd",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)",
+    "files": [
+     "e2e/authenticated/colaborador-trabalho-timeline.spec.ts"
+    ]
+   },
    {
     "sha": "828d71a",
     "date": "2026-12-21",
@@ -409521,16 +409530,6 @@
      "supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql",
      "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.sql",
      "supabase/migrations/20261216093000_v_audit_events_unified_no_fim_do_lote.verify.sql"
-    ]
-   },
-   {
-    "sha": "5db7efd",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): remoção de policies por predicado, não por nome com encoding quebrado (#1741)",
-    "files": [
-     "supabase/migrations/20261216090000_fila_processamento_rls_por_empresa.sql",
-     "supabase/migrations/20261216091000_query_telemetry_rls_admin_da_empresa.sql"
     ]
    }
   ],

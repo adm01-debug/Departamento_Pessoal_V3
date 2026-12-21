@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "828d71ac371b2a0d0b586d28377afb135467a986",
+  "commit": "dd094bda8edabf97c63a0beea72dd6804c412213",
   "branch": "main",
-  "data_commit": "2026-12-21T16:03:38Z",
+  "data_commit": "2026-12-21T14:10:31-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dd094bd",
+    "data": "2026-12-21",
+    "assunto": "fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)"
+   },
    {
     "sha": "828d71a",
     "data": "2026-12-21",
@@ -126,18 +131,13 @@
     "sha": "f414d2e",
     "data": "2026-12-17",
     "assunto": "chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)"
-   },
-   {
-    "sha": "2f26d7c",
-    "data": "2026-12-17",
-    "assunto": "fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)"
    }
   ],
   "arquivos_mudados_7d": 432,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 407
+    "mudancas": 405
    },
    {
     "pasta": "src/services/__tests__",
@@ -168,12 +168,12 @@
     "mudancas": 79
    },
    {
-    "pasta": "src/components/ponto",
+    "pasta": "src/components/recrutamento",
     "mudancas": 78
    },
    {
-    "pasta": "src/components/recrutamento",
-    "mudancas": 78
+    "pasta": "src/components/ponto",
+    "mudancas": 77
    },
    {
     "pasta": "src/components/treinamentos",
