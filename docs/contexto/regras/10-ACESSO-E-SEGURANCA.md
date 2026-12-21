@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `492585fb6a` · branch `main` · 2026-12-21 11:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c3cf2bbeb` · branch `main` · 2026-12-21 11:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 514 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 513 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -462,7 +462,6 @@
 - `supabase/functions/rateLimit/index.ts`
 - `supabase/functions/reabrir-folha/index.ts`
 - `supabase/functions/relatorio/index.ts`
-- `supabase/functions/sincronizar-bitrix/index.ts`
 - `supabase/functions/tabelas-dominio/index.ts`
 - `supabase/functions/training-image-dispatch/index.ts`
 - `supabase/functions/training-image-generate/index.ts`
@@ -472,7 +471,8 @@
 - `supabase/functions/whatsapp-send/index.ts`
 - `supabase/functions/zapp-sync-identidades/index.ts`
 - `supabase/migrations/20260509173546_411fcf1e-69c1-4ac2-9387-383ecdff070d.sql`
-- … +364 (lista completa em `context.json`)
+- `supabase/migrations/20260522142107_56c6019a-7267-4762-abea-bc88fb67baac.sql`
+- … +363 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

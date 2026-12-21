@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "492585fb6ada612c60d229611315acca6e50f760",
+  "commit": "9c3cf2bbeb9391b8f5bdf11c28b170a62e5775b4",
   "branch": "main",
-  "data_commit": "2026-12-21T10:37:12Z",
+  "data_commit": "2026-12-21T08:35:02-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9c3cf2b",
+    "data": "2026-12-21",
+    "assunto": "feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)"
+   },
    {
     "sha": "492585f",
     "data": "2026-12-21",
@@ -126,22 +131,17 @@
     "sha": "32cf2b0",
     "data": "2026-12-17",
     "assunto": "fix(banco): view colaboradores_publicos usa departamento, nao departamento_id (#1735)"
-   },
-   {
-    "sha": "408c098",
-    "data": "2026-12-17",
-    "assunto": "fix(banco): migrations do lote nao abrem transacao propria (#1732)"
    }
   ],
-  "arquivos_mudados_7d": 413,
+  "arquivos_mudados_7d": 431,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 405
+    "mudancas": 407
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 131
+    "mudancas": 134
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/security.yml",
@@ -247,6 +247,10 @@
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 7
    },
    {
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "scripts/audit-security-config.mjs",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5486,
+  "arquivos_total": 5487,
   "arquivos_codigo": 3078,
-  "linhas_codigo": 591184,
+  "linhas_codigo": 590535,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1334,
-   "linhas": 256951
+   "linhas": 256634
   },
   "src/constants": {
    "arquivos": 11,
@@ -1352,7 +1352,7 @@
   },
   "src/lib": {
    "arquivos": 49,
-   "linhas": 4786
+   "linhas": 4785
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65676
+   "linhas": 65660
   },
   "src/providers": {
    "arquivos": 6,
@@ -1376,7 +1376,7 @@
   },
   "src/services": {
    "arquivos": 250,
-   "linhas": 52291
+   "linhas": 52200
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 353,
-   "linhas": 45462
+   "linhas": 45238
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1517,10 +1517,6 @@
    "linhas": 1057
   },
   {
-   "arquivo": "src/components/integracoes/ConfigPanels.tsx",
-   "linhas": 1056
-  },
-  {
    "arquivo": "src/components/avaliacao/nineBoxConsolidacao.ts",
    "linhas": 1044
   },
@@ -1535,6 +1531,10 @@
   {
    "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
    "linhas": 1013
+  },
+  {
+   "arquivo": "scripts/graphify-local.mjs",
+   "linhas": 997
   }
  ],
  "qualidade": {
@@ -1765,6 +1765,7 @@
    "metabase-embed",
    "process-document-ocr",
    "relatorio",
+   "sincronizar-bitrix",
    "training-image-dispatch",
    "training-image-generate"
   ],

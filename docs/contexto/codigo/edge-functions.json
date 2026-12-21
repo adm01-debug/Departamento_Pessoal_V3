@@ -2195,7 +2195,7 @@
    "nome": "integracao",
    "entrada": "supabase/functions/integracao/index.ts",
    "arquivos": 3,
-   "linhas": 208,
+   "linhas": 209,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2904,48 +2904,26 @@
    "nome": "sincronizar-bitrix",
    "entrada": "supabase/functions/sincronizar-bitrix/index.ts",
    "arquivos": 3,
-   "linhas": 328,
+   "linhas": 103,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
-   "tabelas": [
-    "audit_log",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
-    "cargos",
-    "colaboradores",
-    "departamentos"
-   ],
-   "rpcs": [
-    "is_admin"
-   ],
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "authz.ts",
     "contract.ts",
-    "csrf.ts",
-    "rateLimit.ts",
-    "safe-fetch.ts",
-    "sanitize.ts",
-    "sentry.ts",
-    "ssrf-guard.ts"
+    "csrf.ts"
    ],
-   "chamada_pelo_front": [
-    "src/components/integracoes/ConfigPanels.tsx",
-    "src/services/edgeFunctionsService.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {

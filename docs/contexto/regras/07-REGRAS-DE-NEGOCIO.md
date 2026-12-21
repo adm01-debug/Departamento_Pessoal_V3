@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `492585fb6a` · branch `main` · 2026-12-21 11:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c3cf2bbeb` · branch `main` · 2026-12-21 11:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2618,7 +2618,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/integracao/index.ts`, z.discriminatedUnion):
   ```ts
-  'action', [ z.object({ action: z.literal('ping'), empresaId: z.string().uuid(), }), z.object({ action: z.literal('sync'), empresaId: z.string().uuid(), provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']), payload: z.record(z.unknown()).optional(), }), z.object({ action: z.literal('status'), empresaId: z.string().uuid(), provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']).optional(), }), ]
+  'action', [ z.object({ action: z.literal('ping'), empresaId: z.string().uuid(), }), z.object({ action: z.literal('sync'), empresaId: z.string().uuid(), provider: z.enum(['esocial', 'resend', 'webhook_generic']), payload: z.record(z.unknown()).optional(), }), z.object({ action: z.literal('status'), empresaId: z.string().uuid(), provider: z.enum(['esocial', 'resend', 'webhook_generic']).optional(), }), ]
   ```
 - **CorpoSchema** (`supabase/functions/manutencao-observabilidade/index.ts`, z.discriminatedUnion):
   ```ts
@@ -2666,10 +2666,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **BodySchema** (`supabase/functions/relatorio/index.ts`, z.discriminatedUnion):
   ```ts
   'tipo', [ z.object({ tipo: z.literal('folha'), ...CommonFilter, competencia: Competencia, }).strict(), z.object({ tipo: z.literal('ponto'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, colaboradorId: z.string().uuid().optional(), }).strict(), z.object({ tipo: z.literal('ferias'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, }).strict(), z.object({ tipo: z.literal('colaboradores'), ...CommonFilter, status: z.enum(['ativo', 'inativo', 'ferias', 'afastado', 'todos']).default('ativo'), }).strict(), z.object({ tipo: z.literal('auditoria'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, entidade: z.string().regex(/^[a-z_][a-z0-9_]{1,60}$/i).optional(), }).strict(), ]
-  ```
-- **BodySchema** (`supabase/functions/sincronizar-bitrix/index.ts`, z.object):
-  ```ts
-  { action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string({ required_error: 'EMPRESA_OBRIGATORIA' }).uuid({ message: 'EMPRESA_OBRIGATORIA' }), }
   ```
 - **BodySchema** (`supabase/functions/upload-certificado/index.ts`, z.object):
   ```ts
@@ -2775,7 +2771,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `whatif-beneficios-mensais-r` | type=number | `src/components/folha/SimuladorWhatIf.tsx` |
 | `he-data` | type=date | `src/components/horas-extras/NovaSolicitacaoDialog.tsx` |
 | `he-horas` | type=number, step=0.5, min=0.5, max=HORAS_MAXIMAS_POR_DIA | `src/components/horas-extras/NovaSolicitacaoDialog.tsx` |
-| `integracoes-intervalo-minutos` | min, type=number | `src/components/integracoes/ConfigPanels.tsx` |
 | `webhook-secret` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
 | `whatsapp-api-key` | readOnly, disabled | `src/components/integracoes/ConfigPanels.tsx` |
 | `whatsapp-api-key` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
@@ -5449,7 +5444,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DIAS_ALERTA_ETAPA` | `21` | `src/components/recrutamento/analyticsComum.ts` |
 | `DIAS_ALERTA_VAGA` | `15` | `src/components/recrutamento/analyticsComum.ts` |
 | `DIA_MS` | `24` | `src/components/recrutamento/analyticsComum.ts` |
-| … +475 linhas — lista completa em `context.json` | | |
+| … +476 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5812,9 +5807,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1 | `src/services/vinculoService.ts` |
 | 50 | `src/services/webhookService.ts` |
 | 1 | `src/services/workflowService.ts` |
-| 1 | `src/services/tabelas/adminService.ts` |
 | 100 | `src/services/tabelas/adminService.ts` |
-| 50 | `src/services/tabelas/adminService.ts` |
 | 1 | `src/services/tabelas/rhService.ts` |
 | 1 | `supabase/functions/adiantamento-salarial/index.ts` |
 | 100 | `supabase/functions/admin-usuarios/index.ts` |
@@ -5844,7 +5837,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1 | `supabase/functions/processar-ponto/index.ts` |
 | 1 | `supabase/functions/processar-ponto-offline/index.ts` |
 | 1 | `supabase/functions/reabrir-folha/index.ts` |
-| 1 | `supabase/functions/sincronizar-bitrix/index.ts` |
 | 1 | `supabase/functions/upload-certificado/duplicata.ts` |
 | 1 | `supabase/functions/whatsapp-send/index.ts` |
 
@@ -6124,11 +6116,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Arquivo de remessa ainda não disponível | `src/components/integracoes/ConfigPanels.tsx` |
 | Erro ao salvar configuração | `src/components/integracoes/ConfigPanels.tsx` |
 | Preencha código do banco, agência, conta, dígito da conta e convênio. | `src/components/integracoes/ConfigPanels.tsx` |
-| Selecione uma empresa para sincronizar. | `src/components/integracoes/ConfigPanels.tsx` |
 | Sincronizacao parcial: ${r.falhas.slice(0, 2).join( | `src/components/integracoes/ConfigPanels.tsx` |
-| URL do webhook deve usar https. | `src/components/integracoes/ConfigPanels.tsx` |
-| URL do webhook inválida. | `src/components/integracoes/ConfigPanels.tsx` |
-| URL do webhook não pode apontar para host local. | `src/components/integracoes/ConfigPanels.tsx` |
 |  className= | `src/components/lgpd/RetencaoLogsPanel.tsx` |
 | Nada para exportar neste filtro. | `src/components/lgpd/TrilhaAcessoPiiTab.tsx` |
 | ; import { Copy, Check, ShieldCheck, Loader2 } from  | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
@@ -6152,7 +6140,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PINs não conferem | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
 | Divergência: batidas na assinatura ${v.total_batidas_original ??  | `src/components/ponto/EspelhosAssinadosPanel.tsx` |
 | >             {erro}             <Button size= | `src/components/ponto/EspelhosPapelPanel.tsx` |
-| … +930 linhas — lista completa em `context.json` | |
+| Data inicial não pode ser posterior à final | `src/components/ponto/GerarAEJDialog.tsx` |
+| Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
+| Informe o período completo | `src/components/ponto/GerarAEJDialog.tsx` |
+| Selecione uma empresa | `src/components/ponto/GerarAEJDialog.tsx` |
+| … +923 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6240,7 +6232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13139 testes em 1157 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13133 testes em 1157 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6265,7 +6257,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 55 | o registro tem os 40 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/hooks/__tests__/useTabelasReferencia.test.ts` | 54 | useNacionalidades · calls listarNacionalidades · useTiposDesligamento · calls listarTiposDesligamento and returns data … |
 | `src/services/__tests__/feriasService.test.ts` | 54 | feriasService.listSolicitacoes · returns data and count from supabase · returns empty data when supabase returns null · filters by empresa_id when provided … |
-| `src/components/__tests__/InlineTabs.test.tsx` | 51 | PreferenciasTab · renders Preferências de Interface title · renders Modo Escuro switch label · renders Salvar Alterações button … |
+| `src/components/__tests__/InlineTabs.test.tsx` | 49 | PreferenciasTab · renders Preferências de Interface title · renders Modo Escuro switch label · renders Salvar Alterações button … |
 | `src/components/__tests__/NineBoxConsolidacao.test.tsx` | 48 | consolidação — escala e validação das notas · aceita apenas notas dentro da escala 1–5 e isola o resto · nota fora da escala não classifica e é contada como problema de dado · consolidação — cenários de avaliação por colaborador … |
 | `src/components/__tests__/OrganogramaNode.test.tsx` | 48 | OrganogramaNode · renders department name · shows colaborador count · pluralizes colaborador count correctly … |
 | `src/components/horas-extras/__tests__/horasExtrasComum.test.ts` | 45 | horasExtrasComum — horas · formata horas decimais como h/min (2.5 → 2h30) · aceita string com vírgula (o formulário digita 3,5) · devolve travessão para valor ausente ou inválido … |
@@ -6379,7 +6371,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/contratacaoService.test.ts` | 21 | contratacaoService.validarDocumento · updates admissao document status and logs audit · sets document flag false when status is rejeitado · preserva as chaves existentes do metadata ao gravar observacao … |
 | `src/services/__tests__/notificacoesService.test.ts` | 21 | criarNotificacao · calls supabase.auth.getUser to get current user · inserts notification with provided fields · uses current user id when payload.user_id is not provided … |
 | `src/services/__tests__/onboardingJornadaService.test.ts` | 21 | listarKits · filtra por empresa_id e por ativo quando não inclui inativos · mantém o recorte de empresa e dispensa o filtro de ativo no modo gerenciador · normaliza  … |
-| `src/services/tabelas/__tests__/adminService.test.ts` | 21 | logEnvioRelatoriosService · listar queries log_envio_relatorios · listar with empresaId filters via relatorios_agendados first · listar with empresaId returns [] when the empresa has no agendamentos … |
 | `scripts/tests/inventario-banco.test.mjs` | 20 | banco.sql tem as secoes esperadas e cada uma devolve a coluna j · banco.sql so le: nenhum comando de escrita e nada do command do cron · banco.sql: nome de tabela entra escapado na regex de citada_no_banco · banco.sql: count(*) exato so sem RLS no caminho (tabela sem RLS ou papel que ignora RLS) … |
 | `src/calculators/__tests__/impostos.test.ts` | 20 | calcularINSS · returns 0 for salary of 0 · returns 0 for negative salary · returns 0 for NaN … |
 | `src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx` | 20 | DesligamentoDetailSheet — parâmetros do cálculo da rescisão · a tela oferece os parâmetros que o motor aceita · manda ao motor os parâmetros escolhidos na tela, não defaults fixos · o payload carrega TODOS os campos do motor, inclusive os das modalidades … |
@@ -6441,6 +6432,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/automacaoService.test.ts` | 17 | automacaoService.notificarAniversariantes · does nothing when no aniversariantes found · creates notification for each aniversariante · sends WhatsApp message when colaborador has telefone … |
 | `src/services/__tests__/avaliacaoAprovacaoService.test.ts` | 17 | avaliação — RPCs reais de aprovação do gestor · enviar: chama  · enviar: recusa identificador fictício ANTES da rede · aprovar: envia decisão + justificativa + idempotência para a RPC … |
 | `src/services/__tests__/espelhosAssinadosService.test.ts` | 17 | espelhosAssinadosService · lista os espelhos da empresa, mais recentes primeiro · propaga erro de leitura em vez de devolver lista vazia · busca revogações só dos espelhos informados … |
+| `src/services/tabelas/__tests__/adminService.test.ts` | 17 | logEnvioRelatoriosService · listar queries log_envio_relatorios · listar with empresaId filters via relatorios_agendados first · listar with empresaId returns [] when the empresa has no agendamentos … |
 | `src/services/tabelas/__tests__/documentosService.test.ts` | 17 | documentoTemplatesService · listar queries documento_templates · listar returns [] when data is null · criar calls insert on documento_templates … |
 | `src/utils/__tests__/cursorPagination.test.ts` | 17 | cursorPagination · encodeCursor/decodeCursor round-trip · round-trip: ${c.column}=${c.value} · numeric value is preserved as number … |
 | `src/utils/__tests__/dateLocal.test.ts` | 17 | dateLocal · formata YYYY-MM-DD com zero-padding no fuso local · não sofre shift de UTC quando a hora local é próxima da meia-noite · retorna string vazia para entrada inválida (contrato defensivo) … |
@@ -6571,7 +6563,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 |---|---|
 | `invoke(` | `src/components/folha/DistribuirHoleritesButton.tsx` |
 | `invoke(` | `src/components/folha/MetricasFolhaDashboard.tsx` |
-| `invoke(` | `src/components/integracoes/ConfigPanels.tsx` |
 | `invoke(` | `src/components/ponto/GerarAEJDialog.tsx` |
 | `invoke(` | `src/components/ponto/GerarAFDDialog.tsx` |
 | `invoke(` | `src/components/ponto/ImportarAFDTDialog.tsx` |
@@ -6921,4 +6912,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | exclusões) e PRESERVA a trilha — é o "reinicializar apenas os dados alterados | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * CANCELADO É SOMENTE LEITURA. A edição demonstrativa não pode “reabrir por | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1540 linhas — lista completa em `context.json` | |
+| … +1534 linhas — lista completa em `context.json` | |

@@ -5042,22 +5042,19 @@
   {
    "arquivo": "src/components/integracoes/ConfigPanels.tsx",
    "exports": [
-    "Bitrix24ConfigPanel",
     "CnabConfigPanel",
     "WebhookConfigPanel",
     "WhatsAppConfigPanel"
    ],
    "export_default": null,
-   "linhas": 1056,
+   "linhas": 811,
    "dominio": "components/integracoes",
    "hooks_locais": [
     "useAuth",
     "useEmpresas"
    ],
    "tabelas": [],
-   "edges": [
-    "sincronizar-bitrix"
-   ],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -7910,7 +7907,7 @@
     "WebhooksLogsTab"
    ],
    "export_default": null,
-   "linhas": 834,
+   "linhas": 822,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAuth",
@@ -8008,7 +8005,7 @@
     "SystemHealthTab"
    ],
    "export_default": null,
-   "linhas": 380,
+   "linhas": 344,
    "dominio": "components/settings",
    "hooks_locais": [
     "useEmpresaStore"
@@ -10389,7 +10386,7 @@
     "AdminDiagnosticoMigracaoPage"
    ],
    "export_default": "AdminDiagnosticoMigracaoPage",
-   "linhas": 418,
+   "linhas": 415,
    "dominio": "pages",
    "hooks_locais": [
     "useOnMount",
@@ -11648,7 +11645,7 @@
     "IntegracoesPage"
    ],
    "export_default": "IntegracoesPage",
-   "linhas": 297,
+   "linhas": 284,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

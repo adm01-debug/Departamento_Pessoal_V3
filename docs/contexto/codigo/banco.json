@@ -6731,8 +6731,7 @@
     "integracao",
     "notificacao",
     "reabrir-folha",
-    "relatorio",
-    "sincronizar-bitrix"
+    "relatorio"
    ],
    "triggers": [
     "detect_status_anomaly",
@@ -10695,13 +10694,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
-   "usada_em_edges": [
-    "sincronizar-bitrix"
-   ],
+   "usada_no_front": 0,
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "bitrix24_sync_logs": {
    "colunas": {
@@ -10818,13 +10815,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
-   "usada_em_edges": [
-    "sincronizar-bitrix"
-   ],
+   "usada_no_front": 0,
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "blocked_ips": {
    "colunas": {
@@ -11910,9 +11905,7 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [
-    "sincronizar-bitrix"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "tr_increment_version_cargos"
    ],
@@ -16067,7 +16060,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "relatorio",
-    "sincronizar-bitrix",
     "validar-biometria",
     "whatsapp-send",
     "zapp-sync-identidades"
@@ -21421,9 +21413,7 @@
     "so_no_types": []
    },
    "usada_no_front": 2,
-   "usada_em_edges": [
-    "sincronizar-bitrix"
-   ],
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -67433,7 +67423,7 @@
   {
    "nome": "is_admin",
    "definida": true,
-   "usada_em": 12
+   "usada_em": 11
   },
   {
    "nome": "listar_auditoria",

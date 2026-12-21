@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "492585fb6ada612c60d229611315acca6e50f760",
+  "sha": "9c3cf2bbeb9391b8f5bdf11c28b170a62e5775b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-21 11:15 UTC",
-  "files_total": 5504,
+  "generated_at": "2026-12-21 11:39 UTC",
+  "files_total": 5505,
   "code_files": 4778,
-  "code_lines": 701133
+  "code_lines": 700484
  },
  "version": "1.3.2",
- "facts_hash": "b3808d928e3d4a55",
+ "facts_hash": "ba2e190107f2094a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -99153,8 +99153,6 @@
      "beneficiarios_seguro",
      "beneficios",
      "beneficios_colaborador",
-     "bitrix24_config",
-     "bitrix24_sync_logs",
      "campos_customizados",
      "canal_etica",
      "catalogo_cursos",
@@ -99466,8 +99464,6 @@
      "beneficiarios_seguro",
      "beneficios",
      "beneficios_colaborador",
-     "bitrix24_config",
-     "bitrix24_sync_logs",
      "canal_etica",
      "catalogo_cursos",
      "certificados_digitais",
@@ -100174,8 +100170,6 @@
      "beneficios",
      "beneficios_colaborador",
      "beneficios_colaboradores",
-     "bitrix24_config",
-     "bitrix24_sync_logs",
      "canal_etica",
      "catalogo_cursos",
      "ciclos_avaliacao",
@@ -101382,8 +101376,6 @@
     "file": "src/pages/ColaboradoresPage.tsx",
     "component": "ColaboradoresPage",
     "tables_transitive": [
-     "bitrix24_config",
-     "bitrix24_sync_logs",
      "empresas",
      "log_envio_relatorios",
      "push_subscriptions",
@@ -101609,18 +101601,14 @@
      "admissao_tokens",
      "admissoes",
      "afastamentos",
-     "ajustes_ponto",
      "anotacoes_colaborador",
      "asos",
      "banco_horas",
      "banco_horas_config",
      "batidas_ponto",
      "beneficiarios_plano",
-     "beneficiarios_seguro",
      "beneficios",
      "beneficios_colaborador",
-     "bitrix24_config",
-     "bitrix24_sync_logs",
      "blocked_ips",
      "campos_customizados",
      "catalogo_cursos",
@@ -101628,7 +101616,6 @@
      "certificados_digitais",
      "ciclos_avaliacao",
      "cid10",
-     "colaborador_beneficios",
      "colaboradores",
      "comissao_percentual_autorizados",
      "comissao_percentual_historico",
@@ -101647,21 +101634,15 @@
      "deficiencias",
      "dependentes",
      "dependentes_beneficios",
-     "documento_templates",
      "documentos",
-     "documentos_admissao",
      "documentos_afastamento",
-     "documentos_assinatura",
-     "documentos_colaborador",
      "documentos_pessoais_arquivos",
      "empresas",
      "epis",
      "epis_entregas",
      "esocial_eventos",
-     "esocial_lotes",
      "esocial_transmissao_logs",
      "etnias",
-     "eventos_variaveis",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -101683,9 +101664,7 @@
      "inscricoes_cursos",
      "integracoes",
      "jornadas_horarios",
-     "lancamentos_folha",
      "linhas_transporte",
-     "log_envio_relatorios",
      "logs_integracoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -101712,10 +101691,6 @@
      "push_subscriptions",
      "recargas_vale",
      "registros_ponto",
-     "relatorios_agendados",
-     "rubricas_folha",
-     "saved_filters",
-     "seguros_colaboradores",
      "solicitacoes_hora_extra",
      "sst_cat",
      "sst_exposicao_riscos",
@@ -101735,23 +101710,7 @@
      "v_colaboradores_pii_projetada",
      "valores_campos_customizados",
      "versao_banco",
-     "vw_alertas_compensacao",
-     "vw_alertas_rh",
-     "vw_banco_horas_saldo",
-     "vw_batidas_dia",
-     "vw_batidas_resumo",
-     "vw_cadastro_incompleto",
-     "vw_colaboradores_completo",
-     "vw_dashboard_time",
-     "vw_faltas_mensal",
      "vw_feedbacks_360_versao",
-     "vw_ferias_resumo",
-     "vw_folha_ponto_mensal",
-     "vw_kpi_absenteismo",
-     "vw_kpi_beneficios_custo",
-     "vw_kpi_ponto_resumo",
-     "vw_kpi_turnover",
-     "vw_saldo_compensacao_mensal",
      "webhook_logs",
      "webhooks_config",
      "webhooks_logs",
@@ -101809,7 +101768,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 221
+    "deps_count": 213
    },
    {
     "path": "",
@@ -104900,66 +104859,19 @@
     "file": "src/pages/IntegracoesPage.tsx",
     "component": "IntegracoesPage",
     "tables_transitive": [
-     "ajustes_ponto",
-     "beneficiarios_plano",
-     "beneficiarios_seguro",
-     "bitrix24_config",
-     "bitrix24_sync_logs",
      "cnab_configuracoes",
      "cnab_remessas",
-     "colaborador_beneficios",
-     "config_afastamentos",
-     "documento_templates",
-     "documentos_admissao",
-     "documentos_afastamento",
-     "documentos_assinatura",
-     "documentos_colaborador",
      "empresas",
-     "esocial_lotes",
-     "eventos_variaveis",
      "ferias",
-     "ferias_solicitacoes",
-     "historico_cargo",
-     "historico_ferias",
-     "lancamentos_folha",
-     "linhas_transporte",
-     "log_envio_relatorios",
      "notificacoes",
-     "notificacoes_admissao",
-     "onboarding_colaborador",
-     "onboarding_tarefas",
-     "onboarding_template_tarefas",
-     "onboarding_templates",
      "periodos_aquisitivos",
-     "periodos_ponto",
      "ponto_rep_dispositivos",
      "ponto_rep_funcionarios",
      "ponto_rep_justificativas",
      "ponto_rep_lotes",
      "push_subscriptions",
-     "relatorios_agendados",
-     "rubricas_folha",
-     "saved_filters",
-     "seguros_colaboradores",
-     "treinamento_participantes",
      "v_colaboradores_pii_projetada",
      "versao_banco",
-     "vw_alertas_compensacao",
-     "vw_alertas_rh",
-     "vw_banco_horas_saldo",
-     "vw_batidas_dia",
-     "vw_batidas_resumo",
-     "vw_cadastro_incompleto",
-     "vw_colaboradores_completo",
-     "vw_dashboard_time",
-     "vw_faltas_mensal",
-     "vw_ferias_resumo",
-     "vw_folha_ponto_mensal",
-     "vw_kpi_absenteismo",
-     "vw_kpi_beneficios_custo",
-     "vw_kpi_ponto_resumo",
-     "vw_kpi_turnover",
-     "vw_saldo_compensacao_mensal",
      "webhooks_config",
      "webhooks_logs",
      "whatsapp_config",
@@ -104969,7 +104881,6 @@
     "invokes_transitive": [
      "calcular-folha",
      "metricas",
-     "sincronizar-bitrix",
      "webpush-key",
      "whatsapp-config",
      "whatsapp-send",
@@ -104990,7 +104901,7 @@
      "vincular_funcionario_relogio",
      "whatsapp_config_publica"
     ],
-    "deps_count": 114
+    "deps_count": 105
    },
    {
     "path": "",
@@ -106712,8 +106623,6 @@
      "beneficiarios_seguro",
      "beneficios",
      "beneficios_colaborador",
-     "bitrix24_config",
-     "bitrix24_sync_logs",
      "campos_customizados",
      "canal_etica",
      "catalogo_cursos",
@@ -108341,8 +108250,6 @@
      "beneficiarios_seguro",
      "beneficios",
      "beneficios_colaborador",
-     "bitrix24_config",
-     "bitrix24_sync_logs",
      "campos_customizados",
      "canal_etica",
      "catalogo_cursos",
@@ -111663,25 +111570,12 @@
      "OPTIONS"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [
-     "audit_log",
-     "bitrix24_config",
-     "bitrix24_sync_logs",
-     "cargos",
-     "colaboradores",
-     "departamentos"
-    ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "tables": [],
+    "env": [],
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Bitrix API error: ${resp.status}"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -115199,7 +115093,7 @@
   {
    "module": "src/components",
    "files": 1334,
-   "lines": 256951,
+   "lines": 256634,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -115826,12 +115720,12 @@
   {
    "module": "src/lib",
    "files": 49,
-   "lines": 4786,
+   "lines": 4785,
    "tables": [],
    "exports": [
     "avatarTons.ts: TONS_AVATAR, tomDoAvatar",
     "bankBrand.ts: BankBrand, BANK_CATALOG, resolveBankBrand",
-    "circuitBreaker.ts: CircuitState, CircuitBreaker, bitrixBreaker, resendBreaker, genericBreaker",
+    "circuitBreaker.ts: CircuitState, CircuitBreaker, resendBreaker, genericBreaker",
     "csrf.ts: CSRF_COOKIE_NAME, CSRF_HEADER_NAME, getCsrfToken, csrfHeaders",
     "cursor.ts: CursorParams, CursorResult, encodeCursor, parseCursor, buildCursorQuery, extractNextCursor",
     "detectorReactDuplicado.ts: ModuloReactCarregado, AnaliseModulosReact, RelatorioReact, nomeDoModuloReact, analisarModulosReact, montarRelatorio",
@@ -116004,7 +115898,7 @@
   {
    "module": "src/pages",
    "files": 192,
-   "lines": 65676,
+   "lines": 65660,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -116399,7 +116293,7 @@
   {
    "module": "src/services",
    "files": 250,
-   "lines": 52291,
+   "lines": 52200,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -116419,8 +116313,6 @@
     "beneficiarios_seguro",
     "beneficios",
     "beneficios_colaborador",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "blocked_ips",
     "campos_customizados",
     "canal_etica",
@@ -117115,7 +117007,7 @@
   {
    "module": "supabase/functions",
    "files": 353,
-   "lines": 45462,
+   "lines": 45238,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -117134,10 +117026,7 @@
     "banco_horas_config",
     "batidas_ponto",
     "beneficios_colaborador",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "blocked_ips",
-    "cargos",
     "catalogo_cursos",
     "certificados_digitais",
     "cnab_itens",
@@ -117150,7 +117039,6 @@
     "contratos_gerados",
     "convenios",
     "dctfweb_declaracoes",
-    "departamentos",
     "dependentes",
     "desligamentos",
     "documentos",
@@ -117804,7 +117692,6 @@
      "supabase/functions/notificacao/index.ts",
      "supabase/functions/reabrir-folha/index.ts",
      "supabase/functions/relatorio/index.ts",
-     "supabase/functions/sincronizar-bitrix/index.ts",
      "supabase/tests/migration_consistency.test.ts"
     ],
     "upsert": [
@@ -117990,26 +117877,6 @@
      "src/components/beneficios/AdesoesBeneficioDialog.tsx"
     ]
    },
-   "bitrix24_config": {
-    "select": [
-     "src/services/tabelas/adminService.ts",
-     "supabase/functions/sincronizar-bitrix/index.ts"
-    ],
-    "upsert": [
-     "src/services/tabelas/adminService.ts"
-    ],
-    "update": [
-     "supabase/functions/sincronizar-bitrix/index.ts"
-    ]
-   },
-   "bitrix24_sync_logs": {
-    "select": [
-     "src/services/tabelas/adminService.ts"
-    ],
-    "insert": [
-     "supabase/functions/sincronizar-bitrix/index.ts"
-    ]
-   },
    "blocked_ips": {
     "select": [
      "src/components/settings/IPBlockingTab.tsx",
@@ -118091,14 +117958,7 @@
     "select": [
      "src/components/pcs/PcsAvaliacaoTab.tsx",
      "src/pages/MovimentacoesPage.tsx",
-     "src/services/sst/documentosTecnicosService.ts",
-     "supabase/functions/sincronizar-bitrix/index.ts"
-    ],
-    "update": [
-     "supabase/functions/sincronizar-bitrix/index.ts"
-    ],
-    "insert": [
-     "supabase/functions/sincronizar-bitrix/index.ts"
+     "src/services/sst/documentosTecnicosService.ts"
     ]
    },
    "catalogo_cursos": {
@@ -118330,9 +118190,6 @@
      "src/hooks/useImportacaoColaboradores.ts",
      "src/integrations/supabase/__tests__/client.bridge401.test.ts",
      "src/services/admissaoService.ts"
-    ],
-    "upsert": [
-     "supabase/functions/sincronizar-bitrix/index.ts"
     ],
     "ref": [
      "supabase/migrations/20261215090000_colaboradores_publicos_view.sql"
@@ -118680,9 +118537,6 @@
     ],
     "ref": [
      "src/services/__tests__/departamentoService.strict.test.ts"
-    ],
-    "upsert": [
-     "supabase/functions/sincronizar-bitrix/index.ts"
     ]
    },
    "dependentes": {
@@ -121637,10 +121491,6 @@
     "id",
     "valor_customizado"
    ],
-   "bitrix24_config": [
-    "empresa_id",
-    "id"
-   ],
    "blocked_ips": [
     "blocked_at",
     "blocked_by",
@@ -124023,7 +123873,6 @@
     "supabase/functions/rateLimit/index.ts",
     "supabase/functions/reabrir-folha/index.ts",
     "supabase/functions/relatorio/index.ts",
-    "supabase/functions/sincronizar-bitrix/index.ts",
     "supabase/functions/training-image-generate/index.ts",
     "supabase/functions/upload-certificado/index.ts",
     "supabase/functions/validar-biometria/index.ts",
@@ -124135,7 +123984,6 @@
     "supabase/functions/rateLimit/index.ts",
     "supabase/functions/reabrir-folha/index.ts",
     "supabase/functions/relatorio/index.ts",
-    "supabase/functions/sincronizar-bitrix/index.ts",
     "supabase/functions/tabelas-dominio/index.ts",
     "supabase/functions/training-image-dispatch/index.ts",
     "supabase/functions/training-image-generate/index.ts",
@@ -124229,7 +124077,6 @@
     "supabase/functions/rateLimit/index.ts",
     "supabase/functions/reabrir-folha/index.ts",
     "supabase/functions/relatorio/index.ts",
-    "supabase/functions/sincronizar-bitrix/index.ts",
     "supabase/functions/tabelas-dominio/index.ts",
     "supabase/functions/training-image-dispatch/index.ts",
     "supabase/functions/training-image-generate/index.ts",
@@ -124792,8 +124639,7 @@
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts",
     "supabase/functions/processar-agendamentos/index.ts",
-    "supabase/functions/relatorio/index.ts",
-    "supabase/functions/sincronizar-bitrix/index.ts"
+    "supabase/functions/relatorio/index.ts"
    ],
    "listar_auditoria": [
     "src/hooks/useBackupRunbook.ts",
@@ -125184,9 +125030,6 @@
    ],
    "send-email": [
     "scripts/ai-context/gerar.unit.mjs"
-   ],
-   "sincronizar-bitrix": [
-    "src/components/integracoes/ConfigPanels.tsx"
    ],
    "tabelas-dominio": [
     "src/services/dominioService.ts"
@@ -126008,6 +125851,8 @@
    "beneficio_utilizacao",
    "beneficios_elegibilidade",
    "beneficios_movimentacoes",
+   "bitrix24_config",
+   "bitrix24_sync_logs",
    "buckets",
    "buckets_analytics",
    "buckets_vectors",
@@ -126191,10 +126036,6 @@
    {
     "table": "colaboradores",
     "column": "metadata"
-   },
-   {
-    "table": "bitrix24_config",
-    "column": "empresa_id"
    }
   ]
  },
@@ -127386,7 +127227,7 @@
     "file": "supabase/functions/integracao/index.ts",
     "name": "BodySchema",
     "kind": "discriminatedUnion",
-    "body": "'action', [ z.object({ action: z.literal('ping'), empresaId: z.string().uuid(), }), z.object({ action: z.literal('sync'), empresaId: z.string().uuid(), provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']), payload: z.record(z.unknown()).optional(), }), z.object({ action: z.literal('status'), empresaId: z.string().uuid(), provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']).optional(), }), ]",
+    "body": "'action', [ z.object({ action: z.literal('ping'), empresaId: z.string().uuid(), }), z.object({ action: z.literal('sync'), empresaId: z.string().uuid(), provider: z.enum(['esocial', 'resend', 'webhook_generic']), payload: z.record(z.unknown()).optional(), }), z.object({ action: z.literal('status'), empresaId: z.string().uuid(), provider: z.enum(['esocial', 'resend', 'webhook_generic']).optional(), }), ]",
     "refines": [],
     "chain": []
    },
@@ -127483,14 +127324,6 @@
     "name": "BodySchema",
     "kind": "discriminatedUnion",
     "body": "'tipo', [ z.object({ tipo: z.literal('folha'), ...CommonFilter, competencia: Competencia, }).strict(), z.object({ tipo: z.literal('ponto'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, colaboradorId: z.string().uuid().optional(), }).strict(), z.object({ tipo: z.literal('ferias'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, }).strict(), z.object({ tipo: z.literal('colaboradores'), ...CommonFilter, status: z.enum(['ativo', 'inativo', 'ferias', 'afastado', 'todos']).default('ativo'), }).strict(), z.object({ tipo: z.literal('auditoria'), ...CommonFilter, dataInicio: DateStr, dataFim: DateStr, entidade: z.string().regex(/^[a-z_][a-z0-9_]{1,60}$/i).optional(), }).strict(), ]",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/index.ts",
-    "name": "BodySchema",
-    "kind": "object",
-    "body": "{ action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string({ required_error: 'EMPRESA_OBRIGATORIA' }).uuid({ message: 'EMPRESA_OBRIGATORIA' }), }",
     "refines": [],
     "chain": []
    },
@@ -127920,11 +127753,6 @@
     "file": "src/components/horas-extras/NovaSolicitacaoDialog.tsx",
     "field": "he-horas",
     "rules": "type=number, step=0.5, min=0.5, max=HORAS_MAXIMAS_POR_DIA"
-   },
-   {
-    "file": "src/components/integracoes/ConfigPanels.tsx",
-    "field": "integracoes-intervalo-minutos",
-    "rules": "min, type=number"
    },
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
@@ -131010,23 +130838,7 @@
    },
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
-    "msg": "Selecione uma empresa para sincronizar."
-   },
-   {
-    "file": "src/components/integracoes/ConfigPanels.tsx",
     "msg": "Sincronizacao parcial: ${r.falhas.slice(0, 2).join("
-   },
-   {
-    "file": "src/components/integracoes/ConfigPanels.tsx",
-    "msg": "URL do webhook deve usar https."
-   },
-   {
-    "file": "src/components/integracoes/ConfigPanels.tsx",
-    "msg": "URL do webhook inválida."
-   },
-   {
-    "file": "src/components/integracoes/ConfigPanels.tsx",
-    "msg": "URL do webhook não pode apontar para host local."
    },
    {
     "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
@@ -131433,10 +131245,6 @@
     "msg": "Nenhuma empresa selecionada"
    },
    {
-    "file": "src/components/settings/InlineTabs.tsx",
-    "msg": "Selecione uma empresa para sincronizar."
-   },
-   {
     "file": "src/components/settings/SystemHealthTab.tsx",
     "msg": "O provedor não confirmou a entrega dos alertas."
    },
@@ -131447,10 +131255,6 @@
    {
     "file": "src/components/settings/SystemHealthTab.tsx",
     "msg": "Selecione uma empresa antes de gerar o backup."
-   },
-   {
-    "file": "src/components/settings/SystemHealthTab.tsx",
-    "msg": "Selecione uma empresa para sincronizar."
    },
    {
     "file": "src/components/sst/GerarLtcatOsButton.tsx",
@@ -134459,10 +134263,6 @@
    {
     "file": "supabase/functions/processar-ponto-offline/index.ts",
     "msg": "Colaborador sem empresa associada — batida rejeitada"
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/index.ts",
-    "msg": "Bitrix API error: ${resp.status}"
    },
    {
     "file": "supabase/functions/upload-certificado/certParser.ts",
@@ -137550,10 +137350,6 @@
    },
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
-    "text": "E50-37: checagem de forma só para feedback imediato — a validação"
-   },
-   {
-    "file": "src/components/integracoes/ConfigPanels.tsx",
     "text": "o setState do corpo do efeito (regra `react-hooks/set-state-in-effect`)."
    },
    {
@@ -140437,10 +140233,6 @@
     "text": "').order('created_at', { ascending: false }).limit(100);"
    },
    {
-    "file": "src/services/tabelas/adminService.ts",
-    "text": "').limit(1).maybeSingle();"
-   },
-   {
     "file": "src/services/tabelas/viewsService.ts",
     "text": "').limit(limit);"
    },
@@ -142279,22 +142071,6 @@
    {
     "file": "supabase/functions/relatorio/index.ts",
     "text": "6) Validação de janela temporal (quando aplicável)"
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
-    "text": "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente."
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/index.ts",
-    "text": "config era `.limit(1)` sem `eq` nem `order` — o Postgres devolvia QUALQUER"
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/index.ts",
-    "text": "2) Somente admins podem disparar sync (integração cross-tenant)"
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/index.ts",
-    "text": "3) Validação Zod"
    },
    {
     "file": "supabase/functions/tabelas-dominio/index.ts",
@@ -171183,6 +170959,11 @@
     "value": "366"
    },
    {
+    "file": "supabase/functions/sincronizar-bitrix/index.ts",
+    "name": "DESCONTINUADO_STATUS",
+    "value": "410"
+   },
+   {
     "file": "supabase/functions/tabelas-dominio/index.ts",
     "name": "CACHE_TTL_MS",
     "value": "5"
@@ -186675,12 +186456,6 @@
     "field": "tipo",
     "value": "auditoria",
     "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/index.ts",
-    "field": "status",
-    "value": "ativo",
-    "kind": "escreve"
    },
    {
     "file": "supabase/functions/tabelas-dominio/index.ts",
@@ -204474,15 +204249,15 @@
    },
    {
     "file": "src/components/__tests__/InlineTabs.test.tsx",
-    "name": "renderiza card do Bitrix24 sem placeholders "
+    "name": "renderiza o card do Cadastro Interno de Pessoas sem placeholders "
    },
    {
     "file": "src/components/__tests__/InlineTabs.test.tsx",
-    "name": "status do Bitrix24 vem da configuração real"
+    "name": "Abrir Colaboradores leva para o cadastro próprio de colaboradores"
    },
    {
     "file": "src/components/__tests__/InlineTabs.test.tsx",
-    "name": "Bitrix24 habilitado com webhook aparece como Conectado"
+    "name": "Importar Planilha leva para a importação em massa do DP"
    },
    {
     "file": "src/components/__tests__/InlineTabs.test.tsx",
@@ -204499,14 +204274,6 @@
    {
     "file": "src/components/__tests__/InlineTabs.test.tsx",
     "name": "mostra estado vazio sem integrações"
-   },
-   {
-    "file": "src/components/__tests__/InlineTabs.test.tsx",
-    "name": "Sincronizar Agora chama sincronizarBitrix e confirma"
-   },
-   {
-    "file": "src/components/__tests__/InlineTabs.test.tsx",
-    "name": "erro na sincronização mostra toast.error"
    },
    {
     "file": "src/components/__tests__/InlineTabs.test.tsx",
@@ -232998,11 +232765,11 @@
    },
    {
     "file": "src/services/__tests__/edgeFunctionsService.test.ts",
-    "name": "edgeFunctionsService.sincronizarBitrix"
+    "name": "corte do Bitrix24 (RB-206)"
    },
    {
     "file": "src/services/__tests__/edgeFunctionsService.test.ts",
-    "name": "calls invoke with "
+    "name": "o servico nao expoe mais sincronizarBitrix"
    },
    {
     "file": "src/services/__tests__/edgeFunctionsService.test.ts",
@@ -238147,22 +237914,6 @@
    {
     "file": "src/services/tabelas/__tests__/adminService.test.ts",
     "name": "atualizar propaga o erro do PostgREST (23505 de nome repetido)"
-   },
-   {
-    "file": "src/services/tabelas/__tests__/adminService.test.ts",
-    "name": "bitrix24Service"
-   },
-   {
-    "file": "src/services/tabelas/__tests__/adminService.test.ts",
-    "name": "getConfig queries bitrix24_config with limit/maybeSingle"
-   },
-   {
-    "file": "src/services/tabelas/__tests__/adminService.test.ts",
-    "name": "saveConfig calls upsert on bitrix24_config"
-   },
-   {
-    "file": "src/services/tabelas/__tests__/adminService.test.ts",
-    "name": "getLogs queries bitrix24_sync_logs"
    },
    {
     "file": "src/services/tabelas/__tests__/beneficiosService.test.ts",
@@ -245306,10 +245057,6 @@
    },
    {
     "file": "src/components/folha/MetricasFolhaDashboard.tsx",
-    "call": "invoke("
-   },
-   {
-    "file": "src/components/integracoes/ConfigPanels.tsx",
     "call": "invoke("
    },
    {
@@ -274835,15 +274582,7 @@
    },
    {
     "file": "src/services/tabelas/adminService.ts",
-    "limit": "1"
-   },
-   {
-    "file": "src/services/tabelas/adminService.ts",
     "limit": "100"
-   },
-   {
-    "file": "src/services/tabelas/adminService.ts",
-    "limit": "50"
    },
    {
     "file": "src/services/tabelas/rhService.ts",
@@ -274959,10 +274698,6 @@
    },
    {
     "file": "supabase/functions/reabrir-folha/index.ts",
-    "limit": "1"
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/index.ts",
     "limit": "1"
    },
    {
@@ -278387,7 +278122,6 @@
       "escreve:src/types/entities.ts",
       "escreve:supabase/functions/gerar-ltcat-os/index.ts",
       "escreve:supabase/functions/gerar-pgr/index.ts",
-      "escreve:supabase/functions/sincronizar-bitrix/index.ts",
       "filtra:src/components/dashboard/useMorningBriefing.ts",
       "filtra:src/components/desligamentos/NovoDesligamentoDialog.tsx",
       "filtra:src/components/folha/LancamentosDialog.tsx",
@@ -287359,7 +287093,6 @@
    "supabase/functions/rateLimit/index.ts",
    "supabase/functions/reabrir-folha/index.ts",
    "supabase/functions/relatorio/index.ts",
-   "supabase/functions/sincronizar-bitrix/index.ts",
    "supabase/functions/tabelas-dominio/index.ts",
    "supabase/functions/training-image-dispatch/index.ts",
    "supabase/functions/training-image-generate/index.ts",
@@ -308256,11 +307989,6 @@
     "where": []
    },
    {
-    "kind": "coluna",
-    "msg": "coluna `empresa_id` usada no código não existe no schema de `bitrix24_config`",
-    "where": []
-   },
-   {
     "kind": "rls",
     "msg": "`cbo`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "where": [
@@ -324142,12 +323870,11 @@
   },
   "src/components/__tests__/InlineTabs.test.tsx": {
    "path": "src/components/__tests__/InlineTabs.test.tsx",
-   "lines": 556,
+   "lines": 533,
    "is_test": true,
    "errors": [
     ", async () => {\n    Object.assign(supabase.auth, {\n      updateUser: vi.fn(async () => ({ data: { user: { id: ",
-    ", async () => {\n    fromMock.mockReturnValue(makeChain({ data: null, error: { message: ",
-    ", async () => {\n    vi.mocked(edgeFunctionsService.sincronizarBitrix).mockRejectedValue(new Error("
+    ", async () => {\n    fromMock.mockReturnValue(makeChain({ data: null, error: { message: "
    ],
    "role_checks": [
     "r"
@@ -324189,15 +323916,13 @@
     "erro no insert mostra toast.error",
     "botão excluir chama delete com eq(id) e confirma",
     "IntegracoesTab",
-    "renderiza card do Bitrix24 sem placeholders ",
-    "status do Bitrix24 vem da configuração real",
-    "Bitrix24 habilitado com webhook aparece como Conectado",
+    "renderiza o card do Cadastro Interno de Pessoas sem placeholders ",
+    "Abrir Colaboradores leva para o cadastro próprio de colaboradores",
+    "Importar Planilha leva para a importação em massa do DP",
     "Webhook de Mudanças leva para a página de Integrações",
     "linhas da tabela não oferecem botão de configurações sem ação",
     "renderiza tabela de integrações com status e fallback de sincronização",
     "mostra estado vazio sem integrações",
-    "Sincronizar Agora chama sincronizarBitrix e confirma",
-    "erro na sincronização mostra toast.error",
     "queryFn retorna dados e tolera tabela ausente (42P01)",
     "WebhooksLogsTab",
     "renderiza logs com URL resolvida via webhook_id e badges de status",
@@ -327027,7 +326752,7 @@
   },
   "src/components/__tests__/SystemHealthTab.test.tsx": {
    "path": "src/components/__tests__/SystemHealthTab.test.tsx",
-   "lines": 84,
+   "lines": 83,
    "is_test": true,
    "tests": [
     "SystemHealthTab",
@@ -339685,31 +339410,19 @@
   },
   "src/components/integracoes/ConfigPanels.tsx": {
    "path": "src/components/integracoes/ConfigPanels.tsx",
-   "lines": 1056,
+   "lines": 811,
    "exports": [
-    "function Bitrix24ConfigPanel",
     "function CnabConfigPanel",
     "function WebhookConfigPanel",
     "function WhatsAppConfigPanel"
-   ],
-   "invokes": [
-    "sincronizar-bitrix"
    ],
    "errors": [
     "Arquivo de remessa ainda não disponível",
     "Erro ao salvar configuração",
     "Preencha código do banco, agência, conta, dígito da conta e convênio.",
-    "Selecione uma empresa para sincronizar.",
-    "Sincronizacao parcial: ${r.falhas.slice(0, 2).join(",
-    "URL do webhook deve usar https.",
-    "URL do webhook inválida.",
-    "URL do webhook não pode apontar para host local."
+    "Sincronizacao parcial: ${r.falhas.slice(0, 2).join("
    ],
    "html_constraints": [
-    {
-     "field": "integracoes-intervalo-minutos",
-     "rules": "min, type=number"
-    },
     {
      "field": "webhook-secret",
      "rules": "type=password"
@@ -339727,12 +339440,8 @@
     "rh"
    ],
    "rule_comments": [
-    "E50-37: checagem de forma só para feedback imediato — a validação",
     "o setState do corpo do efeito (regra `react-hooks/set-state-in-effect`).",
     "existe chave salva e enviamos outra apenas quando o usuário digitar uma nova."
-   ],
-   "side_effects": [
-    "invoke("
    ]
   },
   "src/components/integracoes/__tests__/ConfigPanels.test.tsx": {
@@ -347111,7 +346820,7 @@
   },
   "src/components/settings/InlineTabs.tsx": {
    "path": "src/components/settings/InlineTabs.tsx",
-   "lines": 834,
+   "lines": 822,
    "exports": [
     "function PreferenciasTab",
     "function NotificacoesTab",
@@ -347199,13 +346908,14 @@
     ]
    },
    "navigates": [
+    "/colaboradores",
+    "/importacao",
     "/integracoes"
    ],
    "errors": [
     "Erro ao criar configuração",
     "Informe o nome de exibição.",
-    "Nenhuma empresa selecionada",
-    "Selecione uma empresa para sincronizar."
+    "Nenhuma empresa selecionada"
    ],
    "role_checks": [
     "coordenador",
@@ -347285,7 +346995,7 @@
   },
   "src/components/settings/SystemHealthTab.tsx": {
    "path": "src/components/settings/SystemHealthTab.tsx",
-   "lines": 380,
+   "lines": 344,
    "exports": [
     "interface HealthServiceStatus",
     "interface HealthcheckResult",
@@ -347296,8 +347006,7 @@
    "errors": [
     "O provedor não confirmou a entrega dos alertas.",
     "Selecione uma empresa antes de disparar alertas.",
-    "Selecione uma empresa antes de gerar o backup.",
-    "Selecione uma empresa para sincronizar."
+    "Selecione uma empresa antes de gerar o backup."
    ],
    "status_values": [
     {
@@ -359769,11 +359478,10 @@
   },
   "src/lib/circuitBreaker.ts": {
    "path": "src/lib/circuitBreaker.ts",
-   "lines": 93,
+   "lines": 92,
    "exports": [
     "type CircuitState",
     "class CircuitBreaker",
-    "const bitrixBreaker",
     "const resendBreaker",
     "const genericBreaker"
    ],
@@ -364025,7 +363733,7 @@
   },
   "src/pages/AdminDiagnosticoMigracaoPage.tsx": {
    "path": "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-   "lines": 418,
+   "lines": 415,
    "exports": [
     "function AdminDiagnosticoMigracaoPage"
    ],
@@ -367146,7 +366854,7 @@
   },
   "src/pages/IntegracoesPage.tsx": {
    "path": "src/pages/IntegracoesPage.tsx",
-   "lines": 297,
+   "lines": 284,
    "exports": [
     "function IntegracoesPage"
    ],
@@ -376090,7 +375798,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 843,
+   "lines": 836,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -380174,7 +379882,7 @@
   },
   "src/services/__tests__/cnabService.edge.test.ts": {
    "path": "src/services/__tests__/cnabService.edge.test.ts",
-   "lines": 160,
+   "lines": 159,
    "is_test": true,
    "tests": [
     "formatarCnab240 (QA-069)",
@@ -380189,7 +379897,7 @@
   },
   "src/services/__tests__/cnabService.pix.edge.test.ts": {
    "path": "src/services/__tests__/cnabService.pix.edge.test.ts",
-   "lines": 172,
+   "lines": 171,
    "is_test": true,
    "tests": [
     "formatarCsvPixLote (QA-070)",
@@ -380945,7 +380653,7 @@
   },
   "src/services/__tests__/edgeFunctionsService.pagamento.test.ts": {
    "path": "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
-   "lines": 153,
+   "lines": 152,
    "is_test": true,
    "params": [
     {
@@ -380973,7 +380681,7 @@
   },
   "src/services/__tests__/edgeFunctionsService.test.ts": {
    "path": "src/services/__tests__/edgeFunctionsService.test.ts",
-   "lines": 375,
+   "lines": 356,
    "is_test": true,
    "errors": [
     "Folha bloqueada"
@@ -380984,8 +380692,8 @@
     "uses genericBreaker",
     "edgeFunctionsService.enviarRelatorioEmail",
     "calls invoke with ",
-    "edgeFunctionsService.sincronizarBitrix",
-    "calls invoke with ",
+    "corte do Bitrix24 (RB-206)",
+    "o servico nao expoe mais sincronizarBitrix",
     "edgeFunctionsService.healthcheck",
     "sonda a edge por GET, sem body e sem functions.invoke",
     "resposta HTTP de erro vira EdgeFunctionInvokeError com status e código",
@@ -383729,12 +383437,11 @@
   },
   "src/services/tabelas/adminService.ts": {
    "path": "src/services/tabelas/adminService.ts",
-   "lines": 122,
+   "lines": 99,
    "exports": [
     "const logEnvioRelatoriosService",
     "const relatoriosAgendadosService",
-    "const savedFiltersService",
-    "const bitrix24Service"
+    "const savedFiltersService"
    ],
    "tables": [
     {
@@ -383776,18 +383483,6 @@
     {
      "table": "saved_filters",
      "op": "delete"
-    },
-    {
-     "table": "bitrix24_config",
-     "op": "select"
-    },
-    {
-     "table": "bitrix24_config",
-     "op": "upsert"
-    },
-    {
-     "table": "bitrix24_sync_logs",
-     "op": "select"
     }
    ],
    "table_cols": {
@@ -383805,13 +383500,10 @@
     "user_id obrigatório para isolamento de tenant"
    ],
    "rule_comments": [
-    "').order('created_at', { ascending: false }).limit(100);",
-    "').limit(1).maybeSingle();"
+    "').order('created_at', { ascending: false }).limit(100);"
    ],
    "pagination": [
-    "1",
-    "100",
-    "50"
+    "100"
    ]
   },
   "src/services/tabelas/beneficiosService.ts": {
@@ -384030,7 +383722,7 @@
   },
   "src/services/tabelas/index.ts": {
    "path": "src/services/tabelas/index.ts",
-   "lines": 38
+   "lines": 33
   },
   "src/services/tabelas/pontoService.ts": {
    "path": "src/services/tabelas/pontoService.ts",
@@ -384305,7 +383997,7 @@
   },
   "src/services/tabelas/__tests__/adminService.test.ts": {
    "path": "src/services/tabelas/__tests__/adminService.test.ts",
-   "lines": 238,
+   "lines": 204,
    "is_test": true,
    "tests": [
     "logEnvioRelatoriosService",
@@ -384324,11 +384016,7 @@
     "atualizar manda update filtrando por id E por user_id",
     "definirPadrao manda UM update com is_default true (a regra de exclusividade e do banco)",
     "atualizar e definirPadrao recusam user_id vazio (isolamento de tenant)",
-    "atualizar propaga o erro do PostgREST (23505 de nome repetido)",
-    "bitrix24Service",
-    "getConfig queries bitrix24_config with limit/maybeSingle",
-    "saveConfig calls upsert on bitrix24_config",
-    "getLogs queries bitrix24_sync_logs"
+    "atualizar propaga o erro do PostgREST (23505 de nome repetido)"
    ]
   },
   "src/services/tabelas/__tests__/beneficiosService.test.ts": {
@@ -397932,7 +397620,7 @@
   },
   "supabase/functions/integracao/index.ts": {
    "path": "supabase/functions/integracao/index.ts",
-   "lines": 160,
+   "lines": 161,
    "tables": [
     {
      "table": "integracoes",
@@ -397969,7 +397657,7 @@
     {
      "name": "BodySchema",
      "kind": "discriminatedUnion",
-     "body": "'action', [ z.object({ action: z.literal('ping'), empresaId: z.string().uuid(), }), z.object({ action: z.literal('sync'), empresaId: z.string().uuid(), provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']), payload: z.record(z.unknown()).optional(), }), z.object({ action: z.literal('status'), empresaId: z.string().uuid(), provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']).optional(), }), ]",
+     "body": "'action', [ z.object({ action: z.literal('ping'), empresaId: z.string().uuid(), }), z.object({ action: z.literal('sync'), empresaId: z.string().uuid(), provider: z.enum(['esocial', 'resend', 'webhook_generic']), payload: z.record(z.unknown()).optional(), }), z.object({ action: z.literal('status'), empresaId: z.string().uuid(), provider: z.enum(['esocial', 'resend', 'webhook_generic']).optional(), }), ]",
      "refines": [],
      "chain": []
     }
@@ -400711,100 +400399,18 @@
   },
   "supabase/functions/sincronizar-bitrix/erro_259_test.ts": {
    "path": "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
-   "lines": 22,
-   "rule_comments": [
-    "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente."
-   ],
-   "doc": "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente. O detalhe saneado continua indo para o Sentry, mas nao para o corpo da resposta."
+   "lines": 29,
+   "doc": "RB-206: a rota `sincronizar-bitrix` foi descontinuada (Bitrix24 substituido pelo cadastro proprio do DP). O teste antigo de sanonizacao do erro interno nao se aplica mais; o que precisa ficar garantido agora e que ela responda 410 com um ponteiro para o substituto e sem expor nada interno."
   },
   "supabase/functions/sincronizar-bitrix/index.ts": {
    "path": "supabase/functions/sincronizar-bitrix/index.ts",
-   "lines": 289,
-   "tables": [
+   "lines": 57,
+   "params": [
     {
-     "table": "bitrix24_config",
-     "op": "select"
-    },
-    {
-     "table": "departamentos",
-     "op": "upsert"
-    },
-    {
-     "table": "colaboradores",
-     "op": "upsert"
-    },
-    {
-     "table": "cargos",
-     "op": "select"
-    },
-    {
-     "table": "cargos",
-     "op": "update"
-    },
-    {
-     "table": "cargos",
-     "op": "insert"
-    },
-    {
-     "table": "bitrix24_sync_logs",
-     "op": "insert"
-    },
-    {
-     "table": "audit_log",
-     "op": "insert"
-    },
-    {
-     "table": "bitrix24_config",
-     "op": "update"
+     "name": "DESCONTINUADO_STATUS",
+     "value": "410"
     }
-   ],
-   "table_cols": {
-    "bitrix24_config": [
-     "empresa_id",
-     "id"
-    ],
-    "cargos": [
-     "empresa_id",
-     "id",
-     "nome"
-    ]
-   },
-   "rpc": [
-    "is_admin"
-   ],
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "errors": [
-    "Bitrix API error: ${resp.status}"
-   ],
-   "zod": [
-    {
-     "name": "BodySchema",
-     "kind": "object",
-     "body": "{ action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string({ required_error: 'EMPRESA_OBRIGATORIA' }).uuid({ message: 'EMPRESA_OBRIGATORIA' }), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "ativo",
-     "kind": "escreve"
-    }
-   ],
-   "rule_comments": [
-    "config era `.limit(1)` sem `eq` nem `order` — o Postgres devolvia QUALQUER",
-    "2) Somente admins podem disparar sync (integração cross-tenant)",
-    "3) Validação Zod"
-   ],
-   "pagination": [
-    "1"
-   ],
-   "uses_service_role": true
+   ]
   },
   "supabase/functions/tabelas-dominio/colunas.test.ts": {
    "path": "supabase/functions/tabelas-dominio/colunas.test.ts",
@@ -409392,10 +408998,41 @@
   }
  },
  "git": {
-  "sha": "492585fb6ada612c60d229611315acca6e50f760",
+  "sha": "9c3cf2bbeb9391b8f5bdf11c28b170a62e5775b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9c3cf2b",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)",
+    "files": [
+     "docs/ENVIRONMENT.md",
+     "docs/INTEGRATION.md",
+     "src/components/__tests__/InlineTabs.test.tsx",
+     "src/components/__tests__/SystemHealthTab.test.tsx",
+     "src/components/integracoes/ConfigPanels.tsx",
+     "src/components/settings/InlineTabs.tsx",
+     "src/components/settings/SystemHealthTab.tsx",
+     "src/lib/circuitBreaker.ts",
+     "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+     "src/pages/IntegracoesPage.tsx",
+     "src/services/__tests__/cnabService.edge.test.ts",
+     "src/services/__tests__/cnabService.pix.edge.test.ts",
+     "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
+     "src/services/__tests__/edgeFunctionsService.test.ts",
+     "src/services/edgeFunctionsService.ts",
+     "src/services/tabelas/__tests__/adminService.test.ts",
+     "src/services/tabelas/adminService.ts",
+     "src/services/tabelas/index.ts",
+     "supabase/functions/external-db-bridge/tableCatalog.ts",
+     "supabase/functions/integracao/index.ts",
+     "supabase/functions/sincronizar-bitrix/_legado/implementacao-2025.ts.txt",
+     "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
+     "supabase/functions/sincronizar-bitrix/index.ts"
+    ]
+   },
    {
     "sha": "492585f",
     "date": "2026-12-21",
@@ -409970,18 +409607,6 @@
      "src/services/__tests__/pontoMonitorService.test.ts",
      "src/services/pontoMonitorService.ts"
     ]
-   },
-   {
-    "sha": "433c65d",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: justificativa da conciliacao de premiacao volta a aparecer na trilha (#1704)",
-    "files": [
-     "src/components/__tests__/AuditoriaComum.test.ts",
-     "src/components/premiacoes/auditoriaComum.ts",
-     "src/services/__tests__/premiacoesService.test.ts",
-     "src/services/premiacoesService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -409996,6 +409621,14 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "src/components/integracoes/ConfigPanels.tsx",
+    2
+   ],
+   [
+    "supabase/functions/external-db-bridge/tableCatalog.ts",
+    2
    ],
    [
     "inventario/estado/rotas.json",
@@ -410055,14 +409688,6 @@
    ],
    [
     "src/services/dominioService.ts",
-    2
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.ts",
     2
    ]
   ]

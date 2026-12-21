@@ -3013,13 +3013,12 @@
   {
    "arquivo": "src/components/__tests__/InlineTabs.test.tsx",
    "tipo": "unit",
-   "linhas": 556,
+   "linhas": 533,
    "testa": [
     "src/components/settings/InlineTabs.tsx",
-    "src/integrations/supabase/client.ts",
-    "src/services/edgeFunctionsService.ts"
+    "src/integrations/supabase/client.ts"
    ],
-   "casos": 44
+   "casos": 42
   },
   {
    "arquivo": "src/components/__tests__/IPBlockingTab.test.tsx",
@@ -4375,7 +4374,7 @@
   {
    "arquivo": "src/components/__tests__/SystemHealthTab.test.tsx",
    "tipo": "unit",
-   "linhas": 84,
+   "linhas": 83,
    "testa": [
     "src/components/settings/SystemHealthTab.tsx"
    ],
@@ -8646,7 +8645,7 @@
   {
    "arquivo": "src/services/__tests__/cnabService.edge.test.ts",
    "tipo": "unit",
-   "linhas": 160,
+   "linhas": 159,
    "testa": [
     "src/services/cnabService.ts"
    ],
@@ -8655,7 +8654,7 @@
   {
    "arquivo": "src/services/__tests__/cnabService.pix.edge.test.ts",
    "tipo": "unit",
-   "linhas": 172,
+   "linhas": 171,
    "testa": [
     "src/services/cnabService.ts"
    ],
@@ -8863,7 +8862,7 @@
   {
    "arquivo": "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
    "tipo": "unit",
-   "linhas": 153,
+   "linhas": 152,
    "testa": [
     "src/services/edgeFunctionsService.ts"
    ],
@@ -8872,7 +8871,7 @@
   {
    "arquivo": "src/services/__tests__/edgeFunctionsService.test.ts",
    "tipo": "unit",
-   "linhas": 375,
+   "linhas": 356,
    "testa": [
     "src/lib/circuitBreaker.ts",
     "src/services/edgeFunctionsService.ts"
@@ -9494,11 +9493,11 @@
   {
    "arquivo": "src/services/tabelas/__tests__/adminService.test.ts",
    "tipo": "unit",
-   "linhas": 238,
+   "linhas": 204,
    "testa": [
     "src/services/tabelas/adminService.ts"
    ],
-   "casos": 17
+   "casos": 14
   },
   {
    "arquivo": "src/services/tabelas/__tests__/beneficiosService.test.ts",
@@ -12082,7 +12081,7 @@
   "src/services/documentUploadService.ts": 1,
   "src/services/documentoService.ts": 2,
   "src/services/dominioService.ts": 1,
-  "src/services/edgeFunctionsService.ts": 8,
+  "src/services/edgeFunctionsService.ts": 7,
   "src/services/empresaService.ts": 1,
   "src/services/encryptionService.ts": 1,
   "src/services/episService.ts": 1,

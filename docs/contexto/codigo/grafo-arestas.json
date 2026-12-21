@@ -3419,7 +3419,6 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/services/integracaoService.ts",
-   "src/services/tabelasComplementaresService.ts",
    "src/services/whatsappService.ts",
    "src/utils/safeError.ts"
   ],
@@ -5158,8 +5157,6 @@
    "src/integrations/supabase/client.ts",
    "src/providers/ThemeProvider.tsx",
    "src/schemas/validate.ts",
-   "src/services/edgeFunctionsService.ts",
-   "src/services/tabelasComplementaresService.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/settings/LogsIntegracoesTab.tsx": [
@@ -11046,14 +11043,8 @@
    "supabase/functions/_shared/rateLimit.ts"
   ],
   "supabase/functions/sincronizar-bitrix/index.ts": [
-   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
-   "supabase/functions/_shared/csrf.ts",
-   "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/safe-fetch.ts",
-   "supabase/functions/_shared/sanitize.ts",
-   "supabase/functions/_shared/sentry.ts",
-   "supabase/functions/_shared/ssrf-guard.ts"
+   "supabase/functions/_shared/csrf.ts"
   ],
   "supabase/functions/tabelas-dominio/index.ts": [
    "supabase/functions/_shared/cache.ts",

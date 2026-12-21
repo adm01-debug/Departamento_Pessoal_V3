@@ -126,7 +126,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -327,7 +326,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -470,7 +468,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -656,7 +653,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -957,7 +953,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -1222,7 +1217,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -1659,7 +1653,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -2054,8 +2047,6 @@
     "beneficiarios_seguro",
     "beneficios",
     "beneficios_colaborador",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "campos_customizados",
     "canal_etica",
     "catalogo_cursos",
@@ -2300,7 +2291,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -2463,7 +2453,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -2584,8 +2573,6 @@
     "beneficiarios_seguro",
     "beneficios",
     "beneficios_colaborador",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "canal_etica",
     "catalogo_cursos",
     "certificados_digitais",
@@ -2798,7 +2785,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -2930,7 +2916,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -3077,7 +3062,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -3711,7 +3695,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -3933,7 +3916,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -4528,7 +4510,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -4634,8 +4615,6 @@
     "beneficios",
     "beneficios_colaborador",
     "beneficios_colaboradores",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "canal_etica",
     "catalogo_cursos",
     "ciclos_avaliacao",
@@ -4831,7 +4810,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -4974,7 +4952,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -5117,7 +5094,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -5274,7 +5250,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -5864,7 +5839,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -6012,7 +5986,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -6176,7 +6149,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -6764,7 +6736,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -6914,8 +6885,6 @@
     "useVinculosResumo"
    ],
    "tabelas": [
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "empresas",
     "ferias",
     "log_envio_relatorios",
@@ -6972,7 +6941,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -7390,8 +7358,6 @@
     "beneficiarios_seguro",
     "beneficios",
     "beneficios_colaborador",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "campos_customizados",
     "canal_etica",
     "catalogo_cursos",
@@ -7634,7 +7600,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -8236,7 +8201,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -8836,7 +8800,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -9431,7 +9394,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -9815,7 +9777,6 @@
     "admissao_tokens",
     "admissoes",
     "afastamentos",
-    "ajustes_ponto",
     "anotacoes_colaborador",
     "asos",
     "auditoria",
@@ -9823,11 +9784,8 @@
     "banco_horas_config",
     "batidas_ponto",
     "beneficiarios_plano",
-    "beneficiarios_seguro",
     "beneficios",
     "beneficios_colaborador",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "blocked_ips",
     "campos_customizados",
     "canal_etica",
@@ -9839,7 +9797,6 @@
     "cnab_configuracoes",
     "cnab_itens",
     "cnab_remessas",
-    "colaborador_beneficios",
     "colaboradores",
     "comissao_percentual_autorizados",
     "comissao_percentual_historico",
@@ -9863,22 +9820,16 @@
     "dependentes_beneficios",
     "despesas",
     "despesas_aprovacoes_log",
-    "documento_templates",
     "documentos",
-    "documentos_admissao",
     "documentos_afastamento",
-    "documentos_assinatura",
-    "documentos_colaborador",
     "documentos_pessoais_arquivos",
     "empresas",
     "epis",
     "epis_entregas",
     "escalas_trabalho",
     "esocial_eventos",
-    "esocial_lotes",
     "esocial_transmissao_logs",
     "etnias",
-    "eventos_variaveis",
     "faltas",
     "feedbacks_360",
     "feedbacks_360_aprovacoes_gestor",
@@ -9904,12 +9855,10 @@
     "jornadas",
     "jornadas_horarios",
     "lancamentos_contabeis",
-    "lancamentos_folha",
     "lgpd_consentimentos",
     "lgpd_retencao_logs",
     "lgpd_solicitacoes",
     "linhas_transporte",
-    "log_envio_relatorios",
     "logs_integracoes",
     "medidas_disciplinares",
     "medidas_disciplinares_contestacao_anexos",
@@ -9944,10 +9893,6 @@
     "push_subscriptions",
     "recargas_vale",
     "registros_ponto",
-    "relatorios_agendados",
-    "rubricas_folha",
-    "saved_filters",
-    "seguros_colaboradores",
     "solicitacoes_hora_extra",
     "sst_cat",
     "sst_exposicao_riscos",
@@ -9968,23 +9913,7 @@
     "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
-    "vw_alertas_compensacao",
-    "vw_alertas_rh",
-    "vw_banco_horas_saldo",
-    "vw_batidas_dia",
-    "vw_batidas_resumo",
-    "vw_cadastro_incompleto",
-    "vw_colaboradores_completo",
-    "vw_dashboard_time",
-    "vw_faltas_mensal",
     "vw_feedbacks_360_versao",
-    "vw_ferias_resumo",
-    "vw_folha_ponto_mensal",
-    "vw_kpi_absenteismo",
-    "vw_kpi_beneficios_custo",
-    "vw_kpi_ponto_resumo",
-    "vw_kpi_turnover",
-    "vw_saldo_compensacao_mensal",
     "webhook_logs",
     "webhooks_config",
     "webhooks_logs",
@@ -10081,7 +10010,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -10111,7 +10039,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 290
+   "arquivos_puxados": 282
   },
   {
    "protegida": true,
@@ -10421,7 +10349,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -11013,7 +10940,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -11749,7 +11675,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -12347,7 +12272,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -12447,8 +12371,6 @@
     "batidas_ponto",
     "beneficiarios_plano",
     "beneficiarios_seguro",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "colaborador_beneficios",
     "config_afastamentos",
     "desligamentos",
@@ -12551,7 +12473,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -12665,8 +12586,6 @@
     "ajustes_ponto",
     "beneficiarios_plano",
     "beneficiarios_seguro",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "colaborador_beneficios",
     "config_afastamentos",
     "conformidade_ponto_logs",
@@ -12775,7 +12694,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -12921,7 +12839,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -13514,7 +13431,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -13702,7 +13618,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -14292,7 +14207,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -14552,7 +14466,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -14694,7 +14607,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -14953,7 +14865,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -15213,7 +15124,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -15803,7 +15713,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -16398,7 +16307,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -16562,7 +16470,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "webpush-key"
    ],
@@ -17152,7 +17059,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -17745,7 +17651,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -17891,7 +17796,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -18186,7 +18090,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -18520,7 +18423,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -18699,7 +18601,6 @@
     "processar-ponto-offline",
     "rateLimit",
     "reabrir-folha",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -19315,7 +19216,6 @@
     "processar-ponto-offline",
     "rateLimit",
     "reabrir-folha",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -19460,7 +19360,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -19600,7 +19499,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -19748,7 +19646,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -20341,7 +20238,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -20494,7 +20390,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -20635,7 +20530,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -20776,7 +20670,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -20873,67 +20766,20 @@
     "useTranslation"
    ],
    "tabelas": [
-    "ajustes_ponto",
-    "beneficiarios_plano",
-    "beneficiarios_seguro",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "cnab_configuracoes",
     "cnab_remessas",
-    "colaborador_beneficios",
-    "config_afastamentos",
-    "documento_templates",
-    "documentos_admissao",
-    "documentos_afastamento",
-    "documentos_assinatura",
-    "documentos_colaborador",
     "empresas",
-    "esocial_lotes",
-    "eventos_variaveis",
     "ferias",
-    "ferias_solicitacoes",
-    "historico_cargo",
-    "historico_ferias",
-    "lancamentos_folha",
-    "linhas_transporte",
-    "log_envio_relatorios",
     "notificacoes",
-    "notificacoes_admissao",
-    "onboarding_colaborador",
-    "onboarding_tarefas",
-    "onboarding_template_tarefas",
-    "onboarding_templates",
     "periodos_aquisitivos",
-    "periodos_ponto",
     "permissions",
     "ponto_rep_dispositivos",
     "ponto_rep_funcionarios",
     "ponto_rep_justificativas",
     "ponto_rep_lotes",
     "push_subscriptions",
-    "relatorios_agendados",
-    "rubricas_folha",
-    "saved_filters",
-    "seguros_colaboradores",
-    "treinamento_participantes",
     "v_colaboradores_pii_projetada",
     "versao_banco",
-    "vw_alertas_compensacao",
-    "vw_alertas_rh",
-    "vw_banco_horas_saldo",
-    "vw_batidas_dia",
-    "vw_batidas_resumo",
-    "vw_cadastro_incompleto",
-    "vw_colaboradores_completo",
-    "vw_dashboard_time",
-    "vw_faltas_mensal",
-    "vw_ferias_resumo",
-    "vw_folha_ponto_mensal",
-    "vw_kpi_absenteismo",
-    "vw_kpi_beneficios_custo",
-    "vw_kpi_ponto_resumo",
-    "vw_kpi_turnover",
-    "vw_saldo_compensacao_mensal",
     "webhooks_config",
     "webhooks_logs",
     "whatsapp_config",
@@ -20989,7 +20835,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key",
     "whatsapp-config",
     "whatsapp-send",
@@ -21013,7 +20858,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 134
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -21216,7 +21061,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -21813,7 +21657,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -21960,7 +21803,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -22603,7 +22445,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -23209,7 +23050,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -23361,7 +23201,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -23955,7 +23794,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -24099,7 +23937,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -24694,7 +24531,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -24858,7 +24694,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -25002,7 +24837,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -25144,7 +24978,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -25734,7 +25567,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -25881,7 +25713,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -26471,7 +26302,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -26860,8 +26690,6 @@
     "beneficiarios_seguro",
     "beneficios",
     "beneficios_colaborador",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "campos_customizados",
     "canal_etica",
     "catalogo_cursos",
@@ -27099,7 +26927,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -27729,7 +27556,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -28073,7 +27899,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -28680,7 +28505,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -29279,7 +29103,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -29426,7 +29249,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -29678,7 +29500,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "validar-biometria",
     "webpush-key"
    ],
@@ -30290,7 +30111,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -30484,7 +30304,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -31073,7 +30892,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -31227,7 +31045,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -31611,8 +31428,6 @@
     "beneficiarios_seguro",
     "beneficios",
     "beneficios_colaborador",
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "campos_customizados",
     "canal_etica",
     "catalogo_cursos",
@@ -31851,7 +31666,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -32446,7 +32260,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -32611,7 +32424,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -33200,7 +33012,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -33800,7 +33611,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -34411,7 +34221,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -34559,7 +34368,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "webpush-key"
    ],
    "canais_realtime": [
@@ -35151,7 +34959,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",
@@ -35885,7 +35692,6 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
     "webpush-key",

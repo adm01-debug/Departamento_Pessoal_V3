@@ -1299,7 +1299,7 @@
   {
    "arquivo": "docs/ENVIRONMENT.md",
    "titulo": "🔑 ENVIRONMENT.md",
-   "linhas": 24
+   "linhas": 26
   },
   {
    "arquivo": "docs/ESCALA-GLOBAL-DESIGN-SYSTEM.md",
@@ -1379,7 +1379,7 @@
   {
    "arquivo": "docs/INTEGRATION.md",
    "titulo": "🔗 INTEGRATION.md - Guia de Integrações",
-   "linhas": 24
+   "linhas": 28
   },
   {
    "arquivo": "docs/INTEGRATIONS.md",
@@ -2173,10 +2173,6 @@
     "arquivos": 1
    },
    {
-    "host": "bitrix.test",
-    "arquivos": 1
-   },
-   {
     "host": "cdn.example.test",
     "arquivos": 1
    },
@@ -2318,10 +2314,6 @@
    },
    {
     "host": "server.arcgisonline.com",
-    "arquivos": 1
-   },
-   {
-    "host": "seu-bitrix.bitrix24.com.br",
     "arquivos": 1
    },
    {

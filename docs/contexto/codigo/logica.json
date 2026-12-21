@@ -611,12 +611,11 @@
    "exports": [
     "CircuitBreaker",
     "CircuitState",
-    "bitrixBreaker",
     "genericBreaker",
     "resendBreaker"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 92,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3739,7 +3738,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 843,
+   "linhas": 836,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3773,8 +3772,7 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
-    "rateLimit",
-    "sincronizar-bitrix"
+    "rateLimit"
    ],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY"
@@ -3783,7 +3781,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 27,
+   "usado_por": 26,
    "usado_por_modulos": [
     "components/convenios",
     "components/dashboard",
@@ -3797,7 +3795,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -5593,16 +5591,13 @@
    "arquivo": "src/services/tabelas/adminService.ts",
    "camada": "services",
    "exports": [
-    "bitrix24Service",
     "logEnvioRelatoriosService",
     "relatoriosAgendadosService",
     "savedFiltersService"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 99,
    "tabelas": [
-    "bitrix24_config",
-    "bitrix24_sync_logs",
     "log_envio_relatorios",
     "relatorios_agendados",
     "saved_filters"
@@ -5726,7 +5721,6 @@
     "ajustesPontoService",
     "beneficiariosPlanoService",
     "beneficiariosSeguroService",
-    "bitrix24Service",
     "colaboradorBeneficiosService",
     "configAfastamentosService",
     "documentoTemplatesService",
@@ -5753,7 +5747,7 @@
     "viewsService"
    ],
    "export_default": null,
-   "linhas": 38,
+   "linhas": 33,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5896,11 +5890,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/dashboard",
-    "components/integracoes",
-    "components/settings",
     "pages"
    ],
    "coberto_por_testes": 0,
