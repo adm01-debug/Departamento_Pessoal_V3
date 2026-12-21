@@ -90,7 +90,7 @@
   {
    "arquivo": "e2e/authenticated/colaborador-trabalho-timeline.spec.ts",
    "tipo": "e2e",
-   "linhas": 77,
+   "linhas": 81,
    "testa": [],
    "casos": 4
   },

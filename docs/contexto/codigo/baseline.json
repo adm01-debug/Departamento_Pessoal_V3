@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dd094bda8edabf97c63a0beea72dd6804c412213",
+  "commit": "5faf18c5ce823da0493e3dba626d12dc68babd35",
   "branch": "main",
-  "data_commit": "2026-12-21T14:10:31-03:00",
+  "data_commit": "2026-12-21T16:05:02-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5faf18c",
+    "data": "2026-12-21",
+    "assunto": "docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)"
+   },
+   {
+    "sha": "5e67a7d",
+    "data": "2026-12-21",
+    "assunto": "fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)"
+   },
    {
     "sha": "dd094bd",
     "data": "2026-12-21",
@@ -121,19 +131,9 @@
     "sha": "1373484",
     "data": "2026-12-17",
     "assunto": "feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)"
-   },
-   {
-    "sha": "a44e94f",
-    "data": "2026-12-18",
-    "assunto": "feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)"
-   },
-   {
-    "sha": "f414d2e",
-    "data": "2026-12-17",
-    "assunto": "chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)"
    }
   ],
-  "arquivos_mudados_7d": 432,
+  "arquivos_mudados_7d": 396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "package.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/security.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5487,
+  "arquivos_total": 5488,
   "arquivos_codigo": 3078,
-  "linhas_codigo": 590642,
+  "linhas_codigo": 590646,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 1207,
   "workflows": 22,
   "scripts": 306,
-  "docs_md": 454
+  "docs_md": 455
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -356,7 +356,7 @@
   },
   "e2e/authenticated": {
    "arquivos": 24,
-   "linhas": 2501
+   "linhas": 2505
   },
   "e2e/authenticated-non-admin": {
    "arquivos": 1,
