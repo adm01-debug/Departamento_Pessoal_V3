@@ -9,11 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Plug, ExternalLink, CheckCircle, XCircle, Settings, Zap, RefreshCw } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import {
-  CnabConfigPanel,
-  WebhookConfigPanel,
-  WhatsAppConfigPanel,
-} from '@/components/integracoes/ConfigPanels';
+import { CnabConfigPanel, WebhookConfigPanel, WhatsAppConfigPanel } from '@/components/integracoes/ConfigPanels';
 import { RelogiosPanel } from '@/components/ponto/relogio/RelogiosPanel';
 import { useEmpresas } from '@/hooks/useEmpresas';
 

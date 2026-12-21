@@ -8,18 +8,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useEmpresaStore } from '@/hooks/useEmpresas';
-import {
-  Activity,
-  Database,
-  CheckCircle,
-  XCircle,
-  Trash2,
-  Download,
-  Loader2,
-  Bell,
-  Zap,
-  Clock,
-} from 'lucide-react';
+import { Activity, Database, CheckCircle, XCircle, Trash2, Download, Loader2, Bell, Zap, Clock } from 'lucide-react';
 
 // P2-051 (batch 2026-07-26): tipos explícitos substituem useState untyped em todos
 // os estados do SystemHealthTab. Antes, qualquer typo em `result.foo` passava

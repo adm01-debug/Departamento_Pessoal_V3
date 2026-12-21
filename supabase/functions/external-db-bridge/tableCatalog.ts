@@ -15,7 +15,7 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "banco_horas_config", "batidas_ponto", "beneficiarios_plano", "beneficiarios_seguro",
   "beneficio_arquivos", "beneficio_movimentacoes", "beneficio_regras_elegibilidade",
   "beneficio_utilizacao", "beneficios", "beneficios_colaborador", "beneficios_colaboradores",
-  "bitrix24_config", "bitrix24_sync_logs", "campos_customizados", "canal_etica", "candidatos",
+  "campos_customizados", "canal_etica", "candidatos",
   "candidaturas", "cargo_faixas_salariais", "cargos", "catalogo_cursos", "catalogo_infracoes",
   "categorias_trabalhador", "cbo", "centros_custo", "certificados_digitais", "ciclos_avaliacao",
   "cid10", "ciencia_rate_limits", "clinicas_partners", "clinicas_partners_horarios",

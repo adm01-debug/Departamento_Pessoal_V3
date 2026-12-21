@@ -76,7 +76,7 @@ export default function AdminDiagnosticoMigracaoPage() {
 
   const refreshBreakers = () =>
     setBreakers({
-        resend: resendBreaker.snapshot(),
+      resend: resendBreaker.snapshot(),
       generic: genericBreaker.snapshot(),
     });
 

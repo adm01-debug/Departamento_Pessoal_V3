@@ -47,12 +47,7 @@ function makeChain(data: unknown = [], error: { message: string; code?: string }
   return { select, eq, order, upsert, insert, update, updateEq, delete: delete_, maybeSingle, limit };
 }
 
-import {
-  logEnvioRelatoriosService,
-  relatoriosAgendadosService,
-  savedFiltersService,
-  bitrix24Service,
-} from '../adminService';
+import { logEnvioRelatoriosService, relatoriosAgendadosService, savedFiltersService } from '../adminService';
 
 describe('logEnvioRelatoriosService', () => {
   beforeEach(() => {
@@ -204,34 +199,5 @@ describe('savedFiltersService', () => {
     await expect(savedFiltersService.atualizar('filter-1', 'user-1', { name: 'repetido' })).rejects.toMatchObject({
       code: '23505',
     });
-  });
-});
-
-describe('bitrix24Service', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it('getConfig queries bitrix24_config with limit/maybeSingle', async () => {
-    const chain = makeChain({ id: 'b1', token: 'tok' });
-    mockFrom.mockReturnValue(chain);
-    await bitrix24Service.getConfig();
-    expect(mockFrom).toHaveBeenCalledWith('bitrix24_config');
-  });
-
-  it('saveConfig calls upsert on bitrix24_config', async () => {
-    const chain = makeChain();
-    mockFrom.mockReturnValue(chain);
-    await bitrix24Service.saveConfig({ webhook_url: 'https://bitrix.example.com/hook' });
-    expect(mockFrom).toHaveBeenCalledWith('bitrix24_config');
-    expect(chain.upsert).toHaveBeenCalled();
-  });
-
-  it('getLogs queries bitrix24_sync_logs', async () => {
-    const chain = makeChain([{ id: 'log1' }]);
-    mockFrom.mockReturnValue(chain);
-    const result = await bitrix24Service.getLogs();
-    expect(mockFrom).toHaveBeenCalledWith('bitrix24_sync_logs');
-    expect(Array.isArray(result)).toBe(true);
   });
 });
