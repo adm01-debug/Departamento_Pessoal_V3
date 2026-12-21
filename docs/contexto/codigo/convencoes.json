@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)",
    "feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)",
    "chore: inventario do estado real [auto] (#1804)",
    "fix: evento de férias lia coluna tipo inexistente (#1801)",
-   "fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)",
-   "fix: testes de FGTS Digital e Saúde do Sistema com relógio fixo (#1799)"
+   "fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

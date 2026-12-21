@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9c3cf2bbeb9391b8f5bdf11c28b170a62e5775b4",
+  "sha": "e808e999d06785ca1a212054af098e82af2c660b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-21 11:39 UTC",
+  "generated_at": "2026-12-21 11:56 UTC",
   "files_total": 5505,
   "code_files": 4778,
   "code_lines": 700484
  },
  "version": "1.3.2",
- "facts_hash": "ba2e190107f2094a",
+ "facts_hash": "06e600f4af856b26",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -27,7 +27,7 @@
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "5.108.6",
+    "version": "5.108.7",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -47,7 +47,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "1.88.0",
+    "version": "1.89.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -408998,10 +408998,20 @@
   }
  },
  "git": {
-  "sha": "9c3cf2bbeb9391b8f5bdf11c28b170a62e5775b4",
+  "sha": "e808e999d06785ca1a212054af098e82af2c660b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e808e99",
+    "date": "2026-12-21",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "9c3cf2b",
     "date": "2026-12-21",
@@ -409597,16 +409607,6 @@
     "files": [
      "e2e/authenticated/colaborador-trabalho-timeline.spec.ts"
     ]
-   },
-   {
-    "sha": "bd10468",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix: monitoramento do ponto passa a registrar de verdade, em vez de ser negado pela RLS (#1703)",
-    "files": [
-     "src/services/__tests__/pontoMonitorService.test.ts",
-     "src/services/pontoMonitorService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -409621,6 +409621,10 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "src/components/integracoes/ConfigPanels.tsx",
@@ -409684,10 +409688,6 @@
    ],
    [
     "src/pages/FolhaPagamentoPage.tsx",
-    2
-   ],
-   [
-    "src/services/dominioService.ts",
     2
    ]
   ]
