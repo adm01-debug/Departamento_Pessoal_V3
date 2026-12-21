@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1b9a64780321275fb251dfe7ede8cbbdc0a01ab",
+  "commit": "492585fb6ada612c60d229611315acca6e50f760",
   "branch": "main",
-  "data_commit": "2026-12-20T14:37:12-03:00",
+  "data_commit": "2026-12-21T10:37:12Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "492585f",
+    "data": "2026-12-21",
+    "assunto": "chore: inventario do estado real [auto] (#1804)"
+   },
    {
     "sha": "e1b9a64",
     "data": "2026-12-20",
@@ -126,11 +131,6 @@
     "sha": "408c098",
     "data": "2026-12-17",
     "assunto": "fix(banco): migrations do lote nao abrem transacao propria (#1732)"
-   },
-   {
-    "sha": "5722662",
-    "data": "2026-12-17",
-    "assunto": "infra(banco): junta dezesseis PRs de banco e aplica as dezessete migrations pendentes na ordem (#1648)"
    }
   ],
   "arquivos_mudados_7d": 413,
@@ -210,11 +210,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 13
    },
    {
@@ -224,10 +224,6 @@
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
@@ -242,7 +238,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/audit-security-config.mjs",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
    {
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -266,11 +266,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
+    "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/audit-rls-tenant-open.mjs",
+    "arquivo": "scripts/audit-security-config.mjs",
     "mudancas": 6
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 2
+    "commits": 3
    }
   ]
  },

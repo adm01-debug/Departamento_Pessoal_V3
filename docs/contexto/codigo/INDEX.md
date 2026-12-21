@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1b9a64780321275fb251dfe7ede8cbbdc0a01ab` (2026-12-20T14:37:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `492585fb6ada612c60d229611315acca6e50f760` (2026-12-21T10:37:12Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37143 nós · 84084 arestas · 3384 comunidades · grafo do commit `e1b9a647`
+- 37143 nós · 84084 arestas · 3384 comunidades · grafo do commit `492585fb`
 - comunidades maiores: cn (718), ref_node_fs (515), react (508), useEmpresas (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), @tanstack/react-query (485), vitest (433), card.tsx (427), contract.ts (331), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251), PremiacoesPage.tsx (225)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -442,17 +442,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/canonical-migrations.yml (57)
 - docs/qa/05-PROGRESSO.md (45)
 - package.json (17)
-- scripts/automation.config.json (14)
 - .github/workflows/ci.yml (13)
+- scripts/automation.config.json (13)
 - package-lock.json (10)
 - supabase/functions/external-db-bridge/validation.ts (10)
-- supabase/config.toml (8)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
 - .github/workflows/security.yml (7)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
-- scripts/audit-security-config.mjs (7)
+- inventario/estado/rotas.json (7)
 - src/integrations/supabase/types.ts (7)
 - src/schemas/tableColumns.ts (7)
+- supabase/config.toml (7)
 - supabase/functions/calcular-folha/index.ts (7)
 
 ## Workflows
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-21 `492585f` chore: inventario do estado real [auto] (#1804)
 - 2026-12-20 `e1b9a64` fix: evento de férias lia coluna tipo inexistente (#1801)
 - 2026-12-20 `ee7bc23` fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)
 - 2026-12-20 `47678df` fix: testes de FGTS Digital e Saúde do Sistema com relógio fixo (#1799)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `74cd0f3` feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)
 - 2026-12-17 `1373484` feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)
 - 2026-12-18 `a44e94f` feat(zapp): DP envia a colaboradores e grupos pelo canal oficial Zapp (#1749)
-- 2026-12-17 `f414d2e` chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
