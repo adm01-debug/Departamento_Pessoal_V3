@@ -50,6 +50,10 @@ test.describe('Colaborador — aba Trabalho & Hierarquia', () => {
     await expect(bloco).toBeVisible({ timeout: 15_000 });
 
     const semVinculo = page.getByText(/nenhum v[ií]nculo registrado/i);
+    // Enquanto os vínculos carregam o bloco mostra só um spinner: decidir "tem ou
+    // não vínculo" antes da resposta manda o colaborador sem vínculo para a
+    // checagem dos marcos, que nunca vão existir. Espera um dos dois desfechos.
+    await expect(semVinculo.or(page.getByText(MARCOS[0])).first()).toBeVisible({ timeout: 15_000 });
     if (await semVinculo.isVisible().catch(() => false)) {
       // Colaborador sem vínculo: a linha do tempo não é montada por desenho
       // (TrabalhoHierarquiaTab: empty-state). A aba abriu, que é o que resta provar.
