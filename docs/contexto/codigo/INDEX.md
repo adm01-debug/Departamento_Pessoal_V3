@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18a3e7dc0fdf4242f0d85f027e1879bd488060d5` (2026-12-21T17:33:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9bc4c45441c54142ad57ff45a063fbbe8a7c41bd` (2026-12-21T22:43:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -433,8 +433,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37144 nós · 84051 arestas · 3497 comunidades · grafo do commit `18a3e7dc`
-- comunidades maiores: react (633), card.tsx (560), ref_node_fs (519), client.ts (502), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (434), cn (415), vitest (342), RecrutamentoPage.tsx (226), utils.ts (222), framer-motion (216)
+- 37145 nós · 84052 arestas · 3526 comunidades · grafo do commit `9bc4c454`
+- comunidades maiores: lucide-react (651), @tanstack/react-query (572), button.tsx (539), ref_node_fs (523), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (362), contract.ts (338), cn (304), ColaboradorDetalhesPage.tsx (226), ref_node_path (186), deepChain.ts (181)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -442,8 +442,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/canonical-migrations.yml (57)
 - docs/qa/05-PROGRESSO.md (45)
 - package.json (16)
-- scripts/automation.config.json (13)
 - .github/workflows/ci.yml (12)
+- scripts/automation.config.json (12)
 - supabase/functions/external-db-bridge/validation.ts (11)
 - package-lock.json (9)
 - src/integrations/supabase/types.ts (9)
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-21 `9bc4c45` fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)
 - 2026-12-21 `18a3e7d` chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)
 - 2026-12-21 `5faf18c` docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)
 - 2026-12-21 `5e67a7d` fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `9c3cf2b` feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)
 - 2026-12-21 `492585f` chore: inventario do estado real [auto] (#1804)
 - 2026-12-20 `e1b9a64` fix: evento de férias lia coluna tipo inexistente (#1801)
-- 2026-12-20 `ee7bc23` fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18a3e7dc0fdf4242f0d85f027e1879bd488060d5",
+  "commit": "9bc4c45441c54142ad57ff45a063fbbe8a7c41bd",
   "branch": "main",
-  "data_commit": "2026-12-21T17:33:07-03:00",
+  "data_commit": "2026-12-21T22:43:25Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9bc4c45",
+    "data": "2026-12-21",
+    "assunto": "fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)"
+   },
    {
     "sha": "18a3e7d",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "f1a509d",
     "data": "2026-12-18",
     "assunto": "fix(banco): destrava o lote canônico (remove BEGIN;/COMMIT; de 4 migrations) e cria guarda estática (#1781)"
-   },
-   {
-    "sha": "74cd0f3",
-    "data": "2026-12-18",
-    "assunto": "feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)"
    }
   ],
-  "arquivos_mudados_7d": 393,
+  "arquivos_mudados_7d": 394,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -210,11 +210,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {

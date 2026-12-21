@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)",
    "chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)",
    "docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)",
    "fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)",
-   "fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)",
-   "chore(seguranca): gate de CI veda bypass de MFA do E2E em producao (QA-058) (#1818)"
+   "fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

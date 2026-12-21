@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "18a3e7dc0fdf4242f0d85f027e1879bd488060d5",
+  "sha": "9bc4c45441c54142ad57ff45a063fbbe8a7c41bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-21 21:16 UTC",
+  "generated_at": "2026-12-21 23:14 UTC",
   "files_total": 5506,
   "code_files": 4778,
   "code_lines": 700583
@@ -409025,10 +409025,20 @@
   }
  },
  "git": {
-  "sha": "18a3e7dc0fdf4242f0d85f027e1879bd488060d5",
+  "sha": "9bc4c45441c54142ad57ff45a063fbbe8a7c41bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9bc4c45",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)",
+    "files": [
+     ".gitleaksignore",
+     "docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md"
+    ]
+   },
    {
     "sha": "18a3e7d",
     "date": "2026-12-21",
@@ -409510,16 +409520,6 @@
      ".github/workflows/ossf-scorecard.yml",
      ".github/workflows/security.yml",
      "infra/github/action-pins.json"
-    ]
-   },
-   {
-    "sha": "bca40ba",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(folha): provisiona 13o e ferias por holerite em vez de folha da empresa (#1672)",
-    "files": [
-     "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.sql",
-     "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql"
     ]
    }
   ],
