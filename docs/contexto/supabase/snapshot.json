@@ -109827,10 +109827,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/sincronizar-bitrix/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20251220135248_07ac8a88-5e83-476f-900f-e6ea9bc68ff2.sql",
               "hits": 6
             },
@@ -109889,9 +109885,13 @@
             {
               "file": "supabase/migrations/20260523154556_61536354-b74b-4775-a1f1-ada966620321.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20260711145433_9ec8a43a-f6a7-47f9-a876-6c6788f8701d.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 100,
+          "code_total_files": 99,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",

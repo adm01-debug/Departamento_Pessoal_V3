@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 12:26 UTC
+
+- **functions** alterado (1): `public.is_admin(_user_id uuid)`
+
 ## 2026-12-20 18:14 UTC
 
 - **functions** alterado (4): `public.colaborador_contrato(c colaboradores)`, `public.colaboradores_publicar_evento()`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.ferias_publicar_evento()`
