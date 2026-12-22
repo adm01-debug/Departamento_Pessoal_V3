@@ -1,0 +1,1925 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "git": {
+  "commit": "05fcde718696e55792da1f3a17817b200fb83fb4",
+  "branch": "main",
+  "data_commit": "2026-12-22T17:06:54-03:00",
+  "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
+  "ultimos_commits": [
+   {
+    "sha": "05fcde7",
+    "data": "2026-12-22",
+    "assunto": "fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)"
+   },
+   {
+    "sha": "892f215",
+    "data": "2026-12-22",
+    "assunto": "fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)"
+   },
+   {
+    "sha": "dd41d62",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump the radix-ui group with 19 updates (#1808)"
+   },
+   {
+    "sha": "c39b6f2",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)"
+   },
+   {
+    "sha": "59da92e",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump react-day-picker (#1809)"
+   },
+   {
+    "sha": "faa65b6",
+    "data": "2026-12-22",
+    "assunto": "fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)"
+   },
+   {
+    "sha": "235a302",
+    "data": "2026-12-22",
+    "assunto": "infra: regera o grafo do Graphify todo dia e entrega por PR (#1843)"
+   },
+   {
+    "sha": "49c5d75",
+    "data": "2026-12-21",
+    "assunto": "docs(bitrix24): retrata RB-206 no roadmap e na prontidão de produção (#1840)"
+   },
+   {
+    "sha": "e81373e",
+    "data": "2026-12-21",
+    "assunto": "fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)"
+   },
+   {
+    "sha": "9bc4c45",
+    "data": "2026-12-21",
+    "assunto": "fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)"
+   },
+   {
+    "sha": "18a3e7d",
+    "data": "2026-12-21",
+    "assunto": "chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)"
+   },
+   {
+    "sha": "5faf18c",
+    "data": "2026-12-21",
+    "assunto": "docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)"
+   },
+   {
+    "sha": "5e67a7d",
+    "data": "2026-12-21",
+    "assunto": "fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)"
+   },
+   {
+    "sha": "dd094bd",
+    "data": "2026-12-21",
+    "assunto": "fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)"
+   },
+   {
+    "sha": "828d71a",
+    "data": "2026-12-21",
+    "assunto": "chore(seguranca): gate de CI veda bypass de MFA do E2E em producao (QA-058) (#1818)"
+   },
+   {
+    "sha": "0c26ad4",
+    "data": "2026-12-21",
+    "assunto": "docs(qa): registra a etapa 058 e funde a linha duplicada da 313 no progresso (#1819)"
+   },
+   {
+    "sha": "fa50a82",
+    "data": "2026-12-21",
+    "assunto": "fix(edge): remove entrada duplicada de admin_list_pii_alerts (#1814)"
+   },
+   {
+    "sha": "41de08a",
+    "data": "2026-12-21",
+    "assunto": "fix(faixas): ano e limite nos tipos do banco e cache por exercicio (resgate #1731) (#1813)"
+   },
+   {
+    "sha": "28ffc91",
+    "data": "2026-12-21",
+    "assunto": "fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)"
+   },
+   {
+    "sha": "b65d77b",
+    "data": "2026-12-21",
+    "assunto": "chore(deps): bump the minor-patch group with 11 updates (#1811)"
+   },
+   {
+    "sha": "e808e99",
+    "data": "2026-12-21",
+    "assunto": "chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)"
+   },
+   {
+    "sha": "9c3cf2b",
+    "data": "2026-12-21",
+    "assunto": "feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)"
+   },
+   {
+    "sha": "492585f",
+    "data": "2026-12-21",
+    "assunto": "chore: inventario do estado real [auto] (#1804)"
+   },
+   {
+    "sha": "e1b9a64",
+    "data": "2026-12-20",
+    "assunto": "fix: evento de férias lia coluna tipo inexistente (#1801)"
+   },
+   {
+    "sha": "ee7bc23",
+    "data": "2026-12-20",
+    "assunto": "fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)"
+   }
+  ],
+  "arquivos_mudados_7d": 407,
+  "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "src/components/__tests__",
+    "mudancas": 408
+   },
+   {
+    "pasta": "src/services/__tests__",
+    "mudancas": 134
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 129
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 112
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 102
+   },
+   {
+    "pasta": "src/components/avaliacao",
+    "mudancas": 86
+   },
+   {
+    "pasta": "src/pages/__tests__",
+    "mudancas": 81
+   },
+   {
+    "pasta": "src/components/colaborador-detalhes",
+    "mudancas": 79
+   },
+   {
+    "pasta": "src/components/recrutamento",
+    "mudancas": 78
+   },
+   {
+    "pasta": "src/components/ponto",
+    "mudancas": 76
+   },
+   {
+    "pasta": "src/components/treinamentos",
+    "mudancas": 67
+   },
+   {
+    "pasta": ".github/workflows/canonical-migrations.yml",
+    "mudancas": 59
+   },
+   {
+    "pasta": "src/utils/__tests__",
+    "mudancas": 48
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 43
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 41
+   }
+  ],
+  "arquivos_mais_mudados_90d": [
+   {
+    "arquivo": ".github/workflows/canonical-migrations.yml",
+    "mudancas": 59
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 43
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 19
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/security.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/audit-security-config.mjs",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/post-deploy-smoke.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/qa/AUDITORIA-BRANCHES.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "infra/github/action-pins.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/audit-rls-tenant-open.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/canonical-sql-diag.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/healthcheck.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/notifica-falha-main.yml",
+    "mudancas": 5
+   }
+  ],
+  "autores_30d": [
+   {
+    "autor": "adm01-debug",
+    "commits": 289
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 8
+   },
+   {
+    "autor": "github-actions[bot]",
+    "commits": 3
+   }
+  ]
+ },
+ "contagens": {
+  "arquivos_total": 5496,
+  "arquivos_codigo": 3079,
+  "linhas_codigo": 590824,
+  "rotas": 125,
+  "rotas_http_backend": 20,
+  "vistas_por_id": 0,
+  "itens_menu": 104,
+  "modulos": 101,
+  "componentes": 767,
+  "hooks": 157,
+  "edge_functions": 79,
+  "tabelas": 454,
+  "migrations": 1626,
+  "cron_jobs": 45,
+  "testes": 1208,
+  "workflows": 23,
+  "scripts": 306,
+  "docs_md": 456
+ },
+ "por_pasta": {
+  "capacitor.config.ts": {
+   "arquivos": 1,
+   "linhas": 66
+  },
+  "commitlint.config.js": {
+   "arquivos": 1,
+   "linhas": 9
+  },
+  "e2e/audit-checklist.spec.ts": {
+   "arquivos": 1,
+   "linhas": 33
+  },
+  "e2e/auth-non-admin.setup.ts": {
+   "arquivos": 1,
+   "linhas": 95
+  },
+  "e2e/auth.setup.ts": {
+   "arquivos": 1,
+   "linhas": 291
+  },
+  "e2e/authenticated": {
+   "arquivos": 24,
+   "linhas": 2505
+  },
+  "e2e/authenticated-non-admin": {
+   "arquivos": 1,
+   "linhas": 45
+  },
+  "e2e/cleanup": {
+   "arquivos": 2,
+   "linhas": 135
+  },
+  "e2e/fuzz-testing.spec.ts": {
+   "arquivos": 1,
+   "linhas": 27
+  },
+  "e2e/mobile": {
+   "arquivos": 1,
+   "linhas": 23
+  },
+  "e2e/public": {
+   "arquivos": 6,
+   "linhas": 342
+  },
+  "eslint.config.js": {
+   "arquivos": 1,
+   "linhas": 146
+  },
+  "lighthouserc.cjs": {
+   "arquivos": 1,
+   "linhas": 38
+  },
+  "playwright.config.ts": {
+   "arquivos": 1,
+   "linhas": 137
+  },
+  "postcss.config.js": {
+   "arquivos": 1,
+   "linhas": 7
+  },
+  "public/sw-custom.js": {
+   "arquivos": 1,
+   "linhas": 338
+  },
+  "release.config.js": {
+   "arquivos": 1,
+   "linhas": 40
+  },
+  "scripts/_medir-cards.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/_tmp-analisar-quadros.mjs": {
+   "arquivos": 1,
+   "linhas": 50
+  },
+  "scripts/_tmp-anim-diag.mjs": {
+   "arquivos": 1,
+   "linhas": 86
+  },
+  "scripts/_tmp-animacao.mjs": {
+   "arquivos": 1,
+   "linhas": 94
+  },
+  "scripts/_tmp-auditar-tipografia.mjs": {
+   "arquivos": 1,
+   "linhas": 194
+  },
+  "scripts/_tmp-cabecalho-scale.mjs": {
+   "arquivos": 1,
+   "linhas": 75
+  },
+  "scripts/_tmp-capturar-final-direita.mjs": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "scripts/_tmp-capturar-tipografia-ds.mjs": {
+   "arquivos": 1,
+   "linhas": 43
+  },
+  "scripts/_tmp-capturar-tipografia.mjs": {
+   "arquivos": 1,
+   "linhas": 44
+  },
+  "scripts/_tmp-cascata-check.mjs": {
+   "arquivos": 1,
+   "linhas": 94
+  },
+  "scripts/_tmp-cascata-expandir.mjs": {
+   "arquivos": 1,
+   "linhas": 63
+  },
+  "scripts/_tmp-cascata-sequencia.mjs": {
+   "arquivos": 1,
+   "linhas": 148
+  },
+  "scripts/_tmp-cascata-validacao.mjs": {
+   "arquivos": 1,
+   "linhas": 362
+  },
+  "scripts/_tmp-checa-overflow-campanhas.mjs": {
+   "arquivos": 1,
+   "linhas": 72
+  },
+  "scripts/_tmp-checa-painel-gerencial.mjs": {
+   "arquivos": 1,
+   "linhas": 39
+  },
+  "scripts/_tmp-checar-fontes.mjs": {
+   "arquivos": 1,
+   "linhas": 26
+  },
+  "scripts/_tmp-checar-overflow-mobile.mjs": {
+   "arquivos": 1,
+   "linhas": 70
+  },
+  "scripts/_tmp-checar-pagamentos-reduzido.mjs": {
+   "arquivos": 1,
+   "linhas": 119
+  },
+  "scripts/_tmp-comparar-kpis.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/_tmp-diag-feedbacks-overflow.mjs": {
+   "arquivos": 1,
+   "linhas": 133
+  },
+  "scripts/_tmp-diag-overflow-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 64
+  },
+  "scripts/_tmp-diagnosticar-overflow.mjs": {
+   "arquivos": 1,
+   "linhas": 56
+  },
+  "scripts/_tmp-diagnosticar-truncamento-1280.mjs": {
+   "arquivos": 1,
+   "linhas": 51
+  },
+  "scripts/_tmp-diagnosticar-truncamento-pag2.mjs": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "scripts/_tmp-diagnosticar-truncamento.mjs": {
+   "arquivos": 1,
+   "linhas": 50
+  },
+  "scripts/_tmp-diagnostico-aprovacao-gestor.mjs": {
+   "arquivos": 1,
+   "linhas": 222
+  },
+  "scripts/_tmp-diagnostico-conta-abner.mjs": {
+   "arquivos": 1,
+   "linhas": 137
+  },
+  "scripts/_tmp-diagnostico-encaminhamento.mjs": {
+   "arquivos": 1,
+   "linhas": 129
+  },
+  "scripts/_tmp-diagnostico-gestor-abner.mjs": {
+   "arquivos": 1,
+   "linhas": 80
+  },
+  "scripts/_tmp-diagnostico-homologacao-real.mjs": {
+   "arquivos": 1,
+   "linhas": 87
+  },
+  "scripts/_tmp-diagnostico-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 166
+  },
+  "scripts/_tmp-evidencias-tipografia.mjs": {
+   "arquivos": 1,
+   "linhas": 36
+  },
+  "scripts/_tmp-export-check.mjs": {
+   "arquivos": 1,
+   "linhas": 74
+  },
+  "scripts/_tmp-export-paridade.mjs": {
+   "arquivos": 1,
+   "linhas": 83
+  },
+  "scripts/_tmp-frames-animacao.mjs": {
+   "arquivos": 1,
+   "linhas": 52
+  },
+  "scripts/_tmp-medir-acoes-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 45
+  },
+  "scripts/_tmp-medir-animacao.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/_tmp-medir-bloco-direita.mjs": {
+   "arquivos": 1,
+   "linhas": 150
+  },
+  "scripts/_tmp-medir-campanhas-grid-depois.mjs": {
+   "arquivos": 1,
+   "linhas": 90
+  },
+  "scripts/_tmp-medir-campanhas-grid.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/_tmp-medir-campanhas.mjs": {
+   "arquivos": 1,
+   "linhas": 75
+  },
+  "scripts/_tmp-medir-cartoes.mjs": {
+   "arquivos": 1,
+   "linhas": 50
+  },
+  "scripts/_tmp-medir-ciclos.mjs": {
+   "arquivos": 1,
+   "linhas": 104
+  },
+  "scripts/_tmp-medir-conteudo-campanhas.mjs": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "scripts/_tmp-medir-donut-resumo.mjs": {
+   "arquivos": 1,
+   "linhas": 137
+  },
+  "scripts/_tmp-medir-estados-2-botoes.mjs": {
+   "arquivos": 1,
+   "linhas": 89
+  },
+  "scripts/_tmp-medir-fluxo-resumo.mjs": {
+   "arquivos": 1,
+   "linhas": 87
+  },
+  "scripts/_tmp-medir-geometria-financeira.mjs": {
+   "arquivos": 1,
+   "linhas": 78
+  },
+  "scripts/_tmp-medir-pagamentos-grid-depois.mjs": {
+   "arquivos": 1,
+   "linhas": 92
+  },
+  "scripts/_tmp-medir-pagamentos-grid.mjs": {
+   "arquivos": 1,
+   "linhas": 89
+  },
+  "scripts/_tmp-medir-por-viewport.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/_tmp-medir-rotulos-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 38
+  },
+  "scripts/_tmp-medir-tabela.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/_tmp-medir-textos-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 76
+  },
+  "scripts/_tmp-migration-ninebox-check.mjs": {
+   "arquivos": 1,
+   "linhas": 380
+  },
+  "scripts/_tmp-overflow-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "scripts/_tmp-pagamentos-foco.mjs": {
+   "arquivos": 1,
+   "linhas": 93
+  },
+  "scripts/_tmp-probe-avatar.mjs": {
+   "arquivos": 1,
+   "linhas": 32
+  },
+  "scripts/_tmp-probe-concluido.mjs": {
+   "arquivos": 1,
+   "linhas": 70
+  },
+  "scripts/_tmp-probe-contexto-admin.mjs": {
+   "arquivos": 1,
+   "linhas": 41
+  },
+  "scripts/_tmp-probe-contexto-rh.mjs": {
+   "arquivos": 1,
+   "linhas": 41
+  },
+  "scripts/_tmp-probe-desempenho.mjs": {
+   "arquivos": 1,
+   "linhas": 54
+  },
+  "scripts/_tmp-probe-donut.mjs": {
+   "arquivos": 1,
+   "linhas": 47
+  },
+  "scripts/_tmp-probe-geometria.mjs": {
+   "arquivos": 1,
+   "linhas": 69
+  },
+  "scripts/_tmp-probe-migration-aprovacao.mjs": {
+   "arquivos": 1,
+   "linhas": 70
+  },
+  "scripts/_tmp-probe-overflow-1024.mjs": {
+   "arquivos": 1,
+   "linhas": 56
+  },
+  "scripts/_tmp-probe-pagina-avaliacao.mjs": {
+   "arquivos": 1,
+   "linhas": 37
+  },
+  "scripts/_tmp-probe-pendencias.mjs": {
+   "arquivos": 1,
+   "linhas": 63
+  },
+  "scripts/_tmp-probe-reabrir.mjs": {
+   "arquivos": 1,
+   "linhas": 72
+  },
+  "scripts/_tmp-probe-real-encaminhamento.mjs": {
+   "arquivos": 1,
+   "linhas": 140
+  },
+  "scripts/_tmp-prova-autocura-sw.mjs": {
+   "arquivos": 1,
+   "linhas": 92
+  },
+  "scripts/_tmp-prova-build-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 74
+  },
+  "scripts/_tmp-prova-rpc-feedback.mjs": {
+   "arquivos": 1,
+   "linhas": 213
+  },
+  "scripts/_tmp-prova-visual-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 137
+  },
+  "scripts/_tmp-resumo-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 44
+  },
+  "scripts/_tmp-roi-anim-diagnostico.mjs": {
+   "arquivos": 1,
+   "linhas": 149
+  },
+  "scripts/_tmp-roi-reduced-motion.mjs": {
+   "arquivos": 1,
+   "linhas": 49
+  },
+  "scripts/_tmp-roi-scroll-real.mjs": {
+   "arquivos": 1,
+   "linhas": 85
+  },
+  "scripts/_tmp-roi-validacao-usuario.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/_tmp-roteiro-demo.mjs": {
+   "arquivos": 1,
+   "linhas": 720
+  },
+  "scripts/_tmp-screenshots-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 34
+  },
+  "scripts/_tmp-shot-auditoria-filtros.mjs": {
+   "arquivos": 1,
+   "linhas": 93
+  },
+  "scripts/_tmp-shot-bases.mjs": {
+   "arquivos": 1,
+   "linhas": 41
+  },
+  "scripts/_tmp-shot-campanhas.mjs": {
+   "arquivos": 1,
+   "linhas": 27
+  },
+  "scripts/_tmp-shot-cores.mjs": {
+   "arquivos": 1,
+   "linhas": 83
+  },
+  "scripts/_tmp-shot-hover-acoes.mjs": {
+   "arquivos": 1,
+   "linhas": 55
+  },
+  "scripts/_tmp-shot-limpo.mjs": {
+   "arquivos": 1,
+   "linhas": 43
+  },
+  "scripts/_tmp-shot-painel-lateral.mjs": {
+   "arquivos": 1,
+   "linhas": 31
+  },
+  "scripts/_tmp-shot-tabela.mjs": {
+   "arquivos": 1,
+   "linhas": 38
+  },
+  "scripts/_tmp-shot-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/_tmp-valida-acoes-modal.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/_tmp-valida-filtros-cards.mjs": {
+   "arquivos": 1,
+   "linhas": 101
+  },
+  "scripts/_tmp-validar-1512.mjs": {
+   "arquivos": 1,
+   "linhas": 103
+  },
+  "scripts/_tmp-validar-acoes-por-etapa.mjs": {
+   "arquivos": 1,
+   "linhas": 197
+  },
+  "scripts/_tmp-validar-alerta-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/_tmp-validar-animacao-alinhamento.mjs": {
+   "arquivos": 1,
+   "linhas": 720
+  },
+  "scripts/_tmp-validar-animacao-auditoria-v2.mjs": {
+   "arquivos": 1,
+   "linhas": 294
+  },
+  "scripts/_tmp-validar-animacao-auditoria-viewports.mjs": {
+   "arquivos": 1,
+   "linhas": 185
+  },
+  "scripts/_tmp-validar-animacao-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 177
+  },
+  "scripts/_tmp-validar-animacao-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 421
+  },
+  "scripts/_tmp-validar-aninhado-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 111
+  },
+  "scripts/_tmp-validar-aprovacao-local.mjs": {
+   "arquivos": 1,
+   "linhas": 354
+  },
+  "scripts/_tmp-validar-botao-limpar-filtros.mjs": {
+   "arquivos": 1,
+   "linhas": 101
+  },
+  "scripts/_tmp-validar-botoes-acoes.mjs": {
+   "arquivos": 1,
+   "linhas": 102
+  },
+  "scripts/_tmp-validar-botoes-aprovacao.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/_tmp-validar-campanhas-funcional.mjs": {
+   "arquivos": 1,
+   "linhas": 93
+  },
+  "scripts/_tmp-validar-ciclos-modal.mjs": {
+   "arquivos": 1,
+   "linhas": 54
+  },
+  "scripts/_tmp-validar-compactacao-trilha.mjs": {
+   "arquivos": 1,
+   "linhas": 193
+  },
+  "scripts/_tmp-validar-conclusao-gestor.mjs": {
+   "arquivos": 1,
+   "linhas": 153
+  },
+  "scripts/_tmp-validar-detalhe-curso.mjs": {
+   "arquivos": 1,
+   "linhas": 216
+  },
+  "scripts/_tmp-validar-encaminhamento-alinhamento.mjs": {
+   "arquivos": 1,
+   "linhas": 352
+  },
+  "scripts/_tmp-validar-encaminhamento-automatico.mjs": {
+   "arquivos": 1,
+   "linhas": 596
+  },
+  "scripts/_tmp-validar-entrada-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 297
+  },
+  "scripts/_tmp-validar-entrada-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 359
+  },
+  "scripts/_tmp-validar-entrada-trilhas.mjs": {
+   "arquivos": 1,
+   "linhas": 204
+  },
+  "scripts/_tmp-validar-estado-aprovacao.mjs": {
+   "arquivos": 1,
+   "linhas": 93
+  },
+  "scripts/_tmp-validar-fluxo-resumo.mjs": {
+   "arquivos": 1,
+   "linhas": 142
+  },
+  "scripts/_tmp-validar-fluxo.mjs": {
+   "arquivos": 1,
+   "linhas": 142
+  },
+  "scripts/_tmp-validar-gestor-admin.mjs": {
+   "arquivos": 1,
+   "linhas": 119
+  },
+  "scripts/_tmp-validar-hover-proximas-acoes.mjs": {
+   "arquivos": 1,
+   "linhas": 104
+  },
+  "scripts/_tmp-validar-hover-tabelas.mjs": {
+   "arquivos": 1,
+   "linhas": 112
+  },
+  "scripts/_tmp-validar-interacao-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 68
+  },
+  "scripts/_tmp-validar-interacoes-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 140
+  },
+  "scripts/_tmp-validar-janelas-mobile.mjs": {
+   "arquivos": 1,
+   "linhas": 58
+  },
+  "scripts/_tmp-validar-janelas-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 643
+  },
+  "scripts/_tmp-validar-largura-curso.mjs": {
+   "arquivos": 1,
+   "linhas": 146
+  },
+  "scripts/_tmp-validar-limpar-filtros.mjs": {
+   "arquivos": 1,
+   "linhas": 116
+  },
+  "scripts/_tmp-validar-modal-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 355
+  },
+  "scripts/_tmp-validar-pagamentos-funcional.mjs": {
+   "arquivos": 1,
+   "linhas": 119
+  },
+  "scripts/_tmp-validar-pagamentos-tab.mjs": {
+   "arquivos": 1,
+   "linhas": 302
+  },
+  "scripts/_tmp-validar-paginacao-6.mjs": {
+   "arquivos": 1,
+   "linhas": 122
+  },
+  "scripts/_tmp-validar-painel-lateral.mjs": {
+   "arquivos": 1,
+   "linhas": 98
+  },
+  "scripts/_tmp-validar-premium-curso.mjs": {
+   "arquivos": 1,
+   "linhas": 90
+  },
+  "scripts/_tmp-validar-redesign-trilha-aux.mjs": {
+   "arquivos": 1,
+   "linhas": 116
+  },
+  "scripts/_tmp-validar-redesign-trilha.mjs": {
+   "arquivos": 1,
+   "linhas": 182
+  },
+  "scripts/_tmp-validar-referencia-pendencias.mjs": {
+   "arquivos": 1,
+   "linhas": 86
+  },
+  "scripts/_tmp-validar-remocao.mjs": {
+   "arquivos": 1,
+   "linhas": 121
+  },
+  "scripts/_tmp-validar-sem-cabecalho.mjs": {
+   "arquivos": 1,
+   "linhas": 87
+  },
+  "scripts/_tmp-validar-simulador-roi.mjs": {
+   "arquivos": 1,
+   "linhas": 175
+  },
+  "scripts/_tmp-verificar-filtros-paginacao.mjs": {
+   "arquivos": 1,
+   "linhas": 103
+  },
+  "scripts/_tmp-verificar-final.mjs": {
+   "arquivos": 1,
+   "linhas": 92
+  },
+  "scripts/_tmp-verificar-migration-aprovacao.mjs": {
+   "arquivos": 1,
+   "linhas": 128
+  },
+  "scripts/_tmp-verificar-migration-restricoes.mjs": {
+   "arquivos": 1,
+   "linhas": 44
+  },
+  "scripts/_tmp-verificar-painel-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 149
+  },
+  "scripts/_tmp-video-animacao.mjs": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "scripts/_tmp-visual-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 202
+  },
+  "scripts/_tmp-write-ciclo-ui.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/_visual-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "scripts/_visual-desempenho.mjs": {
+   "arquivos": 1,
+   "linhas": 83
+  },
+  "scripts/_visual-preview-ninebox.mjs": {
+   "arquivos": 1,
+   "linhas": 116
+  },
+  "scripts/_visual-strip-removal.mjs": {
+   "arquivos": 1,
+   "linhas": 55
+  },
+  "scripts/_visual-timeline.mjs": {
+   "arquivos": 1,
+   "linhas": 77
+  },
+  "scripts/ai-context": {
+   "arquivos": 3,
+   "linhas": 1631
+  },
+  "scripts/audit-branch-resgate.mjs": {
+   "arquivos": 1,
+   "linhas": 260
+  },
+  "scripts/audit-bridge-frontend-contract.mjs": {
+   "arquivos": 1,
+   "linhas": 238
+  },
+  "scripts/audit-canonical-project.mjs": {
+   "arquivos": 1,
+   "linhas": 120
+  },
+  "scripts/audit-cron-jobs.mjs": {
+   "arquivos": 1,
+   "linhas": 104
+  },
+  "scripts/audit-db-search-path.mjs": {
+   "arquivos": 1,
+   "linhas": 143
+  },
+  "scripts/audit-edge-audit-log-contract.mjs": {
+   "arquivos": 1,
+   "linhas": 252
+  },
+  "scripts/audit-edge-authz.mjs": {
+   "arquivos": 1,
+   "linhas": 230
+  },
+  "scripts/audit-edge-syntax.mjs": {
+   "arquivos": 1,
+   "linhas": 81
+  },
+  "scripts/audit-embed-hints.mjs": {
+   "arquivos": 1,
+   "linhas": 199
+  },
+  "scripts/audit-migration-sidecar.mjs": {
+   "arquivos": 1,
+   "linhas": 123
+  },
+  "scripts/audit-migration-sidecar.test.mjs": {
+   "arquivos": 1,
+   "linhas": 68
+  },
+  "scripts/audit-migration-style.mjs": {
+   "arquivos": 1,
+   "linhas": 707
+  },
+  "scripts/audit-migrations-ledger.mjs": {
+   "arquivos": 1,
+   "linhas": 174
+  },
+  "scripts/audit-migrations-ledger.test.mjs": {
+   "arquivos": 1,
+   "linhas": 52
+  },
+  "scripts/audit-required-checks.mjs": {
+   "arquivos": 1,
+   "linhas": 201
+  },
+  "scripts/audit-rls-least-privilege.mjs": {
+   "arquivos": 1,
+   "linhas": 324
+  },
+  "scripts/audit-rls-pii.mjs": {
+   "arquivos": 1,
+   "linhas": 367
+  },
+  "scripts/audit-rls-tenant-open.mjs": {
+   "arquivos": 1,
+   "linhas": 520
+  },
+  "scripts/audit-schema-drift.mjs": {
+   "arquivos": 1,
+   "linhas": 176
+  },
+  "scripts/audit-secdef-authz.mjs": {
+   "arquivos": 1,
+   "linhas": 303
+  },
+  "scripts/audit-security-config.mjs": {
+   "arquivos": 1,
+   "linhas": 360
+  },
+  "scripts/audit-types-drift.mjs": {
+   "arquivos": 1,
+   "linhas": 195
+  },
+  "scripts/autofix": {
+   "arquivos": 11,
+   "linhas": 2011
+  },
+  "scripts/automation.mjs": {
+   "arquivos": 1,
+   "linhas": 869
+  },
+  "scripts/automation.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 555
+  },
+  "scripts/build-rebaseline.mjs": {
+   "arquivos": 1,
+   "linhas": 151
+  },
+  "scripts/capturar-referencias-protegidas.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/check-bundle-budget.mjs": {
+   "arquivos": 1,
+   "linhas": 96
+  },
+  "scripts/check-dependencies.js": {
+   "arquivos": 1,
+   "linhas": 143
+  },
+  "scripts/check-promo-tarefas.mjs": {
+   "arquivos": 1,
+   "linhas": 149
+  },
+  "scripts/ci": {
+   "arquivos": 20,
+   "linhas": 3706
+  },
+  "scripts/db": {
+   "arquivos": 2,
+   "linhas": 364
+  },
+  "scripts/diag": {
+   "arquivos": 1,
+   "linhas": 303
+  },
+  "scripts/e2e": {
+   "arquivos": 3,
+   "linhas": 773
+  },
+  "scripts/escala-global.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 12
+  },
+  "scripts/eslint-tests-any.config.mjs": {
+   "arquivos": 1,
+   "linhas": 36
+  },
+  "scripts/gen-table-columns.mjs": {
+   "arquivos": 1,
+   "linhas": 86
+  },
+  "scripts/generate-audit-pdf.js": {
+   "arquivos": 1,
+   "linhas": 36
+  },
+  "scripts/generate-component.js": {
+   "arquivos": 1,
+   "linhas": 43
+  },
+  "scripts/generate-hook.js": {
+   "arquivos": 1,
+   "linhas": 37
+  },
+  "scripts/generate-page.js": {
+   "arquivos": 1,
+   "linhas": 39
+  },
+  "scripts/generate-service.js": {
+   "arquivos": 1,
+   "linhas": 36
+  },
+  "scripts/gerar-esquema-mock.mjs": {
+   "arquivos": 1,
+   "linhas": 122
+  },
+  "scripts/graphify-local.mjs": {
+   "arquivos": 1,
+   "linhas": 997
+  },
+  "scripts/graphify-local.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 452
+  },
+  "scripts/index.js": {
+   "arquivos": 1,
+   "linhas": 2
+  },
+  "scripts/inventario": {
+   "arquivos": 5,
+   "linhas": 1107
+  },
+  "scripts/lib": {
+   "arquivos": 1,
+   "linhas": 27
+  },
+  "scripts/limpar-cache-vite.mjs": {
+   "arquivos": 1,
+   "linhas": 95
+  },
+  "scripts/load": {
+   "arquivos": 1,
+   "linhas": 80
+  },
+  "scripts/maintenance": {
+   "arquivos": 4,
+   "linhas": 2125
+  },
+  "scripts/paridade-lockfiles.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 12
+  },
+  "scripts/postcss-escala-rem.mjs": {
+   "arquivos": 1,
+   "linhas": 75
+  },
+  "scripts/probes": {
+   "arquivos": 2,
+   "linhas": 222
+  },
+  "scripts/provision-e2e-users.mjs": {
+   "arquivos": 1,
+   "linhas": 97
+  },
+  "scripts/ratchet-any-tests.mjs": {
+   "arquivos": 1,
+   "linhas": 111
+  },
+  "scripts/ratchet-any.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/ratchet-edge-tests.mjs": {
+   "arquivos": 1,
+   "linhas": 139
+  },
+  "scripts/ratchet-lint-warnings.mjs": {
+   "arquivos": 1,
+   "linhas": 120
+  },
+  "scripts/ratchet-weak-assertions.mjs": {
+   "arquivos": 1,
+   "linhas": 187
+  },
+  "scripts/regras_negocio": {
+   "arquivos": 3,
+   "linhas": 2756
+  },
+  "scripts/report-workflows.mjs": {
+   "arquivos": 1,
+   "linhas": 80
+  },
+  "scripts/simulacao": {
+   "arquivos": 13,
+   "linhas": 2018
+  },
+  "scripts/smoke-hash-triggers.mjs": {
+   "arquivos": 1,
+   "linhas": 145
+  },
+  "scripts/supabase_snapshot": {
+   "arquivos": 2,
+   "linhas": 2867
+  },
+  "scripts/sync-lockfiles.cjs": {
+   "arquivos": 1,
+   "linhas": 320
+  },
+  "scripts/tests": {
+   "arquivos": 28,
+   "linhas": 3267
+  },
+  "scripts/training-images-homolog": {
+   "arquivos": 1,
+   "linhas": 452
+  },
+  "scripts/training-images-local": {
+   "arquivos": 3,
+   "linhas": 1907
+  },
+  "scripts/update-workflows-status.mjs": {
+   "arquivos": 1,
+   "linhas": 68
+  },
+  "scripts/validate-canonical-db-url.mjs": {
+   "arquivos": 1,
+   "linhas": 142
+  },
+  "scripts/validate-plan-50.mjs": {
+   "arquivos": 1,
+   "linhas": 122
+  },
+  "scripts/verificar-escala-global.mjs": {
+   "arquivos": 1,
+   "linhas": 59
+  },
+  "scripts/verificar-layout-protegido.mjs": {
+   "arquivos": 1,
+   "linhas": 129
+  },
+  "scripts/verificar-tipografia.mjs": {
+   "arquivos": 1,
+   "linhas": 123
+  },
+  "src/App.tsx": {
+   "arquivos": 1,
+   "linhas": 790
+  },
+  "src/assets": {
+   "arquivos": 1,
+   "linhas": 3
+  },
+  "src/calculators": {
+   "arquivos": 30,
+   "linhas": 3117
+  },
+  "src/components": {
+   "arquivos": 1335,
+   "linhas": 256806
+  },
+  "src/constants": {
+   "arquivos": 11,
+   "linhas": 1278
+  },
+  "src/contexts": {
+   "arquivos": 7,
+   "linhas": 1114
+  },
+  "src/errors": {
+   "arquivos": 4,
+   "linhas": 176
+  },
+  "src/hooks": {
+   "arquivos": 269,
+   "linhas": 33284
+  },
+  "src/integrations": {
+   "arquivos": 12,
+   "linhas": 28328
+  },
+  "src/lib": {
+   "arquivos": 49,
+   "linhas": 4785
+  },
+  "src/main.tsx": {
+   "arquivos": 1,
+   "linhas": 268
+  },
+  "src/mocks": {
+   "arquivos": 22,
+   "linhas": 10297
+  },
+  "src/pages": {
+   "arquivos": 192,
+   "linhas": 65666
+  },
+  "src/providers": {
+   "arquivos": 6,
+   "linhas": 152
+  },
+  "src/schemas": {
+   "arquivos": 43,
+   "linhas": 10632
+  },
+  "src/services": {
+   "arquivos": 250,
+   "linhas": 52224
+  },
+  "src/setupTests.ts": {
+   "arquivos": 1,
+   "linhas": 63
+  },
+  "src/test": {
+   "arquivos": 6,
+   "linhas": 606
+  },
+  "src/tests": {
+   "arquivos": 5,
+   "linhas": 378
+  },
+  "src/types": {
+   "arquivos": 14,
+   "linhas": 1058
+  },
+  "src/utils": {
+   "arquivos": 94,
+   "linhas": 11979
+  },
+  "stylelint.config.js": {
+   "arquivos": 1,
+   "linhas": 9
+  },
+  "supabase/functions": {
+   "arquivos": 353,
+   "linhas": 45233
+  },
+  "supabase/tests": {
+   "arquivos": 3,
+   "linhas": 562
+  },
+  "tailwind.config.js": {
+   "arquivos": 1,
+   "linhas": 142
+  },
+  "tools/coletor-ponto-atecsoft": {
+   "arquivos": 4,
+   "linhas": 1336
+  },
+  "vite.analyze.config.ts": {
+   "arquivos": 1,
+   "linhas": 38
+  },
+  "vite.config.pwa.ts": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "vite.config.ts": {
+   "arquivos": 1,
+   "linhas": 175
+  },
+  "vitest.config.ts": {
+   "arquivos": 1,
+   "linhas": 40
+  }
+ },
+ "maiores_arquivos": [
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "linhas": 26830
+  },
+  {
+   "arquivo": "src/schemas/tableColumns.ts",
+   "linhas": 4492
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "linhas": 2183
+  },
+  {
+   "arquivo": "src/mocks/gestaoMock/dados.ts",
+   "linhas": 2082
+  },
+  {
+   "arquivo": "src/mocks/colaboradoresMock.ts",
+   "linhas": 1988
+  },
+  {
+   "arquivo": "src/services/cnabService.ts",
+   "linhas": 1815
+  },
+  {
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "linhas": 1802
+  },
+  {
+   "arquivo": "src/components/admissoes/GestaoCandidatos.tsx",
+   "linhas": 1778
+  },
+  {
+   "arquivo": "src/pages/AvaliacaoPage.tsx",
+   "linhas": 1615
+  },
+  {
+   "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
+   "linhas": 1588
+  },
+  {
+   "arquivo": "src/mocks/layoutMock/dados.ts",
+   "linhas": 1503
+  },
+  {
+   "arquivo": "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
+   "linhas": 1448
+  },
+  {
+   "arquivo": "src/components/premiacoes/RewardsSimulator.tsx",
+   "linhas": 1406
+  },
+  {
+   "arquivo": "src/pages/TreinamentosPage.tsx",
+   "linhas": 1377
+  },
+  {
+   "arquivo": "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
+   "linhas": 1341
+  },
+  {
+   "arquivo": "src/components/recrutamento/NovaVagaDialog.tsx",
+   "linhas": 1325
+  },
+  {
+   "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+   "linhas": 1313
+  },
+  {
+   "arquivo": "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
+   "linhas": 1231
+  },
+  {
+   "arquivo": "src/pages/OnboardingPage.tsx",
+   "linhas": 1133
+  },
+  {
+   "arquivo": "src/components/avaliacao/aprovacaoGestor.ts",
+   "linhas": 1057
+  },
+  {
+   "arquivo": "src/components/avaliacao/nineBoxConsolidacao.ts",
+   "linhas": 1044
+  },
+  {
+   "arquivo": "src/components/banco-horas/bancoHorasComum.ts",
+   "linhas": 1040
+  },
+  {
+   "arquivo": "src/pages/RecrutamentoPage.tsx",
+   "linhas": 1040
+  },
+  {
+   "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
+   "linhas": 1013
+  },
+  {
+   "arquivo": "scripts/graphify-local.mjs",
+   "linhas": 997
+  }
+ ],
+ "qualidade": {
+  "any": 288,
+  "console_log": 721,
+  "ts_ignore": 1,
+  "eslint_disable": 4,
+  "todos": 34,
+  "arquivos_acima_500_linhas": 164
+ },
+ "todos": [
+  {
+   "arquivo": "public/sw-custom.js",
+   "linha": 9,
+   "tipo": "TODO",
+   "texto": "O RESTO: NetworkOnly — nunca cacheado"
+  },
+  {
+   "arquivo": "scripts/_tmp-auditar-tipografia.mjs",
+   "linha": 191,
+   "tipo": "TODO",
+   "texto": "O SISTEMA ===');"
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 198,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(line); if (m) todos.push({ linha: ln, tipo: m[1], text"
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "linha": 232,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(l); return m ? { linha: i + 1, tipo: m[1], texto: m[2]"
+  },
+  {
+   "arquivo": "scripts/autofix/regras/verificar.mjs",
+   "linha": 70,
+   "tipo": "TODO",
+   "texto": "|FIXME|HACK)\\b.*/g)].length;"
+  },
+  {
+   "arquivo": "scripts/autofix/regras/verificar.mjs",
+   "linha": 71,
+   "tipo": "TODO",
+   "texto": "/FIXME`);"
+  },
+  {
+   "arquivo": "scripts/e2e/ensure-fixtures.mjs",
+   "linha": 4,
+   "tipo": "TODO",
+   "texto": "E2E autenticado"
+  },
+  {
+   "arquivo": "scripts/smoke-hash-triggers.mjs",
+   "linha": 43,
+   "tipo": "TODO",
+   "texto": "gatilho da função precisa selar (bool_or aprovava a função"
+  },
+  {
+   "arquivo": "scripts/tests/workflows-contract.test.mjs",
+   "linha": 57,
+   "tipo": "TODO",
+   "texto": "job tem timeout-minutes — antes era 1 ocorrência por arquivo,"
+  },
+  {
+   "arquivo": "src/components/__tests__/OrganogramaNode.test.tsx",
+   "linha": 296,
+   "tipo": "TODO",
+   "texto": "nó interno (nível ≥ 1, os"
+  },
+  {
+   "arquivo": "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
+   "linha": 227,
+   "tipo": "TODO",
+   "texto": "tom novo precisa dele)."
+  },
+  {
+   "arquivo": "src/components/admissoes/auditoriaDerivacoes.ts",
+   "linha": 288,
+   "tipo": "TODO",
+   "texto": "o resto (busca, responsável, período e o painel avançado), que"
+  },
+  {
+   "arquivo": "src/components/admissoes/kanbanComum.ts",
+   "linha": 96,
+   "tipo": "TODO",
+   "texto": ", e não só"
+  },
+  {
+   "arquivo": "src/components/avaliacao/escritaOperacional.ts",
+   "linha": 33,
+   "tipo": "TODO",
+   "texto": "identificador fictício do módulo (`mock-empresa-1`, ...). */"
+  },
+  {
+   "arquivo": "src/components/banco-horas/SituacaoSaldosCard.tsx",
+   "linha": 25,
+   "tipo": "TODO",
+   "texto": "o sistema (`dashboard/DonutChart.tsx`), com o"
+  },
+  {
+   "arquivo": "src/components/dashboard/entradaDashboard.ts",
+   "linha": 125,
+   "tipo": "TODO",
+   "texto": "`.animate-squash` do documento e"
+  },
+  {
+   "arquivo": "src/components/dashboard/entradaDashboard.ts",
+   "linha": 403,
+   "tipo": "TODO",
+   "texto": "`Card` do sistema, e `animation` de folha de estilo vence `transform`"
+  },
+  {
+   "arquivo": "src/components/horas-extras/HorasExtrasKpis.tsx",
+   "linha": 45,
+   "tipo": "TODO",
+   "texto": "`Card` carrega"
+  },
+  {
+   "arquivo": "src/components/organograma/DepartmentRow.tsx",
+   "linha": 58,
+   "tipo": "TODO",
+   "texto": "nó interno da árvore (nível ≥ 1"
+  },
+  {
+   "arquivo": "src/components/ponto/CentralAuditoriaFiltros.tsx",
+   "linha": 95,
+   "tipo": "TODO",
+   "texto": "o vão até o botão"
+  },
+  {
+   "arquivo": "src/components/treinamentos/trilhasDerivacoes.ts",
+   "linha": 172,
+   "tipo": "TODO",
+   "texto": "curso vinculado tem carga horária válida. */"
+  },
+  {
+   "arquivo": "src/components/turnos/SeletorCor.tsx",
+   "linha": 261,
+   "tipo": "TODO",
+   "texto": "clique atravessa para o formulário atrás dele."
+  },
+  {
+   "arquivo": "src/components/ui/entradaGlobal.ts",
+   "linha": 47,
+   "tipo": "TODO",
+   "texto": "o sistema, **inclusive Gestão de Desempenho** (`/avaliacao`) desde"
+  },
+  {
+   "arquivo": "src/lib/motionMode.ts",
+   "linha": 81,
+   "tipo": "TODO",
+   "texto": "o app"
+  },
+  {
+   "arquivo": "src/pages/AvaliacaoPage.tsx",
+   "linha": 170,
+   "tipo": "TODO",
+   "texto": "reenvio da MESMA tentativa (duplo clique, erro de"
+  },
+  {
+   "arquivo": "src/pages/RecrutamentoPage.tsx",
+   "linha": 173,
+   "tipo": "TODO",
+   "texto": "o processo — sem esta leitura separada, filtrar o Pipeline mudava os"
+  },
+  {
+   "arquivo": "src/schemas/esocial/__tests__/crossFieldValidators.test.ts",
+   "linha": 145,
+   "tipo": "XXX",
+   "texto": "', () => {"
+  },
+  {
+   "arquivo": "src/schemas/esocial/sstValidators.ts",
+   "linha": 267,
+   "tipo": "XXX",
+   "texto": "da Tabela 24."
+  },
+  {
+   "arquivo": "src/schemas/esocial/sstValidators.ts",
+   "linha": 271,
+   "tipo": "XXX",
+   "texto": "(Tabela 24)',"
+  },
+  {
+   "arquivo": "src/schemas/papeisAcesso.ts",
+   "linha": 4,
+   "tipo": "TODO",
+   "texto": "o subsistema dp_*."
+  },
+  {
+   "arquivo": "src/services/__tests__/contratacaoService.xss.test.ts",
+   "linha": 7,
+   "tipo": "TODO",
+   "texto": "campo textual (nome, cpf, cargo, departamento, metadata) é"
+  },
+  {
+   "arquivo": "supabase/functions/OCR/index.ts",
+   "linha": 8,
+   "tipo": "TODO",
+   "texto": "(SSRF): este `isAllowedFileUrl` é uma cópia local; a mesma função existe"
+  },
+  {
+   "arquivo": "supabase/functions/OCR/index.ts",
+   "linha": 135,
+   "tipo": "XXX",
+   "texto": ".XXX.XXX-XX.',"
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "linha": 579,
+   "tipo": "TODO",
+   "texto": "\", \"http\", \"import\")) and \"://\" not in c:"
+  }
+ ],
+ "alertas": {
+  "rotas_sem_arquivo": [],
+  "componentes_ambiguos": [],
+  "menu_sem_destino": [
+   "Ações -> /quick-actions"
+  ],
+  "edges_orfas": [
+   "assistente-ia",
+   "backup",
+   "folha-metrics",
+   "integracao",
+   "metabase-embed",
+   "process-document-ocr",
+   "relatorio",
+   "sincronizar-bitrix",
+   "training-image-dispatch",
+   "training-image-generate"
+  ],
+  "edges_chamadas_sem_pasta": [],
+  "tabelas_sem_rls": [
+   "cbo",
+   "cnae",
+   "curriculos_arquivos",
+   "faixas_inss",
+   "faixas_irrf",
+   "ferias_legacy_003",
+   "medidas_ciencia_tokens",
+   "migration_naming_audit",
+   "mv_refresh_log",
+   "onboarding_documentos_obrigatorios",
+   "triagem_notas",
+   "vaga_entrevistas",
+   "vaga_etapas"
+  ],
+  "tabelas_usadas_sem_definicao": [],
+  "tabelas_com_drift_migration_vs_types": [
+   "admissao_tokens",
+   "admissoes",
+   "afastamentos",
+   "asos",
+   "audit_log",
+   "audit_logs",
+   "auditoria",
+   "auditoria_contratual",
+   "auditoria_logs",
+   "auth_gov_br_sessions",
+   "automacao_logs",
+   "backup_logs",
+   "beneficios",
+   "blocked_ips",
+   "cargos",
+   "ciencia_rate_limits",
+   "cnab_remessas",
+   "colaborador_beneficios",
+   "colaboradores",
+   "config_afastamentos",
+   "configuracoes",
+   "configuracoes_esocial",
+   "configuracoes_intervalo",
+   "configuracoes_ponto",
+   "contas_bancarias",
+   "contrato_assinatura_tokens",
+   "controle_acesso",
+   "departamentos",
+   "dependentes",
+   "documento_templates",
+   "documentos_admissao",
+   "documentos_assinatura",
+   "documentos_colaborador",
+   "empresas",
+   "emprestimos_consignados",
+   "epis",
+   "escalas",
+   "esocial_eventos",
+   "esocial_lotes",
+   "faltas",
+   "feedbacks_360",
+   "feedbacks_360_consolidacoes",
+   "feriados",
+   "folha_itens",
+   "folhas_pagamento",
+   "govbr_auth_state",
+   "guias_fgts",
+   "guias_inss",
+   "historico_cargo",
+   "holerites",
+   "integracao_logs",
+   "jornadas",
+   "lancamentos_folha",
+   "login_attempts",
+   "logs_sistema",
+   "metas_okrs",
+   "notificacoes",
+   "notificacoes_admissao",
+   "onboarding_tarefas",
+   "pdi_plano_desenvolvimento",
+   "pensoes",
+   "periodos_aquisitivos",
+   "pix_itens",
+   "pix_lotes",
+   "profiles",
+   "prorrogacoes_afastamento",
+   "provisao_auditoria",
+   "provisao_logs",
+   "provisoes_mensais",
+   "push_subscriptions",
+   "rate_limits",
+   "recibos_ferias",
+   "recrutamento_anotacoes",
+   "recrutamento_entrevistas",
+   "recrutamento_testes",
+   "rubricas_folha",
+   "sindicatos",
+   "treinamento_certificados",
+   "treinamento_instancias",
+   "treinamentos",
+   "trilhas_aprendizado",
+   "turnos",
+   "workflows_execucoes"
+  ],
+  "rpcs_sem_definicao": [
+   "complete_admission_esocial_event",
+   "drenar_fila_limpeza_lgpd",
+   "fail_admission_esocial_event",
+   "tarefas_api_atualizar",
+   "tarefas_api_listar",
+   "tarefas_processar_evento"
+  ],
+  "componentes_orfaos": [],
+  "componentes_com_nome_duplicado": [
+   "AlertasRHWidget",
+   "CadastroIncompletoWidget",
+   "CamposCustomizadosTab",
+   "ESocialMonitorWidget",
+   "EmpresaSelector",
+   "GestaoVisualizacao",
+   "IndicatorRow",
+   "MARGEM_CONSIGNAVEL_BANCO",
+   "MARGEM_CONSIGNAVEL_TELA",
+   "MotionCard",
+   "PendenciaItem",
+   "QuickStat",
+   "SignaturePad",
+   "StatusBadge",
+   "Tabs",
+   "TabsContent",
+   "TabsList",
+   "TabsTrigger",
+   "ToastProvider",
+   "Toaster"
+  ],
+  "scripts_orfaos": [],
+  "env_usadas_nao_declaradas": [
+   "CI",
+   "DEV",
+   "GITHUB_ACTIONS",
+   "GITHUB_ACTOR",
+   "GITHUB_HEAD_REF",
+   "MODE",
+   "PROD",
+   "REQUIRE_LIVE_RLS",
+   "RUN_LIVE_RLS_TESTS",
+   "VITE_SUPABASE_FUNCTIONS_BASE"
+  ],
+  "ciclos_de_import": 3,
+  "possiveis_segredos_no_codigo": [
+   "e2e/public/api-auth-errors.spec.ts:56",
+   "scripts/ai-context/cenarios.mjs:120"
+  ]
+ },
+ "erros_do_gerador": []
+}

@@ -1,0 +1,3135 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "total": 306,
+ "scripts": [
+  {
+   "arquivo": "scripts/_medir-cards.mjs",
+   "descricao": "* TEMPORÁRIO — mede a altura real dos três cards analíticos da Gestão de",
+   "linhas": 107,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-analisar-quadros.mjs",
+   "descricao": "* TEMPORÁRIO — analisa um arquivo de quadros gravado por",
+   "linhas": 50,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-anim-diag.mjs",
+   "descricao": "* TEMPORÁRIO — DIAGNÓSTICO DA AUSÊNCIA DE ANIMAÇÃO.",
+   "linhas": 86,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-animacao.mjs",
+   "descricao": "* TEMPORÁRIO — a animação em cascata está REALMENTE rodando no navegador?",
+   "linhas": 94,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-auditar-tipografia.mjs",
+   "descricao": "* TEMPORÁRIO — AUDITORIA TIPOGRÁFICA GLOBAL (estilos computados).",
+   "linhas": 194,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-cabecalho-scale.mjs",
+   "descricao": "* TEMPORÁRIO — prova a FASE 1 da coreografia: o cabeçalho do dia entra com",
+   "linhas": 75,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-capturar-final-direita.mjs",
+   "descricao": "* TEMPORÁRIO — capturas finais do bloco à direita (tema escuro). */",
+   "linhas": 53,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-capturar-tipografia-ds.mjs",
+   "descricao": "* TEMPORÁRIO — captura da seção Tipografia do Design System. */",
+   "linhas": 43,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-capturar-tipografia.mjs",
+   "descricao": "* TEMPORÁRIO — capturas comparativas das rotas para a auditoria tipográfica. */",
+   "linhas": 44,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-cascata-check.mjs",
+   "descricao": "* TEMPORÁRIO — mede a cascata de entrada da timeline (opacity + translateY por",
+   "linhas": 94,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-cascata-expandir.mjs",
+   "descricao": "* TEMPORÁRIO — reabrir um dia recolhido cascateia SÓ os eventos dele. */",
+   "linhas": 63,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-cascata-sequencia.mjs",
+   "descricao": "* TEMPORÁRIO — prova a SEQUÊNCIA da cascata: mede, quadro a quadro, quando cada",
+   "linhas": 148,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-cascata-validacao.mjs",
+   "descricao": "* TEMPORÁRIO — VALIDAÇÃO REAL (Playwright/Chromium) DA CASCATA DA TRILHA.",
+   "linhas": 362,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-checa-overflow-campanhas.mjs",
+   "descricao": "* TEMPORÁRIO — detecta estouro de texto na tabela/KPIs/lateral e conta os",
+   "linhas": 72,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-checa-painel-gerencial.mjs",
+   "descricao": "* TEMPORÁRIO — confirma que o Painel Gerencial (IMAGEM 3) segue na aba Pagamentos. */",
+   "linhas": 39,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-checar-fontes.mjs",
+   "descricao": "* TEMPORÁRIO — confirma o carregamento das famílias oficiais (sem fallback). */",
+   "linhas": 26,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-checar-overflow-mobile.mjs",
+   "descricao": "* TEMPORÁRIO — (a) quem transborda a página em 390px (o botão Limpar filtros",
+   "linhas": 70,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-checar-pagamentos-reduzido.mjs",
+   "descricao": "* TEMPORÁRIO — confere, na aba Pagamentos:",
+   "linhas": 119,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-comparar-kpis.mjs",
+   "descricao": "* TEMPORÁRIO — compara o padrão dimensional dos KPI cards de Desligamentos",
+   "linhas": 73,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diag-feedbacks-overflow.mjs",
+   "descricao": "* TEMPORÁRIO — diagnóstico do overflow da coluna \"AVALIADO POR\" nos cards de",
+   "linhas": 133,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diag-overflow-auditoria.mjs",
+   "descricao": "* TEMPORÁRIO — quem causa o scroll horizontal em 1024/390 na Auditoria?",
+   "linhas": 64,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnosticar-overflow.mjs",
+   "descricao": "* TEMPORÁRIO — quem transborda a área da tabela (scrollWidth do container) e",
+   "linhas": 56,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnosticar-truncamento-1280.mjs",
+   "descricao": "* TEMPORÁRIO — quem exatamente está truncando na tabela, por coluna.",
+   "linhas": 51,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnosticar-truncamento-pag2.mjs",
+   "descricao": "* TEMPORÁRIO — quem exatamente está truncando na tabela, por coluna.",
+   "linhas": 53,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnosticar-truncamento.mjs",
+   "descricao": "* TEMPORÁRIO — quem exatamente está truncando na tabela, por coluna.",
+   "linhas": 50,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnostico-aprovacao-gestor.mjs",
+   "descricao": "* TEMPORÁRIO — DIAGNÓSTICO SOMENTE LEITURA da aprovação formal do gestor.",
+   "linhas": 222,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnostico-conta-abner.mjs",
+   "descricao": "* TEMPORÁRIO — DIAGNÓSTICO DA CONTA GESTORA (Somente leitura, sem SQL remoto).",
+   "linhas": 137,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnostico-encaminhamento.mjs",
+   "descricao": "* TEMPORÁRIO — DIAGNÓSTICO DO ENCAMINHAMENTO AO GESTOR.",
+   "linhas": 129,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnostico-gestor-abner.mjs",
+   "descricao": "* TEMPORÁRIO — DIAGNÓSTICO (SOMENTE LEITURA) DO ACESSO DE GESTOR DA CONTA ABNER.",
+   "linhas": 80,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnostico-homologacao-real.mjs",
+   "descricao": "* TEMPORÁRIO — DIAGNÓSTICO (SOMENTE LEITURA) DA HOMOLOGAÇÃO REAL.",
+   "linhas": 87,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-diagnostico-premiacoes.mjs",
+   "descricao": "* DIAGNÓSTICO — abre http://localhost:8080/premiacoes no servidor ATIVO (não sobe",
+   "linhas": 166,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-evidencias-tipografia.mjs",
+   "descricao": "* TEMPORÁRIO — evidência visual: tabela de Pagamentos + janela de Detalhes. */",
+   "linhas": 36,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-export-check.mjs",
+   "descricao": null,
+   "linhas": 74,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-export-paridade.mjs",
+   "descricao": null,
+   "linhas": 83,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-frames-animacao.mjs",
+   "descricao": "* TEMPORÁRIO — sequência de quadros da entrada em cascata (Campanhas e",
+   "linhas": 52,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-acoes-pagamentos.mjs",
+   "descricao": "* TEMPORÁRIO — larguras reais dos botões de ação (natural × atual). */",
+   "linhas": 45,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-animacao.mjs",
+   "descricao": "* TEMPORÁRIO — mede a animação REAL de entrada das linhas (por rAF, lendo o",
+   "linhas": 107,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-bloco-direita.mjs",
+   "descricao": "* TEMPORÁRIO — validação do ALINHAMENTO À DIREITA do bloco (Desempenho ·",
+   "linhas": 150,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-campanhas-grid-depois.mjs",
+   "descricao": "* TEMPORÁRIO — mede o grid compartilhado (cabeçalho × linhas) após a mudança. */",
+   "linhas": 90,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-campanhas-grid.mjs",
+   "descricao": "* TEMPORÁRIO — mede alinhamento cabeçalho × dados na tabela de Campanhas. */",
+   "linhas": 73,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-campanhas.mjs",
+   "descricao": "* TEMPORÁRIO — mede a densidade do módulo Campanhas (KPIs, filtros, tabela, lateral).",
+   "linhas": 75,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-cartoes.mjs",
+   "descricao": "* TEMPORÁRIO — mede a estrutura interna do 1º cartão de indicador e dos itens dos",
+   "linhas": 50,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-ciclos.mjs",
+   "descricao": "* TEMPORÁRIO — alinhamento à direita em TODOS os ciclos disponíveis. */",
+   "linhas": 104,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-conteudo-campanhas.mjs",
+   "descricao": "* TEMPORÁRIO — largura real necessária de cada coluna (conteúdo) vs disponível. */",
+   "linhas": 53,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-donut-resumo.mjs",
+   "descricao": "* TEMPORÁRIO — mede o TRAÇADO do donut do card \"Resumo Financeiro\" (aba",
+   "linhas": 137,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-estados-2-botoes.mjs",
+   "descricao": "* TEMPORÁRIO — confere o alinhamento nos estados de 2 botões  (aprovada → \"Validar Potencial\"; devolvida → \"Reenviar ao gestor\"). */",
+   "linhas": 89,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-fluxo-resumo.mjs",
+   "descricao": "* TEMPORÁRIO — mede as larguras reais do fluxo e do resumo (base para o layout). */",
+   "linhas": 87,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-geometria-financeira.mjs",
+   "descricao": "* TEMPORÁRIO — radiografia da geometria da aba Pagamentos (alturas por peça).",
+   "linhas": 78,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-pagamentos-grid-depois.mjs",
+   "descricao": "* TEMPORÁRIO — mede o grid de Pagamentos DEPOIS da mudança. */",
+   "linhas": 92,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-pagamentos-grid.mjs",
+   "descricao": "* TEMPORÁRIO — mede a tabela de Pagamentos ANTES do grid compartilhado. */",
+   "linhas": 89,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-por-viewport.mjs",
+   "descricao": "* TEMPORÁRIO — a diferença entre as bases depende da LARGURA da viewport?",
+   "linhas": 73,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-rotulos-pagamentos.mjs",
+   "descricao": "* TEMPORÁRIO — mede o corte visual dos rótulos de ação na tabela de Pagamentos. */",
+   "linhas": 38,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-tabela.mjs",
+   "descricao": "* TEMPORÁRIO — radiografia da tabela de Pagamentos: largura real de cada coluna,",
+   "linhas": 73,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-medir-textos-pagamentos.mjs",
+   "descricao": "* TEMPORÁRIO — larguras naturais de texto (canvas) para calibrar mínimos. */",
+   "linhas": 76,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-migration-ninebox-check.mjs",
+   "descricao": "* TEMPORÁRIO — VERIFICADOR ESTRUTURAL DA MIGRATION DO NINE-BOX.",
+   "linhas": 380,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-overflow-pagamentos.mjs",
+   "descricao": "* TEMPORÁRIO — quem provoca o scroll horizontal da página em telas estreitas. */",
+   "linhas": 46,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-pagamentos-foco.mjs",
+   "descricao": "* TEMPORÁRIO — validação FOCADA da aba Pagamentos depois dos ajustes:",
+   "linhas": 93,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-avatar.mjs",
+   "descricao": "* TEMPORÁRIO — o que o UserAvatar renderiza de fato na tabela de Pagamentos. */",
+   "linhas": 32,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-concluido.mjs",
+   "descricao": "* TEMPORÁRIO — probe: por que o modal some? (card \"Concluído\") */",
+   "linhas": 70,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-contexto-admin.mjs",
+   "descricao": "* TEMPORÁRIO — probe do contexto RH: decisão local presente? versão? */",
+   "linhas": 41,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-contexto-rh.mjs",
+   "descricao": "* TEMPORÁRIO — probe do contexto RH: decisão local presente? versão? */",
+   "linhas": 41,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-desempenho.mjs",
+   "descricao": "* TEMPORÁRIO — prova de ORIGEM DE DADOS no módulo de Desempenho (SOMENTE LEITURA).",
+   "linhas": 54,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-donut.mjs",
+   "descricao": "* TEMPORÁRIO — inspeciona a caixa do DonutChart dentro do card Resumo Financeiro. */",
+   "linhas": 47,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-geometria.mjs",
+   "descricao": "* TEMPORÁRIO — mapeia a geometria da grade/tabela/lateral nos dois estados. */",
+   "linhas": 69,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-migration-aprovacao.mjs",
+   "descricao": "* TEMPORÁRIO — PROBE (SOMENTE LEITURA) DO ESTADO REAL DA APROVAÇÃO NO BANCO.",
+   "linhas": 70,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-overflow-1024.mjs",
+   "descricao": "* TEMPORÁRIO — quem causa overflow horizontal em 1024? */",
+   "linhas": 56,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-pagina-avaliacao.mjs",
+   "descricao": "* TEMPORÁRIO — probe: a página /avaliacao carrega? (erros de runtime) */",
+   "linhas": 37,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-pendencias.mjs",
+   "descricao": "* TEMPORÁRIO — probe: a janela \"Pendências\" é alcançável? */",
+   "linhas": 63,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-reabrir.mjs",
+   "descricao": "* TEMPORÁRIO — probe de ABRIR / FECHAR / REABRIR do modal de feedback. */",
+   "linhas": 72,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-probe-real-encaminhamento.mjs",
+   "descricao": "* TEMPORÁRIO — FATOS DO AMBIENTE REAL (SOMENTE LEITURA, sem SQL).",
+   "linhas": 140,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-prova-autocura-sw.mjs",
+   "descricao": "* PROVA DETERMINÍSTICA DA AUTO-CURA (dev server ativo em 8080).",
+   "linhas": 92,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-prova-build-premiacoes.mjs",
+   "descricao": "* TEMPORÁRIO — PROVA no BUILD (não no dev): abre o app compilado servido por",
+   "linhas": 74,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-prova-rpc-feedback.mjs",
+   "descricao": "* TEMPORÁRIO — prova, NO NAVEGADOR, de que o formulário \"Novo Feedback\" entra no",
+   "linhas": 213,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-prova-visual-premiacoes.mjs",
+   "descricao": "* TEMPORÁRIO — PROVA de qual código está sendo renderizado no Hub de Premiações.",
+   "linhas": 137,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-resumo-pagamentos.mjs",
+   "descricao": "* TEMPORÁRIO — resume o relatório da validação da aba Pagamentos. */",
+   "linhas": 44,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-roi-anim-diagnostico.mjs",
+   "descricao": "* TEMPORÁRIO — diagnóstico REAL da animação das barras do Simulador ROI.",
+   "linhas": 149,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-roi-reduced-motion.mjs",
+   "descricao": "* TEMPORÁRIO — verifica o Simulador ROI com \"movimento reduzido\" do sistema:",
+   "linhas": 49,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-roi-scroll-real.mjs",
+   "descricao": "* TEMPORÁRIO — reproduz a rolagem REAL do usuário (roda do mouse) até o gráfico",
+   "linhas": 85,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-roi-validacao-usuario.mjs",
+   "descricao": "* TEMPORÁRIO — validação do fluxo REAL do usuário no Simulador ROI:",
+   "linhas": 91,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-roteiro-demo.mjs",
+   "descricao": "* TEMPORÁRIO — ROTEIRO DEMONSTRATIVO D1…D20 (navegador real, mocks preservados).",
+   "linhas": 720,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-screenshots-pagamentos.mjs",
+   "descricao": "* TEMPORÁRIO — screenshots finais (1366/1024 e seleção ativa). */",
+   "linhas": 34,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-auditoria-filtros.mjs",
+   "descricao": "* TEMPORÁRIO — screenshots e medições da barra de filtros da Auditoria.",
+   "linhas": 93,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-bases.mjs",
+   "descricao": "* TEMPORÁRIO — recorte das duas bases (rodapé da tabela × Atividade recente)",
+   "linhas": 41,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-campanhas.mjs",
+   "descricao": "* TEMPORÁRIO — screenshots do módulo Campanhas em várias larguras.",
+   "linhas": 27,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-cores.mjs",
+   "descricao": "* TEMPORÁRIO — evidência visual do refinamento de cores: fluxo, tabela de",
+   "linhas": 83,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-hover-acoes.mjs",
+   "descricao": "* TEMPORÁRIO — evidência visual: card \"Próximas ações\" com cada item em hover,",
+   "linhas": 55,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-limpo.mjs",
+   "descricao": "* TEMPORÁRIO — screenshot limpo (após a cascata de entrada) da aba Pagamentos",
+   "linhas": 43,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-painel-lateral.mjs",
+   "descricao": "* TEMPORÁRIO — captura a página inteira (para conferir a base alinhada). */",
+   "linhas": 31,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-tabela.mjs",
+   "descricao": "* TEMPORÁRIO — recorte da tabela (e do rodapé) na viewport de referência, para",
+   "linhas": 38,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-shot-treinamentos.mjs",
+   "descricao": "* TEMPORÁRIO — screenshots e medições do Hub de Treinamentos.",
+   "linhas": 91,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-valida-acoes-modal.mjs",
+   "descricao": "* TEMPORÁRIO — prova, NO NAVEGADOR, de que o rodapé operacional (Concluir /",
+   "linhas": 91,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-valida-filtros-cards.mjs",
+   "descricao": "* TEMPORÁRIO — valida os DOIS defeitos corrigidos, sem gravar nada:",
+   "linhas": 101,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-1512.mjs",
+   "descricao": "* TEMPORÁRIO — validação final na VIEWPORT DE REFERÊNCIA (1512x1200):",
+   "linhas": 103,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-acoes-por-etapa.mjs",
+   "descricao": "* TEMPORÁRIO — AÇÕES DO RODAPÉ POR ETAPA (regra única), no navegador real.",
+   "linhas": 197,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-alerta-treinamentos.mjs",
+   "descricao": "* TEMPORÁRIO — confirmações (AlertDialog) de Treinamentos: animação e semântica. */",
+   "linhas": 107,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-animacao-alinhamento.mjs",
+   "descricao": "* TEMPORÁRIO — ANIMAÇÃO + ALINHAMENTO das janelas do fluxo de Feedback.",
+   "linhas": 720,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-animacao-auditoria-v2.mjs",
+   "descricao": "* TEMPORÁRIO — validação TEMPORAL (não só screenshots) da padronização:",
+   "linhas": 294,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-animacao-auditoria-viewports.mjs",
+   "descricao": "* TEMPORÁRIO — validação complementar da Auditoria:",
+   "linhas": 185,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-animacao-auditoria.mjs",
+   "descricao": "* TEMPORÁRIO — valida, no navegador, a padronização das animações da Auditoria:",
+   "linhas": 177,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-animacao-treinamentos.mjs",
+   "descricao": "* VALIDAÇÃO TEMPORAL (temporária) — compara, no navegador, a animação de",
+   "linhas": 421,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-aninhado-treinamentos.mjs",
+   "descricao": "* TEMPORÁRIO — diálogo aninhado (Adicionar Curso) e confirmações de Treinamentos/Trilhas. */ A) Nested: Trilha > Adicionar Curso",
+   "linhas": 111,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-aprovacao-local.mjs",
+   "descricao": "* TEMPORÁRIO — VALIDAÇÃO do FLUXO DE APROVAÇÃO DA DEMONSTRAÇÃO.",
+   "linhas": 354,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-botao-limpar-filtros.mjs",
+   "descricao": "* TEMPORÁRIO — validação do botão \"Limpar filtros\" (aba Pagamentos).",
+   "linhas": 101,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-botoes-acoes.mjs",
+   "descricao": "* TEMPORÁRIO — valida a padronização dos botões da coluna AÇÕES (Campanhas):",
+   "linhas": 102,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-botoes-aprovacao.mjs",
+   "descricao": "* TEMPORÁRIO — VALIDAÇÃO da tarefa: o modal \"Ver feedback\" apresenta",
+   "linhas": 107,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-campanhas-funcional.mjs",
+   "descricao": "* TEMPORÁRIO — funcionalidade/animação da tabela de Campanhas após o grid. */",
+   "linhas": 93,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-ciclos-modal.mjs",
+   "descricao": "* TEMPORÁRIO — 10 ciclos abrir/fechar com visibilidade final e foco. */",
+   "linhas": 54,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-compactacao-trilha.mjs",
+   "descricao": "* TEMPORÁRIO — validação da compactação horizontal do modal de trilha. */",
+   "linhas": 193,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-conclusao-gestor.mjs",
+   "descricao": "* TEMPORÁRIO — validação no navegador da tarefa:",
+   "linhas": 153,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-detalhe-curso.mjs",
+   "descricao": "* TEMPORÁRIO — validação do redesign compacto do detalhe do curso. */",
+   "linhas": 216,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-encaminhamento-alinhamento.mjs",
+   "descricao": "* TEMPORÁRIO — ENCAMINHAMENTO AO GESTOR + ALINHAMENTO DO CARD DA FILA.",
+   "linhas": 352,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-encaminhamento-automatico.mjs",
+   "descricao": "* TEMPORÁRIO — ENCAMINHAMENTO AUTOMÁTICO AO GESTOR (T1–T18), no navegador real.",
+   "linhas": 596,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-entrada-pagamentos.mjs",
+   "descricao": "* TEMPORÁRIO — mede a ENTRADA em cascata da aba PAGAMENTOS do Hub de Premiações.",
+   "linhas": 297,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-entrada-premiacoes.mjs",
+   "descricao": "* TEMPORÁRIO — validação da ENTRADA em cascata do Hub de Premiações.",
+   "linhas": 359,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-entrada-trilhas.mjs",
+   "descricao": "* TEMPORÁRIO — valida a cascata da aba Trilhas contra a referência dos KPIs. */",
+   "linhas": 204,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-estado-aprovacao.mjs",
+   "descricao": "* TEMPORÁRIO — valida que a fila \"Aguardando gestor\" e o modal \"Ver feedback\"",
+   "linhas": 93,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-fluxo-resumo.mjs",
+   "descricao": "* TEMPORÁRIO — valida o FLUXO (sem rolagem/truncamento) e o RESUMO (donut centrado).",
+   "linhas": 142,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-fluxo.mjs",
+   "descricao": "* TEMPORÁRIO — validação visual do FLUXO DE PAGAMENTO (referência aprovada).",
+   "linhas": 142,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-gestor-admin.mjs",
+   "descricao": "* TEMPORÁRIO — VALIDAÇÃO NO NAVEGADOR: conta com ADMIN + GESTOR (o caso Abner).",
+   "linhas": 119,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-hover-proximas-acoes.mjs",
+   "descricao": "* TEMPORÁRIO — valida o hover dos 3 itens de \"Próximas ações\": fundo escurecido",
+   "linhas": 104,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-hover-tabelas.mjs",
+   "descricao": "* TEMPORÁRIO — valida o hover de linha nas tabelas de PAGAMENTOS e CAMPANHAS:",
+   "linhas": 112,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-interacao-auditoria.mjs",
+   "descricao": "* TEMPORÁRIO — os controles animados continuam funcionais (Select/ordenação). */",
+   "linhas": 68,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-interacoes-treinamentos.mjs",
+   "descricao": "* TEMPORÁRIO — interações de fechamento, foco, repetição e overflow. */",
+   "linhas": 140,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-janelas-mobile.mjs",
+   "descricao": "* TEMPORÁRIO — responsividade das janelas de Premiações (390 px). */",
+   "linhas": 58,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-janelas-premiacoes.mjs",
+   "descricao": "* TEMPORÁRIO — PADRONIZAÇÃO DAS JANELAS DE PREMIAÇÕES × JANELA \"PENDÊNCIAS\".",
+   "linhas": 643,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-largura-curso.mjs",
+   "descricao": "* TEMPORÁRIO — confirma a largura REAL e a ausência de elementos que a forcem. */",
+   "linhas": 146,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-limpar-filtros.mjs",
+   "descricao": "* TEMPORÁRIO — valida o botão \"Limpar filtros\" da aba Pagamentos:",
+   "linhas": 116,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-modal-auditoria.mjs",
+   "descricao": "* TEMPORÁRIO — compara, quadro a quadro, o modal \"Ver detalhes\" da Auditoria",
+   "linhas": 355,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-pagamentos-funcional.mjs",
+   "descricao": "* TEMPORÁRIO — funcionalidade/animação da tabela de Pagamentos após o grid. */",
+   "linhas": 119,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-pagamentos-tab.mjs",
+   "descricao": "* TEMPORÁRIO — validação da aba PAGAMENTOS redesenhada (IMAGEM 4).",
+   "linhas": 302,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-paginacao-6.mjs",
+   "descricao": "* TEMPORÁRIO — valida a paginação de 6 em Pagamentos e o alinhamento dos cards",
+   "linhas": 122,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-painel-lateral.mjs",
+   "descricao": "* TEMPORÁRIO — valida o dimensionamento da coluna lateral (Pagamentos).",
+   "linhas": 98,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-premium-curso.mjs",
+   "descricao": "* TEMPORÁRIO — valida o refinamento premium e as dimensões preservadas. */",
+   "linhas": 90,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-redesign-trilha-aux.mjs",
+   "descricao": "* TEMPORÁRIO — responsividade, tema escuro, linha conectora e reduced motion. */",
+   "linhas": 116,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-redesign-trilha.mjs",
+   "descricao": "* TEMPORÁRIO — validação visual/temporal do redesign do modal de trilha. */",
+   "linhas": 182,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-referencia-pendencias.mjs",
+   "descricao": "* TEMPORÁRIO — mede novamente a referência \"Pendências\" (colaborador com pendências). */",
+   "linhas": 86,
+   "env": [
+    "E2E_BASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-remocao.mjs",
+   "descricao": "* TEMPORÁRIO — validação da REMOÇÃO dos dois painéis legados da aba Pagamentos.",
+   "linhas": 121,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-sem-cabecalho.mjs",
+   "descricao": "* TEMPORÁRIO — valida a REMOÇÃO do cabeçalho da aba Pagamentos.",
+   "linhas": 87,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-validar-simulador-roi.mjs",
+   "descricao": "* TEMPORÁRIO — validação do redesenho do Simulador ROI.",
+   "linhas": 175,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-verificar-filtros-paginacao.mjs",
+   "descricao": "* TEMPORÁRIO — confere filtros e paginação nas duas abas do Hub:",
+   "linhas": 103,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-verificar-final.mjs",
+   "descricao": "* TEMPORÁRIO — verificação final da tabela em 1512 e 1280: truncamento dos",
+   "linhas": 92,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-verificar-migration-aprovacao.mjs",
+   "descricao": "* TEMPORÁRIO — VERIFICADOR ESTRUTURAL DA MIGRATION DE APROVAÇÃO DO GESTOR.",
+   "linhas": 128,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-verificar-migration-restricoes.mjs",
+   "descricao": "* Verificação ESTÁTICA (sem banco) das restrições da migration de aprovação.",
+   "linhas": 44,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-verificar-painel-premiacoes.mjs",
+   "descricao": "* TEMPORÁRIO — conferência da coluna lateral do Hub de Premiações depois de",
+   "linhas": 149,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-video-animacao.mjs",
+   "descricao": "* TEMPORÁRIO — grava uma demonstração curta (vídeo) da entrada em cascata:",
+   "linhas": 46,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-visual-premiacoes.mjs",
+   "descricao": "* TEMPORÁRIO — validação visual do Hub de Premiações.",
+   "linhas": 202,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_tmp-write-ciclo-ui.mjs",
+   "descricao": "* TEMPORÁRIO — prova de PERSISTÊNCIA do \"Novo Ciclo\" pela INTERFACE, na sessão",
+   "linhas": 91,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_visual-auditoria.mjs",
+   "descricao": "* TEMPORÁRIO — captura a aba Auditoria da Gestão de Desempenho para conferência",
+   "linhas": 46,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_visual-desempenho.mjs",
+   "descricao": "* TEMPORÁRIO — diagnóstico visual da Gestão de Desempenho.",
+   "linhas": 83,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_visual-preview-ninebox.mjs",
+   "descricao": "* TEMPORÁRIO — validação visual da PRÉVIA LOCAL dos controles do feedback",
+   "linhas": 116,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_visual-strip-removal.mjs",
+   "descricao": "* TEMPORÁRIO — valida a remoção da faixa de cinco indicadores (Desempenho).",
+   "linhas": 55,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/_visual-timeline.mjs",
+   "descricao": "* TEMPORÁRIO — captura/medição da timeline do card \"Ciclo Ativo\" (Desempenho).",
+   "linhas": 77,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ai-context/cenarios.mjs",
+   "descricao": "Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere:",
+   "linhas": 174,
+   "env": [
+    "A",
+    "K",
+    "NODE_ENV",
+    "SCRIPT_ONLY",
+    "SRK",
+    "SUPABASE_URL",
+    "VITE_A",
+    "VITE_C",
+    "VITE_FEATURE_X",
+    "X"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ai-context/gerar.mjs",
+   "descricao": "Gera o contexto de projeto para agentes de IA (padrão: inventario/ia/*). Zero dependências. Node >= 18. Genérico: funciona em qualquer repositório.",
+   "linhas": 940,
+   "env": [
+    "AI_CONTEXT_DIR",
+    "AI_CONTEXT_PUBLICACAO",
+    "AI_CONTEXT_ROOT"
+   ],
+   "npm_scripts": [
+    "contexto:ia"
+   ],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-branch-resgate.mjs",
+   "descricao": "Nenhuma branch remota some com trabalho que nao esta na main. Contexto: em 16/12/2026 a #1650 foi fechada afirmando que o conteudo",
+   "linhas": 260,
+   "env": [],
+   "npm_scripts": [
+    "audit:branch-resgate"
+   ],
+   "workflows": [
+    "branch-hygiene-audit.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-bridge-frontend-contract.mjs",
+   "descricao": "* Fail-closed contract gate between production frontend calls and the generic",
+   "linhas": 238,
+   "env": [],
+   "npm_scripts": [
+    "audit:bridge-contract"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-canonical-project.mjs",
+   "descricao": "* Gate estático para impedir que configuração executável volte a apontar para",
+   "linhas": 120,
+   "env": [
+    "CANONICAL_SUPABASE_REF",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [
+    "audit:canonical-project"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-cron-jobs.mjs",
+   "descricao": "* Gate do pg_cron: as rotinas agendadas estao visiveis e ativas?",
+   "linhas": 104,
+   "env": [
+    "DATABASE_URL",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-db-search-path.mjs",
+   "descricao": "* Gate de integridade: search_path x extensões isoladas.",
+   "linhas": 143,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [
+    "audit:search-path"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-edge-audit-log-contract.mjs",
+   "descricao": "* Validates the physical contract of Edge Function inserts into the legacy",
+   "linhas": 252,
+   "env": [],
+   "npm_scripts": [
+    "audit:edge-audit-log"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-edge-authz.mjs",
+   "descricao": "* Gate de CI — autorização nas Edge Functions.",
+   "linhas": 230,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-edge-syntax.mjs",
+   "descricao": "* Gate de CI — sintaxe das Edge Functions (Deno).",
+   "linhas": 81,
+   "env": [],
+   "npm_scripts": [
+    "audit:edge-syntax"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-embed-hints.mjs",
+   "descricao": "* Gate de integridade dos \"embed hints\" do PostgREST.",
+   "linhas": 199,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [
+    "audit:embeds"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-migration-sidecar.mjs",
+   "descricao": "Etapa 288 (DB-16) -- nenhuma migration nova sem o par `.verify.sql`. Hoje \"a migration rodou\" e tudo que se sabe: o workflow so COPIA o sidecar",
+   "linhas": 123,
+   "env": [
+    "GITHUB_BASE_REF",
+    "SIDECAR_DESDE"
+   ],
+   "npm_scripts": [
+    "audit:sidecar"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-migration-style.mjs",
+   "descricao": "* Gate estático (sem DATABASE_URL): reprova migration nova com",
+   "linhas": 707,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-migrations-ledger.mjs",
+   "descricao": "* Etapa 289 (achado DB-19) — mostra quais migrations da `main` nunca entraram",
+   "linhas": 174,
+   "env": [],
+   "npm_scripts": [
+    "audit:ledger"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-required-checks.mjs",
+   "descricao": "* E08 — Guard: verifica se todo check obrigatório do ruleset tem um job",
+   "linhas": 201,
+   "env": [
+    "GITHUB_TOKEN"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml",
+    "ruleset-sync.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-rls-least-privilege.mjs",
+   "descricao": "* Gate de menor privilégio em RLS.",
+   "linhas": 324,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [
+    "audit:rls-roles"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-rls-pii.mjs",
+   "descricao": "* Gate de regressão de RLS: políticas sobre tabelas com PII precisam",
+   "linhas": 367,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [
+    "audit:rls-pii"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-rls-tenant-open.mjs",
+   "descricao": "* Gate de regressão: política PERMISSIVA irrestrita sobre tabela multi-tenant.",
+   "linhas": 520,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [
+    "audit:rls-tenant"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-schema-drift.mjs",
+   "descricao": "* Gate de regressão: migration presente no repositório sem registro no ledger",
+   "linhas": 176,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-secdef-authz.mjs",
+   "descricao": "* Gate de regressão de funções SECURITY DEFINER.",
+   "linhas": 303,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [
+    "audit:secdef"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-security-config.mjs",
+   "descricao": "* E-077 · Gate estático de configuração de segurança (sem acesso a banco).",
+   "linhas": 360,
+   "env": [
+    "DEV",
+    "EXTRA_ALLOWED_LOCAL_PORTS",
+    "NODE_ENV",
+    "VERCEL_ENV"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/audit-types-drift.mjs",
+   "descricao": "* Ratchet de drift: tabela criada em migration/baseline sem entrada em",
+   "linhas": 195,
+   "env": [],
+   "npm_scripts": [
+    "audit:types-drift"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/any-codemod.mjs",
+   "descricao": "Estratégia \"tentar e provar\": para cada `any` aplica uma transformação mecânica de TIPO (nunca muda runtime) e só mantém se o `tsc` não ganhar nenhum erro novo.",
+   "linhas": 202,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/eslint-safe-fix.mjs",
+   "descricao": "(muda `new Array(1,2)`, `let t: Number`, etc.); aqui a função `fix` do ESLint só deixa passar as regras da lista.",
+   "linhas": 30,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/install-timer.sh",
+   "descricao": "Instala (ou remove) um timer systemd de USUÁRIO que roda o autofix todo dia de madrugada. Não roda nada por si só até você executar este script. Sem push: o resultado fica numa",
+   "linhas": 56,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/lib.mjs",
+   "descricao": "Utilitários compartilhados do autofix. Zero IA: só ferramentas determinísticas * Executa um comando sem shell; nunca lança por exit code != 0 (a menos que allowFail=false). */",
+   "linhas": 145,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/regras/catalogo.mjs",
+   "descricao": "Catálogo de regras de negócio verificáveis por máquina. Cada regra declara fonte legal, severidade e confiança, e um `run(ctx)` que EXECUTA os cálculos reais do sistema e compara com a referência.",
+   "linhas": 274,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/regras/dados.mjs",
+   "descricao": "Regras de DADOS verificadas por replay ESTÁTICO das migrations (supabase/migrations/*.sql, em ordem). Reconstrói o estado final aproximado do schema (tabelas, colunas, RLS, policies, funções, índices,",
+   "linhas": 398,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/regras/motores.mjs",
+   "descricao": "Carrega os motores de cálculo REAIS do sistema (TypeScript) sem build do projeto: empacota com o empacotador que já está em node_modules (esbuild se existir; senão o rolldown, que vem com o Vite 8),",
+   "linhas": 65,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/regras/referencia.mjs",
+   "descricao": "Implementação de REFERÊNCIA das regras trabalhistas/tributárias, escrita a partir das fontes legais e independente do código do sistema. É o \"gabarito\" contra o qual o verificador compara o sistema.",
+   "linhas": 107,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/regras/verificar.mjs",
+   "descricao": "* verificar — confere as regras de negócio de CÁLCULO do sistema contra uma referência legal. Sem IA.",
+   "linhas": 172,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/autofix/run.mjs",
+   "descricao": "* Modos",
+   "linhas": 416,
+   "env": [
+    "XDG_CACHE_HOME"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/automation.mjs",
+   "descricao": null,
+   "linhas": 869,
+   "env": [
+    "REPO_AUTOMATION_CHAINING"
+   ],
+   "npm_scripts": [
+    "automation:doctor",
+    "automation:test",
+    "automation:check",
+    "automation:heal",
+    "automation:nightly",
+    "automation:graph",
+    "automation:status",
+    "automation:install-hooks",
+    "automation:uninstall-hooks"
+   ],
+   "workflows": [
+    "automation-local.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/backup.sh",
+   "descricao": "Backup Script for Departamento Pessoal System Usage: ./backup.sh [full|db|files|cleanup]",
+   "linhas": 110,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/build-rebaseline.mjs",
+   "descricao": "Estas correções não pertencem ao histórico de migrations ativo: elas são aplicadas SOBRE o snapshot físico antes de ele virar a baseline única.",
+   "linhas": 151,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/canonical-invariants.sql",
+   "descricao": null,
+   "linhas": 556,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/capacitor-build.sh",
+   "descricao": "============================================================== P5-079: Script de build Mobile (Capacitor + Android)",
+   "linhas": 190,
+   "env": [],
+   "npm_scripts": [
+    "build:mobile",
+    "build:mobile:android",
+    "cap:check"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/capturar-referencias-protegidas.mjs",
+   "descricao": "* ============================================================================",
+   "linhas": 91,
+   "env": [],
+   "npm_scripts": [
+    "capturar:referencias"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-bundle-budget.mjs",
+   "descricao": "* E51-030 — Orçamento de bundle.",
+   "linhas": 96,
+   "env": [],
+   "npm_scripts": [
+    "audit:bundle"
+   ],
+   "workflows": [
+    "deploy.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-dependencies.js",
+   "descricao": "* Verificação de integridade de dependências.",
+   "linhas": 143,
+   "env": [],
+   "npm_scripts": [
+    "build"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-promo-tarefas.mjs",
+   "descricao": "* check-promo-tarefas — reprova edição local da cópia vendor do promo-tarefas.",
+   "linhas": 149,
+   "env": [],
+   "npm_scripts": [
+    "lint:edge"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/actions-kpi.mjs",
+   "descricao": "E79: KPI de uso do GitHub Actions, para o branch-hygiene-audit semanal. Medido antes de escrever (03/10/2026): a API devolve `run_started_at` e",
+   "linhas": 264,
+   "env": [
+    "GH_TOKEN",
+    "GITHUB_API_URL",
+    "GITHUB_REPOSITORY",
+    "GITHUB_STEP_SUMMARY",
+    "GITHUB_TOKEN",
+    "JANELA_DIAS"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "branch-hygiene-audit.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/branch-podaveis.mjs",
+   "descricao": "W98 — comando pronto de poda de branches (usado pelo branch-hygiene-audit.yml). O plano oferecia duas saídas: apagar sozinho ou só gerar o comando. Apagar é",
+   "linhas": 193,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "branch-hygiene-audit.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/bump-toolchain.mjs",
+   "descricao": "* W40: Verifica se há versão mais nova das ferramentas em .github/toolchain.json.",
+   "linhas": 164,
+   "env": [
+    "GH_TOKEN",
+    "GITHUB_STEP_SUMMARY",
+    "GITHUB_TOKEN"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "branch-hygiene-audit.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/canario-silencio.mjs",
+   "descricao": "Etapa 272 -- o canario pos-deploy nao pode parar em silencio. `post-deploy-smoke.yml` depende de um rotulo de ambiente controlado pela",
+   "linhas": 75,
+   "env": [
+    "LIMITE_HORAS",
+    "REPO"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "healthcheck.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-claude-md-integrity.mjs",
+   "descricao": "* GA02: garante que o CLAUDE.md nao foi apagado ou esvaziado por outra sessao.",
+   "linhas": 74,
+   "env": [
+    "CLAUDE_MD_BASE"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/github-settings-guard.mjs",
+   "descricao": "* E13/E14 + E95: confere o perimetro do GitHub contra o baseline versionado",
+   "linhas": 562,
+   "env": [
+    "ADMIN_READ_TOKEN",
+    "GITHUB_REPOSITORY",
+    "GITHUB_RUN_ID",
+    "GITHUB_TOKEN",
+    "PERIMETER_SNAPSHOT_PATH",
+    "SETTINGS_GUARD_AUTOR"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "settings-guard.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/issue-rotativa.mjs",
+   "descricao": "* W91 / E51 — política de rotação de issue de alerta.",
+   "linhas": 149,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/notifica-falha.mjs",
+   "descricao": "Glue: lê o contexto do workflow_run via env vars e mantém a issue [falha-main] (abre/rotaciona via issue-rotativa.mjs e fecha quando o workflow volta a passar).",
+   "linhas": 85,
+   "env": [
+    "REPO"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "notifica-falha-main.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/resumo-testes.mjs",
+   "descricao": "Etapa 284 -- um resumo unico que soma as suites. O numero que se repete (\"7.943 testes passando\") e so a camada React: o",
+   "linhas": 180,
+   "env": [
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/sla-code-scanning.mjs",
+   "descricao": "W83 — SLA dos alertas abertos de Code Scanning (usado pelo branch-hygiene-audit.yml). high/critical → 14 dias; medium/low → 30 dias. Violação → exit 1.",
+   "linhas": 141,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "branch-hygiene-audit.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/workflow-test-support.mjs",
+   "descricao": "Leitores restritos ao formato em blocos dos workflows deste repositorio. Nao sao um parser YAML geral: formatos nao reconhecidos falham nos contratos.",
+   "linhas": 134,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/classify-migration-drift.mjs",
+   "descricao": null,
+   "linhas": 224,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/derive-pending-migrations.mjs",
+   "descricao": "* W67 — deriva, sem hardcode, os arquivos de `supabase/migrations/*.sql`",
+   "linhas": 140,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/schema-inventory.sql",
+   "descricao": null,
+   "linhas": 159,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/deploy-functions-novo-projeto.sh",
+   "descricao": "Deploy de todas as Edge Functions no projeto Supabase canônico. Uso:",
+   "linhas": 114,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/deploy.sh",
+   "descricao": "deploy script Departamento Pessoal",
+   "linhas": 11,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/diag/run-sql-diag.mjs",
+   "descricao": "* Canonical read-only SQL diagnostic runner.",
+   "linhas": 303,
+   "env": [
+    "ALLOW_PII",
+    "DIAG_MAX_ROWS",
+    "DIAG_OUTPUT_FILE",
+    "DIAG_QUERY",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "canonical-sql-diag.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/eslint-tests-any.config.mjs",
+   "descricao": "* Config mínima do ratchet de `any` em TESTES (E51-029).",
+   "linhas": 36,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/format-check-changed.sh",
+   "descricao": "Format-check only files changed vs the base ref. Rationale: enforcing Prettier on the entire legacy codebase would create a",
+   "linhas": 53,
+   "env": [],
+   "npm_scripts": [
+    "format:check:changed"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/gen-table-columns.mjs",
+   "descricao": "* Gera src/schemas/tableColumns.ts a partir dos tipos do Supabase",
+   "linhas": 86,
+   "env": [],
+   "npm_scripts": [
+    "gen:table-columns"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-audit-pdf.js",
+   "descricao": null,
+   "linhas": 36,
+   "env": [],
+   "npm_scripts": [
+    "build",
+    "audit:pdf"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-component.js",
+   "descricao": null,
+   "linhas": 43,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-hook.js",
+   "descricao": null,
+   "linhas": 37,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-page.js",
+   "descricao": null,
+   "linhas": 39,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/generate-service.js",
+   "descricao": null,
+   "linhas": 36,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/gerar-esquema-mock.mjs",
+   "descricao": "Gera `src/mocks/gestaoMock/esquema.ts` a partir dos tipos gerados pelo Supabase (`src/integrations/supabase/types.ts`).",
+   "linhas": 122,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/graphify-local.mjs",
+   "descricao": null,
+   "linhas": 997,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/graphify/setup.sh",
+   "descricao": "Instala o graphify (grafo de conhecimento do código) e o configura neste clone. Uso: npm run graph:setup   (Linux, macOS ou WSL; precisa de uv ou pipx)",
+   "linhas": 44,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/healthcheck.sh",
+   "descricao": "============================================================================ E-095 · Healthcheck de ambiente — Departamento Pessoal",
+   "linhas": 305,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "canonical-edge-functions.yml",
+    "healthcheck.yml",
+    "post-deploy-smoke.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/index.js",
+   "descricao": null,
+   "linhas": 2,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/banco.sql",
+   "descricao": null,
+   "linhas": 176,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-banco.mjs",
+   "descricao": "* Inventario do banco canonico -> inventario/estado/banco.json (fonte de consulta dos agentes).",
+   "linhas": 417,
+   "env": [
+    "CANONICAL_SUPABASE_REF",
+    "DATABASE_URL",
+    "INVENTARIO_PERMITIR_OUTRO_PROJETO",
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_API_URL",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-repo.mjs",
+   "descricao": "Inventario gerado do lado do repositorio (sem acesso ao banco) — mesmo script do Zapp Web V2:  - edge functions: linhas, segredos lidos (Deno.env.get) e quem as invoca (src, migrations, outras edges, ",
+   "linhas": 78,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/gerar-rotas.mjs",
+   "descricao": "* Inventario das rotas do front -> inventario/estado/rotas.json (fonte de consulta dos agentes).",
+   "linhas": 437,
+   "env": [],
+   "npm_scripts": [
+    "inventario:rotas"
+   ],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/mudou-conteudo.mjs",
+   "descricao": "* O inventario mudou de verdade? Compara cada arquivo de inventario/estado/ com a versao do",
+   "linhas": 83,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/validar-funcionalidades.mjs",
+   "descricao": "* Auditoria continua das funcionalidades F-01..F-20 contra o estado real do canonico.",
+   "linhas": 92,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/lib/audit-alvo.mjs",
+   "descricao": "* Contrato fail-closed comum aos auditores de banco.",
+   "linhas": 27,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/limpar-cache-vite.mjs",
+   "descricao": "* ============================================================================",
+   "linhas": 95,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/load/bridge-load.k6.js",
+   "descricao": "Load test do external-db-bridge (PGBouncer path) com k6. Pré-requisitos:",
+   "linhas": 80,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/maintenance/lib.mjs",
+   "descricao": null,
+   "linhas": 690,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/maintenance/run.mjs",
+   "descricao": null,
+   "linhas": 635,
+   "env": [
+    "XDG_STATE_HOME"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/maintenance/run.sh",
+   "descricao": null,
+   "linhas": 16,
+   "env": [],
+   "npm_scripts": [
+    "maintenance:doctor",
+    "maintenance:check",
+    "maintenance:heal"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/maintenance/typecheck.mjs",
+   "descricao": null,
+   "linhas": 76,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/postcss-escala-rem.mjs",
+   "descricao": "* Plugin PostCSS — ESCALA GLOBAL DAS UTILITIES EM `px` ABSOLUTO.",
+   "linhas": 75,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/probes/print-summary.mjs",
+   "descricao": "* W71 — Resumo estruturado dos canonical probes para $GITHUB_STEP_SUMMARY.",
+   "linhas": 68,
+   "env": [
+    "GITHUB_RUN_ID",
+    "PROBES_OUTCOME",
+    "PROBES_RESULT"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "canonical-probes.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/probes/run-probes.mjs",
+   "descricao": "* E71 — Canonical security probes runner.",
+   "linhas": 154,
+   "env": [
+    "GITHUB_OUTPUT",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "canonical-probes.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/probes/rv-probes.sql",
+   "descricao": null,
+   "linhas": 54,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/provision-e2e-users.mjs",
+   "descricao": "* Provisiona as identidades usadas pelos testes E2E autenticados",
+   "linhas": 97,
+   "env": [
+    "E2E_ALLOW_EXISTING_ACCOUNT",
+    "E2E_NON_ADMIN_EMAIL",
+    "E2E_NON_ADMIN_PASSWORD",
+    "E2E_USER_EMAIL",
+    "E2E_USER_PASSWORD",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ratchet-any-tests.mjs",
+   "descricao": "* Ratchet de `any` em ARQUIVOS DE TESTE (E51-029) — irmão de ratchet-any.mjs,",
+   "linhas": 111,
+   "env": [],
+   "npm_scripts": [
+    "audit:ratchet-any-tests"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ratchet-any.mjs",
+   "descricao": "* `any` explícito é dívida medida, não proibida — mas só pode diminuir.",
+   "linhas": 107,
+   "env": [],
+   "npm_scripts": [
+    "audit:ratchet-any"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ratchet-edge-tests.mjs",
+   "descricao": "* Edge Function nova não pode nascer sem teste — o número de funções sem",
+   "linhas": 139,
+   "env": [],
+   "npm_scripts": [
+    "audit:edge-tests"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ratchet-lint-warnings.mjs",
+   "descricao": "* E43 — Orçamento de warnings ESLint por regra.",
+   "linhas": 120,
+   "env": [],
+   "npm_scripts": [
+    "audit:ratchet-warnings"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ratchet-weak-assertions.mjs",
+   "descricao": "* Asserção fraca é dívida medida, não proibida — mas só pode diminuir.",
+   "linhas": 187,
+   "env": [],
+   "npm_scripts": [
+    "audit:ratchet-weak"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regenerate-supabase-types.sh",
+   "descricao": "Regenera src/integrations/supabase/types.ts a partir do schema atual. Requer: supabase CLI instalado, SUPABASE_DB_URL ou SUPABASE_PROJECT_ID configurado.",
+   "linhas": 53,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "descricao": null,
+   "linhas": 2183,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/indice.py",
+   "descricao": null,
+   "linhas": 244,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/regras_negocio/publish.sh",
+   "descricao": "Publica docs/ai-context gerados: commit + push na branch padrão, ou PR quando a branch é protegida. Variáveis:",
+   "linhas": 114,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/report-workflows.mjs",
+   "descricao": "* W55: scripts/report-workflows.mjs",
+   "linhas": 80,
+   "env": [
+    "GITHUB_TOKEN"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "workflows-report.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/rollback.sh",
+   "descricao": "rollback script Departamento Pessoal",
+   "linhas": 11,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/secfix_correcao1_rpcs.sql",
+   "descricao": null,
+   "linhas": 42,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/secfix_correcao2_rpcs.sql",
+   "descricao": null,
+   "linhas": 47,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/secfix_correcao3_pgsodium.sql",
+   "descricao": null,
+   "linhas": 19,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/secfix_policies_criticas.sql",
+   "descricao": null,
+   "linhas": 17,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/_lib/ts-require.cjs",
+   "descricao": "Carrega um módulo .ts do PRODUTO (Deno-style, import relativo com extensão .ts) dentro do Node, via @swc/core, para que os simuladores comparem contra",
+   "linhas": 75,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/run-all.mjs",
+   "descricao": "* Etapa 11 — wrapper de simulação exaustiva pós-cutover.",
+   "linhas": 143,
+   "env": [
+    "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/run-exhaustive-v3.mjs",
+   "descricao": "* Simulação exaustiva v3 — cenários sustentados pós-Etapa 7.",
+   "linhas": 252,
+   "env": [
+    "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/run-exhaustive.mjs",
+   "descricao": "* Orquestrador de simulação exaustiva pós-hardening (Etapas 1–6).",
+   "linhas": 216,
+   "env": [
+    "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/simulate_adiant_13.cjs",
+   "descricao": "Simulação exaustiva: adiantamento 13º nas férias (Lei 4.749/65 art. 2º §2º) Regra: colaborador pode solicitar 1ª parcela do 13º junto com férias,",
+   "linhas": 187,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/simulate_art145.cjs",
+   "descricao": "Simulação exaustiva Art. 145 CLT — pagamento até D-2 do início das férias. Cenários: combinações de (data_inicio, offset_pagamento, salário, turno)",
+   "linhas": 147,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/simulate_irrf.cjs",
+   "descricao": "Simulação: IRRF correto (frontend impostos.ts) vs IRRF do calcular-folha (edge, PRE-fix). Cenários: salário 1518..20000 passo 50 × 0-4 dependentes = ~1.850 combinações.",
+   "linhas": 135,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/simulate_notif_d3.cjs",
+   "descricao": "Simulação exaustiva: notificações D-3/D-2/D-1 (Art. 145 CLT) Motor real: view v_ferias_alerta_pagamento_d2 (migration 20260723112647,",
+   "linhas": 139,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/simulate_rescisao.cjs",
+   "descricao": "Simulação de centenas de cenários: engine correta (frontend, src/calculators/rescisao.ts) vs engine atual do edge (supabase/functions/calcular-rescisao/index.ts), replicadas fielmente",
+   "linhas": 168,
+   "env": [
+    "TZ"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/verify_bridge_contract.cjs",
+   "descricao": "* Contract test exaustivo do external-db-bridge no NOVO projeto Supabase.",
+   "linhas": 144,
+   "env": [
+    "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/verify_bridge_write_guard.cjs",
+   "descricao": "Verificação exaustiva do write-guard do external-db-bridge (B1). Regra: update/delete só são permitidos com filtros exclusivamente eq.",
+   "linhas": 130,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/verify_irrf_fix.cjs",
+   "descricao": "Regressão pós-correção (task 7 / achado K1): compara os DOIS MOTORES REAIS do produto — src/calculators/impostos.ts::calcularIRRF (front) e",
+   "linhas": 64,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/simulacao/verify_rescisao_fix.cjs",
+   "descricao": "Regressão pós-correção (task 7 / achados K2-K4): compara os DOIS MOTORES REAIS do produto — src/utils/rescisaoCalc.ts::calcularRescisaoCore (front,",
+   "linhas": 218,
+   "env": [
+    "TZ"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/smoke-hash-triggers.mjs",
+   "descricao": "* Smoke test dos selos de integridade (`enforce_*_hash`).",
+   "linhas": 145,
+   "env": [
+    "DATABASE_URL",
+    "PGHOST",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [
+    "smoke:selos"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "descricao": "Somente leitura no banco (sessão read-only, statement_timeout, lock_timeout). Nunca grava linhas de tabelas, valores de segredos, chaves, senhas ou DSN.",
+   "linhas": 1802,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "contexto.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync-lockfiles.cjs",
+   "descricao": "* P2-035: Valida paridade de versões entre bun.lock e package-lock.json",
+   "linhas": 320,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync-lockfiles.sh",
+   "descricao": "============================================================ P2-035: sync-lockfiles.sh",
+   "linhas": 144,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync/autocommit-local.sh",
+   "descricao": "Commit automático do trabalho local numa branch dedicada e envio ao GitHub, sem intervenção humana.   autocommit-local.sh --worktree <pasta> [--branch computador_local] [--remote origin]",
+   "linhas": 354,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync/install-all-timers.sh",
+   "descricao": "Instala (ou remove) os 2 timers systemd de USUÁRIO que aplicam a arquitetura a TODOS os repositórios de repos.conf:   dp-sync-all        hh:00  run-all.sh mirror      (espelho exato da main + fast-for",
+   "linhas": 62,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync/install-autocommit-timer.sh",
+   "descricao": "Instala (ou remove) o timer systemd de USUÁRIO que roda autocommit-local.sh de hora em hora (hh:30).   bash scripts/sync/install-autocommit-timer.sh --worktree <pasta> [--branch computador_local]",
+   "linhas": 61,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync/install-timer.sh",
+   "descricao": "Instala (ou remove) um timer systemd de USUÁRIO que, de hora em hora, espelha o checkout no GitHub (mirror-github.sh) e avança os demais branches locais por fast-forward (sync-github.sh).",
+   "linhas": 68,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync/mirror-github.sh",
+   "descricao": "Deixa o checkout local EXATAMENTE igual ao GitHub (espelho), sem intervenção humana.   mirror-github.sh [--repo <caminho>] [--branch main] [--quiet-min 10] [--keep-days 30] [--dry-run] [--quiet]",
+   "linhas": 315,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync/run-all.sh",
+   "descricao": "Orquestrador: aplica a arquitetura \"espelho + computador_local\" a TODOS os repositórios listados em repos.conf.   run-all.sh mirror     [--only <nome>] [--dry-run]   espelho exato da main + fast-forwa",
+   "linhas": 87,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sync/sync-github.sh",
+   "descricao": "Mantém o repositório local atualizado com o GitHub, com segurança.   sync-github.sh [--repo <caminho>] [--dry-run] [--quiet]",
+   "linhas": 149,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-homolog/homolog.mjs",
+   "descricao": "* =============================================================================",
+   "linhas": 452,
+   "env": [
+    "HOMOLOG_CLEANUP",
+    "HOMOLOG_CONFIRM",
+    "HOMOLOG_CRON_SECRET",
+    "HOMOLOG_PASSWORD",
+    "HOMOLOG_PROJECT_REF",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-homolog/scheduler-disable.sql",
+   "descricao": null,
+   "linhas": 13,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-homolog/scheduler-enable.sql",
+   "descricao": null,
+   "linhas": 100,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-homolog/scheduler-status.sql",
+   "descricao": null,
+   "linhas": 30,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/autoqueue.test.sql",
+   "descricao": null,
+   "linhas": 315,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/bootstrap.sql",
+   "descricao": null,
+   "linhas": 216,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/claim.test.sql",
+   "descricao": null,
+   "linhas": 479,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/concurrency-autoqueue.sql",
+   "descricao": null,
+   "linhas": 15,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/concurrency-claim.sql",
+   "descricao": null,
+   "linhas": 23,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/concurrency-dual.sql",
+   "descricao": null,
+   "linhas": 18,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/concurrency-rate-limit.sql",
+   "descricao": null,
+   "linhas": 15,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/edge-http-test.mjs",
+   "descricao": "* =============================================================================",
+   "linhas": 830,
+   "env": [
+    "DENO_BIN"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/pipeline-e2e.ts",
+   "descricao": "* =============================================================================",
+   "linhas": 564,
+   "env": [
+    "PGDATABASE_LOCAL",
+    "PGPORT_LOCAL",
+    "PG_BIN"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/rate-limit.test.sql",
+   "descricao": null,
+   "linhas": 221,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/rls.test.sql",
+   "descricao": null,
+   "linhas": 275,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/run-tests.mjs",
+   "descricao": "* =============================================================================",
+   "linhas": 513,
+   "env": [
+    "PG_BIN"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/training-images-local/seed.sql",
+   "descricao": null,
+   "linhas": 49,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/typecheck-edge.sh",
+   "descricao": "Mirrors the CI job \"Edge Functions (deno check)\" (.github/workflows/ci.yml) so a contributor can catch a real `deno check` failure before pushing.",
+   "linhas": 50,
+   "env": [],
+   "npm_scripts": [
+    "typecheck:edge"
+   ],
+   "workflows": [
+    "canonical-edge-functions.yml",
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/update-workflows-status.mjs",
+   "descricao": "* W92: injeta a saída de scripts/report-workflows.mjs em",
+   "linhas": 68,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "workflows-report.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-canonical-db-url.mjs",
+   "descricao": "* Reescreve a senha crua da autoridade como percent-encoded, para que o libpq",
+   "linhas": 142,
+   "env": [
+    "CANONICAL_SUPABASE_REF",
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [
+    "audit:canonical-db-url"
+   ],
+   "workflows": [
+    "canonical-migrations.yml",
+    "canonical-probes.yml",
+    "canonical-sql-diag.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-plan-50.mjs",
+   "descricao": "* Impede que a edição dos planos executivos perca etapas, subetapas, checkpoints",
+   "linhas": 122,
+   "env": [],
+   "npm_scripts": [
+    "audit:plan50"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/verificar-escala-global.mjs",
+   "descricao": "* Verificador da ESCALA GLOBAL do Design System.",
+   "linhas": 59,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/verificar-layout-protegido.mjs",
+   "descricao": "* ============================================================================",
+   "linhas": 129,
+   "env": [],
+   "npm_scripts": [
+    "verificar:layout"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/verificar-tipografia.mjs",
+   "descricao": "* ============================================================================",
+   "linhas": 123,
+   "env": [],
+   "npm_scripts": [
+    "verificar:tipografia"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "tools/coletor-ponto-atecsoft/coletor.py",
+   "descricao": null,
+   "linhas": 575,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "tools/coletor-ponto-atecsoft/fb15_client.py",
+   "descricao": null,
+   "linhas": 447,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  }
+ ]
+}

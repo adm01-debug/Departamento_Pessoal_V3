@@ -1,0 +1,8019 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "total": 239,
+ "por_camada": {
+  "contexts": 1,
+  "integrations": 7,
+  "lib": 29,
+  "providers": 1,
+  "python": 5,
+  "schemas": 30,
+  "services": 119,
+  "utils": 47
+ },
+ "arquivos": [
+  {
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "camada": "python",
+   "exports": [
+    "analyze_code_file",
+    "balanced",
+    "detect_stack",
+    "dir_tree",
+    "extract_html_constraints",
+    "extract_zod",
+    "files_cell",
+    "git",
+    "header",
+    "is_app_code",
+    "is_archived_sql",
+    "is_system_code",
+    "is_test_file",
+    "llm_synthesis",
+    "log",
+    "main",
+    "md_table",
+    "op_from_chain",
+    "read_text",
+    "redact",
+    "rel",
+    "render_access",
+    "render_architecture",
+    "render_changes",
+    "render_database",
+    "render_database_pointer",
+    "render_dataflow",
+    "render_features",
+    "render_glossary",
+    "render_index",
+    "render_integrations",
+    "render_modules",
+    "render_overview",
+    "render_rules",
+    "squash",
+    "stable_hash",
+    "strip_sql_comments",
+    "trunc",
+    "upsert_pointer",
+    "walk_repo"
+   ],
+   "linhas": 2183,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "AI_CONTEXT_INDEX",
+    "AI_CONTEXT_MODEL",
+    "AI_CONTEXT_PROFILE",
+    "AI_CONTEXT_SCHEMA_SNAPSHOT",
+    "ANTHROPIC_API_KEY"
+   ],
+   "externos": [
+    "__future__",
+    "argparse",
+    "collections",
+    "datetime",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "subprocess",
+    "sys",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/regras_negocio/indice.py",
+   "camada": "python",
+   "exports": [
+    "entry_file",
+    "git",
+    "main",
+    "parse_dt",
+    "producer_health",
+    "read_manifest"
+   ],
+   "linhas": 244,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "__future__",
+    "argparse",
+    "datetime",
+    "json",
+    "pathlib",
+    "re",
+    "subprocess",
+    "sys"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "camada": "python",
+   "exports": [
+    "api",
+    "api_section",
+    "approx",
+    "banner",
+    "build_function_callers",
+    "callers_status_table",
+    "code",
+    "diff_fingerprints",
+    "dumps",
+    "excluded_sql",
+    "fingerprints",
+    "get_columns",
+    "get_constraints",
+    "get_cron",
+    "get_cron_runs",
+    "get_db_stats",
+    "get_extensions",
+    "get_foreign",
+    "get_functions",
+    "get_grants",
+    "get_index_stats",
+    "get_indexes",
+    "get_lints",
+    "get_migrations",
+    "get_policies",
+    "get_queues",
+    "get_realtime",
+    "get_roles",
+    "get_schemas",
+    "get_sequences",
+    "get_server",
+    "get_storage",
+    "get_table_stats",
+    "get_tables",
+    "get_triggers",
+    "get_types",
+    "get_vault",
+    "get_views",
+    "get_webhooks",
+    "group",
+    "has_ext",
+    "has_table",
+    "human_bytes",
+    "introspect_api",
+    "introspect_db",
+    "is_caller_source",
+    "jsonable",
+    "log",
+    "main",
+    "md_cell",
+    "md_table",
+    "q",
+    "record_error",
+    "redact",
+    "render_readme",
+    "render_relationships",
+    "render_simple",
+    "render_stats",
+    "render_tables",
+    "run_gen_types",
+    "run_pg_dump",
+    "rx_name_keys",
+    "scan_code_files",
+    "scrub",
+    "scrub_value",
+    "section",
+    "sha",
+    "slug",
+    "sql_without_routine_declarations",
+    "update_changelog",
+    "uslug",
+    "write"
+   ],
+   "linhas": 1802,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "CODE_SCAN_DIRS",
+    "CODE_SCAN_MAX_FILES",
+    "CRON_RUNS_PER_JOB",
+    "GEN_TYPES",
+    "PGDUMP",
+    "PGDUMP_SCHEMAS",
+    "REPO_ROOT",
+    "SNAPSHOT_DIR",
+    "SNAPSHOT_EXCLUDE_SCHEMAS",
+    "SNAPSHOT_INCLUDE_SCHEMAS",
+    "STAT_STATEMENTS_TOP",
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_DB_URL",
+    "SUPABASE_PROJECT_REF",
+    "SUPABASE_SNAPSHOT_PUBLICACAO"
+   ],
+   "externos": [
+    "__future__",
+    "datetime",
+    "decimal",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "psycopg",
+    "re",
+    "shutil",
+    "subprocess",
+    "sys",
+    "typing",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/contexts/index.ts",
+   "camada": "contexts",
+   "exports": [
+    "AuthProvider",
+    "EmpresaProvider",
+    "NotificationProvider",
+    "useAuth",
+    "useEmpresa",
+    "useNotification"
+   ],
+   "export_default": null,
+   "linhas": 5,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 31,
+   "usado_por_modulos": [
+    "components/ferias",
+    "components/integracoes",
+    "components/pesquisas",
+    "components/ponto",
+    "components/sst",
+    "components/ui",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/lovable/index.ts",
+   "camada": "integrations",
+   "exports": [
+    "lovable"
+   ],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/client.base.ts",
+   "camada": "integrations",
+   "exports": [
+    "supabase"
+   ],
+   "export_default": null,
+   "linhas": 10,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/settings",
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/client.ts",
+   "camada": "integrations",
+   "exports": [
+    "QueryBuilderType",
+    "SESSAO_EXPIRADA_MSG",
+    "fetchWithRetry",
+    "lerRascunhoSessaoExpirada",
+    "supabase",
+    "supabaseBase"
+   ],
+   "export_default": null,
+   "linhas": 582,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [
+    "@supabase/supabase-js",
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 300,
+   "usado_por_modulos": [
+    "components",
+    "components/admin",
+    "components/admissoes",
+    "components/auditoria",
+    "components/avaliacao",
+    "components/beneficios",
+    "components/clinicas",
+    "components/colaborador-detalhes",
+    "components/contratacao",
+    "components/dashboard",
+    "components/descontos",
+    "components/desligamentos",
+    "components/documents",
+    "components/ferias",
+    "components/folha",
+    "components/integracoes",
+    "components/layout",
+    "components/medidas-disciplinares",
+    "components/metabase",
+    "components/pcs",
+    "components/pesquisas",
+    "components/ponto",
+    "components/portal",
+    "components/recrutamento",
+    "components/relatorios",
+    "components/seguranca",
+    "components/settings",
+    "components/sst",
+    "components/ui",
+    "contexts",
+    "hooks",
+    "hooks/ferias",
+    "integrations/lovable",
+    "integrations/supabase",
+    "pages",
+    "services",
+    "services/folha",
+    "services/lgpd",
+    "services/ponto",
+    "services/relogio",
+    "services/seguranca",
+    "services/sst",
+    "services/tabelas",
+    "services/trainingImages",
+    "utils",
+    "utils/folha"
+   ],
+   "coberto_por_testes": 35,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/database.types.ts",
+   "camada": "integrations",
+   "exports": [
+    "Auditoria",
+    "Beneficio",
+    "Cargo",
+    "Colaborador",
+    "Database",
+    "Departamento",
+    "Empresa",
+    "Enums",
+    "Ferias",
+    "FolhaPagamento",
+    "Insertable",
+    "Json",
+    "PontoRegistro",
+    "Tables",
+    "Updatable"
+   ],
+   "export_default": null,
+   "linhas": 70,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 84,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "components/colaborador-detalhes",
+    "components/desligamentos",
+    "components/ferias",
+    "components/folha",
+    "components/integracoes",
+    "components/settings",
+    "hooks",
+    "pages",
+    "services",
+    "services/tabelas",
+    "types",
+    "utils"
+   ],
+   "coberto_por_testes": 13,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/index.ts",
+   "camada": "integrations",
+   "exports": [
+    "supabase"
+   ],
+   "export_default": null,
+   "linhas": 4,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/previewAuthStorage.ts",
+   "camada": "integrations",
+   "exports": [
+    "brokeredPreviewStorage"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "integrations/supabase"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "camada": "integrations",
+   "exports": [
+    "CompositeTypes",
+    "Constants",
+    "Database",
+    "Enums",
+    "Json",
+    "Tables",
+    "TablesInsert",
+    "TablesUpdate"
+   ],
+   "export_default": null,
+   "linhas": 26830,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 105,
+   "usado_por_modulos": [
+    "components/admin",
+    "components/admissoes",
+    "components/afastamentos",
+    "components/beneficios",
+    "components/colaborador-detalhes",
+    "components/desligamentos",
+    "components/epis",
+    "components/exames",
+    "components/obrigacoes",
+    "components/ponto",
+    "components/portal",
+    "components/settings",
+    "components/sst",
+    "hooks",
+    "integrations/supabase",
+    "pages",
+    "schemas",
+    "services",
+    "services/folha",
+    "services/lgpd",
+    "services/ponto",
+    "services/relogio",
+    "services/seguranca",
+    "services/sst",
+    "services/tabelas",
+    "types",
+    "utils"
+   ],
+   "coberto_por_testes": 13,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/avatarTons.ts",
+   "camada": "lib",
+   "exports": [
+    "TONS_AVATAR",
+    "tomDoAvatar"
+   ],
+   "export_default": null,
+   "linhas": 30,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/premiacoes",
+    "components/ui"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/bankBrand.ts",
+   "camada": "lib",
+   "exports": [
+    "BANK_CATALOG",
+    "BankBrand",
+    "resolveBankBrand"
+   ],
+   "export_default": null,
+   "linhas": 197,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/circuitBreaker.ts",
+   "camada": "lib",
+   "exports": [
+    "CircuitBreaker",
+    "CircuitState",
+    "genericBreaker",
+    "resendBreaker"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/csrf.ts",
+   "camada": "lib",
+   "exports": [
+    "CSRF_COOKIE_NAME",
+    "CSRF_HEADER_NAME",
+    "csrfHeaders",
+    "getCsrfToken"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "integrations/supabase",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/cursor.ts",
+   "camada": "lib",
+   "exports": [
+    "CursorParams",
+    "CursorResult",
+    "buildCursorQuery",
+    "encodeCursor",
+    "extractNextCursor",
+    "parseCursor",
+    "useCursorPagination"
+   ],
+   "export_default": null,
+   "linhas": 110,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "services",
+    "types"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/detectorReactDuplicado.ts",
+   "camada": "lib",
+   "exports": [
+    "AnaliseModulosReact",
+    "ModuloReactCarregado",
+    "ReferenciasReact",
+    "RelatorioReact",
+    "analisarModulosReact",
+    "instalarDetectorReactDuplicado",
+    "montarRelatorio",
+    "nomeDoModuloReact"
+   ],
+   "export_default": null,
+   "linhas": 418,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/documentos.ts",
+   "camada": "lib",
+   "exports": [
+    "normalizarCPF",
+    "somenteDigitos",
+    "validarCPF",
+    "validarPIS"
+   ],
+   "export_default": null,
+   "linhas": 52,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "pages",
+    "schemas",
+    "schemas/esocial",
+    "services",
+    "utils/importacao"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/e2eBypassMfa.ts",
+   "camada": "lib",
+   "exports": [
+    "avisarBypassMfaInvalido",
+    "bypassMfaAtivo",
+    "bypassMfaInvalidoEmProducao",
+    "decidirBypass",
+    "decidirInvalido"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV",
+    "VITE_E2E_BYPASS_MFA"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/encargosPatronais.ts",
+   "camada": "lib",
+   "exports": [
+    "AliquotasPatronais",
+    "EncargosEmpresa",
+    "aliquotasPatronais"
+   ],
+   "export_default": null,
+   "linhas": 64,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/functionsUrl.ts",
+   "camada": "lib",
+   "exports": [
+    "ABSOLUTE_FUNCTIONS_BASE",
+    "FUNCTIONS_BASE",
+    "functionUrl",
+    "rewriteFunctionsUrl"
+   ],
+   "export_default": null,
+   "linhas": 52,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/get-strict-context.tsx",
+   "camada": "lib",
+   "exports": [
+    "getStrictContext"
+   ],
+   "export_default": null,
+   "linhas": 24,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/animate-ui"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/helloWeb.ts",
+   "camada": "lib",
+   "exports": [
+    "buildHelloChamadaUrl",
+    "helloBaseUrl"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/recrutamento"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/masks.ts",
+   "camada": "lib",
+   "exports": [
+    "MaskType",
+    "formatarCEP",
+    "formatarCNPJ",
+    "formatarCPF",
+    "formatarCpfDigitacao",
+    "formatarPIS",
+    "formatarRG",
+    "formatarTelefone",
+    "getRGFormatInfo",
+    "maskCEP",
+    "maskCNPJ",
+    "maskCPF",
+    "maskCTPS",
+    "maskCurrency",
+    "maskDate",
+    "maskPIS",
+    "maskPhone",
+    "maskRG",
+    "masks",
+    "placeholders",
+    "unmask",
+    "validateCNH",
+    "validateCNPJ",
+    "validateCPF",
+    "validatePIS",
+    "validateRG",
+    "validateTituloEleitor"
+   ],
+   "export_default": null,
+   "linhas": 185,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/money.ts",
+   "camada": "lib",
+   "exports": [
+    "Centavos",
+    "centavos",
+    "reais",
+    "roundCents",
+    "somaCents",
+    "truncCents"
+   ],
+   "export_default": null,
+   "linhas": 45,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "calculators",
+    "components/obrigacoes",
+    "services/folha",
+    "utils"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/motionMode.ts",
+   "camada": "lib",
+   "exports": [
+    "FORCE_MOTION_CLASS",
+    "FORCE_MOTION_KEY",
+    "MOTION_REDUCED_MODE",
+    "MotionReducedMode",
+    "deveReduzirMovimento",
+    "sincronizarModoMovimentoDocumento",
+    "useMovimentoReduzido"
+   ],
+   "export_default": null,
+   "linhas": 110,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [
+    "framer-motion"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 43,
+   "usado_por_modulos": [
+    "components/avaliacao",
+    "components/banco-horas",
+    "components/colaborador-detalhes",
+    "components/colaboradores",
+    "components/dashboard",
+    "components/desligamentos",
+    "components/horas-extras",
+    "components/pesquisas",
+    "components/ponto",
+    "components/premiacoes",
+    "components/recrutamento",
+    "components/treinamentos",
+    "components/turnos",
+    "components/ui",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/organogramaTree.ts",
+   "camada": "lib",
+   "exports": [
+    "CollapseStage",
+    "OrgColaborador",
+    "OrgDepartamento",
+    "RevealWaveIndex",
+    "RevealWaveSlot",
+    "buildCascadeIndex",
+    "buildCollapseStages",
+    "buildRevealWave",
+    "collectAllIds",
+    "countTree",
+    "filterTree",
+    "getDefaultExpandedIds",
+    "maxDepth",
+    "normalizeText",
+    "pluralize"
+   ],
+   "export_default": null,
+   "linhas": 275,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/organograma",
+    "pages"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/paginacao.ts",
+   "camada": "lib",
+   "exports": [
+    "MAX_PAGINAS",
+    "PAGINA",
+    "RespostaPagina",
+    "lerTodasAsPaginas"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 10,
+   "usado_por_modulos": [
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/papeisDevOverride.ts",
+   "camada": "lib",
+   "exports": [
+    "CHAVE_PAPEIS_DEV",
+    "papeisDevOverride"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "contexts"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/queryClient.ts",
+   "camada": "lib",
+   "exports": [
+    "getQueryData",
+    "invalidateQueries",
+    "prefetchQuery",
+    "queryClient",
+    "setQueryData"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@tanstack/react-query",
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "contexts",
+    "hooks",
+    "providers"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/reciboAssinaturaPdf.ts",
+   "camada": "lib",
+   "exports": [
+    "ReciboAssinaturaData",
+    "gerarReciboAssinaturaPDF"
+   ],
+   "export_default": null,
+   "linhas": 108,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "jspdf",
+    "qrcode"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/regrasTrabalhistas.ts",
+   "camada": "lib",
+   "exports": [
+    "FaixaIdade",
+    "IDADE_MINIMA_SEM_APRENDIZ",
+    "IDADE_MINIMA_TRABALHO",
+    "faixaIdade",
+    "idadeNaAdmissao"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "schemas/esocial"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/retry.ts",
+   "camada": "lib",
+   "exports": [
+    "RetryOptions",
+    "RetryResult",
+    "retryEdgeFunction",
+    "retryWithIdempotency"
+   ],
+   "export_default": null,
+   "linhas": 173,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sessaoLocal.ts",
+   "camada": "lib",
+   "exports": [
+    "IDLE_ACTIVITY_KEY",
+    "SESSION_FP_KEY",
+    "limparSessaoLocal",
+    "limparSessaoLocalComSync"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "integrations/supabase"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/supabaseResult.ts",
+   "camada": "lib",
+   "exports": [
+    "ErroConsultaSupabase",
+    "RespostaSupabase",
+    "RespostaSupabaseContagem",
+    "SupabaseErro",
+    "unwrap",
+    "unwrapCount",
+    "unwrapNullable"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/tracedService.ts",
+   "camada": "lib",
+   "exports": [
+    "TracedRequest",
+    "createTracedService",
+    "useTracing"
+   ],
+   "export_default": null,
+   "linhas": 81,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/lib/tracing.ts",
+   "camada": "lib",
+   "exports": [
+    "novoTraceId",
+    "withTraceId"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "integrations/supabase",
+    "lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/useTracing.ts",
+   "camada": "lib",
+   "exports": [
+    "Span",
+    "TracingContext",
+    "tracingContext",
+    "useNewTraceId",
+    "useTracing"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/utils.ts",
+   "camada": "lib",
+   "exports": [
+    "capitalize",
+    "cn",
+    "debounce",
+    "formatBytes",
+    "generateId",
+    "sleep",
+    "truncate"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "clsx",
+    "tailwind-merge"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 343,
+   "usado_por_modulos": [
+    "components/admissao",
+    "components/admissoes",
+    "components/afastamentos",
+    "components/animate-ui",
+    "components/avaliacao",
+    "components/banco-horas",
+    "components/calculadoraRescisao",
+    "components/colaborador-detalhes",
+    "components/colaboradores",
+    "components/dashboard",
+    "components/desligamentos",
+    "components/esocial",
+    "components/ferias",
+    "components/filtros",
+    "components/folha",
+    "components/forms",
+    "components/horas-extras",
+    "components/i18n",
+    "components/layout",
+    "components/medidas-disciplinares",
+    "components/metabase",
+    "components/notifications",
+    "components/obrigacoes",
+    "components/onboarding",
+    "components/organograma",
+    "components/pesquisas",
+    "components/ponto",
+    "components/portal",
+    "components/premiacoes",
+    "components/recrutamento",
+    "components/relatorios",
+    "components/settings",
+    "components/sst",
+    "components/treinamentos",
+    "components/turnos",
+    "components/ui",
+    "components/workflows",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/zappWeb.ts",
+   "camada": "lib",
+   "exports": [
+    "buildZappConversaUrl",
+    "normalizarTelefoneZapp",
+    "zappBaseUrl"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "lib",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/providers/index.ts",
+   "camada": "providers",
+   "exports": [
+    "QueryProvider",
+    "ThemeProvider",
+    "ToastProvider",
+    "useTheme"
+   ],
+   "export_default": null,
+   "linhas": 5,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/admissao.ts",
+   "camada": "schemas",
+   "exports": [
+    "AdmissaoSchema",
+    "admissaoSchema"
+   ],
+   "export_default": null,
+   "linhas": 23,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/afastamento.ts",
+   "camada": "schemas",
+   "exports": [
+    "AfastamentoSchema",
+    "afastamentoSchema"
+   ],
+   "export_default": null,
+   "linhas": 20,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/beneficio.ts",
+   "camada": "schemas",
+   "exports": [
+    "BeneficioSchema",
+    "beneficioSchema"
+   ],
+   "export_default": null,
+   "linhas": 14,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/settings",
+    "schemas"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/cargo.ts",
+   "camada": "schemas",
+   "exports": [
+    "CargoSchema",
+    "cargoSchema"
+   ],
+   "export_default": null,
+   "linhas": 14,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/colaborador.ts",
+   "camada": "schemas",
+   "exports": [
+    "ColaboradorSchema",
+    "colaboradorSchema"
+   ],
+   "export_default": null,
+   "linhas": 89,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/colaboradorDetalhes.ts",
+   "camada": "schemas",
+   "exports": [
+    "LIMITE_DIAS_EXPERIENCIA",
+    "anotacaoSchema",
+    "asoSchema",
+    "campoCustomizadoSchema",
+    "contatoEmergenciaSchema",
+    "dadosEstrangeiroSchema",
+    "deficienciaSchema",
+    "dependenteSchema",
+    "feriasColetivaSchema",
+    "formacaoSchema",
+    "historicoSalarialSchema",
+    "periodoExperienciaSchema",
+    "timeSchema",
+    "webhookConfigSchema"
+   ],
+   "export_default": null,
+   "linhas": 182,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 12,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/common.ts",
+   "camada": "schemas",
+   "exports": [
+    "auditoriaSchema",
+    "calcularFolhaSchema",
+    "cepSchema",
+    "cnpjSchema",
+    "healthcheckSchema",
+    "holeriteSchema",
+    "metricasSchema",
+    "notificacaoSchema",
+    "uuidPg",
+    "webhookSchema"
+   ],
+   "export_default": null,
+   "linhas": 100,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 7,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 16,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/cursos.ts",
+   "camada": "schemas",
+   "exports": [
+    "cursoSchema",
+    "inscricaoCursoSchema",
+    "trilhaCursoSchema",
+    "trilhaSchema"
+   ],
+   "export_default": null,
+   "linhas": 46,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 4,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/departamento.ts",
+   "camada": "schemas",
+   "exports": [
+    "DepartamentoSchema",
+    "departamentoSchema"
+   ],
+   "export_default": null,
+   "linhas": 16,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/documento.ts",
+   "camada": "schemas",
+   "exports": [
+    "DocumentoSchema",
+    "documentoSchema"
+   ],
+   "export_default": null,
+   "linhas": 13,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "schemas"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/empresa.ts",
+   "camada": "schemas",
+   "exports": [
+    "EmpresaSchema",
+    "EmpresaSchemaInput",
+    "empresaSchema"
+   ],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "schemas"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/esocial/helpers.ts",
+   "camada": "schemas",
+   "exports": [
+    "ESocialData",
+    "ValidationError",
+    "ValidationResult",
+    "ValidationWarning",
+    "cnpjValido",
+    "cpfValido",
+    "dataValida",
+    "enumValido",
+    "maxLen",
+    "required"
+   ],
+   "export_default": null,
+   "linhas": 92,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "schemas/esocial",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/esocial/index.ts",
+   "camada": "schemas",
+   "exports": [
+    "getValidadoresDisponiveis",
+    "sugerirCorrecaoRubrica",
+    "validarEvento",
+    "validarRubricaESocial",
+    "validarS1000",
+    "validarS1005",
+    "validarS1010",
+    "validarS1020",
+    "validarS1070",
+    "validarS1200",
+    "validarS1210",
+    "validarS1260",
+    "validarS1270",
+    "validarS1280",
+    "validarS1298",
+    "validarS1299",
+    "validarS2190",
+    "validarS2200",
+    "validarS2205",
+    "validarS2206",
+    "validarS2210",
+    "validarS2220",
+    "validarS2230",
+    "validarS2240",
+    "validarS2299",
+    "validarS2300",
+    "validarS2306",
+    "validarS2399",
+    "validarS2400",
+    "validarS3000",
+    "validarS5001",
+    "validarS5011"
+   ],
+   "export_default": null,
+   "linhas": 121,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/folha",
+    "schemas",
+    "services",
+    "utils"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/esocial/naoPeriodicosValidators.ts",
+   "camada": "schemas",
+   "exports": [
+    "validarS2190",
+    "validarS2200",
+    "validarS2205",
+    "validarS2206",
+    "validarS2230",
+    "validarS2299",
+    "validarS2300",
+    "validarS2306",
+    "validarS2399",
+    "validarS2400",
+    "validarS3000"
+   ],
+   "export_default": null,
+   "linhas": 452,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "schemas/esocial"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/esocial/periodicosValidators.ts",
+   "camada": "schemas",
+   "exports": [
+    "validarS1000",
+    "validarS1005",
+    "validarS1010",
+    "validarS1020",
+    "validarS1070",
+    "validarS1200",
+    "validarS1210",
+    "validarS1260",
+    "validarS1270",
+    "validarS1280",
+    "validarS1298",
+    "validarS1299",
+    "validarS5001",
+    "validarS5011"
+   ],
+   "export_default": null,
+   "linhas": 861,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "schemas/esocial"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/esocial/rubricaValidator.ts",
+   "camada": "schemas",
+   "exports": [
+    "sugerirCorrecaoRubrica",
+    "validarRubricaESocial"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "schemas/esocial"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/esocial/sstValidators.ts",
+   "camada": "schemas",
+   "exports": [
+    "validarS2210",
+    "validarS2220",
+    "validarS2240"
+   ],
+   "export_default": null,
+   "linhas": 315,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "schemas/esocial"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/ferias.ts",
+   "camada": "schemas",
+   "exports": [
+    "FERIAS_ERROR_CODES",
+    "FeriasSchema",
+    "feriasSchema",
+    "feriasSchemaBase"
+   ],
+   "export_default": null,
+   "linhas": 58,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ferias",
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/folha.ts",
+   "camada": "schemas",
+   "exports": [
+    "FolhaSchema",
+    "folhaSchema"
+   ],
+   "export_default": null,
+   "linhas": 12,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services/folha"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/gatewayMcp.ts",
+   "camada": "schemas",
+   "exports": [
+    "ConexaoGateway",
+    "EstadoConexaoGateway",
+    "GRUPOS_CONFIG_MCP",
+    "GRUPO_OUTROS",
+    "GrupoConfigMcp",
+    "IdGrupoConfigMcp",
+    "ItemConfigMcp",
+    "PADROES_CHAVE_SENSIVEL",
+    "agruparConfigMcp",
+    "chaveSensivel",
+    "estadoConexaoGateway",
+    "grupoDaChave",
+    "rotuloDoGrupo"
+   ],
+   "export_default": null,
+   "linhas": 180,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/governancaDados.ts",
+   "camada": "schemas",
+   "exports": [
+    "AuditoriaConfigValores",
+    "BASES_LEGAIS_LGPD",
+    "BaseLegalLgpd",
+    "CatalogoEdicaoValores",
+    "CatalogoEntradaValores",
+    "ERRO_BASE_LEGAL_OBRIGATORIA",
+    "ERRO_JUSTIFICATIVA_REDUCAO",
+    "ERRO_MASCARA_SEM_REGRA",
+    "ERRO_POLITICA_AUDITORIA_VAZIA",
+    "ERRO_RETENCAO_POSITIVA",
+    "JUSTIFICATIVA_MINIMA_CARACTERES",
+    "SENSIBILIDADES_COM_BASE_LEGAL_OBRIGATORIA",
+    "SENSIBILIDADES_PII",
+    "SensibilidadePii",
+    "TITULARES_DADOS",
+    "TitularDados",
+    "auditoriaConfigSchema",
+    "catalogoEdicaoSchema",
+    "catalogoEntradaSchema",
+    "exigeJustificativaDeRetencao",
+    "tabelaExisteNoBanco"
+   ],
+   "export_default": null,
+   "linhas": 153,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks",
+    "pages",
+    "schemas"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/index.ts",
+   "camada": "schemas",
+   "exports": [],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/manutencaoObservabilidade.ts",
+   "camada": "schemas",
+   "exports": [
+    "DefinicaoRotina",
+    "ERRO_EXECUTAR_EXIGE_ADMIN",
+    "FILTRO_TODOS",
+    "IdRotinaManutencao",
+    "LinhaAcessoBancario",
+    "LinhaAcessoBancarioMascarada",
+    "LinhaAdvisor",
+    "LinhaNineboxComEstado",
+    "LinhaNineboxHomologacao",
+    "LinhaTrilhaUnificada",
+    "ROTINAS_MANUTENCAO",
+    "VAZIO_ACESSO_BANCARIO_DESCRICAO",
+    "VAZIO_ACESSO_BANCARIO_TITULO",
+    "atoresDaTrilha",
+    "descreverResultado",
+    "efeitoRlsAutoEnable",
+    "estadoNinebox",
+    "filtrarTrilha",
+    "mascararLinhaAcessoBancario",
+    "ordemSeveridade",
+    "ordenarAdvisors",
+    "recomendacaoAdvisor",
+    "rotinaPorId",
+    "rotuloSeveridade",
+    "tiposDeEvento"
+   ],
+   "export_default": null,
+   "linhas": 263,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/medidasIntegracao.ts",
+   "camada": "schemas",
+   "exports": [
+    "CITACAO_ART_474",
+    "DIAS_SUSPENSAO_MAX",
+    "DecisaoIntegracao",
+    "IntegracoesDaMedida",
+    "MOTIVO_SEM_PAPEL_ESOCIAL",
+    "MOTIVO_SEM_PAPEL_FOLHA",
+    "MedidaParaIntegracao",
+    "STATUS_INTEGRAVEL",
+    "TIPOS_COM_INTEGRACAO_FOLHA",
+    "TIPOS_EVENTO_ESOCIAL_MEDIDA",
+    "derivarIntegracoes",
+    "desligamentoRegistrado",
+    "detalheTexto",
+    "diasSuspensao",
+    "excedeTetoSuspensao",
+    "lerResultadoEnfileiramento",
+    "mensagemEnfileiramento",
+    "mensagemErroEvento",
+    "motivoRecusaDiasSuspensao",
+    "podeEnfileirarESocial",
+    "podeIntegrarFolhaPonto",
+    "tipoEventoESocial"
+   ],
+   "export_default": null,
+   "linhas": 255,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/medidas-disciplinares",
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/papeisAcesso.ts",
+   "camada": "schemas",
+   "exports": [
+    "AtribuicaoPapel",
+    "ERRO_CONCEDER_EXIGE_ADMIN",
+    "ERRO_PAPEL_JA_ATIVO",
+    "ERRO_PAPEL_JA_REVOGADO",
+    "ERRO_PAPEL_JA_VIGENTE",
+    "ERRO_REVOGAR_EXIGE_ADMIN",
+    "ERRO_REVOGAR_PROPRIO_ADMIN",
+    "ERRO_ULTIMO_ADMIN",
+    "ERRO_USUARIO_OBRIGATORIO",
+    "PAPEIS_DP",
+    "PAPEL_ADMINISTRADOR",
+    "PAPEL_DESCRICAO",
+    "PAPEL_ESCRITA_CATALOGO_LGPD",
+    "PAPEL_LABEL",
+    "PapelDp",
+    "administradoresVigentes",
+    "motivoBloqueioConcessao",
+    "motivoBloqueioRevogacao",
+    "notaDeHistorico",
+    "papeisVigentesDoUsuario",
+    "papelVigente",
+    "podeEscreverCatalogoLgpd"
+   ],
+   "export_default": null,
+   "linhas": 165,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/recrutamento.ts",
+   "camada": "schemas",
+   "exports": [
+    "candidatoSchema",
+    "candidaturaSchema",
+    "vagaSchema"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 3,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/referencias.ts",
+   "camada": "schemas",
+   "exports": [
+    "centroCustoSchema",
+    "configAfastamentoSchema",
+    "contaBancariaSchema",
+    "dadosEstagiarioSchema",
+    "documentoPessoalSchema",
+    "feriasAprovacaoSchema",
+    "feriasArquivoSchema",
+    "feriasSolicitacaoSchema",
+    "linhaTransporteSchema",
+    "onboardingColaboradorSchema",
+    "onboardingTemplateSchema",
+    "onboardingTemplateTarefaSchema"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 12,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "schemas",
+    "services",
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/tableColumns.ts",
+   "camada": "schemas",
+   "exports": [
+    "TABLE_COLUMNS"
+   ],
+   "export_default": null,
+   "linhas": 4492,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks",
+    "pages",
+    "schemas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/validate.ts",
+   "camada": "schemas",
+   "exports": [
+    "validateInput",
+    "validateTablePayload"
+   ],
+   "export_default": null,
+   "linhas": 130,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 120,
+   "usado_por_modulos": [
+    "components/beneficios",
+    "components/clinicas",
+    "components/dashboard",
+    "components/ferias",
+    "components/folha",
+    "components/ponto",
+    "components/portal",
+    "components/relatorios",
+    "components/settings",
+    "hooks",
+    "hooks/ferias",
+    "pages",
+    "services",
+    "services/folha",
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/schemas/workflowsPremiacoesCnab.ts",
+   "camada": "schemas",
+   "exports": [
+    "cenarioRoiInputSchema",
+    "cnabConfiguracaoSchema",
+    "premiacaoRegraSchema",
+    "premiacaoRoiCenarioSchema",
+    "workflowDefinicaoSchema",
+    "workflowEtapaSchema"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 6,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "schemas",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/admissaoService.ts",
+   "camada": "services",
+   "exports": [
+    "admissaoService"
+   ],
+   "export_default": null,
+   "linhas": 151,
+   "tabelas": [
+    "colaboradores"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/afastamentoService.ts",
+   "camada": "services",
+   "exports": [
+    "afastamentoService"
+   ],
+   "export_default": null,
+   "linhas": 358,
+   "tabelas": [
+    "afastamentos",
+    "cid10",
+    "config_afastamentos",
+    "documentos_afastamento",
+    "prorrogacoes_afastamento"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/afastamentos",
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/assistenteIAService.ts",
+   "camada": "services",
+   "exports": [
+    "AssistentIARequest",
+    "AssistentIAResponse",
+    "ChatMessage",
+    "IAError",
+    "TokenUsage",
+    "assistenteIAService"
+   ],
+   "export_default": null,
+   "linhas": 277,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [
+    "user"
+   ],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/auditoriaAdmissoesService.ts",
+   "camada": "services",
+   "exports": [
+    "TABELAS_TRILHA_ADMISSAO",
+    "detalheDoEvento",
+    "listarTrilhaAdmissoes",
+    "mapearEvento",
+    "statusDoEvento"
+   ],
+   "export_default": null,
+   "linhas": 176,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/admissoes"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/auditoriaService.ts",
+   "camada": "services",
+   "exports": [
+    "AuditoriaFiltros",
+    "AuditoriaRegistro",
+    "TrilhaAuditoriaFiltros",
+    "TrilhaAuditoriaRegistro",
+    "auditoriaService",
+    "notificacaoService"
+   ],
+   "export_default": null,
+   "linhas": 182,
+   "tabelas": [
+    "notificacoes"
+   ],
+   "rpcs": [
+    "get_audit_trail",
+    "listar_auditoria",
+    "registrar_auditoria"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 14,
+   "usado_por_modulos": [
+    "components/colaboradores",
+    "components/dashboard",
+    "components/desligamentos",
+    "components/ferias",
+    "components/ponto",
+    "components/settings",
+    "hooks",
+    "pages",
+    "services",
+    "utils"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/authService.ts",
+   "camada": "services",
+   "exports": [
+    "authService"
+   ],
+   "export_default": "authService",
+   "linhas": 58,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/automacaoService.ts",
+   "camada": "services",
+   "exports": [
+    "automacaoService"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "tabelas": [
+    "asos",
+    "periodos_experiencia",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/services/avaliacaoService.ts",
+   "camada": "services",
+   "exports": [
+    "CompetenciaNova",
+    "avaliacaoService"
+   ],
+   "export_default": null,
+   "linhas": 702,
+   "tabelas": [
+    "ciclos_avaliacao",
+    "competencias_config",
+    "feedbacks_360",
+    "feedbacks_360_aprovacoes_gestor",
+    "feedbacks_360_consolidacoes",
+    "feedbacks_360_validacoes_potencial",
+    "metas_okrs",
+    "pdi_plano_desenvolvimento",
+    "v_colaboradores_pii_projetada",
+    "vw_feedbacks_360_versao"
+   ],
+   "rpcs": [
+    "criar_feedback_seguro",
+    "decidir_aprovacao_gestor",
+    "editar_feedback_seguro",
+    "enviar_avaliacao_ao_gestor",
+    "finalizar_feedback",
+    "listar_historico_feedback",
+    "pode_aprovar_colaborador",
+    "pode_aprovar_colaboradores",
+    "pode_gerir_avaliacoes",
+    "validar_potencial_avaliacao"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/avaliacao",
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/backupService.ts",
+   "camada": "services",
+   "exports": [
+    "BackupRecord",
+    "downloadBlob",
+    "exportarBackupCSV",
+    "exportarBackupJSON"
+   ],
+   "export_default": null,
+   "linhas": 212,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/bancoHorasConfigService.ts",
+   "camada": "services",
+   "exports": [
+    "bancoHorasConfigService"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "tabelas": [
+    "banco_horas_config"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/bancoHorasService.ts",
+   "camada": "services",
+   "exports": [
+    "RegistroBancoHorasDaEmpresa",
+    "bancoHorasService",
+    "esquemaLancamentoBancoHoras"
+   ],
+   "export_default": null,
+   "linhas": 137,
+   "tabelas": [
+    "banco_horas"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/baseService.ts",
+   "camada": "services",
+   "exports": [
+    "BaseService",
+    "ListOptions",
+    "ListResponse"
+   ],
+   "export_default": null,
+   "linhas": 200,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 17,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/batidasPontoService.ts",
+   "camada": "services",
+   "exports": [
+    "batidasPontoService"
+   ],
+   "export_default": null,
+   "linhas": 154,
+   "tabelas": [
+    "batidas_ponto",
+    "periodos_ponto"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/ponto",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/beneficioService.ts",
+   "camada": "services",
+   "exports": [
+    "beneficioService"
+   ],
+   "export_default": null,
+   "linhas": 199,
+   "tabelas": [
+    "beneficios_colaborador"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/calculoBeneficiosService.ts",
+   "camada": "services",
+   "exports": [
+    "dependentesService",
+    "planoSaudeService",
+    "seguroVidaService",
+    "valeAlimentacaoService",
+    "valeTransporteService"
+   ],
+   "export_default": null,
+   "linhas": 313,
+   "tabelas": [
+    "beneficiarios_plano",
+    "beneficios",
+    "beneficios_colaborador",
+    "dependentes",
+    "planos_saude",
+    "recargas_vale",
+    "tipos_beneficio",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [
+    "rpc_colaboradores_rh"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/canalContabilidadeService.ts",
+   "camada": "services",
+   "exports": [
+    "AutorTipo",
+    "ThreadCategoria",
+    "ThreadPrioridade",
+    "ThreadStatus",
+    "canalContabilidadeService"
+   ],
+   "export_default": null,
+   "linhas": 174,
+   "tabelas": [
+    "contabilidade_contatos",
+    "contabilidade_mensagens",
+    "contabilidade_threads"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/cargoService.ts",
+   "camada": "services",
+   "exports": [
+    "cargoService"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/catalogoCursoService.ts",
+   "camada": "services",
+   "exports": [
+    "CertificadoComJoins",
+    "InscricaoComJoins",
+    "InstanciaComJoins",
+    "TrilhaCursoComCurso",
+    "catalogoCursoService"
+   ],
+   "export_default": null,
+   "linhas": 297,
+   "tabelas": [
+    "catalogo_cursos",
+    "inscricoes_cursos",
+    "treinamento_certificados",
+    "treinamento_feedback",
+    "treinamento_instancias",
+    "trilhas_aprendizado",
+    "trilhas_cursos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/catalogoReferenciaService.ts",
+   "camada": "services",
+   "exports": [
+    "CatalogoTabela",
+    "RegistroCatalogo",
+    "buscarCatalogo",
+    "buscarCbo",
+    "buscarCnae"
+   ],
+   "export_default": null,
+   "linhas": 78,
+   "tabelas": [
+    "cbo",
+    "cnae"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ui",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/cnabLayoutService.ts",
+   "camada": "services",
+   "exports": [
+    "cnabLayoutService"
+   ],
+   "export_default": null,
+   "linhas": 12,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/services/cnabService.ts",
+   "camada": "services",
+   "exports": [
+    "CNABConfig",
+    "FavorecidoPix",
+    "FavorecidoRemessa",
+    "LotePixPendente",
+    "cnabService",
+    "formatarCnab240",
+    "formatarCsvPixLote",
+    "montarFavorecidosRemessa",
+    "montarItensPix"
+   ],
+   "export_default": null,
+   "linhas": 1815,
+   "tabelas": [
+    "auditoria",
+    "cnab_configuracoes",
+    "cnab_itens",
+    "cnab_remessas",
+    "colaboradores",
+    "contas_bancarias",
+    "empresas",
+    "folha_itens",
+    "folhas_pagamento",
+    "pix_itens",
+    "pix_lotes"
+   ],
+   "rpcs": [
+    "next_cnab_sequencial"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/folha",
+    "services"
+   ],
+   "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/colaboradorDetalhesService.ts",
+   "camada": "services",
+   "exports": [
+    "HoleriteResumoColaborador",
+    "atualizarContatoEmergencia",
+    "atualizarDependente",
+    "atualizarFormacao",
+    "criarASO",
+    "criarAnotacao",
+    "criarCampoCustomizado",
+    "criarContatoEmergencia",
+    "criarDependente",
+    "criarFeriasColetivas",
+    "criarFormacao",
+    "criarRegistroSalarial",
+    "criarTime",
+    "criarWebhook",
+    "excluirAnotacao",
+    "excluirContatoEmergencia",
+    "excluirDependente",
+    "excluirFormacao",
+    "excluirWebhook",
+    "listarASOs",
+    "listarAnotacoes",
+    "listarCamposCustomizados",
+    "listarContatosEmergencia",
+    "listarDependentes",
+    "listarEtnias",
+    "listarFeriasColaborador",
+    "listarFeriasColetivas",
+    "listarFormacoes",
+    "listarHistoricoSalarial",
+    "listarHoleritesColaborador",
+    "listarIdentidadesGenero",
+    "listarPeriodosAquisitivos",
+    "listarTimes",
+    "listarTiposAdmissao",
+    "listarTiposEstabilidade",
+    "listarWebhooks",
+    "obterDadosEstrangeiro",
+    "obterDeficiencia",
+    "obterPeriodoExperiencia",
+    "obterValoresCamposCustomizados",
+    "salvarDadosEstrangeiro",
+    "salvarDeficiencia",
+    "salvarPeriodoExperiencia",
+    "salvarValorCampoCustomizado"
+   ],
+   "export_default": null,
+   "linhas": 658,
+   "tabelas": [
+    "anotacoes_colaborador",
+    "asos",
+    "campos_customizados",
+    "contatos_emergencia",
+    "dados_estrangeiro",
+    "deficiencias",
+    "dependentes",
+    "etnias",
+    "ferias",
+    "ferias_coletivas",
+    "formacoes_academicas",
+    "historico_salarial",
+    "holerites",
+    "identidades_genero",
+    "periodos_aquisitivos",
+    "periodos_experiencia",
+    "times",
+    "tipos_admissao",
+    "tipos_estabilidade",
+    "valores_campos_customizados",
+    "webhooks_config"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/colaboradorLotacaoService.ts",
+   "camada": "services",
+   "exports": [
+    "ColaboradorLotacao",
+    "LotacaoCatalogo",
+    "colaboradorLotacaoService"
+   ],
+   "export_default": null,
+   "linhas": 95,
+   "tabelas": [
+    "colaborador_lotacoes",
+    "lotacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/colaboradorService.ts",
+   "camada": "services",
+   "exports": [
+    "colaboradorService"
+   ],
+   "export_default": null,
+   "linhas": 429,
+   "tabelas": [
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/banco-horas",
+    "components/beneficios",
+    "components/ferias",
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/comunicacaoService.ts",
+   "camada": "services",
+   "exports": [
+    "comunicacaoService"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "tabelas": [
+    "canal_etica",
+    "comunicados",
+    "comunicados_leituras"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/consignadoService.ts",
+   "camada": "services",
+   "exports": [
+    "ColaboradorConsignado",
+    "Consignado",
+    "ConsignadoComColaborador",
+    "MARGEM_CONSIGNAVEL_PCT",
+    "ROTULO_STATUS",
+    "STATUS_CONSIGNADO",
+    "StatusConsignado",
+    "alterarStatusConsignado",
+    "listarColaboradoresParaConsignado",
+    "listarConsignados",
+    "listarConveniosAtivos",
+    "margemComprometida",
+    "margemMaxima",
+    "progressoParcelas",
+    "registrarParcelaPaga"
+   ],
+   "export_default": null,
+   "linhas": 118,
+   "tabelas": [
+    "colaboradores",
+    "convenios",
+    "emprestimos_consignados"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/convenios"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/contabilidadeService.ts",
+   "camada": "services",
+   "exports": [
+    "LancamentoComContas",
+    "contabilidadeService",
+    "montarSpedEcd"
+   ],
+   "export_default": null,
+   "linhas": 203,
+   "tabelas": [
+    "empresas",
+    "folhas_pagamento",
+    "lancamentos_contabeis",
+    "plano_contas"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/contratacaoService.ts",
+   "camada": "services",
+   "exports": [
+    "contratacaoService"
+   ],
+   "export_default": null,
+   "linhas": 338,
+   "tabelas": [
+    "admissao_tokens",
+    "admissoes",
+    "notificacoes_admissao"
+   ],
+   "rpcs": [],
+   "edges": [
+    "enviar-email-admissao"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/contratoService.ts",
+   "camada": "services",
+   "exports": [
+    "contratoService"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "tabelas": [
+    "contratos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/contratoTemplateService.ts",
+   "camada": "services",
+   "exports": [
+    "ContratoGerado",
+    "ContratoTemplate",
+    "LIMITE_DIAS_CONTRATO",
+    "TIPO_CONTRATO_LABELS",
+    "TipoContrato",
+    "contratoTemplateService",
+    "duracaoDiasContrato",
+    "motivoProrrogacaoInvalida"
+   ],
+   "export_default": null,
+   "linhas": 326,
+   "tabelas": [
+    "contrato_templates",
+    "contrato_token_eventos",
+    "contratos_gerados"
+   ],
+   "rpcs": [
+    "contrato_estender_expiracao",
+    "contrato_gerar_token_assinatura",
+    "contrato_revogar_token"
+   ],
+   "edges": [
+    "gerar-contrato-pdf"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "components/contratos",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/controleAcessoService.ts",
+   "camada": "services",
+   "exports": [
+    "ControleAcessoComColaborador",
+    "controleAcessoService"
+   ],
+   "export_default": null,
+   "linhas": 38,
+   "tabelas": [
+    "controle_acesso"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/departamentoService.ts",
+   "camada": "services",
+   "exports": [
+    "departamentoService"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/departamentos",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/desligamentoService.ts",
+   "camada": "services",
+   "exports": [
+    "DesligamentoComColaborador",
+    "desligamentoService"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/desligamentos",
+    "hooks",
+    "pages",
+    "services",
+    "utils"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/despesaService.ts",
+   "camada": "services",
+   "exports": [
+    "DespesaComColaborador",
+    "DespesaStatus",
+    "DespesaTipo",
+    "STATUS_FOLHA_ACEITA_DESPESA",
+    "StatusFolhaAceita",
+    "despesaService"
+   ],
+   "export_default": null,
+   "linhas": 199,
+   "tabelas": [
+    "despesas",
+    "despesas_aprovacoes_log",
+    "folhas_pagamento"
+   ],
+   "rpcs": [
+    "aprovar_despesa",
+    "rejeitar_despesa"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/despesas",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/documentoService.ts",
+   "camada": "services",
+   "exports": [
+    "DocumentoListItem",
+    "documentoService"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/documents",
+    "components/portal",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/documentUploadService.ts",
+   "camada": "services",
+   "exports": [
+    "UploadedFileMeta",
+    "getDocumentSignedUrl",
+    "removeDocumentFile",
+    "resolveDocumentUrl",
+    "uploadDocumentFile"
+   ],
+   "export_default": null,
+   "linhas": 78,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "services/relogio"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/dominioAlterdataService.ts",
+   "camada": "services",
+   "exports": [
+    "AlterdataApiError",
+    "AlterdataAuthError",
+    "AlterdataConfig",
+    "AlterdataDespesa",
+    "AlterdataItemFolha",
+    "DominioApiError",
+    "DominioAuthError",
+    "DominioConfig",
+    "DominioLancamento",
+    "DominioLancamentoResponse",
+    "DominioPlanoConta",
+    "SyncError",
+    "SyncResult",
+    "alterdataService",
+    "dominioService"
+   ],
+   "export_default": null,
+   "linhas": 401,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/services/dominioService.ts",
+   "camada": "services",
+   "exports": [
+    "CBORow",
+    "CNAERow",
+    "DomainType",
+    "FeriadoRow",
+    "INSSTable",
+    "IRRFTable",
+    "RubricaRow",
+    "buscarCBO",
+    "buscarCNAE",
+    "getFeriados",
+    "getINSSTable",
+    "getIRRFTable",
+    "getRubricas",
+    "invalidateDomainCache"
+   ],
+   "export_default": null,
+   "linhas": 177,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "tabelas-dominio"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/edgeFunctionsService.ts",
+   "camada": "services",
+   "exports": [
+    "AlertaPii",
+    "BloqueioLogin",
+    "CnabRemessaResult",
+    "EdgeFunctionInvokeError",
+    "EstadoManutencao",
+    "EstadoRotinaManutencao",
+    "ItemCnabRemessa",
+    "ItemPixLote",
+    "LinhaAcessoBancarioEdge",
+    "LinhaNineboxEdge",
+    "PerfilConvidavel",
+    "PixLoteAprovacao",
+    "PixLoteCriado",
+    "PoliticaRetencaoAuditoriaEdge",
+    "ResultadoRotinaManutencao",
+    "TipoChavePix",
+    "UltimaExecucaoRotina",
+    "edgeFunctionsService",
+    "isDefinitiveIdempotencyFailure",
+    "mensagemPagamento"
+   ],
+   "export_default": null,
+   "linhas": 836,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "OCR",
+    "adiantamento-salarial",
+    "admin-retencao-auditoria",
+    "admin-usuarios",
+    "alertas-dp",
+    "assinaturaDigital",
+    "auditoria",
+    "backup-automatico",
+    "cache",
+    "calcular-ferias",
+    "calcular-folha",
+    "calcular-rescisao",
+    "cnab-remessa",
+    "criptografia",
+    "dctfweb",
+    "emprestimo-consignado",
+    "enviar-relatorio",
+    "exportacao",
+    "external-db-bridge",
+    "fgts-digital",
+    "gerar-guias",
+    "gerar-holerite",
+    "importacao",
+    "limpeza",
+    "manutencao-observabilidade",
+    "metricas",
+    "notificacao",
+    "pix-lote",
+    "processar-agendamentos",
+    "processar-ponto",
+    "rateLimit"
+   ],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 26,
+   "usado_por_modulos": [
+    "components/convenios",
+    "components/dashboard",
+    "components/folha",
+    "components/layout",
+    "components/lgpd",
+    "components/obrigacoes",
+    "components/settings",
+    "components/usuarios",
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 7,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/empresaService.ts",
+   "camada": "services",
+   "exports": [
+    "empresaService"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "tabelas": [
+    "empresas"
+   ],
+   "rpcs": [
+    "qa154_encerrar_empresa"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/encryptionService.ts",
+   "camada": "services",
+   "exports": [
+    "maskCNPJ",
+    "maskContaBancaria",
+    "sanitizeForLogging",
+    "validateCNPJ",
+    "validateCPF"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/services/episService.ts",
+   "camada": "services",
+   "exports": [
+    "episEntregasService",
+    "episService"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "tabelas": [
+    "epis",
+    "epis_entregas"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/esocialService.ts",
+   "camada": "services",
+   "exports": [
+    "AdmissionESocialClaim",
+    "ESocialConfig",
+    "ESocialEstatisticas",
+    "ESocialEvento",
+    "ESocialTransmissionResult",
+    "GerarEventosPeriodoResultado",
+    "adicionarCertificado",
+    "claimEventoAdmissaoESocial",
+    "completeEventoAdmissaoESocial",
+    "criarEvento",
+    "enviarEvento",
+    "excluirCertificado",
+    "failEventoAdmissaoESocial",
+    "gerarEventosPeriodo",
+    "getConfig",
+    "getEventoDescricao",
+    "listarCertificados",
+    "listarEventos",
+    "listarEventosPorCompetencia",
+    "listarEventosValidaveis",
+    "listarTransmissaoLogs",
+    "obterEstatisticas",
+    "reenviarEvento",
+    "salvarConfig",
+    "validarAnteDeEnviar"
+   ],
+   "export_default": null,
+   "linhas": 501,
+   "tabelas": [
+    "certificados_digitais",
+    "configuracoes_esocial",
+    "empresas",
+    "esocial_eventos",
+    "esocial_transmissao_logs",
+    "folha_itens"
+   ],
+   "rpcs": [
+    "claim_admission_esocial_event",
+    "complete_admission_esocial_event",
+    "fail_admission_esocial_event"
+   ],
+   "edges": [
+    "enviar-esocial",
+    "upload-certificado"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/esocial",
+    "components/folha",
+    "hooks",
+    "pages",
+    "services",
+    "utils"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/exportService.ts",
+   "camada": "services",
+   "exports": [
+    "PontoPdfLabels",
+    "Portaria671Solicitacao",
+    "exportPontoCSV",
+    "exportPontoPDF",
+    "exportPortaria671PDF",
+    "validateExportData"
+   ],
+   "export_default": null,
+   "linhas": 258,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns",
+    "jspdf",
+    "jspdf-autotable",
+    "papaparse"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 14,
+   "usado_por_modulos": [
+    "components/avaliacao",
+    "components/banco-horas",
+    "components/dashboard",
+    "components/desligamentos",
+    "components/ponto",
+    "components/settings",
+    "components/sst",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/faixasTributariasService.ts",
+   "camada": "services",
+   "exports": [
+    "carregarFaixasDoBanco",
+    "instalarFaixasTributarias",
+    "resetarFaixasTributarias"
+   ],
+   "export_default": null,
+   "linhas": 132,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/faltasService.ts",
+   "camada": "services",
+   "exports": [
+    "FaltaComColaborador",
+    "faltasService"
+   ],
+   "export_default": null,
+   "linhas": 68,
+   "tabelas": [
+    "faltas"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/feriadoService.ts",
+   "camada": "services",
+   "exports": [
+    "Feriado",
+    "feriadoService"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [
+    "feriados"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages",
+    "services/folha"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/feriasService.ts",
+   "camada": "services",
+   "exports": [
+    "feriasService"
+   ],
+   "export_default": null,
+   "linhas": 340,
+   "tabelas": [
+    "colaboradores",
+    "ferias",
+    "ferias_aprovacoes_log",
+    "periodos_aquisitivos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ferias",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/folha/calculoLoteService.ts",
+   "camada": "services",
+   "exports": [
+    "BatchProgress",
+    "COLABORADOR_FOLHA_SELECT",
+    "EVENTO_VARIAVEL_SELECT",
+    "PENSAO_FOLHA_SELECT",
+    "calculoLoteService"
+   ],
+   "export_default": null,
+   "linhas": 712,
+   "tabelas": [
+    "adiantamentos_salariais",
+    "beneficios_colaborador",
+    "emprestimos_consignados",
+    "eventos_variaveis",
+    "folha_auditoria",
+    "folha_itens",
+    "folhas_pagamento",
+    "pensoes",
+    "registros_ponto",
+    "solicitacoes_hora_extra",
+    "v_colaboradores_pii_projetada",
+    "vales_alimentacao",
+    "vales_transporte"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/folha/parametrosFolhaService.ts",
+   "camada": "services",
+   "exports": [
+    "CHAVE_PERCENTUAL_NOTURNO",
+    "PERCENTUAL_NOTURNO_PADRAO",
+    "normalizarPercentualNoturno",
+    "parametrosFolhaService"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [
+    "configuracoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/settings",
+    "hooks",
+    "services/folha"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/folha/provisoesService.ts",
+   "camada": "services",
+   "exports": [
+    "ALIQUOTA_ENCARGOS_PROVISAO",
+    "ProvisaoCalculada",
+    "ProvisaoListada",
+    "calcularProvisaoColaborador",
+    "provisoesService",
+    "totalizarProvisoes"
+   ],
+   "export_default": null,
+   "linhas": 160,
+   "tabelas": [
+    "provisoes_folha"
+   ],
+   "rpcs": [
+    "rpc_colaboradores_rh"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/contabilidade"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/folhaPagamentoService.ts",
+   "camada": "services",
+   "exports": [
+    "FolhaItemDetalhes",
+    "HoleriteData",
+    "folhaPagamentoService"
+   ],
+   "export_default": null,
+   "linhas": 393,
+   "tabelas": [
+    "empresas",
+    "folha_itens",
+    "folhas_pagamento",
+    "holerites",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [
+    "rpc_colaboradores_rh"
+   ],
+   "edges": [
+    "fechar-folha",
+    "reabrir-folha"
+   ],
+   "env": [],
+   "externos": [
+    "jspdf",
+    "jspdf-autotable"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/folha",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/folhaService.ts",
+   "camada": "services",
+   "exports": [
+    "FolhaFilters",
+    "FolhaRecord",
+    "folhaService"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/historicoContratoService.ts",
+   "camada": "services",
+   "exports": [
+    "historicoContratoService"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [
+    "historico_contratos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/horaExtraService.ts",
+   "camada": "services",
+   "exports": [
+    "horaExtraService"
+   ],
+   "export_default": null,
+   "linhas": 100,
+   "tabelas": [
+    "solicitacoes_hora_extra"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/horasExtrasFolha.ts",
+   "camada": "services",
+   "exports": [
+    "AjusteHeFolha",
+    "SolicitacaoHeAprovada",
+    "ajustarHeAprovadaNoPonto"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services/folha"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/index.ts",
+   "camada": "services",
+   "exports": [
+    "admissaoService",
+    "afastamentoService",
+    "auditoriaService",
+    "authService",
+    "avaliacaoService",
+    "bancoHorasConfigService",
+    "bancoHorasService",
+    "batidasPontoService",
+    "beneficioService",
+    "cargoService",
+    "catalogoCursoService",
+    "cnabService",
+    "colaboradorService",
+    "comunicacaoService",
+    "contabilidadeService",
+    "contratoService",
+    "controleAcessoService",
+    "departamentoService",
+    "desligamentoService",
+    "despesaService",
+    "documentoService",
+    "empresaService",
+    "episEntregasService",
+    "episService",
+    "faltasService",
+    "feriasService",
+    "fgtsService",
+    "folhaService",
+    "historicoContratoService",
+    "horaExtraService",
+    "intervaloService",
+    "jornadaHorariosService",
+    "jornadaService",
+    "lgpdService",
+    "localTrabalhoService",
+    "medidasDisciplinaresService",
+    "notificacaoService",
+    "pesquisaService",
+    "pontoAbertoService",
+    "pontoService",
+    "provisaoService",
+    "sstProgramaService",
+    "sstRiscoService",
+    "turnoService",
+    "vinculoService",
+    "webhookService",
+    "workflowService"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 42,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "components/ferias",
+    "components/medidas-disciplinares",
+    "components/pesquisas",
+    "components/portal",
+    "components/treinamentos",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/integracaoService.ts",
+   "camada": "services",
+   "exports": [
+    "CnabConfig",
+    "WebhookConfig",
+    "cnabService",
+    "webhookService"
+   ],
+   "export_default": null,
+   "linhas": 133,
+   "tabelas": [
+    "cnab_configuracoes",
+    "cnab_remessas",
+    "webhooks_config",
+    "webhooks_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/integracoes"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/intervaloService.ts",
+   "camada": "services",
+   "exports": [
+    "intervaloService"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "tabelas": [
+    "configuracoes_intervalo"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/jornadaHorariosService.ts",
+   "camada": "services",
+   "exports": [
+    "jornadaHorariosService"
+   ],
+   "export_default": null,
+   "linhas": 91,
+   "tabelas": [
+    "jornadas_horarios"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/jornadaService.ts",
+   "camada": "services",
+   "exports": [
+    "Jornada",
+    "jornadaService"
+   ],
+   "export_default": null,
+   "linhas": 80,
+   "tabelas": [
+    "jornadas",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/lgpd/trilhaAcessoPiiService.ts",
+   "camada": "services",
+   "exports": [
+    "AcessoPii",
+    "AlertaPii",
+    "DIAS_ALERTAS_PII",
+    "FiltroTrilhaPii",
+    "LIMITE_TRILHA",
+    "OperadorTrilha",
+    "ROTULO_ACAO",
+    "SuspeitoPii",
+    "acaoEhSaidaDeDados",
+    "listarAcessosPii",
+    "listarAlertasPii",
+    "listarOperadores",
+    "listarSuspeitosPii",
+    "trilhaParaCsv"
+   ],
+   "export_default": null,
+   "linhas": 159,
+   "tabelas": [
+    "v_pii_access_suspeitos"
+   ],
+   "rpcs": [
+    "admin_list_pii_access",
+    "admin_list_pii_alerts",
+    "admin_list_profiles"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lgpd"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/lgpdService.ts",
+   "camada": "services",
+   "exports": [
+    "LgpdConsentimentoComColaborador",
+    "LgpdRegraRetencao",
+    "LgpdSolicitacaoComColaborador",
+    "lgpdService"
+   ],
+   "export_default": null,
+   "linhas": 208,
+   "tabelas": [
+    "lgpd_consentimentos",
+    "lgpd_retencao_logs",
+    "lgpd_solicitacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/lgpd",
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/localTrabalhoService.ts",
+   "camada": "services",
+   "exports": [
+    "localTrabalhoService"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/loggerService.ts",
+   "camada": "services",
+   "exports": [
+    "LogEntry",
+    "LogLevel",
+    "loggerService",
+    "redactLogContext",
+    "redactLogText"
+   ],
+   "export_default": null,
+   "linhas": 287,
+   "tabelas": [],
+   "rpcs": [
+    "log_frontend_error"
+   ],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 65,
+   "usado_por_modulos": [
+    "components",
+    "components/afastamentos",
+    "components/colaborador-detalhes",
+    "components/folha",
+    "components/metabase",
+    "components/ponto",
+    "contexts",
+    "errors",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "pages",
+    "schemas",
+    "services",
+    "services/folha",
+    "services/relogio",
+    "services/tabelas",
+    "utils"
+   ],
+   "coberto_por_testes": 6,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/medidasDisciplinaresService.ts",
+   "camada": "services",
+   "exports": [
+    "medidasDisciplinaresService"
+   ],
+   "export_default": null,
+   "linhas": 283,
+   "tabelas": [
+    "esocial_eventos",
+    "medidas_disciplinares",
+    "medidas_disciplinares_contestacao_anexos",
+    "medidas_disciplinares_integracao",
+    "medidas_disciplinares_workflow_log"
+   ],
+   "rpcs": [
+    "aplicar_medida_folha_ponto",
+    "enfileirar_esocial_medida_disciplinar",
+    "medida_aprovar",
+    "medida_arquivar",
+    "medida_contestar",
+    "medida_enviar_aprovacao",
+    "medida_rejeitar",
+    "medida_responder_contestacao",
+    "sugerir_proxima_medida"
+   ],
+   "edges": [
+    "gerar-medida-disciplinar-pdf"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/medidas-disciplinares",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/notificacoesService.ts",
+   "camada": "services",
+   "exports": [
+    "NotificationPayload",
+    "criarNotificacao",
+    "notificacoesService",
+    "notificarAjustePonto",
+    "notificarResultadoSync"
+   ],
+   "export_default": "notificacoesService",
+   "linhas": 94,
+   "tabelas": [
+    "notificacoes",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ponto",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/onboardingJornadaService.ts",
+   "camada": "services",
+   "exports": [
+    "EventoJornada",
+    "JornadaCompat",
+    "KitOnboarding",
+    "KitOnboardingInput",
+    "TarefaJornadaCompat",
+    "atualizarKit",
+    "buscarJornadaDoColaborador",
+    "concluirTarefa",
+    "criarKit",
+    "criarTarefaJornada",
+    "definirAtivoKit",
+    "eventosLegiveisDaJornada",
+    "excluirTarefaJornada",
+    "listarJornadas",
+    "listarKits",
+    "listarTarefasDaAdmissao",
+    "resolverResponsaveis"
+   ],
+   "export_default": null,
+   "linhas": 524,
+   "tabelas": [
+    "admissoes",
+    "colaboradores",
+    "onboarding_kits",
+    "profiles",
+    "tarefas_onboarding",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pcsService.ts",
+   "camada": "services",
+   "exports": [
+    "pcsService"
+   ],
+   "export_default": null,
+   "linhas": 198,
+   "tabelas": [
+    "pcs_avaliacoes_cargo",
+    "pcs_fatores",
+    "pcs_grades",
+    "pcs_pesquisa_salarial",
+    "pcs_planos"
+   ],
+   "rpcs": [
+    "pcs_enquadramento",
+    "pcs_gerar_grades",
+    "pcs_grades_mercado",
+    "pcs_simular_impacto"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pesquisaService.ts",
+   "camada": "services",
+   "exports": [
+    "pesquisaService"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "tabelas": [
+    "pesquisas",
+    "pesquisas_perguntas",
+    "pesquisas_respostas"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/piiAccessLogService.ts",
+   "camada": "services",
+   "exports": [
+    "PiiAcao",
+    "RegistrarAcessoPIIOpts",
+    "registrarAcessoPII"
+   ],
+   "export_default": null,
+   "linhas": 49,
+   "tabelas": [],
+   "rpcs": [
+    "record_pii_access"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 31,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "components/dashboard",
+    "components/desligamentos",
+    "components/folha",
+    "components/ponto",
+    "components/sst",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/ponto/espelhosAssinadosService.ts",
+   "camada": "services",
+   "exports": [
+    "ColaboradorEspelhoAssinado",
+    "EspelhoAssinado",
+    "EspelhoRevogacao",
+    "MOTIVO_REVOGACAO_MIN",
+    "SituacaoEspelho",
+    "VerificacaoEspelho",
+    "competenciaBr",
+    "listarColaboradoresAtivos",
+    "listarEspelhosAssinados",
+    "listarRevogacoes",
+    "revogarEspelho",
+    "situacaoDoEspelho",
+    "verificarEspelho"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [
+    "ponto_espelhos_assinados",
+    "ponto_espelhos_revogacoes",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [
+    "revogar_espelho_ponto",
+    "verificar_espelho_ponto"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ponto"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pontoAbertoService.ts",
+   "camada": "services",
+   "exports": [
+    "pontoAbertoService"
+   ],
+   "export_default": null,
+   "linhas": 13,
+   "tabelas": [
+    "pontos_abertos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pontoAuditService.ts",
+   "camada": "services",
+   "exports": [
+    "pontoAuditService"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pontoMonitorService.ts",
+   "camada": "services",
+   "exports": [
+    "pontoMonitorService"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pontoOfflineService.ts",
+   "camada": "services",
+   "exports": [
+    "FILA_MAX_REGISTROS",
+    "OfflineRegistro",
+    "RETENCAO_MAX_DIAS",
+    "RETENCAO_MAX_TENTATIVAS",
+    "TAMANHO_LOTE",
+    "avisoBatidaForaDaJanela",
+    "avisoBatidaForaDaJanelaQuiosque",
+    "avisoBatidaRetroativa",
+    "avisoBatidaRetroativaQuiosque",
+    "avisoRecusaRelogio",
+    "avisoRecusaRelogioQuiosque",
+    "pontoOfflineService",
+    "separarExpirados"
+   ],
+   "export_default": null,
+   "linhas": 613,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "env": [],
+   "externos": [
+    "idb"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/ponto",
+    "hooks",
+    "lib",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 8,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pontoService.ts",
+   "camada": "services",
+   "exports": [
+    "ValidacaoBiometria",
+    "pontoService"
+   ],
+   "export_default": null,
+   "linhas": 177,
+   "tabelas": [
+    "batidas_ponto",
+    "colaboradores",
+    "configuracoes_ponto",
+    "registros_ponto"
+   ],
+   "rpcs": [
+    "registrar_batida_ponto"
+   ],
+   "edges": [
+    "validar-biometria"
+   ],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pontosService.ts",
+   "camada": "services",
+   "exports": [
+    "pontosService"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/premiacoesService.ts",
+   "camada": "services",
+   "exports": [
+    "CenarioROI",
+    "CenarioROIConfig",
+    "CenarioROIInput",
+    "CenarioROIResultados",
+    "PERIODO_SEM_DATA",
+    "premiacoesService"
+   ],
+   "export_default": null,
+   "linhas": 532,
+   "tabelas": [
+    "notificacoes",
+    "premiacoes_auditoria",
+    "premiacoes_campanhas",
+    "premiacoes_pagamentos",
+    "premiacoes_regras",
+    "premiacoes_roi_cenarios"
+   ],
+   "rpcs": [
+    "get_empresa_admin_ids"
+   ],
+   "edges": [],
+   "env": [
+    "DEV"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/premiacoes",
+    "pages"
+   ],
+   "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/provisaoService.ts",
+   "camada": "services",
+   "exports": [
+    "provisaoService"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [
+    "provisoes_mensais"
+   ],
+   "rpcs": [],
+   "edges": [
+    "calcular-provisoes"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/pushNotificationService.ts",
+   "camada": "services",
+   "exports": [
+    "pushNotificationService"
+   ],
+   "export_default": null,
+   "linhas": 212,
+   "tabelas": [
+    "push_subscriptions"
+   ],
+   "rpcs": [],
+   "edges": [
+    "webpush-key"
+   ],
+   "env": [
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "contexts",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/recrutamentoService.ts",
+   "camada": "services",
+   "exports": [
+    "recrutamentoService"
+   ],
+   "export_default": null,
+   "linhas": 203,
+   "tabelas": [
+    "candidatos",
+    "candidaturas",
+    "recrutamento_anotacoes",
+    "recrutamento_entrevistas",
+    "recrutamento_testes",
+    "vagas"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/recrutamento",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/relogio/arquivosFiscaisService.ts",
+   "camada": "services",
+   "exports": [
+    "AejGeracao",
+    "AfdGeracao",
+    "AfdtImportacao",
+    "LIMITE_HISTORICO",
+    "formatarBytes",
+    "listarGeracoesAej",
+    "listarGeracoesAfd",
+    "listarImportacoesAfdt",
+    "tomDoStatus"
+   ],
+   "export_default": null,
+   "linhas": 78,
+   "tabelas": [
+    "aej_geracoes",
+    "afd_geracoes",
+    "afdt_importacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ponto"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/relogio/coletoresService.ts",
+   "camada": "services",
+   "exports": [
+    "COLUNAS_COLETOR",
+    "ColetorPonto",
+    "LIMITE_LOTES",
+    "LoteColetor",
+    "TokenGerado",
+    "coletoresService"
+   ],
+   "export_default": null,
+   "linhas": 75,
+   "tabelas": [
+    "ponto_rep_dispositivos",
+    "ponto_rep_lotes"
+   ],
+   "rpcs": [
+    "gerar_token_coletor_ponto",
+    "revogar_coletor_ponto"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ponto",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/relogio/espelhosPapelService.ts",
+   "camada": "services",
+   "exports": [
+    "ColaboradorEspelho",
+    "ESPELHO_PAPEL_BUCKET",
+    "EspelhoPapel",
+    "anexarDigitalizacao",
+    "competenciaDoMes",
+    "listarColaboradoresAtivos",
+    "listarEspelhosPapel",
+    "salvarEspelhoPapel",
+    "urlDigitalizacao"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "tabelas": [
+    "ponto_espelhos_papel",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ponto"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/relogio/vinculosService.ts",
+   "camada": "services",
+   "exports": [
+    "ColaboradorOpcao",
+    "FuncionarioRelogio",
+    "JustificativaRelogio",
+    "TIPOS_DIA_RELOGIO",
+    "TipoDiaRelogio",
+    "VinculoMetodo",
+    "mascararCpfLast4",
+    "vinculosRelogioService"
+   ],
+   "export_default": null,
+   "linhas": 158,
+   "tabelas": [
+    "ponto_rep_funcionarios",
+    "ponto_rep_justificativas",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [
+    "definir_tipo_dia_justificativa_relogio",
+    "desvincular_funcionario_relogio",
+    "vincular_funcionario_relogio"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ponto"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/rescisaoService.ts",
+   "camada": "services",
+   "exports": [
+    "CalcularRescisaoParams",
+    "EtapaHomologacao",
+    "ROTULOS_HOMOLOGACAO_INTERNO",
+    "SEQUENCIA_HOMOLOGACAO",
+    "rescisaoService",
+    "rotuloEtapaHomologacao"
+   ],
+   "export_default": null,
+   "linhas": 512,
+   "tabelas": [
+    "dependentes",
+    "desligamentos",
+    "homologacoes_rescisao",
+    "verbas_rescisorias"
+   ],
+   "rpcs": [
+    "assinar_desligamento"
+   ],
+   "edges": [
+    "pagar-desligamento"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/desligamentos"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/securityService.ts",
+   "camada": "services",
+   "exports": [
+    "BlockedIp",
+    "GeoBlockedAttempt",
+    "LoginAttempt",
+    "SecurityAlert",
+    "securityService"
+   ],
+   "export_default": null,
+   "linhas": 150,
+   "tabelas": [
+    "blocked_ips",
+    "geo_blocked_attempts",
+    "login_attempts",
+    "rate_limit_logs",
+    "security_alerts"
+   ],
+   "rpcs": [
+    "resolve_security_alert"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/seguranca/regressoesRlsService.ts",
+   "camada": "services",
+   "exports": [
+    "LIMITE_REGRESSOES",
+    "PanoramaRegressoesRls",
+    "RegressaoRls",
+    "ScanRls",
+    "chaveRegressao",
+    "gerarCsvRegressoes",
+    "listarRegressoesRls",
+    "montarPanorama"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "tabelas": [
+    "sec_policy_regressions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/seguranca"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/sst/documentosTecnicosService.ts",
+   "camada": "services",
+   "exports": [
+    "BUCKET_SST",
+    "CargoOpcao",
+    "ColaboradorOpcao",
+    "EpiOpcao",
+    "LaudoLtcat",
+    "OrdemServicoSst",
+    "RiscoAmbiental",
+    "TipoAgenteNocivo",
+    "listarCargosDaEmpresa",
+    "listarColaboradoresDaEmpresa",
+    "listarEpisDaEmpresa",
+    "listarLaudosLtcat",
+    "listarOrdensServico",
+    "listarRiscosDaEmpresa",
+    "medidasDoTexto",
+    "riscoParaAgenteNocivo",
+    "riscoParaItemOs",
+    "tipoAgenteDaCategoria",
+    "urlDocumentoSst"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "tabelas": [
+    "cargos",
+    "epis",
+    "sst_ltcat_laudos",
+    "sst_ordens_servico",
+    "sst_riscos_ambientais",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/sst"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/sstProgramaService.ts",
+   "camada": "services",
+   "exports": [
+    "sstProgramaService"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/sstRiscoService.ts",
+   "camada": "services",
+   "exports": [
+    "sstRiscoService"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelas/adminService.ts",
+   "camada": "services",
+   "exports": [
+    "logEnvioRelatoriosService",
+    "relatoriosAgendadosService",
+    "savedFiltersService"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "tabelas": [
+    "log_envio_relatorios",
+    "relatorios_agendados",
+    "saved_filters"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelas/beneficiosService.ts",
+   "camada": "services",
+   "exports": [
+    "SeguroColaboradorVinculo",
+    "beneficiariosPlanoService",
+    "beneficiariosSeguroService",
+    "colaboradorBeneficiosService",
+    "segurosColaboradoresService"
+   ],
+   "export_default": null,
+   "linhas": 108,
+   "tabelas": [
+    "beneficiarios_plano",
+    "beneficiarios_seguro",
+    "colaborador_beneficios",
+    "seguros_colaboradores"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelas/documentosService.ts",
+   "camada": "services",
+   "exports": [
+    "documentoTemplatesService",
+    "documentosAdmissaoService",
+    "documentosAfastamentoService",
+    "documentosAssinaturaService",
+    "documentosColaboradorService"
+   ],
+   "export_default": null,
+   "linhas": 90,
+   "tabelas": [
+    "documento_templates",
+    "documentos_admissao",
+    "documentos_afastamento",
+    "documentos_assinatura",
+    "documentos_colaborador"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelas/folhaService.ts",
+   "camada": "services",
+   "exports": [
+    "esocialLotesService",
+    "eventosVariaveisService",
+    "lancamentosFolhaService",
+    "rubricasFolhaService"
+   ],
+   "export_default": null,
+   "linhas": 100,
+   "tabelas": [
+    "esocial_lotes",
+    "eventos_variaveis",
+    "lancamentos_folha",
+    "rubricas_folha"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/folha",
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelas/index.ts",
+   "camada": "services",
+   "exports": [
+    "ajustesPontoService",
+    "beneficiariosPlanoService",
+    "beneficiariosSeguroService",
+    "colaboradorBeneficiosService",
+    "configAfastamentosService",
+    "documentoTemplatesService",
+    "documentosAdmissaoService",
+    "documentosAfastamentoService",
+    "documentosAssinaturaService",
+    "documentosColaboradorService",
+    "esocialLotesService",
+    "eventosVariaveisService",
+    "feriasSolicitacoesService",
+    "historicoCargoService",
+    "historicoFeriasService",
+    "lancamentosFolhaService",
+    "linhasTransporteService",
+    "logEnvioRelatoriosService",
+    "notificacoesAdmissaoService",
+    "onboardingService",
+    "periodosPontoService",
+    "relatoriosAgendadosService",
+    "rubricasFolhaService",
+    "savedFiltersService",
+    "segurosColaboradoresService",
+    "treinamentoParticipantesService",
+    "viewsService"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "components/beneficios",
+    "services"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelas/pontoService.ts",
+   "camada": "services",
+   "exports": [
+    "ajustesPontoService",
+    "periodosPontoService"
+   ],
+   "export_default": null,
+   "linhas": 80,
+   "tabelas": [
+    "ajustes_ponto",
+    "periodos_ponto"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelas/rhService.ts",
+   "camada": "services",
+   "exports": [
+    "TreinamentoParticipanteComTurma",
+    "configAfastamentosService",
+    "feriasSolicitacoesService",
+    "historicoCargoService",
+    "historicoFeriasService",
+    "linhasTransporteService",
+    "notificacoesAdmissaoService",
+    "onboardingService",
+    "treinamentoParticipantesService"
+   ],
+   "export_default": null,
+   "linhas": 256,
+   "tabelas": [
+    "config_afastamentos",
+    "ferias_solicitacoes",
+    "historico_cargo",
+    "historico_ferias",
+    "linhas_transporte",
+    "notificacoes_admissao",
+    "onboarding_colaborador",
+    "onboarding_tarefas",
+    "onboarding_template_tarefas",
+    "onboarding_templates",
+    "treinamento_participantes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelas/viewsService.ts",
+   "camada": "services",
+   "exports": [
+    "viewsService"
+   ],
+   "export_default": null,
+   "linhas": 164,
+   "tabelas": [
+    "vw_alertas_compensacao",
+    "vw_alertas_rh",
+    "vw_banco_horas_saldo",
+    "vw_batidas_dia",
+    "vw_batidas_resumo",
+    "vw_cadastro_incompleto",
+    "vw_colaboradores_completo",
+    "vw_dashboard_time",
+    "vw_faltas_mensal",
+    "vw_ferias_resumo",
+    "vw_folha_ponto_mensal",
+    "vw_kpi_absenteismo",
+    "vw_kpi_beneficios_custo",
+    "vw_kpi_ponto_resumo",
+    "vw_kpi_turnover",
+    "vw_saldo_compensacao_mensal"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services/tabelas"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelasComplementaresService.ts",
+   "camada": "services",
+   "exports": [],
+   "export_default": null,
+   "linhas": 6,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/dashboard",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/tabelasReferenciaService.ts",
+   "camada": "services",
+   "exports": [
+    "atualizarCentroCusto",
+    "atualizarContaBancaria",
+    "atualizarFeriasAprovacao",
+    "criarCentroCusto",
+    "criarContaBancaria",
+    "criarDocumentoPessoal",
+    "criarFeriasAprovacao",
+    "criarFeriasArquivo",
+    "desvincularDependenteBeneficio",
+    "excluirCentroCusto",
+    "excluirContaBancaria",
+    "excluirDocumentoPessoal",
+    "listarCategoriasTrabalhador",
+    "listarCentrosCusto",
+    "listarCondicoesIngresso",
+    "listarContasBancarias",
+    "listarDependentesBeneficios",
+    "listarDescricoesLogradouro",
+    "listarDocumentosPessoais",
+    "listarFeriasAprovacoes",
+    "listarFeriasArquivos",
+    "listarGenerosDocumento",
+    "listarMotivosAfastamento",
+    "listarNacionalidades",
+    "listarPaises",
+    "listarRelacionamentosContatoEmergencia",
+    "listarRelacionamentosDependentes",
+    "listarTemposResidencia",
+    "listarTiposAvisoPrevio",
+    "listarTiposDeficiencia",
+    "listarTiposDesligamento",
+    "listarTiposPagamento",
+    "listarTiposSalario",
+    "listarTiposVisto",
+    "obterDadosEstagiario",
+    "salvarDadosEstagiario",
+    "vincularDependenteBeneficio"
+   ],
+   "export_default": null,
+   "linhas": 376,
+   "tabelas": [
+    "centros_custo",
+    "contas_bancarias",
+    "dados_estagiario",
+    "dependentes_beneficios",
+    "documentos_pessoais_arquivos",
+    "ferias_aprovacoes",
+    "ferias_arquivos",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/telemetriaService.ts",
+   "camada": "services",
+   "exports": [
+    "FiltroTelemetria",
+    "HORAS_MINIMAS_PURGA",
+    "LinhaTelemetria",
+    "TETO_LINHAS_TELEMETRIA",
+    "telemetriaService"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [
+    "dp_telemetria_listar",
+    "dp_telemetria_purgar"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/timelineService.ts",
+   "camada": "services",
+   "exports": [
+    "listarAfastamentosTimeline",
+    "listarDesligamentoTimeline",
+    "listarHistoricoCargoTimeline",
+    "listarPromocoesTimeline",
+    "listarTransferenciasTimeline"
+   ],
+   "export_default": null,
+   "linhas": 71,
+   "tabelas": [
+    "afastamentos",
+    "desligamentos",
+    "historico_cargo",
+    "promocoes",
+    "transferencias"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/briefing.ts",
+   "camada": "services",
+   "exports": [
+    "BriefingVisual",
+    "DESCRICAO_MAX",
+    "EntradaBriefing",
+    "NOME_MAX",
+    "PROMPT_VERSION",
+    "montarBriefingVisual",
+    "paletaPorCategoria",
+    "sanearTexto"
+   ],
+   "export_default": null,
+   "linhas": 240,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/config.ts",
+   "camada": "services",
+   "exports": [
+    "TRAINING_IMAGES_GC_MS",
+    "TRAINING_IMAGES_LIMITE_BYTES",
+    "TRAINING_IMAGES_MIME_TYPES",
+    "TRAINING_IMAGES_STALE_MS",
+    "TRAINING_IMAGES_URL_EXPIRA_SEGUNDOS",
+    "imagensDeTreinamentoHabilitadas"
+   ],
+   "export_default": null,
+   "linhas": 46,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_TRAINING_IMAGES"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/hash.ts",
+   "camada": "services",
+   "exports": [
+    "sha256Hex"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/index.ts",
+   "camada": "services",
+   "exports": [
+    "DESCRICAO_MAX",
+    "EXTENSAO_PADRAO",
+    "MAPA_IMAGENS_VAZIO",
+    "NOME_MAX",
+    "PASTA_POR_TIPO",
+    "PROMPT_VERSION",
+    "TENTATIVAS_MAX",
+    "TRAINING_CONTENT_TYPES",
+    "TRAINING_IMAGES_BUCKET",
+    "TRAINING_IMAGES_GC_MS",
+    "TRAINING_IMAGES_LIMITE_BYTES",
+    "TRAINING_IMAGES_MIME_TYPES",
+    "TRAINING_IMAGES_STALE_MS",
+    "TRAINING_IMAGES_URL_EXPIRA_SEGUNDOS",
+    "TrainingImageIntegrationDisabledError",
+    "TrainingImageProviderError",
+    "assinarCaminhosDaEmpresa",
+    "carregarImagensDaEmpresa",
+    "chaveConteudo",
+    "definirTrainingImageProvider",
+    "empresaDoCaminho",
+    "enviarImagemGerada",
+    "hashConteudo",
+    "imagensDeTreinamentoHabilitadas",
+    "integracaoDeImagensAtiva",
+    "limparControleDeGeracao",
+    "mensagemSeguraDoErro",
+    "montarBriefingVisual",
+    "montarCaminhoImagem",
+    "montarOperationId",
+    "montarSolicitacaoImagem",
+    "obterTrainingImageProvider",
+    "paletaPorCategoria",
+    "resolverImagemDoMapa",
+    "sanearTexto",
+    "segmentoSeguro",
+    "sha256Hex",
+    "solicitarGeracaoImagem",
+    "trainingImageProviderDesativado",
+    "urlAssinadaDoCaminho",
+    "validarArquivoDeCapa",
+    "validarCaminhoDaEmpresa"
+   ],
+   "export_default": null,
+   "linhas": 87,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/treinamentos",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/paths.ts",
+   "camada": "services",
+   "exports": [
+    "CaminhoImagemInput",
+    "EXTENSAO_PADRAO",
+    "PASTA_POR_TIPO",
+    "TRAINING_IMAGES_BUCKET",
+    "chaveConteudo",
+    "empresaDoCaminho",
+    "montarCaminhoImagem",
+    "segmentoSeguro",
+    "validarCaminhoDaEmpresa"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/provider.ts",
+   "camada": "services",
+   "exports": [
+    "TrainingImageIntegrationDisabledError",
+    "TrainingImageProviderError",
+    "definirTrainingImageProvider",
+    "integracaoDeImagensAtiva",
+    "obterTrainingImageProvider",
+    "trainingImageProviderDesativado"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/request.ts",
+   "camada": "services",
+   "exports": [
+    "DESCRICAO_MAX",
+    "EntradaSolicitacaoImagem",
+    "NOME_MAX",
+    "PROMPT_VERSION",
+    "hashConteudo",
+    "montarBriefingVisual",
+    "montarOperationId",
+    "montarSolicitacaoImagem",
+    "paletaPorCategoria",
+    "sanearTexto"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/service.ts",
+   "camada": "services",
+   "exports": [
+    "MAPA_IMAGENS_VAZIO",
+    "TENTATIVAS_MAX",
+    "carregarImagensDaEmpresa",
+    "limparControleDeGeracao",
+    "mensagemSeguraDoErro",
+    "resolverImagemDoMapa",
+    "solicitarGeracaoImagem"
+   ],
+   "export_default": null,
+   "linhas": 223,
+   "tabelas": [
+    "training_images"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@supabase/supabase-js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/storage.ts",
+   "camada": "services",
+   "exports": [
+    "UploadImagemTreinamento",
+    "assinarCaminhosDaEmpresa",
+    "enviarImagemGerada",
+    "urlAssinadaDoCaminho",
+    "validarArquivoDeCapa"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/trainingImages/types.ts",
+   "camada": "services",
+   "exports": [
+    "GeneratedTrainingImage",
+    "TRAINING_CONTENT_TYPES",
+    "TrainingContentType",
+    "TrainingCoverFormat",
+    "TrainingImageArtDirection",
+    "TrainingImageMap",
+    "TrainingImageProvider",
+    "TrainingImageRecord",
+    "TrainingImageRequest",
+    "TrainingImageRequestResult",
+    "TrainingImageStatus"
+   ],
+   "export_default": null,
+   "linhas": 158,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "services/trainingImages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/turnoService.ts",
+   "camada": "services",
+   "exports": [
+    "EscalaDoDia",
+    "EscalaDoPeriodo",
+    "MembroDaEquipe",
+    "turnoService"
+   ],
+   "export_default": null,
+   "linhas": 182,
+   "tabelas": [
+    "escalas_trabalho",
+    "turnos",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "components/ponto",
+    "components/turnos",
+    "services"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/vinculoService.ts",
+   "camada": "services",
+   "exports": [
+    "VinculoRow",
+    "VinculosResumo",
+    "vinculoService"
+   ],
+   "export_default": null,
+   "linhas": 174,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/colaboradores",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/webhookService.ts",
+   "camada": "services",
+   "exports": [
+    "webhookService"
+   ],
+   "export_default": null,
+   "linhas": 45,
+   "tabelas": [
+    "webhook_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/whatsappService.ts",
+   "camada": "services",
+   "exports": [
+    "WhatsAppConfig",
+    "WhatsAppConfigData",
+    "WhatsAppConfigPublica",
+    "WhatsAppLog",
+    "WhatsAppTemplate",
+    "whatsappService"
+   ],
+   "export_default": null,
+   "linhas": 249,
+   "tabelas": [
+    "whatsapp_config",
+    "whatsapp_mensagens_logs",
+    "whatsapp_templates"
+   ],
+   "rpcs": [
+    "whatsapp_config_publica"
+   ],
+   "edges": [
+    "whatsapp-config",
+    "whatsapp-send",
+    "zapp-sync-identidades"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/integracoes",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/workflowService.ts",
+   "camada": "services",
+   "exports": [
+    "workflowService"
+   ],
+   "export_default": null,
+   "linhas": 628,
+   "tabelas": [
+    "workflows_definicoes",
+    "workflows_etapas",
+    "workflows_execucoes",
+    "workflows_historico"
+   ],
+   "rpcs": [
+    "get_empresa_admin_ids"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/afastamentoPDF.ts",
+   "camada": "utils",
+   "exports": [
+    "gerarAfastamentosPDF"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns",
+    "jspdf",
+    "jspdf-autotable"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/auditLogger.ts",
+   "camada": "utils",
+   "exports": [
+    "auditLogger"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "tabelas": [],
+   "rpcs": [
+    "registrar_auditoria"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 11,
+   "usado_por_modulos": [
+    "calculators",
+    "components/settings",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/avisoFeriasPDF.ts",
+   "camada": "utils",
+   "exports": [
+    "AvisoFeriasInput",
+    "AvisoFeriasResult",
+    "gerarAvisoFeriasPDF"
+   ],
+   "export_default": null,
+   "linhas": 225,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns",
+    "jspdf",
+    "jspdf-autotable"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/calculoFerias.ts",
+   "camada": "utils",
+   "exports": [
+    "CalculoFeriasParams",
+    "CalculoFeriasResult",
+    "FeriasCalcView",
+    "calculoFerias",
+    "toFeriasCalcView"
+   ],
+   "export_default": null,
+   "linhas": 70,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/ferias",
+    "hooks",
+    "pages"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/cofreLocal.ts",
+   "camada": "utils",
+   "exports": [
+    "TAMANHO_DO_BLOCO",
+    "cifrarCompativel",
+    "decifrarCompativel",
+    "sha256Hex"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/comunicadoFeriasColetivasPDF.ts",
+   "camada": "utils",
+   "exports": [
+    "ComunicadoColetivasInput",
+    "ComunicadoResult",
+    "gerarComunicadoMTE",
+    "gerarComunicadoSindicato"
+   ],
+   "export_default": null,
+   "linhas": 257,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns",
+    "jspdf"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks/ferias"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/csv.ts",
+   "camada": "utils",
+   "exports": [
+    "csvEscapeCell",
+    "csvSafeValue",
+    "toCsv"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 9,
+   "usado_por_modulos": [
+    "pages",
+    "services",
+    "services/lgpd",
+    "services/seguranca"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/cursorPagination.ts",
+   "camada": "utils",
+   "exports": [
+    "CursorFilter",
+    "cursorToFilter",
+    "decodeCursor",
+    "encodeCursor"
+   ],
+   "export_default": null,
+   "linhas": 81,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/utils/dateLocal.ts",
+   "camada": "utils",
+   "exports": [
+    "addDaysLocal",
+    "currentCompetenciaLocal",
+    "datetimeLocalToISO",
+    "formatCompetenciaLocal",
+    "formatDateLocalISO",
+    "parseDateLocalISO",
+    "todayLocalISO"
+   ],
+   "export_default": null,
+   "linhas": 91,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 87,
+   "usado_por_modulos": [
+    "components/admin",
+    "components/admissoes",
+    "components/banco-horas",
+    "components/beneficios",
+    "components/colaborador-detalhes",
+    "components/colaboradores",
+    "components/contabilidade",
+    "components/contratos",
+    "components/descontos",
+    "components/desligamentos",
+    "components/ferias",
+    "components/folha",
+    "components/pcs",
+    "components/ponto",
+    "components/recrutamento",
+    "components/sst",
+    "components/ui",
+    "hooks",
+    "mocks",
+    "pages",
+    "schemas",
+    "services",
+    "services/folha",
+    "services/tabelas",
+    "utils",
+    "utils/importacao"
+   ],
+   "coberto_por_testes": 12,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/desligamentoExcel.ts",
+   "camada": "utils",
+   "exports": [
+    "exportarDesligamentosExcel"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/documentFileType.ts",
+   "camada": "utils",
+   "exports": [
+    "DOC_KIND_STYLE",
+    "DocFileKind",
+    "getDocumentFileType",
+    "getUrlExtension"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "lucide-react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/esocialEventosSST.ts",
+   "camada": "utils",
+   "exports": [
+    "GerarEventosSSTResultado",
+    "gerarEventosSST",
+    "gerarEventosSSTDaCompetencia"
+   ],
+   "export_default": null,
+   "linhas": 265,
+   "tabelas": [
+    "asos",
+    "colaboradores",
+    "esocial_eventos",
+    "sst_incidentes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/esocialXmlGenerator.ts",
+   "camada": "utils",
+   "exports": [
+    "ESocialDados",
+    "ESocialXmlParams",
+    "gerarXmlESocial"
+   ],
+   "export_default": null,
+   "linhas": 172,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/evaluationPDF.ts",
+   "camada": "utils",
+   "exports": [
+    "gerarPDIPDF"
+   ],
+   "export_default": null,
+   "linhas": 78,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "jspdf",
+    "jspdf-autotable",
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/avaliacao"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/feriasPDF.ts",
+   "camada": "utils",
+   "exports": [
+    "FeriasKpiStats",
+    "FeriasRelatorioFilters",
+    "feriasPDF"
+   ],
+   "export_default": null,
+   "linhas": 221,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns",
+    "jspdf",
+    "jspdf-autotable"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ferias"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/fileSignature.ts",
+   "camada": "utils",
+   "exports": [
+    "SignedFileType",
+    "hasValidSignature",
+    "matchesDeclaredType"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/afastamentos",
+    "utils"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/folha/mensagensFechamento.ts",
+   "camada": "utils",
+   "exports": [
+    "CodigoFechamento",
+    "codigoDoErro",
+    "mensagemFechamento"
+   ],
+   "export_default": null,
+   "linhas": 64,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/folha/pontoIntegracaoUtils.ts",
+   "camada": "utils",
+   "exports": [
+    "pontoIntegracaoUtils"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services/folha"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/folha/validadorFolha.ts",
+   "camada": "utils",
+   "exports": [
+    "AlertaConsistencia",
+    "validadorFolha"
+   ],
+   "export_default": null,
+   "linhas": 170,
+   "tabelas": [
+    "folha_itens",
+    "rubricas_folha"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/folhaCalc.ts",
+   "camada": "utils",
+   "exports": [
+    "CalculoParams",
+    "CalculoResultado",
+    "EventoCalculoFolha",
+    "folhaCalc"
+   ],
+   "export_default": null,
+   "linhas": 270,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "decimal.js"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/folha",
+    "hooks",
+    "services",
+    "services/folha"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/format.ts",
+   "camada": "utils",
+   "exports": [
+    "formatCNPJ",
+    "formatCPF",
+    "formatCompetencia",
+    "formatCurrency",
+    "formatDate",
+    "formatDateLong",
+    "formatDateTime",
+    "formatNumber",
+    "formatPercent",
+    "parseDateSafe",
+    "parseMoedaBR"
+   ],
+   "export_default": null,
+   "linhas": 183,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 60,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "components/afastamentos",
+    "components/beneficios",
+    "components/colaborador-detalhes",
+    "components/contabilidade",
+    "components/convenios",
+    "components/desligamentos",
+    "components/despesas",
+    "components/esocial",
+    "components/ferias",
+    "components/folha",
+    "components/horas-extras",
+    "components/lgpd",
+    "components/medidas-disciplinares",
+    "components/portal",
+    "components/premiacoes",
+    "components/recrutamento",
+    "components/seguranca",
+    "components/usuarios",
+    "pages"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/hashSeguro.ts",
+   "camada": "utils",
+   "exports": [
+    "base64EmBytes",
+    "bytesEmBase64",
+    "sha256Hex",
+    "sha256HexDeBytes"
+   ],
+   "export_default": null,
+   "linhas": 55,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 9,
+   "usado_por_modulos": [
+    "calculators",
+    "components/ponto",
+    "hooks",
+    "mocks",
+    "services",
+    "utils"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/holeritePDF.ts",
+   "camada": "utils",
+   "exports": [
+    "gerarPDFHolerite"
+   ],
+   "export_default": null,
+   "linhas": 162,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "jspdf"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/importacao/columnMap.ts",
+   "camada": "utils",
+   "exports": [
+    "COLUMN_MAP",
+    "TEMPLATE_HEADERS",
+    "TEMPLATE_SAMPLE_ROW",
+    "mapColumns",
+    "normalizeHeader"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "utils/importacao"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/importacao/excelDownload.ts",
+   "camada": "utils",
+   "exports": [
+    "XLSX_MIME",
+    "buildTabularWorkbook",
+    "downloadWorkbook"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "exceljs"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/pcs",
+    "hooks",
+    "utils",
+    "utils/importacao"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/importacao/parser.ts",
+   "camada": "utils",
+   "exports": [
+    "ParseOptions",
+    "ParsedImportRow",
+    "parseRows",
+    "parseWorkbookBuffer",
+    "readWorkbookRows"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "exceljs"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/importacao/resumo.ts",
+   "camada": "utils",
+   "exports": [
+    "ResultadoImportacao",
+    "resumirImportacao"
+   ],
+   "export_default": null,
+   "linhas": 23,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/importacao/template.ts",
+   "camada": "utils",
+   "exports": [
+    "TEMPLATE_FILENAME",
+    "TEMPLATE_MIME",
+    "buildTemplateBuffer",
+    "buildTemplateWorkbook",
+    "downloadTemplate"
+   ],
+   "export_default": null,
+   "linhas": 30,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "exceljs"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/importacao/validators.ts",
+   "camada": "utils",
+   "exports": [
+    "normalizarCPF",
+    "parseDate",
+    "parseSalario",
+    "validarCPF"
+   ],
+   "export_default": null,
+   "linhas": 45,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "utils/importacao"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/md5Legado.ts",
+   "camada": "utils",
+   "exports": [
+    "md5"
+   ],
+   "export_default": null,
+   "linhas": 79,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "utils"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/passwordPolicy.ts",
+   "camada": "utils",
+   "exports": [
+    "PasswordValidation",
+    "checkPasswordBreach",
+    "validatePassword",
+    "validatePasswordFull"
+   ],
+   "export_default": null,
+   "linhas": 89,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "contexts",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/pgInterval.ts",
+   "camada": "utils",
+   "exports": [
+    "parsePgIntervalToHours"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/banco-horas",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/piiMask.ts",
+   "camada": "utils",
+   "exports": [
+    "maskBankAccount",
+    "maskCpfDisplay",
+    "maskEmail",
+    "maskGeneric",
+    "maskPiiDeep",
+    "maskPisDisplay"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "hooks",
+    "schemas"
+   ],
+   "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/pontoDuracao.ts",
+   "camada": "utils",
+   "exports": [
+    "MINUTOS_POR_HORA",
+    "formatarMinutosDuracao",
+    "horasDecimaisDeMinutos",
+    "minutosDeDuracao"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ponto"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/pontoEquipe.ts",
+   "camada": "utils",
+   "exports": [
+    "BatidaEquipe",
+    "ResumoEquipeDia",
+    "resumirEquipeDoDia",
+    "temSaidaPendente"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ponto",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/pontoGeofencing.ts",
+   "camada": "utils",
+   "exports": [
+    "BatidaGeograficaCrua",
+    "FaixaDistancia",
+    "IntervaloGeo",
+    "PERIODOS_GEO",
+    "PeriodoGeo",
+    "PontoGeografico",
+    "ResumoGeo",
+    "UnidadeGeografica",
+    "distanciaEmMetros",
+    "faixasDeDistancia",
+    "formatarDistancia",
+    "horaCurta",
+    "iniciaisDoNome",
+    "intervaloAnterior",
+    "intervaloDoPeriodo",
+    "montarPontos",
+    "passoDaFaixa",
+    "registrosRecentes",
+    "resumoGeo",
+    "rotuloDataCurta",
+    "rotuloOrigemGeo",
+    "serieDiaria",
+    "variacaoPercentual"
+   ],
+   "export_default": null,
+   "linhas": 408,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 9,
+   "usado_por_modulos": [
+    "components/ponto",
+    "hooks",
+    "mocks"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/postgrestSearch.ts",
+   "camada": "utils",
+   "exports": [
+    "LIMITE_TERMO_BUSCA",
+    "orIlike",
+    "sanitizeOrTerm"
+   ],
+   "export_default": null,
+   "linhas": 26,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/ui",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/regrasSolicitacaoFerias.ts",
+   "camada": "utils",
+   "exports": [
+    "DIAS_AVISO_FERIAS",
+    "FeriasLancada",
+    "USO_VAZIO",
+    "UsoPeriodo",
+    "avisoAntecedenciaFerias",
+    "resumirUsoPorPeriodo",
+    "validarInicioFerias",
+    "validarSaldoFerias"
+   ],
+   "export_default": null,
+   "linhas": 84,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ferias"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/rescisaoCalc.ts",
+   "camada": "utils",
+   "exports": [
+    "LinhaBaseCalculo",
+    "RescisaoParams",
+    "RescisaoResult",
+    "SeguroDesempregoInfo",
+    "aliquotaEfetiva",
+    "calcularRescisao",
+    "calcularRescisaoCore",
+    "fmt",
+    "normalizarTipoRescisao"
+   ],
+   "export_default": null,
+   "linhas": 500,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 10,
+   "usado_por_modulos": [
+    "calculators",
+    "components/calculadoraRescisao",
+    "components/desligamentos",
+    "pages",
+    "services",
+    "utils"
+   ],
+   "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/rescisaoPDF.ts",
+   "camada": "utils",
+   "exports": [
+    "AuditoriaPdf",
+    "LABEL_ORIGEM_CALCULO",
+    "OrigemCalculoRescisao",
+    "formatarMomentoCalculo",
+    "gerarPDFRescisao",
+    "mapearResultadoDeDesligamento"
+   ],
+   "export_default": null,
+   "linhas": 288,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "jspdf",
+    "jspdf-autotable",
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/desligamentos",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/rescisaoVerbas.ts",
+   "camada": "utils",
+   "exports": [
+    "TipoVerbaRescisoria",
+    "VerbaRescisoria",
+    "itemizarVerbasRescisorias",
+    "somarVerbas"
+   ],
+   "export_default": null,
+   "linhas": 201,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/safeError.ts",
+   "camada": "utils",
+   "exports": [
+    "safeErrorMessage"
+   ],
+   "export_default": null,
+   "linhas": 109,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 188,
+   "usado_por_modulos": [
+    "components/admissoes",
+    "components/avaliacao",
+    "components/banco-horas",
+    "components/beneficios",
+    "components/clinicas",
+    "components/colaborador-detalhes",
+    "components/contabilidade",
+    "components/convenios",
+    "components/dashboard",
+    "components/departamentos",
+    "components/desligamentos",
+    "components/ferias",
+    "components/folha",
+    "components/integracoes",
+    "components/layout",
+    "components/lgpd",
+    "components/medidas-disciplinares",
+    "components/obrigacoes",
+    "components/pcs",
+    "components/pesquisas",
+    "components/ponto",
+    "components/portal",
+    "components/premiacoes",
+    "components/recrutamento",
+    "components/relatorios",
+    "components/settings",
+    "components/sst",
+    "components/turnos",
+    "components/ui",
+    "components/usuarios",
+    "hooks",
+    "hooks/ferias",
+    "lib",
+    "pages",
+    "services/folha",
+    "services/relogio"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/safeUrl.ts",
+   "camada": "utils",
+   "exports": [
+    "assertAllowedUrl",
+    "isAllowedUrl",
+    "safeHref"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 16,
+   "usado_por_modulos": [
+    "components/afastamentos",
+    "components/colaborador-detalhes",
+    "components/documents",
+    "components/folha",
+    "components/medidas-disciplinares",
+    "components/sst",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/sanitizeHtml.ts",
+   "camada": "utils",
+   "exports": [
+    "SanitizeOptions",
+    "sanitizeContractHtml",
+    "sanitizeHtml",
+    "sanitizePlainText"
+   ],
+   "export_default": null,
+   "linhas": 209,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "dompurify"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/portal",
+    "contexts",
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/secureJson.ts",
+   "camada": "utils",
+   "exports": [
+    "secureJsonParse"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/ui",
+    "hooks",
+    "integrations/supabase"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/toError.ts",
+   "camada": "utils",
+   "exports": [
+    "toError",
+    "toErrorMessage"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/uploadValidation.ts",
+   "camada": "utils",
+   "exports": [
+    "sanitizeFileName",
+    "validateUploadFile"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 9,
+   "usado_por_modulos": [
+    "components/colaborador-detalhes",
+    "components/portal",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "tools/coletor-ponto-atecsoft/coletor.py",
+   "camada": "python",
+   "exports": [
+    "_dpapi",
+    "_exigir",
+    "carregar_config",
+    "codigo_de_saida",
+    "conectar",
+    "configurar",
+    "dia_valido",
+    "diagnostico",
+    "enviar",
+    "executar",
+    "gravar_estado",
+    "gravar_segredo",
+    "hash_dia",
+    "instancia_unica",
+    "inteiro",
+    "iso_data",
+    "iso_hora",
+    "ler_estado",
+    "ler_segredo",
+    "ler_tudo",
+    "main",
+    "marcado",
+    "montar_dia",
+    "montar_envios",
+    "montar_feriado",
+    "montar_funcionario",
+    "montar_horario",
+    "montar_justificativa",
+    "preparar_log",
+    "registrar_falha",
+    "registrar_sucesso",
+    "so_digitos",
+    "texto",
+    "ErroRecusaServidor",
+    "ErroSemResposta",
+    "_Blob"
+   ],
+   "linhas": 575,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "argparse",
+    "ctypes",
+    "datetime",
+    "fb15_client",
+    "getpass",
+    "hashlib",
+    "json",
+    "logging",
+    "msvcrt",
+    "os",
+    "sys",
+    "time",
+    "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "tools/coletor-ponto-atecsoft/fb15_client.py",
+   "camada": "python",
+   "exports": [
+    "build_dpb",
+    "decode_date",
+    "decode_time",
+    "decode_timestamp",
+    "encode_date",
+    "make_xsqlda",
+    "Fb15Connection",
+    "ISC_TEB",
+    "XSQLVAR"
+   ],
+   "linhas": 447,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "ctypes",
+    "datetime",
+    "struct"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  }
+ ]
+}
