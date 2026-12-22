@@ -872,7 +872,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **212** — Exigir sessão com segundo fator (AAL2) nas funções fiscais — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:   - evidência: `dctfweb`, `fgts-digital`, `calcular-folha`, `fechar-folha`, `enviar-esocial` e `criptografia` já chamavam `requireAal2` de `supabase/functions/_shared/aal2.ts`; `gerar-guias/index.ts` era a única função fiscal sem step-up. Ganhou `import { requireAal2 } from '../_shared/aal2.ts'` e o bloco `const aal = requireAal2(req); if (!aal.ok) return aal.response!;` posicionado antes do rate limit e do `requireRh`, na mesma ordem de `dctfweb/index.ts:86-87`. `deno check` limpo; `deno test` de `supabase/functions/gerar-guias/` → 10 passed, 0 failed. São 7 funções fiscais com step-up; nenhuma ficou de fora.
 - [x] **213** — Exigir empresaId na sincronização do Bitrix24 em vez de pegar uma configuração qualquer — onda 5 — média — merge direto — depende de: 206
-  - fechamento 09/12/2026: `supabase/functions/sincronizar-bitrix/index.ts:18` torna `empresaId` obrigatório (`z.string({required_error:'EMPRESA_OBRIGATORIA'})`) e a busca da config usa `.eq('empresa_id', empresaId).maybeSingle()` em vez de `.limit(1)` sem filtro.
+  - fechamento 09/12/2026: `supabase/functions/sincronizar-bitrix/index.ts:84` tornou `empresaId` obrigatório (`z.string({required_error:'EMPRESA_OBRIGATORIA'})`) e a busca da config usava `.eq('empresa_id', empresaId).maybeSingle()` em vez de `.limit(1)` sem filtro. O escopo por empresa sobreviveu ao corte: RB-206 (DEC-02, 06/12/2026) descontinuou a rota inteira e hoje `index.ts:15-26` responde `410 INTEGRACAO_DESCONTINUADA` sem consultar `bitrix24_config`, então não existe mais configuração a escolher nem como repetir o defeito. Nenhum campo do DP depende da coluna.
   - evidência:
 - [x] **214** — Passar as duas últimas chamadas externas pelo safeFetch (timeout e cancelamento) — onda 5 — baixa — merge direto — depende de: —
   - evidência:
@@ -1158,6 +1158,39 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   está malformado desde 26/11: produz host `@db.<ref>.supabase.co`, que o libpq lê como socket Unix. Nenhuma
   migration pode ser aplicada em produção enquanto isso durar, inclusive a de `ferias` já mergeada em
   `25cec79`. Gate endurecido para recusar esse formato em `c67f826`.
+
+## Resgates de PRs órfãs — 18/12/2026
+
+Levantamento exaustivo de 3 populações distintas de trabalho potencialmente perdido: 102 PRs fechadas sem merge
+(≥#1330), 680 tags `arquivo/*` (branches deletadas) e 211 PRs fechadas sem merge mais antigas (#49–#1302, população
+nunca auditada até então porque o escopo original só cobria ≥#1330). As 5 PRs com gap real foram absorvidas por outro
+agente na branch `claude/integ-folha-261218` e mergeadas via **PR #1768** (`74cd0f3e70`): #1773 (faixas de INSS/IRRF
+do RH ligadas no calculador), #1774 (teste ponta a ponta do `eventos_inbox_handler`), #1776 (histórico de alertas de
+anomalia de PII), #1777 (cobertura do QA-057, modo local do CORS) e #1778 (2 bugs de RLS, abaixo). Revisão de
+21/12/2026 refeita byte a byte contra a `main`: `git show 74cd0f3e70 --stat` traz `faixasTributariasService.ts` +
+teste (#1773), `eventos_inbox_handler_test.ts` (#1774), `listarAlertasPii` em `trilhaAcessoPiiService.ts` (#1776),
+`_shared/contract.test.ts` (#1777, idêntico byte a byte ao da `main`) e `20261218080000`/`20261218090000` (#1778) — todas presentes na `main`.
+
+### #1778 — 2 bugs de RLS achados ao auditar a população #49–#1302
+
+1. `authenticated_insert_logs` em `public.logs_sistema` (`20260803000000`) aceitava `empresa_id IS NULL` para
+   qualquer usuário autenticado — nenhum caminho da aplicação usa esse escape (`loggerService.ts` vai por RPC
+   `SECURITY DEFINER`), então era superfície de ataque pura. Migration `20261218080000` fecha o escape.
+2. `anon_select_own_token_via_header` em `public.admissao_tokens` (`20261203280000`) chamava `digest()` sem
+   qualificar `extensions.` — a migration aplicava com o `search_path` do admin, mas o `USING` de uma policy roda com
+   o `search_path` de quem consulta (`anon`), sem `extensions`: o link público de admissão quebrava em produção com
+   `function digest(text, unknown) does not exist`. Migration `20261218090000` qualifica o schema.
+
+### Desfecho conferido em 21/12/2026
+
+- **Collation que travava o lote canônico:** resolvida na **PR #1785** (mergeada 18/12/2026 09:38 UTC,
+  `relname::text COLLATE "default"`). O lote canônico voltou a passar: `canonical-migrations.yml` run #309
+  (20/12/2026, `e1b9a647` em `main`) concluiu com **success**. As duas migrations de RLS acima estão no código e
+  dentro do lote que aplicou.
+- **Decisão do dono que fica registrada:** 4 funcionalidades novas levantadas na revalidação dos 10 itens críticos
+  complexos — relatórios de folha analítica/sintética do zero, 13º salário em lote, autenticação de dispositivo no
+  quiosque de ponto e XML real do eSocial por XSD — dependem de regra de negócio ou decisão de arquitetura, não de
+  código; seguem abertas até decisão.
 
 ## Resgates de PRs órfãs — 09/12/2026
 
