@@ -211,6 +211,12 @@ CREATE TABLE public.colaboradores (
 INSERT INTO public.colaboradores (nome_completo, cargo, status)
 VALUES ('Ana Teste', 'Analista', 'ativo'), ('Beto Teste', 'Assistente', 'ativo');
 
+-- QA-153 (20261215090000): a view publica precisa existir antes da migration,
+-- senao a assercao 7 do sidecar compara contra um objeto ausente.
+CREATE VIEW public.colaboradores_publicos WITH (security_invoker = true) AS
+SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento, c.status
+FROM public.colaboradores c;
+
 CREATE TABLE public.config_retencao (
   tabela text PRIMARY KEY,
   dias integer NOT NULL,
@@ -279,7 +285,7 @@ checa() {
   fi
   echo "  ok $rotulo"
 }
-checa "view mantem o contrato do front" "nome_completo|empresa_id|status|cpf_proj|pis_proj|salario_proj" \
+checa "view mantem o contrato do front" "cpf_proj|empresa_id|nome_completo|pis_proj|salario_proj|status" \
   "SELECT string_agg(esperado.col, '|') FROM (VALUES ('nome_completo'),('empresa_id'),('status'),
      ('cpf_proj'),('pis_proj'),('salario_proj')) AS esperado(col)
    JOIN information_schema.columns c ON c.table_schema='public'
