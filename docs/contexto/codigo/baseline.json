@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05fcde718696e55792da1f3a17817b200fb83fb4",
+  "commit": "314a1d756aa01c6de9db8382b70a79a41c9f0465",
   "branch": "main",
-  "data_commit": "2026-12-22T17:06:54-03:00",
+  "data_commit": "2026-12-22T19:56:36-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "314a1d7",
+    "data": "2026-12-22",
+    "assunto": "fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)"
+   },
    {
     "sha": "05fcde7",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "e1b9a64",
     "data": "2026-12-20",
     "assunto": "fix: evento de férias lia coluna tipo inexistente (#1801)"
-   },
-   {
-    "sha": "ee7bc23",
-    "data": "2026-12-20",
-    "assunto": "fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)"
    }
   ],
   "arquivos_mudados_7d": 407,
@@ -210,12 +210,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "package-lock.json",
     "mudancas": 13
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 12
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",

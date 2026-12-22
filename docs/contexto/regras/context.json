@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "05fcde718696e55792da1f3a17817b200fb83fb4",
+  "sha": "314a1d756aa01c6de9db8382b70a79a41c9f0465",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-22 20:07 UTC",
+  "generated_at": "2026-12-22 23:13 UTC",
   "files_total": 5514,
   "code_files": 4783,
   "code_lines": 700980
@@ -409171,10 +409171,19 @@
   }
  },
  "git": {
-  "sha": "05fcde718696e55792da1f3a17817b200fb83fb4",
+  "sha": "314a1d756aa01c6de9db8382b70a79a41c9f0465",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "314a1d7",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "05fcde7",
     "date": "2026-12-22",
@@ -409503,22 +409512,12 @@
      "src/lib/__tests__/helloWeb.test.ts",
      "src/lib/helloWeb.ts"
     ]
-   },
-   {
-    "sha": "537f739",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(banco): corrige duas assercoes de sidecar que reprovavam no canonico (#1790)",
-    "files": [
-     "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql",
-     "supabase/migrations/20261218090000_admissao_tokens_policy_digest_schema.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    5
+    6
    ],
    [
     "package.json",
