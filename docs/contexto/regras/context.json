@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "235a302a42e8a38eb7139ce73921b3903d86f9fa",
+  "sha": "faa65b6eabb45b6ebad064757427dd5b2a8af69e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-22 10:02 UTC",
-  "files_total": 5508,
-  "code_files": 4779,
-  "code_lines": 700719
+  "generated_at": "2026-12-22 10:56 UTC",
+  "files_total": 5510,
+  "code_files": 4781,
+  "code_lines": 700846
  },
  "version": "1.3.2",
- "facts_hash": "b3eb5fb920403ee0",
+ "facts_hash": "05b8ec08f6efad1e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -412,7 +412,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1702,
+   ".sql": 1704,
    ".ts": 1424,
    ".tsx": 1331,
    ".mjs": 289,
@@ -69360,10 +69360,10 @@
     "args": "_user_id uuid, _recurso text, _acao text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles ur JOIN public.permissions p ON p.role = ur.role AND p.resource = _recurso AND p.action = _acao WHERE ur.user_id = _user_id AND p.allowed );",
+    "body": "SELECT ( _user_id = auth.uid() OR current_setting('role', true) = 'service_role' ) AND EXISTS ( SELECT 1 FROM public.user_roles ur JOIN public.permissions p ON p.role = ur.role AND p.resource = _recurso AND p.action = _acao WHERE ur.user_id = _user_id AND p.allowed );",
     "raises": [],
     "tables": [
      "permissions",
@@ -79372,6 +79372,8 @@
    "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.verify.sql",
    "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql",
    "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.verify.sql",
+   "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
+   "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -94301,6 +94303,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tem_permissao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tem_permissao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "provisionar_holerite",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "provisionar_holerite",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
    },
    {
     "kind": "revoke",
@@ -117298,8 +117332,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1622,
-   "lines": 122018,
+   "files": 1624,
+   "lines": 122145,
    "tables": [
     "colaboradores",
     "documentos",
@@ -270222,10 +270256,10 @@
     "args": "_user_id uuid, _recurso text, _acao text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles ur JOIN public.permissions p ON p.role = ur.role AND p.resource = _recurso AND p.action = _acao WHERE ur.user_id = _user_id AND p.allowed );",
+    "body": "SELECT ( _user_id = auth.uid() OR current_setting('role', true) = 'service_role' ) AND EXISTS ( SELECT 1 FROM public.user_roles ur JOIN public.permissions p ON p.role = ur.role AND p.resource = _recurso AND p.action = _acao WHERE ur.user_id = _user_id AND p.allowed );",
     "raises": [],
     "tables": [
      "permissions",
@@ -287504,6 +287538,7 @@
    "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql",
    "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
    "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql",
+   "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -302329,6 +302364,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tem_permissao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tem_permissao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "provisionar_holerite",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "provisionar_holerite",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql"
    },
    {
     "kind": "revoke",
@@ -408643,6 +408710,15 @@
    "path": "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.verify.sql",
    "lines": 18
   },
+  "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql": {
+   "path": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
+   "lines": 66,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql": {
+   "path": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql",
+   "lines": 61
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 181,
@@ -409091,10 +409167,21 @@
   }
  },
  "git": {
-  "sha": "235a302a42e8a38eb7139ce73921b3903d86f9fa",
+  "sha": "faa65b6eabb45b6ebad064757427dd5b2a8af69e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "faa65b6",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
+     "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql"
+    ]
+   },
    {
     "sha": "235a302",
     "date": "2026-12-22",
@@ -409544,29 +409631,16 @@
      "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql",
      "supabase/migrations/20261219170000_encerramento_empresa_lgpd.verify.sql"
     ]
-   },
-   {
-    "sha": "1373484",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(folha): alerta de variação atípica de proventos contra competências anteriores (#1775)",
-    "files": [
-     "src/components/__tests__/FolhaValidationAlerts.test.tsx",
-     "src/components/folha/FolhaValidationAlerts.tsx",
-     "src/components/folha/__tests__/variacaoProventos.test.ts",
-     "src/components/folha/variacaoProventos.ts",
-     "src/pages/FolhaPagamentoPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/qa/05-PROGRESSO.md",
+    ".github/workflows/canonical-migrations.yml",
     4
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
-    3
+    "docs/qa/05-PROGRESSO.md",
+    4
    ],
    [
     "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
