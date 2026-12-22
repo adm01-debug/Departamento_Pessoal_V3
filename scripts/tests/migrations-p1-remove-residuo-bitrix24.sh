@@ -57,21 +57,153 @@ CREATE FUNCTION public.pode_gerir_rh(p_empresa uuid) RETURNS boolean LANGUAGE sq
 $$;
 
 CREATE TABLE public.colaboradores (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  empresa_id uuid,
-  user_id uuid,
-  nome_completo text NOT NULL,
+  agencia text,
+  aposentado boolean,
+  bairro text,
+  banco_codigo text,
+  banco_nome text,
+  bitrix_id text,
+  bitrix_sync_status text,
+  bitrix_ultima_sync text,
   cargo text,
-  status text,
-  cpf text,
+  cargo_confianca boolean,
+  cargo_id numeric,
+  categoria_trabalhador text,
+  categoria_trabalhador_id numeric,
+  cbo text,
+  celular text,
+  centro_custo text,
+  centro_custo_id numeric,
+  cep text,
+  certificado_reservista text,
+  cidade text,
+  cipa boolean,
+  cnh_categoria text,
+  cnh_data_emissao text,
+  cnh_numero text,
+  cnh_validade timestamptz,
+  codigo_firebird numeric,
+  complemento text,
+  conjuge_cpf text,
+  conjuge_data_nascimento text,
+  conjuge_nome text,
+  conjuge_telefone text,
+  conselho_profissional text,
+  conta text,
   cpf_hash text,
   cpf_last4 text,
-  pis_pasep text,
-  salario_base numeric,
-  created_at timestamptz DEFAULT now(),
-  bitrix_id varchar(50),
-  bitrix_sync_status varchar(50),
-  bitrix_ultima_sync timestamptz
+  created_at timestamptz,
+  created_by uuid,
+  ctps_data_emissao timestamptz,
+  ctps_numero text,
+  ctps_serie text,
+  ctps_uf text,
+  cursos_certificacoes text,
+  data_admissao timestamptz,
+  data_chegada_pais timestamptz,
+  data_desligamento timestamptz,
+  data_exame_admissional timestamptz,
+  data_nascimento timestamptz,
+  data_saida_pais timestamptz,
+  data_senioridade timestamptz,
+  departamento text,
+  email text,
+  email_corporativo text,
+  email_pessoal text,
+  empresa_id uuid,
+  escolaridade text,
+  estado_civil text,
+  etnia text,
+  expatriado boolean,
+  experiencia_fim_1 timestamptz,
+  experiencia_fim_2 timestamptz,
+  experiencia_tipo text,
+  face_id uuid,
+  facebook text,
+  formacao text,
+  foto_referencia_url text,
+  foto_url text,
+  genero_documento_id numeric,
+  gestor_ferias_id uuid,
+  horario_entrada text,
+  horario_saida text,
+  id uuid DEFAULT gen_random_uuid(),
+  identidade_genero text,
+  identificador_tipo text,
+  identificador_validade timestamptz,
+  inscricao_orgao_classe text,
+  instagram text,
+  intervalo_minutos numeric,
+  jornada_horas_mensais numeric,
+  jornada_semanal numeric,
+  linkedin text,
+  local_trabalho text,
+  local_trabalho_id numeric,
+  logradouro text,
+  matricula text,
+  moeda text,
+  moeda_base text,
+  nacionalidade text,
+  nacionalidade_id numeric,
+  naturalidade_cidade text,
+  naturalidade_uf text,
+  nome_completo text,
+  nome_mae text,
+  nome_nascimento text,
+  nome_pai text,
+  nome_social text,
+  numero text,
+  observacoes text,
+  pais_nascimento text,
+  pais_origem text,
+  pais_residencia_fiscal text,
+  pix_chave text,
+  pix_tipo text,
+  primeiro_emprego boolean,
+  pronomes text,
+  regime_fiscal_especial boolean,
+  reservista text,
+  reservista_ra text,
+  reservista_serie text,
+  rg text,
+  rg_data_emissao timestamptz,
+  rg_data_validade timestamptz,
+  rg_orgao_emissor text,
+  rg_uf text,
+  seguro_desemprego boolean,
+  sexo text,
+  status text,
+  supervisor_id numeric,
+  telefone text,
+  telefone_residencial text,
+  tiktok text,
+  time_id numeric,
+  timeman_ultima_sync timestamptz,
+  timeman_ultimo_status text,
+  tipo_admissao text,
+  tipo_conta text,
+  tipo_contrato text,
+  tipo_estabilidade text,
+  tipo_pagamento text,
+  tipo_pagamento_id numeric,
+  tipo_salario text,
+  tipo_salario_descricao text,
+  tipo_salario_id numeric,
+  tipo_sanguineo text,
+  titulo_eleitor text,
+  titulo_eleitor_uf text,
+  titulo_secao text,
+  titulo_zona text,
+  uf text,
+  unidade text,
+  uniforme_calca boolean,
+  uniforme_calcado boolean,
+  uniforme_camiseta boolean,
+  updated_at timestamptz,
+  user_id uuid,
+  version numeric,
+  whatsapp text,
+  PRIMARY KEY (id)
 );
 INSERT INTO public.colaboradores (nome_completo, cargo, status)
 VALUES ('Ana Teste', 'Analista', 'ativo'), ('Beto Teste', 'Assistente', 'ativo');
@@ -133,3 +265,47 @@ nao_ok="$(printf '%s\n' "$sidecar" | grep -vx 'ok' | grep -v '^$' || true)"
 qtd_ok="$(printf '%s\n' "$sidecar" | grep -cx 'ok')"
 [ "$qtd_ok" -ge 9 ] || { echo "FALHA: sidecar com $qtd_ok assercoes ok (esperado >= 9)" >&2; exit 1; }
 echo "sidecar ok: $qtd_ok assercoes"
+
+# --- 4. Contratos que precisam continuar valendo ---------------------------
+checa() {
+  local rotulo="$1" esperado="$2" consulta="$3" obtido
+  obtido="$(run_psql -qAtc "$consulta")"
+  if [ "$obtido" != "$esperado" ]; then
+    echo "FALHA [$rotulo]: obtido '$obtido', esperado '$esperado'" >&2
+    exit 1
+  fi
+  echo "  ok $rotulo"
+}
+checa "view mantem o contrato do front" "nome_completo|empresa_id|status|cpf_proj|pis_proj|salario_proj" \
+  "SELECT string_agg(column_name, '|' ORDER BY ordinal_position) FROM information_schema.columns
+   WHERE table_schema='public' AND table_name='v_colaboradores_pii_projetada'
+     AND column_name IN ('nome_completo','empresa_id','status','cpf_proj','pis_proj','salario_proj')"
+checa "view nao expoe mais bitrix_*" "0" \
+  "SELECT count(*) FROM information_schema.columns WHERE table_schema='public'
+   AND table_name='v_colaboradores_pii_projetada' AND column_name LIKE 'bitrix%'"
+checa "colaboradores sem colunas bitrix_*" "0" \
+  "SELECT count(*) FROM information_schema.columns WHERE table_schema='public'
+   AND table_name='colaboradores' AND column_name LIKE 'bitrix%'"
+checa "tabelas bitrix24_* removidas" "0" \
+  "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'
+   AND table_name IN ('bitrix24_config','bitrix24_sync_logs')"
+checa "sequence removida" "0" \
+  "SELECT count(*) FROM information_schema.sequences WHERE sequence_schema='public'
+   AND sequence_name='bitrix24_config_id_seq'"
+checa "retencao do log apagada, a outra intacta" "audit_log" \
+  "SELECT string_agg(tabela, ',' ORDER BY tabela) FROM public.config_retencao"
+checa "linhas de colaboradores preservadas" "2" "SELECT count(*) FROM public.colaboradores"
+checa "funcao do gatilho preservada" "1" \
+  "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+   WHERE n.nspname='public' AND p.proname='audit_log_append_only'"
+checa "nenhuma policy com bitrix no nome" "0" \
+  "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND policyname ILIKE '%bitrix%'"
+
+# --- 5. Idempotencia -------------------------------------------------------
+run_psql -q -f /tmp/rm.sql >/dev/null
+depois="$(run_psql -qAtc "SELECT count(*) FROM information_schema.columns
+  WHERE table_schema='public' AND table_name='v_colaboradores_pii_projetada'")"
+[ "$depois" -gt 0 ] || { echo "FALHA: reaplicar a migration quebrou a view" >&2; exit 1; }
+echo "idempotencia ok: reaplicada sem efeito ($depois colunas na view)"
+
+echo "P1_REMOVE_RESIDUO_BITRIX24_OK"
