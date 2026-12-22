@@ -30,13 +30,13 @@ test.describe('Colaborador — aba Trabalho & Hierarquia', () => {
     await expect(page).not.toHaveURL(/\/login/);
 
     // Com dados vem a tabela; vazio vem o empty-state. Ambos provam que carregou.
-    const listagem = page
-      .locator('table tbody tr')
-      .or(page.getByText(/nenhum colaborador/i))
-      .first();
+    // O esqueleto de carregamento (TableSkeleton) também desenha `table tbody tr`;
+    // só a linha da ColaboradorRow tem o botão "Visualizar" — sem esse filtro o
+    // clique cai numa linha de esqueleto e a navegação nunca acontece.
+    const linhas = page.locator('table tbody tr').filter({ has: page.getByRole('button', { name: 'Visualizar' }) });
+    const listagem = linhas.first().or(page.getByText(/nenhum colaborador/i).first());
     await expect(listagem).toBeVisible({ timeout: 15_000 });
 
-    const linhas = page.locator('table tbody tr');
     const total = await linhas.count();
     test.skip(total === 0, 'empresa E2E sem colaboradores — não há detalhe para abrir');
 
@@ -50,6 +50,10 @@ test.describe('Colaborador — aba Trabalho & Hierarquia', () => {
     await expect(bloco).toBeVisible({ timeout: 15_000 });
 
     const semVinculo = page.getByText(/nenhum v[ií]nculo registrado/i);
+    // Enquanto os vínculos carregam o bloco mostra só um spinner: decidir "tem ou
+    // não vínculo" antes da resposta manda o colaborador sem vínculo para a
+    // checagem dos marcos, que nunca vão existir. Espera um dos dois desfechos.
+    await expect(semVinculo.or(page.getByText(MARCOS[0])).first()).toBeVisible({ timeout: 15_000 });
     if (await semVinculo.isVisible().catch(() => false)) {
       // Colaborador sem vínculo: a linha do tempo não é montada por desenho
       // (TrabalhoHierarquiaTab: empty-state). A aba abriu, que é o que resta provar.

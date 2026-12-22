@@ -294,6 +294,63 @@ if (!/origensExtrasPermitidas\(/.test(contractSrc)) {
 }
 sectionClean('modo local e origens extras exigem sinal positivo de ambiente');
 
+// ── 8. Bypass de MFA do E2E não sobrevive a build de produção (QA 058) ─────
+// A variável `VITE_E2E_BYPASS_MFA` desliga o segundo fator de TODOS os usuários,
+// inclusive nas rotas de admin. `src/lib/e2eBypassMfa.ts` já a torna inócua em
+// `vite build` (exige `import.meta.env.DEV`), mas um build marcado como dev e
+// publicado à mão continuaria passando. O gate fecha as três portas medíiveis
+// sem deploy: leitura crua da variável fora do helper, variável no ambiente do
+// build de produção do `deploy.yml`, e helper sem a guarda de `DEV`.
+section('8. Bypass de MFA do E2E (QA 058)');
+const MFA_HELPER = 'src/lib/e2eBypassMfa.ts';
+const MFA_BYPASS_VAR = 'VITE_E2E_BYPASS_MFA';
+// Só leitura de ambiente conta: comentário que cita a variável (a doc do
+// MfaGate/AdminRoute) não é porta de entrada.
+const MFA_LEITURA_RE =
+  /(?:import\.meta\.env|process\.env)\s*(?:\.\s*VITE_E2E_BYPASS_MFA\b|\[\s*['"]VITE_E2E_BYPASS_MFA['"]\s*\])/;
+let mfaLeitores = 0;
+for (const file of walkTs(join(ROOT, 'src'))) {
+  const rel = relative(ROOT, file).split(sep).join('/');
+  if (!MFA_LEITURA_RE.test(readFileSync(file, 'utf8'))) continue;
+  mfaLeitores++;
+  if (rel !== MFA_HELPER) {
+    fail(`${rel} lê ${MFA_BYPASS_VAR} direto — o bypass só pode ser lido por ${MFA_HELPER}`);
+  }
+}
+const mfaHelperPath = join(ROOT, MFA_HELPER);
+if (!existsSync(mfaHelperPath)) {
+  fail(`${MFA_HELPER} não existe — o bypass de MFA do E2E ficaria sem guarda de ambiente`);
+} else {
+  const helperSrc = readFileSync(mfaHelperPath, 'utf8');
+  if (!/import\.meta\.env\.DEV\s*===?\s*true/.test(helperSrc)) {
+    fail(`${MFA_HELPER} não exige import.meta.env.DEV — o bypass valeria em build de produção`);
+  }
+}
+const deployPath = join(ROOT, '.github/workflows/deploy.yml');
+if (existsSync(deployPath)) {
+  const deploySemComentarios = readFileSync(deployPath, 'utf8')
+    .split(/\r?\n/)
+    .filter((linha) => !linha.trim().startsWith('#'))
+    .join('\n');
+  if (deploySemComentarios.includes(MFA_BYPASS_VAR)) {
+    fail(`.github/workflows/deploy.yml define ${MFA_BYPASS_VAR} no build de produção — um build publicado sem MFA`);
+  }
+}
+// No momento do build de produção o próprio processo do gate enxerga o
+// ambiente (é assim que a Vercel injeta o painel). Se a variável veio junto,
+// reprova: a guarda de DEV no helper desliga o bypass, mas o build marcado
+// como desenvolvimento publicado à mão continuaria passando.
+const mfaNoAmbiente = (process.env[MFA_BYPASS_VAR] ?? '').trim();
+const ambienteDeProducao = process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production';
+if (mfaNoAmbiente !== '' && ambienteDeProducao) {
+  fail(
+    `${MFA_BYPASS_VAR} está definida no ambiente de produção (VERCEL_ENV/NODE_ENV=production) — remova do painel de deploy`
+  );
+}
+sectionClean(
+  `bypass de MFA só em desenvolvimento (${mfaLeitores} leitor(es), helper com guarda de DEV, deploy.yml limpo)`
+);
+
 // ── Resultado ──────────────────────────────────────────────────────────────
 if (failures.length) {
   console.error(`\n❌ E-077: ${failures.length} problema(s) de configuração de segurança`);
