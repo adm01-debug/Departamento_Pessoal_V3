@@ -25,3 +25,7 @@ BEGIN
     RAISE EXCEPTION 'ferias_tenant_isol sem WITH CHECK de empresa';
   END IF;
 END $$;
+
+-- Linha 'ok' no stdout, no mesmo contrato dos demais sidecars: o teste em
+-- PostgreSQL descartavel compara a saida com 'ok'.
+SELECT 'ok';
