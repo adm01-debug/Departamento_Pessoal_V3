@@ -2564,14 +2564,6 @@
       "reason": "Teste em PostgreSQL descartavel do recalculo de geofence na batida de ponto (migration 20261215180000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
     },
     {
-      "id": "legacy-6c334819984ce37e",
-      "kind": "legacy",
-      "files": ["scripts/tests/migrations-resgate-audit-triggers.sh"],
-      "manual": ["sh", "scripts/tests/migrations-resgate-audit-triggers.sh"],
-      "triggers": ["manual"],
-      "reason": "Teste em PostgreSQL descartavel dos 15 gatilhos de auditoria resgatados do dump Docker (#1829; migration 20261222153000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
-    },
-    {
       "id": "legacy-b3f1d07c6a2e9d54",
       "kind": "legacy",
       "files": [

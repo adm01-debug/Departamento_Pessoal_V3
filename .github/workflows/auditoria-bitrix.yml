@@ -1,0 +1,62 @@
+name: Auditoria Bitrix24 — somente leitura
+
+# Mede o que ainda existe no banco canonico ligado ao Bitrix24 (tabelas,
+# funcoes, policies, jobs, colunas). So roda SELECTs de catalogo e COUNT:
+# nenhum DDL, DML ou chamada externa. Serve de evidencia para o inventario de
+# substituicao exaustiva (docs/bitrix24-inventario-substituicao.md).
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: auditoria-bitrix
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  inventario:
+    name: Inventario read-only no canonico
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - name: Instalar cliente PostgreSQL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-16
+
+      - name: Inventario (somente SELECT)
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL" || { echo '::error::SUPABASE_DB_URL ausente.'; exit 1; }
+          psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -At <<'SQL'
+          SET default_transaction_read_only = on;
+          \echo '== tabelas'
+          SELECT c.relname || ' | linhas=' || COALESCE((SELECT n_live_tup FROM pg_stat_user_tables s WHERE s.relid=c.oid), -1)
+          FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+          WHERE n.nspname='public' AND c.relkind='r' AND c.relname ILIKE '%bitrix%'
+          ORDER BY 1;
+          \echo '== colunas'
+          SELECT table_name || '.' || column_name || ' ' || data_type
+          FROM information_schema.columns
+          WHERE table_schema='public' AND (table_name ILIKE '%bitrix%' OR column_name ILIKE '%bitrix%')
+          ORDER BY 1;
+          \echo '== policies'
+          SELECT schemaname || '.' || tablename || ' :: ' || policyname
+          FROM pg_policies WHERE tablename ILIKE '%bitrix%' OR qual ILIKE '%bitrix%' ORDER BY 1;
+          \echo '== funcoes'
+          SELECT n.nspname || '.' || p.proname
+          FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+          WHERE p.proname ILIKE '%bitrix%' ORDER BY 1;
+          \echo '== views/triggers que citam bitrix'
+          SELECT DISTINCT table_name || ' :: ' || trigger_name
+          FROM information_schema.triggers WHERE action_statement ILIKE '%bitrix%' ORDER BY 1;
+          \echo '== cron jobs'
+          SELECT jobid || ' ' || jobname || ' :: ' || left(command, 160)
+          FROM cron.job WHERE command ILIKE '%bitrix%' ORDER BY 1;
+          \echo '== FIM'
+          SQL
