@@ -81,4 +81,24 @@ describe('dominioService — faixas por exercício', () => {
     const linhas = await buscarCNAE('4929');
     expect(linhas[0].subclasse).toBe('4929902');
   });
+
+  it('exercícios diferentes não compartilham a mesma entrada de cache', async () => {
+    mockInvoke.mockResolvedValue({ data: { data: [] }, error: null });
+
+    await getINSSTable(2025);
+    await getINSSTable(2026);
+
+    expect(mockInvoke).toHaveBeenCalledTimes(2);
+    expect(mockInvoke.mock.calls[1][1]).toEqual({ body: { type: 'inss', ano: 2026 } });
+  });
+
+  it('invalidar o tipo limpa também as faixas em cache por exercício', async () => {
+    mockInvoke.mockResolvedValue({ data: { data: [] }, error: null });
+
+    await getINSSTable(2026);
+    invalidateDomainCache('inss');
+    await getINSSTable(2026);
+
+    expect(mockInvoke).toHaveBeenCalledTimes(2);
+  });
 });

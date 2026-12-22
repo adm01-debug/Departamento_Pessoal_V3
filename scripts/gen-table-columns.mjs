@@ -25,7 +25,9 @@ const tables = {};
 const re = /^      (\w+): \{\n        Row: \{\n((?:          [^\n]*\n)+)/gm;
 let m;
 while ((m = re.exec(tablesSection))) {
-  const cols = [...m[2].matchAll(/^          (\w+):/gm)].map((c) => c[1]);
+  // Aceita `campo:` e `campo?:` no Row: tipos editados a mao usam `?` e antes
+  // essas colunas sumiam do TABLE_COLUMNS sem aviso.
+  const cols = [...m[2].matchAll(/^          (\w+)\??:/gm)].map((c) => c[1]);
   tables[m[1]] = cols;
 }
 
