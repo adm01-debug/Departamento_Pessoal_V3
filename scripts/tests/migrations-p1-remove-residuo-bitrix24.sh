@@ -203,6 +203,9 @@ CREATE TABLE public.colaboradores (
   user_id uuid,
   version numeric,
   whatsapp text,
+  cpf text,
+  pis_pasep text,
+  salario_base numeric,
   PRIMARY KEY (id)
 );
 INSERT INTO public.colaboradores (nome_completo, cargo, status)

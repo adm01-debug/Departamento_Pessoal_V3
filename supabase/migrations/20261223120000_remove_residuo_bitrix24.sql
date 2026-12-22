@@ -99,8 +99,12 @@ BEGIN
               WHERE table_schema = 'public' AND table_name = 'colaboradores'
                 AND column_name = 'bitrix_id')
      AND to_regclass('public.v_colaboradores_pii_projetada') IS NOT NULL THEN
+    -- CREATE OR REPLACE VIEW nao pode REMOVER coluna (erro 42P16
+    -- "cannot drop columns from view"), entao dropa e recria. As permissoes
+    -- da view sao regravadas logo abaixo com o mesmo GRANT da 20261203330000.
+    DROP VIEW public.v_colaboradores_pii_projetada;
     EXECUTE $view$
-  CREATE OR REPLACE VIEW public.v_colaboradores_pii_projetada
+  CREATE VIEW public.v_colaboradores_pii_projetada
   WITH (security_invoker = true, security_barrier = true)
   AS
   SELECT
@@ -134,6 +138,14 @@ BEGIN
       END AS salario_proj, c."seguro_desemprego" AS seguro_desemprego, c."sexo" AS sexo, c."status" AS status, c."supervisor_id" AS supervisor_id, c."telefone" AS telefone, c."telefone_residencial" AS telefone_residencial, c."tiktok" AS tiktok, c."time_id" AS time_id, c."timeman_ultima_sync" AS timeman_ultima_sync, c."timeman_ultimo_status" AS timeman_ultimo_status, c."tipo_admissao" AS tipo_admissao, c."tipo_conta" AS tipo_conta, c."tipo_contrato" AS tipo_contrato, c."tipo_estabilidade" AS tipo_estabilidade, c."tipo_pagamento" AS tipo_pagamento, c."tipo_pagamento_id" AS tipo_pagamento_id, c."tipo_salario" AS tipo_salario, c."tipo_salario_descricao" AS tipo_salario_descricao, c."tipo_salario_id" AS tipo_salario_id, c."tipo_sanguineo" AS tipo_sanguineo, c."titulo_eleitor" AS titulo_eleitor, c."titulo_eleitor_uf" AS titulo_eleitor_uf, c."titulo_secao" AS titulo_secao, c."titulo_zona" AS titulo_zona, c."uf" AS uf, c."unidade" AS unidade, c."uniforme_calca" AS uniforme_calca, c."uniforme_calcado" AS uniforme_calcado, c."uniforme_camiseta" AS uniforme_camiseta, c."updated_at" AS updated_at, c."user_id" AS user_id, c."version" AS version, c."whatsapp" AS whatsapp
   FROM public.colaboradores c;
     $view$;
+    REVOKE ALL ON public.v_colaboradores_pii_projetada FROM PUBLIC, anon;
+    GRANT SELECT ON public.v_colaboradores_pii_projetada TO authenticated, service_role;
+    COMMENT ON VIEW public.v_colaboradores_pii_projetada IS
+      'QA-052: colaboradores com CPF/PIS/salario projetados por papel. RH ou o '
+      'proprio colaborador veem completo; os demais veem cpf_last4, ultimos 4 do '
+      'PIS e salario NULL. As colunas projetadas sao cpf_proj, pis_proj e '
+      'salario_proj; todas as demais mantem nome e tipo. Recriada pela '
+      '20261223120000 sem as colunas bitrix_*.';
   END IF;
 END
 $rm$;
