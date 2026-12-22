@@ -1,6 +1,5 @@
 // src/components/layout/MainLayout.tsx
 import { useState, type ReactNode, memo, useMemo } from 'react';
-import { Outlet } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 // Item outros-0451: importar de './index' criava ciclo (index reexporta
 // MainLayout). Aponta direto para o modulo da Sidebar.
@@ -76,7 +75,7 @@ export function MainLayout({ children }: MainLayoutProps) {
             Pular para conteúdo
           </a>
           <div id="main-content" className="flex flex-col min-h-full">
-            <PageTransition>{children || <Outlet />}</PageTransition>
+            <PageTransition>{children}</PageTransition>
           </div>
         </main>
       </div>
