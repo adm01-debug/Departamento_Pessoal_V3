@@ -3592,6 +3592,21 @@
         "manual"
       ],
       "reason": "Teste em PostgreSQL descartavel da RLS de public.query_telemetry (migration 20261216091000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-4b8e2c17d9a35f60",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/migrations-p1-remove-residuo-bitrix24.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/tests/migrations-p1-remove-residuo-bitrix24.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Prova em PostgreSQL descartavel da migration 20261223120000 (remove bitrix24_config, bitrix24_sync_logs, a linha de retencao do log e as 3 colunas bitrix_* de colaboradores, recriando v_colaboradores_pii_projetada sem elas sem perder as outras 146 colunas). Exige o sidecar todo ok, 9 checagens de contrato e reaplicacao idempotente."
     }
   ],
   "ci": [
