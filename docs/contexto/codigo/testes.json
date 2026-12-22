@@ -3584,7 +3584,7 @@
   {
    "arquivo": "src/components/__tests__/OrganogramaNode.test.tsx",
    "tipo": "unit",
-   "linhas": 887,
+   "linhas": 896,
    "testa": [
     "src/components/organograma/OrganogramaNode.tsx",
     "src/components/organograma/organogramaCascade.ts",
@@ -3609,7 +3609,7 @@
   {
    "arquivo": "src/components/__tests__/OrganogramaStats.test.tsx",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 120,
    "testa": [
     "src/components/organograma/OrganogramaStats.tsx"
    ],
@@ -3618,7 +3618,7 @@
   {
    "arquivo": "src/components/__tests__/OrganogramaToolbar.test.tsx",
    "tipo": "unit",
-   "linhas": 344,
+   "linhas": 353,
    "testa": [
     "src/components/organograma/OrganogramaToolbar.tsx"
    ],
@@ -3846,7 +3846,7 @@
   {
    "arquivo": "src/components/__tests__/PontoCardsMotion.test.tsx",
    "tipo": "unit",
-   "linhas": 207,
+   "linhas": 216,
    "testa": [
     "src/components/ponto/PontoEquipeStatusCard.tsx",
     "src/components/ui/crescimentoBarras.ts"
@@ -8076,7 +8076,7 @@
   {
    "arquivo": "src/pages/__tests__/OrganogramaPage.test.tsx",
    "tipo": "unit",
-   "linhas": 390,
+   "linhas": 396,
    "testa": [
     "src/pages/OrganogramaPage.tsx"
    ],

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)",
    "chore(deps): bump the radix-ui group with 19 updates (#1808)",
    "chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)",
    "chore(deps): bump react-day-picker (#1809)",
-   "fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)",
-   "infra: regera o grafo do Graphify todo dia e entrega por PR (#1843)"
+   "fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
