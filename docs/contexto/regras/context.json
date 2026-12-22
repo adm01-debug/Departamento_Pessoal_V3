@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c39b6f2ee1f96e885207b34e52c3aa85b858249c",
+  "sha": "dd41d629f545db878d263cca9933f9ea42a29984",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-22 17:02 UTC",
+  "generated_at": "2026-12-22 17:16 UTC",
   "files_total": 5510,
   "code_files": 4781,
   "code_lines": 700846
@@ -409167,10 +409167,20 @@
   }
  },
  "git": {
-  "sha": "c39b6f2ee1f96e885207b34e52c3aa85b858249c",
+  "sha": "dd41d629f545db878d263cca9933f9ea42a29984",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "dd41d62",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the radix-ui group with 19 updates (#1808)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "c39b6f2",
     "date": "2026-12-22",
@@ -409489,26 +409499,16 @@
     "files": [
      "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql"
     ]
-   },
-   {
-    "sha": "cc9f5ca",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1784)",
-    "files": [
-     "src/lib/__tests__/zappWeb.test.ts",
-     "src/lib/zappWeb.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    3
+    4
    ],
    [
     "package.json",
-    3
+    4
    ],
    [
     ".github/workflows/canonical-migrations.yml",

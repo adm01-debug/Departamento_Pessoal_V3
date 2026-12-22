@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c39b6f2ee1f96e885207b34e52c3aa85b858249c",
+  "commit": "dd41d629f545db878d263cca9933f9ea42a29984",
   "branch": "main",
-  "data_commit": "2026-12-22T13:39:57-03:00",
+  "data_commit": "2026-12-22T17:08:25Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dd41d62",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump the radix-ui group with 19 updates (#1808)"
+   },
    {
     "sha": "c39b6f2",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "cf38755",
     "data": "2026-12-18",
     "assunto": "fix(ci): auditoria de resgate para de acusar copia antiga da main como trabalho da branch (#1795)"
-   },
-   {
-    "sha": "b0ad47d",
-    "data": "2026-12-18",
-    "assunto": "fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)"
    }
   ],
   "arquivos_mudados_7d": 398,
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -218,12 +218,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",
