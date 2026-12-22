@@ -7791,12 +7791,12 @@ export type Database = {
       }
       comissao_percentual_autorizados: {
         Row: {
-          concedido_por?: string | null
-          created_at?: string
+          concedido_por: string | null
+          created_at: string
           empresa_id: string
-          id?: string
-          revogado_em?: string | null
-          user_email?: string | null
+          id: string
+          revogado_em: string | null
+          user_email: string | null
           user_id: string
         }
         Insert: {
@@ -7829,14 +7829,14 @@ export type Database = {
       }
       comissao_percentual_historico: {
         Row: {
-          alterado_em?: string
+          alterado_em: string
           empresa_id: string
-          id?: string
+          id: string
           papel: string
-          percentual_anterior?: number | null
+          percentual_anterior: number | null
           percentual_novo: number
-          usuario_email?: string | null
-          usuario_id?: string | null
+          usuario_email: string | null
+          usuario_id: string | null
         }
         Insert: {
           alterado_em?: string
@@ -7870,12 +7870,12 @@ export type Database = {
       }
       evento_publicacao_falha: {
         Row: {
-          chave_negocio?: string | null
-          criado_em?: string
-          evento_id?: string | null
-          id?: number
+          chave_negocio: string | null
+          criado_em: string
+          evento_id: string | null
+          id: number
           motivo: string
-          origem?: string | null
+          origem: string | null
           tipo: string
         }
         Insert: {
@@ -9465,20 +9465,26 @@ export type Database = {
       faixas_inss: {
         Row: {
           aliquota: number
+          ano: number | null
           faixa: string
           id: number
+          limite: number | null
           teto: number | null
         }
         Insert: {
           aliquota: number
+          ano?: number | null
           faixa: string
           id?: never
+          limite?: number | null
           teto?: number | null
         }
         Update: {
           aliquota?: number
+          ano?: number | null
           faixa?: string
           id?: number
+          limite?: number | null
           teto?: number | null
         }
         Relationships: []
@@ -9486,21 +9492,27 @@ export type Database = {
       faixas_irrf: {
         Row: {
           aliquota: number
+          ano: number | null
           deducao: number | null
           faixa: string
           id: number
+          limite: number | null
         }
         Insert: {
           aliquota: number
+          ano?: number | null
           deducao?: number | null
           faixa: string
           id?: never
+          limite?: number | null
         }
         Update: {
           aliquota?: number
+          ano?: number | null
           deducao?: number | null
           faixa?: string
           id?: number
+          limite?: number | null
         }
         Relationships: []
       }

@@ -49,12 +49,11 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
 - [x] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
 
   - evidência: `supabase/functions/processar-ponto-offline/janelaRetroativa.ts` usa explicitamente o relógio do servidor (`atrasoEmHoras(timestamp, agoraMs)`) com 72h de janela e tolerância de 5 min ao futuro; testado em `janelaRetroativa.test.ts` e `_shared/janelaPontoOffline.test.ts`.
+  - evidência (mesma entrega, registro fundido): `supabase/functions/_shared/janelaPontoOffline.ts` (puro, testado 8/8 em `janelaPontoOffline.test.ts`); edge `processar-ponto-offline` recusa futuro (> 5 min) e retroativa > 30 dias, grava anomalia entre 72 h e 30 dias; recusa definitiva nao reenfileira; telas mostram erro/aviso. 56/56 testes de ponto offline e servico; `tsc` sem erro novo.
   - evidência:
 
 - [x] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: `supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.sql` + `.verify.sql`; corpo identico ao de producao (`pg_get_functiondef`) trocando so `p_ip`->`v_ip`, derivado do `x-forwarded-for` do gateway; `p_ip` honrado apenas para `service_role`; `anon` mantem EXECUTE. Provado em Postgres 15 descartavel: IP forjado `1.2.3.4` -> NULL, gateway `203.0.113.9, 70.41.3.18` -> `70.41.3.18`. Aplicacao em producao pendente (regra 8).
-- [x] **313** — Aplicar janela de retroatividade e tolerância de relógio nas batidas offline — onda 1 — alta — merge direto — depende de: —
-  - evidência: `supabase/functions/_shared/janelaPontoOffline.ts` (puro, testado 8/8 em `janelaPontoOffline.test.ts`); edge `processar-ponto-offline` recusa futuro (> 5 min) e retroativa > 30 dias, grava anomalia entre 72 h e 30 dias; recusa definitiva nao reenfileira; telas mostram erro/aviso. 56/56 testes de ponto offline e servico; `tsc` sem erro novo.
 - [x] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
   - evidência: `src/components/ui/confirm-dialog.tsx` existe com as props do plano e as duas extensões necessárias (`abertoExterno`/`onAbertoExternoChange` para ação dentro de menu, `pendente` mantendo o diálogo aberto); exportado em `src/components/ui/index.ts:16`; `src/components/ui/__tests__/confirm-dialog.test.tsx` → **3/3 passed** (cancelar não chama `onConfirm`, confirmar chama uma vez). Ver QA-001
 - [x] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
@@ -329,6 +328,9 @@ supabase/functions/OCR/` → **11 passed, 0 failed** (própria empresa/RH 200; o
 - [x] **057** — Impedir que `EXTRA_ALLOWED_ORIGINS` e `EXTRA_ALLOWED_LOCAL_PORTS` afrouxem o CORS de produção — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: `supabase/functions/_shared/contract.ts` ganhou `ehAmbienteLocal(env)` e `origensExtrasPermitidas(dpEnv)`. `IS_LOCAL_DEV` deixou de olhar `EXTRA_ALLOWED_LOCAL_PORTS` (o `isset` ligava o modo local inteiro em produção) e passou a exigir `DP_ENV=local`, `SUPABASE_ENV=local` ou URL do Supabase local; `EXTRA_ALLOWED_LOCAL_PORTS` só escolhe QUAIS portas valem. `EXTRA_ALLOWED_ORIGINS` passou a ser filtrado por `origensExtrasPermitidas` (local/staging/test) — em produção a variável é ignorada. `scripts/audit-security-config.mjs` seção 7 (E-077) trava a regressão nas três condições; `supabase/config.toml` documenta que as duas variáveis são proibidas em produção. `deno test --allow-env --allow-read --allow-net --no-lock supabase/functions/_shared/` → 172 passed / 0 failed (2 casos novos em `originSecurity.test.ts`); `node scripts/audit-security-config.mjs` → E-077 aprovado. Não verificado: `supabase secrets list` (informação sensível) e o `curl` pós-deploy.
   - evidência:
+- [x] **058** — Travar o bypass de MFA do E2E a builds de desenvolvimento e barrá-lo no CI — onda 1 — alta — merge direto — depende de: —
+  - evidência (código na main): a porta de saída saiu de `ProtectedRoute.tsx`/`MfaGate.tsx` e passou a ter um único ponto de leitura, `src/lib/e2eBypassMfa.ts`, que exige `import.meta.env.DEV === true` antes de olhar `VITE_E2E_BYPASS_MFA`; variável documentada em `.env.example` com aviso de uso só em E2E; teste unitário `src/lib/__tests__/e2eBypassMfa.test.ts`.
+  - entregue (merge #1818 em `828d71ac37`, 21/12/2026): o gate de CI que barra a variável em build de produção está na PR #1818 — seção "8. Bypass de MFA do E2E (QA 058)" em `scripts/audit-security-config.mjs` (leitor único dentro de `src/`, helper com guarda de `DEV`, `deploy.yml` sem a variável e reprovação quando o gate roda com `VERCEL_ENV`/`NODE_ENV=production`). Mergeada em `828d71ac37` (#1818) — gate ativo no CI.
 - [~] **059** — Segredo em `SECURITY_AUDIT_REPORT.md`, `.gitignore` de `.env.*` e `.gitleaksignore` — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: chave `anon` real removida de `SECURITY_AUDIT_REPORT.md:373` (QA-059); `.gitignore` passou a `.env.*` + `!.env.example` e `git check-ignore` confirma `.env.production`/`.env.development.local`/`.env.local` ignorados e `.env.example` preservado; `.gitleaksignore` trocado de fingerprint `commit:arquivo:regra:linha` (envelhece a cada edição/rebase) por exceção por caminho; `git ls-files | grep` JWT devolve só 3 fixtures sintéticos; commit `fbd8b1080e`
   - parte (b) pendente (regra 8): reescrita de histórico para limpar a chave dos commits antigos — decisão do dono
@@ -870,7 +872,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **212** — Exigir sessão com segundo fator (AAL2) nas funções fiscais — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:   - evidência: `dctfweb`, `fgts-digital`, `calcular-folha`, `fechar-folha`, `enviar-esocial` e `criptografia` já chamavam `requireAal2` de `supabase/functions/_shared/aal2.ts`; `gerar-guias/index.ts` era a única função fiscal sem step-up. Ganhou `import { requireAal2 } from '../_shared/aal2.ts'` e o bloco `const aal = requireAal2(req); if (!aal.ok) return aal.response!;` posicionado antes do rate limit e do `requireRh`, na mesma ordem de `dctfweb/index.ts:86-87`. `deno check` limpo; `deno test` de `supabase/functions/gerar-guias/` → 10 passed, 0 failed. São 7 funções fiscais com step-up; nenhuma ficou de fora.
 - [x] **213** — Exigir empresaId na sincronização do Bitrix24 em vez de pegar uma configuração qualquer — onda 5 — média — merge direto — depende de: 206
-  - fechamento 09/12/2026: `supabase/functions/sincronizar-bitrix/index.ts:18` torna `empresaId` obrigatório (`z.string({required_error:'EMPRESA_OBRIGATORIA'})`) e a busca da config usa `.eq('empresa_id', empresaId).maybeSingle()` em vez de `.limit(1)` sem filtro.
+  - fechamento 09/12/2026: `supabase/functions/sincronizar-bitrix/index.ts:84` tornou `empresaId` obrigatório (`z.string({required_error:'EMPRESA_OBRIGATORIA'})`) e a busca da config usava `.eq('empresa_id', empresaId).maybeSingle()` em vez de `.limit(1)` sem filtro. O escopo por empresa sobreviveu ao corte: RB-206 (DEC-02, 06/12/2026) descontinuou a rota inteira e hoje `index.ts:15-26` responde `410 INTEGRACAO_DESCONTINUADA` sem consultar `bitrix24_config`, então não existe mais configuração a escolher nem como repetir o defeito. Nenhum campo do DP depende da coluna.
   - evidência:
 - [x] **214** — Passar as duas últimas chamadas externas pelo safeFetch (timeout e cancelamento) — onda 5 — baixa — merge direto — depende de: —
   - evidência:
@@ -1156,6 +1158,39 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   está malformado desde 26/11: produz host `@db.<ref>.supabase.co`, que o libpq lê como socket Unix. Nenhuma
   migration pode ser aplicada em produção enquanto isso durar, inclusive a de `ferias` já mergeada em
   `25cec79`. Gate endurecido para recusar esse formato em `c67f826`.
+
+## Resgates de PRs órfãs — 18/12/2026
+
+Levantamento exaustivo de 3 populações distintas de trabalho potencialmente perdido: 102 PRs fechadas sem merge
+(≥#1330), 680 tags `arquivo/*` (branches deletadas) e 211 PRs fechadas sem merge mais antigas (#49–#1302, população
+nunca auditada até então porque o escopo original só cobria ≥#1330). As 5 PRs com gap real foram absorvidas por outro
+agente na branch `claude/integ-folha-261218` e mergeadas via **PR #1768** (`74cd0f3e70`): #1773 (faixas de INSS/IRRF
+do RH ligadas no calculador), #1774 (teste ponta a ponta do `eventos_inbox_handler`), #1776 (histórico de alertas de
+anomalia de PII), #1777 (cobertura do QA-057, modo local do CORS) e #1778 (2 bugs de RLS, abaixo). Revisão de
+21/12/2026 refeita byte a byte contra a `main`: `git show 74cd0f3e70 --stat` traz `faixasTributariasService.ts` +
+teste (#1773), `eventos_inbox_handler_test.ts` (#1774), `listarAlertasPii` em `trilhaAcessoPiiService.ts` (#1776),
+`_shared/contract.test.ts` (#1777, idêntico byte a byte ao da `main`) e `20261218080000`/`20261218090000` (#1778) — todas presentes na `main`.
+
+### #1778 — 2 bugs de RLS achados ao auditar a população #49–#1302
+
+1. `authenticated_insert_logs` em `public.logs_sistema` (`20260803000000`) aceitava `empresa_id IS NULL` para
+   qualquer usuário autenticado — nenhum caminho da aplicação usa esse escape (`loggerService.ts` vai por RPC
+   `SECURITY DEFINER`), então era superfície de ataque pura. Migration `20261218080000` fecha o escape.
+2. `anon_select_own_token_via_header` em `public.admissao_tokens` (`20261203280000`) chamava `digest()` sem
+   qualificar `extensions.` — a migration aplicava com o `search_path` do admin, mas o `USING` de uma policy roda com
+   o `search_path` de quem consulta (`anon`), sem `extensions`: o link público de admissão quebrava em produção com
+   `function digest(text, unknown) does not exist`. Migration `20261218090000` qualifica o schema.
+
+### Desfecho conferido em 21/12/2026
+
+- **Collation que travava o lote canônico:** resolvida na **PR #1785** (mergeada 18/12/2026 09:38 UTC,
+  `relname::text COLLATE "default"`). O lote canônico voltou a passar: `canonical-migrations.yml` run #309
+  (20/12/2026, `e1b9a647` em `main`) concluiu com **success**. As duas migrations de RLS acima estão no código e
+  dentro do lote que aplicou.
+- **Decisão do dono que fica registrada:** 4 funcionalidades novas levantadas na revalidação dos 10 itens críticos
+  complexos — relatórios de folha analítica/sintética do zero, 13º salário em lote, autenticação de dispositivo no
+  quiosque de ponto e XML real do eSocial por XSD — dependem de regra de negócio ou decisão de arquitetura, não de
+  código; seguem abertas até decisão.
 
 ## Resgates de PRs órfãs — 09/12/2026
 
