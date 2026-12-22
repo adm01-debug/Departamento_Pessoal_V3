@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "59da92e72be04305c2d1642eff7f80c4f4622e1e",
+  "commit": "c39b6f2ee1f96e885207b34e52c3aa85b858249c",
   "branch": "main",
-  "data_commit": "2026-12-22T12:19:33Z",
+  "data_commit": "2026-12-22T13:39:57-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c39b6f2",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)"
+   },
    {
     "sha": "59da92e",
     "data": "2026-12-22",
@@ -126,18 +131,13 @@
     "sha": "b0ad47d",
     "data": "2026-12-18",
     "assunto": "fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)"
-   },
-   {
-    "sha": "7ce9635",
-    "data": "2026-12-18",
-    "assunto": "feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)"
    }
   ],
-  "arquivos_mudados_7d": 402,
+  "arquivos_mudados_7d": 398,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 405
+    "mudancas": 404
    },
    {
     "pasta": "src/services/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 81
+    "mudancas": 80
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -234,12 +234,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "arquivo": ".github/workflows/security.yml",
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/security.yml",
-    "mudancas": 7
+    "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
@@ -270,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "infra/github/action-pins.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/audit-rls-tenant-open.mjs",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": ".github/workflows/notifica-falha-main.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/ruleset-sync.yml",
     "mudancas": 5
    }
   ],

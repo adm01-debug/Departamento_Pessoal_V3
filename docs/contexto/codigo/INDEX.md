@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `59da92e72be04305c2d1642eff7f80c4f4622e1e` (2026-12-22T12:19:33Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c39b6f2ee1f96e885207b34e52c3aa85b858249c` (2026-12-22T13:39:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37158 nós · 84068 arestas · 3558 comunidades · grafo do commit `59da92e7`
+- 37158 nós · 84068 arestas · 3558 comunidades · grafo do commit `c39b6f2e`
 - comunidades maiores: lucide-react (599), button.tsx (525), vitest (514), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (459), client.ts (434), ref_node_fs (432), cn (431), @tanstack/react-query (355), contract.ts (326), AvaliacaoPage.tsx (187)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -448,8 +448,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (10)
 - src/integrations/supabase/types.ts (9)
 - src/schemas/tableColumns.ts (9)
+- .github/workflows/security.yml (8)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
-- .github/workflows/security.yml (7)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - inventario/estado/rotas.json (7)
 - scripts/audit-security-config.mjs (7)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-22 `c39b6f2` chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)
 - 2026-12-22 `59da92e` chore(deps): bump react-day-picker (#1809)
 - 2026-12-22 `faa65b6` fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)
 - 2026-12-22 `235a302` infra: regera o grafo do Graphify todo dia e entrega por PR (#1843)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `0c26ad4` docs(qa): registra a etapa 058 e funde a linha duplicada da 313 no progresso (#1819)
 - 2026-12-21 `fa50a82` fix(edge): remove entrada duplicada de admin_list_pii_alerts (#1814)
 - 2026-12-21 `41de08a` fix(faixas): ano e limite nos tipos do banco e cache por exercicio (resgate #1731) (#1813)
-- 2026-12-21 `28ffc91` fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

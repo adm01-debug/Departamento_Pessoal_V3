@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "59da92e72be04305c2d1642eff7f80c4f4622e1e",
+  "sha": "c39b6f2ee1f96e885207b34e52c3aa85b858249c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-22 13:21 UTC",
+  "generated_at": "2026-12-22 17:02 UTC",
   "files_total": 5510,
   "code_files": 4781,
   "code_lines": 700846
@@ -409167,10 +409167,21 @@
   }
  },
  "git": {
-  "sha": "59da92e72be04305c2d1642eff7f80c4f4622e1e",
+  "sha": "c39b6f2ee1f96e885207b34e52c3aa85b858249c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c39b6f2",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)",
+    "files": [
+     ".github/workflows/ossf-scorecard.yml",
+     ".github/workflows/security.yml",
+     "infra/github/action-pins.json"
+    ]
+   },
    {
     "sha": "59da92e",
     "date": "2026-12-22",
@@ -409488,19 +409499,6 @@
      "src/lib/__tests__/zappWeb.test.ts",
      "src/lib/zappWeb.ts"
     ]
-   },
-   {
-    "sha": "f1a509d",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(banco): destrava o lote canônico (remove BEGIN;/COMMIT; de 4 migrations) e cria guarda estática (#1781)",
-    "files": [
-     "scripts/audit-migration-style.mjs",
-     "supabase/migrations/20261217054500_lancamentos_contabeis_insert_policy.sql",
-     "supabase/migrations/20261217060000_configuracoes_delete_policy.sql",
-     "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
-     "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -409533,8 +409531,16 @@
     2
    ],
    [
-    "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
-    2
+    ".github/workflows/ossf-scorecard.yml",
+    1
+   ],
+   [
+    ".github/workflows/security.yml",
+    1
+   ],
+   [
+    "infra/github/action-pins.json",
+    1
    ],
    [
     "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
@@ -409574,14 +409580,6 @@
    ],
    [
     "docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md",
-    1
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    1
-   ],
-   [
-    "graphify-out/manifest.json",
     1
    ]
   ]
