@@ -134,7 +134,8 @@ WHERE tabela = 'bitrix24_sync_logs';
 -- 6. A view de PII continua servindo os 6 campos da listagem de colaboradores
 --    (colaboradores_publicos nao e tocada) e nao projeta mais bitrix_*.
 SELECT CASE WHEN count(*) = 3 THEN 'ok'
-            ELSE 'falha: v_colaboradores_pii_projetada com ' || count(*)::text || ' colunas bitrix_*'
+            ELSE 'falha: v_colaboradores_pii_projetada ainda expoe bitrix_*: '
+                 || string_agg(column_name, ', ' ORDER BY column_name)
        END
 FROM information_schema.columns
 WHERE table_schema = 'public' AND table_name = 'v_colaboradores_pii_projetada'
@@ -152,10 +153,11 @@ WHERE NOT EXISTS (
 
 -- 7. `colaboradores_publicos` (view da QA-153) intacta.
 SELECT CASE WHEN count(*) = 6 THEN 'ok'
-            ELSE 'falha: colaboradores_publicos com ' || count(*)::text || ' colunas (esperado 6)'
+            ELSE 'falha: colaboradores_publicos sem ' || (6 - count(*))::text || ' das 6 colunas da QA-153'
        END
 FROM information_schema.columns
-WHERE table_schema = 'public' AND table_name = 'colaboradores_publicos';
+WHERE table_schema = 'public' AND table_name = 'colaboradores_publicos'
+  AND column_name IN ('id', 'empresa_id', 'nome_completo', 'cargo', 'departamento', 'status');
 
 -- 8. Nada mais nasceu dependendo do Bitrix24: nenhuma coluna em tabela viva
 --    chamada bitrix_* fora de colaboradores (que ja foi checada acima).

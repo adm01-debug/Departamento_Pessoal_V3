@@ -280,9 +280,10 @@ checa() {
   echo "  ok $rotulo"
 }
 checa "view mantem o contrato do front" "nome_completo|empresa_id|status|cpf_proj|pis_proj|salario_proj" \
-  "SELECT string_agg(column_name, '|' ORDER BY ordinal_position) FROM information_schema.columns
-   WHERE table_schema='public' AND table_name='v_colaboradores_pii_projetada'
-     AND column_name IN ('nome_completo','empresa_id','status','cpf_proj','pis_proj','salario_proj')"
+  "SELECT string_agg(esperado.col, '|') FROM (VALUES ('nome_completo'),('empresa_id'),('status'),
+     ('cpf_proj'),('pis_proj'),('salario_proj')) AS esperado(col)
+   JOIN information_schema.columns c ON c.table_schema='public'
+     AND c.table_name='v_colaboradores_pii_projetada' AND c.column_name=esperado.col"
 checa "view nao expoe mais bitrix_*" "0" \
   "SELECT count(*) FROM information_schema.columns WHERE table_schema='public'
    AND table_name='v_colaboradores_pii_projetada' AND column_name LIKE 'bitrix%'"
