@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `49c5d75fd5c7fb1b08af82b9afbd4bc140db1c58` (2026-12-21T22:03:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `235a302a42e8a38eb7139ce73921b3903d86f9fa` (2026-12-22T06:43:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2755), SQL (1702), Markdown (455), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
+- linguagens: TypeScript (2755), SQL (1702), Markdown (455), JavaScript (316), Shell (70), JSON (64), YAML (58), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5489 |
+| arquivos_total | 5490 |
 | arquivos_codigo | 3079 |
 | linhas_codigo | 590782 |
 | rotas | 125 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 1622 |
 | cron_jobs | 45 |
 | testes | 1208 |
-| workflows | 22 |
+| workflows | 23 |
 | scripts | 306 |
 | docs_md | 455 |
 
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37153 nós · 84065 arestas · 3482 comunidades · grafo do commit `49c5d75f`
+- 37153 nós · 84065 arestas · 3482 comunidades · grafo do commit `235a302a`
 - comunidades maiores: cn (514), react (511), canonical_schema.sql (502), 20260831_corrected_public.sql (492), lucide-react (480), @tanstack/react-query (437), ref_node_fs (434), useEmpresas (407), App.tsx (371), vitest (338), contract.ts (322), PremiacoesPage.tsx (196)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -442,8 +442,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/canonical-migrations.yml (57)
 - docs/qa/05-PROGRESSO.md (46)
 - package.json (16)
-- .github/workflows/ci.yml (12)
 - scripts/automation.config.json (12)
+- .github/workflows/ci.yml (11)
 - supabase/functions/external-db-bridge/validation.ts (11)
 - package-lock.json (9)
 - src/integrations/supabase/types.ts (9)
@@ -468,6 +468,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `deploy.yml` — Manual & Preview Deploy (pull_request, workflow_dispatch)
 - `e2e.yml` — E2E Tests (Playwright) (pull_request, push, workflow_dispatch)
 - `gitleaks.yml` — Gitleaks (pull_request, push, workflow_dispatch)
+- `graphify-diario.yml` — Grafo do Graphify (diario) (schedule, workflow_dispatch; cron 17 6 * * *)
 - `healthcheck.yml` — Environment Healthcheck (schedule, workflow_dispatch; cron 17 */6 * * *)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 23 10 * * 1)
 - `notifica-falha-main.yml` — Notifica falha na main (workflow_run)
@@ -715,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-22 `235a302` infra: regera o grafo do Graphify todo dia e entrega por PR (#1843)
 - 2026-12-21 `49c5d75` docs(bitrix24): retrata RB-206 no roadmap e na prontidão de produção (#1840)
 - 2026-12-21 `e81373e` fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)
 - 2026-12-21 `9bc4c45` fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)
@@ -729,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `28ffc91` fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)
 - 2026-12-21 `b65d77b` chore(deps): bump the minor-patch group with 11 updates (#1811)
 - 2026-12-21 `e808e99` chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)
-- 2026-12-21 `9c3cf2b` feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

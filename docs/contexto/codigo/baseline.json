@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "49c5d75fd5c7fb1b08af82b9afbd4bc140db1c58",
+  "commit": "235a302a42e8a38eb7139ce73921b3903d86f9fa",
   "branch": "main",
-  "data_commit": "2026-12-21T22:03:02-03:00",
+  "data_commit": "2026-12-22T06:43:29-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "235a302",
+    "data": "2026-12-22",
+    "assunto": "infra: regera o grafo do Graphify todo dia e entrega por PR (#1843)"
+   },
    {
     "sha": "49c5d75",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "47f1560",
     "data": "2026-12-18",
     "assunto": "fix(banco): criar folhas_pagamento.metadata que as RPCs qa198_* exigem (#1788)"
-   },
-   {
-    "sha": "5ddd986",
-    "data": "2026-12-18",
-    "assunto": "fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)"
    }
   ],
-  "arquivos_mudados_7d": 399,
+  "arquivos_mudados_7d": 400,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -210,12 +210,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5489,
+  "arquivos_total": 5490,
   "arquivos_codigo": 3079,
   "linhas_codigo": 590782,
   "rotas": 125,
@@ -329,7 +329,7 @@
   "migrations": 1622,
   "cron_jobs": 45,
   "testes": 1208,
-  "workflows": 22,
+  "workflows": 23,
   "scripts": 306,
   "docs_md": 455
  },
