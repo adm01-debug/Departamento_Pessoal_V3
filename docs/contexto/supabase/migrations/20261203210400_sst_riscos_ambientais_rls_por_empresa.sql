@@ -1,0 +1,88 @@
+-- sst_riscos_ambientais: a policy `Acesso aos riscos da empresa` era SELECT aberta para
+-- qualquer admin/gestor/rh de QUALQUER empresa, e nao havia policy de escrita.
+--
+-- O inventario de riscos ambientais (base do PGR e do laudo de insalubridade) de TODAS as
+-- empresas era legivel por qualquer admin/gestor/rh de QUALQUER empresa. (policy de
+-- 20260513192525).
+--
+-- `public.user_roles` nao tem coluna `empresa_id`: papel neste sistema e GLOBAL (a
+-- decisao de papel por empresa e a etapa 030 do QA). O `.eq('empresa_id', ...)` da tela
+-- nao e autorizacao, e so filtro de exibicao -- o gateway repassa o JWT do usuario e a
+-- RLS e a unica barreira.
+--
+-- Correcao no par adotado pelo projeto: leitura por vinculo com a empresa --
+-- get_user_empresas(auth.uid()); escrita por quem gere RH naquela empresa --
+-- pode_gerir_rh(empresa_id).
+--
+-- Estado do catalogo conferido em 03/12/2026 pelo canonical-sql-diag.yml: exatamente a
+-- policy listada abaixo, cmd = SELECT, roles = {public}.
+--
+-- Idempotente: derruba a policy aberta e recria as quatro por verbo.
+
+ALTER TABLE public.sst_riscos_ambientais ENABLE ROW LEVEL SECURITY;
+
+-- Fail-closed (E50-12 / A-036): os nomes de policy sao lidos ao vivo em
+-- pg_policies antes do DROP, e o estado final e conferido depois. Um DROP
+-- silencioso que nao casa o nome deixaria a policy aberta viva ao lado das
+-- novas -- foi assim que a policy `Gestores e RH veem guias FGTS` sobreviveu
+-- em producao em lotes anteriores do projeto.
+DO $migration$
+DECLARE
+  policies text[] := ARRAY[
+    'Acesso aos riscos da empresa',
+    'sst_riscos_ambientais_select',
+    'sst_riscos_ambientais_insert',
+    'sst_riscos_ambientais_update',
+    'sst_riscos_ambientais_delete'
+  ];
+  alvo text;
+  existe boolean;
+  restantes integer;
+BEGIN
+  FOREACH alvo IN ARRAY policies LOOP
+    SELECT EXISTS (
+      SELECT 1 FROM pg_policies
+      WHERE schemaname = 'public'
+        AND tablename = 'sst_riscos_ambientais'
+        AND policyname = alvo
+    ) INTO existe;
+
+    IF existe THEN
+      EXECUTE format('DROP POLICY %I ON public.sst_riscos_ambientais', alvo);
+    END IF;
+  END LOOP;
+
+  SELECT count(*) INTO restantes
+  FROM pg_policies
+  WHERE schemaname = 'public'
+    AND tablename = 'sst_riscos_ambientais'
+    AND policyname = ANY (policies);
+
+  IF restantes > 0 THEN
+    RAISE EXCEPTION
+      'DROP das policies de public.sst_riscos_ambientais nao removeu % policy(ies) esperadas -- nome pode ter mudado, conferir o estado vivo (pg_policies) antes de reaplicar.',
+      restantes;
+  END IF;
+END
+$migration$;
+
+CREATE POLICY sst_riscos_ambientais_select ON public.sst_riscos_ambientais
+  FOR SELECT TO authenticated
+  USING (empresa_id IN (SELECT public.get_user_empresas(auth.uid())));
+
+-- INSERT/UPDATE/DELETE sao escritas de RH. O navegador hoje so le estas
+-- tabelas (as edges gravam com service_role, que nao passa por RLS); as
+-- policies de escrita existem para que a operacao continue por papel de RH
+-- e nao por "estar logado", sem depender de o cliente escolher o empresa_id.
+CREATE POLICY sst_riscos_ambientais_insert ON public.sst_riscos_ambientais
+  FOR INSERT TO authenticated
+  WITH CHECK (public.pode_gerir_rh(empresa_id));
+
+CREATE POLICY sst_riscos_ambientais_update ON public.sst_riscos_ambientais
+  FOR UPDATE TO authenticated
+  USING (public.pode_gerir_rh(empresa_id))
+  WITH CHECK (public.pode_gerir_rh(empresa_id));
+
+CREATE POLICY sst_riscos_ambientais_delete ON public.sst_riscos_ambientais
+  FOR DELETE TO authenticated
+  USING (public.pode_gerir_rh(empresa_id));
