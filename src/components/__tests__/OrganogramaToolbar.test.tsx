@@ -6,6 +6,15 @@ import { resolve } from 'node:path';
 
 import { OrganogramaToolbar } from '../organograma/OrganogramaToolbar';
 
+/**
+ * Keyframe `hidden` do `cardVariants` dos KPIs do Dashboard (MetricCard.tsx).
+ *
+ * `0.001` e o piso que o framer-motion >= 15 grava no style inline onde antes
+ * gravava `0`: a variante continua `opacity: 0` e o elemento segue escondido no
+ * 1o frame — a diferenca e so de arredondamento do runtime de animacao.
+ */
+const HIDDEN_STYLE = /^opacity: (0|0\.001); transform: translateY\(14px\);$/;
+
 function renderToolbar(overrides: Partial<Parameters<typeof OrganogramaToolbar>[0]> = {}) {
   const props = {
     search: '',
@@ -136,7 +145,7 @@ describe('OrganogramaToolbar', () => {
     // Keyframe `hidden` do `cardVariants` (dashboard/MetricCard.tsx) em cada um
     // dos três itens — slots 3, 4 e 5 da fila (organogramaHeaderReveal.ts).
     for (const node of reveal) {
-      expect(node.getAttribute('style')).toBe('opacity: 0; transform: translateY(14px);');
+      expect(node.getAttribute('style')).toMatch(HIDDEN_STYLE);
     }
 
     await waitFor(
