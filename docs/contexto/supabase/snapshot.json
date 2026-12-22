@@ -109891,7 +109891,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 99,
+          "code_total_files": 100,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -114413,9 +114413,17 @@
             {
               "file": "supabase/migrations/20261218110000_fix_trigger_provisao_nivel_holerite.verify.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.calcular_provisao_do_holerite"
@@ -118002,9 +118010,17 @@
             {
               "file": "supabase/migrations/20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
