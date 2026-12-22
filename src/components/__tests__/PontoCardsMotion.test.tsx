@@ -13,6 +13,15 @@ import {
 import { PontoEquipeStatusCard } from '../ponto/PontoEquipeStatusCard';
 
 /**
+ * Opacidade do estado "escondido".
+ *
+ * O framer-motion >= 15 grava `0.001` no style inline onde antes gravava `0`
+ * (a variante continua `opacity: 0`). Os dois provam o mesmo: o elemento ainda
+ * nao apareceu. Qualquer valor acima disso continua reprovando o teste.
+ */
+const ESCONDIDA = /^(0|0\.001)$/;
+
+/**
  * MOTION DOS CARDS DO CONTROLE DE PONTO — prova objetiva das quatro mudanças.
  *
  *  1. "Fechamento do Ponto": barra com gradiente lima → success, preenchendo
@@ -180,7 +189,7 @@ describe('Situação da Equipe — indicadores de dentro para fora', () => {
       'Não iniciaram',
       'Encerraram',
     ]);
-    expect(blocos[0].style.opacity).toBe('0');
+    expect(blocos[0].style.opacity).toMatch(ESCONDIDA);
     expect(blocos[0].style.transform).toContain('0.9');
     // O bloco é o mesmo nó que carrega as classes visuais (nada de wrapper).
     expect(blocos[0].className).toContain('min-h-[62px]');
