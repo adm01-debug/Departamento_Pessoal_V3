@@ -666,7 +666,7 @@ describe('OrganogramaNode — abertura/fechamento suave (altura + opacidade)', (
     expand(new Set(['2']));
     const wrapper = revealWrapper(container.querySelector('.organograma-frame')!.children[1] as HTMLElement);
     expect(wrapper.style.height).toBe('0px');
-    expect(wrapper.style.opacity).toBe('0');
+    expect(wrapper.style.opacity).toMatch(ESCONDIDA);
   });
 
   it('os itens saem ANTES de o bloco encolher (o vão fecha depois do conteúdo)', async () => {
@@ -704,7 +704,7 @@ describe('OrganogramaNode — abertura/fechamento suave (altura + opacidade)', (
     const wrapper = revealWrapper(bloco.parentElement as HTMLElement);
 
     expect(wrapper.style.height).toBe('0px');
-    expect(wrapper.style.opacity).toBe('0');
+    expect(wrapper.style.opacity).toMatch(ESCONDIDA);
   });
 
   it('envolve a mensagem de departamento vazio no mesmo bloco animado', () => {
@@ -717,7 +717,7 @@ describe('OrganogramaNode — abertura/fechamento suave (altura + opacidade)', (
     const wrapper = revealWrapper(item.parentElement as HTMLElement);
 
     expect(wrapper.style.height).toBe('0px');
-    expect(wrapper.style.opacity).toBe('0');
+    expect(wrapper.style.opacity).toMatch(ESCONDIDA);
   });
 });
 
