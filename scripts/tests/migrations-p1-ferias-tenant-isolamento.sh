@@ -121,11 +121,13 @@ orfa="$(run_psql -qAtc "SET ROLE authenticated; SET \"request.jwt.claim.sub\"='$
 [ "$orfa" = '0' ] || { echo "usuario sem vinculo leu $orfa registros de ferias" >&2; exit 1; }
 echo 'usuario sem vinculo nao le nenhuma ferias'
 
-# 6. BYPASSRLS (como o service_role) continua vendo tudo.
+# 6. BYPASSRLS (como o service_role) continua vendo tudo: as 2 linhas originais
+#    mais a que o usuario de A inseriu na propria empresa no passo 4.
 run_psql -q -c "CREATE ROLE teste_bypass_rls NOLOGIN BYPASSRLS; GRANT SELECT ON public.ferias TO teste_bypass_rls;" >/dev/null
+esperado="$(run_psql -qAtc "SELECT count(*) FROM public.ferias")"
 svc="$(run_psql -qAtc "SET ROLE teste_bypass_rls; SELECT count(*) FROM public.ferias")"
-[ "$svc" = '1' ] || { echo "papel com BYPASSRLS leu $svc registros (esperado 1)" >&2; exit 1; }
-echo 'papel com BYPASSRLS (como o service_role) continua lendo tudo'
+[ "$svc" = "$esperado" ] || { echo "papel com BYPASSRLS leu $svc registros (esperado $esperado)" >&2; exit 1; }
+echo "papel com BYPASSRLS (como o service_role) continua lendo tudo ($svc linhas)"
 
 # 7. Idempotencia: rodar de novo nao duplica nem quebra.
 run_psql -q -f /tmp/ferias_rls.sql >/dev/null
