@@ -724,6 +724,7 @@ jobs:
           20261229102000_leitura_de_registro_de_pessoa.sql \
           20261229103000_paineis_e_funcoes_por_papel.sql
           20261222153000_rls_audit_delete_triggers_tenants.sql
+          20261221110000_secdef_rpc_prova_autorizacao.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
