@@ -8,12 +8,12 @@ Foram preservados aqui para nao se perder nada antes da limpeza desses volumes. 
 sondas descartaveis (`dbg*`, `trg1`, `nova3`...). Outros podem ser trabalho real; revisar e, se for o
 caso, transformar em migration propria.
 
-| Arquivo (hash do esquema) | Bancos que o continham | Objetos                                                                                                                         |
-| ------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `0e8ae4418ef3.sql`        | 1                      | POLICY:ferias_tenant_isol                                                                                                       |
-| `39867f244a24.sql`        | 1                      | FUNCTION:fn_double                                                                                                              |
-| `5f975ac4ba36.sql`        | 1                      | FUNCTION:registrar_batida_ponto_legado                                                                                          |
-| `e5987e3c6f38.sql`        | 1                      | TRIGGER:trg_prevent_empty_empresa_* (6) e trg_audit_delete_* (10) — recriados em migration propria         |
+| Arquivo (hash do esquema) | Bancos que o continham | Objetos                                                                                            |
+| ------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `0e8ae4418ef3.sql`        | 1                      | POLICY:ferias_tenant_isol                                                                          |
+| `39867f244a24.sql`        | 1                      | FUNCTION:fn_double                                                                                 |
+| `5f975ac4ba36.sql`        | 1                      | FUNCTION:registrar_batida_ponto_legado                                                             |
+| `e5987e3c6f38.sql`        | 1                      | TRIGGER:trg_prevent_empty_empresa_* (6) e trg_audit_delete_* (10) — recriados em migration propria |
 
 Revisao de 22/12/2026 (item por item, com evidencia no repositorio):
 

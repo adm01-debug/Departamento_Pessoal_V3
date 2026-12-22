@@ -53,7 +53,12 @@ BEGIN
   FOREACH t IN ARRAY ARRAY['asos','beneficios','contas_bancarias','dependentes','despesas',
     'documentos','ferias','folhas_pagamento','historico_rescisoes','admissoes',
     'batidas_ponto','colaboradores','registros_ponto'] LOOP
-    EXECUTE format('CREATE TABLE public.%I (id uuid PRIMARY KEY, empresa_id uuid)', t);
+    IF t = 'colaboradores' THEN
+      -- empresa_id como text: e a unica forma de um '' chegar ao gatilho num teste.
+      EXECUTE format('CREATE TABLE public.%I (id uuid PRIMARY KEY, empresa_id text)', t);
+    ELSE
+      EXECUTE format('CREATE TABLE public.%I (id uuid PRIMARY KEY, empresa_id uuid)', t);
+    END IF;
   END LOOP;
 END $$;
 SQL
@@ -93,11 +98,10 @@ trilha="$(run_psql -c "SELECT count(*) FROM public.audit_log WHERE tabela='feria
 [ "$trilha" = "1" ] || { echo "FALHOU: DELETE em ferias sem trilha (count=$trilha)" >&2; exit 1; }
 echo "ok: DELETE em ferias registrado no audit_log"
 
-if run_psql -c "INSERT INTO public.colaboradores (id, empresa_id) VALUES (gen_random_uuid(), NULL)" >/dev/null 2>&1 \
-   && run_psql -c "SET SESSION AUTHORIZATION postgres; INSERT INTO public.colaboradores (id, empresa_id) VALUES (gen_random_uuid(), '')" >/dev/null 2>&1; then
-  echo "ok: insert valido passa"
+if run_psql -c "INSERT INTO public.colaboradores (id, empresa_id) VALUES (gen_random_uuid(), NULL)" >/dev/null 2>&1; then
+  echo "ok: empresa_id nulo permitido"
 else
-  echo "aviso: fixture de insert nao exercitou o caminho nulo"
+  echo "FALHOU: empresa_id nulo recusado" >&2; exit 1
 fi
 
 if run_psql -c "INSERT INTO public.colaboradores (id, empresa_id) VALUES (gen_random_uuid(), '')" >/tmp/empty.log 2>&1; then
