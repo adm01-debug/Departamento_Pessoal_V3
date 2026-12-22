@@ -114431,14 +114431,14 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Provisão mensal de 13º/férias/encargos de UM holerite (CPC 25). Substitui o trigger quebrado de folhas_pagamento, que lia NEW.colaborador_id — coluna inexistente — e falhava em 100% das execuções.",
+        "comment": "Provisao mensal de 13o/ferias/encargos de UM holerite (CPC 25). Substitui o trigger quebrado de folhas_pagamento, que lia NEW.colaborador_id — coluna inexistente — e falhava em 100% das execucoes. Rotina interna: EXECUTE revogado de anon/authenticated em 20261221110000 (so o gatilho e o backend a chamam).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "a15619e3282189a2",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -118026,12 +118026,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Primitivo de autorizacao sobre public.permissions (mesma categoria de has_role/is_admin). Auto-escopado: so responde true para auth.uid() ou sob service_role. EXECUTE revogado de anon em 20261221110000.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "f3d9b0229a3a754e",
+        "definition_sha": "e2fdda9cc52ff6ea",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -154703,12 +154703,6 @@
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.medida_verificar_ciencia_hash(p_hash text)",
         "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.provisionar_holerite(p_holerite_id uuid)",
-        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -161661,6 +161655,12 @@
         "statements": 1,
         "statements_sha": "6f74615203da8d2e",
         "version": "20261220180000"
+      },
+      {
+        "name": "secdef_rpc_prova_autorizacao",
+        "statements": 1,
+        "statements_sha": "e56ebde73526892c",
+        "version": "20261221110000"
       }
     ],
     "policies": [

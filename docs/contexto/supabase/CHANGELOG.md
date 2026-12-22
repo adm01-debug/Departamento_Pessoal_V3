@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 16:14 UTC
+
+- **functions** alterado (2): `public.provisionar_holerite(p_holerite_id uuid)`, `public.tem_permissao(_user_id uuid, _recurso text, _acao text)`
+- **lints** removido (1): `rpc_anon_executable:public.provisionar_holerite(p_holerite_id uuid)`
+- **migrations** adicionado (1): `20261221110000_secdef_rpc_prova_autorizacao`
+
 ## 2026-12-22 11:46 UTC
 
 - **functions** alterado (3): `public.is_admin(_user_id uuid)`, `public.provisionar_holerite(p_holerite_id uuid)`, `public.tem_permissao(_user_id uuid, _recurso text, _acao text)`

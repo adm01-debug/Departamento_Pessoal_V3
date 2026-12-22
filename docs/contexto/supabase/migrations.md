@@ -1332,3 +1332,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261219170000 | [encerramento_empresa_lgpd](migrations/20261219170000_encerramento_empresa_lgpd.sql) | 1 |
 | 20261220170000 | [fix_chave_evento_colaborador_atualizado](migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql) | 1 |
 | 20261220180000 | [fix_ferias_evento_sem_coluna_tipo](migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql) | 1 |
+| 20261221110000 | [secdef_rpc_prova_autorizacao](migrations/20261221110000_secdef_rpc_prova_autorizacao.sql) | 1 |
