@@ -115,8 +115,14 @@ function headerRevealNodes(container: HTMLElement): HTMLElement[] {
   ];
 }
 
-/** Keyframe `hidden` do `cardVariants` dos KPIs do Dashboard (MetricCard.tsx). */
-const HIDDEN_STYLE = 'opacity: 0; transform: translateY(14px);';
+/**
+ * Keyframe `hidden` do `cardVariants` dos KPIs do Dashboard (MetricCard.tsx).
+ *
+ * `0.001` e o piso que o framer-motion >= 15 grava no style inline onde antes
+ * gravava `0`: a variante continua `opacity: 0` e o elemento segue escondido no
+ * 1o frame — a diferenca e so de arredondamento do runtime de animacao.
+ */
+const HIDDEN_STYLE = /^opacity: (0|0\.001); transform: translateY\(14px\);$/;
 
 describe('OrganogramaPage', () => {
   beforeEach(() => {
@@ -165,7 +171,7 @@ describe('OrganogramaPage', () => {
     // seis é o que prova que todos vão animar — sem animação, a Motion deixaria
     // `opacity: 1` no primeiro frame.
     for (const item of itens) {
-      expect(item.getAttribute('style')).toBe(HIDDEN_STYLE);
+      expect(item.getAttribute('style')).toMatch(HIDDEN_STYLE);
     }
 
     // Fim: cada um no lugar definitivo (a Motion limpa o transform ao terminar).
@@ -198,7 +204,7 @@ describe('OrganogramaPage', () => {
     );
 
     for (const item of headerRevealNodes(container)) {
-      expect(item.getAttribute('style')).toBe(HIDDEN_STYLE);
+      expect(item.getAttribute('style')).toMatch(HIDDEN_STYLE);
     }
   });
 
