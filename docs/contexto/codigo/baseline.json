@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9bc4c45441c54142ad57ff45a063fbbe8a7c41bd",
+  "commit": "e81373e33402b7da350dc19c92bbc70ff1cb863b",
   "branch": "main",
-  "data_commit": "2026-12-21T22:43:25Z",
+  "data_commit": "2026-12-21T21:05:29-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e81373e",
+    "data": "2026-12-21",
+    "assunto": "fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)"
+   },
    {
     "sha": "9bc4c45",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "cc9f5ca",
     "data": "2026-12-18",
     "assunto": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1784)"
-   },
-   {
-    "sha": "f1a509d",
-    "data": "2026-12-18",
-    "assunto": "fix(banco): destrava o lote canônico (remove BEGIN;/COMMIT; de 4 migrations) e cria guarda estática (#1781)"
    }
   ],
-  "arquivos_mudados_7d": 394,
+  "arquivos_mudados_7d": 397,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 82
+    "mudancas": 81
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5488,
-  "arquivos_codigo": 3078,
-  "linhas_codigo": 590646,
+  "arquivos_total": 5489,
+  "arquivos_codigo": 3079,
+  "linhas_codigo": 590782,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 454,
   "migrations": 1622,
   "cron_jobs": 45,
-  "testes": 1207,
+  "testes": 1208,
   "workflows": 22,
   "scripts": 306,
   "docs_md": 455
@@ -1327,8 +1327,8 @@
    "linhas": 3117
   },
   "src/components": {
-   "arquivos": 1334,
-   "linhas": 256634
+   "arquivos": 1335,
+   "linhas": 256770
   },
   "src/constants": {
    "arquivos": 11,

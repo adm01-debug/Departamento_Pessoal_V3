@@ -4204,8 +4204,8 @@
   {
    "modulo": "components/layout",
    "arquivos": 15,
-   "testes": 3,
-   "linhas": 2593,
+   "testes": 4,
+   "linhas": 2652,
    "itens_menu": [],
    "telas": [
     "/"

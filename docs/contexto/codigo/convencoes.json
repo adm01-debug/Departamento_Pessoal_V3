@@ -22,7 +22,7 @@
    "src/schemas (30)"
   ],
   "testes": [
-   "co-localizado (__tests__) (983)",
+   "co-localizado (__tests__) (984)",
    "co-localizado (*.test) (156)",
    "e2e/ (38)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)",
    "fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)",
    "chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)",
    "docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)",
-   "fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)",
-   "fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)"
+   "fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

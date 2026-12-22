@@ -5189,7 +5189,7 @@
     "MainLayout"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 88,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -5270,7 +5270,7 @@
     "TransitionEffect"
    ],
    "export_default": null,
-   "linhas": 190,
+   "linhas": 250,
    "dominio": "components/layout",
    "hooks_locais": [],
    "tabelas": [],

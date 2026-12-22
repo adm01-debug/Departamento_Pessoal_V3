@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9bc4c45441c54142ad57ff45a063fbbe8a7c41bd",
+  "sha": "e81373e33402b7da350dc19c92bbc70ff1cb863b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-21 23:14 UTC",
-  "files_total": 5506,
-  "code_files": 4778,
-  "code_lines": 700583
+  "generated_at": "2026-12-22 00:50 UTC",
+  "files_total": 5507,
+  "code_files": 4779,
+  "code_lines": 700719
  },
  "version": "1.3.2",
- "facts_hash": "7639054d7d3b0d16",
+ "facts_hash": "db0d6a7a3a19a852",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -406,7 +406,7 @@
   "languages": {
    ".sql": 1702,
    ".ts": 1424,
-   ".tsx": 1330,
+   ".tsx": 1331,
    ".mjs": 289,
    ".js": 15,
    ".cjs": 12,
@@ -112018,6 +112018,13 @@
     "file": "scripts/ai-context/cenarios.mjs"
    },
    {
+    "path": "/a",
+    "component": "PaginaA",
+    "guard": "",
+    "roles": [],
+    "file": "src/components/layout/__tests__/PageTransition.outlet.test.tsx"
+   },
+   {
     "path": "/abs",
     "component": "C",
     "guard": "",
@@ -112065,6 +112072,13 @@
     "guard": "",
     "roles": [],
     "file": "scripts/ai-context/cenarios.mjs"
+   },
+   {
+    "path": "/b",
+    "component": "PaginaB",
+    "guard": "",
+    "roles": [],
+    "file": "src/components/layout/__tests__/PageTransition.outlet.test.tsx"
    },
    {
     "path": "/c",
@@ -113176,7 +113190,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1334,
+  "components_count": 1335,
   "hooks": [
    {
     "name": "useContacts",
@@ -115092,8 +115106,8 @@
   },
   {
    "module": "src/components",
-   "files": 1334,
-   "lines": 256634,
+   "files": 1335,
+   "lines": 256770,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -214079,6 +214093,18 @@
    {
     "file": "src/components/layout/__tests__/EmpresaSelector.header.test.tsx",
     "name": "mantém o disclosure INLINE que empurra o conteúdo"
+   },
+   {
+    "file": "src/components/layout/__tests__/PageTransition.outlet.test.tsx",
+    "name": "PageTransition — nao duplica a rota nova durante a saida"
+   },
+   {
+    "file": "src/components/layout/__tests__/PageTransition.outlet.test.tsx",
+    "name": "navegar de A para B deixa UMA Pagina B e nenhuma copia da B no lugar da A"
+   },
+   {
+    "file": "src/components/layout/__tests__/PageTransition.outlet.test.tsx",
+    "name": "mesmo com <Outlet /> passado como child, nao duplica a rota nova"
    },
    {
     "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
@@ -339702,7 +339728,7 @@
   },
   "src/components/layout/MainLayout.tsx": {
    "path": "src/components/layout/MainLayout.tsx",
-   "lines": 89,
+   "lines": 88,
    "exports": [
     "function MainLayout"
    ],
@@ -339762,7 +339788,7 @@
   },
   "src/components/layout/PageTransition.tsx": {
    "path": "src/components/layout/PageTransition.tsx",
-   "lines": 190,
+   "lines": 250,
    "exports": [
     "type TransitionEffect",
     "type TransitionDirection",
@@ -339834,6 +339860,33 @@
     "com uma única empresa o chip não abre nada",
     "EmpresaSelector — variante sidebar (padrão)",
     "mantém o disclosure INLINE que empurra o conteúdo"
+   ]
+  },
+  "src/components/layout/__tests__/PageTransition.outlet.test.tsx": {
+   "path": "src/components/layout/__tests__/PageTransition.outlet.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/a",
+     "component": "PaginaA",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/b",
+     "component": "PaginaB",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "rule_comments": [
+    "nao pode e ela ter virado uma segunda copia da nova."
+   ],
+   "tests": [
+    "PageTransition — nao duplica a rota nova durante a saida",
+    "navegar de A para B deixa UMA Pagina B e nenhuma copia da B no lugar da A",
+    "mesmo com <Outlet /> passado como child, nao duplica a rota nova"
    ]
   },
   "src/components/lgpd/AlertasPiiPanel.tsx": {
@@ -409025,10 +409078,21 @@
   }
  },
  "git": {
-  "sha": "9bc4c45441c54142ad57ff45a063fbbe8a7c41bd",
+  "sha": "e81373e33402b7da350dc19c92bbc70ff1cb863b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e81373e",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)",
+    "files": [
+     "src/components/layout/MainLayout.tsx",
+     "src/components/layout/PageTransition.tsx",
+     "src/components/layout/__tests__/PageTransition.outlet.test.tsx"
+    ]
+   },
    {
     "sha": "9bc4c45",
     "date": "2026-12-21",
@@ -409508,17 +409572,6 @@
      ".github/workflows/ruleset-sync.yml",
      ".github/workflows/security.yml",
      ".github/workflows/workflows-report.yml",
-     "infra/github/action-pins.json"
-    ]
-   },
-   {
-    "sha": "2f26d7c",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(ci): aponta o CodeQL para o commit real da v4.39.6 (#1758)",
-    "files": [
-     ".github/workflows/ossf-scorecard.yml",
-     ".github/workflows/security.yml",
      "infra/github/action-pins.json"
     ]
    }

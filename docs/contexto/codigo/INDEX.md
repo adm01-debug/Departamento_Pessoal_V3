@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9bc4c45441c54142ad57ff45a063fbbe8a7c41bd` (2026-12-21T22:43:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e81373e33402b7da350dc19c92bbc70ff1cb863b` (2026-12-21T21:05:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2754), SQL (1702), Markdown (455), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
+- linguagens: TypeScript (2755), SQL (1702), Markdown (455), JavaScript (316), Shell (70), JSON (64), YAML (57), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5488 |
-| arquivos_codigo | 3078 |
-| linhas_codigo | 590646 |
+| arquivos_total | 5489 |
+| arquivos_codigo | 3079 |
+| linhas_codigo | 590782 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 454 |
 | migrations | 1622 |
 | cron_jobs | 45 |
-| testes | 1207 |
+| testes | 1208 |
 | workflows | 22 |
 | scripts | 306 |
 | docs_md | 455 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (641), src/pages (118), src/contexts (3)
 - hooks: src/hooks (136), src/components (10), src/contexts (4)
 - servicos_logica: src/services (119), src/utils (47), src/schemas (30)
-- testes: co-localizado (__tests__) (983), co-localizado (*.test) (156), e2e/ (38)
+- testes: co-localizado (__tests__) (984), co-localizado (*.test) (156), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (11)
@@ -433,8 +433,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 37145 nós · 84052 arestas · 3526 comunidades · grafo do commit `9bc4c454`
-- comunidades maiores: lucide-react (651), @tanstack/react-query (572), button.tsx (539), ref_node_fs (523), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (362), contract.ts (338), cn (304), ColaboradorDetalhesPage.tsx (226), ref_node_path (186), deepChain.ts (181)
+- 37150 nós · 84060 arestas · 3409 comunidades · grafo do commit `e81373e3`
+- comunidades maiores: lucide-react (675), @tanstack/react-query (644), react (555), client.ts (514), ref_node_fs (507), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (455), cn (309), contract.ts (299), ref_node_path (216), @testing-library/user-event (215)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -715,6 +715,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-21 `e81373e` fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)
 - 2026-12-21 `9bc4c45` fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)
 - 2026-12-21 `18a3e7d` chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)
 - 2026-12-21 `5faf18c` docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)
@@ -729,7 +730,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `e808e99` chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)
 - 2026-12-21 `9c3cf2b` feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)
 - 2026-12-21 `492585f` chore: inventario do estado real [auto] (#1804)
-- 2026-12-20 `e1b9a64` fix: evento de férias lia coluna tipo inexistente (#1801)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
