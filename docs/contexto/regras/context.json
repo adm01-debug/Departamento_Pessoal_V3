@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e81373e33402b7da350dc19c92bbc70ff1cb863b",
+  "sha": "49c5d75fd5c7fb1b08af82b9afbd4bc140db1c58",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-22 00:50 UTC",
+  "generated_at": "2026-12-22 02:26 UTC",
   "files_total": 5507,
   "code_files": 4779,
   "code_lines": 700719
@@ -409078,10 +409078,21 @@
   }
  },
  "git": {
-  "sha": "e81373e33402b7da350dc19c92bbc70ff1cb863b",
+  "sha": "49c5d75fd5c7fb1b08af82b9afbd4bc140db1c58",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "49c5d75",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix24): retrata RB-206 no roadmap e na prontidão de produção (#1840)",
+    "files": [
+     "docs/ROADMAP.md",
+     "docs/prod-readiness.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "e81373e",
     "date": "2026-12-21",
@@ -409551,35 +409562,12 @@
      "supabase/functions/zapp-sync-identidades/payload.test.ts",
      "supabase/functions/zapp-sync-identidades/payload.ts"
     ]
-   },
-   {
-    "sha": "f414d2e",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore(ci): alinha o actions/setup-node ao catalogo de pins (#1763)",
-    "files": [
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/branch-hygiene-audit.yml",
-     ".github/workflows/canonical-probes.yml",
-     ".github/workflows/canonical-sql-diag.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/deploy.yml",
-     ".github/workflows/e2e.yml",
-     ".github/workflows/healthcheck.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/post-deploy-smoke.yml",
-     ".github/workflows/ruleset-sync.yml",
-     ".github/workflows/security.yml",
-     ".github/workflows/workflows-report.yml",
-     "infra/github/action-pins.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    3
+    4
    ],
    [
     "src/integrations/supabase/types.ts",

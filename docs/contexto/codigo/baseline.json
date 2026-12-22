@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e81373e33402b7da350dc19c92bbc70ff1cb863b",
+  "commit": "49c5d75fd5c7fb1b08af82b9afbd4bc140db1c58",
   "branch": "main",
-  "data_commit": "2026-12-21T21:05:29-03:00",
+  "data_commit": "2026-12-21T22:03:02-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "49c5d75",
+    "data": "2026-12-21",
+    "assunto": "docs(bitrix24): retrata RB-206 no roadmap e na prontidão de produção (#1840)"
+   },
    {
     "sha": "e81373e",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "5ddd986",
     "data": "2026-12-18",
     "assunto": "fix(banco): preservar collation default de view_name em v_dashboard_refresh_status (#1785)"
-   },
-   {
-    "sha": "cc9f5ca",
-    "data": "2026-12-18",
-    "assunto": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1784)"
    }
   ],
-  "arquivos_mudados_7d": 397,
+  "arquivos_mudados_7d": 399,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "package.json",
