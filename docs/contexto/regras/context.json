@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "faa65b6eabb45b6ebad064757427dd5b2a8af69e",
+  "sha": "59da92e72be04305c2d1642eff7f80c4f4622e1e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-22 10:56 UTC",
+  "generated_at": "2026-12-22 13:21 UTC",
   "files_total": 5510,
   "code_files": 4781,
   "code_lines": 700846
@@ -409167,10 +409167,20 @@
   }
  },
  "git": {
-  "sha": "faa65b6eabb45b6ebad064757427dd5b2a8af69e",
+  "sha": "59da92e72be04305c2d1642eff7f80c4f4622e1e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "59da92e",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump react-day-picker (#1809)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "faa65b6",
     "date": "2026-12-22",
@@ -409491,167 +409501,27 @@
      "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
      "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.sql"
     ]
-   },
-   {
-    "sha": "74cd0f3",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(folha): consolida 14 PRs abertas (migrations RLS/cron, alertas de folha, aba Provisões) (#1768)",
-    "files": [
-     ".github/workflows/branch-hygiene-audit.yml",
-     ".github/workflows/canonical-migrations.yml",
-     ".github/workflows/gitleaks.yml",
-     ".prettierignore",
-     "docs/qa/05-PROGRESSO.md",
-     "inventario/estado/rotas.json",
-     "scripts/audit-migration-style.mjs",
-     "scripts/healthcheck.sh",
-     "src/App.tsx",
-     "src/calculators/__tests__/adicionalNoturno.test.ts",
-     "src/calculators/__tests__/faixasDoBanco.test.ts",
-     "src/calculators/__tests__/folhaCompleta.test.ts",
-     "src/calculators/adicionalNoturno.ts",
-     "src/calculators/beneficios.ts",
-     "src/calculators/folhaCompleta.ts",
-     "src/calculators/impostos.ts",
-     "src/calculators/index.ts",
-     "src/components/__tests__/FeriasSaldoReport.test.tsx",
-     "src/components/contabilidade/ProvisoesTab.tsx",
-     "src/components/contabilidade/__tests__/ProvisoesTab.test.tsx",
-     "src/components/ferias/FeriasSaldoReport.tsx",
-     "src/components/ferias/index.ts",
-     "src/components/folha/DescontosDisciplinaresPendentesCard.tsx",
-     "src/components/folha/FolhaValidationAlerts.tsx",
-     "src/components/folha/__tests__/alertaCalculoFolha.test.tsx",
-     "src/components/folha/__tests__/descontosDisciplinares.test.tsx",
-     "src/components/folha/alertaCalculoFolha.ts",
-     "src/components/folha/descontosDisciplinares.ts",
-     "src/components/lgpd/TrilhaAcessoPiiTab.tsx",
-     "src/components/lgpd/__tests__/TrilhaAcessoPiiTab.test.tsx",
-     "src/components/settings/ConfiguracoesGeraisTab.tsx",
-     "src/hooks/__tests__/useCalculoFolha.test.ts",
-     "src/hooks/__tests__/useTodasEmpresas.test.ts",
-     "src/hooks/useCalculoFolha.ts",
-     "src/hooks/useTodasEmpresas.ts",
-     "src/main.tsx",
-     "src/pages/ContabilidadePage.tsx",
-     "src/pages/EmpresasPage.tsx",
-     "src/pages/FeriasPage.tsx",
-     "src/pages/FolhaPagamentoPage.tsx",
-     "src/pages/HoleritesPage.tsx",
-     "src/pages/VerificarCienciaPage.tsx",
-     "src/pages/__tests__/VerificarCienciaPage.test.tsx",
-     "src/pages/__tests__/estado-erro-telas-rh.test.tsx",
-     "src/pages/folhaResumo.ts",
-     "src/pages/verificarCiencia.ts",
-     "src/services/__tests__/automacaoService.test.ts",
-     "src/services/__tests__/contabilidadeService.test.ts",
-     "src/services/__tests__/faixasTributariasService.test.ts",
-     "src/services/automacaoService.ts",
-     "src/services/contabilidadeService.ts",
-     "src/services/dominioService.ts",
-     "src/services/empresaService.ts",
-     "src/services/faixasTributariasService.ts",
-     "src/services/folha/__tests__/provisoesListagem.test.ts",
-     "src/services/folha/__tests__/provisoesService.test.ts",
-     "src/services/folha/calculoLoteService.ts",
-     "src/services/folha/parametrosFolhaService.ts",
-     "src/services/folha/provisoesService.ts",
-     "src/services/lgpd/trilhaAcessoPiiService.ts",
-     "src/types/entities.ts",
-     "src/utils/__tests__/cursorPagination.test.ts",
-     "src/utils/__tests__/folhaCalc.test.ts",
-     "src/utils/cursorPagination.ts",
-     "src/utils/folhaCalc.ts",
-     "supabase/functions/_shared/adicionaisRisco.test.ts",
-     "supabase/functions/_shared/adicionaisRisco.ts",
-     "supabase/functions/_shared/contract.test.ts",
-     "supabase/functions/adiantamento-salarial/index.ts",
-     "supabase/functions/calcular-folha/index.ts",
-     "supabase/functions/calcular-folha/reconciliacao.test.ts",
-     "supabase/functions/emprestimo-consignado/index.ts",
-     "supabase/functions/eventos_inbox_handler_test.ts",
-     "supabase/functions/external-db-bridge/access.ts",
-     "supabase/functions/external-db-bridge/validation.test.ts",
-     "supabase/functions/external-db-bridge/validation.ts",
-     "supabase/functions/gerar-guias/arrecadacao.test.ts",
-     "supabase/functions/gerar-guias/arrecadacao.ts",
-     "supabase/functions/gerar-guias/index.ts",
-     "supabase/functions/tabelas-dominio/colunas.test.ts",
-     "supabase/functions/tabelas-dominio/index.ts",
-     "supabase/functions/tabelas-dominio/mapas.ts",
-     "supabase/migrations/20261217021000_fix_medida_verificar_ciencia_hash.sql",
-     "supabase/migrations/20261217021000_fix_medida_verificar_ciencia_hash.verify.sql",
-     "supabase/migrations/20261217025000_revoke_execute_run_rls_tests.sql",
-     "supabase/migrations/20261217025000_revoke_execute_run_rls_tests.verify.sql",
-     "supabase/migrations/20261217030000_fix_alerta_divergencia_folha.sql",
-     "supabase/migrations/20261217030000_fix_alerta_divergencia_folha.verify.sql",
-     "supabase/migrations/20261217033000_backfill_holerites_espelho.sql",
-     "supabase/migrations/20261217033000_backfill_holerites_espelho.verify.sql",
-     "supabase/migrations/20261217040000_admin_list_pii_alerts.sql",
-     "supabase/migrations/20261217040000_admin_list_pii_alerts.verify.sql",
-     "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.sql",
-     "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql",
-     "supabase/migrations/20261217045000_passivo_trabalhista_sem_fanout.sql",
-     "supabase/migrations/20261217045000_passivo_trabalhista_sem_fanout.verify.sql",
-     "supabase/migrations/20261217051000_auditoria_colaboradores_sem_duplicata.sql",
-     "supabase/migrations/20261217051000_auditoria_colaboradores_sem_duplicata.verify.sql",
-     "supabase/migrations/20261217052000_clinicas_partners_rls_escrita.sql",
-     "supabase/migrations/20261217052000_clinicas_partners_rls_escrita.verify.sql",
-     "supabase/migrations/20261217053500_ambientes_dr_rls_admin.sql",
-     "supabase/migrations/20261217053500_ambientes_dr_rls_admin.verify.sql",
-     "supabase/migrations/20261217054500_lancamentos_contabeis_insert_policy.sql",
-     "supabase/migrations/20261217054500_lancamentos_contabeis_insert_policy.verify.sql",
-     "supabase/migrations/20261217060000_configuracoes_delete_policy.sql",
-     "supabase/migrations/20261217060000_configuracoes_delete_policy.verify.sql",
-     "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
-     "supabase/migrations/20261217074000_dashboard_refresh_status_join.verify.sql",
-     "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.sql",
-     "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.verify.sql",
-     "supabase/migrations/20261217100000_cron_aso_e_backup_stale.sql",
-     "supabase/migrations/20261217100000_cron_aso_e_backup_stale.verify.sql",
-     "supabase/migrations/20261218080000_logs_sistema_fecha_escape_empresa_null.sql",
-     "supabase/migrations/20261218080000_logs_sistema_fecha_escape_empresa_null.verify.sql",
-     "supabase/migrations/20261218090000_admissao_tokens_policy_digest_schema.sql",
-     "supabase/migrations/20261218090000_admissao_tokens_policy_digest_schema.verify.sql",
-     "supabase/migrations/20261219100000_rubrica_1004_descricao_sem_percentual_fixo.sql",
-     "supabase/migrations/20261219100000_rubrica_1004_descricao_sem_percentual_fixo.verify.sql",
-     "supabase/migrations/20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql",
-     "supabase/migrations/20261219110000_auditoria_rls_pela_matriz_de_permissoes.verify.sql",
-     "supabase/migrations/20261219120000_colaboradores_check_valores.sql",
-     "supabase/migrations/20261219120000_colaboradores_check_valores.verify.sql",
-     "supabase/migrations/20261219130000_afastamentos_empresa_id_not_null.sql",
-     "supabase/migrations/20261219130000_afastamentos_empresa_id_not_null.verify.sql",
-     "supabase/migrations/20261219140000_adiantamentos_unique_competencia.sql",
-     "supabase/migrations/20261219140000_adiantamentos_unique_competencia.verify.sql",
-     "supabase/migrations/20261219140100_consignado_margem_rpc.sql",
-     "supabase/migrations/20261219140100_consignado_margem_rpc.verify.sql",
-     "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql",
-     "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
-     "supabase/migrations/20261219170000_encerramento_empresa_lgpd.sql",
-     "supabase/migrations/20261219170000_encerramento_empresa_lgpd.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
+    "package-lock.json",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
     ".github/workflows/canonical-migrations.yml",
-    4
+    3
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    4
-   ],
-   [
-    "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
     3
    ],
    [
     "e2e/authenticated/colaborador-trabalho-timeline.spec.ts",
-    2
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.ts",
     2
    ],
    [
@@ -409663,56 +409533,56 @@
     2
    ],
    [
-    "src/services/dominioService.ts",
+    "supabase/migrations/20261217074000_dashboard_refresh_status_join.sql",
     2
    ],
    [
-    "package-lock.json",
-    2
+    "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.sql",
+    1
    ],
    [
-    "package.json",
-    2
+    "supabase/migrations/20261221110000_secdef_rpc_prova_autorizacao.verify.sql",
+    1
    ],
    [
-    "inventario/estado/rotas.json",
-    2
+    ".github/workflows/graphify-diario.yml",
+    1
    ],
    [
-    "src/pages/ContabilidadePage.tsx",
-    2
+    "docs/ROADMAP.md",
+    1
    ],
    [
-    "supabase/migrations/20261217043000_cron_dashboard_mvs_funcao_certa.verify.sql",
-    2
+    "docs/prod-readiness.md",
+    1
    ],
    [
-    "supabase/migrations/20261218090000_admissao_tokens_policy_digest_schema.verify.sql",
-    2
+    "src/components/layout/MainLayout.tsx",
+    1
    ],
    [
-    "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.sql",
-    2
+    "src/components/layout/PageTransition.tsx",
+    1
    ],
    [
-    "supabase/migrations/20261219150000_rpc_substituir_folha_transacional.verify.sql",
-    2
+    "src/components/layout/__tests__/PageTransition.outlet.test.tsx",
+    1
    ],
    [
-    "scripts/audit-migration-style.mjs",
-    2
+    ".gitleaksignore",
+    1
    ],
    [
-    "supabase/migrations/20261217054500_lancamentos_contabeis_insert_policy.sql",
-    2
+    "docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md",
+    1
    ],
    [
-    "supabase/migrations/20261217060000_configuracoes_delete_policy.sql",
-    2
+    "graphify-out/GRAPH_REPORT.md",
+    1
    ],
    [
-    "supabase/migrations/20261217081000_ponto_rep_grant_select_authenticated.sql",
-    2
+    "graphify-out/manifest.json",
+    1
    ]
   ]
  }

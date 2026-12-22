@@ -144,7 +144,7 @@
    "date-fns": "^4.4.0",
    "framer-motion": "14.14.0",
    "react": "19.3.1",
-   "react-day-picker": "^10.0.2",
+   "react-day-picker": "^10.0.3",
    "react-dom": "19.3.1",
    "react-helmet-async": "3.2.0",
    "react-hook-form": "^7.93.0",
