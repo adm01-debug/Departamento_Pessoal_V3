@@ -1,10 +1,14 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Info, Users, TrendingDown, DollarSign, Shield, Receipt } from 'lucide-react';
+import { Info, Users, TrendingUp, TrendingDown, DollarSign, Shield, Receipt } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { KPICardSkeleton } from '@/components/ui/module-skeleton';
+import { formatNumber } from '@/utils/format';
+
+// grade unica para conteudo e esqueleto: 1 / 2 / 12 colunas (E012)
+const GRADE = 'grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12';
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
@@ -17,6 +21,8 @@ function FolhaKPI({
   gradient,
   index,
   tooltip,
+  format = formatCurrency,
+  colSpan,
 }: {
   title: string;
   value: number;
@@ -24,13 +30,20 @@ function FolhaKPI({
   gradient: string;
   index: number;
   tooltip?: string;
+  format?: (n: number) => string;
+  colSpan?: string;
 }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.06 }}>
-      <Card className="border border-border/30 rounded-2xl overflow-hidden relative group hover:shadow-elevated transition-all">
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.06 }}
+      className={colSpan}
+    >
+      <Card className="h-full border border-border/30 rounded-2xl overflow-hidden relative group hover:shadow-elevated transition-all">
         <div className={cn('absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r', gradient)} />
-        <CardContent className="p-4">
-          <div className="flex items-center gap-2 mb-2">
+        <CardContent className="flex items-center gap-2 p-4 md:block">
+          <div className="flex items-center gap-2 md:mb-2">
             <div className={cn('p-1.5 rounded-lg bg-gradient-to-br', gradient)}>
               <Icon className="h-3.5 w-3.5 text-primary-foreground" />
             </div>
@@ -45,10 +58,10 @@ function FolhaKPI({
               </TooltipProvider>
             )}
           </div>
-          <p className="text-xl font-display font-bold">
-            <AnimatedNumber value={value} format={formatCurrency} />
+          <p className="order-3 text-h3 font-display font-bold tabular-nums whitespace-nowrap">
+            <AnimatedNumber value={value} format={format} />
           </p>
-          <p className="text-[11px] text-muted-foreground font-body mt-1">{title}</p>
+          <p className="order-2 min-w-0 flex-1 text-caption text-muted-foreground font-body md:mt-1">{title}</p>
         </CardContent>
       </Card>
     </motion.div>
@@ -74,30 +87,34 @@ interface FolhaKPIsProps {
 export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-        {Array(6)
+      <div className={GRADE}>
+        {Array(7)
           .fill(0)
           .map((_, i) => (
-            <KPICardSkeleton key={i} />
+            <div key={i} className={i < 4 ? 'xl:col-span-3' : 'xl:col-span-4 md:col-span-2'}>
+              <KPICardSkeleton />
+            </div>
           ))}
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+    <div className={GRADE}>
       <FolhaKPI
         title="Colaboradores"
         value={resumo?.colaboradores || 0}
         icon={Users}
         gradient="from-primary to-primary-glow"
         index={0}
+        format={(n) => formatNumber(n, { decimals: 0 })}
+        colSpan="xl:col-span-3"
         tooltip="Total de colaboradores com folha processada nesta competência"
       />
       <FolhaKPI
         title="Total Bruto"
         value={resumo?.totalProventos || 0}
-        icon={TrendingDown}
+        icon={TrendingUp}
         gradient="from-success to-success/70"
         index={1}
         tooltip="Soma de todos os proventos: salário base, horas extras, gratificações"
@@ -108,6 +125,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={TrendingDown}
         gradient="from-destructive to-destructive/70"
         index={2}
+        colSpan="xl:col-span-3"
         tooltip="INSS, IRRF e outros descontos dos colaboradores"
       />
       <FolhaKPI
@@ -116,6 +134,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={DollarSign}
         gradient="from-primary-glow to-primary"
         index={3}
+        colSpan="xl:col-span-3"
         tooltip="Valor total líquido a ser pago aos colaboradores"
       />
       <FolhaKPI
@@ -124,6 +143,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={Shield}
         gradient="from-info to-info/70"
         index={4}
+        colSpan="xl:col-span-4"
         tooltip="Encargos patronais e sociais estimados (INSS + FGTS)"
       />
       <FolhaKPI
@@ -132,6 +152,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={Receipt}
         gradient="from-warning to-warning/70"
         index={5}
+        colSpan="xl:col-span-4"
         tooltip="Imposto de Renda Retido na Fonte (IRRF)"
       />
       <FolhaKPI
@@ -140,6 +161,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={DollarSign}
         gradient="from-purple-500 to-indigo-600"
         index={6}
+        colSpan="xl:col-span-4 md:col-span-2"
         tooltip="Custo real estimado (Bruto + Encargos + Provisões 1/12)"
       />
     </div>
