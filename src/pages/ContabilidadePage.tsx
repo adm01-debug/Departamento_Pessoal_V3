@@ -142,13 +142,13 @@ export default function ContabilidadePage() {
         icon={<BookOpen className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
       >
-        <div className="grid gap-6">
-          <div className="flex items-center justify-between">
+        <div className="grid grid-cols-1 gap-6">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="space-y-1">
               <h3 className="text-lg font-display font-semibold">Conciliação Automática</h3>
               <p className="text-sm text-muted-foreground">Converta sua folha em lançamentos contábeis</p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <Select value={selectedFolha} onValueChange={setSelectedFolha}>
                 <SelectTrigger className="w-[200px] rounded-xl border-border">
                   <SelectValue placeholder="Selecionar Folha" />
