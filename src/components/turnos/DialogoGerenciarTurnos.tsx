@@ -135,12 +135,12 @@ export function DialogoGerenciarTurnos({
               </colgroup>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-10 px-3 text-[11px]">Turno</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Horário</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Intervalo</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Colaboradores</TableHead>
-                  <TableHead className="h-10 px-3 text-center text-[11px]">Status</TableHead>
-                  <TableHead className="h-10 px-3 text-right text-[11px]">Ações</TableHead>
+                  <TableHead className="px-3 text-[11px]">Turno</TableHead>
+                  <TableHead className="px-3 text-[11px]">Horário</TableHead>
+                  <TableHead className="px-3 text-[11px]">Intervalo</TableHead>
+                  <TableHead className="px-3 text-[11px]">Colaboradores</TableHead>
+                  <TableHead className="px-3 text-center text-[11px]">Status</TableHead>
+                  <TableHead className="px-3 text-right text-[11px]">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

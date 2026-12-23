@@ -132,13 +132,13 @@ export function EntityPageContainer<T extends { id: string | number }>({
                   todos os chamadores de hoje — nada muda: a tabela por
                   `columns`/`renderRow` é renderizada igual. */}
               {renderBody ?? (
-                <Table>
+                <Table cabecalhoFixo>
                   <TableHeader>
                     <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border/20">
                       {columns.map((col, idx) => (
                         <TableHead
                           key={idx}
-                          className={`font-display font-semibold py-4 ${col.className || ''}`}
+                          className={`font-display font-semibold ${col.className || ''}`}
                           style={{ width: col.width }}
                         >
                           {col.header}

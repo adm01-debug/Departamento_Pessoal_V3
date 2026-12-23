@@ -222,7 +222,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
         <Table>
           <TableHeader>
             <TableRow className="bg-muted/30">
-              <TableHead className="font-display py-4 pl-6">Documento</TableHead>
+              <TableHead className="font-display pl-6">Documento</TableHead>
               <TableHead className="font-display">Tipo</TableHead>
               <TableHead className="font-display">Upload em</TableHead>
               <TableHead className="font-display">Validade</TableHead>
@@ -245,7 +245,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
             ) : (
               documentos.map((doc) => (
                 <TableRow key={doc.id} className="group transition-colors hover:bg-muted/10">
-                  <TableCell className="py-4 pl-6">
+                  <TableCell className="pl-6">
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-primary/10 rounded-lg">
                         <FileText className="h-5 w-5 text-primary" />

@@ -1391,7 +1391,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nU '<TableHead\b[^>]*[" ]h-' src -g '*.tsx' -g '!**/avaliacao/**' | wc -l` dá 0 (hoje 46). `rg -nU '<TableHead\b[^>]*[" `]py-' src -g '*.tsx' -g '!**/avaliacao/**' | rg -c ' py-'` não acha nada (hoje 7). Em 1366x768, em /centros-custo, /departamentos, /vales, /seguros-vida, /controle-acesso e /feriados: cabeçalho de 40px, linha de 48 ou 49px e pelo menos 8 linhas visíveis quando houver dados. Ao rolar a tabela nas telas com cabeçalho fixo, ele continua visível. Em 375 a tabela rola só dentro dela. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E024, E049
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E082 — Baixar as barras de busca e filtro de tabela de 44 para 36px
 
