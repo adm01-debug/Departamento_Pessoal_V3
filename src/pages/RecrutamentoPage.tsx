@@ -313,11 +313,7 @@ export default function RecrutamentoPage() {
   const departamentosDaEmpresa = useMemo(
     () =>
       Array.from(
-        new Set(
-          vagas
-            .map((vaga) => (vaga.departamento ?? '').trim())
-            .filter((departamento) => departamento.length > 0)
-        )
+        new Set(vagas.map((vaga) => (vaga.departamento ?? '').trim()).filter((departamento) => departamento.length > 0))
       ).sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [vagas]
   );
@@ -634,17 +630,23 @@ export default function RecrutamentoPage() {
                 `min-width: auto`, então em telas estreitas a aba para no tamanho
                 natural do conteúdo em vez de cortar o rótulo, e o
                 `overflow-x-auto` do container assume com scroll. */}
-            <AnimatedTabsList value={activeTab} onValueChange={setActiveTab} listClassName="flex w-full items-stretch">
-              {TABS_PIPELINE.map((tab) => {
-                const Icone = tab.icone;
-                return (
-                  <AnimatedTabsTrigger key={tab.value} value={tab.value} className="flex-1">
-                    <Icone className="h-3.5 w-3.5" aria-hidden />
-                    {tab.label}
-                  </AnimatedTabsTrigger>
-                );
-              })}
-            </AnimatedTabsList>
+            <div className="w-full min-w-0 md:w-auto md:shrink-0">
+              <AnimatedTabsList
+                value={activeTab}
+                onValueChange={setActiveTab}
+                listClassName="flex w-full items-stretch"
+              >
+                {TABS_PIPELINE.map((tab) => {
+                  const Icone = tab.icone;
+                  return (
+                    <AnimatedTabsTrigger key={tab.value} value={tab.value} className="flex-1">
+                      <Icone className="h-3.5 w-3.5" aria-hidden />
+                      {tab.label}
+                    </AnimatedTabsTrigger>
+                  );
+                })}
+              </AnimatedTabsList>
+            </div>
 
             {activeTab === 'pipeline' && (
               <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
