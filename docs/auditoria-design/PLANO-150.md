@@ -302,7 +302,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-7|lg:grid-cols-6|Array\(6\)|format=\{formatCurrency\}' src/components/folha/FolhaKPIs.tsx` = 0 (hoje 4). Em /folha/calcular com 11 colaboradores, o cartão mostra '11', sem 'R$'. Em 1366x768, 1024, 768 e 375 px, R$ 123.456.789,00 aparece inteiro nos 6 cartões de dinheiro. Nenhuma fileira termina com buraco e os cartões da mesma fileira têm a mesma altura. O esqueleto e o conteúdo usam a mesma grade, com 7 cartões. O teste citado passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [x]
+- **Status:** [ ]
 
 ### E013 — Mostrar o nome da aba ativa na ficha do colaborador
 
