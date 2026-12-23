@@ -34,7 +34,9 @@ export function LanguageSelector() {
           aria-label="Mudar idioma"
         >
           <Globe className="h-4 w-4" />
-          <span className="hidden 2xl:inline">{currentConfig.flag} {currentConfig.label.split(' ')[0]}</span>
+          <span className="hidden 2xl:inline">
+            {currentConfig.flag} {currentConfig.label.split(' ')[0]}
+          </span>
         </Button>
       </DropdownMenuTrigger>
 
