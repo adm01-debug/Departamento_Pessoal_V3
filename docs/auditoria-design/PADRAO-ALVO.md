@@ -180,7 +180,7 @@ tocar em `bg-destructive` nem em `text-destructive-foreground`).
 | `rounded-[…px]`, `rounded-3xl`                                                |                                   ≈ 150 | 8, 12 ou 16 px                                                               |
 | `shadow-xs`, `shadow-sm`                                                      |                                     198 | `shadow-card`                                                                |
 | `shadow-md`, `lg`, `xl`, `2xl`                                                |                                     131 | `shadow-elevated` em camada flutuante; em botão, remover                     |
-| `shadow-[…]`                                                                  |                                      54 | `shadow-glow` no primário; nos demais, remover                               |
+| sombra escrita à mão (`shadow-` com valor entre colchetes)                    |                                      54 | `shadow-glow` no primário; nos demais, remover                               |
 | `border-border/5…/85`                                                         |                                   1.620 | `border-border`                                                              |
 | `z-[60]`, `z-[100]`, `z-[200]`                                                |                                      11 | `z-modal`, `z-toast`, `z-tour`                                               |
 | 17 larguras de janela                                                         |                                     129 | 460, 560, 720 ou 960 px                                                      |
