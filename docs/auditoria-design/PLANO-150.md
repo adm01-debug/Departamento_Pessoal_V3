@@ -82,7 +82,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'className="md:flex"|lg:hidden hover:bg-accent' src/components/layout/Header.tsx` = 0 (hoje 2). Em 375, 800, 1024, 1280, 1366 e 1920 px, em /dashboard, /colaboradores/novo, /colaboradores/editar/:id e /admin/sst/cat: `header.scrollWidth <= header.clientWidth`. Em 1366x768, sino, foto e nome aparecem inteiros e 'DB Conectado' fica em uma linha. Em 375 px, menu, empresa, tema, idioma, sino e foto aparecem inteiros. Entre 768 e 1023 px não há botão de menu sem efeito. Os dois testes citados passam. `npm run verificar:layout` e `npm run verificar:tipografia` passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E002 — Fazer as barras de abas rolarem dentro da própria largura no celular
 

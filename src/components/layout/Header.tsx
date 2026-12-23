@@ -73,6 +73,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
       <div className="flex shrink-0 items-center gap-3">
         {/* Sync Status Badge */}
         <div
+          title={`Banco: ${status === 'online' ? 'conectado' : status === 'slow' ? 'latência alta' : 'offline'}${latency !== null ? ` · ${latency}ms` : ''}`}
           className={cn(
             'hidden xl:flex whitespace-nowrap shrink-0 items-center gap-1.5 px-2 py-0.5 rounded-full border text-overline font-medium',
             status === 'online'
