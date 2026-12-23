@@ -159,7 +159,7 @@ export default function SSTPage() {
         icon={<Shield className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {podeGerirSst && (
               <>
                 <GerarPgrButton />

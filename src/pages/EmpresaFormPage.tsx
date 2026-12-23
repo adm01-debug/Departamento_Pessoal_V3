@@ -119,7 +119,7 @@ export default function EmpresaFormPage() {
         icon={<Building2 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/empresas')}>
               <ArrowLeft className="h-4 w-4 mr-1.5" /> Voltar
             </Button>

@@ -212,7 +212,7 @@ export default function WorkflowsPage() {
         </div>
 
         <Tabs defaultValue="definicoes">
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
             <TabsList className="rounded-xl">
               <TabsTrigger value="definicoes" className="rounded-lg font-body">
                 Workflows
@@ -230,7 +230,7 @@ export default function WorkflowsPage() {
             </TabsList>
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+                <Button className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body sm:w-auto">
                   <Plus className="mr-2 h-4 w-4" />
                   Novo Workflow
                 </Button>
