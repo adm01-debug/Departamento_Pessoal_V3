@@ -29,14 +29,19 @@ export default function PlanoCargosSalariosPage() {
 
   return (
     <>
-      <PageTitle title="Plano de Cargos e Salários" description="Estrutura salarial, equidade interna e impacto na folha" />
+      <PageTitle
+        title="Plano de Cargos e Salários"
+        description="Estrutura salarial, equidade interna e impacto na folha"
+      />
       <PageLayout
         title="Plano de Cargos e Salários"
         description="Avaliação por pontos, matriz salarial, equidade e simulação de impacto"
         icon={<TrendingUp className="h-5 w-5 text-primary-foreground" />}
       >
         {isLoading ? (
-          <div className="flex justify-center p-12"><Spinner size="lg" /></div>
+          <div className="flex justify-center p-12">
+            <Spinner size="lg" />
+          </div>
         ) : (
           <div className="space-y-6">
             <PcsPlanoHeader
@@ -49,7 +54,7 @@ export default function PlanoCargosSalariosPage() {
             />
 
             <Tabs defaultValue="fatores">
-              <TabsList className="flex-wrap">
+              <TabsList>
                 <TabsTrigger value="fatores">Fatores</TabsTrigger>
                 <TabsTrigger value="avaliacao">Avaliação de cargos</TabsTrigger>
                 <TabsTrigger value="grades">Matriz salarial</TabsTrigger>
@@ -57,11 +62,21 @@ export default function PlanoCargosSalariosPage() {
                 <TabsTrigger value="mercado">Mercado</TabsTrigger>
               </TabsList>
 
-              <TabsContent value="fatores" className="mt-4"><PcsFatoresTab planoId={planoId} /></TabsContent>
-              <TabsContent value="avaliacao" className="mt-4"><PcsAvaliacaoTab planoId={planoId} /></TabsContent>
-              <TabsContent value="grades" className="mt-4"><PcsGradesTab planoId={planoId} /></TabsContent>
-              <TabsContent value="equidade" className="mt-4"><PcsEquidadeTab planoId={planoId} /></TabsContent>
-              <TabsContent value="mercado" className="mt-4"><PcsBenchmarkTab /></TabsContent>
+              <TabsContent value="fatores" className="mt-4">
+                <PcsFatoresTab planoId={planoId} />
+              </TabsContent>
+              <TabsContent value="avaliacao" className="mt-4">
+                <PcsAvaliacaoTab planoId={planoId} />
+              </TabsContent>
+              <TabsContent value="grades" className="mt-4">
+                <PcsGradesTab planoId={planoId} />
+              </TabsContent>
+              <TabsContent value="equidade" className="mt-4">
+                <PcsEquidadeTab planoId={planoId} />
+              </TabsContent>
+              <TabsContent value="mercado" className="mt-4">
+                <PcsBenchmarkTab />
+              </TabsContent>
             </Tabs>
           </div>
         )}
