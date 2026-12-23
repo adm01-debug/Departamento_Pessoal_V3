@@ -504,25 +504,18 @@
     border: var(--organograma-line-width) solid var(--organograma-line-color);
   }
 
-
-
-
   /* Gradient helpers */
   .gradient-primary {
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
   }
 
-
   .gradient-xp {
     background: linear-gradient(135deg, hsl(var(--xp)), hsl(var(--level)));
   }
 
-
   .gradient-success {
     background: linear-gradient(135deg, hsl(var(--success)), hsl(var(--finance)));
   }
-
-
 
   /* ─── Global Scrollbar Styles ─── */
   /* Applied to html element for universal coverage */
@@ -557,8 +550,6 @@
     scrollbar-color: hsl(var(--muted-foreground) / 0.3) hsl(var(--border) / 0.15);
     scrollbar-width: thin;
   }
-
-
 }
 
 /* Squash-and-stretch de entrada do Card. Escrita direto aqui (fora de
