@@ -105,7 +105,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'max-w-full.*overflow-x-auto' src/components/ui/tabs.tsx` = 1 (hoje sem resultado). Em 375 px, `main.scrollWidth <= main.clientWidth` em /lgpd, /obrigacoes-fiscais, /portal, /seguranca, /dashboard-executivo, /relatorios, /desligamentos e /recrutamento. Medir o `main`, não o documento. Em /ponto, /ferias e /sst, a barra de abas termina dentro da tela; a sobra que resta ali vem dos botões e cartões e zera na E003. Em /admissoes, medir as abas Dashboard, Kanban e Auditoria. A barra rola com o dedo até a última aba e a primeira aparece inteira ao abrir. Em 768 e 1024 px, /seguranca não rola a página. Em 1366x768, as barras que já cabiam ficam iguais e a de /recrutamento mantém a largura de hoje. O teste citado passa. `npm run verificar:layout` e `npm run verificar:tipografia` passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E003 — Deixar os botões do topo das telas quebrarem de linha no celular
 
