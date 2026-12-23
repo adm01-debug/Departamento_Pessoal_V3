@@ -164,7 +164,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                           <History className="h-3 w-3" /> Ver Trilha e Auditoria
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent><p className="text-[10px]">Rastrear ciclo de vida e auditoria</p></TooltipContent>
+                      <TooltipContent>
+                      <p className="text-[10px]">Rastrear ciclo de vida e auditoria</p>
+                    </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
 
