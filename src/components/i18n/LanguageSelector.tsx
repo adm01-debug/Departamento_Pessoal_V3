@@ -14,7 +14,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-  DropdownMenuTrigger} from '@/components/ui/dropdown-menu';
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { Globe, Check } from 'lucide-react';
 
@@ -33,7 +34,9 @@ export function LanguageSelector() {
           aria-label="Mudar idioma"
         >
           <Globe className="h-4 w-4" />
-          <span className="hidden 2xl:inline">{currentConfig.flag} {currentConfig.label.split(' ')[0]}</span>
+          <span className="hidden 2xl:inline">
+            {currentConfig.flag} {currentConfig.label.split(' ')[0]}
+          </span>
         </Button>
       </DropdownMenuTrigger>
 
@@ -43,31 +46,27 @@ export function LanguageSelector() {
         </div>
         <DropdownMenuSeparator />
 
-        {(Object.entries(localeConfig) as [Locale, typeof currentConfig][]).map(
-          ([code, config]) => {
-            const isActive = code === locale;
-            return (
-              <DropdownMenuItem
-                key={code}
-                onClick={() => { setLocale(code); setOpen(false); }}
-                className={cn(
-                  'flex items-center gap-2 cursor-pointer',
-                  isActive && 'bg-accent'
-                )}
-              >
-                <span className="text-base leading-none">{config.flag}</span>
-                <span className="flex-1">{config.label}</span>
-                {isActive && <Check className="h-3.5 w-3.5 text-primary" />}
-              </DropdownMenuItem>
-            );
-          }
-        )}
+        {(Object.entries(localeConfig) as [Locale, typeof currentConfig][]).map(([code, config]) => {
+          const isActive = code === locale;
+          return (
+            <DropdownMenuItem
+              key={code}
+              onClick={() => {
+                setLocale(code);
+                setOpen(false);
+              }}
+              className={cn('flex items-center gap-2 cursor-pointer', isActive && 'bg-accent')}
+            >
+              <span className="text-base leading-none">{config.flag}</span>
+              <span className="flex-1">{config.label}</span>
+              {isActive && <Check className="h-3.5 w-3.5 text-primary" />}
+            </DropdownMenuItem>
+          );
+        })}
 
         <DropdownMenuSeparator />
         <div className="px-2 py-1.5">
-          <p className="text-xs text-muted-foreground">
-            Mais idiomas serão adicionados conforme demanda.
-          </p>
+          <p className="text-xs text-muted-foreground">Mais idiomas serão adicionados conforme demanda.</p>
         </div>
       </DropdownMenuContent>
     </DropdownMenu>
