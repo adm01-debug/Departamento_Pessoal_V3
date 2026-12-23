@@ -253,9 +253,9 @@ export default function FaltasPage() {
           <div className="h-[2px] bg-gradient-to-r from-destructive to-destructive/70/70" />
           <CardContent className="pt-6">
             <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center">
                 <h3 className="text-lg font-display font-semibold">Faltas Registradas</h3>
-                <Tabs value={statusFilter} onValueChange={setStatusFilter}>
+                <Tabs value={statusFilter} onValueChange={setStatusFilter} className="max-w-full">
                   <TabsList className="h-8">
                     <TabsTrigger value="todos" className="text-xs px-2 h-6">
                       Todos
