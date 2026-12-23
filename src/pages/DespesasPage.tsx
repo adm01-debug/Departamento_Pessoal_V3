@@ -387,18 +387,23 @@ export default function DespesasPage() {
                 ) : (
                   despesas.map((d) => (
                     <TableRow key={d.id}>
-                      <TableCell className="font-medium">{d.colaborador?.nome_completo || '—'}</TableCell>
+                      <TableCell
+                        className="max-w-[160px] truncate font-medium"
+                        title={d.colaborador?.nome_completo}
+                      >
+                        {d.colaborador?.nome_completo || '—'}
+                      </TableCell>
                       <TableCell>
                         <Badge variant="outline">{tipoLabels[d.tipo as DespesaTipo] || d.tipo}</Badge>
                       </TableCell>
-                      <TableCell>
-                        <Badge variant="outline">{d.categoria}</Badge>
-                      </TableCell>
-                      <TableCell className="max-w-[220px] truncate" title={d.descricao}>
+                      <TableCell className="text-xs text-muted-foreground">{d.categoria}</TableCell>
+                      <TableCell className="max-w-[120px] truncate" title={d.descricao}>
                         {d.descricao}
                       </TableCell>
-                      <TableCell className="font-medium">{formatCurrency(Number(d.valor))}</TableCell>
-                      <TableCell className="text-xs">{d.data_despesa}</TableCell>
+                      <TableCell className="whitespace-nowrap font-medium">
+                        {formatCurrency(Number(d.valor))}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-xs">{d.data_despesa}</TableCell>
                       <TableCell>
                         <Badge variant={statusColors[d.status as DespesaStatus]}>
                           {statusLabels[d.status as DespesaStatus] || d.status}
