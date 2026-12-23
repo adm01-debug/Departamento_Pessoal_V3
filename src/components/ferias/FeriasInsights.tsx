@@ -92,7 +92,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
   };
 
   return (
-    <Card className="border-primary/20 shadow-lg shadow-primary/5 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-primary/5 h-full">
+    <Card className="border-primary/20 shadow-lg shadow-primary/5 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-primary/5">
       <CardHeader className="border-b border-primary/10 bg-primary/5 py-4">
         <CardTitle className="text-xs font-display font-bold flex items-center justify-between text-primary uppercase tracking-widest">
           <div className="flex items-center gap-2">
@@ -108,76 +108,78 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
             <p className="text-xs text-muted-foreground font-body">Inicie a gestão para gerar novos insights.</p>
           </div>
         ) : (
-          insights.map((insight, i) => (
-            <motion.div
-              key={insight.title}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className={`flex flex-col gap-3 p-4 rounded-xl ${insight.bgColor} border ${insight.borderColor} hover:shadow-md transition-all group`}
-            >
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-background shadow-xs shrink-0">
-                  <insight.icon className={`h-4 w-4 ${insight.color}`} />
+          <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+            {insights.map((insight, i) => (
+              <motion.div
+                key={insight.title}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className={`flex flex-col gap-3 p-4 rounded-xl ${insight.bgColor} border ${insight.borderColor} hover:shadow-md transition-all group`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-background shadow-xs shrink-0">
+                    <insight.icon className={`h-4 w-4 ${insight.color}`} />
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className={`text-sm font-bold font-display ${insight.color}`}>{insight.title}</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed font-body">{insight.description}</p>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <h4 className={`text-sm font-bold font-display ${insight.color}`}>{insight.title}</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed font-body">{insight.description}</p>
-                </div>
-              </div>
 
-              <div className="bg-background/40 rounded-lg p-3 space-y-2 border border-current/5">
-                <div className="flex items-center gap-1.5">
-                  <Info className="h-3 w-3 text-muted-foreground" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Evidências e Justificativa IA</span>
+                <div className="bg-background/40 rounded-lg p-3 space-y-2 border border-current/5">
+                  <div className="flex items-center gap-1.5">
+                    <Info className="h-3 w-3 text-muted-foreground" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Evidências e Justificativa IA</span>
+                  </div>
+                  <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
+                    {insight.justification}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
+                      KPI Base: {insight.type === 'critical' ? 'Taxa de Vencimento' : insight.type === 'warning' ? 'SLA de Aprovação' : 'Adesão ao Abono'}
+                    </Badge>
+                    <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
+                      Fonte: Sincronização Hub
+                    </Badge>
+                    <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
+                      Status: Validado
+                    </Badge>
+                  </div>
                 </div>
-                <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
-                  {insight.justification}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
-                    KPI Base: {insight.type === 'critical' ? 'Taxa de Vencimento' : insight.type === 'warning' ? 'SLA de Aprovação' : 'Adesão ao Abono'}
-                  </Badge>
-                  <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
-                    Fonte: Sincronização Hub
-                  </Badge>
-                  <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
-                    Status: Validado
-                  </Badge>
+
+                <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="h-7 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                          onClick={() => {
+                            handleLink('solicitacoes');
+                            toast.info("Navegando para a lista de solicitações com trilha de auditoria completa.");
+                          }}
+                        >
+                          <History className="h-3 w-3" /> Ver Trilha e Auditoria
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent><p className="text-[10px]">Rastrear ciclo de vida e auditoria</p></TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+                    onClick={() => handleLink(insight.link)}
+                  >
+                    {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+                  </Button>
                 </div>
-              </div>
-
-              <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        className="h-7 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
-                        onClick={() => {
-                          handleLink('solicitacoes');
-                          toast.info("Navegando para a lista de solicitações com trilha de auditoria completa.");
-                        }}
-                      >
-                        <History className="h-3 w-3" /> Ver Trilha e Auditoria
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent><p className="text-[10px]">Rastrear ciclo de vida e auditoria</p></TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
-                  onClick={() => handleLink(insight.link)}
-                >
-                  {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
-                </Button>
-              </div>
-            </motion.div>
-          ))
+              </motion.div>
+              ))}
+            </div>
         )}
       </CardContent>
     </Card>
