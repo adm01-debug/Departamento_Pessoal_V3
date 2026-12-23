@@ -465,7 +465,7 @@ export default function PontoPage() {
         icon={<Clock className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary/60 to-primary/90"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {offlineBatidasCount > 0 && (
               <Badge variant="destructive" className="animate-pulse gap-1.5 py-1.5 px-3 rounded-xl">
                 <WifiOff className="h-3.5 w-3.5" />
