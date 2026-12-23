@@ -198,7 +198,7 @@ export default function CargosPage() {
             key={cargo.id}
             className="hover:bg-accent/20 transition-colors group border-b border-border/10 last:border-0"
           >
-            <TableCell className="py-4 pl-6">
+            <TableCell className="pl-6">
               <div className="flex flex-col">
                 <span className="font-body font-bold text-sm text-foreground">{cargo.nome}</span>
                 {cargo.descricao && (

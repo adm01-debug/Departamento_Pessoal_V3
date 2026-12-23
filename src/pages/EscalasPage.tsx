@@ -259,7 +259,7 @@ export default function EscalasPage() {
                 <Spinner />
               </div>
             ) : (
-              <Table>
+              <Table cabecalhoFixo>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Nome</TableHead>
