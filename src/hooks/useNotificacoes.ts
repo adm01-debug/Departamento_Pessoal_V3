@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { differenceInDays, parseISO, addDays, addMonths, format } from 'date-fns';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { validateTablePayload } from '@/schemas/validate';
+import { toast } from 'sonner';
 
 interface ColaboradorRelation {
   id: string;
@@ -108,7 +109,11 @@ export function useNotificacoes() {
         .eq('empresa_id', empresaAtualId!);
       if (error) throw error;
     },
-    onSuccess: () => invalidarNotificacoes(queryClient),
+    onSuccess: () => {
+      invalidarNotificacoes(queryClient);
+      toast.success('Notificações antigas apagadas');
+    },
+    onError: () => toast.error('Não foi possível apagar as notificações antigas'),
   });
 
   const criarNotificacao = useMutation({
@@ -348,7 +353,8 @@ export function useNotificacoes() {
     marcarComoLida: marcarComoLida.mutate,
     marcarTodasComoLidas: marcarTodasComoLidas.mutate,
     excluirNotificacao: excluirNotificacao.mutate,
-    limparAntigas: limparAntigas.mutate,
+    limparAntigas: limparAntigas.mutateAsync,
+    limpandoAntigas: limparAntigas.isPending,
     gerarNotificacoesAutomaticas: gerarNotificacoesAutomaticas.mutate,
     criarNotificacao: criarNotificacao.mutateAsync,
     isGerando: gerarNotificacoesAutomaticas.isPending,

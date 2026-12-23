@@ -264,7 +264,11 @@ export default function ExamesPage() {
               <TableSkeleton rows={5} columns={7} />
             ) : (
               <>
-                <ExameTable data={exames} onExcluir={(id) => excluir.mutate(id)} onEditar={setEditando} />
+                <ExameTable
+                  data={exames}
+                  onExcluir={(id) => excluir.mutateAsync(id).catch(() => undefined)}
+                  onEditar={setEditando}
+                />
                 <DataTablePagination
                   currentPage={page}
                   totalPages={totalPages}
