@@ -40,19 +40,19 @@ Nenhuma outra família é permitida na interface.
 
 Definida em `src/index.css` (`:root` → `--text-*` + `@utility` no nível raiz).
 
-| Categoria           | Classe             | Tamanho | Entrelinha | Peso                    | Família           |
-| ------------------- | ------------------ | ------- | ---------- | ----------------------- | ----------------- |
-| Display             | `.text-display`    | 30 px   | 1.2        | 600                     | Outfit            |
-| Heading XL          | `.text-h1`         | 24 px   | 1.3        | 600                     | Outfit            |
-| Heading MD          | `.text-h3`         | 18 px   | 1.4        | 600                     | Outfit            |
-| Heading MD compacto | `.text-heading`    | 16 px   | 1.3        | 600                     | Outfit            |
-| Data (KPI)          | `.text-data`       | 24 px   | 1.1        | 600                     | Outfit            |
-| Body                | `.text-body`       | 14 px   | 1.5        | 400                     | Plus Jakarta Sans |
-| Label               | `.text-label`      | 12 px   | 1.4        | 500                     | Plus Jakarta Sans |
-| Caption             | `.text-caption`    | 12 px   | 1.4        | herdado                 | Plus Jakarta Sans |
-| Overline            | `.text-overline`   | 12 px   | 1.4        | 500 + uppercase + 0.1em | Plus Jakarta Sans |
-| Badge               | `.text-badge`      | 12 px   | 1.5        | 500                     | Plus Jakarta Sans |
-| Controle            | `.text-control`    | 14 px   | 1.5        | 500                     | Plus Jakarta Sans |
+| Categoria           | Classe           | Tamanho | Entrelinha | Peso                    | Família           |
+| ------------------- | ---------------- | ------- | ---------- | ----------------------- | ----------------- |
+| Display             | `.text-display`  | 30 px   | 1.2        | 600                     | Outfit            |
+| Heading XL          | `.text-h1`       | 24 px   | 1.3        | 600                     | Outfit            |
+| Heading MD          | `.text-h3`       | 18 px   | 1.4        | 600                     | Outfit            |
+| Heading MD compacto | `.text-heading`  | 16 px   | 1.3        | 600                     | Outfit            |
+| Data (KPI)          | `.text-data`     | 24 px   | 1.1        | 600                     | Outfit            |
+| Body                | `.text-body`     | 14 px   | 1.5        | 400                     | Plus Jakarta Sans |
+| Label               | `.text-label`    | 12 px   | 1.4        | 500                     | Plus Jakarta Sans |
+| Caption             | `.text-caption`  | 12 px   | 1.4        | herdado                 | Plus Jakarta Sans |
+| Overline            | `.text-overline` | 12 px   | 1.4        | 500 + uppercase + 0.1em | Plus Jakarta Sans |
+| Badge               | `.text-badge`    | 12 px   | 1.5        | 500                     | Plus Jakarta Sans |
+| Controle            | `.text-control`  | 14 px   | 1.5        | 500                     | Plus Jakarta Sans |
 
 `text-control`, `text-label` e `text-badge` foram criados para substituir
 `text-[13px]`/`text-[12px]`/`text-[10px]` soltos **sem mudar nenhum pixel**: os
