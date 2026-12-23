@@ -763,7 +763,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c -- '--(primary|success|warning|info|destructive|coins|streak|xp)-text:' src/index.css` = 16 (hoje sem resultado). `rg -c 'textColor' tailwind.config.js` = 1 (hoje sem resultado). `rg -c 'text-primary/20' src/components/ponto/PontoClockRegister.tsx` sem resultado (hoje 1). Em 1366x768, nos temas claro e escuro, em /dashboard, /colaboradores e /ponto: texto com text-primary, text-success, text-warning, text-info e text-destructive mede 4,5:1 ou mais sobre o fundo do cartão. O botão limão continua com a cor de hoje. No tema claro, "Departamento Pessoal" no painel escuro do /login e os selos sobre capas em /treinamentos seguem claros. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E044 — Corrigir os tamanhos e pesos da escala de texto em um só lugar
 
