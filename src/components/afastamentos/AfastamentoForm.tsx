@@ -302,8 +302,8 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
               </div>
             </div>
             {diasInfo.inss > 0 && (
-              <div className="mt-3 flex items-start gap-2 text-xs text-warning-foreground font-medium">
-                <AlertTriangle className="h-3 w-3 mt-0.5" />
+              <div className="mt-3 flex items-start gap-2 text-xs text-foreground font-medium">
+                <AlertTriangle className="h-3 w-3 mt-0.5 text-warning" />
                 <span>Excede 15 dias: Requer perícia e encaminhamento ao INSS.</span>
               </div>
             )}
