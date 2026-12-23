@@ -155,7 +155,7 @@ export function ColaboradorTable({
               {COLABORADOR_TABLE_COLUMNS.map((col) => (
                 <TableHead
                   key={col.header}
-                  className={`font-display font-semibold text-xs py-2.5 ${col.className}`}
+                  className={`font-display font-semibold text-xs ${col.className}`}
                   style={col.width ? { width: col.width } : undefined}
                 >
                   {col.header}
