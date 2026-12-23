@@ -387,10 +387,7 @@ export default function DespesasPage() {
                 ) : (
                   despesas.map((d) => (
                     <TableRow key={d.id}>
-                      <TableCell
-                        className="max-w-[160px] truncate font-medium"
-                        title={d.colaborador?.nome_completo}
-                      >
+                      <TableCell className="max-w-[160px] truncate font-medium" title={d.colaborador?.nome_completo}>
                         {d.colaborador?.nome_completo || '—'}
                       </TableCell>
                       <TableCell>
@@ -400,9 +397,7 @@ export default function DespesasPage() {
                       <TableCell className="max-w-[120px] truncate" title={d.descricao}>
                         {d.descricao}
                       </TableCell>
-                      <TableCell className="whitespace-nowrap font-medium">
-                        {formatCurrency(Number(d.valor))}
-                      </TableCell>
+                      <TableCell className="whitespace-nowrap font-medium">{formatCurrency(Number(d.valor))}</TableCell>
                       <TableCell className="whitespace-nowrap text-xs">{d.data_despesa}</TableCell>
                       <TableCell>
                         <Badge variant={statusColors[d.status as DespesaStatus]}>
@@ -419,9 +414,9 @@ export default function DespesasPage() {
                           {d.comprovante_url && (
                             <Button
                               aria-label={`Ver comprovante de ${d.descricao}`}
-                              size="sm"
+                              size="icon"
                               variant="ghost"
-                              title="Ver comprovante"
+                              className="h-8 w-8"
                               onClick={() => d.comprovante_url && abrirComprovante(d.comprovante_url)}
                             >
                               <Eye className="h-4 w-4" />
@@ -431,9 +426,9 @@ export default function DespesasPage() {
                             <>
                               <Button
                                 aria-label={`Aprovar despesa ${d.descricao}`}
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-success"
+                                className="text-success h-8 w-8"
                                 title="Aprovar"
                                 onClick={() => aprovar.mutate(d.id)}
                               >
@@ -441,9 +436,9 @@ export default function DespesasPage() {
                               </Button>
                               <Button
                                 aria-label={`Rejeitar despesa ${d.descricao}`}
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-destructive"
+                                className="text-destructive h-8 w-8"
                                 title="Rejeitar"
                                 onClick={() => setRejectTarget(d.id)}
                               >
@@ -454,9 +449,9 @@ export default function DespesasPage() {
                           {d.status === 'aprovado' && (
                             <>
                               <Button
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-primary"
+                                className="text-primary h-8 w-8"
                                 aria-label={`Enviar ${d.descricao} para a folha`}
                                 title="Enviar para a folha"
                                 onClick={() => setIntegrando(d)}
@@ -465,9 +460,9 @@ export default function DespesasPage() {
                               </Button>
                               <Button
                                 aria-label={`Marcar despesa ${d.descricao} como paga`}
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-primary"
+                                className="text-primary h-8 w-8"
                                 title="Marcar como pago"
                                 disabled={marcarPago.isPending}
                                 onClick={() => marcarPago.mutate(d.id)}
@@ -479,9 +474,9 @@ export default function DespesasPage() {
                           <ConfirmDialog
                             trigger={
                               <Button
-                                size="sm"
+                                size="icon"
                                 variant="ghost"
-                                className="text-destructive"
+                                className="text-destructive h-8 w-8"
                                 aria-label={`Excluir despesa ${d.descricao}`}
                                 title={`Excluir despesa ${d.descricao}`}
                               >
