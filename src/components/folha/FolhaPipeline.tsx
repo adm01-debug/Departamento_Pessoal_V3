@@ -38,7 +38,9 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
         <div
           className={cn(
             'relative p-3 xl:p-2 rounded-2xl border-2 transition-all',
+
             isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border',
+
             !isDone && index === 0 && 'border-primary/50 shadow-glow-sm'
           )}
         >
