@@ -60,14 +60,14 @@ describe('ColaboradorTable — máscara de PII', () => {
     mockCanViewPii.valor = false;
     montar();
     expect(screen.queryByText(/12345678901/)).not.toBeInTheDocument();
-    expect(screen.getByText('CPF: ***.***.***-**')).toBeInTheDocument();
+    expect(screen.getByText('***.***.***-**')).toBeInTheDocument();
   });
 
   it('com permissão, mostra e-mail e CPF completos', () => {
     mockCanViewPii.valor = true;
     montar();
     expect(screen.getByText('pessoa.teste@exemplo.com.br')).toBeInTheDocument();
-    expect(screen.getByText('CPF: 12345678901')).toBeInTheDocument();
+    expect(screen.getByText('12345678901')).toBeInTheDocument();
   });
 });
 
