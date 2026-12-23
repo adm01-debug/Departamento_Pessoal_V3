@@ -38,28 +38,30 @@ Nenhuma outra família é permitida na interface.
 
 ## 3. Escala tipográfica (tokens)
 
-Definida em `src/index.css` (`:root` → `--text-*` + classes em `@layer base`).
+Definida em `src/index.css` (`:root` → `--text-*` + `@utility` no nível raiz).
 
 | Categoria           | Classe             | Tamanho | Entrelinha | Peso                    | Família           |
 | ------------------- | ------------------ | ------- | ---------- | ----------------------- | ----------------- |
-| Display XL          | `.text-display-xl` | 36 px   | 1.1        | 600                     | Outfit            |
 | Display             | `.text-display`    | 30 px   | 1.2        | 600                     | Outfit            |
 | Heading XL          | `.text-h1`         | 24 px   | 1.3        | 600                     | Outfit            |
-| Heading LG          | `.text-h2`         | 20 px   | 1.35       | 600                     | Outfit            |
-| Heading MD          | `.text-h3`         | 18 px   | 1.4        | 500                     | Outfit            |
+| Heading MD          | `.text-h3`         | 18 px   | 1.4        | 600                     | Outfit            |
 | Heading MD compacto | `.text-heading`    | 16 px   | 1.3        | 600                     | Outfit            |
-| Data (KPI)          | `.text-data`       | 24 px   | 1          | 500                     | Outfit            |
+| Data (KPI)          | `.text-data`       | 24 px   | 1.1        | 600                     | Outfit            |
 | Body                | `.text-body`       | 14 px   | 1.5        | 400                     | Plus Jakarta Sans |
-| Body Small          | `.text-body-sm`    | 13 px   | 1.45       | herdado                 | Plus Jakarta Sans |
 | Label               | `.text-label`      | 12 px   | 1.4        | 500                     | Plus Jakarta Sans |
 | Caption             | `.text-caption`    | 12 px   | 1.4        | herdado                 | Plus Jakarta Sans |
-| Overline            | `.text-overline`   | 11 px   | 1.4        | 500 + uppercase + 0.1em | Plus Jakarta Sans |
-| Badge               | `.text-badge`      | 10 px   | 1.5        | herdado                 | Plus Jakarta Sans |
-| Controle            | `.text-control`    | 13 px   | 1.5        | herdado                 | Plus Jakarta Sans |
+| Overline            | `.text-overline`   | 12 px   | 1.4        | 500 + uppercase + 0.1em | Plus Jakarta Sans |
+| Badge               | `.text-badge`      | 12 px   | 1.5        | 500                     | Plus Jakarta Sans |
+| Controle            | `.text-control`    | 14 px   | 1.5        | 500                     | Plus Jakarta Sans |
 
-`text-control`, `text-body-sm`, `text-label` e `text-badge` foram criados para
-substituir `text-[13px]`/`text-[12px]`/`text-[10px]` soltos **sem mudar nenhum
-pixel**: os valores são exatamente os já usados nas telas aprovadas.
+`text-control`, `text-label` e `text-badge` foram criados para substituir
+`text-[13px]`/`text-[12px]`/`text-[10px]` soltos **sem mudar nenhum pixel**: os
+valores eram exatamente os já usados nas telas aprovadas.
+
+A escala tinha 14 degraus; três (`text-display-xl` 36 px, `text-h2` 20 px e
+`text-body-sm` 13 px) não tinham uso efetivo e foram eliminados para que sobre
+uma decisão por caso. `text-display-xl` virou `text-h1`, `text-h2` virou
+`text-h3` e `text-body-sm` virou `text-body`.
 
 ## 4. Tipografia numérica
 
@@ -104,7 +106,7 @@ ou qualquer indicador de interface.
 
 ## 7. Regras para componentes novos
 
-1. Use as classes da escala (`text-body`, `text-label`, `text-h2`, …) — não
+1. Use as classes da escala (`text-body`, `text-label`, `text-h3`, …) — não
    invente `text-[13.5px]`.
 2. Números → `text-numeric` (jamais `font-mono`).
 3. Não declare `font-family` em componente; herde do `body`/tokens.

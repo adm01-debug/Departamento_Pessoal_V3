@@ -777,7 +777,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '0\.625rem|0\.8125rem' src/index.css` sem resultado (hoje 4). `rg -c '^\s*(\.|@utility )text-data' src/index.css` = 1 (hoje 2). `rg -c '^\s*(\.|@utility )text-numeric' src/index.css` = 1 (hoje 2). `rg -c -- '--data-foreground:' src/index.css` = 2 (hoje 3). `rg 'text-(h2|display-xl|body-sm)\b' src` sem resultado (hoje há usos em 7 telas, mais o CSS). `rg -c '^@utility text-' src/index.css` = 12 (hoje sem resultado). `rg -c '^\s*\.(badge-(xp|coins|streak)|glass-dark|gradient-(lime|coins|info)|hover-(glow|lift|scale)) ' src/index.css` sem resultado (hoje 10). Em /dashboard, 1366x768 e 375: título em 24px, botões em 14px, rótulos em caixa alta em 12px, sem corte. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E045 — Definir 14px como tamanho padrão do texto do sistema
 
