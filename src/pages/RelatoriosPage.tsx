@@ -563,7 +563,7 @@ export default function RelatoriosPage() {
         gradient="from-info to-primary"
       >
         <Tabs defaultValue="analytics">
-          <div className="flex justify-between items-center mb-6">
+          <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
             <TabsList className="rounded-xl">
               <TabsTrigger value="analytics" className="rounded-lg font-body">
                 📊 Analytics
