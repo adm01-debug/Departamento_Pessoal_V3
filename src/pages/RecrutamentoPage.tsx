@@ -313,11 +313,7 @@ export default function RecrutamentoPage() {
   const departamentosDaEmpresa = useMemo(
     () =>
       Array.from(
-        new Set(
-          vagas
-            .map((vaga) => (vaga.departamento ?? '').trim())
-            .filter((departamento) => departamento.length > 0)
-        )
+        new Set(vagas.map((vaga) => (vaga.departamento ?? '').trim()).filter((departamento) => departamento.length > 0))
       ).sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [vagas]
   );
@@ -460,7 +456,7 @@ export default function RecrutamentoPage() {
         icon={<UserSearch className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Dialog open={vagaDialogOpen && !!vagaEditandoId} onOpenChange={setVagaDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="rounded-xl shadow-lg" onClick={abrirNovaVaga}>

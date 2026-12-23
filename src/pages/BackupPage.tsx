@@ -74,7 +74,7 @@ export default function BackupPage() {
         icon={<Database className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               onClick={() => handleBackup('csv')}
               disabled={!!backing}

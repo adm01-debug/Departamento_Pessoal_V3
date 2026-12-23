@@ -358,7 +358,7 @@ export default function AmbientesDrPage() {
         icon={<ServerCog className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Label htmlFor="modo-ensaio" className="font-body text-sm">
               Executar ensaio de DR
             </Label>

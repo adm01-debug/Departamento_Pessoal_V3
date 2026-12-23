@@ -204,7 +204,7 @@ export default function NotificacoesPage() {
         icon={<Bell className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary/60 to-primary/90"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"

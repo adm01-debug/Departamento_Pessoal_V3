@@ -228,7 +228,7 @@ export default function RubricasPage() {
         icon={<Hash className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select
               value={filtroTipo}
               onValueChange={(v) => {
