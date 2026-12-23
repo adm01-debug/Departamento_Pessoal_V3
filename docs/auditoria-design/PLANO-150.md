@@ -481,7 +481,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "52rem|10\.5rem" src/components/turnos/CalendarioSemanal.tsx` retorna 0 linhas (hoje 4). Em 1366x768, com o menu aberto, as 7 colunas aparecem inteiras até o domingo, sem rolagem horizontal, e 'Administrativo' não é cortado. Em 1920 a grade continua ocupando o card. Em 375 a rolagem fica dentro do card, com o nome fixo à esquerda. `npx vitest run src/components/turnos/__tests__/CalendarioSemanal.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E024 — Mostrar o período das faltas em dd/mm/aaaa numa linha só
 
