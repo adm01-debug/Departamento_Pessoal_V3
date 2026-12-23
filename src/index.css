@@ -294,6 +294,11 @@
     @apply bg-background text-foreground antialiased;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-variant-numeric: tabular-nums;
+    /* 14px é o tamanho padrão do sistema. Sem isto, todo texto sem classe de
+       tamanho caía nos 16px do navegador (etapa E045). O `html` fica em 16px
+       para os espaçamentos em rem não mudarem. */
+    font-size: var(--text-body);
+    line-height: 1.5;
   }
 
   h1,
