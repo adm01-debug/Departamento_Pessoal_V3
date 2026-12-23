@@ -39,7 +39,17 @@ function canalValido(valor: unknown): CanalMensagem {
     : 'auto';
 }
 
-/** URL/segredo do canal do Zapp vêm do ambiente, nunca do banco do tenant. */
+/**
+ * URL/segredo do canal do Zapp vêm do ambiente, nunca do banco do tenant.
+ *
+ * Contrato homologado com o Zapp Web V2 (edge `external-send-message`):
+ * - `ZAPP_MENSAGENS_URL` = `<projeto-zapp>/functions/v1/external-send-message`.
+ * - o VALOR de `ZAPP_MENSAGENS_SECRET` é a chave deste projeto (departamento_pessoal)
+ *   registrada em `external_project_keys` do Zapp — ou, no legado, `EXTERNAL_SEND_SECRET`.
+ *   Vai no header `x-cron-secret`.
+ * - NUNCA usar `CRON_SECRET` nem a service_role do Zapp: são internos do Zapp e não
+ *   são distribuídos a outros sistemas. Chave errada = 401 e a mensagem não sai.
+ */
 export function zappConfigurado(env: (chave: string) => string | undefined = (c) => Deno.env.get(c)): boolean {
   return Boolean(env('ZAPP_MENSAGENS_URL') && env('ZAPP_MENSAGENS_SECRET'));
 }
@@ -72,6 +82,8 @@ async function postZapp(
   corpo: Record<string, unknown>,
   env: (chave: string) => string | undefined,
 ): Promise<ZappResult> {
+  // O segredo é a chave do projeto em `external_project_keys` do Zapp (header
+  // `x-cron-secret`), não o `CRON_SECRET` interno do Zapp.
   const url = env('ZAPP_MENSAGENS_URL');
   const segredo = env('ZAPP_MENSAGENS_SECRET');
   if (!url || !segredo) return { ok: false, configured: false, errorMessage: 'zapp_nao_configurado' };
