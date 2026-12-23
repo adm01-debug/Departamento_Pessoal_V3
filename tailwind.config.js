@@ -18,6 +18,10 @@ export default {
         streak: { DEFAULT: 'hsl(var(--streak-text))' },
         xp: { DEFAULT: 'hsl(var(--xp-text))' },
       },
+      // Camadas de sobreposicao com nome (E049). A ordem importa: cada uma
+      // cobre a anterior. Fora do mapa, `z-sticky` nao existia e nao gerava
+      // CSS nenhum, entao a barra inferior do celular ficava sem camada.
+      zIndex: { sticky: '10', nav: '40', modal: '50', toast: '100', tour: '200' },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'sans-serif'],
         body: ['"Outfit"', 'sans-serif'],
