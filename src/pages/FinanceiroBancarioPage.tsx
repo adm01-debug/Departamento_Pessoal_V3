@@ -266,15 +266,15 @@ export default function FinanceiroBancarioPage() {
         icon={<Landmark className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
-        <div className="grid gap-6">
-          <div className="flex items-center justify-between">
+        <div className="grid grid-cols-1 gap-6">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div className="space-y-1">
               <h3 className="text-lg font-display font-semibold">Nova Operação</h3>
               <p className="text-sm text-muted-foreground">Selecione uma folha para gerar os arquivos de pagamento</p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                <SelectTrigger className="w-[250px] rounded-xl border-border/40">
+                <SelectTrigger className="w-full sm:w-[250px] rounded-xl border-border/40">
                   <SelectValue placeholder="Selecione a competência" />
                 </SelectTrigger>
                 <SelectContent>
