@@ -42,6 +42,7 @@
           { "context": "Secret scanning (gitleaks)" },
           { "context": "CodeQL & Audit" },
           { "context": "Playwright público (PR)" },
+          { "context": "Playwright autenticado somente-leitura (PR)" },
           { "context": "Build" },
           { "context": "Revisão de dependências (PR)" }
         ]
