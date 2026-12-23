@@ -520,7 +520,7 @@ export function AlertasKpiTab() {
                 <TableBody>
                   {alertasConfig.map((a) => (
                     <TableRow key={a.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-body font-bold capitalize pl-6 py-4">
+                      <TableCell className="font-body font-bold capitalize pl-6">
                         {a.tipo?.replace(/_/g, ' ')}
                       </TableCell>
                       <TableCell>
@@ -682,7 +682,7 @@ export function IntegracoesTab() {
                 <TableBody>
                   {integracoes.map((i) => (
                     <TableRow key={i.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-body font-bold pl-6 py-4">{i.nome}</TableCell>
+                      <TableCell className="font-body font-bold pl-6">{i.nome}</TableCell>
                       <TableCell className="text-xs text-muted-foreground font-mono">{i.tipo || '-'}</TableCell>
                       <TableCell className="text-center">
                         <Badge
@@ -783,7 +783,7 @@ export function WebhooksLogsTab() {
                 <TableBody>
                   {webhooksLogs.map((w) => (
                     <TableRow key={w.id} className="hover:bg-accent/10 transition-colors">
-                      <TableCell className="font-mono text-[10px] max-w-[200px] truncate pl-6 py-4 text-muted-foreground">
+                      <TableCell className="font-mono text-[10px] max-w-[200px] truncate pl-6 text-muted-foreground">
                         {urlByWebhookId.get(w.webhook_id ?? '') || '-'}
                       </TableCell>
                       <TableCell className="text-xs font-bold text-foreground">{w.evento || '-'}</TableCell>
