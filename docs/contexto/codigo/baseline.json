@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75df8bd838e4b1a1406f8ffec7b2649e9e79e84b",
+  "commit": "da34019bae70465741f60f391277441096ff36ed",
   "branch": "main",
-  "data_commit": "2026-12-23T13:05:30Z",
+  "data_commit": "2026-12-23T12:00:29-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "da34019",
+    "data": "2026-12-23",
+    "assunto": "fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)"
+   },
    {
     "sha": "75df8bd",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "41de08a",
     "data": "2026-12-21",
     "assunto": "fix(faixas): ano e limite nos tipos do banco e cache por exercicio (resgate #1731) (#1813)"
-   },
-   {
-    "sha": "28ffc91",
-    "data": "2026-12-21",
-    "assunto": "fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)"
    }
   ],
-  "arquivos_mudados_7d": 409,
+  "arquivos_mudados_7d": 413,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 102
+    "mudancas": 103
    },
    {
     "pasta": "src/components/avaliacao",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5505,
   "arquivos_codigo": 3079,
-  "linhas_codigo": 590824,
+  "linhas_codigo": 590826,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65666
+   "linhas": 65668
   },
   "src/providers": {
    "arquivos": 6,
@@ -1521,11 +1521,11 @@
    "linhas": 1044
   },
   {
-   "arquivo": "src/components/banco-horas/bancoHorasComum.ts",
-   "linhas": 1040
+   "arquivo": "src/pages/RecrutamentoPage.tsx",
+   "linhas": 1042
   },
   {
-   "arquivo": "src/pages/RecrutamentoPage.tsx",
+   "arquivo": "src/components/banco-horas/bancoHorasComum.ts",
    "linhas": 1040
   },
   {

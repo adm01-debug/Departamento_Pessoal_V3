@@ -12163,7 +12163,7 @@
     "RecrutamentoPage"
    ],
    "export_default": "RecrutamentoPage",
-   "linhas": 1040,
+   "linhas": 1042,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

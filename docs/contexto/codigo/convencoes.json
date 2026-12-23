@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)",
    "chore: reúne a auditoria de design completa em um só documento (#1867)",
    "chore: atualiza o grafo do Graphify [auto] (#1862)",
    "chore: auditoria de design e plano de 150 etapas de refinamento (#1861)",
-   "docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)",
-   "docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)"
+   "docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

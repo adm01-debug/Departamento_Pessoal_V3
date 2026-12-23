@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `75df8bd838e4b1a1406f8ffec7b2649e9e79e84b` (2026-12-23T13:05:30Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `da34019bae70465741f60f391277441096ff36ed` (2026-12-23T12:00:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5505 |
 | arquivos_codigo | 3079 |
-| linhas_codigo | 590824 |
+| linhas_codigo | 590826 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38274 nós · 85215 arestas · 3565 comunidades · grafo do commit `75df8bd8`
+- 38274 nós · 85215 arestas · 3565 comunidades · grafo do commit `da34019b`
 - comunidades maiores: @tanstack/react-query (766), button.tsx (626), ref_node_fs (515), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (447), cn (441), lucide-react (410), App.tsx (322), contract.ts (303), react (261), ref_node_path (224)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-23 `da34019` fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)
 - 2026-12-23 `75df8bd` chore: reúne a auditoria de design completa em um só documento (#1867)
 - 2026-12-23 `493c050` chore: atualiza o grafo do Graphify [auto] (#1862)
 - 2026-12-23 `7f7b80b` chore: auditoria de design e plano de 150 etapas de refinamento (#1861)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `faa65b6` fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)
 - 2026-12-22 `235a302` infra: regera o grafo do Graphify todo dia e entrega por PR (#1843)
 - 2026-12-21 `49c5d75` docs(bitrix24): retrata RB-206 no roadmap e na prontidão de produção (#1840)
-- 2026-12-21 `e81373e` fix(pagetransition): congela a rota de saída e elimina a duplicação de tela na transição (#1837)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
