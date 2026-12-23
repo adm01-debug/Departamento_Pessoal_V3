@@ -2003,7 +2003,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'onExcluir=\{\(id\) => excluir(Epi)?\.mutate\(id\)\}|excluir\.mutateAsync\(pesquisa\.id\)|onClick=\{\(\) => (excluirCertificado\(\{ id: c\.id \}\)|onExcluir\(escala\.id\)|limparAntigas\(\))\}' src/pages/MedidasDisciplinaresPage.tsx src/pages/ExamesPage.tsx src/pages/EPIsPage.tsx src/pages/PesquisasClimaPage.tsx src/pages/NotificacoesPage.tsx src/components/esocial/tabs.tsx src/components/turnos/DialogoConflitos.tsx = 0 (hoje 7). Os testes ESocialConfigTab.certificados, useNotificacoes e PesquisasClima passam. Em 1366x768 e 375, nas 7 telas, o primeiro clique mostra a pergunta, com o nome do item nas exclusões individuais por diálogo. Cancelar não grava nada e só um diálogo aparece durante o envio.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E116 — Pedir confirmação antes de desvincular, encerrar ou cancelar
 
