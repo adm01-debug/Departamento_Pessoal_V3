@@ -85,6 +85,7 @@ export default function NotificacoesPage() {
     gerarNotificacoesAutomaticas,
     isGerando,
     limparAntigas,
+    limpandoAntigas,
   } = useNotificacoes();
 
   // Realtime subscription for instant notifications
@@ -215,10 +216,19 @@ export default function NotificacoesPage() {
               <Zap className="h-4 w-4 mr-1" />
               {isGerando ? 'Gerando...' : 'Gerar Alertas'}
             </Button>
-            <Button variant="outline" size="sm" onClick={() => limparAntigas()} className="rounded-xl font-body">
-              <Trash2 className="h-4 w-4 mr-1" />
-              Limpar Antigas
-            </Button>
+            <ConfirmDialog
+              trigger={
+                <Button variant="outline" size="sm" className="rounded-xl font-body">
+                  <Trash2 className="h-4 w-4 mr-1" />
+                  Limpar Antigas
+                </Button>
+              }
+              titulo="Apagar as notificações lidas com mais de 30 dias?"
+              descricao="Elas saem da lista e não podem ser recuperadas."
+              textoConfirmar="Apagar"
+              onConfirm={() => limparAntigas()}
+              pendente={limpandoAntigas}
+            />
             {naoLidas > 0 && (
               <Button
                 variant="outline"
@@ -391,7 +401,7 @@ export default function NotificacoesPage() {
                                 titulo="Excluir esta notificação?"
                                 descricao="Sai da lista e não pode ser recuperada. Sem volta."
                                 onConfirm={() => excluirNotificacao.mutateAsync(n.id)}
-                                pendente={excluirNotificacao.isPending}
+                                pendente={excluirNotificacao.isPending && excluirNotificacao.variables === n.id}
                               />
                             </div>
                           </CardContent>
