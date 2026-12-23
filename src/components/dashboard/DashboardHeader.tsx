@@ -24,6 +24,11 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
             <span aria-label="Competência exibida" className="text-caption text-muted-foreground">
               Competência {format(new Date(), 'MM/yyyy')}
             </span>
+          <h1 className="text-h1 flex items-center gap-2">
+            {greeting}! <span className="inline-block animate-fade-in">👋</span>
+          </h1>
+          <p className="text-body text-muted-foreground font-body mt-1">
+            Gestão centralizada e analítica do seu capital humano
           </p>
         </div>
 
