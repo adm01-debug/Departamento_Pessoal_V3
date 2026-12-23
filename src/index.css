@@ -75,6 +75,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     /* ─── LIGHT MODE (Bombon Lime — Clean & Modern) ─── */
     --background: 240 10% 96%;
     --foreground: 240 20% 10%;
@@ -217,6 +218,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     /* ─── DARK MODE (Bombon Dark — Lime Neon) ───
        Superfícies (background/card/border/sidebar) retonadas para o azul-marinho
        exato pedido em 2026-09: #0B131F / #111C2A / #1A2638 (convertido para HSL,
