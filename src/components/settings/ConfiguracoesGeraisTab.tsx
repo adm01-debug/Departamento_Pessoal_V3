@@ -272,6 +272,8 @@ export function ConfiguracoesGeraisTab() {
                 <TableHeader>
                   <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Chave</TableHead>
+                  <TableRow className="bg-muted/30 border-b border-border/20">
+                    <TableHead className="font-display font-semibold pl-6">Chave</TableHead>
                     <TableHead className="font-display font-semibold">Valor</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">Atualizado em</TableHead>
                     <TableHead className="w-[80px] text-right pr-6"></TableHead>
@@ -283,6 +285,7 @@ export function ConfiguracoesGeraisTab() {
                       <TableCell className="font-mono text-[11px] font-semibold text-primary pl-6 py-4">
                         {c.chave}
                       </TableCell>
+                      <TableCell className="font-mono text-[11px] font-bold text-primary pl-6">{c.chave}</TableCell>
                       <TableCell>
                         <Badge
                           variant="secondary"

@@ -180,13 +180,13 @@ export default function FeriadosPage() {
             animate={{ opacity: 1 }}
             className="rounded-2xl border border-border overflow-hidden shadow-elevated"
           >
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow className="bg-muted/30 hover:bg-muted/30">
                   <TableHead className="font-display font-semibold">Data</TableHead>
                   <TableHead className="font-display font-semibold">Nome</TableHead>
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
-                  <TableHead className="w-24" />
+                  <TableHead className="w-24 text-right font-display font-semibold">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
