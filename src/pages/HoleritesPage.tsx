@@ -169,9 +169,9 @@ export default function HoleritesPage() {
             {/* Summary KPIs */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { label: 'Total Proventos', value: totals.proventos, gradient: 'from-emerald-500 to-teal-500' },
-                { label: 'Total Descontos', value: totals.descontos, gradient: 'from-rose-500 to-red-500' },
-                { label: 'Total Líquido', value: totals.liquido, gradient: 'from-blue-500 to-indigo-500' },
+                { label: 'Total Proventos', value: totals.proventos, gradient: 'from-success to-success/70' },
+                { label: 'Total Descontos', value: totals.descontos, gradient: 'from-destructive to-destructive/70' },
+                { label: 'Total Líquido', value: totals.liquido, gradient: 'from-info to-info/70' },
               ].map((kpi, i) => (
                 <motion.div
                   key={kpi.label}
@@ -247,16 +247,16 @@ export default function HoleritesPage() {
                               >
                                 <TableCell className="py-4">
                                   <div className="flex flex-col">
-                                    <span className="font-bold text-slate-800">{colab?.nome_completo || 'N/A'}</span>
+                                    <span className="font-bold text-foreground">{colab?.nome_completo || 'N/A'}</span>
                                     <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">
                                       {colab?.cargo || 'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) : '---'}
                                     </span>
                                   </div>
                                 </TableCell>
-                                <TableCell className="text-right text-emerald-600 font-medium tabular-nums">
+                                <TableCell className="text-right text-success font-medium tabular-nums">
                                   {formatCurrency(Number(h.total_proventos))}
                                 </TableCell>
-                                <TableCell className="text-right text-rose-600 font-medium tabular-nums">
+                                <TableCell className="text-right text-destructive-vivid font-medium tabular-nums">
                                   {formatCurrency(Number(h.total_descontos))}
                                 </TableCell>
                                 <TableCell className="text-right font-display font-bold text-primary tabular-nums">
