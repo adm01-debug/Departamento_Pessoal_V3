@@ -143,16 +143,14 @@
     --organograma-line-color: hsl(var(--muted-foreground));
 
     /* ─── TYPOGRAPHY SCALE ─── */
-    --text-display-xl: 2.25rem;
     --text-display: 1.875rem;
     --text-h1: 1.5rem;
-    --text-h2: 1.25rem;
     --text-h3: 1.125rem;
     --text-body: 0.875rem;
     --text-caption: 0.75rem;
     /* `overline` fica no valor que a main já tem aplicado (10px): a muri
        propunha 11px, e subir aqui deslocaria todo overline já em produção. */
-    --text-overline: 0.625rem;
+    --text-overline: 0.75rem;
     /* Dado/KPI em destaque: nenhum token existente batia 24px com peso 500. */
     --text-data: 1.5rem;
     /* Título de card dentro de card de altura fixa: 16px/500. */
@@ -161,10 +159,9 @@
        aprovadas, agora com nome. `control` = altura ótima dos controles
        (Button/Input/Select); `body-sm` = texto secundário; `label` = rótulo de
        campo; `badge` = selo compacto. Nenhuma delas inventa tamanho novo. */
-    --text-control: 0.8125rem;
-    --text-body-sm: 0.8125rem;
+    --text-control: 0.875rem;
     --text-label: 0.75rem;
-    --text-badge: 0.625rem;
+    --text-badge: 0.75rem;
     --chart-1: 68 100% 48%;
     --chart-2: 142 71% 38%;
     --chart-3: 38 92% 50%;
@@ -281,7 +278,6 @@
     --sidebar-ring: 68 100% 48%;
 
     /* Tinta do valor numerico em destaque (.text-data). */
-    --data-foreground: 0 0% 95%;
   }
 }
 
@@ -304,147 +300,6 @@
   h6 {
     font-family: 'Outfit', sans-serif;
     letter-spacing: -0.025em;
-  }
-
-  /* Typography hierarchy */
-  .text-display-xl {
-    font-size: var(--text-display-xl);
-    line-height: 1.1;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-  .text-display {
-    font-size: var(--text-display);
-    line-height: 1.2;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-  }
-  .text-h1 {
-    font-size: var(--text-h1);
-    line-height: 1.3;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 600;
-  }
-  .text-h2 {
-    font-size: var(--text-h2);
-    line-height: 1.35;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 600;
-  }
-  .text-h3 {
-    font-size: var(--text-h3);
-    line-height: 1.4;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 500;
-  }
-  .text-body {
-    font-size: var(--text-body);
-    line-height: 1.5;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-weight: 400;
-  }
-  .text-caption {
-    font-size: var(--text-caption);
-    line-height: 1.4;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-  }
-  /* VALOR NUMERICO EM DESTAQUE (KPI). Estava DOCUMENTADO em
-     docs/DESIGN-SYSTEM-TIPOGRAFIA.md e USADO na main (DonutChart.tsx), mas nunca
-     foi definido: a classe saia no HTML sem pintar nada. A definicao vem da
-     branch muri junto do MetricCard que a consome. */
-  .text-data {
-    font-size: var(--text-data);
-    line-height: 1;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    color: hsl(var(--data-foreground));
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* NUMERO DA INTERFACE (dinheiro, horas, percentuais, contagens): familia
-     oficial do sistema, alinhamento por `tabular-nums` em vez de monoespacada.
-     Mesmo caso do `.text-data` — a main ja usa em 7 arquivos / 18 ocorrencias
-     (avaliacao, premiacoes) e a classe nao existia. */
-  .text-numeric {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1;
-  }
-
-  .text-overline {
-    font-size: var(--text-overline);
-    line-height: 1.4;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 500;
-  }
-  .text-heading {
-    font-size: var(--text-heading);
-    line-height: 1.3;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 600;
-  }
-  .text-data {
-    font-size: 1.5rem;
-    line-height: 1;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    color: hsl(var(--data-foreground));
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ─── ESCALA SEMÂNTICA COMPLEMENTAR ──────────────────────────────────────
-     Ver `docs/DESIGN-SYSTEM-TIPOGRAFIA.md`. Todas as classes abaixo mantêm a
-     FAMÍLIA OFICIAL (Plus Jakarta Sans, a mesma do corpo) e não mudam os
-     tamanhos já aprovados — servem para eliminar `text-[13px]`/`text-[12px]`
-     soltos e para dar nome ao texto numérico. */
-
-  /** Controles (Button, Input, Select, Textarea) — 13 px, 1.5 de entrelinha. */
-  .text-control {
-    font-size: var(--text-control);
-    line-height: 1.5;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-  }
-
-  /** Texto secundário — 13 px. */
-  .text-body-sm {
-    font-size: var(--text-body-sm);
-    line-height: 1.45;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-  }
-
-  /** Rótulo de campo/controle — 12 px, peso 500. */
-  .text-label {
-    font-size: var(--text-label);
-    line-height: 1.4;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-weight: 500;
-  }
-
-  /** Selo/badge compacto — 10 px (mesma entrelinha herdada de antes). */
-  .text-badge {
-    font-size: var(--text-badge);
-    line-height: 1.5;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-  }
-
-  /**
-   * VALOR NUMÉRICO DA INTERFACE (dinheiro, horas, percentuais, contagens).
-   *
-   * A família é a OFICIAL do sistema; o alinhamento vem de `tabular-nums`, não
-   * de uma família monoespaçada. Use esta classe no lugar de `font-mono` em
-   * qualquer número exibido ao usuário. `font-mono` fica reservado a conteúdo
-   * técnico (hash, código, JSON, log, protocolo, atalho de teclado).
-   */
-  .text-numeric {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1;
   }
 
   /* Focus ring - accessible.
@@ -565,9 +420,6 @@
     @apply bg-card/60 backdrop-blur-[16px] border border-border/50 shadow-glass;
   }
 
-  .glass-dark {
-    @apply bg-card/30 backdrop-blur-[16px] border border-border/30 shadow-glass;
-  }
 
   /* ─── Organograma: linhas de conexão (fonte única) ───
      As quatro linhas da árvore — moldura de cada nível (departamento e
@@ -613,48 +465,25 @@
     border: var(--organograma-line-width) solid var(--organograma-line-color);
   }
 
-  /* Gamification badges */
-  .badge-xp {
-    @apply bg-xp text-xp-foreground shadow-glow-xp;
-  }
 
-  .badge-coins {
-    @apply bg-coins text-coins-foreground shadow-glow-coins;
-  }
 
-  .badge-streak {
-    @apply bg-streak text-streak-foreground shadow-glow-streak;
-  }
 
   /* Gradient helpers */
   .gradient-primary {
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
   }
 
-  .gradient-lime {
-    background: linear-gradient(135deg, hsl(68 100% 48%), hsl(80 100% 55%));
-  }
 
   .gradient-xp {
     background: linear-gradient(135deg, hsl(var(--xp)), hsl(var(--level)));
   }
 
-  .gradient-coins {
-    background: linear-gradient(135deg, hsl(var(--coins)), hsl(var(--streak)));
-  }
 
   .gradient-success {
     background: linear-gradient(135deg, hsl(var(--success)), hsl(var(--finance)));
   }
 
-  .gradient-info {
-    background: linear-gradient(135deg, hsl(var(--info)), hsl(var(--level)));
-  }
 
-  /* Hover effects */
-  .hover-scale {
-    @apply transition-transform duration-200 hover:scale-105;
-  }
 
   /* ─── Global Scrollbar Styles ─── */
   /* Applied to html element for universal coverage */
@@ -690,13 +519,7 @@
     scrollbar-width: thin;
   }
 
-  .hover-glow {
-    @apply transition-shadow duration-300 hover:shadow-glow;
-  }
 
-  .hover-lift {
-    @apply transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated;
-  }
 }
 
 /* Squash-and-stretch de entrada do Card. Escrita direto aqui (fora de
@@ -1279,4 +1102,111 @@
     translate: none;
     scale: none;
   }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   ESCALA DE TEXTO — `@utility` no nível raiz (etapa E044)
+
+   Antes viviam dentro de `@layer base`, então perdiam para o tamanho padrão
+   da tag (um `h1` continuava com os 32px do navegador) e não aceitavam
+   `sm:`. Como `@utility`, a classe vence a tag e as variantes respondem; o
+   que veio depois na pilha (`text-sm`, `font-bold`, `leading-none` e as cores)
+   continua vencendo, como hoje.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@utility text-display {
+  font-size: var(--text-display);
+  line-height: 1.2;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@utility text-h1 {
+  font-size: var(--text-h1);
+  line-height: 1.3;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@utility text-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.4;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@utility text-heading {
+  font-size: var(--text-heading);
+  line-height: 1.3;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+@utility text-body {
+  font-size: var(--text-body);
+  line-height: 1.5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+}
+
+@utility text-caption {
+  font-size: var(--text-caption);
+  line-height: 1.4;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* VALOR NUMERICO EM DESTAQUE (KPI) — 24px, peso 600, entrelinha 1.1. */
+@utility text-data {
+  font-size: var(--text-data);
+  line-height: 1.1;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: hsl(var(--data-foreground));
+  font-variant-numeric: tabular-nums;
+}
+
+/* NUMERO DA INTERFACE (dinheiro, horas, percentuais, contagens): família
+   oficial do sistema, alinhamento por `tabular-nums`. */
+@utility text-numeric {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+@utility text-overline {
+  font-size: var(--text-overline);
+  line-height: 1.4;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/** Controles (Button, Input, Select, Textarea) — 14 px, peso 500. */
+@utility text-control {
+  font-size: var(--text-control);
+  line-height: 1.5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+}
+
+/** Rótulo de campo/controle — 12 px, peso 500. */
+@utility text-label {
+  font-size: var(--text-label);
+  line-height: 1.4;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+}
+
+/** Selo/badge compacto — 12 px, peso 500. */
+@utility text-badge {
+  font-size: var(--text-badge);
+  line-height: 1.5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
 }
