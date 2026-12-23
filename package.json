@@ -81,6 +81,7 @@
     "test:e2e:public": "playwright test --project=public",
     "test:e2e:auth": "playwright test --project=authenticated",
     "test:e2e:readonly": "playwright test --project=authenticated-readonly",
+    "test:e2e:mfa": "playwright test --project=mfa-gate",
     "test:e2e:mobile": "playwright test --project=mobile-smoke",
     "test:e2e:report": "playwright show-report",
     "build:mobile": "./scripts/capacitor-build.sh",
