@@ -380,7 +380,7 @@ export default function ObrigacoesFiscaisPage() {
         icon={<Receipt className="h-5 w-5 text-primary-foreground" />}
         gradient="from-warning to-primary"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select value={competencia} onValueChange={setCompetencia}>
               <SelectTrigger className="w-[130px] rounded-xl">
                 <SelectValue />
