@@ -13,12 +13,14 @@
  * lista (um bloco por conflito).
  * ============================================================================
  */
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CascadeDialogFrame } from '@/components/ui/cascade-dialog';
 import { CASCADE_SAIDA_RAPIDA, cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 import { rotuloDataCompleta } from './turnosCalendario';
 import { normalizarHex } from './turnosCores';
 import { faixaHoraria, type ConflitoEscala, type EscalaRegistro, type TurnoRegistro } from './turnosMetricas';
@@ -46,11 +48,18 @@ export function DialogoConflitos({
   excluindo = false,
 }: DialogoConflitosProps) {
   const turnosPorId = new Map(turnos.map((turno) => [turno.id, turno]));
+  // Um clique em "Excluir" na lista nao apaga nada: a linha vira a confirmacao
+  // e so o segundo clique chama `onExcluir`. Fechar a janela zera o pedido.
+  const [confirmandoId, setConfirmandoId] = useState<string | null>(null);
+  const fechar = (aberto: boolean) => {
+    if (!aberto) setConfirmandoId(null);
+    onOpenChange(aberto);
+  };
 
   return (
     <CascadeDialogFrame
       open={aberto}
-      onOpenChange={onOpenChange}
+      onOpenChange={fechar}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
       className="rounded-none sm:max-w-[600px] sm:rounded-lg"
@@ -94,18 +103,44 @@ export function DialogoConflitos({
                       <span className="min-w-0 flex-1 truncate text-[10px]">
                         {turno?.nome ?? escala.turno?.nome ?? 'Turno'} · {faixaHoraria(turno ?? escala.turno ?? null)}
                       </span>
-                      {podeGerenciar && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
-                          onClick={() => onExcluir(escala.id)}
-                          disabled={excluindo}
-                        >
-                          <Trash2 className="h-3 w-3" aria-hidden />
-                          Excluir
-                        </Button>
-                      )}
+                      {podeGerenciar &&
+                        (confirmandoId === escala.id ? (
+                          <span className="flex shrink-0 items-center gap-1">
+                            <span className="text-[10px] text-muted-foreground">Excluir esta escala?</span>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="h-6 gap-1 px-1.5 text-[10px]"
+                              onClick={() => setConfirmandoId(null)}
+                              disabled={excluindo}
+                            >
+                              Cancelar
+                            </Button>
+                            <Button
+                              variant="destructive"
+                              size="sm"
+                              className="h-6 gap-1 px-1.5 text-[10px]"
+                              onClick={() => onExcluir(escala.id)}
+                              disabled={excluindo}
+                            >
+                              <Trash2 className="h-3 w-3" aria-hidden />
+                              Excluir
+                            </Button>
+                          </span>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className={cn(
+                              'h-6 gap-1 px-1.5 text-[10px] text-danger hover:bg-danger/10 hover:text-danger'
+                            )}
+                            onClick={() => setConfirmandoId(escala.id)}
+                            disabled={excluindo}
+                          >
+                            <Trash2 className="h-3 w-3" aria-hidden />
+                            Excluir
+                          </Button>
+                        ))}
                     </li>
                   );
                 })}
@@ -117,7 +152,7 @@ export function DialogoConflitos({
 
       <motion.div variants={cascadeItemVariants}>
         <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+          <Button variant="ghost" onClick={() => fechar(false)}>
             Fechar
           </Button>
         </DialogFooter>
