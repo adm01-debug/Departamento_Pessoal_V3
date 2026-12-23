@@ -4,6 +4,7 @@ import { Info, Users, TrendingDown, DollarSign, Shield, Receipt } from 'lucide-r
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
+import { formatNumber } from '@/utils/format';
 import { KPICardSkeleton } from '@/components/ui/module-skeleton';
 
 function formatCurrency(value: number): string {
