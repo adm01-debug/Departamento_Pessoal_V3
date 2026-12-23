@@ -397,7 +397,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'grid grid-cols-1 gap-4 sm:grid-cols-2' src/pages/OnboardingPage.tsx` = 1 (hoje sem resultado). Em /onboarding, a 375 px, com nome comum e com nome de 80 caracteres, `main.scrollWidth <= main.clientWidth`, e o percentual, a data e 'Ver onboarding' aparecem inteiros. Em 1366x768 e 1920 px a grade continua com 3 colunas.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E018 — Trazer o menu de ações de Desligamentos para dentro da tabela em 1366
 
