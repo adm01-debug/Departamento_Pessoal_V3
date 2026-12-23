@@ -85,6 +85,21 @@
     --primary: 68 100% 48%;
     --primary-foreground: 240 20% 6%;
     --primary-glow: 68 100% 58%;
+    /* ─── Escala de TEXTO colorido (etapa E043) ───
+       As cores de marca e os jetons semânticos são feitos para pintar FUNDO e
+       borda. Usadas como cor de texto sobre o branco, o limão rende 1,25:1 e o
+       verde 5,07:1 no limite — abaixo dos 4,5:1 do AA. Cada `--*-text` aqui é a
+       mesma família com luminosidade reduzida até passar AA (medido: 5,47 a
+       5,78 sobre o card branco). `bg-*`, `border-*` e `text-*-foreground`
+       continuam usando o token original. */
+    --primary-text: 68 100% 22%;
+    --success-text: 142 71% 27%;
+    --warning-text: 38 92% 29%;
+    --info-text: 199 89% 33%;
+    --destructive-text: 0 72% 46%;
+    --coins-text: 45 93% 26%;
+    --streak-text: 24 95% 35%;
+    --xp-text: 262 83% 58%;
     --secondary: 240 8% 92%;
     --secondary-foreground: 240 20% 10%;
     --muted: 240 8% 92%;
@@ -232,6 +247,18 @@
     --primary: 68 100% 48%;
     --primary-foreground: 240 20% 6%;
     --primary-glow: 68 100% 60%;
+    /* Escala de texto do tema escuro (etapa E043). Sobre o navy do card, limão,
+       verde, âmbar, azul, moeda e streak já passam AA com a cor base (13,63,
+       6,19, 8,19, 6,45, 8,95 e 5,85:1), então apontam para o token original.
+       Vermelho e roxo não passam e ganham variante própria (4,87 e 4,84:1). */
+    --primary-text: var(--primary);
+    --success-text: var(--success);
+    --warning-text: var(--warning);
+    --info-text: var(--info);
+    --destructive-text: 0 84% 63%;
+    --coins-text: var(--coins);
+    --streak-text: var(--streak);
+    --xp-text: 262 83% 69%;
     --secondary: 216 16% 14%;
     --secondary-foreground: 0 0% 85%;
     --muted: 216 16% 14%;
