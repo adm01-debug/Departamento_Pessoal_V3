@@ -31,8 +31,8 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
     <header
       role="banner"
       className={cn(
-        'flex items-center justify-between h-14 px-4 lg:px-6',
-        'border-b border-border bg-background/80 backdrop-blur-xl',
+        'flex items-center justify-between gap-3 h-14 px-4 lg:px-6',
+        'border-b border-border/40 bg-background/80 backdrop-blur-xl',
         className
       )}
     >
@@ -57,7 +57,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
         {/* Compact search trigger */}
         <button
           onClick={handleSearchClick}
-          className="min-w-11 hidden md:flex items-center gap-2 px-3 py-1.5 bg-muted/50 rounded-lg border border-border hover:border-primary/40 hover:bg-muted/80 transition-all group cursor-pointer"
+          className="hidden md:flex min-w-11 overflow-hidden items-center gap-2 px-3 py-1.5 bg-muted/50 rounded-lg border border-border/30 hover:border-primary/40 hover:bg-muted/80 transition-all group cursor-pointer"
           aria-label="Buscar (⌘K)"
         >
           <Search className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
@@ -73,6 +73,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
       <div className="flex shrink-0 items-center gap-3">
         {/* Sync Status Badge */}
         <div
+          title={`Banco: ${status === 'online' ? 'conectado' : status === 'slow' ? 'latência alta' : 'offline'}${latency !== null ? ` · ${latency}ms` : ''}`}
           className={cn(
             'hidden xl:flex whitespace-nowrap shrink-0 items-center gap-1.5 px-2 py-0.5 rounded-full border text-overline font-medium',
             status === 'online'
