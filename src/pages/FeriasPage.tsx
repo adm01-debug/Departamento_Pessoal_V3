@@ -171,7 +171,7 @@ export default function FeriasPage() {
         icon={<Calendar className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {podeSolicitar && (
               <>
                 <Button
@@ -353,7 +353,7 @@ export default function FeriasPage() {
 
           <TabsContent value="dashboard" className="space-y-6">
             <FeriasAlertasCriticosCard />
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <FeriasAlertasPagamentoCard />
               <FeriasReconciliacaoCard />
             </div>

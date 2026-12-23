@@ -120,7 +120,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nU 'actions=\{\n\s*<div className="flex (items-center )?gap-2">' src/pages/{ColaboradoresPage,ColaboradorFormPage,NotificacoesPage,PassivoTrabalhistaPage,ESocialPage,SSTPage,PontoPage,FeriasPage}.tsx` = 0 blocos (hoje 8). Em 375 px, `main.scrollWidth <= main.clientWidth` em 11 das 12 rotas e todos os botões do topo aparecem inteiros. Em /passivo-trabalhista restam só os valores da Composição (E034). Em 768 e 1024 px, nenhum botão do topo sai da tela e o título de /sst e de /esocial fica em uma linha. A sobra de /colaboradores a 768 px vem dos filtros (E085). Em 1366x768, os botões continuam ao lado do título; a única tela em que descem para a linha de baixo é /folha/calcular, cujo título passa de 2 linhas para 1. `npm run verificar:layout` e `npm run verificar:tipografia` passam, porque /avaliacao usa o PageLayout.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E002
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E004 — Corrigir os 7 degradês vermelhos e laranja que somem no meio do botão
 

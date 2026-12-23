@@ -241,7 +241,7 @@ export default function AdminCatPage() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
         <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
-        <Icon className={`h-4 w-4 ${tone}`} />
+        <Icon className={`h-4 w-4 shrink-0 ${tone}`} />
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-bold">{String(value ?? 0)}</div>
@@ -251,10 +251,10 @@ export default function AdminCatPage() {
 
   return (
     <div className="p-6 space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2">
-            <ShieldAlert className="h-7 w-7 text-destructive" />
+            <ShieldAlert className="h-5 w-5 shrink-0 text-destructive" />
             CAT Eletrônica (S-2210)
           </h1>
           <p className="text-muted-foreground text-sm">

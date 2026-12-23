@@ -81,7 +81,7 @@ export default function BeneficiosPage() {
         icon={<Gift className="h-5 w-5 text-primary-foreground" />}
         gradient="from-xp to-store"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"

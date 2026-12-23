@@ -162,7 +162,7 @@ export default function ColaboradorFormPage() {
         icon={<User className="h-5 w-5 text-primary-foreground" />}
         backTo="/colaboradores"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {isEditing && id && <DefinirPinQuiosqueDialog colaboradorId={id} />}
             <Button
               variant="outline"
