@@ -77,10 +77,6 @@ export default defineConfig({
     },
     // 3) Specs autenticadas (reusam storageState admin)
     {
-      name: 'authenticated',      testDir: './e2e/_prova',
-      use: { ...devices['Desktop Chrome'], baseURL: localE2EUrl, storageState: undefined },
-    },
-    {
       name: 'authenticated',
       // `mfa-gate.spec.ts` roda no projeto `mfa-gate` (servidor sem o bypass).
       testIgnore: /authenticated\/mfa-gate\.spec\.ts/,
@@ -95,6 +91,11 @@ export default defineConfig({
     // Abrem tela, conferem título/tabela/estado vazio e nunca escrevem. Rodam
     // antes do merge (job `playwright-readonly`, check obrigatório) porque não
     // precisam das credenciais de escrita do canônico.
+    {
+      name: 'mfa-gate',
+      testDir: './e2e/_prova',
+      use: { ...devices['Desktop Chrome'], baseURL: mfaGateE2EUrl },
+    },
     {
       name: 'authenticated-readonly',
       testMatch: /authenticated-readonly\/.*\.spec\.ts/,
@@ -111,7 +112,7 @@ export default defineConfig({
     // Login é feito dentro da spec (contexto próprio), então não depende do
     // `setup` nem do storageState já elevado a aal2.
     {
-      name: 'mfa-gate',
+      name: 'mfa-gate-x',
       testMatch: /authenticated\/mfa-gate\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
