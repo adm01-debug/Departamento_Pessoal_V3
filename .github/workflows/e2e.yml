@@ -189,6 +189,15 @@ jobs:
       - name: Run readonly Playwright E2E
         run: npm run test:e2e:readonly
 
+      # Etapa 282 do QA (achado TS-14). Este job roda com
+      # `VITE_E2E_BYPASS_MFA=true` (acima), que desliga o segundo fator no app.
+      # O projeto `mfa-gate` sobe um SEGUNDO dev server na porta 4174 com a
+      # variável REMOVIDA do ambiente (`env -u`, em playwright.config.ts) e roda
+      # a única spec que percebe o portão de MFA sumindo de `/admin/*`.
+      # Sem este passo, remover o `MfaGate` do `AdminRoute` passaria verde.
+      - name: Run MFA gate Playwright E2E (sem bypass, porta 4174)
+        run: npm run test:e2e:mfa
+
       - name: Upload readonly Playwright report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
