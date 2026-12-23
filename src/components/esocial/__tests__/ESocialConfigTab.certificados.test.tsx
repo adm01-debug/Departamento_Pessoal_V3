@@ -20,7 +20,7 @@ describe('ESocialConfigTab — certificados (esocial-fi-0002)', () => {
     render(<ESocialConfigTab {...baseProps} excluirCertificado={excluirCertificado} />);
     await userEvent.click(screen.getByRole('button', { name: /remover certificado e-CNPJ Reserva/i }));
     expect(excluirCertificado).not.toHaveBeenCalled();
-    expect(await screen.findByText(/O certificado \u00e9 apagado/)).toBeInTheDocument();
+    expect(await screen.findByText(/O certificado . apagado/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Remover' }));
     expect(excluirCertificado).toHaveBeenCalledWith({ id: 'cert-2' });
     expect(screen.getByRole('button', { name: /remover certificado e-CNPJ Promo/i })).toBeDisabled();
