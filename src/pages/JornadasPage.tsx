@@ -272,9 +272,9 @@ export default function JornadasPage() {
                   <TableHead>Nome</TableHead>
                   <TableHead>Tipo</TableHead>
                   <TableHead>Horário</TableHead>
-                  <TableHead>Carga</TableHead>
-                  <TableHead>Intervalo</TableHead>
-                  <TableHead>Ações</TableHead>
+                  <TableHead className="text-right tabular-nums">Carga</TableHead>
+                  <TableHead className="text-right tabular-nums">Intervalo</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -287,10 +287,10 @@ export default function JornadasPage() {
                     <TableCell>
                       {j.horario_entrada} — {j.horario_saida}
                     </TableCell>
-                    <TableCell>{j.carga_horaria_semanal}h/sem</TableCell>
-                    <TableCell>{j.intervalo_minutos}min</TableCell>
+                    <TableCell className="text-right tabular-nums">{j.carga_horaria_semanal}h/sem</TableCell>
+                    <TableCell className="text-right tabular-nums">{j.intervalo_minutos}min</TableCell>
                     <TableCell>
-                      <div className="flex gap-1">
+                      <div className="flex justify-end gap-1">
                         <Button
                           size="icon"
                           variant="ghost"

@@ -151,9 +151,7 @@ export function PontoGeoRegistros({
                 <TableHead className="px-3 text-[9px] uppercase tracking-wide text-muted-foreground">
                   Colaborador
                 </TableHead>
-                <TableHead className="px-2 text-[9px] uppercase tracking-wide text-muted-foreground">
-                  Horário
-                </TableHead>
+                <TableHead className="px-2 text-[9px] uppercase tracking-wide text-muted-foreground">Horário</TableHead>
                 <TableHead className="px-2 text-[9px] uppercase tracking-wide text-muted-foreground">
                   Distância
                 </TableHead>
@@ -259,9 +257,7 @@ export function PontoGeoRegistros({
                 <TableHead className="px-3 text-[10px] uppercase tracking-wide text-muted-foreground">
                   Colaborador
                 </TableHead>
-                <TableHead className="px-2 text-[10px] uppercase tracking-wide text-muted-foreground">
-                  Data
-                </TableHead>
+                <TableHead className="px-2 text-[10px] uppercase tracking-wide text-muted-foreground">Data</TableHead>
                 <TableHead className="px-2 text-[10px] uppercase tracking-wide text-muted-foreground">
                   Horário
                 </TableHead>
