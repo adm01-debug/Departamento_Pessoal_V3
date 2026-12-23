@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8060320b7b1df75e90a9e61be0a9ed04119175e1",
+  "commit": "7f7b80b6c0f8a60392f3c561a88356f961b4672f",
   "branch": "main",
-  "data_commit": "2026-12-22T23:47:34Z",
+  "data_commit": "2026-12-23T05:05:19Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7f7b80b",
+    "data": "2026-12-23",
+    "assunto": "chore: auditoria de design e plano de 150 etapas de refinamento (#1861)"
+   },
    {
     "sha": "8060320",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "e808e99",
     "data": "2026-12-21",
     "assunto": "chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)"
-   },
-   {
-    "sha": "9c3cf2b",
-    "data": "2026-12-21",
-    "assunto": "feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)"
    }
   ],
   "arquivos_mudados_7d": 411,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 112
+    "mudancas": 110
    },
    {
     "pasta": "src/components/ui",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5500,
+  "arquivos_total": 5504,
   "arquivos_codigo": 3079,
   "linhas_codigo": 590824,
   "rotas": 125,
@@ -331,7 +331,7 @@
   "testes": 1208,
   "workflows": 23,
   "scripts": 306,
-  "docs_md": 457
+  "docs_md": 461
  },
  "por_pasta": {
   "capacitor.config.ts": {

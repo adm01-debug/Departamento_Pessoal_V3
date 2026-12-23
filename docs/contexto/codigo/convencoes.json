@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: auditoria de design e plano de 150 etapas de refinamento (#1861)",
    "docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)",
    "docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)",
    "fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)",
-   "fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)",
-   "fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)"
+   "fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
