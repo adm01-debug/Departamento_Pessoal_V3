@@ -204,7 +204,9 @@ export function CampanhaLateral({
           os registros e terminando na MESMA linha da borda inferior da tabela. */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 5))}
+
         className="flex flex-1 flex-col rounded-[14px] border border-border bg-card/60 p-4 2xl:min-h-0"
+
       >
         {/* O link do cabeçalho entra na MESMA cascata da coluna, como os
             registros logo abaixo: em "Próximas ações" os itens já nasciam
