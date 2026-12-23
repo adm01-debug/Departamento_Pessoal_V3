@@ -63,6 +63,8 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
               <TableHeader className="bg-muted/20">
                 <TableRow className="hover:bg-transparent">
 
+
+
                   <TableHead className="text-[9px] font-bold uppercase tracking-wider">Cód. Rubrica</TableHead>
                   <TableHead className="text-[9px] font-bold uppercase tracking-wider text-right">
                     Valor Informado

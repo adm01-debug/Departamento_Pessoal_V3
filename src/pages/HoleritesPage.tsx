@@ -289,6 +289,8 @@ export default function HoleritesPage() {
               )}
             </CardContent>
           </Card>
+
+
         </div>
       </PageLayout>
     </>
