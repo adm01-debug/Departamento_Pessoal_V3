@@ -157,7 +157,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   <Zap className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-h2 font-display font-medium">Ações Rápidas</h2>
+                  <h2 className="text-h3 font-display font-medium">Ações Rápidas</h2>
                   <p className="text-caption text-muted-foreground">O que você deseja fazer agora?</p>
                 </div>
               </div>
