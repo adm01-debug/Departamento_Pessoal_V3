@@ -749,7 +749,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'extendTailwindMerge' src/lib/utils.ts` = 2 (hoje sem resultado). O teste novo passa nos 5 casos; hoje os 5 falham. Em /cargos, 1366x768 e 375: o botão padrão tem font-size calculado de 13px, não 16px (vira 14px com a E044), e o texto continua escuro sobre o limão. Conferir /dashboard, /colaboradores e /login: nenhum botão sem cor ou com texto cortado. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E043 — Criar as 8 cores próprias para texto, legíveis nos dois temas
 
@@ -847,7 +847,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'z-\[' src -g '!**/**tests**/**' -g '!**/avaliacao/**' -g '!PontoGeoMapa.tsx' = 0 (hoje 7). rg -c 'z-nav' src/components/layout/MobileBottomNav.tsx = 1 (hoje 0). Em 375: a barra inferior computa z-index 40, a gaveta aberta cobre a barra e um aviso aparece sobre a janela aberta. Em 1366x768: com o mapa de /ponto na tela, uma lista aberta fica por cima dele. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** M
 - **Depende de:** E042
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E050 — Dar contraste à borda de campos e caixas de seleção
 

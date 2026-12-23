@@ -1,15 +1,44 @@
 // V15-490
 import { type ClassValue, clsx } from 'clsx';
-import { extendTailwindMerge, twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
 
+// Sem isto o cn() trata text-control (tamanho da escala) como cor e o apaga,
+// fazendo o bot?o padr?o sair com os 16px do navegador em vez de 13px.
+//
 // E049: as camadas `z-sticky/nav/modal/toast/tour` vem do `zIndex` do
 // tailwind.config.js. Sem registrar no twMerge, `z-nav` e `z-sticky` eram
 // tratados como classes desconhecidas e nao sobrescreviam um `z-40` herdado.
-const twMergeComCamadas = extendTailwindMerge({
-  extend: { classGroups: { z: [{ z: ['sticky', 'nav', 'modal', 'toast', 'tour'] }] } },
+const twMerge = extendTailwindMerge<'texto-numerico'>({
+  extend: {
+    theme: {
+      text: [
+        'display-xl',
+        'display',
+        'h1',
+        'h2',
+        'h3',
+        'heading',
+        'body',
+        'body-sm',
+        'control',
+        'caption',
+        'label',
+        'overline',
+        'badge',
+        'data',
+      ],
+      shadow: ['card', 'elevated', 'glass', 'glow', (v: string) => v.startsWith('glow-')],
+    },
+    classGroups: {
+      // text-numeric s? define o estilo dos n?meros; sem grupo pr?prio ele apagaria a cor vizinha.
+      'texto-numerico': ['text-numeric'],
+      z: [{ z: ['sticky', 'nav', 'modal', 'toast', 'tour'] }],
+    },
+  },
 });
+
 export function cn(...inputs: ClassValue[]) {
-  return twMergeComCamadas(clsx(inputs));
+  return twMerge(clsx(inputs));
 }
 export function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
