@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "493c050e33233ff8ede3b72d77b858862794b130",
+  "sha": "75df8bd838e4b1a1406f8ffec7b2649e9e79e84b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-23 07:14 UTC",
-  "files_total": 5522,
+  "generated_at": "2026-12-23 13:38 UTC",
+  "files_total": 5523,
   "code_files": 4786,
   "code_lines": 701027
  },
@@ -409186,10 +409186,19 @@
   }
  },
  "git": {
-  "sha": "493c050e33233ff8ede3b72d77b858862794b130",
+  "sha": "75df8bd838e4b1a1406f8ffec7b2649e9e79e84b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "75df8bd",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore: reúne a auditoria de design completa em um só documento (#1867)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA-COMPLETA.md"
+    ]
+   },
    {
     "sha": "493c050",
     "date": "2026-12-23",
@@ -409515,17 +409524,6 @@
      "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.sql",
      "supabase/migrations/20261220180000_fix_ferias_evento_sem_coluna_tipo.verify.sql"
     ]
-   },
-   {
-    "sha": "ee7bc23",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix: chave de evento em colaborador.atualizado e ferias.alterada (#1798)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
-     "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -409539,7 +409537,7 @@
    ],
    [
     ".github/workflows/canonical-migrations.yml",
-    4
+    3
    ],
    [
     "docs/qa/05-PROGRESSO.md",
@@ -409564,6 +409562,10 @@
    [
     "src/schemas/tableColumns.ts",
     2
+   ],
+   [
+    "docs/auditoria-design/AUDITORIA-COMPLETA.md",
+    1
    ],
    [
     "docs/auditoria-design/AUDITORIA.md",
@@ -409603,10 +409605,6 @@
    ],
    [
     "scripts/automation.config.json",
-    1
-   ],
-   [
-    "scripts/tests/migrations-resgate-audit-triggers.sh",
     1
    ]
   ]
