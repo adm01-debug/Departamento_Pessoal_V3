@@ -117,7 +117,7 @@ export default function VinculosPromoPage() {
     <>
       <PageTitle title="Vínculos Promo" description="Gerenciar brindes por time" />
       <PageLayout title="Vínculos Promo" description="Relacione itens promocionais aos times específicos">
-        <div className="grid gap-6">
+        <div className="space-y-6">
           <div className="flex justify-end">
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
