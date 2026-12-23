@@ -77,8 +77,7 @@ export default defineConfig({
     },
     // 3) Specs autenticadas (reusam storageState admin)
     {
-      name: 'prova-bypass',
-      testDir: './e2e/_prova',
+      name: 'authenticated',      testDir: './e2e/_prova',
       use: { ...devices['Desktop Chrome'], baseURL: localE2EUrl, storageState: undefined },
     },
     {
@@ -187,7 +186,7 @@ export default defineConfig({
     // o portão do app real.
     {
       command:
-        'env -u VITE_E2E_BYPASS_MFA VITE_DEV_PORT=4174 VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 VITE_DESEMPENHO_MOCK=true VITE_PREMIACOES_MOCK=true npm run dev',
+        'env -u VITE_E2E_BYPASS_MFA VITE_DEV_PORT=4174 VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 VITE_DESEMPENHO_MOCK=true VITE_PREMIACOES_MOCK=true npx vite --bypass-lock',
       url: mfaGateE2EUrl,
       // Sempre sobe servidor próprio: reusar um 4174 já no ar (de outra sessão)
       // poderia ter o bypass ligado e dar falso verde.
