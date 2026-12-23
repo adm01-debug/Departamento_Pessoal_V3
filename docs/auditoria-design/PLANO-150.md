@@ -156,7 +156,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'text-(success|warning|info)-foreground' src/pages/ProvisoesPage.tsx src/components/ponto/PontoInconsistencyPanel.tsx src/components/colaborador-detalhes/BeneficiosTab.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/portal/PortalRegimentoCard.tsx src/components/afastamentos/AfastamentoForm.tsx` = 1 linha, só PortalRegimentoCard 193 (hoje 11). `rg -n 'bg-slate-100' src/pages/RecrutamentoPage.tsx` = 0 (hoje 1). Em 1366x768, nos dois temas, os avisos de /ponto, /provisoes e /beneficios têm contraste de 4,5:1 ou mais.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E006 — Corrigir nomes e valores da lista de holerites que somem no tema escuro
 

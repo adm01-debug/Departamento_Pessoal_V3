@@ -138,7 +138,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
             <Info className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-bold text-info-foreground">Inteligência de Benefícios</p>
+            <p className="text-sm font-bold text-foreground">Inteligência de Benefícios</p>
             <p className="text-xs text-muted-foreground">
               O custo total de benefícios representa aproximadamente 12% da folha bruta total. Considere revisar o plano
               de saúde para otimizar custos no próximo semestre.

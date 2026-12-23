@@ -242,7 +242,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <CheckCircle2 className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-success-foreground">Tudo em conformidade!</p>
+                    <p className="text-sm font-bold text-foreground">Tudo em conformidade!</p>
                     <p className="text-[10px] text-muted-foreground">
                       {resolvedIds.length} inconsistência(s) tratada(s) ou ocultada(s) nesta tela.
                     </p>
@@ -262,14 +262,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
     <Card className="border-warning/30 bg-warning/5 shadow-xs mb-6 overflow-hidden">
       <div className="h-1 bg-gradient-to-r from-warning/40 via-warning to-warning/40" />
       <CardHeader className="py-3 px-4 flex flex-row items-center justify-between space-y-0">
-        <CardTitle className="text-sm font-display flex items-center gap-2 text-warning-foreground">
-          <Zap className="h-4 w-4 fill-warning" />
+        <CardTitle className="text-sm font-display flex items-center gap-2 text-foreground">
+          <Zap className="h-4 w-4 fill-warning text-warning" />
           Insights de Inteligência: {inconsistencies.length} Conflitos Identificados
         </CardTitle>
-        <Badge
-          variant="outline"
-          className="text-[10px] bg-warning/20 border-warning/30 text-warning-foreground animate-pulse"
-        >
+        <Badge variant="outline" className="text-[10px] bg-warning/20 border-warning/30 text-foreground animate-pulse">
           Resolução Assistida Ativa
         </Badge>
       </CardHeader>
@@ -331,11 +328,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <Button
                       size="sm"
                       variant="outline"
-                      className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
+                      className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-foreground"
                       disabled={busyId === inc.id}
                       onClick={() => aprovarExcecao(inc)}
                     >
-                      <CheckCircle className="h-3 w-3" /> Aprovar Exceção
+                      <CheckCircle className="h-3 w-3 text-warning" /> Aprovar Exceção
                     </Button>
                   )}
                   <div className="flex-1" />
