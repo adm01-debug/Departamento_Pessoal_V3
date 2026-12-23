@@ -7,6 +7,9 @@ import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { KPICardSkeleton } from '@/components/ui/module-skeleton';
 import { formatNumber } from '@/utils/format';
 
+// grade unica para conteudo e esqueleto: 1 / 2 / 12 colunas (E012)
+const GRADE = 'grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12';
+
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
 }
@@ -98,26 +101,28 @@ interface FolhaKPIsProps {
 export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
   if (isLoading) {
     return (
-      <div className={GRID}>
-        {SPAN.map((span, i) => (
-          <div key={i} className={span}>
-            <KPICardSkeleton />
-          </div>
-        ))}
+      <div className={GRADE}>
+        {Array(7)
+          .fill(0)
+          .map((_, i) => (
+            <div key={i} className={i < 4 ? 'xl:col-span-3' : 'xl:col-span-4 md:col-span-2'}>
+              <KPICardSkeleton />
+            </div>
+          ))}
       </div>
     );
   }
 
   return (
-    <div className={GRID}>
+    <div className={GRADE}>
       <FolhaKPI
         title="Colaboradores"
         value={resumo?.colaboradores || 0}
         icon={Users}
         gradient="from-primary to-primary-glow"
         index={0}
-        className={SPAN[0]}
         format={(n) => formatNumber(n, { decimals: 0 })}
+        colSpan="xl:col-span-3"
         tooltip="Total de colaboradores com folha processada nesta competência"
       />
       <FolhaKPI
@@ -135,7 +140,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={TrendingDown}
         gradient="from-destructive to-destructive/70"
         index={2}
-        className={SPAN[2]}
+        colSpan="xl:col-span-3"
         tooltip="INSS, IRRF e outros descontos dos colaboradores"
       />
       <FolhaKPI
@@ -144,7 +149,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={DollarSign}
         gradient="from-primary-glow to-primary"
         index={3}
-        className={SPAN[3]}
+        colSpan="xl:col-span-3"
         tooltip="Valor total líquido a ser pago aos colaboradores"
       />
       <FolhaKPI
@@ -153,7 +158,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={Shield}
         gradient="from-info to-info/70"
         index={4}
-        className={SPAN[4]}
+        colSpan="xl:col-span-4"
         tooltip="Encargos patronais e sociais estimados (INSS + FGTS)"
       />
       <FolhaKPI
@@ -162,7 +167,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={Receipt}
         gradient="from-warning to-warning/70"
         index={5}
-        className={SPAN[5]}
+        colSpan="xl:col-span-4"
         tooltip="Imposto de Renda Retido na Fonte (IRRF)"
       />
       <FolhaKPI
@@ -171,7 +176,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
         icon={DollarSign}
         gradient="from-purple-500 to-indigo-600"
         index={6}
-        className={SPAN[6]}
+        colSpan="xl:col-span-4 md:col-span-2"
         tooltip="Custo real estimado (Bruto + Encargos + Provisões 1/12)"
       />
     </div>
