@@ -60,7 +60,7 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
           transition={{ delay: i * 0.05 }}
           className={cn('h-full', span)}
         >
-          <Card className="h-full border-border rounded-2xl overflow-hidden">
+          <Card className="h-full border-border/30 rounded-2xl overflow-hidden">
             <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
             <CardContent className="p-3 flex items-center gap-3">
               <div className={cn('p-2 rounded-xl bg-gradient-to-br shrink-0', gradient)}>
