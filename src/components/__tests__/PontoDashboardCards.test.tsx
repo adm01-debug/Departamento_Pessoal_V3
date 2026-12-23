@@ -179,7 +179,14 @@ describe('PontoPendenciasCard', () => {
     expect(screen.getByText('Sem batida hoje')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Revisar pendências/i }));
-    expect(onRevisar).toHaveBeenCalledTimes(1);
+    expect(onRevisar).toHaveBeenLastCalledWith('ajustes');
+
+    fireEvent.click(screen.getByText('Sem batida hoje'));
+    expect(onRevisar).toHaveBeenLastCalledWith('registros');
+
+    fireEvent.click(screen.getByText('Solicitações de ajuste'));
+    expect(onRevisar).toHaveBeenLastCalledWith('ajustes');
+    expect(onRevisar).toHaveBeenCalledTimes(3);
   });
 });
 

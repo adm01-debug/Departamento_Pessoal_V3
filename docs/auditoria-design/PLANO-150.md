@@ -1614,7 +1614,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nU 'value="registros"[^>]*>\s*<GestaoRegistrosPonto' src/pages/PontoPage.tsx` encontra a aba (hoje nada). `rg -n 'onRevisar=\{irParaGestao\}' src/pages/PontoPage.tsx` = 0 (hoje 1). Em 1366x768: a aba Registros mostra a gestão de registros e a aba Ajustes mostra as solicitações; clicar em 'Solicitações de ajuste' abre Ajustes e em 'Sem batida hoje' abre Registros.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E093 — Compactar o extrato e deixar um só botão limão no Banco de Horas
 
