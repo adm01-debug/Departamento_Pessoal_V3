@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Clock, FileText, Calculator, Shield, CheckCircle, ArrowRight, ChevronRight } from 'lucide-react';
+import { Clock, FileText, Calculator, Shield, CheckCircle, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -21,7 +21,7 @@ const statusStyles: Record<string, { label: string }> = {
   aberto: { label: 'Aberto' },
   fechado: { label: 'Fechado' }};
 
-function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig[0]; status: string; index: number; isLast: boolean }) {
+function PipelineStep({ step, status, index }: { step: typeof stepConfig[0]; status: string; index: number }) {
   const st = statusStyles[status] || statusStyles.pendente;
   const isDone = ['importado', 'conferido', 'executado', 'aprovado', 'fechado'].includes(status);
   const Icon = step.icon;
@@ -31,11 +31,11 @@ function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.08 }}
-      className="flex items-center gap-3"
+      className="flex min-w-0 items-center gap-3 xl:flex-col xl:items-start xl:gap-2"
     >
       <div className="flex flex-col items-center">
         <div className={cn(
-          "relative p-3 rounded-2xl border-2 transition-all",
+          "relative p-3 xl:p-2 rounded-2xl border-2 transition-all",
           isDone ? "bg-success/10 border-success/30" : "bg-card border-border/30",
           !isDone && index === 0 && "border-primary/50 shadow-glow-sm"
         )}>
@@ -51,14 +51,13 @@ function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig
           )}
         </div>
       </div>
-      <div className="flex-1 min-w-0">
-        <p className={cn("text-body font-display font-semibold", isDone ? "text-success" : "text-foreground")}>{step.label}</p>
+      <div className="min-w-0 flex-1 xl:w-full xl:flex-none">
+        <p className={`text-label font-display font-semibold ${isDone ? "text-success" : "text-foreground"}`}>{step.label}</p>
         <p className="text-caption text-muted-foreground font-body">{step.desc}</p>
       </div>
-      <Badge variant="outline" className={cn("text-[10px] shrink-0 rounded-full", isDone ? "bg-success/10 text-success border-success/30" : "")}>
-        {st.label}
+      <Badge variant="outline" className={cn("shrink-0 rounded-full", isDone ? "bg-success/10 text-success border-success/30" : "")}>
+        <span className="text-caption">{st.label}</span>
       </Badge>
-      {!isLast && <ChevronRight className="h-4 w-4 text-muted-foreground/30 shrink-0 hidden lg:block" />}
     </motion.div>
   );
 }
@@ -77,20 +76,19 @@ export function FolhaPipeline({ status, competencia }: FolhaPipelineProps) {
             <ArrowRight className="h-4 w-4 text-primary-foreground" />
           </div>
           Pipeline de Processamento
-          <Badge variant="outline" className="ml-auto text-[10px] rounded-full font-body">
-            {competencia}
+          <Badge variant="outline" className="ml-auto rounded-full font-body">
+            <span className="text-caption">{competencia}</span>
           </Badge>
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 xl:grid-cols-5 gap-4">
           {stepConfig.map((step, i) => (
             <PipelineStep
               key={step.key}
               step={step}
               status={status[step.key] || 'pendente'}
               index={i}
-              isLast={i === stepConfig.length - 1}
             />
           ))}
         </div>
