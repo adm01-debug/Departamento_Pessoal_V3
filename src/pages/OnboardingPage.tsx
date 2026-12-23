@@ -231,7 +231,7 @@ function combinaChip(linha: LinhaOnboarding, chip: ChipAtivo | ChipConcluido): b
  */
 function GradeOnboarding({ linhas, acoes }: { linhas: LinhaOnboarding[]; acoes: OnboardingAcoes }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {linhas.map((linha, index) => (
         <motion.div
           key={String(linha.colaborador.id)}
