@@ -250,7 +250,7 @@ export default function FaltasPage() {
           </motion.div>
         </div>
 
-        <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
+        <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-destructive to-destructive/70" />
           <CardContent className="pt-6">
             <div className="flex flex-col sm:flex-row justify-between gap-3 mb-4">
