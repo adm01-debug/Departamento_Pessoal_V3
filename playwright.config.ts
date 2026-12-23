@@ -92,11 +92,6 @@ export default defineConfig({
     // antes do merge (job `playwright-readonly`, check obrigatório) porque não
     // precisam das credenciais de escrita do canônico.
     {
-      name: 'mfa-gate',
-      testDir: './e2e/_prova',
-      use: { ...devices['Desktop Chrome'], baseURL: mfaGateE2EUrl },
-    },
-    {
       name: 'authenticated-readonly',
       testMatch: /authenticated-readonly\/.*\.spec\.ts/,
       dependencies: ['setup'],
@@ -112,7 +107,7 @@ export default defineConfig({
     // Login é feito dentro da spec (contexto próprio), então não depende do
     // `setup` nem do storageState já elevado a aal2.
     {
-      name: 'mfa-gate-x',
+      name: 'mfa-gate',
       testMatch: /authenticated\/mfa-gate\.spec\.ts/,
       use: {
         ...devices['Desktop Chrome'],
