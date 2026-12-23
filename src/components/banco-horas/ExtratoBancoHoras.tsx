@@ -181,7 +181,7 @@ const POR_PAGINA_PADRAO = 8;
  * `sticky top-0` + `bg-card`: quando as linhas não cabem na altura do card, a
  * faixa 2 rola por dentro e os rótulos das colunas precisam continuar à vista.
  * O `bg-card` é o MESMO fundo do card, então fora da rolagem nada muda de
- * aparência (o `z-[1]` é o que faz o cabeçalho passar por cima das linhas do
+ * aparência (o `z-sticky` é o que faz o cabeçalho passar por cima das linhas do
  * `<tbody>`).
  *
  * `whitespace-nowrap` + a largura de coluna que comporta o MAIOR rótulo
@@ -196,7 +196,7 @@ const POR_PAGINA_PADRAO = 8;
  * tabela e sobraria um risco solto no lugar antigo quando o `th` deslizasse.
  */
 const CLASSE_CABECALHO =
-  "sticky top-0 z-[1] h-[28px] whitespace-nowrap bg-card px-[8px] text-[9.5px] font-semibold uppercase tracking-wide text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border/40 after:content-['']";
+  "sticky top-0 z-sticky h-[28px] whitespace-nowrap bg-card px-[8px] text-[9.5px] font-semibold uppercase tracking-wide text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border/40 after:content-['']";
 
 /**
  * COLAPSO DE COLUNA — sem tirar a célula da GRADE.

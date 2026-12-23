@@ -1,8 +1,15 @@
 // V15-490
 import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge, twMerge } from 'tailwind-merge';
+
+// E049: as camadas `z-sticky/nav/modal/toast/tour` vem do `zIndex` do
+// tailwind.config.js. Sem registrar no twMerge, `z-nav` e `z-sticky` eram
+// tratados como classes desconhecidas e nao sobrescreviam um `z-40` herdado.
+const twMergeComCamadas = extendTailwindMerge({
+  extend: { classGroups: { z: [{ z: ['sticky', 'nav', 'modal', 'toast', 'tour'] }] } },
+});
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+  return twMergeComCamadas(clsx(inputs));
 }
 export function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));

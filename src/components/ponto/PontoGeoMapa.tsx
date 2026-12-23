@@ -554,7 +554,7 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
   };
 
   return (
-    <div className={cn('geo-mapa relative h-full w-full', modo === 'satelite' && 'geo-mapa--satelite')}>
+    <div className={cn('geo-mapa relative isolate h-full w-full', modo === 'satelite' && 'geo-mapa--satelite')}>
       <div className="h-full w-full" ref={containerRef} />
 
       {/* Calor: canvas sobreposto aos tiles, abaixo dos controles e da dica. */}

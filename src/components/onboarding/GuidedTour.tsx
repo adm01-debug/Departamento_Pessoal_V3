@@ -93,7 +93,7 @@ export const GuidedTour = memo(function GuidedTour() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-background/60 backdrop-blur-xs z-[200]"
+            className="fixed inset-0 bg-background/60 backdrop-blur-xs z-tour"
             onClick={close}
           />
 
@@ -103,7 +103,7 @@ export const GuidedTour = memo(function GuidedTour() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', bounce: 0.3 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[201] w-[90vw] max-w-md"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-tour w-[90vw] max-w-md"
           >
             {completed ? (
               /* Completion screen */
