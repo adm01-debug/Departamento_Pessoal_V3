@@ -9,11 +9,14 @@ import { useProximosEventos } from '@/hooks/useProximosEventos';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AnimatedTabsList, AnimatedTabsTrigger } from '@/components/ui/animated-tabs';
+import { AnimatedDossieTabsList, AnimatedDossieTabsTrigger } from '@/components/colaboradores/AnimatedDossieTabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
 import { colaboradorService } from '@/services';
+
+// text-foreground troca o limao da skin, que no tema claro fica ~1,1:1.
+const ABA_DOSSIE = 'shrink-0 px-3 data-[state=active]:text-foreground';
 import {
   Users,
   Briefcase,
@@ -327,46 +330,39 @@ export default function ColaboradorDetalhesPage() {
 
         {/* Master Tabs */}
         <Tabs value={activeMainTab} onValueChange={setActiveMainTab} className="space-y-6">
-          {/* Indicador deslizante entre abas, resgatado da PR #546 (muri),
-              AnimatedDossieTabs.tsx. A muri trazia um componente NOVO; a main já
-              tem o mesmo recurso em ui/animated-tabs.tsx, usado por Avaliação e
-              Premiações — então aqui se APLICA o que existe em vez de duplicar.
-              Os 9 valores, ícones e rótulos são os mesmos de antes. */}
-          <AnimatedTabsList
-            value={activeMainTab}
-            onValueChange={setActiveMainTab}
-            containerClassName="bg-muted/50 rounded-xl p-1 border border-border/30 w-full overflow-x-auto no-scrollbar"
-            highlightClassName="rounded-lg bg-background shadow-xs"
-            listClassName="flex w-full items-center justify-start text-muted-foreground"
-          >
-            <AnimatedTabsTrigger value="geral" className="rounded-lg font-body px-6 gap-2">
+          {/* Indicador deslizante entre abas: a skin pronta do Dossiê
+              (AnimatedDossieTabs.tsx), que já traz o `relative z-10` do
+              trigger e o alinhamento em linha. Os 9 valores, ícones e
+              rótulos são os mesmos de antes. */}
+          <AnimatedDossieTabsList value={activeMainTab} onValueChange={setActiveMainTab}>
+            <AnimatedDossieTabsTrigger value="geral" className={ABA_DOSSIE}>
               <Info className="h-4 w-4" /> Resumo
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="pessoal" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="pessoal" className={ABA_DOSSIE}>
               <Users className="h-4 w-4" /> Pessoal
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="profissional" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="profissional" className={ABA_DOSSIE}>
               <Briefcase className="h-4 w-4" /> Carreira
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="jornada" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="jornada" className={ABA_DOSSIE}>
               <Clock className="h-4 w-4" /> Jornada & Ponto
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="financeiro" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="financeiro" className={ABA_DOSSIE}>
               <Landmark className="h-4 w-4" /> Financeiro
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="documentos" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="documentos" className={ABA_DOSSIE}>
               <FileText className="h-4 w-4" /> Documentação
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="beneficios" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="beneficios" className={ABA_DOSSIE}>
               <Gift className="h-4 w-4" /> Benefícios
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="historico" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="historico" className={ABA_DOSSIE}>
               <HistoryIcon className="h-4 w-4" /> Histórico
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="timeline" className="rounded-lg font-body px-6 gap-2">
+            </AnimatedDossieTabsTrigger>
+            <AnimatedDossieTabsTrigger value="timeline" className={ABA_DOSSIE}>
               <GitCommitVertical className="h-4 w-4" /> Timeline
-            </AnimatedTabsTrigger>
-          </AnimatedTabsList>
+            </AnimatedDossieTabsTrigger>
+          </AnimatedDossieTabsList>
 
           <TabsContent value="geral">
             {activeMainTab === 'geral' && (

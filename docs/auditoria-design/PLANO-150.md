@@ -323,7 +323,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '<AnimatedTabsTrigger' src/pages/ColaboradorDetalhesPage.tsx` sem resultado (hoje 9). Em /colaboradores/:id, a 1366x768 e a 375 px, nos dois temas, cada uma das 9 abas, quando ativa, mostra ícone e texto na mesma linha e legíveis. A barra tem até 48 px de altura (hoje 74). Se não couber, a barra rola por dentro e a página não. O teste citado passa. `npm run verificar:layout` e `npm run verificar:tipografia` passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E014 — Impedir que nome longo expulse Status e Ações da lista de colaboradores
 
