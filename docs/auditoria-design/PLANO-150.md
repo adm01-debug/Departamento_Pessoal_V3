@@ -344,7 +344,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'max-w-\[(220|160)px\]' src/components/colaboradores/ColaboradorTable.tsx` = 4 (hoje sem resultado). Em /colaboradores, a 1366x768, com nome de 80 caracteres, Status e Ações ficam visíveis sem rolagem lateral e as linhas têm até 60 px. O nome completo aparece ao passar o mouse. Todo CPF e todo selo ocupam uma linha. Em 1920 px o nome mostra até 320 px. O teste citado passa.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E015 — Encaixar a barra de filtros de candidatos na tela, com 'Limpar filtros' visível
 
