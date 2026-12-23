@@ -171,7 +171,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '(slate|emerald|teal|rose|red|blue|indigo)-[0-9]' src/pages/HoleritesPage.tsx` retorna só a linha 130, ou 0 se ela já tiver sido tratada (hoje 7 linhas). Em /holerites, com ao menos um holerite carregado (a captura de demonstração mostra erro de carga), a 1366x768 e no tema escuro, o nome do colaborador é lido com contraste de 4,5:1 ou mais. Proventos seguem verdes e descontos seguem vermelhos nos dois temas.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E007 — Fazer o portal de contratação do candidato respeitar o tema escuro
 
