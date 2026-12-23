@@ -1,6 +1,14 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const localE2EUrl = 'http://127.0.0.1:4173';
+/**
+ * Etapa 282 do QA (TS-14): o portão de MFA só existe quando
+ * `VITE_E2E_BYPASS_MFA` NÃO está definida no boot do dev server — o app lê
+ * `import.meta.env.DEV` e a variável na inicialização (`src/lib/e2eBypassMfa.ts`),
+ * e `import.meta.env` não muda em runtime. Por isso este projeto sobe um
+ * SEGUNDO dev server, nesta porta, com a variável removida do ambiente.
+ */
+const mfaGateE2EUrl = 'http://127.0.0.1:4174';
 const baseURL = process.env.E2E_BASE_URL ?? localE2EUrl;
 
 /**
@@ -70,6 +78,8 @@ export default defineConfig({
     // 3) Specs autenticadas (reusam storageState admin)
     {
       name: 'authenticated',
+      // `mfa-gate.spec.ts` roda no projeto `mfa-gate` (servidor sem o bypass).
+      testIgnore: /authenticated\/mfa-gate\.spec\.ts/,
       testMatch: /authenticated\/.*\.spec\.ts/,
       dependencies: ['setup'],
       use: {
@@ -88,6 +98,20 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         storageState: 'e2e/.auth/user.json',
+      },
+    },
+    // 3a-bis) Portão de MFA exercitado de verdade (etapa 282 · achado TS-14).
+    // O resto da suíte autenticada roda com `VITE_E2E_BYPASS_MFA=true`, que
+    // desliga o segundo fator. Esta spec prova que, SEM o bypass, `/admin/*`
+    // exige o código — e é a única que percebe se o portão sumir.
+    // Login é feito dentro da spec (contexto próprio), então não depende do
+    // `setup` nem do storageState já elevado a aal2.
+    {
+      name: 'mfa-gate',
+      testMatch: /authenticated\/mfa-gate\.spec\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: mfaGateE2EUrl,
       },
     },
     // 3b) Specs autenticadas como usuário SEM privilégios (RBAC)
@@ -123,27 +147,47 @@ export default defineConfig({
       },
     },
   ],
-  webServer: {
-    // A Edge Function restringe Origin. O proxy Vite aplica a origem de
-    // desenvolvimento permitida; sem esta variável o E2E local faria fetch
-    // direto e transformaria uma resposta válida em erro de CORS.
-    // VITE_PREMIACOES_MOCK liga o dataset fictício de premiações: sem ele o
-    // spec `premiacoes-auditoria` procura eventos de auditoria que só existem
-    // na vitrine e falha por ausência de dado, não por defeito.
-    command:
-      'VITE_DEV_PORT=4173 VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 VITE_DESEMPENHO_MOCK=true VITE_PREMIACOES_MOCK=true npm run dev',
-    url: baseURL,
-    // Codex review (P1, PR #238): com CI=true, reuseExistingServer=false
-    // significa "sempre suba um servidor novo" -- e o Playwright ERRA (não
-    // reusa) quando a URL alvo já está respondendo. post-deploy-smoke.yml
-    // aponta E2E_BASE_URL para o deployment real (já no ar) com CI=true,
-    // então a suíte quebrava sempre, antes de qualquer teste rodar. Quando
-    // baseURL não é o endereço local (ou seja, aponta pra fora), reusar é
-    // sempre a opção correta -- não existe `npm run dev` local a subir
-    // contra uma URL de produção/preview. No CI "normal" (e2e.yml), baseURL
-    // continua sendo localE2EUrl e o comportamento antigo (subir servidor
-    // novo) é preservado.
-    reuseExistingServer: baseURL !== localE2EUrl || !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      // A Edge Function restringe Origin. O proxy Vite aplica a origem de
+      // desenvolvimento permitida; sem esta variável o E2E local faria fetch
+      // direto e transformaria uma resposta válida em erro de CORS.
+      // VITE_PREMIACOES_MOCK liga o dataset fictício de premiações: sem ele o
+      // spec `premiacoes-auditoria` procura eventos de auditoria que só existem
+      // na vitrine e falha por ausência de dado, não por defeito.
+      command:
+        'VITE_DEV_PORT=4173 VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 VITE_DESEMPENHO_MOCK=true VITE_PREMIACOES_MOCK=true npm run dev',
+      url: baseURL,
+      // Codex review (P1, PR #238): com CI=true, reuseExistingServer=false
+      // significa "sempre suba um servidor novo" -- e o Playwright ERRA (não
+      // reusa) quando a URL alvo já está respondendo. post-deploy-smoke.yml
+      // aponta E2E_BASE_URL para o deployment real (já no ar) com CI=true,
+      // então a suíte quebrava sempre, antes de qualquer teste rodar. Quando
+      // baseURL não é o endereço local (ou seja, aponta pra fora), reusar é
+      // sempre a opção correta -- não existe `npm run dev` local a subir
+      // contra uma URL de produção/preview. No CI "normal" (e2e.yml), baseURL
+      // continua sendo localE2EUrl e o comportamento antigo (subir servidor
+      // novo) é preservado.
+      reuseExistingServer: baseURL !== localE2EUrl || !process.env.CI,
+      timeout: 120_000,
+    },
+    // Etapa 282 do QA (TS-14) — SEGUNDO servidor, só para o projeto `mfa-gate`.
+    // Dois builds/servidores existem porque `import.meta.env` é fixado no boot:
+    // não há como ligar e desligar o bypass de MFA dentro do mesmo processo.
+    // Aqui a variável é REMOVIDA do ambiente (`env -u`), mesmo que o job a
+    // defina para o resto da suíte — `src/lib/e2eBypassMfa.ts` só liga o
+    // bypass com `VITE_E2E_BYPASS_MFA === 'true'`, então o portão fica ativo.
+    // O resto do comando é idêntico ao servidor de 4173 de propósito: se a
+    // porta 4174 apontasse para outro backend, o teste não provaria nada sobre
+    // o portão do app real.
+    {
+      command:
+        'env -u VITE_E2E_BYPASS_MFA VITE_DEV_PORT=4174 VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 VITE_DESEMPENHO_MOCK=true VITE_PREMIACOES_MOCK=true npm run dev',
+      url: mfaGateE2EUrl,
+      // Sempre sobe servidor próprio: reusar um 4174 já no ar (de outra sessão)
+      // poderia ter o bypass ligado e dar falso verde.
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+  ],
 });
