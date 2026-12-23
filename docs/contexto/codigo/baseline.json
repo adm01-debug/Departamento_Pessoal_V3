@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "314a1d756aa01c6de9db8382b70a79a41c9f0465",
+  "commit": "8060320b7b1df75e90a9e61be0a9ed04119175e1",
   "branch": "main",
-  "data_commit": "2026-12-22T19:56:36-03:00",
+  "data_commit": "2026-12-22T23:47:34Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "8060320",
+    "data": "2026-12-22",
+    "assunto": "docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)"
+   },
+   {
+    "sha": "9f41469",
+    "data": "2026-12-22",
+    "assunto": "docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)"
+   },
    {
     "sha": "314a1d7",
     "data": "2026-12-22",
@@ -121,19 +131,9 @@
     "sha": "9c3cf2b",
     "data": "2026-12-21",
     "assunto": "feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)"
-   },
-   {
-    "sha": "492585f",
-    "data": "2026-12-21",
-    "assunto": "chore: inventario do estado real [auto] (#1804)"
-   },
-   {
-    "sha": "e1b9a64",
-    "data": "2026-12-20",
-    "assunto": "fix: evento de férias lia coluna tipo inexistente (#1801)"
    }
   ],
-  "arquivos_mudados_7d": 407,
+  "arquivos_mudados_7d": 411,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "package.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5496,
+  "arquivos_total": 5500,
   "arquivos_codigo": 3079,
   "linhas_codigo": 590824,
   "rotas": 125,
@@ -331,7 +331,7 @@
   "testes": 1208,
   "workflows": 23,
   "scripts": 306,
-  "docs_md": 456
+  "docs_md": 457
  },
  "por_pasta": {
   "capacitor.config.ts": {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "314a1d756aa01c6de9db8382b70a79a41c9f0465",
+  "sha": "8060320b7b1df75e90a9e61be0a9ed04119175e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-22 23:13 UTC",
-  "files_total": 5514,
-  "code_files": 4783,
-  "code_lines": 700980
+  "generated_at": "2026-12-23 00:32 UTC",
+  "files_total": 5518,
+  "code_files": 4786,
+  "code_lines": 701027
  },
  "version": "1.3.2",
- "facts_hash": "6c38ce97fba9c515",
+ "facts_hash": "9681e1d8029162c8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -412,7 +412,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1706,
+   ".sql": 1709,
    ".ts": 1424,
    ".tsx": 1331,
    ".mjs": 289,
@@ -114717,8 +114717,8 @@
   },
   {
    "module": "docs",
-   "files": 15,
-   "lines": 2906,
+   "files": 18,
+   "lines": 2953,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -114739,7 +114739,10 @@
     "docs/auditoria/sql-preservado/20261005020000_onboarding_modelo_b_convergencia.sql",
     "docs/auditoria/sql-preservado/20261026090000_ciclos_exclusao_autorizada.sql",
     "docs/auditoria/sql-preservado/20261026090000_ciclos_exclusao_autorizada_rollback.sql",
-    "docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql"
+    "docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql",
+    "docs/resgate-bd-docker/39867f244a24.sql",
+    "docs/resgate-bd-docker/5f975ac4ba36.sql",
+    "docs/resgate-bd-docker/e5987e3c6f38.sql"
    ]
   },
   {
@@ -310330,6 +310333,18 @@
    "lines": 155,
    "uses_service_role": true
   },
+  "docs/resgate-bd-docker/39867f244a24.sql": {
+   "path": "docs/resgate-bd-docker/39867f244a24.sql",
+   "lines": 9
+  },
+  "docs/resgate-bd-docker/5f975ac4ba36.sql": {
+   "path": "docs/resgate-bd-docker/5f975ac4ba36.sql",
+   "lines": 18
+  },
+  "docs/resgate-bd-docker/e5987e3c6f38.sql": {
+   "path": "docs/resgate-bd-docker/e5987e3c6f38.sql",
+   "lines": 20
+  },
   "e2e/audit-checklist.spec.ts": {
    "path": "e2e/audit-checklist.spec.ts",
    "lines": 33,
@@ -409171,10 +409186,30 @@
   }
  },
  "git": {
-  "sha": "314a1d756aa01c6de9db8382b70a79a41c9f0465",
+  "sha": "8060320b7b1df75e90a9e61be0a9ed04119175e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "8060320",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)",
+    "files": [
+     "docs/resgate-bd-docker/39867f244a24.sql",
+     "docs/resgate-bd-docker/5f975ac4ba36.sql",
+     "docs/resgate-bd-docker/e5987e3c6f38.sql"
+    ]
+   },
+   {
+    "sha": "9f41469",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)",
+    "files": [
+     "docs/bitrix24/INVENTARIO-SUBSTITUICAO.md"
+    ]
+   },
    {
     "sha": "314a1d7",
     "date": "2026-12-22",
@@ -409489,29 +409524,6 @@
      "scripts/audit-branch-resgate.mjs",
      "scripts/tests/audit-branch-resgate.test.mjs"
     ]
-   },
-   {
-    "sha": "b0ad47d",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(ui): resgata link de verificação pública da ciência e card de provisões (#1794)",
-    "files": [
-     "src/pages/CienciaMedidaPage.tsx",
-     "src/pages/ContabilidadePage.tsx",
-     "src/pages/__tests__/CienciaMedidaPage.test.tsx"
-    ]
-   },
-   {
-    "sha": "7ce9635",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "feat(recrutamento): botao Ligar abre a central do Hello V3 (#1789)",
-    "files": [
-     "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
-     "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
-     "src/lib/__tests__/helloWeb.test.ts",
-     "src/lib/helloWeb.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -409542,6 +409554,22 @@
    [
     "src/schemas/tableColumns.ts",
     2
+   ],
+   [
+    "docs/resgate-bd-docker/39867f244a24.sql",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/5f975ac4ba36.sql",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/e5987e3c6f38.sql",
+    1
+   ],
+   [
+    "docs/bitrix24/INVENTARIO-SUBSTITUICAO.md",
+    1
    ],
    [
     "docs/resgate-bd-docker/README.md",
@@ -409577,22 +409605,6 @@
    ],
    [
     "src/components/__tests__/PontoCardsMotion.test.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/OrganogramaPage.test.tsx",
-    1
-   ],
-   [
-    ".github/workflows/ossf-scorecard.yml",
-    1
-   ],
-   [
-    ".github/workflows/security.yml",
-    1
-   ],
-   [
-    "infra/github/action-pins.json",
     1
    ]
   ]

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)",
+   "docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)",
    "fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)",
    "fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)",
-   "fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)",
-   "chore(deps): bump the radix-ui group with 19 updates (#1808)",
-   "chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)"
+   "fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (2755)",
-   "SQL (1706)",
-   "Markdown (456)",
+   "SQL (1709)",
+   "Markdown (457)",
    "JavaScript (316)",
    "Shell (71)",
    "JSON (64)",
@@ -1740,6 +1740,10 @@
   {
    "pasta": "docs/pendencias",
    "arquivos_md": 2
+  },
+  {
+   "pasta": "docs/bitrix24",
+   "arquivos_md": 1
   },
   {
    "pasta": "docs/contratos",
