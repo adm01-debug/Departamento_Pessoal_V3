@@ -180,6 +180,8 @@ export default defineConfig({
     // O resto do comando é idêntico ao servidor de 4173 de propósito: se a
     // porta 4174 apontasse para outro backend, o teste não provaria nada sobre
     // o portão do app real.
+    // Só roda onde há `env` (Linux/macOS). No Windows, use Docker/WSL ou
+    // `npm run test:e2e` sem o projeto `mfa-gate`.
     {
       command:
         'env -u VITE_E2E_BYPASS_MFA VITE_DEV_PORT=4174 VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 VITE_DESEMPENHO_MOCK=true VITE_PREMIACOES_MOCK=true npx vite --bypass-lock',
