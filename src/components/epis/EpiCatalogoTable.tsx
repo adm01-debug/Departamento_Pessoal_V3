@@ -1,4 +1,5 @@
 import type { Tables } from '@/integrations/supabase/types';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { format, parseISO } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -122,6 +123,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         )}
                         <Tooltip>
                           <TooltipTrigger asChild>
+
                             <Button
                               size="icon"
                               variant="ghost"
@@ -131,6 +133,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                             >
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
+
                           </TooltipTrigger>
                           <TooltipContent>Excluir EPI</TooltipContent>
                         </Tooltip>
@@ -201,6 +204,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
+
                     <Button
                       size="icon"
                       variant="ghost"
@@ -210,6 +214,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                     >
                       <Trash2 className="h-3.5 w-3.5 text-destructive" />
                     </Button>
+
                   </div>
                 </div>
               </motion.div>

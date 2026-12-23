@@ -38,6 +38,7 @@ import {
 import { cn } from '@/lib/utils';
 import { formatDate, formatDateTime } from '@/utils/format';
 import { toast } from 'sonner';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ESocialEventViewer } from '@/components/esocial/ESocialEventViewer';
 import type { ESocialEvento, ESocialConfig } from '@/services/esocialService';
 
@@ -169,7 +170,7 @@ export interface ESocialConfigTabProps {
   adicionarCertificado: (payload: AdicionarCertificadoPayload) => void;
   /** esocial-fi-0002: feedback de envio e acao de remover certificado. */
   enviandoCertificado?: boolean;
-  excluirCertificado?: (payload: { id: string }) => void;
+  excluirCertificado?: (payload: { id: string }) => void | Promise<void>;
   excluindoCertificado?: boolean;
 }
 
@@ -248,6 +249,7 @@ export function ESocialConfigTab({
                     </Button>
                   )}
                   {excluirCertificado && (
+
                     <Button
                       variant="ghost"
                       size="icon"
@@ -258,6 +260,7 @@ export function ESocialConfigTab({
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
+
                   )}
                 </div>
               </div>
