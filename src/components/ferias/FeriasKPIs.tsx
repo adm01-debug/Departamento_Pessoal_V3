@@ -67,7 +67,7 @@ const kpiConfig = [
 export function FeriasKPIs({ stats }: { stats: FeriasStats }) {
   return (
     <TooltipProvider>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {kpiConfig.map(({ key, label, icon: Icon, color, bgColor, tooltip }, i) => (
           <motion.div
             key={key}
@@ -95,7 +95,7 @@ export function FeriasKPIs({ stats }: { stats: FeriasStats }) {
                   </CardContent>
                 </Card>
               </TooltipTrigger>
-              <TooltipContent side="bottom" className="bg-popover/95 backdrop-blur-xs border-border">
+              <TooltipContent side="bottom" className="bg-popover/95 backdrop-blur-xs border-border/40">
                 <p className="text-xs font-body max-w-[180px]">{tooltip}</p>
               </TooltipContent>
             </Tooltip>
