@@ -52,7 +52,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       </div>
 
       {mobileSidebarOpen && (
-        <div className="fixed inset-0 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)}>
+        <div className="fixed inset-0 z-modal md:hidden" onClick={() => setMobileSidebarOpen(false)}>
           <div className="absolute inset-0 bg-black/50 backdrop-blur-xs" />
           <div className="absolute left-0 top-0 h-full w-64" onClick={(e) => e.stopPropagation()}>
             <MemoizedSidebar

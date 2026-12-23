@@ -6,6 +6,7 @@ export default {
     container: { center: true, padding: '2rem', screens: { '2xl': '1400px' } },
     extend: {
       padding: { page: 'var(--space-page)' },
+
       // Escala de texto colorido (etapa E043): `text-primary` pinta com a cor
       // legivel sobre fundo claro/escuro, sem mexer no `bg-primary` do botao.
       textColor: {
@@ -18,6 +19,7 @@ export default {
         streak: { DEFAULT: 'hsl(var(--streak-text))' },
         xp: { DEFAULT: 'hsl(var(--xp-text))' },
       },
+
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'sans-serif'],
         body: ['"Outfit"', 'sans-serif'],
