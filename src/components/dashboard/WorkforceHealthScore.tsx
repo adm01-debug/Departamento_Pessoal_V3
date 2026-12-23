@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { cn } from '@/lib/utils';
-import { Shield, ChevronRight } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 
@@ -138,7 +138,7 @@ export function WorkforceHealthScore({
   // anel bem menor: divide a coluna com o Resumo Operacional (ver
   // `SaudeResumoCard`), então precisa de bem menos altura que o `compact`
   // original (que ocupava a coluna inteira sozinho).
-  const size = bare ? 76 : isCompact ? 140 : 160;
+  const size = bare ? 76 : isCompact ? 140 : 120;
   const strokeWidth = bare ? 7 : isCompact ? 11 : 12;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -230,19 +230,19 @@ export function WorkforceHealthScore({
           </p>
         )}
 
-        {/* Metric breakdown — coluna única no modo compacto: a grade de 2
-            colunas dividia a largura já estreita da coluna de detalhes
-            pela metade, cortando rótulos como "Absenteísmo" em "A...". */}
+        {/* Metric breakdown em coluna ?nica sempre: a grade de 2 colunas cortava
+            r?tulos como "Absente?smo" em "A..." a 1366 px e at? a 1920. */}
         {!bare && (
-          <div className={cn('grid gap-2.5', isCompact ? 'grid-cols-1' : 'grid-cols-2')}>
+          <div className="grid grid-cols-1 gap-1">
             {metrics.map((m, i) => (
               <motion.button
                 key={m.label}
+                title={m.label}
                 initial={{ opacity: 0, y: 5 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.8 + i * 0.1 }}
                 onClick={() => navigate(m.route)}
-                className="flex items-center gap-2 p-2.5 rounded-lg hover:bg-accent/50 transition-colors text-left group"
+                className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-accent/50 transition-colors text-left group"
               >
                 <span className={cn('text-[10px] font-medium px-1.5 py-0.5 rounded', statusColors[m.status])}>
                   {m.label === 'Cadastros'
@@ -256,7 +256,6 @@ export function WorkforceHealthScore({
                         : `${m.value.toFixed(1)}%`}
                 </span>
                 <span className="text-caption text-muted-foreground font-body flex-1 truncate">{m.label}</span>
-                <ChevronRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
               </motion.button>
             ))}
           </div>
