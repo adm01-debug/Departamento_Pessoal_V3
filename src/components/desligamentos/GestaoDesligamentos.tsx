@@ -407,9 +407,11 @@ function TabelaDesligamentos({
                 <TableCell className="py-2.5 text-right text-sm font-body font-medium tabular-nums">
                   {d.valor_liquido ? formatCurrencyBRL(d.valor_liquido) : '—'}
                 </TableCell>
-                <TableCell className="hidden max-w-[200px] truncate py-2.5 text-xs text-muted-foreground 2xl:table-cell">
+                <TableCell
+                  className="hidden max-w-[200px] truncate py-2.5 text-xs text-muted-foreground 2xl:table-cell"
                   title={d.motivo || undefined}
-                  {d.motivo || '—'}
+                >
+                  {d.motivo || '?'}
                 </TableCell>
                 <TableCell className="py-2.5 text-right" onClick={(e) => e.stopPropagation()}>
                   <AcoesDropdown d={d} {...acoes} />
