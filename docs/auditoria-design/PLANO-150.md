@@ -565,7 +565,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "flex justify-end gap-1" src/pages/MovimentacoesPage.tsx` retorna 2 (hoje não retorna nada) e `rg -n "w-24 text-right" src/pages/MovimentacoesPage.tsx` retorna 0 linhas (hoje 2). Em 1366x768 e 1920, nas duas abas, lápis e lixeira ficam na mesma linha e cada registro com texto em uma linha mede até 52 px. Em 375 os botões também ficam lado a lado e só a tabela rola.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E030 — Corrigir a grade que estoura as telas de brindes no celular
 
