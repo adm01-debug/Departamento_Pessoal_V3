@@ -323,14 +323,7 @@ export default function FeriasPage() {
           </div>
         }
       >
-        <div className="grid lg:grid-cols-4 gap-6 mb-8">
-          <div className="lg:col-span-3">
-            <FeriasKPIs stats={stats} />
-          </div>
-          <div className="lg:col-span-1">
-            <FeriasInsights stats={stats} />
-          </div>
-        </div>
+        <FeriasKPIs stats={stats} />
 
         <Tabs defaultValue="dashboard" className="space-y-6">
           <TabsList className="bg-muted/50 p-1 rounded-xl">
@@ -525,6 +518,8 @@ export default function FeriasPage() {
             <FeriasColetivasTab />
           </TabsContent>
         </Tabs>
+
+        <FeriasInsights stats={stats} />
       </PageLayout>
     </>
   );
