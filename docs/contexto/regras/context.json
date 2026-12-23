@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7f7b80b6c0f8a60392f3c561a88356f961b4672f",
+  "sha": "493c050e33233ff8ede3b72d77b858862794b130",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-23 05:13 UTC",
+  "generated_at": "2026-12-23 07:14 UTC",
   "files_total": 5522,
   "code_files": 4786,
   "code_lines": 701027
@@ -409186,10 +409186,20 @@
   }
  },
  "git": {
-  "sha": "7f7b80b6c0f8a60392f3c561a88356f961b4672f",
+  "sha": "493c050e33233ff8ede3b72d77b858862794b130",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "493c050",
+    "date": "2026-12-23",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#1862)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "7f7b80b",
     "date": "2026-12-23",
@@ -409516,16 +409526,6 @@
      "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.sql",
      "supabase/migrations/20261220170000_fix_chave_evento_colaborador_atualizado.verify.sql"
     ]
-   },
-   {
-    "sha": "47678df",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix: testes de FGTS Digital e Saúde do Sistema com relógio fixo (#1799)",
-    "files": [
-     "src/components/seguranca/__tests__/SaudeSistemaPanel.test.tsx",
-     "src/pages/__tests__/ObrigacoesFiscaisPage.fgtsDigital.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -409544,6 +409544,14 @@
    [
     "docs/qa/05-PROGRESSO.md",
     3
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    2
+   ],
+   [
+    "graphify-out/manifest.json",
+    2
    ],
    [
     "e2e/authenticated/colaborador-trabalho-timeline.spec.ts",
@@ -409599,14 +409607,6 @@
    ],
    [
     "scripts/tests/migrations-resgate-audit-triggers.sh",
-    1
-   ],
-   [
-    "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261222153000_rls_audit_delete_triggers_tenants.verify.sql",
     1
    ]
   ]

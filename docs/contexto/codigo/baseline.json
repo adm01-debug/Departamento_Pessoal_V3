@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f7b80b6c0f8a60392f3c561a88356f961b4672f",
+  "commit": "493c050e33233ff8ede3b72d77b858862794b130",
   "branch": "main",
-  "data_commit": "2026-12-23T05:05:19Z",
+  "data_commit": "2026-12-23T06:41:42Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "493c050",
+    "data": "2026-12-23",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1862)"
+   },
    {
     "sha": "7f7b80b",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "b65d77b",
     "data": "2026-12-21",
     "assunto": "chore(deps): bump the minor-patch group with 11 updates (#1811)"
-   },
-   {
-    "sha": "e808e99",
-    "data": "2026-12-21",
-    "assunto": "chore(deps): bump the minor-patch group across 1 directory with 6 updates (#1658)"
    }
   ],
-  "arquivos_mudados_7d": 411,
+  "arquivos_mudados_7d": 408,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },
