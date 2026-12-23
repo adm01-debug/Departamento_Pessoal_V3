@@ -142,7 +142,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '/70/70|destructive-glow|warning-glow' src -g '!**/__tests__/**'` = 0 (hoje 7). Em /ponto, a 1366x768, nos temas claro e escuro, o botão Saída fica vermelho até a borda direita e o texto tem contraste de 4,5:1 ou mais (calculado: 4,80 no claro e 7,27 no escuro). Em /faltas e /passivo-trabalhista, o ícone do título aparece sobre fundo vermelho inteiro.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E005 — Tornar legível o texto dos avisos sobre fundo claro de sucesso, alerta e informação
 
