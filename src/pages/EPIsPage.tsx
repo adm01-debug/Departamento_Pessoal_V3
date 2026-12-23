@@ -380,7 +380,7 @@ export default function EPIsPage() {
                 ) : (
                   <EpiCatalogoTable
                     data={filteredEpis}
-                    onExcluir={(id) => excluirEpi.mutate(id)}
+                    onExcluir={(id) => excluirEpi.mutateAsync(id).catch(() => undefined)}
                     onEditar={abrirEdicaoEpi}
                   />
                 )}
