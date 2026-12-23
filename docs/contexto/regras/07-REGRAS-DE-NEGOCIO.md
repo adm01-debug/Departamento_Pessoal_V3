@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `da34019bae` · branch `main` · 2026-12-23 15:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de7406d590` · branch `main` · 2026-12-23 20:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6232,7 +6232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (13138 testes em 1158 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13144 testes em 1159 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6536,7 +6536,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/feriasPDF.test.ts` | 13 | feriasPDF.gerarRecibo · creates a jsPDF document · saves the PDF file · includes colaborador name in text calls … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 13 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
 | `supabase/functions/_shared/circuitBreaker.test.ts` | 13 | circuito comeca fechado e permanece fechado sob sucesso · abre no limiar de falhas e recusa chamadas enquanto aberto · falha isolada nao abre o circuito (acumulado zera no primeiro sucesso) · apos resetTimeoutMs libera uma sonda (HALF_OPEN) … |
-| … +858 linhas — lista completa em `context.json` | | |
+| … +859 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

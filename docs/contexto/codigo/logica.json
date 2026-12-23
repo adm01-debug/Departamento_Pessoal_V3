@@ -1363,7 +1363,7 @@
     "truncate"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 65,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1416,7 +1416,7 @@
     "components/workflows",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

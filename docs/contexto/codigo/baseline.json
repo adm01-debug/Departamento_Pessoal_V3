@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "da34019bae70465741f60f391277441096ff36ed",
+  "commit": "de7406d5905d1bcb92c93ae6c17b9b4722117904",
   "branch": "main",
-  "data_commit": "2026-12-23T12:00:29-03:00",
+  "data_commit": "2026-12-23T17:02:14-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "de7406d",
+    "data": "2026-12-23",
+    "assunto": "fix(design): cn() deixa de apagar tamanho de texto e sombra do sistema (E042) (#1866)"
+   },
    {
     "sha": "da34019",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "fa50a82",
     "data": "2026-12-21",
     "assunto": "fix(edge): remove entrada duplicada de admin_list_pii_alerts (#1814)"
-   },
-   {
-    "sha": "41de08a",
-    "data": "2026-12-21",
-    "assunto": "fix(faixas): ano e limite nos tipos do banco e cache por exercicio (resgate #1731) (#1813)"
    }
   ],
-  "arquivos_mudados_7d": 413,
+  "arquivos_mudados_7d": 415,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "src/components/dashboard",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "package.json",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/calcular-folha/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": ".github/workflows/notifica-falha-main.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/ruleset-sync.yml",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5505,
-  "arquivos_codigo": 3079,
-  "linhas_codigo": 590826,
+  "arquivos_total": 5506,
+  "arquivos_codigo": 3080,
+  "linhas_codigo": 590885,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 454,
   "migrations": 1626,
   "cron_jobs": 45,
-  "testes": 1208,
+  "testes": 1209,
   "workflows": 23,
   "scripts": 306,
   "docs_md": 462
@@ -1351,8 +1351,8 @@
    "linhas": 28328
   },
   "src/lib": {
-   "arquivos": 49,
-   "linhas": 4785
+   "arquivos": 50,
+   "linhas": 4844
   },
   "src/main.tsx": {
    "arquivos": 1,

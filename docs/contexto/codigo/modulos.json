@@ -10280,7 +10280,7 @@
    "modulo": "lib",
    "arquivos": 29,
    "testes": 2,
-   "linhas": 2780,
+   "linhas": 2811,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10405,7 +10405,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 18,
+   "testes": 19,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

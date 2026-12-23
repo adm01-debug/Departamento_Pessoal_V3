@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1208,
+ "total": 1209,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1158
+  "unit": 1159
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 984
+   "arquivos": 985
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7551,6 +7551,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/__tests__/utils.cn.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [
+    "src/lib/utils.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/utils.test.ts",
    "tipo": "unit",
    "linhas": 105,
@@ -11964,7 +11973,7 @@
   "src/lib/supabaseResult.ts": 1,
   "src/lib/tracedService.ts": 1,
   "src/lib/useTracing.ts": 1,
-  "src/lib/utils.ts": 1,
+  "src/lib/utils.ts": 2,
   "src/lib/zappWeb.ts": 1,
   "src/mocks/gestaoMock/dados.ts": 1,
   "src/mocks/gestaoMock/gate.ts": 1,
