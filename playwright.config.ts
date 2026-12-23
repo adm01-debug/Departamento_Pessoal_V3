@@ -77,6 +77,11 @@ export default defineConfig({
     },
     // 3) Specs autenticadas (reusam storageState admin)
     {
+      name: 'prova-bypass',
+      testDir: './e2e/_prova',
+      use: { ...devices['Desktop Chrome'], baseURL: localE2EUrl, storageState: undefined },
+    },
+    {
       name: 'authenticated',
       // `mfa-gate.spec.ts` roda no projeto `mfa-gate` (servidor sem o bypass).
       testIgnore: /authenticated\/mfa-gate\.spec\.ts/,
