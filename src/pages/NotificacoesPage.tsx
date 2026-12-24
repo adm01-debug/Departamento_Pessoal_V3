@@ -352,14 +352,14 @@ export default function NotificacoesPage() {
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
                                 <p className="font-body font-medium text-sm">{n.titulo}</p>
-                                <Badge variant="outline" className="text-[10px]">
+                                <Badge variant="outline" className="text-badge">
                                   {tipoLabels[n.tipo] || n.tipo}
                                 </Badge>
                               </div>
                               {n.mensagem && (
                                 <p className="text-muted-foreground font-body text-xs mt-0.5">{n.mensagem}</p>
                               )}
-                              <p className="text-muted-foreground/60 font-body text-[11px] mt-1">
+                              <p className="text-muted-foreground/60 font-body text-caption mt-1">
                                 {new Date(n.created_at).toLocaleString('pt-BR')}
                               </p>
                             </div>

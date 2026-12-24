@@ -561,7 +561,7 @@ export function CommandPalette({
     if (items.length === 0) return null;
     return (
       <>
-        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 py-2 font-body">
+        <p className="text-overline text-muted-foreground px-3 py-2 font-body">
           {title}
           <span className="ml-1.5 text-muted-foreground/40">{items.length}</span>
         </p>
@@ -604,7 +604,7 @@ export function CommandPalette({
                   </div>
                 )}
                 {item.shortcut && (
-                  <kbd className="h-5 min-w-[20px] inline-flex items-center justify-center rounded border border-border/50 bg-muted px-1.5 text-[10px] font-mono text-muted-foreground">
+                  <kbd className="h-5 min-w-[20px] inline-flex items-center justify-center rounded border border-border/50 bg-muted px-1.5 text-caption font-mono text-muted-foreground">
                     {item.shortcut}
                   </kbd>
                 )}
@@ -636,7 +636,7 @@ export function CommandPalette({
             placeholder="Buscar por nome, CPF, CNPJ, páginas..."
             className="flex-1 h-14 bg-transparent border-none outline-hidden text-base font-body placeholder:text-muted-foreground/50"
           />
-          <kbd className="hidden sm:inline-flex h-6 items-center rounded border border-border/50 bg-muted px-2 text-[11px] font-mono text-muted-foreground">
+          <kbd className="hidden sm:inline-flex h-6 items-center rounded border border-border/50 bg-muted px-2 text-caption font-mono text-muted-foreground">
             ESC
           </kbd>
         </div>
@@ -646,7 +646,7 @@ export function CommandPalette({
           <AnimatePresence mode="wait">
             {allItems.length === 0 && !query ? (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 py-4">
-                <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider px-3 font-body">
+                <p className="text-overline text-muted-foreground px-3 font-body">
                   Buscas Recentes
                 </p>
                 {getRecentSearches().length > 0 ? (
@@ -696,15 +696,15 @@ export function CommandPalette({
 
         {/* Footer */}
         <div className="flex items-center justify-between px-4 py-2.5 border-t border-border/30 bg-muted/30">
-          <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-body">
+          <div className="flex items-center gap-3 text-caption text-muted-foreground font-body">
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded border border-border/50 bg-muted text-[10px]">↑↓</kbd> navegar
+              <kbd className="px-1 py-0.5 rounded border border-border/50 bg-muted text-caption">↑↓</kbd> navegar
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1 py-0.5 rounded border border-border/50 bg-muted text-[10px]">↵</kbd> selecionar
+              <kbd className="px-1 py-0.5 rounded border border-border/50 bg-muted text-caption">↵</kbd> selecionar
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-caption text-muted-foreground">
             <Zap className="h-3 w-3 text-primary" />
             <span className="font-body">Busca Inteligente</span>
           </div>

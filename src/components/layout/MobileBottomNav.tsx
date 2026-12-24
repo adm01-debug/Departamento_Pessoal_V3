@@ -41,7 +41,7 @@ export function MobileBottomNav() {
                     <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow shadow-glow-sm -mt-6 mb-1 text-primary-foreground transform active:scale-90 transition-transform">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <span className="text-[10px] font-body font-medium text-primary">{label}</span>
+                    <span className="text-caption font-body font-medium text-primary truncate max-w-full">{label}</span>
                   </button>
                 );
               }
@@ -66,7 +66,7 @@ export function MobileBottomNav() {
                     />
                   )}
                   <Icon className={cn('h-5 w-5 transition-transform', isActive && 'scale-110')} aria-hidden="true" />
-                  <span className="text-[10px] font-body font-medium">{label}</span>
+                  <span className="text-caption font-body font-medium truncate max-w-full">{label}</span>
                 </Link>
               );
             })}
