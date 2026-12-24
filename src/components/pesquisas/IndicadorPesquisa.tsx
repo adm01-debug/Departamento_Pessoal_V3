@@ -3,7 +3,7 @@
  * PESQUISAS DE CLIMA & eNPS — INDICADOR DA FAIXA DE MÉTRICAS.
  *
  * Anatomia herdada dos KPI Cards do Dashboard Executivo (a referência):
- * `<CardContent className="flex h-full items-center gap-2.5 p-3">` + ícone
+ * `<CardContent className="flex h-full items-center gap-2.5">` + ícone
  * `h-9 w-9 rounded-full` (`h-4 w-4` dentro). O card aqui é um GRID de duas
  * linhas e três colunas, porque a variação não mora mais embaixo do número:
  *

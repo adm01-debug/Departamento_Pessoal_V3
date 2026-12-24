@@ -115,7 +115,7 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
   if (!entradaConcluida || isLoading || !dados || total === 0) {
     return (
       <TipoVinculoCardShell slotCascata={slotCascata} aoConcluirEntrada={aoConcluirEntrada}>
-        <CardContent className="p-3 pt-1 flex items-center gap-3">
+        <CardContent className="p-4 pt-1 flex items-center gap-3">
           <div
             aria-hidden
             className="h-[104px] w-[104px] shrink-0 rounded-full border-[13px] border-muted/40 animate-pulse"
@@ -134,7 +134,7 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
   // → montagem = arco do zero + cascata da legenda a partir de 0 ms.
   return (
     <TipoVinculoCardShell slotCascata={slotCascata} aoConcluirEntrada={aoConcluirEntrada}>
-      <CardContent className="p-3 pt-1 flex items-center gap-3">
+      <CardContent className="p-4 pt-1 flex items-center gap-3">
         <DonutChart
           segments={dados.map((v, i) => ({
             label: v.nome,

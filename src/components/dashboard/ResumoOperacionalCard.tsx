@@ -135,7 +135,7 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
       {/* Divisória de cabeçalho — mesma barrinha arredondada da cruz abaixo,
           separando o bloco título/subtítulo da área de dados. */}
       <div className="mx-3 mb-2 h-1 shrink-0 rounded-full bg-border/60" />
-      <CardContent className="flex min-h-0 flex-1 flex-col p-3 pt-0">{grid}</CardContent>
+      <CardContent className="flex min-h-0 flex-1 flex-col p-4 pt-0">{grid}</CardContent>
     </Card>
   );
 }
