@@ -13,12 +13,12 @@ import {
   Cell,
   Legend,
 } from 'recharts';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { TrendingUp, Users, PieChart as PieIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
   competenciaAnterior,
   competenciaParaBanco,
   criarDadosComposicao,
