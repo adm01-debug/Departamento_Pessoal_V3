@@ -26,7 +26,9 @@ Object.defineProperty(window, 'location', {
 });
 
 describe('authService.forgotPassword', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('returns success when supabase auth succeeds', async () => {
     mockResetPasswordForEmail.mockResolvedValue({ error: null });
@@ -34,7 +36,7 @@ describe('authService.forgotPassword', () => {
     expect(result).toMatchObject({ success: true });
     expect(mockResetPasswordForEmail).toHaveBeenCalledWith(
       'test@example.com',
-      expect.objectContaining({ redirectTo: expect.stringContaining('/auth/callback') }),
+      expect.objectContaining({ redirectTo: expect.stringContaining('/auth/callback') })
     );
   });
 
@@ -50,7 +52,9 @@ describe('authService.forgotPassword', () => {
 });
 
 describe('authService.resetPassword', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('returns success when password update succeeds', async () => {
     mockUpdateUser.mockResolvedValue({ error: null });
@@ -71,7 +75,9 @@ describe('authService.resetPassword', () => {
 });
 
 describe('authService.getSession', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('returns session when supabase auth returns session', async () => {
     const session = { user: { id: 'u1' }, access_token: 'tok' };

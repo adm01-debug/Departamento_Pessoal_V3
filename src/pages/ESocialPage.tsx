@@ -259,11 +259,7 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button

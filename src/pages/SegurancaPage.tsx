@@ -184,9 +184,7 @@ export default function SegurancaPage() {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="p-1 border border-border/20 overflow-x-auto">
-            <TabsTrigger value="overview" >
-              Visão Geral
-            </TabsTrigger>
+            <TabsTrigger value="overview">Visão Geral</TabsTrigger>
             <TabsTrigger value="alerts" className="gap-2">
               Alertas
               {alerts?.filter((a) => !a.resolved).length ? (
@@ -195,18 +193,10 @@ export default function SegurancaPage() {
                 </Badge>
               ) : null}
             </TabsTrigger>
-            <TabsTrigger value="logins" >
-              Tentativas de Login
-            </TabsTrigger>
-            <TabsTrigger value="firewall" >
-              Firewall (IPs)
-            </TabsTrigger>
-            <TabsTrigger value="geo" >
-              Geo-Firewall
-            </TabsTrigger>
-            <TabsTrigger value="policies" >
-              Políticas RLS e Selos
-            </TabsTrigger>
+            <TabsTrigger value="logins">Tentativas de Login</TabsTrigger>
+            <TabsTrigger value="firewall">Firewall (IPs)</TabsTrigger>
+            <TabsTrigger value="geo">Geo-Firewall</TabsTrigger>
+            <TabsTrigger value="policies">Políticas RLS e Selos</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview">
