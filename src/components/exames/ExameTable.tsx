@@ -75,7 +75,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary via-accent to-primary/50" />
-      <CardContent className="pt-4 px-0">
+      <CardContent className="p-4 px-0">
         <TooltipProvider>
           {/* Desktop */}
           <div className="hidden md:block">

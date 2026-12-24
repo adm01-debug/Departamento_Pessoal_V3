@@ -209,7 +209,7 @@ export default function FaltasPage() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
             <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="pt-4 text-center">
+              <CardContent className="p-4 text-center">
                 <p className="text-2xl font-display font-bold">{stats.total}</p>
                 <p className="text-sm text-muted-foreground font-body">Total</p>
               </CardContent>
@@ -217,7 +217,7 @@ export default function FaltasPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
             <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="pt-4 text-center">
+              <CardContent className="p-4 text-center">
                 <p className="text-2xl font-display font-bold text-success">{stats.justificadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Justificadas</p>
               </CardContent>
@@ -225,7 +225,7 @@ export default function FaltasPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
             <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="pt-4 text-center">
+              <CardContent className="p-4 text-center">
                 <p className="text-2xl font-display font-bold text-destructive">{stats.injustificadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Injustificadas</p>
               </CardContent>
@@ -233,7 +233,7 @@ export default function FaltasPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
             <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="pt-4 text-center">
+              <CardContent className="p-4 text-center">
                 <p className="text-2xl font-display font-bold text-warning">{stats.pendentes}</p>
                 <p className="text-sm text-muted-foreground font-body">Pendentes</p>
               </CardContent>
@@ -241,7 +241,7 @@ export default function FaltasPage() {
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
             <Card className="border border-border/30 shadow-elevated rounded-2xl">
-              <CardContent className="pt-4 text-center">
+              <CardContent className="p-4 text-center">
                 <p className="text-2xl font-display font-bold text-info">{stats.descontadas}</p>
                 <p className="text-sm text-muted-foreground font-body">Descontadas</p>
               </CardContent>

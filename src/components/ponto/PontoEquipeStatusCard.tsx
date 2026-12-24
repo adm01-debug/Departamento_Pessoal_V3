@@ -156,7 +156,7 @@ export function PontoEquipeStatusCard({
       className="h-full"
     >
       <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
-        <CardContent className="@container p-3 flex flex-1 flex-col gap-1.5">
+        <CardContent className="@container flex flex-1 flex-col gap-1.5">
           {/* Cabeçalho: ícone do módulo, título e o selo do recorte (hoje). */}
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-info/15 text-info">

@@ -146,7 +146,7 @@ function KpiResultado({
   const cores = TONS[tom];
   return (
     <MotionCard {...entradaCard(indice)} className={SUBCARD_INTERNO}>
-      <CardContent className="flex items-center gap-2.5 p-3">
+      <CardContent className="flex items-center gap-2.5">
         {/* Ícone de destaque do KPI: 26px direto no fundo do card, na cor do tom
             (verde · vermelho · primary) — sem o chip quadrado que existia. */}
         <Icone className={cn('h-[26px] w-[26px] shrink-0', cores.texto)} />
@@ -283,7 +283,7 @@ function PainelAguardando() {
       // tracejado gigante com o miolo flutuando.
       className="overflow-hidden rounded-2xl border-dashed border-border/50 bg-card/60"
     >
-      <CardContent className="p-5">
+      <CardContent className="">
         <div className="flex flex-col items-center text-center">
           {/* O estado de aguardo não tem cabeçalho: o ícone é a ilustração do
               placeholder e segue a mesma regra — sem o quadrado de 56px, 36px
@@ -387,7 +387,7 @@ export function ResultadoRescisao({
       {/* `flex-1`: o conteúdo ocupa TODA a altura restante do painel esticado.
           Cabeçalho, KPIs, líquido e botões têm altura natural; quem absorve a
           sobra é a `Tabs` (abaixo), que também é `flex-1`. */}
-      <CardContent className="flex flex-1 flex-col gap-4 p-5">
+      <CardContent className="flex flex-1 flex-col gap-4">
         {/* ── KPIs superiores ──────────────────────────────────────────── */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <KpiResultado

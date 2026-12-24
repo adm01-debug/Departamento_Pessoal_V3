@@ -26,7 +26,7 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
         <motion.div key={label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
           <Card className="border-border/30 rounded-2xl overflow-hidden">
             <div className={cn("h-[2px] bg-gradient-to-r", gradient)} />
-            <CardContent className="p-3 flex items-center gap-3">
+            <CardContent className="flex items-center gap-3">
               <div className={cn("p-2 rounded-xl bg-gradient-to-br", gradient)}><Icon className="h-4 w-4 text-primary-foreground" /></div>
               <div><p className="text-lg font-bold font-display">{value}</p><p className="text-[10px] text-muted-foreground font-body">{label}</p></div>
             </CardContent>

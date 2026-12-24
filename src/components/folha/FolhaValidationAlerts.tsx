@@ -115,7 +115,7 @@ export function FolhaValidationAlerts({
           </div>
         </div>
       </CardHeader>
-      <CardContent className="pt-4">
+      <CardContent className="p-4">
         <div className="space-y-3">
           {alerts.map((a, i) => (
             <motion.div

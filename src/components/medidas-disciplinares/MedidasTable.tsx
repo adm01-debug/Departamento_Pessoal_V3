@@ -93,7 +93,7 @@ export function MedidasTable({
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-destructive via-warning to-primary" />
-      <CardContent className="pt-4 px-0">
+      <CardContent className="p-4 px-0">
         <TooltipProvider>
           {/* Desktop Table */}
           <div className="hidden md:block">

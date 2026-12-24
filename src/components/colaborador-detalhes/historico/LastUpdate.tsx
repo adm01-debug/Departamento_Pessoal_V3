@@ -23,7 +23,7 @@ export function LastUpdate({ latestEvent }: LastUpdateProps) {
   if (!latestEvent) {
     return (
       <Card className="rounded-xl border-border/30">
-        <CardHeader className="pt-4 pb-1.5">
+        <CardHeader className="p-4 pb-1.5">
           <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
             <Clock className="h-5 w-5 text-primary" /> Última atualização
           </CardTitle>
@@ -40,7 +40,7 @@ export function LastUpdate({ latestEvent }: LastUpdateProps) {
 
   return (
     <Card className="rounded-xl border-border/30">
-      <CardHeader className="pt-4 pb-1.5">
+      <CardHeader className="p-4 pb-1.5">
         <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
           <Clock className="h-5 w-5 text-primary" /> Última atualização
         </CardTitle>

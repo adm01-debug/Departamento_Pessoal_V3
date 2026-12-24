@@ -144,7 +144,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
   return (
     <motion.div custom={11} variants={cardVariants} initial="hidden" animate="visible" className="h-full">
       <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
-        <CardContent className="p-3 pb-0 flex flex-1 flex-col gap-1.5">
+        <CardContent className="pb-0 flex flex-1 flex-col gap-1.5">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-warning/15 text-warning">
               <MapPin className="h-3.5 w-3.5" />

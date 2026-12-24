@@ -137,7 +137,7 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
             { icon: Target, label: 'Taxa %', value: `${stats.taxa.toFixed(0)}%`, color: 'text-info', bg: 'bg-info/10' },
           ].map(({ icon: Icon, label, value, color, bg }) => (
             <Card key={label} className="border border-border/30 shadow-xs rounded-xl overflow-hidden">
-              <CardContent className="p-3">
+              <CardContent className="">
                 <div className="flex items-center gap-2">
                   <div className={`p-2 rounded-lg ${bg}`}>
                     <Icon className={`h-4 w-4 ${color}`} />

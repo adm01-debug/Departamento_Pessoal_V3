@@ -410,7 +410,7 @@ export function MetabaseEmbed({
       {/* Erro */}
       {error && (
         <Card className="border-red-500/20 bg-red-500/5">
-          <CardContent className="p-3 flex items-start gap-3">
+          <CardContent className="flex items-start gap-3">
             <AlertCircle className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-red-500">Erro ao carregar dashboard</p>

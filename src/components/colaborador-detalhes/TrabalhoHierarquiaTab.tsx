@@ -497,7 +497,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
           variants={cardVariants}
           className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated"
         >
-          <CardContent className="pt-4 px-5 pb-5">
+          <CardContent className="p-4">
             <CabecalhoCard
               icon={Network}
               titulo="Hierarquia"
@@ -663,7 +663,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
           variants={cardVariants}
           className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated"
         >
-          <CardContent className="pt-4 px-5 pb-5">
+          <CardContent className="p-4">
             <CabecalhoCard
               icon={Briefcase}
               titulo="Vínculo & Alocação"
@@ -711,7 +711,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
         variants={cardVariants}
         className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated"
       >
-        <CardContent className="pt-4 px-5 pb-5">
+        <CardContent className="p-4">
           <div className="flex items-start justify-between gap-3 mb-5">
             <div>
               <div className="flex items-center gap-2 font-display font-medium text-sm">

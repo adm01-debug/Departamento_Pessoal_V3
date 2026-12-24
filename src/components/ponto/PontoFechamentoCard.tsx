@@ -105,7 +105,7 @@ export function PontoFechamentoCard({
       className="h-full"
     >
       <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
-        <CardContent className="p-3 flex flex-1 flex-col justify-between">
+        <CardContent className="flex flex-1 flex-col justify-between">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-success/15 text-success">
               <FileCheck2 className="h-3.5 w-3.5" />

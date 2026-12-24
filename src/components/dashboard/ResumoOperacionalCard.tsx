@@ -121,7 +121,7 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
 
   return (
     <Card className="flex h-[280px] flex-col overflow-hidden border border-border/60 rounded-xl">
-      <CardHeader className="p-3 pb-2 space-y-0">
+      <CardHeader className="p-4 pb-2 space-y-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
             <ClipboardList className="h-4 w-4" />
@@ -135,7 +135,7 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
       {/* Divisória de cabeçalho — mesma barrinha arredondada da cruz abaixo,
           separando o bloco título/subtítulo da área de dados. */}
       <div className="mx-3 mb-2 h-1 shrink-0 rounded-full bg-border/60" />
-      <CardContent className="flex min-h-0 flex-1 flex-col p-3 pt-0">{grid}</CardContent>
+      <CardContent className="flex min-h-0 flex-1 flex-col p-4 pt-0">{grid}</CardContent>
     </Card>
   );
 }

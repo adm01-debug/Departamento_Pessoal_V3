@@ -101,7 +101,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
   // gráfico com muito espaço morto acima/abaixo da linha de dados.
   return (
     <Card className="flex h-[250px] flex-col overflow-hidden border border-border/60 rounded-xl">
-      <CardHeader className="flex flex-row items-start justify-between gap-3 p-3 pb-1.5 space-y-0">
+      <CardHeader className="flex flex-row items-start justify-between gap-3 p-4 pb-1.5 space-y-0">
         <div className="min-w-0">
           {/* `text-base` (não `.text-heading`): `CardTitle` já injeta `text-2xl`
               na própria base (`cn()`), e uma classe customizada nossa perde
@@ -128,7 +128,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
         </Badge>
       </CardHeader>
 
-      <CardContent className="grid min-h-0 flex-1 grid-cols-1 gap-3 p-3 pt-0 xl:grid-cols-[minmax(0,1fr)_150px]">
+      <CardContent className="grid min-h-0 flex-1 grid-cols-1 gap-3 p-4 pt-0 xl:grid-cols-[minmax(0,1fr)_150px]">
         <div className="flex min-h-0 min-w-0 flex-col">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-overline text-muted-foreground normal-case tracking-normal">
             <span className="flex items-center gap-1.5">
