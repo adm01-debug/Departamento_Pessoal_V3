@@ -436,7 +436,7 @@ describe('horasExtrasComum — controles do cabeçalho da seção', () => {
       expect(classe).toContain('h-8'); // 32 px no desktop, 40 px no toque
       expect(classe).toContain('px-[11px]'); // 13,75 px renderizados
       expect(classe).toContain('rounded-[9px]');
-      expect(classe).toContain('text-[11px]'); // 13,75 px — a fonte dos filtros
+      expect(classe).toContain('text-control'); // 13,75 px — a fonte dos filtros
     }
   });
 

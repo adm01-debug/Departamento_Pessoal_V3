@@ -197,6 +197,7 @@ const POR_PAGINA_PADRAO = 8;
  */
 const CLASSE_CABECALHO =
   "sticky top-0 z-sticky h-[28px] whitespace-nowrap bg-card px-[8px] text-[9.5px] font-semibold uppercase tracking-wide text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border/40 after:content-['']";
+  "sticky top-0 z-[1] h-[28px] whitespace-nowrap bg-card px-[8px] text-overline text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border/40 after:content-['']";
 
 /**
  * COLAPSO DE COLUNA — sem tirar a célula da GRADE.
@@ -235,8 +236,8 @@ const CLASSE_CELULA = 'px-[8px] py-[6px]';
  * Geometria da busca e do seletor de ordem — a MESMA altura do `ColoredFilterChip`
  * (32 px de classe = 40 px renderizados), então a faixa fica numa régua só.
  */
-const CLASSE_BUSCA = 'h-[32px] rounded-[8px] bg-secondary/40 pl-[32px] pr-[10px] text-[11.5px]';
-const CLASSE_ORDEM = 'h-[32px] rounded-[8px] bg-secondary/40 px-[10px] text-[11.5px]';
+const CLASSE_BUSCA = 'h-[32px] rounded-[8px] bg-secondary/40 pl-[32px] pr-[10px] text-control';
+const CLASSE_ORDEM = 'h-[32px] rounded-[8px] bg-secondary/40 px-[10px] text-control';
 
 /**
  * CHIPS DE TIPO — o `ColoredFilterChip` do Design System (Gestão de Desempenho /
@@ -486,13 +487,13 @@ export function ExtratoBancoHoras({
                 >
                   Extrato do banco de horas
                 </h2>
-                <p className="truncate text-[10.5px] leading-snug text-muted-foreground">
+                <p className="truncate text-caption leading-snug text-muted-foreground">
                   Créditos e débitos lançados no período.
                 </p>
               </div>
             </div>
             <p
-              className="shrink-0 text-[10.5px] font-medium tabular-nums text-muted-foreground"
+              className="shrink-0 text-body text-numeric font-medium tabular-nums text-muted-foreground"
               aria-live="polite"
               title="Lançamentos visíveis com os filtros atuais e total carregado"
             >
@@ -502,7 +503,7 @@ export function ExtratoBancoHoras({
 
           {/* ── FAIXA 2: área da tabela (`flex-1 min-h-0`: é a que cresce) ─── */}
           {isLoading ? (
-            <p className="grid min-h-0 flex-1 place-items-center px-[14px] py-[18px] text-[11px] text-muted-foreground">
+            <p className="grid min-h-0 flex-1 place-items-center px-[14px] py-[18px] text-caption text-muted-foreground">
               Carregando lançamentos…
             </p>
           ) : listaVazia ? (
@@ -617,7 +618,7 @@ export function ExtratoBancoHoras({
                                 name={nome}
                                 imageUrl={registro.colaborador?.foto_url ?? undefined}
                                 size="sm"
-                                className="h-[22px] w-[22px] shrink-0 text-[9px]"
+                                className="h-[22px] w-[22px] shrink-0 text-caption"
                               />
                               <div className="min-w-0">
                                 {/*
@@ -628,13 +629,13 @@ export function ExtratoBancoHoras({
                                   desloca nenhuma coluna vizinha.
                                 */}
                                 <p
-                                  className="truncate text-[11px] font-medium leading-tight text-foreground"
+                                  className="truncate text-caption font-medium leading-tight text-foreground"
                                   title={nome}
                                 >
                                   {nome}
                                 </p>
                                 <p
-                                  className="truncate text-[9.5px] leading-tight text-muted-foreground"
+                                  className="truncate text-caption leading-tight text-muted-foreground"
                                   title={departamentoDoColaborador(registro)}
                                 >
                                   {departamentoDoColaborador(registro)}
@@ -643,14 +644,16 @@ export function ExtratoBancoHoras({
                             </div>
                           </TableCell>
 
-                          <TableCell className={cn(CLASSE_CELULA, 'text-[10.5px] tabular-nums text-muted-foreground')}>
+                          <TableCell
+                            className={cn(CLASSE_CELULA, 'text-body text-numeric tabular-nums text-muted-foreground')}
+                          >
                             {dataDoRegistro(registro)}
                           </TableCell>
 
                           <TableCell className={CLASSE_CELULA}>
                             <Badge
                               variant="outline"
-                              className={cn('h-[19px] rounded-full px-[7px] text-[9.5px] font-medium', seloTipo(tipo))}
+                              className={cn('rounded-full px-[7px] text-badge font-medium', seloTipo(tipo))}
                             >
                               {rotuloTipo(tipo)}
                             </Badge>
@@ -659,7 +662,7 @@ export function ExtratoBancoHoras({
                           <TableCell
                             className={cn(
                               CLASSE_CELULA,
-                              'text-right text-[11px] font-semibold tabular-nums',
+                              'text-right text-body text-numeric tabular-nums',
                               tipo === 'debito' ? 'text-destructive' : 'text-success'
                             )}
                           >
@@ -671,7 +674,7 @@ export function ExtratoBancoHoras({
                             className={cn(
                               CLASSE_CELULA,
                               COLAPSO_SALDO_ANTES,
-                              'text-right text-[10.5px] tabular-nums text-muted-foreground'
+                              'text-right text-body text-numeric tabular-nums text-muted-foreground'
                             )}
                           >
                             {saldoAnterior === null ? '—' : formatarHorasBanco(saldoAnterior)}
@@ -681,7 +684,7 @@ export function ExtratoBancoHoras({
                             className={cn(
                               CLASSE_CELULA,
                               COLAPSO_SALDO_ATUAL,
-                              'text-right text-[10.5px] font-semibold tabular-nums',
+                              'text-right text-body text-numeric tabular-nums',
                               saldoAtual !== null && saldoAtual < 0 ? 'text-destructive' : 'text-foreground'
                             )}
                           >
@@ -696,7 +699,7 @@ export function ExtratoBancoHoras({
                           */}
                           <TableCell className={cn(CLASSE_CELULA, COLAPSO_MOTIVO)}>
                             <p
-                              className="truncate text-[10.5px] leading-tight text-muted-foreground"
+                              className="truncate text-caption leading-tight text-muted-foreground"
                               title={registro.motivo ?? undefined}
                             >
                               {registro.motivo?.trim() || '—'}
