@@ -191,7 +191,7 @@ export function ComissaoConfigTab() {
           </div>
 
           {podeAjustar ? (
-            <Button
+            <Button>
               onClick={() => salvar.mutate()}
               disabled={salvar.isPending || !empresaId}
               className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
@@ -262,7 +262,7 @@ export function ComissaoConfigTab() {
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmailAutorizar(e.target.value)}
                   className="sm:w-80"
                 />
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   disabled={autorizar.isPending || !empresaId}

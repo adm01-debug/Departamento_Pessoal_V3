@@ -359,7 +359,7 @@ export function CicloAtivoPanel({ ciclo, progresso, contadores, onNavigate, indi
                 Dimensões/posição e a ação (`onClick`) continuam intocadas:
                 `h-7`, `px-2.5`, `rounded-lg`, `text-[11px] font-normal` e o
                 `gap-1.5` são os de antes. */}
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="group h-7 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[11px] font-normal text-primary shadow-[0_0_0_3px_hsl(var(--primary)/0.08),0_0_10px_hsl(var(--primary)/0.18)] duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_0_3px_hsl(var(--primary)/0.14),0_0_16px_hsl(var(--primary)/0.35)]"

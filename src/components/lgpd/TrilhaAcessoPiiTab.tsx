@@ -207,7 +207,7 @@ export function TrilhaAcessoPiiTab() {
             </p>
           </div>
           <div className="flex gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={() => {

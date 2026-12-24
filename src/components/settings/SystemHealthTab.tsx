@@ -180,7 +180,7 @@ export function SystemHealthTab() {
               },
               { id: 'cache', label: 'Limpar Cache', icon: Database, action: runLimparCache, color: 'text-destructive' },
             ].map((btn) => (
-              <Button
+              <Button>
                 key={btn.id}
                 onClick={btn.action}
                 disabled={loading === btn.id}

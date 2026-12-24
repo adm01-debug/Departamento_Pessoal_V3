@@ -92,7 +92,7 @@ export function AlertasPreditivosWidget() {
         <p className="text-xs text-muted-foreground">
           Cruza faltas, afastamentos, ponto e desligamentos para apontar quem corre risco de sair ou de faltar.
         </p>
-        <Button
+        <Button>
           size="sm"
           variant="outline"
           disabled={analise.isPending}

@@ -205,7 +205,7 @@ export default function NotificacoesPage() {
         gradient="from-primary/60 to-primary/90"
         actions={
           <div className="flex gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={() => gerarNotificacoesAutomaticas()}
@@ -215,12 +215,12 @@ export default function NotificacoesPage() {
               <Zap className="h-4 w-4 mr-1" />
               {isGerando ? 'Gerando...' : 'Gerar Alertas'}
             </Button>
-            <Button variant="outline" size="sm" onClick={() => limparAntigas()} className="rounded-xl font-body">>
+            <Button variant="outline" size="sm" onClick={() => limparAntigas()} className="rounded-xl font-body">
               <Trash2 className="h-4 w-4 mr-1" />
               Limpar Antigas
             </Button>
             {naoLidas > 0 && (
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={() => marcarTodasLidas.mutate()}
@@ -365,7 +365,7 @@ export default function NotificacoesPage() {
                             </div>
                             <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                               {!n.lida && (
-                                <Button
+                                <Button>
                                   aria-label={`Marcar notificação ${n.titulo} como lida`}
                                   variant="ghost"
                                   size="icon"
@@ -378,7 +378,7 @@ export default function NotificacoesPage() {
                               )}
                               <ConfirmDialog
                                 trigger={
-                                  <Button
+                                  <Button>
                                     variant="ghost"
                                     size="icon"
                                     size="sm"

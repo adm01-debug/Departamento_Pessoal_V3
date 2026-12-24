@@ -187,7 +187,7 @@ export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string
                         dava para trocar, nunca para remover. Campo obrigatorio
                         nao oferece (a validacao de salvar ja barra vazio). */}
                     {!campo.obrigatorio && valorAtual(campo.id) !== '' && (
-                      <Button
+                      <Button>
                         type="button"
                         variant="ghost"
                         size="sm"

@@ -369,7 +369,7 @@ export function SSTRiscosTab() {
             <Button variant="outline" onClick={() => setExcluindoId(null)}>
               Cancelar
             </Button>
-            <Button
+            <Button>
               variant="destructive"
               onClick={() => void confirmarExclusao()}
               disabled={isDeleting}

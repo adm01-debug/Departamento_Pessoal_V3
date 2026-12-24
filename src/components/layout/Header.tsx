@@ -37,7 +37,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
       )}
     >
       <div className="flex items-center gap-4">
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           onClick={onMenuClick}

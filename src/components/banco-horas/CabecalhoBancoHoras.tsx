@@ -174,7 +174,7 @@ export function CabecalhoBancoHoras({
             onFiltrosChange={onFiltrosChange}
             onLimpar={onLimparFiltros}
           />
-          <Button
+          <Button>
             variant="outline"
             onClick={onExportar}
             disabled={!podeExportar}

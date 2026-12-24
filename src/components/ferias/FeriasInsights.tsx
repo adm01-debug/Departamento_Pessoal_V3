@@ -170,7 +170,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="sm"
                         size="sm"

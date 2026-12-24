@@ -102,7 +102,7 @@ export function CEPInput({ value: controlledValue, onChange, onAddressFound, cla
         maxLength={9}
         id={id}
       />
-      <Button
+      <Button>
         type="button"
         variant="outline"
         size="icon"

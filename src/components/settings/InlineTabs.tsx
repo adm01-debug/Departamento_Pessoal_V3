@@ -200,7 +200,7 @@ export function FolhaConfigTab() {
               onCheckedChange={(v: boolean) => setDraft((d) => ({ ...d, 'folha.calculo_automatico': String(v) }))}
             />
           </div>
-          <Button
+          <Button>
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
             className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
@@ -342,7 +342,7 @@ export function PontoConfigTab() {
               Somente supervisor ou coordenador podem alterar as regras de ponto.
             </p>
           )}
-          <Button
+          <Button>
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
             className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
@@ -483,7 +483,7 @@ export function AlertasKpiTab() {
                       />
                     </div>
                   </div>
-                  <Button
+                  <Button>
                     onClick={() => criar.mutate(form)}
                     disabled={!form.tipo || !form.limite_atencao || !form.limite_critico || criar.isPending}
                     className="w-full rounded-xl shadow-glow h-11 mt-2 sm:h-9"

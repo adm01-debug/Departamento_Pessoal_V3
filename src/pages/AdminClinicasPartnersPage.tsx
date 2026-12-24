@@ -451,7 +451,7 @@ export default function AdminClinicasPartnersPage() {
                   <Button variant="outline" onClick={() => setDialogOpen(false)}>
                     Cancelar
                   </Button>
-                  <Button
+                  <Button>
                     onClick={() => saveMutation.mutate(form)}
                     disabled={saveMutation.isPending || !form.razao_social || !form.cnpj}
                   >
@@ -519,7 +519,7 @@ export default function AdminClinicasPartnersPage() {
                         <Badge variant={c.status === 'ativo' ? 'default' : 'secondary'}>{c.status}</Badge>
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button
+                        <Button>
                           size="icon"
                           variant="ghost"
                           aria-label={`Serviços e horários de ${c.razao_social}`}
@@ -527,7 +527,7 @@ export default function AdminClinicasPartnersPage() {
                         >
                           <CalendarClock className="h-4 w-4" />
                         </Button>
-                        <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => openEdit(c)}>>
+                        <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => openEdit(c)}>
                           <Pencil className="h-4 w-4" />
                         </Button>
                         <ConfirmDialog

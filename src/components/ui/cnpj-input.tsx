@@ -135,7 +135,7 @@ export function CNPJInput({
         disabled={disabled}
         maxLength={18}
       />
-      <Button
+      <Button>
         type="button"
         variant="outline"
         size="icon"

@@ -127,7 +127,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
                           {!isDevolvido && (
                             <Tooltip>
                               <TooltipTrigger asChild>
-                                <Button
+                                <Button>
                                   size="icon"
                                   variant="ghost"
                                   aria-label="Registrar devolução"

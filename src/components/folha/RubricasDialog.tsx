@@ -195,7 +195,7 @@ export function RubricasDialog() {
             <div className="flex items-center gap-2">
               <ConfirmDialog
                 trigger={
-                  <Button
+                  <Button>
                     variant="outline"
                     size="sm"
                     className="gap-2 rounded-xl border-primary/20 text-primary hover:bg-primary/5"
@@ -291,7 +291,7 @@ export function RubricasDialog() {
               </div>
             </div>
             <div className="flex justify-end pt-2">
-              <Button
+              <Button>
                 onClick={() => createMutation.mutate(newRubrica)}
                 disabled={createMutation.isPending || !newRubrica.codigo || !newRubrica.descricao}
                 className="gap-2 rounded-xl w-full sm:w-auto"
@@ -379,7 +379,7 @@ export function RubricasDialog() {
                           <div className="flex items-center gap-1">
                             <ConfirmDialog
                               trigger={
-                                <Button
+                                <Button>
                                   variant="ghost"
                                   size="icon"
                                   aria-label="Corrigir"

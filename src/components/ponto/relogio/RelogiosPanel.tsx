@@ -282,7 +282,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
                 <TableCell className="font-mono text-xs">{c.token_prefixo}…</TableCell>
                 {isAdmin && (
                   <TableCell className="text-right whitespace-nowrap">
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="sm"
                       className="gap-1"
@@ -292,7 +292,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
                       <KeyRound className="h-3.5 w-3.5" /> Gerar novo token
                     </Button>
                     {!revogado && (
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="sm"
                         className="gap-1 text-destructive"
@@ -315,7 +315,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
     <div className="space-y-3">
       {isAdmin && (
         <div className="flex justify-end">
-          <Button size="sm" className="gap-2" onClick={() => setNovoAberto(true)}>>
+          <Button size="sm" className="gap-2" onClick={() => setNovoAberto(true)}>
             <Plus className="h-4 w-4" /> Novo coletor
           </Button>
         </div>

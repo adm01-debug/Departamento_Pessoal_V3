@@ -149,7 +149,7 @@ export function GerarPgrButton() {
                     )}
                   </div>
                   {p.arquivo_url && (
-                    <Button
+                    <Button>
                       aria-label="Baixar PGR em PDF"
                       title="Baixar PGR em PDF"
                       size="sm"

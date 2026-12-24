@@ -50,7 +50,7 @@ function MarcoLinha({
           </span>
         )}
         {onEditar && (
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             size="icon-sm"

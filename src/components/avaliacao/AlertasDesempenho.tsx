@@ -62,7 +62,7 @@ export function AlertasDesempenho({
         </p>
         <p className="truncate text-[11px] text-muted-foreground">{partes.join(' • ')}</p>
       </div>
-      <Button
+      <Button>
         variant="outline"
         size="sm"
         className="h-8 shrink-0 gap-1.5 border-destructive-vivid/30 text-xs text-destructive-vivid hover:bg-destructive-vivid/10 hover:text-destructive-vivid"

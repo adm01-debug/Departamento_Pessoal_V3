@@ -248,12 +248,12 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
           <div className="flex items-center">
             {turno &&
               (confirmandoExclusao ? (
-                <Button variant="outline" size="sm" onClick={() => excluir.mutate()} disabled={excluir.isPending}>>
+                <Button variant="outline" size="sm" onClick={() => excluir.mutate()} disabled={excluir.isPending}>
                   <Trash2 className="h-3.5 w-3.5" aria-hidden />
                   {excluir.isPending ? 'Excluindo…' : 'Confirmar exclusão'}
                 </Button>
               ) : (
-                <Button variant="ghost" size="sm" onClick={() => setConfirmandoExclusao(true)}>>
+                <Button variant="ghost" size="sm" onClick={() => setConfirmandoExclusao(true)}>
                   <Trash2 className="h-3.5 w-3.5" aria-hidden />
                   Excluir turno
                 </Button>

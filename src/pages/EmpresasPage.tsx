@@ -139,7 +139,7 @@ export default function EmpresasPage() {
                     </span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="sm"
                       onClick={() => navigate(`/empresas/editar/${empresa.id}`)}
@@ -150,7 +150,7 @@ export default function EmpresasPage() {
                     </Button>
                     {isAdmin &&
                       (empresa.encerrada_em ? (
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="sm"
                           disabled={isEncerrando}
@@ -162,7 +162,7 @@ export default function EmpresasPage() {
                           Reativar
                         </Button>
                       ) : (
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="sm"
                           disabled={isEncerrando}
@@ -214,7 +214,7 @@ export default function EmpresasPage() {
             />
           </div>
           <DialogFooter>
-            <Button
+            <Button>
               variant="outline"
               onClick={() => {
                 setEmpresaAEncerrar(null);
@@ -224,7 +224,7 @@ export default function EmpresasPage() {
             >
               Cancelar
             </Button>
-            <Button
+            <Button>
               variant="destructive"
               onClick={handleConfirmarEncerramento}
               disabled={isEncerrando}

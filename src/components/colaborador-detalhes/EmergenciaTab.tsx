@@ -111,7 +111,7 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
           }}
         >
           <DialogTrigger asChild>
-            <Button
+            <Button>
               size="sm"
               onClick={() => {
                 setEditandoId(null);
@@ -211,7 +211,7 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
                   <TableCell>{c.email ? pii.email(c.email) : '-'}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="sm" aria-label="Editar contato" onClick={() => abrirEdicao(c)}>>
+                      <Button variant="ghost" size="sm" aria-label="Editar contato" onClick={() => abrirEdicao(c)}>
                         <Edit2 className="h-4 w-4" />
                       </Button>
                       <ConfirmDialog

@@ -450,7 +450,7 @@ export default function AdminOperacaoPage() {
                       </pre>
                     )}
                   </div>
-                  <Button
+                  <Button>
                     size="sm"
                     variant="outline"
                     className="gap-1 shrink-0"

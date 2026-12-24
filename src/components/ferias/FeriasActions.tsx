@@ -81,7 +81,7 @@ export function FeriasActions(props: FeriasActionsProps) {
         {podeAprovarGestor && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <Button>
                 aria-label="Aprovar (Gestor)"
                 variant="ghost"
                 size="icon"
@@ -100,7 +100,7 @@ export function FeriasActions(props: FeriasActionsProps) {
         {podeAssinarRH && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <Button>
                 aria-label="Assinar Aviso e Aprovar (RH)"
                 variant="ghost"
                 size="icon"
@@ -119,7 +119,7 @@ export function FeriasActions(props: FeriasActionsProps) {
         {podeEnviarContab && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <Button>
                 aria-label="Enviar Contabilidade"
                 variant="ghost"
                 size="icon"
@@ -138,7 +138,7 @@ export function FeriasActions(props: FeriasActionsProps) {
         {podeRejeitar && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <Button>
                 aria-label="Rejeitar"
                 variant="ghost"
                 size="icon"
@@ -156,7 +156,7 @@ export function FeriasActions(props: FeriasActionsProps) {
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button
+            <Button>
               aria-label="Baixar Recibo"
               variant="ghost"
               size="icon"
@@ -174,7 +174,7 @@ export function FeriasActions(props: FeriasActionsProps) {
         {temAvisoAssinado && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <Button>
                 aria-label="Baixar Aviso Assinado"
                 variant="ghost"
                 size="icon"
@@ -193,7 +193,7 @@ export function FeriasActions(props: FeriasActionsProps) {
         {podeSolicitar13 && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <Button>
                 aria-label={elegivel13.explicacao}
                 variant="ghost"
                 size="icon"
@@ -212,7 +212,7 @@ export function FeriasActions(props: FeriasActionsProps) {
 
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button
+            <Button>
               aria-label="Cancelar"
               variant="ghost"
               size="icon"

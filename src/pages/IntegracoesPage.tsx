@@ -94,7 +94,7 @@ export default function IntegracoesPage() {
                 <p className="text-sm text-muted-foreground font-body mb-4">
                   O DP é a origem de colaboradores, cargos e departamentos — cadastro direto ou importação em massa
                 </p>
-                <Button
+                <Button>
                   asChild
                   variant="outline"
                   size="sm"
@@ -130,7 +130,7 @@ export default function IntegracoesPage() {
                 </p>
                 <Dialog open={whatsappOpen} onOpenChange={setWhatsappOpen}>
                   <DialogTrigger asChild>
-                    <Button
+                    <Button>
                       variant="outline"
                       className="w-full rounded-xl border-border/40 hover:bg-muted font-body transition-colors"
                     >
@@ -169,7 +169,7 @@ export default function IntegracoesPage() {
                 </p>
                 <Dialog open={cnabOpen} onOpenChange={setCnabOpen}>
                   <DialogTrigger asChild>
-                    <Button
+                    <Button>
                       variant="outline"
                       size="sm"
                       className="w-full rounded-xl font-body gap-2 group-hover:border-primary/30"
@@ -210,7 +210,7 @@ export default function IntegracoesPage() {
                 </p>
                 <Dialog open={webhookOpen} onOpenChange={setWebhookOpen}>
                   <DialogTrigger asChild>
-                    <Button
+                    <Button>
                       variant="outline"
                       size="sm"
                       className="w-full rounded-xl font-body gap-2 group-hover:border-primary/30"
@@ -256,7 +256,7 @@ export default function IntegracoesPage() {
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground font-body mb-4">{integ.descricao}</p>
-                    <Button
+                    <Button>
                       asChild
                       variant="outline"
                       size="sm"

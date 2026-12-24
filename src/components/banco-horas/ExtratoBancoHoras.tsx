@@ -705,7 +705,7 @@ export function ExtratoBancoHoras({
                           <TableCell className={cn(CLASSE_CELULA, 'text-right')}>
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
-                                <Button
+                                <Button>
                                   variant="ghost"
                                   size="icon"
                                   size="sm"

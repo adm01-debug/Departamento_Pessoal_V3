@@ -141,7 +141,7 @@ function AdicionarTreinamentoDialog({
               id={idCampo2}
             />
           </div>
-          <Button
+          <Button>
             className="w-full"
             onClick={() => criarInsc.mutate()}
             disabled={!form.curso_id || criarInsc.isPending}

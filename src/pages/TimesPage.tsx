@@ -159,7 +159,7 @@ export default function TimesPage() {
                         time saem no grupo; sem ela, só no contato individual.
                       </p>
                     </div>
-                    <Button
+                    <Button>
                       className="w-full"
                       onClick={() => handleSubmit.mutate(form)}
                       disabled={!form.nome || handleSubmit.isPending}
@@ -188,7 +188,7 @@ export default function TimesPage() {
                     <TableCell>{t.grupo_key || '—'}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
-                        <Button
+                        <Button>
                           size="icon"
                           variant="ghost"
                           aria-label="Editar"
@@ -201,7 +201,7 @@ export default function TimesPage() {
                           <Edit2 className="h-4 w-4 text-muted-foreground" />
                         </Button>
                         {t.grupo_key && (
-                          <Button
+                          <Button>
                             size="icon"
                             variant="ghost"
                             aria-label={`Avisar grupo de ${t.nome}`}
@@ -259,7 +259,7 @@ export default function TimesPage() {
                   rows={4}
                 />
               </div>
-              <Button
+              <Button>
                 className="w-full"
                 disabled={!grupoTexto.trim() || avisarGrupo.isPending}
                 onClick={() => grupoTime && avisarGrupo.mutate({ timeId: grupoTime.id!, texto: grupoTexto.trim() })}

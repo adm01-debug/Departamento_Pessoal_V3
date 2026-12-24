@@ -343,7 +343,7 @@ export function PagamentosTab({
           : 'Não foi possível atualizar os pagamentos agora. Os valores abaixo podem estar desatualizados.'}
       </span>
       {onTentarNovamente && (
- <Button variant="outline" size="sm" onClick={onTentarNovamente}
+ <Button variant="outline" size="sm" onClick={onTentarNovamente}>
           Tentar novamente
         </Button>
       )}
@@ -525,7 +525,7 @@ export function PagamentosTab({
               <TooltipProvider delayDuration={200}>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button
+                    <Button>
                       type="button"
                       variant="outline"
                       size="icon"

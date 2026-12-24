@@ -401,7 +401,7 @@ export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir 
               <BadgeObrigatoriedade obrigatorio={obrigatorio} />
             </div>
 
-            <Button
+            <Button>
               type="button"
               variant="outline"
               size="sm"

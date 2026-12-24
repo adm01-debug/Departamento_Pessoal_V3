@@ -84,7 +84,7 @@ export function HistoricoSimulacoesDialog({ empresaId }: { empresaId?: string })
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
+        <Button>
           variant="outline"
           size="sm"
           className="rounded-lg p-2"

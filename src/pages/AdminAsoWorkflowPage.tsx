@@ -371,7 +371,7 @@ export default function AdminAsoWorkflowPage() {
                   const meta = STATUS_META[next];
                   const Icon = meta.icon;
                   return (
-                    <Button
+                    <Button>
                       key={next}
                       variant={next === 'cancelado' ? 'destructive' : 'default'}
                       onClick={() => transitionMut.mutate({ aso: selected, next })}

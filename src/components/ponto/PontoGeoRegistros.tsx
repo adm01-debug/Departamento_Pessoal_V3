@@ -126,7 +126,7 @@ export function PontoGeoRegistros({
           <ListFilter className="h-4 w-4 shrink-0 text-primary" />
           <span className="truncate">Registros Recentes</span>
         </CardTitle>
-        <Button
+        <Button>
           ref={gatilhoRef}
           variant="ghost"
           size="sm"

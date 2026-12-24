@@ -179,7 +179,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   <Phone className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   <span className="tabular-nums text-foreground/85">{telefone}</span>
                   {urlChamada && (
-                    <Button
+                    <Button>
                       type="button"
                       variant="ghost"
                       size="sm"
@@ -257,11 +257,11 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
             data-modal-faixa="rodape"
             className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border/40 bg-muted/20 px-5 py-3 sm:px-6"
           >
- <Button variant="outline" size="sm" onClick={onClose}
+ <Button variant="outline" size="sm" onClick={onClose}>
               Fechar
             </Button>
             {proximaEtapa && (
- <Button size="sm" onClick={onAvancar}
+ <Button size="sm" onClick={onAvancar}>
                 Avançar para {proximaEtapa.label}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </Button>

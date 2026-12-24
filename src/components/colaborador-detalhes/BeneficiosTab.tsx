@@ -193,7 +193,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="icon"
                         aria-label="Excluir"

@@ -188,7 +188,7 @@ export function DesligamentoFilters({
           )}
 
           {onPeriodoChange && (
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={() => setMaisFiltros((v) => !v)}

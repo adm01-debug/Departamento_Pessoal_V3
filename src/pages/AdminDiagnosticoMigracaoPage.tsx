@@ -344,7 +344,7 @@ export default function AdminDiagnosticoMigracaoPage() {
                       <span className="text-xs text-muted-foreground">
                         {b.failureCount}/{b.threshold} falhas
                       </span>
-                      <Button
+                      <Button>
                         size="sm"
                         variant="ghost"
                         onClick={() => {

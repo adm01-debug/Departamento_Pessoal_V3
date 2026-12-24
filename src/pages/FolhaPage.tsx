@@ -87,7 +87,7 @@ export default function FolhaPage() {
           <div className="flex items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   className="rounded-xl font-body hidden sm:flex gap-1.5"
@@ -229,7 +229,7 @@ export default function FolhaPage() {
                         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                           <Dialog>
                             <DialogTrigger asChild>
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 aria-label="Auditoria e Conferência"
@@ -252,7 +252,7 @@ export default function FolhaPage() {
                             </DialogContent>
                           </Dialog>
 
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             className="rounded-xl hover:bg-primary/10"

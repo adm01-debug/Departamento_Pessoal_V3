@@ -363,7 +363,7 @@ export default function EPIsPage() {
                             />
                           </div>
                         </div>
-                        <Button
+                        <Button>
                           className="w-full rounded-xl"
                           onClick={salvarEpi}
                           disabled={!formEpi.nome || criarEpi.isPending || atualizarEpi.isPending}
@@ -469,7 +469,7 @@ export default function EPIsPage() {
                         id={idCampo11}
                       />
                     </div>
-                    <Button
+                    <Button>
                       className="w-full rounded-xl"
                       onClick={() => criarEntrega.mutate(formEntrega)}
                       disabled={!formEntrega.epi_id || !formEntrega.colaborador_id || !formEntrega.data_entrega}

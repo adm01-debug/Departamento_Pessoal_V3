@@ -416,7 +416,7 @@ function LinhaCampanha({
           é o que fazia "AÇÕES" parecer isolado no cabeçalho. */}
       <div role="cell" className={cn(PAD_LATERAL, 'min-w-0 py-[26px]')}>
         <div className="flex flex-wrap items-center justify-start gap-1.5">
-          <Button
+          <Button>
             variant="outline"
             size="sm"
             onClick={() => onAbrirDetalhes(linha)}
@@ -445,7 +445,7 @@ function LinhaCampanha({
           {acoesRascunho && (
             <>
               {podeExcluirRascunho && (
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   disabled={rascunhoOcupado}
@@ -455,7 +455,7 @@ function LinhaCampanha({
                   Excluir rascunho
                 </Button>
               )}
-              <Button
+              <Button>
                 size="sm"
                 disabled={rascunhoOcupado}
                 onClick={() => onLancarRascunho(campanha.id)}
@@ -581,7 +581,7 @@ export function CampanhaTabela({
                       </span>
                       <p className="text-xs font-medium">Não foi possível carregar as campanhas.</p>
                       {onTentarNovamente && (
- <Button variant="outline" onClick={onTentarNovamente} size="sm"
+ <Button variant="outline" onClick={onTentarNovamente} size="sm">
                           Tentar novamente
                         </Button>
                       )}

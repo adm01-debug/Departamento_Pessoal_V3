@@ -50,7 +50,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
+        <Button>
           aria-label="Abrir menu do usuário"
           variant="ghost"
           className="gap-2.5 hover:bg-accent/50 rounded-xl px-2 transition-all duration-200"

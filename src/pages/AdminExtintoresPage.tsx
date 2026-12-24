@@ -494,11 +494,11 @@ export default function AdminExtintoresPage() {
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        <Button size="sm" variant="outline" onClick={() => setOpenInsp(e)}>>
+                        <Button size="sm" variant="outline" onClick={() => setOpenInsp(e)}>
                           <ClipboardCheck className="h-4 w-4 mr-1" />
                           Inspecionar
                         </Button>
-                        <Button
+                        <Button>
                           size="sm"
                           variant="outline"
                           aria-label={`Editar ${e.codigo_patrimonio}`}
@@ -506,7 +506,7 @@ export default function AdminExtintoresPage() {
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
-                        <Button
+                        <Button>
                           size="sm"
                           variant="outline"
                           aria-label={`Excluir ${e.codigo_patrimonio}`}

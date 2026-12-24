@@ -175,7 +175,7 @@ export default function VinculosPromoPage() {
                   <Button variant="outline" onClick={() => setOpen(false)}>
                     Cancelar
                   </Button>
-                  <Button
+                  <Button>
                     onClick={() => criarVinculo.mutate(form)}
                     disabled={!form.time_id || !form.brinde_id || criarVinculo.isPending}
                   >

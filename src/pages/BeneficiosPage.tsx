@@ -82,7 +82,7 @@ export default function BeneficiosPage() {
         gradient="from-xp to-store"
         actions={
           <div className="flex items-center gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="rounded-xl gap-2 font-body"
@@ -90,7 +90,7 @@ export default function BeneficiosPage() {
             >
               <Settings className="h-4 w-4" /> Regras
             </Button>
-            <Button
+            <Button>
               onClick={() => navigate('/beneficios/novo')}
               size="sm"
               className="rounded-xl bg-gradient-to-r from-xp to-store hover:opacity-90 shadow-lg font-body"
@@ -195,7 +195,7 @@ export default function BeneficiosPage() {
                           </TableCell>
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-1">
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 aria-label={`Adesões de ${b.nome}`}
@@ -205,7 +205,7 @@ export default function BeneficiosPage() {
                               >
                                 <Users className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 aria-label="Editar"
@@ -215,7 +215,7 @@ export default function BeneficiosPage() {
                               >
                                 <Edit className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 aria-label={b.ativo ? `Inativar ${b.nome}` : `Reativar ${b.nome}`}
@@ -229,7 +229,7 @@ export default function BeneficiosPage() {
                               {(adesoes === 0 || b.ativo) && (
                                 <ConfirmDialog
                                   trigger={
-                                    <Button
+                                    <Button>
                                       variant="ghost"
                                       size="icon"
                                       aria-label={adesoes > 0 ? `Inativar ${b.nome}` : `Excluir ${b.nome}`}

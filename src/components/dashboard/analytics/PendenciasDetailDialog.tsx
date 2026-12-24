@@ -137,7 +137,7 @@ export function PendenciasDetailDialog({
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1 sm:pb-0">
               {(['all', 'ferias', 'assinaturas', 'ponto', 'documentos'] as const).map((type) => (
-                <Button
+                <Button>
                   key={type}
                   variant={filterType === type ? 'default' : 'outline'}
                   size="sm"
@@ -270,7 +270,7 @@ export function PendenciasDetailDialog({
                         </div>
 
                         <div className="flex gap-2 shrink-0">
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Visualizar"
@@ -418,7 +418,7 @@ export function PendenciasDetailDialog({
                           </Tabs>
 
                           <div className="flex justify-end gap-2 pt-1">
-                            <Button
+                            <Button>
                               variant="outline"
                               size="sm"
                               size="sm"
@@ -432,7 +432,7 @@ export function PendenciasDetailDialog({
                             >
                               <Download className="h-3 w-3" /> Exportar PDF (Portaria 671)
                             </Button>
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="sm"
                               size="sm"
@@ -465,7 +465,7 @@ export function PendenciasDetailDialog({
                     {Math.min(filteredCount, page * itemsPerPage)} de {filteredCount}
                   </p>
                   <div className="flex gap-2">
-                    <Button
+                    <Button>
                       aria-label="Página anterior"
                       title="Página anterior"
                       variant="outline"
@@ -488,7 +488,7 @@ export function PendenciasDetailDialog({
                         />
                       ))}
                     </div>
-                    <Button
+                    <Button>
                       aria-label="Próxima página"
                       title="Próxima página"
                       variant="outline"
@@ -512,7 +512,7 @@ export function PendenciasDetailDialog({
               <p className="text-muted-foreground mt-2 max-w-xs mx-auto">
                 Não encontramos itens que correspondam à sua busca ou filtro.
               </p>
-              <Button
+              <Button>
                 variant="outline"
                 className="mt-6 rounded-xl px-8"
                 onClick={() => {

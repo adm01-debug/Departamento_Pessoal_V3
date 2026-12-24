@@ -108,7 +108,7 @@ function useContadorCentral(valor: number, ativo: boolean, reduzirMovimento: boo
 /** Botão discreto de ação no cabeçalho de cada card. */
 function AcaoCard({ rotulo, onClick }: { rotulo: string; onClick?: () => void }) {
   return (
-    <Button
+    <Button>
       variant="ghost"
       size="sm"
       className="h-7 gap-1 px-2 text-[11px] text-primary hover:text-primary-glow"

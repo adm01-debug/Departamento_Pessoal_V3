@@ -109,7 +109,7 @@ export function SefipTable({ data }: SefipTableProps) {
                 <TableCell className="font-body text-sm">{s.conteudo ? '✅ Disponível' : '—'}</TableCell>
                 <TableCell>
                   {s.conteudo && (
-                    <Button
+                    <Button>
                       size="sm"
                       variant="ghost"
                       size="sm"

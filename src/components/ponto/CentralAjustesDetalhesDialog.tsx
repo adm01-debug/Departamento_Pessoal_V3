@@ -220,7 +220,7 @@ export function CentralAjustesDetalhesDialog({
                       </p>
                     </div>
                   </div>
-                  <Button
+                  <Button>
                     variant="outline"
                     size="sm"
                     className="gap-2"
@@ -282,7 +282,7 @@ export function CentralAjustesDetalhesDialog({
           <div className="flex gap-2">
             {pendente && (
               <>
-                <Button
+                <Button>
                   size="sm"
                   variant="gradient-success"
                   className="gap-2"
@@ -291,7 +291,7 @@ export function CentralAjustesDetalhesDialog({
                 >
                   <CheckCircle2 className="h-4 w-4" /> Aprovar
                 </Button>
-                <Button
+                <Button>
                   size="sm"
                   variant="destructive"
                   className="gap-2"

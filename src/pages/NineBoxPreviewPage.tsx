@@ -212,7 +212,7 @@ function Previa() {
             <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Papel simulado</p>
             <div className="flex flex-wrap gap-1.5">
               {papeis.map((p) => (
-                <Button
+                <Button>
                   key={String(p.valor)}
                   size="sm"
                   variant={papel === p.valor ? 'default' : 'outline'}
@@ -226,7 +226,7 @@ function Previa() {
           </div>
           <div className="space-y-1">
             <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Cenário de falha</p>
-            <Button
+            <Button>
               size="sm"
               variant={falhar ? 'destructive' : 'outline'}
               size="sm"
@@ -257,7 +257,7 @@ function Previa() {
             {CENARIOS_SELO.map((c, indice) => (
               <div key={c.empresa} className="space-y-2 rounded-xl border border-border/50 bg-card/50 p-3">
                 <p className="text-[11px] font-medium text-muted-foreground">{c.rotulo}</p>
-                <Button
+                <Button>
                   size="sm"
                   variant="outline"
                   size="sm"

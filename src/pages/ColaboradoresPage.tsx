@@ -342,7 +342,7 @@ export default function ColaboradoresPage() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Button
+            <Button>
               onClick={() => navigate('/colaboradores/novo')}
               className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all sm:h-9"
             >

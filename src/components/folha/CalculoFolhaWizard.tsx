@@ -188,7 +188,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
       }}
     >
       <DialogTrigger asChild>
-        <Button
+        <Button>
           size="sm"
           className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body"
         >
@@ -397,7 +397,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                 )}
 
                 <div className="grid grid-cols-2 gap-3 w-full max-w-sm mb-6">
-                  <Button
+                  <Button>
                     variant="outline"
                     size="sm"
                     onClick={async () => {
@@ -414,7 +414,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     <Download className="h-4 w-4" />
                     <span className="text-[10px]">Holerites (PDF)</span>
                   </Button>
-                  <Button
+                  <Button>
                     variant="outline"
                     size="sm"
                     onClick={async () => {

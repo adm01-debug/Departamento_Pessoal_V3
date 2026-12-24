@@ -425,7 +425,7 @@ export function BotaoMaisFiltros({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
+        <Button>
           variant="outline"
           className={cn(CLASSE_MAIS_FILTROS, algumAtivo && CLASSE_MAIS_FILTROS_ATIVO)}
           title="Filtros avançados do extrato"

@@ -367,7 +367,7 @@ export default function RubricasPage() {
                       />
                     </div>
                   )}
-                  <Button
+                  <Button>
                     className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
                     onClick={() => salvar.mutate()}
                     disabled={!form.codigo || !form.descricao || salvar.isPending}
@@ -494,7 +494,7 @@ export default function RubricasPage() {
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-1">
-                          <Button
+                          <Button>
                             size="sm"
                             variant="ghost"
                             aria-label={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
@@ -506,7 +506,7 @@ export default function RubricasPage() {
                           </Button>
                           <ConfirmDialog
                             trigger={
-                              <Button
+                              <Button>
                                 size="sm"
                                 variant="ghost"
                                 aria-label={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}

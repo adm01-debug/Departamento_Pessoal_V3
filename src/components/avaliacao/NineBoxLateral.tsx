@@ -109,7 +109,7 @@ export function NineBoxLateral({ indice = 12, ranking, insights, onVerTodos }: N
           <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
             Talentos em destaque
           </p>
-          <Button
+          <Button>
             variant="ghost"
             size="sm"
             onClick={() => onVerTodos?.()}

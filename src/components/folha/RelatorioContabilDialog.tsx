@@ -119,7 +119,7 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
+        <Button>
           size="sm"
           variant="outline"
           className="rounded-xl gap-1.5 font-body border-primary/30 hover:bg-primary/5"

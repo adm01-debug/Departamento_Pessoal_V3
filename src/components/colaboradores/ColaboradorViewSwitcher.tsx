@@ -149,7 +149,7 @@ export function ColaboradorViewSwitcher({ value, onChange }: ColaboradorViewSwit
           const ativo = value === modo;
 
           return (
-            <Button
+            <Button>
               key={modo}
               type="button"
               size="sm"

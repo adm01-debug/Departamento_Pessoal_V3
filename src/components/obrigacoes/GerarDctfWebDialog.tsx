@@ -166,7 +166,7 @@ export function GerarDctfWebDialog({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="font-body">Débitos</div>
-              <Button
+              <Button>
                 type="button"
                 variant="outline"
                 size="sm"
@@ -219,7 +219,7 @@ export function GerarDctfWebDialog({
                     className="rounded-xl"
                   />
                 </div>
-                <Button
+                <Button>
                   type="button"
                   variant="ghost"
                   size="icon"
@@ -242,7 +242,7 @@ export function GerarDctfWebDialog({
           <Button variant="ghost" className="rounded-xl" onClick={() => onOpenChange(false)} disabled={gerando}>
             Cancelar
           </Button>
-          <Button
+          <Button>
             className="rounded-xl bg-gradient-to-r from-primary to-primary-glow gap-2"
             onClick={gerar}
             disabled={gerando || debitosValidos.length === 0}

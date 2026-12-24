@@ -599,7 +599,7 @@ export default function RecrutamentoPage() {
                       id={`requisitos-separados-por-v-rgula-label-${uid}`}
                     />
                   </div>
-                  <Button
+                  <Button>
                     className="col-span-2 mt-2"
                     disabled={!vagaFormValido || salvarVaga.isPending || !empresaAtual?.id}
                     onClick={() => salvarVaga.mutate('aberta')}
@@ -750,7 +750,7 @@ export default function RecrutamentoPage() {
                 {/* CANDIDATOS */}
                 <TabsContent value="candidatos" className="mt-0 space-y-3">
                   <div className="flex justify-end">
-                    <Button
+                    <Button>
                       size="sm"
                       className="rounded-xl"
                       data-testid="novo-candidato"
@@ -824,7 +824,7 @@ export default function RecrutamentoPage() {
                                 </td>
                                 <td className="px-6 py-4 text-right">
                                   <div className="flex items-center justify-end gap-1">
-                                    <Button
+                                    <Button>
                                       variant="ghost"
                                       size="icon"
                                       aria-label="Adicionar"
@@ -837,7 +837,7 @@ export default function RecrutamentoPage() {
                                     >
                                       <Plus className="h-4 w-4" />
                                     </Button>
-                                    <Button
+                                    <Button>
                                       variant="ghost"
                                       size="icon"
                                       aria-label={`Editar ${cand.nome}`}
@@ -850,7 +850,7 @@ export default function RecrutamentoPage() {
                                     >
                                       <Pencil className="h-4 w-4" />
                                     </Button>
-                                    <Button
+                                    <Button>
                                       variant="ghost"
                                       size="icon"
                                       aria-label={`Excluir ${cand.nome}`}
@@ -1023,7 +1023,7 @@ export default function RecrutamentoPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button
+              <Button>
                 disabled={!vagaDaCandidatura || adicionarAVaga.isPending || !empresaAtual?.id}
                 onClick={() => {
                   if (candidatoParaVaga && vagaDaCandidatura)

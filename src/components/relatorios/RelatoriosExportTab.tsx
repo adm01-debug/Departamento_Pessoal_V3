@@ -57,7 +57,7 @@ export function RelatoriosExportTab({
             </CardHeader>
             <CardContent>
               <div className="flex gap-2">
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   className="flex-1 rounded-xl border-border/50 hover:border-primary/30 hover:bg-primary/5 font-body"
@@ -78,7 +78,7 @@ export function RelatoriosExportTab({
                         : 'CSV'}
                 </Button>
                 {emailEnabled && (
-                  <Button
+                  <Button>
                     variant="outline"
                     size="sm"
                     className="rounded-xl border-border/50 hover:border-primary/30 hover:bg-primary/5 font-body"

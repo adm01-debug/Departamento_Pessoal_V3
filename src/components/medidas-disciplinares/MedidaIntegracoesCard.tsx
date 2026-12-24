@@ -181,7 +181,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
 
   const botaoFolha =
     integracoes.erros.length > 0 && isRHOrAdmin ? (
-      <Button
+      <Button>
         size="sm"
         variant="outline"
         size="sm"
@@ -202,7 +202,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
   // idempotente por medida e devolve `reused`, então o clique no máximo
   // reconfirma — e é assim que o usuário vê que nada foi duplicado.
   const botaoESocial = isRHOrAdmin ? (
-    <Button
+    <Button>
       size="sm"
       variant="outline"
       size="sm"
@@ -226,7 +226,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center justify-between gap-2 text-sm">
           <span>Integrações</span>
-          <Button
+          <Button>
             size="sm"
             variant="ghost"
             size="icon-sm"

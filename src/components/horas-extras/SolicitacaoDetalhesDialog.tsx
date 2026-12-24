@@ -222,7 +222,7 @@ export function SolicitacaoDetalhesDialog({
                       ambos (não existe token `success-hover`, então o texto
                       permanece em `--success`). */}
                   {onRejeitar && (
-                    <Button
+                    <Button>
                       variant="outline"
                       className="border-danger/45 bg-danger/10 text-danger hover:bg-danger/20 hover:text-danger-hover"
                       onClick={() => onRejeitar(registro)}
@@ -232,7 +232,7 @@ export function SolicitacaoDetalhesDialog({
                     </Button>
                   )}
                   {onAprovar && (
-                    <Button
+                    <Button>
                       variant="outline"
                       className="border-success/45 bg-success/10 text-success hover:bg-success/20 hover:text-success"
                       onClick={() => onAprovar(registro)}

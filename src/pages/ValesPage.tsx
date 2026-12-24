@@ -366,7 +366,7 @@ export default function ValesPage() {
                     <p className="text-sm text-muted-foreground">
                       Valor mensal: {fmt(Number(vaForm.valor_por_dia) * Number(vaForm.dias_uteis) || null)}
                     </p>
-                    <Button
+                    <Button>
                       onClick={() => salvarVA.mutate(vaForm)}
                       disabled={
                         !vaForm.colaborador_id || !vaForm.valor_por_dia || !vaForm.dias_uteis || salvarVA.isPending
@@ -410,7 +410,7 @@ export default function ValesPage() {
                             <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativo' : 'Inativo'}</Badge>
                           </TableCell>
                           <TableCell className="text-right">
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="icon"
                               aria-label="Editar VA/VR"
@@ -431,7 +431,7 @@ export default function ValesPage() {
                             {r.ativo && (
                               <ConfirmDialog
                                 trigger={
-                                  <Button
+                                  <Button>
                                     variant="ghost"
                                     size="icon"
                                     aria-label="Inativar VA/VR"
@@ -531,7 +531,7 @@ export default function ValesPage() {
                     <p className="text-sm text-muted-foreground">
                       Valor mensal: {fmt(Number(vtForm.valor_diario) * Number(vtForm.dias_uteis) || null)}
                     </p>
-                    <Button
+                    <Button>
                       onClick={() => salvarVT.mutate(vtForm)}
                       disabled={
                         !vtForm.colaborador_id || !vtForm.valor_diario || !vtForm.dias_uteis || salvarVT.isPending
@@ -573,7 +573,7 @@ export default function ValesPage() {
                           <TableCell>{fmt(r.desconto)}</TableCell>
                           <TableCell>{fmt(r.valor_liquido)}</TableCell>
                           <TableCell className="text-right">
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="icon"
                               aria-label="Editar VT"
@@ -594,7 +594,7 @@ export default function ValesPage() {
                             {r.optante && (
                               <ConfirmDialog
                                 trigger={
-                                  <Button
+                                  <Button>
                                     variant="ghost"
                                     size="icon"
                                     aria-label="Desativar VT"
@@ -680,7 +680,7 @@ export default function ValesPage() {
                         />
                       </div>
                     </div>
-                    <Button
+                    <Button>
                       onClick={() => criarRecarga.mutate(recForm)}
                       disabled={!recForm.valor || criarRecarga.isPending}
                       className="w-full"

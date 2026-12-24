@@ -274,7 +274,7 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-1">
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="sm"
                             onClick={() => void verificar(e.id)}
@@ -284,7 +284,7 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
                             {verificando === e.id ? <Spinner className="h-4 w-4" /> : 'Verificar'}
                           </Button>
                           {situacao !== 'revogado' ? (
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="sm"
                               onClick={() => {
@@ -331,7 +331,7 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
             <Button variant="ghost" onClick={() => setRevogando(null)} disabled={salvandoRevogacao}>
               Cancelar
             </Button>
-            <Button
+            <Button>
               variant="destructive"
               onClick={() => void confirmarRevogacao()}
               disabled={salvandoRevogacao || motivo.trim().length < MOTIVO_REVOGACAO_MIN}

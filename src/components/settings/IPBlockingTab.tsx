@@ -197,7 +197,7 @@ export function IPBlockingTab() {
                     />
                   </div>
                 )}
-                <Button
+                <Button>
                   className="w-full rounded-xl bg-gradient-to-r from-destructive to-warning"
                   onClick={() => bloquear.mutate()}
                   disabled={!form.ip_address || bloquear.isPending}
@@ -261,7 +261,7 @@ export function IPBlockingTab() {
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <Button
+                        <Button>
                           size="icon"
                           variant="ghost"
                           aria-label="Remover"

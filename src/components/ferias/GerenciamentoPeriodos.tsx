@@ -195,7 +195,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
               </div>
             </div>
             <div className="p-4 flex items-end justify-center bg-muted/5">
-              <Button
+              <Button>
                 onClick={openCreate}
                 disabled={!selectedColabId}
                 className="rounded-xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 gap-2 font-display py-6 px-8"
@@ -270,7 +270,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                     <TableCell>{getStatusBadge(p.status || '')}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="icon"
                           aria-label="Editar"
@@ -363,7 +363,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
             <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="rounded-xl">
               Cancelar
             </Button>
-            <Button
+            <Button>
               onClick={handleSave}
               disabled={createMutation.isPending || updateMutation.isPending}
               className="rounded-xl"

@@ -283,7 +283,7 @@ export default function PensoesPage() {
                     />
                   </div>
                 </div>
-                <Button
+                <Button>
                   onClick={() => (editId ? atualizar.mutate({ id: editId, d: form }) : criar.mutate(form))}
                   disabled={!form.colaborador_id || !form.beneficiario || criar.isPending || atualizar.isPending}
                   className="w-full"
@@ -333,7 +333,7 @@ export default function PensoesPage() {
                       <TableCell>
                         {podeGerir && (
                           <>
-                            <Button variant="ghost" size="icon" aria-label="Editar" onClick={() => abrirEdicao(r)}>>
+                            <Button variant="ghost" size="icon" aria-label="Editar" onClick={() => abrirEdicao(r)}>
                               <Pencil className="h-4 w-4" />
                             </Button>
                             <ConfirmDialog

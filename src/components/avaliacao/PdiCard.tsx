@@ -260,7 +260,7 @@ export function PdiCard({
           {/* ── F · Ações (só o que o sistema realmente faz) ─────────────── */}
           <div className="flex items-center justify-end gap-1.5">
             {onVerPdi && (
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={() => onVerPdi(item)}
@@ -273,7 +273,7 @@ export function PdiCard({
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   aria-label="Mais ações do PDI"

@@ -241,7 +241,7 @@ export default function SSTPage() {
                       id={`descri-o-detalhada-label-${uid}`}
                     />
                   </div>
-                  <Button
+                  <Button>
                     className="w-full rounded-xl bg-gradient-to-r from-destructive to-warning"
                     disabled={registrarIncidente.isPending}
                     onClick={() => registrarIncidente.mutate()}

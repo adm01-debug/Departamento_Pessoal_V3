@@ -132,7 +132,7 @@ function MenuAcoes({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           className={cn(' w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}

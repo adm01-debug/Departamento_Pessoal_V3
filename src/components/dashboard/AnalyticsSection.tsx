@@ -361,7 +361,7 @@ export function AnalyticsSection({
               </div>
               Evolução Headcount
             </CardTitle>
-            <Button
+            <Button>
               variant="ghost"
               size="icon"
               aria-label="Ver relatórios"
@@ -414,11 +414,11 @@ export function AnalyticsSection({
             </CardTitle>
             <div className="flex items-center gap-1">
               {notifications.some((n) => !n.lida) && (
- <Button variant="ghost" onClick={markAllRead} size="sm"
+ <Button variant="ghost" onClick={markAllRead} size="sm">
                   Lidas
                 </Button>
               )}
-              <Button
+              <Button>
                 variant="ghost"
                 size="icon"
                 aria-label="Ver notificações"
@@ -481,7 +481,7 @@ export function AnalyticsSection({
               </div>
               Monitor eSocial
             </CardTitle>
-            <Button
+            <Button>
               variant="ghost"
               size="icon"
               aria-label="Ver eSocial"
@@ -520,7 +520,7 @@ export function AnalyticsSection({
               </div>
               Alertas de RH
             </CardTitle>
-            <Button
+            <Button>
               variant="ghost"
               size="icon"
               aria-label="Ver relatórios"
@@ -548,7 +548,7 @@ export function AnalyticsSection({
               </div>
               Cadastros incompletos
             </CardTitle>
-            <Button
+            <Button>
               variant="ghost"
               size="icon"
               aria-label="Ver colaboradores"

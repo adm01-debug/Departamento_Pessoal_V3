@@ -314,7 +314,7 @@ function CartaoPendente({
       {/* Bloco 4 — ações: três colunas iguais (neutra / verde / vermelha). O
           `mt-auto` mantém o pé dos cartões da mesma linha alinhado. */}
       <div className="mt-auto grid grid-cols-3 gap-[8px] pt-[10px]">
-        <Button
+        <Button>
           type="button"
           size="sm"
           variant="outline"
@@ -324,7 +324,7 @@ function CartaoPendente({
           Ver detalhes
         </Button>
 
-        <Button
+        <Button>
           type="button"
           size="sm"
           variant="outline"
@@ -340,7 +340,7 @@ function CartaoPendente({
           Aprovar
         </Button>
 
-        <Button
+        <Button>
           type="button"
           size="sm"
           variant="outline"
@@ -428,7 +428,7 @@ export function AprovacoesPendentes({
             </Select>
 
             {temMais && (
-              <Button
+              <Button>
                 type="button"
                 variant="ghost"
                 size="sm"

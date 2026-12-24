@@ -158,7 +158,7 @@ export default function AdminSecurityPage() {
         <Button variant={showResolved ? 'default' : 'outline'} size="sm" onClick={() => setShowResolved((v) => !v)}>
           {showResolved ? 'Ocultar resolvidos' : 'Mostrar resolvidos'}
         </Button>
-        <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>>
+        <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
           <RefreshCw className={`mr-1 h-4 w-4 ${isRefetching ? 'animate-spin' : ''}`} />
           Atualizar
         </Button>

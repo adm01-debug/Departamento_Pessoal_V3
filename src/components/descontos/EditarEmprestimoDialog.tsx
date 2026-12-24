@@ -140,7 +140,7 @@ function EditarEmprestimoDialogForm({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancelar
           </Button>
-          <Button
+          <Button>
             disabled={!permitido || !margem.podeSalvar || saving}
             onClick={() => {
               if (!emprestimo) return;

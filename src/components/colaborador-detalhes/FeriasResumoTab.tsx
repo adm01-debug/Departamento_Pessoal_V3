@@ -878,7 +878,7 @@ export function FeriasResumoTab({
               </div>
               <div className="shrink-0 flex flex-col gap-2 pl-3 border-l border-border/20">
                 <div className="flex items-center justify-end gap-0.5">
-                  <Button
+                  <Button>
                     variant="outline"
                     size="icon"
                     aria-label="Mês anterior"
@@ -890,7 +890,7 @@ export function FeriasResumoTab({
                   <span className="text-[11px] font-medium min-w-[80px] text-center">
                     {MES_NOME[mesAtual.getMonth()]} {mesAtual.getFullYear()}
                   </span>
-                  <Button
+                  <Button>
                     variant="outline"
                     size="icon"
                     aria-label="Próximo mês"

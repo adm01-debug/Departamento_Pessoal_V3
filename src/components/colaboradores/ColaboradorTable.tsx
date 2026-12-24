@@ -237,7 +237,7 @@ export function ColaboradorTable({
                     <div className="flex justify-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Visualizar"
@@ -254,7 +254,7 @@ export function ColaboradorTable({
                       </Tooltip>
                       <Tooltip>
                         <TooltipTrigger asChild>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Editar"
@@ -273,7 +273,7 @@ export function ColaboradorTable({
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <span>
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 aria-label={rotuloExcluir}

@@ -111,7 +111,7 @@ export function CertificadosFiltros({
             icone={ArrowUpDown}
             className="min-w-0 @[940px]:w-[146px] @[940px]:shrink-0"
           />
-          <Button
+          <Button>
             type="button"
             variant="outline"
             onClick={onLimpar}

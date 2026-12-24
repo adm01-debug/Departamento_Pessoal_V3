@@ -281,7 +281,7 @@ export default function DocumentosPage() {
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-warning to-primary"
         actions={
-          <Button
+          <Button>
             onClick={() => setShowUpload(true)}
             className="rounded-xl bg-gradient-to-r from-warning to-primary hover:opacity-90 shadow-lg font-body"
           >
@@ -330,7 +330,7 @@ export default function DocumentosPage() {
               </SelectContent>
             </Select>
 
-            <Button
+            <Button>
               variant="ghost"
               size="sm"
               onClick={() => {
@@ -394,7 +394,7 @@ export default function DocumentosPage() {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex gap-1">
-                        <Button
+                        <Button>
                           aria-label={`Analisar ${doc.nome || doc.nome_arquivo || 'documento'} com IA`}
                           variant="ghost"
                           size="icon"
@@ -404,7 +404,7 @@ export default function DocumentosPage() {
                         >
                           <Sparkles className="h-4 w-4" />
                         </Button>
-                        <Button
+                        <Button>
                           aria-label={`Visualizar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
@@ -414,7 +414,7 @@ export default function DocumentosPage() {
                         >
                           <Eye className="h-4 w-4" />
                         </Button>
-                        <Button
+                        <Button>
                           aria-label={`Abrir arquivo ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
@@ -424,7 +424,7 @@ export default function DocumentosPage() {
                         >
                           <ExternalLink className="h-4 w-4" />
                         </Button>
-                        <Button
+                        <Button>
                           aria-label={`Ver histórico de ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
@@ -434,7 +434,7 @@ export default function DocumentosPage() {
                         >
                           <History className="h-4 w-4" />
                         </Button>
-                        <Button
+                        <Button>
                           aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
@@ -446,7 +446,7 @@ export default function DocumentosPage() {
                         </Button>
                         <ConfirmDialog
                           trigger={
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="icon"
                               className="rounded-xl hover:bg-destructive/10"
@@ -518,7 +518,7 @@ export default function DocumentosPage() {
                       {ocrResult.extractedText || ocrResult.text}
                     </pre>
                   )}
-                  <Button
+                  <Button>
                     className="w-full rounded-xl gap-2"
                     disabled={!(ocrResult.extractedText || ocrResult.text)}
                     onClick={async () => {
@@ -657,7 +657,7 @@ export default function DocumentosPage() {
               <Button variant="outline" onClick={() => setShowUpload(false)} className="rounded-xl">
                 Cancelar
               </Button>
-              <Button
+              <Button>
                 onClick={handleUpload}
                 disabled={uploading}
                 className="rounded-xl bg-gradient-to-r from-warning to-primary"

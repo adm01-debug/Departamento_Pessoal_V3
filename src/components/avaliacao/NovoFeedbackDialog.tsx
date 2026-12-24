@@ -389,7 +389,7 @@ export function NovoFeedbackDialog({
                       <Button variant="outline" size="sm" className="h-9" onClick={() => onOpenChange(false)}>
                         Cancelar
                       </Button>
-                      <Button
+                      <Button>
                         size="sm"
                         className="h-9"
                         onClick={enviar}

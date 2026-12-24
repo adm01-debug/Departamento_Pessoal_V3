@@ -179,7 +179,7 @@ export function BeneficiosSettingsTab() {
                       id={idCampo3}
                     />
                   </div>
-                  <Button
+                  <Button>
                     onClick={() => criar.mutate(form)}
                     disabled={!form.nome || criar.isPending}
                     className="w-full rounded-xl"
@@ -225,7 +225,7 @@ export function BeneficiosSettingsTab() {
                     <TableCell className="text-right">
                       {regra.obrigatorio_por_lei ? (
                         <span title="Benefício obrigatório por lei não pode ser excluído">
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label={`Excluir plano ${regra.nome}`}
@@ -238,7 +238,7 @@ export function BeneficiosSettingsTab() {
                       ) : (
                         <ConfirmDialog
                           trigger={
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="icon"
                               aria-label={`Excluir plano ${regra.nome}`}

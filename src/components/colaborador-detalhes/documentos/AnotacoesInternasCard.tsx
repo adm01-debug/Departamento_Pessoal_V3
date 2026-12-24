@@ -79,7 +79,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
             </div>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
-            <Button
+            <Button>
               size="icon"
               variant="outline"
               size="icon-sm"

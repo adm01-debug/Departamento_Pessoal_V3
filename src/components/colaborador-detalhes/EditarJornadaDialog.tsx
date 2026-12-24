@@ -370,7 +370,7 @@ function EscalaDoDiaFields({
         </p>
       )}
 
-      <Button
+      <Button>
         className="w-full"
         onClick={() => salvar.mutate()}
         disabled={salvar.isPending || remover.isPending || !turnoId || turnos.length === 0}

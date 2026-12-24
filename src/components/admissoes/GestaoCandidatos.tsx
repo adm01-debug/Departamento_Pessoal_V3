@@ -389,7 +389,7 @@ function AcoesCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsApp,
   return (
     <div className="flex items-center justify-end gap-1">
       <InfoTooltip content="Ver detalhes">
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           size="sm"
@@ -402,7 +402,7 @@ function AcoesCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsApp,
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             size="sm"
@@ -641,7 +641,7 @@ function VisualizacaoToggle({
       {opcoes.map(({ value: v, label, icon: Icon }) => {
         const ativo = visual === v;
         return (
-          <Button
+          <Button>
             key={v}
             type="button"
             size="sm"
@@ -814,7 +814,7 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           size="sm"
@@ -1037,7 +1037,7 @@ function CardsCandidatos({
                 </div>
               </div>
               <div className="ml-auto flex shrink-0 items-center gap-1.5">
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   size="sm"
@@ -1047,7 +1047,7 @@ function CardsCandidatos({
                   {enviando ? <Spinner size="sm" /> : <Send className="h-3.5 w-3.5" />}
                   Enviar Link
                 </Button>
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   size="sm"
@@ -1571,7 +1571,7 @@ export function GestaoCandidatos({
                   limpar. No neutro desabilitado o `opacity-50` do próprio
                   Button cai sobre fundo/borda visíveis: segue legível, só sem
                   afordância. */}
-              <Button
+              <Button>
                 variant="ghost"
                 size="sm"
                 onClick={limparFiltros}

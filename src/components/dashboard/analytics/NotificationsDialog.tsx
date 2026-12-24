@@ -83,7 +83,7 @@ export function NotificationsDialog({
                       <p className="text-xs text-muted-foreground">{n.mensagem}</p>
                     </div>
                     {!n.lida && (
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="icon"
                         aria-label="Marcar como lida"

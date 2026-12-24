@@ -142,7 +142,7 @@ export function TrilhaCursosSection({
                   </Select>
                 </div>
                 <div className="flex justify-end pt-1">
-                  <Button
+                  <Button>
                     size="sm"
                     className="rounded-lg px-4"
                     onClick={() => {

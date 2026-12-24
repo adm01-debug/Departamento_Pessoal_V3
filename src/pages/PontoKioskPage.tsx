@@ -400,14 +400,14 @@ export default function PontoKioskPage() {
                   className="text-center text-4xl h-16 tracking-[1em]"
                   autoFocus
                 />
-                <Button
+                <Button>
                   className="w-full h-14 text-lg font-display rounded-xl"
                   disabled={loading || pinSeguranca.length < 4}
                 >
                   {loading ? 'Verificando...' : 'Confirmar PIN'}
                 </Button>
               </form>
-              <Button
+              <Button>
                 variant="ghost"
                 className="w-full mt-4"
                 onClick={() => {
@@ -436,7 +436,7 @@ export default function PontoKioskPage() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-4">
-                <Button
+                <Button>
                   variant="outline"
                   className="h-24 flex-col gap-2 rounded-2xl"
                   onClick={() => registrar('entrada')}
@@ -444,7 +444,7 @@ export default function PontoKioskPage() {
                 >
                   <Clock className="h-6 w-6 text-success" /> Entrada
                 </Button>
-                <Button
+                <Button>
                   variant="outline"
                   className="h-24 flex-col gap-2 rounded-2xl"
                   onClick={() => registrar('saida_almoco')}
@@ -452,7 +452,7 @@ export default function PontoKioskPage() {
                 >
                   <Clock className="h-6 w-6 text-warning" /> Saída Almoço
                 </Button>
-                <Button
+                <Button>
                   variant="outline"
                   className="h-24 flex-col gap-2 rounded-2xl"
                   onClick={() => registrar('retorno_almoco')}
@@ -460,7 +460,7 @@ export default function PontoKioskPage() {
                 >
                   <Clock className="h-6 w-6 text-info" /> Retorno Almoço
                 </Button>
-                <Button
+                <Button>
                   variant="outline"
                   className="h-24 flex-col gap-2 rounded-2xl"
                   onClick={() => registrar('saida')}
@@ -487,7 +487,7 @@ export default function PontoKioskPage() {
               <p role="status" className="text-center text-lg font-medium">
                 Seu ponto é registrado no relógio da unidade.
               </p>
-              <Button
+              <Button>
                 variant="ghost"
                 className="w-full mt-4"
                 onClick={() => {

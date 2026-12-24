@@ -211,7 +211,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
       </dl>
 
       <div className="mt-auto flex items-center gap-2 pt-2.5">
-        <Button
+        <Button>
           type="button"
           variant="outline"
           onClick={() => onVisualizar(certificado)}
@@ -222,7 +222,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
           <ArrowRight className="h-3.5 w-3.5 shrink-0" />
         </Button>
         {onVer && (
-          <Button
+          <Button>
             type="button"
             variant="outline"
             onClick={onVer}

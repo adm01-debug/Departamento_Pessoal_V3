@@ -106,7 +106,7 @@ export function FGTSDigitalDashboard({
           </Badge>
         </CardTitle>
         <div className="flex gap-2">
-          <Button
+          <Button>
             size="sm"
             variant="outline"
             size="sm"
@@ -116,7 +116,7 @@ export function FGTSDigitalDashboard({
             {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : <CloudSync className="h-3.5 w-3.5" />}
             Recalcular
           </Button>
-          <Button
+          <Button>
             size="sm"
             variant="ghost"
             size="sm"

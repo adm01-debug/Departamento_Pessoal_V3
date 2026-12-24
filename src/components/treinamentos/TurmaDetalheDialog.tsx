@@ -124,7 +124,7 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
         </p>
         {onEditar ? (
           <div className="mt-2 flex justify-end">
-            <Button
+            <Button>
               type="button"
               variant="outline"
               onClick={() => onEditar(exibida)}

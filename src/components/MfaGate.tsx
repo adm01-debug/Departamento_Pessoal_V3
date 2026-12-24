@@ -216,7 +216,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
             />
           </div>
           {challengeError && <p className="text-sm text-destructive text-center">{challengeError}</p>}
-          <Button
+          <Button>
             type="submit"
             className="w-full gap-2"
             disabled={challengeLoading || totpCode.replace(/\s/g, '').length < 6}
@@ -241,7 +241,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
             Esta área privilegiada requer MFA habilitado. Configure o autenticador de dois fatores antes de prosseguir.
           </p>
         </div>
-        <Button className="gap-2" onClick={() => navigate('/perfil?tab=seguranca')}>>
+        <Button className="gap-2" onClick={() => navigate('/perfil?tab=seguranca')}>
           <ShieldCheck className="h-4 w-4" />
           Configurar MFA agora
         </Button>

@@ -166,7 +166,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
           {MARGEM_CONSIGNAVEL_PCT}% conferida pelo servidor
         </div>
         <div className="flex gap-2">
-          <Button
+          <Button>
             variant="outline"
             size="sm"
             data-testid="recarregar-consignados"
@@ -289,7 +289,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                     da margem de {MARGEM_CONSIGNAVEL_PCT}% do salário é recusada.
                   </p>
 
-                  <Button
+                  <Button>
                     className="w-full"
                     data-testid="confirmar-consignado"
                     disabled={contratar.isPending}
@@ -349,7 +349,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                     <TableCell className="space-x-2 text-right">
                       {status === 'ativo' && (
                         <>
-                          <Button
+                          <Button>
                             variant="outline"
                             size="sm"
                             data-testid={`pagar-${c.id}`}
@@ -358,7 +358,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                           >
                             Registrar parcela
                           </Button>
-                          <Button
+                          <Button>
                             variant="outline"
                             size="sm"
                             data-testid={`suspender-${c.id}`}
@@ -369,7 +369,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                         </>
                       )}
                       {status === 'suspenso' && (
-                        <Button
+                        <Button>
                           variant="outline"
                           size="sm"
                           data-testid={`reativar-${c.id}`}
@@ -379,7 +379,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                         </Button>
                       )}
                       {(status === 'ativo' || status === 'suspenso') && (
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="sm"
                           data-testid={`cancelar-${c.id}`}

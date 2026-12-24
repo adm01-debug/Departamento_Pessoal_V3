@@ -151,7 +151,7 @@ export default function LotacoesPage() {
                     id={`endere-o-label-${uid}`}
                   />
                 </div>
-                <Button
+                <Button>
                   onClick={() => (editandoId ? atualizar.mutate({ ...form, id: editandoId }) : criar.mutate(form))}
                   disabled={!form.nome || atualizar.isPending}
                   className="w-full"
@@ -190,7 +190,7 @@ export default function LotacoesPage() {
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-1">
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Editar"

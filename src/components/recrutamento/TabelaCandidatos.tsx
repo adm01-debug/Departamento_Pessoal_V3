@@ -202,7 +202,7 @@ export function TabelaCandidatos({
             </div>
             <div className="mt-2.5 flex items-end justify-between gap-3">
               <UltimaAtividade cand={cand} />
-              <Button
+              <Button>
                 type="button"
                 variant="outline"
                 onClick={() => onVerPerfil(cand)}
@@ -395,7 +395,7 @@ function AcoesCandidato({
   return (
     <div className={cn('flex items-center gap-1', !somenteMenu && 'justify-end')}>
       {!somenteMenu ? (
-        <Button
+        <Button>
           type="button"
           variant="outline"
           onClick={() => onVerPerfil(cand)}

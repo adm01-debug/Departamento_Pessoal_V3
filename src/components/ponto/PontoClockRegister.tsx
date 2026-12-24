@@ -304,7 +304,7 @@ export function PontoClockRegister({
               </Badge>
             )}
             {offlineQueueSize > 0 && navigator.onLine && (
-              <Button
+              <Button>
                 aria-label="Sincronizar registros pendentes"
                 title="Sincronizar registros pendentes"
                 variant="ghost"
@@ -335,7 +335,7 @@ export function PontoClockRegister({
           ) : (
             <div className="grid grid-cols-2 gap-3">
               {buttons.map(({ tipo, label, icon: Icon, gradient }) => (
-                <Button
+                <Button>
                   key={tipo}
                   onClick={() => startScan(tipo)}
                   disabled={loading !== null}

@@ -330,7 +330,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
             {atividade}
           </span>
         </span>
-        <Button
+        <Button>
           type="button"
           variant="outline"
           onClick={() => onGerenciar(vaga)}

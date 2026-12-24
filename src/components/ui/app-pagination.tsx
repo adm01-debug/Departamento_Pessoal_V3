@@ -142,7 +142,7 @@ export function AppPagination({
           className={cn('flex items-center gap-1.5', selectorPosition === 'end' && 'order-1')}
           aria-label="Paginação"
         >
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -161,7 +161,7 @@ export function AppPagination({
             {paginaAtual}
           </span>
 
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"

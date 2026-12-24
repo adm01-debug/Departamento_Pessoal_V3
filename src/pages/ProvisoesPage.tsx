@@ -177,7 +177,7 @@ export default function ProvisoesPage() {
         icon={<Wallet className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <Button
+          <Button>
             onClick={handleCalcular}
             disabled={mutation.isPending}
             className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body gap-1.5"
@@ -217,7 +217,7 @@ export default function ProvisoesPage() {
                       </p>
                     </div>
                   </div>
-                  <Button
+                  <Button>
                     variant="outline"
                     size="sm"
                     size="sm"
@@ -507,7 +507,7 @@ export default function ProvisoesPage() {
                 <h3 className="font-display font-bold flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-primary" /> Detalhes da Auditoria
                 </h3>
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   size="icon-sm"

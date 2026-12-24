@@ -251,7 +251,7 @@ export default function JornadasPage() {
                         />
                       </div>
                     </div>
-                    <Button
+                    <Button>
                       className="w-full"
                       onClick={() =>
                         editandoId
@@ -291,7 +291,7 @@ export default function JornadasPage() {
                     <TableCell>{j.intervalo_minutos}min</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        <Button
+                        <Button>
                           size="icon"
                           variant="ghost"
                           aria-label="Editar"

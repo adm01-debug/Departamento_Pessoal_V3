@@ -138,7 +138,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                         <div className="flex items-center gap-1">
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 aria-label="Editar"
@@ -152,7 +152,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                           </Tooltip>
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 aria-label="Excluir"
@@ -211,7 +211,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                       {r.medico || '—'} {r.crm ? `(CRM: ${r.crm})` : ''}
                     </span>
                     <div className="flex items-center gap-1">
-                      <Button
+                      <Button>
                         size="icon"
                         variant="ghost"
                         aria-label="Editar"
@@ -220,7 +220,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
-                      <Button
+                      <Button>
                         size="icon"
                         variant="ghost"
                         aria-label="Excluir"

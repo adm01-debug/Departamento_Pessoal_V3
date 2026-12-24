@@ -219,7 +219,7 @@ export function SystemStatusCard() {
         <div className="mt-auto flex shrink-0 items-center gap-1 border-t border-border/30 pt-1.5">
           {acoes.map((a) => (
             <InfoTooltip key={a.id} content={a.tooltip}>
-              <Button
+              <Button>
                 variant="ghost"
                 size="icon"
                 aria-label={a.label}

@@ -309,7 +309,7 @@ export function FeedbackDetalheDialog({
 
       {/* ── "Ver só deste colaborador" — posição FIXA em todos os contextos ─── */}
       <motion.div variants={cascadeItemVariants} className="flex justify-end">
-        <Button
+        <Button>
           variant="outline"
           size="sm"
           className="h-8 gap-1.5 text-xs"

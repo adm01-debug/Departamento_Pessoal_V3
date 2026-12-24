@@ -76,7 +76,7 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
                 </motion.p>
               )}
             </div>
-            <Button
+            <Button>
               className="w-full h-14 rounded-2xl text-lg font-bold shadow-glow hover:scale-[1.02] transition-all"
               onClick={handleSubmit}
               disabled={!token || loading}

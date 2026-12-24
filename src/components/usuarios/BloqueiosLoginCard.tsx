@@ -125,7 +125,7 @@ export function BloqueiosLoginCard() {
                       </TableCell>
                       <TableCell className="font-body">{formatDateTime(b.last_attempt)}</TableCell>
                       <TableCell className="text-right">
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="sm"
                           className="gap-1.5 rounded-lg"

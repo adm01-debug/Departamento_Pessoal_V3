@@ -39,7 +39,7 @@ export function AssinaturaRescisao({ desligamentoId, empresaId, assinadoEmpresa,
   };
 
   const botao = (parte: 'empresa' | 'colaborador', assinado: boolean) => (
-    <Button
+    <Button>
       type="button"
       variant={assinado ? 'secondary' : 'outline'}
       size="sm"

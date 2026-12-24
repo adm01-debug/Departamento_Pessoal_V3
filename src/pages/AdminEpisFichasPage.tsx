@@ -357,7 +357,7 @@ export default function AdminEpisFichasPage() {
                           onChange={(e) => atualizarItem(idx, { quantidade: e.target.value })}
                         />
                         {itens.length > 1 && (
-                          <Button
+                          <Button>
                             type="button"
                             size="icon"
                             variant="ghost"
@@ -370,7 +370,7 @@ export default function AdminEpisFichasPage() {
                       </div>
                     </div>
                   ))}
-                  <Button
+                  <Button>
                     type="button"
                     size="sm"
                     variant="outline"

@@ -255,7 +255,7 @@ export default function FolhaPagamentoPage() {
                 ))}
               </SelectContent>
             </Select>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={() => refetch()}
@@ -264,7 +264,7 @@ export default function FolhaPagamentoPage() {
             >
               <RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />
             </Button>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="rounded-xl gap-1.5 font-body"
@@ -274,7 +274,7 @@ export default function FolhaPagamentoPage() {
               <span className="hidden sm:inline">Importar Ponto</span>
             </Button>
             <CalculoFolhaWizard competencia={competencia} />
-            <Button
+            <Button>
               size="sm"
               variant="outline"
               onClick={calcularFolhaServidor}
@@ -290,7 +290,7 @@ export default function FolhaPagamentoPage() {
             <SimuladorWhatIf />
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button
+                <Button>
                   size="sm"
                   variant="outline"
                   disabled={encerrarFolha.isPending || !podeEncerrarFolha(resumo?.status?.fechamento)}

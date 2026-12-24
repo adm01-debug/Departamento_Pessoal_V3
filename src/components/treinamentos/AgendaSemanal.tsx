@@ -98,7 +98,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
           </p>
         </div>
         <div className="-mt-0.5 flex shrink-0 items-center gap-0">
-          <Button
+          <Button>
             type="button"
             variant="ghost"
             size="icon"
@@ -108,7 +108,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </Button>
-          <Button
+          <Button>
             type="button"
             variant="ghost"
             size="icon"
@@ -214,7 +214,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
 
       {onVerCalendarioCompleto ? (
         <div className="mt-2 shrink-0">
-          <Button
+          <Button>
             type="button"
             variant="outline"
             onClick={() => onVerCalendarioCompleto(dataCalendario)}

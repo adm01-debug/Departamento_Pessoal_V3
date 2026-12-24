@@ -134,7 +134,7 @@ function CartaoAmbiente({
         )}
 
         {ensaioAtivo && (
-          <Button
+          <Button>
             type="button"
             size="sm"
             variant={selecionado ? 'default' : 'outline'}
@@ -302,7 +302,7 @@ export default function AmbientesDrPage() {
 
             <div className="flex flex-wrap items-center gap-2">
               {ensaioAtivo && !concluido && (
-                <Button
+                <Button>
                   type="button"
                   size="sm"
                   variant={passo.is_destructive ? 'destructive' : 'outline'}
@@ -331,7 +331,7 @@ export default function AmbientesDrPage() {
                 </p>
               )}
               {isAdmin && (
-                <Button
+                <Button>
                   type="button"
                   size="sm"
                   variant="ghost"
@@ -508,7 +508,7 @@ export default function AmbientesDrPage() {
 
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <Button
+            <Button>
               type="button"
               variant="destructive"
               disabled={!confirmacaoValida || ensaio.marcarPasso.isPending}
@@ -560,7 +560,7 @@ export default function AmbientesDrPage() {
               <Button type="button" variant="outline" onClick={() => setPassoEmEdicao(null)}>
                 Cancelar
               </Button>
-              <Button
+              <Button>
                 type="button"
                 onClick={() => void salvarEdicao()}
                 disabled={editarPasso.isPending || edicaoTitulo.trim() === ''}

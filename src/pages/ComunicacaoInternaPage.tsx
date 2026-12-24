@@ -441,7 +441,7 @@ export default function ComunicacaoInternaPage() {
                         </div>
                       </div>
                     )}
-                    <Button
+                    <Button>
                       className="w-full rounded-xl"
                       onClick={() => (editandoId ? editarCom.mutate(editandoId) : criarCom.mutate())}
                       disabled={
@@ -522,7 +522,7 @@ export default function ComunicacaoInternaPage() {
                         id={`descri-o-label-${uid}`}
                       />
                     </div>
-                    <Button
+                    <Button>
                       className="w-full rounded-xl"
                       onClick={() => criarEtica.mutate()}
                       disabled={!formEtica.descricao || criarEtica.isPending}

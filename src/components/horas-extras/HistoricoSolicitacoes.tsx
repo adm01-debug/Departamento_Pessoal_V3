@@ -409,7 +409,7 @@ export function HistoricoSolicitacoes({
             {/* `sm:ml-auto`: na linha completa não muda nada (os controles
                 crescem e ocupam a sobra); quando o "Limpar" cai sozinho na
                 última linha, ele fica alinhado à direita, como antes. */}
-            <Button
+            <Button>
               variant="ghost"
               size="sm"
               onClick={limparFiltros}

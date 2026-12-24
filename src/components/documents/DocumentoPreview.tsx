@@ -98,7 +98,7 @@ export function DocumentoPreview({ documento, isOpen, onClose }: DocumentoPrevie
                   Este tipo de arquivo não pode ser visualizado diretamente no navegador.
                 </p>
               </div>
-              <Button className="rounded-xl" onClick={() => window.open(url, '_blank', 'noopener')}>>
+              <Button className="rounded-xl" onClick={() => window.open(url, '_blank', 'noopener')}>
                 <Download className="h-4 w-4 mr-2" /> Baixar para Ver
               </Button>
             </div>

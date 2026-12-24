@@ -150,7 +150,7 @@ export function PcsBenchmarkTab() {
                   <TableCell className="pr-4 text-right">
                     <ConfirmDialog
                       trigger={
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="icon"
                           aria-label={`Remover referência ${p.cargo_referencia}`}

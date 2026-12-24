@@ -496,7 +496,7 @@ export default function CalculadoraRescisaoPage() {
                 <div className="flex items-center gap-2">
                   <Popover open={seletorAberto} onOpenChange={setSeletorAberto}>
                     <PopoverTrigger asChild>
-                      <Button
+                      <Button>
                         variant="outline"
                         role="combobox"
                         aria-expanded={seletorAberto}
@@ -555,7 +555,7 @@ export default function CalculadoraRescisaoPage() {
                     </PopoverContent>
                   </Popover>
                   {selectedColabId && (
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="icon"
                       aria-label="Remover colaborador importado"
@@ -807,14 +807,14 @@ export default function CalculadoraRescisaoPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <Button
+                <Button>
                   onClick={handleCalc}
                   className="rounded-xl bg-gradient-to-r from-warning to-destructive font-body"
                 >
                   <Calculator className="h-4 w-4 mr-2" />
                   Calcular Local
                 </Button>
-                <Button
+                <Button>
                   onClick={handleCalcServidor}
                   disabled={calcServidor}
                   variant="outline"

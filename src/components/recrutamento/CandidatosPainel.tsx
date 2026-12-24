@@ -185,7 +185,7 @@ export function CandidatosPainel({
           A consulta de candidaturas falhou. Verifique a conexão e tente novamente.
         </p>
         {onTentarNovamente ? (
- <Button type="button" variant="outline" onClick={onTentarNovamente} size="sm"
+ <Button type="button" variant="outline" onClick={onTentarNovamente} size="sm">
             Tentar novamente
           </Button>
         ) : null}
@@ -314,7 +314,7 @@ export function CandidatosPainel({
                 <strong className="font-semibold text-foreground">{formatCurrency(resumo.mediaPretensao)}</strong>
               </span>
             ) : null}
-            <Button
+            <Button>
               type="button"
               variant="ghost"
               onClick={() => setSelecionados(new Set())}
@@ -413,7 +413,7 @@ function MaisFiltros({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
+        <Button>
           type="button"
           variant="outline"
           className={cn(
@@ -522,7 +522,7 @@ function Paginacao({
           dentro, mas continua alinhado ao canto direito. */}
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-6 gap-y-2">
         <div className="flex items-center gap-2">
-          <Button
+          <Button>
             type="button"
             variant="outline"
             size="icon"
@@ -539,7 +539,7 @@ function Paginacao({
                 …
               </span>
             ) : (
-              <Button
+              <Button>
                 key={valor}
                 type="button"
                 variant={valor === paginaAtual ? 'secondary' : 'ghost'}
@@ -558,7 +558,7 @@ function Paginacao({
               </Button>
             )
           )}
-          <Button
+          <Button>
             type="button"
             variant="outline"
             size="icon"
@@ -617,7 +617,7 @@ function EstadoVazio({
           : 'Ajuste os filtros para ver outros candidatos.'}
       </p>
       {filtrosAtivos ? (
- <Button type="button" variant="outline" onClick={onLimpar} size="sm"
+ <Button type="button" variant="outline" onClick={onLimpar} size="sm">
           Limpar filtros
         </Button>
       ) : null}

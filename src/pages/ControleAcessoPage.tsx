@@ -178,7 +178,7 @@ export default function ControleAcessoPage() {
                     />
                   </div>
                 </div>
-                <Button
+                <Button>
                   className="w-full"
                   onClick={() => registrar.mutate()}
                   disabled={!form.colaborador_id || registrar.isPending}

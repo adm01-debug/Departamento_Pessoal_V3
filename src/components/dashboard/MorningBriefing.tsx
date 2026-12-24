@@ -271,7 +271,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
             Manutenção do Sistema
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               disabled={!!runningAction || !empresaId}
@@ -285,7 +285,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               )}
               <span>Alertas DP</span>
             </Button>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               disabled={!!runningAction}
@@ -301,7 +301,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               )}
               <span>Limpar Cache</span>
             </Button>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               disabled={!!runningAction}
@@ -315,7 +315,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               )}
               <span>Limpeza</span>
             </Button>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               disabled={!!runningAction}

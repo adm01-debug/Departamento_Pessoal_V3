@@ -283,7 +283,7 @@ export default function CanalContabilidadePage() {
                               id={idCampo5}
                             />
                           </div>
-                          <Button
+                          <Button>
                             className="w-full"
                             onClick={() => criarThread.mutate()}
                             disabled={!threadForm.assunto || !threadForm.mensagemInicial || criarThread.isPending}
@@ -367,13 +367,13 @@ export default function CanalContabilidadePage() {
                         </div>
                         <div className="flex gap-1">
                           {threadAtiva?.status !== 'resolvido' && (
-                            <Button size="sm" variant="outline" onClick={() => mudarStatus.mutate('resolvido')}>>
+                            <Button size="sm" variant="outline" onClick={() => mudarStatus.mutate('resolvido')}>
                               <CheckCircle2 className="h-4 w-4 mr-1" />
                               Resolver
                             </Button>
                           )}
                           {threadAtiva?.status !== 'arquivado' && (
-                            <Button
+                            <Button>
                               aria-label="Arquivar conversa"
                               title="Arquivar conversa"
                               size="sm"
@@ -425,7 +425,7 @@ export default function CanalContabilidadePage() {
                           className="flex-1 text-xs"
                           onChange={(e) => setAnexoFile(e.target.files?.[0] ?? null)}
                         />
-                        <Button
+                        <Button>
                           onClick={() => enviarMsg.mutate()}
                           disabled={!novaMensagem.trim() || enviarMsg.isPending}
                         >
@@ -489,7 +489,7 @@ export default function CanalContabilidadePage() {
                     </div>
                   </div>
                   <DialogFooter>
-                    <Button
+                    <Button>
                       onClick={() => criarContato.mutate()}
                       disabled={!contatoForm.nome || !contatoForm.email || criarContato.isPending}
                     >

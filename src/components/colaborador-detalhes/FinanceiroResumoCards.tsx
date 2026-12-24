@@ -360,7 +360,7 @@ function HoleriteLinhaPreview({
       </TableCell>
       <TableCell className="px-3 py-2.5">
         <div className="flex items-center justify-center gap-1">
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             size="icon-sm"

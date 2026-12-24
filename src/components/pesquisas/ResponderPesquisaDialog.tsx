@@ -180,7 +180,7 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
                         { v: '1', rotulo: 'Sim' },
                         { v: '0', rotulo: 'Não' },
                       ].map((op) => (
-                        <Button
+                        <Button>
                           key={op.v}
                           type="button"
                           variant={valor === op.v ? 'default' : 'outline'}
@@ -196,7 +196,7 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
                   ) : (
                     <div className="flex flex-wrap gap-1" id={`pergunta-${p.id}`}>
                       {ESCALA.map((n) => (
-                        <Button
+                        <Button>
                           key={n}
                           type="button"
                           variant={valor === String(n) ? 'default' : 'outline'}
@@ -221,7 +221,7 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
           <Button variant="outline" className="rounded-xl font-body" onClick={() => onOpenChange(false)}>
             Fechar
           </Button>
-          <Button
+          <Button>
             className="rounded-xl font-body gap-1.5"
             data-testid="pesquisa-enviar-resposta"
             disabled={!podeEnviar}

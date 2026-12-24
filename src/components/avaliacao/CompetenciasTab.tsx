@@ -125,7 +125,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
             O catálogo do que a empresa espera de cada pessoa. O nível esperado (1 a 5) é a régua usada na avaliação.
           </CardDescription>
         </div>
-        <Button
+        <Button>
           className="shrink-0 gap-2 rounded-xl"
           disabled={!empresaId}
           onClick={() => setCriando(true)}
@@ -179,7 +179,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8 rounded-xl text-destructive hover:bg-destructive/5"

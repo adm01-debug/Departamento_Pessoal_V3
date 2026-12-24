@@ -184,7 +184,7 @@ export function RetencaoLogsPanel() {
                           />
                         </TableCell>
                         <TableCell>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             onClick={() => abrir(regra)}

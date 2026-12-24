@@ -279,7 +279,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
                   <TableCell className="pr-6 text-right">
                     <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       {(doc.storage_path || doc.url) && (
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="icon"
                           aria-label="Abrir em nova aba"

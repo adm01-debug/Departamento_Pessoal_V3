@@ -155,7 +155,7 @@ export function DialogoDetalhesEscala({
  <Button variant="ghost" size="sm" onClick={() => setConfirmando(null)}
                           Cancelar
                         </Button>
-                        <Button
+                        <Button>
                           variant="outline"
                           size="sm"
                           size="sm"

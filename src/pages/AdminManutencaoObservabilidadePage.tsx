@@ -391,7 +391,7 @@ export default function AdminManutencaoObservabilidadePage() {
                 administrador. Abrir esta trilha é, ele mesmo, um acesso registrado na auditoria do sistema.
               </p>
               {!bancario.aberta ? (
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   className="gap-2"
@@ -566,7 +566,7 @@ export default function AdminManutencaoObservabilidadePage() {
                         </div>
                         <ConfirmDialog
                           trigger={
-                            <Button
+                            <Button>
                               size="sm"
                               variant={definicao.expurgo ? 'destructive' : 'outline'}
                               className="gap-2 shrink-0"

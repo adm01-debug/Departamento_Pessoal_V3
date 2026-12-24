@@ -239,7 +239,7 @@ export function AdesoesBeneficioDialog({
               className="rounded-xl font-body w-28"
             />
           </div>
-          <Button
+          <Button>
             className="rounded-xl font-body gap-1.5"
             data-testid="adesao-incluir"
             disabled={!podeIncluir}
@@ -296,7 +296,7 @@ export function AdesoesBeneficioDialog({
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-1">
                           {a.ativo !== false && (
-                            <Button
+                            <Button>
                               variant="outline"
                               size="sm"
                               size="sm"
@@ -309,7 +309,7 @@ export function AdesoesBeneficioDialog({
                           )}
                           <ConfirmDialog
                             trigger={
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 size="icon-sm"

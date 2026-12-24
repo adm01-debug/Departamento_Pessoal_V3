@@ -705,7 +705,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
             <div className="flex items-center gap-0.5">
               {!collapsed && <NotificationBell />}
               {!collapsed && <ThemeToggle />}
-              <Button
+              <Button>
                 variant="ghost"
                 size="icon"
                 onClick={() => setCollapsed(!collapsed)}
@@ -731,7 +731,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
 
         {/* Search */}
         <div className="px-2 py-2">
-          <Button
+          <Button>
             variant="outline"
             className={cn(
               'w-full justify-start gap-2 text-muted-foreground hover:text-foreground bg-sidebar-accent/30 border-sidebar-border',
@@ -772,7 +772,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
         </nav>
 
         <div className="px-3 py-2 space-y-1">
-          <Button
+          <Button>
             variant="ghost"
             size="sm"
             onClick={() => {
@@ -789,7 +789,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
             {!collapsed && 'Dar Feedback'}
           </Button>
           {isInstallable && (
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={installApp}
@@ -827,7 +827,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
               </Tooltip>
               <Tooltip delayDuration={0}>
                 <TooltipTrigger asChild>
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="icon"
                     size="sm"
@@ -862,7 +862,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
                   <p className="text-caption text-muted-foreground truncate">Usuário</p>
                 </div>
               </NavLink>
-              <Button
+              <Button>
                 variant="ghost"
                 size="sm"
                 className="w-full justify-start gap-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10"

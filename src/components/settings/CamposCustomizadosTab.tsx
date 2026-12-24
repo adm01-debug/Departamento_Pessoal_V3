@@ -255,7 +255,7 @@ export function CamposCustomizadosTab() {
                     id={idCampo5}
                   />
                 </div>
-                <Button
+                <Button>
                   className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
                   onClick={() => salvar.mutate()}
                   disabled={!form.nome || salvar.isPending}
@@ -311,7 +311,7 @@ export function CamposCustomizadosTab() {
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        <Button
+                        <Button>
                           size="icon"
                           variant="ghost"
                           aria-label="Editar"

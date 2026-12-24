@@ -92,7 +92,7 @@ export function DesligamentoAtencaoBanner({ resumo, onVerProcessos, index = 0 }:
         {/* Botão no MESMO tom do card (vermelho vibrante quando há alerta) com
           contorno mais vibrante que o da faixa (`/70` no normal, cheio no hover,
           contra `/30` do card) — reforça a ação principal sem sair da paleta. */}
-        <Button
+        <Button>
           variant="outline"
           size="sm"
           onClick={onVerProcessos}

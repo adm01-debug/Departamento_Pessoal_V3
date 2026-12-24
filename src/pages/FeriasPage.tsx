@@ -174,7 +174,7 @@ export default function FeriasPage() {
           <div className="flex gap-2">
             {podeSolicitar && (
               <>
-                <Button
+                <Button>
                   size="sm"
                   className="rounded-xl gap-1.5 font-body bg-gradient-to-r from-primary-glow to-primary"
                   onClick={() => handleOpenSolicitar(true)}
@@ -195,7 +195,7 @@ export default function FeriasPage() {
                 <CalendarDays className="h-4 w-4" /> Programação Anual
               </Link>
             </Button>
-            <Button
+            <Button>
               size="sm"
               variant="outline"
               className="rounded-xl gap-1.5 font-body"
@@ -263,7 +263,7 @@ export default function FeriasPage() {
                       />
                     </div>
                   </div>
-                  <Button
+                  <Button>
                     onClick={handleCalcFerias}
                     disabled={calcLoading || !calcForm.salario}
                     className="w-full rounded-xl bg-gradient-to-r from-primary-glow to-primary font-body"
@@ -429,7 +429,7 @@ export default function FeriasPage() {
                   </p>
                   <div className="flex items-center gap-2 order-1 sm:order-2">
                     <div className="flex items-center gap-1">
-                      <Button
+                      <Button>
                         aria-label="Primeira página"
                         variant="outline"
                         size="sm"
@@ -440,7 +440,7 @@ export default function FeriasPage() {
                       >
                         <ChevronsLeft className="h-4 w-4" />
                       </Button>
-                      <Button
+                      <Button>
                         variant="outline"
                         size="sm"
                         size="sm"
@@ -464,7 +464,7 @@ export default function FeriasPage() {
 
                           for (let i = startPage; i <= endPage; i++) {
                             pages.push(
-                              <Button
+                              <Button>
                                 key={i}
                                 variant={page === i ? 'default' : 'outline'}
                                 size="sm"
@@ -479,7 +479,7 @@ export default function FeriasPage() {
                         })()}
                       </div>
 
-                      <Button
+                      <Button>
                         variant="outline"
                         size="sm"
                         size="sm"
@@ -489,7 +489,7 @@ export default function FeriasPage() {
                         Próxima
                         <ChevronRight className="h-4 w-4" />
                       </Button>
-                      <Button
+                      <Button>
                         aria-label="Última página"
                         variant="outline"
                         size="sm"

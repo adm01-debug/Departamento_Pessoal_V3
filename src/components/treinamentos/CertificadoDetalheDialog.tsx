@@ -175,7 +175,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
       <TreinamentosCascadeItem>
         <div className="flex flex-wrap items-center justify-end gap-2">
           {exibido.codigo && (
-            <Button
+            <Button>
               type="button"
               variant="outline"
               onClick={() => void copiar()}
@@ -185,7 +185,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
               {copiado ? 'Código copiado' : 'Copiar código'}
             </Button>
           )}
-          <Button
+          <Button>
             type="button"
             onClick={() => onOpenChange(false)}
             className="h-9 rounded-lg px-4 text-[11.5px] font-semibold"

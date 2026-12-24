@@ -245,7 +245,7 @@ export function NovaTurmaDialog({
 
       <TreinamentosCascadeItem>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <Button
+          <Button>
             type="button"
             variant="outline"
             onClick={() => onOpenChange(false)}

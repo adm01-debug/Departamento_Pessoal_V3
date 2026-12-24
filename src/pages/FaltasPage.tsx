@@ -400,7 +400,7 @@ export default function FaltasPage() {
                         id={idCampo10}
                       />
                     </div>
-                    <Button
+                    <Button>
                       className="w-full rounded-xl"
                       onClick={() => criar.mutate(form)}
                       disabled={!form.colaborador_id || !form.data}
@@ -449,7 +449,7 @@ export default function FaltasPage() {
                       <div className="flex gap-1">
                         {(!f.status || f.status === STATUS_PENDENTE) && (
                           <>
-                            <Button
+                            <Button>
                               size="icon"
                               variant="ghost"
                               aria-label="Aprovar"
@@ -459,7 +459,7 @@ export default function FaltasPage() {
                             >
                               <Check className="h-3.5 w-3.5" />
                             </Button>
-                            <Button
+                            <Button>
                               size="icon"
                               variant="ghost"
                               aria-label="Rejeitar"
@@ -472,7 +472,7 @@ export default function FaltasPage() {
                           </>
                         )}
                         {f.tipo === 'injustificada' && !f.desconto_aplicado && f.status !== 'rejeitada' && (
-                          <Button
+                          <Button>
                             size="icon"
                             variant="ghost"
                             aria-label="Aplicar desconto"

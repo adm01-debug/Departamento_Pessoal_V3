@@ -61,7 +61,7 @@ export function DataTableToolbar({
                 exit={{ opacity: 0, scale: 0.8 }}
                 className="absolute right-2 top-1/2 -translate-y-1/2"
               >
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7 rounded-lg hover:bg-muted"
@@ -96,7 +96,7 @@ export function DataTableToolbar({
 
           <div className="flex items-center gap-2 ml-auto">
             {hasActiveFilters && onClearFilters && (
-              <Button
+              <Button>
                 variant="ghost"
                 size="sm"
                 onClick={onClearFilters}
@@ -144,7 +144,7 @@ export function DataTableToolbar({
             )}
 
             {onRefresh && (
-              <Button
+              <Button>
                 aria-label="Atualizar dados"
                 variant="outline"
                 size="sm"
@@ -158,7 +158,7 @@ export function DataTableToolbar({
             )}
 
             {onExport && (
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={onExport}
@@ -170,7 +170,7 @@ export function DataTableToolbar({
             )}
 
             {onAdd && (
-              <Button
+              <Button>
                 size="sm"
                 onClick={onAdd}
                 className="h-11 rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"

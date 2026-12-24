@@ -217,7 +217,7 @@ export default function AdministracaoPapeisPage() {
               <p className="text-sm text-muted-foreground">
                 {papeis.administradoresVigentes.length} administrador(es) com papel vigente.
               </p>
-              <Button onClick={() => abrirForm()} disabled={semPermissao} className="rounded-xl">>
+              <Button onClick={() => abrirForm()} disabled={semPermissao} className="rounded-xl">
                 <Plus className="mr-2 h-4 w-4" aria-hidden="true" /> Conceder papel
               </Button>
             </div>
@@ -282,7 +282,7 @@ export default function AdministracaoPapeisPage() {
                               {usuario.atribuicoes
                                 .filter((a) => a.vigente)
                                 .map((a) => (
-                                  <Button
+                                  <Button>
                                     key={a.id}
                                     size="sm"
                                     variant="outline"
@@ -296,7 +296,7 @@ export default function AdministracaoPapeisPage() {
                               {usuario.atribuicoes
                                 .filter((a) => !a.vigente)
                                 .map((a) => (
-                                  <Button
+                                  <Button>
                                     key={a.id}
                                     size="sm"
                                     variant="ghost"
@@ -308,7 +308,7 @@ export default function AdministracaoPapeisPage() {
                                     {PAPEL_LABEL[a.role]}
                                   </Button>
                                 ))}
-                              <Button
+                              <Button>
                                 size="sm"
                                 variant="outline"
                                 disabled={semPermissao}
@@ -499,7 +499,7 @@ export default function AdministracaoPapeisPage() {
                 {papeis.usuarios.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
                     {papeis.usuarios.slice(0, 8).map((usuario) => (
-                      <Button
+                      <Button>
                         key={usuario.userId}
                         type="button"
                         size="sm"

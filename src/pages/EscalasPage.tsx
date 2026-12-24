@@ -241,7 +241,7 @@ export default function EscalasPage() {
                     id={idCampo7}
                   />
                 </div>
-                <Button
+                <Button>
                   onClick={() => (editandoId ? atualizar.mutate({ ...form, id: editandoId }) : criar.mutate(form))}
                   disabled={!form.nome || atualizar.isPending}
                   className="w-full"
@@ -286,7 +286,7 @@ export default function EscalasPage() {
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-1">
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Editar"

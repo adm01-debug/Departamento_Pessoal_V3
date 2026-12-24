@@ -74,7 +74,7 @@ export function PdiFocoBanner({
         </div>
       </div>
 
-      <Button
+      <Button>
         variant="outline"
         size="sm"
         onClick={onVerAtencao}

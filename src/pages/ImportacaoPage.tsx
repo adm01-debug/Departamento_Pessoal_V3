@@ -229,7 +229,7 @@ export default function ImportacaoPage() {
             </Card>
 
             <div className="flex gap-3 justify-end">
-              <Button
+              <Button>
                 variant="outline"
                 onClick={() => {
                   setStep('upload');
@@ -239,7 +239,7 @@ export default function ImportacaoPage() {
               >
                 Cancelar
               </Button>
-              <Button
+              <Button>
                 onClick={handleImport}
                 disabled={!validCount}
                 className="rounded-xl bg-gradient-to-r from-success to-info font-body"
@@ -288,7 +288,7 @@ export default function ImportacaoPage() {
                 </CardContent>
               </Card>
             </div>
-            <Button
+            <Button>
               onClick={() => {
                 setStep('upload');
                 setRows([]);

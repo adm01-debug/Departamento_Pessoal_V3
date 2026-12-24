@@ -266,7 +266,7 @@ export function TrilhaCard({ trilha, index, animar, inscricoes, onExplorar, onEx
           </p>
         </div>
 
- <Button variant="outline" onClick={onExplorar} size="sm"
+ <Button variant="outline" onClick={onExplorar} size="sm">
           Explorar trilha
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Button>

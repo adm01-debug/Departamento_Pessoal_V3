@@ -340,7 +340,7 @@ export default function WorkflowsPage() {
                       id={`descri-o-label-${uid}`}
                     />
                   </div>
-                  <Button
+                  <Button>
                     className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
                     onClick={() => criar.mutate()}
                     disabled={!form.nome || criar.isPending}
@@ -509,7 +509,7 @@ export default function WorkflowsPage() {
                             <TableCell>
                               {canAct && (
                                 <div className="flex gap-1">
-                                  <Button
+                                  <Button>
                                     size="sm"
                                     variant="outline"
                                     size="sm"
@@ -521,7 +521,7 @@ export default function WorkflowsPage() {
                                     <CheckCircle className="h-3 w-3 mr-1" />
                                     Aprovar
                                   </Button>
-                                  <Button
+                                  <Button>
                                     size="sm"
                                     variant="outline"
                                     size="sm"
@@ -712,7 +712,7 @@ export default function WorkflowsPage() {
                 Fechar Rastro
               </Button>
               {selectedExec?.status === 'pendente' && (
-                <Button
+                <Button>
                   className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
                   onClick={() => {
                     aprovar.mutate(selectedExec.id!);

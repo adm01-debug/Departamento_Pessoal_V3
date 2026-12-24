@@ -441,7 +441,7 @@ export function CartaoFeedbackCanonico({
 
         <div className="flex flex-wrap items-center justify-end gap-1.5">
           {acoes.map((acao) => (
-            <Button
+            <Button>
               key={acao.id}
               variant="outline"
               size="sm"
@@ -457,7 +457,7 @@ export function CartaoFeedbackCanonico({
           ))}
 
           {contexto === 'lista' && !cancelado && (
-            <Button variant="outline" size="sm" className={CLASSE_ACAO.ver} onClick={() => setHistoricoAberto(true)}>>
+            <Button variant="outline" size="sm" className={CLASSE_ACAO.ver} onClick={() => setHistoricoAberto(true)}>
               <History className="h-3.5 w-3.5" />
               Ver histórico
             </Button>
@@ -466,7 +466,7 @@ export function CartaoFeedbackCanonico({
           {podeFiltrar && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7 shrink-0 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"

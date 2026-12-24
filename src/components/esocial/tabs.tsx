@@ -107,7 +107,7 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
                       <td className="px-4 py-3 text-right">
                         <Dialog>
                           <DialogTrigger asChild>
- <Button variant="ghost" size="sm"
+ <Button variant="ghost" size="sm">
                               Ver Detalhes
                             </Button>
                           </DialogTrigger>
@@ -231,7 +231,7 @@ export function ESocialConfigTab({
                   {config?.certificado_id === c.id ? (
                     <Badge className="bg-primary text-primary-foreground">Padrão</Badge>
                   ) : (
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="sm"
                       size="sm"
@@ -248,7 +248,7 @@ export function ESocialConfigTab({
                     </Button>
                   )}
                   {excluirCertificado && (
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="icon"
                       aria-label={`Remover certificado ${c.subject ?? ''}`}
@@ -317,7 +317,7 @@ export function ESocialConfigTab({
                   <Input name="subject" placeholder="Nome para o certificado" required id={idCampo6} />
                 </div>
                 <p className="text-xs text-muted-foreground">Emissor e validade são lidos direto do arquivo enviado.</p>
-                <Button
+                <Button>
                   type="submit"
                   disabled={Boolean(enviandoCertificado)}
                   className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
@@ -509,7 +509,7 @@ export function ESocialEventDetailsDialog({
                 <pre className="text-[10px] p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
                 </pre>
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   aria-label="Copiar"
@@ -545,7 +545,7 @@ export function ESocialEventDetailsDialog({
         <div className="p-4 bg-muted/20 border-t border-border/20 flex justify-between items-center">
           <div className="flex gap-2">
             {selectedEvento?.xml && (
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={() => onExportXML(selectedEvento)}
@@ -555,7 +555,7 @@ export function ESocialEventDetailsDialog({
               </Button>
             )}
             {selectedEvento?.status === 'pendente' && (
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={() => onValidar(selectedEvento)}

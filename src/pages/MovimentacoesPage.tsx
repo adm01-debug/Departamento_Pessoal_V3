@@ -484,7 +484,7 @@ export default function MovimentacoesPage() {
                   <h3 className="text-lg font-semibold">Transferências</h3>
                   <Dialog open={openTransf} onOpenChange={setOpenTransf}>
                     <DialogTrigger asChild>
-                      <Button
+                      <Button>
                         size="sm"
                         onClick={() => {
                           setEditTransfId(null);
@@ -573,7 +573,7 @@ export default function MovimentacoesPage() {
                             id={idCampo5}
                           />
                         </div>
-                        <Button
+                        <Button>
                           className="w-full"
                           onClick={() => criarTransf.mutate({ d: formTransf, id: editTransfId })}
                           disabled={!formTransf.colaborador_id || !formTransf.data_vigencia || criarTransf.isPending}
@@ -602,7 +602,7 @@ export default function MovimentacoesPage() {
                         <TableCell>{t.departamento_novo?.nome || '—'}</TableCell>
                         <TableCell>{t.data_vigencia}</TableCell>
                         <TableCell className="text-right">
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Editar transferência"
@@ -610,7 +610,7 @@ export default function MovimentacoesPage() {
                           >
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Excluir transferência"
@@ -641,7 +641,7 @@ export default function MovimentacoesPage() {
                   <h3 className="text-lg font-semibold">Promoções</h3>
                   <Dialog open={openPromo} onOpenChange={setOpenPromo}>
                     <DialogTrigger asChild>
-                      <Button
+                      <Button>
                         size="sm"
                         onClick={() => {
                           setEditPromoId(null);
@@ -750,7 +750,7 @@ export default function MovimentacoesPage() {
                             id={idCampo12}
                           />
                         </div>
-                        <Button
+                        <Button>
                           className="w-full"
                           onClick={() => criarPromo.mutate({ d: formPromo, id: editPromoId })}
                           disabled={!formPromo.colaborador_id || !formPromo.data_vigencia || criarPromo.isPending}
@@ -783,7 +783,7 @@ export default function MovimentacoesPage() {
                         </TableCell>
                         <TableCell>{p.data_vigencia}</TableCell>
                         <TableCell className="text-right">
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Editar promoção"
@@ -791,7 +791,7 @@ export default function MovimentacoesPage() {
                           >
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Excluir promoção"

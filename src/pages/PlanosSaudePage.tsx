@@ -461,7 +461,7 @@ export default function PlanosSaudePage() {
                           />
                         </div>
                       </div>
-                      <Button
+                      <Button>
                         className="w-full"
                         onClick={() =>
                           editingPlanoId
@@ -504,7 +504,7 @@ export default function PlanosSaudePage() {
                           {p.valor_mensal ? `R$ ${Number(p.valor_mensal).toLocaleString('pt-BR')}` : '—'}
                         </TableCell>
                         <TableCell>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="sm"
                             onClick={(e) => {
@@ -516,7 +516,7 @@ export default function PlanosSaudePage() {
                           </Button>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Editar plano"
@@ -530,7 +530,7 @@ export default function PlanosSaudePage() {
                           </Button>
                           <ConfirmDialog
                             trigger={
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 aria-label="Excluir plano"
@@ -634,7 +634,7 @@ export default function PlanosSaudePage() {
                           />
                         </div>
                       </div>
-                      <Button
+                      <Button>
                         className="w-full"
                         onClick={() => criarSeguro.mutate(formSeguro)}
                         disabled={!formSeguro.seguradora}

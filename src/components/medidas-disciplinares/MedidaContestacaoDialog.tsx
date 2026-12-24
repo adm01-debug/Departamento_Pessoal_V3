@@ -181,7 +181,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
                     if (fileRef.current) fileRef.current.value = '';
                   }}
                 />
-                <Button
+                <Button>
                   size="sm"
                   variant="outline"
                   onClick={() => fileRef.current?.click()}
@@ -263,14 +263,14 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
           )}
           {podeResponder && (
             <>
-              <Button
+              <Button>
                 variant="destructive"
                 onClick={() => responderMut.mutate(false)}
                 disabled={resposta.trim().length < 10 || responderMut.isPending}
               >
                 <X className="h-4 w-4 mr-1.5" /> Rejeitar
               </Button>
-              <Button
+              <Button>
                 onClick={() => responderMut.mutate(true)}
                 disabled={resposta.trim().length < 10 || responderMut.isPending}
                 className="bg-success text-success-foreground hover:bg-success/90"

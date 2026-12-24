@@ -469,7 +469,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
 
                     <div className="flex justify-end pt-6 border-t border-slate-100">
-                      <Button
+                      <Button>
                         onClick={() => saveDados.mutate()}
                         disabled={saveDados.isPending || !formData.nome_completo || !formData.cpf}
                         className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
@@ -583,7 +583,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                   if (file) handleFileUpload(doc.id, doc.type, file);
                                 }}
                               />
-                              <Button
+                              <Button>
                                 variant={status?.status === 'success' ? 'secondary' : 'outline'}
                                 className="flex-1 sm:flex-none rounded-xl border-slate-200 h-10"
                                 onClick={() => document.getElementById(`file-${doc.id}`)?.click()}
@@ -603,10 +603,10 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
 
                     <div className="flex justify-between pt-6 border-t border-slate-100">
-                      <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">>
+                      <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
-                      <Button
+                      <Button>
                         onClick={() => markDocsUploaded.mutate()}
                         disabled={markDocsUploaded.isPending}
                         className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
@@ -657,10 +657,10 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
 
                     <div className="flex justify-between pt-6 border-t border-slate-100">
-                      <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">>
+                      <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
-                      <Button
+                      <Button>
                         onClick={() => signContract.mutate()}
                         disabled={signContract.isPending || !signature}
                         className={cn(

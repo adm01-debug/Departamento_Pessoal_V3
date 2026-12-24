@@ -1264,7 +1264,7 @@ export function NovaVagaDialog({
         className="shrink-0 border-t border-border/40 bg-muted/20 px-5 py-3 sm:px-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Button
+          <Button>
             type="button"
             variant="ghost"
             size="sm"
@@ -1277,7 +1277,7 @@ export function NovaVagaDialog({
           </Button>
 
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <Button
+            <Button>
               type="button"
               variant="outline"
               size="sm"
@@ -1290,7 +1290,7 @@ export function NovaVagaDialog({
             </Button>
 
             {etapa < 3 ? (
-              <Button
+              <Button>
                 type="button"
                 size="sm"
                 onClick={avancar}
@@ -1301,7 +1301,7 @@ export function NovaVagaDialog({
                 <ArrowRight aria-hidden className="h-3.5 w-3.5" />
               </Button>
             ) : (
-              <Button
+              <Button>
                 type="button"
                 size="sm"
                 onClick={publicar}

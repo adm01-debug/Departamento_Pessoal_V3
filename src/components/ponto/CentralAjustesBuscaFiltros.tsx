@@ -143,7 +143,7 @@ export function CentralAjustesBuscaFiltros({
                 {RISCOS_FILTRO.map((opcao) => {
                   const ativo = risco === opcao.valor;
                   return (
-                    <Button
+                    <Button>
                       key={opcao.valor}
                       type="button"
                       size="sm"

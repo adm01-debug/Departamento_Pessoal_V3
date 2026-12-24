@@ -217,7 +217,7 @@ export default function ColaboradorDetalhesPage() {
         gradient="from-primary to-primary-glow"
         actions={
           <div className="flex items-center gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="rounded-xl border-primary/30 text-primary hover:bg-primary/5"
@@ -227,7 +227,7 @@ export default function ColaboradorDetalhesPage() {
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   aria-label="Mais ações do colaborador"

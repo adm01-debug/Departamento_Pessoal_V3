@@ -228,7 +228,7 @@ export default function CargosPage() {
             </TableCell>
             <TableCell className="text-right pr-6">
               <div className="flex justify-end gap-1">
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   aria-label="Editar cargo"
@@ -238,7 +238,7 @@ export default function CargosPage() {
                 >
                   <Pencil className="h-4 w-4" />
                 </Button>
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   aria-label={cargo.ativo !== false ? 'Inativar cargo' : 'Ativar cargo'}

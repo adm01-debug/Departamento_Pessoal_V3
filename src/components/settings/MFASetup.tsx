@@ -236,7 +236,7 @@ export function MFASetup() {
                     </p>
                   </div>
                 </div>
-                <Button
+                <Button>
                   variant="destructive"
                   size="sm"
                   className="rounded-xl"
@@ -247,7 +247,7 @@ export function MFASetup() {
                 </Button>
               </div>
             ) : (
-              <Button
+              <Button>
                 onClick={handleEnroll}
                 disabled={enrolling}
                 className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 font-body"
@@ -258,7 +258,7 @@ export function MFASetup() {
             )}
 
             {mfaRecord?.backup_codes && mfaRecord.backup_codes.length > 0 && (
-              <Button variant="outline" size="sm" className="rounded-xl" onClick={() => setShowBackupCodes(true)}>>
+              <Button variant="outline" size="sm" className="rounded-xl" onClick={() => setShowBackupCodes(true)}>
                 <Eye className="h-4 w-4 mr-1" />
                 Ver Códigos de Recuperação
               </Button>
@@ -326,7 +326,7 @@ export function MFASetup() {
                   <code className="flex-1 p-2 bg-muted/50 rounded-lg text-xs font-mono break-all select-all">
                     {enrollData.secret}
                   </code>
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="icon"
                     onClick={() => copySecret(enrollData.secret)}
@@ -358,7 +358,7 @@ export function MFASetup() {
           )}
 
           <DialogFooter>
-            <Button
+            <Button>
               variant="outline"
               onClick={() => {
                 setShowEnrollDialog(false);
@@ -368,7 +368,7 @@ export function MFASetup() {
             >
               Cancelar
             </Button>
-            <Button
+            <Button>
               onClick={handleVerifyAndActivate}
               disabled={verifyCode.length !== 6 || enrolling}
               className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90"

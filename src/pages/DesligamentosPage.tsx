@@ -118,7 +118,7 @@ export default function DesligamentosPage() {
         gradient="from-destructive to-destructive/70"
         actions={
           <div className="flex gap-2 flex-wrap">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={() => {
@@ -134,7 +134,7 @@ export default function DesligamentosPage() {
               <FileSpreadsheet className="h-4 w-4 mr-2" />
               Exportar Excel
             </Button>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={() => navigate('/calculadora-rescisao')}
@@ -143,7 +143,7 @@ export default function DesligamentosPage() {
               <Calculator className="h-4 w-4 mr-2" />
               Calculadora
             </Button>
-            <Button
+            <Button>
               size="sm"
               onClick={() => setShowNovo(true)}
               className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70 hover:opacity-90 shadow-lg font-body"

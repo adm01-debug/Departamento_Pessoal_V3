@@ -182,7 +182,7 @@ export function AuditoriaFiltros({
       </Button>
 
       {temFiltro && (
-        <Button
+        <Button>
           type="button"
           variant="outline"
           size="sm"

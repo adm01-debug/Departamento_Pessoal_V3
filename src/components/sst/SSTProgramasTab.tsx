@@ -253,7 +253,7 @@ export function SSTProgramasTab() {
                     </div>
                   </div>
                   <div className="mt-3 pt-3 border-t border-border/20 flex gap-2">
-                    <Button
+                    <Button>
                       size="sm"
                       variant="outline"
                       size="sm"
@@ -262,7 +262,7 @@ export function SSTProgramasTab() {
                       Visualizar
                     </Button>
                     {prog.gerado_por ? (
-                      <Button
+                      <Button>
                         size="sm"
                         variant="ghost"
                         disabled
@@ -273,7 +273,7 @@ export function SSTProgramasTab() {
                       </Button>
                     ) : (
                       <>
-                        <Button
+                        <Button>
                           size="sm"
                           variant="ghost"
                           size="sm"
@@ -282,7 +282,7 @@ export function SSTProgramasTab() {
                         >
                           <Pencil className="h-3 w-3" />
                         </Button>
-                        <Button
+                        <Button>
                           size="sm"
                           variant="ghost"
                           size="sm"
@@ -473,7 +473,7 @@ export function SSTProgramasTab() {
             <Button variant="outline" onClick={() => setOpen(false)}>
               Cancelar
             </Button>
-            <Button
+            <Button>
               onClick={() => void salvar()}
               disabled={isCreating || isUpdating || enviandoArquivo}
               data-testid="sst-programa-salvar"
@@ -497,7 +497,7 @@ export function SSTProgramasTab() {
             <Button variant="outline" onClick={() => setExcluindoId(null)}>
               Cancelar
             </Button>
-            <Button
+            <Button>
               variant="destructive"
               onClick={() => void confirmarExclusao()}
               disabled={isDeleting}

@@ -95,7 +95,7 @@ export function UnifiedAuditSection() {
             className="w-auto"
             data-testid="auditoria-ate"
           />
-          <Button
+          <Button>
             size="sm"
             variant="outline"
             disabled={!!problemaJanela}

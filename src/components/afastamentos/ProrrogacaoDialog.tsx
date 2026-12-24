@@ -106,7 +106,7 @@ export function ProrrogacaoDialog({ open, onOpenChange, afastamento }: Prorrogac
               onChange={(e) => setForm((p) => ({ ...p, motivo: e.target.value }))}
             />
           </div>
-          <Button
+          <Button>
             className="w-full"
             onClick={handleSubmit}
             disabled={!afastamento || !fimAnterior || diasAdicionais <= 0 || isCriando}

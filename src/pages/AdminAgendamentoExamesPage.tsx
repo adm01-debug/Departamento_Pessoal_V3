@@ -424,7 +424,7 @@ export default function AdminAgendamentoExamesPage() {
                   <Button variant="outline" onClick={() => setDialogOpen(false)}>
                     Cancelar
                   </Button>
-                  <Button
+                  <Button>
                     onClick={() => agendar.mutate()}
                     disabled={agendar.isPending || !colaboradorId || !clinicaEscolhida || !dataAgendada}
                   >
@@ -480,7 +480,7 @@ export default function AdminAgendamentoExamesPage() {
                       <TableCell className="text-right">
                         {STATUS_EM_ABERTO.includes(a.status) ? (
                           <div className="flex justify-end gap-1">
-                            <Button
+                            <Button>
                               size="sm"
                               variant="outline"
                               disabled={atualizarAgendamento.isPending}
@@ -488,7 +488,7 @@ export default function AdminAgendamentoExamesPage() {
                             >
                               <CheckCircle2 className="mr-1 h-4 w-4" /> Realizado
                             </Button>
-                            <Button
+                            <Button>
                               size="sm"
                               variant="outline"
                               disabled={atualizarAgendamento.isPending}
@@ -499,7 +499,7 @@ export default function AdminAgendamentoExamesPage() {
                             >
                               <CalendarClock className="mr-1 h-4 w-4" /> Remarcar
                             </Button>
-                            <Button
+                            <Button>
                               size="sm"
                               variant="outline"
                               disabled={atualizarAgendamento.isPending}
@@ -546,7 +546,7 @@ export default function AdminAgendamentoExamesPage() {
               <Button variant="outline" onClick={() => setAcaoAlvo(null)}>
                 Voltar
               </Button>
-              <Button
+              <Button>
                 variant={acaoAlvo?.tipo === 'cancelar' ? 'destructive' : 'default'}
                 disabled={atualizarAgendamento.isPending || (acaoAlvo?.tipo === 'remarcar' && !novaData)}
                 onClick={() => {

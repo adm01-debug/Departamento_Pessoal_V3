@@ -263,7 +263,7 @@ export default function ContratosGeradosPage() {
           <Button variant="outline" onClick={exportarCsv} disabled={loading || !filtrados.length}>
             <FileSpreadsheet className="h-4 w-4 mr-2" /> Exportar CSV
           </Button>
-          <Button variant="outline" onClick={() => void carregar()} disabled={loading}>>
+          <Button variant="outline" onClick={() => void carregar()} disabled={loading}>
             <RefreshCw className={`h-4 w-4 mr-2 ${loading ? 'animate-spin' : ''}`} /> Atualizar
           </Button>
         </div>
@@ -377,7 +377,7 @@ export default function ContratosGeradosPage() {
                           {c.sha256 ? `${c.sha256.substring(0, 12)}…` : '—'}
                         </TableCell>
                         <TableCell className="text-right whitespace-nowrap">
-                          <Button
+                          <Button>
                             aria-label="Ver histórico de eventos"
                             size="icon"
                             variant="ghost"
@@ -387,7 +387,7 @@ export default function ContratosGeradosPage() {
                             <History className="h-4 w-4" />
                           </Button>
                           {c.storage_path && (
-                            <Button
+                            <Button>
                               aria-label="Baixar PDF"
                               size="icon"
                               variant="ghost"
@@ -398,7 +398,7 @@ export default function ContratosGeradosPage() {
                             </Button>
                           )}
                           {(c.status === 'gerado' || c.status === 'enviado') && (
-                            <Button
+                            <Button>
                               aria-label="Gerar ou reenviar link de assinatura"
                               size="icon"
                               variant="ghost"
@@ -410,7 +410,7 @@ export default function ContratosGeradosPage() {
                           )}
                           {c.status === 'assinado' && c.sha256 && (
                             <>
-                              <Button
+                              <Button>
                                 aria-label="Copiar link de verificação"
                                 size="icon"
                                 variant="ghost"
@@ -419,7 +419,7 @@ export default function ContratosGeradosPage() {
                               >
                                 <Copy className="h-4 w-4" />
                               </Button>
-                              <Button
+                              <Button>
                                 aria-label="Abrir portal público"
                                 size="icon"
                                 variant="ghost"
@@ -447,7 +447,7 @@ export default function ContratosGeradosPage() {
                 {filtrados.length}
               </span>
               <div className="flex gap-1">
-                <Button
+                <Button>
                   size="sm"
                   variant="outline"
                   disabled={pagina === 1}
@@ -458,7 +458,7 @@ export default function ContratosGeradosPage() {
                 <span className="px-3 py-1 rounded-md border bg-muted/30">
                   {pagina} / {totalPaginas}
                 </span>
-                <Button
+                <Button>
                   size="sm"
                   variant="outline"
                   disabled={pagina >= totalPaginas}

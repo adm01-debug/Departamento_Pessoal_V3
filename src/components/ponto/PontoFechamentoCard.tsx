@@ -183,7 +183,7 @@ export function PontoFechamentoCard({
           {/* Botão na sequência do conteúdo (14px reais acima), não colado no
               rodapé de um container alto: quem define a altura é o conteúdo. */}
           {onAcompanhar && (
- <Button variant="outline" size="sm" onClick={onAcompanhar}
+ <Button variant="outline" size="sm" onClick={onAcompanhar}>
               Acompanhar fechamento
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>

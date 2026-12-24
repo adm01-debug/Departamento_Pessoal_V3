@@ -49,7 +49,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
         }}
       >
         <PopoverTrigger asChild>
-          <Button
+          <Button>
             ref={ref}
             id={id}
             name={name}

@@ -167,7 +167,7 @@ export default function ColaboradorFormPage() {
             <Button variant="outline" size="sm" onClick={() => navigate('/colaboradores')}>
               Cancelar
             </Button>
-            <Button
+            <Button>
               size="sm"
               onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending || !empresaAtual?.id}

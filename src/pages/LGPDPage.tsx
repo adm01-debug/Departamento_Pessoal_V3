@@ -183,7 +183,7 @@ export default function LGPDPage() {
       lerTodasAsPaginas<Tables<'lgpd_politicas_retencao'>>(
         (inicio, fim) =>
           supabase.from('lgpd_politicas_retencao').select('*').order('id').range(inicio, fim) as unknown as PromiseLike<
-            RespostaPagina<Tables<'lgpd_politicas_retencao'>>
+            RespostaPagina<Tables<'lgpd_politicas_retencao'>
           >,
         'políticas de retenção LGPD'
       ),
@@ -320,7 +320,7 @@ export default function LGPDPage() {
                     Prazo legal: 15 dias corridos (Art. 18, §5° LGPD)
                   </p>
                 </div>
-                <Button
+                <Button>
                   className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
                   onClick={() => criarSol.mutate()}
                   disabled={!formSol.colaborador_id || criarSol.isPending}
@@ -452,7 +452,7 @@ export default function LGPDPage() {
                             {c.aceito && (
                               <ConfirmDialog
                                 trigger={
- <Button variant="ghost" size="sm"
+ <Button variant="ghost" size="sm">
                                     Revogar
                                   </Button>
                                 }
@@ -713,7 +713,7 @@ export default function LGPDPage() {
                     (AAL2). O CSV sai com proteção contra injeção de fórmula.
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    <Button
+                    <Button>
                       size="sm"
                       variant="outline"
                       className="rounded-lg font-body"
@@ -731,7 +731,7 @@ export default function LGPDPage() {
                       {exportando ? <Spinner size="sm" className="mr-2" /> : <Download className="mr-2 h-4 w-4" />}
                       Colaboradores (CSV)
                     </Button>
-                    <Button
+                    <Button>
                       size="sm"
                       variant="outline"
                       className="rounded-lg font-body"

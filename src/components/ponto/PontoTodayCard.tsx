@@ -65,7 +65,7 @@ function EditarEscalaDoDia({
 
   return (
     <>
-      <Button
+      <Button>
         variant="ghost"
         size="icon"
         size="sm"

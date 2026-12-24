@@ -127,7 +127,7 @@ export function NineBoxFocoBanner({
       </div>
 
       {total > 0 && onVerDetalhes && (
-        <Button
+        <Button>
           variant="outline"
           size="sm"
           onClick={onVerDetalhes}

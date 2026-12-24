@@ -226,7 +226,7 @@ export function PdiDetalheDialog({
                         {(onFiltrarColaborador || onFiltrarCompetencia) && (
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 aria-label="Mais ações do PDI"
@@ -267,7 +267,7 @@ export function PdiDetalheDialog({
                         {/* Fechar — o MESMO `DialogPrimitive.Close` de antes (um só
                           botão funcional), agora como irmão do ⋯ no cluster. */}
                         <DialogPrimitive.Close asChild>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label="Fechar"

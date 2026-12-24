@@ -292,7 +292,7 @@ export function EmpresaSettingsTab() {
             </div>
           </div>
           <div className="pt-2">
-            <Button
+            <Button>
               onClick={handleSave}
               disabled={atualizarEmpresa.isPending}
               className="rounded-xl shadow-glow gap-2 min-w-[140px]"

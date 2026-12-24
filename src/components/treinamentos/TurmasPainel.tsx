@@ -338,7 +338,7 @@ export function TurmasPainel({
             <p className="text-[12px] font-medium text-foreground">Nenhuma turma encontrada</p>
             <p className="text-[10.5px] text-muted-foreground">Ajuste os filtros para visualizar outras turmas.</p>
           </div>
- <Button variant="outline" size="sm" onClick={limparFiltros}
+ <Button variant="outline" size="sm" onClick={limparFiltros}>
             Limpar filtros
           </Button>
         </div>

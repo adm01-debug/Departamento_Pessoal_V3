@@ -164,7 +164,7 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex gap-1" role="group" aria-label="Filtrar funcionários">
           {FILTROS.map((f) => (
-            <Button
+            <Button>
               key={f.valor}
               size="sm"
               variant={filtro === f.valor ? 'default' : 'outline'}
@@ -228,7 +228,7 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
                 </TableCell>
                 <TableCell className="text-right">
                   {f.colaboradorId ? (
-                    <Button size="sm" variant="ghost" disabled={ocupado} onClick={() => setDesfazendo(f)}>>
+                    <Button size="sm" variant="ghost" disabled={ocupado} onClick={() => setDesfazendo(f)}>
                       <Unlink className="mr-1 h-4 w-4" />
                       Desfazer
                     </Button>

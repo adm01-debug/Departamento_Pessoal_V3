@@ -169,7 +169,7 @@ export function ConfiguracoesGeraisTab() {
                 className="rounded-xl border-border/40"
               />
             </div>
-            <Button
+            <Button>
               onClick={() => salvarPercentualNoturno.mutate(percentualNoturnoForm)}
               disabled={
                 !percentualNoturnoValido ||
@@ -247,7 +247,7 @@ export function ConfiguracoesGeraisTab() {
                       id={idCampo2}
                     />
                   </div>
-                  <Button
+                  <Button>
                     onClick={() => criar.mutate(form)}
                     disabled={!form.chave || !form.valor || criar.isPending}
                     className="w-full rounded-xl shadow-glow h-11 mt-2 sm:h-9"
@@ -299,7 +299,7 @@ export function ConfiguracoesGeraisTab() {
                         {c.updated_at ? new Date(c.updated_at).toLocaleDateString('pt-BR') : '-'}
                       </TableCell>
                       <TableCell className="text-right pr-6">
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="icon"
                           aria-label={`Editar ${c.chave}`}
@@ -369,7 +369,7 @@ export function ConfiguracoesGeraisTab() {
                 className="rounded-xl border-border/40"
               />
             </div>
-            <Button
+            <Button>
               onClick={() => editando && editar.mutate({ id: editando.id, valor: editando.valor })}
               disabled={!editando || !editando.valor.trim() || editar.isPending}
               className="w-full rounded-xl shadow-glow h-11 sm:h-9"

@@ -99,7 +99,7 @@ export function TreinamentosCatalogoFiltros({
         </motion.div>
 
         <motion.div {...entradaCard(7)} className="min-w-0 self-end @[900px]:shrink-0">
-          <Button
+          <Button>
             type="button"
             variant="outline"
             onClick={onLimpar}

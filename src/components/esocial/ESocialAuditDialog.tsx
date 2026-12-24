@@ -152,7 +152,7 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
                 </>
               )}
 
-              <Button
+              <Button>
                 onClick={() => onOpenChange(false)}
                 className="w-full rounded-xl border-primary/20 hover:bg-primary/5"
                 variant="outline"

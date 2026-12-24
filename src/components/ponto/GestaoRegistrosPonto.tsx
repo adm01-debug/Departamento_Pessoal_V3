@@ -275,7 +275,7 @@ export function GestaoRegistrosPonto() {
                 </Popover>
 
                 <div className="flex items-center border rounded-lg overflow-hidden h-8 shadow-xs bg-background">
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="sm"
                     className="h-full px-2 text-[10px] gap-1 border-r rounded-none hover:bg-success/10 text-success"
@@ -290,7 +290,7 @@ export function GestaoRegistrosPonto() {
                   >
                     <ShieldCheck className="h-3 w-3" /> Fechar Período
                   </Button>
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="sm"
                     className="h-full px-2 text-[10px] gap-1 border-r rounded-none hover:bg-info/10"
@@ -298,7 +298,7 @@ export function GestaoRegistrosPonto() {
                   >
                     <Download className="h-3 w-3" /> CSV
                   </Button>
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="sm"
                     className="h-full px-2 text-[10px] gap-1 rounded-none hover:bg-destructive/10"
@@ -331,7 +331,7 @@ export function GestaoRegistrosPonto() {
                     <span className="text-[10px] font-bold text-primary">
                       {selecionadosVisiveis.length} selecionados
                     </span>
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="sm"
                       size="sm"
@@ -521,7 +521,7 @@ export function GestaoRegistrosPonto() {
 
                               <TableCell className="text-right">
                                 {podeVerHistorico && (
-                                  <Button
+                                  <Button>
                                     variant="ghost"
                                     size="icon"
                                     aria-label="Histórico"

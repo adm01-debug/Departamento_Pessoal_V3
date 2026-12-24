@@ -36,7 +36,7 @@ export function BackButton({ className, fallbackPath = '/dashboard' }: BackButto
         exit={{ opacity: 0, x: -10 }}
         transition={{ duration: 0.2 }}
       >
-        <Button
+        <Button>
           variant="ghost"
           size="sm"
           onClick={handleBack}

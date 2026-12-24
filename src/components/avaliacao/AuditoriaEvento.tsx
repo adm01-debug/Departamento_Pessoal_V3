@@ -171,7 +171,7 @@ export function AuditoriaEvento({ derivado, responsavel, onDetalhes }: Auditoria
       {/* 9 · VER DETALHES — ÚLTIMA coluna da linha: superfície + borda próprias,
           largura cheia da coluna (igual em todo evento) e hover com o lime. */}
       <div className="flex min-w-0">
-        <Button
+        <Button>
           type="button"
           variant="outline"
           size="sm"

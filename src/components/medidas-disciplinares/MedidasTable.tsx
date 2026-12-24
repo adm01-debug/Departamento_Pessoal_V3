@@ -212,7 +212,7 @@ export function MedidasTable({
                         {m.documento_url && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 aria-label="Ver documento da medida"
                                 title="Ver documento da medida"
                                 size="icon"
@@ -231,7 +231,7 @@ export function MedidasTable({
                         {onAbrirDocumento && m.pdf_url && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 size="icon-sm"
@@ -251,7 +251,7 @@ export function MedidasTable({
                         {onGerarPDF && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 size="icon-sm"
@@ -274,7 +274,7 @@ export function MedidasTable({
                         {onGerarLinkCiencia && !m.colaborador_ciente && !m.recusa_assinatura && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 size="icon-sm"
@@ -290,7 +290,7 @@ export function MedidasTable({
                         {onAbrirContestacao && ['aplicada', 'contestada'].includes(m.status_workflow ?? '') && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 size="icon-sm"
@@ -313,7 +313,7 @@ export function MedidasTable({
                         {onAbrirIntegracoes && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 size="icon-sm"
@@ -330,7 +330,7 @@ export function MedidasTable({
                         {onEditar && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 size="icon-sm"
@@ -347,7 +347,7 @@ export function MedidasTable({
 
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Button
+                            <Button>
                               size="icon"
                               variant="ghost"
                               size="icon-sm"
@@ -412,7 +412,7 @@ export function MedidasTable({
                       </Button>
                     )}
                     {onEditar && (
-                      <Button
+                      <Button>
                         size="icon"
                         variant="ghost"
                         size="icon-sm"
@@ -423,7 +423,7 @@ export function MedidasTable({
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
-                    <Button
+                    <Button>
                       size="icon"
                       variant="ghost"
                       size="icon-sm"

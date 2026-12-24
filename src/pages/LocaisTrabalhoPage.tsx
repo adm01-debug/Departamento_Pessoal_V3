@@ -79,7 +79,7 @@ export default function LocaisTrabalhoPage() {
   };
 
   return (
-    <EntityPageContainer<Tables<'locais_trabalho'>>
+    <EntityPageContainer<Tables<'locais_trabalho'>
       pageTitle="Locais de Trabalho"
       pageDescription="Gestão de locais e endereços"
       title="Locais de Trabalho"
@@ -100,7 +100,7 @@ export default function LocaisTrabalhoPage() {
       onSearchChange={handleSearchChange}
       onRefetch={refetch}
       actions={
-        <Button
+        <Button>
           onClick={() => {
             if (showForm && editandoId) {
               setEditandoId(null);
@@ -219,7 +219,7 @@ export default function LocaisTrabalhoPage() {
             </Badge>
           </TableCell>
           <TableCell className="text-right pr-6">
-            <Button
+            <Button>
               variant="ghost"
               size="icon"
               aria-label="Editar"

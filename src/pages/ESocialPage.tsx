@@ -236,7 +236,7 @@ export default function ESocialPage() {
         gradient="from-primary to-primary-glow"
         actions={
           <div className="flex gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="rounded-xl gap-1.5 border-primary/20 hover:bg-primary/5"
@@ -245,7 +245,7 @@ export default function ESocialPage() {
               <ShieldAlert className="h-4 w-4" />
               Checagem de consistência
             </Button>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="rounded-xl gap-1.5 border-primary/20 hover:bg-primary/5"
@@ -262,7 +262,7 @@ export default function ESocialPage() {
               {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
-            <Button
+            <Button>
               size="sm"
               className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
               disabled={isSending || enviandoLote || !empresaAtual}
@@ -382,7 +382,7 @@ export default function ESocialPage() {
                               >
                                 {selectedIds.length} selecionados
                               </Badge>
-                              <Button
+                              <Button>
                                 size="sm"
                                 className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
                                 onClick={handleEnviarLote}
@@ -395,7 +395,7 @@ export default function ESocialPage() {
                                 )}
                                 Transmitir Lote
                               </Button>
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 size="sm"
@@ -441,7 +441,7 @@ export default function ESocialPage() {
 
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button
+                            <Button>
                               variant="outline"
                               size="sm"
                               className={cn(
@@ -511,7 +511,7 @@ export default function ESocialPage() {
                         </Dialog>
                         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                           <DialogTrigger asChild>
-                            <Button
+                            <Button>
                               size="sm"
                               className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 text-primary-foreground font-body"
                             >
@@ -535,7 +535,7 @@ export default function ESocialPage() {
                                   ))}
                                 </SelectContent>
                               </Select>
-                              <Button
+                              <Button>
                                 onClick={handleCriar}
                                 disabled={!novoTipo || !empresaAtual?.id}
                                 className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground"
@@ -642,7 +642,7 @@ export default function ESocialPage() {
                                     <div className="flex gap-1">
                                       <Tooltip>
                                         <TooltipTrigger asChild>
-                                          <Button
+                                          <Button>
                                             variant="ghost"
                                             size="icon"
                                             aria-label="Visualizar"
@@ -660,7 +660,7 @@ export default function ESocialPage() {
                                       {e.xml && (
                                         <Tooltip>
                                           <TooltipTrigger asChild>
-                                            <Button
+                                            <Button>
                                               variant="ghost"
                                               size="icon"
                                               aria-label="Baixar"
@@ -679,7 +679,7 @@ export default function ESocialPage() {
                                       {e.status === 'pendente' && (
                                         <Tooltip>
                                           <TooltipTrigger asChild>
-                                            <Button
+                                            <Button>
                                               variant="ghost"
                                               size="icon"
                                               aria-label="Validar"
@@ -703,7 +703,7 @@ export default function ESocialPage() {
                                   </TooltipProvider>
 
                                   {e.status === 'pendente' && empresaAtual?.id && (
-                                    <Button
+                                    <Button>
                                       size="sm"
                                       disabled={isSending || enviandoLote}
                                       onClick={() => enviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
@@ -719,7 +719,7 @@ export default function ESocialPage() {
                                     </Button>
                                   )}
                                   {e.status === 'erro' && empresaAtual?.id && (
-                                    <Button
+                                    <Button>
                                       size="sm"
                                       disabled={isSending || enviandoLote}
                                       onClick={() => reenviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}

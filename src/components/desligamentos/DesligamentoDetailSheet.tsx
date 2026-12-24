@@ -685,7 +685,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 titulo="Cálculo da Rescisão"
                 icon={Calculator}
                 aside={
-                  <Button
+                  <Button>
                     type="button"
                     size="sm"
                     variant="ghost"
@@ -706,7 +706,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                         : 'Cálculo ainda não executado'}
                     </span>
                   </span>
-                  <Button
+                  <Button>
                     type="button"
                     size="sm"
                     onClick={handleCalcular}
@@ -850,7 +850,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
               {/* Ações */}
               <div className="space-y-2 pb-1">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <Button
+                  <Button>
                     type="button"
                     variant="outline"
                     onClick={handleBaixarTRCT}
@@ -860,7 +860,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                     <Download className="h-3.5 w-3.5" />
                     Exportar cálculo (PDF)
                   </Button>
-                  <Button
+                  <Button>
                     type="button"
                     variant="outline"
                     onClick={() => navigate('/calculadora-rescisao')}
@@ -870,7 +870,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                     Calculadora avançada
                   </Button>
                 </div>
-                <Button
+                <Button>
                   type="button"
                   onClick={handleHomologar}
                   disabled={
@@ -909,7 +909,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                       placeholder="Link do comprovante (Drive, banco…)"
                       className="h-8 text-xs"
                     />
-                    <Button
+                    <Button>
                       type="button"
                       data-testid="pagar-rescisao"
                       onClick={handlePagar}

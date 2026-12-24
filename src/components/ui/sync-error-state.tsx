@@ -83,7 +83,7 @@ export function SyncErrorState({ error, onRetry, entityName = 'dados' }: SyncErr
       </Alert>
 
       <div className="flex flex-col items-center gap-2">
-        <Button
+        <Button>
           variant="default"
           onClick={onRetry}
           className="rounded-xl gap-2 font-bold shadow-glow bg-primary hover:bg-primary/90 min-w-[200px]"

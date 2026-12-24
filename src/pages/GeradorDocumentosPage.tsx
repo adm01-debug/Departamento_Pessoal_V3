@@ -441,7 +441,7 @@ export default function GeradorDocumentosPage() {
               )}
             </div>
             <DialogFooter className="gap-2">
-              <Button
+              <Button>
                 variant="outline"
                 onClick={() => handleGenerate('preview')}
                 disabled={generating || !selectedColaborador}
@@ -450,7 +450,7 @@ export default function GeradorDocumentosPage() {
                 <Eye className="h-4 w-4 mr-2" />
                 Visualizar
               </Button>
-              <Button
+              <Button>
                 onClick={() => handleGenerate('download')}
                 disabled={generating || !selectedColaborador}
                 className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"

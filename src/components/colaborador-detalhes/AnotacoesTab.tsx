@@ -114,7 +114,7 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
                     <span className="text-xs text-muted-foreground">{a.data}</span>
                     <ConfirmDialog
                       trigger={
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="sm"
                           aria-label={`Excluir anotação ${a.titulo}`}

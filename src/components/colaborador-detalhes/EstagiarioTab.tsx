@@ -86,7 +86,7 @@ export function EstagiarioTab({ colaboradorId }: { colaboradorId: string }) {
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-lg">Dados de Estagiário</CardTitle>
         {data && !editing && (
-          <Button variant="outline" size="sm" onClick={() => setEditing(true)}>>
+          <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
             <Edit2 className="mr-1 h-4 w-4" />
             Editar
           </Button>

@@ -293,7 +293,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                   placeholder="3"
                 />
               </div>
-              <Button
+              <Button>
                 onClick={() => criarServico.mutate()}
                 disabled={!servicoValido || criarServico.isPending || !clinicaId}
               >
@@ -327,7 +327,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                         <Badge variant={s.ativo ? 'default' : 'secondary'}>{s.ativo ? 'ativo' : 'inativo'}</Badge>
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button
+                        <Button>
                           size="sm"
                           variant="ghost"
                           onClick={() => alternarServico.mutate(s)}
@@ -410,7 +410,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                   onChange={(e) => setNovoHorario({ ...novoHorario, capacidade: e.target.value })}
                 />
               </div>
-              <Button
+              <Button>
                 onClick={() => criarHorario.mutate()}
                 disabled={!horarioValido || criarHorario.isPending || !clinicaId}
               >
@@ -453,7 +453,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                         <Badge variant={h.ativo ? 'default' : 'secondary'}>{h.ativo ? 'ativo' : 'inativo'}</Badge>
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button
+                        <Button>
                           size="sm"
                           variant="ghost"
                           onClick={() => alternarHorario.mutate(h)}
@@ -463,7 +463,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                         </Button>
                         <ConfirmDialog
                           trigger={
-                            <Button
+                            <Button>
                               size="icon"
                               variant="ghost"
                               aria-label={`Remover horário de ${DIAS[h.dia_semana] ?? h.dia_semana}`}

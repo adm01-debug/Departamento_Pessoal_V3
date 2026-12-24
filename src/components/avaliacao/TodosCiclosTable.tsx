@@ -329,7 +329,7 @@ export function TodosCiclosTable({
                     <TableCell className="py-2.5 text-right">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             className="h-7 w-7 text-muted-foreground"

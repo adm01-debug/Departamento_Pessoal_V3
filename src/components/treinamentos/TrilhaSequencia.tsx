@@ -111,7 +111,7 @@ export function TrilhaSequencia({
                 </div>
 
                 {onRemover && (
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="icon"
                     aria-label={`Desvincular ${nome} da trilha`}

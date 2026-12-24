@@ -81,7 +81,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                 <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="icon"
                         aria-label="Visualizar"
@@ -98,7 +98,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                   </Tooltip>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="icon"
                         aria-label="Editar"

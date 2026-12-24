@@ -142,7 +142,7 @@ export function MetaCard({
           {(podeAbrirCiclo || podeFiltrar || podeExcluir) && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
@@ -228,7 +228,7 @@ export function MetaCard({
         </div>
 
         {podeAbrirCiclo && (
-          <Button
+          <Button>
             variant="outline"
             size="sm"
             className="group h-7 shrink-0 gap-1 rounded-lg border-border/60 bg-secondary/30 px-3 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"

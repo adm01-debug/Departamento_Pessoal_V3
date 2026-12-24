@@ -527,7 +527,7 @@ export default function GovernancaDadosPage() {
                         <TableCell>{entrada.masking_rule ?? '—'}</TableCell>
                         <TableCell>
                           <div className="flex gap-1">
-                            <Button
+                            <Button>
                               size="sm"
                               variant="outline"
                               disabled={semPermissao}
@@ -536,7 +536,7 @@ export default function GovernancaDadosPage() {
                             >
                               <Pencil className="h-4 w-4" aria-hidden="true" />
                             </Button>
-                            <Button
+                            <Button>
                               size="sm"
                               variant="outline"
                               disabled={semPermissao}
@@ -562,7 +562,7 @@ export default function GovernancaDadosPage() {
               O que registrar por tabela. A retenção exibida é o prazo declarado no catálogo para as colunas daquela
               tabela.
             </p>
-            <Button
+            <Button>
               onClick={() => setPoliticaAberta(true)}
               disabled={!auditoria.podeEscrever}
               variant="outline"
@@ -895,7 +895,7 @@ export default function GovernancaDadosPage() {
             <Button variant="outline" onClick={() => setPoliticaAberta(false)}>
               Cancelar
             </Button>
-            <Button onClick={() => void salvarNovaPolitica()} disabled={auditoria.isSalvando}>>
+            <Button onClick={() => void salvarNovaPolitica()} disabled={auditoria.isSalvando}>
               <ClipboardList className="mr-2 h-4 w-4" aria-hidden="true" /> Incluir
             </Button>
           </DialogFooter>

@@ -224,7 +224,7 @@ export default function AssistenteIAPage() {
                   disabled={loading}
                   className="flex-1 h-11 rounded-xl border-border/50 focus:border-primary/50 font-body"
                 />
-                <Button
+                <Button>
                   aria-label="Enviar mensagem"
                   title="Enviar mensagem"
                   type="submit"
@@ -262,7 +262,7 @@ export default function AssistenteIAPage() {
             </Card>
 
             {messages.length > 0 && (
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={() => setMessages([])}

@@ -195,7 +195,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
                     </Badge>
                   </td>
                   <td className={cn(CLASSE_CELULA, 'text-right')}>
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="sm"
                       size="sm"

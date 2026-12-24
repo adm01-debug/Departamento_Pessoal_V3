@@ -634,7 +634,7 @@ export default function RelatoriosPage() {
                   {relatorios.find((r) => r.id === emailDialog)?.title}
                 </span>
               </p>
-              <Button
+              <Button>
                 onClick={handleSendEmail}
                 disabled={sendingEmail || !emailTo.trim()}
                 className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"

@@ -168,7 +168,7 @@ export function UserRolesTab() {
                           ) : null;
                         })()}
                         {r.role !== 'admin' && (
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="sm"
                             onClick={() => atribuirPerfil.mutate({ userId: r.user_id, role: 'admin' })}
@@ -178,7 +178,7 @@ export function UserRolesTab() {
                             Tornar Admin
                           </Button>
                         )}
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="icon"
                           onClick={() => setRemovendo({ userId: r.user_id, role: r.role })}

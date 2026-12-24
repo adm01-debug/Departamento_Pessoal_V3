@@ -289,7 +289,7 @@ export default function DashboardExecutivoPage() {
                 <SelectItem value="12">12 meses</SelectItem>
               </SelectContent>
             </Select>
-            <Button
+            <Button>
               aria-label="Atualizar indicadores"
               title="Atualizar indicadores"
               variant="outline"
@@ -796,21 +796,21 @@ export default function DashboardExecutivoPage() {
                     <CardTitle className="text-sm font-display">Ações Rápidas</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2">
-                    <Button
+                    <Button>
                       variant="outline"
                       className="w-full justify-start rounded-xl"
                       onClick={() => navigate('/colaboradores/novo')}
                     >
                       <UserPlus className="mr-2 h-4 w-4" /> Novo Colaborador
                     </Button>
-                    <Button
+                    <Button>
                       variant="outline"
                       className="w-full justify-start rounded-xl"
                       onClick={() => navigate('/ferias')}
                     >
                       <Calendar className="mr-2 h-4 w-4" /> Gerenciar Férias
                     </Button>
-                    <Button
+                    <Button>
                       variant="outline"
                       className="w-full justify-start rounded-xl"
                       onClick={() => navigate('/folha')}

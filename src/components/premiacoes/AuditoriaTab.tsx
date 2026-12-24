@@ -340,7 +340,7 @@ function LinhaEvento({
         <EntidadeEvento evento={evento} />
         <ResponsavelEvento evento={evento} />
         <div className="flex justify-end">
-          <Button
+          <Button>
             type="button"
             variant="outline"
             size="sm"
@@ -383,7 +383,7 @@ function LinhaEvento({
             <ResponsavelEvento evento={evento} />
           </div>
         </div>
-        <Button
+        <Button>
           type="button"
           variant="outline"
           size="sm"
@@ -440,7 +440,7 @@ function PaginacaoAuditoria({
           </Select>
         </div>
         <nav className="flex items-center gap-1" aria-label="Paginação da auditoria">
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             size="sm"
@@ -456,7 +456,7 @@ function PaginacaoAuditoria({
                 …
               </span>
             ) : (
-              <Button
+              <Button>
                 key={item}
                 variant={item === paginaAtual ? 'default' : 'ghost'}
                 size="icon"
@@ -474,7 +474,7 @@ function PaginacaoAuditoria({
               </Button>
             )
           )}
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             size="sm"
@@ -622,7 +622,7 @@ export function AuditoriaTab({
               Não foi possível carregar a auditoria agora.
             </span>
             {onTentarNovamente && (
- <Button variant="outline" size="sm" onClick={onTentarNovamente}
+ <Button variant="outline" size="sm" onClick={onTentarNovamente}>
                 Tentar novamente
               </Button>
             )}
@@ -871,7 +871,7 @@ export function AuditoriaTab({
               Nenhum evento foi lido do servidor — esta tela não representa o histórico registrado.
             </p>
             {onTentarNovamente && (
- <Button type="button" variant="outline" size="sm" onClick={onTentarNovamente}
+ <Button type="button" variant="outline" size="sm" onClick={onTentarNovamente}>
                 Tentar novamente
               </Button>
             )}
@@ -881,7 +881,7 @@ export function AuditoriaTab({
             <FileSearch className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
             <p className="text-[13px] font-medium">Nenhum evento encontrado</p>
             <p className="text-[11px] text-muted-foreground">Ajuste os filtros ou selecione outro período.</p>
- <Button type="button" variant="outline" size="sm" onClick={limpar}
+ <Button type="button" variant="outline" size="sm" onClick={limpar}>
               Limpar filtros
             </Button>
           </div>

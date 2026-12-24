@@ -163,7 +163,7 @@ export function FeedbacksFiltros({
             `feedbacks_360.status`). O badge conta os filtros ativos além da busca. */}
         <Popover>
           <PopoverTrigger asChild>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="h-9 shrink-0 gap-1.5 rounded-lg border-border/40 px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
@@ -198,7 +198,7 @@ export function FeedbacksFiltros({
 
         {/* Contextual: mesma pele das demais ações primárias do módulo. */}
         {temFiltroAtivo && (
-          <Button
+          <Button>
             type="button"
             variant="outline"
             size="sm"

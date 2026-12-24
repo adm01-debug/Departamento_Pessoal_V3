@@ -296,7 +296,7 @@ export default function ConveniosPage() {
                         <Label htmlFor="convenio-ativo">Ativo</Label>
                       </div>
                     )}
-                    <Button
+                    <Button>
                       onClick={() => (editId ? editar.mutate({ id: editId, d: form }) : criar.mutate(form))}
                       disabled={!form.nome || criar.isPending || editar.isPending}
                       className="w-full"
@@ -336,7 +336,7 @@ export default function ConveniosPage() {
                           <TableCell>
                             {podeGerir && (
                               <>
-                                <Button
+                                <Button>
                                   variant="ghost"
                                   size="icon"
                                   aria-label="Editar"
@@ -353,7 +353,7 @@ export default function ConveniosPage() {
                                 >
                                   <Pencil className="h-4 w-4" />
                                 </Button>
-                                <Button
+                                <Button>
                                   variant="ghost"
                                   size="icon"
                                   aria-label="Excluir"
@@ -441,7 +441,7 @@ export default function ConveniosPage() {
                         id={idCampo6}
                       />
                     </div>
-                    <Button
+                    <Button>
                       onClick={() => criarVinculo.mutate(vincForm)}
                       disabled={!vincForm.convenio_id || !vincForm.colaborador_id || criarVinculo.isPending}
                       className="w-full"

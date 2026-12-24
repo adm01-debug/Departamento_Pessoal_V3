@@ -333,7 +333,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button
+        <Button>
           size="sm"
           variant="outline"
           className="rounded-xl gap-1.5 font-body border-primary/30 hover:bg-primary/5"
@@ -433,7 +433,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
                 </div>
               </div>
 
-              <Button
+              <Button>
                 variant="ghost"
                 size="sm"
                 onClick={handleSaveConfig}
@@ -461,7 +461,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
           )}
 
           <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
-            <Button
+            <Button>
               onClick={() => handleGenerate('240')}
               className="rounded-xl gap-2 shadow-lg bg-gradient-to-r from-primary to-primary-glow"
               disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
@@ -472,7 +472,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
                 <span className="text-[10px] opacity-70">Remessa FEBRABAN</span>
               </div>
             </Button>
-            <Button
+            <Button>
               onClick={() => handleGenerate('400')}
               variant="outline"
               className="rounded-xl gap-2 border-primary/30 hover:bg-primary/5"
@@ -492,7 +492,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
                 </span>
               </div>
             </Button>
-            <Button
+            <Button>
               onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
               variant="outline"
               className="rounded-xl gap-2 h-auto min-h-10 py-1.5 border-primary/30 hover:bg-primary/5"

@@ -161,7 +161,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   <p className="text-caption text-muted-foreground">O que você deseja fazer agora?</p>
                 </div>
               </div>
-              <Button
+              <Button>
                 variant="ghost"
                 size="icon"
                 onClick={() => onOpenChange(false)}
@@ -195,7 +195,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
               ))}
             </div>
 
-            <Button
+            <Button>
               variant="outline"
               className="w-full h-12 rounded-2xl border-dashed border-primary/30 text-primary hover:bg-primary/5 mt-2"
               onClick={() => onOpenChange(false)}

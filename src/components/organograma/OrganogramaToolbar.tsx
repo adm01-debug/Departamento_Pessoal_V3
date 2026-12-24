@@ -172,7 +172,7 @@ export function OrganogramaToolbar({
         whileTap={TAP_ACAO}
         className="shrink-0"
       >
-        <Button
+        <Button>
           variant="outline"
           size="default"
           className={LIME_DESTAQUE}
@@ -196,7 +196,7 @@ export function OrganogramaToolbar({
         whileTap={TAP_ACAO}
         className="shrink-0"
       >
-        <Button
+        <Button>
           variant="outline"
           size="default"
           className={LIME_DESTAQUE}

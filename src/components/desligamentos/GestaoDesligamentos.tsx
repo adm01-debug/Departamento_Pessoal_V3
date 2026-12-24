@@ -272,7 +272,7 @@ function VisualizacaoToggle({
       {opcoes.map(({ value: v, label, icon: Icon }) => {
         const ativo = visual === v;
         return (
-          <Button
+          <Button>
             key={v}
             type="button"
             size="sm"
@@ -796,7 +796,7 @@ export function GestaoDesligamentos({
                 {selecionados.size === 1 ? 'processo selecionado' : 'processos selecionados'}
               </span>
               <div className="flex items-center gap-2">
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   size="sm"

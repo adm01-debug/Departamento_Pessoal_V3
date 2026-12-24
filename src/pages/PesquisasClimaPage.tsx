@@ -605,7 +605,7 @@ export default function PesquisasClimaPage() {
                   <p className="text-[13px] font-medium text-foreground">Nenhuma pesquisa encontrada</p>
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
                   {temFiltroAtivo && (
- <Button variant="outline" onClick={limparFiltros} size="sm"
+ <Button variant="outline" onClick={limparFiltros} size="sm">
                       Limpar filtros
                     </Button>
                   )}
@@ -766,7 +766,7 @@ export default function PesquisasClimaPage() {
                             pendente={removerPergunta.isPending}
                             onConfirm={() => removerPergunta.mutateAsync(p.id)}
                             trigger={
-                              <Button
+                              <Button>
                                 variant="ghost"
                                 size="icon"
                                 size="icon-sm"
@@ -809,7 +809,7 @@ export default function PesquisasClimaPage() {
                         ))}
                       </SelectContent>
                     </Select>
-                    <Button
+                    <Button>
                       variant="outline"
                       className="shrink-0"
                       disabled={!novaPergunta.trim() || adicionarPergunta.isPending}
@@ -952,7 +952,7 @@ export default function PesquisasClimaPage() {
           <motion.div variants={cascadeItemVariants}>
             <DialogFooter>
               {resultados?.status === 'ativa' && (
-                <Button
+                <Button>
                   variant="outline"
                   onClick={() => {
                     const pesquisa = resultados;

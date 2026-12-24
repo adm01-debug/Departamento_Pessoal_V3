@@ -176,7 +176,7 @@ export default function IndicadoresPessoalPage() {
                 <SelectItem value="365">365 dias</SelectItem>
               </SelectContent>
             </Select>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={() => refetch()}

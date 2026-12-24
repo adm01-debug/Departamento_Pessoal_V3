@@ -146,7 +146,7 @@ export function CalendarioTurmasDialog({
       </TreinamentosCascadeItem>
 
       <TreinamentosCascadeItem className="flex items-center justify-between gap-2">
-        <Button
+        <Button>
           type="button"
           variant="outline"
           size="icon"
@@ -159,7 +159,7 @@ export function CalendarioTurmasDialog({
         <p className="text-[12.5px] font-semibold text-foreground" aria-live="polite" data-calendario-mes>
           {rotuloMes(mes)}
         </p>
-        <Button
+        <Button>
           type="button"
           variant="outline"
           size="icon"

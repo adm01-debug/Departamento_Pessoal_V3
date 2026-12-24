@@ -77,7 +77,7 @@ function BotaoCopiarId({ id }: { id: string }) {
   };
 
   return (
-    <Button
+    <Button>
       type="button"
       variant="ghost"
       size="icon"

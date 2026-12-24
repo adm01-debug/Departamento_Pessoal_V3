@@ -154,7 +154,7 @@ export function CalendarioFerias() {
           )}
           {hasMore && (
             <div className="flex flex-col items-center gap-2 pt-2">
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 disabled={isLoadingMore || ferias.length >= LIMITE_CALENDARIO}
@@ -230,7 +230,7 @@ export function CalendarioFerias() {
                   </div>
                 </div>
 
-                <Button
+                <Button>
                   className="w-full rounded-xl font-body"
                   variant="outline"
                   onClick={() => setSelectedEvent(null)}

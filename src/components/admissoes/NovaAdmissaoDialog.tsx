@@ -365,7 +365,7 @@ export function NovaAdmissaoDialog({
                       <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                         Cancelar
                       </Button>
-                      <Button
+                      <Button>
                         type="submit"
                         disabled={loading}
                         className="bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 text-primary-foreground"

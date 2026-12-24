@@ -257,7 +257,7 @@ export default function PerfilPage() {
                     Não Suportado
                   </Badge>
                 ) : (
-                  <Button
+                  <Button>
                     variant={isSubscribed ? 'outline' : 'default'}
                     size="sm"
                     className={cn(
@@ -400,7 +400,7 @@ export default function PerfilPage() {
                 </div>
               </div>
 
-              <Button
+              <Button>
                 onClick={handleSave}
                 disabled={saving}
                 className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 font-body"
@@ -454,7 +454,7 @@ export default function PerfilPage() {
                   </div>
                 </div>
                 {isAdmin && (
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="sm"
                     className="text-xs text-primary"
@@ -465,7 +465,7 @@ export default function PerfilPage() {
                 )}
               </div>
 
-              <Button
+              <Button>
                 variant="outline"
                 className="w-full rounded-xl border-dashed"
                 onClick={() => setSenhaDialogOpen(true)}

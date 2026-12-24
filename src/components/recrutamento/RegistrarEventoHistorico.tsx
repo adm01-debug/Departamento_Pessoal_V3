@@ -134,7 +134,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
   if (!aberto) {
     return (
       <div className="mb-3 flex justify-end">
-        <Button
+        <Button>
           size="sm"
           variant="outline"
           size="sm"
@@ -162,7 +162,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
           const Icone = aba.icone;
           const ativa = aba.id === tipo;
           return (
-            <Button
+            <Button>
               key={aba.id}
               type="button"
               size="sm"
@@ -192,7 +192,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
             <span className="text-sm font-medium leading-none">Formato</span>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Formato da entrevista">
               {MODOS_ENTREVISTA.map((m) => (
-                <Button
+                <Button>
                   key={m.id}
                   type="button"
                   size="sm"
@@ -263,7 +263,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
       )}
 
       <div className="flex items-center justify-end gap-2">
-        <Button
+        <Button>
           type="button"
           size="sm"
           variant="ghost"

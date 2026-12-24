@@ -203,7 +203,7 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
-                  <Button
+                  <Button>
                     aria-label="Abrir documento do afastamento em nova aba"
                     title="Abrir documento em nova aba"
                     variant="ghost"

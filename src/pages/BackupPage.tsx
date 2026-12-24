@@ -75,7 +75,7 @@ export default function BackupPage() {
         gradient="from-primary-glow to-primary"
         actions={
           <div className="flex gap-2">
-            <Button
+            <Button>
               onClick={() => handleBackup('csv')}
               disabled={!!backing}
               variant="outline"
@@ -88,7 +88,7 @@ export default function BackupPage() {
               )}
               Exportar CSV
             </Button>
-            <Button
+            <Button>
               onClick={() => handleBackup('json')}
               disabled={!!backing}
               className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body"

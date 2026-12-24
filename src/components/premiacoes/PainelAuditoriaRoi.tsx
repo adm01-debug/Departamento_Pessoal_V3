@@ -201,7 +201,7 @@ export function PainelAuditoriaRoi({
                     </div>
                   </td>
                   <td className="p-4 text-right">
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="icon"
                       aria-label={`Histórico de ${p.colaborador?.nome_completo ?? 'pagamento'}`}

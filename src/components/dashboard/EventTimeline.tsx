@@ -182,7 +182,7 @@ export const EventTimeline = memo(function EventTimeline({
             </Badge>
           ))}
         </div>
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           aria-label="Ordenar"

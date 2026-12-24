@@ -83,7 +83,7 @@ export function EmprestimosTable({
                   {e.status === 'ativo' && (
                     <div className="flex justify-end gap-2">
                       {onEditar && (
-                        <Button
+                        <Button>
                           size="icon"
                           variant="ghost"
                           aria-label="Corrigir empréstimo"
@@ -95,7 +95,7 @@ export function EmprestimosTable({
                           <Pencil className="h-4 w-4" />
                         </Button>
                       )}
-                      <Button
+                      <Button>
                         size="icon"
                         variant="ghost"
                         aria-label="Registrar parcela paga"
@@ -115,7 +115,7 @@ export function EmprestimosTable({
                       >
                         <PlusCircle className="h-4 w-4" />
                       </Button>
-                      <Button
+                      <Button>
                         size="icon"
                         variant="ghost"
                         aria-label="Quitar"
@@ -128,7 +128,7 @@ export function EmprestimosTable({
                       >
                         <CheckCircle2 className="h-4 w-4" />
                       </Button>
-                      <Button
+                      <Button>
                         size="icon"
                         variant="ghost"
                         aria-label="Cancelar"

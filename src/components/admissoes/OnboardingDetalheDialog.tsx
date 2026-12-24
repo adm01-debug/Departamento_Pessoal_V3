@@ -127,7 +127,7 @@ function LinhaTarefa({
       </div>
 
       {!feito && (
-        <Button
+        <Button>
           size="sm"
           variant="ghost"
           size="sm"
@@ -147,7 +147,7 @@ function LinhaTarefa({
           pendente={!!excluindo}
           onConfirm={() => onExcluir(String(tarefa.id))}
           trigger={
-            <Button
+            <Button>
               size="sm"
               variant="ghost"
               size="sm"
@@ -255,7 +255,7 @@ function NovaTarefa({
         </div>
       </div>
       <div className="flex items-center justify-end gap-2">
- <Button type="button" variant="ghost" size="sm" disabled={pendente} onClick={limpar}
+ <Button type="button" variant="ghost" size="sm" disabled={pendente} onClick={limpar}>
           Cancelar
         </Button>
  <Button type="submit" size="sm" disabled={!titulo.trim() || pendente}
@@ -404,7 +404,7 @@ export function OnboardingDetalheDialog({
                     variants={cascadeItemVariants}
                     className="flex shrink-0 items-center justify-between gap-2 border-t border-border/30 bg-muted/20 px-5 py-3"
                   >
-                    <Button
+                    <Button>
                       variant="outline"
                       size="sm"
                       size="sm"
@@ -413,7 +413,7 @@ export function OnboardingDetalheDialog({
                       <Mail className="h-4 w-4" /> Copiar mensagem de boas-vindas
                     </Button>
                     <DialogPrimitive.Close asChild>
- <Button variant="ghost" size="sm"
+ <Button variant="ghost" size="sm">
                         Fechar
                       </Button>
                     </DialogPrimitive.Close>

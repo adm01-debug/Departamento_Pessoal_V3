@@ -577,7 +577,7 @@ export default function AuditoriaAdmissoesContent() {
         tom="destructive"
         titulo="Não foi possível carregar a trilha de auditoria"
         acao={
-          <Button
+          <Button>
             variant="outline"
             size="sm"
             onClick={() => void refetch()}
@@ -782,7 +782,7 @@ export default function AuditoriaAdmissoesContent() {
                   animate="visible"
                   className="flex shrink-0"
                 >
-                  <Button
+                  <Button>
                     variant="outline"
                     size="sm"
                     aria-expanded={painelAberto}
@@ -806,7 +806,7 @@ export default function AuditoriaAdmissoesContent() {
                   animate="visible"
                   className="flex shrink-0"
                 >
-                  <Button
+                  <Button>
                     variant={temFiltro ? 'default' : 'outline'}
                     size="sm"
                     disabled={!temFiltro}
@@ -871,7 +871,7 @@ export default function AuditoriaAdmissoesContent() {
                 />
               </div>
 
-              <Button
+              <Button>
                 variant={filtros.somenteComProtocolo ? 'default' : 'outline'}
                 size="sm"
                 aria-pressed={filtros.somenteComProtocolo}

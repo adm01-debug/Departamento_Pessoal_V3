@@ -47,7 +47,7 @@ export function TreinamentoCursoAcoes({
     <>
       <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
         <DropdownMenuTrigger asChild>
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             aria-label={`Ações do curso ${nome}`}

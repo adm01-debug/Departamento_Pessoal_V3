@@ -43,7 +43,7 @@ export function CancelamentoFeedbackResumo({
           <TextoExpansivel texto={motivo} limite={150} classeRecorte="line-clamp-1" className="text-muted-foreground" />
           <p className="truncate text-[9px] text-muted-foreground">Por {responsavel}</p>
         </div>
-        <Button
+        <Button>
           variant="outline"
           size="sm"
           className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[10px]"

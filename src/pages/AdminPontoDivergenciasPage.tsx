@@ -239,7 +239,7 @@ export default function AdminPontoDivergenciasPage() {
             Conciliação entre arquivo legal de ponto e batidas registradas no sistema.
           </p>
         </div>
-        <Button variant="outline" onClick={() => refetch()} className="gap-2">>
+        <Button variant="outline" onClick={() => refetch()} className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
       </header>
@@ -366,7 +366,7 @@ export default function AdminPontoDivergenciasPage() {
                       {!d.resolvido && (
                         <div className="flex justify-end gap-1">
                           {d.tipo === 'sem_batida' && d.colaborador_id && (
-                            <Button
+                            <Button>
                               size="sm"
                               variant="default"
                               onClick={() => mCriarBatida.mutate(d.id)}
@@ -377,7 +377,7 @@ export default function AdminPontoDivergenciasPage() {
                             </Button>
                           )}
                           {d.tipo === 'sem_colaborador' && d.pis && (
-                            <Button
+                            <Button>
                               size="sm"
                               variant="secondary"
                               onClick={() => setDialogAssociar(d)}
@@ -386,7 +386,7 @@ export default function AdminPontoDivergenciasPage() {
                               <UserPlus className="h-3 w-3" /> Associar
                             </Button>
                           )}
-                          <Button size="sm" variant="ghost" onClick={() => setDialogIgnorar(d)} className="gap-1">>
+                          <Button size="sm" variant="ghost" onClick={() => setDialogIgnorar(d)} className="gap-1">
                             <Ban className="h-3 w-3" /> Ignorar
                           </Button>
                         </div>
@@ -417,7 +417,7 @@ export default function AdminPontoDivergenciasPage() {
             <Button variant="ghost" onClick={() => setDialogIgnorar(null)}>
               Cancelar
             </Button>
-            <Button
+            <Button>
               onClick={() => dialogIgnorar && mIgnorar.mutate({ id: dialogIgnorar.id, obs: motivoIgnorar })}
               disabled={mIgnorar.isPending}
             >
@@ -452,7 +452,7 @@ export default function AdminPontoDivergenciasPage() {
             <Button variant="ghost" onClick={() => setDialogAssociar(null)}>
               Cancelar
             </Button>
-            <Button
+            <Button>
               onClick={() =>
                 dialogAssociar &&
                 colabParaAssociar &&

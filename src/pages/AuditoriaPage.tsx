@@ -134,7 +134,7 @@ export default function AuditoriaPage() {
         icon={<Shield className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-info"
         actions={
-          <Button
+          <Button>
             variant="outline"
             size="sm"
             className="rounded-xl gap-2 font-body"
@@ -249,7 +249,7 @@ export default function AuditoriaPage() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Button
+                        <Button>
                           variant="ghost"
                           size="icon"
                           size="sm"

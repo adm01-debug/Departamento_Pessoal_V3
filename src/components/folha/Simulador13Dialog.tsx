@@ -89,7 +89,7 @@ export function Simulador13Dialog() {
               />
             </div>
           </div>
-          <Button
+          <Button>
             onClick={handleCalc}
             disabled={loading || !form.salario || !form.dataAdmissao}
             className="w-full rounded-xl"

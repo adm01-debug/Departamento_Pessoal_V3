@@ -649,7 +649,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   </SelectContent>
                 </Select>
 
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   onClick={() => setPainelAberto((aberto) => !aberto)}
@@ -1256,7 +1256,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
 
     itens.push(
       <BlocoTrilha key="tecnico" titulo="Dados técnicos" icone={Braces}>
-        <Button
+        <Button>
           variant="outline"
           size="sm"
           onClick={() => onCopiar(evento)}

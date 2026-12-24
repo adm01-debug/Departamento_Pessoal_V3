@@ -391,7 +391,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
 
           {/* Zoom controls */}
           <div className="flex items-center gap-1 px-1">
-            <Button
+            <Button>
               variant="ghost"
               size="sm"
               aria-label="Afastar (diminuir zoom)"
@@ -402,7 +402,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
               <ZoomOut className="h-3 w-3" aria-hidden="true" />
             </Button>
             <span className="text-xs font-mono text-muted-foreground w-10 text-center">{Math.round(zoom * 100)}%</span>
-            <Button
+            <Button>
               variant="ghost"
               size="sm"
               aria-label="Aproximar (aumentar zoom)"
@@ -414,7 +414,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
             </Button>
           </div>
 
-          <Button
+          <Button>
             variant="ghost"
             size="sm"
             size="sm"
@@ -781,7 +781,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
 
         {/* ── Canvas controls overlay ─────────────────── */}
         <div className="absolute bottom-4 right-4 flex gap-2">
-          <Button
+          <Button>
             size="sm"
             className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body shadow-lg"
             onClick={handleSave}

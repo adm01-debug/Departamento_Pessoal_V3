@@ -142,7 +142,7 @@ export function MetasFiltros({
             busca; sem filtro nenhum, o botão fica neutro. */}
         <Popover>
           <PopoverTrigger asChild>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="h-9 shrink-0 gap-1.5 rounded-lg border-border/40 px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
@@ -182,7 +182,7 @@ export function MetasFiltros({
             linha e imediatamente à direita de "Mais filtros". Verde-lima oficial
             (`--primary`) translúcido, mesma altura (`h-9`) dos vizinhos. */}
         {temFiltroAtivo && (
-          <Button
+          <Button>
             type="button"
             variant="outline"
             size="sm"

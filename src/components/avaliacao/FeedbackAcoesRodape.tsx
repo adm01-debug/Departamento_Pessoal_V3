@@ -657,7 +657,7 @@ export function FeedbackAcoesRodape({
                 aprovados da fila (Aprovar / Devolver + justificativa). */}
             {botoesDecisaoGestor && (
               <>
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   className="h-8 gap-1.5 text-xs"
@@ -674,7 +674,7 @@ export function FeedbackAcoesRodape({
                   <RotateCcw className="h-3.5 w-3.5" />
                   Devolver para correção
                 </Button>
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   className="h-8 gap-1.5 border-success/45 bg-success/15 text-xs text-success hover:bg-success/25 hover:text-success"
@@ -703,7 +703,7 @@ export function FeedbackAcoesRodape({
                   : null;
 
               return (
-                <Button
+                <Button>
                   key={a.acao}
                   variant={estilo.variante}
                   size="sm"
@@ -726,7 +726,7 @@ export function FeedbackAcoesRodape({
             })}
 
             {botoesValidacaoRh && (
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 className="h-8 gap-1.5 text-xs"
@@ -801,7 +801,7 @@ export function FeedbackAcoesRodape({
 
         <motion.div variants={cascadeItemVariants}>
           <DialogFooter className="items-center gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="h-8 text-xs"
@@ -813,7 +813,7 @@ export function FeedbackAcoesRodape({
             >
               Cancelar
             </Button>
-            <Button
+            <Button>
               variant={motivoAberto === 'cancelar' ? 'destructive' : 'default'}
               size="sm"
               className="h-8 text-xs"
@@ -877,7 +877,7 @@ export function FeedbackAcoesRodape({
 
         <motion.div variants={cascadeItemVariants}>
           <DialogFooter className="items-center gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="h-8 text-xs"
@@ -889,7 +889,7 @@ export function FeedbackAcoesRodape({
             >
               Cancelar
             </Button>
-            <Button
+            <Button>
               variant="destructive"
               size="sm"
               className="h-8 text-xs"

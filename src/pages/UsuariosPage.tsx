@@ -99,7 +99,7 @@ export default function UsuariosPage() {
         icon={<UserCog className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <Button onClick={() => setConvidarAberto(true)} disabled={!empresaAtualId} className="gap-2 rounded-xl">>
+          <Button onClick={() => setConvidarAberto(true)} disabled={!empresaAtualId} className="gap-2 rounded-xl">
             <UserPlus className="h-4 w-4" />
             Convidar usuário
           </Button>
@@ -144,7 +144,7 @@ export default function UsuariosPage() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="sm"
                         className="gap-1.5 rounded-lg text-destructive hover:bg-destructive/5 hover:text-destructive"
@@ -206,7 +206,7 @@ export default function UsuariosPage() {
               <Button variant="outline" onClick={() => setConvidarAberto(false)} disabled={convidar.isPending}>
                 Cancelar
               </Button>
-              <Button
+              <Button>
                 onClick={() => convidar.mutate()}
                 disabled={convidar.isPending || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) || !empresaAtualId}
               >

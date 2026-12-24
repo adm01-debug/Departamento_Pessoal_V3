@@ -251,7 +251,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
         </div>
 
         <div data-turma-rodape className="mt-auto flex items-center gap-1.5 pt-0.5">
-          <Button
+          <Button>
             type="button"
             variant="outline"
             onClick={() => onAbrir(turma)}

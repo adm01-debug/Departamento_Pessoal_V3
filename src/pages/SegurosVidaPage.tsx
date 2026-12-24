@@ -500,7 +500,7 @@ export default function SegurosVidaPage() {
                       />
                     </div>
                   </div>
-                  <Button
+                  <Button>
                     onClick={() => (editId ? atualizar.mutate({ id: editId, d: form }) : criar.mutate(form))}
                     disabled={!form.seguradora || atualizar.isPending}
                     className="w-full"
@@ -548,7 +548,7 @@ export default function SegurosVidaPage() {
                               : '-'}
                           </TableCell>
                           <TableCell>
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="sm"
                               onClick={(e) => {
@@ -562,7 +562,7 @@ export default function SegurosVidaPage() {
                           <TableCell className="whitespace-nowrap">
                             {podeGerir && (
                               <>
-                                <Button
+                                <Button>
                                   variant="ghost"
                                   size="icon"
                                   aria-label="Editar seguro"
@@ -573,7 +573,7 @@ export default function SegurosVidaPage() {
                                 >
                                   <Pencil className="h-4 w-4" />
                                 </Button>
-                                <Button
+                                <Button>
                                   variant="ghost"
                                   size="icon"
                                   aria-label="Excluir seguro"
@@ -662,7 +662,7 @@ export default function SegurosVidaPage() {
                       </SelectContent>
                     </Select>
                   </div>
-                  <Button
+                  <Button>
                     onClick={() => vincular.mutate()}
                     disabled={!vincForm.seguro_vida_id || !vincForm.colaborador_id}
                     className="w-full"
@@ -694,7 +694,7 @@ export default function SegurosVidaPage() {
                         <TableCell className="font-medium">{v.colaborador?.nome_completo || '-'}</TableCell>
                         <TableCell>{v.seguro_vida_id}</TableCell>
                         <TableCell>
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             aria-label={`Desvincular seguro de vida de ${v.colaborador?.nome_completo || 'colaborador'}`}
@@ -807,7 +807,7 @@ export default function SegurosVidaPage() {
                       id={idCampo17}
                     />
                   </div>
-                  <Button
+                  <Button>
                     onClick={() => criarSinistro.mutate(sinForm)}
                     disabled={criarSinistro.isPending}
                     className="w-full"

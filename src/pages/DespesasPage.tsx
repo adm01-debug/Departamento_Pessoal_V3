@@ -346,7 +346,7 @@ export default function DespesasPage() {
                     </p>
                   )}
                 </div>
-                <Button
+                <Button>
                   className="w-full"
                   onClick={() => criar.mutate()}
                   disabled={
@@ -412,7 +412,7 @@ export default function DespesasPage() {
                       <TableCell>
                         <div className="flex gap-1 justify-end">
                           {d.comprovante_url && (
-                            <Button
+                            <Button>
                               aria-label={`Ver comprovante de ${d.descricao}`}
                               size="sm"
                               variant="ghost"
@@ -424,7 +424,7 @@ export default function DespesasPage() {
                           )}
                           {d.status === 'pendente' && (
                             <>
-                              <Button
+                              <Button>
                                 aria-label={`Aprovar despesa ${d.descricao}`}
                                 size="sm"
                                 variant="ghost"
@@ -434,7 +434,7 @@ export default function DespesasPage() {
                               >
                                 <CheckCircle className="h-4 w-4" />
                               </Button>
-                              <Button
+                              <Button>
                                 aria-label={`Rejeitar despesa ${d.descricao}`}
                                 size="sm"
                                 variant="ghost"
@@ -448,7 +448,7 @@ export default function DespesasPage() {
                           )}
                           {d.status === 'aprovado' && (
                             <>
-                              <Button
+                              <Button>
                                 size="sm"
                                 variant="ghost"
                                 className="text-primary"
@@ -458,7 +458,7 @@ export default function DespesasPage() {
                               >
                                 <Send className="h-4 w-4" />
                               </Button>
-                              <Button
+                              <Button>
                                 aria-label={`Marcar despesa ${d.descricao} como paga`}
                                 size="sm"
                                 variant="ghost"
@@ -473,7 +473,7 @@ export default function DespesasPage() {
                           )}
                           <ConfirmDialog
                             trigger={
-                              <Button
+                              <Button>
                                 size="sm"
                                 variant="ghost"
                                 className="text-destructive"
@@ -522,7 +522,7 @@ export default function DespesasPage() {
               />
             </div>
             <DialogFooter>
-              <Button
+              <Button>
                 variant="outline"
                 onClick={() => {
                   setRejectTarget(null);
@@ -531,7 +531,7 @@ export default function DespesasPage() {
               >
                 Cancelar
               </Button>
-              <Button
+              <Button>
                 variant="destructive"
                 onClick={() => rejeitar.mutate()}
                 disabled={rejectMotivo.trim().length < 3 || rejeitar.isPending}

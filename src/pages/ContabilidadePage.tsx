@@ -161,7 +161,7 @@ export default function ContabilidadePage() {
                   ))}
                 </SelectContent>
               </Select>
-              <Button
+              <Button>
                 onClick={gerarLancamentos}
                 disabled={processing || !selectedFolha}
                 className="rounded-xl gap-2 bg-gradient-to-r from-primary to-primary-glow font-body shadow-lg hover:opacity-90"
@@ -173,7 +173,7 @@ export default function ContabilidadePage() {
                 )}
                 Gerar Lançamentos
               </Button>
-              <Button
+              <Button>
                 variant="outline"
                 onClick={exportarSPED}
                 className="rounded-xl gap-2 font-body border-border/40 hover:bg-muted/30"
@@ -235,7 +235,7 @@ export default function ContabilidadePage() {
                     </CardTitle>
                     <CardDescription>Visualização em tempo real das partidas dobradas</CardDescription>
                   </div>
-                  <Button
+                  <Button>
                     aria-label="Recarregar lançamentos"
                     title="Recarregar lançamentos"
                     variant="ghost"

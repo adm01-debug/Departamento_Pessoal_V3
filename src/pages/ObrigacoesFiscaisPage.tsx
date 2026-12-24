@@ -393,7 +393,7 @@ export default function ObrigacoesFiscaisPage() {
                 ))}
               </SelectContent>
             </Select>
-            <Button
+            <Button>
               variant="outline"
               className="rounded-xl font-body gap-1.5"
               onClick={gerarGuiasServidor}
@@ -460,7 +460,7 @@ export default function ObrigacoesFiscaisPage() {
                       id={`data-de-vencimento-label-${uid}`}
                     />
                   </div>
-                  <Button
+                  <Button>
                     className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
                     onClick={() => gerarGuia.mutate()}
                     disabled={!guiaForm.valor || gerarGuia.isPending}
@@ -569,7 +569,7 @@ export default function ObrigacoesFiscaisPage() {
                               : `Sem guias FGTS apuradas para ${competencia}. Informe o valor manualmente.`}
                           </p>
                         </div>
-                        <Button
+                        <Button>
                           className="w-full rounded-xl"
                           disabled={gerandoFgtsDigital || !(Number(fgtsDigitalValor.replace(',', '.')) > 0)}
                           onClick={() => {
@@ -599,7 +599,7 @@ export default function ObrigacoesFiscaisPage() {
                     <p className="font-body text-sm text-destructive">
                       Falha ao carregar as guias FGTS Digital desta empresa. Isso não significa que não existam guias.
                     </p>
-                    <Button
+                    <Button>
                       variant="outline"
                       size="sm"
                       className="mt-3 rounded-xl"
@@ -644,7 +644,7 @@ export default function ObrigacoesFiscaisPage() {
                     Declaração da competência com os débitos de INSS/IRRF. Lançamento interno de RH — a transmissão à
                     Receita continua no portal.
                   </p>
-                  <Button
+                  <Button>
                     className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body gap-1.5"
                     data-testid="abrir-gerar-dctf"
                     onClick={() => setOpenDctf(true)}

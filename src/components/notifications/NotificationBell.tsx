@@ -15,7 +15,7 @@ export function NotificationBell() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           className="relative rounded-xl"
@@ -77,7 +77,7 @@ export function NotificationBell() {
         </ScrollArea>
         {recentes.length > 0 && (
           <div className="p-2 border-t border-border/20">
-            <Button
+            <Button>
               variant="ghost"
               size="sm"
               onClick={() => {

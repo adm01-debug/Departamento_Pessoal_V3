@@ -247,7 +247,7 @@ export default function MedidasAnalyticsPage() {
         gradient="from-destructive to-warning"
         actions={
           <div className="flex items-end gap-2">
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="rounded-xl"
@@ -257,7 +257,7 @@ export default function MedidasAnalyticsPage() {
             >
               <FileDown className="h-4 w-4" />
             </Button>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               className="rounded-xl"
@@ -313,7 +313,7 @@ export default function MedidasAnalyticsPage() {
               onChange={(e) => setFim(e.target.value)}
             />
           </div>
-          <Button
+          <Button>
             variant="ghost"
             size="sm"
             className="rounded-xl"

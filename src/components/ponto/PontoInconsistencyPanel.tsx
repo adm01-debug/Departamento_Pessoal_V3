@@ -317,7 +317,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
 
                 <div className="flex items-center gap-1.5 mt-auto border-t pt-2 border-border/40 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
                   {podeTratar && inc.tipo === 'forgotten_out' && (
-                    <Button
+                    <Button>
                       size="sm"
                       variant="secondary"
                       size="sm"
@@ -328,7 +328,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     </Button>
                   )}
                   {podeTratar && inc.tipo === 'short_break' && (
-                    <Button
+                    <Button>
                       size="sm"
                       variant="outline"
                       size="sm"
@@ -339,7 +339,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     </Button>
                   )}
                   <div className="flex-1" />
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="icon"
                     aria-label="Ocultar"

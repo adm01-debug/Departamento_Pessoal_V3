@@ -216,7 +216,7 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
               ? `${pendentes.length} tarefa${pendentes.length > 1 ? 's' : ''} aguardando conclusão`
               : 'Todas as tarefas foram concluídas'}
           </p>
-          <Button
+          <Button>
             type="button"
             size="sm"
             onClick={() => onConcluirPendencias?.(pendentes.map((p) => p.key))}

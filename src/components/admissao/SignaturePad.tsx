@@ -98,7 +98,7 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
         )}
       </div>
       <div className="flex justify-between items-center gap-4">
-        <Button
+        <Button>
           variant="ghost"
           size="sm"
           onClick={clear}

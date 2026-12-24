@@ -109,7 +109,7 @@ export function CardProgramacao({
           {canManage && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
+                <Button>
                   variant="ghost"
                   size="icon"
                   size="sm"

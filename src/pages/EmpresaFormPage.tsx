@@ -120,10 +120,10 @@ export default function EmpresaFormPage() {
         gradient="from-primary to-primary-glow"
         actions={
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/empresas')}>>
+            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/empresas')}>
               <ArrowLeft className="h-4 w-4 mr-1.5" /> Voltar
             </Button>
-            <Button
+            <Button>
               size="sm"
               className="rounded-xl bg-gradient-to-r from-primary to-primary-glow shadow-glow"
               onClick={handleSubmit((data) => mutation.mutate(data))}
@@ -334,7 +334,7 @@ export default function EmpresaFormPage() {
           <Button type="button" variant="outline" className="rounded-xl px-8" onClick={() => navigate('/empresas')}>
             Descartar Alterações
           </Button>
-          <Button
+          <Button>
             className="rounded-xl bg-gradient-to-r from-primary to-primary-glow px-12 shadow-glow"
             onClick={handleSubmit((data) => mutation.mutate(data))}
             disabled={mutation.isPending}

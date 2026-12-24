@@ -272,7 +272,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
               />
             </div>,
             <div key="salvar" className="flex justify-end pt-1">
-              <Button
+              <Button>
                 size="sm"
                 className="rounded-lg px-4"
                 onClick={handleSubmit}
@@ -333,7 +333,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
                     <TableCell className="px-2 py-2.5 text-right">
                       <div className="flex justify-end gap-0.5">
                         {(d.storage_path || d.arquivo_url) && (
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             size="icon-sm"

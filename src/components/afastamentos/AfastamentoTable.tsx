@@ -147,7 +147,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
                       </Tooltip>
                     </TooltipProvider>
                     {af.numero_beneficio && (
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="sm"
                         size="sm"

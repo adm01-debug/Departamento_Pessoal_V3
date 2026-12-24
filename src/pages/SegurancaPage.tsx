@@ -242,7 +242,7 @@ export default function SegurancaPage() {
                             </div>
                           </div>
                           {!alert.resolved && (
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="sm"
                               size="sm"
@@ -272,7 +272,7 @@ export default function SegurancaPage() {
                     Se você esqueceu a sessão aberta em outro computador ou celular, encerre todas as outras agora. Esta
                     sessão continua ativa.
                   </p>
-                  <Button
+                  <Button>
                     variant="outline"
                     className="gap-2 shrink-0"
                     disabled={encerrandoOutras}
@@ -420,7 +420,7 @@ export default function SegurancaPage() {
                         </TableCell>
                         <TableCell className="text-right">
                           {!alert.resolved && (
-                            <Button
+                            <Button>
                               variant="outline"
                               size="sm"
                               size="sm"

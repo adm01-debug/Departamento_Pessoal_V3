@@ -72,7 +72,7 @@ export function PageLayout({
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="icon"
                         onClick={handleBack}

@@ -708,13 +708,13 @@ export default function TreinamentosPage() {
         className="space-y-4"
         actions={
           tab === 'trilhas' ? (
-            <Button onClick={() => setOpenTrilha(true)} className={ACAO_CABECALHO_CLASS}>>
+            <Button onClick={() => setOpenTrilha(true)} className={ACAO_CABECALHO_CLASS}>
               <Plus className="h-4 w-4" />
               Nova Trilha
             </Button>
           ) : tab === 'inscricoes' ? (
             <>
-              <Button ref={novaInscricaoRef} onClick={() => setOpenInsc(true)} className={ACAO_CABECALHO_CLASS}>>
+              <Button ref={novaInscricaoRef} onClick={() => setOpenInsc(true)} className={ACAO_CABECALHO_CLASS}>
                 <Plus className="h-4 w-4" />
                 Nova Inscrição
               </Button>
@@ -780,7 +780,7 @@ export default function TreinamentosPage() {
                       />
                     </div>
                     <div className="flex justify-end pt-1">
-                      <Button
+                      <Button>
                         size="sm"
                         className="rounded-lg px-4"
                         onClick={() => {
@@ -806,7 +806,7 @@ export default function TreinamentosPage() {
               “Novo Treinamento” vira secundário. Trilhas e Inscrições têm CTA
               próprios; Turmas/Certificados mantêm o comportamento anterior.
             */}
-              <Button
+              <Button>
                 ref={novoTreinamentoRef}
                 variant={tab === 'catalogo' ? 'outline' : 'default'}
                 onClick={() => setOpenTrein(true)}
@@ -820,7 +820,7 @@ export default function TreinamentosPage() {
                 Novo Treinamento
               </Button>
               {tab === 'catalogo' && (
-                <Button onClick={() => setOpenCurso(true)} className={ACAO_CABECALHO_CLASS}>>
+                <Button onClick={() => setOpenCurso(true)} className={ACAO_CABECALHO_CLASS}>
                   <Plus className="h-4 w-4" />
                   Novo Curso
                 </Button>
@@ -878,7 +878,7 @@ export default function TreinamentosPage() {
                     />
                   </div>
                   <div className="flex justify-end pt-1">
-                    <Button
+                    <Button>
                       size="sm"
                       className="rounded-lg px-4"
                       onClick={() => {
@@ -986,7 +986,7 @@ export default function TreinamentosPage() {
                       />
                     </div>
                     <div className="flex justify-end pt-1">
-                      <Button
+                      <Button>
                         size="sm"
                         className="rounded-lg px-4"
                         onClick={() => {
@@ -1141,7 +1141,7 @@ export default function TreinamentosPage() {
                     <p className="mt-1 max-w-md text-xs text-muted-foreground">
                       A listagem existente continua preservada; tente novamente sem alterar filtros ou dados.
                     </p>
-                    <Button
+                    <Button>
                       type="button"
                       variant="outline"
                       onClick={() => void recarregarTrilhas()}
@@ -1160,7 +1160,7 @@ export default function TreinamentosPage() {
                     <p className="max-w-md text-xs text-muted-foreground">
                       Crie a primeira trilha para organizar os cursos em jornadas de aprendizagem.
                     </p>
-                    <Button size="sm" className="mt-2 gap-2 rounded-lg" onClick={() => setOpenTrilha(true)}>>
+                    <Button size="sm" className="mt-2 gap-2 rounded-lg" onClick={() => setOpenTrilha(true)}>
                       <Plus className="h-4 w-4" />
                       Nova Trilha
                     </Button>
@@ -1174,7 +1174,7 @@ export default function TreinamentosPage() {
                     <p className="max-w-md text-xs text-muted-foreground">
                       Ajuste a busca ou limpe os filtros para ver todas as trilhas disponíveis.
                     </p>
-                    <Button
+                    <Button>
                       variant="outline"
                       size="sm"
                       className="mt-2 gap-2 rounded-lg"
@@ -1276,7 +1276,7 @@ export default function TreinamentosPage() {
                       />
                     </div>
                     <div className="flex justify-end pt-1">
-                      <Button
+                      <Button>
                         size="sm"
                         className="rounded-lg px-4"
                         onClick={() => {

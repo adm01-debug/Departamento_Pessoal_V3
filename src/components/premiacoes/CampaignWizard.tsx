@@ -175,7 +175,7 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
                   <p className="text-[10px] text-muted-foreground">
                     Adiciona regras de exemplo de meta de vendas; ajuste nomes, valores e critérios antes de salvar.
                   </p>
-                  <Button
+                  <Button>
                     variant="link"
                     className="p-0 h-auto text-[10px] font-bold text-primary"
                     onClick={() => {
@@ -205,7 +205,7 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
                 <Label htmlFor="premios-regras-de-premiacao" className="text-sm font-bold">
                   Regras de Premiação
                 </Label>
-                <Button
+                <Button>
                   size="sm"
                   variant="outline"
                   size="sm"
@@ -224,7 +224,7 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
                   setRules(rules.map((r, i) => (i === idx ? { ...r, ...changes } : r)));
                 return (
                   <div key={idx} className="p-3 border rounded-xl space-y-3 relative group">
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="icon"
                       aria-label="Excluir"

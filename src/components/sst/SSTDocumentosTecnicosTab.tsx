@@ -125,7 +125,7 @@ export function SSTDocumentosTecnicosTab() {
             Documentos técnicos já gerados, com versão, responsável técnico, hash e download do PDF.
           </p>
         </div>
-        <Button
+        <Button>
           variant="outline"
           size="sm"
           onClick={() => {

@@ -240,7 +240,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
             />
           </div>
           {challengeError && <p className="text-sm text-destructive text-center">{challengeError}</p>}
-          <Button
+          <Button>
             type="submit"
             className="w-full gap-2"
             disabled={challengeLoading || totpCode.replace(/\s/g, '').length < 6}

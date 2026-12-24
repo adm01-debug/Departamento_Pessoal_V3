@@ -285,7 +285,7 @@ export default function CienciaMedidaPage() {
                   Sua resposta
                 </Label>
                 <div className="grid gap-2 sm:grid-cols-2" id={`sua-resposta-label-${uid}`}>
-                  <Button
+                  <Button>
                     type="button"
                     variant={acao === 'ciencia' ? 'default' : 'outline'}
                     onClick={() => setAcao('ciencia')}
@@ -293,7 +293,7 @@ export default function CienciaMedidaPage() {
                   >
                     <CheckCircle2 className="h-4 w-4" /> Estou ciente
                   </Button>
-                  <Button
+                  <Button>
                     type="button"
                     variant={acao === 'recusa' ? 'destructive' : 'outline'}
                     onClick={() => setAcao('recusa')}

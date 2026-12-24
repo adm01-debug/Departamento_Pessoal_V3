@@ -114,7 +114,7 @@ export function TurmasFiltros({
             icone={ArrowUpDown}
             className="min-w-0 @[980px]:w-[152px] @[980px]:shrink-0"
           />
-          <Button
+          <Button>
             type="button"
             variant="outline"
             onClick={onLimpar}

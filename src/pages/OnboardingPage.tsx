@@ -625,7 +625,7 @@ export default function OnboardingPage() {
                 animate="visible"
                 className="flex shrink-0"
               >
-                <Button
+                <Button>
                   variant="outline"
                   size="sm"
                   onClick={() => setKitsAbertos(true)}
@@ -645,7 +645,7 @@ export default function OnboardingPage() {
                 animate="visible"
                 className="flex shrink-0"
               >
-                <Button
+                <Button>
                   size="sm"
                   onClick={() => navigate('/admissoes')}
                   className="h-10 shrink-0 gap-1.5 rounded-xl bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
@@ -678,7 +678,7 @@ export default function OnboardingPage() {
                   animate="visible"
                   className="flex"
                 >
-                  <Button
+                  <Button>
                     variant="outline"
                     size="sm"
                     onClick={() => setKitsAbertos(false)}
@@ -718,7 +718,7 @@ export default function OnboardingPage() {
                     animate="visible"
                     className="flex shrink-0"
                   >
-                    <Button
+                    <Button>
                       size="sm"
                       onClick={() => setKitEmEdicao({ kit: null })}
                       aria-label="Novo Kit"
@@ -906,7 +906,7 @@ export default function OnboardingPage() {
                           animate="visible"
                           className="flex shrink-0"
                         >
-                          <Button
+                          <Button>
                             variant="outline"
                             size="sm"
                             aria-expanded={painelAberto}
@@ -924,7 +924,7 @@ export default function OnboardingPage() {
                           animate="visible"
                           className="flex shrink-0"
                         >
-                          <Button
+                          <Button>
                             variant={temFiltro ? 'default' : 'outline'}
                             size="sm"
                             disabled={!temFiltro}

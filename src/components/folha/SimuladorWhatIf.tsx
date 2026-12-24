@@ -110,7 +110,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
+        <Button>
           size="sm"
           variant="outline"
           className="rounded-xl gap-1.5 font-body border-primary/30 hover:bg-primary/5"
@@ -271,7 +271,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                   </div>
 
                   <div className="pt-4 flex gap-2">
-                    <Button
+                    <Button>
                       variant="outline"
                       size="sm"
                       className="flex-1 rounded-lg gap-1.5"

@@ -99,7 +99,7 @@ export function DialogoDevolucao({
           <Button variant="outline" size="sm" className="h-8 text-xs" disabled={salvando} onClick={fechar}>
             Cancelar
           </Button>
-          <Button
+          <Button>
             variant="destructive"
             size="sm"
             className="h-8 text-xs"

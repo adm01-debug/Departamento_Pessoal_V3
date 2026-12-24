@@ -360,7 +360,7 @@ export default function LoginPage() {
                         {error}
                       </motion.p>
                     )}
-                    <Button
+                    <Button>
                       type="submit"
                       className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                       disabled={loading || totpCode.replace(/\s/g, '').length !== 6}
@@ -368,7 +368,7 @@ export default function LoginPage() {
                       {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                       Verificar
                     </Button>
-                    <Button
+                    <Button>
                       type="button"
                       variant="ghost"
                       className="w-full font-body text-sm"
@@ -415,7 +415,7 @@ export default function LoginPage() {
                               Verifique sua caixa de entrada e siga as instruções para redefinir sua senha.
                             </p>
                           </div>
-                          <Button
+                          <Button>
                             variant="outline"
                             className="rounded-lg font-body"
                             onClick={() => {
@@ -456,7 +456,7 @@ export default function LoginPage() {
                               {error}
                             </motion.p>
                           )}
-                          <Button
+                          <Button>
                             type="submit"
                             className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                             disabled={loading}
@@ -464,7 +464,7 @@ export default function LoginPage() {
                             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             Enviar link de recuperação
                           </Button>
-                          <Button
+                          <Button>
                             type="button"
                             variant="ghost"
                             className="w-full font-body text-sm"
@@ -546,7 +546,7 @@ export default function LoginPage() {
                             {error}
                           </motion.p>
                         )}
-                        <Button
+                        <Button>
                           type="submit"
                           className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                           disabled={loading || authLoading || lockState.isLocked}
@@ -566,7 +566,7 @@ export default function LoginPage() {
 
                         <div className={cn('grid gap-2', googleAuthEnabled ? 'grid-cols-2' : 'grid-cols-1')}>
                           {googleAuthEnabled && (
-                            <Button
+                            <Button>
                               type="button"
                               variant="outline"
                               className="h-11 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2"
@@ -601,7 +601,7 @@ export default function LoginPage() {
                             </Button>
                           )}
 
-                          <Button
+                          <Button>
                             type="button"
                             variant="outline"
                             className="h-11 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"

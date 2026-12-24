@@ -187,7 +187,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
               onChange={(e) => setNovo((p) => ({ ...p, observacao: e.target.value }))}
             />
           </div>
-          <Button
+          <Button>
             size="sm"
             className="rounded-xl gap-1.5 col-span-2 md:col-span-1"
             onClick={() => criarMutation.mutate()}
@@ -240,7 +240,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
                       <TableCell>
                         <ConfirmDialog
                           trigger={
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="icon"
                               aria-label="Excluir lançamento"

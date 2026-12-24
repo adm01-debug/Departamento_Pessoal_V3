@@ -139,7 +139,7 @@ export function ContratosAssinaturaKPICard() {
                     >
                       {t.dias_para_expirar <= 1 ? 'Urgente' : t.dias_para_expirar <= 3 ? 'Crítico' : 'Ativo'}
                     </Badge>
-                    <Button
+                    <Button>
                       size="sm"
                       variant="ghost"
                       size="sm"
@@ -148,7 +148,7 @@ export function ContratosAssinaturaKPICard() {
                     >
                       <History className="h-3 w-3" /> Histórico
                     </Button>
-                    <Button
+                    <Button>
                       size="sm"
                       variant="outline"
                       size="sm"
@@ -158,7 +158,7 @@ export function ContratosAssinaturaKPICard() {
                     >
                       <RefreshCw className="h-3 w-3" /> Reenviar
                     </Button>
-                    <Button
+                    <Button>
                       size="sm"
                       variant="outline"
                       size="sm"
@@ -176,7 +176,7 @@ export function ContratosAssinaturaKPICard() {
                     >
                       <CalendarPlus className="h-3 w-3" /> Estender
                     </Button>
-                    <Button
+                    <Button>
                       size="sm"
                       variant="ghost"
                       size="sm"

@@ -484,7 +484,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
               </SelectContent>
             </Select>
 
-            <Button
+            <Button>
               type="button"
               variant="ghost"
               size="sm"
@@ -532,7 +532,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                   : 'Ajuste a busca, o status ou a ordenação para ver outras vagas.'}
               </p>
               {filtrando && detalhes.length > 0 ? (
- <Button type="button" variant="outline" onClick={limparFiltros} size="sm"
+ <Button type="button" variant="outline" onClick={limparFiltros} size="sm">
                   Limpar filtros
                 </Button>
               ) : null}
@@ -731,7 +731,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
               ? `${detalhes.length} ${detalhes.length === 1 ? 'vaga' : 'vagas'} no recorte`
               : `${visiveis.length} de ${detalhes.length} vagas`}
           </p>
- <Button variant="outline" size="sm" onClick={onClose}
+ <Button variant="outline" size="sm" onClick={onClose}>
             Fechar
           </Button>
         </motion.div>

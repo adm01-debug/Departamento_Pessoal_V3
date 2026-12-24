@@ -263,7 +263,7 @@ export default function HoleritesPage() {
                                   {formatCurrency(Number(h.total_liquido))}
                                 </TableCell>
                                 <TableCell className="text-center">
-                                  <Button
+                                  <Button>
                                     size="icon"
                                     variant="ghost"
                                     aria-label="Baixar"

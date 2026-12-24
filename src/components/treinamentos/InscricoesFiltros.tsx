@@ -109,7 +109,7 @@ export function InscricoesFiltros({
             icone={CalendarDays}
             className="min-w-0 xl:w-[116px] xl:shrink-0"
           />
-          <Button
+          <Button>
             type="button"
             variant="outline"
             onClick={onLimpar}

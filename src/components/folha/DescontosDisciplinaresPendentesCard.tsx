@@ -174,7 +174,7 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
                           {p.bloqueio}
                         </Badge>
                       ) : (
-                        <Button
+                        <Button>
                           size="sm"
                           variant="outline"
                           size="sm"

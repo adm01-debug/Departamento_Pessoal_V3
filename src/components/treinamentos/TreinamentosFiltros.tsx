@@ -98,7 +98,7 @@ export function TreinamentosFiltros({
           <Tooltip>
             <TooltipTrigger asChild>
               <span className="min-[1200px]:shrink-0">
-                <Button
+                <Button>
                   type="button"
                   variant="outline"
                   onClick={onLimpar}

@@ -172,7 +172,7 @@ export const GuidedTour = memo(function GuidedTour() {
 
                 {/* Navigation */}
                 <div className="flex items-center justify-between px-5 py-3 border-t border-border/30 bg-muted/20">
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="sm"
                     onClick={prev}
@@ -201,7 +201,7 @@ export const GuidedTour = memo(function GuidedTour() {
                     ))}
                   </div>
 
-                  <Button
+                  <Button>
                     size="sm"
                     onClick={next}
                     className="gap-1 font-body text-caption bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 rounded-lg"

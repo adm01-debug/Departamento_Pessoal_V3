@@ -131,7 +131,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                 <Progress value={completude} className="h-2" />
               </div>
             </div>
-            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/perfil')}>>
+            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/perfil')}>
               <Edit className="h-4 w-4 mr-1" />
               Editar Perfil
             </Button>
@@ -182,7 +182,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
               ) : (
                 <p className="text-caption text-muted-foreground font-body">Nenhum registro hoje</p>
               )}
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={() => navigate('/ponto')}
@@ -225,7 +225,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                   <span className="font-body">Tudo em dia!</span>
                 </div>
               )}
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={() => navigate('/notificacoes')}
@@ -264,7 +264,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
               ) : (
                 <p className="text-caption text-muted-foreground font-body">Nenhuma solicitação</p>
               )}
-              <Button
+              <Button>
                 variant="outline"
                 size="sm"
                 onClick={() => navigate('/ferias')}

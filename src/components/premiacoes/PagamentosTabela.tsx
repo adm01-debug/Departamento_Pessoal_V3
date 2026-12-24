@@ -529,7 +529,7 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
         {/* Botões e menu alinhados ao INÍCIO da coluna — o título AÇÕES começa
             na mesma coordenada (nada de grupo isolado na extremidade direita). */}
         <div className="flex items-center justify-start gap-1.5">
-          <Button
+          <Button>
             size="sm"
             variant="outline"
             className={cn(' min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)}
@@ -541,7 +541,7 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button
+              <Button>
                 size="icon"
                 variant="ghost"
                 size="sm"

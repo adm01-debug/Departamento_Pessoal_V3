@@ -276,7 +276,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h2 className="text-h3 font-display font-bold">Gestão de Documentos</h2>
-        <Button
+        <Button>
           className="rounded-xl bg-gradient-to-r from-warning to-primary hover:opacity-90 shadow-lg font-body"
           onClick={() => setShowUpload(true)}
         >
@@ -351,7 +351,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                   </div>
                   <div className="flex gap-1">
                     {doc.tipo === 'Contrato' && !signedPaths.has(docPath(doc) ?? '') && (
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="icon"
                         aria-label="Assinar"
@@ -362,7 +362,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                         <PenTool className="h-4 w-4" />
                       </Button>
                     )}
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="icon"
                       aria-label="Baixar"

@@ -186,7 +186,7 @@ export function CnabConfigPanel() {
                       </TableCell>
                       <TableCell className="text-right">
                         {podeBaixarRemessa ? (
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="sm"
                             size="sm"
@@ -285,7 +285,7 @@ export function CnabConfigPanel() {
                 />
               </div>
             </div>
-            <Button
+            <Button>
               className="w-fit px-8 rounded-xl shadow-lg shadow-primary/20"
               onClick={() => salvarConfig.mutate()}
               disabled={!empresaId || carregandoConfig || erroConfig || config === undefined || salvarConfig.isPending}
@@ -382,7 +382,7 @@ export function WebhookConfigPanel() {
                 <code className="text-xs">x-webhook-signature</code>)
               </p>
             </div>
-            <Button
+            <Button>
               size="sm"
               className="rounded-xl"
               onClick={() => setFormAberto((v) => !v)}
@@ -433,7 +433,7 @@ export function WebhookConfigPanel() {
                   <Button variant="ghost" size="sm" className="rounded-xl" onClick={() => setFormAberto(false)}>
                     Cancelar
                   </Button>
-                  <Button
+                  <Button>
                     size="sm"
                     className="rounded-xl"
                     disabled={!url.trim() || criarWebhook.isPending}
@@ -490,7 +490,7 @@ export function WebhookConfigPanel() {
                         </Badge>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="icon"
                               aria-label="Remover"
@@ -756,7 +756,7 @@ export function WhatsAppConfigPanel() {
             />
           </div>
           <div className="space-y-2">
-            <Button
+            <Button>
               type="button"
               variant="outline"
               className="w-full rounded-xl"

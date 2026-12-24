@@ -849,7 +849,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                   e se alinha ao eixo dele (`ACOES_HEADER_EIXO`); o X continua
                   sozinho no extremo, desenhado pela própria casca. */}
                         <div className={cn('flex items-center', ACOES_HEADER, ACOES_HEADER_EIXO)}>
-                          <Button
+                          <Button>
                             variant="outline"
                             size="sm"
                             size="sm"
@@ -1006,7 +1006,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           </span>
                         </div>
                         {destino && (
-                          <Button
+                          <Button>
                             size="sm"
                             className="shrink-0 gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90"
                             title={`Ir para ${DESTINO_LABEL[destino]}`}
@@ -1076,7 +1076,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                 ({docsConcluidos}/{documentos.length})
                               </span>
                             </h3>
-                            <Button
+                            <Button>
                               variant="outline"
                               size="sm"
                               size="sm"
@@ -1138,7 +1138,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                           <div className="ml-auto flex items-center gap-1">
                                             <Tooltip>
                                               <TooltipTrigger asChild>
-                                                <Button
+                                                <Button>
                                                   variant="ghost"
                                                   size="icon"
                                                   aria-label="Aprovar"
@@ -1154,7 +1154,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                             </Tooltip>
                                             <Tooltip>
                                               <TooltipTrigger asChild>
-                                                <Button
+                                                <Button>
                                                   variant="ghost"
                                                   size="icon"
                                                   aria-label="Rejeitar"
@@ -1223,7 +1223,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           </dl>
                           <div className="flex gap-2 pt-3">
                             {!esocialEnviado && (
-                              <Button
+                              <Button>
                                 variant="outline"
                                 size="sm"
                                 className="flex-1 gap-1.5"
@@ -1234,7 +1234,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                 agora
                               </Button>
                             )}
-                            <Button
+                            <Button>
                               variant="outline"
                               size="sm"
                               className={cn('gap-1.5', esocialEnviado && 'flex-1')}
@@ -1352,7 +1352,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                       variants={cascadeItemVariants}
                       className="shrink-0 flex-row items-center justify-between gap-3 space-x-0 border-t border-border/40 bg-muted/30 px-6 py-3 shadow-[0_-1px_2px_rgba(0,0,0,0.35)] sm:justify-between"
                     >
-                      <Button
+                      <Button>
                         variant="ghost"
                         className="gap-2 text-destructive-vivid hover:bg-destructive-vivid/10"
                         onClick={() => setCancelamentoAberto(true)}
@@ -1368,7 +1368,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             neste colaborador (`?colaborador=<id da admissão>`).
                             Admissões NÃO reproduz o onboarding: só aponta. */}
                         {admissao?.etapa === 'concluida' && (
-                          <Button
+                          <Button>
                             variant="outline"
                             className="gap-2"
                             onClick={() => {
@@ -1382,7 +1382,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                         <Button variant="outline" onClick={() => onOpenChange(false)}>
                           Fechar
                         </Button>
-                        <Button
+                        <Button>
                           className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
                           onClick={() => setEditando(true)}
                         >

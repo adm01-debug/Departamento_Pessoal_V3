@@ -303,7 +303,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
                     <TableCell className="px-2 py-2.5 text-right">
                       <div className="flex justify-end gap-0.5">
                         {(doc.storage_path || doc.url) && (
-                          <Button
+                          <Button>
                             variant="ghost"
                             size="icon"
                             size="icon-sm"

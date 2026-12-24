@@ -30,7 +30,7 @@ export function NotificationCenter() {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           className="relative hover:bg-accent/50 rounded-xl"
@@ -60,7 +60,7 @@ export function NotificationCenter() {
             )}
           </div>
           {naoLidas > 0 && (
-            <Button
+            <Button>
               variant="ghost"
               size="sm"
               onClick={() => marcarTodasComoLidas()}
@@ -124,7 +124,7 @@ export function NotificationCenter() {
                         <p className="text-xs text-muted-foreground font-body mt-0.5 truncate">{notif.mensagem}</p>
                         <p className="text-[11px] text-muted-foreground/60 font-body mt-1">{timeAgo} atrás</p>
                       </div>
-                      <Button
+                      <Button>
                         variant="ghost"
                         size="icon"
                         onClick={(e) => {
@@ -146,7 +146,7 @@ export function NotificationCenter() {
 
         {/* Porta de entrada para a página completa de notificações */}
         <div className="border-t border-border/30 px-4 py-2">
-          <Button
+          <Button>
             variant="ghost"
             size="sm"
             size="sm"

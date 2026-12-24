@@ -242,7 +242,7 @@ export default function MedidasDisciplinaresPage() {
               <div className="space-y-3">
                 <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
 
-                <Button
+                <Button>
                   className="w-full rounded-xl"
                   onClick={() => criar.mutate(form)}
                   disabled={

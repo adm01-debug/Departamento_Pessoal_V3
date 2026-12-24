@@ -94,7 +94,7 @@ export function AcoesDaLinha({ solicitacao: s, onVerDetalhes, onExcluir, classNa
   return (
     <div className={cn(CLASSE_PAR, className)}>
       {/* 1) Visualizar — olho azul-ciano: fundo translúcido + borda sutil. */}
-      <Button
+      <Button>
         type="button"
         size="icon"
         variant="ghost"
@@ -109,7 +109,7 @@ export function AcoesDaLinha({ solicitacao: s, onVerDetalhes, onExcluir, classNa
       {/* 2) Excluir — lixeira vermelha: MESMA medida, MESMO par de alfas e a
           MESMA confirmação (`AlertDialog`) de antes. */}
       {onExcluir && (
-        <Button
+        <Button>
           type="button"
           size="icon"
           variant="ghost"

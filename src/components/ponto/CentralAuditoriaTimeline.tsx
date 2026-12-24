@@ -209,7 +209,7 @@ export function CentralAuditoriaTimeline({
         </p>
 
         <nav className="flex items-center gap-1" aria-label="Paginação da trilha">
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             size="sm"
@@ -244,7 +244,7 @@ export function CentralAuditoriaTimeline({
             )
           )}
 
-          <Button
+          <Button>
             variant="ghost"
             size="icon"
             size="sm"

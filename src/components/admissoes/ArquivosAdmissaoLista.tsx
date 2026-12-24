@@ -297,7 +297,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                   >
                     Abrir arquivo
                   </a>
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="sm"
                     size="sm"
@@ -313,7 +313,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                   </Button>
                 </div>
               ) : (
-                <Button
+                <Button>
                   variant="ghost"
                   size="sm"
                   className={cn(' shrink-0 gap-1 rounded-lg px-2 text-[11px]')}

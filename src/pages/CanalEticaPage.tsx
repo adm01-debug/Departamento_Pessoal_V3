@@ -186,7 +186,7 @@ export default function CanalEticaPage() {
                   />
                   <Label htmlFor={`denuncia-anonima-${uid}`}>Denúncia anônima</Label>
                 </div>
-                <Button
+                <Button>
                   onClick={() => criar.mutate(form)}
                   disabled={!form.categoria || !form.descricao}
                   className="w-full"

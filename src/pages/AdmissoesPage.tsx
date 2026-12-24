@@ -114,7 +114,7 @@ export default function AdmissoesPage() {
         gradient="from-primary to-primary-glow"
         actions={
           <>
-            <Button
+            <Button>
               variant="outline"
               size="sm"
               onClick={() => navigate('/onboarding')}

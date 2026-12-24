@@ -161,7 +161,7 @@ export function PagamentosDialogs({
             <Button variant="outline" onClick={fecharAprovacao} className="rounded-xl">
               Cancelar
             </Button>
-            <Button
+            <Button>
               onClick={() => onConfirmarAprovacao(comentario)}
               disabled={salvando}
               className={`rounded-xl px-8 ${
@@ -243,7 +243,7 @@ export function PagamentosDialogs({
             <Button variant="outline" onClick={fecharConciliacao} className="rounded-xl">
               Cancelar
             </Button>
-            <Button
+            <Button>
               onClick={() => onConfirmarConciliacao(valorFolha, justificativa)}
               disabled={salvando || !valorFolha}
               className="rounded-xl px-8"

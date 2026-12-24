@@ -166,7 +166,7 @@ export default function SindicatosPage() {
                         id={`data-base-label-${uid}`}
                       />
                     </div>
-                    <Button
+                    <Button>
                       className="w-full"
                       onClick={() => (editandoId ? atualizar.mutate({ ...form, id: editandoId }) : criar.mutate(form))}
                       disabled={!form.nome || atualizar.isPending}
@@ -196,7 +196,7 @@ export default function SindicatosPage() {
                     <TableCell>{s.data_base || '—'}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        <Button
+                        <Button>
                           size="icon"
                           variant="ghost"
                           aria-label="Editar"

@@ -149,7 +149,7 @@ export default function CentrosCustoPage() {
                         id={`descri-o-label-${uid}`}
                       />
                     </div>
-                    <Button
+                    <Button>
                       className="w-full"
                       onClick={() => (editandoId ? atualizar.mutate({ id: editandoId, ...form }) : criar.mutate(form))}
                       disabled={!form.nome || atualizar.isPending}
@@ -183,7 +183,7 @@ export default function CentrosCustoPage() {
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        <Button
+                        <Button>
                           size="icon"
                           variant="ghost"
                           aria-label="Editar"

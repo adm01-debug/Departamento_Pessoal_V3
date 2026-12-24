@@ -267,7 +267,7 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
                   <TableCell>{c.pix_tipo ? `${c.pix_tipo}: ${pii.pix(c.pix_tipo, c.pix_chave)}` : '-'}</TableCell>
                   <TableCell>{c.principal ? <Badge>Sim</Badge> : 'Não'}</TableCell>
                   <TableCell className="text-right whitespace-nowrap">
-                    <Button
+                    <Button>
                       variant="ghost"
                       size="sm"
                       aria-label="Editar conta"

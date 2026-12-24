@@ -102,7 +102,7 @@ function EstadoVazioCatalogo({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; 
       <p className="text-sm font-medium text-foreground">Nenhum curso encontrado</p>
       <p className="text-xs text-muted-foreground">Ajuste os filtros para visualizar outros cursos.</p>
       {filtroAtivo && (
- <Button variant="outline" size="sm" onClick={onLimpar}
+ <Button variant="outline" size="sm" onClick={onLimpar}>
           Limpar filtros
         </Button>
       )}

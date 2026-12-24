@@ -282,7 +282,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
       </motion.div>
 
       <motion.div variants={cascadeItemVariants}>
-        <Button
+        <Button>
           onClick={handleSubmit}
           disabled={loading}
           className="w-full rounded-xl bg-gradient-to-r from-destructive to-destructive/70 font-body"

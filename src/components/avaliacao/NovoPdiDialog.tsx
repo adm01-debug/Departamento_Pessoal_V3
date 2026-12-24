@@ -107,7 +107,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
       }}
     >
       <DialogTrigger asChild>
-        <Button
+        <Button>
           size="sm"
           className="h-11 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
         >

@@ -381,7 +381,7 @@ function FeriasFormBody({
         <Button variant="ghost" onClick={onCancel} disabled={isSubmitting}>
           Cancelar
         </Button>
-        <Button
+        <Button>
           onClick={() => void handleSalvar()}
           disabled={
             !colaboradorId ||

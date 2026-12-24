@@ -367,7 +367,7 @@ export default function FinanceiroBancarioPage() {
                       />
                     </div>
                     <DialogFooter>
-                      <Button
+                      <Button>
                         type="submit"
                         className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground"
                       >

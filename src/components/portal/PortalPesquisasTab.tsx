@@ -109,7 +109,7 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
                       </span>
                     ) : null}
                   </div>
-                  <Button
+                  <Button>
                     className="w-full gap-2 rounded-xl"
                     onClick={() => setRespondendo(pesquisa)}
                     aria-label={`Responder ${pesquisa.titulo}`}

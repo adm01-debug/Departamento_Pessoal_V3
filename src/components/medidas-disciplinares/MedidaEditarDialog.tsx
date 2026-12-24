@@ -51,7 +51,7 @@ function MedidaEditarDialogForm({ medida, colaboradores, open, onOpenChange }: M
           colaboradorTravado
           mostrarSugestao={false}
         />
-        <Button
+        <Button>
           className="w-full rounded-xl"
           disabled={!podeSalvar || atualizar.isPending}
           onClick={() => {

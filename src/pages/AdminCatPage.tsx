@@ -471,7 +471,7 @@ export default function AdminCatPage() {
                         </td>
                         <td className="text-right">
                           {podeEditarCat(c) && (
-                            <Button
+                            <Button>
                               size="sm"
                               variant="ghost"
                               aria-label={`Corrigir CAT ${c.numero_cat ?? ''}`.trim()}

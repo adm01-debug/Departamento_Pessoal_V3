@@ -82,7 +82,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="icon"
                               aria-label="Aprovar"
@@ -99,7 +99,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
 
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Button
+                            <Button>
                               variant="ghost"
                               size="icon"
                               aria-label="Rejeitar"

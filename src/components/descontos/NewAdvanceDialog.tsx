@@ -84,7 +84,7 @@ export function NewAdvanceDialog({
           <Button variant="outline" onClick={() => setOpen(false)}>
             Cancelar
           </Button>
-          <Button
+          <Button>
             onClick={() => {
               onSave(form);
               setOpen(false);

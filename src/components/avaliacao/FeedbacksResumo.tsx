@@ -173,7 +173,7 @@ export function FeedbacksResumo({
           Feedbacks construtivos geram desenvolvimento real. Descreva a situação, o comportamento observado e o impacto
           — e reconheça o progresso antes de apontar o próximo passo.
         </p>
-        <Button
+        <Button>
           size="sm"
           className="mt-3 h-8 w-full gap-1.5 rounded-lg text-[11px] font-medium"
           onClick={onNovoFeedback}

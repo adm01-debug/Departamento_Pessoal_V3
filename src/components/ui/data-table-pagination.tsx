@@ -31,7 +31,7 @@ export function DataTablePagination({
         de <span className="font-semibold text-foreground">{totalItems}</span>
       </p>
       <div className="flex items-center gap-1">
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           size="icon-sm"
@@ -41,7 +41,7 @@ export function DataTablePagination({
         >
           <ChevronsLeft className="h-4 w-4" />
         </Button>
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           size="icon-sm"
@@ -65,7 +65,7 @@ export function DataTablePagination({
             page = currentPage - 2 + i;
           }
           return (
-            <Button
+            <Button>
               key={page}
               variant={page === currentPage ? 'default' : 'ghost'}
               size="icon"
@@ -79,7 +79,7 @@ export function DataTablePagination({
           );
         })}
 
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           size="icon-sm"
@@ -89,7 +89,7 @@ export function DataTablePagination({
         >
           <ChevronRight className="h-4 w-4" />
         </Button>
-        <Button
+        <Button>
           variant="ghost"
           size="icon"
           size="icon-sm"

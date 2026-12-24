@@ -199,7 +199,7 @@ export function ExameFormDialog({
             </Select>
           </div>
 
-          <Button
+          <Button>
             className="w-full rounded-xl"
             onClick={handleSubmit}
             disabled={!form.colaborador_id || !form.tipo || validadeInvalida || isPending}

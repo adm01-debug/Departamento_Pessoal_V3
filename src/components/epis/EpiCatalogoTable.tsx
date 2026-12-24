@@ -107,7 +107,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         {onEditar && (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
+                              <Button>
                                 size="icon"
                                 variant="ghost"
                                 aria-label="Editar"
@@ -122,7 +122,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         )}
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Button
+                            <Button>
                               size="icon"
                               variant="ghost"
                               aria-label="Excluir"
@@ -191,7 +191,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                   </div>
                   <div className="flex items-center gap-1">
                     {onEditar && (
-                      <Button
+                      <Button>
                         size="icon"
                         variant="ghost"
                         aria-label="Editar"
@@ -201,7 +201,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
-                    <Button
+                    <Button>
                       size="icon"
                       variant="ghost"
                       aria-label="Excluir"

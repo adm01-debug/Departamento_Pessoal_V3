@@ -112,7 +112,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
+        <Button>
           variant="default"
           size="sm"
           className="gap-2"
@@ -174,7 +174,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
           <Button variant="ghost" onClick={() => setOpen(false)} disabled={distribuir.isPending}>
             Cancelar
           </Button>
-          <Button
+          <Button>
             onClick={() => distribuir.mutate()}
             disabled={distribuir.isPending || !folha || !canaisSelecionados.length}
             className="gap-2"

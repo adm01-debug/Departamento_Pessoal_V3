@@ -467,17 +467,17 @@ export default function PremiacoesPage() {
                     ))}
                   </select>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => handleExport('csv')}>>
+                <Button variant="outline" size="sm" onClick={() => handleExport('csv')}>
                   <Download className="h-3.5 w-3.5" /> CSV
                 </Button>
-                <Button variant="outline" size="sm" onClick={() => handleExport('pdf')}>>
+                <Button variant="outline" size="sm" onClick={() => handleExport('pdf')}>
                   <FileText className="h-3.5 w-3.5" /> PDF
                 </Button>
               </motion.div>
 
               {podeGerirCampanhas && (
                 <motion.div {...entradaCard(indiceEntrada('navegacao', 2))} className="w-full shrink-0 lg:w-[200px]">
-                  <Button
+                  <Button>
                     onClick={() => setIsWizardOpen(true)}
                     className="h-11 w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90 sm:h-9"
                   >

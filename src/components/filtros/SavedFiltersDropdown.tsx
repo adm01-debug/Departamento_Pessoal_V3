@@ -115,7 +115,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   <span className="truncate">{filtro.name}</span>
                 </div>
                 <div className="flex gap-1 flex-shrink-0">
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="icon"
                     size="icon-sm"
@@ -136,7 +136,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   >
                     <Star className={cn('h-3 w-3', filtro.is_default && 'fill-yellow-500 text-yellow-500')} />
                   </Button>
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="icon"
                     size="icon-sm"
@@ -150,7 +150,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   >
                     <Save className="h-3 w-3" />
                   </Button>
-                  <Button
+                  <Button>
                     variant="ghost"
                     size="icon"
                     size="sm"
@@ -192,7 +192,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
             </div>
 
             <div className="flex items-center gap-2">
-              <Button
+              <Button>
                 type="button"
                 variant={comoPadrao ? 'default' : 'outline'}
                 size="sm"

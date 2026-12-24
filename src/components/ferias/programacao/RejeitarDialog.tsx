@@ -33,7 +33,7 @@ export function RejeitarDialog({ open, onOpenChange, onConfirm, isPending }: Pro
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Cancelar
           </Button>
-          <Button
+          <Button>
             variant="destructive"
             disabled={motivo.trim().length < 3 || isPending}
             onClick={async () => {

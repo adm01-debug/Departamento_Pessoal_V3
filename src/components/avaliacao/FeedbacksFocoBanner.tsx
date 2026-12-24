@@ -50,7 +50,7 @@ export function FeedbacksFocoBanner({ pendentes, prazo, indice = 0, onVerPendent
         </div>
       </div>
 
-      <Button
+      <Button>
         variant="outline"
         size="sm"
         className="h-8 shrink-0 gap-1.5 self-start border-destructive-vivid/30 bg-transparent text-xs text-destructive-vivid hover:bg-destructive-vivid/10 hover:text-destructive-vivid lg:self-auto"

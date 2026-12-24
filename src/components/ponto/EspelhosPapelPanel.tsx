@@ -171,7 +171,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
         ) : erro ? (
           <div className="flex items-center gap-3 py-6 text-sm text-destructive" role="alert">
             {erro}
-            <Button size="sm" variant="outline" onClick={() => void refetch()}>>
+            <Button size="sm" variant="outline" onClick={() => void refetch()}>
               <RefreshCw className="mr-1 h-3.5 w-3.5" /> Tentar de novo
             </Button>
           </div>
@@ -216,7 +216,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
                     <TableCell>
                       <div className="flex items-center gap-1">
                         {reg?.arquivo_path && (
-                          <Button
+                          <Button>
                             size="sm"
                             variant="ghost"
                             onClick={() => void abrir(reg.arquivo_path as string)}
@@ -243,7 +243,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
                       </div>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button
+                      <Button>
                         size="sm"
                         variant={devolvido ? 'outline' : 'default'}
                         disabled={ocupado}

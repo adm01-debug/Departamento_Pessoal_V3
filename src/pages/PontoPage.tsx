@@ -478,7 +478,7 @@ export default function PontoPage() {
                 quatro vem de `ponto/acoesCabecalhoPonto.ts` — a MESMA linguagem
                 de halo do "Exportar"/"Sincronizar" do Dashboard principal, com
                 o lime marcando a ação principal (Gerar AEJ). */}
-            <Button
+            <Button>
               size="sm"
               variant="outline"
               className={ACAO_ESPELHO_671}
@@ -499,7 +499,7 @@ export default function PontoPage() {
             )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
+                <Button>
                   size="sm"
                   variant="outline"
                   aria-label="Mais ações"

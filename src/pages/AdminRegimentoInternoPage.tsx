@@ -381,7 +381,7 @@ const AdminRegimentoInternoPage = () => {
           </CardHeader>
           <CardContent className="space-y-2">
             <div className="text-3xl font-bold">{dash?.adesao_pct ?? 0}%</div>
-            <Button
+            <Button>
               size="sm"
               variant="outline"
               className="w-full gap-1"
@@ -400,7 +400,7 @@ const AdminRegimentoInternoPage = () => {
           <CardTitle className="flex items-center gap-2">
             <UserX className="h-4 w-4 text-destructive" /> Colaboradores Pendentes ({pendentes.length})
           </CardTitle>
-          <Button
+          <Button>
             size="sm"
             variant="outline"
             className="gap-1"
@@ -517,16 +517,16 @@ const AdminRegimentoInternoPage = () => {
                     </Badge>
                     {d.status === 'RASCUNHO' && (
                       <>
-                        <Button size="sm" variant="outline" onClick={() => abrirEdicao(d)} className="gap-1">>
+                        <Button size="sm" variant="outline" onClick={() => abrirEdicao(d)} className="gap-1">
                           <Pencil className="h-3 w-3" /> Editar
                         </Button>
-                        <Button size="sm" onClick={() => publicar(d.id)} className="gap-1">>
+                        <Button size="sm" onClick={() => publicar(d.id)} className="gap-1">
                           <Send className="h-3 w-3" /> Publicar
                         </Button>
                       </>
                     )}
                     {d.status === 'PUBLICADO' && (
-                      <Button size="sm" variant="outline" onClick={() => setArquivando(d)} className="gap-1">>
+                      <Button size="sm" variant="outline" onClick={() => setArquivando(d)} className="gap-1">
                         <Archive className="h-3 w-3" /> Arquivar
                       </Button>
                     )}

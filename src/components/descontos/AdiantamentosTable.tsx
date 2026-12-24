@@ -53,7 +53,7 @@ export function AdiantamentosTable({
             <TableCell className="text-right">
               {a.status === 'pendente' && (
                 <div className="flex justify-end gap-2">
-                  <Button
+                  <Button>
                     size="icon"
                     variant="ghost"
                     aria-label="Aprovar"
@@ -62,7 +62,7 @@ export function AdiantamentosTable({
                   >
                     <CheckCircle2 className="h-4 w-4" />
                   </Button>
-                  <Button
+                  <Button>
                     size="icon"
                     variant="ghost"
                     aria-label="Rejeitar"

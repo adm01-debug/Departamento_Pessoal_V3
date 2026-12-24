@@ -79,7 +79,7 @@ export function MetasCriticasBanner({ criticas, indice = 0, onVerCriticas }: Met
       </div>
 
       {/* Direita — ação */}
-      <Button
+      <Button>
         variant="outline"
         size="sm"
         className="h-8 shrink-0 gap-1.5 border-destructive-vivid/30 bg-transparent text-xs text-destructive-vivid hover:bg-destructive-vivid/10 hover:text-destructive-vivid"

@@ -167,7 +167,7 @@ export function FeriasColetivasTab() {
                     </TableCell>
                     <TableCell className="text-right space-x-1">
                       {emitido && c.comunicado_mte_path && (
-                        <Button
+                        <Button>
                           size="sm"
                           variant="ghost"
                           onClick={() => baixar(c.comunicado_mte_path!)}
@@ -177,7 +177,7 @@ export function FeriasColetivasTab() {
                         </Button>
                       )}
                       {emitido && c.comunicado_sindicato_path && (
-                        <Button
+                        <Button>
                           size="sm"
                           variant="ghost"
                           onClick={() => baixar(c.comunicado_sindicato_path!)}
@@ -186,7 +186,7 @@ export function FeriasColetivasTab() {
                           <Download className="h-4 w-4" /> Sindicato
                         </Button>
                       )}
-                      <Button size="sm" onClick={() => abrirDialog(c)} className="rounded-xl gap-1">>
+                      <Button size="sm" onClick={() => abrirDialog(c)} className="rounded-xl gap-1">
                         <FileSignature className="h-4 w-4" />
                         {emitido ? 'Reemitir' : 'Gerar comunicados'}
                       </Button>
