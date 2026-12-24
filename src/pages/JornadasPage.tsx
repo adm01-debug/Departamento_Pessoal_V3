@@ -266,7 +266,7 @@ export default function JornadasPage() {
                 </DialogContent>
               </Dialog>
             </div>
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow>
                   <TableHead>Nome</TableHead>
