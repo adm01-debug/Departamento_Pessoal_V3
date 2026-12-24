@@ -109,9 +109,9 @@ function LinhaTarefa({
           {tarefa.titulo || 'Tarefa sem título'}
         </p>
         {tarefa.descricao && (
-          <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{tarefa.descricao}</p>
+          <p className="mt-0.5 text-caption leading-snug text-muted-foreground">{tarefa.descricao}</p>
         )}
-        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-muted-foreground">
+        <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-muted-foreground">
           {prazo && (
             <span
               className={cn(
@@ -131,6 +131,7 @@ function LinhaTarefa({
           size="sm"
           variant="ghost"
           className="shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
+          className="h-7 shrink-0 gap-1 text-caption text-success hover:bg-success/10 hover:text-success"
           disabled={concluindo}
           onClick={() => {
             if (tarefa.id != null) onConcluir(String(tarefa.id));
@@ -188,7 +189,7 @@ function NovaTarefa({
       <Button
         size="sm"
         variant="outline"
-        className="mt-1 h-8 w-full gap-1.5 border-dashed text-[11.5px] font-semibold"
+        className="mt-1 h-8 w-full gap-1.5 border-dashed text-caption font-semibold"
         onClick={() => setAberto(true)}
         data-testid="abrir-nova-tarefa"
       >
@@ -221,7 +222,7 @@ function NovaTarefa({
       }}
     >
       <div className="space-y-1">
-        <Label htmlFor="tarefa-titulo" className="text-[11px]">
+        <Label htmlFor="tarefa-titulo" className="text-control">
           Título
         </Label>
         <Input
@@ -234,7 +235,7 @@ function NovaTarefa({
       </div>
       <div className="grid gap-2.5 sm:grid-cols-[1fr_7rem]">
         <div className="space-y-1">
-          <Label htmlFor="tarefa-descricao" className="text-[11px]">
+          <Label htmlFor="tarefa-descricao" className="text-control">
             Descrição (opcional)
           </Label>
           <Input
@@ -246,7 +247,7 @@ function NovaTarefa({
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="tarefa-prazo" className="text-[11px]">
+          <Label htmlFor="tarefa-prazo" className="text-control">
             Prazo (dias)
           </Label>
           <Input
@@ -265,7 +266,7 @@ function NovaTarefa({
           type="button"
           size="sm"
           variant="ghost"
-          className="h-8 text-[11.5px]"
+          className="h-8 text-caption"
           disabled={pendente}
           onClick={limpar}
         >
@@ -274,7 +275,7 @@ function NovaTarefa({
         <Button
           type="submit"
           size="sm"
-          className="h-8 text-[11.5px] font-semibold"
+          className="h-8 text-caption font-semibold"
           disabled={!titulo.trim() || pendente}
         >
           {pendente ? 'Adicionando…' : 'Adicionar tarefa'}
@@ -374,7 +375,7 @@ export function OnboardingDetalheDialog({
                       />
                     </div>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption">
                       <span className="inline-flex items-center gap-1 text-success">
                         <CheckCircle2 className="h-3 w-3" /> {resumo.concluidas} concluída(s)
                       </span>
@@ -394,9 +395,7 @@ export function OnboardingDetalheDialog({
                     variants={cascadeItemVariants}
                     className="min-h-0 flex-1 space-y-2 overflow-y-auto px-5 py-4"
                   >
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
-                      Tarefas de integração
-                    </p>
+                    <p className="text-overline text-muted-foreground/70">Tarefas de integração</p>
                     {tarefas.length === 0 ? (
                       <p className="py-6 text-center text-xs text-muted-foreground">
                         Esta admissão não tem tarefas de onboarding.
