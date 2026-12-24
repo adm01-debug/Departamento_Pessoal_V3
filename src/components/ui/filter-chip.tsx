@@ -25,7 +25,7 @@
  *               o vão morto da versão anterior.
  *  - `brilho`   o chip dos filtros rápidos da Jornada de Onboarding — a MESMA
  *               anatomia de `padrao` (32px, `rounded-full`, `px-3`,
- *               `text-[11.5px]`, contador entre parênteses), pintado com o
+ *               `text-control`, contador entre parênteses), pintado com o
  *               MESMO tema dos chips do Hub de Premiações (`avaliacao/
  *               ColoredFilterChip` + `PALETAS_CHIP`): a cor do STATUS aparece
  *               nos DOIS estados — repouso = borda 25% + tinta 10% + texto 90%
