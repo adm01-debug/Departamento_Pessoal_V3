@@ -39,7 +39,8 @@
 -- a categoria vira chave do jsonb `contexto`. Nada do laço de notificações,
 -- das assinaturas, dos grants ou dos cron.schedule é tocado.
 
-BEGIN;
+-- Sem BEGIN;/COMMIT; de proposito: o lote canonico roda tudo numa transacao so
+-- (scripts/audit-migration-style.mjs reprova transacao propria dentro de migration).
 
 -- Guarda: se alguém adicionar `categoria`/`metadata` a logs_sistema no futuro,
 -- esta migration deixa de ser necessária e não deve ser reaplicada por engano.
@@ -215,5 +216,3 @@ REVOKE ALL ON FUNCTION public.notificar_asos_vencendo() FROM PUBLIC, anon, authe
 GRANT EXECUTE ON FUNCTION public.notificar_asos_vencendo() TO service_role;
 REVOKE ALL ON FUNCTION public.notificar_backup_parado() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.notificar_backup_parado() TO service_role;
-
-COMMIT;
