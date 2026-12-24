@@ -571,6 +571,7 @@ export default function ESocialPage() {
                               checked={selectedIds.length === filteredEventos.length && filteredEventos.length > 0}
                               onCheckedChange={toggleSelectAll}
                               className="rounded border-border data-[state=checked]:bg-primary"
+                              className="rounded data-[state=checked]:bg-primary"
                             />
                             <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                               Selecionar Todos
@@ -593,6 +594,7 @@ export default function ESocialPage() {
                                   checked={selectedIds.includes(e.id)}
                                   onCheckedChange={() => handleToggleSelect(e.id)}
                                   className="rounded border-border data-[state=checked]:bg-primary"
+                                  className="rounded data-[state=checked]:bg-primary"
                                   onClick={(ev) => ev.stopPropagation()}
                                 />
                                 {e.status === 'processando' ? (
