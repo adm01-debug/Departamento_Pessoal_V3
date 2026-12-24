@@ -128,14 +128,20 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                       {insight.title}
                     </h4>
                     <span className="text-[9px] uppercase font-medium px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
+                  <p className="text-[10px] text-muted-foreground leading-relaxed">{insight.desc}</p>
+                    <h4 className="text-xs font-medium truncate">{insight.title}</h4>
+                    <span className="text-overline font-medium px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
                       Impacto {insight.impact}
                     </span>
                   </div>
-                  <p className="text-[10px] text-muted-foreground leading-relaxed">{insight.desc}</p>
+                  <p className="text-caption text-muted-foreground leading-relaxed">{insight.desc}</p>
+                      Impacto {insight.impact}
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => onNavigate?.(insight.tab)}
-                    className="flex items-center gap-1 text-[9px] font-medium text-primary mt-2 group-hover:gap-2 transition-all"
+                    className="flex items-center gap-1 text-caption font-medium text-primary mt-2 group-hover:gap-2 transition-all"
                   >
                     {insight.cta} <ArrowRight className="h-2.5 w-2.5" />
                   </button>

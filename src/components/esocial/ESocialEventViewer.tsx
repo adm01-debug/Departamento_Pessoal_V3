@@ -37,7 +37,7 @@ export function ESocialEventViewer({ tipo, dados }: { tipo: string; dados: Recor
     return (
       <div className="p-4 bg-muted/20 rounded-xl border border-dashed text-center">
         <p className="text-sm text-muted-foreground">Visualizador especializado não disponível para {tipo}.</p>
-        <p className="text-[10px] uppercase mt-1">Exibindo dados brutos abaixo.</p>
+        <p className="text-overline mt-1">Exibindo dados brutos abaixo.</p>
       </div>
     );
   }
