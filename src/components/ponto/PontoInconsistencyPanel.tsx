@@ -266,6 +266,8 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
       <CardHeader className="py-3 px-4 flex flex-row items-center justify-between space-y-0">
         <CardTitle className="text-sm font-display flex items-center gap-2 text-foreground">
           <Zap className="h-4 w-4 fill-warning text-warning" />
+        <CardTitle className="text-heading font-display flex items-center gap-2 text-warning-foreground">
+          <Zap className="h-4 w-4 fill-warning" />
           Insights de Inteligência: {inconsistencies.length} Conflitos Identificados
         </CardTitle>
         <Badge variant="outline" className="text-[10px] bg-warning/20 border-warning/30 text-foreground animate-pulse">

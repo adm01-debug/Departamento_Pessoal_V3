@@ -64,7 +64,7 @@ export function CustoBeneficiosPorTipo({ empresaId }: CustoBeneficiosPorTipoProp
   return (
     <Card className="shadow-none" data-testid="custo-beneficios-tipo">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 font-display text-sm">
+        <CardTitle className="text-heading flex items-center gap-2 font-display">
           <HandCoins className="h-4 w-4 text-primary" aria-hidden />
           Custo por tipo de benefício
         </CardTitle>

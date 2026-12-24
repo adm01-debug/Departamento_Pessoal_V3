@@ -242,6 +242,8 @@ export default function AdminCatPage() {
       <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
         <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
         <Icon className={`h-4 w-4 shrink-0 ${tone}`} />
+        <p className="text-label text-muted-foreground">{label}</p>
+        <Icon className={`h-4 w-4 ${tone}`} />
       </CardHeader>
       <CardContent>
         <div className="text-data">{String(value ?? 0)}</div>

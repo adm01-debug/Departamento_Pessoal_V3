@@ -95,6 +95,7 @@ export function SSTKPIs({ validos, vencendo, vencidos, totalEpis, totalEntregas 
             >
               <div className={cn('h-[3px] bg-gradient-to-r', gradient)} />
               <CardContent className="flex flex-col items-center text-center">
+              <CardContent className="p-5 flex flex-col items-center text-center">
                 <div
                   className={cn(
                     'p-3 rounded-2xl bg-gradient-to-br mb-3 group-hover:scale-110 transition-transform duration-300',

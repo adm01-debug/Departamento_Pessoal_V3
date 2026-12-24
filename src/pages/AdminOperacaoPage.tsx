@@ -76,7 +76,7 @@ function SectionCard({
   return (
     <Card className="">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+        <CardTitle className="text-heading flex items-center gap-2">
           <Icon className="h-4 w-4 text-primary" />
           {title}
         </CardTitle>
