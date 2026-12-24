@@ -97,7 +97,7 @@ function EstruturaCardShell({
         </div>
         <div>
           <CardTitle className="text-sm font-display">Mapa da Estrutura</CardTitle>
-          <p className="text-[11px] text-muted-foreground">Visão consolidada da organização</p>
+          <p className="text-caption text-muted-foreground">Visão consolidada da organização</p>
         </div>
       </CardHeader>
       {children}

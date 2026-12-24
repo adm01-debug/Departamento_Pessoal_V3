@@ -1222,7 +1222,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{dashboard,relatorios} src/pages/{DashboardExecutivoPage,IndicadoresPessoalPage}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 82). Em 1366x768, /dashboard e /dashboard-executivo não têm nenhum texto abaixo de 12 px nem cartão com texto cortado. Em 375, a página não rola para o lado. O teste MetricCard passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E063, E064
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E072 — Eliminar texto abaixo de 12 px na Folha
 
