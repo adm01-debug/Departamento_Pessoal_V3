@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { type DialogSize, LARGURA_JANELA } from '@/components/ui/dialog';
+import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
 
 import {
   cascadeContainerVariants,
@@ -43,7 +43,7 @@ export interface TreinamentosCascadeDialogProps {
   onOpenChange: (open: boolean) => void;
   /** Nº de blocos que cascateiam — define o atraso de saída do shell. */
   blocks: number;
-  /** Faixa de largura (ver `DialogSize` em `@/components/ui/dialog`). Omitida = `sm`. */
+  /** Faixa de largura (ver `DialogSize` em `@/lib/larguraJanela`). Omitida = `sm`. */
   size?: DialogSize;
   /** Classes da caixa (largura/scroll específicos; o restante é o padrão). */
   className?: string;

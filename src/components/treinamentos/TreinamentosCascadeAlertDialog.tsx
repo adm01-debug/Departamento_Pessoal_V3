@@ -2,7 +2,7 @@ import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { type DialogSize, LARGURA_JANELA } from '@/components/ui/dialog';
+import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
 
 import { cascadeContainerVariants, cascadeOverlayVariants, cascadeShellVariants } from '@/components/ui/cascade-motion';
 
@@ -18,7 +18,7 @@ export interface TreinamentosCascadeAlertDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   blocks: number;
-  /** Faixa de largura (ver `DialogSize` em `@/components/ui/dialog`). Omitida = `sm`. */
+  /** Faixa de largura (ver `DialogSize` em `@/lib/larguraJanela`). Omitida = `sm`. */
   size?: DialogSize;
   className?: string;
   onCloseAutoFocus?: (event: Event) => void;
