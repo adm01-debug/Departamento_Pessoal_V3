@@ -166,7 +166,7 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
         // Sombra: `shadow-card` existe desde a E047 (`theme.extend.boxShadow`), então
         // esta sombra curta resolve; `shadow-float` continua inexistente e resolve para
         // `none`. `shadow-md` no hover é o default do Tailwind, que continua disponível.
-        'group cursor-grab space-y-2 rounded-xl border border-border bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
+        'group cursor-grab space-y-2 rounded-xl border border-border/50 bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
         tom.bordaHover,
         dragging && 'rotate-1 border-primary/40 shadow-lg ring-2 ring-primary/30'
       )}
