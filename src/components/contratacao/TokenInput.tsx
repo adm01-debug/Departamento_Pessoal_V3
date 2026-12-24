@@ -86,9 +86,7 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
             </Button>
 
             <div className="pt-4 flex items-center justify-center gap-2">
-              <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">
-                Powered by Lovable Cloud
-              </span>
+              <span className="text-overline text-muted-foreground tracking-tighter">Powered by Lovable Cloud</span>
             </div>
           </CardContent>
         </Card>
