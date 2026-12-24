@@ -261,9 +261,9 @@ export default function LGPDPage() {
                 Nova Solicitação
               </Button>
             </DialogTrigger>
-            <DialogContent className="rounded-2xl">
+            <DialogContent className="">
               <DialogHeader>
-                <DialogTitle className="font-display">Solicitação LGPD (Art. 18)</DialogTitle>
+                <DialogTitle>Solicitação LGPD (Art. 18)</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>

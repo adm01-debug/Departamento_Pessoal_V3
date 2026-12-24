@@ -262,9 +262,9 @@ export default function RubricasPage() {
                   Nova Rubrica
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-lg">
+              <DialogContent className=" max-w-lg">
                 <DialogHeader>
-                  <DialogTitle className="font-display">{editId ? 'Editar Rubrica' : 'Nova Rubrica'}</DialogTitle>
+                  <DialogTitle>{editId ? 'Editar Rubrica' : 'Nova Rubrica'}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-3">

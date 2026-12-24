@@ -118,7 +118,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   {iniciaisDoNome(nome)}
                 </span>
                 <div className="min-w-0">
-                  <DialogPrimitive.Title className="truncate font-display text-[17px] font-semibold leading-tight tracking-tight text-foreground">
+                  <DialogPrimitive.Title className="truncate text-foreground">
                     {nome}
                   </DialogPrimitive.Title>
                   <DialogPrimitive.Description className="sr-only">

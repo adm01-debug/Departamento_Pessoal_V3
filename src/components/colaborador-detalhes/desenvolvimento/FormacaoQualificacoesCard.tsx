@@ -297,7 +297,7 @@ export function FormacaoQualificacoesCard({
         )}
       </CardContent>
 
-      <AnimatedCascadeDialog
+      <CascadeDialogFrame   
         open={editDialogOpen}
         onOpenChange={setEditDialogOpen}
         title="Formação Acadêmica"

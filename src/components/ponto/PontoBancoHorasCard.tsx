@@ -192,7 +192,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                         // Abaixo de `lg` vale a escada anterior por container
                         // query (12→13→14px escritos), que é o que mantém a altura
                         // do card em 390/768px exatamente como era.
-                        'truncate font-display text-[17px] font-semibold leading-none tabular-nums 2xl:text-[18px] max-lg:text-[12px] max-lg:@[18rem]:text-[13px] max-lg:@[25rem]:text-[14px]',
+                        'truncate text-heading tabular-nums max-lg:text-[12px] max-lg:@[18rem]:text-[13px] max-lg:@[25rem]:text-[14px]',
                         cor
                       )}
                     >

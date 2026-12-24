@@ -1210,7 +1210,7 @@ export function NovaVagaDialog({
             <IconeAtual className="h-[18px] w-[18px]" />
           </span>
           <div className="min-w-0">
-            <DialogPrimitive.Title className="truncate font-display text-[16px] font-semibold leading-tight tracking-tight text-foreground">
+            <DialogPrimitive.Title className="truncate leading-tight tracking-tight text-foreground">
               Anunciar nova vaga
             </DialogPrimitive.Title>
             <DialogPrimitive.Description className="mt-0.5 text-[11.5px] text-muted-foreground">

@@ -194,7 +194,7 @@ export default function EmpresasPage() {
           }
         }}
       >
-        <DialogContent className="rounded-2xl">
+        <DialogContent className="">
           <DialogHeader>
             <DialogTitle>Encerrar empresa</DialogTitle>
             <DialogDescription>

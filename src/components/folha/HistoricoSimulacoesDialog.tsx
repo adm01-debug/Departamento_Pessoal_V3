@@ -97,7 +97,7 @@ export function HistoricoSimulacoesDialog({ empresaId }: { empresaId?: string })
       </DialogTrigger>
       <DialogContent className="max-w-lg overflow-y-auto max-h-[80vh]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-display">
+          <DialogTitle className="flex items-center gap-2">
             <History className="h-5 w-5 text-primary" />
             Histórico de Simulações
           </DialogTitle>

@@ -306,7 +306,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
       </Card>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="rounded-2xl">
+        <DialogContent className="">
           <DialogHeader>
             <DialogTitle>{editingPeriodo ? 'Editar Período' : 'Novo Período'}</DialogTitle>
           </DialogHeader>

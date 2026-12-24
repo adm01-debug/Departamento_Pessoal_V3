@@ -757,7 +757,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
           Véu (`bg-black/60` + `backdrop-blur-sm`), casca, botão X e cascata de
           entrada/saída são os mesmos — o que muda é só o TAMANHO e a tinta desta
           janela, que são dela (o conjunto de classes da casca é o MESMO que o
-          `DialogContent` produzia, `sm:rounded-lg` inclusive). */}
+          `DialogContent` produzia). */}
       <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
         <AnimatePresence>
           {open && (
@@ -773,7 +773,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
               </DialogPrimitive.Overlay>
               <DialogPrimitive.Content asChild forceMount>
                 <motion.div
-                  className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[1040px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border/40 bg-card p-0 shadow-2xl sm:rounded-lg"
+                  className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[1040px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border/40 bg-card p-0 shadow-2xl"
                   style={{ transformOrigin: 'top center' }}
                   variants={SHELL_CASCATA}
                   initial="closed"
@@ -805,7 +805,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           </div>
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex min-w-0 items-center gap-2">
-                              <DialogTitle className="truncate font-display text-lg">{a.nome}</DialogTitle>
+                              <DialogTitle className="truncate">{a.nome}</DialogTitle>
                               <Badge
                                 variant="outline"
                                 className={cn(

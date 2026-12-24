@@ -442,7 +442,7 @@ export function ProximasAdmissoesDialog({
   admissoes: AdmissaoDetalhe[];
 }) {
   return (
-    <AnimatedCascadeDialog
+    <CascadeDialogFrame   
       open={open}
       onOpenChange={onOpenChange}
       title="Próximas Admissões"

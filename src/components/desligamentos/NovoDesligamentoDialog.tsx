@@ -140,7 +140,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="font-display flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2">
             <UserMinus className="h-5 w-5 text-destructive" />
             Novo Desligamento
           </DialogTitle>

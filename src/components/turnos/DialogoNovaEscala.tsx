@@ -188,7 +188,7 @@ export function DialogoNovaEscala({
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-heading">
+          <DialogTitle className="flex items-center gap-2">
             <CalendarPlus className="h-4 w-4 text-primary" aria-hidden />
             {edicao ? 'Trocar turno' : 'Nova escala'}
           </DialogTitle>
