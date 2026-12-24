@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c0b85e3261c8cd692b8ae56bed86f54f0bccd18",
+  "commit": "9487c844eaaacc764fcbc0408e115715c893f330",
   "branch": "main",
-  "data_commit": "2026-12-24T07:57:36Z",
+  "data_commit": "2026-12-24T19:58:42Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9487c84",
+    "data": "2026-12-24",
+    "assunto": "fix(edge): ajusta os limites por minuto ao uso real do app (#1985)"
+   },
    {
     "sha": "8c0b85e",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "5faf18c",
     "data": "2026-12-21",
     "assunto": "docs(auditoria): retrata laudo de migrations pendentes e marca QA-058 como entregue (#1826)"
-   },
-   {
-    "sha": "5e67a7d",
-    "data": "2026-12-21",
-    "assunto": "fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)"
    }
   ],
-  "arquivos_mudados_7d": 410,
+  "arquivos_mudados_7d": 277,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5506,
   "arquivos_codigo": 3080,
-  "linhas_codigo": 590871,
+  "linhas_codigo": 590873,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 353,
-   "linhas": 45217
+   "linhas": 45219
   },
   "supabase/tests": {
    "arquivos": 3,
