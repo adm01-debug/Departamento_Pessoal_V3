@@ -70,42 +70,23 @@ import { BotaoMaisFiltros, SeletorPeriodoBancoHoras } from './FiltrosCabecalhoBa
 import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
 
 /**
- * ── "EXPORTAR" — O LIME DO SISTEMA (ação principal da faixa) ───────────────
+ * ── "EXPORTAR" — BOTÃO NEUTRO DA FAIXA ─────────────────────────────────
  *
- * Antes o botão era `variant="outline"` sem cor própria: mesmo peso visual do
- * período e do "Mais filtros", e a única ação que ENTREGA algo (o CSV do
- * recorte) não se distinguia das duas que só mudam o recorte. Agora ele é o
- * único preenchido:
+ * A ação principal da tela passou a ser "Lançar horas" (E093). O Exportar era
+ * o único botão preenchido da faixa, então havia dois lime no cabeçalho: ele
+ * e o "Lançar horas". Agora o Exportar veste a mesma geometria do período e do
+ * "Mais filtros" e fica neutro:
  *
- *   • fundo `--primary` (68 100% 48%, o lime "Bombon Lime" do DS) e texto
- *     `--primary-foreground` (240 20% 6%, o quase-preto do fundo principal) —
- *     a MESMA dupla `bg-primary`/`text-primary-foreground` do variant `default`
- *     do Button, da pill de etapa ativa e do CTA do Dashboard. Nenhum tom novo:
- *     o ícone não tem cor própria e herda o `currentColor` (vem escuro junto);
- *   • hover sobe UM DEGRAU de brilho no lime — `--primary-glow` (58% no tema
- *     claro, 60% no escuro; é o token que os degradês do DS já usam) — e acende
- *     o halo lime `shadow-glow` (`0 0 20px -5px`, a régua de todo glow do
- *     sistema). Halo é `box-shadow`: não muda tamanho nem empurra vizinho;
+ *   • `h-9 rounded-lg text-control`, borda `--border`, fundo transparente e
+ *     texto `--foreground`: mesmo peso visual dos outros dois controles;
+ *   • hover apenas escurece o fundo (`hover:bg-muted`), sem halo e sem troca
+ *     de cor — halo ficou só para o "Mais filtros";
  *   • `active:scale-[0.98]` na pressão (2%, o mesmo passo dos CTAs), sem pulso
  *     contínuo em nenhum estado;
- *   • foco de teclado com anel INTERNO na cor do texto: o `--ring` do tema
- *     também é lime e desapareceria sobre o fundo lime — quase-preto sobre lime
- *     dá ~15:1 de contraste;
- *   • `duration-fast` (220 ms) — a faixa pedida de 200–250 ms e o passo de
- *     micro-interação da régua global de movimento (`docs/motion-regua-global.md`).
- *
- * Altura (34 px de classe, 42,5 px renderizados pela escala de 125%), raio,
- * `px` e `gap` são os mesmos dos outros dois controles: a linha continua
- * alinhada no eixo vertical.
- *
- * POR QUE `variant="outline"` (e não o `default`): o variant `default` traz
- * `hover:shadow-sm`, e `shadow-sm` + `shadow-glow` NÃO se anulam no
- * `tailwind-merge` (o `glow` é um nome do tema, então o merge o lê como COR de
- * sombra e mantém as duas classes) — na cascata o `shadow-sm` vencia e o halo
- * lime não aparecia no hover. O `outline` não declara sombra nenhuma, então o
- * `shadow-xs` do repouso e o `hover:shadow-glow` são os únicos da lista e
- * valem exatamente o que está escrito. Cor, borda e texto continuam todos
- * declarados aqui — nada é herdado do variant.
+ *   • foco de teclado com anel INTERNO em `--ring`, o anel padrão do DS (aqui ele
+ *     já não conflita com o fundo, que é o do card);
+ *   • `duration-fast` (220 ms) — o passo de micro-interação da régua global de
+ *     movimento (`docs/motion-regua-global.md`).
  */
 const CLASSES_EXPORTAR = cn(
   'h-9 shrink-0 gap-[8px] rounded-lg px-4 text-control',
