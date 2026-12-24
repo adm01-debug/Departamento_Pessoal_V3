@@ -168,7 +168,7 @@ export default function SSTPage() {
             )}
             <Dialog open={openIncidente} onOpenChange={setOpenIncidente}>
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-destructive to-warning font-body">
+                <Button className="rounded-xl font-body">
                   <Plus className="mr-2 h-4 w-4" />
                   Registrar Incidente
                 </Button>
@@ -242,7 +242,7 @@ export default function SSTPage() {
                     />
                   </div>
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-destructive to-warning"
+                    className="w-full rounded-xl"
                     disabled={registrarIncidente.isPending}
                     onClick={() => registrarIncidente.mutate()}
                   >

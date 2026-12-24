@@ -675,6 +675,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           signature
                             ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
                             : 'bg-muted text-muted-foreground'
+                          'h-14 px-10 rounded-2xl text-lg font-bold transition-all',
+                          !signature && 'bg-slate-200 text-slate-400'
                         )}
                       >
                         {signContract.isPending ? (

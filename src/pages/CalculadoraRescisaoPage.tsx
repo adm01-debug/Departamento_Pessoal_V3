@@ -807,10 +807,7 @@ export default function CalculadoraRescisaoPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <Button
-                  onClick={handleCalc}
-                  className="rounded-xl bg-gradient-to-r from-warning to-destructive font-body"
-                >
+                <Button onClick={handleCalc} className="rounded-xl font-body">
                   <Calculator className="h-4 w-4 mr-2" />
                   Calcular Local
                 </Button>

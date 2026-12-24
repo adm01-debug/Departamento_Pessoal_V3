@@ -390,6 +390,7 @@ export default function FinanceiroBancarioPage() {
                     </div>
                     <DialogFooter>
                       <Button type="submit" className="w-full">
+                      <Button type="submit" className="w-full rounded-xl">
                         Salvar Configurações
                       </Button>
                     </DialogFooter>
@@ -413,6 +414,12 @@ export default function FinanceiroBancarioPage() {
               </CardHeader>
               <CardContent className="p-4 pt-0">
                 <Button onClick={generateCNAB} disabled={generating || !selectedFolha} className="w-full h-11 sm:h-9">
+              <CardContent>
+                <Button
+                  onClick={generateCNAB}
+                  disabled={generating || !selectedFolha}
+                  className="w-full rounded-xl font-body h-11"
+                >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (

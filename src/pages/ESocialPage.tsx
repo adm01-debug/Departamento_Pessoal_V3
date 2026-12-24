@@ -729,6 +729,7 @@ export default function ESocialPage() {
                                       disabled={isSending || enviandoLote}
                                       onClick={() => reenviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
                                       className="rounded-xl bg-gradient-to-r from-destructive to-destructive hover:opacity-90 text-destructive-foreground font-body h-8"
+                                      className="rounded-xl font-body h-8"
                                     >
                                       {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />
