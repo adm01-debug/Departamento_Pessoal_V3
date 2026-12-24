@@ -145,7 +145,7 @@ export function FolhaValidationAlerts({
               <div className="flex-1">
                 <p className="text-xs leading-tight">{a.msg}</p>
                 {a.type === 'critical' && (
-                  <p className="text-[10px] opacity-70 mt-1 uppercase tracking-wider font-bold">
+<p className="text-overline opacity-70 mt-1 r ">
                     Bloqueia Encerramento
                   </p>
                 )}
@@ -161,7 +161,7 @@ export function FolhaValidationAlerts({
             >
               <CheckCircle className="h-8 w-8 text-success mx-auto mb-2" />
               <p className="font-display font-bold text-success text-sm">Folha de Excelência!</p>
-              <p className="text-[11px] text-success/80">Todos os critérios de auditoria foram atendidos.</p>
+<p className="text-caption text-success/80">Todos os critérios de auditoria foram atendidos.</p>
             </motion.div>
           )}
         </div>

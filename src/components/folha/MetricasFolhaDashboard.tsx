@@ -162,7 +162,7 @@ function Kpi({ title, value, icon, hint }: { title: string; value: number; icon:
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-semibold">{value}</div>
-        {hint && <p className="text-[10px] text-muted-foreground">{hint}</p>}
+{hint && <p className="text-caption text-muted-foreground">{hint}</p>}
       </CardContent>
     </Card>
   );

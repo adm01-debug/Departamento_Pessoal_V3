@@ -55,7 +55,7 @@ function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig
         <p className={cn("text-body font-display font-semibold", isDone ? "text-success" : "text-foreground")}>{step.label}</p>
         <p className="text-caption text-muted-foreground font-body">{step.desc}</p>
       </div>
-      <Badge variant="outline" className={cn("text-[10px] shrink-0 rounded-full", isDone ? "bg-success/10 text-success border-success/30" : "")}>
+<Badge variant="outline" className={cn("text-badge shrink-0 rounded-full", isDone ? "bg-success/10 text-success border-success/30" : "")}>
         {st.label}
       </Badge>
       {!isLast && <ChevronRight className="h-4 w-4 text-muted-foreground/30 shrink-0 hidden lg:block" />}
@@ -77,7 +77,7 @@ export function FolhaPipeline({ status, competencia }: FolhaPipelineProps) {
             <ArrowRight className="h-4 w-4 text-primary-foreground" />
           </div>
           Pipeline de Processamento
-          <Badge variant="outline" className="ml-auto text-[10px] rounded-full font-body">
+<Badge variant="outline" className="ml-auto text-badge rounded-full font-body">
             {competencia}
           </Badge>
         </CardTitle>

@@ -48,7 +48,7 @@ function FolhaKPI({
           <p className="text-xl font-display font-bold">
             <AnimatedNumber value={value} format={formatCurrency} />
           </p>
-          <p className="text-[11px] text-muted-foreground font-body mt-1">{title}</p>
+<p className="text-caption text-muted-foreground font-body mt-1">{title}</p>
         </CardContent>
       </Card>
     </motion.div>

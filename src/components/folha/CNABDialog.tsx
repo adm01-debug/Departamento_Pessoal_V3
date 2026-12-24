@@ -452,7 +452,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
                 <ShieldCheck className="h-3.5 w-3.5 text-amber-600" />
                 Lote PIX aguardando aprovação
               </p>
-              <p className="text-[11px] text-muted-foreground">
+<p className="text-caption text-muted-foreground">
                 {lotePix.criado_por_mim
                   ? 'Quem criou o lote não pode aprová-lo. Peça a aprovação a outro responsável de RH com verificação em duas etapas.'
                   : 'Você pode aprovar este lote. O arquivo só é liberado depois da aprovação.'}
@@ -469,7 +469,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5" />}
               <div className="flex flex-col items-start leading-tight">
                 <span className="text-sm">CNAB 240</span>
-                <span className="text-[10px] opacity-70">Remessa FEBRABAN</span>
+<span className="text-caption opacity-70">Remessa FEBRABAN</span>
               </div>
             </Button>
             <Button
@@ -487,7 +487,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5 text-primary" />}
               <div className="flex flex-col items-start leading-tight">
                 <span className="text-sm">CNAB 400</span>
-                <span className="text-[10px] opacity-70 text-muted-foreground">
+<span className="text-caption opacity-70 text-muted-foreground">
                   {pagamentoViaEdge ? 'Indisponível via servidor' : 'Layout legado'}
                 </span>
               </div>
@@ -507,7 +507,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               )}
               <div className="flex flex-col items-start leading-tight">
                 <span className="text-sm">{lotePix && !lotePix.criado_por_mim ? 'Aprovar lote' : 'PIX Analítico'}</span>
-                <span className="text-[10px] opacity-70 text-muted-foreground">
+<span className="text-caption opacity-70 text-muted-foreground">
                   {lotePix ? 'Aguardando aprovação' : 'Lote Instantâneo'}
                 </span>
               </div>
@@ -516,7 +516,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
 
           <div className="flex items-center gap-2 justify-center p-2 bg-success/5 rounded-lg border border-success/20">
             <ShieldCheck className="h-3.5 w-3.5 text-success" />
-            <span className="text-[10px] text-success font-medium uppercase tracking-tighter">
+<span className="text-overline text-success font-medium tracking-tighter">
               Arquivo gerado localmente — revise antes do envio ao banco
             </span>
           </div>

@@ -57,7 +57,7 @@ function Step({ isActive, isCompleted, label, icon: Icon }: StepProps) {
       </div>
       <span
         className={cn(
-          'text-[10px] font-bold uppercase tracking-widest text-center',
+'text-overline st text-center',
           isActive ? 'text-foreground' : 'text-muted-foreground'
         )}
       >
@@ -289,15 +289,15 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                   <p className="text-sm font-bold">Verbas Variáveis e Eventos</p>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="p-3 bg-card rounded-xl border border-border/30">
-                      <p className="text-[10px] uppercase font-bold text-muted-foreground">Horas Extras (Estimadas)</p>
+<p className="text-overline text-muted-foreground">Horas Extras (Estimadas)</p>
                       <p className="text-lg font-display font-bold text-success">Calculado</p>
                     </div>
                     <div className="p-3 bg-card rounded-xl border border-border/30">
-                      <p className="text-[10px] uppercase font-bold text-muted-foreground">DSR sobre Variáveis</p>
+<p className="text-overline text-muted-foreground">DSR sobre Variáveis</p>
                       <p className="text-lg font-display font-bold text-success">Automático</p>
                     </div>
                   </div>
-                  <p className="text-[11px] text-muted-foreground">
+<p className="text-caption text-muted-foreground">
                     O sistema integra automaticamente horas extras aprovadas no ponto e calcula o DSR proporcional.
                   </p>
                 </div>
@@ -412,7 +412,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     }}
                   >
                     <Download className="h-4 w-4" />
-                    <span className="text-[10px]">Holerites (PDF)</span>
+<span className="text-caption">Holerites (PDF)</span>
                   </Button>
                   <Button
                     variant="outline"
@@ -444,7 +444,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     }}
                   >
                     <Landmark className="h-4 w-4 text-primary" />
-                    <span className="text-[10px]">Arquivo CNAB</span>
+<span className="text-caption">Arquivo CNAB</span>
                   </Button>
                 </div>
 

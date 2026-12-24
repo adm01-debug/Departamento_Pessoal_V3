@@ -407,7 +407,7 @@ export default function RubricasPage() {
                   </div>
                   <div>
                     <p className="text-lg font-bold font-display">{value}</p>
-                    <p className="text-[10px] text-muted-foreground font-body">{label}</p>
+<p className="text-caption text-muted-foreground font-body">{label}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -484,7 +484,7 @@ export default function RubricasPage() {
                         )}
                       </TableCell>
                       <TableCell className="text-center">
-                        {r.automatico ? <Badge className="bg-info/15 text-info border-0 text-[9px]">Auto</Badge> : '—'}
+{r.automatico ? <Badge className="bg-info/15 text-info border-0 text-badge">Auto</Badge> : '—'}
                       </TableCell>
                       <TableCell className="text-center">
                         <Switch

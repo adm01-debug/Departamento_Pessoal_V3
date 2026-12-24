@@ -53,7 +53,7 @@ export function DarfTab({ totalIrrf, situacao = 'sem_folha', competencia, isLoad
                 <CardContent className="p-4 text-center">
                   <p className="text-xs text-muted-foreground font-body mb-1">{label}</p>
                   <p className={`text-xl font-bold font-display ${color}`}>{value}</p>
-                  <p className="text-[10px] text-muted-foreground font-body mt-1">{venc}</p>
+<p className="text-caption text-muted-foreground font-body mt-1">{venc}</p>
                 </CardContent>
               </Card>
             ))}

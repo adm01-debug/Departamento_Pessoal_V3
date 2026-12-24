@@ -154,7 +154,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
                   <p className="text-sm font-medium">{c.label}</p>
                   <p className="text-xs text-muted-foreground">{c.description}</p>
                   {s && (
-                    <p className="text-[10px] text-muted-foreground mt-1">
+<p className="text-caption text-muted-foreground mt-1">
                       Já enviados: <span className="text-success font-medium">{s.enviado}</span>
                       {s.falhou > 0 && (
                         <>

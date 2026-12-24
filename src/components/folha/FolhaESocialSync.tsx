@@ -126,7 +126,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-1.5">
-          <div className="flex justify-between text-[11px] font-body text-muted-foreground">
+<div className="flex justify-between text-caption font-body text-muted-foreground">
             <span>Progresso Geral de Transmissão</span>
             <span>{overallProgress.toFixed(0)}%</span>
           </div>
@@ -149,7 +149,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
                 </div>
                 {getStatusBadge(ev.status)}
               </div>
-              <div className="flex items-center justify-between pl-6 text-[11px] font-body text-muted-foreground">
+<div className="flex items-center justify-between pl-6 text-caption font-body text-muted-foreground">
                 <span>
                   {ev.processed} de {ev.total} colaboradores
                 </span>
@@ -224,13 +224,13 @@ const getStatusBadge = (status: ESocialEventStatus['status']) => {
   switch (status) {
     case 'accepted':
       return (
-        <Badge variant="outline" className="bg-success/10 text-success border-success/20 font-body text-[10px]">
+<Badge variant="outline" className="bg-success/10 text-success border-success/20 font-body text-badge">
           Aceito
         </Badge>
       );
     case 'sent':
       return (
-        <Badge variant="outline" className="bg-info/10 text-info border-info/20 font-body text-[10px]">
+<Badge variant="outline" className="bg-info/10 text-info border-info/20 font-body text-badge">
           Transmitido
         </Badge>
       );
@@ -238,14 +238,14 @@ const getStatusBadge = (status: ESocialEventStatus['status']) => {
       return (
         <Badge
           variant="outline"
-          className="bg-destructive/10 text-destructive border-destructive/20 font-body text-[10px]"
+className="bg-destructive/10 text-destructive border-destructive/20 font-body text-caption"
         >
           Erro
         </Badge>
       );
     default:
       return (
-        <Badge variant="outline" className="bg-muted/10 text-muted-foreground border-border font-body text-[10px]">
+<Badge variant="outline" className="bg-muted/10 text-muted-foreground border-border font-body text-badge">
           Pendente
         </Badge>
       );
