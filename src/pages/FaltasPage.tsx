@@ -411,17 +411,17 @@ export default function FaltasPage() {
                 </DialogContent>
               </Dialog>
             </div>
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow className="bg-muted/30 hover:bg-muted/30">
                   <TableHead className="font-display font-semibold">Colaborador</TableHead>
                   <TableHead className="font-display font-semibold">Período</TableHead>
-                  <TableHead className="font-display font-semibold">Dias</TableHead>
+                  <TableHead className="font-display font-semibold text-right tabular-nums">Dias</TableHead>
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
                   <TableHead className="font-display font-semibold">Status</TableHead>
                   <TableHead className="font-display font-semibold">CID</TableHead>
                   <TableHead className="font-display font-semibold">Motivo</TableHead>
-                  <TableHead className="font-display font-semibold w-[140px]">Ações</TableHead>
+                  <TableHead className="font-display font-semibold w-[140px] text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -432,7 +432,7 @@ export default function FaltasPage() {
                       {f.data}
                       {f.data_fim ? ` → ${f.data_fim}` : ''}
                     </TableCell>
-                    <TableCell className="font-body">{f.dias_total || 1}</TableCell>
+                    <TableCell className="font-body text-right tabular-nums">{f.dias_total || 1}</TableCell>
                     <TableCell>
                       <Badge variant={f.tipo === 'injustificada' ? 'destructive' : 'secondary'} className="text-xs">
                         {tipoLabels[f.tipo] || f.tipo}
@@ -446,7 +446,7 @@ export default function FaltasPage() {
                     <TableCell className="font-body text-sm">{f.cid || '—'}</TableCell>
                     <TableCell className="max-w-[150px] truncate font-body text-sm">{f.motivo || '—'}</TableCell>
                     <TableCell>
-                      <div className="flex gap-1">
+                      <div className="flex justify-end gap-1">
                         {(!f.status || f.status === STATUS_PENDENTE) && (
                           <>
                             <Button

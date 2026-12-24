@@ -62,7 +62,12 @@ function parseRetryAfter(value: string | null): number | null {
 function isRetryable(err: unknown, retryableStatuses: number[]): { yes: boolean; isRateLimit: boolean } {
   if (err instanceof Error) {
     // Network errors, DNS failures, timeouts
-    if (err.message.includes('fetch') || err.message.includes('network') || err.message.includes('timeout') || err.message === 'Failed to fetch') {
+    if (
+      err.message.includes('fetch') ||
+      err.message.includes('network') ||
+      err.message.includes('timeout') ||
+      err.message === 'Failed to fetch'
+    ) {
       return { yes: true, isRateLimit: false };
     }
   }
@@ -73,7 +78,13 @@ function isRetryable(err: unknown, retryableStatuses: number[]): { yes: boolean;
   return { yes: false, isRateLimit: false };
 }
 
-function computeDelay(attempt: number, baseDelayMs: number, maxDelayMs: number, jitterRatio: number, retryAfterSeconds?: number): number {
+function computeDelay(
+  attempt: number,
+  baseDelayMs: number,
+  maxDelayMs: number,
+  jitterRatio: number,
+  retryAfterSeconds?: number
+): number {
   if (retryAfterSeconds !== undefined && retryAfterSeconds > 0) {
     return Math.min(retryAfterSeconds * 1000, maxDelayMs);
   }
@@ -121,9 +132,10 @@ export async function retryWithIdempotency<T>(options: RetryOptions): Promise<Re
       if (typeof err === 'object' && err !== null && 'status' in err) {
         const response = err as { status: number; headers?: { get: (name: string) => string | null } };
         if (response.status === 429 && response.headers) {
-          retryAfterSeconds = parseRetryAfter(response.headers.get('retry-after'))
-            ?? parseRetryAfter(response.headers.get('Retry-After'))
-            ?? undefined;
+          retryAfterSeconds =
+            parseRetryAfter(response.headers.get('retry-after')) ??
+            parseRetryAfter(response.headers.get('Retry-After')) ??
+            undefined;
         }
       }
 

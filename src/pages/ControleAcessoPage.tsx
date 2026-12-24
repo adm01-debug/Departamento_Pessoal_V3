@@ -201,7 +201,7 @@ export default function ControleAcessoPage() {
           />
         ) : (
           <Card>
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow>
                   <TableHead>Colaborador</TableHead>

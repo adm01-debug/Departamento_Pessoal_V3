@@ -6,6 +6,7 @@ export default {
     container: { center: true, padding: '2rem', screens: { '2xl': '1400px' } },
     extend: {
       padding: { page: 'var(--space-page)' },
+      zIndex: { sticky: '30', header: '40', overlay: '50', modal: '60', toast: '70' },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'sans-serif'],
         body: ['"Outfit"', 'sans-serif'],
@@ -20,7 +21,11 @@ export default {
         ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
-        primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))', glow: 'hsl(var(--primary-glow))' },
+        primary: {
+          DEFAULT: 'hsl(var(--primary))',
+          foreground: 'hsl(var(--primary-foreground))',
+          glow: 'hsl(var(--primary-glow))',
+        },
         secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
@@ -95,12 +100,24 @@ export default {
       keyframes: {
         'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
         'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
-        'fade-in': { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-        'fade-out': { '0%': { opacity: '1', transform: 'translateY(0)' }, '100%': { opacity: '0', transform: 'translateY(10px)' } },
-        'scale-in': { '0%': { transform: 'scale(0.95)', opacity: '0' }, '100%': { transform: 'scale(1)', opacity: '1' } },
+        'fade-in': {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-out': {
+          '0%': { opacity: '1', transform: 'translateY(0)' },
+          '100%': { opacity: '0', transform: 'translateY(10px)' },
+        },
+        'scale-in': {
+          '0%': { transform: 'scale(0.95)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
         'slide-in-right': { '0%': { transform: 'translateX(100%)' }, '100%': { transform: 'translateX(0)' } },
         'slide-out-right': { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(100%)' } },
-        'pulse-glow': { '0%, 100%': { boxShadow: '0 0 5px hsl(var(--xp) / 0.2)' }, '50%': { boxShadow: '0 0 20px hsl(var(--xp) / 0.6)' } },
+        'pulse-glow': {
+          '0%, 100%': { boxShadow: '0 0 5px hsl(var(--xp) / 0.2)' },
+          '50%': { boxShadow: '0 0 20px hsl(var(--xp) / 0.6)' },
+        },
         'pulse-glow-lime': {
           '0%, 100%': { boxShadow: '0 0 12px -4px hsl(var(--primary) / 0.18), 0 0 2px 0 hsl(var(--primary) / 0.12)' },
           '50%': { boxShadow: '0 0 24px -2px hsl(var(--primary) / 0.3), 0 0 6px 0 hsl(var(--primary) / 0.2)' },
@@ -113,10 +130,18 @@ export default {
           '0%, 100%': { boxShadow: '0 0 4px 0 hsl(var(--warning) / 0.35)' },
           '50%': { boxShadow: '0 0 9px 2px hsl(var(--warning) / 0.6)' },
         },
-        'xp-pop': { '0%': { transform: 'scale(0) translateY(0)', opacity: '1' }, '50%': { transform: 'scale(1.2) translateY(-10px)', opacity: '1' }, '100%': { transform: 'scale(1) translateY(-20px)', opacity: '0' } },
+        'xp-pop': {
+          '0%': { transform: 'scale(0) translateY(0)', opacity: '1' },
+          '50%': { transform: 'scale(1.2) translateY(-10px)', opacity: '1' },
+          '100%': { transform: 'scale(1) translateY(-20px)', opacity: '0' },
+        },
         'coin-spin': { '0%': { transform: 'rotateY(0deg)' }, '100%': { transform: 'rotateY(360deg)' } },
         'streak-fire': { '0%, 100%': { transform: 'scaleY(1)' }, '50%': { transform: 'scaleY(1.1) scaleX(0.95)' } },
-        'level-up': { '0%': { transform: 'scale(1)', filter: 'brightness(1)' }, '50%': { transform: 'scale(1.15)', filter: 'brightness(1.3)' }, '100%': { transform: 'scale(1)', filter: 'brightness(1)' } },
+        'level-up': {
+          '0%': { transform: 'scale(1)', filter: 'brightness(1)' },
+          '50%': { transform: 'scale(1.15)', filter: 'brightness(1.3)' },
+          '100%': { transform: 'scale(1)', filter: 'brightness(1)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
