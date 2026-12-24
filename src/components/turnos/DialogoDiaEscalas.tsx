@@ -88,9 +88,10 @@ export function DialogoDiaEscalas({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      size="md" className="rounded-none sm:rounded-2xl"
+      size="md"
+      className="rounded-none sm:rounded-2xl"
       contentClassName="grid gap-3 p-5"
->
+    >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <DialogTitle className="text-heading">Escalas do dia — {rotuloDataCompleta(conteudo.data)}</DialogTitle>

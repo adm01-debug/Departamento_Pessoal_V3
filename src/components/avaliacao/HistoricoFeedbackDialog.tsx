@@ -90,9 +90,10 @@ export function HistoricoFeedbackDialog({
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={6}
-      size="lg" className="border-border rounded-none sm:rounded-lg"
+      size="lg"
+      className="border-border rounded-none sm:rounded-lg"
       contentClassName="max-h-[86vh] overflow-y-auto p-5 space-y-4"
->
+    >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <div className="flex min-w-0 items-start gap-3">

@@ -51,9 +51,10 @@ export function DialogoProximasEscalas({ aberto, onOpenChange, grupos, turnos, p
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      size="lg" className="rounded-none sm:rounded-2xl"
+      size="lg"
+      className="rounded-none sm:rounded-2xl"
       contentClassName="grid gap-3 p-5"
->
+    >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-heading">

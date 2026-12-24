@@ -53,9 +53,10 @@ export function DialogoConflitos({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      size="lg" className="rounded-none sm:rounded-lg"
+      size="lg"
+      className="rounded-none sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
->
+    >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-heading">
