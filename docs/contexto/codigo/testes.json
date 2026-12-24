@@ -10255,7 +10255,7 @@
   {
    "arquivo": "supabase/functions/_shared/clientIp.test.ts",
    "tipo": "unit",
-   "linhas": 42,
+   "linhas": 35,
    "testa": [
     "supabase/functions/_shared/clientIp.ts"
    ],

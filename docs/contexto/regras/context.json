@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "308941bbd0d8709c89efe9e5486000be6aafbb99",
+  "sha": "a39081d5081ba6fc0400b92afeaf6d7ffd90215e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-24 03:04 UTC",
+  "generated_at": "2026-12-24 07:32 UTC",
   "files_total": 5524,
   "code_files": 4787,
-  "code_lines": 701090
+  "code_lines": 701074
  },
  "version": "1.3.2",
- "facts_hash": "deb381b5bf8cf96b",
+ "facts_hash": "ce39db827c78844d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -117074,7 +117074,7 @@
   {
    "module": "supabase/functions",
    "files": 353,
-   "lines": 45233,
+   "lines": 45217,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -140762,11 +140762,11 @@
    },
    {
     "file": "supabase/functions/_shared/clientIp.ts",
-    "text": "compartilhado no rate limit — fail-closed, não bypass)."
+    "text": "e um intermediario que muda a cada chamada: usado como chave, o rate limit"
    },
    {
     "file": "supabase/functions/_shared/clientIp.ts",
-    "text": "Use para chaves de rate limit e campos de auditoria (ip_address,"
+    "text": "* IP real de quem chamou. Use para chaves de rate limit e campos de auditoria"
    },
    {
     "file": "supabase/functions/_shared/contract.ts",
@@ -242441,7 +242441,11 @@
    },
    {
     "file": "supabase/functions/_shared/clientIp.test.ts",
-    "name": "getClientIp: usa o ÚLTIMO elemento de x-forwarded-for (peer real)"
+    "name": "getClientIp: duas chamadas da mesma pessoa por proxies diferentes dão o mesmo IP"
+   },
+   {
+    "file": "supabase/functions/_shared/clientIp.test.ts",
+    "name": "getClientIp: sem cf-connecting-ip usa o primeiro item, nunca o proxy do fim"
    },
    {
     "file": "supabase/functions/_shared/clientIp.test.ts",
@@ -242449,15 +242453,11 @@
    },
    {
     "file": "supabase/functions/_shared/clientIp.test.ts",
-    "name": "getClientIp: ignora cf-connecting-ip e x-real-ip (cliente-controlados)"
+    "name": "getClientIp: x-real-ip sozinho não é aceito"
    },
    {
     "file": "supabase/functions/_shared/clientIp.test.ts",
-    "name": "getClientIp: sem XFF retorna unknown mesmo com headers spoofable"
-   },
-   {
-    "file": "supabase/functions/_shared/clientIp.test.ts",
-    "name": "getClientIp: XFF vazio/whitespace → unknown"
+    "name": "getClientIp: headers vazios → unknown"
    },
    {
     "file": "supabase/functions/_shared/contract.test.ts",
@@ -388690,28 +388690,31 @@
   },
   "supabase/functions/_shared/clientIp.test.ts": {
    "path": "supabase/functions/_shared/clientIp.test.ts",
-   "lines": 42,
+   "lines": 35,
    "is_test": true,
-   "doc": "Testes do helper getClientIp — invariante: o IP vem SEMPRE do último elemento de x-forwarded-for (anexado pelo gateway), nunca do primeiro (forjável pelo cliente), e headers spoofable (cf-connecting-ip, x-real-ip) são ignorados. Executa com Deno: `deno test supabase/functions/_shared/clientIp.test.t …",
+   "rule_comments": [
+    "que muda a cada chamada e não pode virar chave de rate limit."
+   ],
+   "doc": "Testes do helper getClientIp — invariante: o IP vem de cf-connecting-ip e, na falta, do PRIMEIRO item de x-forwarded-for. O último item é um proxy interno que muda a cada chamada e não pode virar chave de rate limit. Executa com Deno: `deno test supabase/functions/_shared/clientIp.test.ts --no-check …",
    "tests": [
-    "getClientIp: usa o ÚLTIMO elemento de x-forwarded-for (peer real)",
+    "getClientIp: duas chamadas da mesma pessoa por proxies diferentes dão o mesmo IP",
+    "getClientIp: sem cf-connecting-ip usa o primeiro item, nunca o proxy do fim",
     "getClientIp: XFF de um elemento funciona",
-    "getClientIp: ignora cf-connecting-ip e x-real-ip (cliente-controlados)",
-    "getClientIp: sem XFF retorna unknown mesmo com headers spoofable",
-    "getClientIp: XFF vazio/whitespace → unknown"
+    "getClientIp: x-real-ip sozinho não é aceito",
+    "getClientIp: headers vazios → unknown"
    ]
   },
   "supabase/functions/_shared/clientIp.ts": {
    "path": "supabase/functions/_shared/clientIp.ts",
-   "lines": 29,
+   "lines": 21,
    "exports": [
     "function getClientIp"
    ],
    "rule_comments": [
-    "compartilhado no rate limit — fail-closed, não bypass).",
-    "Use para chaves de rate limit e campos de auditoria (ip_address,"
+    "e um intermediario que muda a cada chamada: usado como chave, o rate limit",
+    "* IP real de quem chamou. Use para chaves de rate limit e campos de auditoria"
    ],
-   "doc": "Extração spoof-resistant do IP do cliente para rate limiting e auditoria. Em Supabase Edge Functions o gateway da plataforma ANEXA o IP do peer TCP como ÚLTIMO elemento de `x-forwarded-for`. O cliente pode injetar entradas arbitrárias no header — elas aparecem à ESQUERDA. Por isso: - NUNCA confiar n …"
+   "doc": "IP do cliente para rate limiting e auditoria. Medido em 23/12/2026 nas Edge Functions hospedadas do Supabase: - `x-forwarded-for` chega como \"IP real, ..., proxy interno\". O ULTIMO item e um intermediario que muda a cada chamada: usado como chave, o rate limit por IP nunca acumula (2.953 de 3.127 lo …"
   },
   "supabase/functions/_shared/contract.test.ts": {
    "path": "supabase/functions/_shared/contract.test.ts",
@@ -395628,7 +395631,7 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 829,
+   "lines": 828,
    "tables": [
     {
      "table": "query_telemetry",
@@ -409224,10 +409227,22 @@
   }
  },
  "git": {
-  "sha": "308941bbd0d8709c89efe9e5486000be6aafbb99",
+  "sha": "a39081d5081ba6fc0400b92afeaf6d7ffd90215e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a39081d",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(auth): trava de login por IP volta a contar (#1896)",
+    "files": [
+     "supabase/functions/_shared/clientIp.test.ts",
+     "supabase/functions/_shared/clientIp.ts",
+     "supabase/functions/assinaturaDigital/index.ts",
+     "supabase/functions/external-db-bridge/index.ts"
+    ]
+   },
    {
     "sha": "308941b",
     "date": "2026-12-23",
@@ -409531,30 +409546,20 @@
      "src/integrations/supabase/types.ts",
      "src/schemas/tableColumns.ts"
     ]
-   },
-   {
-    "sha": "b65d77b",
-    "date": "2026-12-21",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the minor-patch group with 11 updates (#1811)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "package-lock.json",
-    5
-   ],
    [
     "docs/auditoria-design/PLANO-150.md",
     4
    ],
    [
-    "package.json",
+    "package-lock.json",
     4
+   ],
+   [
+    "package.json",
+    3
    ],
    [
     "docs/qa/05-PROGRESSO.md",
@@ -409585,6 +409590,22 @@
     2
    ],
    [
+    "supabase/functions/_shared/clientIp.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/clientIp.ts",
+    1
+   ],
+   [
+    "supabase/functions/assinaturaDigital/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/external-db-bridge/index.ts",
+    1
+   ],
+   [
     "src/pages/AssinaturasPage.tsx",
     1
    ],
@@ -409606,22 +409627,6 @@
    ],
    [
     "src/pages/FaltasPage.tsx",
-    1
-   ],
-   [
-    "src/pages/RecrutamentoPage.tsx",
-    1
-   ],
-   [
-    "src/pages/RelatoriosPage.tsx",
-    1
-   ],
-   [
-    "docs/auditoria-design/AUDITORIA-COMPLETA.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/AUDITORIA.md",
     1
    ]
   ]
