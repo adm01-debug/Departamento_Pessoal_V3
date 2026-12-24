@@ -207,7 +207,7 @@ export function FolhaConfigTab() {
           <Button
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11"
+            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
           >
             {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Salvar Configurações
@@ -349,7 +349,7 @@ export function PontoConfigTab() {
           <Button
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
-            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-11"
+            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
           >
             {salvarConfig.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Atualizar Regras
@@ -490,7 +490,7 @@ export function AlertasKpiTab() {
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.tipo || !form.limite_atencao || !form.limite_critico || criar.isPending}
-                    className="w-full rounded-xl shadow-glow h-11 mt-2"
+                    className="w-full rounded-xl shadow-glow h-11 mt-2 sm:h-9"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Configuração
