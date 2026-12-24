@@ -441,9 +441,7 @@ function PanelCard({
    * a mesma que o antigo chip já aplicava.
    */
   const icone = <Icon className="h-5 w-5 shrink-0 text-primary" />;
-  const titulo = (
-    <CardTitle className={cn('text-heading')}>{title}</CardTitle>
-  );
+  const titulo = <CardTitle className={cn('text-heading')}>{title}</CardTitle>;
   const descricao = subtitle ? (
     <CardDescription className={cn(compact ? 'mt-0 leading-snug' : 'mt-0.5')}>{subtitle}</CardDescription>
   ) : null;

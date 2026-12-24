@@ -20,21 +20,33 @@ export function useContratoTemplates() {
   const salvar = useMutation({
     mutationFn: (payload: Partial<ContratoTemplate>) =>
       contratoTemplateService.salvar({ ...payload, empresa_id: empresaId! } as Partial<ContratoTemplate> & {
-        empresa_id: string; nome: string; tipo_contrato: TipoContrato; corpo_html: string;
+        empresa_id: string;
+        nome: string;
+        tipo_contrato: TipoContrato;
+        corpo_html: string;
       }),
-    onSuccess: () => { invalidate(); toast.success('Modelo salvo'); },
+    onSuccess: () => {
+      invalidate();
+      toast.success('Modelo salvo');
+    },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar modelo.')),
   });
 
   const duplicar = useMutation({
     mutationFn: (id: string) => contratoTemplateService.duplicarNovaVersao(id),
-    onSuccess: () => { invalidate(); toast.success('Nova versão criada'); },
+    onSuccess: () => {
+      invalidate();
+      toast.success('Nova versão criada');
+    },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao versionar.')),
   });
 
   const excluir = useMutation({
     mutationFn: (id: string) => contratoTemplateService.excluir(id),
-    onSuccess: () => { invalidate(); toast.success('Modelo excluído'); },
+    onSuccess: () => {
+      invalidate();
+      toast.success('Modelo excluído');
+    },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir.')),
   });
 

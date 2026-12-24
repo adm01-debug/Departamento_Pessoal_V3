@@ -9,7 +9,9 @@ vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn(), promise: v
 vi.mock('@/hooks', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'emp-1' } }) }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ hasRole: () => true }) }));
 vi.mock('@/utils/dateLocal', () => ({ todayLocalISO: () => '2026-11-12' }));
-vi.mock('@/components/layout', () => ({ PageLayout: ({ children }: { children: ReactNode }) => <div>{children}</div> }));
+vi.mock('@/components/layout', () => ({
+  PageLayout: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+}));
 vi.mock('@/components/PageTitle', () => ({ PageTitle: () => null }));
 vi.mock('@/components/premiacoes/RewardsSimulator', () => ({ RewardsSimulator: () => null }));
 vi.mock('@/components/premiacoes/CampaignWizard', () => ({ CampaignWizard: () => null }));
@@ -28,7 +30,7 @@ vi.mock('@/components/premiacoes/PainelAuditoriaRoi', () => ({
     onVerHistorico: (p: { id: string }) => void;
   }) => (
     <div
-      data-testid='painel-roi'
+      data-testid="painel-roi"
       data-linhas={props.pagamentos.length}
       data-ids={props.pagamentos.map((p) => p.id).join(',')}
       data-campanhas={props.campanhas.map((c) => c.valor).join(',')}
@@ -43,7 +45,7 @@ vi.mock('@/components/premiacoes/PainelAuditoriaRoi', () => ({
 
 vi.mock('@/components/premiacoes/PagamentosDialogs', () => ({
   PagamentosDialogs: (props: { detalhes: { id: string } | null }) => (
-    <div data-testid='dialogo-detalhes' data-detalhe={props.detalhes?.id ?? ''} />
+    <div data-testid="dialogo-detalhes" data-detalhe={props.detalhes?.id ?? ''} />
   ),
 }));
 
@@ -82,16 +84,14 @@ function renderPage() {
 describe('PremiacoesPage – Painel Gerencial de Auditoria & ROI', () => {
   beforeEach(() => {
     vi.mocked(premiacoesService.listarAuditoria).mockResolvedValue([] as never);
-    vi.mocked(premiacoesService.listarCampanhas).mockResolvedValue(
-      [{ id: 'cp1', nome: 'Campanha Alfa', data_inicio: '2026-10-01', data_fim: '2026-10-31', status: 'ativa' }] as never
-    );
-    vi.mocked(premiacoesService.listarPagamentos).mockResolvedValue(
-      [
-        pagamento('p1', 'cp1', 'pago', '2026-10-05'),
-        pagamento('p2', 'cp1', 'calculado', '2026-11-06'),
-        pagamento('p3', 'cp9', 'rejeitado', null),
-      ] as never
-    );
+    vi.mocked(premiacoesService.listarCampanhas).mockResolvedValue([
+      { id: 'cp1', nome: 'Campanha Alfa', data_inicio: '2026-10-01', data_fim: '2026-10-31', status: 'ativa' },
+    ] as never);
+    vi.mocked(premiacoesService.listarPagamentos).mockResolvedValue([
+      pagamento('p1', 'cp1', 'pago', '2026-10-05'),
+      pagamento('p2', 'cp1', 'calculado', '2026-11-06'),
+      pagamento('p3', 'cp9', 'rejeitado', null),
+    ] as never);
   });
 
   it('a aba Auditoria mostra o painel com os pagamentos e as opções REAIS', async () => {

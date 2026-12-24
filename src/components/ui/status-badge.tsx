@@ -4,7 +4,17 @@ import { motion } from 'framer-motion';
 
 type StatusVariant = 'success' | 'warning' | 'error' | 'info' | 'default';
 
-type StatusType = 'ativo' | 'inativo' | 'ferias' | 'afastado' | 'desligado' | 'demitido' | 'pendente' | 'aprovado' | 'rejeitado' | 'processando';
+type StatusType =
+  | 'ativo'
+  | 'inativo'
+  | 'ferias'
+  | 'afastado'
+  | 'desligado'
+  | 'demitido'
+  | 'pendente'
+  | 'aprovado'
+  | 'rejeitado'
+  | 'processando';
 
 const statusConfig: Record<string, { label: string; dot: string; bg: string; text: string }> = {
   ativo: { label: 'Ativo', dot: 'bg-success', bg: 'bg-success/10', text: 'text-success' },
@@ -33,7 +43,10 @@ interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status, variant, size = 'md', pulse = false, className }: StatusBadgeProps) {
-  const key = status.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const key = status
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
   const config = statusConfig[key];
 
   // Use new animated design if config found, otherwise fallback to variant
@@ -44,14 +57,20 @@ export function StatusBadge({ status, variant, size = 'md', pulse = false, class
         animate={{ opacity: 1, scale: 1 }}
         className={cn(
           'inline-flex items-center gap-1.5 rounded-full font-body font-medium',
-          config.bg, config.text,
+          config.bg,
+          config.text,
           size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs',
           className
         )}
       >
-        <span className={cn('rounded-full shrink-0', config.dot, pulse && 'animate-pulse',
-          size === 'sm' ? 'h-1.5 w-1.5' : 'h-2 w-2'
-        )} />
+        <span
+          className={cn(
+            'rounded-full shrink-0',
+            config.dot,
+            pulse && 'animate-pulse',
+            size === 'sm' ? 'h-1.5 w-1.5' : 'h-2 w-2'
+          )}
+        />
         {config.label}
       </motion.span>
     );
