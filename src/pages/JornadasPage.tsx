@@ -272,9 +272,9 @@ export default function JornadasPage() {
                   <TableHead>Nome</TableHead>
                   <TableHead>Tipo</TableHead>
                   <TableHead>Horário</TableHead>
-                  <TableHead>Carga</TableHead>
-                  <TableHead>Intervalo</TableHead>
-                  <TableHead>Ações</TableHead>
+                  <TableHead className="text-right tabular-nums">Carga</TableHead>
+                  <TableHead className="text-right tabular-nums">Intervalo</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
