@@ -488,35 +488,35 @@ export default function ObrigacoesFiscaisPage() {
         ) : (
           <Tabs defaultValue="fgts">
             <TabsList className="mb-4">
-              <TabsTrigger value="fgts" className="rounded-lg font-body">
+              <TabsTrigger value="fgts" className="font-body">
                 <DollarSign className="h-4 w-4 mr-1" />
                 FGTS
               </TabsTrigger>
-              <TabsTrigger value="fgts_digital" className="rounded-lg font-body">
+              <TabsTrigger value="fgts_digital" className="font-body">
                 <Zap className="h-4 w-4 mr-1" />
                 FGTS Digital
               </TabsTrigger>
-              <TabsTrigger value="inss" className="rounded-lg font-body">
+              <TabsTrigger value="inss" className="font-body">
                 <Building2 className="h-4 w-4 mr-1" />
                 INSS / GPS
               </TabsTrigger>
-              <TabsTrigger value="dctf" className="rounded-lg font-body">
+              <TabsTrigger value="dctf" className="font-body">
                 <FileText className="h-4 w-4 mr-1" />
                 DCTFWeb
               </TabsTrigger>
-              <TabsTrigger value="sefip" className="rounded-lg font-body">
+              <TabsTrigger value="sefip" className="font-body">
                 <Receipt className="h-4 w-4 mr-1" />
                 SEFIP
               </TabsTrigger>
-              <TabsTrigger value="darf" className="rounded-lg font-body">
+              <TabsTrigger value="darf" className="font-body">
                 <Shield className="h-4 w-4 mr-1" />
                 DARF / IRRF
               </TabsTrigger>
-              <TabsTrigger value="certificados" className="rounded-lg font-body">
+              <TabsTrigger value="certificados" className="font-body">
                 <Key className="h-4 w-4 mr-1" />
                 Certificados
               </TabsTrigger>
-              <TabsTrigger value="simulacoes" className="rounded-lg font-body">
+              <TabsTrigger value="simulacoes" className="font-body">
                 <Calculator className="h-4 w-4 mr-1" />
                 Simulações
               </TabsTrigger>

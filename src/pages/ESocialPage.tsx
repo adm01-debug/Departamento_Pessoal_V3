@@ -318,32 +318,32 @@ export default function ESocialPage() {
               <TabsList className="p-1 border border-border/20">
                 <TabsTrigger
                   value="eventos"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <LayoutDashboard className="h-4 w-4" /> Eventos
                 </TabsTrigger>
                 <TabsTrigger
                   value="conciliacao"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <BarChart3 className="h-4 w-4" /> Conciliação
                   <span className="text-[10px] font-normal text-muted-foreground">(indisponível)</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="logs"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <ShieldCheck className="h-4 w-4" /> Logs de Transmissão
                 </TabsTrigger>
                 <TabsTrigger
                   value="timeline"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <History className="h-4 w-4" /> Timeline
                 </TabsTrigger>
                 <TabsTrigger
                   value="config"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <Settings2 className="h-4 w-4" /> Configurações
                 </TabsTrigger>

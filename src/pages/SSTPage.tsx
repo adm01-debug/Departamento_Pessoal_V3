@@ -264,25 +264,25 @@ export default function SSTPage() {
 
         <Tabs defaultValue="exames">
           <TabsList className="mb-4">
-            <TabsTrigger value="exames" className="rounded-lg font-body">
+            <TabsTrigger value="exames" className="font-body">
               🩺 Exames
             </TabsTrigger>
-            <TabsTrigger value="epis" className="rounded-lg font-body">
+            <TabsTrigger value="epis" className="font-body">
               🦺 EPIs
             </TabsTrigger>
-            <TabsTrigger value="programas" className="rounded-lg font-body">
+            <TabsTrigger value="programas" className="font-body">
               📋 Programas
             </TabsTrigger>
-            <TabsTrigger value="riscos" className="rounded-lg font-body">
+            <TabsTrigger value="riscos" className="font-body">
               ⚠️ Riscos
             </TabsTrigger>
-            <TabsTrigger value="nrs" className="rounded-lg font-body">
+            <TabsTrigger value="nrs" className="font-body">
               📑 NRs
             </TabsTrigger>
-            <TabsTrigger value="documentos" className="rounded-lg font-body">
+            <TabsTrigger value="documentos" className="font-body">
               📄 OS e LTCAT
             </TabsTrigger>
-            <TabsTrigger value="incidentes" className="rounded-lg font-body">
+            <TabsTrigger value="incidentes" className="font-body">
               🚨 Incidentes
             </TabsTrigger>
           </TabsList>

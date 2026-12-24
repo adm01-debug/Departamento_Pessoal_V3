@@ -184,10 +184,10 @@ export default function SegurancaPage() {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="p-1 border border-border/20 overflow-x-auto">
-            <TabsTrigger value="overview" className="rounded-lg py-2">
+            <TabsTrigger value="overview" >
               Visão Geral
             </TabsTrigger>
-            <TabsTrigger value="alerts" className="rounded-lg py-2 gap-2">
+            <TabsTrigger value="alerts" className="gap-2">
               Alertas
               {alerts?.filter((a) => !a.resolved).length ? (
                 <Badge variant="destructive" className="h-4 px-1 min-w-[16px] text-[10px]">
@@ -195,16 +195,16 @@ export default function SegurancaPage() {
                 </Badge>
               ) : null}
             </TabsTrigger>
-            <TabsTrigger value="logins" className="rounded-lg py-2">
+            <TabsTrigger value="logins" >
               Tentativas de Login
             </TabsTrigger>
-            <TabsTrigger value="firewall" className="rounded-lg py-2">
+            <TabsTrigger value="firewall" >
               Firewall (IPs)
             </TabsTrigger>
-            <TabsTrigger value="geo" className="rounded-lg py-2">
+            <TabsTrigger value="geo" >
               Geo-Firewall
             </TabsTrigger>
-            <TabsTrigger value="policies" className="rounded-lg py-2">
+            <TabsTrigger value="policies" >
               Políticas RLS e Selos
             </TabsTrigger>
           </TabsList>

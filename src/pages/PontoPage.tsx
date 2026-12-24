@@ -593,13 +593,13 @@ export default function PontoPage() {
             <TabsList className="p-1">
               <TabsTrigger
                 value="meu-ponto"
-                className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                className="data-[state=active]:bg-background data-[state=active]:shadow-xs"
               >
                 Meu Ponto
               </TabsTrigger>
               <TabsTrigger
                 value="gestao"
-                className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs flex items-center gap-2"
+                className="data-[state=active]:bg-background data-[state=active]:shadow-xs flex items-center gap-2"
               >
                 Gestão da Equipe
                 {!!kpisGestao?.inconsistencias && (

@@ -156,10 +156,10 @@ export default function DesligamentosPage() {
       >
         <Tabs defaultValue="lista" className="space-y-6">
           <TabsList className="p-1">
-            <TabsTrigger value="lista" className="rounded-lg gap-2">
+            <TabsTrigger value="lista" className="gap-2">
               <List className="h-4 w-4" /> Gestão de Desligamentos
             </TabsTrigger>
-            <TabsTrigger value="auditoria" className="rounded-lg gap-2">
+            <TabsTrigger value="auditoria" className="gap-2">
               <History className="h-4 w-4" /> Trilha de Auditoria
             </TabsTrigger>
           </TabsList>

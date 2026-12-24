@@ -39,9 +39,7 @@ describe('useReconciliacaoFolha', () => {
 
   it('is enabled when empresaId is present', () => {
     renderHook(() => useReconciliacaoFolha());
-    expect(mockUseQuery).toHaveBeenCalledWith(
-      expect.objectContaining({ enabled: true })
-    );
+    expect(mockUseQuery).toHaveBeenCalledWith(expect.objectContaining({ enabled: true }));
   });
 
   it('returns data from query', () => {

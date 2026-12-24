@@ -334,19 +334,19 @@ export default function FeriasPage() {
 
         <Tabs defaultValue="dashboard" className="space-y-6">
           <TabsList className="p-1">
-            <TabsTrigger value="dashboard" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="dashboard" className="gap-2 font-display">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>
-            <TabsTrigger value="solicitacoes" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="solicitacoes" className="gap-2 font-display">
               <List className="h-4 w-4" /> Solicitações
             </TabsTrigger>
-            <TabsTrigger value="calendario" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="calendario" className="gap-2 font-display">
               <CalendarDays className="h-4 w-4" /> Calendário
             </TabsTrigger>
-            <TabsTrigger value="periodos" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="periodos" className="gap-2 font-display">
               <History className="h-4 w-4" /> Períodos Aquisitivos
             </TabsTrigger>
-            <TabsTrigger value="coletivas" className="rounded-lg gap-2 font-display">
+            <TabsTrigger value="coletivas" className="gap-2 font-display">
               <FileDown className="h-4 w-4" /> Coletivas
             </TabsTrigger>
           </TabsList>

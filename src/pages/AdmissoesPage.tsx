@@ -128,16 +128,16 @@ export default function AdmissoesPage() {
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="p-1">
-            <TabsTrigger value="dashboard" className="rounded-lg gap-2">
+            <TabsTrigger value="dashboard" className="gap-2">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>
-            <TabsTrigger value="gestao" className="rounded-lg gap-2">
+            <TabsTrigger value="gestao" className="gap-2">
               <List className="h-4 w-4" /> Gestão de Candidatos
             </TabsTrigger>
-            <TabsTrigger value="kanban" className="rounded-lg gap-2">
+            <TabsTrigger value="kanban" className="gap-2">
               <Kanban className="h-4 w-4" /> Kanban
             </TabsTrigger>
-            <TabsTrigger value="auditoria" className="rounded-lg gap-2">
+            <TabsTrigger value="auditoria" className="gap-2">
               <History className="h-4 w-4" /> Auditoria
             </TabsTrigger>
           </TabsList>

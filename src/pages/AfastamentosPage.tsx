@@ -148,10 +148,10 @@ export default function AfastamentosPage() {
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <TabsList className="p-1">
-            <TabsTrigger value="afastamentos" className="rounded-lg">
+            <TabsTrigger value="afastamentos">
               Afastamentos
             </TabsTrigger>
-            <TabsTrigger value="prorrogacoes" className="rounded-lg">
+            <TabsTrigger value="prorrogacoes">
               Prorrogações
             </TabsTrigger>
           </TabsList>
