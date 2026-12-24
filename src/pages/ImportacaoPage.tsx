@@ -239,11 +239,7 @@ export default function ImportacaoPage() {
               >
                 Cancelar
               </Button>
-              <Button
-                onClick={handleImport}
-                disabled={!validCount}
-                className="rounded-xl bg-gradient-to-r from-success to-info font-body"
-              >
+              <Button onClick={handleImport} disabled={!validCount} className="rounded-xl font-body">
                 <Upload className="h-4 w-4 mr-2" />
                 Importar {validCount} Colaboradores
               </Button>
