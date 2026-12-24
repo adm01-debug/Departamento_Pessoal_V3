@@ -1444,7 +1444,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'sm:grid-cols-5|max-w-\[1400px\]|emptySparkline' src/pages/DashboardPage.tsx | wc -l` dá 0 (hoje 8). `rg -n 'text-display' src/components/dashboard src/pages/DashboardPage.tsx | wc -l` dá 0 (hoje 3). `rg -n 'hover:shadow-glow|Ver todas' src/components/dashboard/ProximasAtividadesCard.tsx | wc -l` dá 0 (hoje 2). Em 1366x768: 4 indicadores na largura toda, 8 ações em 2 linhas de 4, competência sem caixa e nota de saúde uma única vez. Em 1920 o conteúdo usa a mesma largura das outras telas. Em 375 os indicadores ficam em 1 coluna.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E010, E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E085 — Mostrar mais pessoas por tela e ações sempre visíveis em Colaboradores
 
