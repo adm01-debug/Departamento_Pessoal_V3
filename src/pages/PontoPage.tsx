@@ -540,25 +540,15 @@ export default function PontoPage() {
           </div>
         }
       >
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-6 bg-primary/5 border border-primary/20 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4"
-        >
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary/20 rounded-xl text-primary">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">
-                Ambiente Certificado MTP 671/21
-              </p>
-              <p className="text-[10px] text-muted-foreground">
-                Integridade de dados garantida por criptografia de ponta a ponta e auditoria em tempo real.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
+        {/* Aviso em uma linha: como caixa de 70px ele era a primeira coisa que
+            quem abre a tela para bater o ponto via. Sem fundo, borda nem padding. */}
+        <div className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <p>ambiente certificado MTP 671/21</p>
+          <p className="hidden md:inline">
+            — integridade de dados garantida por criptografia de ponta a ponta e auditoria em tempo real.
+          </p>
+          <div className="hidden items-center gap-2 md:flex">
             <Badge
               variant="outline"
               className="text-[9px] font-bold bg-success/10 text-success border-success/30 px-2 py-1"
@@ -569,7 +559,7 @@ export default function PontoPage() {
               BIOMETRIA ATIVA
             </Badge>
           </div>
-        </motion.div>
+        </div>
 
         {carregandoPonto ? (
           <div className="space-y-4" data-testid="ponto-carregando" aria-busy="true">
@@ -613,10 +603,15 @@ export default function PontoPage() {
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="meu-ponto" className="space-y-6">
+            <TabsContent value="meu-ponto" className="data-[state=active]:flex flex-col gap-6">
               {/* Indicadores pessoais dos últimos 7 dias (pontualidade, média
                 diária, saldo da semana, dias com registro). */}
-              <PontoIndicadoresKpi registrosSemana={registrosSemana} />
+              {/* No celular os indicadores descem: quem abre a tela quer o
+                relógio e os botões de batida. Não recebem foco, então a ordem
+                do teclado continua a mesma. */}
+              <div className="order-last lg:order-none">
+                <PontoIndicadoresKpi registrosSemana={registrosSemana} />
+              </div>
               <div className="grid gap-6 lg:grid-cols-3">
                 <PontoClockRegister
                   time={time}
@@ -669,15 +664,11 @@ export default function PontoPage() {
                   onAcompanhar={irParaGestao}
                 />
               </div>
-              <div className="mt-6">
-                <PontoStreakCard colaboradorId={colaboradorId} />
-              </div>
+              <PontoStreakCard colaboradorId={colaboradorId} />
               {/* Horas trabalhadas nos ultimos 7 dias dia a dia: o card ja existia
                   com testes, mas nenhuma tela o usava. Le `registrosSemana` da
                   propria pagina e "Ver relatorio" leva para a aba de gestao. */}
-              <div className="mt-6">
-                <PontoHorasSemanaCard registrosSemana={registrosSemana} onVerRelatorio={irParaGestao} />
-              </div>
+              <PontoHorasSemanaCard registrosSemana={registrosSemana} onVerRelatorio={irParaGestao} />
               <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
 
