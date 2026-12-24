@@ -183,10 +183,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
       }}
     >
       <DialogTrigger asChild>
-        <Button
-          size="sm"
-          className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body"
-        >
+        <Button size="sm" className="rounded-xl gap-1.5 hover:opacity-90 shadow-lg font-body">
           <Calculator className="h-4 w-4" />
           Assistente de Cálculo
         </Button>

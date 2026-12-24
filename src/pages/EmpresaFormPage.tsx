@@ -125,7 +125,7 @@ export default function EmpresaFormPage() {
             </Button>
             <Button
               size="sm"
-              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow shadow-glow"
+              className="rounded-xl shadow-glow"
               onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending}
             >

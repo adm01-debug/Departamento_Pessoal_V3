@@ -164,7 +164,7 @@ export default function ContabilidadePage() {
               <Button
                 onClick={gerarLancamentos}
                 disabled={processing || !selectedFolha}
-                className="rounded-xl gap-2 bg-gradient-to-r from-primary to-primary-glow font-body shadow-lg hover:opacity-90"
+                className="rounded-xl gap-2 font-body shadow-lg hover:opacity-90"
               >
                 {processing ? (
                   <Loader2 className="h-4 w-4 animate-spin text-primary-foreground" />
