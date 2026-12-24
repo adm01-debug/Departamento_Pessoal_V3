@@ -75,7 +75,7 @@ export function CampanhaDetalhesDialog({ linha, pagamentos, onClose, onVerPagame
         <>
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
-              <DialogTitle className="flex flex-wrap items-center gap-2">
+              <DialogTitle className="flex flex-wrap items-center gap-2 text-base">
                 {linha.campanha.nome}
                 <span
                   className={cn(

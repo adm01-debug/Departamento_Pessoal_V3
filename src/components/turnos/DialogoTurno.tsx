@@ -136,12 +136,12 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
         onOpenChange(valor);
       }}
       blocks={BLOCOS_CASCATA}
-      className="sm:max-w-[520px]"
+      className="rounded-none sm:max-w-[520px] sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-heading">
             <Clock className="h-4 w-4 text-primary" aria-hidden />
             {turno ? 'Editar turno' : 'Novo turno'}
           </DialogTitle>

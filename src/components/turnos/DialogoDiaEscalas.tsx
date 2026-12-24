@@ -88,12 +88,12 @@ export function DialogoDiaEscalas({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      className="sm:max-w-[560px] sm:"
+      className="sm:max-w-[560px] sm:rounded-2xl"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle>Escalas do dia — {rotuloDataCompleta(conteudo.data)}</DialogTitle>
+          <DialogTitle className="text-heading">Escalas do dia — {rotuloDataCompleta(conteudo.data)}</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {rotuloDiaSemanaCompleto(conteudo.data)}, {rotuloDataCompleta(conteudo.data)} · {total}{' '}
             {total === 1 ? 'escala' : 'escalas'}

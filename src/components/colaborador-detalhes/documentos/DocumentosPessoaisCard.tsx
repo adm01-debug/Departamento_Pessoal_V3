@@ -203,7 +203,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
           </Button>
         </div>
 
-        <CascadeDialogFrame
+        <AnimatedCascadeDialog
           open={open}
           onOpenChange={setOpen}
           title="Novo Documento Pessoal"

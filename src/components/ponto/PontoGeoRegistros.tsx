@@ -210,7 +210,7 @@ export function PontoGeoRegistros({
       >
         <motion.div variants={cascadeItemVariants}>
           <DialogHeader>
-            <DialogTitle>Registros do período</DialogTitle>
+            <DialogTitle className="text-base font-display">Registros do período</DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
               {rotuloPeriodo} · {todos.length}{' '}
               {todos.length === 1 ? 'registro geolocalizado' : 'registros geolocalizados'}

@@ -98,7 +98,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
           </div>
         </div>
 
-        <CascadeDialogFrame
+        <AnimatedCascadeDialog
           open={formOpen}
           onOpenChange={setFormOpen}
           title="Nova Anotação"

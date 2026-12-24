@@ -131,9 +131,9 @@ export function SolicitacaoDetalhesDialog({
       onOpenChange={onOpenChange}
       blocks={mostrarDecisao ? BLOCOS_CASCATA_COM_DECISAO : BLOCOS_CASCATA}
       // Geometria da janela PRESERVADA sobre a casca compartilhada: o raio
-      // (`` no mobile, `sm:` daí para cima), a largura
+      // (`rounded-none` no mobile, `sm:rounded-lg` daí para cima), a largura
       // (`sm:max-w-[560px]`) e a cor da borda são os do antigo `DialogContent`.
-      className="border-border sm:max-w-[560px] sm:"
+      className="border-border sm:max-w-[560px] sm:rounded-lg"
       // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro.
       contentClassName="grid gap-3 p-5"
     >

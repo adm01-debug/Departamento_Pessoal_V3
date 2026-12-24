@@ -425,14 +425,14 @@ export function ESocialEventDetailsDialog({
         if (!o) onClose();
       }}
     >
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated ">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated">
         <DialogHeader className="p-6 pb-2">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 bg-primary/10 rounded-xl">
               <FileCheck className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <DialogTitle>
+              <DialogTitle className="font-display text-xl">
                 {selectedEvento?.tipo_evento} - Detalhes da Transmissão
               </DialogTitle>
               <DialogDescription className="font-body">Histórico de envio e retorno do eSocial</DialogDescription>

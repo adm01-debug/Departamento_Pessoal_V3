@@ -344,7 +344,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       </DialogTrigger>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 font-display">
             <Landmark className="h-5 w-5 text-primary" />
             Pagamento de Salários (CNAB/PIX)
           </DialogTitle>

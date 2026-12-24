@@ -197,7 +197,7 @@ export function NovaAdmissaoDialog({
             </DialogPrimitive.Overlay>
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] overflow-hidden rounded-2xl border bg-background shadow-elevated"
+                className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] overflow-hidden border bg-background shadow-lg sm:rounded-lg"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -208,14 +208,14 @@ export function NovaAdmissaoDialog({
                     sequência (e somem de trás para frente). Carrega o `grid gap-3
                     p-5` que antes vivia no `DialogContent` — layout idêntico. */}
                 <motion.div
-                  className="grid max-h-[90dvh] gap-4 overflow-y-auto [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem] p-[var(--espaco-janela)]"
+                  className="grid max-h-[90vh] gap-3 overflow-y-auto p-5"
                   variants={cascadeContainerVariants}
                   initial="closed"
                   animate="open"
                   exit="closed"
                 >
                   <MotionDialogHeader variants={cascadeItemVariants}>
-                    <DialogTitle>{editando ? 'Editar Admissão' : 'Nova Admissão'}</DialogTitle>
+                    <DialogTitle className="font-display">{editando ? 'Editar Admissão' : 'Nova Admissão'}</DialogTitle>
                   </MotionDialogHeader>
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <motion.div variants={cascadeItemVariants} className="space-y-4">

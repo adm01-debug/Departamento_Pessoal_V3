@@ -97,7 +97,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
         if (!aberto) onClose();
       }}
       blocks={BLOCOS_CASCATA}
-      className="flex max-h-[90dvh] w-[calc(100vw-1.25rem)] max-w-[940px] flex-col border-border/40 bg-card shadow-2xl"
+      className="flex max-h-[90dvh] w-[calc(100vw-1.25rem)] max-w-[940px] flex-col rounded-3xl border-border/40 bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       {exibida && (
@@ -118,7 +118,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   {iniciaisDoNome(nome)}
                 </span>
                 <div className="min-w-0">
-                  <DialogPrimitive.Title className="truncate text-foreground">
+                  <DialogPrimitive.Title className="truncate font-display text-[17px] font-semibold leading-tight tracking-tight text-foreground">
                     {nome}
                   </DialogPrimitive.Title>
                   <DialogPrimitive.Description className="sr-only">

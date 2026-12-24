@@ -41,7 +41,7 @@ export function NotificationsDialog({
         <DialogHeader className="p-6 pb-4 border-b border-border/10">
           <div className="flex items-center justify-between">
             <div>
-              <DialogTitle>Central de Notificações</DialogTitle>
+              <DialogTitle className="text-xl font-display font-bold">Central de Notificações</DialogTitle>
               <DialogDescription>Histórico de aprovações e ações do sistema.</DialogDescription>
             </div>
             <Button variant="ghost" size="sm" onClick={onMarkAllRead} className="text-xs">

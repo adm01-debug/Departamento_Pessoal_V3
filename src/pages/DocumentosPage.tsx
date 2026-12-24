@@ -477,13 +477,13 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForOcr(null);
           }}
         >
-          <DialogContent className="max-w-md ">
+          <DialogContent className="max-w-md">
             <DialogHeader>
               <div className="flex items-center gap-2 mb-2">
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
                   <Sparkles className="h-5 w-5" />
                 </div>
-                <DialogTitle>Análise de Documento (IA)</DialogTitle>
+                <DialogTitle className="font-display">Análise de Documento (IA)</DialogTitle>
               </div>
               <DialogDescription>
                 Processando o arquivo <span className="font-semibold">{selectedDocForOcr?.nome || 'documento'}</span>{' '}
@@ -556,9 +556,9 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForTimeline(null);
           }}
         >
-          <DialogContent className="max-w-md ">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>Histórico do Documento</DialogTitle>
+              <DialogTitle className="font-display">Histórico do Documento</DialogTitle>
             </DialogHeader>
             {selectedDocForTimeline && <DocumentoTimeline documentoId={selectedDocForTimeline.id} />}
             <DialogFooter>
@@ -578,9 +578,9 @@ export default function DocumentosPage() {
 
         {/* Upload Dialog */}
         <Dialog open={showUpload} onOpenChange={setShowUpload}>
-          <DialogContent className="">
+          <DialogContent className="rounded-2xl">
             <DialogHeader>
-              <DialogTitle>Enviar Documento</DialogTitle>
+              <DialogTitle className="font-display">Enviar Documento</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">

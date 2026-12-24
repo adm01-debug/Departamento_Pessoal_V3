@@ -115,9 +115,9 @@ export function GerarDctfWebDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className=" max-w-2xl">
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Gerar DCTFWeb</DialogTitle>
+          <DialogTitle className="font-display">Gerar DCTFWeb</DialogTitle>
           <DialogDescription>
             Declaração da competência {competencia}. Os valores vão em centavos inteiros para a função; a competência
             não pode ser futura nem anterior a 60 meses.

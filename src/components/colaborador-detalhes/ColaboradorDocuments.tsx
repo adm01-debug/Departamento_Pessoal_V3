@@ -149,9 +149,9 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
               <Plus className="h-4 w-4 mr-2" /> Novo Documento
             </Button>
           </DialogTrigger>
-          <DialogContent className=" max-w-md">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>Adicionar Novo Documento</DialogTitle>
+              <DialogTitle className="font-display">Adicionar Novo Documento</DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">

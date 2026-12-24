@@ -103,7 +103,7 @@ export function ExameFormDialog({
       )}
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{title ?? 'Registrar Exame Ocupacional'}</DialogTitle>
+          <DialogTitle className="font-display">{title ?? 'Registrar Exame Ocupacional'}</DialogTitle>
         </DialogHeader>
         <div className="space-y-3">
           <div>

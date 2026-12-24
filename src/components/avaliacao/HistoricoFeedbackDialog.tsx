@@ -90,7 +90,7 @@ export function HistoricoFeedbackDialog({
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={6}
-      className="max-w-2xl border-border rounded-none sm:rounded-lg"
+      className="max-w-2xl border-border sm:rounded-lg"
       contentClassName="max-h-[86vh] overflow-y-auto p-5 space-y-4"
     >
       <motion.div variants={cascadeItemVariants}>

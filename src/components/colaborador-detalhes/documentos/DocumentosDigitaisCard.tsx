@@ -178,7 +178,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
           </Button>
         </div>
 
-        <CascadeDialogFrame
+        <AnimatedCascadeDialog
           open={open}
           onOpenChange={setOpen}
           title="Adicionar Novo Documento"

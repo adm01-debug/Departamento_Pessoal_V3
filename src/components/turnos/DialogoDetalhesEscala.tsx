@@ -95,12 +95,12 @@ export function DialogoDetalhesEscala({
         onOpenChange(valor);
       }}
       blocks={BLOCOS_CASCATA}
-      className="sm:max-w-[520px]"
+      className="rounded-none sm:max-w-[520px] sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle>Detalhes da escala</DialogTitle>
+          <DialogTitle className="text-heading">Detalhes da escala</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {rotuloDiaSemanaCompleto(conteudo.data)}, {rotuloDataCompleta(conteudo.data)}
           </DialogDescription>

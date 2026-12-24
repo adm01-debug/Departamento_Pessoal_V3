@@ -67,14 +67,14 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
   };
 
   return (
-    <CascadeDialogFrame open={!!certificado} onOpenChange={onOpenChange} blocks={6} className="max-w-[560px]">
+    <TreinamentosCascadeDialog open={!!certificado} onOpenChange={onOpenChange} blocks={6} className="max-w-[560px]">
       <TreinamentosCascadeItem>
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-1.5">
             <CertificadoStatusBadge situacao={exibido.situacao} />
             <span className="text-[10px] text-muted-foreground">Prévia informativa</span>
           </div>
-          <DialogTitle className="mt-1 pr-6 text-left leading-snug">Prévia do certificado</DialogTitle>
+          <DialogTitle className="mt-1 pr-6 text-left text-base leading-snug">Prévia do certificado</DialogTitle>
           <DialogDescription className="text-left text-xs leading-relaxed">{exibido.cursoNome}</DialogDescription>
         </DialogHeader>
       </TreinamentosCascadeItem>

@@ -47,7 +47,7 @@ const TIPO_TONE: Record<string, 'success' | 'warning' | 'destructive' | 'info'> 
  * que cada categoria (`tipo`) significa e por que ela existe. */
 export function AnotacoesInternasDialog({ open, onOpenChange, anotacoes }: AnotacoesInternasDialogProps) {
   return (
-    <CascadeDialogFrame
+    <AnimatedCascadeDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Anotações Internas"
@@ -58,7 +58,7 @@ export function AnotacoesInternasDialog({ open, onOpenChange, anotacoes }: Anota
         const tipo = a.tipo ?? '';
         const tone = TIPO_TONE[tipo] ?? 'info';
         return (
-          <div key={a.id} className="border border-border/30 p-3.5 space-y-2">
+          <div key={a.id} className="rounded-xl border border-border/30 p-3.5 space-y-2">
             <div className="flex items-center gap-2.5">
               <span className="text-sm font-semibold flex-1 min-w-0 truncate">{a.titulo}</span>
               <Badge variant={tone} size="sm" className="shrink-0">

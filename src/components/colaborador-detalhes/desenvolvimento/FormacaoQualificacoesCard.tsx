@@ -69,7 +69,7 @@ function AdicionarFormacaoDialog({
   };
 
   return (
-    <CascadeDialogFrame
+    <AnimatedCascadeDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Adicionar Formação"
@@ -297,7 +297,7 @@ export function FormacaoQualificacoesCard({
         )}
       </CardContent>
 
-      <CascadeDialogFrame   
+      <AnimatedCascadeDialog
         open={editDialogOpen}
         onOpenChange={setEditDialogOpen}
         title="Formação Acadêmica"

@@ -409,7 +409,7 @@ interface AcoesPrioritariasDialogProps {
  */
 export function AcoesPrioritariasDialog({ open, onOpenChange, itens }: AcoesPrioritariasDialogProps) {
   return (
-    <CascadeDialogFrame
+    <AnimatedCascadeDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Ações Prioritárias"
@@ -442,7 +442,7 @@ export function ProximasAdmissoesDialog({
   admissoes: AdmissaoDetalhe[];
 }) {
   return (
-    <CascadeDialogFrame   
+    <AnimatedCascadeDialog
       open={open}
       onOpenChange={onOpenChange}
       title="Próximas Admissões"
