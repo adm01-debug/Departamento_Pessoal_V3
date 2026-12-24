@@ -472,7 +472,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       <Button
                         onClick={() => saveDados.mutate()}
                         disabled={saveDados.isPending || !formData.nome_completo || !formData.cpf}
+
                         className="px-10 rounded-2xl text-lg font-bold shadow-glow"
+
                       >
                         {saveDados.isPending ? <Loader2 className="w-5 h-5 animate-spin mr-2" /> : null}
                         Próxima Etapa <ArrowRight className="w-5 h-5 ml-2" />
@@ -602,14 +604,18 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       })}
                     </div>
 
+
                     <div className="flex justify-between pt-6 border-t border-border">
                       <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">
+
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
                         onClick={() => markDocsUploaded.mutate()}
                         disabled={markDocsUploaded.isPending}
+
                         className="px-10 rounded-2xl text-lg font-bold shadow-glow"
+
                       >
                         Tudo Pronto <ArrowRight className="w-5 h-5 ml-2" />
                       </Button>
@@ -656,15 +662,19 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
                     </div>
 
+
                     <div className="flex justify-between pt-6 border-t border-border">
                       <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">
+
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
                         onClick={() => signContract.mutate()}
                         disabled={signContract.isPending || !signature}
                         className={cn(
+
                           ' px-10 rounded-2xl text-lg font-bold transition-all',
+
                           signature
                             ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
                             : 'bg-muted text-muted-foreground'
