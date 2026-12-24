@@ -411,10 +411,12 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   <StatusBadge status={d.status} />
                   <TipoBadge tipo={d.tipo} />
                 </div>
+
                 <SheetTitle className="truncate font-display text-base leading-tight text-foreground">
                   {nome}
                 </SheetTitle>
                 <p className="mt-1 flex items-center gap-1.5 truncate text-caption text-muted-foreground">
+
                   <Briefcase className="h-3 w-3 shrink-0" />
                   <span className="truncate">{cargo}</span>
                   <span className="shrink-0 text-border">•</span>

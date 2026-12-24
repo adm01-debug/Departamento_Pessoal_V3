@@ -135,7 +135,7 @@ export function CalendarioTurmasDialog({
               <CalendarDays className="h-4 w-4" aria-hidden />
             </span>
             <div className="min-w-0">
-              <DialogTitle className="text-left text-base leading-tight">Calendário de turmas</DialogTitle>
+              <DialogTitle className="text-left leading-tight">Calendário de turmas</DialogTitle>
               <DialogDescription className="text-left text-xs leading-relaxed">
                 Visão mensal das turmas do painel, respeitando os filtros ativos. Clique em uma turma para abrir os
                 detalhes.

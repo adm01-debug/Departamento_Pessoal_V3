@@ -62,12 +62,12 @@ export function DialogoConflitos({
       onOpenChange={fechar}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      className="rounded-none sm:max-w-[600px] sm:rounded-lg"
+      className="sm:max-w-[600px] sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-heading">
+          <DialogTitle className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-destructive-vivid" aria-hidden />
             Conflitos de escala
           </DialogTitle>
