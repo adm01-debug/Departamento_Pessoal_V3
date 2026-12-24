@@ -308,7 +308,7 @@ export function HistoricoSolicitacoes({
                 >
                   Histórico de solicitações
                 </h2>
-                <p className="mt-[2px] text-[11px] leading-snug text-muted-foreground">
+                <p className="mt-[2px] text-caption leading-snug text-muted-foreground">
                   Consulte todas as solicitações e seus status.
                 </p>
               </div>
@@ -321,7 +321,7 @@ export function HistoricoSolicitacoes({
                 único nó de texto (o leitor de tela lê "20 registros" inteiro).
               */}
             <p
-              className="shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground"
+              className="shrink-0 text-body text-numeric font-medium tabular-nums text-muted-foreground"
               aria-live="polite"
               title="Recorte atual da tabela e total de registros do período"
             >
@@ -422,7 +422,7 @@ export function HistoricoSolicitacoes({
           </div>
 
           {isLoading ? (
-            <p className="px-[15px] py-8 text-center text-[11px] text-muted-foreground">Carregando solicitações…</p>
+            <p className="px-[15px] py-8 text-center text-caption text-muted-foreground">Carregando solicitações…</p>
           ) : filtradas.length === 0 ? (
             solicitacoes.length === 0 ? (
               <EmptyList entityName="registro de hora extra" onCreate={onNova} />
@@ -460,16 +460,13 @@ export function HistoricoSolicitacoes({
                       >
                         <TableCell className={CLASSE_CELULA}>
                           <div className="flex min-w-0 items-center gap-[8px]">
-                            <UserAvatar name={nome} size="sm" className="h-[26px] w-[26px] shrink-0 text-[10px]" />
+                            <UserAvatar name={nome} size="sm" className="h-[26px] w-[26px] shrink-0 text-caption" />
                             <div className="min-w-0">
-                              <p
-                                className="truncate text-[11px] font-semibold leading-tight text-foreground"
-                                title={nome}
-                              >
+                              <p className="truncate text-caption leading-tight text-foreground" title={nome}>
                                 {nome}
                               </p>
                               <p
-                                className="mt-[2px] truncate text-[10px] leading-tight text-muted-foreground"
+                                className="mt-[2px] truncate text-caption leading-tight text-muted-foreground"
                                 title={departamentoDoItem}
                               >
                                 {departamentoDoItem}
@@ -480,13 +477,16 @@ export function HistoricoSolicitacoes({
                         <TableCell
                           className={cn(
                             CLASSE_CELULA,
-                            'whitespace-nowrap text-[11px] tabular-nums text-muted-foreground'
+                            'whitespace-nowrap text-body text-numeric tabular-nums text-muted-foreground'
                           )}
                         >
                           {dataDaSolicitacao(s)}
                         </TableCell>
                         <TableCell
-                          className={cn(CLASSE_CELULA, 'whitespace-nowrap text-[11px] tabular-nums text-foreground')}
+                          className={cn(
+                            CLASSE_CELULA,
+                            'whitespace-nowrap text-body text-numeric tabular-nums text-foreground'
+                          )}
                         >
                           {dataDaRealizacao(s)}
                         </TableCell>
@@ -510,7 +510,7 @@ export function HistoricoSolicitacoes({
                           <Badge
                             variant="outline"
                             size="sm"
-                            className={cn('h-[21px] px-[10px] text-[10px]', seloStatus(s.status))}
+                            className={cn('px-[10px] text-badge', seloStatus(s.status))}
                           >
                             {rotuloStatus(s.status)}
                           </Badge>
