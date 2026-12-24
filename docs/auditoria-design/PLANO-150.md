@@ -1600,7 +1600,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'text-5xl|repeat: Infinity|h-\[1.9rem\]' src/components/ponto/PontoClockRegister.tsx src/components/ponto/PontoStreakCard.tsx src/components/ponto/PontoUltimasBatidasCard.tsx | wc -l` dá 2, só as animações das linhas 374 e 449 do relógio (hoje 6). `rg -c 'mb-6 bg-primary/5' src/pages/PontoPage.tsx` não acha nada (hoje 1). Em 1366x768, em /ponto: abas até y=210 (hoje 256), as três colunas terminam na mesma linha e as linhas da tabela de batidas medem de 44 a 49px. Em 375x812, o relógio e os 4 botões aparecem com até 100px de rolagem e os indicadores vêm depois.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E065, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E092 — Fazer as abas Registros e Ajustes do Ponto abrirem o conteúdo que o nome promete
 

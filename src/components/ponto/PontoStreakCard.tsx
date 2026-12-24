@@ -88,14 +88,11 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
             <Progress value={stats.xp} className="h-1.5 mb-6" />
 
             <div className="text-center relative">
-              <motion.div
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="absolute -top-4 -right-2 opacity-20"
-              >
+              {/* Chama parada: a animação em `repeat: Infinity` nunca terminava. */}
+              <div className="absolute -top-4 -right-2 opacity-20" aria-hidden="true">
                 <Flame className="h-12 w-12 text-warning fill-warning" />
-              </motion.div>
-              <p className="text-5xl font-display font-bold text-warning">{stats.currentStreak}</p>
+              </div>
+              <p className="text-data font-display font-bold text-warning">{stats.currentStreak}</p>
               <p className="text-sm text-muted-foreground font-body mt-1">dias consecutivos</p>
             </div>
 
