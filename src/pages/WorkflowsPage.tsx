@@ -230,7 +230,9 @@ export default function WorkflowsPage() {
             </TabsList>
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
+
                 <Button className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body sm:w-auto">
+
                   <Plus className="mr-2 h-4 w-4" />
                   Novo Workflow
                 </Button>
@@ -341,7 +343,7 @@ export default function WorkflowsPage() {
                     />
                   </div>
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                    className="w-full rounded-xl font-body"
                     onClick={() => criar.mutate()}
                     disabled={!form.nome || criar.isPending}
                   >
@@ -713,7 +715,7 @@ export default function WorkflowsPage() {
               </Button>
               {selectedExec?.status === 'pendente' && (
                 <Button
-                  className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                  className="rounded-xl font-body"
                   onClick={() => {
                     aprovar.mutate(selectedExec.id!);
                     setShowLog(false);
