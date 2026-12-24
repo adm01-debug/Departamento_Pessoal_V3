@@ -1,6 +1,7 @@
 import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
+import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
 import { cn } from '@/lib/utils';
 
 const Dialog = DialogPrimitive.Root;
@@ -16,22 +17,10 @@ const DialogOverlay = React.forwardRef<
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
-/** Faixas de largura de janela. Ver os tokens `--container-modal-*` em `index.css`. */
-export type DialogSize = 'sm' | 'md' | 'lg' | 'xl';
-
-export const LARGURA_JANELA: Record<DialogSize, string> = {
-  sm: 'max-w-[460px]',
-  md: 'max-w-modal-md',
-  lg: 'max-w-modal-lg',
-  xl: 'max-w-modal-xl',
-};
-
-export interface DialogContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
-  /** Faixa de largura. Omitido = `sm` (460 px), a janela compacta. */
-  size?: DialogSize;
-}
-
-const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, DialogContentProps>(
+const DialogContent = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { size?: DialogSize }
+>(
   ({ className, children, size = 'sm', ...props }, ref) => (
     <DialogPortal>
       <DialogOverlay />

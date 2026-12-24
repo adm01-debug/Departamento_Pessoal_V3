@@ -2,7 +2,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import { CascadeDialogFrame } from './cascade-dialog';
-import type { DialogSize } from './dialog';
+import type { DialogSize } from '@/lib/larguraJanela';
 import { cascadeItemVariants, type PerfilSaidaCascata } from './cascade-motion';
 
 export interface AnimatedCascadeDialogProps {

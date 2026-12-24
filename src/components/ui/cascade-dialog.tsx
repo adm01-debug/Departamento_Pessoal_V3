@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { type DialogSize, LARGURA_JANELA } from './dialog';
+import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
 import {
   CASCADE_SAIDA_PADRAO,
   cascadeContainerVariantsPara,
