@@ -309,11 +309,11 @@ export default function ColaboradorDetalhesPage() {
                   <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Admissão</p>
+                  <p className="text-overline st text-muted-foreground">Admissão</p>
                   <p className="font-display font-semibold">{colaborador.data_admissao}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Salário Atual</p>
+                  <p className="text-overline st text-muted-foreground">Salário Atual</p>
                   <p className="font-display font-semibold text-primary">
                     {Number(colaborador.salario_base).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                   </p>
@@ -480,17 +480,27 @@ export default function ColaboradorDetalhesPage() {
                                 {e.badge.label}
                               </Badge>
                             </div>
-                          ))}
-                          <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
-                            {eventosDetalhados.length > 3
-                              ? `Ver todos os ${eventosDetalhados.length} eventos`
-                              : 'Ver detalhes'}
-                          </Button>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-bold truncate">{e.titulo}</p>
+                              <p className="text-caption text-muted-foreground">
+                                {e.dataFormatada}
+                                {e.quandoLabel ? ` · ${e.quandoLabel}` : ''}
+                              </p>
+                            </div>
+                            <Badge variant={e.badge.tone} size="sm" className="shrink-0">
+                              {e.badge.label}
+                            </Badge>
+                          </div>
+                        ))}
+                        <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
+                          {eventosDetalhados.length > 3
+                            ? `Ver todos os ${eventosDetalhados.length} eventos`
+                            : 'Ver detalhes'}
+                        </Button>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
               </div>
             )}
           </TabsContent>
