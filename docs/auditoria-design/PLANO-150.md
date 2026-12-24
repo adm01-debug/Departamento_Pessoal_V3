@@ -1307,7 +1307,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -U --count-matches --no-filename '<Button\b(?:[^>]|=>)_?from-primary[^ ]_ to-primary' src -g '*.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' → nenhuma linha (hoje soma 45 em 27 arquivos). Em 1366x768, nos temas claro e escuro, o botão principal de /esocial, /ferias, /lgpd e /backup tem cor lisa igual ao de /cargos, com texto escuro. Nenhum botão muda de tamanho ou de lugar.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E077 — Voltar ao limão os botões de ação pintados com cor de módulo
 

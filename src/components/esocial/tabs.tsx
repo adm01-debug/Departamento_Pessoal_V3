@@ -317,11 +317,7 @@ export function ESocialConfigTab({
                   <Input name="subject" placeholder="Nome para o certificado" required id={idCampo6} />
                 </div>
                 <p className="text-xs text-muted-foreground">Emissor e validade são lidos direto do arquivo enviado.</p>
-                <Button
-                  type="submit"
-                  disabled={Boolean(enviandoCertificado)}
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
-                >
+                <Button type="submit" disabled={Boolean(enviandoCertificado)} className="w-full rounded-xl ">
                   {enviandoCertificado && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   {enviandoCertificado ? 'Enviando certificado…' : 'Salvar Certificado'}
                 </Button>

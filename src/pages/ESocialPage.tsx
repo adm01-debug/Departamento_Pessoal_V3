@@ -259,16 +259,12 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
               size="sm"
-              className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
+              className="rounded-xl gap-1.5 "
               disabled={isSending || enviandoLote || !empresaAtual}
               onClick={() => {
                 if (empresaAtual?.id) {
@@ -362,10 +358,10 @@ export default function ESocialPage() {
               <TabsContent value="eventos" className="space-y-6">
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
                   <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
-                    <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
+                    <div className="h-[2px] " />
                     <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
+                        <div className="p-1.5 rounded-lg ">
                           <FileCheck className="h-4 w-4 text-primary-foreground" />
                         </div>
                         <CardTitle className="font-display">Eventos eSocial</CardTitle>
@@ -388,7 +384,7 @@ export default function ESocialPage() {
                               </Badge>
                               <Button
                                 size="sm"
-                                className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
+                                className="rounded-xl gap-1.5 "
                                 onClick={handleEnviarLote}
                                 disabled={isSending || enviandoLote}
                               >
@@ -515,10 +511,7 @@ export default function ESocialPage() {
                         </Dialog>
                         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                           <DialogTrigger asChild>
-                            <Button
-                              size="sm"
-                              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 text-primary-foreground font-body"
-                            >
+                            <Button size="sm" className="rounded-xl hover:opacity-90 text-primary-foreground font-body">
                               <Plus className="h-4 w-4 mr-1" /> Novo Evento
                             </Button>
                           </DialogTrigger>
@@ -542,7 +535,7 @@ export default function ESocialPage() {
                               <Button
                                 onClick={handleCriar}
                                 disabled={!novoTipo || !empresaAtual?.id}
-                                className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground"
+                                className="w-full rounded-xl text-primary-foreground"
                               >
                                 Criar Evento
                               </Button>
@@ -711,7 +704,7 @@ export default function ESocialPage() {
                                       size="sm"
                                       disabled={isSending || enviandoLote}
                                       onClick={() => enviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
-                                      className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 text-primary-foreground font-body h-8"
+                                      className="rounded-xl hover:opacity-90 text-primary-foreground font-body h-8"
                                     >
                                       {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />
@@ -751,7 +744,7 @@ export default function ESocialPage() {
 
               <TabsContent value="timeline">
                 <Card className="border border-border/30 rounded-2xl overflow-hidden">
-                  <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
+                  <div className="h-[2px] " />
                   <CardHeader>
                     <CardTitle className="font-display flex items-center gap-2">
                       <History className="h-5 w-5 text-primary" /> Histórico de Eventos & Transmissões
