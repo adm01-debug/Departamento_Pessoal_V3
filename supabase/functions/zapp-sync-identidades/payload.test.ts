@@ -35,8 +35,12 @@ Deno.test('e-mail corporativo tem precedencia sobre o pessoal', () => {
 });
 
 Deno.test('colaborador desligado vai como active=false e nada e apagado', () => {
-  assertEquals(montarEspelho({ ...base, desligado: true })?.active, false);
-  assertEquals(montarEspelho({ ...base, situacao: 'Desligado' })?.active, false);
+  assertEquals(montarEspelho({ ...base, status: 'desligado' })?.active, false);
+  assertEquals(montarEspelho({ ...base, status: 'ativo', data_desligamento: '2020-01-31' })?.active, false);
+  // ferias e afastado seguem ativos; desligamento com data futura (aviso previo) tambem.
+  assertEquals(montarEspelho({ ...base, status: 'ferias' })?.active, true);
+  assertEquals(montarEspelho({ ...base, status: 'afastado' })?.active, true);
+  assertEquals(montarEspelho({ ...base, status: 'ativo', data_desligamento: '2999-12-31' })?.active, true);
 });
 
 Deno.test('sem e-mail o colaborador fica fora do lote e e reportado', () => {
