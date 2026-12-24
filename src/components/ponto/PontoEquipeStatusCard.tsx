@@ -251,7 +251,7 @@ export function PontoEquipeStatusCard({
               </div>
 
               {onVerEquipe && (
- <Button variant="outline" size="sm" onClick={onVerEquipe}>
+                <Button variant="outline" size="sm" onClick={onVerEquipe}>
                   Ver equipe completa
                   <ArrowRight className="h-3 w-3" />
                 </Button>

@@ -177,7 +177,7 @@ export function VagasPainel({
           A consulta falhou, então não é possível afirmar quantas vagas existem. Verifique a conexão e tente novamente.
         </p>
         {onTentarNovamente ? (
- <Button type="button" variant="outline" onClick={onTentarNovamente} size="sm">
+          <Button type="button" variant="outline" onClick={onTentarNovamente} size="sm">
             Tentar novamente
           </Button>
         ) : null}
@@ -278,7 +278,7 @@ export function VagasPainel({
               : 'Ajuste os filtros para ver outras vagas.'}
           </p>
           {temFiltros ? (
- <Button type="button" variant="outline" onClick={limparFiltros} size="sm">
+            <Button type="button" variant="outline" onClick={limparFiltros} size="sm">
               Limpar filtros
             </Button>
           ) : null}

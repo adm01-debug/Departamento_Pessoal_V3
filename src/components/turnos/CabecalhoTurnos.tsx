@@ -86,13 +86,13 @@ export function CabecalhoTurnos({
               setas têm 35 px de alvo (h-7 w-7) dentro de um p-1, então o grupo
               inteiro fecha nos 45 px dos demais controles. */}
           <div className="flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-secondary/40 p-1">
- <Button variant="ghost" size="sm" onClick={onAnterior} aria-label="Período anterior">
+            <Button variant="ghost" size="sm" onClick={onAnterior} aria-label="Período anterior">
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </Button>
             <span className="px-1.5 text-[11px] font-medium tabular-nums whitespace-nowrap text-foreground/90">
               {rotuloPeriodo}
             </span>
- <Button variant="ghost" size="sm" onClick={onProximo} aria-label="Próximo período">
+            <Button variant="ghost" size="sm" onClick={onProximo} aria-label="Próximo período">
               <ChevronRight className="h-4 w-4" aria-hidden />
             </Button>
           </div>

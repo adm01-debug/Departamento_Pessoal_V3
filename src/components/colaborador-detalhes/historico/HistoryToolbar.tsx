@@ -72,7 +72,9 @@ export function HistoryToolbar({
 
         <Popover>
           <PopoverTrigger asChild>
- <Button variant="outline" size="sm">              <ListFilter className="h-3.5 w-3.5" /> Filtrar eventos
+            <Button variant="outline" size="sm">
+              {' '}
+              <ListFilter className="h-3.5 w-3.5" /> Filtrar eventos
               {filtersActive && (
                 <Badge variant="secondary" size="sm" className="ml-0.5 rounded-full px-1.5">
                   {activeTypes.size}
@@ -132,7 +134,7 @@ export function HistoryToolbar({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
- <Button variant="outline" size="icon-sm" aria-label="Registrar alteração">
+            <Button variant="outline" size="icon-sm" aria-label="Registrar alteração">
               <Plus className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>

@@ -291,7 +291,7 @@ export function CentralAjustesPainel({
           <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="min-w-0 flex-1 truncate text-xs font-semibold">Detalhes da Solicitação</p>
- <Button variant="ghost" size="sm" onClick={onFechar} aria-label="Fechar detalhes da solicitação">
+        <Button variant="ghost" size="sm" onClick={onFechar} aria-label="Fechar detalhes da solicitação">
           <X className="h-3.5 w-3.5" />
         </Button>
       </div>
@@ -464,7 +464,7 @@ export function CentralAjustesPainel({
           </p>
         )}
 
- <Button variant="ghost" size="sm" onClick={() => onVerCompleto(solicitacao)}>
+        <Button variant="ghost" size="sm" onClick={() => onVerCompleto(solicitacao)}>
           <FileText className="h-3.5 w-3.5" /> Detalhes completos
         </Button>
       </div>

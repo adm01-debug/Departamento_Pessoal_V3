@@ -70,10 +70,10 @@ export function DocumentoPreview({ documento, isOpen, onClose }: DocumentoPrevie
             </div>
           </div>
           <div className="flex items-center gap-2">
- <Button variant="ghost" size="sm" onClick={() => window.open(url, '_blank', 'noopener')}>
+            <Button variant="ghost" size="sm" onClick={() => window.open(url, '_blank', 'noopener')}>
               <ExternalLink className="h-3.5 w-3.5 mr-1.5" /> Abrir Original
             </Button>
- <Button variant="outline" aria-label="Fechar" size="icon-sm" onClick={onClose}>
+            <Button variant="outline" aria-label="Fechar" size="icon-sm" onClick={onClose}>
               <X className="h-4 w-4" />
             </Button>
           </div>

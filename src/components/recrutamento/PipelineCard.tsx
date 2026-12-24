@@ -107,7 +107,9 @@ function MenuAcoes({
       }}
     >
       <DropdownMenuTrigger asChild>
- <Button type="button" variant="ghost" aria-label={`Mais ações de ${nome}`} size="sm">          <MoreVertical className="h-4 w-4" />
+        <Button type="button" variant="ghost" aria-label={`Mais ações de ${nome}`} size="sm">
+          {' '}
+          <MoreVertical className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent

@@ -183,7 +183,7 @@ function MenuAcoes({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
- <Button variant="ghost" size="sm" aria-label={`Ações de ${colaborador.nome ?? 'colaborador'}`}>
+        <Button variant="ghost" size="sm" aria-label={`Ações de ${colaborador.nome ?? 'colaborador'}`}>
           <MoreVertical className="h-3.5 w-3.5" />
         </Button>
       </DropdownMenuTrigger>
@@ -408,7 +408,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
- <Button variant="outline" size="sm" onClick={() => acoes.onVerOnboarding(colaborador)}>
+          <Button variant="outline" size="sm" onClick={() => acoes.onVerOnboarding(colaborador)}>
             <Zap className="h-3.5 w-3.5" /> Ver onboarding
           </Button>
           <MenuAcoes colaborador={colaborador} acoes={acoes} temProxima={!!proxima} />
