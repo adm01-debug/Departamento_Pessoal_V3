@@ -1507,7 +1507,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'opacity-0 group-hover|hidden sm:flex' src/pages/FolhaPage.tsx | wc -l` dá 0 (hoje 2). Em 1366x768, em /folha, os ícones aparecem sem passar o mouse, a coluna se chama Ações e a linha mede até 49px (hoje 69). Em 375 o botão Exportar aparece e os valores do card alinham à direita, sem rolagem lateral.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** E072, E075, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E088 — Organizar as ações e a trilha do cálculo da folha
 
