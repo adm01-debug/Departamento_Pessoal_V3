@@ -180,11 +180,11 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   <span className="tabular-nums text-foreground/85">{telefone}</span>
                   {urlChamada && (
                     <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="h-6 gap-1 px-2 text-[11px]"
-                      onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
+ type="button"
+ variant="ghost"
+ size="sm"
+ className="h-6 gap-1 px-2 text-[11px]"
+ onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
                     >
                       <PhoneCall className="h-3 w-3" aria-hidden />
                       Ligar

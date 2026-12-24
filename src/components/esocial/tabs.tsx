@@ -232,10 +232,10 @@ export function ESocialConfigTab({
                     <Badge className="bg-primary text-primary-foreground">Padrão</Badge>
                   ) : (
                     <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-xs h-7 px-2 rounded-lg"
-                      onClick={() =>
+ variant="ghost"
+ size="sm"
+ className="text-xs h-7 px-2 rounded-lg"
+ onClick={() =>
                         empresaAtual?.id &&
                         salvarConfig({
                           empresa_id: empresaAtual.id,
@@ -249,12 +249,12 @@ export function ESocialConfigTab({
                   )}
                   {excluirCertificado && (
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Remover certificado ${c.subject ?? ''}`}
-                      className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive"
-                      disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
-                      onClick={() => excluirCertificado({ id: c.id })}
+ variant="ghost"
+ size="icon"
+ aria-label={`Remover certificado ${c.subject ?? ''}`}
+ className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive"
+ disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
+ onClick={() => excluirCertificado({ id: c.id })}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -510,11 +510,11 @@ export function ESocialEventDetailsDialog({
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
                 </pre>
                 <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Copiar"
-                  className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
-                  onClick={() => {
+ variant="ghost"
+ size="icon"
+ aria-label="Copiar"
+ className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
+ onClick={() => {
                     void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
                     toast.success('JSON copiado');
                   }}

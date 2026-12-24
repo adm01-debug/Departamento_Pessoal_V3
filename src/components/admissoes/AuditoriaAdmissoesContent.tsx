@@ -379,13 +379,13 @@ function BotaoAcao({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
-          variant="ghost"
-          size="icon"
-          aria-label={label}
-          disabled={disabled}
-          onClick={onClick}
-          className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
-        >
+ variant="ghost"
+ size="icon"
+ aria-label={label}
+ disabled={disabled}
+ onClick={onClick}
+ className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+>
           <Icon className="h-3.5 w-3.5" />
         </Button>
       </TooltipTrigger>
@@ -1129,11 +1129,11 @@ export default function AuditoriaAdmissoesContent() {
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
                                 <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  aria-label="Mais ações"
-                                  className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
-                                >
+ variant="ghost"
+ size="icon"
+ aria-label="Mais ações"
+ className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+>
                                   <MoreVertical className="h-3.5 w-3.5" />
                                 </Button>
                               </DropdownMenuTrigger>
@@ -1212,10 +1212,10 @@ export default function AuditoriaAdmissoesContent() {
                 {temFiltro ? ' (filtrado)' : ''}
               </p>
               <Button
-                variant="ghost"
-                size="sm"
-                className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
-                onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
+ variant="ghost"
+ size="sm"
+ className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+ onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais
               </Button>

@@ -542,11 +542,11 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                size="icon"
-                variant="ghost"
-                className="h-7 w-6 shrink-0 rounded-lg text-muted-foreground"
-                aria-label={`Mais ações para ${linha.colaborador?.nome_completo ?? 'o pagamento'}`}
-              >
+ size="icon"
+ variant="ghost"
+ className="h-7 w-6 shrink-0 rounded-lg text-muted-foreground"
+ aria-label={`Mais ações para ${linha.colaborador?.nome_completo ?? 'o pagamento'}`}
+>
                 <MoreVertical className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>

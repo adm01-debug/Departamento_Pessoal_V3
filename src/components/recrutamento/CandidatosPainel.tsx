@@ -291,11 +291,11 @@ export function CandidatosPainel({
             <MaisFiltros filtros={filtros} extras={extras} aoMudar={aplicarFiltros} />
             {filtrosAtivos ? (
               <Button
-                type="button"
-                variant="ghost"
-                onClick={limparFiltros}
-                className="h-[46px] gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground"
-              >
+ type="button"
+ variant="ghost"
+ onClick={limparFiltros}
+ className="h-11 sm:h-10 gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground"
+>
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
               </Button>

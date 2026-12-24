@@ -169,12 +169,12 @@ export function JornadaPontoTab({ colaboradorId }: { colaboradorId: string }) {
                 </div>
                 {kpi.onEdit && !kpi.loading && (
                   <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 shrink-0 text-muted-foreground hover:text-foreground"
-                    aria-label="Editar escala"
-                    onClick={kpi.onEdit}
-                  >
+ variant="ghost"
+ size="icon"
+ className="h-7 w-7 shrink-0 text-muted-foreground hover:text-foreground"
+ aria-label="Editar escala"
+ onClick={kpi.onEdit}
+>
                     <Pencil className="h-3.5 w-3.5" />
                   </Button>
                 )}

@@ -139,10 +139,10 @@ function CabecalhoCard({
         {subtitulo && <p className="text-xs text-muted-foreground mt-0.5">{subtitulo}</p>}
       </div>
       <Button
-        variant="outline"
-        size="sm"
-        className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
-        onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
+ variant="outline"
+ size="sm"
+ className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+ onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
       >
         <Edit className="h-3 w-3 mr-1" /> Editar
       </Button>
@@ -324,11 +324,11 @@ function LinhaLotacaoPrincipal({ colaboradorId, empresaId }: { colaboradorId: st
         <Popover open={aberto} onOpenChange={setAberto}>
           <PopoverTrigger asChild>
             <Button
-              variant="ghost"
-              size="sm"
-              disabled={!empresaId}
-              className="h-6 w-6 p-0 text-primary hover:bg-primary/5 hover:text-primary shrink-0"
-            >
+ variant="ghost"
+ size="sm"
+ disabled={!empresaId}
+ className="h-6 w-6 p-0 text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+>
               <Edit className="h-3 w-3" />
               <span className="sr-only">Alterar lotação principal</span>
             </Button>

@@ -344,11 +344,11 @@ export function PagamentosTab({
       </span>
       {onTentarNovamente && (
         <Button
-          variant="outline"
-          size="sm"
-          className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
-          onClick={onTentarNovamente}
-        >
+ variant="outline"
+ size="sm"
+ className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
+ onClick={onTentarNovamente}
+>
           Tentar novamente
         </Button>
       )}

@@ -1190,10 +1190,10 @@ export function RewardsSimulator() {
                             Não foi possível carregar os cenários salvos.
                           </p>
                           <Button
-                            variant="outline"
-                            size="sm"
-                            className="mt-1.5 h-7 w-full rounded-md text-[11px]"
-                            onClick={() => void recarregarCenarios()}
+ variant="outline"
+ size="sm"
+ className="mt-1.5 h-7 w-full rounded-md text-[11px]"
+ onClick={() => void recarregarCenarios()}
                           >
                             Tentar novamente
                           </Button>
@@ -1320,11 +1320,11 @@ export function RewardsSimulator() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute right-1.5 top-1.5 h-6 w-6 text-muted-foreground"
-                      aria-label={`Ações de ${nomeDoCenario(s)}`}
-                    >
+ variant="ghost"
+ size="icon"
+ className="absolute right-1.5 top-1.5 h-6 w-6 text-muted-foreground"
+ aria-label={`Ações de ${nomeDoCenario(s)}`}
+>
                       <MoreVertical className="h-3.5 w-3.5" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -1365,10 +1365,10 @@ export function RewardsSimulator() {
                   <>
                     <p className="text-[11px] font-medium">Não foi possível carregar os cenários salvos</p>
                     <Button
-                      variant="outline"
-                      size="sm"
-                      className="mt-1 h-7 gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
-                      onClick={() => void recarregarCenarios()}
+ variant="outline"
+ size="sm"
+ className="mt-1 h-7 gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
+ onClick={() => void recarregarCenarios()}
                     >
                       Tentar novamente
                     </Button>

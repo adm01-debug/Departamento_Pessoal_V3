@@ -110,10 +110,10 @@ export function SefipTable({ data }: SefipTableProps) {
                 <TableCell>
                   {s.conteudo && (
                     <Button
-                      size="sm"
-                      variant="ghost"
-                      className="rounded-lg text-xs h-7"
-                      onClick={() => baixarSefip(s.competencia, s.conteudo ?? '')}
+ size="sm"
+ variant="ghost"
+ className="rounded-lg text-xs h-7"
+ onClick={() => baixarSefip(s.competencia, s.conteudo ?? '')}
                     >
                       <Download className="h-3 w-3 mr-1" />
                       Baixar

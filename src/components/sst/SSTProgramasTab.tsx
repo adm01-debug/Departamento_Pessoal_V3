@@ -254,40 +254,40 @@ export function SSTProgramasTab() {
                   </div>
                   <div className="mt-3 pt-3 border-t border-border/20 flex gap-2">
                     <Button
-                      size="sm"
-                      variant="outline"
-                      className="flex-1 text-[10px] h-7 rounded-lg font-body"
-                      onClick={() => prog.arquivo_url && window.open(safeHref(prog.arquivo_url), '_blank', 'noopener')}
+ size="sm"
+ variant="outline"
+ className="flex-1 text-[10px] h-7 rounded-lg font-body"
+ onClick={() => prog.arquivo_url && window.open(safeHref(prog.arquivo_url), '_blank', 'noopener')}
                     >
                       Visualizar
                     </Button>
                     {prog.gerado_por ? (
                       <Button
-                        size="sm"
-                        variant="ghost"
-                        disabled
-                        className="text-[10px] h-7 rounded-lg font-body text-muted-foreground"
-                        title="Laudo gerado pelo próprio sistema: não é editável nem excluível, por rastreabilidade."
-                      >
+ size="sm"
+ variant="ghost"
+ disabled
+ className="text-[10px] h-7 rounded-lg font-body text-muted-foreground"
+ title="Laudo gerado pelo próprio sistema: não é editável nem excluível, por rastreabilidade."
+>
                         Gerado pelo sistema
                       </Button>
                     ) : (
                       <>
                         <Button
-                          size="sm"
-                          variant="ghost"
-                          className="text-[10px] h-7 rounded-lg font-body"
-                          aria-label={`Editar ${prog.titulo}`}
-                          onClick={() => abrirEdicao(prog)}
+ size="sm"
+ variant="ghost"
+ className="text-[10px] h-7 rounded-lg font-body"
+ aria-label={`Editar ${prog.titulo}`}
+ onClick={() => abrirEdicao(prog)}
                         >
                           <Pencil className="h-3 w-3" />
                         </Button>
                         <Button
-                          size="sm"
-                          variant="ghost"
-                          className="text-[10px] h-7 rounded-lg font-body text-destructive"
-                          aria-label={`Excluir ${prog.titulo}`}
-                          onClick={() => setExcluindoId(prog.id)}
+ size="sm"
+ variant="ghost"
+ className="text-[10px] h-7 rounded-lg font-body text-destructive"
+ aria-label={`Excluir ${prog.titulo}`}
+ onClick={() => setExcluindoId(prog.id)}
                         >
                           <Trash2 className="h-3 w-3" />
                         </Button>

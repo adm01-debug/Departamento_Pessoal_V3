@@ -441,10 +441,10 @@ function PaginacaoAuditoria({
         </div>
         <nav className="flex items-center gap-1" aria-label="Paginação da auditoria">
           <Button
-            variant="ghost"
-            size="icon"
-            className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
-            onClick={() => onPagina(paginaAtual - 1)}
+ variant="ghost"
+ size="icon"
+ className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
+ onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1}
             aria-label="Página anterior"
           >
@@ -475,10 +475,10 @@ function PaginacaoAuditoria({
             )
           )}
           <Button
-            variant="ghost"
-            size="icon"
-            className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
-            onClick={() => onPagina(paginaAtual + 1)}
+ variant="ghost"
+ size="icon"
+ className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
+ onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas}
             aria-label="Próxima página"
           >
@@ -623,11 +623,11 @@ export function AuditoriaTab({
             </span>
             {onTentarNovamente && (
               <Button
-                variant="outline"
-                size="sm"
-                className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
-                onClick={onTentarNovamente}
-              >
+ variant="outline"
+ size="sm"
+ className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
+ onClick={onTentarNovamente}
+>
                 Tentar novamente
               </Button>
             )}

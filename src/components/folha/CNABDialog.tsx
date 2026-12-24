@@ -493,11 +493,11 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               </div>
             </Button>
             <Button
-              onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
-              variant="outline"
-              className="rounded-xl gap-2 h-12 border-primary/30 hover:bg-primary/5"
-              disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
-            >
+ onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
+ variant="outline"
+ className="rounded-xl gap-2 h-auto min-h-10 py-1.5 border-primary/30 hover:bg-primary/5"
+ disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
+>
               {loading ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
               ) : lotePix && !lotePix.criado_por_mim ? (

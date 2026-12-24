@@ -42,11 +42,11 @@ export function ColaboradorActiveFilterChips({ filters, onClearAll }: Colaborado
         </Badge>
       ))}
       <Button
-        variant="ghost"
-        size="sm"
-        className="h-7 rounded-full text-xs text-info hover:text-info hover:bg-info/10"
-        onClick={onClearAll}
-      >
+ variant="ghost"
+ size="sm"
+ className="h-7 rounded-full text-xs text-info hover:text-info hover:bg-info/10"
+ onClick={onClearAll}
+>
         Limpar filtros
       </Button>
     </div>

@@ -18,13 +18,13 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
       <div className="bg-muted/30 px-3 py-2 border-b border-border/30 flex items-center justify-between">
         <p className="text-xs font-bold font-display text-muted-foreground uppercase tracking-wide">Propriedades</p>
         <Button
-          aria-label="Fechar painel de propriedades"
-          title="Fechar painel de propriedades"
-          variant="ghost"
-          size="sm"
-          className="h-6 w-6 p-0 rounded-lg"
-          onClick={onClose}
-        >
+ aria-label="Fechar painel de propriedades"
+ title="Fechar painel de propriedades"
+ variant="ghost"
+ size="sm"
+ className="h-6 w-6 p-0 rounded-lg"
+ onClick={onClose}
+>
           <X className="h-3 w-3" />
         </Button>
       </div>
@@ -214,10 +214,10 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
 
         <div className="border-t border-border/30 pt-2">
           <Button
-            variant="destructive"
-            size="sm"
-            className="w-full h-7 rounded-lg text-xs font-body"
-            onClick={() => onDelete(selectedNode.id)}
+ variant="destructive"
+ size="sm"
+ className="w-full h-7 rounded-lg text-xs font-body"
+ onClick={() => onDelete(selectedNode.id)}
           >
             <Trash2 className="h-3 w-3 mr-1" />
             Remover Nó

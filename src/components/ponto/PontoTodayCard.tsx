@@ -66,12 +66,12 @@ function EditarEscalaDoDia({
   return (
     <>
       <Button
-        variant="ghost"
-        size="icon"
-        className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
-        aria-label="Editar escala do dia"
-        title="Editar escala do dia"
-        onClick={() => setAberto(true)}
+ variant="ghost"
+ size="icon"
+ className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
+ aria-label="Editar escala do dia"
+ title="Editar escala do dia"
+ onClick={() => setAberto(true)}
       >
         <Pencil className="h-3 w-3" />
       </Button>

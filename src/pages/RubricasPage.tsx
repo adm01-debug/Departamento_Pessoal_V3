@@ -495,24 +495,24 @@ export default function RubricasPage() {
                       <TableCell>
                         <div className="flex gap-1">
                           <Button
-                            size="sm"
-                            variant="ghost"
-                            aria-label={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
-                            title={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
-                            className="h-7 w-7 p-0 rounded-lg"
-                            onClick={() => openEdit(r)}
+ size="sm"
+ variant="ghost"
+ aria-label={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
+ title={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
+ className="h-7 w-7 p-0 rounded-lg"
+ onClick={() => openEdit(r)}
                           >
                             <Edit2 className="h-3 w-3" aria-hidden="true" />
                           </Button>
                           <ConfirmDialog
                             trigger={
                               <Button
-                                size="sm"
-                                variant="ghost"
-                                aria-label={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
-                                title={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
-                                className="h-7 w-7 p-0 rounded-lg text-destructive"
-                              >
+ size="sm"
+ variant="ghost"
+ aria-label={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
+ title={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
+ className="h-7 w-7 p-0 rounded-lg text-destructive"
+>
                                 <Trash2 className="h-3 w-3" aria-hidden="true" />
                               </Button>
                             }

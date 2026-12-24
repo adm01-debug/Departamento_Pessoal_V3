@@ -609,11 +609,11 @@ export default function PesquisasClimaPage() {
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
                   {temFiltroAtivo && (
                     <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={limparFiltros}
-                      className="mt-1 h-7 rounded-lg text-[11px]"
-                    >
+ variant="outline"
+ size="sm"
+ onClick={limparFiltros}
+ className="mt-1 h-7 rounded-lg text-[11px]"
+>
                       Limpar filtros
                     </Button>
                   )}
@@ -775,12 +775,12 @@ export default function PesquisasClimaPage() {
                             onConfirm={() => removerPergunta.mutateAsync(p.id)}
                             trigger={
                               <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-7 w-7 shrink-0"
-                                aria-label={`Remover pergunta ${indice + 1}`}
-                                disabled={removerPergunta.isPending}
-                              >
+ variant="ghost"
+ size="icon"
+ className="h-7 w-7 shrink-0"
+ aria-label={`Remover pergunta ${indice + 1}`}
+ disabled={removerPergunta.isPending}
+>
                                 <X className="h-3.5 w-3.5" />
                               </Button>
                             }

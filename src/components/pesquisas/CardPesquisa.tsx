@@ -334,11 +334,11 @@ export function CardPesquisa({
         </span>
         <div className="flex shrink-0 items-center gap-1">
           <Button
-            variant="outline"
-            size="sm"
-            onClick={acaoPrincipal.onClick}
-            className="h-7 gap-1 rounded-lg border-border/60 bg-background/40 px-2.5 text-[11px] font-medium"
-          >
+ variant="outline"
+ size="sm"
+ onClick={acaoPrincipal.onClick}
+ className="h-7 gap-1 rounded-lg border-border/60 bg-background/40 px-2.5 text-[11px] font-medium"
+>
             {acaoPrincipal.rotulo}
             <ArrowRight className="h-3 w-3" aria-hidden />
           </Button>

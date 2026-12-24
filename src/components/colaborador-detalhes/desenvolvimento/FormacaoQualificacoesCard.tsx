@@ -235,10 +235,10 @@ export function FormacaoQualificacoesCard({
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <Button
-              variant="outline"
-              size="sm"
-              className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary"
-              onClick={() => setEditDialogOpen(true)}
+ variant="outline"
+ size="sm"
+ className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary"
+ onClick={() => setEditDialogOpen(true)}
             >
               <Edit className="h-3 w-3 mr-1" /> Gerenciar
             </Button>

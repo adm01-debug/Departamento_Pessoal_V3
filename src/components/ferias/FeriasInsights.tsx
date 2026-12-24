@@ -151,11 +151,11 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        className="h-7 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
-                        onClick={() => {
+                      <Button
+ variant="ghost"
+ size="sm"
+ className="h-7 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+ onClick={() => {
                           handleLink('solicitacoes');
                           toast.info("Navegando para a lista de solicitações com trilha de auditoria completa.");
                         }}
@@ -167,11 +167,11 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   </Tooltip>
                 </TooltipProvider>
 
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
-                  onClick={() => handleLink(insight.link)}
+                <Button
+ variant="ghost"
+ size="sm"
+ className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+ onClick={() => handleLink(insight.link)}
                 >
                   {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                 </Button>

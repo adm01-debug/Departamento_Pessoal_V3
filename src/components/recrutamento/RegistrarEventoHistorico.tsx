@@ -193,13 +193,13 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Formato da entrevista">
               {MODOS_ENTREVISTA.map((m) => (
                 <Button
-                  key={m.id}
-                  type="button"
-                  size="sm"
-                  variant={modo === m.id ? 'secondary' : 'outline'}
-                  aria-pressed={modo === m.id}
-                  className="h-7 rounded-lg px-2.5 text-[11.5px]"
-                  onClick={() => setModo(m.id)}
+ key={m.id}
+ type="button"
+ size="sm"
+ variant={modo === m.id ? 'secondary' : 'outline'}
+ aria-pressed={modo === m.id}
+ className="h-7 rounded-lg px-2.5 text-[11.5px]"
+ onClick={() => setModo(m.id)}
                 >
                   {m.label}
                 </Button>

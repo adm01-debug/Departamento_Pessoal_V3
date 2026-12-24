@@ -182,12 +182,12 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
   const botaoFolha =
     integracoes.erros.length > 0 && isRHOrAdmin ? (
       <Button
-        size="sm"
-        variant="outline"
-        className="mt-1 h-7 rounded-lg text-xs"
-        disabled={!decisaoFolha.permitido || integrarFolha.isPending}
-        title={decisaoFolha.motivo}
-        onClick={() => integrarFolha.mutate()}
+ size="sm"
+ variant="outline"
+ className="mt-1 h-7 rounded-lg text-xs"
+ disabled={!decisaoFolha.permitido || integrarFolha.isPending}
+ title={decisaoFolha.motivo}
+ onClick={() => integrarFolha.mutate()}
       >
         {integrarFolha.isPending ? (
           <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
@@ -203,12 +203,12 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
   // reconfirma — e é assim que o usuário vê que nada foi duplicado.
   const botaoESocial = isRHOrAdmin ? (
     <Button
-      size="sm"
-      variant="outline"
-      className="mt-1 h-7 rounded-lg text-xs"
-      disabled={!decisaoESocial.permitido || enfileirar.isPending}
-      title={decisaoESocial.motivo}
-      onClick={() => enfileirar.mutate()}
+ size="sm"
+ variant="outline"
+ className="mt-1 h-7 rounded-lg text-xs"
+ disabled={!decisaoESocial.permitido || enfileirar.isPending}
+ title={decisaoESocial.motivo}
+ onClick={() => enfileirar.mutate()}
     >
       {enfileirar.isPending ? (
         <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
@@ -227,10 +227,10 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
         <CardTitle className="flex items-center justify-between gap-2 text-sm">
           <span>Integrações</span>
           <Button
-            size="sm"
-            variant="ghost"
-            className="h-7 rounded-lg text-xs"
-            onClick={() => {
+ size="sm"
+ variant="ghost"
+ className="h-7 rounded-lg text-xs"
+ onClick={() => {
               void qc.invalidateQueries({ queryKey: chaveIntegracao(medida.id) });
               void qc.invalidateQueries({ queryKey: chaveEventoESocial(medida.id, empresaId) });
             }}

@@ -102,10 +102,10 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                     <div className="flex gap-1">
                       {g.status !== 'paga' && (
                         <Button
-                          size="sm"
-                          variant="outline"
-                          className="rounded-lg text-xs h-7"
-                          onClick={() => onMarcarPaga(g.id, tabela)}
+ size="sm"
+ variant="outline"
+ className="rounded-lg text-xs h-7"
+ onClick={() => onMarcarPaga(g.id, tabela)}
                         >
                           <CheckCircle className="h-3 w-3 mr-1" />
                           Paga

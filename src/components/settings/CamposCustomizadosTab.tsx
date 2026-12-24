@@ -312,22 +312,22 @@ export function CamposCustomizadosTab() {
                     <TableCell>
                       <div className="flex gap-1">
                         <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label="Editar"
-                          className="h-7 w-7"
-                          onClick={() => handleEdit(c)}
+ size="icon"
+ variant="ghost"
+ aria-label="Editar"
+ className="h-7 w-7"
+ onClick={() => handleEdit(c)}
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
                         <ConfirmDialog
                           trigger={
                             <Button
-                              size="icon"
-                              variant="ghost"
-                              aria-label="Excluir"
-                              className="h-7 w-7 text-destructive"
-                            >
+ size="icon"
+ variant="ghost"
+ aria-label="Excluir"
+ className="h-7 w-7 text-destructive"
+>
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }

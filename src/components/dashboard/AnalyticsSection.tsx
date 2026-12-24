@@ -415,11 +415,11 @@ export function AnalyticsSection({
             <div className="flex items-center gap-1">
               {notifications.some((n) => !n.lida) && (
                 <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={markAllRead}
-                  className="text-[10px] h-7 px-2 text-primary hover:bg-primary/5"
-                >
+ variant="ghost"
+ size="sm"
+ onClick={markAllRead}
+ className="text-[10px] h-7 px-2 text-primary hover:bg-primary/5"
+>
                   Lidas
                 </Button>
               )}

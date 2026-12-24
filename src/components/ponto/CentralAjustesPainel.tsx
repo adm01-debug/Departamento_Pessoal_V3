@@ -292,12 +292,12 @@ export function CentralAjustesPainel({
         </span>
         <p className="min-w-0 flex-1 truncate text-xs font-semibold">Detalhes da Solicitação</p>
         <Button
-          variant="ghost"
-          size="icon"
-          className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
-          onClick={onFechar}
-          aria-label="Fechar detalhes da solicitação"
-        >
+ variant="ghost"
+ size="icon"
+ className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
+ onClick={onFechar}
+ aria-label="Fechar detalhes da solicitação"
+>
           <X className="h-3.5 w-3.5" />
         </Button>
       </div>
@@ -479,10 +479,10 @@ export function CentralAjustesPainel({
         )}
 
         <Button
-          size="sm"
-          variant="ghost"
-          className="h-7 w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
-          onClick={() => onVerCompleto(solicitacao)}
+ size="sm"
+ variant="ghost"
+ className="h-7 w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
+ onClick={() => onVerCompleto(solicitacao)}
         >
           <FileText className="h-3.5 w-3.5" /> Detalhes completos
         </Button>

@@ -448,10 +448,10 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               />
             </div>
             <Button
-              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-11"
-              onClick={handleUpload}
-              disabled={uploading || !file || !tipo}
-            >
+ className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-11 sm:h-9"
+ onClick={handleUpload}
+ disabled={uploading || !file || !tipo}
+>
               {uploading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Upload className="h-4 w-4 mr-2" />}
               Enviar Documento
             </Button>

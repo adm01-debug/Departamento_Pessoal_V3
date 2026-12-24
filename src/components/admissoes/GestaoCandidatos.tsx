@@ -815,12 +815,12 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          variant="ghost"
-          size="icon"
-          className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
-          disabled={enviando}
-          aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
-        >
+ variant="ghost"
+ size="icon"
+ className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+ disabled={enviando}
+ aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
+>
           {enviando ? <Spinner size="sm" /> : <MoreHorizontal className="h-4 w-4" />}
         </Button>
       </DropdownMenuTrigger>
@@ -1038,21 +1038,21 @@ function CardsCandidatos({
               </div>
               <div className="ml-auto flex shrink-0 items-center gap-1.5">
                 <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-7 gap-1.5 rounded-lg border-border/40 px-2 text-xs"
-                  disabled={enviando}
-                  onClick={() => onEnviarLink(linhaDoBanco(a))}
+ variant="outline"
+ size="sm"
+ className="h-7 gap-1.5 rounded-lg border-border/40 px-2 text-xs"
+ disabled={enviando}
+ onClick={() => onEnviarLink(linhaDoBanco(a))}
                 >
                   {enviando ? <Spinner size="sm" /> : <Send className="h-3.5 w-3.5" />}
                   Enviar Link
                 </Button>
                 <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-7 gap-1.5 rounded-lg border-border/40 px-2 text-xs"
-                  aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
-                  onClick={() => onOpenDetalhes(linhaDoBanco(a))}
+ variant="outline"
+ size="sm"
+ className="h-7 gap-1.5 rounded-lg border-border/40 px-2 text-xs"
+ aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
+ onClick={() => onOpenDetalhes(linhaDoBanco(a))}
                 >
                   <FileText className="h-3.5 w-3.5" />
                   Detalhes

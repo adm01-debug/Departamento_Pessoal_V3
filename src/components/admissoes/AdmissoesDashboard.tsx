@@ -506,12 +506,12 @@ function PanelCard({
 function PanelAction({ label, onClick }: { label: string; onClick?: () => void }) {
   return (
     <Button
-      type="button"
-      variant="ghost"
-      size="sm"
-      onClick={onClick}
-      className="h-6 gap-1 rounded-lg px-1.5 text-caption font-body text-primary hover:bg-primary/10 hover:text-primary"
-    >
+ type="button"
+ variant="ghost"
+ size="sm"
+ onClick={onClick}
+ className="h-6 gap-1 rounded-lg px-1.5 text-caption font-body text-primary hover:bg-primary/10 hover:text-primary"
+>
       {label}
       <ChevronRight className="h-3 w-3" />
     </Button>
@@ -535,12 +535,12 @@ function PeriodoSelector({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          aria-label={label}
-          className="h-7 gap-1.5 rounded-lg border-border/50 bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
-        >
+ type="button"
+ variant="outline"
+ size="sm"
+ aria-label={label}
+ className="h-7 gap-1.5 rounded-lg border-border/50 bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
+>
           <Calendar className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">{atual?.label}</span>
           <ChevronDown className="h-3.5 w-3.5 opacity-60" />

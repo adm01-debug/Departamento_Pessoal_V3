@@ -218,11 +218,11 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         }}
       />
       <Button
-        variant="outline"
-        size="sm"
-        className="h-7 gap-1 rounded-lg px-2 text-[11px]"
-        disabled={enviando}
-        onClick={() => inputArquivo.current?.click()}
+ variant="outline"
+ size="sm"
+ className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+ disabled={enviando}
+ onClick={() => inputArquivo.current?.click()}
       >
         {enviando ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
         Anexar do RH
@@ -255,10 +255,10 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
           <AlertCircle className="h-3 w-3" /> Não foi possível carregar os anexos.
         </p>
         <Button
-          variant="outline"
-          size="sm"
-          className="h-7 gap-1 rounded-lg px-2 text-[11px]"
-          onClick={() => void refetch()}
+ variant="outline"
+ size="sm"
+ className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+ onClick={() => void refetch()}
         >
           Tentar de novo
         </Button>
@@ -309,11 +309,11 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                     Abrir arquivo
                   </a>
                   <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]"
-                    disabled={abrindoId === arquivo.id}
-                    onClick={() => void renovarLink(arquivo)}
+ variant="ghost"
+ size="sm"
+ className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]"
+ disabled={abrindoId === arquivo.id}
+ onClick={() => void renovarLink(arquivo)}
                   >
                     {abrindoId === arquivo.id ? (
                       <Loader2 className="h-3 w-3 animate-spin" />

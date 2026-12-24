@@ -510,10 +510,10 @@ export default function WorkflowsPage() {
                               {canAct && (
                                 <div className="flex gap-1">
                                   <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="h-7 text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
-                                    onClick={(e_ev) => {
+ size="sm"
+ variant="outline"
+ className="h-7 text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
+ onClick={(e_ev) => {
                                       e_ev.stopPropagation();
                                       aprovar.mutate(e.id);
                                     }}
@@ -522,10 +522,10 @@ export default function WorkflowsPage() {
                                     Aprovar
                                   </Button>
                                   <Button
-                                    size="sm"
-                                    variant="outline"
-                                    className="h-7 text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
-                                    onClick={(e_ev) => {
+ size="sm"
+ variant="outline"
+ className="h-7 text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
+ onClick={(e_ev) => {
                                       e_ev.stopPropagation();
                                       rejeitar.mutate(e.id);
                                     }}

@@ -318,34 +318,34 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                 <div className="flex items-center gap-1.5 mt-auto border-t pt-2 border-border/40 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
                   {podeTratar && inc.tipo === 'forgotten_out' && (
                     <Button
-                      size="sm"
-                      variant="secondary"
-                      className="h-7 text-[9px] px-2 gap-1 rounded-lg"
-                      disabled={busyId === inc.id}
-                      onClick={() => cobrarJustificativa(inc)}
+ size="sm"
+ variant="secondary"
+ className="h-7 text-[9px] px-2 gap-1 rounded-lg"
+ disabled={busyId === inc.id}
+ onClick={() => cobrarJustificativa(inc)}
                     >
                       <MessageSquare className="h-3 w-3" /> Cobrar Justificativa
                     </Button>
                   )}
                   {podeTratar && inc.tipo === 'short_break' && (
                     <Button
-                      size="sm"
-                      variant="outline"
-                      className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
-                      disabled={busyId === inc.id}
-                      onClick={() => aprovarExcecao(inc)}
+ size="sm"
+ variant="outline"
+ className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
+ disabled={busyId === inc.id}
+ onClick={() => aprovarExcecao(inc)}
                     >
                       <CheckCircle className="h-3 w-3" /> Aprovar Exceção
                     </Button>
                   )}
                   <div className="flex-1" />
                   <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Ocultar"
-                    title="Ocultar desta lista (não grava nada)"
-                    className="h-7 w-7 rounded-lg hover:bg-muted"
-                    onClick={() => handleOcultar(inc.id)}
+ variant="ghost"
+ size="icon"
+ aria-label="Ocultar"
+ title="Ocultar desta lista (não grava nada)"
+ className="h-7 w-7 rounded-lg hover:bg-muted"
+ onClick={() => handleOcultar(inc.id)}
                   >
                     <EyeOff className="h-3 w-3" />
                   </Button>
@@ -362,10 +362,10 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                 + {inconsistencies.length - 6} CONFLITOS
               </p>
               <Button
-                variant="link"
-                size="sm"
-                className="h-6 text-[10px] p-0 hovre:no-underline"
-                onClick={() => setShowAll(true)}
+ variant="link"
+ size="sm"
+ className="h-6 text-[10px] p-0 hovre:no-underline"
+ onClick={() => setShowAll(true)}
               >
                 Ver lista completa
               </Button>

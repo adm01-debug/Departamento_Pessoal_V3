@@ -428,11 +428,11 @@ function LinhaCampanha({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                variant="ghost"
-                size="icon"
-                aria-label={`Mais ações de ${campanha.nome}`}
-                className="h-6 w-6 text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
+ variant="ghost"
+ size="icon"
+ aria-label={`Mais ações de ${campanha.nome}`}
+ className="h-6 w-6 text-muted-foreground hover:bg-accent hover:text-foreground"
+>
                 <MoreVertical className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>

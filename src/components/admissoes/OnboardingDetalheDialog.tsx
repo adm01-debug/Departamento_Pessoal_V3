@@ -128,11 +128,11 @@ function LinhaTarefa({
 
       {!feito && (
         <Button
-          size="sm"
-          variant="ghost"
-          className="h-7 shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
-          disabled={concluindo}
-          onClick={() => {
+ size="sm"
+ variant="ghost"
+ className="h-7 shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
+ disabled={concluindo}
+ onClick={() => {
             if (tarefa.id != null) onConcluir(String(tarefa.id));
           }}
         >
@@ -148,12 +148,12 @@ function LinhaTarefa({
           onConfirm={() => onExcluir(String(tarefa.id))}
           trigger={
             <Button
-              size="sm"
-              variant="ghost"
-              className="h-7 w-7 shrink-0 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-              aria-label={`Excluir tarefa ${tarefa.titulo || ''}`.trim()}
-              disabled={!!excluindo}
-            >
+ size="sm"
+ variant="ghost"
+ className="h-7 w-7 shrink-0 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+ aria-label={`Excluir tarefa ${tarefa.titulo || ''}`.trim()}
+ disabled={!!excluindo}
+>
               {excluindo ? <Spinner size="sm" /> : <Trash2 className="h-3.5 w-3.5" />}
             </Button>
           }

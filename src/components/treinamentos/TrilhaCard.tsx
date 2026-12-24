@@ -111,11 +111,11 @@ function MenuTrilha({ nome, onExplorar, onExcluir }: { nome: string; onExplorar:
       <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
         <DropdownMenuTrigger asChild>
           <Button
-            variant="ghost"
-            size="icon"
-            aria-label={`Ações de ${nome}`}
-            className="h-7 w-7 shrink-0 rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
-          >
+ variant="ghost"
+ size="icon"
+ aria-label={`Ações de ${nome}`}
+ className="h-7 w-7 shrink-0 rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+>
             <MoreVertical className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>

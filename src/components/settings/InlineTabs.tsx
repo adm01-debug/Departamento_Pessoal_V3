@@ -84,8 +84,8 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-11"
-            onClick={() => salvar.mutate()}
+ className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
+ onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
             {salvar.isPending ? 'Salvando...' : 'Salvar Alterações'}
