@@ -259,11 +259,7 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
@@ -570,7 +566,7 @@ export default function ESocialPage() {
                             <Checkbox
                               checked={selectedIds.length === filteredEventos.length && filteredEventos.length > 0}
                               onCheckedChange={toggleSelectAll}
-                              className="rounded border-border/40 data-[state=checked]:bg-primary"
+                              className="rounded data-[state=checked]:bg-primary"
                             />
                             <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                               Selecionar Todos
@@ -591,7 +587,7 @@ export default function ESocialPage() {
                                 <Checkbox
                                   checked={selectedIds.includes(e.id)}
                                   onCheckedChange={() => handleToggleSelect(e.id)}
-                                  className="rounded border-border/40 data-[state=checked]:bg-primary"
+                                  className="rounded data-[state=checked]:bg-primary"
                                   onClick={(ev) => ev.stopPropagation()}
                                 />
                                 {e.status === 'processando' ? (
