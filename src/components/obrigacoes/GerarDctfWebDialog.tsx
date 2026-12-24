@@ -242,11 +242,7 @@ export function GerarDctfWebDialog({
           <Button variant="ghost" className="rounded-xl" onClick={() => onOpenChange(false)} disabled={gerando}>
             Cancelar
           </Button>
-          <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow gap-2"
-            onClick={gerar}
-            disabled={gerando || debitosValidos.length === 0}
-          >
+          <Button className="rounded-xl gap-2" onClick={gerar} disabled={gerando || debitosValidos.length === 0}>
             {gerando ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
             {gerando ? 'Gerando...' : 'Gerar DCTFWeb'}
           </Button>

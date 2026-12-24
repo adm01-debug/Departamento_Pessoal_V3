@@ -91,7 +91,7 @@ export default function BackupPage() {
             <Button
               onClick={() => handleBackup('json')}
               disabled={!!backing}
-              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body"
+              className="rounded-xl hover:opacity-90 shadow-lg font-body"
             >
               {backing === 'json' ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />

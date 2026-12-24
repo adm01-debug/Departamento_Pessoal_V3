@@ -256,7 +256,7 @@ export default function LGPDPage() {
         actions={
           <Dialog open={openSol} onOpenChange={setOpenSol}>
             <DialogTrigger asChild>
-              <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+              <Button className="rounded-xl font-body">
                 <Plus className="mr-2 h-4 w-4" />
                 Nova Solicitação
               </Button>
@@ -321,7 +321,7 @@ export default function LGPDPage() {
                   </p>
                 </div>
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                  className="w-full rounded-xl "
                   onClick={() => criarSol.mutate()}
                   disabled={!formSol.colaborador_id || criarSol.isPending}
                 >

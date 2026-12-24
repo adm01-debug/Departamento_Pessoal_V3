@@ -105,7 +105,7 @@ export default function FeriadosPage() {
         actions={
           <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogTrigger asChild>
-              <Button className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body">
+              <Button className="rounded-xl hover:opacity-90 shadow-lg font-body">
                 <Plus className="h-4 w-4 mr-2" />
                 Novo Feriado
               </Button>

@@ -247,11 +247,7 @@ export function MFASetup() {
                 </Button>
               </div>
             ) : (
-              <Button
-                onClick={handleEnroll}
-                disabled={enrolling}
-                className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 font-body"
-              >
+              <Button onClick={handleEnroll} disabled={enrolling} className="rounded-xl hover:opacity-90 font-body">
                 {enrolling ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Shield className="h-4 w-4 mr-2" />}
                 Ativar 2FA
               </Button>
@@ -371,7 +367,7 @@ export function MFASetup() {
             <Button
               onClick={handleVerifyAndActivate}
               disabled={verifyCode.length !== 6 || enrolling}
-              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90"
+              className="rounded-xl hover:opacity-90"
             >
               {enrolling ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <ShieldCheck className="h-4 w-4 mr-2" />}
               Ativar
