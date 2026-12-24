@@ -119,7 +119,7 @@ function KpiCard({ title, value, icon: Icon, tone = 'default', suffix }: KpiCard
   return (
     <Card>
       <CardHeader className="pb-2">
-         className="text-label text-muted-foreground flex items-center gap-2">
+         <p className="text-label text-muted-foreground flex items-center gap-2">
           <Icon className={`h-4 w-4 ${toneClass}`} />{title}
         </p>
       </CardHeader>
