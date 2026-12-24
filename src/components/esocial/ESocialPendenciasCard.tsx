@@ -118,6 +118,8 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
 
 
 
+
+
                     insight.type === 'warning' ? 'bg-warning/10 text-warning' : 'bg-info/10 text-info'
                   }`}
                 >
@@ -138,6 +140,8 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                     </span>
                   </div>
                   <p className="text-[10px] text-muted-foreground leading-relaxed">{insight.desc}</p>
+
+
 
 
 

@@ -341,8 +341,10 @@ export function PendenciasDetailDialog({
                       {item.source === 'ponto' && item.raw && (
                         <div className="mt-2 space-y-4">
                           <Tabs defaultValue="highlights" className="w-full">
+
                             <TabsList className="grid grid-cols-2 h-8 mb-3 bg-muted/50 p-1">
                               <TabsTrigger value="highlights" className="text-control py-1">
+
                                 Destaques Críticos
                               </TabsTrigger>
                               <TabsTrigger value="history" className="text-control py-1">

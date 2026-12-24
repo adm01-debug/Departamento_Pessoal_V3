@@ -50,7 +50,9 @@ export function ThemeToggle({ className }: { className?: string }) {
         </Button>
       </DropdownMenuTrigger>
 
+
       <DropdownMenuContent align="end" className="glass border-border rounded-xl min-w-[140px]">
+
 
         <DropdownMenuItem
           onClick={() => setTheme('light')}

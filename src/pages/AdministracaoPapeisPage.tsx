@@ -172,13 +172,9 @@ export default function AdministracaoPapeisPage() {
         )}
 
         <Tabs defaultValue="papeis" className="space-y-4">
-          <TabsList className="bg-muted/50 p-1">
-            <TabsTrigger value="papeis" className="rounded-lg">
-              Papéis de acesso
-            </TabsTrigger>
-            <TabsTrigger value="gateway" className="rounded-lg">
-              Gateway MCP
-            </TabsTrigger>
+          <TabsList className="p-1">
+            <TabsTrigger value="papeis">Papéis de acesso</TabsTrigger>
+            <TabsTrigger value="gateway">Gateway MCP</TabsTrigger>
           </TabsList>
 
           <TabsContent value="papeis" className="mt-0 space-y-4">

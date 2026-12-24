@@ -98,7 +98,9 @@ export function FeriasKPIs({ stats }: { stats: FeriasStats }) {
 
 
 
+
               <TooltipContent side="bottom" className="bg-popover/95 backdrop-blur-xs border-border">
+
 
 
 

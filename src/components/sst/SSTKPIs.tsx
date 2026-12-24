@@ -115,7 +115,9 @@ export function SSTKPIs({ validos, vencendo, vencidos, totalEpis, totalEntregas 
 
       <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
 
+
         <Card className="border-border bg-card/60 backdrop-blur-md shadow-xs rounded-3xl overflow-hidden">
+
 
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
