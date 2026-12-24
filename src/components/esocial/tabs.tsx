@@ -118,13 +118,13 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
                             <div className="space-y-6 pt-4">
                               <div>
                                 <h4 className="text-sm font-bold mb-2">Request XML (Envio)</h4>
-                                <pre className="p-3 bg-muted rounded-lg text-[10px] overflow-x-auto border">
+                                <pre className="p-3 bg-muted rounded-lg text-caption overflow-x-auto border">
                                   {log.request_xml}
                                 </pre>
                               </div>
                               <div>
                                 <h4 className="text-sm font-bold mb-2">Response XML (Retorno Governo)</h4>
-                                <pre className="p-3 bg-muted rounded-lg text-[10px] overflow-x-auto border">
+                                <pre className="p-3 bg-muted rounded-lg text-caption overflow-x-auto border">
                                   {log.response_xml}
                                 </pre>
                               </div>
@@ -224,7 +224,7 @@ export function ESocialConfigTab({
                   </div>
                   <div>
                     <p className="font-bold text-sm">{c.subject}</p>
-                    <p className="text-[10px] text-muted-foreground uppercase">Expira em: {formatDate(c.valid_to)}</p>
+                    <p className="text-overline text-muted-foreground">Expira em: {formatDate(c.valid_to)}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -444,7 +444,7 @@ export function ESocialEventDetailsDialog({
           <div className="grid grid-cols-2 gap-4 mb-6">
             <Card className="bg-muted/30 border-none shadow-none">
               <CardContent className="p-4 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Status</span>
+                <span className="text-overline text-muted-foreground">Status</span>
                 <StatusBadge
                   status={selectedEvento?.status || 'pendente'}
                   variant={statusVariant(selectedEvento?.status || 'pendente')}
@@ -453,9 +453,7 @@ export function ESocialEventDetailsDialog({
             </Card>
             <Card className="bg-muted/30 border-none shadow-none">
               <CardContent className="p-4 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
-                  Data de Envio
-                </span>
+                <span className="text-overline text-muted-foreground">Data de Envio</span>
                 <span className="text-sm font-medium">
                   {formatDate(selectedEvento?.data_envio || selectedEvento?.created_at)}
                 </span>
@@ -463,17 +461,13 @@ export function ESocialEventDetailsDialog({
             </Card>
             <Card className="bg-muted/30 border-none shadow-none">
               <CardContent className="p-4 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
-                  Recibo / Protocolo
-                </span>
+                <span className="text-overline text-muted-foreground">Recibo / Protocolo</span>
                 <span className="text-sm font-mono">{selectedEvento?.protocolo || 'Aguardando transmissão'}</span>
               </CardContent>
             </Card>
             <Card className="bg-muted/30 border-none shadow-none">
               <CardContent className="p-4 flex flex-col gap-1">
-                <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
-                  Ambiente
-                </span>
+                <span className="text-overline text-muted-foreground">Ambiente</span>
                 <Badge variant="outline" className="w-fit flex gap-1 items-center">
                   <Globe className="h-3 w-3" /> Produção
                 </Badge>
@@ -483,9 +477,7 @@ export function ESocialEventDetailsDialog({
 
           <div className="space-y-4">
             <div className="p-4 bg-background rounded-xl border shadow-xs">
-              <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-3 font-medium">
-                Conteúdo Estruturado
-              </div>
+              <div className="text-overline text-muted-foreground mb-3 font-medium">Conteúdo Estruturado</div>
               <ESocialEventViewer
                 tipo={selectedEvento?.tipo_evento ?? ''}
                 dados={(selectedEvento?.dados || {}) as Record<string, unknown>}
@@ -502,11 +494,9 @@ export function ESocialEventDetailsDialog({
             )}
 
             <div>
-              <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 font-medium">
-                Dados do Evento (JSON)
-              </div>
+              <div className="text-overline text-muted-foreground mb-1.5 font-medium">Dados do Evento (JSON)</div>
               <div className="relative group/json">
-                <pre className="text-[10px] p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
+                <pre className="text-caption p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
                 </pre>
                 <Button
@@ -527,14 +517,12 @@ export function ESocialEventDetailsDialog({
             {selectedEvento?.xml && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex items-center justify-between mb-1.5">
-                  <div className="text-[11px] uppercase tracking-widest text-muted-foreground font-medium">
-                    Conteúdo XML Assinado
-                  </div>
-                  <Badge variant="outline" className="text-[9px] h-4 gap-1 border-primary/20 bg-primary/5 text-primary">
+                  <div className="text-overline text-muted-foreground font-medium">Conteúdo XML Assinado</div>
+                  <Badge variant="outline" className="text-badge gap-1 border-primary/20 bg-primary/5 text-primary">
                     <ShieldCheck className="h-2.5 w-2.5" /> SHA-256 Assinado
                   </Badge>
                 </div>
-                <pre className="text-[10px] p-4 bg-primary/5 rounded-xl border border-primary/10 font-mono max-h-[300px] overflow-auto text-primary/80">
+                <pre className="text-caption p-4 bg-primary/5 rounded-xl border border-primary/10 font-mono max-h-[300px] overflow-auto text-primary/80">
                   {selectedEvento.xml}
                 </pre>
               </div>

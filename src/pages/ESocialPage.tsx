@@ -259,11 +259,7 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
@@ -327,7 +323,7 @@ export default function ESocialPage() {
                   className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <BarChart3 className="h-4 w-4" /> Conciliação
-                  <span className="text-[10px] font-normal text-muted-foreground">(indisponível)</span>
+                  <span className="text-caption font-normal text-muted-foreground">(indisponível)</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="logs"
@@ -572,9 +568,7 @@ export default function ESocialPage() {
                               onCheckedChange={toggleSelectAll}
                               className="rounded border-border/40 data-[state=checked]:bg-primary"
                             />
-                            <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
-                              Selecionar Todos
-                            </span>
+                            <span className="text-overline text-muted-foreground">Selecionar Todos</span>
                           </div>
                           {filteredEventos.map((e, i) => (
                             <motion.div
@@ -613,7 +607,7 @@ export default function ESocialPage() {
                                             <p className="font-bold mb-1">Erro de Transmissão:</p>
                                             <p className="max-w-xs text-xs">{errosMensagem(e.erros)}</p>
                                             {errosCodigo(e.erros) && (
-                                              <p className="text-[10px] mt-2 opacity-80">
+                                              <p className="text-caption mt-2 opacity-80">
                                                 Código: {errosCodigo(e.erros)}
                                               </p>
                                             )}
@@ -623,13 +617,13 @@ export default function ESocialPage() {
                                     )}
                                   </p>
                                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
-                                    <p className="text-[10px] text-muted-foreground font-body flex items-center gap-1">
+                                    <p className="text-caption text-muted-foreground font-body flex items-center gap-1">
                                       <Calendar className="h-3 w-3" />
                                       {e.status === 'enviado' ? 'Enviado em:' : 'Criado em:'}{' '}
                                       {formatDate(e.data_envio || e.created_at)}
                                     </p>
                                     {e.protocolo && (
-                                      <p className="text-[10px] text-primary font-mono bg-primary/5 px-1.5 rounded border border-primary/10">
+                                      <p className="text-caption text-primary font-mono bg-primary/5 px-1.5 rounded border border-primary/10">
                                         Protocolo: {e.protocolo}
                                       </p>
                                     )}
@@ -793,7 +787,7 @@ export default function ESocialPage() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium">Gov.br Gateway</span>
-                  <Badge variant="outline" className="text-[10px] text-muted-foreground border-border/40 gap-1.5">
+                  <Badge variant="outline" className="text-badge text-muted-foreground border-border/40 gap-1.5">
                     <div className="h-1.5 w-1.5 rounded-full bg-muted-foreground" /> Não verificado
                   </Badge>
                 </div>
@@ -804,7 +798,7 @@ export default function ESocialPage() {
                 <Button
                   variant="ghost"
                   disabled
-                  className="w-full text-[10px] h-8 text-muted-foreground rounded-xl gap-2"
+                  className="w-full text-caption h-8 text-muted-foreground rounded-xl gap-2"
                 >
                   <Globe className="h-3 w-3" /> Monitoramento externo não configurado
                 </Button>
