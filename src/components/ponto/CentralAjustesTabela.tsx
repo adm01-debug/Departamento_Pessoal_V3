@@ -108,7 +108,7 @@ const CELULA = 'px-2 py-[5px] align-middle';
 
 /** Cabeçalho da tabela — 32 px, compacto, na mesma régua das células. */
 const CABECALHO =
-  'h-[32px] px-2 align-middle text-overline text-muted-foreground ';
+  'h-[32px] px-2 align-middle text-overline text-muted-foreground';
 
 /**
  * ── ESTADO DA LINHA — UM só, o hover ───────────────────────────────────────
@@ -300,7 +300,7 @@ function LinhaAjuste({
 
       <TableCell className={CELULA}>
         <div className="flex flex-col leading-tight">
-          <span className="text-numeric text-body text-numeric">{horaAjuste(solicitacao.hora_sugerida)}</span>
+          <span className="text-body text-numeric">{horaAjuste(solicitacao.hora_sugerida)}</span>
           {solicitacao.hora_original && (
             <span className="text-caption text-muted-foreground line-through">
               {horaAjuste(solicitacao.hora_original)}

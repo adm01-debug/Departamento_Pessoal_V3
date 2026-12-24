@@ -118,7 +118,7 @@ interface CentralAjustesPainelProps {
  */
 
 /** Título de seção dos cartões: 9,5 px de fonte → 11,9 px de tinta na tela. */
-const TITULO_SECAO = 'flex items-center gap-1 text-overline leading-tight ';
+const TITULO_SECAO = 'flex items-center gap-1 text-overline leading-tight';
 
 /**
  * Rótulo de campo (fica acima do valor) — mesma régua do título de seção.
@@ -129,7 +129,7 @@ const TITULO_SECAO = 'flex items-center gap-1 text-overline leading-tight ';
  * de ler como um bloco único.
  */
 const ROTULO_CAMPO =
-  'flex min-h-[2.5em] items-center gap-1 text-overline leading-tight font-medium ';
+  'flex min-h-[2.5em] items-center gap-1 text-overline leading-tight font-medium';
 
 /** Superfície comum dos cartões internos: 12,5 px de raio e de respiro. */
 const CARTAO = 'rounded-[10px] border px-2.5 py-2.5';

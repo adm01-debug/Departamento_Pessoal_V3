@@ -64,7 +64,7 @@ const BASE_ACAO_CABECALHO = cn(
   // já tinham — este trabalho é de hover, não de largura (`whitespace-nowrap`
   // vem do `Button`, então nenhum rótulo quebra nem é cortado).
   'h-9 shrink-0 rounded-lg gap-1.5 border',
-  'font-body text-caption font-medium leading-none',
+  'font-body text-control font-medium leading-none',
   // Superfície escura preservada (a MESMA do `variant="outline"`) + a elevação
   // mínima `shadow-xs` do "Exportar", que é o degrau de onde o halo parte.
   'bg-background shadow-xs',

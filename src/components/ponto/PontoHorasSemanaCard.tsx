@@ -253,7 +253,7 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
               Últimos 7 dias
             </p>
             {serie.length > 0 && (
-              <p className="shrink-0 text-body text-numeric font-display font-semibold tabular-nums leading-none">
+              <p className="shrink-0 text-body text-numeric font-semibold tabular-nums leading-none">
                 {formatarMinutosDuracao(totalMinutos)}
               </p>
             )}

@@ -103,7 +103,7 @@ export function PontoPendenciasCard({
                 >
                   <span
                     className={cn(
-                      'grid h-6 w-6 shrink-0 place-items-center rounded-full font-display text-body text-numeric font-semibold tabular-nums',
+                      'grid h-6 w-6 shrink-0 place-items-center rounded-full text-body text-numeric font-semibold tabular-nums',
                       circulo
                     )}
                   >

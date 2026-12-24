@@ -156,7 +156,7 @@ const CARTAO_EVIDENCIA: Record<EstadoEvidencia, TomEvidencia> = {
 };
 
 /** Título de seção do painel — a mesma régua em todos os blocos. */
-const TITULO_SECAO = 'flex items-center gap-1 text-overline text-muted-foreground ';
+const TITULO_SECAO = 'flex items-center gap-1 text-overline text-muted-foreground';
 
 export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: CentralAuditoriaDetalhesProps) {
   /** Feedback do "copiar" — zera sozinho depois de 2 s. */

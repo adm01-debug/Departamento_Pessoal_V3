@@ -51,7 +51,7 @@ interface CentralAuditoriaCabecalhoProps {
 }
 
 /** Rótulo de campo do painel de datas — a mesma régua do painel de detalhes. */
-const ROTULO_CAMPO = 'block text-overline font-medium text-muted-foreground ';
+const ROTULO_CAMPO = 'block text-overline font-medium text-muted-foreground';
 
 export function CentralAuditoriaCabecalho({
   periodo,
