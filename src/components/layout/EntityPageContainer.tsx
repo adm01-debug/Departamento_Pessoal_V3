@@ -138,7 +138,7 @@ export function EntityPageContainer<T extends { id: string | number }>({
                       {columns.map((col, idx) => (
                         <TableHead
                           key={idx}
-                          className={`font-display font-semibold py-4 ${col.className || ''}`}
+                          className={`font-display font-semibold ${col.className || ''}`}
                           style={{ width: col.width }}
                         >
                           {col.header}
