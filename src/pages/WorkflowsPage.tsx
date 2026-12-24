@@ -213,17 +213,17 @@ export default function WorkflowsPage() {
 
         <Tabs defaultValue="definicoes">
           <div className="flex justify-between items-center mb-4">
-            <TabsList className="rounded-xl">
-              <TabsTrigger value="definicoes" className="rounded-lg font-body">
+            <TabsList>
+              <TabsTrigger value="definicoes" className="font-body">
                 Workflows
               </TabsTrigger>
-              <TabsTrigger value="execucoes" className="rounded-lg font-body">
+              <TabsTrigger value="execucoes" className="font-body">
                 Execuções
               </TabsTrigger>
-              <TabsTrigger value="pipeline" className="rounded-lg font-body">
+              <TabsTrigger value="pipeline" className="font-body">
                 Pipeline
               </TabsTrigger>
-              <TabsTrigger value="designer" className="rounded-lg font-body">
+              <TabsTrigger value="designer" className="font-body">
                 <GitBranch className="h-3 w-3 mr-1" />
                 Designer
               </TabsTrigger>

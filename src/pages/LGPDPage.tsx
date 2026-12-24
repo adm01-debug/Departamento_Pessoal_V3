@@ -369,32 +369,32 @@ export default function LGPDPage() {
         </div>
 
         <Tabs defaultValue="consentimentos">
-          <TabsList className="rounded-xl mb-4">
-            <TabsTrigger value="consentimentos" className="rounded-lg font-body">
+          <TabsList className="mb-4">
+            <TabsTrigger value="consentimentos" className="font-body">
               <Lock className="mr-1 h-4 w-4" />
               Consentimentos
             </TabsTrigger>
-            <TabsTrigger value="solicitacoes" className="rounded-lg font-body">
+            <TabsTrigger value="solicitacoes" className="font-body">
               <FileSearch className="mr-1 h-4 w-4" />
               Solicitações
             </TabsTrigger>
-            <TabsTrigger value="mapeamento" className="rounded-lg font-body">
+            <TabsTrigger value="mapeamento" className="font-body">
               <Database className="mr-1 h-4 w-4" />
               Mapeamento
             </TabsTrigger>
-            <TabsTrigger value="conformidade" className="rounded-lg font-body">
+            <TabsTrigger value="conformidade" className="font-body">
               <Eye className="mr-1 h-4 w-4" />
               Conformidade
             </TabsTrigger>
-            <TabsTrigger value="retencao" className="rounded-lg font-body">
+            <TabsTrigger value="retencao" className="font-body">
               <Clock className="mr-1 h-4 w-4" />
               Retenção
             </TabsTrigger>
-            <TabsTrigger value="alertas" className="rounded-lg font-body">
+            <TabsTrigger value="alertas" className="font-body">
               <ShieldAlert className="mr-1 h-4 w-4" />
               Alertas de acesso
             </TabsTrigger>
-            <TabsTrigger value="trilha" className="rounded-lg font-body">
+            <TabsTrigger value="trilha" className="font-body">
               <Fingerprint className="mr-1 h-4 w-4" />
               Trilha de acesso
             </TabsTrigger>

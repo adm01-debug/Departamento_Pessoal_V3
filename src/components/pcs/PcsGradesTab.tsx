@@ -42,11 +42,27 @@ export function PcsGradesTab({ planoId }: { planoId: string | null }) {
         <CardContent className="flex flex-col gap-3 p-4 md:flex-row md:items-end">
           <div className="space-y-1.5">
             <Label htmlFor="pcs-grades-n">Número de grades</Label>
-            <Input id="pcs-grades-n" type="number" min={2} max={30} value={numGrades} onChange={(e) => setNumGrades(e.target.value)} className="md:w-40" />
+            <Input
+              id="pcs-grades-n"
+              type="number"
+              min={2}
+              max={30}
+              value={numGrades}
+              onChange={(e) => setNumGrades(e.target.value)}
+              className="md:w-40"
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="pcs-grades-base">Salário do menor cargo (opcional)</Label>
-            <Input id="pcs-grades-base" type="number" min={0} value={salarioBase} onChange={(e) => setSalarioBase(e.target.value)} placeholder="Deriva da folha atual" className="md:w-64" />
+            <Input
+              id="pcs-grades-base"
+              type="number"
+              min={0}
+              value={salarioBase}
+              onChange={(e) => setSalarioBase(e.target.value)}
+              placeholder="Deriva da folha atual"
+              className="md:w-64"
+            />
           </div>
           <Button onClick={executar} disabled={gerar.isPending}>
             <LayoutGrid className="mr-2 h-4 w-4" />
@@ -59,7 +75,9 @@ export function PcsGradesTab({ planoId }: { planoId: string | null }) {
       </Card>
 
       {isLoading ? (
-        <div className="flex justify-center p-8"><Spinner size="lg" /></div>
+        <div className="flex justify-center p-8">
+          <Spinner size="lg" />
+        </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-border/30">
           <Table>
