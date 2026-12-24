@@ -34,7 +34,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
             Checklist de Admissão
           </CardTitle>
           <div className="flex items-center gap-2">
-            <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+            <div className="text-overline text-muted-foreground">
               {concluidos}/{total} Concluídos
             </div>
             <div className="w-20 h-1.5 bg-muted rounded-full overflow-hidden">
@@ -70,7 +70,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                     {doc.obrigatorio && (
                       <Badge
                         variant="outline"
-                        className="text-[9px] h-4 bg-destructive/5 text-destructive border-destructive/20 uppercase font-bold px-1"
+                        className="text-overline bg-destructive/5 text-destructive border-destructive/20 uppercase font-bold px-1"
                       >
                         Obrigatório
                       </Badge>
@@ -93,7 +93,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                             </Button>
                           </TooltipTrigger>
                           <TooltipContent>
-                            <p className="text-[10px]">Validar Documento</p>
+                            <p className="text-caption">Validar Documento</p>
                           </TooltipContent>
                         </Tooltip>
 
@@ -110,7 +110,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                             </Button>
                           </TooltipTrigger>
                           <TooltipContent>
-                            <p className="text-[10px]">Rejeitar Documento</p>
+                            <p className="text-caption">Rejeitar Documento</p>
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
@@ -122,7 +122,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                   <Badge
                     variant="secondary"
                     className={cn(
-                      'text-[9px] font-bold uppercase tracking-wider px-1.5 py-0',
+                      'text-overline px-1.5 py-0',
                       doc.status === 'pendente' && 'bg-warning/15 text-warning',
                       doc.status === 'enviado' && 'bg-info/15 text-info',
                       doc.status === 'validado' && 'bg-success/15 text-success',
@@ -133,7 +133,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                   </Badge>
 
                   {doc.observacao && (
-                    <span className="text-[10px] text-muted-foreground flex items-center gap-1 italic">
+                    <span className="text-caption text-muted-foreground flex items-center gap-1 italic">
                       <AlertCircle className="w-3 h-3" /> {doc.observacao}
                     </span>
                   )}

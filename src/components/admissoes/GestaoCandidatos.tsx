@@ -291,7 +291,7 @@ function variacaoRecente(lista: AdmissaoLike[], referencia: number): { value: nu
 function CandidatoAvatar({ nome, className }: { nome?: string | null; className?: string }) {
   return (
     <Avatar className={cn('h-8 w-8 border border-border/40', className)}>
-      <AvatarFallback className="bg-primary/10 text-[11px] font-medium text-primary">{iniciais(nome)}</AvatarFallback>
+      <AvatarFallback className="bg-primary/10 text-caption font-medium text-primary">{iniciais(nome)}</AvatarFallback>
     </Avatar>
   );
 }
@@ -352,7 +352,7 @@ function PrazoCell({ admissao, hoje }: { admissao: AdmissaoLike; hoje: number })
   return (
     <div className="leading-tight">
       <span className="block text-xs font-medium tabular-nums text-foreground">{data.toLocaleDateString('pt-BR')}</span>
-      <span className={cn('block text-[11px]', tom, dias < 0 && 'font-medium')}>{auxiliar}</span>
+      <span className={cn('block text-caption', tom, dias < 0 && 'font-medium')}>{auxiliar}</span>
     </div>
   );
 }
@@ -362,7 +362,7 @@ function ResponsavelCell({ nome }: { nome: string }) {
   return (
     <div className="flex items-center gap-2">
       <Avatar className="h-6 w-6 border border-border/40">
-        <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
+        <AvatarFallback className="bg-muted text-caption font-medium text-muted-foreground">
           {iniciais(nome)}
         </AvatarFallback>
       </Avatar>
@@ -465,7 +465,7 @@ function FiltroSelect({
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className={cn('h-10 rounded-lg border-border/40 bg-card px-3', className)}>
         <div className="flex min-w-0 flex-col items-start gap-0.5 text-left [&>span:last-child]:w-full [&>span:last-child]:truncate">
-          <span className="text-[10px] uppercase leading-none tracking-wide text-muted-foreground">{label}</span>
+          <span className="text-overline leading-none text-muted-foreground">{label}</span>
           <SelectValue />
         </div>
       </SelectTrigger>
@@ -565,7 +565,7 @@ function EtapaPills({
             {pill.label}
             <span
               className={cn(
-                'min-w-[16px] shrink-0 rounded-full px-1 text-center text-[10px] font-semibold leading-4 tabular-nums',
+                'min-w-[16px] shrink-0 rounded-full px-1 text-center text-body text-numeric font-semibold leading-4 tabular-nums',
                 isAtivo
                   ? 'bg-primary-foreground/20 text-primary-foreground'
                   : 'bg-muted-foreground/15 text-muted-foreground'
@@ -670,7 +670,7 @@ function chaveDe(a: AdmissaoLike): string {
 }
 
 /** Cabeçalho compartilhado pelas duas visões (mesma régua de colunas). */
-const HEAD_CLASS = 'h-11 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground';
+const HEAD_CLASS = 'h-11 text-overline text-muted-foreground';
 
 function TabelaCandidatos({
   itens,
@@ -790,7 +790,7 @@ function InfoCandidato({
 }) {
   return (
     <div className="min-w-0 flex-1">
-      <p className="flex min-w-0 items-center gap-1 text-[10px] leading-tight text-muted-foreground">
+      <p className="flex min-w-0 items-center gap-1 text-caption leading-tight text-muted-foreground">
         <Icon className="h-3 w-3 shrink-0" aria-hidden />
         <span className="min-w-0">{label}</span>
       </p>
@@ -1027,13 +1027,13 @@ function CardsCandidatos({
             <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-border/20 pt-2">
               <div className="flex flex-1 items-center gap-2">
                 <Avatar className="h-6 w-6 shrink-0 border border-border/40">
-                  <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
+                  <AvatarFallback className="bg-muted text-caption font-medium text-muted-foreground">
                     {iniciais(responsavel)}
                   </AvatarFallback>
                 </Avatar>
                 <div>
                   <p className="whitespace-nowrap text-xs font-medium leading-tight text-foreground">{responsavel}</p>
-                  <p className="text-[10px] leading-tight text-muted-foreground">Responsável</p>
+                  <p className="text-caption leading-tight text-muted-foreground">Responsável</p>
                 </div>
               </div>
               <div className="ml-auto flex shrink-0 items-center gap-1.5">

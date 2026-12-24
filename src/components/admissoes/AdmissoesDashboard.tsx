@@ -719,7 +719,7 @@ const HOVER_LINHA_WIDGET = 'hover:bg-background/70';
  * do layout de 4 colunas, e a escolha é manter o gráfico no tamanho da
  * referência em vez de encolher mais ou cortar nome.
  */
-const LEGENDA_AREA = 'text-[10px] leading-tight @max-[240px]:text-[9px]';
+const LEGENDA_AREA = 'text-caption leading-tight';
 
 /**
  * Abas internas de Admissões para onde os modais podem levar o RH. O módulo não
@@ -1221,7 +1221,7 @@ export function AdmissoesDashboard({
                         }}
                       />
                     </div>
-                    <span className="text-right font-display text-caption font-medium tabular-nums text-foreground">
+                    <span className="text-right text-caption font-medium tabular-nums text-foreground">
                       {item.total}
                     </span>
                     <span className="text-right text-overline font-body tabular-nums text-muted-foreground">
@@ -1290,7 +1290,7 @@ export function AdmissoesDashboard({
                     key={String(admissao.id ?? admissao.nome)}
                     className={cn('flex items-center gap-2 rounded-xl px-2 py-1 transition-colors', HOVER_LINHA_WIDGET)}
                   >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-muted/60 font-display text-[11px] font-medium text-muted-foreground">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-muted/60 text-caption font-medium text-muted-foreground">
                       {iniciais(admissao.nome)}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -1486,7 +1486,7 @@ export function AdmissoesDashboard({
                       <span className="min-w-0 flex-1 truncate text-caption font-body text-foreground">
                         {item.label}
                       </span>
-                      <span className="font-display text-caption font-medium tabular-nums text-foreground">
+                      <span className="text-caption font-medium tabular-nums text-foreground">
                         {item.total}
                       </span>
                       <span className={cn('w-9 text-right text-overline font-body tabular-nums', TONE_TEXT[item.tone])}>

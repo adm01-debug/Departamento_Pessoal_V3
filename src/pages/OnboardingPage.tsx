@@ -946,7 +946,7 @@ export default function OnboardingPage() {
                   {painelAberto && (
                     <div className="flex flex-wrap items-end gap-2 border-t border-border/40 pt-3">
                       <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        <span className="text-overline text-muted-foreground">
                           Início da jornada
                         </span>
                         <Select
@@ -1006,7 +1006,7 @@ export default function OnboardingPage() {
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="hidden text-[11px] text-muted-foreground sm:inline">Ordenar por</span>
+                    <span className="hidden text-caption text-muted-foreground sm:inline">Ordenar por</span>
                     <Select value={ordem} onValueChange={alterarOrdenacao}>
                       <SelectTrigger
                         aria-label="Ordenar a jornada"
