@@ -1289,7 +1289,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** Definir X=(-g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' -g '!**/PontoKioskPage.tsx' -g '!**/ContratacaoPage.tsx' -g '!**/TokenInput.tsx' -g '!**/LoginPage.tsx' -g '!**/PontoClockRegister.tsx' -g '!**/MobileQuickActions.tsx' -g '!**/app-pagination.tsx' -g '!**/data-table-toolbar.tsx' -g '!\**/treinamentos/*Filtros.tsx'). rg -U --count-matches --no-filename '<Button\b(?:=>|[^>])*?["'"'"' ]h-(5|6|7|12|14|\[)' src "${X[@]}" → nenhuma linha (hoje soma 216). rg -UP --count-matches --no-filename '<Button\b(?:=>|[^>])_?["'"'"' ]h-11(?! sm:h-)' src "${X[@]}" → nenhuma linha (hoje soma 28). Em 1366x768, os ícones da coluna Ações de /horas-extras medem 32x32 (hoje 29x29) e, em /premiacoes, as abas, o período, CSV, PDF e Nova Campanha medem 36 px na mesma linha. Em 375, os botões que eram de 44 px continuam com 44 px. npm run verificar:layout, npm run verificar:tipografia e os 5 testes citados passam.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E076 — Remover o gradiente limão dos 45 botões que já são primários
 

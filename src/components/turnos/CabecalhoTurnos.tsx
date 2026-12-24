@@ -89,7 +89,7 @@ export function CabecalhoTurnos({
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+              className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
               onClick={onAnterior}
               aria-label="Período anterior"
             >
@@ -101,7 +101,7 @@ export function CabecalhoTurnos({
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+              className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
               onClick={onProximo}
               aria-label="Próximo período"
             >

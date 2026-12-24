@@ -104,7 +104,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                         <Button
                           size="sm"
                           variant="outline"
-                          className="rounded-lg text-xs h-7"
+                          className="rounded-lg text-xs "
                           onClick={() => onMarcarPaga(g.id, tabela)}
                         >
                           <CheckCircle className="h-3 w-3 mr-1" />

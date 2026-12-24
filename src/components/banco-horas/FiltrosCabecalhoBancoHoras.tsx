@@ -70,7 +70,7 @@ import {
  * a hierarquia da faixa depende disso (ver `CLASSE_GATILHO_*` abaixo).
  */
 const CLASSE_GATILHO_BASE =
-  'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[13px] text-[12px] font-medium transition-all duration-fast';
+  'h-8 shrink-0 gap-[8px] rounded-[10px] px-[13px] text-[12px] font-medium transition-all duration-fast';
 
 /**
  * Seletor de período — `SelectTrigger` do DS.
@@ -119,7 +119,7 @@ const CLASSE_MAIS_FILTROS = cn(
 const CLASSE_MAIS_FILTROS_ATIVO = 'border-primary/50 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary';
 
 /** Geometria do `DatePicker` dentro dos painéis (mesma régua dos gatilhos). */
-const CLASSE_CAMPO_DATA = 'h-[31px] rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
+const CLASSE_CAMPO_DATA = 'h-8 rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
 
 /**
  * Atalhos do seletor. `personalizado` não é uma janela fixa: ele abre o painel

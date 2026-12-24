@@ -309,7 +309,7 @@ export function PontoClockRegister({
                 title="Sincronizar registros pendentes"
                 variant="ghost"
                 size="icon"
-                className="h-6 w-6 ml-1"
+                className=" w-6 ml-1"
                 onClick={handleSync}
                 disabled={isSyncing}
               >
@@ -340,7 +340,7 @@ export function PontoClockRegister({
                   onClick={() => startScan(tipo)}
                   disabled={loading !== null}
                   className={cn(
-                    'h-12 rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
+                    ' rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
                     gradient
                   )}
                 >

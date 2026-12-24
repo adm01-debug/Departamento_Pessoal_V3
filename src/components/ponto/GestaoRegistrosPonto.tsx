@@ -335,7 +335,7 @@ export function GestaoRegistrosPonto() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 px-2 text-[10px] text-primary hover:bg-primary/20"
+                      className=" px-2 text-[10px] text-primary hover:bg-primary/20"
                       disabled={aprovarLote.isPending}
                       onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
                     >
@@ -526,7 +526,7 @@ export function GestaoRegistrosPonto() {
                                     variant="ghost"
                                     size="icon"
                                     aria-label="Histórico"
-                                    className="h-7 w-7 rounded-lg hover:bg-info/10 text-info"
+                                    className=" w-7 rounded-lg hover:bg-info/10 text-info"
                                     onClick={() =>
                                       setHistorico({ id: r.id, nome: r.colaborador?.nome_completo || '—' })
                                     }

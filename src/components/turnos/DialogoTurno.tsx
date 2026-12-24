@@ -250,7 +250,7 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
               (confirmandoExclusao ? (
                 <Button
                   variant="outline"
-                  className="h-[32px] gap-1.5 rounded-lg border-danger/45 bg-danger/12 px-3 text-[11px] font-semibold text-danger hover:bg-danger/20 hover:text-danger"
+                  className=" gap-1.5 rounded-lg border-danger/45 bg-danger/12 px-3 text-[11px] font-semibold text-danger hover:bg-danger/20 hover:text-danger"
                   onClick={() => excluir.mutate()}
                   disabled={excluir.isPending}
                 >
@@ -260,7 +260,7 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
               ) : (
                 <Button
                   variant="ghost"
-                  className="h-[32px] gap-1.5 rounded-lg px-3 text-[11px] font-medium text-danger transition-colors hover:bg-danger/12 hover:text-danger"
+                  className=" gap-1.5 rounded-lg px-3 text-[11px] font-medium text-danger transition-colors hover:bg-danger/12 hover:text-danger"
                   onClick={() => setConfirmandoExclusao(true)}
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden />
@@ -275,13 +275,13 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
           <div className="ml-auto flex items-center gap-2.5">
             <Button
               variant="outline"
-              className="h-[32px] rounded-lg border-border/70 bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
+              className=" rounded-lg border-border/70 bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
               onClick={() => onOpenChange(false)}
             >
               Cancelar
             </Button>
             <Button
-              className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow-sm"
+              className=" rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow-sm"
               onClick={() => salvar.mutate()}
               disabled={!podeSalvar || salvar.isPending}
             >

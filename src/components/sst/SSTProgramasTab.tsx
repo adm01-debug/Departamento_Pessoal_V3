@@ -256,7 +256,7 @@ export function SSTProgramasTab() {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="flex-1 text-[10px] h-7 rounded-lg font-body"
+                      className="flex-1 text-[10px]  rounded-lg font-body"
                       onClick={() => prog.arquivo_url && window.open(safeHref(prog.arquivo_url), '_blank', 'noopener')}
                     >
                       Visualizar
@@ -266,7 +266,7 @@ export function SSTProgramasTab() {
                         size="sm"
                         variant="ghost"
                         disabled
-                        className="text-[10px] h-7 rounded-lg font-body text-muted-foreground"
+                        className="text-[10px]  rounded-lg font-body text-muted-foreground"
                         title="Laudo gerado pelo próprio sistema: não é editável nem excluível, por rastreabilidade."
                       >
                         Gerado pelo sistema
@@ -276,7 +276,7 @@ export function SSTProgramasTab() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="text-[10px] h-7 rounded-lg font-body"
+                          className="text-[10px]  rounded-lg font-body"
                           aria-label={`Editar ${prog.titulo}`}
                           onClick={() => abrirEdicao(prog)}
                         >
@@ -285,7 +285,7 @@ export function SSTProgramasTab() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="text-[10px] h-7 rounded-lg font-body text-destructive"
+                          className="text-[10px]  rounded-lg font-body text-destructive"
                           aria-label={`Excluir ${prog.titulo}`}
                           onClick={() => setExcluindoId(prog.id)}
                         >

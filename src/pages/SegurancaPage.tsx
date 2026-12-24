@@ -245,7 +245,7 @@ export default function SegurancaPage() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-7 text-xs rounded-lg"
+                              className=" text-xs rounded-lg"
                               onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
                             >
                               Resolver
