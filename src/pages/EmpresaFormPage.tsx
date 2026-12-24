@@ -330,12 +330,17 @@ export default function EmpresaFormPage() {
           </TabsContent>
         </Tabs>
 
-        <div className="flex justify-end gap-3 pt-6 border-t border-border/20">
-          <Button type="button" variant="outline" className="rounded-xl px-8" onClick={() => navigate('/empresas')}>
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end pt-6 border-t border-border/20">
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full rounded-xl sm:w-auto"
+            onClick={() => navigate('/empresas')}
+          >
             Descartar Alterações
           </Button>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow px-12 shadow-glow"
+            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow w-full shadow-glow sm:w-auto"
             onClick={handleSubmit((data) => mutation.mutate(data))}
             disabled={mutation.isPending}
           >

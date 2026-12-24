@@ -691,7 +691,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'px-12|rounded-xl px-8' src/pages/EmpresaFormPage.tsx` sem resultado (hoje 2). Em /empresas/novo e /empresas/editar/mock-empresa-1, 375: os 2 botões inteiros, empilhados, com 12px entre eles e "Finalizar Cadastro" em cima. Em 1366x768: lado a lado, alinhados à direita, com o principal à direita.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E039 — Mostrar todas as 18 abas de Configurações, com nomes por extenso
 
