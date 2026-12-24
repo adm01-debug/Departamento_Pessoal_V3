@@ -29,8 +29,8 @@ export function NotificationBell() {
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80 p-0 rounded-xl border border-border/30 shadow-elevated" align="end">
-        <div className="flex items-center justify-between p-3 border-b border-border/20">
+      <PopoverContent className="w-80 p-0 rounded-xl border border-border shadow-elevated" align="end">
+        <div className="flex items-center justify-between p-3 border-b border-border">
           <span className="font-display font-semibold text-sm">Notificações</span>
           {naoLidas > 0 && (
             <Button variant="ghost" size="sm" className="text-xs h-7 rounded-lg font-body" onClick={() => marcarTodasComoLidas()}>
@@ -42,7 +42,7 @@ export function NotificationBell() {
           {recentes.length === 0 ? (
             <p className="text-muted-foreground text-sm p-4 text-center font-body">Nenhuma notificação</p>
           ) : (
-            <div className="divide-y divide-border/10">
+            <div className="divide-y divide-border">
               {recentes.map((n) => (
                 <div
                   key={n.id}
@@ -66,7 +66,7 @@ export function NotificationBell() {
           )}
         </ScrollArea>
         {recentes.length > 0 && (
-          <div className="p-2 border-t border-border/20">
+          <div className="p-2 border-t border-border">
             <Button variant="ghost" className="w-full text-xs h-8 rounded-lg font-body" onClick={() => { setOpen(false); window.location.href = '/notificacoes'; }}>
               Ver todas as notificações
             </Button>

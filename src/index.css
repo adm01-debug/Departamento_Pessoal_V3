@@ -562,7 +562,7 @@
 
   /* Glassmorphism */
   .glass {
-    @apply bg-card/60 backdrop-blur-[16px] border border-border/50 shadow-glass;
+    @apply bg-card/60 backdrop-blur-[16px] border border-border shadow-glass;
   }
 
   .glass-dark {

@@ -65,7 +65,7 @@ function CertificadosSkeleton() {
       {Array.from({ length: 6 }, (_, indice) => (
         <div
           key={indice}
-          className="flex flex-col rounded-xl border border-border/40 bg-card/30 p-3 motion-safe:animate-pulse"
+          className="flex flex-col rounded-xl border border-border bg-card/30 p-3 motion-safe:animate-pulse"
         >
           <div className="flex gap-3">
             <div className="h-[112px] w-[92px] shrink-0 rounded-lg bg-muted/40" />
@@ -79,7 +79,7 @@ function CertificadosSkeleton() {
               </div>
             </div>
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-2 border-y border-border/30 py-2">
+          <div className="mt-3 grid grid-cols-3 gap-2 border-y border-border py-2">
             <div className="h-7 rounded bg-muted/30" />
             <div className="h-7 rounded bg-muted/30" />
             <div className="h-7 rounded bg-muted/30" />
@@ -115,7 +115,7 @@ function EstadoErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
 
 function EstadoVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLimpar: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/50 bg-card/30 px-4 py-14 text-center">
+    <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-card/30 px-4 py-14 text-center">
       <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
         {filtroAtivo ? <Search className="h-5 w-5" aria-hidden /> : <Award className="h-5 w-5" aria-hidden />}
       </span>
@@ -288,7 +288,7 @@ export function CertificadosPainel({
       )}
 
       {!carregando && filtrados.length > 0 && (
-        <div className="border-t border-border/40 pt-2.5">
+        <div className="border-t border-border pt-2.5">
           <AppPagination
             page={paginaAtual.pagina}
             total={paginaAtual.total}

@@ -48,7 +48,7 @@ import {
  * convertido em percentual.
  *
  * Mesmo idioma visual do dialog irmão (`FeedbackDetalheDialog`): caixa
- * `max-w-2xl`, blocos `rounded-lg border border-border/50 bg-background/50 p-3`.
+ * `max-w-2xl`, blocos `rounded-lg border border-border bg-background/50 p-3`.
  *
  * ── ANIMAÇÃO: A MESMA JANELA "PENDÊNCIAS" ───────────────────────────────────
  * A casca NÃO usa o `DialogContent` do Design System (que monta caixa e véu sem
@@ -107,7 +107,7 @@ function Bloco({
   children: ReactNode;
 }) {
   return (
-    <div className="space-y-1.5 rounded-lg border border-border/50 bg-background/50 p-3">
+    <div className="space-y-1.5 rounded-lg border border-border bg-background/50 p-3">
       <p
         className={cn(
           'flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider',

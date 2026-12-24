@@ -170,7 +170,7 @@ export default function OrganogramaPage() {
             <Spinner size="lg" />
           </div>
         ) : nodes.length === 0 ? (
-          <div className="text-center py-16 rounded-xl border border-border/60 bg-card">
+          <div className="text-center py-16 rounded-xl border border-border bg-card">
             <Building2 className="h-10 w-10 mx-auto mb-3 text-muted-foreground/60" />
             <p className="font-display font-medium text-sm">Nenhuma estrutura definida</p>
             <p className="text-xs text-muted-foreground mt-1">

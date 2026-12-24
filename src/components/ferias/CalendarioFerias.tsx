@@ -68,15 +68,15 @@ export function CalendarioFerias() {
       case 'pendente_aprovacao':
         return 'bg-warning/10 border-warning/30 text-warning';
       case 'concluida':
-        return 'bg-muted/50 border-border/40 text-muted-foreground';
+        return 'bg-muted/50 border-border text-muted-foreground';
       default:
-        return 'bg-muted/10 border-border/20';
+        return 'bg-muted/10 border-border';
     }
   };
 
   return (
-    <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
-      <CardHeader className="bg-muted/30 pb-4 border-b border-border/40">
+    <Card className="shadow-xs rounded-2xl overflow-hidden">
+      <CardHeader className="bg-muted/30 pb-4 border-b border-border">
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-display flex items-center gap-2">
             <CalendarIcon className="h-5 w-5 text-primary" />
@@ -179,7 +179,7 @@ export function CalendarioFerias() {
             </DialogHeader>
             {selectedEvent && (
               <div className="space-y-6 pt-4">
-                <div className="flex items-center gap-4 bg-muted/30 p-4 rounded-2xl border border-border/40">
+                <div className="flex items-center gap-4 bg-muted/30 p-4 rounded-2xl border border-border">
                   <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
                     <User className="h-6 w-6" />
                   </div>

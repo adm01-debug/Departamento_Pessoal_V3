@@ -88,7 +88,7 @@ export function TabelaCandidatos({
             <col className="w-[10.2%]" />
           </colgroup>
           <thead>
-            <tr className="border-b border-border/40 bg-muted/20">
+            <tr className="border-b border-border bg-muted/20">
               <th scope="col" className="px-3 py-1.5">
                 <span className="sr-only">Seleção</span>
                 <Checkbox
@@ -127,7 +127,7 @@ export function TabelaCandidatos({
                 index={indice}
                 variants={variantesLinha}
                 className={cn(
-                  'border-b border-border/25 last:border-0',
+                  'border-b border-border last:border-0',
                   // Regua UNICA de hover das tabelas (Historico de solicitacoes, Banco de
                   // Horas, ...). A linha marcada troca o fundo escuro pelo proprio Lime.
                   selecionados.has(cand.id)
@@ -172,7 +172,7 @@ export function TabelaCandidatos({
         </table>
       </div>
 
-      <div className="divide-y divide-border/30 md:hidden">
+      <div className="divide-y divide-border md:hidden">
         {candidaturas.map((cand, indice) => (
           <motion.div
             key={cand.id}
@@ -191,7 +191,7 @@ export function TabelaCandidatos({
               </div>
               <AcoesCandidato cand={cand} onVerPerfil={onVerPerfil} onMoverEtapa={onMoverEtapa} somenteMenu />
             </div>
-            <div className="mt-2.5 rounded-lg border border-border/45 bg-background/30 px-2.5 py-1.5">
+            <div className="mt-2.5 rounded-lg border border-border bg-background/30 px-2.5 py-1.5">
               <VagaProcesso cand={cand} vaga={vagasPorId.get(cand.vaga_id)} />
             </div>
             <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">

@@ -40,7 +40,7 @@ export function FiltroSelect({
       <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger
           aria-label={label}
-          className="h-11 w-full rounded-xl border-border/60 bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-11 w-full rounded-xl border-border bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <div className="flex min-w-0 flex-1 items-center gap-1.5">
             <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5 text-left">

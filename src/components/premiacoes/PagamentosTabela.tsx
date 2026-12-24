@@ -242,7 +242,7 @@ export function PagamentosTabela({
   return (
     <motion.section
       {...entradaCard(indiceEntrada('tabela', 0))}
-      className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border/50 bg-card/60"
+      className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border bg-card/60"
     >
       <div className="overflow-x-auto">
         {/* Grid compartilhado: MESMO `gridTemplateColumns` no cabeçalho e nas
@@ -252,7 +252,7 @@ export function PagamentosTabela({
           <div role="rowgroup">
             <div
               role="row"
-              className="grid items-center border-b border-border/40 bg-muted/20"
+              className="grid items-center border-b border-border bg-muted/20"
               style={{ gridTemplateColumns: GRID_COLUNAS }}
             >
               <div role="columnheader" className={cn('flex h-[38px] items-center', PAD_CELULA_X)}>
@@ -260,7 +260,7 @@ export function PagamentosTabela({
                   checked={todosMarcados}
                   onCheckedChange={(v) => onAlternarTodos(v === true)}
                   aria-label="Selecionar todos os pagamentos da página"
-                  className="border-border/60"
+                  className="border-border"
                 />
               </div>
               {COLUNAS.map((coluna) => (
@@ -289,7 +289,7 @@ export function PagamentosTabela({
               bloqueia, e a `key` remonta o corpo quando a lista troca de
               identidade — mesmo mecanismo de `CascadeTableBody`. */}
           <AnimatePresence>
-            <div key={chaveCascata} role="rowgroup" className="divide-y divide-border/25">
+            <div key={chaveCascata} role="rowgroup" className="divide-y divide-border">
               {linhas.map((linha, indiceLinha) => (
                 <LinhaPagamento
                   key={linha.id}
@@ -330,7 +330,7 @@ export function PagamentosTabela({
       {/* Rodapé: contagem à esquerda, paginação à direita (padrão do sistema). */}
       <motion.footer
         {...entradaCard(linhas.length)}
-        className="flex min-h-[44px] items-center border-t border-border/40 px-4"
+        className="flex min-h-[44px] items-center border-t border-border px-4"
       >
         <AppPagination
           className="w-full"
@@ -401,7 +401,7 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
           checked={marcada}
           onCheckedChange={() => onAlternarSelecao(linha.id)}
           aria-label={`Selecionar pagamento de ${linha.colaborador?.nome_completo ?? 'colaborador'}`}
-          className="border-border/60"
+          className="border-border"
         />
       </div>
 

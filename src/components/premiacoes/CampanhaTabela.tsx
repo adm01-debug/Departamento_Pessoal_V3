@@ -529,7 +529,7 @@ export function CampanhaTabela({
   return (
     <motion.section
       {...entradaCard(indiceEntrada('tabela', 0))}
-      className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border/50 bg-card/60"
+      className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border bg-card/60"
     >
       {/* Rolagem horizontal LOCALIZADA: em telas estreitas o grid rola por
           dentro em vez de esmagar as colunas; a página não rola na horizontal. */}
@@ -540,7 +540,7 @@ export function CampanhaTabela({
           <div role="rowgroup">
             <div
               role="row"
-              className="grid items-center border-b border-border/40 bg-muted/20"
+              className="grid items-center border-b border-border bg-muted/20"
               style={{ gridTemplateColumns: GRID_COLUNAS }}
             >
               {COLUNAS.map((coluna) => (
@@ -575,7 +575,7 @@ export function CampanhaTabela({
               (Processos/Desligamentos): `AnimatePresence` local + `key` que muda
               quando a lista troca de identidade (página, ordenação, filtros). */}
           <AnimatePresence>
-            <div key={chaveCascata} role="rowgroup" className="divide-y divide-border/25">
+            <div key={chaveCascata} role="rowgroup" className="divide-y divide-border">
               {/* Falha de leitura NÃO é lista vazia: em vez de "nenhuma campanha",
                   a tabela avisa o erro e oferece a releitura. */}
               {erro && (
@@ -653,7 +653,7 @@ export function CampanhaTabela({
       {!erro && (
         <motion.footer
           {...entradaCard(linhas.length)}
-          className="flex h-[56px] items-center border-t border-border/40 px-4"
+          className="flex h-[56px] items-center border-t border-border px-4"
         >
           <AppPagination
             className="w-full"

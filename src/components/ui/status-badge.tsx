@@ -63,7 +63,7 @@ export function StatusBadge({ status, variant, size = 'md', pulse = false, class
     warning: 'bg-warning/10 text-warning border-warning/20',
     error: 'bg-destructive/10 text-destructive border-destructive/20',
     info: 'bg-info/10 text-info border-info/20',
-    default: 'bg-muted/50 text-muted-foreground border-border/30',
+    default: 'bg-muted/50 text-muted-foreground border-border',
   };
 
   return (

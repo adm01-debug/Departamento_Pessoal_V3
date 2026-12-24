@@ -86,7 +86,7 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
   const textDelay = rowBase + SUB_STEP * 2;
 
   return (
-    <div className="group flex gap-3 border-b border-border/20 px-2 py-3 last:border-0 hover:bg-muted/20 transition-colors">
+    <div className="group flex gap-3 border-b border-border px-2 py-3 last:border-0 hover:bg-muted/20 transition-colors">
       {/* `AnimatePresence` local sem props: toda rota da app já vive dentro de
           <AnimatePresence initial={false}> (PageTransition.tsx), que se
           propaga por contexto pra QUALQUER motion.* descendente e bloqueia

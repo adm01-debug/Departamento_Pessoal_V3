@@ -109,7 +109,7 @@ const TOM_STATUS: Record<StatusCanonicoChave, string> = {
   em_revisao: 'border-info/45 bg-info/20 text-info',
   concluido: 'border-success/45 bg-success/20 text-success',
   cancelado: 'border-destructive-vivid/45 bg-destructive-vivid/20 text-destructive-vivid',
-  desconhecido: 'border-border/50 bg-muted/40 text-muted-foreground',
+  desconhecido: 'border-border bg-muted/40 text-muted-foreground',
 };
 
 /** Rótulo curto de cada estado canônico (o texto histórico não é reescrito). */

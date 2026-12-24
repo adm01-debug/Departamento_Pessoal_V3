@@ -49,7 +49,7 @@ export function PolicyAuditPanel() {
 
   if (isLoading) {
     return (
-      <Card className="border-border/30">
+      <Card className="">
         <CardContent className="py-12 flex justify-center">
           <Spinner />
         </CardContent>
@@ -59,7 +59,7 @@ export function PolicyAuditPanel() {
 
   if (error) {
     return (
-      <Card className="border-border/30">
+      <Card className="">
         <CardContent className="py-12 text-center text-sm text-muted-foreground italic">
           Auditoria de políticas disponível apenas para administradores.
         </CardContent>
@@ -70,7 +70,7 @@ export function PolicyAuditPanel() {
   const rows = data ?? [];
 
   return (
-    <Card className="border-border/30">
+    <Card className="">
       <CardHeader>
         <CardTitle className="text-lg font-display flex items-center gap-2">
           {rows.length === 0 ? (

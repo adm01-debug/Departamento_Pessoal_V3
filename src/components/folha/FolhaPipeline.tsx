@@ -36,7 +36,7 @@ function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig
       <div className="flex flex-col items-center">
         <div className={cn(
           "relative p-3 rounded-2xl border-2 transition-all",
-          isDone ? "bg-success/10 border-success/30" : "bg-card border-border/30",
+          isDone ? "bg-success/10 border-success/30" : "bg-card border-border",
           !isDone && index === 0 && "border-primary/50 shadow-glow-sm"
         )}>
           <Icon className={cn("h-5 w-5", isDone ? "text-success" : "text-muted-foreground")} />
@@ -70,7 +70,7 @@ interface FolhaPipelineProps {
 
 export function FolhaPipeline({ status, competencia }: FolhaPipelineProps) {
   return (
-    <Card className="border border-border/30 rounded-2xl overflow-hidden">
+    <Card className="border rounded-2xl overflow-hidden">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">

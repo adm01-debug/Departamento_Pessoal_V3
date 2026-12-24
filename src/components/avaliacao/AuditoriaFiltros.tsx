@@ -25,7 +25,7 @@ import { entradaCard } from './entradaCards';
 const TODOS = '__todos';
 
 const CLASSE_BOTAO_BARRA =
-  'h-9 shrink-0 gap-1.5 rounded-lg border-border/40 px-2.5 text-[13px] font-normal text-muted-foreground transition-colors hover:text-foreground';
+  'h-9 shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground transition-colors hover:text-foreground';
 
 /**
  * "Exportar" — veste a MESMA pele do botão "+ Novo Ciclo" da própria tela

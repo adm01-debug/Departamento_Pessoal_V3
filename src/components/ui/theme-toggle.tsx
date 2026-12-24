@@ -43,7 +43,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           </AnimatePresence>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="glass border-border/50 rounded-xl min-w-[140px]">
+      <DropdownMenuContent align="end" className="glass border-border rounded-xl min-w-[140px]">
         <DropdownMenuItem onClick={() => setTheme('light')} className={cn("gap-2.5 rounded-lg cursor-pointer", theme === 'light' && 'bg-accent')}>
           <Sun className="h-4 w-4" />
           <span className="font-body text-sm">Claro</span>

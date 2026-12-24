@@ -277,7 +277,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
 
   return (
     <div className="space-y-1">
-      <ul className="divide-y divide-border/60">
+      <ul className="divide-y divide-border">
         {ordenados.map((arquivo) => {
           const tamanho = formatarTamanho(arquivo.tamanho_bytes);
           const substituido = Boolean(arquivo.substituido_em);

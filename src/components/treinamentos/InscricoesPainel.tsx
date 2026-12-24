@@ -137,7 +137,7 @@ function ProgressoInscricao({
         className="flex min-w-0 items-center gap-2"
         title="O modelo de inscrições não possui percentual de progresso."
       >
-        <span className="h-1.5 min-w-[36px] flex-1 rounded-full border border-dashed border-border/70 bg-muted/20" />
+        <span className="h-1.5 min-w-[36px] flex-1 rounded-full border border-dashed border-border bg-muted/20" />
         <span className="shrink-0 text-[9.5px] text-muted-foreground">Não informado</span>
       </div>
     );
@@ -259,7 +259,7 @@ function AcaoInscricao({
         onClick={() => onVerCertificado(certificado)}
         title="Ver prévia do certificado"
         className={cn(
-          'inline-flex items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-background/40 text-[10px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/[0.08] hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
+          'inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-background/40 text-[10px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/[0.08] hover:text-primary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
           compacto ? 'h-8 px-3' : 'h-8 max-w-full px-2'
         )}
       >
@@ -339,7 +339,7 @@ function LinhaTabela({
       animate="visible"
       className={cn(
         GRID_TABELA,
-        'min-h-[58px] border-b border-border/25 px-4 py-2 transition-colors duration-200 last:border-0 hover:bg-muted/15'
+        'min-h-[58px] border-b border-border px-4 py-2 transition-colors duration-200 last:border-0 hover:bg-muted/15'
       )}
     >
       <div role="cell" className="min-w-0 pr-3">
@@ -398,7 +398,7 @@ function CartaoInscricao({
       variants={linhaEntradaHubVariants}
       initial={animar ? 'hidden' : false}
       animate="visible"
-      className="min-w-0 origin-center rounded-xl border border-border/60 bg-card/60 p-3.5 transition-colors duration-200 hover:border-border"
+      className="min-w-0 origin-center rounded-xl border border-border bg-card/60 p-3.5 transition-colors duration-200 hover:border-border"
     >
       <div className="flex items-start gap-2.5">
         <AvatarParticipante
@@ -425,7 +425,7 @@ function CartaoInscricao({
           className="shrink-0"
         />
       </div>
-      <div className="mt-3 flex min-w-0 items-center gap-2.5 border-t border-border/30 pt-3">
+      <div className="mt-3 flex min-w-0 items-center gap-2.5 border-t border-border pt-3">
         <TreinamentoIcone
           categoria={inscricao.categoria}
           className="h-8 w-8 shrink-0 rounded-lg [&>svg]:h-4 [&>svg]:w-4"
@@ -439,7 +439,7 @@ function CartaoInscricao({
         <p className="mb-1 text-[9px] uppercase tracking-[0.08em] text-muted-foreground">Progresso</p>
         <ProgressoInscricao progresso={inscricao.progresso} indice={index} animar={animar} />
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border/30 pt-3">
+      <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3">
         <div className="min-w-0">
           <p className="mb-1 text-[9px] uppercase tracking-[0.08em] text-muted-foreground">Data de início</p>
           <CelulaData texto={inscricao.dataInicioTexto} />
@@ -449,7 +449,7 @@ function CartaoInscricao({
           <CelulaData texto={inscricao.dataConclusaoTexto} />
         </div>
       </div>
-      <div className="mt-3 flex justify-end border-t border-border/30 pt-3">
+      <div className="mt-3 flex justify-end border-t border-border pt-3">
         <AcaoInscricao
           inscricao={inscricao}
           onVerCertificado={onVerCertificado}
@@ -465,20 +465,20 @@ function CartaoInscricao({
 function InscricoesSkeleton() {
   return (
     <div className="space-y-2.5" aria-busy="true" aria-label="Carregando inscrições">
-      <div className="h-11 rounded-xl border border-border/40 bg-muted/20 motion-safe:animate-pulse" />
+      <div className="h-11 rounded-xl border border-border bg-muted/20 motion-safe:animate-pulse" />
       <div className="grid grid-cols-2 gap-2 min-[980px]:grid-cols-5">
         {Array.from({ length: 5 }, (_, indice) => (
           <div
             key={indice}
-            className="h-9 rounded-full border border-border/40 bg-muted/20 motion-safe:animate-pulse"
+            className="h-9 rounded-full border border-border bg-muted/20 motion-safe:animate-pulse"
           />
         ))}
       </div>
-      <div className="overflow-hidden rounded-xl border border-border/40 bg-card/40">
+      <div className="overflow-hidden rounded-xl border border-border bg-card/40">
         {Array.from({ length: 6 }, (_, indice) => (
           <div
             key={indice}
-            className="flex min-h-[58px] items-center gap-3 border-b border-border/25 px-4 last:border-0"
+            className="flex min-h-[58px] items-center gap-3 border-b border-border px-4 last:border-0"
           >
             <div className="h-8 w-8 shrink-0 rounded-full bg-muted/40 motion-safe:animate-pulse" />
             <div className="h-3 w-40 rounded bg-muted/40 motion-safe:animate-pulse" />
@@ -522,8 +522,8 @@ function InscricoesErro({ onTentarNovamente }: { onTentarNovamente?: () => void 
 
 function InscricoesVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLimpar: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-border/50 bg-card/40 px-6 py-10 text-center">
-      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-muted/25 text-muted-foreground">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card/40 px-6 py-10 text-center">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-muted/25 text-muted-foreground">
         <Users className="h-4 w-4" aria-hidden />
       </span>
       <p className="mt-3 text-sm font-semibold text-foreground">Nenhuma inscrição encontrada</p>
@@ -537,7 +537,7 @@ function InscricoesVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLi
           type="button"
           variant="outline"
           onClick={onLimpar}
-          className="mt-4 h-9 rounded-lg border-border/60 px-3.5 text-[11.5px]"
+          className="mt-4 h-9 rounded-lg border-border px-3.5 text-[11.5px]"
         >
           Limpar filtros
         </Button>
@@ -685,14 +685,14 @@ export function InscricoesPainel({
             <div
               role="table"
               aria-label="Inscrições"
-              className="hidden overflow-hidden rounded-xl border border-border/60 bg-card/60 shadow-sm min-[1180px]:block"
+              className="hidden overflow-hidden rounded-xl border border-border bg-card/60 shadow-sm min-[1180px]:block"
             >
               <div role="rowgroup">
                 <div
                   role="row"
                   className={cn(
                     GRID_TABELA,
-                    'border-b border-border/40 bg-muted/15 px-4 py-2 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground'
+                    'border-b border-border bg-muted/15 px-4 py-2 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground'
                   )}
                 >
                   <div role="columnheader" className="min-w-0 pr-3">

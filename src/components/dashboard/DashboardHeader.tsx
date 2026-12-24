@@ -35,7 +35,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
             disabled={isLoading}
             className={cn(
               buttonVariants({ variant: 'outline', size: 'sm' }),
-              'gap-2 rounded-xl border-border/50 hover:border-primary/30 hover:bg-primary/5 transition-all font-body h-10 shadow-xs before:bg-primary hover:text-primary-foreground'
+              'gap-2 rounded-xl border-border hover:border-primary/30 hover:bg-primary/5 transition-all font-body h-10 shadow-xs before:bg-primary hover:text-primary-foreground'
             )}
             icon={<RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />}
           >

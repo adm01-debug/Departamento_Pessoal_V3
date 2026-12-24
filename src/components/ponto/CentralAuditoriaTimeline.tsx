@@ -149,8 +149,8 @@ export function CentralAuditoriaTimeline({
   const faixa = faixaExibidaAuditoria(paginaAtual, tamanhoPagina, total);
 
   return (
-    <Card className="@container flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border/60">
-      <div className="flex items-center gap-2 border-b border-border/50 px-3.5 py-2.5">
+    <Card className="@container flex h-full min-w-0 flex-col overflow-hidden rounded-xl border">
+      <div className="flex items-center gap-2 border-b border-border px-3.5 py-2.5">
         <Layers className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <h3 className="truncate text-[13px] leading-tight font-semibold">Linha do Tempo de Auditoria</h3>
         <span className="ml-auto shrink-0 text-[10.5px] text-muted-foreground tabular-nums">
@@ -203,7 +203,7 @@ export function CentralAuditoriaTimeline({
         )}
       </div>
 
-      <footer className="mt-auto flex flex-col gap-1.5 border-t border-border/50 px-3.5 py-2 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-auto flex flex-col gap-1.5 border-t border-border px-3.5 py-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[11px] text-muted-foreground tabular-nums">
           {total === 0 ? '0 evento' : `${faixa.inicio}–${faixa.fim} de ${total} evento${total === 1 ? '' : 's'}`}
         </p>
@@ -311,7 +311,7 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
           'transition-[background-color,border-color,box-shadow] duration-200 ease-out',
           ativo
             ? 'border-primary/50 bg-primary/[0.06] shadow-glow'
-            : 'border-border/30 bg-background/40 hover:border-border/60 hover:bg-background/70'
+            : 'border-border bg-background/40 hover:border-border hover:bg-background/70'
         )}
       >
         <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-lg', moldura.chip)}>
@@ -336,7 +336,7 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
         </span>
 
         <span className="flex shrink-0 items-center gap-2">
-          <span className="hidden items-center gap-1 rounded-full border border-border/40 bg-muted/30 px-2 py-0.5 text-[10px] text-muted-foreground @min-[760px]:inline-flex">
+          <span className="hidden items-center gap-1 rounded-full border border-border bg-muted/30 px-2 py-0.5 text-[10px] text-muted-foreground @min-[760px]:inline-flex">
             <Layers className="h-2.5 w-2.5" aria-hidden="true" />
             {rotuloDoRecurso(evento.tabela)}
           </span>

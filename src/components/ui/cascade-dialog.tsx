@@ -100,7 +100,7 @@ export function CascadeDialogFrame({
             <DialogPrimitive.Content asChild forceMount onCloseAutoFocus={onCloseAutoFocus}>
               <motion.div
                 className={cn(
-                  'fixed left-1/2 top-1/2 z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border/50 bg-background shadow-lg',
+                  'fixed left-1/2 top-1/2 z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-background shadow-lg',
                   className
                 )}
                 style={{ transformOrigin: 'top center' }}

@@ -327,8 +327,8 @@ export function CelulaVazia({
         // em `muted-foreground` cheio nos dois casos: a diferença entre eles é
         // fundo/borda, nunca legibilidade.
         folga
-          ? 'border-border/50 bg-muted/25 text-muted-foreground'
-          : 'border-border/30 bg-muted/10 text-muted-foreground',
+          ? 'border-border bg-muted/25 text-muted-foreground'
+          : 'border-border bg-muted/10 text-muted-foreground',
         podeCriar && 'hover:border-primary/40 hover:bg-primary/5 hover:text-primary'
       )}
     >
@@ -365,7 +365,7 @@ export function CalendarioSemanal({
           conteúdo, área da grade `flex-1`. É o que permite o card esticar até a
           base da coluna lateral (o `min-h-fit` evita corte quando o conteúdo
           passa da altura disponível, ex.: 20 colaboradores expandidos). */}
-      <div className="flex h-full min-h-fit flex-col overflow-hidden rounded-2xl border border-border/40 bg-card/40">
+      <div className="flex h-full min-h-fit flex-col overflow-hidden rounded-2xl border border-border bg-card/40">
         <div className="flex-1 overflow-x-auto">
           <div className={cn('mx-auto flex min-h-full w-full min-w-[52rem] flex-col p-2', LARGURA_MAX_GRADE)}>
             {/* Cabeçalho: rótulo da primeira coluna + os sete dias.

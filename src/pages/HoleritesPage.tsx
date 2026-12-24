@@ -132,8 +132,8 @@ export default function HoleritesPage() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Filters Sidebar */}
-          <Card className="lg:col-span-1 border-border/40 shadow-xs h-fit">
-            <CardHeader className="pb-3 border-b border-border/5">
+          <Card className="lg:col-span-1 shadow-xs h-fit">
+            <CardHeader className="pb-3 border-b border-border">
               <CardTitle className="text-sm font-display flex items-center gap-2">
                 <Filter className="w-4 h-4 text-primary" /> Filtros
               </CardTitle>
@@ -179,7 +179,7 @@ export default function HoleritesPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
                 >
-                  <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all">
+                  <Card className="border rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all">
                     <div className={cn('h-1 bg-gradient-to-r', kpi.gradient)} />
                     <CardContent className="p-5">
                       <p className="text-xs text-muted-foreground font-medium mb-1">{kpi.label}</p>
@@ -195,7 +195,7 @@ export default function HoleritesPage() {
             <DescontosDisciplinaresPendentesCard empresaId={empresaAtualId} competencia={mesFiltro} />
 
             {/* Holerites List */}
-            <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated bg-card">
+            <Card className="border rounded-2xl overflow-hidden shadow-elevated bg-card">
               <CardContent className="p-0">
                 {isLoading ? (
                   <div className="flex flex-col items-center justify-center py-20 gap-4">
@@ -225,7 +225,7 @@ export default function HoleritesPage() {
                   <div className="overflow-x-auto">
                     <Table>
                       <TableHeader>
-                        <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border/10">
+                        <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border">
                           <TableHead className="font-display font-bold h-12">Colaborador</TableHead>
                           <TableHead className="font-display font-bold h-12 text-right">Proventos</TableHead>
                           <TableHead className="font-display font-bold h-12 text-right">Descontos</TableHead>
@@ -243,7 +243,7 @@ export default function HoleritesPage() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: i * 0.03 }}
-                                className="hover:bg-primary/5 transition-colors border-b border-border/5 group"
+                                className="hover:bg-primary/5 transition-colors border-b border-border group"
                               >
                                 <TableCell className="py-4">
                                   <div className="flex flex-col">

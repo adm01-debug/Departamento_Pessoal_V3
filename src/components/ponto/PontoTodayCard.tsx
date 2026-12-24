@@ -139,7 +139,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
 
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden h-full">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-2">
           <CardTitle className="font-display flex items-center justify-between">
@@ -280,7 +280,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                       </div>
                     ))
                   ) : (
-                    <div className="flex flex-col items-center justify-center py-4 rounded-xl border border-dashed border-border/40 bg-muted/5">
+                    <div className="flex flex-col items-center justify-center py-4 rounded-xl border border-dashed border-border bg-muted/5">
                       <p className="text-sm text-muted-foreground font-body">Aguardando primeira batida</p>
                     </div>
                   )}

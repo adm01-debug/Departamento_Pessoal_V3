@@ -246,7 +246,7 @@ function KpiCard({
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated h-full"
+      className="border border-border rounded-2xl shadow-elevated h-full"
     >
       <CardContent className="px-3 py-2 h-full flex flex-col justify-center">
         <div className="flex items-center gap-2.5">
@@ -723,7 +723,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated h-[192px]"
+            className="border border-border rounded-2xl shadow-elevated h-[192px]"
           >
             <CardContent className="p-4 h-full flex flex-col">
               <SecaoHeader
@@ -770,7 +770,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated h-[192px]"
+            className="border border-border rounded-2xl shadow-elevated h-[192px]"
           >
             <CardContent className="p-4 h-full flex flex-col">
               <SecaoHeader
@@ -795,7 +795,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated self-start"
+            className="border border-border rounded-2xl shadow-elevated self-start"
           >
             <CardContent className="p-4">
               <SecaoHeader icon={Heart} titulo="Afastamentos" />
@@ -839,7 +839,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated self-start h-[188px]"
+            className="border border-border rounded-2xl shadow-elevated self-start h-[188px]"
           >
             <CardContent className="p-3 h-full flex gap-3">
               <div className="flex-1 min-w-0">
@@ -876,7 +876,7 @@ export function FeriasResumoTab({
                   })}
                 </div>
               </div>
-              <div className="shrink-0 flex flex-col gap-2 pl-3 border-l border-border/20">
+              <div className="shrink-0 flex flex-col gap-2 pl-3 border-l border-border">
                 <div className="flex items-center justify-end gap-0.5">
                   <Button
                     variant="outline"
@@ -923,7 +923,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated self-start h-[188px]"
+            className="border border-border rounded-2xl shadow-elevated self-start h-[188px]"
           >
             <CardContent className="p-4 h-full flex flex-col">
               <SecaoHeader icon={Calendar} titulo="Agenda do mês" />
@@ -944,7 +944,7 @@ export function FeriasResumoTab({
             initial="hidden"
             animate="visible"
             variants={cardVariants}
-            className="border border-border/30 rounded-2xl shadow-elevated self-start"
+            className="border border-border rounded-2xl shadow-elevated self-start"
           >
             <CardContent className="p-4">
               <SecaoHeader
@@ -994,7 +994,7 @@ export function FeriasResumoTab({
         titleIconClassName="h-5 w-5 text-primary"
         emptyMessage="Nenhuma férias concluída até o momento."
         items={historico.map((f) => (
-          <div key={f.id} className="rounded-xl border border-border/30 p-3.5 flex items-center gap-3">
+          <div key={f.id} className="rounded-xl border border-border p-3.5 flex items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium">
                 {formatDMY(parseLocalDate(f.data_inicio)!)} – {formatDMY(parseLocalDate(f.data_fim)!)}

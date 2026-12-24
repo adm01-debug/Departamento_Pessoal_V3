@@ -47,7 +47,7 @@ function TreinamentoLinha({ t }: { t: InscricaoCursoLinha }) {
   const data = t.data_conclusao ?? t.data_inicio;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_28px_96px_110px] items-center gap-2.5 rounded-xl border-2 border-border/80 p-3 mb-2 last:mb-0">
+    <div className="grid grid-cols-[minmax(0,1fr)_28px_96px_110px] items-center gap-2.5 rounded-xl border-2 border-border p-3 mb-2 last:mb-0">
       <div className="min-w-0">
         <p className="text-[11px] font-medium leading-tight">{nome}</p>
         {t.nota != null && <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">Nota {t.nota}</p>}
@@ -182,7 +182,7 @@ export function TreinamentosCard({ colaboradorId }: { colaboradorId: string }) {
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated"
+      className="border border-border rounded-2xl shadow-elevated"
     >
       <CardContent className="p-4">
         <div className="flex items-start justify-between gap-2">

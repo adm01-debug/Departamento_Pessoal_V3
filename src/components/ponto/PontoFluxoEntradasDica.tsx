@@ -93,10 +93,10 @@ export function DicaFluxoEntradas({ hour, count, total, ehPico, reduzido, elemen
       // continua sendo da coluna, que é quem sabe qual barra está ativa.
       // Sem `absolute`: quem posiciona é o Recharts (a caixa é o conteúdo da
       // tooltip, ancorada na coordenada da coluna ativa).
-      className="pointer-events-none w-[172px] rounded-lg border border-border/60 bg-popover px-2 py-1.5 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.8)]"
+      className="pointer-events-none w-[172px] rounded-lg border border-border bg-popover px-2 py-1.5 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.8)]"
     >
       {/* Horário em destaque — intervalo completo do bloco de uma hora. */}
-      <div className="flex items-center gap-1.5 border-b border-border/40 pb-1">
+      <div className="flex items-center gap-1.5 border-b border-border pb-1">
         <Clock className="h-3.5 w-3.5 shrink-0 text-primary" />
         <span className="truncate text-[11px] font-semibold leading-none tabular-nums text-foreground">
           {hour} – {hour.slice(0, 2)}:59

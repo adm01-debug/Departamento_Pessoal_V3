@@ -37,7 +37,7 @@ export function BeneficioHistorico({ beneficioId, colaboradorId }: BeneficioHist
   if (isLoading) return <div className="p-8 flex justify-center"><Spinner /></div>;
 
   return (
-    <div className="rounded-xl border border-border/30 overflow-hidden bg-card">
+    <div className="rounded-xl border border-border overflow-hidden bg-card">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30">

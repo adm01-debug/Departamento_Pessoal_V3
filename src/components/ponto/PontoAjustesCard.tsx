@@ -13,7 +13,7 @@ interface PontoAjustesCardProps {
 export function PontoAjustesCard({ totalPendentes, isLoading }: PontoAjustesCardProps) {
   return (
     <motion.div custom={7} variants={cardVariants} initial="hidden" animate="visible">
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <CardContent className="p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">

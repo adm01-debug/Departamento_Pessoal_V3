@@ -9,7 +9,7 @@
  * é ele que define "o hover de card do Dashboard Principal". O que ele faz:
  *
  *   elevação : −2px em Y, 250ms (`whileHover` da Motion)
- *   borda    : `border-border/60` → `primary/40` a 500ms (`duration-slower`,
+ *   borda    : `border-border` → `primary/40` a 500ms (`duration-slower`,
  *              o passo do `@theme` para transição de componente) — a MESMA
  *              transição que suaviza fundo e cor
  *   ícone    : o chip escala 1.05 em 360ms (`duration-slow`) via `group-hover`
@@ -71,7 +71,7 @@ export const CONFIG_INTERACAO_CARD = {
  * destino da borda no hover (`hover:border-primary/40`).
  *
  * `hover:border-primary/40` fica como UTILITY (e não dentro da classe de CSS)
- * porque a borda de repouso também é utility (`border-border/55`): as duas
+ * porque a borda de repouso também é utility (`border-border`): as duas
  * disputam na mesma camada e a pseudo-classe (`:hover`, especificidade 0,2,0)
  * vence a de repouso (0,1,0), independente da ordem no `className`.
  */

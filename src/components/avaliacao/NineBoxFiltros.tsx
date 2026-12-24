@@ -119,7 +119,7 @@ export function NineBoxFiltros({
           <Button
             variant="outline"
             size="sm"
-            className="h-9 shrink-0 gap-1.5 rounded-lg border-border/40 px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
+            className="h-9 shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Mais filtros
@@ -140,7 +140,7 @@ export function NineBoxFiltros({
             <span
               className={cn(
                 'flex h-4 w-4 shrink-0 items-center justify-center rounded border',
-                comPdi ? 'border-primary bg-primary/20 text-primary' : 'border-border/60'
+                comPdi ? 'border-primary bg-primary/20 text-primary' : 'border-border'
               )}
             >
               {comPdi && <Check className="h-3 w-3" />}
@@ -158,7 +158,7 @@ export function NineBoxFiltros({
                 'flex h-4 w-4 shrink-0 items-center justify-center rounded border',
                 emAtencao
                   ? 'border-destructive-vivid bg-destructive-vivid/20 text-destructive-vivid'
-                  : 'border-border/60'
+                  : 'border-border'
               )}
             >
               {emAtencao && <Check className="h-3 w-3" />}
@@ -192,7 +192,7 @@ export function NineBoxFiltros({
             'h-9 shrink-0 gap-2 rounded-lg px-2.5 text-[13px] font-normal transition-colors',
             comparar
               ? 'border-info/50 bg-info/10 text-info hover:bg-info/15 hover:text-info'
-              : 'border-border/40 text-muted-foreground hover:text-foreground'
+              : 'border-border text-muted-foreground hover:text-foreground'
           )}
         >
           <span

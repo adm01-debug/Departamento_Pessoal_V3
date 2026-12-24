@@ -89,7 +89,7 @@ function Bloco({
   const conteudo = String(texto ?? '').trim();
 
   return (
-    <div className="space-y-1.5 rounded-lg border border-border/50 bg-background/50 p-3">
+    <div className="space-y-1.5 rounded-lg border border-border bg-background/50 p-3">
       <p className={cn('flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider', tinta)}>
         {icone}
         {titulo}
@@ -109,7 +109,7 @@ function Bloco({
 /** Caixa de informação curta (rótulo + valor), com estado vazio padronizado. */
 function Caixa({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-1.5 rounded-lg border border-border/50 bg-background/50 p-3">
+    <div className="space-y-1.5 rounded-lg border border-border bg-background/50 p-3">
       <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{rotulo}</p>
       {children}
     </div>
@@ -177,11 +177,11 @@ export function FeedbackDetalheDialog({
                 >
                   {item.status.rotulo}
                 </span>
-                <span className="inline-flex h-6 items-center rounded-md border border-border/60 bg-muted/40 px-2 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                <span className="inline-flex h-6 items-center rounded-md border border-border bg-muted/40 px-2 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                   {textoDoCampo(item.cicloNome)}
                 </span>
                 {item.pdi.estado === 'informado' && (
-                  <span className="inline-flex h-6 items-center gap-1 rounded-md border border-border/60 bg-muted/40 px-2 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                  <span className="inline-flex h-6 items-center gap-1 rounded-md border border-border bg-muted/40 px-2 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
                     <Target className="h-3 w-3 shrink-0" />
                     Foco no PDI: {textoDoCampo(item.pdi)}
                   </span>

@@ -18,7 +18,7 @@ const EASE = [0.25, 0.46, 0.45, 0.94] as const;
 export function HistoryYearGroup({ year, events, open, onOpenChange, typeColors }: HistoryYearGroupProps) {
   return (
     <Collapsible open={open} onOpenChange={onOpenChange}>
-      <CollapsibleTrigger className="flex w-full items-center justify-between gap-2 border-b border-border/30 bg-muted/20 px-3 py-2.5 text-left transition-colors hover:bg-muted/30">
+      <CollapsibleTrigger className="flex w-full items-center justify-between gap-2 border-b border-border bg-muted/20 px-3 py-2.5 text-left transition-colors hover:bg-muted/30">
         <span className="flex items-center gap-1.5 text-sm font-semibold">
           <ChevronRight className={cn('h-3.5 w-3.5 text-muted-foreground transition-transform', open && 'rotate-90')} />
           {year}

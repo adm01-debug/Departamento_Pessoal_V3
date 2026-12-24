@@ -25,7 +25,7 @@ export function MobileBottomNav() {
   return (
     <>
       <nav aria-label="Navegação mobile" className="fixed bottom-0 left-0 right-0 z-sticky md:hidden">
-        <div className="glass border-t border-border/50 px-2 pb-[env(safe-area-inset-bottom)]">
+        <div className="glass border-t border-border px-2 pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-around h-16" role="list">
             {items.map((item) => {
               const { path, label, icon: Icon, color, isSpecial } = item;

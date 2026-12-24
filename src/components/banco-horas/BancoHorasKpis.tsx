@@ -106,7 +106,7 @@ const GRADE =
  * `flex-1` e sem quinta faixa: a altura do card passa a ser o conteúdo + o
  * padding (121 px renderizados — eram 197 px na faixa anterior).
  */
-const CARTAO = 'min-w-0 overflow-hidden rounded-[11px] border-border/50 bg-card';
+const CARTAO = 'min-w-0 overflow-hidden rounded-[11px] border-border bg-card';
 const LINHA_CARTAO = 'flex items-center gap-[10px] border p-[13px]';
 const COLUNA_TEXTO = 'flex min-w-0 flex-1 flex-col items-start gap-[3px]';
 const BLOCO_ICONE = 'grid h-[32px] w-[32px] shrink-0 place-items-center rounded-[10px]';
@@ -247,7 +247,7 @@ function CartaoSecundario({
     <MotionCard
       {...propsEntradaGlobal(index, entradaKpiGlobal)}
       data-entrada="cascata"
-      className={cn(CARTAO, LINHA_CARTAO, destaque ? 'border-warning/30' : 'border-border/50')}
+      className={cn(CARTAO, LINHA_CARTAO, destaque ? 'border-warning/30' : 'border-border')}
     >
       <span className={cn(BLOCO_ICONE, tom)}>
         <Icone className={ICONE} aria-hidden />

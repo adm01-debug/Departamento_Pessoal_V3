@@ -120,7 +120,7 @@ export function CampanhaLateral({
           absorve folga, quem absorve é a Atividade recente). */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 0))}
-        className="flex shrink-0 flex-col rounded-[14px] border border-border/50 bg-card/60 p-4"
+        className="flex shrink-0 flex-col rounded-[14px] border border-border bg-card/60 p-4"
       >
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -193,7 +193,7 @@ export function CampanhaLateral({
         )}
 
         {podeExpandir && (
-          <motion.div {...entradaCard(acoesVisiveis.length)} className="mt-1.5 border-t border-border/30 pt-2">
+          <motion.div {...entradaCard(acoesVisiveis.length)} className="mt-1.5 border-t border-border pt-2">
             <BotaoCabecalho onClick={() => setDetalheAberto(true)}>Ver todas as ações</BotaoCabecalho>
           </motion.div>
         )}
@@ -204,7 +204,7 @@ export function CampanhaLateral({
           os registros e terminando na MESMA linha da borda inferior da tabela. */}
       <motion.section
         {...entradaCard(indiceEntrada('lateral', 5))}
-        className="flex flex-1 flex-col rounded-[14px] border border-border/50 bg-card/60 p-4 xl:min-h-0"
+        className="flex flex-1 flex-col rounded-[14px] border border-border bg-card/60 p-4 xl:min-h-0"
       >
         {/* O link do cabeçalho entra na MESMA cascata da coluna, como os
             registros logo abaixo: em "Próximas ações" os itens já nasciam
@@ -295,7 +295,7 @@ export function CampanhaLateral({
             const aparencia = APARENCIA_ACAO[acao.tipo];
             const desde = tempoRelativo(acao.desde);
             return (
-              <div key={acao.id} className="space-y-2.5 rounded-xl border border-border/30 p-3.5">
+              <div key={acao.id} className="space-y-2.5 rounded-xl border border-border p-3.5">
                 <div className="flex items-center gap-3">
                   <span
                     className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full', aparencia.caixa)}

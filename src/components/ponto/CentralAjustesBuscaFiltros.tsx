@@ -123,7 +123,7 @@ export function CentralAjustesBuscaFiltros({
               <Select value={periodo} onValueChange={(valor) => onPeriodo(valor as PeriodoAjustes)}>
                 <SelectTrigger
                   aria-label="Período das solicitações (filtros)"
-                  className="h-8 w-full gap-2 whitespace-nowrap rounded-lg border-border/60 bg-background/70 px-3 text-[11px] font-medium"
+                  className="h-8 w-full gap-2 whitespace-nowrap rounded-lg border-border bg-background/70 px-3 text-[11px] font-medium"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <CalendarDays className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />

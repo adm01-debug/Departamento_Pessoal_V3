@@ -59,7 +59,7 @@ export function MedidaWorkflowTimeline({ medidaId }: { medidaId: string }) {
   const sorted = [...data].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
 
   return (
-    <Card className="border border-border/30">
+    <Card className="border">
       <CardHeader className="pb-3">
         <CardTitle className="text-sm flex items-center gap-2">
           <GitBranch className="h-4 w-4 text-muted-foreground" />

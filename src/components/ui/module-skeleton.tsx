@@ -33,7 +33,7 @@ export function KPICardSkeleton({ index = 0 }: { index?: number }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
-      className="relative overflow-hidden border border-border/30 rounded-2xl p-card-space"
+      className="relative overflow-hidden border border-border rounded-2xl p-card-space"
     >
       <div className="absolute top-0 left-0 right-0 h-[2px]">
         <ShimmerBar className="h-full rounded-none" />
@@ -63,7 +63,7 @@ export function TableRowSkeleton({ columns = 5, index = 0 }: { columns?: number;
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: index * 0.05 }}
-      className="border-b border-border/20"
+      className="border-b border-border"
     >
       {Array(columns).fill(0).map((_, i) => (
         <td key={i} className="px-4 py-3">
@@ -77,7 +77,7 @@ export function TableRowSkeleton({ columns = 5, index = 0 }: { columns?: number;
 /* ─── Table Skeleton ─── */
 export function TableSkeleton({ rows = 5, columns = 5 }: { rows?: number; columns?: number }) {
   return (
-    <div className="rounded-2xl border border-border/30 overflow-hidden">
+    <div className="rounded-2xl border border-border overflow-hidden">
       <div className="bg-muted/30 px-4 py-3 flex gap-6">
         {Array(columns).fill(0).map((_, i) => (
           <ShimmerBar key={i} className={cn('h-3', i === 0 ? 'w-20' : 'w-16')} />
@@ -97,7 +97,7 @@ export function TableSkeleton({ rows = 5, columns = 5 }: { rows?: number; column
 /* ─── Card Skeleton ─── */
 export function CardSkeleton({ className }: { className?: string }) {
   return (
-    <div className={cn('border border-border/30 rounded-2xl p-card-space space-y-4', className)}>
+    <div className={cn('border border-border rounded-2xl p-card-space space-y-4', className)}>
       <div className="flex items-center gap-3">
         <ShimmerBar className="h-10 w-10 rounded-xl" />
         <div className="space-y-2 flex-1">
@@ -162,7 +162,7 @@ export function ListPageSkeleton() {
 /* ─── Stat Card Skeleton ─── */
 export function StatCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-border/30 p-4 text-center space-y-2">
+    <div className="rounded-2xl border border-border p-4 text-center space-y-2">
       <ShimmerBar className="h-7 w-12 mx-auto" />
       <ShimmerBar className="h-3 w-16 mx-auto" />
     </div>
@@ -172,7 +172,7 @@ export function StatCardSkeleton() {
 /* ─── Grid Card Skeleton (Empresas) ─── */
 export function GridCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-border/30 p-5 space-y-4">
+    <div className="rounded-2xl border border-border p-5 space-y-4">
       <div className="flex items-center gap-4">
         <ShimmerBar className="h-10 w-10 rounded-xl" />
         <div className="space-y-2 flex-1">

@@ -80,7 +80,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
       </TreinamentosCascadeItem>
 
       <TreinamentosCascadeItem>
-        <div className={cn('relative overflow-hidden rounded-xl border border-border/60 p-4 text-center', estilo.capa)}>
+        <div className={cn('relative overflow-hidden rounded-xl border border-border p-4 text-center', estilo.capa)}>
           <span className="pointer-events-none absolute inset-2 rounded-lg border border-white/10" />
           <span className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full border border-white/10" />
           <span className="pointer-events-none absolute -bottom-12 -left-8 h-28 w-28 rounded-full border border-white/[0.08]" />
@@ -105,7 +105,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
 
       <TreinamentosCascadeItem>
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-lg border border-border/40 bg-background/40 px-2.5 py-2">
+          <div className="rounded-lg border border-border bg-background/40 px-2.5 py-2">
             <p className="flex items-center gap-1 text-[9px] uppercase tracking-[0.08em] text-muted-foreground">
               <CalendarDays className="h-3 w-3" aria-hidden /> Emissão
             </p>
@@ -113,7 +113,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
               {formatarDataTreinamento(exibido.dataEmissao)}
             </p>
           </div>
-          <div className="rounded-lg border border-border/40 bg-background/40 px-2.5 py-2">
+          <div className="rounded-lg border border-border bg-background/40 px-2.5 py-2">
             <p className="flex items-center gap-1 text-[9px] uppercase tracking-[0.08em] text-muted-foreground">
               <CalendarDays className="h-3 w-3" aria-hidden /> Validade
             </p>
@@ -137,8 +137,8 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
       </TreinamentosCascadeItem>
 
       <TreinamentosCascadeItem>
-        <div className="flex items-center gap-2.5 rounded-xl border border-border/50 bg-muted/20 p-3">
-          <Avatar className="h-9 w-9 border border-border/50">
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-muted/20 p-3">
+          <Avatar className="h-9 w-9 border border-border">
             {exibido.colaboradorFoto && <AvatarImage src={exibido.colaboradorFoto} alt={exibido.colaboradorNome} />}
             <AvatarFallback
               className={cn(
@@ -165,7 +165,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
       </TreinamentosCascadeItem>
 
       <TreinamentosCascadeItem>
-        <p className="rounded-lg border border-dashed border-border/50 bg-muted/10 px-3 py-2 text-[10.5px] leading-relaxed text-muted-foreground">
+        <p className="rounded-lg border border-dashed border-border bg-muted/10 px-3 py-2 text-[10.5px] leading-relaxed text-muted-foreground">
           Esta é uma representação informativa com os dados registrados. O certificado em si fica na aba Certificados:
           quando o registro tem arquivo anexado, o arquivo oficial abre em nova aba; quando não tem, o PDF do
           certificado é gerado para download.

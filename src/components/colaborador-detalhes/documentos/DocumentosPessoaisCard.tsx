@@ -184,7 +184,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated h-[300px] flex flex-col"
+      className="border border-border rounded-2xl shadow-elevated h-[300px] flex flex-col"
     >
       <CardContent className="p-4 flex-1 flex flex-col min-h-0">
         <div className="flex items-start justify-between gap-2 mb-3">
@@ -308,7 +308,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
               </TableHeader>
               <TableBody>
                 {data.map((d) => (
-                  <TableRow key={d.id} className="border-border/20">
+                  <TableRow key={d.id} className="border-border">
                     <TableCell className="px-2 py-2.5">
                       <Badge variant="outline" size="sm">
                         {d.tipo_documento}
