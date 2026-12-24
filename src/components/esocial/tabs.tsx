@@ -111,7 +111,7 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
                               Ver Detalhes
                             </Button>
                           </DialogTrigger>
-                          <DialogContent className="max-h-[80vh] overflow-y-auto">
+                          <DialogContent size="lg" className="max-h-[80vh] overflow-y-auto">
                             <DialogHeader>
                               <DialogTitle>Detalhes da Transmissão</DialogTitle>
                             </DialogHeader>
@@ -425,7 +425,7 @@ export function ESocialEventDetailsDialog({
         if (!o) onClose();
       }}
     >
-      <DialogContent className="max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated rounded-2xl">
+      <DialogContent size="lg" className="max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated rounded-2xl">
         <DialogHeader className="p-6 pb-2">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 bg-primary/10 rounded-xl">

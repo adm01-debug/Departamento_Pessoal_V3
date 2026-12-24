@@ -82,7 +82,7 @@ export function GerarPgrButton() {
           Gerar PGR (NR-01)
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5" />

@@ -296,7 +296,7 @@ export function MFASetup() {
 
       {/* Enroll Dialog */}
       <Dialog open={showEnrollDialog} onOpenChange={setShowEnrollDialog}>
-        <DialogContent>
+        <DialogContent size="sm">
           <DialogHeader>
             <DialogTitle className="font-display flex items-center gap-2">
               <Shield className="h-5 w-5 text-primary" />
@@ -382,7 +382,7 @@ export function MFASetup() {
 
       {/* Disable Dialog */}
       <Dialog open={showDisableDialog} onOpenChange={setShowDisableDialog}>
-        <DialogContent>
+        <DialogContent size="sm">
           <DialogHeader>
             <DialogTitle className="font-display text-destructive flex items-center gap-2">
               <ShieldAlert className="h-5 w-5" />
@@ -406,7 +406,7 @@ export function MFASetup() {
 
       {/* Backup Codes Dialog */}
       <Dialog open={showBackupCodes} onOpenChange={setShowBackupCodes}>
-        <DialogContent>
+        <DialogContent size="sm">
           <DialogHeader>
             <DialogTitle className="font-display flex items-center gap-2">
               <Key className="h-5 w-5 text-warning" />

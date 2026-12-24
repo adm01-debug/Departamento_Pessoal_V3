@@ -268,7 +268,7 @@ export default function AdminCatPage() {
               Nova CAT
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-h-[90vh] overflow-y-auto">
+          <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingId ? 'Corrigir CAT (antes da transmissão)' : 'Registrar CAT'}</DialogTitle>
             </DialogHeader>

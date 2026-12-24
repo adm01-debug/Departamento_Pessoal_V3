@@ -159,7 +159,7 @@ export default function PromoBrindesPage() {
                   Novo Brinde
                 </Button>
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent size="md">
                 <DialogHeader>
                   <DialogTitle>{editingItem ? 'Editar Brinde' : 'Novo Brinde'}</DialogTitle>
                 </DialogHeader>

@@ -1185,7 +1185,13 @@ export function NovaVagaDialog({
   }
 
   return (
-    <CascadeDialogFrame open={open} onOpenChange={onOpenChange} blocks={BLOCOS_CASCATA} className="flex max-h-[88dvh] flex-col rounded-3xl border-border/40 bg-card shadow-2xl" contentClassName="flex min-h-0 flex-col">
+    <CascadeDialogFrame
+      open={open}
+      onOpenChange={onOpenChange}
+      blocks={BLOCOS_CASCATA}
+      size="lg" className="flex max-h-[88dvh] flex-col rounded-3xl border-border/40 bg-card shadow-2xl"
+      contentClassName="flex min-h-0 flex-col"
+>
       {/* 1 · CABEÇALHO — identidade da janela + etapa atual. */}
       <motion.div
         variants={cascadeItemVariants}

@@ -655,7 +655,7 @@ export default function GovernancaDadosPage() {
       </Tabs>
 
       <Dialog open={formAberto} onOpenChange={fecharForm}>
-        <DialogContent>
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>{editando ? 'Editar entrada do catálogo' : 'Nova entrada do catálogo'}</DialogTitle>
           </DialogHeader>

@@ -106,7 +106,7 @@ export function CentralAjustesDetalhesDialog({
 
   return (
     <Dialog open onOpenChange={(aberto) => !aberto && onFechar()}>
-      <DialogContent className="flex max-h-[90vh] flex-col overflow-hidden p-0">
+      <DialogContent size="lg" className="flex max-h-[90vh] flex-col overflow-hidden p-0">
         <DialogHeader className="border-b p-5">
           <DialogTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-primary" /> Detalhes da Solicitação

@@ -123,7 +123,20 @@ export function SolicitacaoDetalhesDialog({
   );
 
   return (
-    <CascadeDialogFrame // `open` continua sendo a única fonte de verdade da abertura: quando a // página zera o registro, a moldura toca a animação de SAÍDA (com o // conteúdo latcheado acima) e só então desmonta a janela. open={open && Boolean(solicitacao)} onOpenChange={onOpenChange} blocks={mostrarDecisao ? BLOCOS_CASCATA_COM_DECISAO : BLOCOS_CASCATA} // Geometria da janela PRESERVADA sobre a casca compartilhada: o raio // (`rounded-none` no mobile, `sm:rounded-lg` daí para cima), a largura // (``) e a cor da borda são os do antigo `DialogContent`. className="border-border rounded-none sm:rounded-lg" // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro. contentClassName="grid gap-3 p-5">
+    <CascadeDialogFrame
+      // `open` continua sendo a única fonte de verdade da abertura: quando a
+      // página zera o registro, a moldura toca a animação de SAÍDA (com o
+      // conteúdo latcheado acima) e só então desmonta a janela.
+      open={open && Boolean(solicitacao)}
+      onOpenChange={onOpenChange}
+      blocks={mostrarDecisao ? BLOCOS_CASCATA_COM_DECISAO : BLOCOS_CASCATA}
+      // Geometria da janela PRESERVADA sobre a casca compartilhada: o raio
+      // (`rounded-none` no mobile, `sm:rounded-lg` daí para cima), a largura
+      // (`sm:max-w-[560px]`) e a cor da borda são os do antigo `DialogContent`.
+      className="border-border sm:max-w-[560px] rounded-none sm:rounded-lg"
+      // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro.
+      contentClassName="grid gap-3 p-5"
+    >
       {registro && (
         <>
           {/* BLOCO 1 — cabeçalho. Os componentes são os mesmos de antes

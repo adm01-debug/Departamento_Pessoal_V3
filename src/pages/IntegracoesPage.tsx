@@ -137,7 +137,7 @@ export default function IntegracoesPage() {
                       Configurar Integração
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="p-0 overflow-hidden rounded-2xl">
+                  <DialogContent size="lg" className="p-0 overflow-hidden rounded-2xl">
                     <DialogHeader className="p-6 bg-muted/20 border-b border-border/10">
                       <DialogTitle className="font-display">Integração WhatsApp — Evolution API</DialogTitle>
                     </DialogHeader>
@@ -178,7 +178,7 @@ export default function IntegracoesPage() {
                       Configurar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-h-[85vh] overflow-hidden flex flex-col p-0">
+                  <DialogContent size="xl" className="max-h-[85vh] overflow-hidden flex flex-col p-0">
                     <DialogHeader className="p-6 pb-2">
                       <DialogTitle>Bancos (CNAB) — Configuração & Remessas</DialogTitle>
                     </DialogHeader>
@@ -219,7 +219,7 @@ export default function IntegracoesPage() {
                       Configurar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-h-[85vh] overflow-hidden flex flex-col p-0">
+                  <DialogContent size="xl" className="max-h-[85vh] overflow-hidden flex flex-col p-0">
                     <DialogHeader className="p-6 pb-2">
                       <DialogTitle>Webhooks — Notificações Externas</DialogTitle>
                     </DialogHeader>

@@ -398,7 +398,7 @@ export default function ComunicacaoInternaPage() {
                     </Button>
                   </DialogTrigger>
                 )}
-                <DialogContent>
+                <DialogContent size="md">
                   <DialogHeader>
                     <DialogTitle>{editandoId ? 'Editar Comunicado' : 'Novo Comunicado'}</DialogTitle>
                   </DialogHeader>

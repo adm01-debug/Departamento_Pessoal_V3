@@ -247,7 +247,7 @@ export default function DespesasPage() {
                 Nova Despesa
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent size="md">
               <DialogHeader>
                 <DialogTitle>Registrar despesa</DialogTitle>
               </DialogHeader>

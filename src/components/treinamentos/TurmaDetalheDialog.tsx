@@ -52,7 +52,7 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
   const IconeModalidade = chaveModalidade(exibida.modalidade) === 'online' ? Monitor : MapPin;
 
   return (
-    <TreinamentosCascadeDialog open={!!turma} onOpenChange={onOpenChange} blocks={4}>
+    <TreinamentosCascadeDialog open={!!turma} onOpenChange={onOpenChange} blocks={4} size="md">
       <TreinamentosCascadeItem>
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-1.5">

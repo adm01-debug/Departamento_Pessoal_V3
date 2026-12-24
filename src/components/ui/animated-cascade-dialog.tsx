@@ -2,7 +2,6 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import { CascadeDialogFrame } from './cascade-dialog';
-import type { DialogSize } from './dialog';
 import { cascadeItemVariants, type PerfilSaidaCascata } from './cascade-motion';
 
 export interface AnimatedCascadeDialogProps {
@@ -17,7 +16,6 @@ export interface AnimatedCascadeDialogProps {
   items: React.ReactNode[];
   /** Sobrepõe a largura padrão (`max-w-[460px]`, compacta) — usar só quando
    * o conteúdo genuinamente precisa de mais espaço (ex.: tabela). */
-  size?: DialogSize;
   className?: string;
   /** Perfil de SAIDA (opcional): janelas cujo conteudo E uma lista passam
    * `CASCADE_SAIDA_RAPIDA` para o fechamento nao crescer com o numero de itens. */
@@ -37,7 +35,6 @@ export function AnimatedCascadeDialog({
   titleIconClassName,
   emptyMessage,
   items,
-  size,
   className,
   perfilSaida,
 }: AnimatedCascadeDialogProps) {
@@ -52,7 +49,6 @@ export function AnimatedCascadeDialog({
       open={open}
       onOpenChange={onOpenChange}
       blocks={totalItens}
-      size={size}
       className={className}
       perfilSaida={perfilSaida}
     >

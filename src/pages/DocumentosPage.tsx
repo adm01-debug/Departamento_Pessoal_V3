@@ -477,7 +477,7 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForOcr(null);
           }}
         >
-          <DialogContent className="rounded-2xl">
+          <DialogContent size="sm" className="rounded-2xl">
             <DialogHeader>
               <div className="flex items-center gap-2 mb-2">
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
@@ -556,7 +556,7 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForTimeline(null);
           }}
         >
-          <DialogContent className="rounded-2xl">
+          <DialogContent size="sm" className="rounded-2xl">
             <DialogHeader>
               <DialogTitle className="font-display">Histórico do Documento</DialogTitle>
             </DialogHeader>

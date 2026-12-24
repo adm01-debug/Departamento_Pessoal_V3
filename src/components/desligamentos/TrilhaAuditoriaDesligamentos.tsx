@@ -1279,7 +1279,15 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
   }
 
   return (
-    <AnimatedCascadeDialog open={!!evento} onOpenChange={onOpenChange} title={evento ? tituloDoEvento(evento) : 'Detalhes do evento'} titleIcon={evento ? acaoTrilhaMeta(evento.acao).icon : History} emptyMessage="Nenhum evento selecionado." items={itens} />
+    <AnimatedCascadeDialog
+      open={!!evento}
+      onOpenChange={onOpenChange}
+      title={evento ? tituloDoEvento(evento) : 'Detalhes do evento'}
+      titleIcon={evento ? acaoTrilhaMeta(evento.acao).icon : History}
+      emptyMessage="Nenhum evento selecionado."
+      items={itens}
+      size="lg"
+    />
   );
 }
 

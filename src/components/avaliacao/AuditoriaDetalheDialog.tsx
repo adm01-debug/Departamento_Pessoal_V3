@@ -125,7 +125,13 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
     (temNovos ? 1 : 0);
 
   return (
-    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} blocks={blocos} className="border-border rounded-none sm:rounded-lg" contentClassName="grid gap-3 p-5">
+    <CascadeDialogFrame
+      open={aberto}
+      onOpenChange={onOpenChange}
+      blocks={blocos}
+      size="lg" className="border-border rounded-none sm:rounded-lg"
+      contentClassName="grid gap-3 p-5"
+>
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-sm">

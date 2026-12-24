@@ -85,7 +85,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
               <Plus className="h-4 w-4" /> Vincular Benefício
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent size="md">
             <DialogHeader>
               <DialogTitle>Vincular Benefício ao Colaborador</DialogTitle>
             </DialogHeader>

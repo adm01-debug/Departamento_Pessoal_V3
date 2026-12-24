@@ -292,7 +292,7 @@ export default function AdminAsoWorkflowPage() {
       </Card>
 
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
-        <DialogContent>
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>ASO — {selected?.colaboradores?.nome_completo}</DialogTitle>
           </DialogHeader>

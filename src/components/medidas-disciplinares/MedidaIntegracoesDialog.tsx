@@ -20,7 +20,7 @@ export function MedidaIntegracoesDialog({ medida, open, onOpenChange, isRHOrAdmi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
+      <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="font-display">Integrações da Medida Disciplinar</DialogTitle>
           <DialogDescription>

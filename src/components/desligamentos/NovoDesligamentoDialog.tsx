@@ -131,7 +131,13 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
   };
 
   return (
-    <CascadeDialogFrame open={open} onOpenChange={handleOpenChange} blocks={3} className="rounded-2xl" contentClassName="p-5 space-y-3">
+    <CascadeDialogFrame
+      open={open}
+      onOpenChange={handleOpenChange}
+      blocks={3}
+      size="md" className="rounded-2xl"
+      contentClassName="p-5 space-y-3"
+>
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <DialogTitle className="font-display flex items-center gap-2">

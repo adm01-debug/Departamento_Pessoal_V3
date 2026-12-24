@@ -196,7 +196,14 @@ export function PontoGeoRegistros({
         )}
       </CardContent>
 
-      <CascadeDialogFrame open={aberto} onOpenChange={setAberto} blocks={3} perfilSaida={CASCADE_SAIDA_RAPIDA} contentClassName="flex max-h-[80vh] flex-col gap-3 p-5" onCloseAutoFocus={(evento) => {
+      <CascadeDialogFrame
+        open={aberto}
+        onOpenChange={setAberto}
+        blocks={3}
+        perfilSaida={CASCADE_SAIDA_RAPIDA}
+        size="lg"
+        contentClassName="flex max-h-[80vh] flex-col gap-3 p-5"
+        onCloseAutoFocus={(evento) => {
           evento.preventDefault();
           gatilhoRef.current?.focus();
         }}

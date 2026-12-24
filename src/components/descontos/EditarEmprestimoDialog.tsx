@@ -55,7 +55,7 @@ function EditarEmprestimoDialogForm({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Corrigir Empréstimo Consignado</DialogTitle>
         </DialogHeader>

@@ -185,7 +185,7 @@ export function AdesoesBeneficioDialog({
         onOpenChange(aberto);
       }}
     >
-      <DialogContent>
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle className="font-display">Adesões — {beneficio?.nome ?? ''}</DialogTitle>
           <DialogDescription className="font-body">

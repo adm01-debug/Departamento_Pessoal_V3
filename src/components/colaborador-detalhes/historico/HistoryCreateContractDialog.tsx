@@ -64,7 +64,7 @@ export function HistoryCreateContractDialog({ open, onOpenChange, onSubmit }: Hi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Registrar Alteração Contratual</DialogTitle>
         </DialogHeader>

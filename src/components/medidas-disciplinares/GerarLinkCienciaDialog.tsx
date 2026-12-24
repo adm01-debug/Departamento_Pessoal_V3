@@ -85,7 +85,7 @@ export function GerarLinkCienciaDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent>
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="font-display">Link de ciência digital</DialogTitle>
           <DialogDescription>

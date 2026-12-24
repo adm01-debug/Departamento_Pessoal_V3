@@ -67,7 +67,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
   };
 
   return (
-    <TreinamentosCascadeDialog open={!!certificado} onOpenChange={onOpenChange} blocks={6}>
+    <TreinamentosCascadeDialog open={!!certificado} onOpenChange={onOpenChange} blocks={6} size="md">
       <TreinamentosCascadeItem>
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-1.5">

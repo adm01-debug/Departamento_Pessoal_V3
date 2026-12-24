@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { type DialogSize, LARGURA_JANELA } from './dialog';
 import {
   CASCADE_SAIDA_PADRAO,
   cascadeContainerVariantsPara,
@@ -51,11 +50,6 @@ export interface CascadeDialogFrameProps {
   onOpenChange: (open: boolean) => void;
   /** Quantos blocos cascateiam (título + seções). */
   blocks: number;
-  /**
-   * Largura da janela. Sem `size`, a caixa mantém o literal `max-w-[460px]` da
-   * janela compacta (o contrato visual do popup de Pendências).
-   */
-  size?: DialogSize;
   /** Classes da CAIXA. O padrão é o da janela compacta (`max-w-[460px]`). */
   className?: string;
   /** Classes do corpo interno que orquestra a cascata. */
@@ -83,7 +77,6 @@ export function CascadeDialogFrame({
   open,
   onOpenChange,
   blocks,
-  size,
   className,
   contentClassName = 'p-5 space-y-3',
   onCloseAutoFocus,
@@ -107,8 +100,7 @@ export function CascadeDialogFrame({
             <DialogPrimitive.Content asChild forceMount onCloseAutoFocus={onCloseAutoFocus}>
               <motion.div
                 className={cn(
-                  'fixed left-1/2 top-1/2 z-50 w-full -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border/50 bg-background shadow-lg',
-                  size ? LARGURA_JANELA[size] : 'max-w-[460px]',
+                  'fixed left-1/2 top-1/2 z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border/50 bg-background shadow-lg',
                   className
                 )}
                 style={{ transformOrigin: 'top center' }}

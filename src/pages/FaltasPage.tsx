@@ -279,7 +279,7 @@ export default function FaltasPage() {
                     Registrar Falta
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="max-h-[85vh] overflow-y-auto">
+                <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
                   <DialogHeader>
                     <DialogTitle className="font-display">Registrar Falta</DialogTitle>
                   </DialogHeader>

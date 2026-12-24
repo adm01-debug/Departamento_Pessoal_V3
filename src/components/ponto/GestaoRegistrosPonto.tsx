@@ -557,7 +557,7 @@ export function GestaoRegistrosPonto() {
       </Card>
 
       <Dialog open={!!historico} onOpenChange={(open) => !open && setHistorico(null)}>
-        <DialogContent>
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Histórico do registro de ponto</DialogTitle>
             <DialogDescription>{historico?.nome}</DialogDescription>

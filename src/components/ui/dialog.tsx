@@ -16,32 +16,16 @@ const DialogOverlay = React.forwardRef<
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
-export type DialogSize = 'sm' | 'md' | 'lg' | 'xl';
-
-/** Larguras nomeadas de janela (ver `--container-modal-*` em `src/index.css`). */
-export const LARGURA_JANELA: Record<DialogSize, string> = {
-  sm: 'max-w-[460px]',
-  md: 'max-w-modal-md',
-  lg: 'max-w-modal-lg',
-  xl: 'max-w-modal-xl',
-};
-
-export interface DialogContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
-  /** Largura da janela. O padrão é `sm` (460 px, a largura de sempre). */
-  size?: DialogSize;
-}
-
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  DialogContentProps
->(({ className, children, size = 'sm', ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
+>(({ className, children, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg',
-        LARGURA_JANELA[size],
+        'fixed left-[50%] top-[50%] z-50 grid w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg',
         className
       )}
       {...props}

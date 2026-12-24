@@ -108,7 +108,15 @@ function AdicionarTreinamentoDialog({
   });
 
   return (
-    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Adicionar Treinamento" titleIcon={Plus} emptyMessage="" items={[ <div key="form" className="space-y-3">
+    <AnimatedCascadeDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Adicionar Treinamento"
+      titleIcon={Plus}
+      emptyMessage=""
+      size="sm"
+      items={[
+        <div key="form" className="space-y-3">
           <div>
             <Label htmlFor={idCampo1}>Curso</Label>
             <Select value={form.curso_id} onValueChange={(v) => setForm((f) => ({ ...f, curso_id: v }))}>

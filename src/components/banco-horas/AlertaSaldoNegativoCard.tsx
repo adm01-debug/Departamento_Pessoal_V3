@@ -207,7 +207,7 @@ export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: A
                 Ver todos
               </button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent size="sm">
               <DialogHeader>
                 <DialogTitle>Saldos negativos</DialogTitle>
                 <DialogDescription>

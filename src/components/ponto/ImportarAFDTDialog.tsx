@@ -143,7 +143,7 @@ export function ImportarAFDTDialog() {
           Importar AFDT/ACJEF
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Importar arquivo legal de ponto</DialogTitle>
           <DialogDescription>

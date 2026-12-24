@@ -36,15 +36,6 @@
      registro o Tailwind v4 não gera `text-destructive-vivid` nem
      `bg-destructive-vivid/10` -- a classe saía no HTML sem pintar nada. */
   --color-destructive-vivid: hsl(var(--destructive-vivid));
-  /* LARGURAS NOMEADAS DE JANELA (fonte única). As janelas do sistema tinham 17
-     larguras soltas (380 a 1040 px); são quatro faixas e cada uma tem nome:
-     sm 460 (padrão), md 560, lg 720, xl 960. Consumidas pela prop `size` das
-     cascas (`ui/dialog`, `ui/alert-dialog`, `ui/cascade-dialog`) e, fora delas,
-     pelas classes `max-w-modal-*`. */
-  --container-modal-sm: 28.75rem;
-  --container-modal-md: 35rem;
-  --container-modal-lg: 45rem;
-  --container-modal-xl: 60rem;
 }
 
 /* Marcador das barras que preenchem por CSS: o `prefers-reduced-motion`

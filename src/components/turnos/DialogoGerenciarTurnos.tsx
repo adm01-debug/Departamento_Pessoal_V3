@@ -78,7 +78,14 @@ export function DialogoGerenciarTurnos({
   }, [busca, turnos]);
 
   return (
-    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} blocks={BLOCOS_CASCATA} perfilSaida={CASCADE_SAIDA_RAPIDA} className="rounded-none sm:rounded-lg" contentClassName="grid gap-3 p-5">
+    <CascadeDialogFrame
+      open={aberto}
+      onOpenChange={onOpenChange}
+      blocks={BLOCOS_CASCATA}
+      perfilSaida={CASCADE_SAIDA_RAPIDA}
+      size="lg" className="rounded-none sm:rounded-lg"
+      contentClassName="grid gap-3 p-5"
+>
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <DialogTitle className="text-heading">Turnos cadastrados</DialogTitle>

@@ -79,7 +79,7 @@ export function NewLoanDialog({
           <Plus className="h-4 w-4" /> Novo Empréstimo
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             Registrar Empréstimo Consignado

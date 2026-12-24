@@ -608,7 +608,7 @@ export default function RelatoriosPage() {
             if (!o) setEmailDialog(null);
           }}
         >
-          <DialogContent className="rounded-2xl">
+          <DialogContent size="sm" className="rounded-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2 font-display">
                 <Mail className="h-5 w-5" /> Enviar Relatório por Email

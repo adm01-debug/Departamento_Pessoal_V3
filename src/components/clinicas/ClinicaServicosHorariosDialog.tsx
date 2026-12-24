@@ -245,7 +245,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
+      <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Serviços e horários{clinica ? ` — ${clinica.razao_social}` : ''}</DialogTitle>
           <DialogDescription>

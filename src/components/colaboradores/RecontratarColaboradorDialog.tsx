@@ -161,7 +161,7 @@ export function RecontratarColaboradorDialog({ colaborador, open, onOpenChange }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto">
+      <DialogContent size="sm" className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Recontratar {colaborador.nome_completo}</DialogTitle>
           <DialogDescription>

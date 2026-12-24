@@ -474,7 +474,7 @@ export default function AfastamentosPage() {
       </Tabs>
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{selectedAfastamento ? 'Editar Afastamento' : 'Novo Registro de Afastamento'}</DialogTitle>
           </DialogHeader>
@@ -489,7 +489,7 @@ export default function AfastamentosPage() {
       </Dialog>
 
       <Dialog open={isDocOpen} onOpenChange={setIsDocOpen}>
-        <DialogContent>
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>Documentos e Anexos</DialogTitle>
             <div className="text-sm text-muted-foreground">
@@ -501,7 +501,7 @@ export default function AfastamentosPage() {
       </Dialog>
 
       <Dialog open={isTimelineOpen} onOpenChange={setIsTimelineOpen}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto">
+        <DialogContent size="lg" className="max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Histórico de Evolução</DialogTitle>
             <div className="text-sm text-muted-foreground">
