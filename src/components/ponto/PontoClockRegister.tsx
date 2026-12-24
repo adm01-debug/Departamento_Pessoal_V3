@@ -319,7 +319,7 @@ export function PontoClockRegister({
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-5xl font-display font-bold text-center mb-8 tabular-nums bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+          <div className="text-data font-display font-bold text-center mb-4 tabular-nums">
             {time.toLocaleTimeString('pt-BR')}
           </div>
           <p className="text-center text-sm text-muted-foreground font-body mb-4">
