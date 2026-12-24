@@ -70,7 +70,7 @@ export default function ConfiguracoesPage() {
         gradient="from-muted-foreground to-foreground"
       >
         <Tabs defaultValue={initialTab} className="space-y-6">
-          <div className="bg-muted/50 rounded-2xl p-1.5 border border-border">
+          <div className="bg-muted/50 rounded-2xl p-1.5 border border-border/30">
             <TabsList className="bg-transparent h-auto flex flex-wrap gap-1 w-full justify-start overflow-visible">
               {tabs
                 .filter((t) => !t.adminOnly || isAdmin)
