@@ -282,7 +282,7 @@ export default function ColaboradorDetalhesPage() {
         {/* Profile Header Summary */}
         <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden mb-6">
           <CardContent className="p-6">
-            <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
+            <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
               <div className="relative group">
                 <div className="h-24 w-24 rounded-3xl bg-muted flex items-center justify-center border-2 border-border/30 overflow-hidden">
                   <UserIcon className="h-10 w-10 text-muted-foreground/30" />
@@ -294,17 +294,16 @@ export default function ColaboradorDetalhesPage() {
                     />
                   )}
                 </div>
-                <div className="absolute -bottom-1 -right-1 h-6 w-6 rounded-full bg-success border-2 border-card flex items-center justify-center">
-                  <ShieldCheck className="h-3 w-3 text-white" />
-                </div>
               </div>
 
-              <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6">
+              <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-6">
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Status</p>
-                  <Badge variant={colaborador.status === 'ativo' ? 'default' : 'secondary'} className="rounded-full">
-                    {colaborador.status}
-                  </Badge>
+                  <ColaboradorStatus status={colaborador.status} />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
+                  <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Admissão</p>
@@ -317,7 +316,7 @@ export default function ColaboradorDetalhesPage() {
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Documento</p>
+                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">CPF</p>
                   <p className="font-mono text-sm">{colaborador.cpf ? pii.cpf(colaborador.cpf) : '—'}</p>
                 </div>
               </div>
