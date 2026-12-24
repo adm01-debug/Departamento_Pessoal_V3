@@ -607,7 +607,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n "min-w-\[1120px\]|w-\[19\.3%\]" src/components/recrutamento/TabelaCandidatos.tsx` retorna 0 linhas (hoje 3). Em 1366x768, na aba Processos, a tabela não rola na horizontal e 'Ver perfil' e o menu de três pontos aparecem inteiros nas linhas com e sem menu. Em 1920 nada fica cortado. `npx vitest run src/components/recrutamento/__tests__/TabelaCandidatosHover.test.tsx` passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E033 — Empilhar a barra do Pipeline até 1536px para o filtro de vagas caber em 1366
 
