@@ -137,7 +137,7 @@ export default function IntegracoesPage() {
                       Configurar Integração
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden rounded-2xl">
+                  <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden">
                     <DialogHeader className="p-6 bg-muted/20 border-b border-border/10">
                       <DialogTitle>Integração WhatsApp — Evolution API</DialogTitle>
                     </DialogHeader>

@@ -178,7 +178,7 @@ export function CamposCustomizadosTab() {
                 Novo Campo
               </Button>
             </DialogTrigger>
-            <DialogContent className="rounded-2xl">
+            <DialogContent className="">
               <DialogHeader>
                 <DialogTitle>{editId ? 'Editar Campo' : 'Novo Campo Customizado'}</DialogTitle>
               </DialogHeader>
