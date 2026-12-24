@@ -26,6 +26,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 import { MetricCard, cardVariants } from '@/components/dashboard/MetricCard';
 import { DonutChart } from '@/components/dashboard/DonutChart';
 import { donutColors } from '@/components/dashboard/analytics/widgets';
@@ -82,7 +83,6 @@ import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
   type PrioridadeDetalhe,
   type SlaSegmento,
 } from './admissoesDashboardModais';
-import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 /** Registro mínimo que este dashboard lê (admissão real ou fictícia). */
 type AdmissaoLike = {

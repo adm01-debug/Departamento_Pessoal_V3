@@ -13,6 +13,7 @@ import {
   Cell,
   Legend,
 } from 'recharts';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { TrendingUp, Users, PieChart as PieIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
@@ -25,7 +26,6 @@ import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
   type FolhaDashboardResumo,
   type FolhaHistoricoRow,
 } from './folhaDashboardData';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 interface FolhaDashboardProps {
   competencia: string;
