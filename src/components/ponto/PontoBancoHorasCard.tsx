@@ -140,11 +140,10 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                 <p
                   className={cn(
                     // O saldo nunca quebra nem trunca — é o dado principal.
-                    // 18px escritos = 22,5px reais no card de 390px (mesma medida
-                    // de antes, para a altura do card não mudar); a partir de 5rem
-                    // de largura ÚTIL do painel (a container query mede a caixa de
-                    // conteúdo, já sem o padding) sobe até 28px = 35px reais nos
-                    // cards largos.
+                    // Usa `.text-heading` e não `.text-data`: o saldo precisa manter
+                    // a cor de crédito/débito, e `text-data` traz tinta própria.
+                    // A partir de 6rem de largura útil do painel (a container query
+                    // mede a caixa de conteúdo, já sem o padding) sobe para 24px.
                     'whitespace-nowrap text-center text-heading leading-none tabular-nums @[6rem]:text-2xl @[6rem]:leading-none',
                     credor ? 'text-success' : VERMELHO_TEXTO
                   )}
