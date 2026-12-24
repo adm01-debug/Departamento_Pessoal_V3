@@ -232,7 +232,7 @@ function SeletorModalidade({
             onClick={() => aoMudar(opcao)}
             onKeyDown={(event) => navegar(event, indice)}
             className={cn(
-              'flex h-10 items-center justify-center gap-1.5 rounded-xl border text-[11.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-inset',
+              'flex h-10 items-center justify-center gap-1.5 rounded-xl border text-[11.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
               selecionada
                 ? 'border-primary/60 bg-primary/12 text-primary'
                 : 'border-border bg-background/50 text-foreground/65 hover:border-border hover:text-foreground',
