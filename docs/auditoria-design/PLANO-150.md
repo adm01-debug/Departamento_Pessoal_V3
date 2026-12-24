@@ -635,7 +635,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'Legend' src/pages/PassivoTrabalhistaPage.tsx` sem resultado (hoje 2). `rg -c 'gap-6 2xl:flex-row' src/pages/PassivoTrabalhistaPage.tsx` = 1 (hoje sem resultado). Em /passivo-trabalhista, 1366x768 e 375: os 5 valores aparecem inteiros dentro do cartão, numa linha cada, e o `<main>` tem scrollWidth igual a clientWidth, também com R$ 123.456.789,00. Em 1920 gráfico e lista ficam lado a lado. O teste PassivoTrabalhistaComposicao passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E035 — Eliminar o buraco no meio de Medidas Disciplinares sem registros
 
