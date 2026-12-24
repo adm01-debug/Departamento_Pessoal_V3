@@ -146,7 +146,7 @@ export default function DesligamentosPage() {
             <Button
               size="sm"
               onClick={() => setShowNovo(true)}
-              className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70 hover:opacity-90 shadow-lg font-body"
+              className="rounded-xl font-body"
             >
               <Plus className="h-4 w-4 mr-2" />
               Novo Desligamento

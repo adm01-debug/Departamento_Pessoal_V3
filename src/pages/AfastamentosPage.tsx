@@ -137,7 +137,7 @@ export default function AfastamentosPage() {
       actions={
         <Button
           onClick={handleNew}
-          className="rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:opacity-90 shadow-md font-medium"
+          className="rounded-xl font-medium"
         >
           <Plus className="h-4 w-4 mr-2" /> Novo Afastamento
         </Button>

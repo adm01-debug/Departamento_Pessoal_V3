@@ -283,7 +283,7 @@ export default function DocumentosPage() {
         actions={
           <Button
             onClick={() => setShowUpload(true)}
-            className="rounded-xl bg-gradient-to-r from-warning to-primary hover:opacity-90 shadow-lg font-body"
+            className="rounded-xl font-body"
           >
             <Upload className="h-4 w-4 mr-2" />
             Upload
@@ -660,7 +660,7 @@ export default function DocumentosPage() {
               <Button
                 onClick={handleUpload}
                 disabled={uploading}
-                className="rounded-xl bg-gradient-to-r from-warning to-primary"
+                className="rounded-xl"
               >
                 {uploading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
                 Enviar Documento

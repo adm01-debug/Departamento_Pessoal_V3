@@ -369,7 +369,7 @@ export default function FinanceiroBancarioPage() {
                     <DialogFooter>
                       <Button
                         type="submit"
-                        className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground"
+                        className="w-full rounded-xl"
                       >
                         Salvar Configurações
                       </Button>
@@ -396,7 +396,7 @@ export default function FinanceiroBancarioPage() {
                 <Button
                   onClick={generateCNAB}
                   disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body h-11"
+                  className="w-full rounded-xl font-body h-11"
                 >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
