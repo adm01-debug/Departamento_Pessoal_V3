@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
  * comportamento. A base abaixo é EXATAMENTE o className que os três já tinham
  * (`h-6 shrink-0 gap-1 rounded-lg px-2 font-body text-control`) — `h-6`,
  * `rounded-lg`, `px-2`, `font-body` e `text-control` continuam vindo daqui (a
- * escala de 125% do `<html>` só os converte em 30px / 15px / 10px / 12,5px na
+ * escala de 125% do `<html>` só os converte em 30px / 15px / 12,5px / 15px na
  * tela), então nenhum botão troca de tamanho, de peso, de fonte ou de lugar na
  * linha do título. `bg-transparent` só torna explícito o repouso que o
  * `variant="ghost"` já entregava: nada de preenchimento nem de borda.

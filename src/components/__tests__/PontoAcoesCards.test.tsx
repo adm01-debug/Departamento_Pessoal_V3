@@ -19,7 +19,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
  *     do MESMO matiz (`--primary-glow`, conferido também nos valores do CSS);
  *   • a seta não tem cor própria — herda `currentColor`, então é o lime exato;
  *   • geometria/tipografia atuais (`h-6`, `rounded-lg`, `px-2`, `gap-1`,
- *     `font-body`, `text-[10px]`) e repouso sem fundo/borda/sombra;
+ *     `font-body`, `text-control`) e repouso sem fundo/borda/sombra;
  *   • o clique continua chamando o callback do card;
  *   • nenhum dos três volta a repetir a string de classes na mão.
  *
@@ -202,7 +202,7 @@ describe('ações secundárias dos cards de Ponto — contrato de código', () =
     for (const botao of [verDetalhes, verRelatorio, verTodas]) {
       // h-6 = 24px, rounded-lg = 8px, px-2 = 8px, gap-1 = 4px, 10px, font-body.
       expect(classes(botao.className)).toEqual(
-        expect.arrayContaining(['h-6', 'shrink-0', 'gap-1', 'rounded-lg', 'px-2', 'font-body', 'text-[10px]'])
+        expect.arrayContaining(['h-6', 'shrink-0', 'gap-1', 'rounded-lg', 'px-2', 'font-body', 'text-control'])
       );
       // O peso vem da base do `Button` — continua `font-medium`.
       expect(classes(botao.className)).toContain('font-medium');
@@ -228,7 +228,7 @@ describe('ações secundárias dos cards de Ponto — contrato de código', () =
 
   it('os três cards consomem a classe compartilhada (sem repetir a string na mão)', () => {
     const arquivos = ['PontoBancoHorasCard.tsx', 'PontoHorasSemanaCard.tsx', 'PontoUltimasBatidasCard.tsx'];
-    const pinturaAntiga = 'className="h-6 shrink-0 gap-1 rounded-lg px-2 font-body text-[10px]"';
+    const pinturaAntiga = 'className="h-6 shrink-0 gap-1 rounded-lg px-2 font-body text-control"';
 
     for (const arquivo of arquivos) {
       const fonte = readFileSync(resolve(process.cwd(), 'src/components/ponto', arquivo), 'utf8');
