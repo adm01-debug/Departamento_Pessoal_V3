@@ -294,7 +294,7 @@ export function CentralAjustesPainel({
         <Button
           variant="ghost"
           size="icon"
-          className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
+          className=" w-6 shrink-0 text-muted-foreground hover:text-foreground"
           onClick={onFechar}
           aria-label="Fechar detalhes da solicitação"
         >
@@ -481,7 +481,7 @@ export function CentralAjustesPainel({
         <Button
           size="sm"
           variant="ghost"
-          className="h-7 w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
+          className=" w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
           onClick={() => onVerCompleto(solicitacao)}
         >
           <FileText className="h-3.5 w-3.5" /> Detalhes completos

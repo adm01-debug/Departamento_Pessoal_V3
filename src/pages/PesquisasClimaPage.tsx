@@ -612,7 +612,7 @@ export default function PesquisasClimaPage() {
                       variant="outline"
                       size="sm"
                       onClick={limparFiltros}
-                      className="mt-1 h-7 rounded-lg text-[11px]"
+                      className="mt-1  rounded-lg text-[11px]"
                     >
                       Limpar filtros
                     </Button>
@@ -777,7 +777,7 @@ export default function PesquisasClimaPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-7 w-7 shrink-0"
+                                className=" w-7 shrink-0"
                                 aria-label={`Remover pergunta ${indice + 1}`}
                                 disabled={removerPergunta.isPending}
                               >

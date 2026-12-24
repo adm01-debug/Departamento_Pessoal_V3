@@ -177,7 +177,7 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
                         <Button
                           size="sm"
                           variant="outline"
-                          className="h-7 rounded-lg text-xs"
+                          className=" rounded-lg text-xs"
                           disabled={aplicar.isPending}
                           onClick={() =>
                             aplicar.mutate({ holeriteId: p.holeriteId as string, colaboradorId: p.colaboradorId })

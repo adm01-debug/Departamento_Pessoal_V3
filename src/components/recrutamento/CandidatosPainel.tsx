@@ -294,7 +294,7 @@ export function CandidatosPainel({
                 type="button"
                 variant="ghost"
                 onClick={limparFiltros}
-                className="h-[46px] gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground"
+                className=" gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground"
               >
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
@@ -329,7 +329,7 @@ export function CandidatosPainel({
               type="button"
               variant="ghost"
               onClick={() => setSelecionados(new Set())}
-              className="ml-auto h-6 rounded-md px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+              className="ml-auto  rounded-md px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
             >
               Limpar seleção
             </Button>
@@ -428,7 +428,7 @@ function MaisFiltros({
           type="button"
           variant="outline"
           className={cn(
-            'h-[46px] gap-1.5 rounded-lg border-border/80 bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
+            ' gap-1.5 rounded-lg border-border/80 bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
             extras > 0 && 'border-primary/50 text-primary'
           )}
         >
@@ -540,7 +540,7 @@ function Paginacao({
             aria-label="Página anterior"
             disabled={paginaAtual <= 1}
             onClick={() => onPagina(paginaAtual - 1)}
-            className="h-7 w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
+            className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden />
           </Button>
@@ -559,7 +559,7 @@ function Paginacao({
                 aria-current={valor === paginaAtual ? 'page' : undefined}
                 onClick={() => onPagina(valor)}
                 className={cn(
-                  'h-7 min-w-7 rounded-lg px-1 text-[10px] tabular-nums',
+                  ' min-w-7 rounded-lg px-1 text-[10px] tabular-nums',
                   valor === paginaAtual
                     ? 'border border-primary/40 bg-primary/15 font-semibold text-primary hover:bg-primary/20'
                     : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
@@ -576,7 +576,7 @@ function Paginacao({
             aria-label="Próxima página"
             disabled={paginaAtual >= totalPaginas}
             onClick={() => onPagina(paginaAtual + 1)}
-            className="h-7 w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
+            className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
           >
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
           </Button>

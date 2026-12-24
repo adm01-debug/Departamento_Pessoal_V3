@@ -337,13 +337,13 @@ export function DialogoNovaEscala({
         <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-border/40 pt-3">
           <Button
             variant="outline"
-            className="h-[32px] rounded-lg border-border/70 bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
+            className=" rounded-lg border-border/70 bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
             onClick={() => onOpenChange(false)}
           >
             Cancelar
           </Button>
           <Button
-            className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow-sm"
+            className=" rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow-sm"
             onClick={() => salvar.mutate()}
             disabled={!podeSalvar || salvar.isPending}
           >

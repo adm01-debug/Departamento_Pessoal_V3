@@ -2,14 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ShieldCheck, ShieldAlert } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -81,16 +74,14 @@ export function PolicyAuditPanel() {
           Auditoria de Políticas RLS
         </CardTitle>
         <p className="text-xs text-muted-foreground">
-          Varredura contínua em busca de regras de acesso sem vínculo com a empresa do
-          usuário — a rede de proteção contra regressões de isolamento entre clientes.
+          Varredura contínua em busca de regras de acesso sem vínculo com a empresa do usuário — a rede de proteção
+          contra regressões de isolamento entre clientes.
         </p>
       </CardHeader>
       <CardContent className="p-0">
         {rows.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-sm font-medium text-success">
-              Nenhuma política sem escopo de empresa detectada
-            </p>
+            <p className="text-sm font-medium text-success">Nenhuma política sem escopo de empresa detectada</p>
             <p className="text-xs text-muted-foreground mt-1">
               Todas as regras com dados sensíveis correlacionam o acesso ao usuário autenticado.
             </p>

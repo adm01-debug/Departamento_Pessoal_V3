@@ -48,7 +48,7 @@ export function DefinirPinQuiosqueDialog({ colaboradorId }: { colaboradorId: str
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="h-11 rounded-xl px-4 gap-2 shadow-xs bg-card/50">
+        <Button variant="outline" className="h-9 rounded-xl px-4 gap-2 shadow-xs bg-card/50">
           <KeyRound className="h-4 w-4" />
           <span className="hidden sm:inline">PIN do quiosque</span>
         </Button>
