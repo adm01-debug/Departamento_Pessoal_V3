@@ -113,7 +113,7 @@ export function PagamentosFluxo({ etapas, etapaSelecionada, onSelecionar }: Paga
                 </li>
                 {indice < ETAPAS_FLUXO.length - 1 && (
                   <li aria-hidden className="shrink-0">
-                    <ChevronRight className="h-4 w-4 text-muted-foreground/50" />
+                    <ChevronRight className="h-4 w-4 text-muted-foreground" />
                   </li>
                 )}
               </Fragment>

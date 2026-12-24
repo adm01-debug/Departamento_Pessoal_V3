@@ -204,7 +204,7 @@ function LinhaVinculo({
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="flex items-center gap-2">
-      <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0" />
+      <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">{label}</span>
       <span className={`text-sm whitespace-nowrap ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}>
         {vazio ? 'Não informado' : valor}
@@ -227,7 +227,7 @@ function CampoVinculo({
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="flex items-start gap-2">
-      <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0 mt-0.5" />
+      <Icon className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
       <div className="min-w-0 space-y-0.5">
         <p className="text-xs text-muted-foreground">{label}</p>
         <p className={`text-sm whitespace-nowrap ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}>
@@ -309,7 +309,7 @@ function LinhaLotacaoPrincipal({ colaboradorId, empresaId }: { colaboradorId: st
 
   return (
     <div className="flex items-center gap-2">
-      <Network className="h-4 w-4 text-muted-foreground/60 shrink-0" />
+      <Network className="h-4 w-4 text-muted-foreground shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">Lotação</span>
       {isLoading ? (
         <Spinner size="sm" />
@@ -523,7 +523,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <UserIcon className="h-5 w-5 text-muted-foreground/40" />
+                        <UserIcon className="h-5 w-5 text-muted-foreground" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -599,7 +599,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 {qtdSubordinados === 0 ? (
                   <div className="flex flex-col items-center gap-1.5 min-w-0">
                     <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border/30">
-                      <Users className="h-4 w-4 text-muted-foreground/60" />
+                      <Users className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <p className="text-sm font-semibold break-words">
                       {erroSubordinados ? 'Não foi possível carregar' : 'Nenhum colaborador'}
@@ -616,7 +616,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                         className="flex flex-col items-center gap-1.5 min-w-0 w-full rounded-lg -m-1 p-1 hover:bg-muted/40 transition-colors"
                       >
                         <div className="h-9 w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border/30">
-                          <Users className="h-4 w-4 text-muted-foreground/60" />
+                          <Users className="h-4 w-4 text-muted-foreground" />
                         </div>
                         <p className="text-sm font-semibold break-words">
                           {qtdSubordinados === 1 ? subordinados![0].nome_completo : `${qtdSubordinados} colaboradores`}
@@ -638,7 +638,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                               {s.foto_url ? (
                                 <img src={s.foto_url} alt={s.nome_completo} className="h-full w-full object-cover" />
                               ) : (
-                                <UserIcon className="h-4 w-4 text-muted-foreground/40" />
+                                <UserIcon className="h-4 w-4 text-muted-foreground" />
                               )}
                             </div>
                             <div className="min-w-0">

@@ -561,7 +561,7 @@ export function CampanhaTabela({
                           'h-2.5 w-2.5',
                           // Na referência o indicador ⇅ aparece em todas as colunas
                           // ordenáveis; o da ordenação ATIVA fica em verde-lima.
-                          coluna.id === colunaOrdenada ? 'text-primary' : 'text-muted-foreground/40'
+                          coluna.id === colunaOrdenada ? 'text-primary' : 'text-muted-foreground'
                         )}
                         aria-label={coluna.id === colunaOrdenada ? 'Coluna da ordenação atual' : 'Coluna ordenável'}
                       />

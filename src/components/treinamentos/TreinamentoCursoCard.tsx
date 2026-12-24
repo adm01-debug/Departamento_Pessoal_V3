@@ -114,7 +114,7 @@ function CursoParticipantes({ participacao, className }: { participacao: Partici
             ))}
           </div>
         ) : (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-border/70 text-muted-foreground/70">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-border/70 text-muted-foreground">
             <UserRound className="h-3 w-3" />
           </span>
         )}

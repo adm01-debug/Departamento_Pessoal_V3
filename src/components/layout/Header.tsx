@@ -61,7 +61,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
           aria-label="Buscar (⌘K)"
         >
           <Search className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
-          <span className="text-body font-body text-muted-foreground/60 w-28 lg:w-72 text-left truncate">
+          <span className="text-body font-body text-muted-foreground w-28 lg:w-72 text-left truncate">
             Busque por colaboradores, departamentos, processos...
           </span>
           <kbd className="hidden lg:inline-flex h-5 items-center gap-1 rounded border border-border/40 bg-muted px-1.5 text-overline font-mono text-muted-foreground">

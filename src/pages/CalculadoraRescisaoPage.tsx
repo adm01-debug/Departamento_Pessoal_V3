@@ -158,19 +158,22 @@ export default function CalculadoraRescisaoPage() {
    * motores (local e servidor) alimentem a aba do mesmo jeito.
    */
   const [historicoCalculos, setHistoricoCalculos] = useState<HistoricoCalculo[]>([]);
-  const registrarCalculo = useCallback((res: RescisaoResult) => {
-    setResult(res);
-    setHistoricoCalculos((p) => [
-      ...p,
-      {
-        id: `${res.timestamp}-${p.length}`,
-        timestamp: res.timestamp,
-        nome: form.nomeColaborador || '—',
-        tipo: form.tipo,
-        totalLiquido: res.totalLiquido,
-      },
-    ]);
-  }, [form.nomeColaborador, form.tipo]);
+  const registrarCalculo = useCallback(
+    (res: RescisaoResult) => {
+      setResult(res);
+      setHistoricoCalculos((p) => [
+        ...p,
+        {
+          id: `${res.timestamp}-${p.length}`,
+          timestamp: res.timestamp,
+          nome: form.nomeColaborador || '—',
+          tipo: form.tipo,
+          totalLiquido: res.totalLiquido,
+        },
+      ]);
+    },
+    [form.nomeColaborador, form.tipo]
+  );
 
   /**
    * Desfaz um import errado: limpa só o que o import preencheu e zera o
@@ -875,7 +878,7 @@ export default function CalculadoraRescisaoPage() {
             ) : historico.length === 0 ? (
               <div className="py-10 text-center">
                 <p className="text-sm font-body text-muted-foreground">Nenhum cálculo salvo ainda.</p>
-                <p className="mt-1 text-xs font-body text-muted-foreground/60">
+                <p className="mt-1 text-xs font-body text-muted-foreground">
                   Calcule uma rescisão e clique em "Salvar" para guardar aqui.
                 </p>
               </div>

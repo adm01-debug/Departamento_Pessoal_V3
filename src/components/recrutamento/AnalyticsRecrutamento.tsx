@@ -2,15 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
-import {
-  BarChart3,
-  Briefcase,
-  Loader2,
-  TriangleAlert,
-  Users,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react';
+import { BarChart3, Briefcase, Loader2, TriangleAlert, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { CardContent } from '@/components/ui/card';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
@@ -266,7 +258,7 @@ export function AnalyticsRecrutamento({
             'border border-dashed border-border/40 bg-background/30'
           )}
         >
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground/60" aria-hidden />
+          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden />
           <p className="text-[12px] font-medium text-foreground/80">Carregando a base do recrutamento…</p>
           <p className="max-w-[300px] text-[10.5px] leading-snug text-muted-foreground">
             Os indicadores aparecem quando a leitura terminar.

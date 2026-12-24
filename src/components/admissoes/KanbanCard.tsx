@@ -193,7 +193,7 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
 
       {/* BLOCO CONTEXTUAL DA ETAPA — rótulo + status + progresso + alertas */}
       <div className="rounded-lg border border-border/40 bg-muted/20 px-2 py-1.5">
-        <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/70">{ctx.rotulo}</p>
+        <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">{ctx.rotulo}</p>
 
         <p className="mt-0.5 flex items-center gap-1.5 text-[11px] leading-snug text-foreground/90">
           <status.icone className={cn('h-3.5 w-3.5 shrink-0', tom.tinta)} />

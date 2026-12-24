@@ -225,7 +225,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                     <span
                       className={cn(
                         'mt-1.5 block truncate text-center text-[10px] leading-tight sm:text-[11px]',
-                        atual ? 'font-semibold text-foreground' : 'text-muted-foreground/70'
+                        atual ? 'font-semibold text-foreground' : 'text-muted-foreground'
                       )}
                     >
                       <span className="sm:hidden">{item.id === 'teste' ? 'Teste' : item.label}</span>

@@ -106,7 +106,7 @@ export function AnalyticsOrigens({ origens, index }: { origens: OrigemRanking[];
     >
       {origens.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-4 py-8 text-center">
-          <Globe className="h-5 w-5 text-muted-foreground/40" aria-hidden />
+          <Globe className="h-5 w-5 text-muted-foreground" aria-hidden />
           <p className="text-[12px] font-medium text-foreground/80">Nenhuma origem registrada</p>
           <p className="max-w-[210px] text-[10.5px] leading-snug text-muted-foreground">
             A origem é preenchida no cadastro do candidato.

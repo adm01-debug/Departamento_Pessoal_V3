@@ -183,7 +183,7 @@ function CelulaData({ texto }: { texto: string }) {
     <span
       className={cn(
         'flex min-w-0 items-center gap-1.5 text-[10.5px] tabular-nums',
-        indisponivel ? 'text-muted-foreground/80' : 'text-foreground/90'
+        indisponivel ? 'text-muted-foreground' : 'text-foreground/90'
       )}
     >
       {!indisponivel && <CalendarDays className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden />}
@@ -304,7 +304,7 @@ function AcaoInscricao({
   if (!botaoCertificado) {
     return (
       <span
-        className="text-[10px] text-muted-foreground/70"
+        className="text-[10px] text-muted-foreground"
         title="Nenhuma ação disponível nos dados atuais desta inscrição."
       >
         —

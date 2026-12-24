@@ -64,7 +64,7 @@ function MetaTurma({
 }) {
   return (
     <div className="flex min-w-0 items-start gap-1.5" title={titulo}>
-      <Icone className="mt-[1px] h-3 w-3 shrink-0 text-muted-foreground/70" aria-hidden />
+      <Icone className="mt-[1px] h-3 w-3 shrink-0 text-muted-foreground" aria-hidden />
       <div className="min-w-0 leading-tight">
         <p className="truncate text-[10.5px] font-medium text-foreground/90">{principal}</p>
         {secundario ? (
@@ -245,7 +245,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
               <p className="truncate text-[10px] font-medium leading-tight text-foreground/85">
                 {turma.capacidade ? `${turma.capacidade} vagas` : 'Capacidade não informada'}
               </p>
-              <p className="truncate text-[9px] leading-tight text-muted-foreground/80">Ocupação não informada</p>
+              <p className="truncate text-[9px] leading-tight text-muted-foreground">Ocupação não informada</p>
             </div>
           )}
         </div>

@@ -498,7 +498,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 </p>
                 {/* `flex-wrap` (e não `truncate`): com pouca largura a linha de
                   metadados QUEBRA — nenhuma informação secundária é cortada. */}
-                <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px] text-muted-foreground/80">
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px] text-muted-foreground">
                   <span>
                     {resumo.total} eventos registrados
                     {/* A tela carrega no maximo PAGINA_TRILHA x PAGINAS_TRILHA
@@ -535,7 +535,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   className="h-10 w-[102px] border-0 bg-transparent px-1 text-xs"
                   aria-label="Data inicial do período"
                 />
-                <span className="text-muted-foreground/60" aria-hidden>
+                <span className="text-muted-foreground" aria-hidden>
                   –
                 </span>
                 <DatePicker
@@ -793,7 +793,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                             {grupo.rotulo}
                           </h3>
                           <span className="h-px flex-1 bg-border/40" />
-                          <span className="text-[11px] text-muted-foreground/70">
+                          <span className="text-[11px] text-muted-foreground">
                             {grupo.eventos.length} {grupo.eventos.length === 1 ? 'evento' : 'eventos'}
                           </span>
                         </motion.header>
@@ -1062,11 +1062,11 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
     <div className={cn('min-w-0', className)}>
       {meta && (
         <>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">{meta.label}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{meta.label}</p>
           {meta.transicao ? (
             <p className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[12px]">
               <span className="text-muted-foreground">{meta.de}</span>
-              <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />
+              <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" />
               <span
                 className={cn('inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium', meta.badge)}
               >

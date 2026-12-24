@@ -586,7 +586,7 @@ function KitOnboardingCard({
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-[12.5px] italic text-muted-foreground/70">Sem itens cadastrados</p>
+            <p className="mt-2 text-[12.5px] italic text-muted-foreground">Sem itens cadastrados</p>
           )}
         </div>
       </div>

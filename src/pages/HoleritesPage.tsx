@@ -214,7 +214,7 @@ export default function HoleritesPage() {
                 ) : filtered.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
                     <div className="w-16 h-16 rounded-3xl bg-muted/30 flex items-center justify-center mb-4">
-                      <FileText className="w-8 h-8 text-muted-foreground/50" />
+                      <FileText className="w-8 h-8 text-muted-foreground" />
                     </div>
                     <h3 className="font-display font-bold text-lg">Nenhum registro encontrado</h3>
                     <p className="text-sm text-muted-foreground max-w-xs mt-1">

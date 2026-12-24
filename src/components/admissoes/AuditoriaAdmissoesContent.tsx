@@ -1186,7 +1186,7 @@ export default function AuditoriaAdmissoesContent() {
             {/* Nenhum resultado para o filtro atual (a trilha existe) */}
             {lista.length === 0 && (
               <div className="flex flex-col items-center gap-2 border-t border-border/40 px-4 py-12 text-center">
-                <Inbox className="h-8 w-8 text-muted-foreground/40" />
+                <Inbox className="h-8 w-8 text-muted-foreground" />
                 <p className="text-[12.5px] font-medium text-foreground">Nenhum evento encontrado</p>
                 <p className="max-w-sm text-[11.5px] leading-snug text-muted-foreground">
                   Nenhum evento corresponde aos filtros informados. Ajuste a busca ou limpe os filtros para ver a trilha

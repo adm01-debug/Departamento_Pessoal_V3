@@ -110,7 +110,7 @@ export function PipelineColumn({
                     {items.length}
                   </span>
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-[10.5px] leading-snug text-muted-foreground/80">
+                <p className="mt-0.5 line-clamp-1 text-[10.5px] leading-snug text-muted-foreground">
                   {etapa.descricao}
                 </p>
               </div>
@@ -133,7 +133,7 @@ export function PipelineColumn({
             {items.length === 0 && (
               <div
                 data-pipeline-vazio
-                className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-[10.5px] text-muted-foreground/60"
+                className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-[10.5px] text-muted-foreground"
               >
                 Solte aqui
               </div>
@@ -151,7 +151,7 @@ export function PipelineColumn({
                 'flex h-8 w-full items-center justify-center gap-1.5 rounded-lg text-[11.5px] font-medium',
                 etapa.id === 'contratado'
                   ? 'border border-dashed border-success/40 bg-success/5 text-success'
-                  : 'text-muted-foreground/70'
+                  : 'text-muted-foreground'
               )}
             >
               {etapa.id === 'contratado' ? (

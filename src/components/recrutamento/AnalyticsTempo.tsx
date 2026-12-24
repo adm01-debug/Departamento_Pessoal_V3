@@ -37,7 +37,7 @@ export function AnalyticsTempo({ tempos, index }: { tempos: TempoEtapa[]; index:
     >
       {!temDados ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-4 py-7 text-center">
-          <Timer className="h-5 w-5 text-muted-foreground/40" aria-hidden />
+          <Timer className="h-5 w-5 text-muted-foreground" aria-hidden />
           <p className="text-[12px] font-medium text-foreground/80">Sem tempo registrado</p>
           <p className="max-w-[210px] text-[10.5px] leading-snug text-muted-foreground">
             A medição começa quando há candidatos em cada etapa.
@@ -98,7 +98,7 @@ export function AnalyticsTempo({ tempos, index }: { tempos: TempoEtapa[]; index:
             A maior permanência está em <span className="font-medium text-foreground/80">{maior?.label}</span>, com{' '}
             {maior?.amostra} {maior?.amostra === 1 ? 'candidato' : 'candidatos'} na etapa.
           </p>
-          <p className="mt-1 text-[9px] leading-snug text-muted-foreground/70">
+          <p className="mt-1 text-[9px] leading-snug text-muted-foreground">
             {tempos.reduce((soma, tempo) => soma + tempo.amostra, 0)} candidaturas em {comDias.length} etapas
             monitoradas.
           </p>
