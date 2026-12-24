@@ -73,7 +73,7 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between">
                       <Badge variant="outline" className="text-[9px] h-4 bg-background uppercase font-bold">
-                        {ROTULO_EVENTO[log.tipo_evento] ?? log.tipo_evento}
+                        {ROTULO_EVENTO[log.tipo_evento as AuditoriaEvento] ?? log.tipo_evento}
                       </Badge>
                       <span className="text-[10px] text-muted-foreground flex items-center gap-1 shrink-0 whitespace-nowrap">
                         <Calendar className="h-3 w-3" />{' '}
