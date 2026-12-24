@@ -35,6 +35,7 @@ import {
   AreaChart,
 } from 'recharts';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { RefreshCw, AlertCircle, WifiOff, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -135,7 +136,7 @@ function RechartsFallback({
   }
 
   // Paleta grafite + um acento — evita o gradiente roxo/violeta genérico.
-  const COLORS = ['#334155', '#0f766e', '#b45309', '#7c3aed', '#be123c', '#475569'];
+  const COLORS = CORES_GRAFICO;
 
   const renderChart = () => {
     const baseProps = {
@@ -155,11 +156,11 @@ function RechartsFallback({
               <Legend />
               <Bar
                 dataKey="value"
-                fill="#6366f1"
+                fill="hsl(var(--chart-1))"
                 radius={[4, 4, 0, 0]}
                 name={Object.keys(config.data[0] as object)[1]}
               />
-              <Bar dataKey="count" fill="#8b5cf6" radius={[4, 4, 0, 0]} name="Quantidade" />
+              <Bar dataKey="count" fill="hsl(var(--chart-4))" radius={[4, 4, 0, 0]} name="Quantidade" />
             </BarChart>
           </ResponsiveContainer>
         );
@@ -173,8 +174,22 @@ function RechartsFallback({
               <YAxis tick={{ fontSize: 12 }} width={60} />
               <TooltipGrafico contentStyle={{ borderRadius: 8 }} />
               <Legend />
-              <Line type="monotone" dataKey="bruto" stroke="#6366f1" strokeWidth={2} dot={{ r: 4 }} name="Bruto" />
-              <Line type="monotone" dataKey="liquido" stroke="#22c55e" strokeWidth={2} dot={{ r: 4 }} name="Líquido" />
+              <Line
+                type="monotone"
+                dataKey="bruto"
+                stroke="hsl(var(--chart-1))"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+                name="Bruto"
+              />
+              <Line
+                type="monotone"
+                dataKey="liquido"
+                stroke="hsl(var(--chart-2))"
+                strokeWidth={2}
+                dot={{ r: 4 }}
+                name="Líquido"
+              />
             </LineChart>
           </ResponsiveContainer>
         );
@@ -192,8 +207,8 @@ function RechartsFallback({
                 type="monotone"
                 dataKey="ferias"
                 stackId="1"
-                stroke="#6366f1"
-                fill="#6366f1"
+                stroke="hsl(var(--chart-1))"
+                fill="hsl(var(--chart-1))"
                 fillOpacity={0.4}
                 name="Férias"
               />
@@ -201,8 +216,8 @@ function RechartsFallback({
                 type="monotone"
                 dataKey="decimo"
                 stackId="1"
-                stroke="#8b5cf6"
-                fill="#8b5cf6"
+                stroke="hsl(var(--chart-4))"
+                fill="hsl(var(--chart-4))"
                 fillOpacity={0.4}
                 name="13º"
               />
@@ -210,8 +225,8 @@ function RechartsFallback({
                 type="monotone"
                 dataKey="fgts"
                 stackId="1"
-                stroke="#22c55e"
-                fill="#22c55e"
+                stroke="hsl(var(--chart-2))"
+                fill="hsl(var(--chart-2))"
                 fillOpacity={0.4}
                 name="FGTS"
               />

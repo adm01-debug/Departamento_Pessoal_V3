@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -46,7 +47,7 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
-const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088FE', '#00C49F'];
+const COLORS = CORES_GRAFICO;
 
 const DIAS_POR_ANO = 30;
 const TERCO = 1 / 3;
@@ -457,8 +458,8 @@ export default function PassivoTrabalhistaPage() {
                   <AreaChart data={data?.projection || []}>
                     <defs>
                       <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="hsl(var(--destructive))" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="hsl(var(--destructive))" stopOpacity={0} />
+                        <stop offset="5%" stopColor="hsl(var(--destructive-vivid))" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="hsl(var(--destructive-vivid))" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
@@ -480,7 +481,7 @@ export default function PassivoTrabalhistaPage() {
                     <Area
                       type="monotone"
                       dataKey="valor"
-                      stroke="hsl(var(--destructive))"
+                      stroke="hsl(var(--destructive-vivid))"
                       strokeWidth={3}
                       fillOpacity={1}
                       fill="url(#colorValue)"

@@ -36,7 +36,7 @@ export const MotionCard = motion.create(Card);
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const donutColors = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--info))',
   'hsl(var(--success))',
   'hsl(var(--warning))',

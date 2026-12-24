@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Gift, Users, Wallet, TrendingUp, Info } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -33,7 +34,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
     return { totalCusto, totalAdesoes, chartData, costData };
   }, [beneficios]);
 
-  const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+  const COLORS = CORES_GRAFICO;
 
   const formatCurrency = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -124,7 +125,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                   <XAxis type="number" hide />
                   <YAxis dataKey="name" type="category" fontSize={10} width={100} />
                   <TooltipGrafico formatter={(v) => formatCurrency(Number(v))} />
-                  <Bar dataKey="custo" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="custo" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

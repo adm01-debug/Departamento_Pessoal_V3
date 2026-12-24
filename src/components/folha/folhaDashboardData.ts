@@ -47,8 +47,8 @@ export function criarDadosComposicao(resumo?: FolhaDashboardResumo) {
   if (!resumo) return [];
 
   return [
-    { name: 'Proventos', value: Math.max(0, resumo.totalProventos), color: 'hsl(var(--primary))' },
-    { name: 'Descontos', value: Math.max(0, resumo.totalDescontos), color: '#f59e0b' },
-    { name: 'FGTS', value: Math.max(0, resumo.fgts), color: '#10b981' },
+    { name: 'Proventos', value: Math.max(0, resumo.totalProventos), color: 'hsl(var(--chart-1))' },
+    { name: 'Descontos', value: Math.max(0, resumo.totalDescontos), color: 'hsl(var(--chart-3))' },
+    { name: 'FGTS', value: Math.max(0, resumo.fgts), color: 'hsl(var(--chart-2))' },
   ].filter((item) => item.value > 0);
 }
