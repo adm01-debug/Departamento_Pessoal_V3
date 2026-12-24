@@ -20,6 +20,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { StatusBadge } from '@/components/ui/status-badge';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { formatDate } from '@/utils/format';
+/** Motivo dos botões de geração ficarem desabilitados antes de escolher a folha. */
+const AVISO_SEM_FOLHA = 'Escolha a competência para gerar';
+
 export default function FinanceiroBancarioPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -373,10 +376,7 @@ export default function FinanceiroBancarioPage() {
                       />
                     </div>
                     <DialogFooter>
-                      <Button
-                        type="submit"
-                        className="w-full"
-                      >
+                      <Button type="submit" className="w-full">
                         Salvar Configurações
                       </Button>
                     </DialogFooter>
@@ -399,11 +399,7 @@ export default function FinanceiroBancarioPage() {
                 <CardDescription>Gerar arquivo para pagamento de salários</CardDescription>
               </CardHeader>
               <CardContent className="p-4 pt-0">
-                <Button
-                  onClick={generateCNAB}
-                  disabled={generating || !selectedFolha}
-                  className="w-full h-11 sm:h-9"
-                >
+                <Button onClick={generateCNAB} disabled={generating || !selectedFolha} className="w-full h-11 sm:h-9">
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
@@ -412,9 +408,7 @@ export default function FinanceiroBancarioPage() {
                     </>
                   )}
                 </Button>
-                {!selectedFolha && (
-                  <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>
-                )}
+                {!selectedFolha && <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>}
               </CardContent>
             </Card>
 
@@ -444,9 +438,7 @@ export default function FinanceiroBancarioPage() {
                     </>
                   )}
                 </Button>
-                {!selectedFolha && (
-                  <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>
-                )}
+                {!selectedFolha && <p className="text-caption text-muted-foreground mt-1">{AVISO_SEM_FOLHA}</p>}
               </CardContent>
             </Card>
 
@@ -470,10 +462,7 @@ export default function FinanceiroBancarioPage() {
                     className="absolute inset-0 opacity-0 cursor-pointer z-10"
                     disabled={processingRetorno}
                   />
-                  <Button
-                    variant="outline"
-                    className="w-full h-11 sm:h-9 pointer-events-none"
-                  >
+                  <Button variant="outline" className="w-full h-11 sm:h-9 pointer-events-none">
                     {processingRetorno ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
                     ) : (
