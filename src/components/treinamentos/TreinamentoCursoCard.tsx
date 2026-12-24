@@ -197,7 +197,7 @@ function CursoDetalhesDialog({
   const rotuloParticipantes = `${inscritos} ${inscritos === 1 ? 'participante vinculado' : 'participantes vinculados'}`;
 
   return (
-    <TreinamentosCascadeDialog
+    <CascadeDialogFrame
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={4}

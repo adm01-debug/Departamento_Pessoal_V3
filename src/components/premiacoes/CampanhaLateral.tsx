@@ -280,7 +280,7 @@ export function CampanhaLateral({
           em cascata, X, Escape, gerenciamento de foco e o scroll interno do
           miolo). Os registros são os MESMOS já derivados para o card — nenhum
           campo, prazo ou pendência é inventado. */}
-      <AnimatedCascadeDialog
+      <CascadeDialogFrame
         open={detalheAberto}
         onOpenChange={setDetalheAberto}
         title="Próximas ações"

@@ -166,7 +166,7 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
         )}
       </CardContent>
 
-      <AnimatedCascadeDialog
+      <CascadeDialogFrame
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         title="Período de Experiência"

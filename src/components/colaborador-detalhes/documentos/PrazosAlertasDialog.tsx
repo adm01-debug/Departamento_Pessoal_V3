@@ -23,7 +23,7 @@ interface PrazosAlertasDialogProps {
  * (mesma constante `DIAS_ALERTA_VALIDADE` usada pelo card) antes da lista. */
 export function PrazosAlertasDialog({ open, onOpenChange, alertas, diasAlerta }: PrazosAlertasDialogProps) {
   return (
-    <AnimatedCascadeDialog
+    <CascadeDialogFrame
       open={open}
       onOpenChange={onOpenChange}
       title="Prazos e Alertas"

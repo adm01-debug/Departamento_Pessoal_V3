@@ -110,7 +110,7 @@ export function TrilhaCursosSection({
             Adicionar curso
           </Button>
 
-          <TreinamentosCascadeDialog
+          <CascadeDialogFrame
             open={addOpen}
             onOpenChange={setAddOpen}
             blocks={2}

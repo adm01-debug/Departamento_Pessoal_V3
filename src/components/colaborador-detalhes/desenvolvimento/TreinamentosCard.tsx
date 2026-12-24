@@ -108,7 +108,7 @@ function AdicionarTreinamentoDialog({
   });
 
   return (
-    <AnimatedCascadeDialog
+    <CascadeDialogFrame
       open={open}
       onOpenChange={onOpenChange}
       title="Adicionar Treinamento"

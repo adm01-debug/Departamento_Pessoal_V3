@@ -1279,7 +1279,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
   }
 
   return (
-    <AnimatedCascadeDialog
+    <CascadeDialogFrame
       open={!!evento}
       onOpenChange={onOpenChange}
       title={evento ? tituloDoEvento(evento) : 'Detalhes do evento'}

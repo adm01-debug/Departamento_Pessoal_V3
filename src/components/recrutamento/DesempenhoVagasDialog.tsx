@@ -347,7 +347,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
          `flex-col`: cabeçalho, KPIs, filtros e rodapé são `shrink-0` e só a
          faixa da tabela rola. `bg-card` é o navy dos containers do sistema e a
          borda fica discreta (`border-border/40`), sem brilho nem sombra colorida. */
-      className="flex max-h-[85dvh] w-[calc(100vw-1.25rem)] max-w-[1000px] flex-col rounded-2xl border-border/40 bg-card shadow-2xl"
+      className="flex max-h-[85dvh] w-[calc(100vw-1.25rem)] max-w-[1000px] flex-col border-border/40 bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       <div data-desempenho-vagas className="flex min-h-0 flex-col">

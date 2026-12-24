@@ -69,7 +69,7 @@ function AdicionarFormacaoDialog({
   };
 
   return (
-    <AnimatedCascadeDialog
+    <CascadeDialogFrame
       open={open}
       onOpenChange={onOpenChange}
       title="Adicionar Formação"

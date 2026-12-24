@@ -718,7 +718,7 @@ export default function TreinamentosPage() {
                 <Plus className="h-4 w-4" />
                 Nova Inscrição
               </Button>
-              <TreinamentosCascadeDialog
+              <CascadeDialogFrame
                 open={openInsc}
                 onOpenChange={setOpenInsc}
                 blocks={2}

@@ -409,7 +409,7 @@ interface AcoesPrioritariasDialogProps {
  */
 export function AcoesPrioritariasDialog({ open, onOpenChange, itens }: AcoesPrioritariasDialogProps) {
   return (
-    <AnimatedCascadeDialog
+    <CascadeDialogFrame
       open={open}
       onOpenChange={onOpenChange}
       title="Ações Prioritárias"

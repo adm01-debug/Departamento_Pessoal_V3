@@ -19,7 +19,7 @@ interface PendenciasDialogProps {
 
 export function PendenciasDialog({ open, onOpenChange, pendencias }: PendenciasDialogProps) {
   return (
-    <AnimatedCascadeDialog
+    <CascadeDialogFrame
       open={open}
       onOpenChange={onOpenChange}
       title="Pendências"
@@ -27,7 +27,7 @@ export function PendenciasDialog({ open, onOpenChange, pendencias }: PendenciasD
       titleIconClassName="h-5 w-5 text-warning"
       emptyMessage="Nenhuma pendência identificada."
       items={pendencias.map((p, i) => (
-        <div key={i} className="rounded-xl border border-border/30 p-3.5 space-y-2.5">
+        <div key={i} className="border border-border/30 p-3.5 space-y-2.5">
           <div className="flex items-center gap-3">
             <p.icon className={`h-4 w-4 shrink-0 ${p.severidade === 'alta' ? 'text-destructive' : 'text-warning'}`} />
             <span className="text-sm font-semibold flex-1 min-w-0">{p.texto}</span>

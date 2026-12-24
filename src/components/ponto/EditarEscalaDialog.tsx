@@ -78,7 +78,7 @@ export function EditarEscalaDialog({
   });
 
   return (
-    <AnimatedCascadeDialog
+    <CascadeDialogFrame
       open={open}
       onOpenChange={onOpenChange}
       title="Alterar Escala"

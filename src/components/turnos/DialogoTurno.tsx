@@ -136,7 +136,7 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
         onOpenChange(valor);
       }}
       blocks={BLOCOS_CASCATA}
-      className="rounded-none sm:max-w-[520px] sm:rounded-lg"
+      className="sm:max-w-[520px]"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>

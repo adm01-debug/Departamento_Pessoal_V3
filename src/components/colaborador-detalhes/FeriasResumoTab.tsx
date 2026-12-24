@@ -986,7 +986,7 @@ export function FeriasResumoTab({
       {/* Mesmo popup/coreografia de entrada usado em "Pendências" — a caixa
         e a animação moram em AnimatedCascadeDialog, aqui só descrevemos o
         conteúdo (um item por período de férias concluído). */}
-      <AnimatedCascadeDialog
+      <CascadeDialogFrame
         open={historicoDialogOpen}
         onOpenChange={setHistoricoDialogOpen}
         title="Histórico recente"
@@ -994,7 +994,7 @@ export function FeriasResumoTab({
         titleIconClassName="h-5 w-5 text-primary"
         emptyMessage="Nenhuma férias concluída até o momento."
         items={historico.map((f) => (
-          <div key={f.id} className="rounded-xl border border-border/30 p-3.5 flex items-center gap-3">
+          <div key={f.id} className="border border-border/30 p-3.5 flex items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium">
                 {formatDMY(parseLocalDate(f.data_inicio)!)} – {formatDMY(parseLocalDate(f.data_fim)!)}

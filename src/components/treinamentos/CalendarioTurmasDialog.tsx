@@ -122,7 +122,7 @@ export function CalendarioTurmasDialog({
   const hoje = new Date();
 
   return (
-    <TreinamentosCascadeDialog
+    <CascadeDialogFrame
       open={open}
       onOpenChange={onOpenChange}
       blocks={turmasDoMes.length > 0 ? 4 : 3}

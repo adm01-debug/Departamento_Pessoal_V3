@@ -72,7 +72,7 @@ export function TreinamentoAcoes({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <TreinamentosCascadeAlertDialog open={confirmar} onOpenChange={setConfirmar} blocks={2}>
+      <CascadeDialogFrame open={confirmar} onOpenChange={setConfirmar} blocks={2}>
         <TreinamentosCascadeItem>
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir treinamento?</AlertDialogTitle>
