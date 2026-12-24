@@ -160,7 +160,7 @@ export function TrilhasFiltros({
           onClick={onLimpar}
           aria-label="Limpar filtros"
           className={cn(
-            'h-11 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors min-[1100px]:w-[132px] min-[1100px]:shrink-0',
+            'h-11 sm:h-9 w-full gap-2 rounded-lg px-3.5 text-[12px] font-medium transition-colors min-[1100px]:w-[132px] min-[1100px]:shrink-0',
             filtroAtivo
               ? 'border-primary/60 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary'
               : 'border-border bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'

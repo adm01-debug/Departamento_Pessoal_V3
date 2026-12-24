@@ -82,7 +82,7 @@ export function DataTableToolbar({
                 <SelectTrigger className="min-w-[140px] rounded-xl bg-card/50 border-border shadow-xs">
                   <SelectValue placeholder={filter.label} />
                 </SelectTrigger>
-                <SelectContent className="rounded-xl">
+                <SelectContent className="rounded-lg">
                   <SelectItem value="all">Todos ({filter.label})</SelectItem>
                   {filter.options.map((opt) => (
                     <SelectItem key={opt.value} value={opt.value}>
@@ -128,7 +128,7 @@ export function DataTableToolbar({
                         >
                           <SelectValue placeholder={filter.label} />
                         </SelectTrigger>
-                        <SelectContent className="rounded-xl">
+                        <SelectContent className="rounded-lg">
                           <SelectItem value="all">Todos ({filter.label})</SelectItem>
                           {filter.options.map((opt) => (
                             <SelectItem key={opt.value} value={opt.value}>
@@ -193,7 +193,7 @@ export function DataTableToolbar({
               <SelectTrigger className="min-w-[140px] rounded-lg bg-muted/40 border-border text-xs">
                 <SelectValue placeholder={filter.label} />
               </SelectTrigger>
-              <SelectContent className="rounded-xl">
+              <SelectContent className="rounded-lg">
                 <SelectItem value="all">Todos ({filter.label})</SelectItem>
                 {filter.options.map((opt) => (
                   <SelectItem key={opt.value} value={opt.value}>
