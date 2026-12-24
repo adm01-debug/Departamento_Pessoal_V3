@@ -2,7 +2,7 @@
  * Decisão de uma solicitação de ajuste de ponto — extraída do componente na
  * etapa 156 para poder ser exercitada sem montar a tela.
  */
-import { supabase } from '@/integrations/supabase/client';
+import type { supabase } from '@/integrations/supabase/client';
 import { validateTablePayload } from '@/schemas/validate';
 
 /**

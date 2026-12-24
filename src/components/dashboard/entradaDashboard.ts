@@ -470,7 +470,7 @@ function animarCardNaCascata(card: HTMLElement, atrasoMs: number): void {
  *   leva: uma segunda leva de cards continua a sequência em vez de reiniciar em
  *   0 (reiniciar é o que fazia a leva inteira parecer uma animação simultânea).
  */
-export function useEntradaCascataDashboard(ativo: boolean = true): void {
+export function useEntradaCascataDashboard(ativo = true): void {
   useLayoutEffect(() => {
     if (!ativo || typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
