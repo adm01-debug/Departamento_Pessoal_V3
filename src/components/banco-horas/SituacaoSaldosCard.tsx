@@ -130,7 +130,7 @@ export function SituacaoSaldosCard({ situacao, isLoading, index = 0 }: SituacaoS
             /* Base vazia: nada carregado e nada a mostrar — anel estático, sem pulso. */
             <div className="flex aspect-square w-full flex-col items-center justify-center rounded-full border-[17px] border-muted/30">
               <span className="text-[13px] font-semibold leading-none text-muted-foreground">—</span>
-              <span className="mt-[3px] text-[10px] leading-none text-muted-foreground">sem saldos</span>
+              <span className="mt-[3px] text-caption leading-none text-muted-foreground">sem saldos</span>
             </div>
           )}
         </div>
@@ -152,15 +152,15 @@ export function SituacaoSaldosCard({ situacao, isLoading, index = 0 }: SituacaoS
                   delay: movimentoReduzido ? 0 : atrasoLegenda(indice),
                   ease: VINCULO_LEGENDA.curva,
                 }}
-                className="flex items-center gap-[5px] py-[5px] text-[10px] first:pt-0 last:pb-0"
+                className="flex items-center gap-[5px] py-[5px] text-caption first:pt-0 last:pb-0"
               >
                 <span
                   className="h-[6px] w-[6px] shrink-0 rounded-full"
                   style={{ backgroundColor: fatia.color }}
                   aria-hidden
                 />
-                <span className="min-w-0 flex-1 truncate text-[10px] text-muted-foreground">{fatia.label}</span>
-                <span className="shrink-0 text-[10.5px] font-medium tabular-nums">
+                <span className="min-w-0 flex-1 truncate text-caption text-muted-foreground">{fatia.label}</span>
+                <span className="shrink-0 text-body text-numeric font-medium tabular-nums">
                   {fatia.value} <span className="font-normal text-muted-foreground">({percentual}%)</span>
                 </span>
               </motion.li>
@@ -171,7 +171,7 @@ export function SituacaoSaldosCard({ situacao, isLoading, index = 0 }: SituacaoS
 
       {/* Rodapé: o número que fecha a leitura da rosca — a soma dos saldos. */}
       <div className="mt-[7px] flex items-center justify-between gap-[10px] border-t border-border/40 pt-[6px]">
-        <p className="text-[11px] text-muted-foreground">Saldo atual somado</p>
+        <p className="text-caption text-muted-foreground">Saldo atual somado</p>
         <p
           className={cn(
             'text-[13px] font-semibold tabular-nums',
