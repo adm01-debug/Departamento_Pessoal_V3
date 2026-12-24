@@ -120,7 +120,6 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { UserAvatar } from '@/components/ui/user-avatar';
@@ -462,11 +461,15 @@ export function AprovacoesPendentes({
             data-entrada="cascata"
             className="mt-[13px] rounded-[11px]"
           >
-            <EmptyState
-              icon={ClipboardCheck}
-              title="Nenhuma aprovação pendente"
-              description="Não há solicitações de horas extras aguardando decisão no período selecionado."
-            />
+            <div className="flex items-center gap-3 px-4 py-6">
+              <ClipboardCheck className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
+              <div className="min-w-0">
+                <p className="text-body font-medium">Nenhuma aprovação pendente</p>
+                <p className="text-caption text-muted-foreground">
+                  Não há solicitações de horas extras aguardando decisão no período selecionado.
+                </p>
+              </div>
+            </div>
           </MotionCard>
         ) : (
           <div id="horas-extras-cartoes-pendentes" className="mt-[13px] grid gap-[13px] md:grid-cols-2 xl:grid-cols-3">
