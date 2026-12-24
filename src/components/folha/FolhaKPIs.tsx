@@ -69,6 +69,7 @@ function FolhaKPI({
             <AnimatedNumber value={value} format={format} />
           </p>
           <p className="order-2 min-w-0 flex-1 text-caption text-muted-foreground font-body md:mt-1">{title}</p>
+          <p className="text-caption text-muted-foreground font-body mt-1">{title}</p>
         </CardContent>
       </Card>
     </motion.div>
