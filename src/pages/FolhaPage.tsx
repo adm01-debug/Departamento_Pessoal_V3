@@ -231,7 +231,7 @@ export default function FolhaPage() {
                             <DialogTrigger asChild>
                               <Button
                                 variant="ghost"
-                                size="icon-sm"
+                                size="icon"
                                 aria-label="Auditoria e Conferência"
                                 className="rounded-xl hover:bg-primary/10"
                                 title="Auditoria e Conferência"
@@ -254,7 +254,7 @@ export default function FolhaPage() {
 
                           <Button
                             variant="ghost"
-                            size="icon-sm"
+                            size="icon"
                             className="rounded-xl hover:bg-primary/10"
                             onClick={() => navigate('/folha/calcular')}
                             aria-label="Visualizar detalhes"
