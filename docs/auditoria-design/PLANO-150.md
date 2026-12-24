@@ -1135,7 +1135,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/esocial src/pages/ESocialPage.tsx -g '!**/_.test._' | wc -l → 0 (hoje 118). Em 1366x768, percorrer as abas de /esocial: nenhum texto próprio abaixo de 12 px e nenhum selo cortado. Em 375, a página não rola para o lado.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E068 — Eliminar texto abaixo de 12 px em Desligamentos e na Calculadora de Rescisão
 
