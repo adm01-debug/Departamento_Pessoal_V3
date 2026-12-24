@@ -25,7 +25,7 @@
  *               o vão morto da versão anterior.
  *  - `brilho`   o chip dos filtros rápidos da Jornada de Onboarding — a MESMA
  *               anatomia de `padrao` (32px, `rounded-full`, `px-3`,
- *               `text-[11.5px]`, contador entre parênteses), pintado com o
+ *               `text-control`, contador entre parênteses), pintado com o
  *               MESMO tema dos chips do Hub de Premiações (`avaliacao/
  *               ColoredFilterChip` + `PALETAS_CHIP`): a cor do STATUS aparece
  *               nos DOIS estados — repouso = borda 25% + tinta 10% + texto 90%
@@ -282,12 +282,12 @@ export function FilterChip({
             // na barra de filtros os chips ABSORVEM a folga da linha e crescem por
             // igual (a barra não pode ter faixa vazia à direita), mas nunca
             // encolhem abaixo do próprio texto — quando não cabe, a barra rola.
-            'h-[38px] min-w-fit flex-1 gap-1.5 rounded-[10px] px-2.5 text-[11px]'
+            'h-[38px] min-w-fit flex-1 gap-1.5 rounded-[10px] px-2.5 text-control'
           : // `w-full`: o chip é o CONTEÚDO de um wrapper Motion que carrega a
             // geometria (`flex-1 min-w-fit`) — o botão só preenche o wrapper. A
             // geometria é a MESMA em `padrao` e `brilho`: padronizar a tinta não
             // pode mexer em altura, raio, respiro nem tipografia.
-            'h-8 w-full min-w-fit gap-2 rounded-full px-3 text-[11.5px]',
+            'h-8 w-full min-w-fit gap-2 rounded-full px-3 text-control',
         ativo
           ? brilho
             ? solido
@@ -368,7 +368,7 @@ export function FilterChip({
             // no número e o chip mantém exatamente a mesma largura nos dois
             // estados (a barra de filtros nunca quebra, então não pode haver
             // salto de largura ao alternar ativo/inativo).
-            'rounded-md px-0.5 py-0.5 text-center text-[10px] font-semibold tabular-nums',
+            'rounded-md px-0.5 py-0.5 text-center text-badge font-semibold tabular-nums',
             ativo ? 'bg-primary/20 text-primary' : 'text-muted-foreground/70'
           )}
         >

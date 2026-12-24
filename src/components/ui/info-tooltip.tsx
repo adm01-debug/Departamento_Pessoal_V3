@@ -54,7 +54,7 @@ export function InfoTooltip({
           side={side}
           align={align}
           className={cn(
-            'max-w-[250px] rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-[11px] leading-relaxed text-slate-50 shadow-lg',
+            'max-w-[250px] rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-caption leading-relaxed text-slate-50 shadow-lg',
             contentClassName
           )}
         >

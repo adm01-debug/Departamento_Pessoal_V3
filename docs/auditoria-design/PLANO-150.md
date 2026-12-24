@@ -1068,7 +1068,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{ui,layout,notifications} src/pages/NotificacoesPage.tsx src/components/{MfaGate,ProtectedRoute,RouteErrorBoundary}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 53). Em 1366x768, abrir o menu do perfil, o seletor de empresa, a busca rápida e o sino: nenhum texto abaixo de 12 px e nenhum corte. Em 375, os rótulos da barra inferior cabem em uma linha. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E063
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E065 — Eliminar texto abaixo de 12 px no Ponto
 
