@@ -615,6 +615,7 @@ export default function DashboardExecutivoPage() {
                           <XAxis
                             dataKey="mes_ref"
                             tickFormatter={(v) => format(dataLocal(v), 'MMM/yy', { locale: ptBR })}
+                            tickFormatter={(v) => format(new Date(v), 'MMM/yy', { locale: ptBR })}
                             tick={EIXO_GRAFICO}
                           />
                           <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
