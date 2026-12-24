@@ -411,7 +411,7 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
         <>
           <span
             className={cn(
-              'text-[13px] tracking-wide leading-snug truncate flex-1',
+              'text-control leading-snug truncate flex-1',
               isActive ? 'font-medium' : 'font-normal'
             )}
           >
