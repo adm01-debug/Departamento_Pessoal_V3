@@ -820,9 +820,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 >
                   <div className="mb-2 flex items-center gap-1.5">
                     <FileCheck2 className="h-3.5 w-3.5 text-primary" />
-                    <span className="text-overline text-primary">
-                      Resumo final
-                    </span>
+                    <span className="text-overline text-primary">Resumo final</span>
                   </div>
                   <LinhaValor rotulo="Total de proventos" valor={d.total_proventos} />
                   <LinhaValor rotulo="Total de descontos" valor={d.total_descontos} tom="negativo" />
@@ -983,9 +981,7 @@ function SecaoCard({
         <header className="mb-3 flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-1.5">
             <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-            <span className="truncate text-overline text-foreground">
-              {titulo}
-            </span>
+            <span className="truncate text-overline text-foreground">{titulo}</span>
           </span>
           {aside}
         </header>
@@ -1032,7 +1028,9 @@ function ResumoCard({
       >
         <span className="flex items-center gap-1.5 text-muted-foreground">
           <Icon className={cn('h-3 w-3 shrink-0', destaque && 'text-primary')} />
-          <span className="truncate text-overline" title={label}>{label}</span>
+          <span className="truncate text-overline" title={label}>
+            {label}
+          </span>
         </span>
         <p
           className={cn(
@@ -1278,9 +1276,7 @@ function BlocoValores({
         <header className="mb-2.5 flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-1.5">
             <Icon className={cn('h-3.5 w-3.5 shrink-0', TOM_TEXTO[tom])} />
-            <span className="truncate text-overline text-foreground">
-              {titulo}
-            </span>
+            <span className="truncate text-overline text-foreground">{titulo}</span>
           </span>
           {total && (
             <span className={cn('shrink-0 text-body text-numeric font-semibold tabular-nums', TOM_TEXTO[tom])}>

@@ -173,7 +173,9 @@ export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPenden
                 )}
               >
                 <span className="truncate">{f.label}</span>
-                <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-body text-numeric tabular-nums">{f.count}</span>
+                <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-body text-numeric tabular-nums">
+                  {f.count}
+                </span>
               </button>
             );
           })}
@@ -238,9 +240,7 @@ function GrupoHeader({ titulo, count, tom }: { titulo: string; count: number; to
   return (
     <div className="flex items-center gap-2">
       <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', tom === 'concluida' ? 'bg-success' : 'bg-warning')} />
-      <span className="text-overline text-muted-foreground">
-        {titulo}
-      </span>
+      <span className="text-overline text-muted-foreground">{titulo}</span>
       <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-body text-numeric tabular-nums text-muted-foreground">
         {count}
       </span>

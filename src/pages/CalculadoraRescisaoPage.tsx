@@ -158,19 +158,22 @@ export default function CalculadoraRescisaoPage() {
    * motores (local e servidor) alimentem a aba do mesmo jeito.
    */
   const [historicoCalculos, setHistoricoCalculos] = useState<HistoricoCalculo[]>([]);
-  const registrarCalculo = useCallback((res: RescisaoResult) => {
-    setResult(res);
-    setHistoricoCalculos((p) => [
-      ...p,
-      {
-        id: `${res.timestamp}-${p.length}`,
-        timestamp: res.timestamp,
-        nome: form.nomeColaborador || '—',
-        tipo: form.tipo,
-        totalLiquido: res.totalLiquido,
-      },
-    ]);
-  }, [form.nomeColaborador, form.tipo]);
+  const registrarCalculo = useCallback(
+    (res: RescisaoResult) => {
+      setResult(res);
+      setHistoricoCalculos((p) => [
+        ...p,
+        {
+          id: `${res.timestamp}-${p.length}`,
+          timestamp: res.timestamp,
+          nome: form.nomeColaborador || '—',
+          tipo: form.tipo,
+          totalLiquido: res.totalLiquido,
+        },
+      ]);
+    },
+    [form.nomeColaborador, form.tipo]
+  );
 
   /**
    * Desfaz um import errado: limpa só o que o import preencheu e zera o
@@ -884,21 +887,11 @@ export default function CalculadoraRescisaoPage() {
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-border/30 bg-muted/30">
-                      <th className="px-4 py-3 text-left text-overline text-muted-foreground">
-                        Colaborador
-                      </th>
-                      <th className="px-4 py-3 text-left text-overline text-muted-foreground">
-                        Tipo
-                      </th>
-                      <th className="px-4 py-3 text-left text-overline text-muted-foreground">
-                        Desligamento
-                      </th>
-                      <th className="px-4 py-3 text-right text-overline text-muted-foreground">
-                        Líquido
-                      </th>
-                      <th className="px-4 py-3 text-left text-overline text-muted-foreground">
-                        Salvo em
-                      </th>
+                      <th className="px-4 py-3 text-left text-overline text-muted-foreground">Colaborador</th>
+                      <th className="px-4 py-3 text-left text-overline text-muted-foreground">Tipo</th>
+                      <th className="px-4 py-3 text-left text-overline text-muted-foreground">Desligamento</th>
+                      <th className="px-4 py-3 text-right text-overline text-muted-foreground">Líquido</th>
+                      <th className="px-4 py-3 text-left text-overline text-muted-foreground">Salvo em</th>
                     </tr>
                   </thead>
                   <tbody>

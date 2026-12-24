@@ -692,9 +692,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
               >
                 <div className="flex flex-wrap items-end gap-3 p-4">
                   <div className="flex w-[210px] flex-col gap-1">
-                    <span className="text-overline text-muted-foreground">
-                      Tipo de evento
-                    </span>
+                    <span className="text-overline text-muted-foreground">Tipo de evento</span>
                     <Select value={acaoSelecionada} onValueChange={setAcaoSelecionada}>
                       <SelectTrigger className="h-9 rounded-xl border-border/40 bg-background/70 text-xs">
                         <SelectValue placeholder="Todas as ações" />
@@ -710,9 +708,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                     </Select>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span className="text-overline text-muted-foreground">
-                      Registro
-                    </span>
+                    <span className="text-overline text-muted-foreground">Registro</span>
                     <Input
                       value={registro}
                       onChange={(e) => setRegistro(e.target.value)}
@@ -1325,9 +1321,7 @@ function CampoTrilha({ rotulo, children }: { rotulo: string; children: React.Rea
 function JsonTrilha({ titulo, valor }: { titulo: string; valor: Record<string, unknown> | null }) {
   return (
     <div>
-      <span className="mb-1 block text-overline text-muted-foreground">
-        {titulo}
-      </span>
+      <span className="mb-1 block text-overline text-muted-foreground">{titulo}</span>
       {valor ? (
         <pre className="max-h-[180px] overflow-auto rounded-lg border border-border/30 bg-muted/40 p-2 font-mono text-caption leading-relaxed text-foreground/80">
           {JSON.stringify(valor, null, 2)}
