@@ -1,7 +1,16 @@
 import { useFeriasCursor } from '@/hooks/useFeriasCursor';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, ChevronDown, Loader2, User, Info, FileText } from 'lucide-react';
+import {
+  Calendar as CalendarIcon,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+  Loader2,
+  User,
+  Info,
+  FileText,
+} from 'lucide-react';
 import { useState } from 'react';
 import { format, startOfMonth, endOfMonth, addMonths, subMonths, isWithinInterval } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -34,7 +43,13 @@ const LOTE_CALENDARIO = 200;
 const LIMITE_CALENDARIO = 10_000;
 
 export function CalendarioFerias() {
-  const { data: ferias, hasMore, isLoadingMore, loadMore, error: erroAgenda } = useFeriasCursor({ limit: LOTE_CALENDARIO });
+  const {
+    data: ferias,
+    hasMore,
+    isLoadingMore,
+    loadMore,
+    error: erroAgenda,
+  } = useFeriasCursor({ limit: LOTE_CALENDARIO });
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState<FeriasItem | null>(null);
 
@@ -162,9 +177,7 @@ export function CalendarioFerias() {
                 {isLoadingMore ? <Loader2 className="h-4 w-4 animate-spin" /> : <ChevronDown className="h-4 w-4" />}
                 {ferias.length >= LIMITE_CALENDARIO ? 'Limite da agenda atingido' : 'Carregar mais per\u00edodos'}
               </Button>
-              <p className="text-xs text-muted-foreground">
-                J? carregamos {ferias.length} solicita??es nesta agenda.
-              </p>
+              <p className="text-xs text-muted-foreground">J? carregamos {ferias.length} solicita??es nesta agenda.</p>
             </div>
           )}
         </div>

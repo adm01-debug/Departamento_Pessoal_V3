@@ -432,9 +432,7 @@ export function ESocialEventDetailsDialog({
               <FileCheck className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <DialogTitle>
-                {selectedEvento?.tipo_evento} - Detalhes da Transmissão
-              </DialogTitle>
+              <DialogTitle>{selectedEvento?.tipo_evento} - Detalhes da Transmissão</DialogTitle>
               <DialogDescription className="font-body">Histórico de envio e retorno do eSocial</DialogDescription>
             </div>
           </div>

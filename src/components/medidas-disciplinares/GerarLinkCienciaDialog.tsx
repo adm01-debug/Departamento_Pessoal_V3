@@ -28,12 +28,7 @@ interface LinkGerado {
  * apenas o hash, portanto não há como recuperá-lo depois. Ao fechar o diálogo o
  * valor é descartado da memória do componente.
  */
-export function GerarLinkCienciaDialog({
-  medidaId,
-  colaboradorNome,
-  open,
-  onOpenChange,
-}: GerarLinkCienciaDialogProps) {
+export function GerarLinkCienciaDialog({ medidaId, colaboradorNome, open, onOpenChange }: GerarLinkCienciaDialogProps) {
   const [gerando, setGerando] = useState(false);
   const [link, setLink] = useState<LinkGerado | null>(null);
   const [copiado, setCopiado] = useState(false);
@@ -100,8 +95,8 @@ export function GerarLinkCienciaDialog({
             <Alert>
               <ShieldCheck className="h-4 w-4" />
               <AlertDescription className="text-xs">
-                O link vale por 7 dias e só pode ser usado uma vez. Ele é exibido apenas agora —
-                o sistema guarda somente uma impressão digital, sem o link em si.
+                O link vale por 7 dias e só pode ser usado uma vez. Ele é exibido apenas agora — o sistema guarda
+                somente uma impressão digital, sem o link em si.
               </AlertDescription>
             </Alert>
             <Button onClick={gerar} disabled={gerando || !medidaId} className="w-full">
@@ -118,8 +113,8 @@ export function GerarLinkCienciaDialog({
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              Expira em {new Date(link.expires_at).toLocaleDateString('pt-BR')}. Ao fechar esta
-              janela o link não poderá ser exibido novamente — gere um novo se necessário.
+              Expira em {new Date(link.expires_at).toLocaleDateString('pt-BR')}. Ao fechar esta janela o link não poderá
+              ser exibido novamente — gere um novo se necessário.
             </p>
           </div>
         )}

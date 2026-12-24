@@ -206,7 +206,8 @@ export function NovaAdmissaoDialog({
               >
                 {/* CONTÊINER da cascata: cabeçalho, corpo e rodapé entram em
                     sequência (e somem de trás para frente). Carrega o `grid gap-3` do miolo;
-                    o `p-5` do `DialogContent` virou a casca abaixo. — layout idêntico. */}
+                    j? o `p-5` do `DialogContent` virou o padding da casca.
+                    O miolo rola sozinho, igual ao `DialogContent`. — layout idêntico. */}
                 <motion.div
                   className="grid gap-3"
                   variants={cascadeContainerVariants}

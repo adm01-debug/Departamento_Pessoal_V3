@@ -490,9 +490,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 <History className="h-[18px] w-[18px]" />
               </span>
               <div className="min-w-0">
-                <h2 className="text-heading text-foreground">
-                  Trilha de Auditoria
-                </h2>
+                <h2 className="text-heading text-foreground">Trilha de Auditoria</h2>
                 <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
                   Histórico completo de ações realizadas no módulo de desligamentos.
                 </p>
