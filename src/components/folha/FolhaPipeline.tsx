@@ -22,7 +22,17 @@ const statusStyles: Record<string, { label: string }> = {
   fechado: { label: 'Fechado' },
 };
 
-function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; status: string; index: number }) {
+function PipelineStep({
+  step,
+  status,
+  index,
+  isLast,
+}: {
+  step: (typeof stepConfig)[0];
+  status: string;
+  index: number;
+  isLast: boolean;
+}) {
   const st = statusStyles[status] || statusStyles.pendente;
   const isDone = ['importado', 'conferido', 'executado', 'aprovado', 'fechado'].includes(status);
   const Icon = step.icon;
@@ -62,9 +72,9 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
       </div>
       <Badge
         variant="outline"
-        className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
+        className={cn('text-badge shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
       >
-        <span className="text-caption">{st.label}</span>
+        {st.label}
       </Badge>
     </motion.div>
   );
@@ -84,8 +94,8 @@ export function FolhaPipeline({ status, competencia }: FolhaPipelineProps) {
             <ArrowRight className="h-4 w-4 text-primary-foreground" />
           </div>
           Pipeline de Processamento
-          <Badge variant="outline" className="ml-auto rounded-full font-body">
-            <span className="text-caption">{competencia}</span>
+          <Badge variant="outline" className="ml-auto text-badge rounded-full font-body">
+            {competencia}
           </Badge>
         </CardTitle>
       </CardHeader>
