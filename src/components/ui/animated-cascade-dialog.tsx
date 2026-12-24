@@ -53,6 +53,7 @@ export function AnimatedCascadeDialog({
       open={open}
       onOpenChange={onOpenChange}
       blocks={totalItens}
+      size={size}
       className={className}
       perfilSaida={perfilSaida}
     >

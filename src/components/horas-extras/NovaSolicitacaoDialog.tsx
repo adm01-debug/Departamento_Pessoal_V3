@@ -128,12 +128,11 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
       open={open}
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
-      // Geometria da janela PRESERVADA sobre a casca compartilhada: a base
-      // (`max-w-[460px]`) é a mesma do antigo `DialogContent`, `sm:max-w-[520px]`
-      // é o ajuste que esta modal já tinha e o raio continua o original
-      // (`rounded-none` no mobile, `sm:rounded-lg` daí para cima). A cor da
-      // borda também é a de antes, e não a do véu padrão.
-      className="border-border sm:max-w-[520px] rounded-none sm:rounded-lg"
+      // Raio original (`rounded-none` no mobile, `sm:rounded-lg` da? para cima) e
+      // a cor da borda de antes, e n?o a do v?u padr?o. A largura saiu do
+      // `sm:max-w-[520px]` solto para a faixa nomeada `md`.
+      size="md"
+      className="border-border rounded-none sm:rounded-lg"
       // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro.
       contentClassName="grid gap-3 p-5"
     >
