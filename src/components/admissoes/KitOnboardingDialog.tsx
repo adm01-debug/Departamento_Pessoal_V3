@@ -119,7 +119,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                   (max-w, borda, fundo, sombra, grid/gap) e o conteúdo seguem
                   IDÊNTICOS aos de antes. */}
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 w-full max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-hidden border bg-background shadow-lg sm:rounded-lg"
+                className="fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-[520px] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-hidden border bg-background shadow-elevated"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -138,11 +138,11 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                     variants={cascadeItemVariants}
                     className="flex flex-col space-y-1 text-center sm:text-left"
                   >
-                    <DialogPrimitive.Title className="flex items-center gap-2 text-[17px] font-semibold leading-snug tracking-tight">
+                    <DialogPrimitive.Title className="flex items-center gap-2 text-heading">
                       <Package className="h-5 w-5 text-primary" />
                       {kit ? `Editar ${kit.nome}` : 'Novo perfil de kit'}
                     </DialogPrimitive.Title>
-                    <DialogPrimitive.Description className="text-[13px] text-muted-foreground">
+                    <DialogPrimitive.Description className="text-body text-muted-foreground">
                       {kit
                         ? 'Ajuste os equipamentos vinculados a este perfil.'
                         : 'Defina os equipamentos e acessos do perfil.'}
