@@ -73,7 +73,7 @@ export function QuickActionsGrid() {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4 }}
-      className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden"
+      className="border border-border shadow-elevated rounded-2xl overflow-hidden"
     >
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
@@ -94,7 +94,7 @@ export function QuickActionsGrid() {
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => navigate(a.path)}
-              className="flex flex-col items-center gap-2 p-4 rounded-xl glass border border-border/30 hover:border-primary/30 hover:shadow-glow-sm transition-all group text-center"
+              className="flex flex-col items-center gap-2 p-4 rounded-xl glass border border-border hover:border-primary/30 hover:shadow-glow-sm transition-all group text-center"
             >
               <div
                 className={cn(

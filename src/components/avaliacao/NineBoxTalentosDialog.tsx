@@ -63,7 +63,7 @@ export function NineBoxTalentosDialog({ aberto, onOpenChange, ranking }: NineBox
       emptyMessage="Nenhum colaborador classificado neste recorte."
       perfilSaida={CASCADE_SAIDA_RAPIDA}
       items={ranking.map((p) => (
-        <div key={p.id} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-border/30 p-3">
+        <div key={p.id} className="flex min-w-0 items-center gap-2.5 rounded-xl border border-border p-3">
           {/* Avatar — mesmo tratamento do card e da janela do quadrante. */}
           <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
             {p.foto ? (

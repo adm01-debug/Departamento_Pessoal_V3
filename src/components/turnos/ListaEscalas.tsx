@@ -58,12 +58,12 @@ export interface ListaEscalasProps {
 
 /** Cabeçalho fixo: 36px de classe, alinhado ao `px-1.5` das células. */
 const CLASSE_CABECALHO = cn(
-  'sticky top-0 z-10 h-9 border-b border-border/40 px-1.5 text-left text-[10px] font-medium uppercase tracking-wide text-muted-foreground',
+  'sticky top-0 z-10 h-9 border-b border-border px-1.5 text-left text-[10px] font-medium uppercase tracking-wide text-muted-foreground',
   FUNDO_CARD_OPACO
 );
 
 /** Célula padrão (mesma régua horizontal do cabeçalho). */
-const CLASSE_CELULA = 'border-b border-border/40 px-1.5 py-2 align-middle';
+const CLASSE_CELULA = 'border-b border-border px-1.5 py-2 align-middle';
 
 export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasProps) {
   const turnosPorId = useMemo(() => new Map(turnos.map((turno) => [turno.id, turno])), [turnos]);
@@ -82,7 +82,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
     return (
       <div
         className={cn(
-          'flex min-h-[20rem] flex-1 flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-border/40 px-4 text-center',
+          'flex min-h-[20rem] flex-1 flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-border px-4 text-center',
           FUNDO_CARD
         )}
         // Mesmo motivo do card cheio (ver "ALTURA" no cabeçalho): o card ocupa a
@@ -98,10 +98,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
 
   return (
     <div
-      className={cn(
-        'flex min-h-[20rem] flex-1 flex-col overflow-hidden rounded-2xl border border-border/40',
-        FUNDO_CARD
-      )}
+      className={cn('flex min-h-[20rem] flex-1 flex-col overflow-hidden rounded-2xl border border-border', FUNDO_CARD)}
       // Ver "ALTURA" no cabeçalho: `contain: size` tira o conteúdo da conta da
       // altura da linha da grade, então quem manda na altura é a coluna.
       style={{ contain: 'size' }}

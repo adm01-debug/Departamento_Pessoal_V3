@@ -259,11 +259,7 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
@@ -299,7 +295,7 @@ export default function ESocialPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.06 }}
                 >
-                  <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+                  <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
                     <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
                     <CardContent className="pt-6">
                       {isLoading ? (
@@ -315,7 +311,7 @@ export default function ESocialPage() {
             </div>
 
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-              <TabsList className="bg-muted/30 p-1 rounded-2xl border border-border/20 flex-wrap h-auto">
+              <TabsList className="bg-muted/30 p-1 rounded-2xl border border-border flex-wrap h-auto">
                 <TabsTrigger
                   value="eventos"
                   className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
@@ -361,7 +357,7 @@ export default function ESocialPage() {
 
               <TabsContent value="eventos" className="space-y-6">
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                  <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+                  <Card className="border shadow-elevated rounded-2xl overflow-hidden">
                     <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
                     <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-center gap-2.5">
@@ -570,7 +566,7 @@ export default function ESocialPage() {
                             <Checkbox
                               checked={selectedIds.length === filteredEventos.length && filteredEventos.length > 0}
                               onCheckedChange={toggleSelectAll}
-                              className="rounded border-border/40 data-[state=checked]:bg-primary"
+                              className="rounded border-border data-[state=checked]:bg-primary"
                             />
                             <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
                               Selecionar Todos
@@ -583,7 +579,7 @@ export default function ESocialPage() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: 0.05 + i * 0.03 }}
                               className={cn(
-                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border/60 transition-all group',
+                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',
                                 e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
                               )}
                             >
@@ -591,7 +587,7 @@ export default function ESocialPage() {
                                 <Checkbox
                                   checked={selectedIds.includes(e.id)}
                                   onCheckedChange={() => handleToggleSelect(e.id)}
-                                  className="rounded border-border/40 data-[state=checked]:bg-primary"
+                                  className="rounded border-border data-[state=checked]:bg-primary"
                                   onClick={(ev) => ev.stopPropagation()}
                                 />
                                 {e.status === 'processando' ? (
@@ -750,7 +746,7 @@ export default function ESocialPage() {
               </TabsContent>
 
               <TabsContent value="timeline">
-                <Card className="border border-border/30 rounded-2xl overflow-hidden">
+                <Card className="border rounded-2xl overflow-hidden">
                   <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
                   <CardHeader>
                     <CardTitle className="font-display flex items-center gap-2">
@@ -784,7 +780,7 @@ export default function ESocialPage() {
 
             <ESocialPendenciasCard stats={stats} onNavigate={setActiveTab} />
 
-            <Card className="border border-border/30 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
+            <Card className="border rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
                   Status do Webservice
@@ -793,7 +789,7 @@ export default function ESocialPage() {
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium">Gov.br Gateway</span>
-                  <Badge variant="outline" className="text-[10px] text-muted-foreground border-border/40 gap-1.5">
+                  <Badge variant="outline" className="text-[10px] text-muted-foreground border-border gap-1.5">
                     <div className="h-1.5 w-1.5 rounded-full bg-muted-foreground" /> Não verificado
                   </Badge>
                 </div>

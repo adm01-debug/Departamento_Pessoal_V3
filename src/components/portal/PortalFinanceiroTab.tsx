@@ -21,7 +21,7 @@ export function PortalFinanceiroTab({ holerites, beneficios }: PortalFinanceiroT
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="border border-border/30 rounded-xl">
+              <Card className="border rounded-xl">
                 <CardContent className="flex items-center justify-between p-4">
                   <div className="flex items-center gap-3">
                     <div className="p-2 rounded-lg bg-gradient-to-br from-success to-success/70">
@@ -47,7 +47,7 @@ export function PortalFinanceiroTab({ holerites, beneficios }: PortalFinanceiroT
           ))}
         </div>
       ) : (
-        <Card className="border border-border/30 rounded-xl">
+        <Card className="border rounded-xl">
           <CardContent className="py-8 text-center text-muted-foreground">
             <DollarSign className="mx-auto h-8 w-8 mb-2 opacity-40" />
             Nenhum holerite encontrado
@@ -59,7 +59,7 @@ export function PortalFinanceiroTab({ holerites, beneficios }: PortalFinanceiroT
       {beneficios.length > 0 ? (
         <div className="grid gap-3 md:grid-cols-2">
           {beneficios.map((b, i) => (
-            <Card key={i} className="border border-border/30 rounded-xl">
+            <Card key={i} className="border rounded-xl">
               <CardContent className="flex items-center justify-between p-4">
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-lg bg-gradient-to-br from-info to-info/70">
@@ -80,7 +80,7 @@ export function PortalFinanceiroTab({ holerites, beneficios }: PortalFinanceiroT
           ))}
         </div>
       ) : (
-        <Card className="border border-border/30 rounded-xl">
+        <Card className="border rounded-xl">
           <CardContent className="py-8 text-center text-muted-foreground">
             <Gift className="mx-auto h-8 w-8 mb-2 opacity-40" />
             Nenhum benefício ativo

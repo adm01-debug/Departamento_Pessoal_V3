@@ -51,7 +51,7 @@ function CatalogoSkeleton() {
   return (
     <div className="grid grid-cols-1 gap-x-3 gap-y-2.5 @[760px]:grid-cols-2" aria-hidden>
       {Array.from({ length: 4 }, (_, indice) => (
-        <div key={indice} className="flex min-h-[124px] gap-3 rounded-xl border border-border/40 bg-card/30 p-2.5">
+        <div key={indice} className="flex min-h-[124px] gap-3 rounded-xl border border-border bg-card/30 p-2.5">
           <div className="h-[104px] w-[104px] shrink-0 rounded-[9px] bg-muted/50 motion-safe:animate-pulse" />
           <div className="flex flex-1 flex-col justify-between py-1">
             <div className="space-y-2">
@@ -100,7 +100,7 @@ function EstadoErroCatalogo({ onTentarNovamente }: { onTentarNovamente?: () => v
 
 function EstadoVazioCatalogo({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLimpar: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/50 bg-card/30 px-4 py-14 text-center">
+    <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border bg-card/30 px-4 py-14 text-center">
       <span className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-muted/50 text-muted-foreground">
         <Search className="h-5 w-5" />
       </span>
@@ -246,7 +246,7 @@ export function TreinamentosCatalogo({
         </EntradaPresenca>
       )}
 
-      <div className="border-t border-border/40 pt-2.5">
+      <div className="border-t border-border pt-2.5">
         <AppPagination
           page={pagina.pagina}
           total={pagina.total}

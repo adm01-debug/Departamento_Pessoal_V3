@@ -25,7 +25,7 @@
  * A busca é o `Input` do sistema e os três recortes são o `Select` oficial
  * (`ui/select`) com o rótulo DENTRO do gatilho ("Operação: Todas"), como na
  * referência. Altura única de 36 px (`h-9`) para os quatro controles e o botão,
- * borda `border-border/60`, chevron do próprio `SelectTrigger`.
+ * borda `border-border`, chevron do próprio `SelectTrigger`.
  *
  * ── O QUE O USUÁRIO ESCOLHE ────────────────────────────────────────────────
  * As opções de entidade, responsável e operação são DERIVADAS dos eventos do
@@ -72,7 +72,7 @@ const ROTULO_OPERACAO: Record<OperacaoAuditoria, string> = {
 };
 
 /** Gatilho de 36 px de todos os controles da barra. */
-const CLASSE_GATILHO = 'h-9 rounded-lg border-border/60 bg-background/70 px-2.5 text-[11.5px] font-medium';
+const CLASSE_GATILHO = 'h-9 rounded-lg border-border bg-background/70 px-2.5 text-[11.5px] font-medium';
 
 export function CentralAuditoriaFiltros({
   busca,
@@ -107,7 +107,7 @@ export function CentralAuditoriaFiltros({
             onChange={(evento) => onBusca(evento.target.value)}
             placeholder="Buscar na trilha..."
             aria-label="Buscar na trilha"
-            className="h-9 w-full rounded-lg border-border/60 bg-background/70 pl-8 text-[11.5px]"
+            className="h-9 w-full rounded-lg border-border bg-background/70 pl-8 text-[11.5px]"
           />
         </div>
 

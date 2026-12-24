@@ -176,7 +176,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-xl border border-border/40 p-3">
+                    <div className="flex items-center justify-between rounded-xl border border-border p-3">
                       <div>
                         <p className="text-[13px] font-medium">Perfil ativo</p>
                         <p className="text-[11px] text-muted-foreground">Perfis inativos saem da grade da jornada.</p>

@@ -108,7 +108,7 @@ const TOM_ESPELHO_671 = cn(
  */
 const TOM_IMPORTAR = cn(
   'text-foreground/90',
-  'border-border/60',
+  'border-border',
   'hover:text-foreground',
   'hover:bg-accent/60',
   'hover:border-border',
@@ -142,7 +142,7 @@ const TOM_GERAR_AEJ = cn(
  */
 const TOM_MAIS_ACOES = cn(
   'text-foreground/90',
-  'border-border/60',
+  'border-border',
   'hover:text-foreground',
   'hover:bg-accent',
   'hover:border-border',

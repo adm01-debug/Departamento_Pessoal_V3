@@ -166,7 +166,7 @@ export function FeedbacksFiltros({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 shrink-0 gap-1.5 rounded-lg border-border/40 px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
+              className="h-9 shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Mais filtros
@@ -187,7 +187,7 @@ export function FeedbacksFiltros({
                 'flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-[13px] transition-colors',
                 somentePendentes
                   ? 'border-warning/50 bg-warning/10 text-warning'
-                  : 'border-border/40 text-muted-foreground hover:bg-accent/40 hover:text-foreground'
+                  : 'border-border text-muted-foreground hover:bg-accent/40 hover:text-foreground'
               )}
             >
               Somente pendentes

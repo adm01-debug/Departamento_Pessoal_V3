@@ -2,8 +2,14 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import React from 'react';
 
-const { mockToastSuccess, mockToastError, mockToastWarning, mockToastInfo,
-  mockMarcarComoLida, mockMarcarTodasComoLidas } = vi.hoisted(() => ({
+const {
+  mockToastSuccess,
+  mockToastError,
+  mockToastWarning,
+  mockToastInfo,
+  mockMarcarComoLida,
+  mockMarcarTodasComoLidas,
+} = vi.hoisted(() => ({
   mockToastSuccess: vi.fn(),
   mockToastError: vi.fn(),
   mockToastWarning: vi.fn(),
@@ -37,7 +43,9 @@ function wrapper({ children }: { children: React.ReactNode }) {
 }
 
 describe('useNotification', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('throws when used outside provider', () => {
     expect(() => renderHook(() => useNotification())).toThrow(
@@ -58,43 +66,57 @@ describe('useNotification', () => {
 
   it('markAsRead delegates to marcarComoLida', () => {
     const { result } = renderHook(() => useNotification(), { wrapper });
-    act(() => { result.current.markAsRead('n1'); });
+    act(() => {
+      result.current.markAsRead('n1');
+    });
     expect(mockMarcarComoLida).toHaveBeenCalledWith('n1');
   });
 
   it('markAllAsRead delegates to marcarTodasComoLidas', () => {
     const { result } = renderHook(() => useNotification(), { wrapper });
-    act(() => { result.current.markAllAsRead(); });
+    act(() => {
+      result.current.markAllAsRead();
+    });
     expect(mockMarcarTodasComoLidas).toHaveBeenCalled();
   });
 
   it('success calls toast.success with title only', () => {
     const { result } = renderHook(() => useNotification(), { wrapper });
-    act(() => { result.current.success('Saved'); });
+    act(() => {
+      result.current.success('Saved');
+    });
     expect(mockToastSuccess).toHaveBeenCalledWith('Saved');
   });
 
   it('success calls toast.success with title: message when message provided', () => {
     const { result } = renderHook(() => useNotification(), { wrapper });
-    act(() => { result.current.success('Title', 'Detail'); });
+    act(() => {
+      result.current.success('Title', 'Detail');
+    });
     expect(mockToastSuccess).toHaveBeenCalledWith('Title: Detail');
   });
 
   it('error calls toast.error', () => {
     const { result } = renderHook(() => useNotification(), { wrapper });
-    act(() => { result.current.error('Error title'); });
+    act(() => {
+      result.current.error('Error title');
+    });
     expect(mockToastError).toHaveBeenCalledWith('Error title');
   });
 
   it('warning calls toast.warning', () => {
     const { result } = renderHook(() => useNotification(), { wrapper });
-    act(() => { result.current.warning('Warning'); });
+    act(() => {
+      result.current.warning('Warning');
+    });
     expect(mockToastWarning).toHaveBeenCalledWith('Warning');
   });
 
   it('info calls toast.info', () => {
     const { result } = renderHook(() => useNotification(), { wrapper });
-    act(() => { result.current.info('Info msg'); });
+    act(() => {
+      result.current.info('Info msg');
+    });
     expect(mockToastInfo).toHaveBeenCalledWith('Info msg');
   });
 });

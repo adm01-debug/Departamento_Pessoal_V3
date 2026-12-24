@@ -286,7 +286,7 @@ export function PipelineBoard({
 
       <footer
         data-pipeline-footer
-        className="mt-3 flex flex-col gap-2 border-t border-border/40 pt-3 text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+        className="mt-3 flex flex-col gap-2 border-t border-border pt-3 text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>

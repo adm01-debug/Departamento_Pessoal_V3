@@ -24,10 +24,10 @@
  */
 
 /** Camada 3 — sub-elemento sobre o painel (cards, linhas, faixas). */
-export const SUPERFICIE_INTERNA = 'border border-border/50 bg-[hsl(var(--foreground)/0.045)]';
+export const SUPERFICIE_INTERNA = 'border border-border bg-[hsl(var(--foreground)/0.045)]';
 
 /** Camada 3 mais discreta — estados vazios e notas de rodapé dos painéis. */
-export const SUPERFICIE_SUAVE = 'border border-dashed border-border/40 bg-[hsl(var(--foreground)/0.025)]';
+export const SUPERFICIE_SUAVE = 'border border-dashed border-border bg-[hsl(var(--foreground)/0.025)]';
 
 /** Trilha das barras de progresso (funil, origens, vagas). */
 export const TRILHA_BARRA = 'block h-1.5 overflow-hidden rounded-full bg-border/40';
@@ -140,7 +140,7 @@ export const GRADIENTE_VAGA = GRADIENTES_ORIGEM.azul;
  * deve crescer com o conteúdo. Ver `AnalyticsBarraFiltros`.
  */
 export const BOTAO_ACAO =
-  'inline-flex h-[35px] w-auto shrink-0 items-center justify-between gap-1.5 whitespace-nowrap rounded-[12px] border border-border/60 bg-card px-3 py-0 text-[13px] font-medium leading-none text-foreground/85 transition-colors hover:border-border hover:bg-muted/50 focus:outline-hidden focus:ring-2 focus:ring-ring/50';
+  'inline-flex h-[35px] w-auto shrink-0 items-center justify-between gap-1.5 whitespace-nowrap rounded-[12px] border border-border bg-card px-3 py-0 text-[13px] font-medium leading-none text-foreground/85 transition-colors hover:border-border hover:bg-muted/50 focus:outline-hidden focus:ring-2 focus:ring-ring/50';
 
 /**
  * ANIMAÇÃO DO "EXPORTAR" — a MESMA onda do botão "Sincronizar" do Dashboard.
@@ -214,7 +214,7 @@ export const BOTAO_ACAO_SELECT = `${BOTAO_ACAO} [&>svg]:h-[14px] [&>svg]:w-[14px
  * `BOTAO_ACAO` do topo para não competir com ele.
  */
 export const SELECT_PAINEL =
-  'inline-flex h-7 w-auto items-center justify-between gap-1 rounded-lg border border-border/50 bg-[hsl(var(--foreground)/0.045)] px-2 text-[10.5px] font-medium leading-none text-muted-foreground transition-colors hover:text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring/50';
+  'inline-flex h-7 w-auto items-center justify-between gap-1 rounded-lg border border-border bg-[hsl(var(--foreground)/0.045)] px-2 text-[10.5px] font-medium leading-none text-muted-foreground transition-colors hover:text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring/50';
 
 /**
  * GEOMETRIA do toggle de lista longa — a mesma em todas as cores.

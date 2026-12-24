@@ -1421,7 +1421,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -o '(border|divide)-border/[0-9]+' src -g '*.tsx' -g '*.ts' -g '!*.test.*' -g '!**/__tests__/**' -g '!**/avaliacao/**' -g '!AvaliacaoPage.tsx' | wc -l` dá 0 (hoje 1561). `rg -c 'border-border/' src/index.css` não acha nada (hoje 2). Em 1366x768, nos temas claro e escuro, os cards de /faltas e os campos de /documentos têm contorno visível e contínuo. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** G · **Risco:** M
 - **Depende de:** E044, E050
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 5 — Telas das tarefas frequentes
 

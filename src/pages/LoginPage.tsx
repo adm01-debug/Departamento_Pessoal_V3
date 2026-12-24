@@ -308,7 +308,7 @@ export default function LoginPage() {
               <h1 className="text-xl font-display font-bold">Sistema DP</h1>
             </div>
 
-            <Card className="border border-border/30 shadow-elevated rounded-xl overflow-hidden">
+            <Card className="border shadow-elevated rounded-xl overflow-hidden">
               <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
               <CardHeader className="text-center pb-2 pt-8">
                 <CardTitle className="text-2xl font-display">
@@ -346,7 +346,7 @@ export default function LoginPage() {
                         placeholder="000 000"
                         required
                         autoFocus
-                        className="h-11 text-center text-lg tracking-widest rounded-lg border-border/50 focus:border-primary/50 font-mono"
+                        className="h-11 text-center text-lg tracking-widest rounded-lg border-border focus:border-primary/50 font-mono"
                       />
                     </div>
                     {error && (
@@ -441,7 +441,7 @@ export default function LoginPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="ti@promobrindes.com.br"
                                 required
-                                className="h-11 pl-10 rounded-lg border-border/50 focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                                className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                               />
                             </div>
                           </div>
@@ -493,7 +493,7 @@ export default function LoginPage() {
                               placeholder="ti@promobrindes.com.br"
                               required
                               autoComplete="username"
-                              className="h-11 pl-10 rounded-lg border-border/50 focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                           </div>
                         </div>
@@ -523,7 +523,7 @@ export default function LoginPage() {
                               placeholder="••••••••"
                               required
                               autoComplete="current-password"
-                              className="h-11 pl-10 pr-10 rounded-lg border-border/50 focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="h-11 pl-10 pr-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                             <button
                               type="button"
@@ -557,7 +557,7 @@ export default function LoginPage() {
 
                         <div className="relative my-2">
                           <div className="absolute inset-0 flex items-center">
-                            <span className="w-full border-t border-border/50" />
+                            <span className="w-full border-t border-border" />
                           </div>
                           <div className="relative flex justify-center text-xs uppercase">
                             <span className="bg-card px-2 text-muted-foreground font-body">ou</span>
@@ -569,7 +569,7 @@ export default function LoginPage() {
                             <Button
                               type="button"
                               variant="outline"
-                              className="h-11 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2"
+                              className="h-11 rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2"
                               onClick={handleGoogleSignIn}
                               disabled={googleLoading}
                             >
@@ -604,7 +604,7 @@ export default function LoginPage() {
                           <Button
                             type="button"
                             variant="outline"
-                            className="h-11 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
+                            className="h-11 rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
                             onClick={handleGovBrSignIn}
                             disabled={govBrLoading}
                           >

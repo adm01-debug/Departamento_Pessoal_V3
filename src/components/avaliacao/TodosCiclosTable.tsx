@@ -227,10 +227,10 @@ export function TodosCiclosTable({
       </div>
 
       {/* ─── Tabela ─────────────────────────────────────────────────── */}
-      <div className="overflow-hidden rounded-2xl border border-border/30 bg-card shadow-elevated">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-elevated">
         <Table>
           <TableHeader>
-            <TableRow className="border-border/30 bg-muted/20 hover:bg-muted/20">
+            <TableRow className="border-border bg-muted/20 hover:bg-muted/20">
               <TableHead className="h-10 text-[11px] uppercase tracking-wider text-muted-foreground">
                 Nome do Ciclo
               </TableHead>
@@ -284,7 +284,7 @@ export function TodosCiclosTable({
                       // Design System — mesmo efeito para todas as linhas, cobrindo
                       // de "Nome do Ciclo" a "Ações". `duration-[220ms] ease-in-out`
                       // é a transição pedida.
-                      'border-border/20 transition-colors duration-[220ms] ease-in-out hover:bg-background'
+                      'border-border transition-colors duration-[220ms] ease-in-out hover:bg-background'
                     )}
                   >
                     <TableCell className="py-2.5">
@@ -364,7 +364,7 @@ export function TodosCiclosTable({
         </Table>
 
         {/* ─── Rodapé: paginação (padrão único do sistema) ────────────── */}
-        <div className="border-t border-border/20 px-4 py-1.5">
+        <div className="border-t border-border px-4 py-1.5">
           <AppPagination
             page={paginaAtual}
             total={filtrados.length}

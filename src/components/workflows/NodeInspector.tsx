@@ -14,8 +14,8 @@ interface NodeInspectorProps {
 
 export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: NodeInspectorProps) {
   return (
-    <Card className="w-64 flex-shrink-0 rounded-2xl border-border/30 overflow-hidden">
-      <div className="bg-muted/30 px-3 py-2 border-b border-border/30 flex items-center justify-between">
+    <Card className="w-64 flex-shrink-0 rounded-2xl overflow-hidden">
+      <div className="bg-muted/30 px-3 py-2 border-b border-border flex items-center justify-between">
         <p className="text-xs font-bold font-display text-muted-foreground uppercase tracking-wide">Propriedades</p>
         <Button
           aria-label="Fechar painel de propriedades"
@@ -212,7 +212,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
           </div>
         )}
 
-        <div className="border-t border-border/30 pt-2">
+        <div className="border-t border-border pt-2">
           <Button
             variant="destructive"
             size="sm"

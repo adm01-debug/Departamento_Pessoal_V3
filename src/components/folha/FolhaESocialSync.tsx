@@ -105,7 +105,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
       : 0;
 
   return (
-    <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
+    <Card className="border rounded-2xl overflow-hidden shadow-xs">
       <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
         <CardTitle className="text-h3 font-display flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-info to-info/70">
@@ -189,7 +189,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-border/20 pt-4"
+              className="overflow-hidden border-t border-border pt-4"
             >
               {/* Os totalizadores S-5001/S-5003 devolvidos pelo eSocial ainda não são importados pelo sistema;
                   sem eles não há base real para apontar divergências ou conciliação. */}

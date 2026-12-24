@@ -210,7 +210,7 @@ export function GestaoRegistrosPonto() {
       transition={{ delay: 0.35 }}
       className="mt-6"
     >
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <div className="flex flex-col gap-4">
@@ -317,7 +317,7 @@ export function GestaoRegistrosPonto() {
                   placeholder="Buscar colaborador, departamento ou cargo..."
                   value={busca}
                   onChange={(e) => setBusca(e.target.value)}
-                  className="pl-9 h-9 rounded-xl border-border/40 bg-muted/20 focus:bg-background transition-colors"
+                  className="pl-9 h-9 rounded-xl border-border bg-muted/20 focus:bg-background transition-colors"
                 />
               </div>
 

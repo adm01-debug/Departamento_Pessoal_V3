@@ -119,7 +119,7 @@ export default function AuditoriaPage() {
   const renderJson = (json: unknown) => {
     if (!json) return <span className="text-muted-foreground italic text-xs">Sem dados</span>;
     return (
-      <pre className="text-[10px] p-2 bg-muted/50 rounded-lg overflow-x-auto font-mono text-foreground/80 border border-border/30 max-h-[200px]">
+      <pre className="text-[10px] p-2 bg-muted/50 rounded-lg overflow-x-auto font-mono text-foreground/80 border border-border max-h-[200px]">
         {JSON.stringify(json, null, 2)}
       </pre>
     );
@@ -202,7 +202,7 @@ export default function AuditoriaPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated"
+            className="rounded-2xl border border-border overflow-hidden shadow-elevated"
           >
             <Table>
               <TableHeader>
@@ -271,7 +271,7 @@ export default function AuditoriaPage() {
         )}
 
         <Dialog open={!!selectedLog} onOpenChange={() => setSelectedLog(null)}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated rounded-2xl">
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border shadow-elevated rounded-2xl">
             <DialogHeader className="p-6 pb-2">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-primary/10 rounded-xl">
@@ -356,7 +356,7 @@ export default function AuditoriaPage() {
                       User Agent
                     </Label>
                     <div
-                      className="text-[10px] p-2 bg-muted/30 rounded-lg text-muted-foreground font-mono break-all border border-border/20"
+                      className="text-[10px] p-2 bg-muted/30 rounded-lg text-muted-foreground font-mono break-all border border-border"
                       id={`user-agent-label-${uid}`}
                     >
                       {selectedLog.user_agent}
@@ -366,7 +366,7 @@ export default function AuditoriaPage() {
               </div>
             </ScrollArea>
 
-            <div className="p-4 bg-muted/20 border-t border-border/20 flex justify-end">
+            <div className="p-4 bg-muted/20 border-t border-border flex justify-end">
               <Button variant="outline" onClick={() => setSelectedLog(null)} className="rounded-xl">
                 Fechar
               </Button>

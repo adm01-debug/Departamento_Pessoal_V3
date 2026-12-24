@@ -241,7 +241,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
   return (
     <Card
       className={cn(
-        'group flex h-full flex-col rounded-2xl border border-border/50 bg-card p-3.5 shadow-sm shadow-black/20 transition-all',
+        'group flex h-full flex-col rounded-2xl border border-border bg-card p-3.5 shadow-sm shadow-black/20 transition-all',
         'hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md'
       )}
     >
@@ -391,7 +391,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
       </div>
 
       {/* 4. RODAPÉ — status pills + ações */}
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/40 pt-2.5">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-2.5">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
           <StatusPill
             icon={CheckCircle2}

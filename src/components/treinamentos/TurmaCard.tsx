@@ -102,7 +102,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
     <article
       data-turma-card={turma.id}
       aria-labelledby={tituloId}
-      className="group @container flex h-full min-h-[240px] min-w-0 flex-col overflow-hidden rounded-xl border border-border/50 bg-card/50 transition-colors duration-200 hover:border-primary/35 hover:bg-card/80 focus-within:border-primary/40"
+      className="group @container flex h-full min-h-[240px] min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card/50 transition-colors duration-200 hover:border-primary/35 hover:bg-card/80 focus-within:border-primary/40"
     >
       <div data-turma-header className="relative h-[104px] w-full shrink-0 overflow-hidden">
         {/* Capa herdada do CURSO (`turma.imagemUrl` vem de `catalogo_cursos`):
@@ -179,7 +179,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
 
         <div className="flex min-w-0 items-center justify-between gap-2">
           <div data-turma-instrutor className="flex min-w-0 flex-1 items-center gap-2">
-            <Avatar className="h-7 w-7 shrink-0 border border-border/50">
+            <Avatar className="h-7 w-7 shrink-0 border border-border">
               {turma.instrutorFoto && (
                 <AvatarImage src={turma.instrutorFoto} alt={turma.instrutorNome ?? 'Instrutor'} />
               )}

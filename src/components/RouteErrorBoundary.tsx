@@ -111,7 +111,7 @@ export class RouteErrorBoundary extends Component<Props, State> {
               automaticamente via telemetria.
             </p>
             {this.state.error && import.meta.env.DEV && (
-              <div className="mt-6 p-4 bg-muted/30 border border-border/40 rounded-2xl text-left">
+              <div className="mt-6 p-4 bg-muted/30 border border-border rounded-2xl text-left">
                 <p className="text-[10px] font-bold uppercase text-muted-foreground mb-2 tracking-widest">
                   Stack Trace Resume
                 </p>

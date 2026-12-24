@@ -189,7 +189,7 @@ export function RecontratarColaboradorDialog({ colaborador, open, onOpenChange }
           <>
             <section
               aria-label="Resumo de vínculos anteriores"
-              className="rounded-lg border border-border/60 bg-muted/30 p-3"
+              className="rounded-lg border border-border bg-muted/30 p-3"
             >
               <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Passagens anteriores

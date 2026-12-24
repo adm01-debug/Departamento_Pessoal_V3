@@ -140,7 +140,7 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
             Gere o arquivo de lançamentos contábeis analíticos por evento para importação no seu ERP (Domínio,
             Alterdata, Totvs, etc).
           </p>
-          <Card className="border border-border/30 bg-muted/20">
+          <Card className="border bg-muted/20">
             <CardContent className="p-4 text-xs space-y-2">
               <p>• Lançamentos detalhados por Rubrica/Evento</p>
               <p>• Rateio por Centro de Custo/Departamento</p>
