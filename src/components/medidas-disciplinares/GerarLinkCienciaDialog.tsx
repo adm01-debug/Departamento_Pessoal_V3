@@ -82,7 +82,7 @@ export function GerarLinkCienciaDialog({ medidaId, colaboradorNome, open, onOpen
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="font-display">Link de ciência digital</DialogTitle>
+          <DialogTitle>Link de ciência digital</DialogTitle>
           <DialogDescription>
             {colaboradorNome
               ? `Envie este link para ${colaboradorNome} registrar ciência ou recusa com evidência de IP, data e hora.`

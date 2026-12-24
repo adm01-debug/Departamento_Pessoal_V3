@@ -72,9 +72,7 @@ export function AnalyticsIndicadores({
                 <p className="truncate text-[9px] font-semibold uppercase leading-tight tracking-widest text-muted-foreground">
                   {indicador.label}
                 </p>
-                <p className="mt-0.5 font-display text-[17px] font-semibold leading-none text-foreground">
-                  {indicador.valor}
-                </p>
+                <p className="mt-0.5 text-heading text-foreground">{indicador.valor}</p>
                 <p className="mt-1 truncate text-[9.5px] leading-tight text-muted-foreground" title={indicador.apoio}>
                   {indicador.apoio}
                 </p>

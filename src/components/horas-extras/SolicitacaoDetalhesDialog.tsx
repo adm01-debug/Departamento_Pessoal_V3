@@ -133,7 +133,7 @@ export function SolicitacaoDetalhesDialog({
       // Geometria da janela PRESERVADA sobre a casca compartilhada: o raio
       // (`rounded-none` no mobile, `sm:rounded-lg` daí para cima), a largura
       // (`sm:max-w-[560px]`) e a cor da borda são os do antigo `DialogContent`.
-      className="border-border sm:max-w-[560px] rounded-none sm:rounded-lg"
+      className="border-border sm:max-w-[560px] sm:rounded-lg"
       // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro.
       contentClassName="grid gap-3 p-5"
     >

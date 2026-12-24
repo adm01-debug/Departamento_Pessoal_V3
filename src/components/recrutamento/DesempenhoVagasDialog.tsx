@@ -362,7 +362,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
             <Briefcase className="h-4 w-4" aria-hidden />
           </span>
           <div className="min-w-0">
-            <DialogPrimitive.Title className="truncate font-display text-[15px] font-semibold leading-tight tracking-tight text-foreground">
+            <DialogPrimitive.Title className="truncate leading-tight tracking-tight text-foreground">
               Desempenho por vaga
             </DialogPrimitive.Title>
             <DialogPrimitive.Description className="mt-1 text-[11.5px] leading-snug text-muted-foreground">

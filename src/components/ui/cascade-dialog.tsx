@@ -119,7 +119,7 @@ export function CascadeDialogFrame({
                   initial="closed"
                   animate="open"
                   exit="closed"
-                  className={contentClassName}
+                  className={cn('min-h-0 overflow-y-auto', contentClassName)}
                 >
                   {children}
                 </motion.div>

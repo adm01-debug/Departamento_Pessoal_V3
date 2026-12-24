@@ -187,7 +187,7 @@ export function AdesoesBeneficioDialog({
     >
       <DialogContent className="max-w-3xl">
         <DialogHeader>
-          <DialogTitle className="font-display">Adesões — {beneficio?.nome ?? ''}</DialogTitle>
+          <DialogTitle>Adesões — {beneficio?.nome ?? ''}</DialogTitle>
           <DialogDescription className="font-body">
             Quem recebe este plano. Valor do plano: {formatCurrency(beneficio?.valor ?? null)} — a adesão pode ter valor
             próprio.
