@@ -861,7 +861,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--input: (240 8% 57%|216 20% 43%);' src/index.css = 2 (hoje nenhuma). rg -n 'border border-primary' src/components/ui/checkbox.tsx src/components/ui/radio-group.tsx = 0 (hoje 2). rg -n 'rounded border-border/40' src/pages/ESocialPage.tsx = 0 (hoje 2). Em /esocial a 1366x768, nos dois temas, as caixas da tabela têm borda visível, com 3:1 ou mais. No formulário de /cargos, um campo sem border-border/NN mede o mesmo. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E051 — Escurecer o anel de foco no tema claro
 
