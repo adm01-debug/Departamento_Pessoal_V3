@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a39081d5081ba6fc0400b92afeaf6d7ffd90215e",
+  "sha": "8c0b85e3261c8cd692b8ae56bed86f54f0bccd18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-24 07:32 UTC",
+  "generated_at": "2026-12-24 08:36 UTC",
   "files_total": 5524,
   "code_files": 4787,
   "code_lines": 701074
@@ -409227,10 +409227,20 @@
   }
  },
  "git": {
-  "sha": "a39081d5081ba6fc0400b92afeaf6d7ffd90215e",
+  "sha": "8c0b85e3261c8cd692b8ae56bed86f54f0bccd18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "8c0b85e",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/index.css"
+    ]
+   },
    {
     "sha": "a39081d",
     "date": "2026-12-24",
@@ -409535,23 +409545,12 @@
      "src/services/__tests__/dominioService.test.ts",
      "src/services/dominioService.ts"
     ]
-   },
-   {
-    "sha": "28ffc91",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): completa Row de comissao/eventos e regenera tableColumns (#1816)",
-    "files": [
-     "scripts/gen-table-columns.mjs",
-     "src/integrations/supabase/types.ts",
-     "src/schemas/tableColumns.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    4
+    5
    ],
    [
     "package-lock.json",
@@ -409582,12 +409581,8 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/schemas/tableColumns.ts",
-    2
+    "src/index.css",
+    1
    ],
    [
     "supabase/functions/_shared/clientIp.test.ts",
@@ -409627,6 +409622,10 @@
    ],
    [
     "src/pages/FaltasPage.tsx",
+    1
+   ],
+   [
+    "src/pages/RecrutamentoPage.tsx",
     1
    ]
   ]

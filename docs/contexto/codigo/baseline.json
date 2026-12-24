@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a39081d5081ba6fc0400b92afeaf6d7ffd90215e",
+  "commit": "8c0b85e3261c8cd692b8ae56bed86f54f0bccd18",
   "branch": "main",
-  "data_commit": "2026-12-24T05:56:15Z",
+  "data_commit": "2026-12-24T07:57:36Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "8c0b85e",
+    "data": "2026-12-24",
+    "assunto": "fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)"
+   },
    {
     "sha": "a39081d",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "5e67a7d",
     "data": "2026-12-21",
     "assunto": "fix: espera a resposta dos vinculos no e2e da ficha do colaborador (#1827)"
-   },
-   {
-    "sha": "dd094bd",
-    "data": "2026-12-21",
-    "assunto": "fix(e2e): espera a linha real da tabela antes de clicar na timeline (#1825)"
    }
   ],
-  "arquivos_mudados_7d": 415,
+  "arquivos_mudados_7d": 410,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
