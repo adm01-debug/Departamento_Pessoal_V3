@@ -190,7 +190,7 @@ export function WorkforceHealthScore({
                 sem a cor de status (verde/âmbar/vermelho). */}
             <span className={`text-h3 font-display font-medium truncate ${scoreInfo.color}`}>{scoreInfo.label}</span>
           </div>
-          <Badge variant="outline" className="shrink-0 text-[10px] font-medium border-primary/20 bg-primary/5">
+          <Badge variant="outline" className="shrink-0 text-badge font-medium border-primary/20 bg-primary/5">
             Saúde RH
           </Badge>
         </div>

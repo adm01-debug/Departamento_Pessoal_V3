@@ -120,11 +120,11 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
             Evolução de colaboradores, admissões e demissões.
           </p>
         </div>
-        {/* `text-[10px]` além de `text-overline`: o Badge injeta `text-xs`
+        {/* `text-badge` além de `text-overline`: o Badge injeta `text-xs`
             internamente, que vence a cascata sobre o token customizado — a
             sintaxe nativa do Tailwind corrige o tamanho sem perder o restante
             do estilo overline (uppercase, tracking, peso). */}
-        <Badge variant="outline" className="shrink-0 text-overline text-[10px] font-medium rounded-lg">
+        <Badge variant="outline" className="shrink-0 text-overline text-badge font-medium rounded-lg">
           Últimos 6 meses
         </Badge>
       </CardHeader>
