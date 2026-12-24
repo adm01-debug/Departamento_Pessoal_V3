@@ -54,7 +54,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
             <Calendar className="h-4 w-4 text-primary" /> Férias nos Últimos 6 Meses
           </CardTitle>
         </CardHeader>
-        <CardContent className="h-[300px] pt-4">
+        <CardContent className="p-4 h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
@@ -93,7 +93,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
             <AlertCircle className="h-4 w-4 text-primary" /> Distribuição por Status
           </CardTitle>
         </CardHeader>
-        <CardContent className="h-[300px] pt-4">
+        <CardContent className="p-4 h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5} dataKey="value">

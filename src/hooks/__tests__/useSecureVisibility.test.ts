@@ -43,7 +43,8 @@ describe('useSecureVisibility', () => {
     renderHook(() => useSecureVisibility());
 
     Object.defineProperty(document, 'visibilityState', {
-      value: 'visible', configurable: true,
+      value: 'visible',
+      configurable: true,
     });
     document.dispatchEvent(new Event('visibilitychange'));
 
@@ -60,7 +61,8 @@ describe('useSecureVisibility', () => {
     renderHook(() => useSecureVisibility());
 
     Object.defineProperty(document, 'visibilityState', {
-      value: 'visible', configurable: true,
+      value: 'visible',
+      configurable: true,
     });
     document.dispatchEvent(new Event('visibilitychange'));
 

@@ -145,7 +145,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
           <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
             <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
-            <CardContent className="p-5">
+            <CardContent className="">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow">
                   <Clock className="h-4 w-4 text-primary-foreground" />
@@ -198,7 +198,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
             <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
-            <CardContent className="p-5">
+            <CardContent className="">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 rounded-xl bg-gradient-to-br from-warning to-warning/70">
                   <Bell className="h-4 w-4 text-primary-foreground" />
@@ -241,7 +241,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
           <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
             <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
-            <CardContent className="p-5">
+            <CardContent className="">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 rounded-xl bg-gradient-to-br from-success to-success/70">
                   <Calendar className="h-4 w-4 text-primary-foreground" />

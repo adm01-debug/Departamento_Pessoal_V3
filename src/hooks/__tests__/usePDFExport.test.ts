@@ -1,28 +1,29 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
-const {
-  MockJsPDF, mockSave, mockText, mockSetFontSize, mockAutoTable,
-  mockToastSuccess, mockToastError,
-} = vi.hoisted(() => {
-  const mockSave = vi.fn();
-  const mockText = vi.fn();
-  const mockSetFontSize = vi.fn();
-  const MockJsPDF = vi.fn().mockImplementation(function () { return ({
-    setFontSize: mockSetFontSize,
-    text: mockText,
-    save: mockSave,
-  }); });
-  return {
-    MockJsPDF,
-    mockSave,
-    mockText,
-    mockSetFontSize,
-    mockAutoTable: vi.fn(),
-    mockToastSuccess: vi.fn(),
-    mockToastError: vi.fn(),
-  };
-});
+const { MockJsPDF, mockSave, mockText, mockSetFontSize, mockAutoTable, mockToastSuccess, mockToastError } = vi.hoisted(
+  () => {
+    const mockSave = vi.fn();
+    const mockText = vi.fn();
+    const mockSetFontSize = vi.fn();
+    const MockJsPDF = vi.fn().mockImplementation(function () {
+      return {
+        setFontSize: mockSetFontSize,
+        text: mockText,
+        save: mockSave,
+      };
+    });
+    return {
+      MockJsPDF,
+      mockSave,
+      mockText,
+      mockSetFontSize,
+      mockAutoTable: vi.fn(),
+      mockToastSuccess: vi.fn(),
+      mockToastError: vi.fn(),
+    };
+  }
+);
 
 vi.mock('jspdf', () => ({ default: MockJsPDF }));
 vi.mock('jspdf-autotable', () => ({ default: mockAutoTable }));
@@ -59,7 +60,10 @@ describe('usePDFExport', () => {
 
   it('passes correct head and body to autoTable', async () => {
     const { result } = renderHook(() => usePDFExport());
-    const dados = [{ nome: 'Bob', cargo: 'QA' }, { nome: 'Carol', cargo: 'PM' }];
+    const dados = [
+      { nome: 'Bob', cargo: 'QA' },
+      { nome: 'Carol', cargo: 'PM' },
+    ];
     const colunas = ['nome', 'cargo'];
 
     await act(async () => {
@@ -69,12 +73,17 @@ describe('usePDFExport', () => {
     const call = mockAutoTable.mock.calls[0];
     const opts = call[1];
     expect(opts.head).toEqual([['nome', 'cargo']]);
-    expect(opts.body).toEqual([['Bob', 'QA'], ['Carol', 'PM']]);
+    expect(opts.body).toEqual([
+      ['Bob', 'QA'],
+      ['Carol', 'PM'],
+    ]);
   });
 
   it('shows error toast when jsPDF throws', async () => {
     // Função clássica: o hook invoca com `new`, e arrow functions não são construtores.
-    MockJsPDF.mockImplementationOnce(function () { throw new Error('PDF failed'); });
+    MockJsPDF.mockImplementationOnce(function () {
+      throw new Error('PDF failed');
+    });
     const { result } = renderHook(() => usePDFExport());
 
     await act(async () => {

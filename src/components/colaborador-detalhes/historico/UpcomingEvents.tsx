@@ -21,7 +21,7 @@ export function UpcomingEvents({ eventos, onVerTodos, indisponivel }: UpcomingEv
 
   return (
     <Card className="rounded-xl border-border/30">
-      <CardHeader className="flex flex-row items-center justify-between pt-4 pb-1.5 space-y-0">
+      <CardHeader className="p-4 flex flex-row items-center justify-between pb-1.5 space-y-0">
         <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
           <CalendarClock className="h-5 w-5 text-primary" /> Próximos eventos
         </CardTitle>

@@ -21,7 +21,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
     <div className="space-y-4 font-body">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Card className="border-border/30 shadow-xs bg-muted/5">
-          <CardContent className="p-3 flex items-center gap-3">
+          <CardContent className="flex items-center gap-3">
             <User className="h-4 w-4 text-primary" />
             <div>
               <Label
@@ -37,7 +37,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
           </CardContent>
         </Card>
         <Card className="border-border/30 shadow-xs bg-muted/5">
-          <CardContent className="p-3 flex items-center gap-3">
+          <CardContent className="flex items-center gap-3">
             <Calendar className="h-4 w-4 text-primary" />
             <div>
               <Label

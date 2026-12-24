@@ -197,7 +197,7 @@ export default function WorkflowsPage() {
               transition={{ delay: i * 0.05 }}
             >
               <Card className="border-border/30 rounded-2xl">
-                <CardContent className="p-3 flex items-center gap-3">
+                <CardContent className="flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                     <Icon className="h-4 w-4 text-primary-foreground" />
                   </div>
@@ -575,7 +575,7 @@ export default function WorkflowsPage() {
                         items.map((e) => (
                           <motion.div key={e.id} layout>
                             <Card className="border-border/30 rounded-xl hover:shadow-elevated transition-all">
-                              <CardContent className="p-3">
+                              <CardContent className="">
                                 <p className="text-xs font-body font-medium">{e.workflow?.nome || 'Workflow'}</p>
                                 <div className="flex items-center justify-between mt-1">
                                   <Badge variant="outline" className="text-[10px] font-body">

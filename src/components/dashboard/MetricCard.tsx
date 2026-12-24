@@ -271,7 +271,7 @@ export function MetricCard({
         if (target) window.location.assign(target);
       }}
     >
-      <CardContent className="relative flex h-full items-center gap-2.5 p-3">
+      <CardContent className="relative flex h-full items-center gap-2.5 p-4">
         <div
           className={cn(
             'grid h-9 w-9 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:scale-105',

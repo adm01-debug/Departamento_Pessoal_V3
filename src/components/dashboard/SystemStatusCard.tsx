@@ -155,7 +155,7 @@ export function SystemStatusCard() {
 
   return (
     <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border border-border/60 rounded-xl">
-      <CardHeader className="p-3 pb-1.5 space-y-0">
+      <CardHeader className="p-4 pb-1.5 space-y-0">
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-1.5 whitespace-nowrap text-base">
             <Activity
@@ -178,7 +178,7 @@ export function SystemStatusCard() {
         </div>
       </CardHeader>
 
-      <CardContent className="flex min-h-0 flex-1 flex-col p-3 pt-0">
+      <CardContent className="flex min-h-0 flex-1 flex-col p-4 pt-0">
         {/* `flex flex-1 flex-col`: as 4 linhas dividem igualmente o espaço
             vertical disponível (cada `StatusRow` também ganhou `flex-1`),
             em vez de empilharem compactas no topo e sobrar um vão vazio

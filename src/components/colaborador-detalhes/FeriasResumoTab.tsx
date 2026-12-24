@@ -841,7 +841,7 @@ export function FeriasResumoTab({
             variants={cardVariants}
             className="border border-border/30 rounded-2xl shadow-elevated self-start h-[188px]"
           >
-            <CardContent className="p-3 h-full flex gap-3">
+            <CardContent className="h-full flex gap-3">
               <div className="flex-1 min-w-0">
                 <SecaoHeader
                   icon={Calendar}

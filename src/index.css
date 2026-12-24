@@ -128,7 +128,7 @@
     /* ─── SPACING TOKENS ─── */
     --space-page: 1.5rem;
     --space-section: 1.5rem;
-    --space-card: 1.25rem;
+    --space-card: 1rem;
     --space-element: 0.75rem;
     --space-compact: 0.5rem;
 
@@ -282,6 +282,12 @@
 
     /* Tinta do valor numerico em destaque (.text-data). */
     --data-foreground: 0 0% 95%;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --space-card: 1.5rem;
   }
 }
 
