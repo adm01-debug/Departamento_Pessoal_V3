@@ -362,8 +362,6 @@ export default function DesignSystemPage() {
           {[
             { name: 'fade-in', class: 'animate-fade-in' },
             { name: 'scale-in', class: 'animate-scale-in' },
-            { name: 'slide-in-right', class: 'animate-slide-in-right' },
-            { name: 'pulse-glow', class: 'animate-pulse-glow' },
           ].map((a) => (
             <div
               key={a.name}
