@@ -108,7 +108,7 @@ export function MedidaWorkflowTimeline({ medidaId }: { medidaId: string }) {
                     {l.observacao && (
                       <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{l.observacao}</p>
                     )}
-                    <span className="text-[10px] text-muted-foreground/70">{when}</span>
+                    <span className="text-[10px] text-muted-foreground">{when}</span>
                   </div>
                 </motion.div>
               );

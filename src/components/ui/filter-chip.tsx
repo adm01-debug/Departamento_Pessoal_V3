@@ -402,7 +402,7 @@ export function FilterChip({
             // `padrao`: contador no formato `(n)`, herdando `primary-foreground`
             // no chip de tinta cheia.
             'tabular-nums',
-            ativo ? 'text-primary-foreground/70' : 'text-muted-foreground/60'
+            ativo ? 'text-primary-foreground/70' : 'text-muted-foreground'
           )}
         >
           ({total})

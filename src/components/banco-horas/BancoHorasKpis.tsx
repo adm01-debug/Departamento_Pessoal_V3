@@ -341,10 +341,7 @@ export function BancoHorasKpis({
 
             <div className="flex w-full min-w-0 items-center gap-[6px]">
               <SeloVariacao variacao={comparativo.saldo} />
-              <span
-                className="min-w-0 truncate text-caption leading-none text-muted-foreground/80"
-                title={rotuloComparacao}
-              >
+              <span className="min-w-0 truncate text-[9px] leading-none text-muted-foreground" title={rotuloComparacao}>
                 {rotuloComparacao}
               </span>
             </div>

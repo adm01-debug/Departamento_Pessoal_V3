@@ -79,6 +79,7 @@ function PipelineStep({
       >
         {st.label}
       </Badge>
+      {!isLast && <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0 hidden lg:block" />}
     </motion.div>
   );
 }

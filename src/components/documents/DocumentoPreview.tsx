@@ -96,7 +96,7 @@ export function DocumentoPreview({ documento, isOpen, onClose }: DocumentoPrevie
             <img src={url} alt={documento.nome} className="max-w-full max-h-full object-contain rounded-lg shadow-lg" />
           ) : (
             <div className="text-center space-y-4 p-12 bg-background rounded-3xl border border-dashed shadow-xs">
-              <FileText className="h-16 w-16 mx-auto text-muted-foreground/30" />
+              <FileText className="h-16 w-16 mx-auto text-muted-foreground" />
               <div>
                 <h3 className="font-display font-semibold">Visualização não disponível</h3>
                 <p className="text-sm text-muted-foreground mt-1">

@@ -237,7 +237,7 @@ export function ScenarioParameterCard({
             }}
             className={cn(
               'text-numeric w-full min-w-0 bg-transparent text-right text-[11px] font-semibold tabular-nums',
-              'text-foreground outline-none placeholder:text-muted-foreground/60',
+              'text-foreground outline-none placeholder:text-muted-foreground',
               // O `:focus-visible` global aplica `ring-2 ring-ring ring-inset` (lime)
               // DENTRO do input. O indicador de foco deste campo é a borda
               // azul-acinzentada do contêiner — anulamos apenas esse anel local.

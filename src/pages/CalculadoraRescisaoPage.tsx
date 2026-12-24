@@ -875,7 +875,7 @@ export default function CalculadoraRescisaoPage() {
             ) : historico.length === 0 ? (
               <div className="py-10 text-center">
                 <p className="text-sm font-body text-muted-foreground">Nenhum cálculo salvo ainda.</p>
-                <p className="mt-1 text-xs font-body text-muted-foreground/60">
+                <p className="mt-1 text-xs font-body text-muted-foreground">
                   Calcule uma rescisão e clique em "Salvar" para guardar aqui.
                 </p>
               </div>
