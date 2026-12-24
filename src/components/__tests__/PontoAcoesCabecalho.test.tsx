@@ -75,7 +75,7 @@ const BASE_COMUM = [
   'h-9', // 36px — a altura atual, preservada
   'rounded-lg', // raio do Design System
   'gap-1.5', // 6px entre ícone e texto
-  'text-[11px]',
+  'text-control',
   'font-body',
   'bg-background', // superfície escura preservada
   'border',
@@ -197,7 +197,7 @@ describe('Cabeçalho do Controle de Ponto — linguagem de ação única', () =>
     expect(fonte).toContain('className={ACAO_ESPELHO_671}');
     expect(fonte).toContain('className={ACAO_MAIS_ACOES}');
     // Nenhum resquício do className manual antigo nos quatro.
-    expect(fonte).not.toContain('className="h-9 rounded-lg gap-1.5 font-body text-[11px]');
+    expect(fonte).not.toContain('className="h-9 rounded-lg gap-1.5 font-body text-control');
   });
 
   it('os tr?s atalhos de card saem do mesmo token na tela de ponto', () => {
