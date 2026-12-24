@@ -343,6 +343,8 @@ export function PendenciasDetailDialog({
                           <Tabs defaultValue="highlights" className="w-full">
                             <TabsList className="grid grid-cols-2 h-8 mb-3 bg-muted/50 p-1">
                               <TabsTrigger value="highlights" className="text-control py-1">
+                            <TabsList className="grid grid-cols-2 mb-3 p-1">
+                              <TabsTrigger value="highlights" className="text-[10px] py-1">
                                 Destaques Críticos
                               </TabsTrigger>
                               <TabsTrigger value="history" className="text-control py-1">

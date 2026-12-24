@@ -79,6 +79,7 @@ export default function ConfiguracoesPage() {
                     key={tab.value}
                     value={tab.value}
                     className="rounded-xl px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-body font-medium transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-xs min-w-fit"
+                    className="px-4 py-2 text-xs font-body font-medium transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-xs min-w-fit"
                   >
                     {tab.label}
                   </TabsTrigger>

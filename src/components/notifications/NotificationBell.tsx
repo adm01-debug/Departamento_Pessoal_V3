@@ -71,6 +71,8 @@ export function NotificationBell() {
                     <p className="text-muted-foreground/50 font-body text-caption mt-1">
                     )}
                     <p className="text-muted-foreground/50 font-body text-[10px] mt-1">
+                    )}
+                    <p className="text-muted-foreground/50 font-body text-[10px] mt-1">
                     <p className="text-muted-foreground/50 font-body text-[10px] mt-1">
                     )}
                     )}
