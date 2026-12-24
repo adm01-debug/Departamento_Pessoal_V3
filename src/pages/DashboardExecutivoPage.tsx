@@ -75,7 +75,7 @@ const COLORS = [
   'hsl(var(--warning))',
   'hsl(var(--success))',
   'hsl(var(--info))',
-  'hsl(var(--destructive))',
+  'hsl(var(--destructive-vivid))',
   'hsl(var(--chart-4))',
 ];
 
@@ -405,7 +405,7 @@ export default function DashboardExecutivoPage() {
                           <Bar
                             dataKey="demissoes"
                             name="Demissões"
-                            fill="hsl(var(--destructive))"
+                            fill="hsl(var(--destructive-vivid))"
                             radius={[4, 4, 0, 0]}
                           />
                           <Line
@@ -449,8 +449,8 @@ export default function DashboardExecutivoPage() {
                           type="monotone"
                           dataKey="turnover"
                           name="Turnover %"
-                          fill="hsl(var(--destructive) / 0.2)"
-                          stroke="hsl(var(--destructive))"
+                          fill="hsl(var(--destructive-vivid) / 0.2)"
+                          stroke="hsl(var(--destructive-vivid))"
                           strokeWidth={2}
                         />
                       </AreaChart>
@@ -486,7 +486,7 @@ export default function DashboardExecutivoPage() {
                         type="monotone"
                         dataKey="bruto"
                         name="Bruto"
-                        fill="hsl(var(--primary) / 0.1)"
+                        fill="hsl(var(--chart-1) / 0.1)"
                         stroke="hsl(var(--chart-1))"
                         strokeWidth={2}
                       />
@@ -678,7 +678,7 @@ export default function DashboardExecutivoPage() {
                                 orcado == null
                                   ? 'hsl(var(--warning))'
                                   : Math.round(d.custo) > orcado
-                                    ? 'hsl(var(--destructive))'
+                                    ? 'hsl(var(--destructive-vivid))'
                                     : 'hsl(var(--success))';
                               return <Cell key={d.nome} fill={fill} />;
                             })}

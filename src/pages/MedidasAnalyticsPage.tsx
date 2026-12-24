@@ -509,7 +509,7 @@ export default function MedidasAnalyticsPage() {
                       <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
                       <YAxis type="category" dataKey="setor" width={120} tick={{ fontSize: 11 }} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
-                      <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--destructive))" radius={[0, 4, 4, 0]} />
+                      <Bar dataKey="total" name="Aplicadas" fill="hsl(var(--destructive-vivid))" radius={[0, 4, 4, 0]} />
                       <Bar
                         dataKey="reincidentes"
                         name="Reincidentes"

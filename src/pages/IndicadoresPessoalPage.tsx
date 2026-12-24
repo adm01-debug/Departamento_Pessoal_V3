@@ -279,7 +279,7 @@ export default function IndicadoresPessoalPage() {
                       yAxisId="fluxo"
                       dataKey="desligamentos"
                       name="Desligamentos"
-                      fill="hsl(var(--destructive))"
+                      fill="hsl(var(--destructive-vivid))"
                       radius={[4, 4, 0, 0]}
                     />
                     <Line

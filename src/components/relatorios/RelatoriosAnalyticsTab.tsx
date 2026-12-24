@@ -24,7 +24,7 @@ const CHART_COLORS = [
   'hsl(var(--info))',
   'hsl(var(--success))',
   'hsl(var(--warning))',
-  'hsl(var(--destructive))',
+  'hsl(var(--destructive-vivid))',
 ];
 
 interface RelatoriosAnalytics {
@@ -119,8 +119,8 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                   type="monotone"
                   dataKey="desligamentos"
                   stackId="2"
-                  stroke="hsl(var(--destructive))"
-                  fill="hsl(var(--destructive))"
+                  stroke="hsl(var(--destructive-vivid))"
+                  fill="hsl(var(--destructive-vivid))"
                   fillOpacity={0.3}
                   name="Desligamentos"
                 />

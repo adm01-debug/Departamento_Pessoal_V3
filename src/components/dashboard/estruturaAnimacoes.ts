@@ -86,6 +86,6 @@ export const CORES_TIPO_VINCULO = [
   'hsl(var(--warning))',
   'hsl(var(--success))',
   'hsl(var(--info))',
-  'hsl(var(--destructive))',
+  'hsl(var(--destructive-vivid))',
   'hsl(var(--chart-4))',
 ] as const;
