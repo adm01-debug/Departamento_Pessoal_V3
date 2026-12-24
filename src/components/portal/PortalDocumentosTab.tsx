@@ -420,7 +420,7 @@ onChange={(e) => setFile(e.target.files?.[0] || null)}
 />
 </div>
 <Button
-className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-11"
+className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-11 sm:h-9"
 onClick={handleUpload}
 disabled={uploading || !file || !tipo}
 >

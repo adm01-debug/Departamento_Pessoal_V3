@@ -366,8 +366,7 @@ criar uma quarta faixa (era ele que esticava este card). */
 variant="outline"
 onClick={onVerSaldosNegativos}
 disabled={!onVerSaldosNegativos || situacao.negativos === 0}
-className="ml-auto h-[20px] shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold"
->
+className="ml-auto shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold">
 Ver lista
 <ArrowRight className="h-[10px] w-[10px]" aria-hidden />
 </Button>

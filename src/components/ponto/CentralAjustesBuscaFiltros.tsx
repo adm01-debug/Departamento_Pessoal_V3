@@ -100,8 +100,7 @@ onChange={(evento) => onBusca(evento.target.value)}
 <PopoverTrigger asChild>
 <Button
 variant="outline"
-className="h-[30px] shrink-0 gap-[7px] rounded-[10px] px-[12px] text-[11px] font-semibold"
->
+className=" shrink-0 gap-[7px] rounded-[10px] px-[12px] text-[11px] font-semibold">
 <SlidersHorizontal className="h-[14px] w-[14px]" aria-hidden />
 Filtros
 {filtrosAtivos > 0 && (

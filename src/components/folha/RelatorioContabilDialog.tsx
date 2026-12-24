@@ -135,7 +135,7 @@ Alterdata, Totvs, etc).
 <p>• Encargos Patronais (FGTS/INSS)</p>
 </CardContent>
 </Card>
-<Button onClick={handleExport} className="w-full rounded-xl gap-2 h-11" disabled={loading}>
+<Button onClick={handleExport} className="w-full rounded-xl gap-2 h-11 sm:h-9" disabled={loading}>
 {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
 Gerar Lançamentos Contábeis
 </Button>

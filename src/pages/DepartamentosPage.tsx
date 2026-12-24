@@ -80,7 +80,7 @@ actions={
 <div className="flex gap-2">
 <Button
 variant="outline"
-className="h-11 rounded-xl font-bold bg-card/50 shadow-xs"
+className="h-11 sm:h-9 rounded-xl font-bold bg-card/50 shadow-xs"
 onClick={() => navigate('/organograma')}
 >
 <GitBranch className="h-4 w-4 mr-2" />

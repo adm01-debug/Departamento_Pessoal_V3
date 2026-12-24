@@ -537,7 +537,7 @@ className="h-11 w-full rounded-xl border-border/40 bg-background/70 pl-8 text-xs
 variant="outline"
 size="sm"
 onClick={handleExportar}
-className="h-11 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
+className="h-11 sm:h-9 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
 >
 <Download className="h-3.5 w-3.5" /> Exportar Trilha
 </Button>

@@ -437,9 +437,7 @@ Lote PIX aguardando aprovação
 <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
 <Button
 onClick={() => handleGenerate('240')}
-className="rounded-xl gap-2 h-12 shadow-lg bg-gradient-to-r from-primary to-primary-glow"
-disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
->
+className="rounded-xl gap-2 shadow-lg bg-gradient-to-r from-primary to-primary-glow" disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}>
 {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5" />}
 <div className="flex flex-col items-start leading-tight">
 <span className="text-sm">CNAB 240</span>
@@ -449,15 +447,7 @@ disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual
 <Button
 onClick={() => handleGenerate('400')}
 variant="outline"
-className="rounded-xl gap-2 h-12 border-primary/30 hover:bg-primary/5"
-data-testid="gerar-cnab-400"
-title={
-pagamentoViaEdge
-? 'Com o pagamento pelo servidor ligado, a remessa 400 ainda não passa pela aprovação com MFA da edge — gere o 240.'
-: undefined
-}
-disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id || pagamentoViaEdge}
->
+className="rounded-xl gap-2 border-primary/30 hover:bg-primary/5" data-testid="gerar-cnab-400" title={ pagamentoViaEdge ? 'Com o pagamento pelo servidor ligado, a remessa 400 ainda não passa pela aprovação com MFA da edge — gere o 240.' : undefined } disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id || pagamentoViaEdge}>
 {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5 text-primary" />}
 <div className="flex flex-col items-start leading-tight">
 <span className="text-sm">CNAB 400</span>
@@ -469,9 +459,7 @@ disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual
 <Button
 onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
 variant="outline"
-className="rounded-xl gap-2 h-12 border-primary/30 hover:bg-primary/5"
-disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
->
+className="rounded-xl gap-2 border-primary/30 hover:bg-primary/5" disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}>
 {loading ? (
 <Loader2 className="h-5 w-5 animate-spin" />
 ) : lotePix && !lotePix.criado_por_mim ? (

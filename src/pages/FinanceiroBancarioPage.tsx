@@ -374,7 +374,7 @@ Remessa CNAB
 <Button
 onClick={generateCNAB}
 disabled={generating || !selectedFolha}
-className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body h-11"
+className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body h-11 sm:h-9"
 >
 {generating ? (
 <Loader2 className="h-5 w-5 animate-spin" />
@@ -402,7 +402,7 @@ PIX em Lote
 onClick={generatePix}
 variant="outline"
 disabled={generating || !selectedFolha}
-className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body h-11"
+className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body h-11 sm:h-9"
 >
 {generating ? (
 <Loader2 className="h-5 w-5 animate-spin" />
@@ -436,7 +436,7 @@ disabled={processingRetorno}
 />
 <Button
 variant="outline"
-className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body h-11 pointer-events-none"
+className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body h-11 sm:h-9 pointer-events-none"
 >
 {processingRetorno ? (
 <Loader2 className="h-5 w-5 animate-spin" />

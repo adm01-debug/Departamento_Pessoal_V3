@@ -440,14 +440,14 @@ aria-label="Filtrar exportação por período"
 </div>
 <Button
 variant="outline"
-className="h-11 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+className="h-11 sm:h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
 onClick={() => handleExport('csv')}
 >
 <Download className="h-3.5 w-3.5" /> CSV
 </Button>
 <Button
 variant="outline"
-className="h-11 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+className="h-11 sm:h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
 onClick={() => handleExport('pdf')}
 >
 <FileText className="h-3.5 w-3.5" /> PDF
@@ -457,7 +457,7 @@ onClick={() => handleExport('pdf')}
 <motion.div {...entradaCard(indiceEntrada('navegacao', 2))} className="w-full shrink-0 lg:w-[200px]">
 <Button
 onClick={() => setIsWizardOpen(true)}
-className="h-11 w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90"
+className="h-11 sm:h-9 w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90"
 >
 <Plus className="h-[18px] w-[18px]" /> Nova Campanha
 </Button>

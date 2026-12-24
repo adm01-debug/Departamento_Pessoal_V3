@@ -238,7 +238,7 @@ id={idCampo2}
 <Button
 onClick={() => criar.mutate(form)}
 disabled={!form.chave || !form.valor || criar.isPending}
-className="w-full rounded-xl shadow-glow h-11 mt-2"
+className="w-full rounded-xl shadow-glow h-11 sm:h-9 mt-2"
 >
 {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
 Salvar Parâmetro
@@ -365,7 +365,7 @@ className="rounded-xl border-border/40"
 <Button
 onClick={() => editando && editar.mutate({ id: editando.id, valor: editando.valor })}
 disabled={!editando || !editando.valor.trim() || editar.isPending}
-className="w-full rounded-xl shadow-glow h-11"
+className="w-full rounded-xl shadow-glow h-11 sm:h-9"
 >
 {editar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
 Salvar Alteração

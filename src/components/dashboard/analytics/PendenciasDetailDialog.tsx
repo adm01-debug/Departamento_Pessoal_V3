@@ -136,7 +136,7 @@ key={type}
 variant={filterType === type ? 'default' : 'outline'}
 size="sm"
 className={cn(
-'rounded-lg h-11 px-4 font-medium transition-all text-xs whitespace-nowrap',
+'rounded-lg h-11 sm:h-9 px-4 font-medium transition-all text-xs whitespace-nowrap',
 filterType === type ? 'shadow-lg shadow-primary/20' : 'bg-muted/20 border-border/10'
 )}
 onClick={() => onFilterTypeChange(type)}

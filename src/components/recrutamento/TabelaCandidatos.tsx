@@ -202,8 +202,7 @@ type="button"
 variant="outline"
 onClick={() => onVerPerfil(cand)}
 aria-label={`Ver perfil de ${cand.candidato?.nome ?? 'candidato'}`}
-className="h-7 shrink-0 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[10px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
->
+className=" shrink-0 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[10px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground">
 Ver perfil
 <ArrowRight className="h-3 w-3" aria-hidden />
 </Button>
@@ -383,8 +382,7 @@ type="button"
 variant="outline"
 onClick={() => onVerPerfil(cand)}
 aria-label={`Ver perfil de ${nome}`}
-className="h-7 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[9.5px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
->
+className=" gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[9.5px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground">
 Ver perfil
 <ArrowRight className="h-3 w-3" aria-hidden />
 </Button>
