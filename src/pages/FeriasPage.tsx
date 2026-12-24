@@ -176,7 +176,7 @@ export default function FeriasPage() {
               <>
                 <Button
                   size="sm"
-                  className="rounded-xl gap-1.5 font-body bg-gradient-to-r from-primary-glow to-primary"
+                  className="rounded-xl gap-1.5 font-body "
                   onClick={() => handleOpenSolicitar(true)}
                   disabled={!empresaAtual?.id}
                 >
@@ -266,7 +266,7 @@ export default function FeriasPage() {
                   <Button
                     onClick={handleCalcFerias}
                     disabled={calcLoading || !calcForm.salario}
-                    className="w-full rounded-xl bg-gradient-to-r from-primary-glow to-primary font-body"
+                    className="w-full rounded-xl font-body"
                   >
                     {calcLoading ? (
                       <Loader2 className="h-4 w-4 animate-spin mr-2" />

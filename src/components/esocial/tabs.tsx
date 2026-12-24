@@ -320,7 +320,7 @@ export function ESocialConfigTab({
                 <Button
                   type="submit"
                   disabled={Boolean(enviandoCertificado)}
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                  className="w-full rounded-xl "
                 >
                   {enviandoCertificado && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   {enviandoCertificado ? 'Enviando certificado…' : 'Salvar Certificado'}

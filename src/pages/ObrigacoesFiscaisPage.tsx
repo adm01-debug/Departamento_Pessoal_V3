@@ -404,7 +404,7 @@ export default function ObrigacoesFiscaisPage() {
             </Button>
             <Dialog open={openGuia} onOpenChange={setOpenGuia}>
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+                <Button className="rounded-xl font-body">
                   <Plus className="mr-2 h-4 w-4" />
                   Gerar Guia
                 </Button>
@@ -461,7 +461,7 @@ export default function ObrigacoesFiscaisPage() {
                     />
                   </div>
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                    className="w-full rounded-xl "
                     onClick={() => gerarGuia.mutate()}
                     disabled={!guiaForm.valor || gerarGuia.isPending}
                   >
@@ -645,7 +645,7 @@ export default function ObrigacoesFiscaisPage() {
                     Receita continua no portal.
                   </p>
                   <Button
-                    className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body gap-1.5"
+                    className="rounded-xl font-body gap-1.5"
                     data-testid="abrir-gerar-dctf"
                     onClick={() => setOpenDctf(true)}
                     disabled={!empresaAtual?.id}

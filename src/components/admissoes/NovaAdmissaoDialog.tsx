@@ -171,7 +171,7 @@ export function NovaAdmissaoDialog({
       {!controlado && (
         <DialogPrimitive.Trigger asChild>
           {children || (
-            <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body text-primary-foreground">
+            <Button className="rounded-xl hover:opacity-90 shadow-lg font-body text-primary-foreground">
               <Plus className="h-4 w-4 mr-2" />
               Nova Admissão
             </Button>
@@ -368,7 +368,7 @@ export function NovaAdmissaoDialog({
                       <Button
                         type="submit"
                         disabled={loading}
-                        className="bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 text-primary-foreground"
+                        className="hover:opacity-90 text-primary-foreground"
                       >
                         {loading ? 'Salvando...' : editando ? 'Salvar alterações' : 'Criar Admissão'}
                       </Button>

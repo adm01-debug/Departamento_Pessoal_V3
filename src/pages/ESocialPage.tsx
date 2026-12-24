@@ -268,7 +268,7 @@ export default function ESocialPage() {
             </Button>
             <Button
               size="sm"
-              className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
+              className="rounded-xl gap-1.5 "
               disabled={isSending || enviandoLote || !empresaAtual}
               onClick={() => {
                 if (empresaAtual?.id) {
@@ -388,7 +388,7 @@ export default function ESocialPage() {
                               </Badge>
                               <Button
                                 size="sm"
-                                className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
+                                className="rounded-xl gap-1.5 "
                                 onClick={handleEnviarLote}
                                 disabled={isSending || enviandoLote}
                               >
@@ -517,7 +517,7 @@ export default function ESocialPage() {
                           <DialogTrigger asChild>
                             <Button
                               size="sm"
-                              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 text-primary-foreground font-body"
+                              className="rounded-xl hover:opacity-90 text-primary-foreground font-body"
                             >
                               <Plus className="h-4 w-4 mr-1" /> Novo Evento
                             </Button>
@@ -542,7 +542,7 @@ export default function ESocialPage() {
                               <Button
                                 onClick={handleCriar}
                                 disabled={!novoTipo || !empresaAtual?.id}
-                                className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground"
+                                className="w-full rounded-xl text-primary-foreground"
                               >
                                 Criar Evento
                               </Button>

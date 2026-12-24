@@ -257,7 +257,7 @@ export default function RubricasPage() {
               }}
             >
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+                <Button className="rounded-xl font-body">
                   <Plus className="mr-2 h-4 w-4" />
                   Nova Rubrica
                 </Button>
@@ -368,7 +368,7 @@ export default function RubricasPage() {
                     </div>
                   )}
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                    className="w-full rounded-xl "
                     onClick={() => salvar.mutate()}
                     disabled={!form.codigo || !form.descricao || salvar.isPending}
                   >

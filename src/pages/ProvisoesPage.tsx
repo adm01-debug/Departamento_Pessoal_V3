@@ -180,7 +180,7 @@ export default function ProvisoesPage() {
           <Button
             onClick={handleCalcular}
             disabled={mutation.isPending}
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body gap-1.5"
+            className="rounded-xl hover:opacity-90 shadow-lg font-body gap-1.5"
           >
             {mutation.isPending ? (
               <Spinner size="sm" className="text-primary-foreground" />

@@ -783,7 +783,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
         <div className="absolute bottom-4 right-4 flex gap-2">
           <Button
             size="sm"
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body shadow-lg"
+            className="rounded-xl font-body shadow-lg"
             onClick={handleSave}
           >
             <Save className="h-3 w-3 mr-1" />

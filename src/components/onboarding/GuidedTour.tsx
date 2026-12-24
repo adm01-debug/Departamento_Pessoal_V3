@@ -211,7 +211,7 @@ export const GuidedTour = memo(function GuidedTour() {
                   <Button
                     size="sm"
                     onClick={next}
-                    className="gap-1 font-body text-caption bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 rounded-lg"
+                    className="gap-1 font-body text-caption hover:opacity-90 rounded-lg"
                   >
                     {currentStep === tourSteps.length - 1 ? 'Concluir' : 'Próximo'}
                     <ChevronRight className="h-3.5 w-3.5" />

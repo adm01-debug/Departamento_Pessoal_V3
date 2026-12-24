@@ -243,7 +243,7 @@ export function GerarDctfWebDialog({
             Cancelar
           </Button>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow gap-2"
+            className="rounded-xl gap-2"
             onClick={gerar}
             disabled={gerando || debitosValidos.length === 0}
           >
