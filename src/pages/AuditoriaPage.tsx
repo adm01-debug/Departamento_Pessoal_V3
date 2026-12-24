@@ -272,7 +272,9 @@ export default function AuditoriaPage() {
 
         <Dialog open={!!selectedLog} onOpenChange={() => setSelectedLog(null)}>
 
+
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border shadow-elevated rounded-2xl">
+
 
             <DialogHeader className="p-6 pb-2">
               <div className="flex items-center gap-3 mb-2">

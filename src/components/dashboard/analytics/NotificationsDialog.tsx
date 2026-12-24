@@ -38,8 +38,10 @@ export function NotificationsDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
 
+
       <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col p-0 rounded-2xl border-border shadow-2xl glass">
         <DialogHeader className="p-6 pb-4 border-b border-border">
+
 
           <div className="flex items-center justify-between">
             <div>

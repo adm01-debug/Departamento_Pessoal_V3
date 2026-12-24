@@ -1194,7 +1194,9 @@ export function NovaVagaDialog({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
 
+
       className="flex max-h-[88dvh] w-[calc(100vw-1.25rem)] max-w-[720px] flex-col rounded-3xl border-border bg-card shadow-2xl"
+
 
       contentClassName="flex min-h-0 flex-col"
     >

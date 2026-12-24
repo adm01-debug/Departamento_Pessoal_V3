@@ -476,7 +476,9 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForOcr(null);
           }}
         >
+
           <DialogContent className="max-w-md">
+
             <DialogHeader>
               <div className="flex items-center gap-2 mb-2">
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
@@ -555,7 +557,9 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForTimeline(null);
           }}
         >
+
           <DialogContent className="max-w-md">
+
             <DialogHeader>
               <DialogTitle>Histórico do Documento</DialogTitle>
             </DialogHeader>

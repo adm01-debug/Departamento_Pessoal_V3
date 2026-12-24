@@ -257,7 +257,7 @@ export default function CargosPage() {
         )}
       />
       <Dialog open={dialogOpen} onOpenChange={(o) => !isSaving && setDialogOpen(o)}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>{editing ? 'Editar Cargo' : 'Novo Cargo'}</DialogTitle>
           </DialogHeader>
