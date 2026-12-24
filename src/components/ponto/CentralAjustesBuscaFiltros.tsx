@@ -66,7 +66,7 @@ const PONTO_RISCO: Record<FiltroRiscoAjuste, string> = {
 };
 
 /** Título de seção do popover — a mesma régua do painel de detalhes. */
-const TITULO_SECAO = 'text-[10px] font-semibold uppercase tracking-wide text-muted-foreground';
+const TITULO_SECAO = 'text-overline text-muted-foreground';
 
 export function CentralAjustesBuscaFiltros({
   busca,
@@ -95,7 +95,7 @@ export function CentralAjustesBuscaFiltros({
           <Input
             aria-label="Buscar colaborador"
             placeholder="Buscar colaborador..."
-            className="h-[30px] w-full rounded-[10px] pl-[30px] text-[11px]"
+            className="h-[30px] w-full rounded-[10px] pl-[30px] text-caption"
             value={busca}
             onChange={(evento) => onBusca(evento.target.value)}
           />
@@ -107,7 +107,7 @@ export function CentralAjustesBuscaFiltros({
               <SlidersHorizontal className="h-[14px] w-[14px]" aria-hidden />
               Filtros
               {filtrosAtivos > 0 && (
-                <Badge variant="default" size="sm" className="h-4 min-w-4 justify-center px-1 text-[10px] tabular-nums">
+                <Badge variant="default" size="sm" className="h-5 min-w-5 justify-center px-1 text-badge tabular-nums">
                   {filtrosAtivos}
                 </Badge>
               )}

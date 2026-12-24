@@ -241,8 +241,10 @@ function DicaMarcador({
 function LinhaDica({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-[10px] leading-none text-muted-foreground">{rotulo}</span>
-      <span className="shrink-0 text-[10px] font-semibold leading-none tabular-nums text-foreground">{valor}</span>
+      <span className="text-caption leading-none text-muted-foreground">{rotulo}</span>
+      <span className="shrink-0 text-body text-numeric font-semibold leading-none tabular-nums text-foreground">
+        {valor}
+      </span>
     </div>
   );
 }
@@ -250,7 +252,7 @@ function LinhaDica({ rotulo, valor }: { rotulo: string; valor: string }) {
 /** Item da legenda do rodapé do mapa. */
 function ItemLegenda({ cor, rotulo }: { cor: string; rotulo: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-[10px] leading-none text-muted-foreground">
+    <span className="inline-flex items-center gap-1.5 text-caption leading-none text-muted-foreground">
       <span className={cn('h-2 w-2 shrink-0 rounded-full', cor)} aria-hidden="true" />
       {rotulo}
     </span>
@@ -593,10 +595,10 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
             <Building2 className="h-3.5 w-3.5" />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-[11px] font-semibold leading-tight text-foreground">
+            <span className="block truncate text-caption font-semibold leading-tight text-foreground">
               {unidade.nome}
             </span>
-            <span className="block text-[10px] leading-tight text-muted-foreground">
+            <span className="block text-caption leading-tight text-muted-foreground">
               Raio: {formatarDistancia(unidade.raioMetros)}
             </span>
           </span>
@@ -609,7 +611,7 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
             rotulo={`Fora do raio (${pontos.filter((p) => !p.dentroRaio).length})`}
           />
           {camadas.perimetro && (
-            <span className="inline-flex items-center gap-1.5 text-[10px] leading-none text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 text-caption leading-none text-muted-foreground">
               <span className="h-0 w-4 shrink-0 border-t-2 border-dashed border-primary" aria-hidden="true" />
               Perímetro ({formatarDistancia(unidade.raioMetros)})
             </span>

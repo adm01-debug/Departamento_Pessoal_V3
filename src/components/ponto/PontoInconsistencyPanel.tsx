@@ -248,7 +248,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     </p>
                   </div>
                 </div>
-                <Button variant="ghost" size="sm" className="text-[10px]" onClick={() => setResolvedIds(tratadosIds)}>
+                <Button variant="ghost" size="sm" className="text-control" onClick={() => setResolvedIds(tratadosIds)}>
                   Mostrar ocultas
                 </Button>
               </CardContent>
@@ -304,11 +304,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                       <p className="text-xs font-bold truncate group-hover:text-primary transition-colors">
                         {inc.colaborador}
                       </p>
-                      <span className="text-[9px] text-muted-foreground font-mono bg-muted/50 px-1 rounded">
+                      <span className="text-caption text-muted-foreground font-mono bg-muted/50 px-1 rounded">
                         {inc.data}
                       </span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
+                    <p className="text-caption text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
                   </div>
                 </div>
 
@@ -355,7 +355,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               layout
               className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-muted/5"
             >
-              <p className="text-[11px] text-muted-foreground font-bold mb-1">
+              <p className="text-caption text-muted-foreground font-bold mb-1">
                 + {inconsistencies.length - 6} CONFLITOS
               </p>
               <Button

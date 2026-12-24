@@ -51,7 +51,7 @@ interface CentralAuditoriaCabecalhoProps {
 }
 
 /** Rótulo de campo do painel de datas — a mesma régua do painel de detalhes. */
-const ROTULO_CAMPO = 'block text-[10px] font-medium tracking-wide text-muted-foreground uppercase';
+const ROTULO_CAMPO = 'block text-overline font-medium text-muted-foreground';
 
 export function CentralAuditoriaCabecalho({
   periodo,
@@ -97,7 +97,7 @@ export function CentralAuditoriaCabecalho({
           <h2 className="font-display truncate text-[15px] leading-tight font-semibold tracking-tight">
             Central de Auditoria
           </h2>
-          <p className="truncate text-[11.5px] leading-tight text-muted-foreground">
+          <p className="truncate text-caption leading-tight text-muted-foreground">
             Histórico de operações, rastreabilidade e integridade dos registros.
           </p>
         </div>
@@ -152,7 +152,7 @@ export function CentralAuditoriaCabecalho({
           </PopoverAnchor>
 
           <PopoverContent align="end" sideOffset={6} className="w-[248px] space-y-2 p-3">
-            <p className="text-[11px] font-semibold">Período personalizado</p>
+            <p className="text-caption font-semibold">Período personalizado</p>
             <div className="space-y-1">
               <span className={ROTULO_CAMPO}>De</span>
               <DatePicker
@@ -175,7 +175,7 @@ export function CentralAuditoriaCabecalho({
                 className="h-8 w-full rounded-lg border-border bg-background/70 text-[11.5px]"
               />
             </div>
-            <p className="text-[10px] leading-snug text-muted-foreground">
+            <p className="text-caption leading-snug text-muted-foreground">
               {recorte.inicio === recorte.fim
                 ? 'Recorte de um único dia.'
                 : 'O recorte é aplicado assim que as duas datas estão preenchidas.'}
@@ -183,7 +183,7 @@ export function CentralAuditoriaCabecalho({
             <Button
               size="sm"
               variant="outline"
-              className="h-8 w-full text-[11px]"
+              className="h-8 w-full text-caption"
               onClick={() => setPainelAberto(false)}
             >
               Concluir

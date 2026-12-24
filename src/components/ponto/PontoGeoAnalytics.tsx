@@ -130,7 +130,7 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
                           />
                         ))}
                       </div>
-                      <div className="absolute bottom-1 right-2 bg-background/80 backdrop-blur-xs px-1.5 py-0.5 rounded text-[9px] text-muted-foreground">
+                      <div className="absolute bottom-1 right-2 bg-background/80 backdrop-blur-xs px-1.5 py-0.5 rounded text-caption text-muted-foreground">
                         © OpenStreetMap contributors
                       </div>
                     </div>
@@ -139,10 +139,10 @@ export function PontoGeoAnalytics({ batidas }: { batidas: BatidaGeo[] }) {
               )}
 
               <div className="absolute bottom-4 right-4 flex flex-col gap-2">
-                <div className="flex items-center gap-2 bg-background/80 backdrop-blur-xs p-2 rounded-lg border text-[10px]">
+                <div className="flex items-center gap-2 bg-background/80 backdrop-blur-xs p-2 rounded-lg border text-caption">
                   <div className="h-2 w-2 rounded-full bg-primary" /> Dentro do Raio
                 </div>
-                <div className="flex items-center gap-2 bg-background/80 backdrop-blur-xs p-2 rounded-lg border text-[10px]">
+                <div className="flex items-center gap-2 bg-background/80 backdrop-blur-xs p-2 rounded-lg border text-caption">
                   <div className="h-2 w-2 rounded-full bg-destructive" /> Fora do Raio
                 </div>
               </div>

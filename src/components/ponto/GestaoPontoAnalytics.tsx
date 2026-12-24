@@ -247,20 +247,20 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
               </div>
               <Badge
                 variant={monthlyForecast.isOverBudget ? 'destructive' : 'secondary'}
-                className="text-[10px] animate-pulse"
+                className="text-caption animate-pulse"
               >
                 Previsão IA
               </Badge>
             </div>
             <div>
-              <p className="text-[10px] uppercase text-muted-foreground font-bold mb-1">Custo Projetado (Horas)</p>
+              <p className="text-overline text-muted-foreground mb-1">Custo Projetado (Horas)</p>
               <div className="flex items-baseline gap-2">
                 <h3 className="text-2xl font-display font-bold text-primary">
                   {Math.round(monthlyForecast.projection)}h
                 </h3>
                 <p className="text-xs text-muted-foreground">/ mês</p>
               </div>
-              <p className="text-[10px] text-muted-foreground mt-2">
+              <p className="text-caption text-muted-foreground mt-2">
                 Baseado na média de {monthlyForecast.last7DaysAverage.toFixed(1)}h diárias
               </p>
             </div>
@@ -287,12 +287,12 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
               >
                 <Gavel className="h-5 w-5" />
               </div>
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-badge">
                 Compliance CLT
               </Badge>
             </div>
             <div>
-              <p className="text-[10px] uppercase text-muted-foreground font-bold mb-1">Riscos de Passivo</p>
+              <p className="text-overline text-muted-foreground mb-1">Riscos de Passivo</p>
               <h3
                 className={cn(
                   'text-2xl font-display font-bold',
@@ -301,7 +301,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
               >
                 {complianceStats.interjornadaViolations > 0 ? 'ALTO RISCO' : 'BAIXO RISCO'}
               </h3>
-              <p className="text-[10px] text-muted-foreground mt-2">
+              <p className="text-caption text-muted-foreground mt-2">
                 {complianceStats.interjornadaViolations} violações de interjornada detectadas
               </p>
             </div>
@@ -314,16 +314,16 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
               <div className="p-2 bg-info/20 rounded-lg text-info">
                 <TrendingUp className="h-5 w-5" />
               </div>
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-badge">
                 Produtividade
               </Badge>
             </div>
             <div>
-              <p className="text-[10px] uppercase text-muted-foreground font-bold mb-1">Taxa de Assiduidade</p>
+              <p className="text-overline text-muted-foreground mb-1">Taxa de Assiduidade</p>
               <h3 className="text-2xl font-display font-bold text-info">
                 {taxaAssiduidade === null ? '—' : `${taxaAssiduidade.toFixed(1)}%`}
               </h3>
-              <p className="text-[10px] text-muted-foreground mt-2">No período</p>
+              <p className="text-caption text-muted-foreground mt-2">No período</p>
             </div>
           </CardContent>
         </Card>
@@ -452,7 +452,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                   </div>
                   <Badge
                     variant={complianceStats.interjornadaViolations > 0 ? 'destructive' : 'outline'}
-                    className="text-[10px]"
+                    className="text-caption"
                   >
                     {complianceStats.interjornadaViolations} ocorrências
                   </Badge>
@@ -475,7 +475,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                   </div>
                   <Badge
                     variant={complianceStats.excessiveWorkdays > 0 ? 'warning' : 'outline'}
-                    className="text-warning text-[10px]"
+                    className="text-warning text-caption"
                   >
                     {complianceStats.excessiveWorkdays} ocorrências
                   </Badge>
@@ -496,7 +496,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                       Intervalo Mínimo
                     </span>
                   </div>
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-badge">
                     {complianceStats.shortIntervals} ocorrências
                   </Badge>
                 </div>

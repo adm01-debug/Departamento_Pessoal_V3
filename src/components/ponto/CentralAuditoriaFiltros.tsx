@@ -121,7 +121,7 @@ export function CentralAuditoriaFiltros({
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           Limpar filtros
           {filtrosAtivos > 0 && (
-            <span className="ml-0.5 rounded-full bg-primary/15 px-1.5 text-[10px] font-semibold text-primary tabular-nums">
+            <span className="ml-0.5 rounded-full bg-primary/15 px-1.5 text-body text-numeric font-semibold text-primary tabular-nums">
               {filtrosAtivos}
             </span>
           )}

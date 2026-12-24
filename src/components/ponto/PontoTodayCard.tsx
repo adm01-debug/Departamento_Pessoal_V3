@@ -148,7 +148,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
             </div>
             <div className="flex items-center gap-1">
               {registroHoje?.entrada_esperada && (
-                <Badge variant="outline" className="text-[9px] font-bold uppercase tracking-wider bg-muted/50">
+                <Badge variant="outline" className="text-overline bg-muted/50">
                   Escala: {registroHoje.entrada_esperada} - {registroHoje.saida_esperada}
                 </Badge>
               )}
@@ -167,7 +167,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
             <>
               {/* Progress Tracker */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="flex items-center justify-between text-overline text-muted-foreground">
                   <span>Progresso da Jornada</span>
                   <span>{Math.round(progress)}%</span>
                 </div>
@@ -197,33 +197,33 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                   <p className="text-lg font-display font-bold text-success tabular-nums">
                     {formatInterval(registroHoje.horas_trabalhadas)}
                   </p>
-                  <p className="text-[9px] text-muted-foreground font-bold uppercase">Trabalhadas</p>
+                  <p className="text-overline text-muted-foreground">Trabalhadas</p>
                 </div>
                 <div className="p-2.5 rounded-2xl bg-info/5 border border-info/10 text-center group hover:bg-info/10 transition-colors">
                   <p className="text-lg font-display font-bold text-info tabular-nums">
                     {formatInterval(registroHoje.horas_extras)}
                   </p>
-                  <p className="text-[9px] text-muted-foreground font-bold uppercase">Extras</p>
+                  <p className="text-overline text-muted-foreground">Extras</p>
                 </div>
                 <div className="p-2.5 rounded-2xl bg-destructive/5 border border-destructive/10 text-center group hover:bg-destructive/10 transition-colors">
                   <p className="text-lg font-display font-bold text-destructive tabular-nums">
                     {formatInterval(registroHoje.horas_falta)}
                   </p>
-                  <p className="text-[9px] text-muted-foreground font-bold uppercase">Débito</p>
+                  <p className="text-overline text-muted-foreground">Débito</p>
                 </div>
               </div>
 
               {((registroHoje.atraso_minutos ?? 0) > 0 || (registroHoje.saida_antecipada_minutos ?? 0) > 0) && (
                 <div className="flex flex-wrap gap-2">
                   {(registroHoje.atraso_minutos ?? 0) > 0 && (
-                    <Badge variant="destructive" className="text-[10px] gap-1 py-1 rounded-lg">
+                    <Badge variant="destructive" className="text-badge gap-1 py-1 rounded-lg">
                       <AlertTriangle className="h-3 w-3" /> Atraso: {registroHoje.atraso_minutos}min
                     </Badge>
                   )}
                   {(registroHoje.saida_antecipada_minutos ?? 0) > 0 && (
                     <Badge
                       variant="outline"
-                      className="text-[10px] gap-1 py-1 rounded-lg border-warning/30 text-warning"
+                      className="text-caption gap-1 py-1 rounded-lg border-warning/30 text-warning"
                     >
                       <ArrowUpRight className="h-3 w-3" /> Saída antecipada
                     </Badge>
@@ -235,7 +235,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                 <div className="p-3 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <BrainCircuit className="h-4 w-4 text-primary animate-pulse" />
-                    <span className="text-[10px] font-bold uppercase text-primary">Previsão de Saída IA</span>
+                    <span className="text-overline text-primary">Previsão de Saída IA</span>
                   </div>
                   <Badge variant="secondary" className="font-display font-bold text-sm bg-background/50">
                     {estimatedEndTime}
@@ -256,7 +256,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                       >
                         <div className="flex items-center gap-3">
                           <div className="flex flex-col">
-                            <span className="text-[9px] font-bold text-muted-foreground uppercase">{p.label} - In</span>
+                            <span className="text-overline text-muted-foreground">{p.label} - In</span>
                             <div className="flex items-center gap-1.5">
                               <ArrowDownRight className="h-3 w-3 text-success" />
                               <span className="text-sm font-display font-bold">{p.e || '--:--'}</span>
@@ -268,9 +268,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
 
                         <div className="flex items-center gap-3 text-right">
                           <div className="flex flex-col items-end">
-                            <span className="text-[9px] font-bold text-muted-foreground uppercase">
-                              {p.label} - Out
-                            </span>
+                            <span className="text-overline text-muted-foreground">{p.label} - Out</span>
                             <div className="flex items-center gap-1.5">
                               <span className="text-sm font-display font-bold">{p.s || '--:--'}</span>
                               <ArrowUpRight className="h-3 w-3 text-destructive" />
@@ -288,7 +286,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                   {registroHoje.saida_intervalo && !registroHoje.retorno_intervalo && (
                     <div className="flex items-center justify-center gap-2 p-2 rounded-lg bg-orange-500/10 text-orange-500 border border-orange-500/20 animate-pulse">
                       <Coffee className="h-3 w-3" />
-                      <span className="text-[10px] font-bold uppercase">Em Intervalo de Almoço</span>
+                      <span className="text-overline">Em Intervalo de Almoço</span>
                     </div>
                   )}
                 </div>
