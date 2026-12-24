@@ -77,6 +77,9 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             >
               {user?.email || ''}
             </span>
+          <div className="hidden md:flex flex-col items-start">
+            <span className="text-sm font-medium font-body leading-tight">{user?.name || 'Usuário'}</span>
+            <span className="text-caption text-muted-foreground font-body leading-tight">{user?.email || ''}</span>
           </div>
         </Button>
       </DropdownMenuTrigger>
@@ -95,9 +98,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             </div>
           </div>
           <div className="mt-2.5 flex items-center gap-1.5">
-            <span className="px-2 py-0.5 rounded-full bg-success/15 text-success text-text-[10px] font-bold uppercase tracking-wider">
-              Online
-            </span>
+            <span className="px-2 py-0.5 rounded-full bg-success/15 text-success text-overline">Online</span>
           </div>
         </div>
 
@@ -109,7 +110,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
           </div>
           <div>
             <p className="text-sm font-body font-medium">Meu Perfil</p>
-            <p className="text-[11px] text-muted-foreground">Dados pessoais</p>
+            <p className="text-caption text-muted-foreground">Dados pessoais</p>
           </div>
         </DropdownMenuItem>
 
@@ -119,7 +120,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
           </div>
           <div>
             <p className="text-sm font-body font-medium">Configurações</p>
-            <p className="text-[11px] text-muted-foreground">Preferências do sistema</p>
+            <p className="text-caption text-muted-foreground">Preferências do sistema</p>
           </div>
         </DropdownMenuItem>
 
@@ -129,7 +130,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
           </div>
           <div>
             <p className="text-sm font-body font-medium">Segurança</p>
-            <p className="text-[11px] text-muted-foreground">Senha e autenticação</p>
+            <p className="text-caption text-muted-foreground">Senha e autenticação</p>
           </div>
         </DropdownMenuItem>
 
@@ -140,7 +141,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             </div>
             <div>
               <p className="text-sm font-body font-medium">Ajuda</p>
-              <p className="text-[11px] text-muted-foreground">Falar com o suporte</p>
+              <p className="text-caption text-muted-foreground">Falar com o suporte</p>
             </div>
           </a>
         </DropdownMenuItem>
@@ -157,7 +158,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
           </div>
           <div>
             <p className="text-sm font-body font-medium">Sair</p>
-            <p className="text-[11px] text-muted-foreground">Encerrar sessão</p>
+            <p className="text-caption text-muted-foreground">Encerrar sessão</p>
           </div>
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -170,7 +170,7 @@ export function CatalogoCombobox({
                 indice === indiceAtivo ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60'
               )}
             >
-              <span className="font-mono text-[11px] text-muted-foreground">{registro.codigo}</span>
+              <span className="font-mono text-caption text-muted-foreground">{registro.codigo}</span>
               <span className="flex-1">{registro.descricao}</span>
             </button>
           ))}

@@ -24,6 +24,7 @@ export function NotificationBell() {
           <Bell className="h-5 w-5" />
           {naoLidas > 0 && (
             <span className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg">
+            <span className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground text-badge font-bold h-5 min-w-5 px-1 rounded-full flex items-center justify-center shadow-lg">
               {naoLidas > 9 ? '9+' : naoLidas}
             </span>
           )}
@@ -37,6 +38,7 @@ export function NotificationBell() {
               variant="ghost"
               size="sm"
               className="text-xs  rounded-lg font-body"
+              className="text-xs h-7 rounded-lg font-body"
               onClick={() => marcarTodasComoLidas()}
             >
               <CheckCheck className="h-3.5 w-3.5 mr-1" />
@@ -65,8 +67,11 @@ export function NotificationBell() {
                     <p className="font-body font-medium text-xs leading-snug">{n.titulo}</p>
                     {n.mensagem && (
                       <p className="text-muted-foreground font-body text-[11px] mt-0.5 line-clamp-2">{n.mensagem}</p>
-                    )}
                     <p className="text-muted-foreground/50 font-body text-[10px] mt-1">
+                      <p className="text-muted-foreground font-body text-caption mt-0.5 line-clamp-2">{n.mensagem}</p>
+                    )}
+                    <p className="text-muted-foreground/50 font-body text-caption mt-1">
+                    )}
                       {new Date(n.created_at).toLocaleString('pt-BR', {
                         day: '2-digit',
                         month: '2-digit',
@@ -82,6 +87,7 @@ export function NotificationBell() {
         </ScrollArea>
         {recentes.length > 0 && (
           <div className="p-2 border-t border-border">
+          <div className="p-2 border-t border-border/20">
             <Button
               variant="ghost"
               className="w-full text-xs h-8 rounded-lg font-body"
