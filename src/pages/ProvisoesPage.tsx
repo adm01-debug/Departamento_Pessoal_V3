@@ -399,7 +399,7 @@ export default function ProvisoesPage() {
                         <TableCell>
                           <div className="flex flex-col">
                             <span className="font-body font-semibold">{p.colaborador?.nome_completo || 'N/A'}</span>
-                            <span className="text-[10px] text-muted-foreground uppercase">
+                            <span className="text-overline text-muted-foreground ">
                               Salário: {formatCurrency(p.colaborador?.salario_base || 0)}
                             </span>
                           </div>
@@ -410,10 +410,10 @@ export default function ProvisoesPage() {
                         <TableCell className="text-right font-body tabular-nums text-xs">
                           {formatCurrency(p.valor_principal)}
                         </TableCell>
-                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-[10px]">
+                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-body text-numeric">
                           {formatCurrency(p.encargos_inss)}
                         </TableCell>
-                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-[10px]">
+                        <TableCell className="text-right font-body text-muted-foreground tabular-nums text-body text-numeric">
                           {formatCurrency(p.encargos_fgts)}
                         </TableCell>
                         <TableCell className="text-right font-display font-bold tabular-nums text-primary">
@@ -473,7 +473,7 @@ export default function ProvisoesPage() {
                                     ? 'destructive'
                                     : 'secondary'
                               }
-                              className="text-[10px] px-1.5 h-5"
+                              className="text-badge px-1.5"
                             >
                               {log.status === 'CONCLUIDO' ? (
                                 <ShieldCheck className="h-3 w-3 mr-1" />
@@ -530,30 +530,28 @@ export default function ProvisoesPage() {
               <div className="p-6 space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-3 bg-muted/20 rounded-xl border border-border/30">
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Status</p>
+                    <p className="text-overline text-muted-foreground mb-1">Status</p>
                     <Badge
                       variant={selectedLog.status === 'CONCLUIDO' ? 'success' : 'destructive'}
-                      className="text-[10px]"
+                      className="text-caption"
                     >
                       {selectedLog.status}
                     </Badge>
                   </div>
                   <div className="p-3 bg-muted/20 rounded-xl border border-border/30">
-                    <p className="text-[10px] text-muted-foreground uppercase font-bold mb-1">Duração</p>
+                    <p className="text-overline text-muted-foreground mb-1">Duração</p>
                     <p className="text-sm font-mono">{selectedLog.duracao_ms || 0}ms</p>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-[10px] text-muted-foreground uppercase font-bold">
-                    Rastreabilidade Técnica (JSON)
-                  </p>
-                  <pre className="p-4 bg-slate-950 text-slate-400 rounded-xl text-[10px] overflow-auto max-h-48 font-mono">
+                  <p className="text-overline text-muted-foreground ">Rastreabilidade Técnica (JSON)</p>
+                  <pre className="p-4 bg-slate-950 text-slate-400 rounded-xl text-caption overflow-auto max-h-48 font-mono">
                     {JSON.stringify(selectedLog.metadados, null, 2)}
                   </pre>
                 </div>
 
-                <div className="flex items-center gap-2 text-[10px] text-muted-foreground bg-info/5 p-3 rounded-xl border border-info/10">
+                <div className="flex items-center gap-2 text-caption text-muted-foreground bg-info/5 p-3 rounded-xl border border-info/10">
                   <Info className="h-3.5 w-3.5 text-info" />
                   <span>Este registro é imutável e serve como prova de execução para auditorias de conformidade.</span>
                 </div>

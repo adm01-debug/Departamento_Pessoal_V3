@@ -364,7 +364,7 @@ export default function FolhaPagamentoPage() {
                 <Shield className="h-5 w-5 text-primary" />
                 <div>
                   <p className="text-xs font-bold">Cálculo Auditado</p>
-                  <p className="text-[10px] text-muted-foreground">Motor de cálculo validado pela Portaria 671 MTP.</p>
+                  <p className="text-caption text-muted-foreground">Motor de cálculo validado pela Portaria 671 MTP.</p>
                 </div>
               </CardContent>
             </Card>

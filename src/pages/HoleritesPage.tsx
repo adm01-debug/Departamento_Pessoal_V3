@@ -140,7 +140,7 @@ export default function HoleritesPage() {
             </CardHeader>
             <CardContent className="pt-6 space-y-4">
               <div className="space-y-2">
-                <label className="text-[10px] font-bold uppercase text-muted-foreground flex items-center gap-1">
+                <label className="text-overline text-muted-foreground flex items-center gap-1">
                   <Calendar className="w-3 h-3" /> Competência
                 </label>
                 <Input
@@ -151,7 +151,7 @@ export default function HoleritesPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold uppercase text-muted-foreground flex items-center gap-1">
+                <label className="text-overline text-muted-foreground flex items-center gap-1">
                   <Search className="w-3 h-3" /> Colaborador
                 </label>
                 <Input
@@ -248,7 +248,7 @@ export default function HoleritesPage() {
                                 <TableCell className="py-4">
                                   <div className="flex flex-col">
                                     <span className="font-bold text-slate-800">{colab?.nome_completo || 'N/A'}</span>
-                                    <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">
+                                    <span className="text-overline text-muted-foreground tracking-tighter">
                                       {colab?.cargo || 'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) : '---'}
                                     </span>
                                   </div>

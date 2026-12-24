@@ -170,7 +170,7 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
                     <TableCell className="text-xs">{formatCurrency(p.valor)}</TableCell>
                     <TableCell className="text-right">
                       {p.bloqueio ? (
-                        <Badge variant="outline" className="text-[10px] font-normal">
+                        <Badge variant="outline" className="text-badge font-normal">
                           {p.bloqueio}
                         </Badge>
                       ) : (

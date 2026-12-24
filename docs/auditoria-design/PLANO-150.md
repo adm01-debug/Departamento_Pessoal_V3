@@ -1243,7 +1243,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{folha,obrigacoes} src/pages/{FolhaPage,FolhaCompliancePage,FolhaPagamentoPage,ProvisoesPage,HoleritesPage,RubricasPage,PassivoTrabalhistaPage}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 70). Em 1366x768, /folha/calcular e /provisoes não têm texto próprio abaixo de 12 px, e as colunas de valor em R$ aparecem inteiras. Em 375, a página não rola para o lado.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ## Onda 4 — Componentes base
 

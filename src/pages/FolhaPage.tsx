@@ -166,7 +166,7 @@ export default function FolhaPage() {
                         <AnimatedNumber value={kpi.value} />
                       )}
                     </p>
-                    <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
+                    <p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -289,19 +289,19 @@ export default function FolhaPage() {
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center">
                         <div>
-                          <p className="text-[10px] text-muted-foreground font-body uppercase">Proventos</p>
+                          <p className="text-overline text-muted-foreground font-body ">Proventos</p>
                           <p className="text-caption font-display font-bold text-success">
                             {formatCurrency(f.total_proventos || 0)}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-muted-foreground font-body uppercase">Descontos</p>
+                          <p className="text-overline text-muted-foreground font-body ">Descontos</p>
                           <p className="text-caption font-display font-bold text-destructive">
                             {formatCurrency(f.total_descontos || 0)}
                           </p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-muted-foreground font-body uppercase">Líquido</p>
+                          <p className="text-overline text-muted-foreground font-body ">Líquido</p>
                           <p className="text-caption font-display font-bold">{formatCurrency(f.total_liquido || 0)}</p>
                         </div>
                       </div>
