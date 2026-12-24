@@ -431,9 +431,9 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                   </div>
                 ) : (
                   <div>
-                    <Upload className="h-8 w-8 mx-auto text-muted-foreground/40 mb-2" />
+                    <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
                     <p className="font-body text-sm text-muted-foreground">Clique para selecionar</p>
-                    <p className="font-body text-[10px] text-muted-foreground/60 mt-1">PDF, PNG ou JPG até 10MB</p>
+                    <p className="font-body text-[10px] text-muted-foreground mt-1">PDF, PNG ou JPG até 10MB</p>
                   </div>
                 )}
               </div>

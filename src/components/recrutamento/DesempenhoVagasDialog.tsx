@@ -160,7 +160,7 @@ function KpiDesempenho({
         <p className="mt-0.5 font-display text-[18px] font-semibold leading-none tabular-nums text-foreground">
           {valor}
         </p>
-        <p className="mt-0.5 truncate text-[8px] leading-tight text-muted-foreground/80" title={apoio}>
+        <p className="mt-0.5 truncate text-[8px] leading-tight text-muted-foreground" title={apoio}>
           {apoio}
         </p>
       </div>
@@ -522,7 +522,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                 SUPERFICIE_SUAVE
               )}
             >
-              <Search className="h-5 w-5 text-muted-foreground/40" aria-hidden />
+              <Search className="h-5 w-5 text-muted-foreground" aria-hidden />
               <p className="text-[12.5px] font-medium text-foreground/80">
                 {detalhes.length === 0 ? 'Nenhuma vaga no recorte' : 'Nenhuma vaga encontrada'}
               </p>

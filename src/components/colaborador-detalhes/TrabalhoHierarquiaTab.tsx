@@ -204,7 +204,7 @@ function LinhaVinculo({
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="flex items-center gap-2">
-      <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0" />
+      <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">{label}</span>
       <span
         title={typeof valor === 'string' ? valor : undefined}
@@ -230,7 +230,7 @@ function CampoVinculo({
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="flex items-start gap-2">
-      <Icon className="h-4 w-4 text-muted-foreground/60 shrink-0 mt-0.5" />
+      <Icon className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
       <div className="min-w-0 space-y-0.5">
         <p className="text-xs text-muted-foreground">{label}</p>
         <p
@@ -315,7 +315,7 @@ function LinhaLotacaoPrincipal({ colaboradorId, empresaId }: { colaboradorId: st
 
   return (
     <div className="flex items-center gap-2">
-      <Network className="h-4 w-4 text-muted-foreground/60 shrink-0" />
+      <Network className="h-4 w-4 text-muted-foreground shrink-0" />
       <span className="text-xs text-muted-foreground w-[124px] shrink-0 leading-tight whitespace-nowrap">Lotação</span>
       {isLoading ? (
         <Spinner size="sm" />
@@ -532,7 +532,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <UserIcon className="h-5 w-5 text-muted-foreground/40" />
+                        <UserIcon className="h-5 w-5 text-muted-foreground" />
                       )}
                     </div>
                     <div className="min-w-0">
@@ -647,7 +647,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                               {s.foto_url ? (
                                 <img src={s.foto_url} alt={s.nome_completo} className="h-full w-full object-cover" />
                               ) : (
-                                <UserIcon className="h-4 w-4 text-muted-foreground/40" />
+                                <UserIcon className="h-4 w-4 text-muted-foreground" />
                               )}
                             </div>
                             <div className="min-w-0">

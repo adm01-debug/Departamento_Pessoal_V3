@@ -631,7 +631,7 @@ export default function LoginPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="mt-6 flex items-center justify-center gap-2 text-muted-foreground/50"
+              className="mt-6 flex items-center justify-center gap-2 text-muted-foreground"
             >
               <Shield className="h-3.5 w-3.5" />
               <span className="text-xs font-body">Protegido por criptografia ponta-a-ponta • LGPD Compliant</span>

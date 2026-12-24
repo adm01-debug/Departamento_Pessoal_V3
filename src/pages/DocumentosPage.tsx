@@ -637,7 +637,7 @@ export default function DocumentosPage() {
                     <div>
                       <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
                       <p className="text-sm text-muted-foreground">Arraste ou clique para selecionar</p>
-                      <p className="text-[10px] text-muted-foreground/60 mt-1">PDF, PNG, JPG até 10MB</p>
+                      <p className="text-[10px] text-muted-foreground mt-1">PDF, PNG, JPG até 10MB</p>
                     </div>
                   )}
                 </div>

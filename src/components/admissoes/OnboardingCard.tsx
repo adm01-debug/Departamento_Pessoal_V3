@@ -301,7 +301,9 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
 
       {/* 3. PRÓXIMA AÇÃO (ou estado concluído) */}
       <div className="mt-2.5">
-        <p className="text-overline text-muted-foreground/70">{concluido || !proxima ? 'Status' : 'Próxima ação'}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          {concluido || !proxima ? 'Status' : 'Próxima ação'}
+        </p>
 
         {concluido ? (
           <div className="mt-1 min-w-0 space-y-1.5">

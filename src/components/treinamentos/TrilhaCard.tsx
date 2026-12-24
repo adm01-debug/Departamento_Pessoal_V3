@@ -95,7 +95,7 @@ function Metrica({ icone: Icone, valor, titulo }: { icone: typeof BookOpen; valo
       className="flex min-w-0 flex-1 items-center justify-center gap-1 text-[10.5px] text-muted-foreground"
       title={titulo}
     >
-      <Icone className="h-3 w-3 shrink-0 text-muted-foreground/80" aria-hidden />
+      <Icone className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden />
       <span className="truncate font-medium text-foreground/85">{valor}</span>
     </span>
   );
