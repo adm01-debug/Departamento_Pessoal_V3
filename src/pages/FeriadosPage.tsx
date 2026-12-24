@@ -110,7 +110,7 @@ export default function FeriadosPage() {
                 Novo Feriado
               </Button>
             </DialogTrigger>
-            <DialogContent className="">
+            <DialogContent className="rounded-2xl">
               <DialogHeader>
                 <DialogTitle>
                   {editandoId ? 'Editar Feriado' : 'Cadastrar Feriado'}

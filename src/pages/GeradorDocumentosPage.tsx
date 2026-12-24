@@ -375,7 +375,7 @@ export default function GeradorDocumentosPage() {
 
         {/* Generation Dialog */}
         <Dialog open={!!selectedTemplate} onOpenChange={() => setSelectedTemplate(null)}>
-          <DialogContent className="max-w-md">
+          <DialogContent className="rounded-2xl max-w-md">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 {template && (

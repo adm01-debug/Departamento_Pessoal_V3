@@ -138,7 +138,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                     variants={cascadeItemVariants}
                     className="flex flex-col space-y-1 text-center sm:text-left"
                   >
-                    <DialogPrimitive.Title className="flex items-center gap-2 text-heading">
+                    <DialogPrimitive.Title className="flex items-center gap-2">
                       <Package className="h-5 w-5 text-primary" />
                       {kit ? `Editar ${kit.nome}` : 'Novo perfil de kit'}
                     </DialogPrimitive.Title>

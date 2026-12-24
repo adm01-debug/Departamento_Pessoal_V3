@@ -173,7 +173,7 @@ export default function SSTPage() {
                   Registrar Incidente
                 </Button>
               </DialogTrigger>
-              <DialogContent className="">
+              <DialogContent className="rounded-2xl">
                 <DialogHeader>
                   <DialogTitle>Registrar Incidente / Quase Acidente</DialogTitle>
                 </DialogHeader>

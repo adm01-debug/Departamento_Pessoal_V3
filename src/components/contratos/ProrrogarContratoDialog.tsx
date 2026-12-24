@@ -72,7 +72,7 @@ export function ProrrogarContratoDialog({
         if (!aberto) onFechar();
       }}
     >
-      <DialogContent className="" data-testid="prorrogar-contrato">
+      <DialogContent className="rounded-2xl" data-testid="prorrogar-contrato">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <CalendarClock className="h-4 w-4 text-primary" />

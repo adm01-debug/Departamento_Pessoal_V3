@@ -42,7 +42,7 @@ function calcularDataFimFerias(dataInicio: string, diasGozo: number): string {
 export function FeriasForm({ open, onOpenChange, onSubmit, isSubmitting = false }: FeriasFormProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg ">
         <DialogHeader>
           <DialogTitle>Solicitar férias</DialogTitle>
         </DialogHeader>
