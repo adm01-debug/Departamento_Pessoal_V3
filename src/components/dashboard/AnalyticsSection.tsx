@@ -625,7 +625,7 @@ export function AnalyticsSection({
           <CardContent className="space-y-4">
             <div className="flex items-end justify-between">
               <div>
-                <p className="text-display font-display font-bold text-destructive">
+                <p className="text-data font-bold text-destructive">
                   <AnimatedNumber
                     value={stats?.passivoTotal || 0}
                     format={(v) =>

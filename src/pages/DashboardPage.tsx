@@ -309,8 +309,6 @@ function formatCurrency(value: number): string {
   }).format(value);
 }
 
-const emptySparkline = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-
 /* ─── Onboarding Wizard ─── */
 function OnboardingWizard() {
   const navigate = useNavigate();
@@ -360,7 +358,7 @@ function OnboardingWizard() {
             >
               <Sparkles className="h-10 w-10 text-primary" />
             </motion.div>
-            <h2 className="text-display font-display font-bold mb-2">Bem-vindo ao Sistema DP!</h2>
+            <h2 className="text-h3 font-display font-bold mb-2">Bem-vindo ao Sistema DP!</h2>
             <p className="text-body text-muted-foreground font-body max-w-md mx-auto">
               Siga os 3 passos abaixo para configurar seu departamento pessoal
             </p>
@@ -511,7 +509,7 @@ export default function DashboardPage() {
   // Falha agora é falha — e nenhum KPI é exibido.
   if (erroStats) {
     return (
-      <div className="space-y-6 max-w-[1400px] mx-auto pb-10">
+      <div className="space-y-6 pb-10">
         <DashboardHeader greeting={greeting} isLoading={false} onRefresh={() => refetchStats()} />
         <EstadoErroConsulta
           data-testid="dashboard-erro"
@@ -524,11 +522,14 @@ export default function DashboardPage() {
   }
 
   return (
-    <div {...propsEscopoEntradaDashboard} className="space-y-6 max-w-[1400px] mx-auto pb-10">
+    <div {...propsEscopoEntradaDashboard} className="space-y-6 pb-10">
       <DashboardHeader greeting={greeting} isLoading={loadingStats} onRefresh={() => refetchStats()} />
 
       {/* 2. KPIs Primários — métricas críticas no topo */}
-      <div {...propsGrupoEntradaDashboard('kpi')} className="grid shrink-0 gap-3 grid-cols-1 sm:grid-cols-5">
+      <div
+        {...propsGrupoEntradaDashboard('kpi')}
+        className="grid shrink-0 gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {loadingStats ? (
           Array(4)
             .fill(0)
@@ -541,7 +542,6 @@ export default function DashboardPage() {
               rawValue={stats?.colaboradoresAtivos || 0}
               icon={Users}
               gradient="from-primary to-primary-glow"
-              sparkline={emptySparkline}
               index={0}
             />
             <MetricCard
@@ -555,7 +555,6 @@ export default function DashboardPage() {
                   : undefined
               }
               gradient="from-primary/80 to-primary"
-              sparkline={emptySparkline}
               index={1}
               formatFn={formatCurrency}
             />
@@ -566,7 +565,6 @@ export default function DashboardPage() {
               icon={Calendar}
               description="Próximos 30 dias"
               gradient="from-primary/60 to-primary/90"
-              sparkline={emptySparkline}
               index={2}
             />
             <MetricCard
@@ -575,7 +573,6 @@ export default function DashboardPage() {
               icon={Clock}
               description="Saldo total"
               gradient="from-primary-glow to-primary"
-              sparkline={emptySparkline}
               index={3}
             />
           </>
@@ -584,19 +581,9 @@ export default function DashboardPage() {
 
       {/* 3. Painel de Comando + Saúde Organizacional */}
       {!isEmptySystem && (
-        <div className="grid gap-4 grid-cols-1 lg:grid-cols-5">
-          <div className="lg:col-span-3">
+        <div className="grid gap-4 grid-cols-1">
+          <div>
             <MorningBriefing empresaId={empresaAtualId || undefined} />
-          </div>
-          <div className="lg:col-span-2">
-            <WorkforceHealthScore
-              turnover={stats?.turnover || 0}
-              absenteismo={stats?.absenteismo || 0}
-              cadastrosCompletos={stats?.colaboradoresAtivos || 0}
-              totalColaboradores={stats?.colaboradoresAtivos || 0}
-              feriasPendentes={stats?.feriasPendentes || 0}
-              passivoTotal={stats?.passivoTotal || 0}
-            />
           </div>
         </div>
       )}
@@ -612,12 +599,6 @@ export default function DashboardPage() {
       {!isEmptySystem && (
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
           <SaudeResumoCard
-            turnover={stats?.turnover || 0}
-            absenteismo={stats?.absenteismo || 0}
-            cadastrosCompletos={stats?.colaboradoresAtivos || 0}
-            totalColaboradores={stats?.colaboradoresAtivos || 0}
-            feriasPendentes={stats?.feriasPendentes || 0}
-            passivoTotal={stats?.passivoTotal || 0}
             briefing={briefing}
             pendencias={pendencias}
             isLoading={loadingBriefing || loadingPendencias}
