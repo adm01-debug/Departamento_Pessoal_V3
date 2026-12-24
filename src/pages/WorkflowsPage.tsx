@@ -217,13 +217,13 @@ export default function WorkflowsPage() {
               <TabsTrigger value="definicoes" className="rounded-lg font-body">
                 Workflows
               </TabsTrigger>
-              <TabsTrigger value="execucoes" className="rounded-lg font-body">
+              <TabsTrigger value="execucoes" className="font-body">
                 Execuções
               </TabsTrigger>
-              <TabsTrigger value="pipeline" className="rounded-lg font-body">
+              <TabsTrigger value="pipeline" className="font-body">
                 Pipeline
               </TabsTrigger>
-              <TabsTrigger value="designer" className="rounded-lg font-body">
+              <TabsTrigger value="designer" className="font-body">
                 <GitBranch className="h-3 w-3 mr-1" />
                 Designer
               </TabsTrigger>
