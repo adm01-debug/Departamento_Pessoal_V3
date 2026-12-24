@@ -110,7 +110,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
                   </h3>
                   <span
                     className={cn(
-                      'ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums',
+                      'ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-body text-numeric font-semibold tabular-nums',
                       tom.veu,
                       items.length === 0 && 'opacity-60'
                     )}
@@ -118,7 +118,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
                     {items.length}
                   </span>
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-[10.5px] leading-snug text-muted-foreground/80">
+                <p className="mt-0.5 line-clamp-1 text-caption leading-snug text-muted-foreground/80">
                   {coluna.descricao}
                 </p>
               </div>
@@ -131,7 +131,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
               <DraggableCard key={it.id} item={it} cardIndex={i} acoes={acoes} />
             ))}
             {items.length === 0 && (
-              <div className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-[10.5px] text-muted-foreground/60">
+              <div className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-caption text-muted-foreground/60">
                 Solte aqui
               </div>
             )}
@@ -143,7 +143,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
               variant="ghost"
               size="sm"
               onClick={onAdicionar}
-              className="h-8 w-full justify-center gap-1.5 rounded-lg border border-dashed border-border/60 text-[11.5px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground"
+              className="h-8 w-full justify-center gap-1.5 rounded-lg border border-dashed border-border/60 text-caption font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-foreground"
             >
               <Plus className="h-3.5 w-3.5" />
               Adicionar candidato

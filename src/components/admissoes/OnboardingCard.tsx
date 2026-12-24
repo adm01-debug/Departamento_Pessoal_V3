@@ -147,7 +147,7 @@ function MarcosOnboarding({ estados }: { estados: EstadoMarco[] }) {
           />
           <span
             className={cn(
-              'whitespace-nowrap text-[9px] font-medium leading-none tracking-tight',
+              'whitespace-nowrap text-caption font-medium leading-none tracking-tight',
               estados[i] === 'pendente' ? 'text-muted-foreground/60' : 'text-muted-foreground'
             )}
           >
@@ -162,9 +162,7 @@ function MarcosOnboarding({ estados }: { estados: EstadoMarco[] }) {
 /** Micro status pill do rodapé (concluídas / pendentes / em risco). */
 function StatusPill({ icon: Icon, texto, cor }: { icon: typeof CheckCircle2; texto: string; cor: string }) {
   return (
-    <span
-      className={cn('inline-flex items-center gap-1 whitespace-nowrap text-[10.5px] font-medium leading-none', cor)}
-    >
+    <span className={cn('inline-flex items-center gap-1 whitespace-nowrap text-caption font-medium leading-none', cor)}>
       <Icon className="h-3 w-3 shrink-0" />
       {texto}
     </span>
@@ -247,7 +245,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
     >
       {/* 1. CABEÇALHO — avatar + nome + cargo • departamento + % (com micro barra) */}
       <div className="flex items-start gap-3">
-        <AvatarIniciais nome={colaborador.nome} className={cn('h-9 w-9 text-[11px]', corAvatar(colaborador.nome))} />
+        <AvatarIniciais nome={colaborador.nome} className={cn('h-9 w-9 text-caption', corAvatar(colaborador.nome))} />
         <div className="min-w-0 flex-1">
           <p
             title={colaborador.nome ?? undefined}
@@ -256,7 +254,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
             {colaborador.nome || 'Candidato sem nome'}
           </p>
           {cargoDepartamento && (
-            <p title={cargoDepartamento} className="mt-0.5 truncate text-[11px] leading-tight text-muted-foreground">
+            <p title={cargoDepartamento} className="mt-0.5 truncate text-caption leading-tight text-muted-foreground">
               {cargoDepartamento}
             </p>
           )}
@@ -289,7 +287,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
               da micro barra, sem disputar largura com o nome. */}
           <span
             data-testid="onboarding-inicio-em"
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-muted/40 px-1.5 py-0.5 text-[10px] font-medium leading-tight tabular-nums text-muted-foreground"
+            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-muted/40 px-1.5 py-0.5 text-body text-numeric font-medium leading-tight tabular-nums text-muted-foreground"
           >
             <CalendarClock className="h-3 w-3 shrink-0" /> Início em: {inicioEm}
           </span>
@@ -303,9 +301,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
 
       {/* 3. PRÓXIMA AÇÃO (ou estado concluído) */}
       <div className="mt-2.5">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
-          {concluido || !proxima ? 'Status' : 'Próxima ação'}
-        </p>
+        <p className="text-overline text-muted-foreground/70">{concluido || !proxima ? 'Status' : 'Próxima ação'}</p>
 
         {concluido ? (
           <div className="mt-1 min-w-0 space-y-1.5">
@@ -315,7 +311,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
             {/* Metadados em linha PRÓPRIA e com `flex-wrap`: nada é escondido
                 (`hidden`) nem cortado (`truncate`/`max-w`) — se não couber ao
                 lado, quebra para a linha de baixo. */}
-            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-caption text-muted-foreground">
               {ultimaConclusao(tarefas) && (
                 <span className="inline-flex items-center gap-1">
                   <CalendarClock className="h-3 w-3 shrink-0" />
@@ -325,7 +321,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
               <span className="inline-flex min-w-0 items-center gap-1.5">
                 <AvatarIniciais
                   nome={responsavelTarefa}
-                  className="h-4 w-4 shrink-0 bg-muted/70 text-[8px] text-muted-foreground"
+                  className="h-6 w-6 shrink-0 bg-muted/70 text-caption text-muted-foreground"
                 />
                 <span className="min-w-0 break-words whitespace-normal">{responsavelTarefa}</span>
               </span>
@@ -353,7 +349,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
             {proxima?.descricao && (
               <p
                 data-testid="onboarding-proxima-descricao"
-                className="min-w-0 break-words whitespace-normal text-[11px] leading-snug text-muted-foreground"
+                className="min-w-0 break-words whitespace-normal text-caption leading-snug text-muted-foreground"
               >
                 {proxima.descricao}
               </p>
@@ -365,12 +361,12 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
                 `flex-wrap` eles quebram juntos, sem cortar nem escondem nada. */}
             <div
               data-testid="onboarding-proxima-meta"
-              className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground"
+              className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-caption text-muted-foreground"
             >
               {prazo && (
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10.5px] font-medium tabular-nums leading-tight',
+                    'inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-body text-numeric font-medium tabular-nums leading-tight',
                     TOM_PRAZO_VEU[prazo.tom],
                     TOM_PRAZO[prazo.tom]
                   )}
@@ -381,7 +377,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
               <span className="inline-flex min-w-0 items-center gap-1.5">
                 <AvatarIniciais
                   nome={responsavelTarefa}
-                  className="h-4 w-4 shrink-0 bg-muted/70 text-[8px] text-muted-foreground"
+                  className="h-6 w-6 shrink-0 bg-muted/70 text-caption text-muted-foreground"
                 />
                 <span className="min-w-0 break-words whitespace-normal">{responsavelTarefa}</span>
               </span>
@@ -416,7 +412,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
           <Button
             variant="outline"
             size="sm"
-            className="h-7 gap-1.5 rounded-lg px-2.5 text-[11px]"
+            className="h-7 gap-1.5 rounded-lg px-2.5 text-caption"
             onClick={() => acoes.onVerOnboarding(colaborador)}
           >
             <Zap className="h-3.5 w-3.5" /> Ver onboarding

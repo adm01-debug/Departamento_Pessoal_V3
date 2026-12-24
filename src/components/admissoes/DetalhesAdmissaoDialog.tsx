@@ -809,7 +809,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               <Badge
                                 variant="outline"
                                 className={cn(
-                                  'shrink-0 border-0 px-2 py-0.5 text-[10px] font-medium uppercase tracking-widest',
+                                  'shrink-0 border-0 px-2 py-0.5 text-overline font-medium',
                                   ETAPA_BADGE[a.etapa] ?? 'bg-muted/60 text-muted-foreground'
                                 )}
                               >
@@ -827,7 +827,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                 {a.departamento || 'Departamento não informado'}
                               </span>
                             </DialogDescription>
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-[11px] text-muted-foreground">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-caption text-muted-foreground">
                               <span className="inline-flex items-center gap-1">
                                 <CalendarDays className="h-3.5 w-3.5" />
                                 Iniciada em {formatDateLong(a.created_at)}
@@ -890,7 +890,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             <Zap className="h-4 w-4 text-primary" /> Progresso da Admissão
                           </h3>
                           <p className="flex items-center gap-3 whitespace-nowrap leading-none">
-                            <span className="text-[11px] font-normal text-muted-foreground">
+                            <span className="text-caption font-normal text-muted-foreground">
                               {progresso.concluidas} de {ETAPAS_PROGRESSO.length} etapas concluídas
                             </span>
                             <span className="text-base font-semibold text-foreground">{progresso.percentual}%</span>
@@ -955,7 +955,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                 )}
                                 <span
                                   className={cn(
-                                    'mt-2 whitespace-nowrap text-center text-[10px] leading-tight',
+                                    'mt-2 whitespace-nowrap text-center text-caption leading-tight',
                                     no.ativa
                                       ? 'font-medium text-primary'
                                       : no.concluida
@@ -965,7 +965,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                 >
                                   {no.label}
                                 </span>
-                                <span className="mt-0.5 text-center text-[10px] leading-none tabular-nums text-muted-foreground">
+                                <span className="mt-0.5 text-center text-body text-numeric leading-none tabular-nums text-muted-foreground">
                                   {no.data || '–'}
                                 </span>
                               </div>
@@ -980,7 +980,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           <Zap className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-[10px] font-medium uppercase tracking-widest text-info">Próxima ação</p>
+                          <p className="text-overline font-medium text-info">Próxima ação</p>
                           <p className="truncate text-sm font-medium text-foreground">{proximaAcao}</p>
                           <p className="truncate text-xs text-muted-foreground">
                             {a.observacoes || 'Siga a etapa atual para destravar o processo.'}
@@ -1125,7 +1125,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                       <Badge
                                         variant="outline"
                                         className={cn(
-                                          'px-1.5 py-0 text-[9px] font-medium uppercase tracking-wider',
+                                          'px-1.5 py-0 text-overline font-medium',
                                           doc.obrigatorio
                                             ? 'border-destructive-vivid/20 bg-destructive-vivid/5 text-destructive-vivid'
                                             : 'text-muted-foreground'
@@ -1134,7 +1134,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                         {doc.obrigatorio ? 'Obrigatório' : 'Opcional'}
                                       </Badge>
                                       {doc.observacao && (
-                                        <span className="inline-flex items-center gap-1 text-[10px] italic text-muted-foreground">
+                                        <span className="inline-flex items-center gap-1 text-caption italic text-muted-foreground">
                                           <AlertCircle className="h-3 w-3" /> {doc.observacao}
                                         </span>
                                       )}
@@ -1154,7 +1154,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                                 </Button>
                                               </TooltipTrigger>
                                               <TooltipContent>
-                                                <p className="text-[10px]">Validar Documento</p>
+                                                <p className="text-caption">Validar Documento</p>
                                               </TooltipContent>
                                             </Tooltip>
                                             <Tooltip>
@@ -1170,7 +1170,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                                 </Button>
                                               </TooltipTrigger>
                                               <TooltipContent>
-                                                <p className="text-[10px]">Rejeitar Documento</p>
+                                                <p className="text-caption">Rejeitar Documento</p>
                                               </TooltipContent>
                                             </Tooltip>
                                           </div>
@@ -1187,7 +1187,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               `documentos_admissao`, mas nenhuma tela o lia — daí o
                               RH nunca conseguia abrir o documento enviado. */}
                           <div className="mt-3 border-t border-border/40 pt-2">
-                            <h4 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                            <h4 className="mb-1 px-2 text-overline font-medium text-muted-foreground">
                               Arquivos enviados pelo candidato
                             </h4>
                             <ArquivosAdmissaoLista admissaoId={a.id} empresaId={a.empresa_id} />
@@ -1208,11 +1208,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             <h3 className="inline-flex items-center gap-2 font-display text-sm font-medium">
                               <ShieldCheck className="h-4 w-4 text-success" /> eSocial
                             </h3>
-                            <Badge
-                              variant={esocialEnviado ? 'success' : 'warning'}
-                              size="sm"
-                              className="text-[10px] uppercase tracking-wider"
-                            >
+                            <Badge variant={esocialEnviado ? 'success' : 'warning'} size="sm" className="text-overline">
                               {esocialEnviado ? 'Transmitido' : 'Não transmitido'}
                             </Badge>
                           </div>
@@ -1307,7 +1303,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                         <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
                                           {h.acao}
                                         </span>
-                                        <span className="shrink-0 tabular-nums text-[10px] text-muted-foreground">
+                                        <span className="shrink-0 tabular-nums text-body text-numeric text-muted-foreground">
                                           {formatDateTime(h.created_at)}
                                         </span>
                                       </div>
@@ -1327,7 +1323,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                               type="button"
                                               aria-expanded={expandido}
                                               onClick={() => setEventoExpandido(expandido ? null : h.id)}
-                                              className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-medium text-primary hover:underline"
+                                              className="mt-0.5 inline-flex items-center gap-0.5 text-caption font-medium text-primary hover:underline"
                                             >
                                               {expandido ? 'Ver menos' : 'Ver mais'}
                                               <ChevronRight
@@ -1338,7 +1334,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                         </>
                                       )}
                                       {autor && (
-                                        <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-muted-foreground">
+                                        <span className="mt-0.5 inline-flex items-center gap-1 text-caption text-muted-foreground">
                                           <User className="h-3 w-3" /> {autor}
                                         </span>
                                       )}
