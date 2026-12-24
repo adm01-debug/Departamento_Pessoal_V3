@@ -1156,7 +1156,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{desligamentos,calculadoraRescisao} src/pages/CalculadoraRescisaoPage.tsx -g '!**/_.test._' | wc -l → 0 (hoje 109). Em 1366x768, /desligamentos (lista, detalhe e trilha) e /calculadora-rescisao não têm texto próprio abaixo de 12 px nem valor cortado. Em 375, a página não rola para o lado.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E069 — Eliminar texto abaixo de 12 px no Banco de Horas e nas Horas Extras
 

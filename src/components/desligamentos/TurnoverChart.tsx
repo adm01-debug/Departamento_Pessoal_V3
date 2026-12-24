@@ -92,12 +92,12 @@ function TooltipEvolucao({
     <div
       className={`min-w-[176px] rounded-lg border border-border/60 bg-card p-2.5 shadow-elevated ${CLASSE_ENTRADA_TOOLTIP}`}
     >
-      <p className="mb-1.5 font-display text-[11px] font-medium text-foreground">{label}</p>
+      <p className="mb-1.5 text-caption font-medium text-foreground">{label}</p>
       <div className="space-y-1">
         {CATEGORIAS.map((c) => {
           const valor = payload.find((p) => p.dataKey === c.key)?.value ?? 0;
           return (
-            <div key={c.key} className="flex items-center justify-between gap-4 text-[11px]">
+            <div key={c.key} className="flex items-center justify-between gap-4 text-caption">
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <span className="h-[3px] w-2.5 shrink-0 rounded-full" style={{ backgroundColor: c.color }} />
                 {c.label}
@@ -107,7 +107,7 @@ function TooltipEvolucao({
           );
         })}
       </div>
-      <div className="mt-1.5 flex items-center justify-between border-t border-border/50 pt-1.5 text-[11px]">
+      <div className="mt-1.5 flex items-center justify-between border-t border-border/50 pt-1.5 text-caption">
         <span className="font-medium text-muted-foreground">Total</span>
         <span className="font-display font-semibold tabular-nums text-foreground">{total}</span>
       </div>
@@ -460,7 +460,7 @@ export function TurnoverChart({ desligamentos, index = 0 }: TurnoverChartProps) 
                 {/* Legenda lateral no desktop; quebra para baixo em telas pequenas. */}
                 <ul className="flex flex-wrap gap-x-4 gap-y-1.5 md:w-[150px] md:flex-none md:flex-col md:flex-nowrap md:justify-center md:gap-x-0 md:gap-y-2">
                   {LEGENDA.map((item) => (
-                    <li key={item.label} className="flex items-center gap-2 text-[11px]">
+                    <li key={item.label} className="flex items-center gap-2 text-caption">
                       {item.tipo === 'total' ? (
                         <span className="relative inline-flex h-2.5 w-4 shrink-0 items-center">
                           <span
