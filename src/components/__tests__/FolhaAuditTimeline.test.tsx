@@ -54,7 +54,7 @@ describe('FolhaAuditTimeline', () => {
     const { useQuery } = await import('@tanstack/react-query');
     vi.mocked(useQuery).mockReturnValueOnce({ data: MOCK_LOGS, isLoading: false } as never);
     render(<FolhaAuditTimeline competencia="2026-07" />);
-    expect(screen.getByText('CALCULO')).toBeInTheDocument();
+    expect(screen.getByText('C00e1lculo')).toBeInTheDocument();
   });
 
   it('renders Sistema when colaborador is null', async () => {

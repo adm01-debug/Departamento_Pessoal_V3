@@ -240,89 +240,88 @@ export default function FolhaPagamentoPage() {
         title="Processamento de Folha"
         description={`Competência ${competencia}`}
         icon={<Banknote className="h-5 w-5 text-primary-foreground" />}
-        gradient="from-primary      >
+        gradient="from-primary to-primary-glow"
+      >
+        {/* Barra de acoes em largura total abaixo do titulo: como prop `actions`
+            ela era empurrada para fora da tela pelo `lg:shrink-0` do PageLayout. */}
         <div className="flex flex-wrap items-center gap-2 [&>button]:h-9">
-        <Select value={competencia} onValueChange={setCompetencia}>
-          <SelectTrigger className="w-[130px] rounded-xl" aria-label="Selecionar competência">
-            <SelectValue placeholder="Mês/Ano" />
-          </SelectTrigger>
-          <SelectContent>
-            {competencias.map((c) => (
-              <SelectItem key={c} value={c}>
-                {c}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => refetch()}
-          className="rounded-xl"
-          aria-label="Atualizar dados"
-        >
-          <RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          className="rounded-xl gap-1.5 font-body"
-          onClick={() => navigate('/importacao')}
-        >
-          <Upload className="h-4 w-4" />
-          <span className="hidden sm:inline">Importar Ponto</span>
-        </Button>
-        <CalculoFolhaWizard competencia={competencia} />
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={calcularFolhaServidor}
-          disabled={calcServidor || !empresaAtual?.id}
-          className="rounded-xl gap-1.5 font-body"
-        >
-          {calcServidor ? <Loader2 className="h-4 w-4 animate-spin" /> : <Shield className="h-4 w-4" />}
-          <span className="hidden sm:inline">Servidor</span>
-        </Button>
-        <RubricasDialog />
-        <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
-        <Simulador13Dialog />
-        <SimuladorWhatIf />
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={encerrarFolha.isPending || !podeEncerrarFolha(resumo?.status?.fechamento)}
-              className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
-            >
-              {encerrarFolha.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Lock className="h-4 w-4" />
-              )}
-              <span className="hidden sm:inline">Encerrar</span>
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Encerrar folha de {competencia}?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Total líquido: {formatCurrency(resumo?.liquido ?? 0)}. Após o encerramento, alterações exigem
-                reabertura com motivo e auditoria. A folha só fecha se não houver alertas críticos pendentes.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction onClick={() => encerrarFolha.mutate()}>Confirmar encerramento</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-        {resumo?.id && podeReabrirFolha(resumo.status?.fechamento) && (
-          <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
-        )}
-        {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
-        {resumo?.id && <CNABDialog folhaId={resumo.id} />}
-        {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
+          <Select value={competencia} onValueChange={setCompetencia}>
+            <SelectTrigger className="w-[130px] rounded-xl" aria-label="Selecionar competência">
+              <SelectValue placeholder="Mês/Ano" />
+            </SelectTrigger>
+            <SelectContent>
+              {competencias.map((c) => (
+                <SelectItem key={c} value={c}>
+                  {c}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            className="rounded-xl"
+            aria-label="Atualizar dados"
+          >
+            <RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="rounded-xl gap-1.5 font-body"
+            onClick={() => navigate('/importacao')}
+          >
+            <Upload className="h-4 w-4" />
+            <span className="hidden sm:inline">Importar Ponto</span>
+          </Button>
+          <CalculoFolhaWizard competencia={competencia} />
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={calcularFolhaServidor}
+            disabled={calcServidor || !empresaAtual?.id}
+            className="rounded-xl gap-1.5 font-body"
+          >
+            {calcServidor ? <Loader2 className="h-4 w-4 animate-spin" /> : <Shield className="h-4 w-4" />}
+            <span className="hidden sm:inline">Servidor</span>
+          </Button>
+          <RubricasDialog />
+          <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
+          <Simulador13Dialog />
+          <SimuladorWhatIf />
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={encerrarFolha.isPending || !podeEncerrarFolha(resumo?.status?.fechamento)}
+                className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
+              >
+                {encerrarFolha.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
+                <span className="hidden sm:inline">Encerrar</span>
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Encerrar folha de {competencia}?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Total líquido: {formatCurrency(resumo?.liquido ?? 0)}. Após o encerramento, alterações exigem
+                  reabertura com motivo e auditoria. A folha só fecha se não houver alertas críticos pendentes.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={() => encerrarFolha.mutate()}>Confirmar encerramento</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          {resumo?.id && podeReabrirFolha(resumo.status?.fechamento) && (
+            <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
+          )}
+          {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
+          {resumo?.id && <CNABDialog folhaId={resumo.id} />}
+          {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
         </div>
 
         <FolhaKPIs resumo={resumo} isLoading={isLoading} />
@@ -330,7 +329,7 @@ export default function FolhaPagamentoPage() {
         {!isLoading && <FolhaDashboard competencia={competencia} empresaId={empresaAtual?.id} resumo={resumo} />}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-6">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
 
             {!isLoading && resumo && (
