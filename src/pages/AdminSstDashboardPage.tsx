@@ -51,7 +51,7 @@ export default function AdminSstDashboardPage() {
 
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+          <CardTitle className="text-heading text-muted-foreground flex items-center gap-2">
             <Gauge className="h-4 w-4" />Conformidade ASO
           </CardTitle>
         </CardHeader>
@@ -119,7 +119,7 @@ function KpiCard({ title, value, icon: Icon, tone = 'default', suffix }: KpiCard
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+        <CardTitle className="text-heading text-muted-foreground flex items-center gap-2">
           <Icon className={`h-4 w-4 ${toneClass}`} />{title}
         </CardTitle>
       </CardHeader>

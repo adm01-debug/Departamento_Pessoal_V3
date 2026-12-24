@@ -229,7 +229,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Com geolocalização</CardTitle>
+              <CardTitle className="text-heading text-muted-foreground">Com geolocalização</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold">{kpis.comGeo}</p>

@@ -10,7 +10,7 @@ export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">Períodos Aquisitivos de Férias</CardTitle>
+        <CardTitle className="text-heading">Períodos Aquisitivos de Férias</CardTitle>
       </CardHeader>
       <CardContent>
         {isLoading ? (

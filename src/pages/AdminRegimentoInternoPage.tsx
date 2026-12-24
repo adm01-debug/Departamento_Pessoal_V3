@@ -367,7 +367,7 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-heading text-muted-foreground flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary" /> Assinaram
             </CardTitle>
           </CardHeader>
@@ -377,7 +377,7 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground">Adesão</CardTitle>
+            <CardTitle className="text-heading text-muted-foreground">Adesão</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             <div className="text-3xl font-bold">{dash?.adesao_pct ?? 0}%</div>

@@ -99,7 +99,7 @@ export function FolhaValidationAlerts({
     <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
       <CardHeader className="pb-3 border-b border-border/10 bg-muted/20">
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+          <CardTitle className="text-heading flex items-center gap-2.5 font-display">
             <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
               <Shield className="h-4 w-4 text-primary-foreground" />
             </div>

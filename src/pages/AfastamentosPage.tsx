@@ -322,7 +322,7 @@ export default function AfastamentosPage() {
             <TabsContent value="prorrogacoes" className="mt-0">
               <Card className="border border-border/50 shadow-xs rounded-xl overflow-hidden">
                 <CardHeader className="bg-muted/30 pb-4">
-                  <CardTitle className="text-lg font-display">Histórico de Prorrogações</CardTitle>
+                  <CardTitle className="text-heading font-display">Histórico de Prorrogações</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                   {loadProrr ? (
@@ -375,7 +375,7 @@ export default function AfastamentosPage() {
           <div className="space-y-6">
             <Card className="border border-border/50 shadow-xs rounded-xl">
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                <CardTitle className="text-heading flex items-center gap-2">
                   <Clock className="h-4 w-4 text-primary" />
                   Próximas Perícias / Eventos
                 </CardTitle>
@@ -419,7 +419,7 @@ export default function AfastamentosPage() {
 
             <Card className="border border-border/50 shadow-xs rounded-xl bg-card">
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                <CardTitle className="text-heading uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                   <TrendingUp className="h-3.5 w-3.5 text-primary" />
                   Volume Mensal
                 </CardTitle>

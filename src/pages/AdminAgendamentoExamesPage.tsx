@@ -257,7 +257,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Agendados</CardTitle>
+              <CardTitle className="text-heading text-muted-foreground">Agendados</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold text-primary">{kpis.agendados}</p>
@@ -273,7 +273,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Realizados</CardTitle>
+              <CardTitle className="text-heading text-muted-foreground">Realizados</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold text-success">{kpis.realizados}</p>

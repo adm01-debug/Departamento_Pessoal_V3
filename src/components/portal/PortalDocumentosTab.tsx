@@ -311,7 +311,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       {/* Documentos Recentes */}
       <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
         <CardHeader className="bg-muted/30 border-b border-border/20 py-4 px-6">
-          <CardTitle className="text-sm font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <FileText className="h-4 w-4 text-primary" />
             Meus Arquivos Recentes
           </CardTitle>

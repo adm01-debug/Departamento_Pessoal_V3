@@ -181,7 +181,7 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-heading text-muted-foreground flex items-center gap-2">
               <Clock className="h-4 w-4" />
               Aguardando RH
             </CardTitle>
@@ -203,7 +203,7 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-heading text-muted-foreground flex items-center gap-2">
               <ShieldCheck className="h-4 w-4" />
               Validados
             </CardTitle>

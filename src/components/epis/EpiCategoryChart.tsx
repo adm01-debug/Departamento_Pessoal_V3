@@ -47,7 +47,7 @@ export function EpiCategoryChart({ epis }: CategoryChartProps) {
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-display">Cobertura por Categoria</CardTitle>
+        <CardTitle className="text-heading font-display">Cobertura por Categoria</CardTitle>
       </CardHeader>
       <CardContent>
         <TooltipProvider>

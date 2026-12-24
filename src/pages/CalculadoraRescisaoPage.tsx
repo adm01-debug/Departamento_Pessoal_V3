@@ -476,7 +476,7 @@ export default function CalculadoraRescisaoPage() {
           {/* Form */}
           <Card className="border-border/30 rounded-2xl shadow-elevated">
             <CardHeader>
-              <CardTitle className="text-base font-display">Dados da Rescisão</CardTitle>
+              <CardTitle className="text-heading font-display">Dados da Rescisão</CardTitle>
               <CardDescription className="font-body text-xs">
                 Preencha os dados para calcular as verbas rescisórias
               </CardDescription>
@@ -859,7 +859,7 @@ export default function CalculadoraRescisaoPage() {
         {/* Histórico — a contraparte de leitura do botão "Salvar". */}
         <Card className="mt-6 border-border/30 rounded-2xl">
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-base font-display">
+            <CardTitle className="text-heading flex items-center gap-2 font-display">
               <History className="h-4 w-4 text-primary" />
               Últimos cálculos salvos
             </CardTitle>

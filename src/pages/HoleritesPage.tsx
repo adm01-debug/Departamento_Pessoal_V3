@@ -134,7 +134,7 @@ export default function HoleritesPage() {
           {/* Filters Sidebar */}
           <Card className="lg:col-span-1 border-border/40 shadow-xs h-fit">
             <CardHeader className="pb-3 border-b border-border/5">
-              <CardTitle className="text-sm font-display flex items-center gap-2">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <Filter className="w-4 h-4 text-primary" /> Filtros
               </CardTitle>
             </CardHeader>

@@ -119,7 +119,7 @@ export function MetricasFolhaDashboard() {
 
       <Card className="md:col-span-2">
         <CardHeader>
-          <CardTitle className="text-sm">Eventos de folha por ação</CardTitle>
+          <CardTitle className="text-heading">Eventos de folha por ação</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           {Object.entries(data.folha_audit.by_acao).length === 0 && (
@@ -157,7 +157,7 @@ function Kpi({ title, value, icon, hint }: { title: string; value: number; icon:
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-xs font-medium text-muted-foreground">{title}</CardTitle>
+        <CardTitle className="text-heading text-muted-foreground">{title}</CardTitle>
         {icon}
       </CardHeader>
       <CardContent>

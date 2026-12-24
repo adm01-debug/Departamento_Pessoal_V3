@@ -159,7 +159,7 @@ export function SSTIncidentesTab() {
 
       <Card className="rounded-2xl border-border/30 overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
+          <CardTitle className="text-heading font-display">Histórico de Ocorrências</CardTitle>
           <Button size="sm" variant="ghost" className="text-xs h-8" onClick={exportarOcorrencias}>
             Exportar CSV
           </Button>

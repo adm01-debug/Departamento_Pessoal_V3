@@ -43,7 +43,7 @@ export function MedidasTimeline({ medidas, onMarcarCiencia }: MedidasTimelinePro
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl mb-6">
       <CardHeader className="pb-3">
-        <CardTitle className="text-base font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <Clock className="h-4 w-4 text-muted-foreground" />
           Linha do Tempo — Últimas Ocorrências
         </CardTitle>

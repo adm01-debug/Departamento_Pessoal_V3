@@ -382,7 +382,7 @@ export default function DashboardExecutivoPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Admissões vs Desligamentos</CardTitle>
+                    <CardTitle className="text-heading font-display">Admissões vs Desligamentos</CardTitle>
                   </CardHeader>
                   <CardContent>
                     {isLoading ? (
@@ -423,7 +423,7 @@ export default function DashboardExecutivoPage() {
 
                 <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Turnover Mensal (%)</CardTitle>
+                    <CardTitle className="text-heading font-display">Turnover Mensal (%)</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -463,7 +463,7 @@ export default function DashboardExecutivoPage() {
             <TabsContent value="custos">
               <Card className="border border-border/30 rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display">Evolução de Custos com Pessoal</CardTitle>
+                  <CardTitle className="text-heading font-display">Evolução de Custos com Pessoal</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ResponsiveContainer width="100%" height={350}>
@@ -533,7 +533,7 @@ export default function DashboardExecutivoPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Distribuição por Departamento</CardTitle>
+                    <CardTitle className="text-heading font-display">Distribuição por Departamento</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -559,7 +559,7 @@ export default function DashboardExecutivoPage() {
 
                 <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Headcount por Departamento</CardTitle>
+                    <CardTitle className="text-heading font-display">Headcount por Departamento</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -587,7 +587,7 @@ export default function DashboardExecutivoPage() {
                 {/* Personnel Cost Projection */}
                 <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-primary" /> Projeção de Fluxo de Caixa (Pessoal)
                     </CardTitle>
                   </CardHeader>
@@ -639,7 +639,7 @@ export default function DashboardExecutivoPage() {
                 {/* Budget vs Actual */}
                 <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <Landmark className="h-4 w-4 text-warning" /> Aderência Orçamentária por Depto.
                     </CardTitle>
                   </CardHeader>
@@ -793,7 +793,7 @@ export default function DashboardExecutivoPage() {
                 </Card>
                 <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Ações Rápidas</CardTitle>
+                    <CardTitle className="text-heading font-display">Ações Rápidas</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2">
                     <Button

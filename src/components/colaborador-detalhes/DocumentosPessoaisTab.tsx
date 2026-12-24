@@ -170,7 +170,7 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Documentos Pessoais</CardTitle>
+        <CardTitle className="text-heading">Documentos Pessoais</CardTitle>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button size="sm">

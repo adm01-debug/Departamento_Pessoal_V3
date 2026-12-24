@@ -94,7 +94,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
   return (
     <Card className="border-primary/20 shadow-lg shadow-primary/5 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-primary/5 h-full">
       <CardHeader className="border-b border-primary/10 bg-primary/5 py-4">
-        <CardTitle className="text-xs font-display font-bold flex items-center justify-between text-primary uppercase tracking-widest">
+        <CardTitle className="text-heading font-display flex items-center justify-between text-primary uppercase tracking-widest">
           <div className="flex items-center gap-2">
             <BrainCircuit className="h-4 w-4" /> Insights IA & Analytics
           </div>

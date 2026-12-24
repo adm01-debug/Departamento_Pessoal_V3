@@ -198,11 +198,11 @@ export default function DesignSystemPage() {
             <CardContent><p className="text-sm text-muted-foreground font-body">Sombra elevada com hover float.</p></CardContent>
           </Card>
           <Card variant="glass">
-            <CardHeader><CardTitle className="text-base">Glass</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="text-heading">Glass</CardTitle></CardHeader>
             <CardContent><p className="text-sm text-muted-foreground font-body">Glassmorphism com blur.</p></CardContent>
           </Card>
           <Card variant="flat">
-            <CardHeader><CardTitle className="text-base">Flat</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="text-heading">Flat</CardTitle></CardHeader>
             <CardContent><p className="text-sm text-muted-foreground font-body">Sem sombra, borda sutil.</p></CardContent>
           </Card>
           <Card variant="interactive">
@@ -210,7 +210,7 @@ export default function DesignSystemPage() {
             <CardContent><p className="text-sm text-muted-foreground font-body">Hover com lift e glow.</p></CardContent>
           </Card>
           <Card variant="gradient" gradient="from-primary to-primary-glow">
-            <CardHeader className="relative"><CardTitle className="text-base">Gradient</CardTitle></CardHeader>
+            <CardHeader className="relative"><CardTitle className="text-heading">Gradient</CardTitle></CardHeader>
             <CardContent className="relative"><p className="text-sm text-muted-foreground font-body">Top border com gradiente.</p></CardContent>
           </Card>
         </div>

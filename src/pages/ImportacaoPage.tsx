@@ -108,7 +108,7 @@ export default function ImportacaoPage() {
 
             <Card className="border-border/30 rounded-2xl">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-display">Colunas Reconhecidas</CardTitle>
+                <CardTitle className="text-heading font-display">Colunas Reconhecidas</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-1.5">

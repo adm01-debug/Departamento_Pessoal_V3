@@ -44,7 +44,7 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Anotações</CardTitle>
+        <CardTitle className="text-heading">Anotações</CardTitle>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button size="sm">

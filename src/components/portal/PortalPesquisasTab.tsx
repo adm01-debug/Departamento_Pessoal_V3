@@ -87,7 +87,7 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
               <Card key={pesquisa.id} className="rounded-2xl border-border/30 shadow-elevated">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="font-display text-base">{pesquisa.titulo}</CardTitle>
+                    <CardTitle className="text-heading font-display">{pesquisa.titulo}</CardTitle>
                     <Badge variant="outline" className={cn('shrink-0', tema.tag)}>
                       {tema.rotulo}
                     </Badge>

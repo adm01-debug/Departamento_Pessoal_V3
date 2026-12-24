@@ -168,7 +168,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
     return (
       <Card className="border border-border/30">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm">Integrações</CardTitle>
+          <CardTitle className="text-heading">Integrações</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-xs text-muted-foreground">
@@ -224,7 +224,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
   return (
     <Card className="border border-border/30">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center justify-between gap-2 text-sm">
+        <CardTitle className="text-heading flex items-center justify-between gap-2">
           <span>Integrações</span>
           <Button
             size="sm"

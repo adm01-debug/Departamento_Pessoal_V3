@@ -209,7 +209,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
 
       <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
         <CardHeader className="bg-muted/30 pb-4 flex flex-row items-center justify-between">
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Calendar className="h-5 w-5 text-primary" />
             Períodos Aquisitivos
           </CardTitle>

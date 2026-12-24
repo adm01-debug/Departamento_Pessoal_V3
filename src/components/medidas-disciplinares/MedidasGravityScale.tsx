@@ -22,7 +22,7 @@ export function MedidasGravityScale({ medidas }: GravityScaleProps) {
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl mb-6">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <Scale className="h-4 w-4 text-muted-foreground" />
           Distribuição por Gravidade
         </CardTitle>

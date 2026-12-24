@@ -78,7 +78,7 @@ export function CalendarioFerias() {
     <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
       <CardHeader className="bg-muted/30 pb-4 border-b border-border/40">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <CalendarIcon className="h-5 w-5 text-primary" />
             Calendário de Férias
           </CardTitle>

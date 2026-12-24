@@ -109,7 +109,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
               nativa do Tailwind (`text-sm`/`text-base`/`text-2xl`...) é
               reconhecida pelo `tailwind-merge` e substitui corretamente
               (mesmo mecanismo já documentado em outros pontos do arquivo). */}
-          <CardTitle className="flex items-center gap-2.5 text-base">
+          <CardTitle className="text-heading flex items-center gap-2.5">
             <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
               <TrendingUp className="h-4 w-4" />
             </div>

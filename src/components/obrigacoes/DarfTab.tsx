@@ -41,7 +41,7 @@ export function DarfTab({ totalIrrf, situacao = 'sem_folha', competencia, isLoad
     <div className="space-y-4">
       <Card className="rounded-2xl border-border/30">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Shield className="h-4 w-4 text-warning" />
             DARF — Documento de Arrecadação de Receitas Federais
           </CardTitle>

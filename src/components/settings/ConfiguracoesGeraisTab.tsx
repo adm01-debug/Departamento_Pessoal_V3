@@ -140,7 +140,7 @@ export function ConfiguracoesGeraisTab() {
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
-          <CardTitle className="font-display flex items-center gap-2 text-xl">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Moon className="h-5 w-5 text-primary" /> Adicional Noturno
           </CardTitle>
           <CardDescription className="font-body text-sm mt-1">
@@ -199,7 +199,7 @@ export function ConfiguracoesGeraisTab() {
         <CardHeader className="pb-4 px-6 pt-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <CardTitle className="font-display flex items-center gap-2 text-xl">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <Database className="h-5 w-5 text-primary" /> Parâmetros de Backend
               </CardTitle>
               <CardDescription className="font-body text-sm mt-1">

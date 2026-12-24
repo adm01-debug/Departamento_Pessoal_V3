@@ -250,7 +250,7 @@ export default function AdminDiagnosticoMigracaoPage() {
         {/* Health monitor persistente */}
         <Card className="mb-6">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center gap-2">
+            <CardTitle className="text-heading flex items-center gap-2">
               <Activity className="h-4 w-4" /> Monitor de saúde contínuo (últimas {health.samples.length}/20 amostras)
             </CardTitle>
           </CardHeader>
@@ -298,7 +298,7 @@ export default function AdminDiagnosticoMigracaoPage() {
           {(['infra', 'tabelas', 'edge', 'cron', 'storage'] as const).map((cat) => (
             <Card key={cat}>
               <CardHeader>
-                <CardTitle className="capitalize text-base">{cat}</CardTitle>
+                <CardTitle className="text-heading capitalize">{cat}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 {grouped[cat].map((c) => (
@@ -322,7 +322,7 @@ export default function AdminDiagnosticoMigracaoPage() {
           {/* Circuit breakers */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Circuit breakers</CardTitle>
+              <CardTitle className="text-heading">Circuit breakers</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {(['resend', 'generic'] as const).map((k) => {

@@ -463,7 +463,7 @@ export default function GovernancaDadosPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">
+              <CardTitle className="text-heading">
                 Inventário de dados pessoais
                 {!catalogo.isLoading && !catalogo.isError && (
                   <span className="ml-2 text-sm font-normal text-muted-foreground">
@@ -574,7 +574,7 @@ export default function GovernancaDadosPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Tabelas auditadas</CardTitle>
+              <CardTitle className="text-heading">Tabelas auditadas</CardTitle>
             </CardHeader>
             <CardContent>
               {auditoria.isLoading ? (

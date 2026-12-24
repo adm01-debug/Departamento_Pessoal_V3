@@ -230,7 +230,7 @@ export default function ContabilidadePage() {
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <History className="h-4 w-4 text-primary" /> Diário de Lançamentos
                     </CardTitle>
                     <CardDescription>Visualização em tempo real das partidas dobradas</CardDescription>
@@ -311,7 +311,7 @@ export default function ContabilidadePage() {
             <TabsContent value="plano">
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <TableIcon className="h-4 w-4 text-primary" /> Estrutura do Plano de Contas
                   </CardTitle>
                   <CardDescription>Capa contábil integrada ao DP</CardDescription>
@@ -344,7 +344,7 @@ export default function ContabilidadePage() {
             <TabsContent value="provisoes">
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     Provisões de 13º e Férias
                   </CardTitle>
                   <CardDescription>

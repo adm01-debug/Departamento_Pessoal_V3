@@ -416,7 +416,7 @@ export default function MedidasAnalyticsPage() {
         {/* Ranking por colaborador */}
         <Card className="border border-border/30 rounded-2xl mb-4">
           <CardHeader className="flex flex-row items-center justify-between gap-2">
-            <CardTitle className="text-sm font-display">Reincidência por colaborador</CardTitle>
+            <CardTitle className="text-heading font-display">Reincidência por colaborador</CardTitle>
             {verNomes && porColaborador.length > 0 && (
               <Badge variant="outline" className="text-[10px]">
                 {porColaborador.length} colaboradores
@@ -494,7 +494,7 @@ export default function MedidasAnalyticsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Medidas aplicadas por setor</CardTitle>
+              <CardTitle className="text-heading font-display">Medidas aplicadas por setor</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -525,7 +525,7 @@ export default function MedidasAnalyticsPage() {
 
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Medidas aplicadas por gestor</CardTitle>
+              <CardTitle className="text-heading font-display">Medidas aplicadas por gestor</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -558,7 +558,7 @@ export default function MedidasAnalyticsPage() {
         {/* Heatmap mensal */}
         <Card className="border border-border/30 rounded-2xl">
           <CardHeader>
-            <CardTitle className="text-sm font-display">Heatmap mensal por tipo de medida</CardTitle>
+            <CardTitle className="text-heading font-display">Heatmap mensal por tipo de medida</CardTitle>
           </CardHeader>
           <CardContent>
             {isLoading ? (
