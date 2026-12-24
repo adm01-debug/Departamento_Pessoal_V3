@@ -95,7 +95,7 @@ function TipoVinculoCardShell({
         </div>
         <div>
           <CardTitle className="text-sm font-display">Tipo de Vínculo</CardTitle>
-          <p className="text-[11px] text-muted-foreground">Distribuição por regime de contratação</p>
+          <p className="text-caption text-muted-foreground">Distribuição por regime de contratação</p>
         </div>
       </CardHeader>
       {children}
@@ -165,7 +165,7 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
                 delay: movimentoReduzido ? 0 : atrasoLegenda(i),
                 ease: VINCULO_LEGENDA.curva,
               }}
-              className="flex items-center gap-1.5 py-1.5 text-[11px] first:pt-0 last:pb-0"
+              className="flex items-center gap-1.5 py-1.5 text-caption first:pt-0 last:pb-0"
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
