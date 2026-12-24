@@ -62,7 +62,7 @@ import { ProximaAcaoCell } from './ProximaAcaoCell';
 
 export type GestaoVisualizacao = 'tabela' | 'cards';
 
-const HEAD_CLASS = 'text-[10px] font-display font-semibold uppercase tracking-wider text-muted-foreground';
+const HEAD_CLASS = 'text-overline text-muted-foreground';
 
 /** Pills de etapa (filtro rápido) — ordem real do fluxo. */
 const ETAPA_PILULAS: readonly { value: string; label: string }[] = [
@@ -106,7 +106,7 @@ function ColaboradorAvatar({ nome, className }: { nome?: string | null; classNam
   return (
     <div
       className={cn(
-        'grid h-8 w-8 shrink-0 place-items-center rounded-full bg-destructive-vivid/10 text-[11px] font-medium text-destructive-vivid',
+        'grid h-8 w-8 shrink-0 place-items-center rounded-full bg-destructive-vivid/10 text-caption font-medium text-destructive-vivid',
         className
       )}
     >
@@ -215,7 +215,7 @@ function EtapaPills({
               {p.label}
               <span
                 className={cn(
-                  'rounded-full px-1.5 text-[10px] tabular-nums',
+                  'rounded-full px-1.5 text-body text-numeric tabular-nums',
                   selecionada ? 'bg-primary/20' : 'bg-muted/60'
                 )}
               >
@@ -375,7 +375,7 @@ function TabelaDesligamentos({
                 </TableCell>
                 <TableCell className="py-2.5">
                   <p className="text-xs text-foreground">{d.colaborador?.cargo || '—'}</p>
-                  <p className="text-[11px] text-muted-foreground">{d.colaborador?.departamento || '—'}</p>
+                  <p className="text-caption text-muted-foreground">{d.colaborador?.departamento || '—'}</p>
                 </TableCell>
                 <TableCell className="py-2.5 text-xs tabular-nums text-muted-foreground">
                   {data ? data.toLocaleDateString('pt-BR') : '—'}
@@ -469,7 +469,7 @@ function CardsDesligamentos({ itens, hojeMs, ...acoes }: { itens: DesligamentoLi
                     <p className="truncate text-sm font-body font-medium text-foreground">
                       {d.colaborador?.nome_completo || '—'}
                     </p>
-                    <p className="truncate text-[11px] text-muted-foreground">{d.colaborador?.cargo || '—'}</p>
+                    <p className="truncate text-caption text-muted-foreground">{d.colaborador?.cargo || '—'}</p>
                   </div>
                 </div>
                 <div onClick={(e) => e.stopPropagation()}>
@@ -488,7 +488,7 @@ function CardsDesligamentos({ itens, hojeMs, ...acoes }: { itens: DesligamentoLi
                   <p className="text-sm font-body font-medium tabular-nums text-foreground">
                     {d.valor_liquido ? formatCurrencyBRL(d.valor_liquido) : '—'}
                   </p>
-                  <p className="text-[11px] tabular-nums text-muted-foreground">
+                  <p className="text-body text-numeric tabular-nums text-muted-foreground">
                     {data ? data.toLocaleDateString('pt-BR') : '—'}
                   </p>
                 </div>
