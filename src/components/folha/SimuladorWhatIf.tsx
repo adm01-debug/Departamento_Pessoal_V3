@@ -243,7 +243,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                     <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
                       Custo Total Mensal (Aprox.)
                     </p>
-                    <p className="text-3xl font-display font-bold text-primary">
+                    <p className="text-data text-primary">
                       {formatCurrency(resultado.custoTotal)}
                     </p>
                     <p className="text-xs text-primary/70 mt-1 font-medium">
