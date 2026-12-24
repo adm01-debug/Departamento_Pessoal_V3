@@ -45,7 +45,7 @@ export function ColaboradorFilters({
         </div>
         <div className="flex gap-2 flex-wrap md:flex-nowrap">
           <Select onValueChange={onStatusChange} value={currentFilters.status}>
-            <SelectTrigger className="w-[140px] rounded-xl border-border">
+            <SelectTrigger className="w-full md:w-[140px] rounded-xl border-border">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -59,7 +59,7 @@ export function ColaboradorFilters({
           </Select>
 
           <Select onValueChange={onDeptoChange} value={currentFilters.departamento}>
-            <SelectTrigger className="w-[180px] rounded-xl border-border">
+            <SelectTrigger className="w-full md:w-[180px] rounded-xl border-border">
               <SelectValue placeholder="Departamento" />
             </SelectTrigger>
             <SelectContent>
@@ -73,7 +73,7 @@ export function ColaboradorFilters({
           </Select>
 
           <Select onValueChange={onCargoChange} value={currentFilters.cargo}>
-            <SelectTrigger className="w-[180px] rounded-xl border-border">
+            <SelectTrigger className="w-full md:w-[180px] rounded-xl border-border">
               <SelectValue placeholder="Cargo" />
             </SelectTrigger>
             <SelectContent>
