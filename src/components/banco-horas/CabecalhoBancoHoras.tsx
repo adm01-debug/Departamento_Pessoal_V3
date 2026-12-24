@@ -43,8 +43,8 @@ import type { ReactNode } from 'react';
  * dona do recorte (período + filtros) e da exportação.
  *
  * ── A LINGUAGEM DA FAIXA (os três controles) ───────────────────────────────
- * Mesma altura (34 px de classe), mesmo raio (`rounded-[10px]`), mesmo `gap`
- * (8 px) e a mesma tipografia (`text-[12px] font-medium`), para a linha ler
+ * Mesma altura (`h-9`), mesmo raio (`rounded-lg`), mesmo `gap`
+ * (8 px) e a mesma tipografia (`text-control`, 12 px), para a linha ler
  * como um bloco só:
  *
  *   [período]        Select do DS (`ui/select.tsx`) — fundo escuro, borda
