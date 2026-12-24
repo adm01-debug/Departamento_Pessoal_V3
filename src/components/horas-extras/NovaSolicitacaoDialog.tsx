@@ -203,7 +203,7 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
                 value={rascunho.horas_solicitadas}
                 onChange={(e) => setRascunho((r) => ({ ...r, horas_solicitadas: e.target.value }))}
               />
-              <p id="he-horas-ajuda" className="text-[11px] text-muted-foreground" aria-live="polite">
+              <p id="he-horas-ajuda" className="text-caption text-muted-foreground" aria-live="polite">
                 {erroHoras ??
                   (horas > 0 ? `Equivale a ${formatarHoras(horas)}` : 'Passo de meia hora (ex.: 2.5 = 2h30)')}
               </p>
