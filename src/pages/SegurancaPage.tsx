@@ -175,7 +175,7 @@ export default function SegurancaPage() {
                     </div>
                     <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
                   </div>
-                  <div className="text-3xl font-bold font-display">{stat.value}</div>
+                  <div className="text-data">{stat.value}</div>
                 </CardContent>
               </Card>
             </motion.div>
