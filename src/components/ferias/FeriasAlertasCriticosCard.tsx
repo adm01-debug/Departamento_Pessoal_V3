@@ -75,9 +75,20 @@ export function FeriasAlertasCriticosCard() {
           </p>
         ) : (
           <>
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-3">
-                <div className="flex items-center gap-2 text-destructive">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {/* Vermelho só quando existe caso em dobra: com zero o cartão fica neutro. */}
+              <div
+                className={
+                  resumo.emDobra > 0
+                    ? 'rounded-lg border border-destructive/40 bg-destructive/5 p-3'
+                    : 'rounded-lg border border-border bg-card p-3'
+                }
+              >
+                <div
+                  className={
+                    resumo.emDobra > 0 ? 'flex items-center gap-2 text-destructive' : 'flex items-center gap-2 text-muted-foreground'
+                  }
+                >
                   <AlertTriangle className="w-4 h-4" aria-hidden />
                   <span className="text-xs font-medium">Em dobra</span>
                 </div>
