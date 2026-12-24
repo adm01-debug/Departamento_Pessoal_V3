@@ -502,7 +502,7 @@ export default function CanalContabilidadePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {contatos.map((c) => (
                 <Card key={c.id}>
-                  <CardContent className="pt-4">
+                  <CardContent className="p-4">
                     <div className="flex justify-between items-start">
                       <div>
                         <p className="font-medium">{c.nome}</p>

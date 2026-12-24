@@ -91,7 +91,7 @@ function EstruturaCardShell({
     >
       {/* Ícone sólido, arredondado (era `rounded-lg`, mais quadrado) + fora do
           CardTitle, ao lado do bloco título+subtítulo. */}
-      <CardHeader className="p-3 pb-2 flex flex-row items-start gap-2">
+      <CardHeader className="p-4 pb-2 flex flex-row items-start gap-2">
         <div className="h-8 w-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shrink-0">
           <Building2 className="h-4 w-4" />
         </div>
@@ -115,7 +115,7 @@ export function MapaEstruturaCard({ dados, isLoading, slotCascata }: MapaEstrutu
   if (!entradaConcluida || isLoading || !dados) {
     return (
       <EstruturaCardShell slotCascata={slotCascata} aoConcluirEntrada={aoConcluirEntrada}>
-        <CardContent className="p-3 pt-2 flex-1 grid grid-cols-5 gap-2.5">
+        <CardContent className="p-4 pt-2 flex-1 grid grid-cols-5 gap-2.5">
           {/* Mesma casca das 5 estatísticas (borda, padding, badge do ícone,
               altura do número, rótulo e tarja), sem valor e sem animação. */}
           {Array.from({ length: 5 }).map((_, i) => (
@@ -149,7 +149,7 @@ export function MapaEstruturaCard({ dados, isLoading, slotCascata }: MapaEstrutu
   // → montagem = início da cascata, do zero.
   return (
     <EstruturaCardShell slotCascata={slotCascata} aoConcluirEntrada={aoConcluirEntrada}>
-      <CardContent className="p-3 pt-2 flex-1 grid grid-cols-5 gap-2.5">
+      <CardContent className="p-4 pt-2 flex-1 grid grid-cols-5 gap-2.5">
         {estatisticas.map((item, i) => (
           <motion.div
             key={item.label}

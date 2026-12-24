@@ -54,8 +54,10 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
 
 
 
+
     <div className="grid grid-cols-2 lg:grid-cols-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)] gap-3 mb-6">
       {items.map(({ label, value, icon: Icon, gradient, span }, i) => (
+
 
 
 
@@ -64,6 +66,7 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
+
 
 
 
@@ -81,6 +84,7 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
                 <p className="text-lg font-bold font-display whitespace-nowrap tabular-nums">{value}</p>
 
                 <p className="text-caption text-muted-foreground font-body">{label}</p>
+
 
 
               </div>

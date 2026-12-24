@@ -11,7 +11,9 @@ export default function NotFoundPage() {
       <div className="min-h-[80vh] flex flex-col items-center justify-center">
         <AlertTriangle className="h-16 w-16 text-muted-foreground mb-4" />
 
+
         <h1 className="text-6xl font-bold text-muted-foreground/30">404</h1>
+
 
         <h2 className="text-2xl font-bold mt-4">Página não encontrada</h2>
         <p className="text-muted-foreground mt-2 text-center max-w-md">

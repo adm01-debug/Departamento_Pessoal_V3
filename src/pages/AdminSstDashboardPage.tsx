@@ -65,7 +65,9 @@ export default function AdminSstDashboardPage() {
       <header>
 
 
+
         <h1 className="text-data tracking-tight">Dashboard SST</h1>
+
 
 
         <p className="text-muted-foreground mt-1">
@@ -84,7 +86,9 @@ export default function AdminSstDashboardPage() {
           <div className="flex items-baseline gap-3">
 
 
+
             <span className="text-data">{conformidade}%</span>
+
 
 
             <span className="text-sm text-muted-foreground">
@@ -184,7 +188,9 @@ function KpiCard({ title, value, icon: Icon, tone = 'default', suffix }: KpiCard
       <CardContent>
 
 
+
         <div className={`text-data ${toneClass}`}>
+
 
 
           {value}

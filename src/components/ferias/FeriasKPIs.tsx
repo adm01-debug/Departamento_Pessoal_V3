@@ -77,8 +77,10 @@ export function FeriasKPIs({ stats }: { stats: FeriasStats }) {
           >
             <Tooltip>
               <TooltipTrigger asChild>
+
                 <Card className="group border shadow-xs rounded-2xl hover:shadow-md hover:border-primary/20 transition-all duration-300 cursor-default overflow-hidden">
                   <CardContent className="p-5 flex flex-col items-center text-center gap-3">
+
                     <div
                       className={cn('p-3 rounded-2xl transition-transform duration-300 group-hover:scale-110', bgColor)}
                     >
@@ -99,7 +101,9 @@ export function FeriasKPIs({ stats }: { stats: FeriasStats }) {
 
 
 
+
               <TooltipContent side="bottom" className="bg-popover/95 backdrop-blur-xs border-border">
+
 
 
 

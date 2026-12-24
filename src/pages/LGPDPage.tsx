@@ -354,7 +354,7 @@ export default function LGPDPage() {
             >
               <Card className="rounded-2xl overflow-hidden">
                 <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
-                <CardContent className="p-3 flex items-center gap-3">
+                <CardContent className="flex items-center gap-3">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
                     <Icon className="h-4 w-4 text-primary-foreground" />
                   </div>

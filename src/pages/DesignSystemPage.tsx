@@ -176,9 +176,11 @@ export default function DesignSystemPage() {
 
 
 
+
             <div className="border-t border-border pt-4 space-y-2">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
                 Body — Plus Jakarta Sans
+
 
 
 
@@ -353,10 +355,12 @@ export default function DesignSystemPage() {
 
 
 
+
           ].map((a) => (
             <div
               key={a.name}
               className="h-24 rounded-2xl bg-card border border-border flex items-center justify-center"
+
 
 
 
