@@ -244,11 +244,13 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                   <div>
                     <p className="text-sm font-bold text-foreground">Tudo em conformidade!</p>
                     <p className="text-[10px] text-muted-foreground">
+                    <p className="text-sm font-bold text-success-foreground">Tudo em conformidade!</p>
+                    <p className="text-caption text-muted-foreground">
                       {resolvedIds.length} inconsistência(s) tratada(s) ou ocultada(s) nesta tela.
                     </p>
                   </div>
                 </div>
-                <Button variant="ghost" size="sm" className="text-[10px]" onClick={() => setResolvedIds(tratadosIds)}>
+                <Button variant="ghost" size="sm" className="text-control" onClick={() => setResolvedIds(tratadosIds)}>
                   Mostrar ocultas
                 </Button>
               </CardContent>
@@ -267,6 +269,10 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
           Insights de Inteligência: {inconsistencies.length} Conflitos Identificados
         </CardTitle>
         <Badge variant="outline" className="text-[10px] bg-warning/20 border-warning/30 text-foreground animate-pulse">
+        <Badge
+          variant="outline"
+          className="text-caption bg-warning/20 border-warning/30 text-warning-foreground animate-pulse"
+        >
           Resolução Assistida Ativa
         </Badge>
       </CardHeader>
@@ -304,11 +310,11 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                       <p className="text-xs font-bold truncate group-hover:text-primary transition-colors">
                         {inc.colaborador}
                       </p>
-                      <span className="text-[9px] text-muted-foreground font-mono bg-muted/50 px-1 rounded">
+                      <span className="text-caption text-muted-foreground font-mono bg-muted/50 px-1 rounded">
                         {inc.data}
                       </span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
+                    <p className="text-caption text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
                   </div>
                 </div>
 
@@ -318,6 +324,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                       size="sm"
                       variant="secondary"
                       className="text-[9px] px-2 gap-1 rounded-lg"
+                      className="h-7 text-caption px-2 gap-1 rounded-lg"
                       disabled={busyId === inc.id}
                       onClick={() => cobrarJustificativa(inc)}
                     >
@@ -329,6 +336,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                       size="sm"
                       variant="outline"
                       className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-foreground"
+                      className="h-7 text-caption px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
                       disabled={busyId === inc.id}
                       onClick={() => aprovarExcecao(inc)}
                     >
@@ -355,13 +363,14 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               layout
               className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-muted/5"
             >
-              <p className="text-[11px] text-muted-foreground font-bold mb-1">
+              <p className="text-caption text-muted-foreground font-bold mb-1">
                 + {inconsistencies.length - 6} CONFLITOS
               </p>
               <Button
                 variant="link"
                 size="sm"
                 className="text-[10px] p-0 hovre:no-underline"
+                className="h-6 text-caption p-0 hovre:no-underline"
                 onClick={() => setShowAll(true)}
               >
                 Ver lista completa
