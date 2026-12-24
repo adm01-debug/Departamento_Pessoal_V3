@@ -176,7 +176,7 @@ export default function HoleritesPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
               >
-                <Card className="border border-border rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all">
+                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all">
                   <div className={cn('h-1 bg-gradient-to-r', kpi.gradient)} />
                   <CardContent className="p-5">
                     <p className="text-xs text-muted-foreground font-medium mb-1">{kpi.label}</p>
@@ -192,7 +192,7 @@ export default function HoleritesPage() {
           <DescontosDisciplinaresPendentesCard empresaId={empresaAtualId} competencia={mesFiltro} />
 
           {/* Holerites List */}
-          <Card className="border border-border rounded-2xl overflow-hidden shadow-elevated bg-card">
+          <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated bg-card">
             <CardContent className="p-0">
               {isLoading ? (
                 <div className="flex flex-col items-center justify-center py-20 gap-4">
@@ -222,7 +222,7 @@ export default function HoleritesPage() {
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
-                      <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border">
+                      <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border/10">
                         <TableHead className="font-display font-bold h-12">Colaborador</TableHead>
                         <TableHead className="font-display font-bold h-12 text-right">Proventos</TableHead>
                         <TableHead className="font-display font-bold h-12 text-right">Descontos</TableHead>
@@ -240,7 +240,7 @@ export default function HoleritesPage() {
                               initial={{ opacity: 0 }}
                               animate={{ opacity: 1 }}
                               transition={{ delay: i * 0.03 }}
-                              className="hover:bg-primary/5 transition-colors border-b border-border group"
+                              className="hover:bg-primary/5 transition-colors border-b border-border/5 group"
                             >
                               <TableCell>
                                 <div className="flex flex-col">
