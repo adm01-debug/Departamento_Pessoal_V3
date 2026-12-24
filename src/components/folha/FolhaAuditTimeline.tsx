@@ -72,21 +72,25 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between">
+
                       <Badge variant="outline" className="text-[9px] h-4 bg-background uppercase font-bold">
                         {ROTULO_EVENTO[log.tipo_evento as AuditoriaEvento] ?? log.tipo_evento}
                       </Badge>
                       <span className="text-[10px] text-muted-foreground flex items-center gap-1 shrink-0 whitespace-nowrap">
+
                         <Calendar className="h-3 w-3" />{' '}
                         {format(new Date(log.created_at), 'dd/MM HH:mm', { locale: ptBR })}
                       </span>
                     </div>
-                    <p className="text-[11px] font-medium leading-snug">
+                    <p className="text-caption font-medium leading-snug">
                       {log.colaborador?.nome_completo || 'Sistema'}
                     </p>
                     {log.mensagem && (
+
                       <p className="text-[10px] text-muted-foreground italic truncate" title={log.mensagem}>
                         {log.mensagem}
                       </p>
+
                     )}
                   </div>
                 </motion.div>

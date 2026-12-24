@@ -133,6 +133,7 @@ export default function HoleritesPage() {
         gradient="from-blue-600 to-indigo-600"
         actions={<DistribuirHoleritesButton competencia={mesFiltro} />}
       >
+
         <div className="space-y-6">
           {/* Filtros em uma linha acima dos indicadores: como quadro lateral quase vazio
               tomavam 1 de 4 colunas e espremiam a tabela. */}
@@ -287,8 +288,11 @@ export default function HoleritesPage() {
                   </Table>
                 </div>
               )}
+
             </CardContent>
           </Card>
+
+
 
 
         </div>
