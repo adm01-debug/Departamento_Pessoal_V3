@@ -20,293 +20,280 @@ import { validateTablePayload } from '@/schemas/validate';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Tables } from '@/integrations/supabase/types';
-
 // 'aberto' é o DEFAULT da coluna; 'em_analise' e 'resolvido' são os estados já exibidos na listagem.
 const STATUS_DENUNCIA = [
-  { value: 'aberto', label: 'Aberto' },
-  { value: 'em_analise', label: 'Em análise' },
-  { value: 'resolvido', label: 'Resolvido' },
+{ value: 'aberto', label: 'Aberto' },
+{ value: 'em_analise', label: 'Em análise' },
+{ value: 'resolvido', label: 'Resolvido' },
 ];
-
 const PAGE_SIZE = 25;
-
 export default function CanalEticaPage() {
-  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
-  const { empresaAtual } = useEmpresas();
-  const queryClient = useQueryClient();
-  const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ categoria: '', descricao: '', prioridade: 'media', anonimo: false });
-  const { isAdmin, hasRole } = useAuth();
-  // Espelha a policy canal_etica_rh_manage (pode_gerir_rh): só RH/admin trata denúncias.
-  const podeTratar = isAdmin || hasRole('rh');
-  const [selecionada, setSelecionada] = useState<Tables<'canal_etica'> | null>(null);
-  const [page, setPage] = useState(1);
-  const [tratamento, setTratamento] = useState({ status: 'aberto', resposta: '' });
-
-  // Etapa 250: recorte e contagem no servidor. `id desc` desempata — dois
-  // registros no mesmo segundo fariam a paginação repetir/perder linha.
-  const { data: pagina, isLoading } = useQuery({
-    queryKey: ['canal-etica', empresaAtual?.id, page],
-    queryFn: async () => {
-      const { data, error, count } = await supabase
-        .from('canal_etica')
-        .select('id, protocolo, categoria, prioridade, status, anonimo, created_at, resposta, empresa_id', {
-          count: 'exact',
-        })
-        .eq('empresa_id', empresaAtual!.id)
-        .order('created_at', { ascending: false })
-        .order('id', { ascending: false })
-        .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
-      if (error) throw error;
-      return { linhas: (data ?? []) as unknown as Tables<'canal_etica'>[], total: count ?? 0 };
-    },
-    enabled: !!empresaAtual?.id,
-  });
-
-  const data = pagina?.linhas ?? [];
-  const total = pagina?.total ?? 0;
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de excluir a última linha ou trocar de empresa; sem o clamp a tabela mostra vazio.
-    if (page > totalPages) setPage(totalPages);
-  }, [page, totalPages]);
-
-  const criar = useMutation({
-    mutationFn: async (d: typeof form) => {
-      const { error } = await supabase
-        .from('canal_etica')
-        .insert(
-          validateTablePayload(
-            'canal_etica',
-            { ...d, empresa_id: empresaAtual?.id, anonimo: d.anonimo },
-            'CanalEticaPage:canal_etica'
-          )
-        );
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['canal-etica'] });
-      queryClient.invalidateQueries({ queryKey: ['canal_etica'] });
-      setOpen(false);
-      toast.success('Denúncia registrada');
-    },
-  });
-
-  const tratar = useMutation({
-    mutationFn: async () => {
-      if (!selecionada || !empresaAtual?.id) throw new Error('Denúncia ou empresa não selecionada');
-      return comunicacaoService.atualizarDenuncia(
-        selecionada.id,
-        { status: tratamento.status, resposta: tratamento.resposta.trim() || null },
-        empresaAtual.id
-      );
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['canal-etica'] });
-      queryClient.invalidateQueries({ queryKey: ['canal_etica'] });
-      setSelecionada(null);
-      toast.success('Denúncia atualizada');
-    },
-    onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar denúncia')),
-  });
-
-  const abrirTratamento = (r: Tables<'canal_etica'>) => {
-    setSelecionada(r);
-    setTratamento({ status: r.status || 'aberto', resposta: r.resposta || '' });
-  };
-
-  const statusColor = (s: string | null) =>
-    s === 'resolvido' ? 'default' : s === 'em_analise' ? 'secondary' : 'outline';
-
-  return (
-    <>
-      <PageTitle title="Canal de Ética" description="Canal de denúncias e ética" />
-      <PageLayout
-        title="Canal de Ética"
-        description="Denúncias e relatos éticos"
-        icon={<Shield className="h-5 w-5 text-primary-foreground" />}
-      >
-        <div className="flex justify-end">
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="mr-2 h-4 w-4" />
-                Nova Denúncia
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Registrar Denúncia</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor={`categoria-label-${uid}`}>Categoria</Label>
-                  <Select value={form.categoria} onValueChange={(v) => setForm((p) => ({ ...p, categoria: v }))}>
-                    <SelectTrigger id={`categoria-label-${uid}`}>
-                      <SelectValue placeholder="Selecione" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="assedio">Assédio</SelectItem>
-                      <SelectItem value="fraude">Fraude</SelectItem>
-                      <SelectItem value="discriminacao">Discriminação</SelectItem>
-                      <SelectItem value="conflito_interesse">Conflito de Interesse</SelectItem>
-                      <SelectItem value="outros">Outros</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor={`descri-o-label-${uid}`}>Descrição</Label>
-                  <Textarea
-                    value={form.descricao}
-                    onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
-                    id={`descri-o-label-${uid}`}
-                  />
-                </div>
-                <div>
-                  <Label htmlFor={`prioridade-label-${uid}`}>Prioridade</Label>
-                  <Select value={form.prioridade} onValueChange={(v) => setForm((p) => ({ ...p, prioridade: v }))}>
-                    <SelectTrigger id={`prioridade-label-${uid}`}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="baixa">Baixa</SelectItem>
-                      <SelectItem value="media">Média</SelectItem>
-                      <SelectItem value="alta">Alta</SelectItem>
-                      <SelectItem value="critica">Crítica</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={form.anonimo}
-                    onChange={(e) => setForm((p) => ({ ...p, anonimo: e.target.checked }))}
-                    id={`denuncia-anonima-${uid}`}
-                  />
-                  <Label htmlFor={`denuncia-anonima-${uid}`}>Denúncia anônima</Label>
-                </div>
-                <Button>
-                  onClick={() => criar.mutate(form)}
-                  disabled={!form.categoria || !form.descricao}
-                  className="w-full"
-                >
-                  Registrar
-                </Button>
-              </div>
-            </DialogContent>
-          </Dialog>
-        </div>
-
-        <Card>
-          <CardContent className="p-0">
-            {isLoading ? (
-              <div className="p-8 flex justify-center">
-                <Spinner />
-              </div>
-            ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Protocolo</TableHead>
-                    <TableHead>Categoria</TableHead>
-                    <TableHead>Prioridade</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Anônimo</TableHead>
-                    <TableHead>Data</TableHead>
-                    {podeTratar && <TableHead className="text-right">Ações</TableHead>}
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {data?.map((r) => (
-                    <TableRow key={r.id}>
-                      <TableCell className="font-mono text-sm">{r.protocolo}</TableCell>
-                      <TableCell className="capitalize">{r.categoria}</TableCell>
-                      <TableCell>
-                        <Badge variant={r.prioridade === 'critica' ? 'destructive' : 'secondary'}>{r.prioridade}</Badge>
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant={statusColor(r.status)}>{r.status || 'pendente'}</Badge>
-                      </TableCell>
-                      <TableCell>{r.anonimo ? 'Sim' : 'Não'}</TableCell>
-                      <TableCell>{r.created_at ? new Date(r.created_at).toLocaleDateString('pt-BR') : '-'}</TableCell>
-                      {podeTratar && (
-                        <TableCell className="text-right">
-                          <Button size="sm" variant="outline" onClick={() => abrirTratamento(r)}>
-                            Tratar
-                          </Button>
-                        </TableCell>
-                      )}
-                    </TableRow>
-                  ))}
-                  {!data?.length && (
-                    <TableRow>
-                      <TableCell colSpan={podeTratar ? 7 : 6} className="text-center text-muted-foreground py-8">
-                        Nenhuma denúncia registrada
-                      </TableCell>
-                    </TableRow>
-                  )}
-                </TableBody>
-              </Table>
-            )}
-            <DataTablePagination
-              currentPage={page}
-              totalPages={totalPages}
-              totalItems={total}
-              pageSize={PAGE_SIZE}
-              onPageChange={setPage}
-            />
-          </CardContent>
-        </Card>
-
-        <Dialog open={!!selecionada} onOpenChange={(o) => !o && setSelecionada(null)}>
-          <DialogContent className="max-h-[90vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle>Denúncia {selecionada?.protocolo}</DialogTitle>
-            </DialogHeader>
-            {selecionada && (
-              <div className="space-y-4">
-                <div className="text-sm text-muted-foreground">
-                  <span className="capitalize">{selecionada.categoria}</span> · prioridade {selecionada.prioridade} ·{' '}
-                  {selecionada.anonimo ? 'anônima' : 'não anônima (identidade não registrada)'}
-                </div>
-                <div>
-                  <Label htmlFor={`descri-o-label-2-${uid}`}>Descrição</Label>
-                  <p className="mt-1 whitespace-pre-wrap rounded-md border p-3 text-sm" id={`descri-o-label-2-${uid}`}>
-                    {selecionada.descricao}
-                  </p>
-                </div>
-                <div>
-                  <Label htmlFor={`status-label-${uid}`}>Status</Label>
-                  <Select value={tratamento.status} onValueChange={(v) => setTratamento((p) => ({ ...p, status: v }))}>
-                    <SelectTrigger aria-label="Status" id={`status-label-${uid}`}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {STATUS_DENUNCIA.map((s) => (
-                        <SelectItem key={s.value} value={s.value}>
-                          {s.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="canal-etica-resposta">Parecer / resposta</Label>
-                  <Textarea
-                    id="canal-etica-resposta"
-                    value={tratamento.resposta}
-                    onChange={(e) => setTratamento((p) => ({ ...p, resposta: e.target.value }))}
-                  />
-                </div>
-                <Button onClick={() => tratar.mutate()} disabled={tratar.isPending} className="w-full">
-                  {tratar.isPending ? 'Salvando...' : 'Salvar tratamento'}
-                </Button>
-              </div>
-            )}
-          </DialogContent>
-        </Dialog>
-      </PageLayout>
-    </>
-  );
+const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
+const { empresaAtual } = useEmpresas();
+const queryClient = useQueryClient();
+const [open, setOpen] = useState(false);
+const [form, setForm] = useState({ categoria: '', descricao: '', prioridade: 'media', anonimo: false });
+const { isAdmin, hasRole } = useAuth();
+// Espelha a policy canal_etica_rh_manage (pode_gerir_rh): só RH/admin trata denúncias.
+const podeTratar = isAdmin || hasRole('rh');
+const [selecionada, setSelecionada] = useState<Tables<'canal_etica'> | null>(null);
+const [page, setPage] = useState(1);
+const [tratamento, setTratamento] = useState({ status: 'aberto', resposta: '' });
+// Etapa 250: recorte e contagem no servidor. `id desc` desempata — dois
+// registros no mesmo segundo fariam a paginação repetir/perder linha.
+const { data: pagina, isLoading } = useQuery({
+queryKey: ['canal-etica', empresaAtual?.id, page],
+queryFn: async () => {
+const { data, error, count } = await supabase
+.from('canal_etica')
+.select('id, protocolo, categoria, prioridade, status, anonimo, created_at, resposta, empresa_id', {
+count: 'exact',
+})
+.eq('empresa_id', empresaAtual!.id)
+.order('created_at', { ascending: false })
+.order('id', { ascending: false })
+.range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+if (error) throw error;
+return { linhas: (data ?? []) as unknown as Tables<'canal_etica'>[], total: count ?? 0 };
+},
+enabled: !!empresaAtual?.id,
+});
+const data = pagina?.linhas ?? [];
+const total = pagina?.total ?? 0;
+const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+useEffect(() => {
+// eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de excluir a última linha ou trocar de empresa; sem o clamp a tabela mostra vazio.
+if (page > totalPages) setPage(totalPages);
+}, [page, totalPages]);
+const criar = useMutation({
+mutationFn: async (d: typeof form) => {
+const { error } = await supabase
+.from('canal_etica')
+.insert(
+validateTablePayload(
+'canal_etica',
+{ ...d, empresa_id: empresaAtual?.id, anonimo: d.anonimo },
+'CanalEticaPage:canal_etica'
+)
+);
+if (error) throw error;
+},
+onSuccess: () => {
+queryClient.invalidateQueries({ queryKey: ['canal-etica'] });
+queryClient.invalidateQueries({ queryKey: ['canal_etica'] });
+setOpen(false);
+toast.success('Denúncia registrada');
+},
+});
+const tratar = useMutation({
+mutationFn: async () => {
+if (!selecionada || !empresaAtual?.id) throw new Error('Denúncia ou empresa não selecionada');
+return comunicacaoService.atualizarDenuncia(
+selecionada.id,
+{ status: tratamento.status, resposta: tratamento.resposta.trim() || null },
+empresaAtual.id
+);
+},
+onSuccess: () => {
+queryClient.invalidateQueries({ queryKey: ['canal-etica'] });
+queryClient.invalidateQueries({ queryKey: ['canal_etica'] });
+setSelecionada(null);
+toast.success('Denúncia atualizada');
+},
+onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar denúncia')),
+});
+const abrirTratamento = (r: Tables<'canal_etica'>) => {
+setSelecionada(r);
+setTratamento({ status: r.status || 'aberto', resposta: r.resposta || '' });
+};
+const statusColor = (s: string | null) =>
+s === 'resolvido' ? 'default' : s === 'em_analise' ? 'secondary' : 'outline';
+return (
+<>
+<PageTitle title="Canal de Ética" description="Canal de denúncias e ética" />
+<PageLayout
+title="Canal de Ética"
+description="Denúncias e relatos éticos"
+icon={<Shield className="h-5 w-5 text-primary-foreground" />}
+>
+<div className="flex justify-end">
+<Dialog open={open} onOpenChange={setOpen}>
+<DialogTrigger asChild>
+<Button>
+<Plus className="mr-2 h-4 w-4" />
+Nova Denúncia
+</Button>
+</DialogTrigger>
+<DialogContent>
+<DialogHeader>
+<DialogTitle>Registrar Denúncia</DialogTitle>
+</DialogHeader>
+<div className="space-y-4">
+<div>
+<Label htmlFor={`categoria-label-${uid}`}>Categoria</Label>
+<Select value={form.categoria} onValueChange={(v) => setForm((p) => ({ ...p, categoria: v }))}>
+<SelectTrigger id={`categoria-label-${uid}`}>
+<SelectValue placeholder="Selecione" />
+</SelectTrigger>
+<SelectContent>
+<SelectItem value="assedio">Assédio</SelectItem>
+<SelectItem value="fraude">Fraude</SelectItem>
+<SelectItem value="discriminacao">Discriminação</SelectItem>
+<SelectItem value="conflito_interesse">Conflito de Interesse</SelectItem>
+<SelectItem value="outros">Outros</SelectItem>
+</SelectContent>
+</Select>
+</div>
+<div>
+<Label htmlFor={`descri-o-label-${uid}`}>Descrição</Label>
+<Textarea
+value={form.descricao}
+onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
+id={`descri-o-label-${uid}`}
+/>
+</div>
+<div>
+<Label htmlFor={`prioridade-label-${uid}`}>Prioridade</Label>
+<Select value={form.prioridade} onValueChange={(v) => setForm((p) => ({ ...p, prioridade: v }))}>
+<SelectTrigger id={`prioridade-label-${uid}`}>
+<SelectValue />
+</SelectTrigger>
+<SelectContent>
+<SelectItem value="baixa">Baixa</SelectItem>
+<SelectItem value="media">Média</SelectItem>
+<SelectItem value="alta">Alta</SelectItem>
+<SelectItem value="critica">Crítica</SelectItem>
+</SelectContent>
+</Select>
+</div>
+<div className="flex items-center gap-2">
+<input
+type="checkbox"
+checked={form.anonimo}
+onChange={(e) => setForm((p) => ({ ...p, anonimo: e.target.checked }))}
+id={`denuncia-anonima-${uid}`}
+/>
+<Label htmlFor={`denuncia-anonima-${uid}`}>Denúncia anônima</Label>
+</div>
+<Button
+onClick={() => criar.mutate(form)}
+disabled={!form.categoria || !form.descricao}
+className="w-full"
+>
+Registrar
+</Button>
+</div>
+</DialogContent>
+</Dialog>
+</div>
+<Card>
+<CardContent className="p-0">
+{isLoading ? (
+<div className="p-8 flex justify-center">
+<Spinner />
+</div>
+) : (
+<Table>
+<TableHeader>
+<TableRow>
+<TableHead>Protocolo</TableHead>
+<TableHead>Categoria</TableHead>
+<TableHead>Prioridade</TableHead>
+<TableHead>Status</TableHead>
+<TableHead>Anônimo</TableHead>
+<TableHead>Data</TableHead>
+{podeTratar && <TableHead className="text-right">Ações</TableHead>}
+</TableRow>
+</TableHeader>
+<TableBody>
+{data?.map((r) => (
+<TableRow key={r.id}>
+<TableCell className="font-mono text-sm">{r.protocolo}</TableCell>
+<TableCell className="capitalize">{r.categoria}</TableCell>
+<TableCell>
+<Badge variant={r.prioridade === 'critica' ? 'destructive' : 'secondary'}>{r.prioridade}</Badge>
+</TableCell>
+<TableCell>
+<Badge variant={statusColor(r.status)}>{r.status || 'pendente'}</Badge>
+</TableCell>
+<TableCell>{r.anonimo ? 'Sim' : 'Não'}</TableCell>
+<TableCell>{r.created_at ? new Date(r.created_at).toLocaleDateString('pt-BR') : '-'}</TableCell>
+{podeTratar && (
+<TableCell className="text-right">
+<Button size="sm" variant="outline" onClick={() => abrirTratamento(r)}>
+Tratar
+</Button>
+</TableCell>
+)}
+</TableRow>
+))}
+{!data?.length && (
+<TableRow>
+<TableCell colSpan={podeTratar ? 7 : 6} className="text-center text-muted-foreground py-8">
+Nenhuma denúncia registrada
+</TableCell>
+</TableRow>
+)}
+</TableBody>
+</Table>
+)}
+<DataTablePagination
+currentPage={page}
+totalPages={totalPages}
+totalItems={total}
+pageSize={PAGE_SIZE}
+onPageChange={setPage}
+/>
+</CardContent>
+</Card>
+<Dialog open={!!selecionada} onOpenChange={(o) => !o && setSelecionada(null)}>
+<DialogContent className="max-h-[90vh] overflow-y-auto">
+<DialogHeader>
+<DialogTitle>Denúncia {selecionada?.protocolo}</DialogTitle>
+</DialogHeader>
+{selecionada && (
+<div className="space-y-4">
+<div className="text-sm text-muted-foreground">
+<span className="capitalize">{selecionada.categoria}</span> · prioridade {selecionada.prioridade} ·{' '}
+{selecionada.anonimo ? 'anônima' : 'não anônima (identidade não registrada)'}
+</div>
+<div>
+<Label htmlFor={`descri-o-label-2-${uid}`}>Descrição</Label>
+<p className="mt-1 whitespace-pre-wrap rounded-md border p-3 text-sm" id={`descri-o-label-2-${uid}`}>
+{selecionada.descricao}
+</p>
+</div>
+<div>
+<Label htmlFor={`status-label-${uid}`}>Status</Label>
+<Select value={tratamento.status} onValueChange={(v) => setTratamento((p) => ({ ...p, status: v }))}>
+<SelectTrigger aria-label="Status" id={`status-label-${uid}`}>
+<SelectValue />
+</SelectTrigger>
+<SelectContent>
+{STATUS_DENUNCIA.map((s) => (
+<SelectItem key={s.value} value={s.value}>
+{s.label}
+</SelectItem>
+))}
+</SelectContent>
+</Select>
+</div>
+<div>
+<Label htmlFor="canal-etica-resposta">Parecer / resposta</Label>
+<Textarea
+id="canal-etica-resposta"
+value={tratamento.resposta}
+onChange={(e) => setTratamento((p) => ({ ...p, resposta: e.target.value }))}
+/>
+</div>
+<Button onClick={() => tratar.mutate()} disabled={tratar.isPending} className="w-full">
+{tratar.isPending ? 'Salvando...' : 'Salvar tratamento'}
+</Button>
+</div>
+)}
+</DialogContent>
+</Dialog>
+</PageLayout>
+</>
+);
 }
