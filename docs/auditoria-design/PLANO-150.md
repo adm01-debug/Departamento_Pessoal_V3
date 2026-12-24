@@ -889,7 +889,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--muted-foreground: 240 10% 44%' src/index.css = 1 (hoje nenhuma). Em /colaboradores a 1366x768, tema claro, um texto secundário sobre fundo muted mede 4,5:1 ou mais. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E053 — Usar texto escuro sobre verde, azul e laranja de premiação
 
