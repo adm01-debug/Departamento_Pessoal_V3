@@ -1534,7 +1534,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'max-w-\[300px\]|className="lg:col-span-2"|bg-info hover|from-success to-primary hover' src/components/folha/FolhaAuditTimeline.tsx src/pages/FolhaPagamentoPage.tsx src/components/folha/FolhaESocialSync.tsx src/components/folha/PagamentoBancarioWizard.tsx | wc -l` dá 0 (hoje 4). Em 1366x768, em /folha/calcular: título em 1 linha, ações em até 2 linhas, 1 só botão preenchido, 24px entre os cards da esquerda e a trilha com dia e hora inteiros. Em 375 os botões quebram linha, sem rolagem lateral.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E003, E011, E042, E072, E077
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E089 — Dar largura total à tabela de Holerites e pôr os filtros em uma linha
 

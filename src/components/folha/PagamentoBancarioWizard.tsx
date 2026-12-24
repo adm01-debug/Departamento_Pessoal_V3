@@ -81,12 +81,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
       }}
     >
       <DialogTrigger asChild>
-        <Button
-          size="sm"
-          variant="outline"
-          className="rounded-xl gap-1.5 font-body"
-          disabled={!folhaId}
-        >
+        <Button size="sm" variant="outline" className="rounded-xl gap-1.5 font-body" disabled={!folhaId}>
           <Landmark className="h-4 w-4" />
           Pagar Salários
         </Button>
