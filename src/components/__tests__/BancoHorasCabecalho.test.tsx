@@ -153,7 +153,7 @@ describe('cabeçalho de Banco de Horas — Exportar em lime', () => {
     expect(botao).toHaveClass('hover:shadow-glow');
     expect(botao).toHaveClass('active:scale-[0.98]');
     // Transição na faixa pedida (200–250 ms) e foco visível na cor do texto.
-    expect(botao).toHaveClass('duration-fast');
+    expect(botao).toHaveClass('duration-base');
     expect(botao).toHaveClass('focus-visible:ring-primary-foreground');
     // Nada de animação contínua: nenhum `animate-*`.
     expect(botao.className).not.toMatch(/\banimate-/);
@@ -260,7 +260,7 @@ describe('cabeçalho de Banco de Horas — "Mais filtros" com halo no hover', ()
 
     expect(botao).toHaveClass('hover:border-primary/40', 'hover:bg-primary/5');
     expect(botao).toHaveClass('hover:shadow-glow');
-    expect(botao).toHaveClass('duration-fast');
+    expect(botao).toHaveClass('duration-base');
     expect(botao.className).not.toMatch(/\banimate-/);
   });
 

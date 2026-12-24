@@ -833,7 +833,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'shadow-(glow-sm|glow-lg|glow-lime|float|elegant)\b|duration-normal|p-card-space|p-section|space-y-section|font-heading|animate-(slide-up|bounce-in|float|glow-pulse|pop|wiggle)\b' src -g '!**/**tests**/**' -g '!**/avaliacao/**' = 0 (hoje 40). rg -n 'duration-(fast|slow|normal)\b' src -g '!**/**tests**/**' = 0 (hoje 13). rg -c 'transition-duration-base: 200ms' src/index.css = 1 (hoje nenhuma). Em 1366x768, na aba Banco de Horas, o botão do cabeçalho computa transition-duration de 0,2s. Vitest de BancoHorasCabecalho e PontoAcoesCabecalho passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E047
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E049 — Organizar as camadas de sobreposição em 5 níveis com nome
 

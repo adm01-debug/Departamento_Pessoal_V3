@@ -107,7 +107,7 @@ export const GuidedTour = memo(function GuidedTour() {
           >
             {completed ? (
               /* Completion screen */
-              <div className="bg-card border border-border/50 rounded-2xl shadow-float p-8 text-center">
+              <div className="bg-card border border-border/50 rounded-2xl shadow-elevated p-8 text-center">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -122,7 +122,7 @@ export const GuidedTour = memo(function GuidedTour() {
                 </p>
               </div>
             ) : (
-              <div className="bg-card border border-border/50 rounded-2xl shadow-float overflow-hidden">
+              <div className="bg-card border border-border/50 rounded-2xl shadow-elevated overflow-hidden">
                 {/* Header */}
                 <div className="flex items-center justify-between px-5 py-3 border-b border-border/30 bg-muted/30">
                   <div className="flex items-center gap-2">
