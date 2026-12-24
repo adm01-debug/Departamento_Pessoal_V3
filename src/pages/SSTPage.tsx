@@ -175,7 +175,7 @@ export default function SSTPage() {
               </DialogTrigger>
               <DialogContent className="rounded-2xl">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Registrar Incidente / Quase Acidente</DialogTitle>
+                  <DialogTitle>Registrar Incidente / Quase Acidente</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>

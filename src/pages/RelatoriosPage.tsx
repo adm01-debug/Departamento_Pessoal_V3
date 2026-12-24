@@ -610,7 +610,7 @@ export default function RelatoriosPage() {
         >
           <DialogContent className="max-w-md rounded-2xl">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 font-display">
+              <DialogTitle className="flex items-center gap-2">
                 <Mail className="h-5 w-5" /> Enviar Relatório por Email
               </DialogTitle>
             </DialogHeader>

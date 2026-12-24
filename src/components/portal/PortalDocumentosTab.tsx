@@ -401,7 +401,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       <Dialog open={showUpload} onOpenChange={setShowUpload}>
         <DialogContent className="rounded-2xl">
           <DialogHeader>
-            <DialogTitle className="font-display">Enviar Documento</DialogTitle>
+            <DialogTitle>Enviar Documento</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
@@ -463,7 +463,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       <Dialog open={!!docToSign} onOpenChange={(o) => !o && setDocToSign(null)}>
         <DialogContent className="sm:max-w-lg rounded-2xl">
           <DialogHeader>
-            <DialogTitle className="font-display">Assinatura de Documento</DialogTitle>
+            <DialogTitle>Assinatura de Documento</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <p className="text-sm text-muted-foreground font-body">

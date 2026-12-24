@@ -93,7 +93,7 @@ export function DialogoDiaEscalas({
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="text-heading">Escalas do dia — {rotuloDataCompleta(conteudo.data)}</DialogTitle>
+          <DialogTitle>Escalas do dia — {rotuloDataCompleta(conteudo.data)}</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {rotuloDiaSemanaCompleto(conteudo.data)}, {rotuloDataCompleta(conteudo.data)} · {total}{' '}
             {total === 1 ? 'escala' : 'escalas'}

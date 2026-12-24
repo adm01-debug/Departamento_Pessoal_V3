@@ -44,7 +44,7 @@ export function FeriasForm({ open, onOpenChange, onSubmit, isSubmitting = false 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="font-display">Solicitar férias</DialogTitle>
+          <DialogTitle>Solicitar férias</DialogTitle>
         </DialogHeader>
         {open && (
           <FeriasFormBody onCancel={() => onOpenChange(false)} onSubmit={onSubmit} isSubmitting={isSubmitting} />

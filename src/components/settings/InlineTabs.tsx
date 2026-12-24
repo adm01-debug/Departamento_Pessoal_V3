@@ -435,7 +435,7 @@ export function AlertasKpiTab() {
               </DialogTrigger>
               <DialogContent className="rounded-2xl max-w-md">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Configurar Limite de Indicador</DialogTitle>
+                  <DialogTitle>Configurar Limite de Indicador</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div className="space-y-2">

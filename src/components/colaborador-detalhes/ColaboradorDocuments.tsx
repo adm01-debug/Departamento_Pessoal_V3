@@ -151,7 +151,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
           </DialogTrigger>
           <DialogContent className="rounded-2xl max-w-md">
             <DialogHeader>
-              <DialogTitle className="font-display">Adicionar Novo Documento</DialogTitle>
+              <DialogTitle>Adicionar Novo Documento</DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">

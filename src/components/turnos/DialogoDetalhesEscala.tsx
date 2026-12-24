@@ -100,7 +100,7 @@ export function DialogoDetalhesEscala({
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="text-heading">Detalhes da escala</DialogTitle>
+          <DialogTitle>Detalhes da escala</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {rotuloDiaSemanaCompleto(conteudo.data)}, {rotuloDataCompleta(conteudo.data)}
           </DialogDescription>
