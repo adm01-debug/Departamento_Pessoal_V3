@@ -1406,7 +1406,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nP 'h-11(?! sm:h-9)' src/components/ui/data-table-toolbar.tsx src/components/treinamentos/*Filtros.tsx | wc -l` dá 0 (hoje 21). `rg -n 'rounded-xl' src/components/ui/data-table-toolbar.tsx src/components/treinamentos/*Filtros.tsx | wc -l` dá 0 (hoje 24). Em 1366x768, busca, filtros e botões de /auditoria, /cargos e /treinamentos medem 36px e começam na mesma altura. Em 375 a busca mede 44px. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E083 — Reduzir 13 opacidades de borda a uma só: border-border
 
