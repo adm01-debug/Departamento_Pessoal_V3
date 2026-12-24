@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "09942989fefab3cb723b95ea754884288712a6ee",
+  "commit": "308941bbd0d8709c89efe9e5486000be6aafbb99",
   "branch": "main",
-  "data_commit": "2026-12-24T00:07:01Z",
+  "data_commit": "2026-12-23T23:48:39-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "308941b",
+    "data": "2026-12-23",
+    "assunto": "fix(design-e036): dados do documento quebram em linhas no celular em Assinaturas (#1921)"
+   },
    {
     "sha": "0994298",
     "data": "2026-12-24",
@@ -126,11 +131,6 @@
     "sha": "828d71a",
     "data": "2026-12-21",
     "assunto": "chore(seguranca): gate de CI veda bypass de MFA do E2E em producao (QA-058) (#1818)"
-   },
-   {
-    "sha": "0c26ad4",
-    "data": "2026-12-21",
-    "assunto": "docs(qa): registra a etapa 058 e funde a linha duplicada da 313 no progresso (#1819)"
    }
   ],
   "arquivos_mudados_7d": 416,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 134
+    "mudancas": 133
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -254,10 +254,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "scripts/audit-rls-tenant-open.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5506,
   "arquivos_codigo": 3080,
-  "linhas_codigo": 590885,
+  "linhas_codigo": 590887,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65668
+   "linhas": 65670
   },
   "src/providers": {
    "arquivos": 6,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `09942989fefab3cb723b95ea754884288712a6ee` (2026-12-24T00:07:01Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `308941bbd0d8709c89efe9e5486000be6aafbb99` (2026-12-23T23:48:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5506 |
 | arquivos_codigo | 3080 |
-| linhas_codigo | 590885 |
+| linhas_codigo | 590887 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38279 nós · 85225 arestas · 3557 comunidades · grafo do commit `09942989`
+- 38279 nós · 85225 arestas · 3557 comunidades · grafo do commit `308941bb`
 - comunidades maiores: @tanstack/react-query (888), lucide-react (757), react (590), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (447), App.tsx (400), ref_node_fs (393), vitest (388), contract.ts (340), ref_node_path (246), PontoPage.tsx (244)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -453,7 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - inventario/estado/rotas.json (7)
 - scripts/audit-security-config.mjs (7)
-- src/services/edgeFunctionsService.ts (7)
+- supabase/config.toml (7)
 
 ## Workflows
 - `agendador-edge.yml` — Agendador Edge (schedule, workflow_dispatch; cron */15 * * * *)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-23 `308941b` fix(design-e036): dados do documento quebram em linhas no celular em Assinaturas (#1921)
 - 2026-12-24 `0994298` chore(auditoria): fecha a varredura de orfaos com o estado pos-merge (#1872)
 - 2026-12-23 `de7406d` fix(design): cn() deixa de apagar tamanho de texto e sombra do sistema (E042) (#1866)
 - 2026-12-23 `da34019` fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `dd41d62` chore(deps): bump the radix-ui group with 19 updates (#1808)
 - 2026-12-22 `c39b6f2` chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)
 - 2026-12-22 `59da92e` chore(deps): bump react-day-picker (#1809)
-- 2026-12-22 `faa65b6` fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

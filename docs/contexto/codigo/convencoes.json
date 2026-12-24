@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(design-e036): dados do documento quebram em linhas no celular em Assinaturas (#1921)",
    "chore(auditoria): fecha a varredura de orfaos com o estado pos-merge (#1872)",
    "fix(design): cn() deixa de apagar tamanho de texto e sombra do sistema (E042) (#1866)",
    "fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)",
-   "chore: reúne a auditoria de design completa em um só documento (#1867)",
-   "chore: atualiza o grafo do Graphify [auto] (#1862)"
+   "chore: reúne a auditoria de design completa em um só documento (#1867)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

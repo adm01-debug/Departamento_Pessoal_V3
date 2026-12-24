@@ -10665,7 +10665,7 @@
     "AssinaturasPage"
    ],
    "export_default": "AssinaturasPage",
-   "linhas": 222,
+   "linhas": 224,
    "dominio": "pages",
    "hooks_locais": [
     "useAdmissoes",
