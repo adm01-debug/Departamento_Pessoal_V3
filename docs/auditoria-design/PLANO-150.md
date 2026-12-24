@@ -663,7 +663,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'flex-wrap' src/pages/AssinaturasPage.tsx` = 3 (hoje 1, a barra de filtros da L119). Em /assinaturas, 375: o `<main>` tem scrollWidth igual a clientWidth e nenhum texto encosta no selo. Medir no `<main>`, pois o excesso do cabeçalho global é da E001. Em 1366x768 e 1920 cada documento continua numa linha só.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E037 — Fazer os campos do diálogo de agendamento de exames caberem em 375
 
