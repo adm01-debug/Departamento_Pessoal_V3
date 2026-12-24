@@ -325,12 +325,9 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 </div>
               ) : (
                 <Button
-                  variant="ghost"
-                  size="sm"
-                  className={cn('h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
-                  disabled={abrindoId === arquivo.id}
-                  onClick={() => void abrir(arquivo)}
-                >
+variant="ghost"
+size="sm"
+className={cn(' shrink-0 gap-1 rounded-lg px-2 text-[11px]')} disabled={abrindoId === arquivo.id} onClick={() => void abrir(arquivo)}>
                   {abrindoId === arquivo.id ? (
                     <Loader2 className="h-3 w-3 animate-spin" />
                   ) : (

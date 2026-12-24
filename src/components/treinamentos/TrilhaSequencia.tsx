@@ -112,13 +112,12 @@ export function TrilhaSequencia({
 
                 {onRemover && (
                   <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`Desvincular ${nome} da trilha`}
-                    title={`Desvincular ${nome} da trilha`}
-                    onClick={() => onRemover(vinculo.id)}
-                    className="mt-0.5 h-7 w-7 shrink-0 rounded-md text-muted-foreground/60 opacity-100 transition-[opacity,color,background-color] hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-focus-within:opacity-100 sm:text-muted-foreground/70 sm:opacity-0 sm:group-hover:opacity-100"
-                  >
+variant="ghost"
+size="icon"
+aria-label={`Desvincular ${nome} da trilha`}
+title={`Desvincular ${nome} da trilha`}
+onClick={() => onRemover(vinculo.id)}
+className="mt-0.5 w-7 shrink-0 rounded-md text-muted-foreground/60 opacity-100 transition-[opacity,color,background-color] hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-focus-within:opacity-100 sm:text-muted-foreground/70 sm:opacity-0 sm:group-hover:opacity-100">
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>
                 )}

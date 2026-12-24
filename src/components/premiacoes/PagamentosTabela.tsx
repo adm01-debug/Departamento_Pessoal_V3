@@ -530,12 +530,9 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
             na mesma coordenada (nada de grupo isolado na extremidade direita). */}
         <div className="flex items-center justify-start gap-1.5">
           <Button
-            size="sm"
-            variant="outline"
-            className={cn('h-7 min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)}
-            title={acao.label}
-            onClick={() => onAcaoPrincipal(linha, acao.tipo)}
-          >
+size="sm"
+variant="outline"
+className={cn(' min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)} title={acao.label} onClick={() => onAcaoPrincipal(linha, acao.tipo)}>
             <IconeAcao className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{acao.label}</span>
           </Button>

@@ -203,12 +203,11 @@ export function TabelaCandidatos({
             <div className="mt-2.5 flex items-end justify-between gap-3">
               <UltimaAtividade cand={cand} />
               <Button
-                type="button"
-                variant="outline"
-                onClick={() => onVerPerfil(cand)}
-                aria-label={`Ver perfil de ${cand.candidato?.nome ?? 'candidato'}`}
-                className="h-7 shrink-0 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[10px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
-              >
+type="button"
+variant="outline"
+onClick={() => onVerPerfil(cand)}
+aria-label={`Ver perfil de ${cand.candidato?.nome ?? 'candidato'}`}
+className=" shrink-0 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[10px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground">
                 Ver perfil
                 <ArrowRight className="h-3 w-3" aria-hidden />
               </Button>
@@ -396,12 +395,11 @@ function AcoesCandidato({
     <div className={cn('flex items-center gap-1', !somenteMenu && 'justify-end')}>
       {!somenteMenu ? (
         <Button
-          type="button"
-          variant="outline"
-          onClick={() => onVerPerfil(cand)}
-          aria-label={`Ver perfil de ${nome}`}
-          className="h-7 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[9.5px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
-        >
+type="button"
+variant="outline"
+onClick={() => onVerPerfil(cand)}
+aria-label={`Ver perfil de ${nome}`}
+className=" gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[9.5px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground">
           Ver perfil
           <ArrowRight className="h-3 w-3" aria-hidden />
         </Button>

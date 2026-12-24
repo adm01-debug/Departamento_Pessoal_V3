@@ -133,11 +133,9 @@ function MenuAcoes({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          variant="ghost"
-          size="icon"
-          className={cn('h-7 w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}
-          aria-label={`Ações da pesquisa ${pesquisa.titulo}`}
-        >
+variant="ghost"
+size="icon"
+className={cn(' w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)} aria-label={`Ações da pesquisa ${pesquisa.titulo}`}>
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>

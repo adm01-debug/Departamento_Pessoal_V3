@@ -252,12 +252,11 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
 
         <div data-turma-rodape className="mt-auto flex items-center gap-1.5 pt-0.5">
           <Button
-            type="button"
-            variant="outline"
-            onClick={() => onAbrir(turma)}
-            aria-label={`Ver turma ${turma.cursoNome}`}
-            className="h-[34px] min-w-0 flex-1 gap-1.5 rounded-lg border-[hsl(var(--info)/0.3)] bg-[hsl(var(--info)/0.06)] px-3 text-[11.5px] font-semibold text-foreground transition-colors hover:border-[hsl(var(--info)/0.55)] hover:bg-[hsl(var(--info)/0.12)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-          >
+type="button"
+variant="outline"
+onClick={() => onAbrir(turma)}
+aria-label={`Ver turma ${turma.cursoNome}`}
+className=" min-w-0 flex-1 gap-1.5 rounded-lg border-[hsl(var(--info)/0.3)] bg-[hsl(var(--info)/0.06)] px-3 text-[11.5px] font-semibold text-foreground transition-colors hover:border-[hsl(var(--info)/0.55)] hover:bg-[hsl(var(--info)/0.12)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
             <span className="truncate">Ver turma</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Button>

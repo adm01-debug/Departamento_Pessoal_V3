@@ -147,17 +147,13 @@ export function CentralAjustesBuscaFiltros({
                   const ativo = risco === opcao.valor;
                   return (
                     <Button
-                      key={opcao.valor}
-                      type="button"
-                      size="sm"
-                      variant={ativo ? 'secondary' : 'ghost'}
-                      aria-pressed={ativo}
-                      onClick={() => onRisco(opcao.valor)}
-                      className={cn(
-                        'h-7 justify-start gap-1.5 px-2 text-[11px]',
-                        ativo ? 'font-semibold text-foreground' : 'text-muted-foreground'
-                      )}
-                    >
+key={opcao.valor}
+type="button"
+size="sm"
+variant={ativo ? 'secondary' : 'ghost'}
+aria-pressed={ativo}
+onClick={() => onRisco(opcao.valor)}
+className={cn( ' justify-start gap-1.5 px-2 text-[11px]', ativo ? 'font-semibold text-foreground' : 'text-muted-foreground' )}>
                       <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', PONTO_RISCO[opcao.valor])} aria-hidden />
                       {opcao.rotulo}
                     </Button>

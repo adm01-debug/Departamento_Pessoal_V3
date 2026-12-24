@@ -457,19 +457,10 @@ function PaginacaoAuditoria({
               </span>
             ) : (
               <Button
-                key={item}
-                variant={item === paginaAtual ? 'default' : 'ghost'}
-                size="icon"
-                className={cn(
-                  'h-7 w-7 rounded-lg text-[10px] tabular-nums',
-                  item === paginaAtual
-                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-                    : 'text-muted-foreground hover:bg-accent'
-                )}
-                onClick={() => onPagina(item)}
-                aria-label={`Página ${item}`}
-                aria-current={item === paginaAtual ? 'page' : undefined}
-              >
+key={item}
+variant={item === paginaAtual ? 'default' : 'ghost'}
+size="icon"
+className={cn( ' w-7 rounded-lg text-[10px] tabular-nums', item === paginaAtual ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'text-muted-foreground hover:bg-accent' )} onClick={() => onPagina(item)} aria-label={`Página ${item}`} aria-current={item === paginaAtual ? 'page' : undefined}>
                 {item}
               </Button>
             )
