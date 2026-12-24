@@ -60,7 +60,6 @@ import { cn } from '@/lib/utils';
  * continua garantindo rótulo em uma linha.
  */
 const BASE_ACAO_CARD = cn(
-  'h-6',
   'shrink-0',
   'gap-1',
   'rounded-lg',
