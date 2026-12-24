@@ -257,8 +257,7 @@ function DetalheEventoDialog({
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className={cn(
-                  'fixed left-[50%] top-[50%] z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 border bg-background p-5 shadow-lg sm:rounded-lg',
-                  'max-w-lg'
+                  'fixed left-[50%] top-[50%] z-50 w-full max-w-modal-lg -translate-x-1/2 -translate-y-1/2 border bg-background p-5 shadow-lg sm:rounded-lg'
                 )}
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
