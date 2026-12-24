@@ -92,7 +92,7 @@ export function ESocialTimeline({ eventos }: ESocialTimelineProps) {
             <div className="flex flex-col gap-1">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold font-display">{item.label}</p>
-                <span className="text-[10px] text-muted-foreground bg-muted/30 px-2 py-0.5 rounded-full font-body">
+                <span className="text-caption text-muted-foreground bg-muted/30 px-2 py-0.5 rounded-full font-body">
                   {format(item.date, "dd 'de' MMM, HH:mm", { locale: ptBR })}
                 </span>
               </div>
