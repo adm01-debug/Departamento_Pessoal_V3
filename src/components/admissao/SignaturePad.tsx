@@ -106,7 +106,9 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
         >
           <Eraser className="w-4 h-4 mr-2" /> Limpar
         </Button>
+
         <div className="flex-1 text-[10px] text-muted-foreground bg-muted/20 p-2 rounded-lg border border-border leading-tight">
+
           Certificado digitalmente via Lovable Cloud com validade jurídica (MP 2.200-2/2001).
         </div>
         {!isEmpty && (

@@ -280,7 +280,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
             </div>
             <span className="font-display font-bold text-foreground">Contratação Digital</span>
           </div>
+
           <Badge variant="secondary" className="font-mono text-[10px] tracking-widest bg-muted">
+
             #{token.slice(0, 8).toUpperCase()}
           </Badge>
         </div>
@@ -315,8 +317,10 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
                     <span
                       className={cn(
+
                         'text-[10px] font-bold uppercase tracking-tight hidden sm:block',
                         i <= step ? 'text-foreground' : 'text-muted-foreground'
+
                       )}
                     >
                       {s.label}
@@ -549,23 +553,25 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                                 <p className="font-bold text-foreground">{doc.label}</p>
                                 <div className="flex gap-2 items-center">
                                   {doc.required && (
+
                                     <Badge
                                       variant="secondary"
                                       className="text-[10px] uppercase bg-muted text-muted-foreground"
                                     >
+
                                       Obrigatório
                                     </Badge>
                                   )}
                                   {status?.status === 'uploading' && (
-                                    <span className="text-[10px] text-primary animate-pulse font-bold uppercase">
-                                      Validando IA...
-                                    </span>
+                                    <span className="text-overline text-primary animate-pulse">Validando IA...</span>
                                   )}
                                   {status?.status === 'success' && (
                                     <span
                                       className={cn(
+
                                         'text-[10px] font-bold uppercase',
                                         status.result?.valid ? 'text-success' : 'text-warning'
+
                                       )}
                                     >
                                       {status.result?.valid ? 'Validado' : 'Enviado'}
@@ -719,19 +725,23 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </p>
                       <div className="space-y-3 text-left">
                         <div className="flex gap-3 items-center">
-                          <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-[10px] font-bold text-primary">
+                          <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-caption font-bold text-primary">
                             1
                           </div>
                           <p className="text-xs font-medium">Análise de documentos pelo RH</p>
                         </div>
                         <div className="flex gap-3 items-center opacity-50">
+
                           <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold">
+
                             2
                           </div>
                           <p className="text-xs font-medium">Envio ao eSocial</p>
                         </div>
                         <div className="flex gap-3 items-center opacity-50">
+
                           <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[10px] font-bold">
+
                             3
                           </div>
                           <p className="text-xs font-medium">Liberação de acessos aos sistemas</p>
@@ -754,9 +764,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
       <div className="p-8 text-center text-muted-foreground">
         <div className="flex items-center justify-center gap-2 mb-2">
           <ShieldCheck className="w-4 h-4" />
-          <span className="text-[10px] font-bold uppercase tracking-widest">Processo Seguro & Criptografado</span>
+          <span className="text-overline">Processo Seguro & Criptografado</span>
         </div>
-        <p className="text-[10px]">
+        <p className="text-caption">
           © {new Date().getFullYear()} Plataforma DP Inteligente. Todos os direitos reservados.
         </p>
       </div>
