@@ -62,15 +62,15 @@ import {
 } from './bancoHorasComum';
 
 /**
- * Geometria comum dos dois gatilhos — 34 px de classe (42,5 px renderizados pela
- * escala global de 125%), como o botão Exportar: os controles do recorte sobem
- * para a faixa confortável de toque (40–44 px) sem virar ação primária.
+ * Geometria comum dos dois gatilhos — `h-9` (36 px de classe), `rounded-lg` e
+ * `text-control` (12 px), como o botão Exportar: os três controles da faixa
+ * ficam na mesma régua, e só "Lançar horas" é preenchido.
  *
  * Só a GEOMETRIA e a transição moram aqui; cor/halo são de cada gatilho, porque
  * a hierarquia da faixa depende disso (ver `CLASSE_GATILHO_*` abaixo).
  */
 const CLASSE_GATILHO_BASE =
-  'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[13px] text-[12px] font-medium transition-all duration-fast';
+  'h-9 shrink-0 gap-[8px] rounded-lg px-[13px] text-control font-medium transition-all duration-fast';
 
 /**
  * Seletor de período — `SelectTrigger` do DS.
