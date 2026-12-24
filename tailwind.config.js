@@ -6,6 +6,7 @@ export default {
     container: { center: true, padding: '2rem', screens: { '2xl': '1400px' } },
     extend: {
       padding: { page: 'var(--space-page)' },
+      zIndex: { sticky: '30', header: '40', overlay: '50', modal: '60', toast: '70' },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'sans-serif'],
         body: ['"Outfit"', 'sans-serif'],
