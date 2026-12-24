@@ -60,7 +60,7 @@ export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Dados de Estrangeiro</CardTitle>
+        <CardTitle className="text-heading">Dados de Estrangeiro</CardTitle>
         {data && !editing && (
           <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
             <Edit2 className="mr-1 h-4 w-4" />

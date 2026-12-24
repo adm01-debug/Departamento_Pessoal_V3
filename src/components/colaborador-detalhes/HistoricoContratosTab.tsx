@@ -61,7 +61,7 @@ export function HistoricoContratosTab({ colaboradorId }: Props) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-base">Histórico de Contratos</CardTitle>
+        <CardTitle className="text-heading">Histórico de Contratos</CardTitle>
         <Button size="sm" onClick={() => setShowForm(!showForm)}>
           <Plus className="mr-1 h-4 w-4" />
           Nova Alteração

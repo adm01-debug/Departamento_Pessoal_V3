@@ -169,7 +169,7 @@ export function SSTResumoTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg">SST — Segurança e Saúde no Trabalho</CardTitle>
+        <CardTitle className="text-heading">SST — Segurança e Saúde no Trabalho</CardTitle>
         <p className="text-xs text-muted-foreground">
           Incidentes, CAT e exposição a riscos deste colaborador. Registro e edição seguem na tela de SST.
         </p>

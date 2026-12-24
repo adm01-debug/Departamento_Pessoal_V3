@@ -94,8 +94,8 @@ function TipoVinculoCardShell({
           <Briefcase className="h-4 w-4" />
         </div>
         <div>
-          <CardTitle className="text-sm font-display">Tipo de Vínculo</CardTitle>
-          <p className="text-caption text-muted-foreground">Distribuição por regime de contratação</p>
+          <CardTitle className="text-heading font-display">Tipo de Vínculo</CardTitle>
+          <p className="text-[11px] text-muted-foreground">Distribuição por regime de contratação</p>
         </div>
       </CardHeader>
       {children}

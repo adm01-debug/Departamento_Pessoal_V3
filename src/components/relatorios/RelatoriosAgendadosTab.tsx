@@ -329,7 +329,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
       <Card className="border rounded-2xl overflow-hidden shadow-xs">
         <CardHeader className="bg-muted/20 border-b border-border py-4 px-6 flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="text-sm font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <History className="h-4 w-4 text-primary" /> Histórico de Entregas Automáticas
             </CardTitle>
           </div>

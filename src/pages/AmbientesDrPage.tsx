@@ -84,7 +84,7 @@ function CartaoAmbiente({
       data-testid={`ambiente-${ambiente.env_name}`}
     >
       <CardHeader className="pb-2">
-        <CardTitle className="flex flex-wrap items-center gap-2 font-display text-base">
+        <CardTitle className="text-heading flex flex-wrap items-center gap-2 font-display">
           {ambiente.env_name}
           {ambiente.is_production && <Badge variant="destructive">Produção</Badge>}
           <Badge variant={ambiente.ci_allowed ? 'success' : 'outline'}>
@@ -443,7 +443,7 @@ export default function AmbientesDrPage() {
                 return (
                   <Card key={grupo.fase.id} className="rounded-2xl border">
                     <CardHeader className="pb-3">
-                      <CardTitle className="flex flex-wrap items-center gap-2 font-display text-base">
+                      <CardTitle className="text-heading flex flex-wrap items-center gap-2 font-display">
                         {!faseLiberada && <Lock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
                         {grupo.fase.titulo}
                         <Badge variant={pendentes.length === 0 ? 'success' : 'outline'}>

@@ -27,7 +27,7 @@ export function ESocialComplianceScore({
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
       <CardHeader className="pb-2">
-        <CardTitle className="text-xs font-display font-bold text-muted-foreground uppercase tracking-widest flex items-center justify-between">
+        <CardTitle className="text-heading font-display text-muted-foreground uppercase tracking-widest flex items-center justify-between">
           <span>Score de Conformidade Fiscal</span>
           <Zap className="h-3 w-3 text-primary animate-pulse" />
         </CardTitle>
