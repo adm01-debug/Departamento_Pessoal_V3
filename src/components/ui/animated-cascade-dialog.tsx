@@ -2,6 +2,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import { CascadeDialogFrame } from './cascade-dialog';
+import type { DialogSize } from './dialog';
 import { cascadeItemVariants, type PerfilSaidaCascata } from './cascade-motion';
 
 export interface AnimatedCascadeDialogProps {
@@ -14,6 +15,8 @@ export interface AnimatedCascadeDialogProps {
   /** Um ReactNode por item — a caixa já cuida do wrapper de animação
    * (`motion.div variants={cascadeItemVariants}`) em volta de cada um. */
   items: React.ReactNode[];
+  /** Faixa de largura (ver `DialogSize` em `./dialog`). Omitida = `sm` (460 px). */
+  size?: DialogSize;
   /** Sobrepõe a largura padrão (`max-w-[460px]`, compacta) — usar só quando
    * o conteúdo genuinamente precisa de mais espaço (ex.: tabela). */
   className?: string;
@@ -35,6 +38,7 @@ export function AnimatedCascadeDialog({
   titleIconClassName,
   emptyMessage,
   items,
+  size,
   className,
   perfilSaida,
 }: AnimatedCascadeDialogProps) {
