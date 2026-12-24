@@ -237,7 +237,7 @@ export function SeletorCor({ valor, onValor, id, rotulo = 'Cor do turno', classN
           )}
         >
           <span
-            className="h-4 w-4 shrink-0 rounded-[4px] border border-border/50"
+            className="h-4 w-4 shrink-0 rounded-[4px] border border-border"
             style={{ backgroundColor: corAtual }}
             aria-hidden
           />
@@ -272,7 +272,7 @@ export function SeletorCor({ valor, onValor, id, rotulo = 'Cor do turno', classN
         side="bottom"
         sideOffset={6}
         collisionPadding={12}
-        className="pointer-events-auto w-[19rem] max-w-[calc(100vw-2.5rem)] rounded-2xl border-border/60 bg-popover p-4 shadow-xl"
+        className="pointer-events-auto w-[19rem] max-w-[calc(100vw-2.5rem)] rounded-2xl border-border bg-popover p-4 shadow-xl"
       >
         {/*
           Hierarquia pedida: área → matiz → paleta → prévia → hexadecimal.
@@ -326,7 +326,7 @@ function AreaCor({
         evento.preventDefault();
       }}
       {...arrasto}
-      className="relative h-24 w-full cursor-crosshair touch-none rounded-lg border border-border/50 shadow-inner focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+      className="relative h-24 w-full cursor-crosshair touch-none rounded-lg border border-border shadow-inner focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
       style={{
         background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv.h} 100% 50%))`,
       }}
@@ -368,7 +368,7 @@ function FaixaMatiz({
         evento.preventDefault();
       }}
       {...arrasto}
-      className="relative h-3.5 w-full cursor-pointer touch-none rounded-full border border-border/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+      className="relative h-3.5 w-full cursor-pointer touch-none rounded-full border border-border focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
       style={{
         background:
           'linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)',
@@ -412,7 +412,7 @@ function PaletaCores({ corAtual, onEscolher }: { corAtual: string; onEscolher: (
               'h-8 w-8 rounded-full border transition-transform duration-150 hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
               // Cor ativa: anel externo afastado do preenchimento — o indicador
               // não se confunde com a borda da própria amostra.
-              ativa ? 'border-transparent ring-2 ring-foreground ring-offset-2 ring-offset-popover' : 'border-border/50'
+              ativa ? 'border-transparent ring-2 ring-foreground ring-offset-2 ring-offset-popover' : 'border-border'
             )}
             style={{ backgroundColor: cor }}
           />
@@ -438,11 +438,11 @@ function PreviaCor({ corAtual }: { corAtual: string }) {
       </p>
       <div className="flex items-center gap-2">
         <span
-          className="h-9 flex-1 rounded-lg border border-border/50"
+          className="h-9 flex-1 rounded-lg border border-border"
           style={{ backgroundColor: corAtual }}
           aria-hidden
         />
-        <span className="grid h-9 shrink-0 place-items-center rounded-lg border border-border/60 bg-secondary/40 px-2.5 text-[11px] font-medium tabular-nums text-foreground">
+        <span className="grid h-9 shrink-0 place-items-center rounded-lg border border-border bg-secondary/40 px-2.5 text-[11px] font-medium tabular-nums text-foreground">
           {corAtual}
         </span>
       </div>

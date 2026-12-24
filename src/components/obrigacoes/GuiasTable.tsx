@@ -39,7 +39,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
   const hoje = new Date();
 
   return (
-    <Card className="rounded-2xl border-border/30 overflow-hidden">
+    <Card className="rounded-2xl overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30">

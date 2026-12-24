@@ -147,7 +147,7 @@ describe('PerformanceAuditTimeline — grade fixa da trilha', () => {
     const classes = cta.className.split(/\s+/);
     expect(classes).toContain('h-8');
     expect(classes).toContain('bg-muted/60');
-    expect(classes).toContain('border-border/70');
+    expect(classes).toContain('border-border');
     expect(classes).toContain('text-foreground');
   });
 

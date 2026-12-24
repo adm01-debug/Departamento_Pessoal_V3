@@ -103,12 +103,12 @@ function renderPage() {
 
 /**
  * Os seis itens do cabeçalho, na ordem da cascata (esquerda → direita): os três
- * cards de indicador (`motion.div` com `h-11` + `border-border/60`), o wrapper do
+ * cards de indicador (`motion.div` com `h-11` + `border-border`), o wrapper do
  * campo de busca e o wrapper de cada botão. Ver `organogramaHeaderReveal.ts`.
  */
 function headerRevealNodes(container: HTMLElement): HTMLElement[] {
   return [
-    ...Array.from(container.querySelectorAll<HTMLElement>('.h-11.border-border\\/60')),
+    ...Array.from(container.querySelectorAll<HTMLElement>('.h-11.border-border')),
     screen.getByPlaceholderText('Buscar na estrutura...').parentElement as HTMLElement,
     screen.getByRole('button', { name: /expandir tudo/i }).parentElement as HTMLElement,
     screen.getByRole('button', { name: /recolher tudo/i }).parentElement as HTMLElement,

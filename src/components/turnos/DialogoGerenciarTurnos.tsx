@@ -120,7 +120,7 @@ export function DialogoGerenciarTurnos({
         em vez de encostar no último registro.
       */}
       <motion.div variants={cascadeItemVariants}>
-        <div className="max-h-[52vh] overflow-y-auto overscroll-contain rounded-xl border border-border/40">
+        <div className="max-h-[52vh] overflow-y-auto overscroll-contain rounded-xl border border-border">
           {filtrados.length === 0 ? (
             <p className="px-1 py-6 text-center text-[13px] text-muted-foreground">Nenhum turno encontrado.</p>
           ) : (
@@ -148,7 +148,7 @@ export function DialogoGerenciarTurnos({
                   const colaboradores = equipePorTurno.get(turno.id)?.size ?? 0;
                   const inativo = turno.ativo === false;
                   return (
-                    <TableRow key={turno.id} className="border-border/40">
+                    <TableRow key={turno.id} className="border-border">
                       <TableCell className="px-3 py-2.5">
                         <div className="flex min-w-0 items-center gap-2">
                           <span
@@ -221,7 +221,7 @@ export function DialogoGerenciarTurnos({
       </motion.div>
 
       <motion.div variants={cascadeItemVariants}>
-        <DialogFooter className="gap-2 border-t border-border/40 pt-3">
+        <DialogFooter className="gap-2 border-t border-border pt-3">
           <span className="mr-auto text-[10px] text-muted-foreground">
             Colaboradores contados nas escalas do período aberto.
           </span>

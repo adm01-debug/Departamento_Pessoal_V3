@@ -539,7 +539,7 @@ function PeriodoSelector({
           variant="outline"
           size="sm"
           aria-label={label}
-          className="h-7 gap-1.5 rounded-lg border-border/50 bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
+          className="h-7 gap-1.5 rounded-lg border-border bg-card/60 px-2 text-caption font-body text-muted-foreground hover:border-primary/30 hover:text-foreground"
         >
           <Calendar className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">{atual?.label}</span>
@@ -591,7 +591,7 @@ function WidgetRow({ icon: Icon, tone, children }: { icon: React.ElementType; to
 /** Estado vazio discreto dos painéis (mesma linguagem em todos). */
 function PanelEmpty({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-border/50 px-4 py-8 text-center">
+    <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-border px-4 py-8 text-center">
       <p className="text-caption font-body text-muted-foreground">{children}</p>
     </div>
   );

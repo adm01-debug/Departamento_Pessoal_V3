@@ -53,7 +53,7 @@ function FiltroSelect({
       <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger
           aria-label={label}
-          className="h-11 w-full rounded-xl border-border/60 bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-11 w-full rounded-xl border-border bg-card px-3 text-[12.5px] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <div className="flex min-w-0 flex-col items-start gap-0.5 text-left">
             <span className="text-[9.5px] uppercase leading-none tracking-[0.08em] text-muted-foreground">{label}</span>
@@ -109,7 +109,7 @@ export function TrilhasFiltros({
             onChange={(event) => onBusca(event.target.value)}
             placeholder="Buscar trilhas por nome, categoria ou palavra-chave..."
             aria-label="Buscar trilhas"
-            className="h-11 rounded-xl border-border/60 bg-card pl-10 pr-9 text-[12.5px]"
+            className="h-11 rounded-xl border-border bg-card pl-10 pr-9 text-[12.5px]"
           />
           {busca && (
             <button
@@ -163,7 +163,7 @@ export function TrilhasFiltros({
             'h-11 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors min-[1100px]:w-[132px] min-[1100px]:shrink-0',
             filtroAtivo
               ? 'border-primary/60 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary'
-              : 'border-border/60 bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'
+              : 'border-border bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'
           )}
         >
           <Eraser className="h-4 w-4" />

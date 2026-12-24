@@ -287,7 +287,7 @@ export function PontoClockRegister({
 
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary/90" />
         <CardHeader>
           <CardTitle className="flex items-center gap-2.5 font-display">
@@ -401,7 +401,7 @@ export function PontoClockRegister({
           </AnimatePresence>
 
           {ultimoRegistro && (
-            <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border/20 flex items-center justify-between">
+            <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-full bg-success/20 text-success">
                   <CheckCircle2 className="h-3.5 w-3.5" />

@@ -120,7 +120,7 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
   }
 
   return (
-    <Card className="flex h-[280px] flex-col overflow-hidden border border-border/60 rounded-xl">
+    <Card className="flex h-[280px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="p-3 pb-2 space-y-0">
         <CardTitle className="flex items-center gap-2 text-base">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">

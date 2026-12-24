@@ -351,7 +351,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
         </DialogHeader>
 
         <div className="space-y-4 py-4">
-          <Card className="border border-border/30 shadow-none bg-muted/10">
+          <Card className="border shadow-none bg-muted/10">
             <CardContent className="p-4 space-y-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-primary mb-2">
                 <Settings2 className="h-4 w-4" />

@@ -107,7 +107,7 @@ export const GuidedTour = memo(function GuidedTour() {
           >
             {completed ? (
               /* Completion screen */
-              <div className="bg-card border border-border/50 rounded-2xl shadow-float p-8 text-center">
+              <div className="bg-card border border-border rounded-2xl shadow-float p-8 text-center">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -122,9 +122,9 @@ export const GuidedTour = memo(function GuidedTour() {
                 </p>
               </div>
             ) : (
-              <div className="bg-card border border-border/50 rounded-2xl shadow-float overflow-hidden">
+              <div className="bg-card border border-border rounded-2xl shadow-float overflow-hidden">
                 {/* Header */}
-                <div className="flex items-center justify-between px-5 py-3 border-b border-border/30 bg-muted/30">
+                <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/30">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-primary" />
                     <span className="text-caption font-body font-semibold text-muted-foreground">
@@ -178,7 +178,7 @@ export const GuidedTour = memo(function GuidedTour() {
                 </div>
 
                 {/* Navigation */}
-                <div className="flex items-center justify-between px-5 py-3 border-t border-border/30 bg-muted/20">
+                <div className="flex items-center justify-between px-5 py-3 border-t border-border bg-muted/20">
                   <Button
                     variant="ghost"
                     size="sm"

@@ -57,7 +57,7 @@ export function AfastamentoStats({ stats }: AfastamentoStatsProps) {
       </div>
 
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 }}>
-        <Card className="border-border/40 bg-card/50 backdrop-blur-xs shadow-xs">
+        <Card className="bg-card/50 backdrop-blur-xs shadow-xs">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1 flex-1">

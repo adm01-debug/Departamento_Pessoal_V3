@@ -91,7 +91,7 @@ function LinhaTarefa({
   return (
     <div
       className={cn(
-        'flex items-start gap-3 rounded-xl border border-border/40 bg-background/40 p-3',
+        'flex items-start gap-3 rounded-xl border border-border bg-background/40 p-3',
         feito && 'opacity-70'
       )}
     >
@@ -202,7 +202,7 @@ function NovaTarefa({
   return (
     <form
       data-testid="nova-tarefa-jornada"
-      className="mt-1 space-y-2.5 rounded-xl border border-border/40 bg-background/40 p-3"
+      className="mt-1 space-y-2.5 rounded-xl border border-border bg-background/40 p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (!titulo.trim() || pendente) return;
@@ -320,7 +320,7 @@ export function OnboardingDetalheDialog({
 
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border/50 bg-card p-0 shadow-2xl"
+                className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card p-0 shadow-2xl"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -337,7 +337,7 @@ export function OnboardingDetalheDialog({
                   {/* HEADER — avatar + identificação + progresso + contadores */}
                   <motion.div
                     variants={cascadeItemVariants}
-                    className="shrink-0 border-b border-border/30 bg-muted/20 px-5 py-4"
+                    className="shrink-0 border-b border-border bg-muted/20 px-5 py-4"
                   >
                     <DialogPrimitive.Title className="sr-only">Onboarding de {colaborador.nome}</DialogPrimitive.Title>
                     <DialogPrimitive.Description className="sr-only">
@@ -420,7 +420,7 @@ export function OnboardingDetalheDialog({
                   {/* RODAPÉ — e-mail + fechar */}
                   <motion.div
                     variants={cascadeItemVariants}
-                    className="flex shrink-0 items-center justify-between gap-2 border-t border-border/30 bg-muted/20 px-5 py-3"
+                    className="flex shrink-0 items-center justify-between gap-2 border-t border-border bg-muted/20 px-5 py-3"
                   >
                     <Button
                       variant="outline"

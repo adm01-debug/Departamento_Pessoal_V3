@@ -152,7 +152,7 @@ export function JornadaPontoTab({ colaboradorId }: { colaboradorId: string }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {kpis.map((kpi, i) => (
           <motion.div key={kpi.label} custom={i} variants={cardVariants} initial="hidden" animate="visible">
-            <Card className="border border-border/30 rounded-2xl shadow-elevated h-full">
+            <Card className="border rounded-2xl shadow-elevated h-full">
               <CardContent className="flex items-center gap-3 p-4">
                 <div
                   className={cn('h-9 w-9 rounded-xl flex items-center justify-center shrink-0', toneClasses[kpi.tone])}

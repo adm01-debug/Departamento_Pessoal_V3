@@ -51,7 +51,7 @@ export function DataTableToolbar({
             placeholder={searchPlaceholder}
             value={search}
             onChange={(e) => onSearchChange?.(e.target.value)}
-            className="pl-10 h-11 rounded-xl bg-card/50 border-border/40 focus:bg-background transition-all shadow-xs"
+            className="pl-10 h-11 rounded-xl bg-card/50 border-border focus:bg-background transition-all shadow-xs"
           />
           <AnimatePresence>
             {search && (
@@ -79,7 +79,7 @@ export function DataTableToolbar({
           <div className="hidden sm:flex items-center gap-2 mr-2">
             {filters?.slice(0, 2).map((filter) => (
               <Select key={filter.key} value={filter.value} onValueChange={filter.onChange}>
-                <SelectTrigger className="h-11 min-w-[140px] rounded-xl bg-card/50 border-border/40 shadow-xs">
+                <SelectTrigger className="h-11 min-w-[140px] rounded-xl bg-card/50 border-border shadow-xs">
                   <SelectValue placeholder={filter.label} />
                 </SelectTrigger>
                 <SelectContent className="rounded-xl">
@@ -123,7 +123,7 @@ export function DataTableToolbar({
                     {filters.slice(0, 2).map((filter) => (
                       <Select key={filter.key} value={filter.value} onValueChange={filter.onChange}>
                         <SelectTrigger
-                          className="h-11 w-full rounded-xl bg-card/50 border-border/40 shadow-xs"
+                          className="h-11 w-full rounded-xl bg-card/50 border-border shadow-xs"
                           aria-label={filter.label}
                         >
                           <SelectValue placeholder={filter.label} />
@@ -190,7 +190,7 @@ export function DataTableToolbar({
           </div>
           {filters.slice(2).map((filter) => (
             <Select key={filter.key} value={filter.value} onValueChange={filter.onChange}>
-              <SelectTrigger className="h-9 min-w-[140px] rounded-lg bg-muted/40 border-border/20 text-xs">
+              <SelectTrigger className="h-9 min-w-[140px] rounded-lg bg-muted/40 border-border text-xs">
                 <SelectValue placeholder={filter.label} />
               </SelectTrigger>
               <SelectContent className="rounded-xl">

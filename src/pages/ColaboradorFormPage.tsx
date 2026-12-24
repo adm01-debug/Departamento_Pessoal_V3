@@ -183,7 +183,7 @@ export default function ColaboradorFormPage() {
         }
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-muted/50 rounded-xl p-1 border border-border/30 w-full justify-start overflow-x-auto no-scrollbar">
+          <TabsList className="bg-muted/50 rounded-xl p-1 border border-border w-full justify-start overflow-x-auto no-scrollbar">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.id}
@@ -199,7 +199,7 @@ export default function ColaboradorFormPage() {
           {/* TAB GERAL */}
           <TabsContent value="geral">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display">Informações Pessoais</CardTitle>
                   <CardDescription>Dados básicos de identificação e contato</CardDescription>
@@ -207,7 +207,7 @@ export default function ColaboradorFormPage() {
                 <CardContent className="space-y-6">
                   <div className="flex flex-col md:flex-row gap-6">
                     <div className="flex flex-col items-center gap-3">
-                      <div className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border-2 border-dashed border-border/50 relative group cursor-pointer hover:bg-muted/80 transition-colors">
+                      <div className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border-2 border-dashed border-border relative group cursor-pointer hover:bg-muted/80 transition-colors">
                         <Camera className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-colors" />
                         <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity flex items-center justify-center">
                           <span className="text-[10px] font-bold uppercase text-primary">Alterar Foto</span>
@@ -283,7 +283,7 @@ export default function ColaboradorFormPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-border/20">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-border">
                     <FormSelect
                       label="Sexo"
                       value={watch('sexo')}
@@ -314,7 +314,7 @@ export default function ColaboradorFormPage() {
           {/* TAB PROFISSIONAL */}
           <TabsContent value="profissional">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display">Dados Profissionais</CardTitle>
                   <CardDescription>Cargo, departamento e remuneração</CardDescription>
@@ -374,7 +374,7 @@ export default function ColaboradorFormPage() {
 
                   {/* Etapa 136 do QA: sem estes dois campos o adicional de risco nunca
                       entrava na folha, porque nao havia onde registrar o grau. */}
-                  <div className="pt-4 border-t border-border/20 space-y-4">
+                  <div className="pt-4 border-t border-border space-y-4">
                     <div>
                       <p className="text-sm font-medium">Adicionais de risco</p>
                       <p className="text-xs text-muted-foreground">
@@ -398,7 +398,7 @@ export default function ColaboradorFormPage() {
                         }
                         error={errors.insalubridade_grau?.message}
                       />
-                      <div className="flex items-center justify-between rounded-xl border border-border/40 px-4 py-3">
+                      <div className="flex items-center justify-between rounded-xl border border-border px-4 py-3">
                         <div>
                           <p className="text-sm font-medium">Periculosidade</p>
                           <p className="text-xs text-muted-foreground">Adicional de 30% do salário base</p>
@@ -412,7 +412,7 @@ export default function ColaboradorFormPage() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-border/20">
+                  <div className="pt-4 border-t border-border">
                     <FormSelect
                       label="Status Atual"
                       value={watch('status')}
@@ -439,7 +439,7 @@ export default function ColaboradorFormPage() {
           {/* TAB ENDEREÇO */}
           <TabsContent value="endereco">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display">Endereço Residencial</CardTitle>
                   <CardDescription>
@@ -478,7 +478,7 @@ export default function ColaboradorFormPage() {
           {/* TAB FINANCEIRO */}
           <TabsContent value="bancario">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display flex items-center gap-2">
                     <Landmark className="h-5 w-5 text-primary" />
@@ -512,7 +512,7 @@ export default function ColaboradorFormPage() {
           {/* TAB DOCUMENTOS */}
           <TabsContent value="documentos">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+              <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
                   <CardTitle className="font-display flex items-center gap-2">
                     <FileText className="h-5 w-5 text-primary" />

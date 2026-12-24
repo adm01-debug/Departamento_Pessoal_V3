@@ -139,7 +139,7 @@ export function NineBoxQuadranteDialog({ chave, aberto, onOpenChange, pessoas }:
                   {pessoas.length === 0 ? (
                     <motion.p
                       variants={cascadeItemVariants}
-                      className="flex items-center gap-2 rounded-lg border border-dashed border-border/50 px-3 py-4 text-[12px] text-muted-foreground"
+                      className="flex items-center gap-2 rounded-lg border border-dashed border-border px-3 py-4 text-[12px] text-muted-foreground"
                     >
                       <Users className="h-4 w-4 shrink-0" />
                       Nenhum colaborador neste quadrante no recorte atual.
@@ -150,7 +150,7 @@ export function NineBoxQuadranteDialog({ chave, aberto, onOpenChange, pessoas }:
                         <motion.li
                           key={p.id}
                           variants={cascadeItemVariants}
-                          className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border/50 bg-background/50 p-2.5"
+                          className="flex min-w-0 items-center gap-2.5 rounded-lg border border-border bg-background/50 p-2.5"
                         >
                           <span className="h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-inset ring-border/60">
                             {p.foto ? (
@@ -183,7 +183,7 @@ export function NineBoxQuadranteDialog({ chave, aberto, onOpenChange, pessoas }:
                               'shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide',
                               p.temPdi
                                 ? 'border-success/30 bg-success/10 text-success'
-                                : 'border-border/60 bg-muted/40 text-muted-foreground'
+                                : 'border-border bg-muted/40 text-muted-foreground'
                             )}
                           >
                             {p.temPdi ? 'Com PDI' : 'Sem PDI'}

@@ -79,7 +79,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
       {...entradaCard(7)}
       aria-labelledby="turmas-agenda-titulo"
       data-turmas-agenda
-      className="flex min-w-0 flex-1 flex-col rounded-xl border border-border/50 bg-card/40 p-3"
+      className="flex min-w-0 flex-1 flex-col rounded-xl border border-border bg-card/40 p-3"
     >
       <header className="mb-2 flex shrink-0 items-start gap-2">
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-info/25 bg-info/10 text-info">
@@ -131,7 +131,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
             <li
               key={data.toISOString()}
               data-agenda-dia={data.toISOString()}
-              className="grid grid-cols-[34px_minmax(0,1fr)] items-center gap-2 border-b border-border/40 py-1.5 last:border-b-0"
+              className="grid grid-cols-[34px_minmax(0,1fr)] items-center gap-2 border-b border-border py-1.5 last:border-b-0"
             >
               <div className="flex flex-col items-center leading-none">
                 <span
@@ -174,7 +174,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
                           onClick={() => onAbrir(turma)}
                           title={`${turma.cursoNome}${detalhe ? ` · ${detalhe}` : ''}`}
                           data-agenda-evento={turma.id}
-                          className="group flex w-full min-w-0 items-center gap-1.5 rounded-md border border-border/40 bg-background/50 px-1.5 py-1 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                          className="group flex w-full min-w-0 items-center gap-1.5 rounded-md border border-border bg-background/50 px-1.5 py-1 text-left transition-colors hover:border-primary/35 hover:bg-primary/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <span
                             className={cn('h-1.5 w-1.5 shrink-0 rounded-full', PONTO_STATUS[turma.statusInfo.tom])}
@@ -218,7 +218,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
             type="button"
             variant="outline"
             onClick={() => onVerCalendarioCompleto(dataCalendario)}
-            className="h-9 w-full justify-center gap-2 rounded-lg border-border/60 bg-background/40 text-[11.5px] font-medium text-foreground/90 hover:border-primary/35 hover:bg-primary/5 hover:text-foreground"
+            className="h-9 w-full justify-center gap-2 rounded-lg border-border bg-background/40 text-[11.5px] font-medium text-foreground/90 hover:border-primary/35 hover:bg-primary/5 hover:text-foreground"
           >
             Ver calendário completo
             <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />

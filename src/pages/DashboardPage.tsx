@@ -348,7 +348,7 @@ function OnboardingWizard() {
       transition={{ delay: 0.3 }}
       className="col-span-full"
     >
-      <Card className="border border-dashed border-border/50 bg-gradient-to-br from-card to-accent/20 rounded-2xl overflow-hidden relative">
+      <Card className="border border-dashed bg-gradient-to-br from-card to-accent/20 rounded-2xl overflow-hidden relative">
         <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary/5 to-transparent rounded-full -translate-y-1/2 translate-x-1/2" />
         <CardContent className="relative p-section md:p-8 lg:p-12">
           <div className="max-w-2xl mx-auto text-center mb-8">
@@ -375,7 +375,7 @@ function OnboardingWizard() {
                 whileHover={{ scale: 1.03, y: -4 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => navigate(s.path)}
-                className="relative flex flex-col items-center text-center p-6 rounded-2xl glass border border-border/30 hover:border-primary/40 hover:shadow-glow transition-all group"
+                className="relative flex flex-col items-center text-center p-6 rounded-2xl glass border border-border hover:border-primary/40 hover:shadow-glow transition-all group"
               >
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <span

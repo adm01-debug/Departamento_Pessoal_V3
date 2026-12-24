@@ -59,7 +59,7 @@ export function AnalyticsPainel({
       {...entradaCard(index)}
       data-analytics-painel={title}
       className={cn(
-        'relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border-border/40 bg-card/70 shadow-card',
+        'relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border-border bg-card/70 shadow-card',
         className
       )}
     >
@@ -92,7 +92,7 @@ export function AnalyticsPainel({
 /** Selo compacto de contagem usado no cabeçalho dos painéis. */
 export function ChipContagem({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-border/40 bg-background/50 px-2 py-0.5 text-[10px] font-medium leading-none tabular-nums text-muted-foreground">
+    <span className="inline-flex items-center rounded-full border border-border bg-background/50 px-2 py-0.5 text-[10px] font-medium leading-none tabular-nums text-muted-foreground">
       {children}
     </span>
   );

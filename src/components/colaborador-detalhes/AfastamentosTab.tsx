@@ -53,7 +53,7 @@ export function AfastamentosTab({ colaboradorId }: { colaboradorId: string }) {
   // falhou apareceria como colaborador sem afastamento nenhum.
   if (isError) {
     return (
-      <Card className="rounded-2xl border border-border/30 shadow-elevated">
+      <Card className="rounded-2xl border shadow-elevated">
         <CardContent className="p-6">
           <p className="text-sm text-muted-foreground">Não foi possível carregar os afastamentos. Tente novamente.</p>
         </CardContent>
@@ -67,7 +67,7 @@ export function AfastamentosTab({ colaboradorId }: { colaboradorId: string }) {
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden rounded-2xl border border-border/30 shadow-elevated">
+      <Card className="overflow-hidden rounded-2xl border shadow-elevated">
         <CardContent className="p-6">
           <p className="mb-3 text-sm font-medium">Situação atual</p>
           {atual ? (
@@ -87,7 +87,7 @@ export function AfastamentosTab({ colaboradorId }: { colaboradorId: string }) {
         </CardContent>
       </Card>
 
-      <Card className="overflow-hidden rounded-2xl border border-border/30 shadow-elevated">
+      <Card className="overflow-hidden rounded-2xl border shadow-elevated">
         <CardContent className="space-y-3 p-6">
           <p className="text-sm font-medium">Histórico (últimos 12 meses)</p>
           {historico.length === 0 ? (

@@ -72,7 +72,7 @@ const ABAS = [
 
 /** Skin do indicador deslizante da tablist (mesmo mecanismo do Dossiê). */
 const ABAS_CONTAINER =
-  'w-full rounded-xl border border-border/40 bg-muted/20 p-1 text-muted-foreground inline-flex items-center h-auto';
+  'w-full rounded-xl border border-border bg-muted/20 p-1 text-muted-foreground inline-flex items-center h-auto';
 /** Trigger: inativo = cinza secundário sobre o fundo escuro do container, com
  *  hover para uma tonalidade intermediária (`hover:text-foreground`); ativo =
  *  texto/ícone ESCUROS (`text-primary-foreground`) para ficarem legíveis sobre o
@@ -121,13 +121,13 @@ const TONS_SECAO: Record<SecaoDemonstrativo['id'], { cabecalho: string; valor: s
  * (`CARD_PANEL`) e no `FormularioRescisao` desta feature — subcard embutido, não
  * "caixa clara" flutuando. A separação vem da:
  *   • superfície um degrau abaixo (`bg-background/50`);
- *   • borda sutil de baixa opacidade (`border-border/40`);
+ *   • borda sutil de baixa opacidade (`border-border`);
  *   • sombra curta de 1px, apenas para assentar o bloco (`0 1px 2px rgba(0,0,0,.35)`);
  *   • cantos `rounded-xl` (mesma régua do design system para blocos internos).
  * Nada de gradiente, glow ou realce claro: o destaque vem da superfície e do
  * CONTEÚDO, mantendo o navy premium e o contraste refinado do sistema.
  */
-const SUBCARD_INTERNO = 'rounded-xl border border-border/40 bg-background/50 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
+const SUBCARD_INTERNO = 'rounded-xl border border-border bg-background/50 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
 
 /** KPI de topo do painel (Proventos · Descontos · Valor líquido). */
 function KpiResultado({
@@ -202,7 +202,7 @@ function BlocoDemonstrativo({ secao }: { secao: SecaoDemonstrativo }) {
       </div>
       <table className="w-full border-collapse text-xs font-body">
         <thead>
-          <tr className="border-b border-border/30 bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+          <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
             <th scope="col" className="px-3 py-2 text-left font-medium">
               Descrição
             </th>
@@ -218,7 +218,7 @@ function BlocoDemonstrativo({ secao }: { secao: SecaoDemonstrativo }) {
           {secao.linhas.map((linha) => (
             <tr
               key={linha.descricao}
-              className="border-b border-border/20 transition-colors last:border-0 hover:bg-muted/20"
+              className="border-b border-border transition-colors last:border-0 hover:bg-muted/20"
             >
               <td className="px-3 py-3 text-foreground/90">{linha.descricao}</td>
               <td className="px-3 py-3 text-right tabular-nums text-muted-foreground">{linha.referencia}</td>
@@ -281,7 +281,7 @@ function PainelAguardando() {
       // Se a seção 1 crescer (colaborador selecionado), o card a acompanha — o
       // conteúdo permanece no topo e o excedente fica na base, nunca um card
       // tracejado gigante com o miolo flutuando.
-      className="overflow-hidden rounded-2xl border-dashed border-border/50 bg-card/60"
+      className="overflow-hidden rounded-2xl border-dashed border-border bg-card/60"
     >
       <CardContent className="p-5">
         <div className="flex flex-col items-center text-center">
@@ -310,7 +310,7 @@ function PainelAguardando() {
             <div
               key={item.titulo}
               className={cn(
-                'rounded-xl border border-border/60 bg-background p-3 transition-colors duration-base hover:bg-background/70',
+                'rounded-xl border border-border bg-background p-3 transition-colors duration-base hover:bg-background/70',
                 item.bordaHover
               )}
             >
@@ -362,10 +362,10 @@ export function ResultadoRescisao({
       // cresce e reparte a sobra entre os seus blocos. Assim o painel termina na
       // MESMA régua da coluna esquerda e os botões finais alinham com "Calcular
       // rescisão" — sem vão interno único.
-      className="flex h-full flex-col overflow-hidden rounded-2xl border-border/30 bg-card shadow-elevated"
+      className="flex h-full flex-col overflow-hidden rounded-2xl border-border bg-card shadow-elevated"
     >
       {/* ── Cabeçalho do painel ────────────────────────────────────────── */}
-      <div className="flex items-start justify-between gap-3 border-b border-border/30 p-5 pb-4">
+      <div className="flex items-start justify-between gap-3 border-b border-border p-5 pb-4">
         <div className="flex items-start gap-3">
           {/* Ícone do cabeçalho do painel: sem o quadrado de 32px (fundo, borda
               e raio) — 24px direto no fundo do card, com o `-mt-1` centrando os
@@ -461,10 +461,10 @@ export function ResultadoRescisao({
             </div>
 
             <div className={cn(SUBCARD_INTERNO, 'overflow-hidden')}>
-              <p className="border-b border-border/30 bg-muted/20 px-3 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="border-b border-border bg-muted/20 px-3 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Memória de cálculo
               </p>
-              <dl className="divide-y divide-border/20">
+              <dl className="divide-y divide-border">
                 {resumo.memoria.map((linha) => (
                   <div
                     key={linha.rotulo}
@@ -482,7 +482,7 @@ export function ResultadoRescisao({
             <div className={cn(SUBCARD_INTERNO, 'overflow-hidden')}>
               <table className="w-full border-collapse text-xs font-body">
                 <thead>
-                  <tr className="border-b border-border/30 bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
                     <th scope="col" className="px-3 py-1.5 text-left font-medium">
                       Base
                     </th>
@@ -501,7 +501,7 @@ export function ResultadoRescisao({
                   {bases.map((linha) => (
                     <tr
                       key={linha.descricao}
-                      className="border-b border-border/20 transition-colors last:border-0 hover:bg-muted/20"
+                      className="border-b border-border transition-colors last:border-0 hover:bg-muted/20"
                     >
                       <td className="px-3 py-1.5 text-foreground/90">{linha.descricao}</td>
                       <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">
@@ -536,7 +536,7 @@ export function ResultadoRescisao({
               <div className={cn(SUBCARD_INTERNO, 'overflow-hidden')}>
                 <table className="w-full border-collapse text-xs font-body">
                   <thead>
-                    <tr className="border-b border-border/30 bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+                    <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
                       <th scope="col" className="px-3 py-1.5 text-left font-medium">
                         Colaborador
                       </th>
@@ -553,7 +553,7 @@ export function ResultadoRescisao({
                   </thead>
                   <tbody>
                     {historico.map((item) => (
-                      <tr key={item.id} className="border-b border-border/20 last:border-0 hover:bg-muted/20">
+                      <tr key={item.id} className="border-b border-border last:border-0 hover:bg-muted/20">
                         <td className="max-w-[10rem] truncate px-3 py-1.5 text-foreground/90">
                           {item.nome || 'Sem colaborador'}
                         </td>

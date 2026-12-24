@@ -427,7 +427,7 @@ export default function PremiacoesPage() {
                 <AnimatedTabsList
                   value={activeTab}
                   onValueChange={selecionarAba}
-                  containerClassName="h-11 w-full rounded-xl border border-border/30 bg-card/50 p-1 overflow-x-auto lg:min-w-0 lg:flex-1 lg:overflow-visible"
+                  containerClassName="h-11 w-full rounded-xl border border-border bg-card/50 p-1 overflow-x-auto lg:min-w-0 lg:flex-1 lg:overflow-visible"
                   highlightClassName="rounded-lg bg-background shadow-xs"
                   listClassName="flex h-full w-full items-center justify-start gap-1 text-muted-foreground lg:grid lg:grid-cols-4"
                 >
@@ -447,7 +447,7 @@ export default function PremiacoesPage() {
                 {...entradaCard(indiceEntrada('navegacao', 1))}
                 className="flex min-w-0 shrink-0 flex-wrap items-center gap-2"
               >
-                <div className="flex h-11 items-center gap-2 rounded-xl border border-border/50 bg-background px-3">
+                <div className="flex h-11 items-center gap-2 rounded-xl border border-border bg-background px-3">
                   <Filter className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <select
                     className="bg-transparent text-[11px] font-medium outline-hidden border-none"
@@ -589,7 +589,7 @@ export default function PremiacoesPage() {
                     esquerda, título com o alternador e o detalhamento por status. */}
                 <motion.div
                   {...entradaCard(indiceEntrada('kpis', 4))}
-                  className="flex min-w-0 items-center gap-2.5 rounded-[14px] border border-border/50 bg-gradient-to-b from-card to-card/60 p-3"
+                  className="flex min-w-0 items-center gap-2.5 rounded-[14px] border border-border bg-gradient-to-b from-card to-card/60 p-3"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-info/15 text-info">
                     <Target className="h-[18px] w-[18px]" />
@@ -630,7 +630,7 @@ export default function PremiacoesPage() {
                         </p>
 
                         {visaoGeralExpandida && (
-                          <ul className="mt-0.5 grid grid-cols-2 gap-x-3 gap-y-0.5 border-t border-border/30 pt-1.5 text-[11px] text-muted-foreground">
+                          <ul className="mt-0.5 grid grid-cols-2 gap-x-3 gap-y-0.5 border-t border-border pt-1.5 text-[11px] text-muted-foreground">
                             <li>Finalizadas: {contagens.finalizado}</li>
                             <li>Rascunhos: {contagens.rascunho}</li>
                             <li>Suspensas: {contagens.suspenso}</li>
@@ -649,7 +649,7 @@ export default function PremiacoesPage() {
                   das campanhas falha a barra sai de cena: os contadores dos chips
                   seriam zeros inventados. */}
               {!erroCampanhas && (
-                <div className="flex min-h-[64px] min-w-0 flex-col gap-3 rounded-[14px] border border-border/50 bg-card/60 px-4 py-3 xl:flex-row xl:items-center xl:gap-6">
+                <div className="flex min-h-[64px] min-w-0 flex-col gap-3 rounded-[14px] border border-border bg-card/60 px-4 py-3 xl:flex-row xl:items-center xl:gap-6">
                   <div className="flex min-w-0 flex-wrap items-center gap-3 lg:flex-nowrap xl:flex-1">
                     <motion.div
                       {...entradaCard(indiceEntrada('filtros', 0))}
@@ -661,7 +661,7 @@ export default function PremiacoesPage() {
                         onChange={(e) => atualizarFiltros({ busca: e.target.value })}
                         placeholder="Buscar campanhas..."
                         aria-label="Buscar campanhas"
-                        className="h-10 rounded-xl border-border/50 bg-background pl-10 text-[13px]"
+                        className="h-10 rounded-xl border-border bg-background pl-10 text-[13px]"
                       />
                     </motion.div>
 
@@ -704,7 +704,7 @@ export default function PremiacoesPage() {
                   <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
                     <motion.div
                       {...entradaCard(indiceEntrada('filtros', 5))}
-                      className="flex h-10 items-center gap-2.5 rounded-xl border border-border/50 bg-background pl-3.5 pr-1"
+                      className="flex h-10 items-center gap-2.5 rounded-xl border border-border bg-background pl-3.5 pr-1"
                     >
                       <span className="whitespace-nowrap text-[9px] font-medium uppercase tracking-wide text-muted-foreground">
                         Ordenar por
@@ -731,7 +731,7 @@ export default function PremiacoesPage() {
 
                     <motion.div
                       {...entradaCard(indiceEntrada('filtros', 6))}
-                      className="flex h-10 items-center gap-2.5 rounded-xl border border-border/50 bg-background pl-3.5 pr-1"
+                      className="flex h-10 items-center gap-2.5 rounded-xl border border-border bg-background pl-3.5 pr-1"
                     >
                       <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
                       <Select

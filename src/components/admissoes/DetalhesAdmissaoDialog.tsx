@@ -335,11 +335,11 @@ function LinhaCampo({
  * `bg-background/50` — e `--background` (hsl 216 48% 8%) é MAIS ESCURO que o
  * `--card` — então os cards ficam um degrau ABAIXO da superfície do modal, como
  * painéis discretos embutidos no mesmo plano, em vez de "caixas claras"
- * flutuando. A separação vem de uma borda sutil (`border-border/40`) e de uma
+ * flutuando. A separação vem de uma borda sutil (`border-border`) e de uma
  * sombra curta e quase imperceptível; SEM gradiente, SEM realce claro e SEM
  * glow. O destaque deve vir do CONTEÚDO, não do fundo.
  */
-const CARD_PANEL = 'rounded-2xl border border-border/40 bg-background/50 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
+const CARD_PANEL = 'rounded-2xl border border-border bg-background/50 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
 
 /**
  * Preenchimento do painel "Progresso da Admissão" — o ÚNICO bloco "herói" do
@@ -362,7 +362,7 @@ const CARD_PANEL = 'rounded-2xl border border-border/40 bg-background/50 p-4 sha
  */
 const FUNDO_PROGRESSO = 'bg-background/60';
 
-const CARD_PROGRESSO = `rounded-2xl border border-border/70 ${FUNDO_PROGRESSO} px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.4)]`;
+const CARD_PROGRESSO = `rounded-2xl border border-border ${FUNDO_PROGRESSO} px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.4)]`;
 
 /**
  * Base OPAQUE do miolo dos nós do stepper. O visual vazado do círculo depende de
@@ -519,7 +519,7 @@ const RECUO_SCROLL = 12;
 /**
  * Destaque TEMPORÁRIO do destino: linha da `--primary` sobre o fundo do próprio
  * card (nenhum glow, nenhuma faixa nova). As duas classes vencem as do
- * `CARD_PANEL` no `cn()` — `border-primary/40` sobre `border-border/40` e
+ * `CARD_PANEL` no `cn()` — `border-primary/40` sobre `border-border` e
  * `bg-primary/5` sobre `bg-background/50` —, então o card continua idêntico
  * quando o destaque sai.
  */
@@ -773,7 +773,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
               </DialogPrimitive.Overlay>
               <DialogPrimitive.Content asChild forceMount>
                 <motion.div
-                  className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[1040px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border/40 bg-card p-0 shadow-2xl sm:rounded-lg"
+                  className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[1040px] -translate-x-1/2 -translate-y-1/2 flex-col gap-0 overflow-hidden rounded-3xl border border-border bg-card p-0 shadow-2xl sm:rounded-lg"
                   style={{ transformOrigin: 'top center' }}
                   variants={SHELL_CASCATA}
                   initial="closed"
@@ -794,7 +794,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                     {/* HEADER (fixo) */}
                     <MotionDialogHeader
                       variants={cascadeItemVariants}
-                      className="shrink-0 space-y-0 border-b border-border/30 bg-muted/20 px-6 py-4 text-left"
+                      className="shrink-0 space-y-0 border-b border-border bg-muted/20 px-6 py-4 text-left"
                     >
                       <div className="flex items-start gap-4">
                         {/* BLOCO PRINCIPAL (esquerda) — avatar + identificação do
@@ -992,7 +992,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           </span>
                           <span className="font-medium text-foreground">{responsavel}</span>
                         </div>
-                        <div className="hidden shrink-0 flex-col gap-0.5 border-l border-border/40 pl-4 pr-1 text-xs md:flex">
+                        <div className="hidden shrink-0 flex-col gap-0.5 border-l border-border pl-4 pr-1 text-xs md:flex">
                           <span className="inline-flex items-center gap-1 text-muted-foreground">
                             <CalendarClock className="h-3.5 w-3.5" /> Prazo
                           </span>
@@ -1092,7 +1092,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               {gerandoContrato ? 'Gerando...' : 'Gerar contrato'}
                             </Button>
                           </div>
-                          <ul className="-mx-2 divide-y divide-border/10">
+                          <ul className="-mx-2 divide-y divide-border">
                             {documentos.map((doc) => {
                               const st = DOC_STATUS[doc.status] ?? DOC_STATUS.pendente;
                               const aberto = docExpandido === doc.id;
@@ -1186,7 +1186,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               /contratacao. O registro sempre existiu em
                               `documentos_admissao`, mas nenhuma tela o lia — daí o
                               RH nunca conseguia abrir o documento enviado. */}
-                          <div className="mt-3 border-t border-border/40 pt-2">
+                          <div className="mt-3 border-t border-border pt-2">
                             <h4 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                               Arquivos enviados pelo candidato
                             </h4>
@@ -1355,7 +1355,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                     {/* FOOTER (fixo) */}
                     <MotionDialogFooter
                       variants={cascadeItemVariants}
-                      className="shrink-0 flex-row items-center justify-between gap-3 space-x-0 border-t border-border/40 bg-muted/30 px-6 py-3 shadow-[0_-1px_2px_rgba(0,0,0,0.35)] sm:justify-between"
+                      className="shrink-0 flex-row items-center justify-between gap-3 space-x-0 border-t border-border bg-muted/30 px-6 py-3 shadow-[0_-1px_2px_rgba(0,0,0,0.35)] sm:justify-between"
                     >
                       <Button
                         variant="ghost"

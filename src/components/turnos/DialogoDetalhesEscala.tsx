@@ -125,7 +125,7 @@ export function DialogoDetalhesEscala({
             const duracao = duracaoLiquidaMinutos(turno ?? escala.turno ?? null);
 
             return (
-              <li key={escala.id} className="rounded-xl border border-border/40 bg-muted/20 px-3 py-2.5">
+              <li key={escala.id} className="rounded-xl border border-border bg-muted/20 px-3 py-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="flex items-center gap-1.5 text-[13px] font-medium">

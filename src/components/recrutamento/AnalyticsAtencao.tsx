@@ -57,7 +57,7 @@ export function AnalyticsAtencao({ atencao, index }: { atencao: PontoAtencao[]; 
             return (
               <li
                 key={alerta.id}
-                className="flex gap-2 rounded-xl border border-border/40 bg-background/40 p-2"
+                className="flex gap-2 rounded-xl border border-border bg-background/40 p-2"
                 title={`${alerta.titulo} — ${alerta.descricao}`}
               >
                 <span

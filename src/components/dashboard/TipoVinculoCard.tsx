@@ -83,7 +83,7 @@ function TipoVinculoCardShell({
       // Fim da entrada deste card = evento real do Framer Motion (mesmo nó que
       // anima `hidden → visible`), não uma estimativa de tempo.
       onAnimationComplete={aoConcluirEntrada}
-      className="border border-border/30 rounded-2xl overflow-hidden"
+      className="border border-border rounded-2xl overflow-hidden"
     >
       {/* Ícone fora do CardTitle (mesmo ajuste dos outros cards desta linha). Tom
           `xp` (roxo): no dark mode `--accent` é um cinza quase idêntico ao fundo
@@ -151,7 +151,7 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
         />
         {/* `divide-y`: uma linha fina separando cada item da legenda. Percentual
             antes da contagem — só a contagem não diz a fatia relativa. */}
-        <ul className="min-w-0 flex-1 divide-y divide-border/70">
+        <ul className="min-w-0 flex-1 divide-y divide-border">
           {dados.map((v, i) => (
             // `motion.li` renderiza o MESMO `<li>` (o `divide-y` continua
             // funcionando): muda só a entrada — slide-in de 20px + fade, 400 ms,

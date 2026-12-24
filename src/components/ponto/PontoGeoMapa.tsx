@@ -205,9 +205,9 @@ function DicaMarcador({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduzido ? 0 : 0.15, ease: 'easeOut' }}
       style={{ left: x, top: y }}
-      className="pointer-events-none absolute z-[600] w-[206px] -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-lg border border-border/60 bg-popover px-2.5 py-2 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.85)]"
+      className="pointer-events-none absolute z-[600] w-[206px] -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-lg border border-border bg-popover px-2.5 py-2 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.85)]"
     >
-      <div className="flex items-start justify-between gap-1 border-b border-border/40 pb-1">
+      <div className="flex items-start justify-between gap-1 border-b border-border pb-1">
         <p className="min-w-0 truncate text-[11px] font-semibold leading-tight text-foreground">
           {ponto.colaboradorNome}
         </p>
@@ -228,7 +228,7 @@ function DicaMarcador({
         <LinhaDica rotulo="Origem" valor={rotuloOrigemGeo(ponto.origem)} />
       </div>
 
-      <div className="mt-1.5 flex items-center gap-1 border-t border-border/40 pt-1.5">
+      <div className="mt-1.5 flex items-center gap-1 border-t border-border pt-1.5">
         <Badge variant={ponto.dentroRaio ? 'success' : 'destructive'} size="sm" className="gap-1 px-1.5 py-0">
           {ponto.dentroRaio ? 'Dentro do raio' : 'Fora do raio'}
         </Badge>

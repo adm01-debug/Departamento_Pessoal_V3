@@ -178,9 +178,9 @@ const COLUNAS_RELATORIO =
  * (`background-color`/`border-color`, via `transition-colors`).
  */
 const SUPERFICIE_LINHA =
-  'rounded-lg border border-border/30 bg-background/40 ' +
+  'rounded-lg border border-border bg-background/40 ' +
   'transition-colors duration-[220ms] ease-in-out ' +
-  'group-hover:border-border/60 group-hover:bg-background/70';
+  'group-hover:border-border group-hover:bg-background/70';
 
 /**
  * TRANSIÇÃO DOS SEIS CHIPS DE CATEGORIA — 350ms com a curva
@@ -441,7 +441,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
   if (!empresaId) {
     return (
       <EntradaPresenca>
-        <MotionCard {...entradaCard(0)} className="overflow-hidden rounded-2xl border border-border/30 shadow-elevated">
+        <MotionCard {...entradaCard(0)} className="overflow-hidden rounded-2xl border border-border shadow-elevated">
           <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
           <EmptyState
             icon={Building2}
@@ -466,7 +466,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
           `PageTransition` bloqueia — sem ela o `initial="collapsed"` dos blocos
           seria pulado e nada se expandiria. */}
       <EntradaPresenca>
-        <Card className="@container overflow-hidden rounded-2xl border border-border/30 shadow-elevated">
+        <Card className="@container overflow-hidden rounded-2xl border shadow-elevated">
           <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
 
           {/* 1. FAIXA 1 — CABEÇALHO EM DOIS BLOCOS:
@@ -483,7 +483,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
             (`minmax(430px,1fr)`) para a descrição nunca quebrar; não cabendo os
             controles ao lado, o grupo INTEIRO desce para uma segunda linha —
             período e o par busca + "Exportar Trilha" viajam juntos. */}
-          <div className="grid grid-cols-1 gap-3 border-b border-border/30 px-4 py-3 @min-[1120px]:grid-cols-[minmax(430px,1fr)_auto] @min-[1120px]:items-center @min-[1120px]:gap-3">
+          <div className="grid grid-cols-1 gap-3 border-b border-border px-4 py-3 @min-[1120px]:grid-cols-[minmax(430px,1fr)_auto] @min-[1120px]:items-center @min-[1120px]:gap-3">
             {/* BLOCO A — ícone + título + descrição + métricas */}
             <div className="flex min-w-0 items-start gap-2.5">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -526,7 +526,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
               inseparável: em telas estreitas eles descem JUNTOS. */}
             <div className="flex min-w-0 flex-wrap items-center gap-2.5 @min-[1120px]:flex-nowrap @min-[1120px]:justify-end">
               {/* Período (De/Até) */}
-              <div className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-border/40 bg-background/60 px-2">
+              <div className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-background/60 px-2">
                 <CalendarDays className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                 <DatePicker
                   value={de}
@@ -556,7 +556,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                     onChange={(e) => setBusca(e.target.value)}
                     placeholder="Buscar na trilha..."
                     aria-label="Buscar na trilha"
-                    className="h-11 w-full rounded-xl border-border/40 bg-background/70 pl-8 text-xs"
+                    className="h-11 w-full rounded-xl border-border bg-background/70 pl-8 text-xs"
                   />
                 </div>
 
@@ -564,7 +564,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   variant="outline"
                   size="sm"
                   onClick={handleExportar}
-                  className="h-11 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
+                  className="h-11 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
                 >
                   <Download className="h-3.5 w-3.5" /> Exportar Trilha
                 </Button>
@@ -586,7 +586,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
             estreitas), ninguém se sobrepõe: quem rola é a BARRA
             (`overflow-x-auto` + `.scroll-interno`, a barra fina do app, com
             `overscroll-behavior: contain`) e a página nunca rola na horizontal. */}
-          <div className="scroll-interno overflow-x-auto border-b border-border/30 px-4 py-3">
+          <div className="scroll-interno overflow-x-auto border-b border-border px-4 py-3">
             <div className="flex w-full min-w-fit items-center gap-1.5">
               {/* GRUPO A — os seis chips de categoria (absorvem a folga da linha).
                 `motion.div` é o MESMO nó `div` (mesmas classes de geometria), e a
@@ -624,7 +624,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 <Select value={usuario} onValueChange={setUsuario}>
                   <SelectTrigger
                     aria-label="Filtrar por usuário"
-                    className="h-[38px] w-auto min-w-[136px] rounded-[10px] border-border/40 bg-background/70 px-2.5 text-xs"
+                    className="h-[38px] w-auto min-w-[136px] rounded-[10px] border-border bg-background/70 px-2.5 text-xs"
                   >
                     <SelectValue placeholder="Todos os usuários" />
                   </SelectTrigger>
@@ -641,7 +641,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 <Select value={nivel} onValueChange={(valor) => setNivel(valor as NivelTrilha | 'todos')}>
                   <SelectTrigger
                     aria-label="Filtrar por nível"
-                    className="h-[38px] w-auto min-w-[136px] rounded-[10px] border-border/40 bg-background/70 px-2.5 text-xs"
+                    className="h-[38px] w-auto min-w-[136px] rounded-[10px] border-border bg-background/70 px-2.5 text-xs"
                   >
                     <SelectValue placeholder="Todos os níveis" />
                   </SelectTrigger>
@@ -662,7 +662,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   aria-expanded={painelAberto}
                   className={cn(
                     'h-[38px] shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs',
-                    painelAberto ? 'border-primary/40 text-primary' : 'border-border/40'
+                    painelAberto ? 'border-primary/40 text-primary' : 'border-border'
                   )}
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" /> Mais filtros
@@ -688,7 +688,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden border-b border-border/30"
+                className="overflow-hidden border-b border-border"
               >
                 <div className="flex flex-wrap items-end gap-3 p-4">
                   <div className="flex w-[210px] flex-col gap-1">
@@ -696,7 +696,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                       Tipo de evento
                     </span>
                     <Select value={acaoSelecionada} onValueChange={setAcaoSelecionada}>
-                      <SelectTrigger className="h-9 rounded-xl border-border/40 bg-background/70 text-xs">
+                      <SelectTrigger className="h-9 rounded-xl border-border bg-background/70 text-xs">
                         <SelectValue placeholder="Todas as ações" />
                       </SelectTrigger>
                       <SelectContent>
@@ -718,7 +718,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                       onChange={(e) => setRegistro(e.target.value)}
                       placeholder="ID do desligamento..."
                       aria-label="Filtrar por ID do registro"
-                      className="h-9 w-[220px] rounded-xl border-border/40 bg-background/70 text-xs"
+                      className="h-9 w-[220px] rounded-xl border-border bg-background/70 text-xs"
                     />
                   </div>
                   <p className="max-w-[420px] pb-1 text-[11px] leading-snug text-muted-foreground">
@@ -1080,8 +1080,8 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
                 meta.destaque
                   ? 'text-[14px] font-semibold tabular-nums leading-snug text-foreground'
                   : meta.tecnico
-                    ? 'inline-flex max-w-full items-center rounded-full border border-border/40 bg-muted/40 px-2 py-0.5 font-mono text-[10.5px] text-foreground [overflow-wrap:anywhere]'
-                    : 'inline-flex max-w-full items-center rounded-full border border-border/40 bg-muted/40 px-2 py-0.5 text-[11px] font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
+                    ? 'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 font-mono text-[10.5px] text-foreground [overflow-wrap:anywhere]'
+                    : 'inline-flex max-w-full items-center rounded-full border border-border bg-muted/40 px-2 py-0.5 text-[11px] font-medium leading-snug text-foreground [overflow-wrap:anywhere]'
               )}
               title={meta.valor}
             >
@@ -1237,13 +1237,13 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
     if (alteracoes.length > 0) {
       itens.push(
         <BlocoTrilha key="alteracoes" titulo={`Alterações (${alteracoes.length})`} icone={ArrowRightLeft}>
-          <div className="overflow-hidden rounded-xl border border-border/40">
-            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 border-b border-border/40 bg-muted/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <div className="overflow-hidden rounded-xl border border-border">
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-2 border-b border-border bg-muted/30 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               <span>Campo</span>
               <span>Antes</span>
               <span>Depois</span>
             </div>
-            <div className="divide-y divide-border/30">
+            <div className="divide-y divide-border">
               {alteracoes.map((alteracao) => (
                 <div
                   key={alteracao.chave}
@@ -1266,7 +1266,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
           variant="outline"
           size="sm"
           onClick={() => onCopiar(evento)}
-          className="h-8 gap-1.5 rounded-xl border-border/40 text-[11px]"
+          className="h-8 gap-1.5 rounded-xl border-border text-[11px]"
         >
           <Copy className="h-3.5 w-3.5" /> Copiar dados do evento
         </Button>
@@ -1302,7 +1302,7 @@ function BlocoTrilha({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-border/40 bg-muted/10 p-3">
+    <section className="rounded-xl border border-border bg-muted/10 p-3">
       <h4 className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
         <Icone className="h-3 w-3" /> {titulo}
       </h4>
@@ -1329,7 +1329,7 @@ function JsonTrilha({ titulo, valor }: { titulo: string; valor: Record<string, u
         {titulo}
       </span>
       {valor ? (
-        <pre className="max-h-[180px] overflow-auto rounded-lg border border-border/30 bg-muted/40 p-2 font-mono text-[10px] leading-relaxed text-foreground/80">
+        <pre className="max-h-[180px] overflow-auto rounded-lg border border-border bg-muted/40 p-2 font-mono text-[10px] leading-relaxed text-foreground/80">
           {JSON.stringify(valor, null, 2)}
         </pre>
       ) : (

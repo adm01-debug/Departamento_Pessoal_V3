@@ -95,8 +95,8 @@ const TEMA_INDICADOR: Record<SituacaoCandidato, { icone: typeof Users; chip: str
   arquivados: {
     icone: Archive,
     chip: 'bg-muted/40 text-muted-foreground',
-    ativo: 'border-border/80 bg-muted/25',
-    hover: 'hover:border-border/80',
+    ativo: 'border-border bg-muted/25',
+    hover: 'hover:border-border',
   },
 };
 
@@ -220,7 +220,7 @@ export function CandidatosPainel({
               onClick={() => aplicarFiltros({ situacao: valor })}
               className={cn(
                 'flex h-[64px] min-w-0 items-center gap-2.5 rounded-xl border px-3 text-left transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
-                ativo ? tema.ativo : cn('border-border/50 bg-card/40', tema.hover)
+                ativo ? tema.ativo : cn('border-border bg-card/40', tema.hover)
               )}
             >
               <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', tema.chip)}>
@@ -240,7 +240,7 @@ export function CandidatosPainel({
       </div>
 
       {/* 2 · FILTROS — painel único navy, labels dentro do controle. */}
-      <motion.div {...entradaCard(5)} className="rounded-xl border border-border/55 bg-card p-3">
+      <motion.div {...entradaCard(5)} className="rounded-xl border border-border bg-card p-3">
         <div className="flex flex-col gap-3 xl:flex-row xl:flex-wrap xl:items-center xl:justify-between">
           <div className="grid w-full grid-cols-2 gap-2.5 lg:grid-cols-4 xl:flex xl:w-auto xl:flex-1 xl:flex-wrap xl:items-center">
             <div className="min-w-0 xl:w-[200px]">
@@ -305,9 +305,9 @@ export function CandidatosPainel({
       </motion.div>
 
       {/* 3 · TABELA / CARTÕES + 4 · PAGINAÇÃO */}
-      <div className="overflow-hidden rounded-2xl border border-border/50 bg-card">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card">
         {resumo.total > 0 ? (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border/40 bg-primary/[0.04] px-3 py-2 text-[10px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border bg-primary/[0.04] px-3 py-2 text-[10px]">
             <span className="font-semibold text-foreground">
               {resumo.total} {resumo.total === 1 ? 'selecionado' : 'selecionados'}
             </span>
@@ -387,7 +387,7 @@ function FiltroSelect({
   icone?: ReactNode;
 }) {
   return (
-    <div className="min-w-0 rounded-lg border border-border/80 bg-background/45 px-2 pb-1 pt-1.5">
+    <div className="min-w-0 rounded-lg border border-border bg-background/45 px-2 pb-1 pt-1.5">
       <span className="flex items-center gap-1 text-[8px] font-semibold uppercase leading-none tracking-[0.08em] text-muted-foreground">
         {icone}
         {label}
@@ -428,7 +428,7 @@ function MaisFiltros({
           type="button"
           variant="outline"
           className={cn(
-            'h-[46px] gap-1.5 rounded-lg border-border/80 bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
+            'h-[46px] gap-1.5 rounded-lg border-border bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
             extras > 0 && 'border-primary/50 text-primary'
           )}
         >
@@ -461,7 +461,7 @@ function MaisFiltros({
                 onChange={(event) => aoMudar({ busca: event.target.value })}
                 placeholder="Nome, vaga, departamento..."
                 aria-label="Buscar candidatos"
-                className="h-8 rounded-lg border-border/60 bg-background/60 pl-7 text-[11px]"
+                className="h-8 rounded-lg border-border bg-background/60 pl-7 text-[11px]"
               />
             </div>
           </div>
@@ -515,7 +515,7 @@ function Paginacao({
   return (
     <motion.div
       {...entradaCard(8)}
-      className="flex w-full flex-col gap-3 border-t border-border/40 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+      className="flex w-full flex-col gap-3 border-t border-border px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="shrink-0">
         <p className="text-[10px] text-muted-foreground">
@@ -540,7 +540,7 @@ function Paginacao({
             aria-label="Página anterior"
             disabled={paginaAtual <= 1}
             onClick={() => onPagina(paginaAtual - 1)}
-            className="h-7 w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
+            className="h-7 w-7 rounded-lg border-border bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden />
           </Button>
@@ -576,7 +576,7 @@ function Paginacao({
             aria-label="Próxima página"
             disabled={paginaAtual >= totalPaginas}
             onClick={() => onPagina(paginaAtual + 1)}
-            className="h-7 w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
+            className="h-7 w-7 rounded-lg border-border bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
           >
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
           </Button>
@@ -587,7 +587,7 @@ function Paginacao({
           <Select value={String(tamanho)} onValueChange={(valor) => onTamanho(Number(valor))}>
             <SelectTrigger
               aria-label="Itens por página"
-              className="h-7 w-[70px] rounded-lg border-border/60 bg-background/50 text-[10px]"
+              className="h-7 w-[70px] rounded-lg border-border bg-background/50 text-[10px]"
             >
               <SelectValue />
             </SelectTrigger>
@@ -616,7 +616,7 @@ function EstadoVazio({
 }) {
   return (
     <motion.div {...entradaCard(6)} className="px-6 py-12 text-center">
-      <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-border/50 bg-muted/30 text-muted-foreground">
+      <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-muted/30 text-muted-foreground">
         {semDados ? <Users className="h-5 w-5" aria-hidden /> : <Search className="h-5 w-5" aria-hidden />}
       </span>
       <p className="text-[12.5px] font-semibold text-foreground">
