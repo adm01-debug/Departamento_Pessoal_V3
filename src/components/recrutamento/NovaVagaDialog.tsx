@@ -131,7 +131,7 @@ const ETAPAS: { id: EtapaNovaVaga; titulo: string; resumo: string; tom: Tom; ico
 ];
 
 /** Skin comum dos campos de texto (altura/padding/raio; cor herda do tema). */
-const CAMPO = 'h-10 rounded-xl border-border/60 bg-background/60 text-control focus-visible:ring-primary/30';
+const CAMPO = 'h-10 rounded-xl border-border/60 bg-background/60 text-control focus-visible:ring-ring';
 
 /** Ícones de cada modalidade (o mesmo trio no seletor e na prévia). */
 const ICONE_MODALIDADE: Record<string, LucideIcon> = {
@@ -232,7 +232,7 @@ function SeletorModalidade({
             onClick={() => aoMudar(opcao)}
             onKeyDown={(event) => navegar(event, indice)}
             className={cn(
-              'flex h-10 items-center justify-center gap-1.5 rounded-xl border text-[11.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-inset',
+              'flex h-10 items-center justify-center gap-1.5 rounded-xl border text-[11.5px] font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
               selecionada
                 ? 'border-primary/60 bg-primary/12 text-primary'
                 : 'border-border/60 bg-background/50 text-foreground/65 hover:border-border hover:text-foreground',
@@ -826,7 +826,7 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
           aria-invalid={erros.descricao ? true : undefined}
           aria-describedby={erros.descricao ? 'vaga-descricao-erro' : undefined}
           className={cn(
-            'min-h-[110px] resize-y rounded-xl border-border/60 bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-primary/25',
+            'min-h-[110px] resize-y rounded-xl border-border/60 bg-background/60 text-[12.5px] leading-relaxed focus-visible:ring-ring',
             erros.descricao && 'border-destructive/60'
           )}
         />

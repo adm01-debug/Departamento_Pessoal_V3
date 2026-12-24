@@ -347,7 +347,7 @@ export function DraggablePipelineCard({
         className={cn(
           // `pan-y`: rolagem vertical (página/lista) continua nativa; o arraste
           // horizontal intencional inicia o DnD, sem "roubar" o scroll no toque.
-          'touch-pan-y rounded-xl outline-hidden focus-visible:ring-2 focus-visible:ring-primary/50',
+          'touch-pan-y rounded-xl outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
           isDragging && 'opacity-30'
         )}
       >

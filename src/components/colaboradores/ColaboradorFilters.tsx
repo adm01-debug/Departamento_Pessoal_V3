@@ -40,7 +40,7 @@ export function ColaboradorFilters({
             placeholder="Buscar por nome, matrícula, CPF, e-mail, cargo ou departamento..."
             value={currentFilters.search}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-9 rounded-xl border-border/40 focus:ring-primary/20"
+            className="pl-9 rounded-xl border-border/40 focus:ring-ring"
           />
         </div>
         <div className="flex gap-2 flex-wrap md:flex-nowrap">

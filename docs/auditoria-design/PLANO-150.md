@@ -875,7 +875,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** sed -n '/:root {/,/\.dark {/p' src/index.css | rg -c -- '--ring: 68 100% 29%' = 1 (hoje 0). rg -nP 'focus(-visible)?:ring-primary(?!-foreground)' src -g '!**/**tests**/**' -g '!**/avaliacao/**' = 0 (hoje 14). Em /colaboradores a 1366x768, tema claro, a tecla Tab mostra anel verde-oliva visível em cada campo da barra de filtros. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E052 — Escurecer o texto secundário no tema claro
 

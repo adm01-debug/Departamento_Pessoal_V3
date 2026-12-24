@@ -214,7 +214,7 @@ export function PagamentosDialogs({
                   id="valor-folha"
                   type="number"
                   step="0.01"
-                  className="w-full rounded-xl border border-border/50 bg-background py-2 pl-8 pr-4 text-sm focus:ring-2 focus:ring-primary/20 focus-visible:outline-hidden"
+                  className="w-full rounded-xl border border-border/50 bg-background py-2 pl-8 pr-4 text-sm focus:ring-2 focus:ring-ring focus-visible:outline-hidden"
                   placeholder="0,00"
                   value={valorFolha}
                   onChange={(e) => setValorFolha(e.target.value)}
