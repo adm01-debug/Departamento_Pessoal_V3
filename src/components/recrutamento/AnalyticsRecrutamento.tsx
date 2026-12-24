@@ -2,15 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
-import {
-  BarChart3,
-  Briefcase,
-  Loader2,
-  TriangleAlert,
-  Users,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react';
+import { BarChart3, Briefcase, Loader2, TriangleAlert, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { CardContent } from '@/components/ui/card';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';

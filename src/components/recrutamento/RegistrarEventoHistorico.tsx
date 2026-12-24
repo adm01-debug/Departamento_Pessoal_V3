@@ -168,7 +168,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
               size="sm"
               variant={ativa ? 'default' : 'outline'}
               aria-pressed={ativa}
-              className={cn('h-7 gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold')}
+              className={cn(' gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold')}
               onClick={() => setTipo(aba.id)}
             >
               <Icone className="h-3.5 w-3.5" aria-hidden />
@@ -198,7 +198,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
                   size="sm"
                   variant={modo === m.id ? 'secondary' : 'outline'}
                   aria-pressed={modo === m.id}
-                  className="h-7 rounded-lg px-2.5 text-[11.5px]"
+                  className=" rounded-lg px-2.5 text-[11.5px]"
                   onClick={() => setModo(m.id)}
                 >
                   {m.label}

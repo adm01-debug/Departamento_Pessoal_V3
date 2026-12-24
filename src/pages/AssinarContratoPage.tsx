@@ -24,7 +24,6 @@ interface ContratoInfo {
   expira_em: string;
 }
 
-
 export default function AssinarContratoPage() {
   const params = useParams<{ token: string }>();
   const [sp] = useSearchParams();

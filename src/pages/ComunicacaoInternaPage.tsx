@@ -243,7 +243,7 @@ export default function ComunicacaoInternaPage() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-6 text-[11px] rounded-lg text-primary"
+                      className=" text-[11px] rounded-lg text-primary"
                       onClick={() => marcarLido.mutate(c.id)}
                     >
                       <Eye className="h-3 w-3 mr-1" />

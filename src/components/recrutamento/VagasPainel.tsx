@@ -259,7 +259,7 @@ export function VagasPainel({
                 type="button"
                 variant="ghost"
                 onClick={limparFiltros}
-                className="col-span-2 h-[46px] justify-self-end gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground lg:col-span-4 xl:col-auto"
+                className="col-span-2  justify-self-end gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground lg:col-span-4 xl:col-auto"
               >
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
