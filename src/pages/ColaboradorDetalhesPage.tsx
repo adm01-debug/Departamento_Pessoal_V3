@@ -440,7 +440,7 @@ export default function ColaboradorDetalhesPage() {
                     </Card>
                   )}
 
-                  <Card className="border border-border rounded-2xl overflow-hidden shadow-elevated">
+                  <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                     <CardContent className="p-6 space-y-6">
                       <div className="flex items-center gap-2 text-heading">
                         <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
@@ -464,7 +464,7 @@ export default function ColaboradorDetalhesPage() {
                           {eventosDetalhados.slice(0, 3).map((e) => (
                             <div
                               key={`${e.titulo}-${e.dataFormatada}`}
-                              className="flex items-center gap-3 p-3 rounded-xl border border-border bg-muted/20"
+                              className="flex items-center gap-3 p-3 rounded-xl border border-border/30 bg-muted/20"
                             >
                               <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                                 <e.icon className="h-4 w-4 text-primary" />
