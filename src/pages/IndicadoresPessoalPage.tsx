@@ -286,7 +286,7 @@ export default function IndicadoresPessoalPage() {
                       yAxisId="pessoas"
                       dataKey="efetivo_fim"
                       name="Efetivo no fim do mês"
-                      stroke="hsl(var(--primary))"
+                      stroke="hsl(var(--chart-1))"
                       strokeWidth={2}
                       dot={{ r: 3 }}
                     />

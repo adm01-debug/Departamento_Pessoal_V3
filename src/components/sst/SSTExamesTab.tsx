@@ -12,7 +12,7 @@ const CHART_COLORS = [
   'hsl(var(--warning))',
   'hsl(var(--destructive))',
   'hsl(var(--info))',
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
 ];
 
 interface SSTExamesTabProps {

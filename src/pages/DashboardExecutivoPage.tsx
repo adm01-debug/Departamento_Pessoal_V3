@@ -71,12 +71,12 @@ import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 const TooltipUI = TooltipGrafico;
 
 const COLORS = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--warning))',
   'hsl(var(--success))',
   'hsl(var(--info))',
   'hsl(var(--destructive))',
-  'hsl(var(--accent))',
+  'hsl(var(--chart-4))',
 ];
 
 export default function DashboardExecutivoPage() {
@@ -411,7 +411,7 @@ export default function DashboardExecutivoPage() {
                           <Line
                             dataKey="saldo"
                             name="Saldo"
-                            stroke="hsl(var(--primary))"
+                            stroke="hsl(var(--chart-1))"
                             strokeWidth={2}
                             dot={{ r: 4 }}
                           />
@@ -487,7 +487,7 @@ export default function DashboardExecutivoPage() {
                         dataKey="bruto"
                         name="Bruto"
                         fill="hsl(var(--primary) / 0.1)"
-                        stroke="hsl(var(--primary))"
+                        stroke="hsl(var(--chart-1))"
                         strokeWidth={2}
                       />
                       <Line
@@ -574,7 +574,7 @@ export default function DashboardExecutivoPage() {
                             borderRadius: '12px',
                           }}
                         />
-                        <Bar dataKey="value" name="Colaboradores" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="value" name="Colaboradores" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </CardContent>
@@ -597,8 +597,8 @@ export default function DashboardExecutivoPage() {
                         <AreaChart data={strategic?.projections || []}>
                           <defs>
                             <linearGradient id="colorProj" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                              <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                              <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.3} />
+                              <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                             </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
@@ -618,7 +618,7 @@ export default function DashboardExecutivoPage() {
                             type="monotone"
                             dataKey="total_estimado"
                             name="Custo Projetado"
-                            stroke="hsl(var(--primary))"
+                            stroke="hsl(var(--chart-1))"
                             fillOpacity={1}
                             fill="url(#colorProj)"
                             strokeWidth={3}

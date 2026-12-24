@@ -125,7 +125,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                   <XAxis type="number" hide />
                   <YAxis dataKey="name" type="category" fontSize={10} width={100} />
                   <TooltipGrafico formatter={(v) => formatCurrency(Number(v))} />
-                  <Bar dataKey="custo" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="custo" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

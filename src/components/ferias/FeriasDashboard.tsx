@@ -60,8 +60,8 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
             <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={1} />
-                  <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.6} />
+                  <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={1} />
+                  <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0.6} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />

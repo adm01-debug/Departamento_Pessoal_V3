@@ -82,10 +82,10 @@ export function atrasoLegenda(indice: number): number {
  * (nunca hex solto): primária, aviso, sucesso, info, destrutiva e accent.
  */
 export const CORES_TIPO_VINCULO = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--warning))',
   'hsl(var(--success))',
   'hsl(var(--info))',
   'hsl(var(--destructive))',
-  'hsl(var(--accent))',
+  'hsl(var(--chart-4))',
 ] as const;

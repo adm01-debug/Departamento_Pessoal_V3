@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
 const CHART_COLORS = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--info))',
   'hsl(var(--success))',
   'hsl(var(--warning))',
@@ -141,7 +141,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 10 }} />
                 <TooltipGrafico />
-                <Bar dataKey="value" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="Colaboradores" />
+                <Bar dataKey="value" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} name="Colaboradores" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -202,7 +202,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                 <Line
                   type="monotone"
                   dataKey="custo"
-                  stroke="hsl(var(--primary))"
+                  stroke="hsl(var(--chart-1))"
                   strokeWidth={2}
                   dot={{ r: 4 }}
                   name="Custo Total"
