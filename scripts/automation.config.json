@@ -2476,8 +2476,7 @@
       "id": "legacy-check-promo-tarefas",
       "kind": "legacy",
       "files": [
-        "scripts/check-promo-tarefas.mjs",
-        "scripts/check-migrations.mjs"
+        "scripts/check-promo-tarefas.mjs"
       ],
       "manual": [
         "node",
