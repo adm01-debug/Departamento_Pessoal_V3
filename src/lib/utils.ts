@@ -32,9 +32,9 @@ const twMerge = extendTailwindMerge<'texto-numerico'>({
     classGroups: {
       // text-numeric s? define o estilo dos n?meros; sem grupo pr?prio ele apagaria a cor vizinha.
       'texto-numerico': ['text-numeric'],
-      // E048: `duration-base` é utilitário do index.css (não do tema do Tailwind); sem o
-      // grupo o cn() não sabe que ele é duração e não chega a substituir `duration-200`.
-      duration: [{ duration: ['base'] }],
+      // Largura de janela nomeada: `max-w-modal-lg` precisa competir com
+      // `max-w-xl`/`max-w-[720px]` no mesmo grupo, sen?o o `cn()` mant?m os dois.
+      'max-w': [{ 'max-w': ['modal-sm', 'modal-md', 'modal-lg', 'modal-xl'] }],
     },
   },
 });

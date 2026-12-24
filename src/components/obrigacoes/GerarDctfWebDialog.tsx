@@ -115,7 +115,7 @@ export function GerarDctfWebDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent size="lg" className="rounded-2xl">
         <DialogHeader>
           <DialogTitle>Gerar DCTFWeb</DialogTitle>
           <DialogDescription>

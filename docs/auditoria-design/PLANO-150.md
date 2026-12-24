@@ -1274,7 +1274,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -U --count-matches --no-filename '<(Alert)?DialogContent[^>]_max-w-' src -g '_.tsx' -g '!**/**tests**/**' -g '!**/avaliacao/**' → nenhuma linha (hoje soma 101 em 88 arquivos). rg -U --count-matches --no-filename '<(CascadeDialogFrame|AnimatedCascadeDialog|TreinamentosCascadeDialog)\b(?:=>|[^>])_?max-w-' src -g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' → nenhuma linha (hoje soma 30 em 27). rg 'fixed left-\[50%\].*max-w-(\[|lg)' src/components/admissoes -g '!**/**tests**/**' | wc -l → 0 (hoje 5). Em 1366x768, medir: /financeiro-bancario nova conta 560 px, /premiacoes pagamento 460 px, /recrutamento desempenho de vagas 960 px. Em 375, todas ficam com 343 px. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** G · **Risco:** M
 - **Depende de:** E042, E073
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E075 — Trazer a altura dos botões para 32, 36 ou 40 px
 

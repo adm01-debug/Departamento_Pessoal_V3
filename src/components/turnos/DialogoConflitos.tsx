@@ -62,7 +62,8 @@ export function DialogoConflitos({
       onOpenChange={fechar}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      className="sm:max-w-[600px] sm:rounded-lg"
+      size="lg"
+      className="rounded-none sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>

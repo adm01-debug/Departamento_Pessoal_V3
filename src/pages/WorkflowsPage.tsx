@@ -235,7 +235,7 @@ export default function WorkflowsPage() {
                   Novo Workflow
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-lg">
+              <DialogContent size="md" className="rounded-2xl">
                 <DialogHeader>
                   <DialogTitle>Novo Workflow de Aprovação</DialogTitle>
                 </DialogHeader>
@@ -659,8 +659,8 @@ export default function WorkflowsPage() {
 
         {/* Audit Log Modal */}
         <Dialog open={showLog} onOpenChange={setShowLog}>
-          <DialogContent className="max-w-2xl rounded-2xl overflow-hidden p-0 gap-0 border-border">
-            <div className="bg-muted/30 p-6 border-b border-border">
+          <DialogContent size="lg" className="rounded-2xl overflow-hidden p-0 gap-0 border-border/40">
+            <div className="bg-muted/30 p-6 border-b border-border/40">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-display font-bold flex items-center gap-2">

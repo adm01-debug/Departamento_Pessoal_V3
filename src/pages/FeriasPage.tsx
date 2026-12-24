@@ -220,7 +220,7 @@ export default function FeriasPage() {
                   Simulador
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-md">
+              <DialogContent size="sm" className="rounded-2xl">
                 <DialogHeader>
                   <DialogTitle className="flex items-center gap-2">
                     <Calculator className="h-5 w-5" /> Simulador de Férias
