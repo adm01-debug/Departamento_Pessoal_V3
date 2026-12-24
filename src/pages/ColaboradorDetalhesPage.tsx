@@ -301,19 +301,17 @@ export default function ColaboradorDetalhesPage() {
 
               <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-6">
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Status</p>
-                  <ColaboradorStatus status={colaborador.status} />
+                  <p className="text-overline st text-muted-foreground">Status</p>
+                  <Badge variant={colaborador.status === 'ativo' ? 'default' : 'secondary'} className="rounded-full">
+                    {colaborador.status}
+                  </Badge>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
-                  <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Admissão</p>
+                  <p className="text-overline st text-muted-foreground">Admissão</p>
                   <p className="font-display font-semibold">{colaborador.data_admissao}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Salário Atual</p>
+                  <p className="text-overline st text-muted-foreground">Salário Atual</p>
                   <p className="font-display font-semibold text-primary">
                     {Number(colaborador.salario_base).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                   </p>

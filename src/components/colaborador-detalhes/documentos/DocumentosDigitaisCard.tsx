@@ -167,7 +167,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
             <Paperclip className="h-5 w-5 text-info mt-0.5" />
             <div>
               <p className="text-sm font-display font-medium">Gestão de Documentos Digitais</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-caption text-muted-foreground mt-0.5">
                 Repositório central de arquivos e contratos do colaborador
               </p>
             </div>

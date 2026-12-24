@@ -57,7 +57,7 @@ function BancoLogo({ codigo, nome }: { codigo?: string | null; nome?: string | n
   return (
     <div
       className={cn(
-        'h-9 w-9 shrink-0 rounded-xl flex items-center justify-center font-bold text-[10px] leading-none tracking-tight',
+        'h-9 w-9 shrink-0 rounded-xl flex items-center justify-center text-caption leading-none tracking-tight',
         brand.bg,
         brand.text ?? 'text-white'
       )}

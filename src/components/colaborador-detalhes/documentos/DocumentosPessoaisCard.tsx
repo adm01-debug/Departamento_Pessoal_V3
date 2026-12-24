@@ -192,7 +192,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
             <FileText className="h-5 w-5 text-primary mt-0.5" />
             <div>
               <p className="text-sm font-display font-medium">Documentos Pessoais</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-caption text-muted-foreground mt-0.5">
                 Documentos oficiais do colaborador, com status de validade e informações principais.
               </p>
             </div>
