@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Gift, Users, Wallet, TrendingUp, Info } from 'lucide-react';
 import { motion } from 'framer-motion';

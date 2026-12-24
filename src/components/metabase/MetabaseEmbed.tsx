@@ -35,6 +35,7 @@ import {
   AreaChart,
 } from 'recharts';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { RefreshCw, AlertCircle, WifiOff, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
