@@ -167,7 +167,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
           </div>
 
           {linhas.length > 0 ? (
-            <div className="-mx-3 overflow-x-auto">
+            <div className="-mx-4 overflow-x-auto">
               <Table className="text-[11px]">
                 <TableHeader>
                   <TableRow className="border-border/40 hover:bg-transparent">

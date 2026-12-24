@@ -17,7 +17,7 @@ describe('Ponto Compliance (Portaria 671)', () => {
     // Simulação de validação
     const validationPayload = `${mockColaboradorId}|${mockData}|${mockHora}|${mockDispositivoId}`;
     const validationHash = CryptoJS.SHA256(validationPayload).toString();
-    
+
     expect(hashIntegridade).toBe(validationHash);
   });
 
@@ -35,19 +35,19 @@ describe('Ponto Compliance (Portaria 671)', () => {
   it('deve validar regra de geofencing (raio permitido)', () => {
     const workplaceLat = -23.5505;
     const workplaceLon = -46.6333;
-    
+
     // Ponto dentro do raio (aprox 10 metros)
     const userLatIn = -23.5506;
     const userLonIn = -46.6334;
-    
+
     const getDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => {
       const R = 6371e3;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-                Math.sin(dLon/2) * Math.sin(dLon/2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       return R * c;
     };
 
@@ -55,8 +55,8 @@ describe('Ponto Compliance (Portaria 671)', () => {
     expect(distIn).toBeLessThan(500); // Raio padrão de 500m
 
     // Ponto fora do raio (aprox 2km)
-    const userLatOut = -23.5700;
-    const userLonOut = -46.6500;
+    const userLatOut = -23.57;
+    const userLonOut = -46.65;
     const distOut = getDistance(workplaceLat, workplaceLon, userLatOut, userLonOut);
     expect(distOut).toBeGreaterThan(500);
   });
