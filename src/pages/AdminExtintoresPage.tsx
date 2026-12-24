@@ -494,7 +494,7 @@ export default function AdminExtintoresPage() {
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        <Button size="sm" variant="outline" onClick={() => setOpenInsp(e)}>
+                        <Button size="sm" variant="outline" onClick={() => setOpenInsp(e)}>>
                           <ClipboardCheck className="h-4 w-4 mr-1" />
                           Inspecionar
                         </Button>

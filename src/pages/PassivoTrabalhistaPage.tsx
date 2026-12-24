@@ -251,7 +251,7 @@ export default function PassivoTrabalhistaPage() {
           <Badge variant="outline" className="text-xs font-mono">
             Competência: {competenciaLabel}
           </Badge>
-          <Button variant="outline" size="sm" onClick={() => refetch()} className="rounded-xl">
+          <Button variant="outline" size="sm" onClick={() => refetch()} className="rounded-xl">>
             <RefreshCw className={cn('h-4 w-4 mr-2', isLoading && 'animate-spin')} />
             Atualizar
           </Button>
@@ -623,7 +623,7 @@ export default function PassivoTrabalhistaPage() {
                         </Badge>
                       </td>
                       <td className="px-4 py-3 text-right">
- <Button asChild variant="ghost" size="sm">                          <Link to={`/colaboradores/${emp.id}`} aria-label={`Abrir ficha de ${emp.nome}`}>
+ <Button asChild variant="ghost" size="sm">                          <Link to={`/colaboradores/${emp.id}`} aria-label={`Abrir ficha de ${emp.nome}`}>>
                             <ArrowRight className="h-4 w-4" />
                           </Link>
                         </Button>

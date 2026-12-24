@@ -74,7 +74,7 @@ export function ProvisoesTab({ empresaId }: ProvisoesTabProps) {
           {calculando ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Calculator className="mr-2 h-4 w-4" />}
           Calcular provisões
         </Button>
-        <Button variant="outline" onClick={() => provisoesQuery.refetch()} disabled={provisoesQuery.isFetching}>
+        <Button variant="outline" onClick={() => provisoesQuery.refetch()} disabled={provisoesQuery.isFetching}>>
           <RefreshCcw className="mr-2 h-4 w-4" />
           Atualizar
         </Button>

@@ -315,7 +315,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
     <div className="space-y-3">
       {isAdmin && (
         <div className="flex justify-end">
-          <Button size="sm" className="gap-2" onClick={() => setNovoAberto(true)}>
+          <Button size="sm" className="gap-2" onClick={() => setNovoAberto(true)}>>
             <Plus className="h-4 w-4" /> Novo coletor
           </Button>
         </div>

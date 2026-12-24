@@ -467,10 +467,10 @@ export default function PremiacoesPage() {
                     ))}
                   </select>
                 </div>
-                <Button variant="outline" size="sm" onClick={() => handleExport('csv')}>
+                <Button variant="outline" size="sm" onClick={() => handleExport('csv')}>>
                   <Download className="h-3.5 w-3.5" /> CSV
                 </Button>
-                <Button variant="outline" size="sm" onClick={() => handleExport('pdf')}>
+                <Button variant="outline" size="sm" onClick={() => handleExport('pdf')}>>
                   <FileText className="h-3.5 w-3.5" /> PDF
                 </Button>
               </motion.div>

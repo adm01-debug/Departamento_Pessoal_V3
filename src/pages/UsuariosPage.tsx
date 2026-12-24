@@ -99,7 +99,7 @@ export default function UsuariosPage() {
         icon={<UserCog className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <Button onClick={() => setConvidarAberto(true)} disabled={!empresaAtualId} className="gap-2 rounded-xl">
+          <Button onClick={() => setConvidarAberto(true)} disabled={!empresaAtualId} className="gap-2 rounded-xl">>
             <UserPlus className="h-4 w-4" />
             Convidar usuário
           </Button>

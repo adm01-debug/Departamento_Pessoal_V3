@@ -172,7 +172,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
               </p>
             </div>
           </div>
- <Button size="sm" onClick={() => setOpen(true)}
+ <Button size="sm" onClick={() => setOpen(true)}>
             <Plus className="mr-1 h-3 w-3" />
             Novo documento
           </Button>

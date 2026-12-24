@@ -367,7 +367,7 @@ export default function CanalContabilidadePage() {
                         </div>
                         <div className="flex gap-1">
                           {threadAtiva?.status !== 'resolvido' && (
-                            <Button size="sm" variant="outline" onClick={() => mudarStatus.mutate('resolvido')}>
+                            <Button size="sm" variant="outline" onClick={() => mudarStatus.mutate('resolvido')}>>
                               <CheckCircle2 className="h-4 w-4 mr-1" />
                               Resolver
                             </Button>

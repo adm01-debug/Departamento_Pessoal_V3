@@ -319,7 +319,7 @@ export function ESocialMonitorWidget() {
         </div>
       </div>
 
- <Button variant="outline" size="sm" onClick={() => navigate('/esocial')}
+ <Button variant="outline" size="sm" onClick={() => navigate('/esocial')}>
         <ExternalLink className="h-3 w-3" />
         Acessar Central eSocial
       </Button>

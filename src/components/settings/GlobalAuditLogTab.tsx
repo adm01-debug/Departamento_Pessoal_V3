@@ -78,7 +78,7 @@ export function GlobalAuditLogTab() {
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
- <Button variant="outline" size="sm" onClick={handleExport}
+ <Button variant="outline" size="sm" onClick={handleExport}>
                 <Download className="h-4 w-4" /> Exportar CSV
               </Button>
             </div>

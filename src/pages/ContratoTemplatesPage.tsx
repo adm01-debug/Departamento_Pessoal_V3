@@ -109,10 +109,10 @@ export default function ContratoTemplatesPage() {
                     {t.descricao && <p className="text-xs text-muted-foreground mt-1">{t.descricao}</p>}
                   </div>
                   <div className="flex items-center gap-1">
-                    <Button size="icon" variant="ghost" onClick={() => setOpenPreview(t)} aria-label="Pré-visualizar">
+                    <Button size="icon" variant="ghost" onClick={() => setOpenPreview(t)} aria-label="Pré-visualizar">>
                       <Eye className="h-4 w-4" />
                     </Button>
-                    <Button size="icon" variant="ghost" onClick={() => onEdit(t)} aria-label="Editar">
+                    <Button size="icon" variant="ghost" onClick={() => onEdit(t)} aria-label="Editar">>
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <MutationButton

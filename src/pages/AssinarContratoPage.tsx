@@ -198,7 +198,7 @@ export default function AssinarContratoPage() {
           <CardContent className="space-y-2 text-center text-xs text-muted-foreground">
             {erroTipo !== 'generico' && <p className="font-mono break-all opacity-70">{erro}</p>}
             {(erroTipo === 'expirado' || erroTipo === 'revogado') && (
-              <Button variant="outline" size="sm" onClick={() => window.location.reload()} className="mt-2">
+              <Button variant="outline" size="sm" onClick={() => window.location.reload()} className="mt-2">>
                 <RotateCcw className="h-3.5 w-3.5 mr-1.5" /> Recarregar
               </Button>
             )}

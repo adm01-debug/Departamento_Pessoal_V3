@@ -203,7 +203,7 @@ export function FormacaoTab({
                   <TableCell>{f.ano_conclusao || '-'}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="sm" aria-label="Editar formação" onClick={() => abrirEdicao(f)}>
+                      <Button variant="ghost" size="sm" aria-label="Editar formação" onClick={() => abrirEdicao(f)}>>
                         <Edit2 className="h-4 w-4" />
                       </Button>
                       <ConfirmDialog

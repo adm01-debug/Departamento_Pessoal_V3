@@ -1231,14 +1231,14 @@ export function RewardsSimulator() {
             <div className="flex items-center gap-2">
               {scenarios.length > 3 && (
                 <motion.div {...entradaSimulador(1)}>
- <Button variant="outline" size="sm" onClick={() => setVerTodos((v) => !v)}
+ <Button variant="outline" size="sm" onClick={() => setVerTodos((v) => !v)}>
                     <Eye className="h-3.5 w-3.5" />
                     {verTodos ? 'Mostrar menos' : `Ver todos (${scenarios.length})`}
                   </Button>
                 </motion.div>
               )}
               <motion.div {...entradaSimulador(2)}>
- <Button size="sm" onClick={saveScenario} disabled={saveMutation.isPending}
+ <Button size="sm" onClick={saveScenario} disabled={saveMutation.isPending}>
                   <Save className="h-3.5 w-3.5" />
                   {saveMutation.isPending ? 'Salvando…' : 'Salvar cenário'}
                 </Button>
@@ -1299,7 +1299,7 @@ export function RewardsSimulator() {
                 </motion.div>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
- <Button variant="ghost" size="sm" aria-label={`Ações de ${nomeDoCenario(s)}`}
+ <Button variant="ghost" size="sm" aria-label={`Ações de ${nomeDoCenario(s)}`}>
                       <MoreVertical className="h-3.5 w-3.5" />
                     </Button>
                   </DropdownMenuTrigger>

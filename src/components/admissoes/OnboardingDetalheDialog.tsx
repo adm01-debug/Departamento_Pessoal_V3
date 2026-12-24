@@ -185,7 +185,7 @@ function NovaTarefa({
 
   if (!aberto) {
     return (
- <Button variant="outline" size="sm" onClick={() => setAberto(true)} data-testid="abrir-nova-tarefa"
+ <Button variant="outline" size="sm" onClick={() => setAberto(true)} data-testid="abrir-nova-tarefa">
         <Plus className="h-3.5 w-3.5" aria-hidden /> Nova tarefa
       </Button>
     );

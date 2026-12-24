@@ -165,11 +165,11 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
         </div>
 
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => window.open('/esocial', '_blank', 'noopener')}>
+          <Button variant="outline" size="sm" onClick={() => window.open('/esocial', '_blank', 'noopener')}>>
             <ExternalLink className="h-3.5 w-3.5" />
             Painel Geral
           </Button>
-          <Button variant="default" size="sm" onClick={() => setShowConciliation(!showConciliation)}>
+          <Button variant="default" size="sm" onClick={() => setShowConciliation(!showConciliation)}>>
             <Calculator className="h-3.5 w-3.5" />
             Conciliar
           </Button>

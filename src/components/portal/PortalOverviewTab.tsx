@@ -131,7 +131,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                 <Progress value={completude} className="h-2" />
               </div>
             </div>
-            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/perfil')}>
+            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/perfil')}>>
               <Edit className="h-4 w-4 mr-1" />
               Editar Perfil
             </Button>

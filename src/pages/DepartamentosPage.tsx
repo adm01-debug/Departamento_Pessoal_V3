@@ -82,7 +82,7 @@ export default function DepartamentosPage() {
         addLabel={podeGerir ? 'Novo Departamento' : undefined}
         actions={
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => navigate('/organograma')}>
+            <Button variant="outline" size="sm" onClick={() => navigate('/organograma')}>>
               <GitBranch className="h-4 w-4 mr-2" />
               Ver Organograma
             </Button>

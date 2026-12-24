@@ -61,7 +61,7 @@ export default function FeriasProgramacaoPage() {
           </p>
         </div>
         {canManage && (
-          <Button onClick={() => setNovoOpen(true)}>
+          <Button onClick={() => setNovoOpen(true)}>>
             <Plus className="mr-2 h-4 w-4" /> Nova programação
           </Button>
         )}

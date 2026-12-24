@@ -239,7 +239,7 @@ export default function AdminPontoDivergenciasPage() {
             Conciliação entre arquivo legal de ponto e batidas registradas no sistema.
           </p>
         </div>
-        <Button variant="outline" onClick={() => refetch()} className="gap-2">
+        <Button variant="outline" onClick={() => refetch()} className="gap-2">>
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
       </header>
@@ -386,7 +386,7 @@ export default function AdminPontoDivergenciasPage() {
                               <UserPlus className="h-3 w-3" /> Associar
                             </Button>
                           )}
-                          <Button size="sm" variant="ghost" onClick={() => setDialogIgnorar(d)} className="gap-1">
+                          <Button size="sm" variant="ghost" onClick={() => setDialogIgnorar(d)} className="gap-1">>
                             <Ban className="h-3 w-3" /> Ignorar
                           </Button>
                         </div>

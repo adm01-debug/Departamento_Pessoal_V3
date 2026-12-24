@@ -517,16 +517,16 @@ const AdminRegimentoInternoPage = () => {
                     </Badge>
                     {d.status === 'RASCUNHO' && (
                       <>
-                        <Button size="sm" variant="outline" onClick={() => abrirEdicao(d)} className="gap-1">
+                        <Button size="sm" variant="outline" onClick={() => abrirEdicao(d)} className="gap-1">>
                           <Pencil className="h-3 w-3" /> Editar
                         </Button>
-                        <Button size="sm" onClick={() => publicar(d.id)} className="gap-1">
+                        <Button size="sm" onClick={() => publicar(d.id)} className="gap-1">>
                           <Send className="h-3 w-3" /> Publicar
                         </Button>
                       </>
                     )}
                     {d.status === 'PUBLICADO' && (
-                      <Button size="sm" variant="outline" onClick={() => setArquivando(d)} className="gap-1">
+                      <Button size="sm" variant="outline" onClick={() => setArquivando(d)} className="gap-1">>
                         <Archive className="h-3 w-3" /> Arquivar
                       </Button>
                     )}

@@ -400,7 +400,7 @@ export function MetabaseEmbed({
           )}
 
           {/* Refresh manual */}
-          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching} className="h-8 gap-1.5">
+          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching} className="h-8 gap-1.5">>
             <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} />
             Atualizar
           </Button>

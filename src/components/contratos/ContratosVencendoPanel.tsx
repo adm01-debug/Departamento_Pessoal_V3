@@ -43,7 +43,7 @@ export function ContratosVencendoPanel() {
             CLT Art. 445 — contratos por prazo determinado convertem em indeterminados se ultrapassarem o fim previsto.
           </CardDescription>
         </div>
-        <Button size="sm" variant="outline" onClick={() => refetch()} disabled={isLoading} aria-label="Atualizar lista">
+        <Button size="sm" variant="outline" onClick={() => refetch()} disabled={isLoading} aria-label="Atualizar lista">>
           <RefreshCw className={`h-4 w-4 mr-1 ${isLoading ? 'animate-spin' : ''}`} />
           Atualizar
         </Button>

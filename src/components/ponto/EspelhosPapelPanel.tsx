@@ -171,7 +171,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
         ) : erro ? (
           <div className="flex items-center gap-3 py-6 text-sm text-destructive" role="alert">
             {erro}
-            <Button size="sm" variant="outline" onClick={() => void refetch()}>
+            <Button size="sm" variant="outline" onClick={() => void refetch()}>>
               <RefreshCw className="mr-1 h-3.5 w-3.5" /> Tentar de novo
             </Button>
           </div>

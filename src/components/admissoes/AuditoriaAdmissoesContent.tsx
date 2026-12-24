@@ -1178,7 +1178,7 @@ export default function AuditoriaAdmissoesContent() {
                   Nenhum evento corresponde aos filtros informados. Ajuste a busca ou limpe os filtros para ver a trilha
                   completa.
                 </p>
- <Button variant="outline" size="sm" onClick={limparFiltros}
+ <Button variant="outline" size="sm" onClick={limparFiltros}>
                   <RotateCcw className="h-3.5 w-3.5" /> Limpar filtros
                 </Button>
               </div>
@@ -1192,7 +1192,7 @@ export default function AuditoriaAdmissoesContent() {
                 {resumo.total === 1 ? '' : 's'}
                 {temFiltro ? ' (filtrado)' : ''}
               </p>
- <Button variant="ghost" size="sm" onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
+ <Button variant="ghost" size="sm" onClick={() => navigate(ROTA_LOGS_GLOBAIS)}>
                 <ExternalLink className="h-3 w-3" /> Ver logs globais
               </Button>
             </div>

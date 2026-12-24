@@ -120,7 +120,7 @@ export default function EmpresaFormPage() {
         gradient="from-primary to-primary-glow"
         actions={
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/empresas')}>
+            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/empresas')}>>
               <ArrowLeft className="h-4 w-4 mr-1.5" /> Voltar
             </Button>
             <Button

@@ -132,11 +132,11 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
-          <Button variant="outline" className="w-full justify-start rounded-xl" onClick={() => navigate('/perfil')}>
+          <Button variant="outline" className="w-full justify-start rounded-xl" onClick={() => navigate('/perfil')}>>
             <Shield className="h-4 w-4 mr-2" />
             Alterar Senha
           </Button>
-          <Button variant="outline" className="w-full justify-start rounded-xl" onClick={() => navigate('/lgpd')}>
+          <Button variant="outline" className="w-full justify-start rounded-xl" onClick={() => navigate('/lgpd')}>>
             <Eye className="h-4 w-4 mr-2" />
             Meus Dados LGPD
           </Button>

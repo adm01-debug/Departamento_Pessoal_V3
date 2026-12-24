@@ -16,11 +16,11 @@ export default function NotFoundPage() {
           A página que você procura não existe, foi movida ou está temporariamente indisponível.
         </p>
         <div className="flex gap-4 mt-8">
-          <Button variant="outline" onClick={() => navigate(-1)}>
+          <Button variant="outline" onClick={() => navigate(-1)}>>
             <ArrowLeft className="h-4 w-4 mr-2" />
             Voltar
           </Button>
-          <Button onClick={() => navigate('/dashboard')}>
+          <Button onClick={() => navigate('/dashboard')}>>
             <Home className="h-4 w-4 mr-2" />
             Dashboard
           </Button>

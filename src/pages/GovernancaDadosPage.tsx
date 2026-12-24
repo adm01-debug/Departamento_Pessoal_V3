@@ -895,7 +895,7 @@ export default function GovernancaDadosPage() {
             <Button variant="outline" onClick={() => setPoliticaAberta(false)}>
               Cancelar
             </Button>
-            <Button onClick={() => void salvarNovaPolitica()} disabled={auditoria.isSalvando}>
+            <Button onClick={() => void salvarNovaPolitica()} disabled={auditoria.isSalvando}>>
               <ClipboardList className="mr-2 h-4 w-4" aria-hidden="true" /> Incluir
             </Button>
           </DialogFooter>

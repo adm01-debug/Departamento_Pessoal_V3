@@ -527,7 +527,7 @@ export default function AdminClinicasPartnersPage() {
                         >
                           <CalendarClock className="h-4 w-4" />
                         </Button>
-                        <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => openEdit(c)}>
+                        <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => openEdit(c)}>>
                           <Pencil className="h-4 w-4" />
                         </Button>
                         <ConfirmDialog

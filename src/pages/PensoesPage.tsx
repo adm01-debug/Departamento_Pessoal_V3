@@ -333,7 +333,7 @@ export default function PensoesPage() {
                       <TableCell>
                         {podeGerir && (
                           <>
-                            <Button variant="ghost" size="icon" aria-label="Editar" onClick={() => abrirEdicao(r)}>
+                            <Button variant="ghost" size="icon" aria-label="Editar" onClick={() => abrirEdicao(r)}>>
                               <Pencil className="h-4 w-4" />
                             </Button>
                             <ConfirmDialog

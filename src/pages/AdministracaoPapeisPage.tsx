@@ -217,7 +217,7 @@ export default function AdministracaoPapeisPage() {
               <p className="text-sm text-muted-foreground">
                 {papeis.administradoresVigentes.length} administrador(es) com papel vigente.
               </p>
-              <Button onClick={() => abrirForm()} disabled={semPermissao} className="rounded-xl">
+              <Button onClick={() => abrirForm()} disabled={semPermissao} className="rounded-xl">>
                 <Plus className="mr-2 h-4 w-4" aria-hidden="true" /> Conceder papel
               </Button>
             </div>

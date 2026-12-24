@@ -539,7 +539,7 @@ export default function SegurancaPage() {
                           )}
                         </TableCell>
                         <TableCell className="text-right">
- <Button variant="ghost" size="sm" onClick={() => unblockMutation.mutate(ip.id)}
+ <Button variant="ghost" size="sm" onClick={() => unblockMutation.mutate(ip.id)}>
                             <Unlock className="h-3 w-3" /> Desbloquear
                           </Button>
                         </TableCell>

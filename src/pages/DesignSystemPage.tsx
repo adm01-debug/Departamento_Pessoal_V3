@@ -196,30 +196,30 @@ export default function DesignSystemPage() {
             <div>
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider mb-3">Variants</p>
               <div className="flex flex-wrap gap-3">
-                <Button variant="default">Default</Button>
-                <Button variant="secondary">Secondary</Button>
-                <Button variant="outline">Outline</Button>
-                <Button variant="ghost">Ghost</Button>
-                <Button variant="destructive">Destructive</Button>
+                <Button variant="default">Default</Button>>
+                <Button variant="secondary">Secondary</Button>>
+                <Button variant="outline">Outline</Button>>
+                <Button variant="ghost">Ghost</Button>>
+                <Button variant="destructive">Destructive</Button>>
                 <Button variant="link">Link</Button>
               </div>
             </div>
             <div className="border-t border-border/30 pt-4">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider mb-3">Premium Variants</p>
               <div className="flex flex-wrap gap-3">
-                <Button variant="premium">Premium</Button>
-                <Button variant="gradient-xp">Gradient XP</Button>
-                <Button variant="gradient-success">Gradient Success</Button>
+                <Button variant="premium">Premium</Button>>
+                <Button variant="gradient-xp">Gradient XP</Button>>
+                <Button variant="gradient-success">Gradient Success</Button>>
                 <Button variant="glass">Glass</Button>
               </div>
             </div>
             <div className="border-t border-border/30 pt-4">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider mb-3">Sizes</p>
               <div className="flex flex-wrap items-center gap-3">
-                <Button size="sm">Small</Button>
-                <Button size="default">Default</Button>
-                <Button size="lg">Large</Button>
-                <Button size="xl">Extra Large</Button>
+                <Button size="sm">Small</Button>>
+                <Button size="default">Default</Button>>
+                <Button size="lg">Large</Button>>
+                <Button size="xl">Extra Large</Button>>
                 <Button size="icon" aria-label="Ação">
                   <Zap className="h-4 w-4" />
                 </Button>

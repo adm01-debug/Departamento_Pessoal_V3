@@ -303,7 +303,7 @@ export function GestaoKits({
               existam perfis cadastrados.
             </p>
             {onTentarNovamente && (
- <Button variant="outline" size="sm" onClick={onTentarNovamente}
+ <Button variant="outline" size="sm" onClick={onTentarNovamente}>
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 Tentar novamente
               </Button>

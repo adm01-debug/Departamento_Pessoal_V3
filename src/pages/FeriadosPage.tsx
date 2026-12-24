@@ -204,7 +204,7 @@ export default function FeriadosPage() {
                     <TableCell className="text-right">
                       {f.empresa_id && f.empresa_id === empresaAtual?.id && (
                         <div className="flex justify-end gap-1">
-                          <Button size="icon" variant="ghost" onClick={() => abrirEdicao(f)} aria-label="Editar">
+                          <Button size="icon" variant="ghost" onClick={() => abrirEdicao(f)} aria-label="Editar">>
                             <Pencil className="h-4 w-4" />
                           </Button>
                           <ConfirmDialog

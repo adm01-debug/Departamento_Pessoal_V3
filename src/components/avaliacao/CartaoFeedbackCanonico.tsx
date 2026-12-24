@@ -457,7 +457,7 @@ export function CartaoFeedbackCanonico({
           ))}
 
           {contexto === 'lista' && !cancelado && (
-            <Button variant="outline" size="sm" className={CLASSE_ACAO.ver} onClick={() => setHistoricoAberto(true)}>
+            <Button variant="outline" size="sm" className={CLASSE_ACAO.ver} onClick={() => setHistoricoAberto(true)}>>
               <History className="h-3.5 w-3.5" />
               Ver histórico
             </Button>

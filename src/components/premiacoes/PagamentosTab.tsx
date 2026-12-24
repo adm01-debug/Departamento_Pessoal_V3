@@ -562,7 +562,7 @@ export function PagamentosTab({
                 {selecionados.size} {selecionados.size === 1 ? 'pagamento selecionado' : 'pagamentos selecionados'}
               </span>
               <div className="flex items-center gap-2">
- <Button size="sm" onClick={aprovarSelecionados} disabled={atualizarStatus.isPending}
+ <Button size="sm" onClick={aprovarSelecionados} disabled={atualizarStatus.isPending}>
                   <CheckCircle2 className="h-3.5 w-3.5" /> Aprovar selecionados
                 </Button>
  <Button variant="ghost" size="sm" onClick={() => setSelecionados(new Set())}

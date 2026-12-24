@@ -199,7 +199,7 @@ export function DialogoGerenciarTurnos({
                              edição é navegação, não criação — o lime da marca
                              fica reservado para "Novo turno". Hover = fundo
                              azul translúcido, como nas demais tabelas. */
-                          <Button variant="ghost" size="sm" onClick={() => onEditar(turno)}>
+                          <Button variant="ghost" size="sm" onClick={() => onEditar(turno)}>>
                             <Pencil className="h-3 w-3" aria-hidden />
                             Editar
                           </Button>

@@ -708,13 +708,13 @@ export default function TreinamentosPage() {
         className="space-y-4"
         actions={
           tab === 'trilhas' ? (
-            <Button onClick={() => setOpenTrilha(true)} className={ACAO_CABECALHO_CLASS}>
+            <Button onClick={() => setOpenTrilha(true)} className={ACAO_CABECALHO_CLASS}>>
               <Plus className="h-4 w-4" />
               Nova Trilha
             </Button>
           ) : tab === 'inscricoes' ? (
             <>
-              <Button ref={novaInscricaoRef} onClick={() => setOpenInsc(true)} className={ACAO_CABECALHO_CLASS}>
+              <Button ref={novaInscricaoRef} onClick={() => setOpenInsc(true)} className={ACAO_CABECALHO_CLASS}>>
                 <Plus className="h-4 w-4" />
                 Nova Inscrição
               </Button>
@@ -820,7 +820,7 @@ export default function TreinamentosPage() {
                 Novo Treinamento
               </Button>
               {tab === 'catalogo' && (
-                <Button onClick={() => setOpenCurso(true)} className={ACAO_CABECALHO_CLASS}>
+                <Button onClick={() => setOpenCurso(true)} className={ACAO_CABECALHO_CLASS}>>
                   <Plus className="h-4 w-4" />
                   Novo Curso
                 </Button>
@@ -1160,7 +1160,7 @@ export default function TreinamentosPage() {
                     <p className="max-w-md text-xs text-muted-foreground">
                       Crie a primeira trilha para organizar os cursos em jornadas de aprendizagem.
                     </p>
-                    <Button size="sm" className="mt-2 gap-2 rounded-lg" onClick={() => setOpenTrilha(true)}>
+                    <Button size="sm" className="mt-2 gap-2 rounded-lg" onClick={() => setOpenTrilha(true)}>>
                       <Plus className="h-4 w-4" />
                       Nova Trilha
                     </Button>

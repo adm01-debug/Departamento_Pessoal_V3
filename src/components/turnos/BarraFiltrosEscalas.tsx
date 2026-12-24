@@ -221,7 +221,7 @@ export function BarraFiltrosEscalas({
 
             <div className="flex items-center justify-between gap-2 border-t border-border/40 pt-3">
               <p className="text-[10px] text-muted-foreground">{totalLinhas} colaborador(es)</p>
-              <Button variant="ghost" size="sm" onClick={() => onFiltros({ ...FILTROS_ESCALAS_INICIAIS })}>
+              <Button variant="ghost" size="sm" onClick={() => onFiltros({ ...FILTROS_ESCALAS_INICIAIS })}>>
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
               </Button>

@@ -77,7 +77,7 @@ export function ExperienciaTab({
       <CardHeader className={`flex flex-row items-center ${hideHeader ? 'justify-end px-0 pt-0' : 'justify-between'}`}>
         {!hideHeader && <CardTitle className="text-lg">Período de Experiência</CardTitle>}
         {data && !editing && (
-          <Button variant="outline" size="sm" onClick={() => startEdit(data)}>
+          <Button variant="outline" size="sm" onClick={() => startEdit(data)}>>
             <Edit2 className="mr-1 h-4 w-4" />
             Editar
           </Button>

@@ -72,10 +72,10 @@ export default function AssinaturasPage(): React.ReactElement {
         icon={<PenTool className="w-6 h-6 text-primary" />}
         actions={
           <div className="flex gap-2">
-            <Button variant="outline" size="icon" onClick={() => refetch()} aria-label="Atualizar">
+            <Button variant="outline" size="icon" onClick={() => refetch()} aria-label="Atualizar">>
               <RefreshCw className="w-4 h-4" />
             </Button>
-            <Button onClick={() => navigate('/admissoes')}>
+            <Button onClick={() => navigate('/admissoes')}>>
               <Send className="w-4 h-4 mr-2" /> Enviar para Assinatura
             </Button>
           </div>

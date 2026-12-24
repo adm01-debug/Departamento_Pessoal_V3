@@ -292,7 +292,7 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
                   <TableCell>
                     <div className="flex justify-end gap-0.5">
                       {(d.storage_path || d.arquivo_url) && (
-                        <Button variant="ghost" size="sm" aria-label="Abrir arquivo" onClick={() => handleAbrir(d)}>
+                        <Button variant="ghost" size="sm" aria-label="Abrir arquivo" onClick={() => handleAbrir(d)}>>
                           <ExternalLink className="h-4 w-4 text-info" />
                         </Button>
                       )}

@@ -240,7 +240,7 @@ export default function ComunicacaoInternaPage() {
                     {new Date(c.created_at).toLocaleDateString('pt-BR')}
                   </span>
                   {!isLido && (
- <Button variant="ghost" size="sm" onClick={() => marcarLido.mutate(c.id)}
+ <Button variant="ghost" size="sm" onClick={() => marcarLido.mutate(c.id)}>
                       <Eye className="h-3 w-3 mr-1" />
                       Marcar como lido
                     </Button>
@@ -255,7 +255,7 @@ export default function ComunicacaoInternaPage() {
               </div>
               {podeGerirComunicados && (
                 <>
- <Button variant="ghost" aria-label="Editar" size="sm" onClick={() => abrirEdicao(c)}
+ <Button variant="ghost" aria-label="Editar" size="sm" onClick={() => abrirEdicao(c)}>
                     <Pencil className="h-3.5 w-3.5" />
                   </Button>
                   <ConfirmDialog

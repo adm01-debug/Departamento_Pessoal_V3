@@ -138,7 +138,7 @@ function CabecalhoCard({
         </div>
         {subtitulo && <p className="text-xs text-muted-foreground mt-0.5">{subtitulo}</p>}
       </div>
- <Button variant="outline" size="sm" onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
+ <Button variant="outline" size="sm" onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}>
         <Edit className="h-3 w-3 mr-1" /> Editar
       </Button>
     </div>

@@ -126,7 +126,7 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                   <TableCell>
                     <div className="flex gap-1">
                       {g.status !== 'paga' && (
- <Button variant="outline" size="sm" onClick={() => onMarcarPaga(g.id)}
+ <Button variant="outline" size="sm" onClick={() => onMarcarPaga(g.id)}>
                           <CheckCircle className="h-3 w-3 mr-1" />
                           Paga
                         </Button>

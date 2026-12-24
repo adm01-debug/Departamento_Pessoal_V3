@@ -33,7 +33,7 @@ export function NotificationBell() {
         <div className="flex items-center justify-between p-3 border-b border-border/20">
           <span className="font-display font-semibold text-sm">Notificações</span>
           {naoLidas > 0 && (
- <Button variant="ghost" size="sm" onClick={() => marcarTodasComoLidas()}
+ <Button variant="ghost" size="sm" onClick={() => marcarTodasComoLidas()}>
               <CheckCheck className="h-3.5 w-3.5 mr-1" />
               Marcar lidas
             </Button>

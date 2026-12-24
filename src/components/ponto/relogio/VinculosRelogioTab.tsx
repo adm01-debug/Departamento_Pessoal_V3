@@ -228,7 +228,7 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
                 </TableCell>
                 <TableCell className="text-right">
                   {f.colaboradorId ? (
-                    <Button size="sm" variant="ghost" disabled={ocupado} onClick={() => setDesfazendo(f)}>
+                    <Button size="sm" variant="ghost" disabled={ocupado} onClick={() => setDesfazendo(f)}>>
                       <Unlink className="mr-1 h-4 w-4" />
                       Desfazer
                     </Button>

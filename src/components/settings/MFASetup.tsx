@@ -258,7 +258,7 @@ export function MFASetup() {
             )}
 
             {mfaRecord?.backup_codes && mfaRecord.backup_codes.length > 0 && (
-              <Button variant="outline" size="sm" className="rounded-xl" onClick={() => setShowBackupCodes(true)}>
+              <Button variant="outline" size="sm" className="rounded-xl" onClick={() => setShowBackupCodes(true)}>>
                 <Eye className="h-4 w-4 mr-1" />
                 Ver Códigos de Recuperação
               </Button>

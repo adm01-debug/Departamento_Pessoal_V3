@@ -603,7 +603,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
 
                     <div className="flex justify-between pt-6 border-t border-slate-100">
-                      <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">
+                      <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">>
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
@@ -657,7 +657,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
 
                     <div className="flex justify-between pt-6 border-t border-slate-100">
-                      <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">
+                      <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">>
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
