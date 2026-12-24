@@ -526,7 +526,7 @@ export default function SegurancaPage() {
                   ) : (
                     blockedIps?.map((ip) => (
                       <TableRow key={ip.id}>
-                        <TableCell className="font-mono text-sm font-bold">{ip.ip_address}</TableCell>
+                        <TableCell className="font-mono text-sm font-semibold">{ip.ip_address}</TableCell>
                         <TableCell className="text-sm">{ip.reason}</TableCell>
                         <TableCell className="text-xs">{format(new Date(ip.blocked_at), 'dd/MM HH:mm')}</TableCell>
                         <TableCell className="text-xs">
