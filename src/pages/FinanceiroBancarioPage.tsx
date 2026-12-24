@@ -483,7 +483,7 @@ export default function FinanceiroBancarioPage() {
             <TabsContent value="remessas">
               <Card className="border border-border/30 rounded-2xl overflow-hidden">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" /> Histórico de Remessas
                   </CardTitle>
                 </CardHeader>
@@ -530,7 +530,7 @@ export default function FinanceiroBancarioPage() {
             <TabsContent value="pix">
               <Card className="border border-border/30 rounded-2xl overflow-hidden">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" /> Histórico de Lotes PIX
                   </CardTitle>
                 </CardHeader>

@@ -102,7 +102,7 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Contatos de Emergência</CardTitle>
+        <CardTitle className="text-heading">Contatos de Emergência</CardTitle>
         <Dialog
           open={open}
           onOpenChange={(v) => {

@@ -259,11 +259,7 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
@@ -786,7 +782,7 @@ export default function ESocialPage() {
 
             <Card className="border border-border/30 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+                <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
                   Status do Webservice
                 </CardTitle>
               </CardHeader>

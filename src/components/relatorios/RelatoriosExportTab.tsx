@@ -51,7 +51,7 @@ export function RelatoriosExportTab({
                 <Icon className="h-5 w-5 text-primary-foreground" />
               </div>
               <div>
-                <CardTitle className="text-base font-display">{title}</CardTitle>
+                <CardTitle className="text-heading font-display">{title}</CardTitle>
                 <CardDescription className="font-body">{description}</CardDescription>
               </div>
             </CardHeader>

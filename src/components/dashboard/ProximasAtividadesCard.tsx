@@ -125,7 +125,7 @@ export function ProximasAtividadesCard({
     // da tela; o que não couber aqui dentro rola, não estica o card.
     <Card className="flex h-[280px] flex-col overflow-hidden border border-border/60 rounded-xl">
       <CardHeader className="flex flex-row items-center justify-between p-3 pb-1.5 space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="text-heading flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
             <Clock className="h-4 w-4" />
           </div>

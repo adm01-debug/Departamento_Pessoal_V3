@@ -33,7 +33,7 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden mt-6">
       <CardHeader className="bg-muted/30 pb-3">
-        <CardTitle className="text-sm font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <History className="h-4 w-4 text-primary" /> Trilha de Processamento (Competência {competencia})
         </CardTitle>
       </CardHeader>

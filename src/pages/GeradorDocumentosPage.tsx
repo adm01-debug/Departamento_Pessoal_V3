@@ -359,7 +359,7 @@ export default function GeradorDocumentosPage() {
                       {category}
                     </Badge>
                   </div>
-                  <CardTitle className="text-sm font-display mt-3">{title}</CardTitle>
+                  <CardTitle className="text-heading font-display mt-3">{title}</CardTitle>
                   <CardDescription className="text-xs font-body">{description}</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-0">

@@ -91,7 +91,7 @@ export function SaudeSistemaPanel() {
   return (
     <Card className="border-border/30">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 font-display text-lg">
+        <CardTitle className="text-heading flex items-center gap-2 font-display">
           <Activity className="h-5 w-5 text-primary" />
           Saúde do sistema
         </CardTitle>

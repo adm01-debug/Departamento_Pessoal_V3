@@ -71,7 +71,7 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Dependentes</CardTitle>
+        <CardTitle className="text-heading">Dependentes</CardTitle>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button size="sm">

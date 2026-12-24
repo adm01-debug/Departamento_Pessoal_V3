@@ -122,7 +122,7 @@ export function PontoGeoRegistros({
   return (
     <Card className={cn('flex flex-col overflow-hidden rounded-2xl border border-border/40 shadow-xs', className)}>
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-border/40 bg-muted/30 px-4 py-2.5">
-        <CardTitle className="flex min-w-0 items-center gap-2 text-sm font-display">
+        <CardTitle className="text-heading flex min-w-0 items-center gap-2 font-display">
           <ListFilter className="h-4 w-4 shrink-0 text-primary" />
           <span className="truncate">Registros Recentes</span>
         </CardTitle>

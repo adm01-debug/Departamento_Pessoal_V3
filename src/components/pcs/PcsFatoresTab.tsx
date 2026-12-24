@@ -40,7 +40,7 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
             <Card key={fator.id} className="border-border/30 rounded-2xl bg-card/50">
               <CardHeader className="flex flex-row items-start justify-between gap-2 pb-2">
                 <div>
-                  <CardTitle className="text-base">{fator.nome}</CardTitle>
+                  <CardTitle className="text-heading">{fator.nome}</CardTitle>
                   {fator.descricao && <p className="mt-1 text-xs text-muted-foreground">{fator.descricao}</p>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">

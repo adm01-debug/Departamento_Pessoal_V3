@@ -36,7 +36,7 @@ export function PontoOcorrenciasCard({ faltas, registrosSemana }: PontoOcorrenci
     <motion.div custom={6} variants={cardVariants} initial="hidden" animate="visible">
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
         <CardHeader className="p-4 pb-2 flex flex-row items-center justify-between space-y-0">
-          <CardTitle className="font-display flex items-center gap-2 text-sm">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Bell className="h-4 w-4 text-warning" /> Ocorrências Recentes
           </CardTitle>
           <Button asChild size="sm" className="rounded-full">

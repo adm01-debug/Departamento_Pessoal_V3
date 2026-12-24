@@ -98,7 +98,7 @@ export function FolhaComposicao({
   return (
     <Card className="border border-border/30 rounded-2xl overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+        <CardTitle className="text-heading flex items-center gap-2.5 font-display">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-info to-info/70">
             <FileText className="h-4 w-4 text-primary-foreground" />
           </div>

@@ -284,7 +284,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
             <CardHeader className="pb-2">
               <div className="flex items-center gap-2">
                 <Megaphone className="h-4 w-4 text-primary" />
-                <CardTitle className="text-sm font-display">Comunicados Recentes</CardTitle>
+                <CardTitle className="text-heading font-display">Comunicados Recentes</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="space-y-2">

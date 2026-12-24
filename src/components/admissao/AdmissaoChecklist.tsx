@@ -29,7 +29,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
     <Card className="border-border/40 shadow-elevated rounded-2xl overflow-hidden bg-card/50 backdrop-blur-xs">
       <CardHeader className="pb-3 border-b border-border/10">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-sm font-display font-bold flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-primary" />
             Checklist de Admissão
           </CardTitle>

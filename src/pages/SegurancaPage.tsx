@@ -213,7 +213,7 @@ export default function SegurancaPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="border-border/30 shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-destructive" />
                     Alertas Recentes
                   </CardTitle>
@@ -262,7 +262,7 @@ export default function SegurancaPage() {
                   dispositivos sem precisar trocar a senha. */}
               <Card className="border-border/30 shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <LogOut className="h-5 w-5 text-primary" />
                     Sessões em outros dispositivos
                   </CardTitle>
@@ -318,7 +318,7 @@ export default function SegurancaPage() {
 
               <Card className="border-border/30 shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <History className="h-5 w-5 text-primary" />
                     Atividade de Login (IPs)
                   </CardTitle>

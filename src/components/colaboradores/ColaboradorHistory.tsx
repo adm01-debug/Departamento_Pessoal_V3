@@ -38,7 +38,7 @@ export function ColaboradorHistory({ colaboradorId }: ColaboradorHistoryProps) {
   return (
     <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
       <CardHeader className="bg-muted/30 border-b border-border/20 py-4 px-6">
-        <CardTitle className="text-sm font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <History className="h-4 w-4 text-primary" /> Histórico de Alterações (Audit Trail)
         </CardTitle>
       </CardHeader>

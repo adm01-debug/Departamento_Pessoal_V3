@@ -74,9 +74,7 @@ export function AnalyticsPainel({
             <Icon className="h-3.5 w-3.5" aria-hidden />
           </span>
           <div className="min-w-0">
-            <CardTitle className="font-display text-[13px] font-semibold leading-tight tracking-tight">
-              {title}
-            </CardTitle>
+            <CardTitle className="text-heading font-display leading-tight tracking-tight">{title}</CardTitle>
             {subtitle && <CardDescription className="mt-0.5 text-[10.5px] leading-snug">{subtitle}</CardDescription>}
           </div>
         </div>

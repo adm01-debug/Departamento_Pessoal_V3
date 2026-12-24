@@ -136,19 +136,19 @@ export default function AdminSecurityPage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm">Alertas abertos</CardTitle>
+            <CardTitle className="text-headingading">Alertas abertos</CardTitle>
           </CardHeader>
           <CardContent className="text-3xl font-bold">{openCount}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm">Críticos</CardTitle>
+            <CardTitle className="text-heading">Críticos</CardTitle>
           </CardHeader>
           <CardContent className="text-3xl font-bold text-destructive">{criticalCount}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm">Total (últimos 200)</CardTitle>
+            <CardTitle className="text-heading">Total (últimos 200)</CardTitle>
           </CardHeader>
           <CardContent className="text-3xl font-bold">{alerts.length}</CardContent>
         </Card>

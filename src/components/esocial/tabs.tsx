@@ -194,7 +194,7 @@ export function ESocialConfigTab({
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <Card className="border border-border/30 rounded-2xl overflow-hidden">
         <CardHeader>
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Key className="h-5 w-5 text-primary" /> Certificado Digital (A1)
           </CardTitle>
           <CardDescription>Gestão de certificados ICP-Brasil para assinatura</CardDescription>
@@ -333,7 +333,7 @@ export function ESocialConfigTab({
 
       <Card className="border border-border/30 rounded-2xl overflow-hidden">
         <CardHeader>
-          <CardTitle className="text-lg font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" /> Ambiente de Transmissão
           </CardTitle>
           <CardDescription>Defina para onde os eventos serão enviados</CardDescription>

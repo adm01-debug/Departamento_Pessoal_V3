@@ -252,7 +252,7 @@ export default function IndicadoresPessoalPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Efetivo e movimentação</CardTitle>
+              <CardTitle className="text-heading font-display">Efetivo e movimentação</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -298,7 +298,7 @@ export default function IndicadoresPessoalPage() {
 
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Turnover mensal (%)</CardTitle>
+              <CardTitle className="text-heading font-display">Turnover mensal (%)</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -321,7 +321,7 @@ export default function IndicadoresPessoalPage() {
 
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Afastamentos por tipo (12 meses)</CardTitle>
+              <CardTitle className="text-heading font-display">Afastamentos por tipo (12 meses)</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -346,7 +346,7 @@ export default function IndicadoresPessoalPage() {
 
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Cadastros por departamento</CardTitle>
+              <CardTitle className="text-heading font-display">Cadastros por departamento</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (
@@ -400,7 +400,7 @@ export default function IndicadoresPessoalPage() {
 
           <Card className="border border-border/30 rounded-2xl lg:col-span-2">
             <CardHeader>
-              <CardTitle className="text-sm font-display">Maiores saldos de férias</CardTitle>
+              <CardTitle className="text-heading font-display">Maiores saldos de férias</CardTitle>
             </CardHeader>
             <CardContent>
               {isLoading ? (

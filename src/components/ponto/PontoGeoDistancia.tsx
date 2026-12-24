@@ -199,7 +199,7 @@ export function PontoGeoDistancia({ faixas, total, reduzido, className }: PontoG
   return (
     <Card className={cn('overflow-hidden rounded-2xl border border-border/40 shadow-xs', className)}>
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-border/40 bg-muted/30 px-4 py-2.5">
-        <CardTitle className="flex min-w-0 items-center gap-2 text-sm font-display">
+        <CardTitle className="text-heading flex min-w-0 items-center gap-2 font-display">
           <BarChart3 className="h-4 w-4 shrink-0 text-primary" />
           <span className="truncate">Distribuição por Distância</span>
         </CardTitle>
