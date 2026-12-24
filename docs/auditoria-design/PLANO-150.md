@@ -1363,7 +1363,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n '<CardTitle[^>]*text-(xs|sm|base|lg|xl|h3|\[\d)' src -g '*.tsx' -g '!**/avaliacao/**' -g '!**/AvaliacaoPage.tsx' -g '!**/__tests__/**' -g '!*.test.tsx' | wc -l` dá 0 (hoje 252). Em 1366x768, os títulos de card de /configuracoes, /admissoes, /colaboradores/:id e /backup medem 16px com peso 600. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E060
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E080 — Corrigir raio e altura na base das abas e apagar as sobrescritas
 

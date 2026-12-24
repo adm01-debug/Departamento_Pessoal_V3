@@ -195,7 +195,7 @@ export default function CanalContabilidadePage() {
               <Card className="lg:col-span-1 flex flex-col">
                 <CardHeader className="pb-3">
                   <div className="flex justify-between items-center">
-                    <CardTitle className="text-base">Conversas</CardTitle>
+                    <CardTitle className="text-heading">Conversas</CardTitle>
                     <Dialog open={newThreadOpen} onOpenChange={setNewThreadOpen}>
                       <DialogTrigger asChild>
                         <Button size="sm">
@@ -358,7 +358,7 @@ export default function CanalContabilidadePage() {
                     <CardHeader className="border-b pb-3">
                       <div className="flex justify-between items-start gap-2">
                         <div>
-                          <CardTitle className="text-base">{threadAtiva?.assunto}</CardTitle>
+                          <CardTitle className="text-heading">{threadAtiva?.assunto}</CardTitle>
                           <p className="text-xs text-muted-foreground mt-1">
                             {threadAtiva?.contato?.nome
                               ? `Com ${threadAtiva.contato.nome} (${threadAtiva.contato.email})`

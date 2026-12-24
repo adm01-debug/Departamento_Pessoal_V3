@@ -69,7 +69,7 @@ export function PainelAuditoriaRoi({
       <CardHeader className="bg-muted/30 border-b border-border p-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <CardTitle className="text-sm font-medium flex items-center gap-2">
+            <CardTitle className="text-heading flex items-center gap-2">
               <FileText className="h-4 w-4 text-primary" />
               Painel Gerencial de Auditoria & ROI v1.2
             </CardTitle>

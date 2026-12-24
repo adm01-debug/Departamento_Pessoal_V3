@@ -264,7 +264,7 @@ export default function BeneficiosPage() {
           <TabsContent value="auditoria" className="space-y-6">
             <Card className="border rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
-                <CardTitle className="text-sm font-display flex items-center justify-between">
+                <CardTitle className="text-heading font-display flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <History className="h-4 w-4 text-primary" /> Histórico de Movimentações de Benefícios
                   </div>
