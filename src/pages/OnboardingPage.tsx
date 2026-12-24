@@ -294,7 +294,7 @@ function EstadoErroJornada({ onTentarNovamente }: { onTentarNovamente: () => voi
         <p className="mt-1 text-sm text-muted-foreground">
           Os dados não chegaram, então nada aqui pode ser lido como situação real dos colaboradores.
         </p>
-        <Button variant="outline" size="sm" onClick={onTentarNovamente} size="sm">
+ <Button variant="outline" onClick={onTentarNovamente} size="sm"
           <RotateCcw className="h-3.5 w-3.5" /> Tentar novamente
         </Button>
       </Card>

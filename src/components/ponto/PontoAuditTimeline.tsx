@@ -75,7 +75,7 @@ export function PontoAuditTimeline({ filterTabela, registroId }: { filterTabela?
               disabled={!empresaAtual?.id}
             />
           </div>
-          <Button variant="outline" size="sm" size="sm" onClick={handleExportAudit}>
+ <Button variant="outline" size="sm" onClick={handleExportAudit}
             <Download className="h-3 w-3" /> Exportar Trilha
           </Button>
         </div>

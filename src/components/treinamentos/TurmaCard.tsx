@@ -265,7 +265,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
           {linkDoLocal ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label={`Ações da turma ${turma.cursoNome}`} size="sm">
+ <Button variant="ghost" aria-label={`Ações da turma ${turma.cursoNome}`} size="sm"
                   <MoreVertical className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>

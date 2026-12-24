@@ -185,7 +185,7 @@ function NovaTarefa({
 
   if (!aberto) {
     return (
-      <Button size="sm" variant="outline" size="sm" onClick={() => setAberto(true)} data-testid="abrir-nova-tarefa">
+ <Button variant="outline" size="sm" onClick={() => setAberto(true)} data-testid="abrir-nova-tarefa"
         <Plus className="h-3.5 w-3.5" aria-hidden /> Nova tarefa
       </Button>
     );
@@ -255,10 +255,10 @@ function NovaTarefa({
         </div>
       </div>
       <div className="flex items-center justify-end gap-2">
-        <Button type="button" size="sm" variant="ghost" size="sm" disabled={pendente} onClick={limpar}>
+ <Button type="button" variant="ghost" size="sm" disabled={pendente} onClick={limpar}
           Cancelar
         </Button>
-        <Button type="submit" size="sm" size="sm" disabled={!titulo.trim() || pendente}>
+ <Button type="submit" size="sm" disabled={!titulo.trim() || pendente}
           {pendente ? 'Adicionando…' : 'Adicionar tarefa'}
         </Button>
       </div>
@@ -413,7 +413,7 @@ export function OnboardingDetalheDialog({
                       <Mail className="h-4 w-4" /> Copiar mensagem de boas-vindas
                     </Button>
                     <DialogPrimitive.Close asChild>
-                      <Button variant="ghost" size="sm" size="sm">
+ <Button variant="ghost" size="sm"
                         Fechar
                       </Button>
                     </DialogPrimitive.Close>

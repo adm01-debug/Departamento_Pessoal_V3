@@ -1032,7 +1032,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             <h3 className="inline-flex items-center gap-2 font-display text-sm font-medium">
                               <Briefcase className="h-4 w-4 text-info" /> Dados da admissão
                             </h3>
-                            <Button variant="outline" size="sm" size="sm" onClick={() => setEditando(true)}>
+ <Button variant="outline" size="sm" onClick={() => setEditando(true)}
                               <Pencil className="h-3.5 w-3.5" /> Editar
                             </Button>
                           </div>

@@ -194,7 +194,7 @@ export function MedidasTable({
                           )}
                         </Tooltip>
                       ) : (
-                        <Button size="sm" variant="outline" size="sm" onClick={() => onMarcarCiencia(m.id)}>
+ <Button variant="outline" size="sm" onClick={() => onMarcarCiencia(m.id)}
                           Registrar
                         </Button>
                       )}
@@ -407,7 +407,7 @@ export function MedidasTable({
                         Recusou
                       </Badge>
                     ) : (
-                      <Button size="sm" variant="outline" size="sm" onClick={() => onMarcarCiencia(m.id)}>
+ <Button variant="outline" size="sm" onClick={() => onMarcarCiencia(m.id)}
                         Ciência
                       </Button>
                     )}

@@ -1145,7 +1145,7 @@ export function RewardsSimulator() {
               <motion.div {...entradaSimulador(1)} className="shrink-0">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="outline" size="sm" size="sm">
+ <Button variant="outline" size="sm"
                       <Scale className="h-3.5 w-3.5" />
                       Selecionar cenários ({selecionados.length})
                       <ChevronDown className="h-3.5 w-3.5 opacity-60" />
@@ -1185,7 +1185,7 @@ export function RewardsSimulator() {
                           <p className="text-[11px] text-muted-foreground">
                             Não foi possível carregar os cenários salvos.
                           </p>
-                          <Button variant="outline" size="sm" size="sm" onClick={() => void recarregarCenarios()}>
+ <Button variant="outline" size="sm" onClick={() => void recarregarCenarios()}
                             Tentar novamente
                           </Button>
                         </div>
@@ -1232,14 +1232,14 @@ export function RewardsSimulator() {
             <div className="flex items-center gap-2">
               {scenarios.length > 3 && (
                 <motion.div {...entradaSimulador(1)}>
-                  <Button variant="outline" size="sm" size="sm" onClick={() => setVerTodos((v) => !v)}>
+ <Button variant="outline" size="sm" onClick={() => setVerTodos((v) => !v)}
                     <Eye className="h-3.5 w-3.5" />
                     {verTodos ? 'Mostrar menos' : `Ver todos (${scenarios.length})`}
                   </Button>
                 </motion.div>
               )}
               <motion.div {...entradaSimulador(2)}>
-                <Button size="sm" size="sm" onClick={saveScenario} disabled={saveMutation.isPending}>
+ <Button size="sm" onClick={saveScenario} disabled={saveMutation.isPending}
                   <Save className="h-3.5 w-3.5" />
                   {saveMutation.isPending ? 'Salvando…' : 'Salvar cenário'}
                 </Button>
@@ -1300,7 +1300,7 @@ export function RewardsSimulator() {
                 </motion.div>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" size="sm" aria-label={`Ações de ${nomeDoCenario(s)}`}>
+ <Button variant="ghost" size="sm" aria-label={`Ações de ${nomeDoCenario(s)}`}
                       <MoreVertical className="h-3.5 w-3.5" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -1340,7 +1340,7 @@ export function RewardsSimulator() {
                 {semLeitura ? (
                   <>
                     <p className="text-[11px] font-medium">Não foi possível carregar os cenários salvos</p>
-                    <Button variant="outline" size="sm" size="sm" onClick={() => void recarregarCenarios()}>
+ <Button variant="outline" size="sm" onClick={() => void recarregarCenarios()}
                       Tentar novamente
                     </Button>
                   </>

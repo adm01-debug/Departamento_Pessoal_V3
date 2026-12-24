@@ -166,10 +166,10 @@ export function PendenciasDetailDialog({
                   <span className="text-sm font-medium">{selectedIds.length} selecionados</span>
                 </div>
                 <div className="flex gap-2">
-                  <Button size="sm" variant="gradient-success" size="sm" onClick={() => onBatchAction('aprovado')}>
+ <Button variant="gradient-success" size="sm" onClick={() => onBatchAction('aprovado')}
                     <CheckCircle className="h-3.5 w-3.5" /> Aprovar
                   </Button>
-                  <Button size="sm" variant="destructive" size="sm" onClick={() => onBatchAction('recusado')}>
+ <Button variant="destructive" size="sm" onClick={() => onBatchAction('recusado')}
                     <AlertOctagon className="h-3.5 w-3.5" /> Recusar
                   </Button>
                 </div>
@@ -284,7 +284,7 @@ export function PendenciasDetailDialog({
 
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="icon" aria-label="Mais opções" size="icon-sm">
+ <Button variant="ghost" aria-label="Mais opções" size="icon-sm"
                                 <MoreHorizontal className="h-4 w-4" />
                               </Button>
                             </DropdownMenuTrigger>

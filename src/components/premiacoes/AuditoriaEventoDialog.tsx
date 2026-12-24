@@ -168,7 +168,7 @@ export function AuditoriaEventoDialog({
         <p className="max-w-[70%] truncate text-[10px] text-muted-foreground" title={evento.id}>
           ID do evento: {evento.id}
         </p>
-        <Button variant="outline" size="sm" size="sm" onClick={() => onOpenChange(false)}>
+ <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}
           Fechar
         </Button>
       </motion.div>

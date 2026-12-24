@@ -192,7 +192,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
               <TableCell>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" aria-label="Mais opções" size="icon-sm">
+ <Button variant="ghost" aria-label="Mais opções" size="icon-sm"
                       <MoreHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>

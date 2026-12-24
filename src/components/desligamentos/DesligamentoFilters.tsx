@@ -182,7 +182,7 @@ export function DesligamentoFilters({
             apresentação, não de estado. */}
         <motion.div {...entradaCard(indexBase + 4)} className="flex flex-col gap-2 sm:flex-row sm:items-center">
           {filtroAtivo && onLimpar && (
-            <Button variant="default" size="sm" onClick={onLimpar} size="sm">
+ <Button variant="default" onClick={onLimpar} size="sm"
               <X className="h-3.5 w-3.5" />
               Limpar filtros
             </Button>

@@ -221,7 +221,7 @@ export function GestaoRegistrosPonto() {
               <div className="flex flex-wrap items-center gap-2">
                 <Popover>
                   <PopoverTrigger asChild>
-                    <Button variant="outline" size="sm" size="sm">
+ <Button variant="outline" size="sm"
                       <Filter className="h-3 w-3" /> Filtros Avançados
                     </Button>
                   </PopoverTrigger>

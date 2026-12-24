@@ -452,7 +452,7 @@ export default function LGPDPage() {
                             {c.aceito && (
                               <ConfirmDialog
                                 trigger={
-                                  <Button size="sm" variant="ghost" size="sm">
+ <Button variant="ghost" size="sm"
                                     Revogar
                                   </Button>
                                 }
@@ -544,7 +544,7 @@ export default function LGPDPage() {
                             </TableCell>
                             <TableCell>
                               {s.status === 'pendente' && (
-                                <Button size="sm" variant="outline" size="sm" onClick={() => concluirSol.mutate(s.id)}>
+ <Button variant="outline" size="sm" onClick={() => concluirSol.mutate(s.id)}
                                   Concluir
                                 </Button>
                               )}

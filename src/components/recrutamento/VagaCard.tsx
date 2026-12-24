@@ -161,7 +161,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
 
         <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label={`Ações da vaga ${titulo}`} size="sm">
+ <Button variant="ghost" aria-label={`Ações da vaga ${titulo}`} size="sm"
               <MoreVertical className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>

@@ -193,7 +193,7 @@ export function TreinamentosCard({ colaboradorId }: { colaboradorId: string }) {
               <p className="text-[11px] text-muted-foreground mt-0.5">Treinamentos realizados e em andamento</p>
             </div>
           </div>
-          <Button size="sm" size="sm" onClick={() => setDialogOpen(true)}>
+ <Button size="sm" onClick={() => setDialogOpen(true)}
             <Plus className="mr-1 h-3 w-3" />
             Adicionar
           </Button>

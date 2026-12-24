@@ -485,7 +485,7 @@ export default function FaltasPage() {
                         )}
                         <ConfirmDialog
                           trigger={
-                            <Button size="icon" variant="ghost" aria-label="Excluir" size="icon-sm">
+ <Button variant="ghost" aria-label="Excluir" size="icon-sm"
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
                           }

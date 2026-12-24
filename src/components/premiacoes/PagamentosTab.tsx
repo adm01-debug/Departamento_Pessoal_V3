@@ -343,7 +343,7 @@ export function PagamentosTab({
           : 'Não foi possível atualizar os pagamentos agora. Os valores abaixo podem estar desatualizados.'}
       </span>
       {onTentarNovamente && (
-        <Button variant="outline" size="sm" size="sm" onClick={onTentarNovamente}>
+ <Button variant="outline" size="sm" onClick={onTentarNovamente}
           Tentar novamente
         </Button>
       )}
@@ -562,10 +562,10 @@ export function PagamentosTab({
                 {selecionados.size} {selecionados.size === 1 ? 'pagamento selecionado' : 'pagamentos selecionados'}
               </span>
               <div className="flex items-center gap-2">
-                <Button size="sm" size="sm" onClick={aprovarSelecionados} disabled={atualizarStatus.isPending}>
+ <Button size="sm" onClick={aprovarSelecionados} disabled={atualizarStatus.isPending}
                   <CheckCircle2 className="h-3.5 w-3.5" /> Aprovar selecionados
                 </Button>
-                <Button size="sm" variant="ghost" size="sm" onClick={() => setSelecionados(new Set())}>
+ <Button variant="ghost" size="sm" onClick={() => setSelecionados(new Set())}
                   Limpar
                 </Button>
               </div>

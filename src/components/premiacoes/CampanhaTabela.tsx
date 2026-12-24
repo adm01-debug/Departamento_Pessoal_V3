@@ -427,7 +427,7 @@ function LinhaCampanha({
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label={`Mais ações de ${campanha.nome}`} size="sm">
+ <Button variant="ghost" aria-label={`Mais ações de ${campanha.nome}`} size="sm"
                 <MoreVertical className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>
@@ -582,7 +582,7 @@ export function CampanhaTabela({
                       </span>
                       <p className="text-xs font-medium">Não foi possível carregar as campanhas.</p>
                       {onTentarNovamente && (
-                        <Button variant="outline" size="sm" onClick={onTentarNovamente} size="sm">
+ <Button variant="outline" onClick={onTentarNovamente} size="sm"
                           Tentar novamente
                         </Button>
                       )}

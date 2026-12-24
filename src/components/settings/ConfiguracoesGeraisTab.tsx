@@ -321,7 +321,7 @@ export function ConfiguracoesGeraisTab() {
                         </Button>
                         <ConfirmDialog
                           trigger={
-                            <Button variant="ghost" size="icon" aria-label="Excluir" size="sm">
+ <Button variant="ghost" aria-label="Excluir" size="sm"
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }

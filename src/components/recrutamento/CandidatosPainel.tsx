@@ -185,7 +185,7 @@ export function CandidatosPainel({
           A consulta de candidaturas falhou. Verifique a conexão e tente novamente.
         </p>
         {onTentarNovamente ? (
-          <Button type="button" variant="outline" size="sm" onClick={onTentarNovamente} size="sm">
+ <Button type="button" variant="outline" onClick={onTentarNovamente} size="sm"
             Tentar novamente
           </Button>
         ) : null}
@@ -617,7 +617,7 @@ function EstadoVazio({
           : 'Ajuste os filtros para ver outros candidatos.'}
       </p>
       {filtrosAtivos ? (
-        <Button type="button" variant="outline" size="sm" onClick={onLimpar} size="sm">
+ <Button type="button" variant="outline" onClick={onLimpar} size="sm"
           Limpar filtros
         </Button>
       ) : null}

@@ -213,7 +213,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
         )}
 
         <div className="border-t border-border/30 pt-2">
-          <Button variant="destructive" size="sm" size="sm" onClick={() => onDelete(selectedNode.id)}>
+ <Button variant="destructive" size="sm" onClick={() => onDelete(selectedNode.id)}
             <Trash2 className="h-3 w-3 mr-1" />
             Remover Nó
           </Button>

@@ -42,7 +42,7 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
             <span className="hidden sm:inline">Sincronizar</span>
           </FlowHoverButton>
 
-          <Button variant="premium" size="sm" size="sm" onClick={() => window.location.assign('/configuracoes')}>
+ <Button variant="premium" size="sm" onClick={() => window.location.assign('/configuracoes')}
             Configurações
           </Button>
         </div>

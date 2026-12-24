@@ -414,7 +414,7 @@ export function AnalyticsSection({
             </CardTitle>
             <div className="flex items-center gap-1">
               {notifications.some((n) => !n.lida) && (
-                <Button variant="ghost" size="sm" onClick={markAllRead} size="sm">
+ <Button variant="ghost" onClick={markAllRead} size="sm"
                   Lidas
                 </Button>
               )}

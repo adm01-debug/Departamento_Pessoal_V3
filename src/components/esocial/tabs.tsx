@@ -107,7 +107,7 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
                       <td className="px-4 py-3 text-right">
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="ghost" size="sm" size="sm">
+ <Button variant="ghost" size="sm"
                               Ver Detalhes
                             </Button>
                           </DialogTrigger>

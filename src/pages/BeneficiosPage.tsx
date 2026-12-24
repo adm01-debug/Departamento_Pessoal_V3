@@ -273,7 +273,7 @@ export default function BeneficiosPage() {
                   <div className="flex items-center gap-2">
                     <History className="h-4 w-4 text-primary" /> Histórico de Movimentações de Benefícios
                   </div>
-                  <Button variant="ghost" size="sm" size="sm" onClick={() => navigate('/auditoria')}>
+ <Button variant="ghost" size="sm" onClick={() => navigate('/auditoria')}
                     Auditoria Global <ArrowRight className="h-3 w-3" />
                   </Button>
                 </CardTitle>

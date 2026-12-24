@@ -124,10 +124,10 @@ export function PainelAuditoriaRoi({
                 ))}
               </select>
             </div>
-            <Button variant="outline" size="sm" size="sm" onClick={() => onExportar('csv')}>
+ <Button variant="outline" size="sm" onClick={() => onExportar('csv')}
               <Download className="mr-1 h-3 w-3" /> CSV
             </Button>
-            <Button variant="outline" size="sm" size="sm" onClick={() => onExportar('pdf')}>
+ <Button variant="outline" size="sm" onClick={() => onExportar('pdf')}
               <FileText className="mr-1 h-3 w-3" /> PDF
             </Button>
           </div>

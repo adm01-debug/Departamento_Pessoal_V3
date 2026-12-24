@@ -410,7 +410,7 @@ function AcoesCandidato({
       {temMenu ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button type="button" variant="ghost" size="icon" aria-label={`Ações de ${nome}`} size="sm">
+ <Button type="button" variant="ghost" aria-label={`Ações de ${nome}`} size="sm"
               <MoreVertical className="h-3.5 w-3.5" aria-hidden />
             </Button>
           </DropdownMenuTrigger>

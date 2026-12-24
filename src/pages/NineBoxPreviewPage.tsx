@@ -242,7 +242,7 @@ function Previa() {
             <div key={c.id} className="space-y-2 rounded-xl border border-border/50 bg-card/50 p-4">
               <p className="font-display text-sm font-semibold">{c.titulo}</p>
               <p className="text-[11px] leading-relaxed text-muted-foreground">{c.texto}</p>
-              <Button size="sm" variant="outline" size="sm" onClick={() => abrir(c.item)}>
+ <Button variant="outline" size="sm" onClick={() => abrir(c.item)}
                 Abrir modal
               </Button>
             </div>

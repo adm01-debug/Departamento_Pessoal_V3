@@ -138,7 +138,7 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                 {podeVerAuditoria ? (
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button variant="ghost" size="sm" size="sm">
+ <Button variant="ghost" size="sm"
                         <History className="h-3.5 w-3.5" /> Ver Trilha
                       </Button>
                     </DialogTrigger>

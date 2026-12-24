@@ -139,7 +139,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
 
           {/* RODAPÉ — "+ Adicionar candidato" full-width, por último. */}
           <footer className="kb-footer shrink-0 border-t border-border/40 p-2.5">
-            <Button variant="ghost" size="sm" onClick={onAdicionar} size="sm">
+ <Button variant="ghost" onClick={onAdicionar} size="sm"
               <Plus className="h-3.5 w-3.5" />
               Adicionar candidato
             </Button>

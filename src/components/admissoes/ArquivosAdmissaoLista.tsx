@@ -217,7 +217,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
           if (file) void enviarArquivo(file);
         }}
       />
-      <Button variant="outline" size="sm" size="sm" disabled={enviando} onClick={() => inputArquivo.current?.click()}>
+ <Button variant="outline" size="sm" disabled={enviando} onClick={() => inputArquivo.current?.click()}
         {enviando ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
         Anexar do RH
       </Button>
@@ -248,7 +248,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         <p className="flex items-center gap-1 text-xs text-destructive-vivid">
           <AlertCircle className="h-3 w-3" /> Não foi possível carregar os anexos.
         </p>
-        <Button variant="outline" size="sm" size="sm" onClick={() => void refetch()}>
+ <Button variant="outline" size="sm" onClick={() => void refetch()}
           Tentar de novo
         </Button>
       </div>

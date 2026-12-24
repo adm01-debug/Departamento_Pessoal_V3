@@ -100,7 +100,7 @@ function EstadoErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
       <p className="text-sm font-medium text-foreground">Não foi possível carregar os certificados</p>
       <p className="text-xs text-muted-foreground">Verifique a conexão e tente novamente.</p>
       {onTentarNovamente && (
-        <Button variant="outline" size="sm" size="sm" onClick={onTentarNovamente}>
+ <Button variant="outline" size="sm" onClick={onTentarNovamente}
           Tentar novamente
         </Button>
       )}
@@ -123,7 +123,7 @@ function EstadoVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLimpar
           : 'Ainda não existem certificados disponíveis para consulta.'}
       </p>
       {filtroAtivo && (
-        <Button variant="outline" size="sm" size="sm" onClick={onLimpar}>
+ <Button variant="outline" size="sm" onClick={onLimpar}
           Limpar filtros
         </Button>
       )}

@@ -361,7 +361,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               <p className="text-[11px] text-muted-foreground font-bold mb-1">
                 + {inconsistencies.length - 6} CONFLITOS
               </p>
-              <Button variant="link" size="sm" size="sm" onClick={() => setShowAll(true)}>
+ <Button variant="link" size="sm" onClick={() => setShowAll(true)}
                 Ver lista completa
               </Button>
             </motion.div>

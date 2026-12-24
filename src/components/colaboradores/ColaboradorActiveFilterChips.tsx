@@ -41,7 +41,7 @@ export function ColaboradorActiveFilterChips({ filters, onClearAll }: Colaborado
           </button>
         </Badge>
       ))}
-      <Button variant="ghost" size="sm" size="sm" onClick={onClearAll}>
+ <Button variant="ghost" size="sm" onClick={onClearAll}
         Limpar filtros
       </Button>
     </div>

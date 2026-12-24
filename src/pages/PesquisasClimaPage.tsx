@@ -605,7 +605,7 @@ export default function PesquisasClimaPage() {
                   <p className="text-[13px] font-medium text-foreground">Nenhuma pesquisa encontrada</p>
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
                   {temFiltroAtivo && (
-                    <Button variant="outline" size="sm" onClick={limparFiltros} size="sm">
+ <Button variant="outline" onClick={limparFiltros} size="sm"
                       Limpar filtros
                     </Button>
                   )}

@@ -145,14 +145,14 @@ export function DialogoDetalhesEscala({
 
                 {podeGerenciar && (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <Button variant="ghost" size="sm" size="sm" onClick={() => onTrocarTurno(escala)}>
+ <Button variant="ghost" size="sm" onClick={() => onTrocarTurno(escala)}
                       <ArrowLeftRight className="h-3 w-3" aria-hidden />
                       Trocar turno
                     </Button>
                     {confirmando === escala.id ? (
                       <>
                         <span className="text-[10px] text-muted-foreground">Excluir esta escala?</span>
-                        <Button variant="ghost" size="sm" size="sm" onClick={() => setConfirmando(null)}>
+ <Button variant="ghost" size="sm" onClick={() => setConfirmando(null)}
                           Cancelar
                         </Button>
                         <Button
@@ -167,7 +167,7 @@ export function DialogoDetalhesEscala({
                         </Button>
                       </>
                     ) : (
-                      <Button variant="ghost" size="sm" size="sm" onClick={() => setConfirmando(escala.id)}>
+ <Button variant="ghost" size="sm" onClick={() => setConfirmando(escala.id)}
                         <Trash2 className="h-3 w-3" aria-hidden />
                         Excluir
                       </Button>

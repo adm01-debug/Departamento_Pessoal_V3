@@ -322,7 +322,7 @@ export function CamposCustomizadosTab() {
                         </Button>
                         <ConfirmDialog
                           trigger={
-                            <Button size="icon" variant="ghost" aria-label="Excluir" size="sm">
+ <Button variant="ghost" aria-label="Excluir" size="sm"
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }

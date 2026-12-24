@@ -188,7 +188,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   </Tooltip>
                 </TooltipProvider>
 
-                <Button variant="ghost" size="sm" size="sm" onClick={() => handleLink(insight.link)}>
+ <Button variant="ghost" size="sm" onClick={() => handleLink(insight.link)}
                   {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                 </Button>
               </div>

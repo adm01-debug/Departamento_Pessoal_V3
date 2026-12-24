@@ -333,7 +333,7 @@ export function CardPesquisa({
           {formatarAtualizacao(pesquisa.updated_at)}
         </span>
         <div className="flex shrink-0 items-center gap-1">
-          <Button variant="outline" size="sm" onClick={acaoPrincipal.onClick} size="sm">
+ <Button variant="outline" onClick={acaoPrincipal.onClick} size="sm"
             {acaoPrincipal.rotulo}
             <ArrowRight className="h-3 w-3" aria-hidden />
           </Button>

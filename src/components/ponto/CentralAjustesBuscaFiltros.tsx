@@ -163,7 +163,7 @@ export function CentralAjustesBuscaFiltros({
               </div>
             </div>
 
-            <Button type="button" size="sm" variant="ghost" size="sm" onClick={onLimpar} disabled={filtrosAtivos === 0}>
+ <Button type="button" variant="ghost" size="sm" onClick={onLimpar} disabled={filtrosAtivos === 0}
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />
               Limpar filtros
             </Button>

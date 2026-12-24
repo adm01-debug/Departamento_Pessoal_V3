@@ -276,7 +276,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
         >
           Cancelar
         </Button>
-        <Button type="submit" size="sm" size="sm" disabled={incompleto || registrar.isPending}>
+ <Button type="submit" size="sm" disabled={incompleto || registrar.isPending}
           {registrar.isPending ? 'Registrando…' : 'Registrar'}
         </Button>
       </div>
