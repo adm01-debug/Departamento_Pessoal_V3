@@ -126,11 +126,8 @@
     --radius: 0.75rem;
 
     /* ─── SPACING TOKENS ─── */
-    --space-page: 1.5rem;
-    --space-section: 1.5rem;
+    --space-page: 1rem;
     --space-card: 1.25rem;
-    --space-element: 0.75rem;
-    --space-compact: 0.5rem;
 
     /* ─── ORGANOGRAMA — linhas de conexão ───
        Fonte única de espessura e tinta de TODA linha da árvore (moldura de cada
@@ -214,6 +211,12 @@
 
     /* Tinta do valor numerico em destaque (.text-data). */
     --data-foreground: 240 20% 10%;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --space-page: 1.5rem;
+    }
   }
 
   .dark {
