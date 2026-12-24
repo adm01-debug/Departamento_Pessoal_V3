@@ -285,7 +285,8 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
         <Button
           onClick={handleSubmit}
           disabled={loading}
-          className="w-full rounded-xl bg-gradient-to-r from-destructive to-destructive/70 font-body"
+          variant="destructive"
+          className="w-full rounded-xl font-body"
         >
           {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <UserMinus className="h-4 w-4 mr-2" />}
           Registrar Desligamento

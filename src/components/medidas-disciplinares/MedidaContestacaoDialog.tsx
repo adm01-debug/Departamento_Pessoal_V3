@@ -273,7 +273,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
               <Button
                 onClick={() => responderMut.mutate(true)}
                 disabled={resposta.trim().length < 10 || responderMut.isPending}
-                className="bg-success text-success-foreground hover:bg-success/90"
+                
               >
                 <Check className="h-4 w-4 mr-1.5" /> Aceitar (Arquivar)
               </Button>

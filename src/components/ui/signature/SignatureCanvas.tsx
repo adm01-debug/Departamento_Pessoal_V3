@@ -125,7 +125,7 @@ export function SignatureCanvas({ onSave, onCancel, className, disabled }: Signa
           <Eraser className="h-4 w-4" />
         </Button>
         <Button
-          className="flex-[2] rounded-xl bg-gradient-to-r from-success to-primary shadow-lg"
+          className="flex-[2] rounded-xl"
           disabled={!hasSignature || disabled}
           onClick={handleSave}
         >
