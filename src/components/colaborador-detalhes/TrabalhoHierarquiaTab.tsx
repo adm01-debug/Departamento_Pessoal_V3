@@ -318,8 +318,7 @@ function LinhaLotacaoPrincipal({ colaboradorId, empresaId }: { colaboradorId: st
       {podeEditar && (
         <Popover open={aberto} onOpenChange={setAberto}>
           <PopoverTrigger asChild>
- <Button variant="ghost" disabled={!empresaId} size="sm"
-              <Edit className="h-3 w-3" />
+ <Button variant="ghost" disabled={!empresaId} size="sm">              <Edit className="h-3 w-3" />
               <span className="sr-only">Alterar lotação principal</span>
             </Button>
           </PopoverTrigger>

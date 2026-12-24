@@ -427,8 +427,7 @@ function LinhaCampanha({
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
- <Button variant="ghost" aria-label={`Mais ações de ${campanha.nome}`} size="sm"
-                <MoreVertical className="h-3.5 w-3.5" />
+ <Button variant="ghost" aria-label={`Mais ações de ${campanha.nome}`} size="sm">                <MoreVertical className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">

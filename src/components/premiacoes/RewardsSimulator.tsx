@@ -1145,8 +1145,7 @@ export function RewardsSimulator() {
               <motion.div {...entradaSimulador(1)} className="shrink-0">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
- <Button variant="outline" size="sm"
-                      <Scale className="h-3.5 w-3.5" />
+ <Button variant="outline" size="sm">                      <Scale className="h-3.5 w-3.5" />
                       Selecionar cenários ({selecionados.length})
                       <ChevronDown className="h-3.5 w-3.5 opacity-60" />
                     </Button>

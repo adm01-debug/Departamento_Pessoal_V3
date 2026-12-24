@@ -411,8 +411,7 @@ function AcoesDropdown({ d, onOpenDetalhes, onCalcular, onExcluir }: { d: Deslig
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
- <Button variant="ghost" aria-label="Mais opções" size="sm"
-          <MoreHorizontal className="h-4 w-4" />
+ <Button variant="ghost" aria-label="Mais opções" size="sm">          <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -773,8 +772,7 @@ export function GestaoDesligamentos({
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
- <Button variant="outline" size="sm"
-                  <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
+ <Button variant="outline" size="sm">                  <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
                   {ORDENACOES.find((o) => o.value === ordenacao)?.label}
                 </Button>
               </DropdownMenuTrigger>

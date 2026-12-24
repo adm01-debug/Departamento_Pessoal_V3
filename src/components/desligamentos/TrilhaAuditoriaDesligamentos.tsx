@@ -560,8 +560,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   />
                 </div>
 
- <Button variant="outline" onClick={handleExportar} size="sm"
-                  <Download className="h-3.5 w-3.5" /> Exportar Trilha
+ <Button variant="outline" onClick={handleExportar} size="sm">                  <Download className="h-3.5 w-3.5" /> Exportar Trilha
                 </Button>
               </div>
             </div>

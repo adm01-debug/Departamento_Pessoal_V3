@@ -131,8 +131,7 @@ export const GuidedTour = memo(function GuidedTour() {
                       Passo {currentStep + 1} de {tourSteps.length}
                     </span>
                   </div>
- <Button variant="ghost" aria-label="Fechar" onClick={close} size="icon-sm"
-                    <X className="h-3.5 w-3.5" />
+ <Button variant="ghost" aria-label="Fechar" onClick={close} size="icon-sm">                    <X className="h-3.5 w-3.5" />
                   </Button>
                 </div>
 

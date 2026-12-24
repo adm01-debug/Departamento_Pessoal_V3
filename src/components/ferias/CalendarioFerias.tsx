@@ -98,14 +98,12 @@ export function CalendarioFerias() {
             Calendário de Férias
           </CardTitle>
           <div className="flex items-center gap-2">
- <Button variant="outline" aria-label="Mês anterior" onClick={prevMonth} size="icon-sm"
-              <ChevronLeft className="h-4 w-4" />
+ <Button variant="outline" aria-label="Mês anterior" onClick={prevMonth} size="icon-sm">              <ChevronLeft className="h-4 w-4" />
             </Button>
             <span className="text-sm font-display font-medium min-w-[120px] text-center capitalize">
               {format(currentDate, 'MMMM yyyy', { locale: ptBR })}
             </span>
- <Button variant="outline" aria-label="Próximo mês" onClick={nextMonth} size="icon-sm"
-              <ChevronRight className="h-4 w-4" />
+ <Button variant="outline" aria-label="Próximo mês" onClick={nextMonth} size="icon-sm">              <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
         </div>

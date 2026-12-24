@@ -147,8 +147,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                 </Badge>
                 <ConfirmDialog
                   trigger={
- <Button variant="ghost" aria-label="Excluir" size="icon-sm"
-                      <Trash2 className="h-3 w-3 text-destructive" />
+ <Button variant="ghost" aria-label="Excluir" size="icon-sm">                      <Trash2 className="h-3 w-3 text-destructive" />
                     </Button>
                   }
                   titulo="Remover este beneficiário do plano?"

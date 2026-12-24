@@ -485,8 +485,7 @@ export default function FaltasPage() {
                         )}
                         <ConfirmDialog
                           trigger={
- <Button variant="ghost" aria-label="Excluir" size="icon-sm"
-                              <Trash2 className="h-3.5 w-3.5 text-destructive" />
+ <Button variant="ghost" aria-label="Excluir" size="icon-sm">                              <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
                           }
                           titulo="Excluir esta falta?"

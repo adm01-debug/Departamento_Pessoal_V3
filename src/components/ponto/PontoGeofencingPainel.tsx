@@ -358,8 +358,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
- <Button variant="outline" size="sm"
-                    <Layers className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+ <Button variant="outline" size="sm">                    <Layers className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     Camadas
                     <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                   </Button>

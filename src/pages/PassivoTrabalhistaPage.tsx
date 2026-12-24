@@ -623,8 +623,7 @@ export default function PassivoTrabalhistaPage() {
                         </Badge>
                       </td>
                       <td className="px-4 py-3 text-right">
- <Button asChild variant="ghost" size="sm"
-                          <Link to={`/colaboradores/${emp.id}`} aria-label={`Abrir ficha de ${emp.nome}`}>
+ <Button asChild variant="ghost" size="sm">                          <Link to={`/colaboradores/${emp.id}`} aria-label={`Abrir ficha de ${emp.nome}`}>
                             <ArrowRight className="h-4 w-4" />
                           </Link>
                         </Button>

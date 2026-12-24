@@ -322,8 +322,7 @@ export function CamposCustomizadosTab() {
                         </Button>
                         <ConfirmDialog
                           trigger={
- <Button variant="ghost" aria-label="Excluir" size="sm"
-                              <Trash2 className="h-3.5 w-3.5" />
+ <Button variant="ghost" aria-label="Excluir" size="sm">                              <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }
                           titulo={`Excluir o campo ${c.nome}?`}

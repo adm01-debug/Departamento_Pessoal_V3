@@ -378,8 +378,7 @@ function BotaoAcao({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
- <Button variant="ghost" aria-label={label} disabled={disabled} onClick={onClick} size="sm"
-          <Icon className="h-3.5 w-3.5" />
+ <Button variant="ghost" aria-label={label} disabled={disabled} onClick={onClick} size="sm">          <Icon className="h-3.5 w-3.5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
@@ -1121,8 +1120,7 @@ export default function AuditoriaAdmissoesContent() {
                             />
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
- <Button variant="ghost" aria-label="Mais ações" size="sm"
-                                  <MoreVertical className="h-3.5 w-3.5" />
+ <Button variant="ghost" aria-label="Mais ações" size="sm">                                  <MoreVertical className="h-3.5 w-3.5" />
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end" className="w-60">

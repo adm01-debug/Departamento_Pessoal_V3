@@ -541,8 +541,7 @@ export function AlertasKpiTab() {
                       <TableCell className="text-right pr-6">
                         <ConfirmDialog
                           trigger={
- <Button variant="ghost" aria-label="Excluir" size="sm"
-                              <Trash2 className="h-4 w-4" />
+ <Button variant="ghost" aria-label="Excluir" size="sm">                              <Trash2 className="h-4 w-4" />
                             </Button>
                           }
                           titulo="Excluir este alerta?"

@@ -1529,8 +1529,7 @@ export function GestaoCandidatos({
               className="ml-auto flex shrink-0 items-center gap-2"
             >
               <CollapsibleTrigger asChild>
- <Button variant="outline" size="sm"
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
+ <Button variant="outline" size="sm">                  <SlidersHorizontal className="h-3.5 w-3.5" />
                   Mais filtros
                   <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', maisFiltros && 'rotate-180')} />
                 </Button>

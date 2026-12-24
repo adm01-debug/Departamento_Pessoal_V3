@@ -403,8 +403,7 @@ export function RubricasDialog() {
                         )}
                         <ConfirmDialog
                           trigger={
- <Button variant="ghost" aria-label="Excluir" size="sm"
-                              <Trash2 className="h-4 w-4" />
+ <Button variant="ghost" aria-label="Excluir" size="sm">                              <Trash2 className="h-4 w-4" />
                             </Button>
                           }
                           titulo={`Excluir a rubrica ${rubrica.codigo}?`}

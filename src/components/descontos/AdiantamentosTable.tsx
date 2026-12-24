@@ -88,8 +88,7 @@ export function AdiantamentosTable({
                   textoCancelar="Manter aprovado"
                   onConfirm={() => onUpdateStatus({ id: a.id, status: 'cancelado' })}
                   trigger={
- <Button variant="ghost" aria-label="Cancelar adiantamento aprovado" size="sm"
-                      <Ban className="h-4 w-4" />
+ <Button variant="ghost" aria-label="Cancelar adiantamento aprovado" size="sm">                      <Ban className="h-4 w-4" />
                     </Button>
                   }
                 />

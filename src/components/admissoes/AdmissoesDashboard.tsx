@@ -528,8 +528,7 @@ function PeriodoSelector({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
- <Button type="button" variant="outline" aria-label={label} size="sm"
-          <Calendar className="h-3.5 w-3.5" />
+ <Button type="button" variant="outline" aria-label={label} size="sm">          <Calendar className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">{atual?.label}</span>
           <ChevronDown className="h-3.5 w-3.5 opacity-60" />
         </Button>

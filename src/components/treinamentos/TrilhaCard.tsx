@@ -110,8 +110,7 @@ function MenuTrilha({ nome, onExplorar, onExcluir }: { nome: string; onExplorar:
     <>
       <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
         <DropdownMenuTrigger asChild>
- <Button variant="ghost" aria-label={`Ações de ${nome}`} size="sm"
-            <MoreVertical className="h-4 w-4" />
+ <Button variant="ghost" aria-label={`Ações de ${nome}`} size="sm">            <MoreVertical className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-52">

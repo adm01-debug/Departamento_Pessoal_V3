@@ -186,8 +186,7 @@ export function CentralAuditoriaCabecalho({
           </PopoverContent>
         </Popover>
 
- <Button variant="outline" onClick={onExportar} size="sm"
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+ <Button variant="outline" onClick={onExportar} size="sm">          <Download className="h-3.5 w-3.5" aria-hidden="true" />
           Exportar Trilha
         </Button>
       </div>
