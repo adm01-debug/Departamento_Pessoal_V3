@@ -335,9 +335,9 @@ export default function ProvisoesPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={trendData}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                        <XAxis dataKey="competencia" tick={EIXO_GRAFICO} tick={{ fill: 'hsl(var(--muted-foreground))' }} />
-                        <YAxis tick={EIXO_GRAFICO}
-                          tick={{ fill: 'hsl(var(--muted-foreground))' }}
+                        <XAxis dataKey="competencia" tick={EIXO_GRAFICO} />
+                        <YAxis
+                          tick={EIXO_GRAFICO}
                           tickFormatter={(v) => `R$${v / 1000}k`}
                         />
                         <TooltipGrafico

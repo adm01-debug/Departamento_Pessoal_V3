@@ -66,12 +66,12 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.5} />
               <XAxis
-                dataKey="name" tick={EIXO_GRAFICO}
+                dataKey="name"
                 tickLine={false}
                 axisLine={false}
-                tick={{ fill: 'currentColor', opacity: 0.6 }}
+                tick={EIXO_GRAFICO}
               />
-              <YAxis tick={EIXO_GRAFICO} tickLine={false} axisLine={false} tick={{ fill: 'currentColor', opacity: 0.6 }} />
+              <YAxis tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <TooltipGrafico
                 contentStyle={{
                   borderRadius: '16px',
