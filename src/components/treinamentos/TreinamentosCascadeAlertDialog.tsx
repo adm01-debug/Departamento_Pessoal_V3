@@ -2,6 +2,7 @@ import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { type DialogSize, LARGURA_JANELA } from '@/components/ui/dialog';
 import { cascadeContainerVariants, cascadeOverlayVariants, cascadeShellVariants } from '@/components/ui/cascade-motion';
 
 /**
@@ -16,6 +17,8 @@ export interface TreinamentosCascadeAlertDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   blocks: number;
+  /** Largura da janela (`sm` = 460 px, o padrão). */
+  size?: DialogSize;
   className?: string;
   onCloseAutoFocus?: (event: Event) => void;
   children: ReactNode;
@@ -25,6 +28,7 @@ export function TreinamentosCascadeAlertDialog({
   open,
   onOpenChange,
   blocks,
+  size = 'sm',
   className,
   onCloseAutoFocus,
   children,
@@ -68,7 +72,8 @@ export function TreinamentosCascadeAlertDialog({
             >
               <motion.div
                 className={cn(
-                  'fixed left-[50%] top-[50%] z-50 grid w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg',
+                  'fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg',
+                  LARGURA_JANELA[size],
                   className
                 )}
                 style={{ transformOrigin: 'top center' }}
