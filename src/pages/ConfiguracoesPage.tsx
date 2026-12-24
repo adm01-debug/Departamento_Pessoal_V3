@@ -42,14 +42,14 @@ export default function ConfiguracoesPage() {
     { value: 'seguranca', label: 'Segurança', adminOnly: false },
     { value: 'geral', label: 'Preferências', adminOnly: false },
     { value: 'alertas', label: 'Alertas RH', adminOnly: true },
-    { value: 'campos', label: 'Campos Custom', adminOnly: true },
+    { value: 'campos', label: 'Campos personalizados', adminOnly: true },
     { value: 'ips', label: 'Filtro IP', adminOnly: true },
-    { value: 'integracoes', label: 'Integ.', adminOnly: true },
+    { value: 'integracoes', label: 'Integrações', adminOnly: true },
     { value: 'webhooks', label: 'Webhooks', adminOnly: true },
-    { value: 'logs-integ', label: 'Integ. Logs', adminOnly: true },
+    { value: 'logs-integ', label: 'Registros de integração', adminOnly: true },
     { value: 'auditoria-global', label: 'Auditoria', adminOnly: true },
-    { value: 'config-bd', label: 'BD', adminOnly: true },
-    { value: 'sistema', label: 'Saúde/Sync', adminOnly: true },
+    { value: 'config-bd', label: 'Banco de dados', adminOnly: true },
+    { value: 'sistema', label: 'Saúde do sistema', adminOnly: true },
   ];
 
   const tabParam = searchParams.get('tab');
@@ -70,15 +70,15 @@ export default function ConfiguracoesPage() {
         gradient="from-muted-foreground to-foreground"
       >
         <Tabs defaultValue={initialTab} className="space-y-6">
-          <div className="bg-muted/50 rounded-2xl p-1.5 border border-border/30 overflow-x-auto no-scrollbar scroll-smooth">
-            <TabsList className="bg-transparent h-auto flex flex-nowrap gap-1 w-max min-w-full">
+          <div className="bg-muted/50 rounded-2xl p-1.5 border border-border/30">
+            <TabsList className="bg-transparent h-auto flex flex-wrap gap-1 w-full justify-start overflow-visible">
               {tabs
                 .filter((t) => !t.adminOnly || isAdmin)
                 .map((tab) => (
                   <TabsTrigger
                     key={tab.value}
                     value={tab.value}
-                    className="rounded-xl px-4 py-2 text-xs font-body font-medium transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-xs min-w-fit"
+                    className="rounded-xl px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-body font-medium transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-xs min-w-fit"
                   >
                     {tab.label}
                   </TabsTrigger>
