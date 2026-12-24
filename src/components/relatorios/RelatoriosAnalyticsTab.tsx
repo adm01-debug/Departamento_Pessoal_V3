@@ -86,8 +86,8 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                     <Icon className="h-4 w-4 text-primary-foreground" />
                   </div>
                 </div>
-                <p className="text-data">{value}</p>
-                <p className="text-[10px] text-muted-foreground font-body">{label}</p>
+                <p className="text-xl font-bold font-display">{value}</p>
+                <p className="text-caption text-muted-foreground font-body">{label}</p>
               </CardContent>
             </Card>
           </motion.div>

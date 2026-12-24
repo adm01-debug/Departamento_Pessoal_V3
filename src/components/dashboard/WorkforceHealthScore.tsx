@@ -190,7 +190,7 @@ export function WorkforceHealthScore({
                 sem a cor de status (verde/âmbar/vermelho). */}
             <span className={`text-h3 font-display font-medium truncate ${scoreInfo.color}`}>{scoreInfo.label}</span>
           </div>
-          <Badge variant="outline" className="shrink-0 text-[10px] font-medium border-primary/20 bg-primary/5">
+          <Badge variant="outline" className="shrink-0 text-badge font-medium border-primary/20 bg-primary/5">
             Saúde RH
           </Badge>
         </div>
@@ -206,32 +206,34 @@ export function WorkforceHealthScore({
         {/* Metric breakdown — coluna única no modo compacto: a grade de 2
             colunas dividia a largura já estreita da coluna de detalhes
             pela metade, cortando rótulos como "Absenteísmo" em "A...". */}
-        <div className={cn('grid gap-2.5', isCompact ? 'grid-cols-1' : 'grid-cols-2')}>
-          {metrics.map((m, i) => (
-            <motion.button
-              key={m.label}
-              initial={{ opacity: 0, y: 5 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.8 + i * 0.1 }}
-              onClick={() => navigate(m.route)}
-              className="flex items-center gap-2 p-2.5 rounded-lg hover:bg-accent/50 transition-colors text-left group"
-            >
-              <span className={cn('text-[10px] font-medium px-1.5 py-0.5 rounded', statusColors[m.status])}>
-                {m.label === 'Cadastros'
-                  ? `${m.value.toFixed(0)}%`
-                  : m.label === 'Férias'
-                    ? m.value
-                    : m.label === 'Passivo'
-                      ? m.value > 1000
-                        ? `${(m.value / 1000).toFixed(0)}k`
-                        : m.value
-                      : `${m.value.toFixed(1)}%`}
-              </span>
-              <span className="text-caption text-muted-foreground font-body flex-1 truncate">{m.label}</span>
-              <ChevronRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-            </motion.button>
-          ))}
-        </div>
+        {!bare && (
+          <div className={cn('grid gap-2.5', isCompact ? 'grid-cols-1' : 'grid-cols-2')}>
+            {metrics.map((m, i) => (
+              <motion.button
+                key={m.label}
+                initial={{ opacity: 0, y: 5 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.8 + i * 0.1 }}
+                onClick={() => navigate(m.route)}
+                className="flex items-center gap-2 p-2.5 rounded-lg hover:bg-accent/50 transition-colors text-left group"
+              >
+                <span className={cn('text-caption font-medium px-1.5 py-0.5 rounded', statusColors[m.status])}>
+                  {m.label === 'Cadastros'
+                    ? `${m.value.toFixed(0)}%`
+                    : m.label === 'Férias'
+                      ? m.value
+                      : m.label === 'Passivo'
+                        ? m.value > 1000
+                          ? `${(m.value / 1000).toFixed(0)}k`
+                          : m.value
+                        : `${m.value.toFixed(1)}%`}
+                </span>
+                <span className="text-caption text-muted-foreground font-body flex-1 truncate">{m.label}</span>
+                <ChevronRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+              </motion.button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
