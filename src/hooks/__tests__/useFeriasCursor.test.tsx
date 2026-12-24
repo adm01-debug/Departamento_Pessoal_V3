@@ -20,17 +20,30 @@ function wrapper({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
 }
 
-const linha = (id: string) => ({ id, colaborador_id: 'c1', empresa_id: 'emp-1', data_inicio: '2026-12-01', data_fim: '2026-12-30', status: 'solicitada', created_at: '2026-11-01' });
+const linha = (id: string) => ({
+  id,
+  colaborador_id: 'c1',
+  empresa_id: 'emp-1',
+  data_inicio: '2026-12-01',
+  data_fim: '2026-12-30',
+  status: 'solicitada',
+  created_at: '2026-11-01',
+});
 
 describe('useFeriasCursor', () => {
   beforeEach(() => {
     listarMock.mockReset();
-        // segunda p?gina pedida por `loadMore`: a query de cursor n?o refaz a chamada
+    // segunda p?gina pedida por `loadMore`: a query de cursor n?o refaz a chamada
     listarMock.mockResolvedValue({ data: [], count: 0, nextCursor: null, hasMore: false });
   });
 
   it('carrega a primeira p?gina e anexa a segunda com loadMore', async () => {
-    listarMock.mockResolvedValueOnce({ data: [linha('f1'), linha('f2')], count: 3, nextCursor: 'cursor-2', hasMore: true });
+    listarMock.mockResolvedValueOnce({
+      data: [linha('f1'), linha('f2')],
+      count: 3,
+      nextCursor: 'cursor-2',
+      hasMore: true,
+    });
     listarMock.mockResolvedValueOnce({ data: [linha('f3')], count: 3, nextCursor: null, hasMore: false });
 
     const { result } = renderHook(() => useFeriasCursor({ limit: 2 }), { wrapper });

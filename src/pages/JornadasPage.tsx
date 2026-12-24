@@ -287,10 +287,10 @@ export default function JornadasPage() {
                     <TableCell>
                       {j.horario_entrada} — {j.horario_saida}
                     </TableCell>
-                    <TableCell>{j.carga_horaria_semanal}h/sem</TableCell>
-                    <TableCell>{j.intervalo_minutos}min</TableCell>
+                    <TableCell className="text-right tabular-nums">{j.carga_horaria_semanal}h/sem</TableCell>
+                    <TableCell className="text-right tabular-nums">{j.intervalo_minutos}min</TableCell>
                     <TableCell>
-                      <div className="flex gap-1">
+                      <div className="flex justify-end gap-1">
                         <Button
                           size="icon"
                           variant="ghost"

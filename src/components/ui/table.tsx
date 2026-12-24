@@ -33,19 +33,20 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
   )
 );
 TableRow.displayName = 'TableRow';
-const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<HTMLTableCellElement> & { cabecalhoFixo?: boolean }>(
-  ({ className, cabecalhoFixo = false, ...props }, ref) => (
-    <th
-      ref={ref}
-      className={cn(
-        'h-10 bg-card px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
-        cabecalhoFixo && 'md:sticky md:top-0 md:z-sticky',
-        className
-      )}
-      {...props}
-    />
-  )
-);
+const TableHead = React.forwardRef<
+  HTMLTableCellElement,
+  React.ThHTMLAttributes<HTMLTableCellElement> & { cabecalhoFixo?: boolean }
+>(({ className, cabecalhoFixo = false, ...props }, ref) => (
+  <th
+    ref={ref}
+    className={cn(
+      'h-10 bg-card px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
+      cabecalhoFixo && 'md:sticky md:top-0 md:z-sticky',
+      className
+    )}
+    {...props}
+  />
+));
 TableHead.displayName = 'TableHead';
 const TableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttributes<HTMLTableCellElement>>(
   ({ className, ...props }, ref) => (
