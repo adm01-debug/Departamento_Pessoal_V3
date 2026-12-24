@@ -282,9 +282,7 @@ export default function EPIsPage() {
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle className="font-display">
-                          {editingEpiId ? 'Editar EPI' : 'Cadastrar EPI'}
-                        </DialogTitle>
+                        <DialogTitle>{editingEpiId ? 'Editar EPI' : 'Cadastrar EPI'}</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-3">
                         <div className="grid grid-cols-2 gap-3">
@@ -410,7 +408,7 @@ export default function EPIsPage() {
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle className="font-display">Registrar Entrega de EPI</DialogTitle>
+                    <DialogTitle>Registrar Entrega de EPI</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>

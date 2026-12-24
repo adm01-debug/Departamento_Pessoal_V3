@@ -83,12 +83,12 @@ export function DialogoGerenciarTurnos({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      className="rounded-none sm:max-w-[720px] sm:rounded-lg"
+      className="sm:max-w-[720px] sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="text-heading">Turnos cadastrados</DialogTitle>
+          <DialogTitle>Turnos cadastrados</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {turnos.length} turno(s) no catálogo da empresa.
           </DialogDescription>

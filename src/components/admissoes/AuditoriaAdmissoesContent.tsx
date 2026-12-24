@@ -257,8 +257,8 @@ function DetalheEventoDialog({
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className={cn(
-                  'fixed left-[50%] top-[50%] z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 border bg-background p-5 shadow-lg sm:rounded-lg',
-                  'max-w-lg'
+                  'fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]',
+                  'grid gap-4'
                 )}
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
@@ -270,7 +270,7 @@ function DetalheEventoDialog({
                     sequência (e somem de trás para frente). Carrega o `grid gap-3`
                     que antes ficava na casca — o espaçamento interno não muda. */}
                 <motion.div
-                  className="grid gap-3"
+                  className={cn('grid gap-4')}
                   variants={cascadeContainerVariants}
                   initial="closed"
                   animate="open"
@@ -278,7 +278,7 @@ function DetalheEventoDialog({
                 >
                   <motion.div variants={cascadeItemVariants}>
                     <DialogHeader>
-                      <DialogTitle className="flex items-start gap-3 text-base">
+                      <DialogTitle className="flex items-start gap-3">
                         <span
                           className={cn(
                             'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl',
