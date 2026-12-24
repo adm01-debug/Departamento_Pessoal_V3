@@ -108,7 +108,7 @@ const CELULA = 'px-2 py-[5px] align-middle';
 
 /** Cabeçalho da tabela — 32 px, compacto, na mesma régua das células. */
 const CABECALHO =
-  'h-[32px] px-2 align-middle text-[10.5px] font-semibold tracking-wide text-muted-foreground uppercase';
+  'h-[32px] px-2 align-middle text-overline text-muted-foreground ';
 
 /**
  * ── ESTADO DA LINHA — UM só, o hover ───────────────────────────────────────
@@ -184,7 +184,7 @@ export function CentralAjustesTabela({
                           <UserRoundX className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <p className="text-xs font-medium">Nenhuma solicitação encontrada</p>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                           Ajuste a busca, o status ou o período selecionado.
                         </p>
                       </div>
@@ -278,7 +278,7 @@ function LinhaAjuste({
               {nome}
             </p>
             {solicitacao.relatorio_conformidade?.portaria_671_conformidade && (
-              <p className="flex items-center gap-0.5 text-[10px] leading-tight text-success">
+              <p className="flex items-center gap-0.5 text-caption leading-tight text-success">
                 <ShieldCheck className="h-2.5 w-2.5" aria-hidden="true" />
                 Portaria 671
               </p>
@@ -288,21 +288,21 @@ function LinhaAjuste({
       </TableCell>
 
       <TableCell className={CELULA}>
-        <span className="text-[11.5px] whitespace-nowrap tabular-nums">{dataBR(solicitacao.data_ponto)}</span>
+        <span className="text-body text-numeric whitespace-nowrap tabular-nums">{dataBR(solicitacao.data_ponto)}</span>
       </TableCell>
 
       <TableCell className={cn(CELULA, 'hidden xl:table-cell')}>
         <div className="flex items-center gap-1.5">
           <Icone className={cn('h-3.5 w-3.5 shrink-0', tipo.cor)} aria-hidden="true" />
-          <span className="text-[11px] whitespace-nowrap">{tipo.rotulo}</span>
+          <span className="text-caption whitespace-nowrap">{tipo.rotulo}</span>
         </div>
       </TableCell>
 
       <TableCell className={CELULA}>
         <div className="flex flex-col leading-tight">
-          <span className="text-numeric text-[11.5px]">{horaAjuste(solicitacao.hora_sugerida)}</span>
+          <span className="text-numeric text-body text-numeric">{horaAjuste(solicitacao.hora_sugerida)}</span>
           {solicitacao.hora_original && (
-            <span className="text-[10px] text-muted-foreground line-through">
+            <span className="text-caption text-muted-foreground line-through">
               {horaAjuste(solicitacao.hora_original)}
             </span>
           )}
@@ -310,7 +310,7 @@ function LinhaAjuste({
       </TableCell>
 
       <TableCell className={cn(CELULA, 'hidden xl:table-cell')}>
-        <span className="block max-w-[150px] truncate text-[11px] text-muted-foreground" title={solicitacao.motivo}>
+        <span className="block max-w-[150px] truncate text-caption text-muted-foreground" title={solicitacao.motivo}>
           {solicitacao.motivo}
         </span>
       </TableCell>
@@ -320,22 +320,22 @@ function LinhaAjuste({
           <Tooltip>
             <TooltipTrigger asChild>
               <span className="inline-flex">
-                <Badge variant={RISCOS_AJUSTE[risco.nivel].badge} size="sm" className="h-[19px] px-2 text-[10px]">
+                <Badge variant={RISCOS_AJUSTE[risco.nivel].badge} size="sm" className="text-badge px-2 py-0.5">
                   {RISCOS_AJUSTE[risco.nivel].rotulo}
                 </Badge>
               </span>
             </TooltipTrigger>
-            <TooltipContent className="max-w-[220px] text-[10px]">
+            <TooltipContent className="max-w-[220px] text-caption">
               {risco.resumo ?? 'Parecer da análise de risco não registrado.'}
             </TooltipContent>
           </Tooltip>
         ) : (
-          <span className="text-[11px] text-muted-foreground">—</span>
+          <span className="text-caption text-muted-foreground">—</span>
         )}
       </TableCell>
 
       <TableCell className={cn(CELULA, 'text-center')}>
-        <Badge variant={STATUS_AJUSTE[estado].badge} size="sm" className="h-[19px] px-2 text-[10px]">
+        <Badge variant={STATUS_AJUSTE[estado].badge} size="sm" className="text-badge px-2 py-0.5">
           {STATUS_AJUSTE[estado].rotulo}
         </Badge>
       </TableCell>

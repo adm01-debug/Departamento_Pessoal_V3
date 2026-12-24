@@ -126,10 +126,10 @@ export function PontoFechamentoCard({
               <CalendarRange className="h-3.5 w-3.5" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[9px] uppercase leading-none tracking-widest text-muted-foreground">
+              <p className="truncate text-overline leading-none text-muted-foreground">
                 Período de apuração
               </p>
-              <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[11px] font-medium leading-none tabular-nums">
+              <div className="mt-1 flex min-w-0 items-center gap-1.5 text-body text-numeric font-medium leading-none tabular-nums">
                 <span className="truncate">{formatarDataCompleta(inicio)}</span>
                 <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" />
                 <span className="truncate">{formatarDataCompleta(fim)}</span>
@@ -166,7 +166,7 @@ export function PontoFechamentoCard({
           {/* Processamento logo abaixo da barra: nada de seção intermediária.
               A linha quebra (`flex-wrap`) em card estreito para o badge de
               pendência descer em vez de picar o texto em "process…". */}
-          <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[10px] font-body">
+          <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 text-caption font-body">
             <span className="min-w-0 text-muted-foreground">
               <span className="tabular-nums text-foreground">
                 {processados} de {colaboradores}
@@ -186,7 +186,7 @@ export function PontoFechamentoCard({
             <Button
               size="sm"
               variant="outline"
-              className="mt-3 w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
+              className="mt-3 w-full h-8 rounded-lg gap-1.5 font-body text-caption"
               onClick={onAcompanhar}
             >
               Acompanhar fechamento

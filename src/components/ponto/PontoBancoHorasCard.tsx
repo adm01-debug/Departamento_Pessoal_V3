@@ -151,7 +151,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                 >
                   {bancoResumo ? `${credor ? '+' : '-'}${bancoResumo.saldo}` : '--:--'}
                 </p>
-                <p className="truncate text-[10px] leading-none text-muted-foreground @[6rem]:text-[11px]">
+                <p className="truncate text-caption leading-none text-muted-foreground">
                   Saldo atual
                 </p>
               </div>
@@ -198,7 +198,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                     >
                       {valor}
                     </p>
-                    <p className="mt-1 text-[10px] leading-snug text-muted-foreground max-lg:text-[7.5px] max-lg:@[18rem]:text-[8px] max-lg:@[25rem]:text-[9px] max-lg:@[32rem]:text-[10px]">
+                    <p className="mt-1 text-caption leading-snug text-muted-foreground">
                       {rotulo}
                     </p>
                   </div>
@@ -210,7 +210,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
           {/* Sem legenda de rodapé (a referência não tem, e o espaço dela não é
               reservado). O texto abaixo é estado — só aparece sem lançamento. */}
           {!bancoResumo && (
-            <p className="mt-2.5 truncate text-[9px] font-body leading-snug text-muted-foreground">
+            <p className="mt-2.5 truncate text-caption font-body leading-snug text-muted-foreground">
               Sem lançamento no banco de horas para este colaborador.
             </p>
           )}

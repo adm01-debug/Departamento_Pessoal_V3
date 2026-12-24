@@ -17,8 +17,8 @@ import { cn } from '@/lib/utils';
  *
  * O QUE NÃO MUDA: geometria, tipografia, peso, posicionamento, fundo e
  * comportamento. A base abaixo é EXATAMENTE o className que os três já tinham
- * (`h-6 shrink-0 gap-1 rounded-lg px-2 font-body text-[10px]`) — `h-6`,
- * `rounded-lg`, `px-2`, `font-body` e `text-[10px]` continuam vindo daqui (a
+ * (`h-6 shrink-0 gap-1 rounded-lg px-2 font-body text-caption`) — `h-6`,
+ * `rounded-lg`, `px-2`, `font-body` e `text-caption` continuam vindo daqui (a
  * escala de 125% do `<html>` só os converte em 30px / 15px / 10px / 12,5px na
  * tela), então nenhum botão troca de tamanho, de peso, de fonte ou de lugar na
  * linha do título. `bg-transparent` só torna explícito o repouso que o
@@ -66,7 +66,7 @@ const BASE_ACAO_CARD = cn(
   'rounded-lg',
   'px-2',
   'font-body',
-  'text-[10px]',
+  'text-caption',
   // Fundo transparente no repouso — requisito do pedido e comportamento que o
   // `variant="ghost"` já tinha.
   'bg-transparent'

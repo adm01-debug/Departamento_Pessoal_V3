@@ -89,7 +89,7 @@ export function PontoPendenciasCard({
           {total === 0 ? (
             <div className="flex flex-1 items-center gap-2 rounded-lg border border-success/20 bg-success/5 px-2.5 py-2">
               <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" />
-              <p className="text-[11px] font-body text-muted-foreground">Nenhuma pendência aberta na competência.</p>
+              <p className="text-caption font-body text-muted-foreground">Nenhuma pendência aberta na competência.</p>
             </div>
           ) : (
             <div className="flex flex-1 flex-col justify-center gap-1">
@@ -103,15 +103,15 @@ export function PontoPendenciasCard({
                 >
                   <span
                     className={cn(
-                      'grid h-6 w-6 shrink-0 place-items-center rounded-full font-display text-[11px] font-semibold tabular-nums',
+                      'grid h-6 w-6 shrink-0 place-items-center rounded-full font-display text-body text-numeric font-semibold tabular-nums',
                       circulo
                     )}
                   >
                     {valor}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[11px] font-body font-medium leading-tight">{rotulo}</span>
-                    <span className="block truncate text-[9px] leading-tight text-muted-foreground">{descricao}</span>
+                    <span className="block truncate text-caption font-body font-medium leading-tight">{rotulo}</span>
+                    <span className="block truncate text-caption leading-tight text-muted-foreground">{descricao}</span>
                   </span>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                 </button>
@@ -123,7 +123,7 @@ export function PontoPendenciasCard({
             <Button
               size="sm"
               variant="outline"
-              className="w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
+              className="w-full h-8 rounded-lg gap-1.5 font-body text-caption"
               onClick={onRevisar}
             >
               Revisar pendências

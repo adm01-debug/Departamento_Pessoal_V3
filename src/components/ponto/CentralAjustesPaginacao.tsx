@@ -66,7 +66,7 @@ export function CentralAjustesPaginacao({
       <div className="flex min-w-0 flex-wrap items-center gap-2">
         {quantidade > 0 && (
           <>
-            <span className="flex items-center gap-1.5 text-[11px] font-medium">
+            <span className="flex items-center gap-1.5 text-caption font-medium">
               <span className="grid h-[14px] w-[14px] place-items-center rounded-[3px] bg-primary text-primary-foreground">
                 <Check className="h-[10px] w-[10px]" strokeWidth={3} aria-hidden="true" />
               </span>
@@ -75,7 +75,7 @@ export function CentralAjustesPaginacao({
             </span>
             <MutationButton
               size="sm"
-              className="h-[26px] gap-1 rounded-md px-2 text-[10.5px] font-semibold hover:bg-primary-glow"
+              className="h-[26px] gap-1 rounded-md px-2 text-caption font-semibold hover:bg-primary-glow"
               onClick={onAprovarLote}
               mutation={{ isPending: processando }}
               pendingLabel="Aprovando…"
@@ -85,7 +85,7 @@ export function CentralAjustesPaginacao({
             </MutationButton>
             <MutationButton
               size="sm"
-              className="h-[26px] gap-1 rounded-md border-transparent bg-danger px-2 text-[10.5px] font-semibold text-destructive-foreground hover:bg-danger-hover"
+              className="h-[26px] gap-1 rounded-md border-transparent bg-danger px-2 text-caption font-semibold text-destructive-foreground hover:bg-danger-hover"
               onClick={onRejeitarLote}
               mutation={{ isPending: processando }}
               pendingLabel="Rejeitando…"
@@ -93,7 +93,7 @@ export function CentralAjustesPaginacao({
             >
               Rejeitar em lote
             </MutationButton>
-            <Button size="sm" variant="ghost" className="h-[26px] px-2 text-[10.5px]" onClick={onLimparSelecao}>
+            <Button size="sm" variant="ghost" className="h-[26px] px-2 text-control" onClick={onLimparSelecao}>
               Limpar
             </Button>
           </>
