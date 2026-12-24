@@ -84,7 +84,7 @@ export function ProximasAtividadesCard({
           <li
             key={i}
             className={cn(
-              'flex items-center gap-2.5 rounded-lg transition-shadow hover:shadow-glow',
+              'flex items-center gap-2.5 rounded-lg',
               !bare && 'px-2 py-2'
             )}
           >
@@ -131,7 +131,6 @@ export function ProximasAtividadesCard({
           </div>
           Próximas Atividades
         </CardTitle>
-        <span className="shrink-0 text-overline text-info normal-case tracking-normal">Ver todas</span>
       </CardHeader>
       {/* Padding por lado (não o atalho `p-4`, que colidiria com essas
           exceções por lado dependendo da ordem de geração do Tailwind):
