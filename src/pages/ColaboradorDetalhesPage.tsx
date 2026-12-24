@@ -301,23 +301,23 @@ export default function ColaboradorDetalhesPage() {
 
               <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Status</p>
+                  <p className="text-overline st text-muted-foreground">Status</p>
                   <Badge variant={colaborador.status === 'ativo' ? 'default' : 'secondary'} className="rounded-full">
                     {colaborador.status}
                   </Badge>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Admissão</p>
+                  <p className="text-overline st text-muted-foreground">Admissão</p>
                   <p className="font-display font-semibold">{colaborador.data_admissao}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Salário Atual</p>
+                  <p className="text-overline st text-muted-foreground">Salário Atual</p>
                   <p className="font-display font-semibold text-primary">
                     {Number(colaborador.salario_base).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Documento</p>
+                  <p className="text-overline st text-muted-foreground">Documento</p>
                   <p className="font-mono text-sm">{colaborador.cpf ? pii.cpf(colaborador.cpf) : '—'}</p>
                 </div>
               </div>
@@ -471,7 +471,7 @@ export default function ColaboradorDetalhesPage() {
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="text-xs font-bold truncate">{e.titulo}</p>
-                              <p className="text-[10px] text-muted-foreground">
+                              <p className="text-caption text-muted-foreground">
                                 {e.dataFormatada}
                                 {e.quandoLabel ? ` · ${e.quandoLabel}` : ''}
                               </p>

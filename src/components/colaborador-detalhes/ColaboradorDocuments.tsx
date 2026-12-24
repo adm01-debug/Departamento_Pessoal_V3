@@ -254,7 +254,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className="rounded-full bg-muted/30 font-body text-[10px] uppercase">
+                    <Badge variant="outline" className="rounded-full bg-muted/30 font-body text-overline ">
                       {doc.tipo}
                     </Badge>
                   </TableCell>

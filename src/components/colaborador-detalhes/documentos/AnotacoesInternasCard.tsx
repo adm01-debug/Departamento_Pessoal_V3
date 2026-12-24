@@ -75,7 +75,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
             <NotebookText className="h-5 w-5 text-success" />
             <div>
               <p className="text-sm font-display font-medium">Anotações Internas</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">Observações do RH sobre o colaborador.</p>
+              <p className="text-caption text-muted-foreground mt-0.5">Observações do RH sobre o colaborador.</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -164,7 +164,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
                 key={a.id}
                 className="flex items-start gap-2.5 rounded-xl border border-border/30 bg-background/70 p-2.5"
               >
-                <div className="h-6 w-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-[10px] font-medium shrink-0">
+                <div className="h-6 w-6 rounded-full bg-primary/10 text-primary flex items-center justify-center text-caption font-medium shrink-0">
                   {a.titulo?.[0]?.toUpperCase() ?? '?'}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -174,8 +174,8 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
                       {a.tipo}
                     </Badge>
                   </div>
-                  {a.conteudo && <p className="text-[11px] text-muted-foreground line-clamp-2">{a.conteudo}</p>}
-                  <p className="text-[10px] text-muted-foreground mt-1">{a.data}</p>
+                  {a.conteudo && <p className="text-caption text-muted-foreground line-clamp-2">{a.conteudo}</p>}
+                  <p className="text-caption text-muted-foreground mt-1">{a.data}</p>
                 </div>
               </div>
             ))}

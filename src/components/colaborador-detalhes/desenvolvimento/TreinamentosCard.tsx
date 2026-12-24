@@ -49,11 +49,11 @@ function TreinamentoLinha({ t }: { t: InscricaoCursoLinha }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_28px_96px_110px] items-center gap-2.5 rounded-xl border-2 border-border/80 p-3 mb-2 last:mb-0">
       <div className="min-w-0">
-        <p className="text-[11px] font-medium leading-tight">{nome}</p>
-        {t.nota != null && <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">Nota {t.nota}</p>}
+        <p className="text-caption font-medium leading-tight">{nome}</p>
+        {t.nota != null && <p className="text-caption text-muted-foreground leading-tight mt-0.5">Nota {t.nota}</p>}
       </div>
-      <span className="text-[11px] text-muted-foreground">{cargaHoraria != null ? `${cargaHoraria}h` : ''}</span>
-      <span className="flex items-center gap-1 text-[11px] text-muted-foreground truncate">
+      <span className="text-caption text-muted-foreground">{cargaHoraria != null ? `${cargaHoraria}h` : ''}</span>
+      <span className="flex items-center gap-1 text-caption text-muted-foreground truncate">
         <Calendar className="h-3 w-3 shrink-0" /> {data ? formatDate(data) : '—'}
       </span>
       <Badge variant={status.variant} size="sm" className="gap-1 justify-self-start">
@@ -190,10 +190,10 @@ export function TreinamentosCard({ colaboradorId }: { colaboradorId: string }) {
             <BookOpen className="h-5 w-5 text-primary mt-0.5" />
             <div>
               <p className="text-sm font-display font-medium">Treinamentos</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">Treinamentos realizados e em andamento</p>
+              <p className="text-caption text-muted-foreground mt-0.5">Treinamentos realizados e em andamento</p>
             </div>
           </div>
-          <Button size="sm" className="h-7 px-3 text-[11px] shrink-0" onClick={() => setDialogOpen(true)}>
+          <Button size="sm" className="h-7 px-3 text-control shrink-0" onClick={() => setDialogOpen(true)}>
             <Plus className="mr-1 h-3 w-3" />
             Adicionar
           </Button>
