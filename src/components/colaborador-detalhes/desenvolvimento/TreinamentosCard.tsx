@@ -114,7 +114,7 @@ function AdicionarTreinamentoDialog({
       title="Adicionar Treinamento"
       titleIcon={Plus}
       emptyMessage=""
-      className="max-w-md"
+      size="sm"
       items={[
         <div key="form" className="space-y-3">
           <div>

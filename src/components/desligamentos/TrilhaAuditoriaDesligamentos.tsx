@@ -1280,7 +1280,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
       titleIcon={evento ? acaoTrilhaMeta(evento.acao).icon : History}
       emptyMessage="Nenhum evento selecionado."
       items={itens}
-      className="max-w-2xl"
+      size="lg"
     />
   );
 }

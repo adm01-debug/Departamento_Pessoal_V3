@@ -178,7 +178,7 @@ export default function IntegracoesPage() {
                       Configurar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col p-0">
+                  <DialogContent size="xl" className="max-h-[85vh] overflow-hidden flex flex-col p-0">
                     <DialogHeader className="p-6 pb-2">
                       <DialogTitle>Bancos (CNAB) — Configuração & Remessas</DialogTitle>
                     </DialogHeader>
@@ -219,7 +219,7 @@ export default function IntegracoesPage() {
                       Configurar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col p-0">
+                  <DialogContent size="xl" className="max-h-[85vh] overflow-hidden flex flex-col p-0">
                     <DialogHeader className="p-6 pb-2">
                       <DialogTitle>Webhooks — Notificações Externas</DialogTitle>
                     </DialogHeader>

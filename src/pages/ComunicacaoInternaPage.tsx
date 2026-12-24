@@ -398,7 +398,7 @@ export default function ComunicacaoInternaPage() {
                     </Button>
                   </DialogTrigger>
                 )}
-                <DialogContent className="sm:max-w-lg">
+                <DialogContent size="md">
                   <DialogHeader>
                     <DialogTitle>{editandoId ? 'Editar Comunicado' : 'Novo Comunicado'}</DialogTitle>
                   </DialogHeader>

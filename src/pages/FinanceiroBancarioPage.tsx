@@ -300,7 +300,7 @@ export default function FinanceiroBancarioPage() {
                     <Settings className="h-4 w-4" /> Configurar Banco
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-[500px]">
+                <DialogContent size="md">
                   <DialogHeader>
                     <DialogTitle>Configuração Bancária</DialogTitle>
                     <CardDescription>Informe os dados para geração do arquivo CNAB 240</CardDescription>

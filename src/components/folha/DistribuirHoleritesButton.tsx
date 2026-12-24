@@ -125,7 +125,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
           Distribuir em massa
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Distribuir holerites — {competencia}</DialogTitle>
           <DialogDescription>
