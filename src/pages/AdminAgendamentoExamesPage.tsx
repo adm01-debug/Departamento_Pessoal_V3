@@ -249,7 +249,7 @@ export default function AdminAgendamentoExamesPage() {
         <div className="grid gap-4 md:grid-cols-4 mb-6">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
+              <CardTitle className="text-heading text-muted-foregroundround">Total</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold">{kpis.total}</p>
@@ -265,7 +265,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Próximos 7 dias</CardTitle>
+              <CardTitle className="text-heading text-muted-foreground">Próximos 7 dias</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold text-warning">{kpis.proximos7d}</p>

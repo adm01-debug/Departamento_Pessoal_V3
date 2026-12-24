@@ -190,11 +190,11 @@ export default function DesignSystemPage() {
       <Section title="Cards" icon={Layers} delay={0.35}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Card variant="default">
-            <CardHeader><CardTitle className="text-base">Default</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="text-heading">Default</CardTitle></CardHeader>
             <CardContent><p className="text-sm text-muted-foreground font-body">Card padrão com shadow-card.</p></CardContent>
           </Card>
           <Card variant="elevated">
-            <CardHeader><CardTitle className="text-base">Elevated</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="text-headinginging">Elevated</CardTitle></CardHeader>
             <CardContent><p className="text-sm text-muted-foreground font-body">Sombra elevada com hover float.</p></CardContent>
           </Card>
           <Card variant="glass">
@@ -206,7 +206,7 @@ export default function DesignSystemPage() {
             <CardContent><p className="text-sm text-muted-foreground font-body">Sem sombra, borda sutil.</p></CardContent>
           </Card>
           <Card variant="interactive">
-            <CardHeader><CardTitle className="text-base">Interactive</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="text-heading">Interactive</CardTitle></CardHeader>
             <CardContent><p className="text-sm text-muted-foreground font-body">Hover com lift e glow.</p></CardContent>
           </Card>
           <Card variant="gradient" gradient="from-primary to-primary-glow">

@@ -348,7 +348,7 @@ const AdminRegimentoInternoPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground">Vigente</CardTitle>
+            <CardTitle className="text-heading text-muted-foreground">Vigente</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-lg font-semibold truncate">{dash?.documento?.titulo ?? '—'}</div>
@@ -357,7 +357,7 @@ const AdminRegimentoInternoPage = () => {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-heading text-muted-foreground flex items-center gap-2gap-2">
               <Users className="h-4 w-4" /> Colaboradores Ativos
             </CardTitle>
           </CardHeader>

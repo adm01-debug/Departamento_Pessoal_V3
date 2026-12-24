@@ -205,7 +205,7 @@ export default function AdminClinicasPartnersPage() {
         <div className="grid gap-4 md:grid-cols-4 mb-6">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
+              <CardTitle className="text-heading text-muted-foreground">Total</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold">{kpis.total}</p>
@@ -213,7 +213,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Ativas</CardTitle>
+              <CardTitle className="text-heading text-muted-foreground">Ativas</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold text-success">{kpis.ativas}</p>
@@ -221,7 +221,7 @@ export default function AdminClinicasPartnersPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-muted-foreground">Cidades cobertas</CardTitle>
+              <CardTitle className="text-heading text-muted-foreground">Cidades cobertas</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-3xl font-bold">{kpis.cidades}</p>

@@ -126,7 +126,7 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
 
       <Card className="border border-border/30 rounded-2xl">
         <CardHeader>
-          <CardTitle className="text-sm font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Shield className="h-4 w-4 text-info" />
             Segurança & Privacidade
           </CardTitle>

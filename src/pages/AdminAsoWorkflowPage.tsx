@@ -173,7 +173,7 @@ export default function AdminAsoWorkflowPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Total</CardTitle>
+            <CardTitle className="text-heading text-muted-foreground</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold">{kpis.total}</div>
@@ -192,7 +192,7 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-heading text-muted-foreground flex items-center gap-2">
               <Inbox className="h-4 w-4" />
               Para validar
             </CardTitle>

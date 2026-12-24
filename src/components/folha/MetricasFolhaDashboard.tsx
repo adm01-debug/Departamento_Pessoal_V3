@@ -103,7 +103,7 @@ export function MetricasFolhaDashboard() {
 
       <Card className="md:col-span-2">
         <CardHeader>
-          <CardTitle className="text-sm">Idempotência por endpoint</CardTitle>
+          <CardTitle className="text-heading">Idempotência por endpoint</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2">
           {Object.entries(data.idempotency.by_endpoint).length === 0 && (

@@ -136,7 +136,7 @@ export default function AdminSecurityPage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm">Alertas abertos</CardTitle>
+            <CardTitle className="text-headingading">Alertas abertos</CardTitle>
           </CardHeader>
           <CardContent className="text-3xl font-bold">{openCount}</CardContent>
         </Card>
