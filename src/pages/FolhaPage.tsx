@@ -90,7 +90,7 @@ export default function FolhaPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="rounded-xl font-body flex gap-1.5"
+                  className="rounded-xl font-body hidden sm:flex gap-1.5"
                   disabled={!folhas?.length}
                 >
                   <Download className="h-4 w-4" />
@@ -203,7 +203,7 @@ export default function FolhaPage() {
                     <TableHead className="font-display font-semibold text-right">Descontos</TableHead>
                     <TableHead className="font-display font-semibold text-right">Líquido</TableHead>
                     <TableHead className="font-display font-semibold">Status</TableHead>
-                    <TableHead className="font-display font-semibold w-[120px] text-right">Ações</TableHead>
+                    <TableHead className="w-[120px]" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -226,12 +226,12 @@ export default function FolhaPage() {
                         <FolhaStatus status={f.status} />
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center justify-end gap-1">
+                        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                           <Dialog>
                             <DialogTrigger asChild>
                               <Button
                                 variant="ghost"
-                                size="icon-sm"
+                                size="icon"
                                 aria-label="Auditoria e Conferência"
                                 className="rounded-xl hover:bg-primary/10"
                                 title="Auditoria e Conferência"
@@ -254,7 +254,7 @@ export default function FolhaPage() {
 
                           <Button
                             variant="ghost"
-                            size="icon-sm"
+                            size="icon"
                             className="rounded-xl hover:bg-primary/10"
                             onClick={() => navigate('/folha/calcular')}
                             aria-label="Visualizar detalhes"
@@ -287,7 +287,7 @@ export default function FolhaPage() {
                         <span className="font-display font-bold">{f.competencia}</span>
                         <FolhaStatus status={f.status} />
                       </div>
-                      <div className="grid grid-cols-3 gap-2 text-right tabular-nums">
+                      <div className="grid grid-cols-3 gap-2 text-center">
                         <div>
                           <p className="text-[10px] text-muted-foreground font-body uppercase">Proventos</p>
                           <p className="text-caption font-display font-bold text-success">
