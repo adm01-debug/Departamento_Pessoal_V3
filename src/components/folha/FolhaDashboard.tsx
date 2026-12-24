@@ -18,7 +18,6 @@ import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
   competenciaAnterior,
   competenciaParaBanco,
   criarDadosComposicao,
@@ -26,6 +25,7 @@ import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
   type FolhaDashboardResumo,
   type FolhaHistoricoRow,
 } from './folhaDashboardData';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 interface FolhaDashboardProps {
   competencia: string;

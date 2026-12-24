@@ -73,7 +73,6 @@ import type { Tables } from '@/integrations/supabase/types';
 // área de Colaboradores). Eles recebem os dados JÁ derivados daqui — a
 // matemática do card e a lista do modal saem sempre da mesma fonte.
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
   AcoesPrioritariasDialog,
   DistribuicaoAreaDialog,
   ProximasAdmissoesDialog,
@@ -83,6 +82,7 @@ import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
   type PrioridadeDetalhe,
   type SlaSegmento,
 } from './admissoesDashboardModais';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 /** Registro mínimo que este dashboard lê (admissão real ou fictícia). */
 type AdmissaoLike = {
