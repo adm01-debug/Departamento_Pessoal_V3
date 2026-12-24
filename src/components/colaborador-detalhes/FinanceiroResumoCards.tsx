@@ -343,9 +343,10 @@ function HoleriteLinhaPreview({
   const descontos = h.total_descontos != null ? Number(h.total_descontos) : Math.max(0, bruto - liquido);
   return (
     <TableRow className="hover:bg-background/70 transition-colors">
-      <TableCell className="px-3 py-2.5 text-[11px] font-medium">
+      <TableCell className="px-3 py-2.5 text-caption font-medium">
         {formatCompetenciaAbrev(h.competencia) ?? h.competencia}
       </TableCell>
+
       <TableCell className="px-3 py-2.5 text-[11px] text-right tabular-nums">{formatCurrency(bruto)}</TableCell>
       <TableCell className="px-3 py-2.5 text-[11px] text-destructive text-right tabular-nums">
         {formatCurrency(descontos)}
@@ -353,8 +354,9 @@ function HoleriteLinhaPreview({
       <TableCell className="px-3 py-2.5 text-[11px] text-success font-semibold text-right tabular-nums">
         {formatCurrency(liquido)}
       </TableCell>
+
       <TableCell className="px-3 py-2.5 text-center">
-        <Badge variant={h.assinado ? 'success' : 'destructive'} size="sm" className="text-[9px] px-1.5 py-0 h-3.5">
+        <Badge variant={h.assinado ? 'success' : 'destructive'} size="sm" className="text-badge px-1.5">
           {h.assinado ? 'Assinado' : 'Pendente'}
         </Badge>
       </TableCell>
@@ -443,12 +445,14 @@ export function HoleritesPreviewCard({
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
 
+
                   <TableHead className="h-6 px-3 text-[10px]">Competência</TableHead>
                   <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Bruto</TableHead>
                   <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Descontos</TableHead>
                   <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Líquido</TableHead>
                   <TableHead className="h-6 px-3 text-[10px] text-center">Status</TableHead>
                   <TableHead className="h-6 px-3 text-[10px] text-center">Ações</TableHead>
+
 
                 </TableRow>
               </TableHeader>

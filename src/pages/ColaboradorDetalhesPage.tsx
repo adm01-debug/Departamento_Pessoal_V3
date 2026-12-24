@@ -301,25 +301,29 @@ export default function ColaboradorDetalhesPage() {
 
               <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-6">
                 <div className="space-y-1">
+
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Status</p>
                   <ColaboradorStatus status={colaborador.status} />
                 </div>
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Matrícula</p>
                   <p className="font-display font-semibold">{colaborador.matricula || '—'}</p>
+
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Admissão</p>
+                  <p className="text-overline st text-muted-foreground">Admissão</p>
                   <p className="font-display font-semibold">{colaborador.data_admissao}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Salário Atual</p>
+                  <p className="text-overline st text-muted-foreground">Salário Atual</p>
                   <p className="font-display font-semibold text-primary">
                     {Number(colaborador.salario_base).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                   </p>
                 </div>
                 <div className="space-y-1">
+
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">CPF</p>
+
                   <p className="font-mono text-sm">{colaborador.cpf ? pii.cpf(colaborador.cpf) : '—'}</p>
                 </div>
               </div>
@@ -486,6 +490,7 @@ export default function ColaboradorDetalhesPage() {
                                 {e.badge.label}
                               </Badge>
                             </div>
+
                           ))}
                           <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
                             {eventosDetalhados.length > 3
@@ -497,6 +502,7 @@ export default function ColaboradorDetalhesPage() {
                     </CardContent>
                   </Card>
                 </div>
+
               </div>
             )}
           </TabsContent>
