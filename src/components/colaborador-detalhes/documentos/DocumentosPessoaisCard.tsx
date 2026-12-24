@@ -301,12 +301,16 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
 
+
+
                   <TableHead className="px-2 text-[11px] font-medium">Tipo</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Número</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Emissor</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Emissão</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Validade</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-right">Ações</TableHead>
+
+
 
                 </TableRow>
               </TableHeader>

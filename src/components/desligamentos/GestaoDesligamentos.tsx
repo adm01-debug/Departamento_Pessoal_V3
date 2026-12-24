@@ -327,7 +327,9 @@ function TabelaDesligamentos({
       <Table>
         <TableHeader>
 
+
           <TableRow className="border-border bg-muted/40 hover:bg-muted/40">
+
 
             <TableHead className="w-10 pr-0">
               <Checkbox

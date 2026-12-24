@@ -174,9 +174,11 @@ export default function DesignSystemPage() {
               <h4 className="text-xl font-display font-medium">Heading 4 — Display Medium</h4>
             </div>
 
+
             <div className="border-t border-border pt-4 space-y-2">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
                 Body — Plus Jakarta Sans
+
 
               </p>
               <p className="text-base font-body">Body Regular — The quick brown fox jumps over the lazy dog.</p>
@@ -347,10 +349,12 @@ export default function DesignSystemPage() {
             { name: 'glass', class: 'shadow-glass' },
             { name: 'glow', class: 'shadow-glow' },
 
+
           ].map((a) => (
             <div
               key={a.name}
               className="h-24 rounded-2xl bg-card border border-border flex items-center justify-center"
+
 
             >
               <div className={cn('h-10 w-10 rounded-xl bg-primary', a.class)} />

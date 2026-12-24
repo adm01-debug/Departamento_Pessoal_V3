@@ -524,8 +524,10 @@ export function AlertasKpiTab() {
               <Table>
                 <TableHeader>
 
+
                   <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Tipo de Indicador</TableHead>
+
 
                     <TableHead className="font-display font-semibold">Limite Atenção</TableHead>
                     <TableHead className="font-display font-semibold">Limite Crítico</TableHead>
@@ -536,7 +538,9 @@ export function AlertasKpiTab() {
                 <TableBody>
                   {alertasConfig.map((a) => (
                     <TableRow key={a.id} className="hover:bg-accent/10 transition-colors group">
+
                       <TableCell className="font-body font-bold capitalize pl-6">
+
                         {a.tipo?.replace(/_/g, ' ')}
                       </TableCell>
                       <TableCell>
@@ -689,8 +693,10 @@ export function IntegracoesTab() {
               <Table>
                 <TableHeader>
 
+
                   <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Nome</TableHead>
+
 
                     <TableHead className="font-display font-semibold">Tipo de Conector</TableHead>
                     <TableHead className="font-display font-semibold text-center">Status</TableHead>
@@ -702,7 +708,9 @@ export function IntegracoesTab() {
                 <TableBody>
                   {integracoes.map((i) => (
                     <TableRow key={i.id} className="hover:bg-accent/10 transition-colors group">
+
                       <TableCell className="font-body font-bold pl-6">{i.nome}</TableCell>
+
                       <TableCell className="text-xs text-muted-foreground font-mono">{i.tipo || '-'}</TableCell>
                       <TableCell className="text-center">
                         <Badge
@@ -794,8 +802,10 @@ export function WebhooksLogsTab() {
               <Table>
                 <TableHeader>
 
+
                   <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Endpoint/URL</TableHead>
+
 
                     <TableHead className="font-display font-semibold">Evento</TableHead>
                     <TableHead className="font-display font-semibold text-center">Status</TableHead>

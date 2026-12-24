@@ -271,8 +271,10 @@ export function ConfiguracoesGeraisTab() {
               <Table>
                 <TableHeader>
 
+
                   <TableRow className="bg-muted/30 border-b border-border">
                     <TableHead className="font-display font-semibold py-4 pl-6">Chave</TableHead>
+
 
                     <TableHead className="font-display font-semibold">Valor</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">Atualizado em</TableHead>
@@ -283,9 +285,11 @@ export function ConfiguracoesGeraisTab() {
                   {configs.map((c) => (
                     <TableRow key={c.id} className="hover:bg-accent/10 transition-colors group">
 
+
                       <TableCell className="font-mono text-[11px] font-semibold text-primary pl-6 py-4">
                         {c.chave}
                       </TableCell>
+
 
                       <TableCell>
                         <Badge

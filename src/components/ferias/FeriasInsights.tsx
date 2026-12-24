@@ -73,7 +73,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         description: 'Parabéns! Sua gestão de férias está em dia.',
 
 
+
         justification: `Nenhum período aquisitivo vencido e ${stats.pendentes} solicitação(ões) pendente(s). O passivo trabalhista não é consultado aqui.`,
+
 
 
         action: 'Ver Histórico',
@@ -139,7 +141,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   <Info className="h-3 w-3 text-muted-foreground" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
 
+
                     Como chegamos aqui
+
 
                   </span>
                 </div>
@@ -156,10 +160,12 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                       ? 'Taxa de Vencimento'
                       : insight.type === 'warning'
 
+
                         ? 'Solicitações Pendentes'
                         : insight.type === 'success'
                           ? 'Vencimentos e Pendências'
                           : 'Adesão ao Abono'}
+
 
                   </Badge>
                 </div>
@@ -173,7 +179,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                         variant="ghost"
                         size="sm"
 
+
                         className="px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+
 
                         onClick={() => {
                           handleLink('solicitacoes');
@@ -192,6 +200,8 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 <Button
                   variant="ghost"
                   size="sm"
+
+
 
                   className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
 

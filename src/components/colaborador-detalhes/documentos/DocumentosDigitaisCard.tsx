@@ -264,11 +264,15 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
 
+
+
                   <TableHead className="px-2 text-[11px] font-medium">Documento</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Tipo</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Upload em</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Validade</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-right">Ações</TableHead>
+
+
 
                 </TableRow>
               </TableHeader>
