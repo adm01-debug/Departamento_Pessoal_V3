@@ -135,10 +135,7 @@ export default function AfastamentosPage() {
       icon={<Heart className="h-5 w-5 text-white" />}
       gradient="from-red-500 to-orange-500"
       actions={
-        <Button
-          onClick={handleNew}
-          className="rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:opacity-90 shadow-md font-medium"
-        >
+        <Button onClick={handleNew} className="rounded-xl font-medium">
           <Plus className="h-4 w-4 mr-2" /> Novo Afastamento
         </Button>
       }

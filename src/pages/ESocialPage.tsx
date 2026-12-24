@@ -259,11 +259,7 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
@@ -727,7 +723,7 @@ export default function ESocialPage() {
                                       size="sm"
                                       disabled={isSending || enviandoLote}
                                       onClick={() => reenviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
-                                      className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70/70 hover:opacity-90 text-primary-foreground font-body h-8"
+                                      className="rounded-xl font-body h-8"
                                     >
                                       {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />

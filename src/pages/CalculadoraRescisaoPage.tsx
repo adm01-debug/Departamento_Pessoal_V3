@@ -158,19 +158,22 @@ export default function CalculadoraRescisaoPage() {
    * motores (local e servidor) alimentem a aba do mesmo jeito.
    */
   const [historicoCalculos, setHistoricoCalculos] = useState<HistoricoCalculo[]>([]);
-  const registrarCalculo = useCallback((res: RescisaoResult) => {
-    setResult(res);
-    setHistoricoCalculos((p) => [
-      ...p,
-      {
-        id: `${res.timestamp}-${p.length}`,
-        timestamp: res.timestamp,
-        nome: form.nomeColaborador || '—',
-        tipo: form.tipo,
-        totalLiquido: res.totalLiquido,
-      },
-    ]);
-  }, [form.nomeColaborador, form.tipo]);
+  const registrarCalculo = useCallback(
+    (res: RescisaoResult) => {
+      setResult(res);
+      setHistoricoCalculos((p) => [
+        ...p,
+        {
+          id: `${res.timestamp}-${p.length}`,
+          timestamp: res.timestamp,
+          nome: form.nomeColaborador || '—',
+          tipo: form.tipo,
+          totalLiquido: res.totalLiquido,
+        },
+      ]);
+    },
+    [form.nomeColaborador, form.tipo]
+  );
 
   /**
    * Desfaz um import errado: limpa só o que o import preencheu e zera o
@@ -804,10 +807,7 @@ export default function CalculadoraRescisaoPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <Button
-                  onClick={handleCalc}
-                  className="rounded-xl bg-gradient-to-r from-warning to-destructive font-body"
-                >
+                <Button onClick={handleCalc} className="rounded-xl font-body">
                   <Calculator className="h-4 w-4 mr-2" />
                   Calcular Local
                 </Button>

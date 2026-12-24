@@ -281,10 +281,7 @@ export default function DocumentosPage() {
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-warning to-primary"
         actions={
-          <Button
-            onClick={() => setShowUpload(true)}
-            className="rounded-xl bg-gradient-to-r from-warning to-primary hover:opacity-90 shadow-lg font-body"
-          >
+          <Button onClick={() => setShowUpload(true)} className="rounded-xl font-body">
             <Upload className="h-4 w-4 mr-2" />
             Upload
           </Button>
@@ -657,11 +654,7 @@ export default function DocumentosPage() {
               <Button variant="outline" onClick={() => setShowUpload(false)} className="rounded-xl">
                 Cancelar
               </Button>
-              <Button
-                onClick={handleUpload}
-                disabled={uploading}
-                className="rounded-xl bg-gradient-to-r from-warning to-primary"
-              >
+              <Button onClick={handleUpload} disabled={uploading} className="rounded-xl">
                 {uploading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
                 Enviar Documento
               </Button>

@@ -81,11 +81,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
       }}
     >
       <DialogTrigger asChild>
-        <Button
-          size="sm"
-          className="rounded-xl gap-1.5 bg-gradient-to-r from-success to-primary hover:opacity-90 shadow-lg font-body"
-          disabled={!folhaId}
-        >
+        <Button size="sm" className="rounded-xl gap-1.5 font-body" disabled={!folhaId}>
           <Landmark className="h-4 w-4" />
           Pagar Salários
         </Button>
@@ -206,7 +202,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                       <Button variant="outline" className="rounded-xl flex-1" onClick={() => setCurrentStep(1)}>
                         Voltar
                       </Button>
-                      <Button className="rounded-xl flex-1 bg-success hover:bg-success/90" onClick={handleProcess}>
+                      <Button className="rounded-xl flex-1" onClick={handleProcess}>
                         Gerar Arquivo
                       </Button>
                     </div>

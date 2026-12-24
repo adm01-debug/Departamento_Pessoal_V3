@@ -79,7 +79,6 @@ export default function BeneficiosPage() {
         title="Benefícios"
         description="Gestão estratégica e análise de custos de benefícios"
         icon={<Gift className="h-5 w-5 text-primary-foreground" />}
-        gradient="from-xp to-store"
         actions={
           <div className="flex items-center gap-2">
             <Button
@@ -90,11 +89,7 @@ export default function BeneficiosPage() {
             >
               <Settings className="h-4 w-4" /> Regras
             </Button>
-            <Button
-              onClick={() => navigate('/beneficios/novo')}
-              size="sm"
-              className="rounded-xl bg-gradient-to-r from-xp to-store hover:opacity-90 shadow-lg font-body"
-            >
+            <Button onClick={() => navigate('/beneficios/novo')} size="sm" className="rounded-xl font-body">
               Novo Benefício
             </Button>
           </div>
