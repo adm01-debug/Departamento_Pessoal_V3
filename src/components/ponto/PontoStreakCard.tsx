@@ -77,8 +77,8 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
                   <span className="text-data text-primary">Lvl {stats.level}</span>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase font-bold text-muted-foreground">Progresso do Nível</p>
-                  <p className="text-[9px] text-muted-foreground">{stats.xp}% para o próximo nível</p>
+                  <p className="text-overline text-muted-foreground">Progresso do Nível</p>
+                  <p className="text-caption text-muted-foreground">{stats.xp}% para o próximo nível</p>
                 </div>
               </div>
               <Badge variant="outline" className="border-warning/30 text-warning bg-warning/5 font-display">
@@ -140,8 +140,8 @@ export function PontoStreakCard({ colaboradorId }: { colaboradorId?: string | nu
                     <Icon className={`h-4 w-4 ${color}`} />
                   </div>
                   <div>
-                    <p className="text-data">{value}</p>
-                    <p className="text-[10px] text-muted-foreground font-body">{label}</p>
+                    <p className="text-xl font-display font-bold tracking-tight">{value}</p>
+                    <p className="text-caption text-muted-foreground font-body">{label}</p>
                   </div>
                 </div>
               </CardContent>

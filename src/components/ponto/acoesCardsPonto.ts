@@ -66,7 +66,7 @@ const BASE_ACAO_CARD = cn(
   'rounded-lg',
   'px-2',
   'font-body',
-  'text-[10px]',
+  'text-control',
   // Fundo transparente no repouso — requisito do pedido e comportamento que o
   // `variant="ghost"` já tinha.
   'bg-transparent'

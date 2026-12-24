@@ -1092,7 +1092,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/ponto src/pages/PontoPage.tsx src/pages/PontoKioskPage.tsx -g '!**/_.test._' | wc -l → 0 (hoje 293). Em 1366x768 e em 375, /ponto não tem texto próprio abaixo de 12 px, nem corte, nem rolagem lateral da página. Os testes PontoAcoesCards, PontoAcoesCabecalho e PontoGeoEstrutura passam.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E066 — Eliminar texto abaixo de 12 px em Admissões, Onboarding e Contratação
 
