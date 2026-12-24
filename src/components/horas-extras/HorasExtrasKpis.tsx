@@ -88,8 +88,8 @@ const CARTAO = 'flex min-w-0 items-center gap-[10px] rounded-[11px] border-borde
 const BLOCO_ICONE = 'grid h-[37px] w-[37px] shrink-0 place-items-center rounded-[10px]';
 const ICONE = 'h-[17px] w-[17px]';
 const VALOR = 'shrink-0 text-[21px] font-semibold leading-none tabular-nums text-foreground';
-const ROTULO = 'min-w-0 truncate text-[11px] font-medium leading-tight text-muted-foreground';
-const AUXILIAR = 'mt-[5px] truncate text-[10px] leading-tight text-muted-foreground';
+const ROTULO = 'min-w-0 truncate text-caption font-medium leading-tight text-muted-foreground';
+const AUXILIAR = 'mt-[5px] truncate text-caption leading-tight text-muted-foreground';
 
 /** Uma superfície: ícone em bloco + valor em destaque + rótulo e texto auxiliar. */
 function Indicador({

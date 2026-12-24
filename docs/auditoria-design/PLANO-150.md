@@ -1178,7 +1178,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{banco-horas,horas-extras} -g '!**/_.test._' | wc -l → 0 (hoje 105). Em 1366x768, /banco-horas mostra o extrato inteiro sem rolagem lateral da página, e /horas-extras não corta nome, hora nem botão. Em 375, a página não rola para o lado. Os testes dos dois módulos passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E070 — Eliminar texto abaixo de 12 px na ficha do Colaborador
 

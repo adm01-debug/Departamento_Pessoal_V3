@@ -116,7 +116,7 @@ const ICONE = 'h-[15px] w-[15px]';
  * valor e o rodapé dos quatro cards caem exatamente na mesma linha — o de
  * negativos usa as duas linhas, os de uma palavra só deixam a segunda livre.
  */
-const TITULO_CARTAO = 'line-clamp-2 min-h-[23px] w-full text-[10px] font-medium leading-[1.15] text-muted-foreground';
+const TITULO_CARTAO = 'line-clamp-2 min-h-[23px] w-full text-caption font-medium leading-[1.15] text-muted-foreground';
 const VALOR_CARTAO = 'min-w-0 max-w-full truncate text-[20px] font-semibold leading-none tabular-nums text-foreground';
 
 /** `+14h15` para crédito e `-3h45` para débito (o formatador segue o do sistema). */
@@ -155,7 +155,7 @@ function SeloVariacao({
     return (
       <span
         className={cn(
-          'inline-flex items-center rounded-full bg-muted/50 px-[5px] py-[1px] text-[9.5px] font-semibold leading-none text-muted-foreground',
+          'inline-flex items-center rounded-full bg-muted/50 px-[5px] py-[1px] text-caption leading-none text-muted-foreground',
           className
         )}
       >
@@ -172,7 +172,7 @@ function SeloVariacao({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-[2px] rounded-full px-[5px] py-[1px] text-[9.5px] font-semibold leading-none tabular-nums',
+        'inline-flex items-center gap-[2px] rounded-full px-[5px] py-[1px] text-body text-numeric leading-none tabular-nums',
         neutro
           ? 'bg-muted/50 text-muted-foreground'
           : favoravel
@@ -200,7 +200,7 @@ function RodapeVariacao({
   return (
     <div className="flex w-full min-w-0 items-center gap-[3px]">
       <SeloVariacao variacao={variacao} inverso={inverso} />
-      <span className="min-w-0 truncate text-[9px] leading-none text-muted-foreground/80" title={rotuloJanela}>
+      <span className="min-w-0 truncate text-caption leading-none text-muted-foreground/80" title={rotuloJanela}>
         {rotuloJanela}
       </span>
     </div>
@@ -320,7 +320,7 @@ export function BancoHorasKpis({
           </span>
 
           <div className={COLUNA_TEXTO}>
-            <p className="w-full truncate text-[11px] font-medium leading-tight text-muted-foreground">
+            <p className="w-full truncate text-caption font-medium leading-tight text-muted-foreground">
               Saldo total da equipe
             </p>
 
@@ -333,7 +333,7 @@ export function BancoHorasKpis({
               {horasComSinalTexto(resumo.saldo)}
             </p>
 
-            <p className="w-full truncate text-[10px] leading-tight text-muted-foreground">
+            <p className="w-full truncate text-caption leading-tight text-muted-foreground">
               {semMovimento
                 ? 'Sem movimentações no recorte'
                 : `${formatarHorasBanco(resumo.creditos)} créditos · ${formatarHorasBanco(resumo.debitos)} débitos`}
@@ -342,7 +342,7 @@ export function BancoHorasKpis({
             <div className="flex w-full min-w-0 items-center gap-[6px]">
               <SeloVariacao variacao={comparativo.saldo} />
               <span
-                className="min-w-0 truncate text-[9px] leading-none text-muted-foreground/80"
+                className="min-w-0 truncate text-caption leading-none text-muted-foreground/80"
                 title={rotuloComparacao}
               >
                 {rotuloComparacao}
@@ -393,7 +393,7 @@ export function BancoHorasKpis({
               variant="outline"
               onClick={onVerSaldosNegativos}
               disabled={!onVerSaldosNegativos || situacao.negativos === 0}
-              className="ml-auto h-[20px] shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold"
+              className="ml-auto h-[20px] shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-caption "
             >
               Ver lista
               <ArrowRight className="h-[10px] w-[10px]" aria-hidden />
@@ -401,7 +401,7 @@ export function BancoHorasKpis({
           }
           rodape={
             <span
-              className="w-full truncate text-[9px] leading-none text-muted-foreground/80"
+              className="w-full truncate text-caption leading-none text-muted-foreground/80"
               title={`${pluralColaboradores(situacao.negativos)} · ${descricaoNegativos}`}
             >
               {descricaoNegativos}

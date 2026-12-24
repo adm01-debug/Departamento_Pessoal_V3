@@ -119,7 +119,7 @@ const CLASSE_MAIS_FILTROS = cn(
 const CLASSE_MAIS_FILTROS_ATIVO = 'border-primary/50 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary';
 
 /** Geometria do `DatePicker` dentro dos painéis (mesma régua dos gatilhos). */
-const CLASSE_CAMPO_DATA = 'h-[31px] rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
+const CLASSE_CAMPO_DATA = 'h-[31px] rounded-[9px] bg-secondary/40 px-[9px] text-caption';
 
 /**
  * Atalhos do seletor. `personalizado` não é uma janela fixa: ele abre o painel
@@ -211,7 +211,7 @@ function CamposPeriodo({
   return (
     <div className="space-y-[8px]">
       <div className="space-y-[4px]">
-        <span className="block text-[10px] font-medium uppercase tracking-wide text-muted-foreground">De</span>
+        <span className="block text-overline font-medium text-muted-foreground">De</span>
         <DatePicker
           value={periodo.de}
           max={periodo.ate || undefined}
@@ -222,7 +222,7 @@ function CamposPeriodo({
         />
       </div>
       <div className="space-y-[4px]">
-        <span className="block text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Até</span>
+        <span className="block text-overline font-medium text-muted-foreground">Até</span>
         <DatePicker
           value={periodo.ate}
           min={periodo.de || undefined}
@@ -246,7 +246,7 @@ export interface SeletorPeriodoBancoHorasProps {
  * filtros avançados) para os rodapés não divergirem em tipografia/foco.
  */
 const CLASSE_LIMPAR =
-  'text-[10.5px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40';
+  'text-caption font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40';
 
 /**
  * Seletor do período — o DROPDOWN PADRONIZADO do Design System.
@@ -359,7 +359,7 @@ export function SeletorPeriodoBancoHoras({ periodo, onPeriodoChange }: SeletorPe
       </PopoverAnchor>
 
       <PopoverContent align="end" className="w-[268px] p-[12px]">
-        <p className="mb-[9px] text-[11px] font-semibold leading-none text-foreground">Período personalizado</p>
+        <p className="mb-[9px] text-caption leading-none text-foreground">Período personalizado</p>
         <CamposPeriodo periodo={periodo} onPeriodoChange={onPeriodoChange} />
         <div className="mt-[10px] flex items-center justify-between gap-[8px]">
           <button
@@ -373,7 +373,7 @@ export function SeletorPeriodoBancoHoras({ periodo, onPeriodoChange }: SeletorPe
           <button
             type="button"
             onClick={() => setPainelPersonalizado(false)}
-            className="text-[10.5px] font-medium text-primary transition-colors hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            className="text-caption font-medium text-primary transition-colors hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
             Concluir
           </button>
@@ -436,7 +436,7 @@ export function BotaoMaisFiltros({
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[268px] p-[12px]">
-        <p className="mb-[9px] text-[11px] font-semibold leading-none text-foreground">Filtros avançados</p>
+        <p className="mb-[9px] text-caption leading-none text-foreground">Filtros avançados</p>
 
         <CamposPeriodo periodo={periodo} onPeriodoChange={onPeriodoChange} />
 
@@ -446,14 +446,14 @@ export function BotaoMaisFiltros({
             onCheckedChange={(marcado) => onFiltrosChange({ ...filtros, tipo: marcado ? 'negativos' : 'todos' })}
             aria-label="Mostrar somente lançamentos com saldo negativo"
           />
-          <span className="text-[11px] leading-none text-muted-foreground">Somente saldos negativos</span>
+          <span className="text-caption leading-none text-muted-foreground">Somente saldos negativos</span>
         </label>
 
         <div className="mt-[10px] flex items-center justify-between gap-[8px]">
           <button type="button" onClick={onLimpar} disabled={!algumAtivo} className={CLASSE_LIMPAR}>
             Limpar filtros
           </button>
-          <span className="text-[10px] text-muted-foreground/70">{rotuloPeriodo(periodo)}</span>
+          <span className="text-caption text-muted-foreground/70">{rotuloPeriodo(periodo)}</span>
         </div>
       </PopoverContent>
     </Popover>
