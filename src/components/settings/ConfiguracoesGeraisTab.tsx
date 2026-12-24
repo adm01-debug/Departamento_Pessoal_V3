@@ -212,7 +212,7 @@ export function ConfiguracoesGeraisTab() {
                   <Plus className="h-4 w-4" /> Nova Config
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-md">
+              <DialogContent className="rounded-2xl">
                 <DialogHeader>
                   <DialogTitle className="font-display">Nova Chave de Configuração</DialogTitle>
                 </DialogHeader>
@@ -356,7 +356,7 @@ export function ConfiguracoesGeraisTab() {
       </Card>
 
       <Dialog open={editando !== null} onOpenChange={(aberto) => !aberto && setEditando(null)}>
-        <DialogContent className="rounded-2xl max-w-md">
+        <DialogContent className="rounded-2xl">
           <DialogHeader>
             <DialogTitle className="font-display">Editar {editando?.chave}</DialogTitle>
           </DialogHeader>

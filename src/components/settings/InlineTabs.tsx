@@ -433,7 +433,7 @@ export function AlertasKpiTab() {
                   <Plus className="h-4 w-4" /> Novo Alerta
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-md">
+              <DialogContent className="rounded-2xl">
                 <DialogHeader>
                   <DialogTitle className="font-display">Configurar Limite de Indicador</DialogTitle>
                 </DialogHeader>

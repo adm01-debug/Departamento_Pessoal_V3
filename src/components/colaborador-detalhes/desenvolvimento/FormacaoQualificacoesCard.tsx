@@ -69,15 +69,7 @@ function AdicionarFormacaoDialog({
   };
 
   return (
-    <AnimatedCascadeDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Adicionar Formação"
-      titleIcon={Plus}
-      emptyMessage=""
-      className="max-w-md"
-      items={[
-        <div key="form" className="space-y-3">
+    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Adicionar Formação" titleIcon={Plus} emptyMessage="" items={[ <div key="form" className="space-y-3">
           <div>
             <Label htmlFor={idCampo1}>Escolaridade *</Label>
             <Select

@@ -655,7 +655,7 @@ export default function GovernancaDadosPage() {
       </Tabs>
 
       <Dialog open={formAberto} onOpenChange={fecharForm}>
-        <DialogContent className="max-w-xl">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>{editando ? 'Editar entrada do catálogo' : 'Nova entrada do catálogo'}</DialogTitle>
           </DialogHeader>

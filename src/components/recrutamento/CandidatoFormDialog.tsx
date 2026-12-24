@@ -102,7 +102,7 @@ export function CandidatoFormDialog({
 
   return (
     <Dialog open={aberto} onOpenChange={(v) => !v && onFechar()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl" data-testid="dialog-candidato">
+      <DialogContent className="max-h-[90vh] overflow-y-auto" data-testid="dialog-candidato">
         <DialogHeader>
           <DialogTitle>{editando ? 'Editar candidato' : 'Novo candidato'}</DialogTitle>
           <DialogDescription>

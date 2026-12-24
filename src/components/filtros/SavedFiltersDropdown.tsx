@@ -170,7 +170,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
       </DropdownMenu>
 
       <Dialog open={dialogAberto} onOpenChange={setDialogAberto}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Salvar filtro</DialogTitle>
             <DialogDescription>Salve a combinação atual de filtros para reutilizar depois.</DialogDescription>

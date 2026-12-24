@@ -86,13 +86,7 @@ export function HistoricoFeedbackDialog({
     erro instanceof Error ? erro.message : String((erro as { message?: unknown } | null)?.message ?? '');
 
   return (
-    <CascadeDialogFrame
-      open={aberto}
-      onOpenChange={onOpenChange}
-      blocks={6}
-      className="max-w-2xl border-border rounded-none sm:rounded-lg"
-      contentClassName="max-h-[86vh] overflow-y-auto p-5 space-y-4"
-    >
+    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} blocks={6} className="border-border rounded-none sm:rounded-lg" contentClassName="max-h-[86vh] overflow-y-auto p-5 space-y-4">
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <div className="flex min-w-0 items-start gap-3">

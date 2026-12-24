@@ -108,7 +108,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
           <span className="hidden sm:inline">Lançamentos</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto">
+      <DialogContent className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Eventos Variáveis — {competencia}</DialogTitle>
         </DialogHeader>

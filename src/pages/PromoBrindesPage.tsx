@@ -159,7 +159,7 @@ export default function PromoBrindesPage() {
                   Novo Brinde
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[500px]">
+              <DialogContent>
                 <DialogHeader>
                   <DialogTitle>{editingItem ? 'Editar Brinde' : 'Novo Brinde'}</DialogTitle>
                 </DialogHeader>

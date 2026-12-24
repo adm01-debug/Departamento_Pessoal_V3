@@ -77,7 +77,7 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[520px]">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-display">
             <Building2 className="h-5 w-5 text-primary" />

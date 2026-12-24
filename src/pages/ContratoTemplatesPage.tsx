@@ -145,7 +145,7 @@ export default function ContratoTemplatesPage() {
 
       {/* Editor */}
       <Dialog open={openEditor} onOpenChange={setOpenEditor}>
-        <DialogContent className="max-w-4xl">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>{form.id ? 'Editar modelo' : 'Novo modelo'}</DialogTitle>
           </DialogHeader>
@@ -229,7 +229,7 @@ export default function ContratoTemplatesPage() {
 
       {/* Preview */}
       <Dialog open={!!openPreview} onOpenChange={(o) => !o && setOpenPreview(null)}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>Pré-visualização — {openPreview?.nome}</DialogTitle>
           </DialogHeader>

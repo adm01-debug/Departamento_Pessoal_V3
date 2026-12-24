@@ -624,7 +624,7 @@ export function CommandPalette({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[560px] p-0 gap-0 glass border-border/50 overflow-hidden rounded-2xl">
+      <DialogContent className="p-0 gap-0 glass border-border/50 overflow-hidden rounded-2xl">
         {/* Search input */}
         <div className="flex items-center gap-3 px-4 border-b border-border/30">
           <Search className="h-5 w-5 text-muted-foreground shrink-0" />

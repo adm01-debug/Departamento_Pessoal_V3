@@ -62,7 +62,7 @@ export function NovaProgramacaoDialog({ open, onOpenChange, ano, mesInicial }: P
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>Nova programação de férias</DialogTitle>
         </DialogHeader>

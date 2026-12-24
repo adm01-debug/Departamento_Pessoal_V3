@@ -293,7 +293,7 @@ export default function AdminAgendamentoExamesPage() {
                   <Plus className="mr-2 h-4 w-4" /> Novo agendamento
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto">
+              <DialogContent className="max-h-[92vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>Novo agendamento por geolocalização</DialogTitle>
                 </DialogHeader>

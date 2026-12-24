@@ -464,7 +464,7 @@ export default function RecrutamentoPage() {
                   Nova Vaga
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
+              <DialogContent className="max-h-[85vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>{vagaEditandoId ? 'Editar Vaga' : 'Anunciar Nova Vaga'}</DialogTitle>
                 </DialogHeader>
@@ -1003,7 +1003,7 @@ export default function RecrutamentoPage() {
             if (!o) setCandidatoParaVaga(null);
           }}
         >
-          <DialogContent className="max-w-md">
+          <DialogContent>
             <DialogHeader>
               <DialogTitle>Adicionar {candidatoParaVaga?.nome} a uma vaga</DialogTitle>
             </DialogHeader>

@@ -141,13 +141,7 @@ export function FeedbackDetalheDialog({
   const temNota = item.desempenho.estado === 'informado' && item.desempenho.valor !== null;
 
   return (
-    <CascadeDialogFrame
-      open={aberto}
-      onOpenChange={onOpenChange}
-      blocks={6}
-      className="max-w-2xl border-border rounded-none sm:rounded-lg"
-      contentClassName="grid gap-3 p-5"
-    >
+    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} blocks={6} className="border-border rounded-none sm:rounded-lg" contentClassName="grid gap-3 p-5">
       {/* ── Cabeçalho: colaborador · tipo · status · nota · estrelas · faixa ── */}
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
