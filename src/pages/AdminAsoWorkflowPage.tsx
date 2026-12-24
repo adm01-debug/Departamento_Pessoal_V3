@@ -173,7 +173,7 @@ export default function AdminAsoWorkflowPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <p className="text-label text-muted-foreground</p>
+            <p className="text-label text-muted-foreground">Total</p>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-bold">{kpis.total}</div>
@@ -203,7 +203,7 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-             className="text-label text-muted-foreground flex items-center gap-2">
+            <p className="text-label text-muted-foreground flex items-center gap-2">
               <ShieldCheck className="h-4 w-4" />
               Validados
             </p>
