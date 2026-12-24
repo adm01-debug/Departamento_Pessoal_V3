@@ -315,7 +315,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
                         )}
                         <ConfirmDialog
                           trigger={
- <Button variant="ghost" size="icon-sm" aria-label="Excluir"
+ <Button variant="ghost" size="icon-sm" aria-label="Excluir">
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
                           }

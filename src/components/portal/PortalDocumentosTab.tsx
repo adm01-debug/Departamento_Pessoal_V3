@@ -374,7 +374,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                     </Button>
                     <ConfirmDialog
                       trigger={
- <Button variant="ghost" aria-label="Excluir" size="icon-sm" title="Excluir"
+ <Button variant="ghost" aria-label="Excluir" size="icon-sm" title="Excluir">
                           <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
                         </Button>
                       }

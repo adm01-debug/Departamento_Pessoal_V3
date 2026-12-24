@@ -115,7 +115,7 @@ export function SignatureCanvas({ onSave, onCancel, className, disabled }: Signa
         <Button variant="outline" className="flex-1 rounded-xl" onClick={onCancel}>
           Cancelar
         </Button>
- <Button variant="outline" size="sm" onClick={clear} aria-label="Limpar assinatura"
+ <Button variant="outline" size="sm" onClick={clear} aria-label="Limpar assinatura">
           <Eraser className="h-4 w-4" />
         </Button>
         <Button

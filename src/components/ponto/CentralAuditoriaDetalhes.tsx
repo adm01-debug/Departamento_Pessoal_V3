@@ -203,7 +203,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
       <div className="flex items-center gap-2 border-b border-border/50 px-3.5 py-2.5">
         <FileText className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <h3 className="truncate text-[13px] leading-tight font-semibold">Detalhes do Evento</h3>
- <Button variant="ghost" size="sm" onClick={onFechar} aria-label="Fechar detalhes do evento"
+ <Button variant="ghost" size="sm" onClick={onFechar} aria-label="Fechar detalhes do evento">
           <X className="h-3.5 w-3.5" />
         </Button>
       </div>

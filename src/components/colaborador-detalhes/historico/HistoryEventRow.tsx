@@ -153,7 +153,7 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
         {event.onDelete && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
- <Button variant="ghost" size="icon-sm" aria-label="Mais ações"
+ <Button variant="ghost" size="icon-sm" aria-label="Mais ações">
                 <MoreHorizontal className="h-3.5 w-3.5" />
               </Button>
             </DropdownMenuTrigger>

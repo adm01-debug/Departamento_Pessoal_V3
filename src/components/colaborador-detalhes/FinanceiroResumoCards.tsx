@@ -372,7 +372,7 @@ function HoleriteLinhaPreview({
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
- <Button variant="ghost" size="icon-sm" aria-label="Mais ações"
+ <Button variant="ghost" size="icon-sm" aria-label="Mais ações">
                 <MoreHorizontal className="h-2.5 w-2.5" />
               </Button>
             </DropdownMenuTrigger>
