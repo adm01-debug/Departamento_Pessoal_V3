@@ -18,7 +18,7 @@ import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import {
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
   competenciaAnterior,
   competenciaParaBanco,
   criarDadosComposicao,
@@ -78,14 +78,14 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="month" fontSize={10} tickLine={false} axisLine={false} />
-                  <YAxis fontSize={10} tickLine={false} axisLine={false} tickFormatter={(v) => `R$${v / 1000}k`} />
+                  <XAxis dataKey="month" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} />
+                  <YAxis tick={EIXO_GRAFICO} tickLine={false} axisLine={false} tickFormatter={(v) => `R$${v / 1000}k`} />
                   <TooltipGrafico
                     contentStyle={{
                       borderRadius: '12px',
                       border: 'none',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                      fontSize: '11px',
+                      fontSize: 12,
                     }}
                     formatter={(value: unknown) => [
                       new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value ?? 0)),
@@ -123,12 +123,11 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={trendData}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="month" fontSize={10} tickLine={false} axisLine={false} />
-                  <YAxis yAxisId="left" fontSize={10} tickLine={false} axisLine={false} />
+                  <XAxis dataKey="month" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} />
+                  <YAxis yAxisId="left" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} />
                   <YAxis
                     yAxisId="right"
-                    orientation="right"
-                    fontSize={10}
+                    orientation="right" tick={EIXO_GRAFICO}
                     tickLine={false}
                     axisLine={false}
                     tickFormatter={(v) => `${v / 1000}k`}
@@ -138,7 +137,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       borderRadius: '12px',
                       border: 'none',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                      fontSize: '11px',
+                      fontSize: 12,
                     }}
                   />
                   <Line
@@ -157,7 +156,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     strokeWidth={2}
                     dot={{ r: 4 }}
                   />
-                  <Legend iconType="circle" wrapperStyle={{ fontSize: '10px', paddingTop: '10px' }} />
+                  <Legend iconType="circle" wrapperStyle={{ ...LEGENDA_GRAFICO, paddingTop: '10px' }} />
                 </LineChart>
               </ResponsiveContainer>
             ) : (
@@ -193,8 +192,8 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: '11px' }} />
-                  <Legend iconType="circle" wrapperStyle={{ fontSize: '10px' }} />
+                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: 12 }} />
+                  <Legend iconType="circle" wrapperStyle={LEGENDA_GRAFICO} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (

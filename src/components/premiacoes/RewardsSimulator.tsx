@@ -116,6 +116,7 @@ import {
   useCrescimentoBarras,
 } from '@/components/ui/crescimentoBarras';
 import { useMovimentoReduzido } from '@/lib/motionMode';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 // Régua do crescimento das barras deste card (fonte única: `ui/crescimentoBarras`).
 const BARRA_CRESCIMENTO_MS = CRESCIMENTO_BARRA_DURACAO_MS;
@@ -1013,14 +1014,14 @@ export function RewardsSimulator() {
                             axisLine={false}
                             minTickGap={12}
                             height={28}
-                            tick={{ fontSize: 9.5, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <YAxis
                             tickFormatter={moedaEixo}
                             tickLine={false}
                             axisLine={false}
                             width={64}
-                            tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <TooltipGrafico content={<TooltipSerie />} cursor={{ stroke: 'hsl(var(--border))' }} />
                           <Area
@@ -1070,7 +1071,7 @@ export function RewardsSimulator() {
                             tickLine={false}
                             axisLine={false}
                             width={visao === 'retencao' ? 46 : 64}
-                            tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <TooltipGrafico
                             cursor={{ fill: 'hsl(var(--muted) / 0.35)' }}

@@ -7,6 +7,7 @@ import { Users, UserPlus, UserMinus, TrendingUp } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { ClipRevelacaoGrafico } from '@/components/ui/revelacaoGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export interface EvolucaoPonto {
   mes: string;
@@ -207,12 +208,12 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
                     />
                     <XAxis
                       dataKey="mes"
-                      tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                      tick={EIXO_GRAFICO}
                       axisLine={false}
                       tickLine={false}
                     />
                     <YAxis
-                      tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                      tick={EIXO_GRAFICO}
                       axisLine={false}
                       tickLine={false}
                       width={26}

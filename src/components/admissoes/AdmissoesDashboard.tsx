@@ -73,7 +73,7 @@ import type { Tables } from '@/integrations/supabase/types';
 // área de Colaboradores). Eles recebem os dados JÁ derivados daqui — a
 // matemática do card e a lista do modal saem sempre da mesma fonte.
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import {
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
   AcoesPrioritariasDialog,
   DistribuicaoAreaDialog,
   ProximasAdmissoesDialog,
@@ -1136,14 +1136,14 @@ export function AdmissoesDashboard({
                         tickLine={false}
                         axisLine={false}
                         dy={4}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                        tick={EIXO_GRAFICO}
                       />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
                         width={34}
                         allowDecimals={false}
-                        tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                        tick={EIXO_GRAFICO}
                       />
                       <TooltipGrafico
                         cursor={{ stroke: 'hsl(var(--primary))', strokeDasharray: '4 4' }}

@@ -22,7 +22,7 @@ import {
   TrendingDown,
   Users,
 } from 'lucide-react';
-import {
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
   Bar,
   BarChart,
   CartesianGrid,
@@ -263,11 +263,11 @@ export default function IndicadoresPessoalPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <ComposedChart data={serie}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                    <YAxis yAxisId="pessoas" tick={{ fontSize: 11 }} />
-                    <YAxis yAxisId="fluxo" orientation="right" tick={{ fontSize: 11 }} />
+                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
+                    <YAxis yAxisId="pessoas" tick={EIXO_GRAFICO} />
+                    <YAxis yAxisId="fluxo" orientation="right" tick={EIXO_GRAFICO} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Legend />
+                    <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(valor) => <span className="text-muted-foreground">{valor}</span>} />
                     <Bar
                       yAxisId="fluxo"
                       dataKey="admissoes"
@@ -309,8 +309,8 @@ export default function IndicadoresPessoalPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <ComposedChart data={serie}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} unit="%" />
+                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} />
+                    <YAxis tick={EIXO_GRAFICO} unit="%" />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
                     <Bar dataKey="turnover_pct" name="Turnover (%)" fill="hsl(var(--warning))" radius={[4, 4, 0, 0]} />
                   </ComposedChart>
@@ -334,8 +334,8 @@ export default function IndicadoresPessoalPage() {
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={afastamentosPorTipo} layout="vertical" margin={{ left: 8, right: 16 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis type="number" tick={{ fontSize: 11 }} allowDecimals={false} />
-                    <YAxis type="category" dataKey="tipo" width={120} tick={{ fontSize: 11 }} />
+                    <XAxis type="number" tick={EIXO_GRAFICO} allowDecimals={false} />
+                    <YAxis type="category" dataKey="tipo" width={120} tick={EIXO_GRAFICO} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
                     <Bar dataKey="total" name="Afastamentos" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
                   </BarChart>

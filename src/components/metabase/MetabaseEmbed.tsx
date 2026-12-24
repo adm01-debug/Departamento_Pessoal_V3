@@ -42,6 +42,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { loggerService } from '@/services/loggerService';
+import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 // ── Tipos ─────────────────────────────────────────────────────
 interface EmbedResponse {
@@ -152,7 +153,7 @@ function RechartsFallback({
               <XAxis dataKey={Object.keys(config.data[0] as object)[0]} tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} width={50} />
               <TooltipGrafico contentStyle={{ borderRadius: 8, border: '1px solid hsl(var(--border))' }} />
-              <Legend />
+              <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(valor) => <span className="text-muted-foreground">{valor}</span>} />
               <Bar
                 dataKey="value"
                 fill="#6366f1"
@@ -172,7 +173,7 @@ function RechartsFallback({
               <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} width={60} />
               <TooltipGrafico contentStyle={{ borderRadius: 8 }} />
-              <Legend />
+              <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(valor) => <span className="text-muted-foreground">{valor}</span>} />
               <Line type="monotone" dataKey="bruto" stroke="#6366f1" strokeWidth={2} dot={{ r: 4 }} name="Bruto" />
               <Line type="monotone" dataKey="liquido" stroke="#22c55e" strokeWidth={2} dot={{ r: 4 }} name="Líquido" />
             </LineChart>
@@ -187,7 +188,7 @@ function RechartsFallback({
               <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} width={60} />
               <TooltipGrafico contentStyle={{ borderRadius: 8 }} />
-              <Legend />
+              <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(valor) => <span className="text-muted-foreground">{valor}</span>} />
               <Area
                 type="monotone"
                 dataKey="ferias"
@@ -237,7 +238,7 @@ function RechartsFallback({
                 ))}
               </Pie>
               <TooltipGrafico />
-              <Legend />
+              <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(valor) => <span className="text-muted-foreground">{valor}</span>} />
             </PieChart>
           </ResponsiveContainer>
         );

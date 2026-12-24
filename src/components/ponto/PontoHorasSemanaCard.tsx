@@ -52,6 +52,7 @@ import { cardVariants } from '@/components/dashboard/MetricCard';
 import { cn } from '@/lib/utils';
 import { formatarMinutosDuracao, horasDecimaisDeMinutos, minutosDeDuracao } from '@/utils/pontoDuracao';
 import { ACOES_CARDS_PONTO } from './acoesCardsPonto';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 /** Posição deste card na fila de entrada (o MESMO número do `custom`). */
 const SLOT_ENTRADA_CARD = 10;
@@ -264,9 +265,9 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={serie} margin={{ top: 12, right: 4, left: -18, bottom: 0 }} barCategoryGap="18%">
                   <CartesianGrid strokeDasharray="3 3" vertical={false} className="stroke-muted" />
-                  <XAxis dataKey="eixo" tick={{ fontSize: 9 }} tickLine={false} axisLine={false} interval={0} />
+                  <XAxis dataKey="eixo" tick={EIXO_GRAFICO} tickLine={false} axisLine={false} interval={0} />
                   <YAxis
-                    tick={{ fontSize: 9 }}
+                    tick={EIXO_GRAFICO}
                     tickLine={false}
                     axisLine={false}
                     width={40}
