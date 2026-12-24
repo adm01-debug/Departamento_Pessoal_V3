@@ -43,7 +43,7 @@ function LinhaCompliance({
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium truncate">{titulo}</p>
-        <p className="text-[11px] text-muted-foreground truncate">{sub}</p>
+<p className="text-caption text-muted-foreground truncate">{sub}</p>
       </div>
       <Badge variant={tone} size="sm" className="shrink-0">
         {badgeLabel}
@@ -168,7 +168,7 @@ export function StatusComplianceCard({ colaboradorId }: { colaboradorId: string 
             <ShieldCheck className="h-5 w-5 text-primary mt-0.5" />
             <div>
               <p className="text-sm font-display font-medium">Status de Compliance</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+<p className="text-caption text-muted-foreground mt-0.5">
                 Acompanhe a conformidade e obrigações do colaborador.
               </p>
             </div>

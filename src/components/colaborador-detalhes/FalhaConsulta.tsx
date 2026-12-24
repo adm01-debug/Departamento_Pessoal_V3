@@ -14,7 +14,7 @@ export function FalhaConsulta({ o = 'estes dados' }: { o?: string }) {
       <AlertTriangle className="h-4 w-4 shrink-0 text-destructive mt-0.5" />
       <div className="min-w-0">
         <p className="text-xs font-medium text-destructive">Não foi possível carregar {o}</p>
-        <p className="text-[11px] text-muted-foreground mt-0.5">
+<p className="text-caption text-muted-foreground mt-0.5">
           Isto não significa que não há registros. Recarregue a página antes de usar esta tela para decidir algo.
         </p>
       </div>

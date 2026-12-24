@@ -200,7 +200,7 @@ export function ColaboradorTable({
                   <TableCell className="hidden sm:table-cell py-2.5 text-center">
                     <div className="flex flex-col items-center">
                       <span className="font-body text-xs text-foreground">CPF: {c.cpf ? pii.cpf(c.cpf) : '—'}</span>
-                      <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+<span className="text-overline text-muted-foreground font-medium r">
                         MAT: {c.matricula || 'N/A'}
                       </span>
                     </div>
@@ -208,20 +208,20 @@ export function ColaboradorTable({
                   <TableCell className="hidden md:table-cell py-2.5 text-center">
                     <div className="flex flex-col items-center">
                       <span className="font-body font-medium text-sm">{c.cargo}</span>
-                      <span className="text-[10px] text-primary font-medium uppercase tracking-wider">
+<span className="text-overline text-primary font-medium r">
                         {c.departamento}
                       </span>
                     </div>
                   </TableCell>
                   <TableCell className="hidden lg:table-cell py-2.5 text-center">
                     <div className="flex flex-col items-center gap-0.5">
-                      <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+<span className="text-overline text-muted-foreground font-medium r">
                         Admissão
                       </span>
                       <div className="flex items-center justify-center gap-1.5">
                         <span className="font-body text-xs">{formatAdmissao(c.data_admissao)}</span>
                         {(passagensPorId?.[c.id]?.quantidadePassagens ?? 0) >= 2 && (
-                          <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 font-normal">
+<Badge variant="secondary" className="text-badge px-1.5 font-normal">
                             {passagensPorId![c.id].quantidadePassagens}ª passagem
                           </Badge>
                         )}

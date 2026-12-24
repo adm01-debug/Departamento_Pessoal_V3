@@ -65,11 +65,11 @@ export function AnotacoesInternasDialog({ open, onOpenChange, anotacoes }: Anota
                 {TIPO_LABEL[tipo] ?? a.tipo ?? '—'}
               </Badge>
             </div>
-            <p className="text-[11px] text-muted-foreground italic leading-relaxed">
+<p className="text-caption text-muted-foreground italic leading-relaxed">
               {TIPO_EXPLICACAO[tipo] ?? 'Registro interno do RH sobre o colaborador.'}
             </p>
             {a.conteudo && <p className="text-xs text-foreground/90 leading-relaxed">{a.conteudo}</p>}
-            <p className="text-[11px] text-muted-foreground">Registrado em {a.dataFormatada}</p>
+<p className="text-caption text-muted-foreground">Registrado em {a.dataFormatada}</p>
           </div>
         );
       })}

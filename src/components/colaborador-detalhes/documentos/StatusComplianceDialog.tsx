@@ -55,7 +55,7 @@ export function StatusComplianceDialog({ open, onOpenChange, secoes }: StatusCom
                 <li key={j} className="flex items-start justify-between gap-2 rounded-lg bg-muted/20 px-2.5 py-2">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-foreground/90 truncate">{item.label}</p>
-                    <p className="text-[11px] text-muted-foreground">{item.detalhe}</p>
+<p className="text-caption text-muted-foreground">{item.detalhe}</p>
                   </div>
                   <Badge variant={item.tone} size="sm" className="shrink-0">
                     {item.badgeLabel}

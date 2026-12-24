@@ -17,7 +17,7 @@ function formatarData(iso: string | null | undefined): string {
 function CampoInfo({ label, valor }: { label: string; valor?: string | null }) {
   return (
     <div className="min-w-0">
-      <p className="text-[10px] font-display font-semibold text-muted-foreground uppercase tracking-wider">{label}</p>
+<p className="text-overline text-muted-foreground r">{label}</p>
       <p className="text-sm font-body truncate" title={valor || undefined}>
         {valor || '—'}
       </p>

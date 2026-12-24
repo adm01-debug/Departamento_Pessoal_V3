@@ -89,7 +89,7 @@ export function PrazosAlertasCard({ colaboradorId }: { colaboradorId: string }) 
             <CalendarClock className="h-5 w-5 text-primary" />
             <div>
               <p className="text-sm font-display font-medium">Prazos e Alertas</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+<p className="text-caption text-muted-foreground mt-0.5">
                 Próximas validações e itens que requerem atenção.
               </p>
             </div>
@@ -118,7 +118,7 @@ export function PrazosAlertasCard({ colaboradorId }: { colaboradorId: string }) 
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium">Nenhuma pendência no momento</p>
-                  <p className="text-[11px] text-muted-foreground">Todos os documentos com validade estão em dia.</p>
+<p className="text-caption text-muted-foreground">Todos os documentos com validade estão em dia.</p>
                 </div>
                 <Badge variant="success" size="sm" className="shrink-0">
                   Tudo certo
@@ -137,7 +137,7 @@ export function PrazosAlertasCard({ colaboradorId }: { colaboradorId: string }) 
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium truncate">{a.titulo}</p>
-                    <p className="text-[11px] text-muted-foreground truncate">{a.sub}</p>
+<p className="text-caption text-muted-foreground truncate">{a.sub}</p>
                   </div>
                   <Badge variant={a.tone} size="sm" className="shrink-0">
                     {a.badgeLabel}

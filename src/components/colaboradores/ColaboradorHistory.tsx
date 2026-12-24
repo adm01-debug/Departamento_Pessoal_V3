@@ -88,7 +88,7 @@ export function ColaboradorHistory({ colaboradorId }: ColaboradorHistoryProps) {
                           <User className="h-3 w-3" /> {log.user_email || 'Sistema'}
                         </span>
                       </div>
-                      <span className="text-[10px] uppercase font-bold text-muted-foreground opacity-60 group-hover:opacity-100 transition-opacity">
+<span className="text-overline text-muted-foreground opacity-60 group-hover:opacity-100 transition-opacity">
                         {format(new Date(log.created_at), "dd 'de' MMMM 'às' HH:mm", { locale: ptBR })}
                       </span>
                     </div>
