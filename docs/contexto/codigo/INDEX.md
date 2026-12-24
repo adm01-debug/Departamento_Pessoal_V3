@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9487c844eaaacc764fcbc0408e115715c893f330` (2026-12-24T19:58:42Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb5cc510434f6a0219a58a0537a8dedfc7b2441f` (2026-12-24T21:50:54Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38279 nós · 85225 arestas · 3557 comunidades · grafo do commit `9487c844`
+- 38279 nós · 85225 arestas · 3557 comunidades · grafo do commit `cb5cc510`
 - comunidades maiores: @tanstack/react-query (888), lucide-react (757), react (590), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (447), App.tsx (400), ref_node_fs (393), vitest (388), contract.ts (340), ref_node_path (246), PontoPage.tsx (244)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-24 `cb5cc51` fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)
 - 2026-12-24 `9487c84` fix(edge): ajusta os limites por minuto ao uso real do app (#1985)
 - 2026-12-24 `8c0b85e` fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)
 - 2026-12-24 `a39081d` fix(auth): trava de login por IP volta a contar (#1896)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `9f41469` docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)
 - 2026-12-22 `314a1d7` fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)
 - 2026-12-22 `05fcde7` fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)
-- 2026-12-22 `892f215` fix(deps): sobe framer-motion para 15.0.2 e fecha o teste do piso 0.001 (#1848)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

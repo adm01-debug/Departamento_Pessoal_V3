@@ -2232,7 +2232,7 @@
   {
    "arquivo": "scripts/healthcheck.sh",
    "descricao": "============================================================================ E-095 · Healthcheck de ambiente — Departamento Pessoal",
-   "linhas": 305,
+   "linhas": 306,
    "env": [],
    "npm_scripts": [],
    "workflows": [

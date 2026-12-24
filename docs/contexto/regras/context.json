@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9487c844eaaacc764fcbc0408e115715c893f330",
+  "sha": "cb5cc510434f6a0219a58a0537a8dedfc7b2441f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-24 20:13 UTC",
+  "generated_at": "2026-12-24 22:19 UTC",
   "files_total": 5524,
   "code_files": 4787,
   "code_lines": 701076
@@ -409227,10 +409227,19 @@
   }
  },
  "git": {
-  "sha": "9487c844eaaacc764fcbc0408e115715c893f330",
+  "sha": "cb5cc510434f6a0219a58a0537a8dedfc7b2441f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "cb5cc51",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)",
+    "files": [
+     "scripts/healthcheck.sh"
+    ]
+   },
    {
     "sha": "9487c84",
     "date": "2026-12-24",
@@ -409535,15 +409544,6 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "fa50a82",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(edge): remove entrada duplicada de admin_list_pii_alerts (#1814)",
-    "files": [
-     "supabase/functions/external-db-bridge/validation.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -409584,6 +409584,10 @@
     2
    ],
    [
+    "scripts/healthcheck.sh",
+    1
+   ],
+   [
     "docs/agentes/arquitetura.md",
     1
    ],
@@ -409621,10 +409625,6 @@
    ],
    [
     "src/lib/utils.ts",
-    1
-   ],
-   [
-    "src/components/ui/tabs.tsx",
     1
    ]
   ]
