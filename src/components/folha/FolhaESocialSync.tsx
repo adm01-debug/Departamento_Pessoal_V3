@@ -114,13 +114,13 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
           Integração eSocial
         </CardTitle>
         <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Atualizar"
-          className="rounded-xl h-8 w-8"
-          onClick={handleSync}
-          disabled={isSyncing}
-        >
+ variant="ghost"
+ size="icon"
+ aria-label="Atualizar"
+ size="icon-sm"
+ onClick={handleSync}
+ disabled={isSyncing}
+>
           <RefreshCw className={cn('h-4 w-4 text-muted-foreground', isSyncing && 'animate-spin')} />
         </Button>
       </CardHeader>
@@ -166,17 +166,17 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
 
         <div className="flex gap-2">
           <Button
-            variant="outline"
-            className="flex-1 rounded-xl gap-2 font-body text-xs border-info/20 text-info hover:bg-info/5 h-9"
-            onClick={() => window.open('/esocial', '_blank', 'noopener')}
+ variant="outline"
+ size="sm"
+ onClick={() => window.open('/esocial', '_blank', 'noopener')}
           >
             <ExternalLink className="h-3.5 w-3.5" />
             Painel Geral
           </Button>
           <Button
-            variant="default"
-            className="flex-1 rounded-xl gap-2 font-body text-xs bg-info hover:bg-info/90 h-9"
-            onClick={() => setShowConciliation(!showConciliation)}
+ variant="default"
+ size="sm"
+ onClick={() => setShowConciliation(!showConciliation)}
           >
             <Calculator className="h-3.5 w-3.5" />
             Conciliar

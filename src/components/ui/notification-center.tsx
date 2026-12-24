@@ -141,10 +141,10 @@ export function NotificationCenter() {
         {/* Porta de entrada para a página completa de notificações */}
         <div className="border-t border-border/30 px-4 py-2">
           <Button
-            variant="ghost"
-            size="sm"
-            className="w-full text-xs h-8 rounded-lg font-body justify-center gap-1"
-            onClick={() => {
+ variant="ghost"
+ size="sm"
+ size="sm"
+ onClick={() => {
               setOpen(false);
               navigate('/notificacoes');
             }}

@@ -111,7 +111,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
  size="icon"
  variant="ghost"
  aria-label="Editar"
- className="h-7 w-7 rounded-lg"
+ size="icon-sm"
  onClick={() => onEditar(e)}
                               >
                                 <Pencil className="h-3.5 w-3.5" />
@@ -126,7 +126,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
  size="icon"
  variant="ghost"
  aria-label="Excluir"
- className="h-7 w-7 rounded-lg"
+ size="icon-sm"
  onClick={() => onExcluir(e.id)}
                             >
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
@@ -195,7 +195,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
  size="icon"
  variant="ghost"
  aria-label="Editar"
- className="h-7 w-7"
+ size="icon-sm"
  onClick={() => onEditar(e)}
                       >
                         <Pencil className="h-3.5 w-3.5" />
@@ -205,7 +205,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
  size="icon"
  variant="ghost"
  aria-label="Excluir"
- className="h-7 w-7"
+ size="icon-sm"
  onClick={() => onExcluir(e.id)}
                     >
                       <Trash2 className="h-3.5 w-3.5 text-destructive" />

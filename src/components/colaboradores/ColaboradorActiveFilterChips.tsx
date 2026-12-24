@@ -44,7 +44,7 @@ export function ColaboradorActiveFilterChips({ filters, onClearAll }: Colaborado
       <Button
  variant="ghost"
  size="sm"
- className="h-7 rounded-full text-xs text-info hover:text-info hover:bg-info/10"
+ size="sm"
  onClick={onClearAll}
 >
         Limpar filtros

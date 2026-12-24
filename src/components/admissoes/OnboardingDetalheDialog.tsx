@@ -130,7 +130,7 @@ function LinhaTarefa({
         <Button
  size="sm"
  variant="ghost"
- className="h-7 shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
+ size="sm"
  disabled={concluindo}
  onClick={() => {
             if (tarefa.id != null) onConcluir(String(tarefa.id));
@@ -150,7 +150,7 @@ function LinhaTarefa({
             <Button
  size="sm"
  variant="ghost"
- className="h-7 w-7 shrink-0 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+ size="sm"
  aria-label={`Excluir tarefa ${tarefa.titulo || ''}`.trim()}
  disabled={!!excluindo}
 >
@@ -186,10 +186,10 @@ function NovaTarefa({
   if (!aberto) {
     return (
       <Button
-        size="sm"
-        variant="outline"
-        className="mt-1 h-8 w-full gap-1.5 border-dashed text-[11.5px] font-semibold"
-        onClick={() => setAberto(true)}
+ size="sm"
+ variant="outline"
+ size="sm"
+ onClick={() => setAberto(true)}
         data-testid="abrir-nova-tarefa"
       >
         <Plus className="h-3.5 w-3.5" aria-hidden /> Nova tarefa
@@ -262,21 +262,21 @@ function NovaTarefa({
       </div>
       <div className="flex items-center justify-end gap-2">
         <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-8 text-[11.5px]"
-          disabled={pendente}
-          onClick={limpar}
-        >
+ type="button"
+ size="sm"
+ variant="ghost"
+ size="sm"
+ disabled={pendente}
+ onClick={limpar}
+>
           Cancelar
         </Button>
         <Button
-          type="submit"
-          size="sm"
-          className="h-8 text-[11.5px] font-semibold"
-          disabled={!titulo.trim() || pendente}
-        >
+ type="submit"
+ size="sm"
+ size="sm"
+ disabled={!titulo.trim() || pendente}
+>
           {pendente ? 'Adicionando…' : 'Adicionar tarefa'}
         </Button>
       </div>
@@ -423,15 +423,15 @@ export function OnboardingDetalheDialog({
                     className="flex shrink-0 items-center justify-between gap-2 border-t border-border/30 bg-muted/20 px-5 py-3"
                   >
                     <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-9 gap-2 text-xs"
-                      onClick={() => onCopiarMensagemBoasVindas(colaborador)}
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={() => onCopiarMensagemBoasVindas(colaborador)}
                     >
                       <Mail className="h-4 w-4" /> Copiar mensagem de boas-vindas
                     </Button>
                     <DialogPrimitive.Close asChild>
-                      <Button variant="ghost" size="sm" className="h-9 text-xs">
+                      <Button variant="ghost" size="sm" size="sm">
                         Fechar
                       </Button>
                     </DialogPrimitive.Close>

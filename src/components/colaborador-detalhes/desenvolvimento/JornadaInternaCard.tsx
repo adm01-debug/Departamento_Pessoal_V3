@@ -53,7 +53,7 @@ function MarcoLinha({
           <Button
  variant="ghost"
  size="icon"
- className="h-6 w-6 rounded-lg"
+ size="icon-sm"
  aria-label="Editar período de experiência"
  onClick={onEditar}
 >

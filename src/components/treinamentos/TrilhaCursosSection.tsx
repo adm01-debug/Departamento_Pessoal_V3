@@ -100,11 +100,11 @@ export function TrilhaCursosSection({
           </h4>
 
           <Button
-            ref={addCursoRef}
-            variant="outline"
-            size="sm"
-            className="ml-auto h-9 gap-1.5 rounded-[9px] border-[hsl(var(--aqua)/0.3)] bg-muted/30 px-3.5 text-[12px] font-medium text-foreground hover:border-[hsl(var(--aqua)/0.5)] hover:bg-muted/50 hover:text-foreground"
-            onClick={() => setAddOpen(true)}
+ ref={addCursoRef}
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={() => setAddOpen(true)}
           >
             <Plus className="h-3.5 w-3.5" />
             Adicionar curso

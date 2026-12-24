@@ -101,11 +101,11 @@ function EstadoErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
       <p className="text-xs text-muted-foreground">Verifique a conexão e tente novamente.</p>
       {onTentarNovamente && (
         <Button
-          variant="outline"
-          size="sm"
-          className="mt-2 h-8 rounded-lg px-3 text-[11.5px]"
-          onClick={onTentarNovamente}
-        >
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={onTentarNovamente}
+>
           Tentar novamente
         </Button>
       )}
@@ -128,7 +128,7 @@ function EstadoVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLimpar
           : 'Ainda não existem certificados disponíveis para consulta.'}
       </p>
       {filtroAtivo && (
-        <Button variant="outline" size="sm" className="mt-2 h-8 rounded-lg px-3 text-[11.5px]" onClick={onLimpar}>
+        <Button variant="outline" size="sm" size="sm" onClick={onLimpar}>
           Limpar filtros
         </Button>
       )}

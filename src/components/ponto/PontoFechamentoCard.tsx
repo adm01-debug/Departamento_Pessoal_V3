@@ -184,11 +184,11 @@ export function PontoFechamentoCard({
               rodapé de um container alto: quem define a altura é o conteúdo. */}
           {onAcompanhar && (
             <Button
-              size="sm"
-              variant="outline"
-              className="mt-3 w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
-              onClick={onAcompanhar}
-            >
+ size="sm"
+ variant="outline"
+ size="sm"
+ onClick={onAcompanhar}
+>
               Acompanhar fechamento
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>

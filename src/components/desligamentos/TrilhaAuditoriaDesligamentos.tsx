@@ -564,7 +564,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
  variant="outline"
  size="sm"
  onClick={handleExportar}
- className="h-11 sm:h-9 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
+ size="sm"
 >
                   <Download className="h-3.5 w-3.5" /> Exportar Trilha
                 </Button>

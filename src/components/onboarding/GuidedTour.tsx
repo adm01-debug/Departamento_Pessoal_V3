@@ -136,7 +136,7 @@ export const GuidedTour = memo(function GuidedTour() {
  size="icon"
  aria-label="Fechar"
  onClick={close}
- className="h-7 w-7 rounded-lg"
+ size="icon-sm"
 >
                     <X className="h-3.5 w-3.5" />
                   </Button>

@@ -390,10 +390,10 @@ function AcoesCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsApp,
     <div className="flex items-center justify-end gap-1">
       <InfoTooltip content="Ver detalhes">
         <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 rounded-lg text-info hover:bg-info/10 hover:text-info"
-          onClick={() => onOpenDetalhes(linhaDoBanco(admissao))}
+ variant="ghost"
+ size="icon"
+ size="sm"
+ onClick={() => onOpenDetalhes(linhaDoBanco(admissao))}
           aria-label={`Ver detalhes de ${admissao.nome ?? 'candidato'}`}
         >
           <Eye className="h-4 w-4" />
@@ -403,12 +403,12 @@ function AcoesCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsApp,
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
-            disabled={enviando}
-            aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
-          >
+ variant="ghost"
+ size="icon"
+ size="sm"
+ disabled={enviando}
+ aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
+>
             {enviando ? <Spinner size="sm" /> : <MoreHorizontal className="h-4 w-4" />}
           </Button>
         </DropdownMenuTrigger>
@@ -817,7 +817,7 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
         <Button
  variant="ghost"
  size="icon"
- className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+ size="sm"
  disabled={enviando}
  aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
 >
@@ -1040,7 +1040,7 @@ function CardsCandidatos({
                 <Button
  variant="outline"
  size="sm"
- className="h-7 gap-1.5 rounded-lg border-border/40 px-2 text-xs"
+ size="sm"
  disabled={enviando}
  onClick={() => onEnviarLink(linhaDoBanco(a))}
                 >
@@ -1050,7 +1050,7 @@ function CardsCandidatos({
                 <Button
  variant="outline"
  size="sm"
- className="h-7 gap-1.5 rounded-lg border-border/40 px-2 text-xs"
+ size="sm"
  aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
  onClick={() => onOpenDetalhes(linhaDoBanco(a))}
                 >
@@ -1529,7 +1529,7 @@ export function GestaoCandidatos({
               className="ml-auto flex shrink-0 items-center gap-2"
             >
               <CollapsibleTrigger asChild>
-                <Button variant="outline" size="sm" className="h-10 gap-2 rounded-lg border-border/40 bg-card text-xs">
+                <Button variant="outline" size="sm" size="sm">
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   Mais filtros
                   <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', maisFiltros && 'rotate-180')} />

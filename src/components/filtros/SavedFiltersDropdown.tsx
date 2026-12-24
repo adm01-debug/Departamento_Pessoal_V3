@@ -118,7 +118,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   <Button
  variant="ghost"
  size="icon"
- className="h-6 w-6"
+ size="icon-sm"
  disabled={isAtualizando}
  onClick={(e) => {
                       e.stopPropagation();
@@ -139,7 +139,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   <Button
  variant="ghost"
  size="icon"
- className="h-6 w-6"
+ size="icon-sm"
  disabled={!temFiltroAtivo || isAtualizando}
  onClick={(e) => {
                       e.stopPropagation();
@@ -153,7 +153,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   <Button
  variant="ghost"
  size="icon"
- className="h-6 w-6 text-destructive hover:text-destructive"
+ size="sm"
  onClick={(e) => {
                       e.stopPropagation();
                       excluirFiltro(filtro.id);

@@ -401,7 +401,7 @@ export default function WorkflowsPage() {
                           </Badge>
                           <ConfirmDialog
                             trigger={
-                              <Button size="sm" variant="ghost" className="text-destructive h-7 text-xs rounded-lg">
+                              <Button size="sm" variant="ghost" size="sm">
                                 <Trash2 className="h-3 w-3 mr-1" />
                                 Excluir
                               </Button>
@@ -512,7 +512,7 @@ export default function WorkflowsPage() {
                                   <Button
  size="sm"
  variant="outline"
- className="h-7 text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
+ size="sm"
  onClick={(e_ev) => {
                                       e_ev.stopPropagation();
                                       aprovar.mutate(e.id);
@@ -524,7 +524,7 @@ export default function WorkflowsPage() {
                                   <Button
  size="sm"
  variant="outline"
- className="h-7 text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
+ size="sm"
  onClick={(e_ev) => {
                                       e_ev.stopPropagation();
                                       rejeitar.mutate(e.id);

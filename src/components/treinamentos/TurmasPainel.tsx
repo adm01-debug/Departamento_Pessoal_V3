@@ -210,11 +210,11 @@ function TurmasErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
       </p>
       {onTentarNovamente && (
         <Button
-          type="button"
-          variant="outline"
-          onClick={onTentarNovamente}
-          className="mt-4 h-9 gap-2 rounded-lg px-3.5 text-[11.5px]"
-        >
+ type="button"
+ variant="outline"
+ onClick={onTentarNovamente}
+ size="sm"
+>
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente
         </Button>
@@ -343,7 +343,7 @@ export function TurmasPainel({
             <p className="text-[12px] font-medium text-foreground">Nenhuma turma encontrada</p>
             <p className="text-[10.5px] text-muted-foreground">Ajuste os filtros para visualizar outras turmas.</p>
           </div>
-          <Button variant="outline" size="sm" className="h-8 rounded-lg px-3 text-[11.5px]" onClick={limparFiltros}>
+          <Button variant="outline" size="sm" size="sm" onClick={limparFiltros}>
             Limpar filtros
           </Button>
         </div>

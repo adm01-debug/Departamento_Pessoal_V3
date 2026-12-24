@@ -134,7 +134,7 @@ export function ContratosAssinaturaKPICard() {
                     <Button
  size="sm"
  variant="ghost"
- className="h-7 gap-1 px-2 text-xs"
+ size="sm"
  onClick={() => setTimelineTokenId(t.id)}
                       title="Ver trilha de auditoria"
                     >
@@ -143,7 +143,7 @@ export function ContratosAssinaturaKPICard() {
                     <Button
  size="sm"
  variant="outline"
- className="h-7 gap-1 px-2 text-xs"
+ size="sm"
  disabled={reenviar.isPending}
  onClick={() => reenviar.mutate({ contratoId: t.contrato_id, tokenIdAntigo: t.id })}
                       title="Revoga o link atual e gera um novo"
@@ -153,7 +153,7 @@ export function ContratosAssinaturaKPICard() {
                     <Button
  size="sm"
  variant="outline"
- className="h-7 gap-1 px-2 text-xs"
+ size="sm"
  disabled={estender.isPending}
  onClick={() => {
                         const raw = window.prompt('Estender prazo em quantos dias? (1 a 30)', '7');
@@ -171,7 +171,7 @@ export function ContratosAssinaturaKPICard() {
                     <Button
  size="sm"
  variant="ghost"
- className="h-7 gap-1 px-2 text-xs text-destructive hover:text-destructive"
+ size="sm"
  disabled={revogar.isPending}
  onClick={() => {
                         const motivo = window.prompt('Motivo da revogação (opcional):') ?? undefined;

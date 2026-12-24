@@ -243,7 +243,7 @@ export default function ComunicacaoInternaPage() {
                     <Button
  variant="ghost"
  size="sm"
- className="h-6 text-[11px] rounded-lg text-primary"
+ size="sm"
  onClick={() => marcarLido.mutate(c.id)}
                     >
                       <Eye className="h-3 w-3 mr-1" />
@@ -261,22 +261,22 @@ export default function ComunicacaoInternaPage() {
               {podeGerirComunicados && (
                 <>
                   <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label="Editar"
-                    className="h-8 w-8 opacity-0 group-hover:opacity-100 rounded-lg"
-                    onClick={() => abrirEdicao(c)}
+ size="icon"
+ variant="ghost"
+ aria-label="Editar"
+ size="sm"
+ onClick={() => abrirEdicao(c)}
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </Button>
                   <ConfirmDialog
                     trigger={
                       <Button
-                        size="icon"
-                        variant="ghost"
-                        aria-label="Excluir"
-                        className="h-8 w-8 opacity-0 group-hover:opacity-100 text-destructive rounded-lg"
-                      >
+ size="icon"
+ variant="ghost"
+ aria-label="Excluir"
+ size="sm"
+>
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     }

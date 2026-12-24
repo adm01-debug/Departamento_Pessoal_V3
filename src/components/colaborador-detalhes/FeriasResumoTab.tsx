@@ -882,7 +882,7 @@ export function FeriasResumoTab({
  variant="outline"
  size="icon"
  aria-label="Mês anterior"
- className="h-6 w-6 rounded-full"
+ size="icon-sm"
  onClick={() => setMesAtual((m) => subMonths(m, 1))}
                   >
                     <ChevronLeft className="h-3 w-3" />
@@ -894,7 +894,7 @@ export function FeriasResumoTab({
  variant="outline"
  size="icon"
  aria-label="Próximo mês"
- className="h-6 w-6 rounded-full"
+ size="icon-sm"
  onClick={() => setMesAtual((m) => addMonths(m, 1))}
                   >
                     <ChevronRight className="h-3 w-3" />

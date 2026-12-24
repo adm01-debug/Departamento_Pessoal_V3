@@ -229,7 +229,7 @@ export default function AssistenteIAPage() {
  title="Enviar mensagem"
  type="submit"
  disabled={loading || !input.trim()}
- className="h-11 sm:h-9 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow"
+ size="sm"
 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </Button>

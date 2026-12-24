@@ -107,7 +107,7 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
                       <td className="px-4 py-3 text-right">
                         <Dialog>
                           <DialogTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-8 rounded-lg">
+                            <Button variant="ghost" size="sm" size="sm">
                               Ver Detalhes
                             </Button>
                           </DialogTrigger>
@@ -234,7 +234,7 @@ export function ESocialConfigTab({
                     <Button
  variant="ghost"
  size="sm"
- className="text-xs h-7 px-2 rounded-lg"
+ size="sm"
  onClick={() =>
                         empresaAtual?.id &&
                         salvarConfig({
@@ -252,7 +252,7 @@ export function ESocialConfigTab({
  variant="ghost"
  size="icon"
  aria-label={`Remover certificado ${c.subject ?? ''}`}
- className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive"
+ size="sm"
  disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
  onClick={() => excluirCertificado({ id: c.id })}
                     >
@@ -513,7 +513,7 @@ export function ESocialEventDetailsDialog({
  variant="ghost"
  size="icon"
  aria-label="Copiar"
- className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
+ size="sm"
  onClick={() => {
                     void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
                     toast.success('JSON copiado');
@@ -565,7 +565,7 @@ export function ESocialEventDetailsDialog({
               </Button>
             )}
           </div>
-          <Button variant="default" onClick={onClose} className="rounded-xl h-9 px-6">
+          <Button variant="default" onClick={onClose} size="sm">
             Fechar
           </Button>
         </div>

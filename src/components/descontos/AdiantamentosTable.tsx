@@ -54,20 +54,20 @@ export function AdiantamentosTable({
               {a.status === 'pendente' && (
                 <div className="flex justify-end gap-2">
                   <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label="Aprovar"
-                    className="h-8 w-8 text-success hover:bg-success/10"
-                    onClick={() => onUpdateStatus({ id: a.id, status: 'aprovado' })}
+ size="icon"
+ variant="ghost"
+ aria-label="Aprovar"
+ size="sm"
+ onClick={() => onUpdateStatus({ id: a.id, status: 'aprovado' })}
                   >
                     <CheckCircle2 className="h-4 w-4" />
                   </Button>
                   <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label="Rejeitar"
-                    className="h-8 w-8 text-destructive hover:bg-destructive/10"
-                    onClick={() => onUpdateStatus({ id: a.id, status: 'rejeitado' })}
+ size="icon"
+ variant="ghost"
+ aria-label="Rejeitar"
+ size="sm"
+ onClick={() => onUpdateStatus({ id: a.id, status: 'rejeitado' })}
                   >
                     <XCircle className="h-4 w-4" />
                   </Button>
@@ -89,11 +89,11 @@ export function AdiantamentosTable({
                   onConfirm={() => onUpdateStatus({ id: a.id, status: 'cancelado' })}
                   trigger={
                     <Button
-                      size="icon"
-                      variant="ghost"
-                      aria-label="Cancelar adiantamento aprovado"
-                      className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                    >
+ size="icon"
+ variant="ghost"
+ aria-label="Cancelar adiantamento aprovado"
+ size="sm"
+>
                       <Ban className="h-4 w-4" />
                     </Button>
                   }

@@ -706,11 +706,11 @@ export function ExtratoBancoHoras({
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
                                 <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="h-[22px] w-[22px] rounded-[6px] text-muted-foreground hover:text-foreground"
-                                  aria-label={`Ações do lançamento de ${nome}`}
-                                >
+ variant="ghost"
+ size="icon"
+ size="sm"
+ aria-label={`Ações do lançamento de ${nome}`}
+>
                                   <MoreHorizontal className="h-[13px] w-[13px]" aria-hidden />
                                 </Button>
                               </DropdownMenuTrigger>

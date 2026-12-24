@@ -148,7 +148,7 @@ export function DialogoDetalhesEscala({
                     <Button
  variant="ghost"
  size="sm"
- className="h-7 gap-1 px-2 text-[10px]"
+ size="sm"
  onClick={() => onTrocarTurno(escala)}
                     >
                       <ArrowLeftRight className="h-3 w-3" aria-hidden />
@@ -160,7 +160,7 @@ export function DialogoDetalhesEscala({
                         <Button
  variant="ghost"
  size="sm"
- className="h-7 px-2 text-[10px] text-muted-foreground"
+ size="sm"
  onClick={() => setConfirmando(null)}
                         >
                           Cancelar
@@ -168,7 +168,7 @@ export function DialogoDetalhesEscala({
                         <Button
  variant="outline"
  size="sm"
- className="h-7 gap-1 border-danger/45 bg-danger/10 px-2 text-[10px] text-danger hover:bg-danger/20"
+ size="sm"
  onClick={() => onExcluir(escala.id)}
                           disabled={excluindo}
                         >
@@ -180,7 +180,7 @@ export function DialogoDetalhesEscala({
                       <Button
  variant="ghost"
  size="sm"
- className="h-7 gap-1 px-2 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
+ size="sm"
  onClick={() => setConfirmando(escala.id)}
                       >
                         <Trash2 className="h-3 w-3" aria-hidden />

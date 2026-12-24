@@ -226,12 +226,12 @@ export function BeneficiosSettingsTab() {
                       {regra.obrigatorio_por_lei ? (
                         <span title="Benefício obrigatório por lei não pode ser excluído">
                           <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={`Excluir plano ${regra.nome}`}
-                            className="h-8 w-8 rounded-xl"
-                            disabled
-                          >
+ variant="ghost"
+ size="icon"
+ aria-label={`Excluir plano ${regra.nome}`}
+ size="icon-sm"
+ disabled
+>
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </span>
@@ -239,12 +239,12 @@ export function BeneficiosSettingsTab() {
                         <ConfirmDialog
                           trigger={
                             <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label={`Excluir plano ${regra.nome}`}
-                              className="h-8 w-8 rounded-xl"
-                              disabled={excluir.isPending}
-                            >
+ variant="ghost"
+ size="icon"
+ aria-label={`Excluir plano ${regra.nome}`}
+ size="icon-sm"
+ disabled={excluir.isPending}
+>
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
                           }

@@ -265,7 +265,7 @@ export function IPBlockingTab() {
  size="icon"
  variant="ghost"
  aria-label="Remover"
- className="h-7 w-7 text-success"
+ size="sm"
  onClick={() => desbloquear.mutate(ip.id)}
                         >
                           <Trash2 className="h-3.5 w-3.5" />

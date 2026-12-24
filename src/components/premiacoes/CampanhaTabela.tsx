@@ -431,7 +431,7 @@ function LinhaCampanha({
  variant="ghost"
  size="icon"
  aria-label={`Mais ações de ${campanha.nome}`}
- className="h-6 w-6 text-muted-foreground hover:bg-accent hover:text-foreground"
+ size="sm"
 >
                 <MoreVertical className="h-3.5 w-3.5" />
               </Button>
@@ -588,11 +588,11 @@ export function CampanhaTabela({
                       <p className="text-xs font-medium">Não foi possível carregar as campanhas.</p>
                       {onTentarNovamente && (
                         <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={onTentarNovamente}
-                          className="h-8 rounded-xl text-[11px]"
-                        >
+ variant="outline"
+ size="sm"
+ onClick={onTentarNovamente}
+ size="sm"
+>
                           Tentar novamente
                         </Button>
                       )}

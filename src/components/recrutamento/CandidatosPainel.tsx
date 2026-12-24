@@ -186,12 +186,12 @@ export function CandidatosPainel({
         </p>
         {onTentarNovamente ? (
           <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onTentarNovamente}
-            className="mt-3 h-8 rounded-lg text-[11px]"
-          >
+ type="button"
+ variant="outline"
+ size="sm"
+ onClick={onTentarNovamente}
+ size="sm"
+>
             Tentar novamente
           </Button>
         ) : null}
@@ -294,7 +294,7 @@ export function CandidatosPainel({
  type="button"
  variant="ghost"
  onClick={limparFiltros}
- className="h-11 sm:h-10 gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground"
+ size="sm"
 >
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
@@ -629,12 +629,12 @@ function EstadoVazio({
       </p>
       {filtrosAtivos ? (
         <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onLimpar}
-          className="mt-3 h-8 rounded-lg text-[11px]"
-        >
+ type="button"
+ variant="outline"
+ size="sm"
+ onClick={onLimpar}
+ size="sm"
+>
           Limpar filtros
         </Button>
       ) : null}

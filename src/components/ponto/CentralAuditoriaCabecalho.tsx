@@ -181,10 +181,10 @@ export function CentralAuditoriaCabecalho({
                 : 'O recorte é aplicado assim que as duas datas estão preenchidas.'}
             </p>
             <Button
-              size="sm"
-              variant="outline"
-              className="h-8 w-full text-[11px]"
-              onClick={() => setPainelAberto(false)}
+ size="sm"
+ variant="outline"
+ size="sm"
+ onClick={() => setPainelAberto(false)}
             >
               Concluir
             </Button>
@@ -192,11 +192,11 @@ export function CentralAuditoriaCabecalho({
         </Popover>
 
         <Button
-          variant="outline"
-          size="sm"
-          onClick={onExportar}
-          className="h-9 gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
-        >
+ variant="outline"
+ size="sm"
+ onClick={onExportar}
+ size="sm"
+>
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           Exportar Trilha
         </Button>

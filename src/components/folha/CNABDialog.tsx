@@ -434,12 +434,12 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               </div>
 
               <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleSaveConfig}
-                disabled={saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
-                className="w-full text-xs gap-1.5 h-8 border border-dashed border-primary/20 hover:bg-primary/5"
-              >
+ variant="ghost"
+ size="sm"
+ onClick={handleSaveConfig}
+ disabled={saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
+ size="sm"
+>
                 {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <CheckCircle2 className="h-3 w-3" />}
                 Salvar Configurações de Remessa
               </Button>

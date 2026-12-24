@@ -221,7 +221,7 @@ export function GestaoRegistrosPonto() {
               <div className="flex flex-wrap items-center gap-2">
                 <Popover>
                   <PopoverTrigger asChild>
-                    <Button variant="outline" size="sm" className="h-8 gap-2 text-[10px] border-dashed">
+                    <Button variant="outline" size="sm" size="sm">
                       <Filter className="h-3 w-3" /> Filtros Avançados
                     </Button>
                   </PopoverTrigger>
@@ -335,7 +335,7 @@ export function GestaoRegistrosPonto() {
                     <Button
  variant="ghost"
  size="sm"
- className="h-7 px-2 text-[10px] text-primary hover:bg-primary/20"
+ size="sm"
  disabled={aprovarLote.isPending}
  onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
                     >
@@ -526,7 +526,7 @@ export function GestaoRegistrosPonto() {
  variant="ghost"
  size="icon"
  aria-label="Histórico"
- className="h-7 w-7 rounded-lg hover:bg-info/10 text-info"
+ size="sm"
  onClick={() =>
                                       setHistorico({ id: r.id, nome: r.colaborador?.nome_completo || '—' })
                                     }

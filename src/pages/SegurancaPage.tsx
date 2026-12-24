@@ -245,7 +245,7 @@ export default function SegurancaPage() {
                             <Button
  variant="ghost"
  size="sm"
- className="h-7 text-xs rounded-lg"
+ size="sm"
  onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
                             >
                               Resolver
@@ -421,10 +421,10 @@ export default function SegurancaPage() {
                         <TableCell className="text-right">
                           {!alert.resolved && (
                             <Button
-                              variant="outline"
-                              size="sm"
-                              className="h-8 rounded-lg"
-                              onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
                             >
                               Marcar Resolvido
                             </Button>
@@ -540,10 +540,10 @@ export default function SegurancaPage() {
                         </TableCell>
                         <TableCell className="text-right">
                           <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 text-success hover:text-success hover:bg-success/10 rounded-lg gap-2"
-                            onClick={() => unblockMutation.mutate(ip.id)}
+ variant="ghost"
+ size="sm"
+ size="sm"
+ onClick={() => unblockMutation.mutate(ip.id)}
                           >
                             <Unlock className="h-3 w-3" /> Desbloquear
                           </Button>

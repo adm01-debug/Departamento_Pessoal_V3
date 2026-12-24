@@ -300,11 +300,11 @@ export function ConfiguracoesGeraisTab() {
                       </TableCell>
                       <TableCell className="text-right pr-6">
                         <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label={`Editar ${c.chave}`}
-                          className="h-8 w-8 rounded-lg text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                          onClick={() =>
+ variant="ghost"
+ size="icon"
+ aria-label={`Editar ${c.chave}`}
+ size="sm"
+ onClick={() =>
                             setEditando({
                               id: c.id,
                               chave: c.chave,
@@ -322,11 +322,11 @@ export function ConfiguracoesGeraisTab() {
                         <ConfirmDialog
                           trigger={
                             <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label="Excluir"
-                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                            >
+ variant="ghost"
+ size="icon"
+ aria-label="Excluir"
+ size="sm"
+>
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }

@@ -151,11 +151,11 @@ export function PcsBenchmarkTab() {
                     <ConfirmDialog
                       trigger={
                         <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label={`Remover referência ${p.cargo_referencia}`}
-                          className="h-8 w-8"
-                        >
+ variant="ghost"
+ size="icon"
+ aria-label={`Remover referência ${p.cargo_referencia}`}
+ size="icon-sm"
+>
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       }

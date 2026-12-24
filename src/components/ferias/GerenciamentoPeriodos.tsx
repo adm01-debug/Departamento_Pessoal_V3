@@ -282,11 +282,11 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                         <ConfirmDialog
                           trigger={
                             <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label="Excluir"
-                              className="h-8 w-8 text-destructive"
-                            >
+ variant="ghost"
+ size="icon"
+ aria-label="Excluir"
+ size="sm"
+>
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }

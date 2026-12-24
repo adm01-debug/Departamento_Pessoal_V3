@@ -469,14 +469,14 @@ export default function PremiacoesPage() {
                 </div>
                 <Button
  variant="outline"
- className="h-11 sm:h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+ size="sm"
  onClick={() => handleExport('csv')}
                 >
                   <Download className="h-3.5 w-3.5" /> CSV
                 </Button>
                 <Button
  variant="outline"
- className="h-11 sm:h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+ size="sm"
  onClick={() => handleExport('pdf')}
                 >
                   <FileText className="h-3.5 w-3.5" /> PDF

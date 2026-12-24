@@ -213,11 +213,11 @@ function Previa() {
             <div className="flex flex-wrap gap-1.5">
               {papeis.map((p) => (
                 <Button
-                  key={String(p.valor)}
-                  size="sm"
-                  variant={papel === p.valor ? 'default' : 'outline'}
-                  className="h-8 text-xs"
-                  onClick={() => setPapel(p.valor)}
+ key={String(p.valor)}
+ size="sm"
+ variant={papel === p.valor ? 'default' : 'outline'}
+ size="sm"
+ onClick={() => setPapel(p.valor)}
                 >
                   {p.rotulo}
                 </Button>
@@ -227,10 +227,10 @@ function Previa() {
           <div className="space-y-1">
             <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Cenário de falha</p>
             <Button
-              size="sm"
-              variant={falhar ? 'destructive' : 'outline'}
-              className="h-8 text-xs"
-              onClick={() => setFalhar((v) => !v)}
+ size="sm"
+ variant={falhar ? 'destructive' : 'outline'}
+ size="sm"
+ onClick={() => setFalhar((v) => !v)}
             >
               {falhar ? 'Erro da RPC simulado' : 'Simular erro da RPC'}
             </Button>
@@ -242,7 +242,7 @@ function Previa() {
             <div key={c.id} className="space-y-2 rounded-xl border border-border/50 bg-card/50 p-4">
               <p className="font-display text-sm font-semibold">{c.titulo}</p>
               <p className="text-[11px] leading-relaxed text-muted-foreground">{c.texto}</p>
-              <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => abrir(c.item)}>
+              <Button size="sm" variant="outline" size="sm" onClick={() => abrir(c.item)}>
                 Abrir modal
               </Button>
             </div>
@@ -258,10 +258,10 @@ function Previa() {
               <div key={c.empresa} className="space-y-2 rounded-xl border border-border/50 bg-card/50 p-3">
                 <p className="text-[11px] font-medium text-muted-foreground">{c.rotulo}</p>
                 <Button
-                  size="sm"
-                  variant="outline"
-                  className="h-8 text-xs"
-                  onClick={() => {
+ size="sm"
+ variant="outline"
+ size="sm"
+ onClick={() => {
                     setItemSelo(indice);
                     abrir(itemPrevia({ status: 'concluido' }, c.empresa));
                   }}

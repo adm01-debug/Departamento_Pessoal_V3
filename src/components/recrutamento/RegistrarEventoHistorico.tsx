@@ -135,10 +135,10 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
     return (
       <div className="mb-3 flex justify-end">
         <Button
-          size="sm"
-          variant="outline"
-          className="h-8 gap-1.5 rounded-lg px-3 text-[12px] font-semibold"
-          onClick={() => setAberto(true)}
+ size="sm"
+ variant="outline"
+ size="sm"
+ onClick={() => setAberto(true)}
           data-testid="abrir-registro-historico"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden />
@@ -198,7 +198,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
  size="sm"
  variant={modo === m.id ? 'secondary' : 'outline'}
  aria-pressed={modo === m.id}
- className="h-7 rounded-lg px-2.5 text-[11.5px]"
+ size="sm"
  onClick={() => setModo(m.id)}
                 >
                   {m.label}
@@ -264,12 +264,12 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
 
       <div className="flex items-center justify-end gap-2">
         <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="h-8 rounded-lg px-3"
-          disabled={registrar.isPending}
-          onClick={() => {
+ type="button"
+ size="sm"
+ variant="ghost"
+ size="sm"
+ disabled={registrar.isPending}
+ onClick={() => {
             limpar();
             setAberto(false);
           }}
@@ -277,11 +277,11 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
           Cancelar
         </Button>
         <Button
-          type="submit"
-          size="sm"
-          className="h-8 rounded-lg px-3 font-semibold"
-          disabled={incompleto || registrar.isPending}
-        >
+ type="submit"
+ size="sm"
+ size="sm"
+ disabled={incompleto || registrar.isPending}
+>
           {registrar.isPending ? 'Registrando…' : 'Registrar'}
         </Button>
       </div>

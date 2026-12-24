@@ -89,7 +89,7 @@ export function CabecalhoTurnos({
             <Button
  variant="ghost"
  size="icon"
- className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+ size="sm"
  onClick={onAnterior}
  aria-label="Período anterior"
 >
@@ -101,7 +101,7 @@ export function CabecalhoTurnos({
             <Button
  variant="ghost"
  size="icon"
- className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+ size="sm"
  onClick={onProximo}
  aria-label="Próximo período"
 >
@@ -110,10 +110,10 @@ export function CabecalhoTurnos({
           </div>
 
           <Button
-            variant="outline"
-            className="h-9 rounded-lg border-border/70 bg-secondary/40 px-3 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-secondary/70"
-            onClick={onHoje}
-          >
+ variant="outline"
+ size="sm"
+ onClick={onHoje}
+>
             Hoje
           </Button>
 
@@ -146,9 +146,9 @@ export function CabecalhoTurnos({
             <>
               {/* AÇÃO PRIMÁRIA — lime sólido, texto escuro, hover luminoso. */}
               <Button
-                className="h-9 gap-2 rounded-lg px-3.5 text-[11px] font-semibold shadow-glow-sm transition-all duration-200 hover:shadow-glow"
-                onClick={onNovaEscala}
-              >
+ size="sm"
+ onClick={onNovaEscala}
+>
                 <Plus className="h-3.5 w-3.5" aria-hidden />
                 Nova Escala
               </Button>
@@ -156,10 +156,10 @@ export function CabecalhoTurnos({
                   texto claro e, no hover, borda lime + glow lime discreto. NÃO
                   é um segundo botão lime: o lime aqui só acende o contorno. */}
               <Button
-                variant="outline"
-                className="group h-9 gap-2 rounded-lg border-border/80 bg-secondary/50 px-3 text-[11px] font-medium text-foreground shadow-xs transition-all duration-200 hover:border-primary/50 hover:bg-secondary/80 hover:text-foreground hover:shadow-glow"
-                onClick={onNovoTurno}
-              >
+ variant="outline"
+ size="sm"
+ onClick={onNovoTurno}
+>
                 <Plus
                   className="h-3.5 w-3.5 text-muted-foreground transition-colors duration-200 group-hover:text-primary"
                   aria-hidden

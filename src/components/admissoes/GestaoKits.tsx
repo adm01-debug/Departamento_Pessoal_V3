@@ -304,11 +304,11 @@ export function GestaoKits({
             </p>
             {onTentarNovamente && (
               <Button
-                variant="outline"
-                size="sm"
-                className="mx-auto mt-4 h-8 gap-1.5 rounded-lg px-3 text-xs"
-                onClick={onTentarNovamente}
-              >
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={onTentarNovamente}
+>
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 Tentar novamente
               </Button>
@@ -596,10 +596,10 @@ function KitOnboardingCard({
           exatamente esta mesma edição. */}
       <div className="mt-auto flex items-center justify-end border-t border-border/40 px-3 py-3">
         <Button
-          variant="default"
-          size="sm"
-          className="h-8 gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium"
-          onClick={() => onEditar(kit)}
+ variant="default"
+ size="sm"
+ size="sm"
+ onClick={() => onEditar(kit)}
         >
           Gerenciar kit
           <ArrowRight className="h-3.5 w-3.5" />

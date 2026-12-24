@@ -183,7 +183,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
  type="button"
  variant="ghost"
  size="sm"
- className="h-6 gap-1 px-2 text-[11px]"
+ size="sm"
  onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
                     >
                       <PhoneCall className="h-3 w-3" aria-hidden />
@@ -257,11 +257,11 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
             data-modal-faixa="rodape"
             className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border/40 bg-muted/20 px-5 py-3 sm:px-6"
           >
-            <Button variant="outline" size="sm" className="h-8 rounded-lg px-3 font-medium" onClick={onClose}>
+            <Button variant="outline" size="sm" size="sm" onClick={onClose}>
               Fechar
             </Button>
             {proximaEtapa && (
-              <Button size="sm" className="h-8 gap-1.5 rounded-lg px-3 font-semibold" onClick={onAvancar}>
+              <Button size="sm" size="sm" onClick={onAvancar}>
                 Avançar para {proximaEtapa.label}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </Button>

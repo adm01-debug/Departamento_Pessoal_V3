@@ -411,7 +411,7 @@ function AcoesDropdown({ d, onOpenDetalhes, onCalcular, onExcluir }: { d: Deslig
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Mais opções" className="h-7 w-7 text-muted-foreground">
+        <Button variant="ghost" size="icon" aria-label="Mais opções" size="sm">
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
@@ -774,10 +774,10 @@ export function GestaoDesligamentos({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-[34px] gap-2 rounded-lg border-border/40 font-body text-xs"
-                >
+ variant="outline"
+ size="sm"
+ size="sm"
+>
                   <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
                   {ORDENACOES.find((o) => o.value === ordenacao)?.label}
                 </Button>
@@ -803,10 +803,10 @@ export function GestaoDesligamentos({
               </span>
               <div className="flex items-center gap-2">
                 <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 gap-2 rounded-lg border-border/40 font-body text-xs"
-                  onClick={() => onExportarSelecionados(Array.from(selecionados))}
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={() => onExportarSelecionados(Array.from(selecionados))}
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5" />
                   Exportar selecionados

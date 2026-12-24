@@ -384,7 +384,7 @@ function BotaoAcao({
  aria-label={label}
  disabled={disabled}
  onClick={onClick}
- className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+ size="sm"
 >
           <Icon className="h-3.5 w-3.5" />
         </Button>
@@ -1132,7 +1132,7 @@ export default function AuditoriaAdmissoesContent() {
  variant="ghost"
  size="icon"
  aria-label="Mais ações"
- className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+ size="sm"
 >
                                   <MoreVertical className="h-3.5 w-3.5" />
                                 </Button>
@@ -1193,11 +1193,11 @@ export default function AuditoriaAdmissoesContent() {
                   completa.
                 </p>
                 <Button
-                  variant="outline"
-                  size="sm"
-                  className="mt-1 h-8 gap-1.5 rounded-lg text-xs"
-                  onClick={limparFiltros}
-                >
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={limparFiltros}
+>
                   <RotateCcw className="h-3.5 w-3.5" /> Limpar filtros
                 </Button>
               </div>
@@ -1214,7 +1214,7 @@ export default function AuditoriaAdmissoesContent() {
               <Button
  variant="ghost"
  size="sm"
- className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+ size="sm"
  onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais

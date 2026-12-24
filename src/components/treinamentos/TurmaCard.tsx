@@ -266,11 +266,11 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`Ações da turma ${turma.cursoNome}`}
-                  className="h-[34px] w-[34px] shrink-0 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-                >
+ variant="ghost"
+ size="icon"
+ aria-label={`Ações da turma ${turma.cursoNome}`}
+ size="sm"
+>
                   <MoreVertical className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>

@@ -1146,10 +1146,10 @@ export function RewardsSimulator() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-9 w-fit shrink-0 gap-1 rounded-lg border-border/50 bg-background px-2 text-[11px]"
-                    >
+ variant="outline"
+ size="sm"
+ size="sm"
+>
                       <Scale className="h-3.5 w-3.5" />
                       Selecionar cenários ({selecionados.length})
                       <ChevronDown className="h-3.5 w-3.5 opacity-60" />
@@ -1192,7 +1192,7 @@ export function RewardsSimulator() {
                           <Button
  variant="outline"
  size="sm"
- className="mt-1.5 h-7 w-full rounded-md text-[11px]"
+ size="sm"
  onClick={() => void recarregarCenarios()}
                           >
                             Tentar novamente
@@ -1242,10 +1242,10 @@ export function RewardsSimulator() {
               {scenarios.length > 3 && (
                 <motion.div {...entradaSimulador(1)}>
                   <Button
-                    variant="outline"
-                    size="sm"
-                    className="h-9 gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
-                    onClick={() => setVerTodos((v) => !v)}
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={() => setVerTodos((v) => !v)}
                   >
                     <Eye className="h-3.5 w-3.5" />
                     {verTodos ? 'Mostrar menos' : `Ver todos (${scenarios.length})`}
@@ -1254,11 +1254,11 @@ export function RewardsSimulator() {
               )}
               <motion.div {...entradaSimulador(2)}>
                 <Button
-                  size="sm"
-                  className="h-9 gap-1.5 rounded-lg px-3 text-[11px]"
-                  onClick={saveScenario}
-                  disabled={saveMutation.isPending}
-                >
+ size="sm"
+ size="sm"
+ onClick={saveScenario}
+ disabled={saveMutation.isPending}
+>
                   <Save className="h-3.5 w-3.5" />
                   {saveMutation.isPending ? 'Salvando…' : 'Salvar cenário'}
                 </Button>
@@ -1322,7 +1322,7 @@ export function RewardsSimulator() {
                     <Button
  variant="ghost"
  size="icon"
- className="absolute right-1.5 top-1.5 h-6 w-6 text-muted-foreground"
+ size="sm"
  aria-label={`Ações de ${nomeDoCenario(s)}`}
 >
                       <MoreVertical className="h-3.5 w-3.5" />
@@ -1367,7 +1367,7 @@ export function RewardsSimulator() {
                     <Button
  variant="outline"
  size="sm"
- className="mt-1 h-7 gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
+ size="sm"
  onClick={() => void recarregarCenarios()}
                     >
                       Tentar novamente

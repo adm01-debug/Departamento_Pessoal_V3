@@ -850,15 +850,15 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                   sozinho no extremo, desenhado pela própria casca. */}
                         <div className={cn('flex items-center', ACOES_HEADER, ACOES_HEADER_EIXO)}>
                           <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-9 shrink-0 gap-2 text-xs"
-                            onClick={handleCopiarLinkPortal}
-                            disabled={copiandoLink || terminal}
-                            title={
-                              terminal ? 'Admissão encerrada — o portal do candidato não está disponível' : undefined
-                            }
-                          >
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={handleCopiarLinkPortal}
+ disabled={copiandoLink || terminal}
+ title={
+ terminal ? 'Admissão encerrada — o portal do candidato não está disponível' : undefined
+ }
+>
                             {copiandoLink ? <Spinner size="sm" /> : <Link2 className="h-4 w-4" />}
                             Copiar link do Portal
                           </Button>
@@ -1033,10 +1033,10 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               <Briefcase className="h-4 w-4 text-info" /> Dados da admissão
                             </h3>
                             <Button
-                              variant="outline"
-                              size="sm"
-                              className="h-8 gap-1.5 text-xs"
-                              onClick={() => setEditando(true)}
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={() => setEditando(true)}
                             >
                               <Pencil className="h-3.5 w-3.5" /> Editar
                             </Button>
@@ -1082,12 +1082,12 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               </span>
                             </h3>
                             <Button
-                              variant="outline"
-                              size="sm"
-                              className="h-8 gap-1.5 text-xs"
-                              onClick={handleGerarContrato}
-                              disabled={gerandoContrato || terminal}
-                            >
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={handleGerarContrato}
+ disabled={gerandoContrato || terminal}
+>
                               {gerandoContrato ? <Spinner size="sm" /> : <FileCheck2 className="h-3.5 w-3.5" />}
                               {gerandoContrato ? 'Gerando...' : 'Gerar contrato'}
                             </Button>
@@ -1147,7 +1147,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
  variant="ghost"
  size="icon"
  aria-label="Aprovar"
- className="h-7 w-7 rounded-lg text-success hover:bg-success/10"
+ size="sm"
  onClick={() => handleValidar(doc.tipo || doc.id, 'validado')}
                                                 >
                                                   <CheckCircle2 className="h-4 w-4" />
@@ -1163,7 +1163,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
  variant="ghost"
  size="icon"
  aria-label="Rejeitar"
- className="h-7 w-7 rounded-lg text-destructive-vivid hover:bg-destructive-vivid/10"
+ size="sm"
  onClick={() => handleValidar(doc.tipo || doc.id, 'rejeitado')}
                                                 >
                                                   <XCircle className="h-4 w-4" />

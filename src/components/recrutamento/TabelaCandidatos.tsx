@@ -415,7 +415,7 @@ function AcoesCandidato({
  variant="ghost"
  size="icon"
  aria-label={`Ações de ${nome}`}
- className="h-7 w-7 shrink-0 rounded-lg text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+ size="sm"
 >
               <MoreVertical className="h-3.5 w-3.5" aria-hidden />
             </Button>

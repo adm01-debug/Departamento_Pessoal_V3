@@ -150,7 +150,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
                       <Button
  variant="ghost"
  size="sm"
- className="h-6 px-1.5 text-[10px] text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
+ size="sm"
  onClick={() => copyToClipboard(af.numero_beneficio!, af.id)}
                       >
                         {copiedId === af.id ? (
@@ -192,7 +192,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
               <TableCell>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" aria-label="Mais opções" className="h-8 w-8">
+                    <Button variant="ghost" size="icon" aria-label="Mais opções" size="icon-sm">
                       <MoreHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>

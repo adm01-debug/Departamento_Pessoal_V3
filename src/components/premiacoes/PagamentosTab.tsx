@@ -346,7 +346,7 @@ export function PagamentosTab({
         <Button
  variant="outline"
  size="sm"
- className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
+ size="sm"
  onClick={onTentarNovamente}
 >
           Tentar novamente
@@ -568,18 +568,18 @@ export function PagamentosTab({
               </span>
               <div className="flex items-center gap-2">
                 <Button
-                  size="sm"
-                  className="h-8 gap-1.5 rounded-lg text-[11.5px]"
-                  onClick={aprovarSelecionados}
-                  disabled={atualizarStatus.isPending}
-                >
+ size="sm"
+ size="sm"
+ onClick={aprovarSelecionados}
+ disabled={atualizarStatus.isPending}
+>
                   <CheckCircle2 className="h-3.5 w-3.5" /> Aprovar selecionados
                 </Button>
                 <Button
-                  size="sm"
-                  variant="ghost"
-                  className="h-8 rounded-lg text-[11.5px]"
-                  onClick={() => setSelecionados(new Set())}
+ size="sm"
+ variant="ghost"
+ size="sm"
+ onClick={() => setSelecionados(new Set())}
                 >
                   Limpar
                 </Button>

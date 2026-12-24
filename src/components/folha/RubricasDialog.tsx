@@ -380,13 +380,13 @@ export function RubricasDialog() {
                             <ConfirmDialog
                               trigger={
                                 <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  aria-label="Corrigir"
-                                  className="h-8 w-8 text-warning hover:text-warning hover:bg-warning/10"
-                                  title="Corrigir divergência eSocial"
-                                  disabled={!sugerirCorrecaoRubrica(rubrica)}
-                                >
+ variant="ghost"
+ size="icon"
+ aria-label="Corrigir"
+ size="sm"
+ title="Corrigir divergência eSocial"
+ disabled={!sugerirCorrecaoRubrica(rubrica)}
+>
                                   <Wrench className="h-4 w-4" />
                                 </Button>
                               }
@@ -404,11 +404,11 @@ export function RubricasDialog() {
                         <ConfirmDialog
                           trigger={
                             <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label="Excluir"
-                              className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                            >
+ variant="ghost"
+ size="icon"
+ aria-label="Excluir"
+ size="sm"
+>
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }

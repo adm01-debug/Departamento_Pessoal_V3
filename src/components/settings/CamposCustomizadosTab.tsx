@@ -315,7 +315,7 @@ export function CamposCustomizadosTab() {
  size="icon"
  variant="ghost"
  aria-label="Editar"
- className="h-7 w-7"
+ size="icon-sm"
  onClick={() => handleEdit(c)}
                         >
                           <Edit2 className="h-3.5 w-3.5" />
@@ -326,7 +326,7 @@ export function CamposCustomizadosTab() {
  size="icon"
  variant="ghost"
  aria-label="Excluir"
- className="h-7 w-7 text-destructive"
+ size="sm"
 >
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>

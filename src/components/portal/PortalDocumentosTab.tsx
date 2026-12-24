@@ -352,22 +352,22 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                   <div className="flex gap-1">
                     {doc.tipo === 'Contrato' && !signedPaths.has(docPath(doc) ?? '') && (
                       <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label="Assinar"
-                        className="h-8 w-8 rounded-lg text-warning hover:bg-warning/10"
-                        onClick={() => setDocToSign(doc)}
+ variant="ghost"
+ size="icon"
+ aria-label="Assinar"
+ size="sm"
+ onClick={() => setDocToSign(doc)}
                         title="Assinar"
                       >
                         <PenTool className="h-4 w-4" />
                       </Button>
                     )}
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Baixar"
-                      className="h-8 w-8 rounded-lg"
-                      onClick={() => handleDownload(doc)}
+ variant="ghost"
+ size="icon"
+ aria-label="Baixar"
+ size="icon-sm"
+ onClick={() => handleDownload(doc)}
                       title="Baixar"
                     >
                       <Download className="h-4 w-4 text-muted-foreground hover:text-success" />
@@ -375,12 +375,12 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                     <ConfirmDialog
                       trigger={
                         <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Excluir"
-                          className="h-8 w-8 rounded-lg"
-                          title="Excluir"
-                        >
+ variant="ghost"
+ size="icon"
+ aria-label="Excluir"
+ size="icon-sm"
+ title="Excluir"
+>
                           <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
                         </Button>
                       }
@@ -448,7 +448,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               />
             </div>
             <Button
- className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-11 sm:h-9"
+ size="sm"
  onClick={handleUpload}
  disabled={uploading || !file || !tipo}
 >

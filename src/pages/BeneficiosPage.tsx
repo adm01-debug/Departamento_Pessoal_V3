@@ -196,33 +196,33 @@ export default function BeneficiosPage() {
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-1">
                               <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label={`Adesões de ${b.nome}`}
-                                className="h-8 w-8 rounded-xl hover:bg-primary/10 transition-colors"
-                                title="Adesões"
-                                onClick={() => setAdesoesDe({ id: b.id, nome: b.nome, valor: b.valor })}
+ variant="ghost"
+ size="icon"
+ aria-label={`Adesões de ${b.nome}`}
+ size="sm"
+ title="Adesões"
+ onClick={() => setAdesoesDe({ id: b.id, nome: b.nome, valor: b.valor })}
                               >
                                 <Users className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
                               <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Editar"
-                                className="h-8 w-8 rounded-xl hover:bg-primary/10 transition-colors"
-                                title="Editar"
-                                onClick={() => navigate(`/beneficios/${b.id}/editar`)}
+ variant="ghost"
+ size="icon"
+ aria-label="Editar"
+ size="sm"
+ title="Editar"
+ onClick={() => navigate(`/beneficios/${b.id}/editar`)}
                               >
                                 <Edit className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
                               <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label={b.ativo ? `Inativar ${b.nome}` : `Reativar ${b.nome}`}
-                                title={b.ativo ? 'Inativar' : 'Reativar'}
-                                className="h-8 w-8 rounded-xl hover:bg-primary/10 transition-colors"
-                                disabled={alternarAtivo.isPending}
-                                onClick={() => alternarAtivo.mutate({ id: b.id, ativo: b.ativo })}
+ variant="ghost"
+ size="icon"
+ aria-label={b.ativo ? `Inativar ${b.nome}` : `Reativar ${b.nome}`}
+ title={b.ativo ? 'Inativar' : 'Reativar'}
+ size="sm"
+ disabled={alternarAtivo.isPending}
+ onClick={() => alternarAtivo.mutate({ id: b.id, ativo: b.ativo })}
                               >
                                 <Power className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
@@ -276,7 +276,7 @@ export default function BeneficiosPage() {
                   <Button
  variant="ghost"
  size="sm"
- className="text-[10px] h-7 gap-1"
+ size="sm"
  onClick={() => navigate('/auditoria')}
                   >
                     Auditoria Global <ArrowRight className="h-3 w-3" />

@@ -104,7 +104,7 @@ function MenuAcoes({ item, acoes }: { item: AdmissaoKanban; acoes?: KanbanAcoes 
         <Button
  variant="ghost"
  size="icon"
- className="h-7 w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100"
+ size="sm"
  disabled={enviando}
  aria-label={`Mais ações de ${item.nome}`}
 >

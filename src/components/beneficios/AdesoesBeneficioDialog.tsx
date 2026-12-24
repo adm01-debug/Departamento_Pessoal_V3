@@ -297,12 +297,12 @@ export function AdesoesBeneficioDialog({
                         <div className="flex justify-end gap-1">
                           {a.ativo !== false && (
                             <Button
-                              variant="outline"
-                              size="sm"
-                              className="rounded-xl font-body h-8 text-xs"
-                              aria-label={`Encerrar adesão de ${nome}`}
-                              disabled={encerrar.isPending}
-                              onClick={() => encerrar.mutate(a)}
+ variant="outline"
+ size="sm"
+ size="sm"
+ aria-label={`Encerrar adesão de ${nome}`}
+ disabled={encerrar.isPending}
+ onClick={() => encerrar.mutate(a)}
                             >
                               Encerrar
                             </Button>
@@ -310,11 +310,11 @@ export function AdesoesBeneficioDialog({
                           <ConfirmDialog
                             trigger={
                               <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-8 w-8 rounded-xl"
-                                aria-label={`Apagar adesão de ${nome}`}
-                              >
+ variant="ghost"
+ size="icon"
+ size="icon-sm"
+ aria-label={`Apagar adesão de ${nome}`}
+>
                                 <Trash2 className="h-4 w-4 text-muted-foreground" />
                               </Button>
                             }

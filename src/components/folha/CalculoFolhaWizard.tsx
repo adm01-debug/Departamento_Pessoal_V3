@@ -398,9 +398,9 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
 
                 <div className="grid grid-cols-2 gap-3 w-full max-w-sm mb-6">
                   <Button
-                    variant="outline"
-                    className="rounded-xl gap-2 h-16 flex-col"
-                    onClick={async () => {
+ variant="outline"
+ size="sm"
+ onClick={async () => {
                       if (currentFolhaId) {
                         try {
                           const result = await folhaPagamentoService.emitirPDF(currentFolhaId);
@@ -415,9 +415,9 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     <span className="text-[10px]">Holerites (PDF)</span>
                   </Button>
                   <Button
-                    variant="outline"
-                    className="rounded-xl gap-2 h-16 flex-col"
-                    onClick={async () => {
+ variant="outline"
+ size="sm"
+ onClick={async () => {
                       if (currentFolhaId && empresaAtualId) {
                         try {
                           // Etapa 071: mesmo gate de PagamentoBancarioWizard.tsx —

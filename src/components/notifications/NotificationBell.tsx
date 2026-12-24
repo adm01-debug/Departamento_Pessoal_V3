@@ -33,7 +33,7 @@ export function NotificationBell() {
         <div className="flex items-center justify-between p-3 border-b border-border/20">
           <span className="font-display font-semibold text-sm">Notificações</span>
           {naoLidas > 0 && (
-            <Button variant="ghost" size="sm" className="text-xs h-7 rounded-lg font-body" onClick={() => marcarTodasComoLidas()}>
+            <Button variant="ghost" size="sm" size="sm" onClick={() => marcarTodasComoLidas()}>
               <CheckCheck className="h-3.5 w-3.5 mr-1" />Marcar lidas
             </Button>
           )}
@@ -67,7 +67,7 @@ export function NotificationBell() {
         </ScrollArea>
         {recentes.length > 0 && (
           <div className="p-2 border-t border-border/20">
-            <Button variant="ghost" className="w-full text-xs h-8 rounded-lg font-body" onClick={() => { setOpen(false); window.location.href = '/notificacoes'; }}>
+            <Button variant="ghost" size="sm" onClick={() => { setOpen(false); window.location.href = '/notificacoes'; }}>
               Ver todas as notificações
             </Button>
           </div>

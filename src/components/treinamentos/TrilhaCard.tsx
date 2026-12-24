@@ -114,7 +114,7 @@ function MenuTrilha({ nome, onExplorar, onExcluir }: { nome: string; onExplorar:
  variant="ghost"
  size="icon"
  aria-label={`Ações de ${nome}`}
- className="h-7 w-7 shrink-0 rounded-lg text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+ size="sm"
 >
             <MoreVertical className="h-4 w-4" />
           </Button>
@@ -273,11 +273,11 @@ export function TrilhaCard({ trilha, index, animar, inscricoes, onExplorar, onEx
         </div>
 
         <Button
-          variant="outline"
-          size="sm"
-          onClick={onExplorar}
-          className="h-8 shrink-0 gap-1.5 rounded-lg border-border/70 px-3 text-[11.5px] font-medium hover:border-primary/40 hover:bg-primary/5 hover:text-foreground"
-        >
+ variant="outline"
+ size="sm"
+ onClick={onExplorar}
+ size="sm"
+>
           Explorar trilha
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Button>

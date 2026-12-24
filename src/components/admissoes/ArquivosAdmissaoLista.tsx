@@ -220,7 +220,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       <Button
  variant="outline"
  size="sm"
- className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+ size="sm"
  disabled={enviando}
  onClick={() => inputArquivo.current?.click()}
       >
@@ -257,7 +257,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         <Button
  variant="outline"
  size="sm"
- className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+ size="sm"
  onClick={() => void refetch()}
         >
           Tentar de novo
@@ -311,7 +311,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                   <Button
  variant="ghost"
  size="sm"
- className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]"
+ size="sm"
  disabled={abrindoId === arquivo.id}
  onClick={() => void renovarLink(arquivo)}
                   >

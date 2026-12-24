@@ -341,11 +341,11 @@ function LinhaEvento({
         <ResponsavelEvento evento={evento} />
         <div className="flex justify-end">
           <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="h-8 w-[88px] gap-1 border-border/60 bg-secondary/30 px-1.5 text-[9px] font-medium hover:border-primary/40 hover:bg-primary/10 hover:text-primary xl:w-[104px] xl:px-2 xl:text-[10px]"
-            onClick={(clique) => onDetalhe(clique.currentTarget)}
+ type="button"
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={(clique) => onDetalhe(clique.currentTarget)}
             aria-label={`Ver detalhes de ${evento.titulo}`}
           >
             Ver detalhes
@@ -384,11 +384,11 @@ function LinhaEvento({
           </div>
         </div>
         <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="mt-2.5 h-8 w-full gap-1 border-border/60 bg-secondary/30 text-[11px] hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
-          onClick={(clique) => onDetalhe(clique.currentTarget)}
+ type="button"
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={(clique) => onDetalhe(clique.currentTarget)}
         >
           Ver detalhes
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -443,7 +443,7 @@ function PaginacaoAuditoria({
           <Button
  variant="ghost"
  size="icon"
- className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
+ size="sm"
  onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1}
             aria-label="Página anterior"
@@ -477,7 +477,7 @@ function PaginacaoAuditoria({
           <Button
  variant="ghost"
  size="icon"
- className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
+ size="sm"
  onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas}
             aria-label="Próxima página"
@@ -625,7 +625,7 @@ export function AuditoriaTab({
               <Button
  variant="outline"
  size="sm"
- className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
+ size="sm"
  onClick={onTentarNovamente}
 >
                 Tentar novamente
@@ -877,12 +877,12 @@ export function AuditoriaTab({
             </p>
             {onTentarNovamente && (
               <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="mt-1 h-8 text-xs"
-                onClick={onTentarNovamente}
-              >
+ type="button"
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={onTentarNovamente}
+>
                 Tentar novamente
               </Button>
             )}
@@ -892,7 +892,7 @@ export function AuditoriaTab({
             <FileSearch className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
             <p className="text-[13px] font-medium">Nenhum evento encontrado</p>
             <p className="text-[11px] text-muted-foreground">Ajuste os filtros ou selecione outro período.</p>
-            <Button type="button" variant="outline" size="sm" className="mt-1 h-8 text-xs" onClick={limpar}>
+            <Button type="button" variant="outline" size="sm" size="sm" onClick={limpar}>
               Limpar filtros
             </Button>
           </div>

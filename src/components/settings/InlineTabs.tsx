@@ -84,7 +84,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
- className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
+ size="sm"
  onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
@@ -546,11 +546,11 @@ export function AlertasKpiTab() {
                         <ConfirmDialog
                           trigger={
                             <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label="Excluir"
-                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                            >
+ variant="ghost"
+ size="icon"
+ aria-label="Excluir"
+ size="sm"
+>
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }
@@ -623,26 +623,26 @@ export function IntegracoesTab() {
           <CardContent className="space-y-3 pt-0">
             <div className="flex flex-col gap-2">
               <Button
-                variant="outline"
-                size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9 hover:bg-success/5 hover:border-success/30 transition-all"
-                onClick={() => navigate('/colaboradores')}
+ variant="outline"
+ size="sm"
+ size="sm"
+ onClick={() => navigate('/colaboradores')}
               >
                 <Plug className="h-3.5 w-3.5" /> Abrir Colaboradores
               </Button>
               <Button
-                variant="ghost"
-                size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9"
-                onClick={() => navigate('/importacao')}
+ variant="ghost"
+ size="sm"
+ size="sm"
+ onClick={() => navigate('/importacao')}
               >
                 <Settings className="h-3.5 w-3.5" /> Importar Planilha
               </Button>
               <Button
-                variant="ghost"
-                size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9"
-                onClick={() => navigate('/integracoes')}
+ variant="ghost"
+ size="sm"
+ size="sm"
+ onClick={() => navigate('/integracoes')}
               >
                 <Settings className="h-3.5 w-3.5" /> Webhook de Mudanças
               </Button>

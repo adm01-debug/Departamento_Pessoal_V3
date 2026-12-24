@@ -84,24 +84,24 @@ export function EmprestimosTable({
                     <div className="flex justify-end gap-2">
                       {onEditar && (
                         <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label="Corrigir empréstimo"
-                          title={podeEditarEmprestimo(e) ? 'Corrigir empréstimo' : motivoBloqueioEdicaoEmprestimo(e)}
-                          className="h-8 w-8"
-                          disabled={updating || !podeEditarEmprestimo(e)}
-                          onClick={() => onEditar(e)}
+ size="icon"
+ variant="ghost"
+ aria-label="Corrigir empréstimo"
+ title={podeEditarEmprestimo(e) ? 'Corrigir empréstimo' : motivoBloqueioEdicaoEmprestimo(e)}
+ size="icon-sm"
+ disabled={updating || !podeEditarEmprestimo(e)}
+ onClick={() => onEditar(e)}
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
                       )}
                       <Button
-                        size="icon"
-                        variant="ghost"
-                        aria-label="Registrar parcela paga"
-                        title="Registrar parcela paga"
-                        className="h-8 w-8"
-                        disabled={updating || (e.parcelas_pagas || 0) >= e.numero_parcelas}
+ size="icon"
+ variant="ghost"
+ aria-label="Registrar parcela paga"
+ title="Registrar parcela paga"
+ size="icon-sm"
+ disabled={updating || (e.parcelas_pagas || 0)>= e.numero_parcelas}
                         onClick={() => {
                           const pagas = Math.min((e.parcelas_pagas || 0) + 1, e.numero_parcelas);
                           onUpdate({
@@ -116,26 +116,26 @@ export function EmprestimosTable({
                         <PlusCircle className="h-4 w-4" />
                       </Button>
                       <Button
-                        size="icon"
-                        variant="ghost"
-                        aria-label="Quitar"
-                        title="Quitar"
-                        className="h-8 w-8 text-success hover:bg-success/10"
-                        disabled={updating}
-                        onClick={() =>
+ size="icon"
+ variant="ghost"
+ aria-label="Quitar"
+ title="Quitar"
+ size="sm"
+ disabled={updating}
+ onClick={() =>
                           setConfirmacao({ id: e.id, nome: e.colaborador?.nome_completo ?? '', status: 'quitado' })
                         }
                       >
                         <CheckCircle2 className="h-4 w-4" />
                       </Button>
                       <Button
-                        size="icon"
-                        variant="ghost"
-                        aria-label="Cancelar"
-                        title="Cancelar"
-                        className="h-8 w-8 text-destructive hover:bg-destructive/10"
-                        disabled={updating}
-                        onClick={() =>
+ size="icon"
+ variant="ghost"
+ aria-label="Cancelar"
+ title="Cancelar"
+ size="sm"
+ disabled={updating}
+ onClick={() =>
                           setConfirmacao({ id: e.id, nome: e.colaborador?.nome_completo ?? '', status: 'cancelado' })
                         }
                       >

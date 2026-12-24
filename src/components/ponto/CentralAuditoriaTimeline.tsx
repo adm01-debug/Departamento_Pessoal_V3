@@ -212,7 +212,7 @@ export function CentralAuditoriaTimeline({
           <Button
  variant="ghost"
  size="icon"
- className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+ size="sm"
  onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1 || carregando}
             aria-label="Página anterior"
@@ -247,7 +247,7 @@ export function CentralAuditoriaTimeline({
           <Button
  variant="ghost"
  size="icon"
- className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+ size="sm"
  onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas || carregando}
             aria-label="Próxima página"
@@ -382,7 +382,7 @@ function EstadoVazio({ icone: Icone, titulo, descricao, tom = 'muted', acao }: E
       <p className="text-xs font-medium">{titulo}</p>
       <p className="max-w-[300px] text-[11px] leading-snug text-muted-foreground">{descricao}</p>
       {acao && (
-        <Button variant="outline" size="sm" className="mt-1 h-7 text-[11px]" onClick={acao.onClick}>
+        <Button variant="outline" size="sm" size="sm" onClick={acao.onClick}>
           {acao.rotulo}
         </Button>
       )}

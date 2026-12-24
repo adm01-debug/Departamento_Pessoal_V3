@@ -294,7 +294,7 @@ export function CentralAjustesPainel({
         <Button
  variant="ghost"
  size="icon"
- className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
+ size="sm"
  onClick={onFechar}
  aria-label="Fechar detalhes da solicitação"
 >
@@ -458,15 +458,15 @@ export function CentralAjustesPainel({
         {pendente ? (
           <div className="grid grid-cols-2 gap-2">
             <Button
-              className="h-10 gap-1.5 px-2 text-[11.5px] font-semibold hover:bg-primary-glow"
-              onClick={() => onAprovar(solicitacao.id)}
+ size="sm"
+ onClick={() => onAprovar(solicitacao.id)}
               disabled={processando}
             >
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> Aprovar ajuste
             </Button>
             <Button
-              className="h-10 gap-1.5 rounded-lg bg-danger px-2 text-[11.5px] font-semibold text-destructive-foreground hover:bg-danger-hover"
-              onClick={() => onRejeitar(solicitacao.id)}
+ size="sm"
+ onClick={() => onRejeitar(solicitacao.id)}
               disabled={processando}
             >
               <XCircle className="h-3.5 w-3.5 shrink-0" /> Rejeitar solicitação
@@ -481,7 +481,7 @@ export function CentralAjustesPainel({
         <Button
  size="sm"
  variant="ghost"
- className="h-7 w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
+ size="sm"
  onClick={() => onVerCompleto(solicitacao)}
         >
           <FileText className="h-3.5 w-3.5" /> Detalhes completos

@@ -252,11 +252,11 @@ export function PontoEquipeStatusCard({
 
               {onVerEquipe && (
                 <Button
-                  size="sm"
-                  variant="outline"
-                  className="w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
-                  onClick={onVerEquipe}
-                >
+ size="sm"
+ variant="outline"
+ size="sm"
+ onClick={onVerEquipe}
+>
                   Ver equipe completa
                   <ArrowRight className="h-3 w-3" />
                 </Button>

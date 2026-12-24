@@ -43,10 +43,10 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
           </FlowHoverButton>
 
           <Button
-            variant="premium"
-            size="sm"
-            className="h-10 rounded-xl px-5 shadow-glow"
-            onClick={() => window.location.assign('/configuracoes')}
+ variant="premium"
+ size="sm"
+ size="sm"
+ onClick={() => window.location.assign('/configuracoes')}
           >
             Configurações
           </Button>

@@ -507,11 +507,11 @@ function InscricoesErro({ onTentarNovamente }: { onTentarNovamente?: () => void 
       </p>
       {onTentarNovamente && (
         <Button
-          type="button"
-          variant="outline"
-          onClick={onTentarNovamente}
-          className="mt-4 h-9 gap-2 rounded-lg px-3.5 text-[11.5px]"
-        >
+ type="button"
+ variant="outline"
+ onClick={onTentarNovamente}
+ size="sm"
+>
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente
         </Button>
@@ -534,11 +534,11 @@ function InscricoesVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLi
       </p>
       {filtroAtivo && (
         <Button
-          type="button"
-          variant="outline"
-          onClick={onLimpar}
-          className="mt-4 h-9 rounded-lg border-border/60 px-3.5 text-[11.5px]"
-        >
+ type="button"
+ variant="outline"
+ onClick={onLimpar}
+ size="sm"
+>
           Limpar filtros
         </Button>
       )}

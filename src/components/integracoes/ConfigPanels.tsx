@@ -187,12 +187,12 @@ export function CnabConfigPanel() {
                       <TableCell className="text-right">
                         {podeBaixarRemessa ? (
                           <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 rounded-lg"
-                            disabled={remessasSemArquivo.has(r.id)}
-                            title={remessasSemArquivo.has(r.id) ? 'Arquivo de remessa ainda não disponível' : undefined}
-                            onClick={async () => {
+ variant="ghost"
+ size="sm"
+ size="sm"
+ disabled={remessasSemArquivo.has(r.id)}
+ title={remessasSemArquivo.has(r.id) ? 'Arquivo de remessa ainda não disponível' : undefined}
+ onClick={async () => {
                               if (!(await baixarRemessa(empresaId, r)))
                                 setRemessasSemArquivo((prev) => new Set(prev).add(r.id));
                             }}

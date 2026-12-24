@@ -255,11 +255,11 @@ export function NovaTurmaDialog({
             Cancelar
           </Button>
           <Button
-            type="button"
-            onClick={salvar}
-            disabled={!podeSalvar}
-            className="h-9 rounded-lg px-4 text-[11.5px] font-semibold"
-          >
+ type="button"
+ onClick={salvar}
+ disabled={!podeSalvar}
+ size="sm"
+>
             {pendente ? 'Salvando...' : 'Salvar'}
           </Button>
         </div>
