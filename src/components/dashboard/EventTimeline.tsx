@@ -170,9 +170,7 @@ onClick={() => setFilterType(t)}
 variant="ghost"
 size="icon"
 aria-label="Ordenar"
-className="h-6 w-6 shrink-0"
-onClick={() => setSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
->
+className=" w-6 shrink-0" onClick={() => setSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))}>
 <ArrowUpDown className="h-3 w-3" />
 </Button>
 </div>

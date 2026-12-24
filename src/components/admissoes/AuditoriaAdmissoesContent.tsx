@@ -369,8 +369,7 @@ size="icon"
 aria-label={label}
 disabled={disabled}
 onClick={onClick}
-className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
->
+className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground">
 <Icon className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -1080,8 +1079,7 @@ onClick={abrirDetalhe}
 variant="ghost"
 size="icon"
 aria-label="Mais ações"
-className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
->
+className=" w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary">
 <MoreVertical className="h-3.5 w-3.5" />
 </Button>
 </DropdownMenuTrigger>
@@ -1160,9 +1158,7 @@ Exibindo <span className="font-medium tabular-nums text-foreground">{lista.lengt
 <Button
 variant="ghost"
 size="sm"
-className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
-onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
->
+className=" gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground" onClick={() => navigate(ROTA_LOGS_GLOBAIS)}>
 <ExternalLink className="h-3 w-3" /> Ver logs globais
 </Button>
 </div>

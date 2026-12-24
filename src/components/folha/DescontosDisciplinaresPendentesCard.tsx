@@ -164,12 +164,7 @@ aplicável(is) · {resumo.bloqueadas} bloqueada(s).
 <Button
 size="sm"
 variant="outline"
-className="h-7 rounded-lg text-xs"
-disabled={aplicar.isPending}
-onClick={() =>
-aplicar.mutate({ holeriteId: p.holeriteId as string, colaboradorId: p.colaboradorId })
-}
->
+className=" rounded-lg text-xs" disabled={aplicar.isPending} onClick={() => aplicar.mutate({ holeriteId: p.holeriteId as string, colaboradorId: p.colaboradorId }) }>
 {aplicar.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
 Aplicar no holerite
 </Button>

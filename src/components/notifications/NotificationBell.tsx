@@ -30,7 +30,7 @@ aria-label={naoLidas > 0 ? `Notificações (${naoLidas} não lidas)` : 'Notifica
 <div className="flex items-center justify-between p-3 border-b border-border/20">
 <span className="font-display font-semibold text-sm">Notificações</span>
 {naoLidas > 0 && (
-<Button variant="ghost" size="sm" className="text-xs h-7 rounded-lg font-body" onClick={() => marcarTodasComoLidas()}>
+<Button variant="ghost" size="sm" className="text-xs rounded-lg font-body" onClick={() => marcarTodasComoLidas()}>
 <CheckCheck className="h-3.5 w-3.5 mr-1" />Marcar lidas
 </Button>
 )}

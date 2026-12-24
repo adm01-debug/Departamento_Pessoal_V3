@@ -848,9 +848,7 @@ ehHoje && 'ring-1 ring-primary font-semibold'
 variant="outline"
 size="icon"
 aria-label="Mês anterior"
-className="h-6 w-6 rounded-full"
-onClick={() => setMesAtual((m) => subMonths(m, 1))}
->
+className=" w-6 rounded-full" onClick={() => setMesAtual((m) => subMonths(m, 1))}>
 <ChevronLeft className="h-3 w-3" />
 </Button>
 <span className="text-[11px] font-medium min-w-[80px] text-center">
@@ -860,9 +858,7 @@ onClick={() => setMesAtual((m) => subMonths(m, 1))}
 variant="outline"
 size="icon"
 aria-label="Próximo mês"
-className="h-6 w-6 rounded-full"
-onClick={() => setMesAtual((m) => addMonths(m, 1))}
->
+className=" w-6 rounded-full" onClick={() => setMesAtual((m) => addMonths(m, 1))}>
 <ChevronRight className="h-3 w-3" />
 </Button>
 </div>

@@ -318,10 +318,7 @@ className="flex items-center gap-2 bg-primary/10 px-3 py-1 rounded-lg border bor
 <Button
 variant="ghost"
 size="sm"
-className="h-7 px-2 text-[10px] text-primary hover:bg-primary/20"
-disabled={aprovarLote.isPending}
-onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
->
+className=" px-2 text-[10px] text-primary hover:bg-primary/20" disabled={aprovarLote.isPending} onClick={() => aprovarLote.mutate(selecionadosVisiveis)}>
 {aprovarLote.isPending ? 'Aprovando...' : 'Aprovar Lote'}
 </Button>
 </motion.div>
@@ -504,11 +501,7 @@ variant="outline"
 variant="ghost"
 size="icon"
 aria-label="Histórico"
-className="h-7 w-7 rounded-lg hover:bg-info/10 text-info"
-onClick={() =>
-setHistorico({ id: r.id, nome: r.colaborador?.nome_completo || '—' })
-}
->
+className=" w-7 rounded-lg hover:bg-info/10 text-info" onClick={() => setHistorico({ id: r.id, nome: r.colaborador?.nome_completo || '—' }) }>
 <History className="h-4 w-4" />
 </Button>
 )}

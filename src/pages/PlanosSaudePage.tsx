@@ -140,7 +140,7 @@ Incluir
 </Badge>
 <ConfirmDialog
 trigger={
-<Button variant="ghost" size="icon" aria-label="Excluir" className="h-6 w-6">
+<Button variant="ghost" size="icon" aria-label="Excluir" className=" w-6">
 <Trash2 className="h-3 w-3 text-destructive" />
 </Button>
 }

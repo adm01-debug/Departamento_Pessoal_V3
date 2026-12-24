@@ -419,11 +419,7 @@ className="h-7 w-[58px] rounded-lg border-border/40 bg-background text-[10px]"
 <Button
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
-onClick={() => onPagina(paginaAtual - 1)}
-disabled={paginaAtual <= 1}
-aria-label="Página anterior"
->
+className=" w-7 rounded-lg text-muted-foreground hover:bg-accent" onClick={() => onPagina(paginaAtual - 1)} disabled={paginaAtual <= 1} aria-label="Página anterior">
 <ChevronLeft className="h-3.5 w-3.5" />
 </Button>
 {janelaPaginacao(paginaAtual, totalPaginas).map((item, indice) =>
@@ -436,16 +432,7 @@ item === '…' ? (
 key={item}
 variant={item === paginaAtual ? 'default' : 'ghost'}
 size="icon"
-className={cn(
-'h-7 w-7 rounded-lg text-[10px] tabular-nums',
-item === paginaAtual
-? 'bg-primary text-primary-foreground hover:bg-primary/90'
-: 'text-muted-foreground hover:bg-accent'
-)}
-onClick={() => onPagina(item)}
-aria-label={`Página ${item}`}
-aria-current={item === paginaAtual ? 'page' : undefined}
->
+className={cn( ' w-7 rounded-lg text-[10px] tabular-nums', item === paginaAtual ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'text-muted-foreground hover:bg-accent' )} onClick={() => onPagina(item)} aria-label={`Página ${item}`} aria-current={item === paginaAtual ? 'page' : undefined}>
 {item}
 </Button>
 )
@@ -453,11 +440,7 @@ aria-current={item === paginaAtual ? 'page' : undefined}
 <Button
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
-onClick={() => onPagina(paginaAtual + 1)}
-disabled={paginaAtual >= totalPaginas}
-aria-label="Próxima página"
->
+className=" w-7 rounded-lg text-muted-foreground hover:bg-accent" onClick={() => onPagina(paginaAtual + 1)} disabled={paginaAtual >= totalPaginas} aria-label="Próxima página">
 <ChevronRight className="h-3.5 w-3.5" />
 </Button>
 </nav>
@@ -597,9 +580,7 @@ Não foi possível carregar a auditoria agora.
 <Button
 variant="outline"
 size="sm"
-className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
-onClick={onTentarNovamente}
->
+className=" border-warning/40 bg-transparent text-[10px] text-warning" onClick={onTentarNovamente}>
 Tentar novamente
 </Button>
 )}

@@ -100,10 +100,7 @@ return (
 <Button
 variant="ghost"
 size="icon"
-className="h-7 w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100"
-disabled={enviando}
-aria-label={`Mais ações de ${item.nome}`}
->
+className=" w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100" disabled={enviando} aria-label={`Mais ações de ${item.nome}`}>
 {enviando ? <Spinner size="sm" /> : <MoreVertical className="h-4 w-4" />}
 </Button>
 </DropdownMenuTrigger>

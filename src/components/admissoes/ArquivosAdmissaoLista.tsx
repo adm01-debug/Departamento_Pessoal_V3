@@ -208,10 +208,7 @@ if (file) void enviarArquivo(file);
 <Button
 variant="outline"
 size="sm"
-className="h-7 gap-1 rounded-lg px-2 text-[11px]"
-disabled={enviando}
-onClick={() => inputArquivo.current?.click()}
->
+className=" gap-1 rounded-lg px-2 text-[11px]" disabled={enviando} onClick={() => inputArquivo.current?.click()}>
 {enviando ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
 Anexar do RH
 </Button>
@@ -242,9 +239,7 @@ return (
 <Button
 variant="outline"
 size="sm"
-className="h-7 gap-1 rounded-lg px-2 text-[11px]"
-onClick={() => void refetch()}
->
+className=" gap-1 rounded-lg px-2 text-[11px]" onClick={() => void refetch()}>
 Tentar de novo
 </Button>
 </div>
@@ -294,10 +289,7 @@ Abrir arquivo
 <Button
 variant="ghost"
 size="sm"
-className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]"
-disabled={abrindoId === arquivo.id}
-onClick={() => void renovarLink(arquivo)}
->
+className=" shrink-0 gap-1 rounded-lg px-2 text-[11px]" disabled={abrindoId === arquivo.id} onClick={() => void renovarLink(arquivo)}>
 {abrindoId === arquivo.id ? (
 <Loader2 className="h-3 w-3 animate-spin" />
 ) : (
@@ -310,10 +302,7 @@ Novo link
 <Button
 variant="ghost"
 size="sm"
-className={cn('h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
-disabled={abrindoId === arquivo.id}
-onClick={() => void abrir(arquivo)}
->
+className={cn(' shrink-0 gap-1 rounded-lg px-2 text-[11px]')} disabled={abrindoId === arquivo.id} onClick={() => void abrir(arquivo)}>
 {abrindoId === arquivo.id ? (
 <Loader2 className="h-3 w-3 animate-spin" />
 ) : (

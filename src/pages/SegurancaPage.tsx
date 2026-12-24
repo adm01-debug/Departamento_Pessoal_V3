@@ -235,9 +235,7 @@ className={`mt-1 p-1.5 rounded-full ${alert.severity === 'high' ? 'bg-destructiv
 <Button
 variant="ghost"
 size="sm"
-className="h-7 text-xs rounded-lg"
-onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
->
+className=" text-xs rounded-lg" onClick={() => resolveAlertMutation.mutate({ id: alert.id })}>
 Resolver
 </Button>
 )}

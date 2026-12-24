@@ -136,9 +136,7 @@ return (
 <Button
 variant="ghost"
 size="sm"
-className="h-7 gap-1 px-2 text-[10px]"
-onClick={() => onTrocarTurno(escala)}
->
+className=" gap-1 px-2 text-[10px]" onClick={() => onTrocarTurno(escala)}>
 <ArrowLeftRight className="h-3 w-3" aria-hidden />
 Trocar turno
 </Button>
@@ -148,18 +146,13 @@ Trocar turno
 <Button
 variant="ghost"
 size="sm"
-className="h-7 px-2 text-[10px] text-muted-foreground"
-onClick={() => setConfirmando(null)}
->
+className=" px-2 text-[10px] text-muted-foreground" onClick={() => setConfirmando(null)}>
 Cancelar
 </Button>
 <Button
 variant="outline"
 size="sm"
-className="h-7 gap-1 border-danger/45 bg-danger/10 px-2 text-[10px] text-danger hover:bg-danger/20"
-onClick={() => onExcluir(escala.id)}
-disabled={excluindo}
->
+className=" gap-1 border-danger/45 bg-danger/10 px-2 text-[10px] text-danger hover:bg-danger/20" onClick={() => onExcluir(escala.id)} disabled={excluindo}>
 <Trash2 className="h-3 w-3" aria-hidden />
 {excluindo ? 'Excluindo…' : 'Excluir'}
 </Button>
@@ -168,9 +161,7 @@ disabled={excluindo}
 <Button
 variant="ghost"
 size="sm"
-className="h-7 gap-1 px-2 text-[10px] text-danger hover:bg-danger/10 hover:text-danger"
-onClick={() => setConfirmando(escala.id)}
->
+className=" gap-1 px-2 text-[10px] text-danger hover:bg-danger/10 hover:text-danger" onClick={() => setConfirmando(escala.id)}>
 <Trash2 className="h-3 w-3" aria-hidden />
 Excluir
 </Button>

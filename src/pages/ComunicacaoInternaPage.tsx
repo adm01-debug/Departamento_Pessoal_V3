@@ -227,9 +227,7 @@ Ativo
 <Button
 variant="ghost"
 size="sm"
-className="h-6 text-[11px] rounded-lg text-primary"
-onClick={() => marcarLido.mutate(c.id)}
->
+className=" text-[11px] rounded-lg text-primary" onClick={() => marcarLido.mutate(c.id)}>
 <Eye className="h-3 w-3 mr-1" />
 Marcar como lido
 </Button>

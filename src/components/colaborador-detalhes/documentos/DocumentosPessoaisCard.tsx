@@ -184,7 +184,7 @@ Documentos oficiais do colaborador, com status de validade e informações princ
 </p>
 </div>
 </div>
-<Button size="sm" className="h-7 px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
+<Button size="sm" className=" px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
 <Plus className="mr-1 h-3 w-3" />
 Adicionar
 </Button>
@@ -321,16 +321,13 @@ Salvar
 <Button
 variant="ghost"
 size="icon"
-className="h-6 w-6"
-aria-label="Abrir em nova aba"
-onClick={() => handleAbrir(d)}
->
+className=" w-6" aria-label="Abrir em nova aba" onClick={() => handleAbrir(d)}>
 <ExternalLink className="h-3.5 w-3.5 text-info" />
 </Button>
 )}
 <ConfirmDialog
 trigger={
-<Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Excluir">
+<Button variant="ghost" size="icon" className=" w-6" aria-label="Excluir">
 <Trash2 className="h-3.5 w-3.5 text-destructive" />
 </Button>
 }

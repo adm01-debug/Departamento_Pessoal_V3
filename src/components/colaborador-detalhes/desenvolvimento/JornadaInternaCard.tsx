@@ -51,10 +51,7 @@ return (
 <Button
 variant="ghost"
 size="icon"
-className="h-6 w-6 rounded-lg"
-aria-label="Editar período de experiência"
-onClick={onEditar}
->
+className=" w-6 rounded-lg" aria-label="Editar período de experiência" onClick={onEditar}>
 <Edit2 className="h-3 w-3" />
 </Button>
 )}

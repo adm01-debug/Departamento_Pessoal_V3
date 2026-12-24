@@ -298,10 +298,7 @@ inc.tipo === 'fatigue_risk'
 <Button
 size="sm"
 variant="secondary"
-className="h-7 text-[9px] px-2 gap-1 rounded-lg"
-disabled={busyId === inc.id}
-onClick={() => cobrarJustificativa(inc)}
->
+className=" text-[9px] px-2 gap-1 rounded-lg" disabled={busyId === inc.id} onClick={() => cobrarJustificativa(inc)}>
 <MessageSquare className="h-3 w-3" /> Cobrar Justificativa
 </Button>
 )}
@@ -309,10 +306,7 @@ onClick={() => cobrarJustificativa(inc)}
 <Button
 size="sm"
 variant="outline"
-className="h-7 text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground"
-disabled={busyId === inc.id}
-onClick={() => aprovarExcecao(inc)}
->
+className=" text-[9px] px-2 gap-1 rounded-lg bg-warning/5 border-warning/20 text-warning-foreground" disabled={busyId === inc.id} onClick={() => aprovarExcecao(inc)}>
 <CheckCircle className="h-3 w-3" /> Aprovar Exceção
 </Button>
 )}
@@ -322,9 +316,7 @@ variant="ghost"
 size="icon"
 aria-label="Ocultar"
 title="Ocultar desta lista (não grava nada)"
-className="h-7 w-7 rounded-lg hover:bg-muted"
-onClick={() => handleOcultar(inc.id)}
->
+className=" w-7 rounded-lg hover:bg-muted" onClick={() => handleOcultar(inc.id)}>
 <EyeOff className="h-3 w-3" />
 </Button>
 </div>
@@ -342,9 +334,7 @@ className="flex flex-col items-center justify-center p-4 rounded-xl border borde
 <Button
 variant="link"
 size="sm"
-className="h-6 text-[10px] p-0 hovre:no-underline"
-onClick={() => setShowAll(true)}
->
+className=" text-[10px] p-0 hovre:no-underline" onClick={() => setShowAll(true)}>
 Ver lista completa
 </Button>
 </motion.div>

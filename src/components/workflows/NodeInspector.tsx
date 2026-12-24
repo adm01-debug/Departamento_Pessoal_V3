@@ -20,9 +20,7 @@ aria-label="Fechar painel de propriedades"
 title="Fechar painel de propriedades"
 variant="ghost"
 size="sm"
-className="h-6 w-6 p-0 rounded-lg"
-onClick={onClose}
->
+className=" w-6 p-0 rounded-lg" onClick={onClose}>
 <X className="h-3 w-3" />
 </Button>
 </div>
@@ -208,9 +206,7 @@ Conecte as saídas do gateway a diferentes alvos. Cada conexão representa uma c
 <Button
 variant="destructive"
 size="sm"
-className="w-full h-7 rounded-lg text-xs font-body"
-onClick={() => onDelete(selectedNode.id)}
->
+className="w-full rounded-lg text-xs font-body" onClick={() => onDelete(selectedNode.id)}>
 <Trash2 className="h-3 w-3 mr-1" />
 Remover Nó
 </Button>

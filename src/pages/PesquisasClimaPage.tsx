@@ -568,8 +568,7 @@ descrição, período, identificação, adesão e as ações; o ÚLTIMO slot
 variant="outline"
 size="sm"
 onClick={limparFiltros}
-className="mt-1 h-7 rounded-lg text-[11px]"
->
+className="mt-1 rounded-lg text-[11px]">
 Limpar filtros
 </Button>
 )}
@@ -723,10 +722,7 @@ trigger={
 <Button
 variant="ghost"
 size="icon"
-className="h-7 w-7 shrink-0"
-aria-label={`Remover pergunta ${indice + 1}`}
-disabled={removerPergunta.isPending}
->
+className=" w-7 shrink-0" aria-label={`Remover pergunta ${indice + 1}`} disabled={removerPergunta.isPending}>
 <X className="h-3.5 w-3.5" />
 </Button>
 }

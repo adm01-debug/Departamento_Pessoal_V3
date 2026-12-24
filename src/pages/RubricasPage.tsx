@@ -482,9 +482,7 @@ size="sm"
 variant="ghost"
 aria-label={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
 title={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
-className="h-7 w-7 p-0 rounded-lg"
-onClick={() => openEdit(r)}
->
+className=" w-7 p-0 rounded-lg" onClick={() => openEdit(r)}>
 <Edit2 className="h-3 w-3" aria-hidden="true" />
 </Button>
 <ConfirmDialog
@@ -494,8 +492,7 @@ size="sm"
 variant="ghost"
 aria-label={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
 title={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
-className="h-7 w-7 p-0 rounded-lg text-destructive"
->
+className=" w-7 p-0 rounded-lg text-destructive">
 <Trash2 className="h-3 w-3" aria-hidden="true" />
 </Button>
 }

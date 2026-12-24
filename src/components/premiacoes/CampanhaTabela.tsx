@@ -412,8 +412,7 @@ className={cn('h-9 gap-1 whitespace-nowrap rounded-xl px-1 text-[10px] font-medi
 variant="ghost"
 size="icon"
 aria-label={`Mais ações de ${campanha.nome}`}
-className="h-6 w-6 text-muted-foreground hover:bg-accent hover:text-foreground"
->
+className=" w-6 text-muted-foreground hover:bg-accent hover:text-foreground">
 <MoreVertical className="h-3.5 w-3.5" />
 </Button>
 </DropdownMenuTrigger>

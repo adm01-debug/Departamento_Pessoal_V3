@@ -170,11 +170,7 @@ integracoes.erros.length > 0 && isRHOrAdmin ? (
 <Button
 size="sm"
 variant="outline"
-className="mt-1 h-7 rounded-lg text-xs"
-disabled={!decisaoFolha.permitido || integrarFolha.isPending}
-title={decisaoFolha.motivo}
-onClick={() => integrarFolha.mutate()}
->
+className="mt-1 rounded-lg text-xs" disabled={!decisaoFolha.permitido || integrarFolha.isPending} title={decisaoFolha.motivo} onClick={() => integrarFolha.mutate()}>
 {integrarFolha.isPending ? (
 <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
 ) : (
@@ -190,11 +186,7 @@ const botaoESocial = isRHOrAdmin ? (
 <Button
 size="sm"
 variant="outline"
-className="mt-1 h-7 rounded-lg text-xs"
-disabled={!decisaoESocial.permitido || enfileirar.isPending}
-title={decisaoESocial.motivo}
-onClick={() => enfileirar.mutate()}
->
+className="mt-1 rounded-lg text-xs" disabled={!decisaoESocial.permitido || enfileirar.isPending} title={decisaoESocial.motivo} onClick={() => enfileirar.mutate()}>
 {enfileirar.isPending ? (
 <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
 ) : estadoEvento === 'erro' ? (
@@ -213,12 +205,7 @@ return (
 <Button
 size="sm"
 variant="ghost"
-className="h-7 rounded-lg text-xs"
-onClick={() => {
-void qc.invalidateQueries({ queryKey: chaveIntegracao(medida.id) });
-void qc.invalidateQueries({ queryKey: chaveEventoESocial(medida.id, empresaId) });
-}}
->
+className=" rounded-lg text-xs" onClick={() => { void qc.invalidateQueries({ queryKey: chaveIntegracao(medida.id) }); void qc.invalidateQueries({ queryKey: chaveEventoESocial(medida.id, empresaId) }); }}>
 <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
 Atualizar
 </Button>

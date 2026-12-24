@@ -107,49 +107,19 @@ onClick={() => onApplyFilter(filtro.filters)}
 <Button
 variant="ghost"
 size="icon"
-className="h-6 w-6"
-disabled={isAtualizando}
-onClick={(e) => {
-e.stopPropagation();
-/* Estrela liga E desliga: sem o desligar, um padrão posto
-por engano só sairia promovendo outro filtro. */
-if (filtro.is_default) limparPadrao(filtro.id);
-else definirPadrao(filtro.id);
-}}
-title={filtro.is_default ? 'Deixar de ser o padrão' : 'Definir como padrão'}
-aria-label={
-filtro.is_default
-? `Deixar de ser o padrão: ${filtro.name}`
-: `Definir como padrão: ${filtro.name}`
-}
->
+className=" w-6" disabled={isAtualizando} onClick={(e) => { e.stopPropagation(); /* Estrela liga E desliga: sem o desligar, um padrão posto por engano só sairia promovendo outro filtro. */ if (filtro.is_default) limparPadrao(filtro.id); else definirPadrao(filtro.id); }} title={filtro.is_default ? 'Deixar de ser o padrão' : 'Definir como padrão'} aria-label={ filtro.is_default ? `Deixar de ser o padrão: ${filtro.name}` : `Definir como padrão: ${filtro.name}` }>
 <Star className={cn('h-3 w-3', filtro.is_default && 'fill-yellow-500 text-yellow-500')} />
 </Button>
 <Button
 variant="ghost"
 size="icon"
-className="h-6 w-6"
-disabled={!temFiltroAtivo || isAtualizando}
-onClick={(e) => {
-e.stopPropagation();
-sobrescreverFiltro({ id: filtro.id, filters: currentFilters });
-}}
-title="Sobrescrever com os filtros atuais"
-aria-label={`Sobrescrever com os filtros atuais: ${filtro.name}`}
->
+className=" w-6" disabled={!temFiltroAtivo || isAtualizando} onClick={(e) => { e.stopPropagation(); sobrescreverFiltro({ id: filtro.id, filters: currentFilters }); }} title="Sobrescrever com os filtros atuais" aria-label={`Sobrescrever com os filtros atuais: ${filtro.name}`}>
 <Save className="h-3 w-3" />
 </Button>
 <Button
 variant="ghost"
 size="icon"
-className="h-6 w-6 text-destructive hover:text-destructive"
-onClick={(e) => {
-e.stopPropagation();
-excluirFiltro(filtro.id);
-}}
-title="Remover filtro"
-aria-label={`Remover filtro: ${filtro.name}`}
->
+className=" w-6 text-destructive hover:text-destructive" onClick={(e) => { e.stopPropagation(); excluirFiltro(filtro.id); }} title="Remover filtro" aria-label={`Remover filtro: ${filtro.name}`}>
 <Trash2 className="h-3 w-3" />
 </Button>
 </div>

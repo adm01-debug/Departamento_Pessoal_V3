@@ -253,8 +253,7 @@ className="h-[34px] min-w-0 flex-1 gap-1.5 rounded-lg border-[hsl(var(--info)/0.
 variant="ghost"
 size="icon"
 aria-label={`Ações da turma ${turma.cursoNome}`}
-className="h-[34px] w-[34px] shrink-0 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
->
+className=" w-[34px] shrink-0 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground">
 <MoreVertical className="h-4 w-4" />
 </Button>
 </DropdownMenuTrigger>

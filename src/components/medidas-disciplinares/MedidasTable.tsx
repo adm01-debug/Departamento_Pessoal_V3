@@ -191,9 +191,7 @@ className="border-b border-border/20 hover:bg-accent/20 transition-colors"
 <Button
 size="sm"
 variant="outline"
-className="h-6 text-[10px] rounded-lg"
-onClick={() => onMarcarCiencia(m.id)}
->
+className=" text-[10px] rounded-lg" onClick={() => onMarcarCiencia(m.id)}>
 Registrar
 </Button>
 )}
@@ -216,9 +214,7 @@ aria-label="Ver documento da medida"
 title="Ver documento da medida"
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-asChild
->
+className=" w-7 rounded-lg" asChild>
 <a href={safeHref(m.documento_url)} target="_blank" rel="noopener noreferrer">
 <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
 </a>
@@ -233,10 +229,7 @@ asChild
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onAbrirDocumento(m.pdf_url as string)}
-aria-label="Abrir documento gerado"
->
+className=" w-7 rounded-lg" onClick={() => onAbrirDocumento(m.pdf_url as string)} aria-label="Abrir documento gerado">
 <FileText className="h-3.5 w-3.5 text-primary" />
 </Button>
 </TooltipTrigger>
@@ -253,11 +246,7 @@ aria-label="Abrir documento gerado"
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onGerarPDF(m.id)}
-disabled={gerandoPDFId === m.id}
-aria-label="Gerar documento PDF"
->
+className=" w-7 rounded-lg" onClick={() => onGerarPDF(m.id)} disabled={gerandoPDFId === m.id} aria-label="Gerar documento PDF">
 {gerandoPDFId === m.id ? (
 <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
 ) : (
@@ -276,10 +265,7 @@ aria-label="Gerar documento PDF"
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onGerarLinkCiencia(m)}
-aria-label="Gerar link de ciência"
->
+className=" w-7 rounded-lg" onClick={() => onGerarLinkCiencia(m)} aria-label="Gerar link de ciência">
 <Link2 className="h-3.5 w-3.5 text-muted-foreground" />
 </Button>
 </TooltipTrigger>
@@ -292,10 +278,7 @@ aria-label="Gerar link de ciência"
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onAbrirContestacao(m)}
-aria-label="Contestação"
->
+className=" w-7 rounded-lg" onClick={() => onAbrirContestacao(m)} aria-label="Contestação">
 <MessageSquareWarning
 className={`h-3.5 w-3.5 ${m.status_workflow === 'contestada' ? 'text-warning' : 'text-muted-foreground'}`}
 />
@@ -314,10 +297,7 @@ className={`h-3.5 w-3.5 ${m.status_workflow === 'contestada' ? 'text-warning' : 
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onAbrirIntegracoes(m)}
-aria-label="Integrações da medida"
->
+className=" w-7 rounded-lg" onClick={() => onAbrirIntegracoes(m)} aria-label="Integrações da medida">
 <Workflow className="h-3.5 w-3.5 text-muted-foreground" />
 </Button>
 </TooltipTrigger>
@@ -330,11 +310,7 @@ aria-label="Integrações da medida"
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onEditar(m)}
-disabled={!podeEditarMedida(m)}
-aria-label="Corrigir"
->
+className=" w-7 rounded-lg" onClick={() => onEditar(m)} disabled={!podeEditarMedida(m)} aria-label="Corrigir">
 <Pencil className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -346,10 +322,7 @@ aria-label="Corrigir"
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onExcluir(m.id)}
-aria-label="Excluir"
->
+className=" w-7 rounded-lg" onClick={() => onExcluir(m.id)} aria-label="Excluir">
 <Trash2 className="h-3.5 w-3.5 text-destructive" />
 </Button>
 </TooltipTrigger>
@@ -405,9 +378,7 @@ Recusou
 <Button
 size="sm"
 variant="outline"
-className="h-6 text-[10px] rounded-lg"
-onClick={() => onMarcarCiencia(m.id)}
->
+className=" text-[10px] rounded-lg" onClick={() => onMarcarCiencia(m.id)}>
 Ciência
 </Button>
 )}
@@ -415,21 +386,14 @@ Ciência
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onEditar(m)}
-disabled={!podeEditarMedida(m)}
-aria-label="Corrigir"
->
+className=" w-7 rounded-lg" onClick={() => onEditar(m)} disabled={!podeEditarMedida(m)} aria-label="Corrigir">
 <Pencil className="h-3.5 w-3.5" />
 </Button>
 )}
 <Button
 size="icon"
 variant="ghost"
-className="h-7 w-7 rounded-lg"
-onClick={() => onExcluir(m.id)}
-aria-label="Excluir"
->
+className=" w-7 rounded-lg" onClick={() => onExcluir(m.id)} aria-label="Excluir">
 <Trash2 className="h-3.5 w-3.5 text-destructive" />
 </Button>
 </div>

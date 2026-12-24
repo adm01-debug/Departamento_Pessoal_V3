@@ -81,9 +81,7 @@ Obrigatório
 variant="ghost"
 size="icon"
 aria-label="Aprovar"
-className="w-7 h-7 rounded-lg text-success hover:bg-success/10"
-onClick={() => onValidate?.(doc.tipo || doc.id, 'validado')}
->
+className="w-7 rounded-lg text-success hover:bg-success/10" onClick={() => onValidate?.(doc.tipo || doc.id, 'validado')}>
 <CheckCircle2 className="w-4 h-4" />
 </Button>
 </TooltipTrigger>
@@ -97,9 +95,7 @@ onClick={() => onValidate?.(doc.tipo || doc.id, 'validado')}
 variant="ghost"
 size="icon"
 aria-label="Rejeitar"
-className="w-7 h-7 rounded-lg text-destructive hover:bg-destructive/10"
-onClick={() => onValidate?.(doc.tipo || doc.id, 'rejeitado')}
->
+className="w-7 rounded-lg text-destructive hover:bg-destructive/10" onClick={() => onValidate?.(doc.tipo || doc.id, 'rejeitado')}>
 <XCircle className="w-4 h-4" />
 </Button>
 </TooltipTrigger>

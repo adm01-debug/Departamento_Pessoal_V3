@@ -76,10 +76,7 @@ className="border border-border/30 rounded-2xl shadow-elevated shrink-0 h-[190px
 <Button
 size="icon"
 variant="outline"
-className="h-7 w-7"
-aria-label="Nova anotação"
-onClick={() => setFormOpen(true)}
->
+className=" w-7" aria-label="Nova anotação" onClick={() => setFormOpen(true)}>
 <Plus className="h-3.5 w-3.5" />
 </Button>
 <button

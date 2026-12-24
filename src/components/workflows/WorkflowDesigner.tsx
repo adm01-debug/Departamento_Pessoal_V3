@@ -362,9 +362,7 @@ variant="ghost"
 size="sm"
 aria-label="Afastar (diminuir zoom)"
 title="Afastar (diminuir zoom)"
-className="h-7 flex-1 rounded-lg"
-onClick={zoomOut}
->
+className=" flex-1 rounded-lg" onClick={zoomOut}>
 <ZoomOut className="h-3 w-3" aria-hidden="true" />
 </Button>
 <span className="text-xs font-mono text-muted-foreground w-10 text-center">{Math.round(zoom * 100)}%</span>
@@ -373,24 +371,14 @@ variant="ghost"
 size="sm"
 aria-label="Aproximar (aumentar zoom)"
 title="Aproximar (aumentar zoom)"
-className="h-7 flex-1 rounded-lg"
-onClick={zoomIn}
->
+className=" flex-1 rounded-lg" onClick={zoomIn}>
 <ZoomIn className="h-3 w-3" aria-hidden="true" />
 </Button>
 </div>
 <Button
 variant="ghost"
 size="sm"
-className="w-full h-7 rounded-lg text-xs text-destructive"
-onClick={() => {
-setNodes([]);
-setConnections([]);
-setPendingFrom(null);
-setSelectedId(null);
-setValidationErrors(new Set());
-}}
->
+className="w-full rounded-lg text-xs text-destructive" onClick={() => { setNodes([]); setConnections([]); setPendingFrom(null); setSelectedId(null); setValidationErrors(new Set()); }}>
 <Trash2 className="h-3 w-3 mr-1" />
 Limpar
 </Button>

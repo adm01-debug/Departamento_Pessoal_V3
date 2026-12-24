@@ -125,8 +125,7 @@ variant="ghost"
 size="icon"
 aria-label="Fechar"
 onClick={close}
-className="h-7 w-7 rounded-lg"
->
+className=" w-7 rounded-lg">
 <X className="h-3.5 w-3.5" />
 </Button>
 </div>

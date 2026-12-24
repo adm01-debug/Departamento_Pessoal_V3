@@ -390,8 +390,7 @@ Notificações
 variant="ghost"
 size="sm"
 onClick={markAllRead}
-className="text-[10px] h-7 px-2 text-primary hover:bg-primary/5"
->
+className="text-[10px] px-2 text-primary hover:bg-primary/5">
 Lidas
 </Button>
 )}

@@ -264,9 +264,7 @@ else await excluir.mutateAsync(b.id);
 <Button
 variant="ghost"
 size="sm"
-className="text-[10px] h-7 gap-1"
-onClick={() => navigate('/auditoria')}
->
+className="text-[10px] gap-1" onClick={() => navigate('/auditoria')}>
 Auditoria Global <ArrowRight className="h-3 w-3" />
 </Button>
 </CardTitle>

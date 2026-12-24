@@ -127,51 +127,25 @@ variant={t.dias_para_expirar <= 1 ? 'destructive' : t.dias_para_expirar <= 3 ? '
 <Button
 size="sm"
 variant="ghost"
-className="h-7 gap-1 px-2 text-xs"
-onClick={() => setTimelineTokenId(t.id)}
-title="Ver trilha de auditoria"
->
+className=" gap-1 px-2 text-xs" onClick={() => setTimelineTokenId(t.id)} title="Ver trilha de auditoria">
 <History className="h-3 w-3" /> Histórico
 </Button>
 <Button
 size="sm"
 variant="outline"
-className="h-7 gap-1 px-2 text-xs"
-disabled={reenviar.isPending}
-onClick={() => reenviar.mutate({ contratoId: t.contrato_id, tokenIdAntigo: t.id })}
-title="Revoga o link atual e gera um novo"
->
+className=" gap-1 px-2 text-xs" disabled={reenviar.isPending} onClick={() => reenviar.mutate({ contratoId: t.contrato_id, tokenIdAntigo: t.id })} title="Revoga o link atual e gera um novo">
 <RefreshCw className="h-3 w-3" /> Reenviar
 </Button>
 <Button
 size="sm"
 variant="outline"
-className="h-7 gap-1 px-2 text-xs"
-disabled={estender.isPending}
-onClick={() => {
-const raw = window.prompt('Estender prazo em quantos dias? (1 a 30)', '7');
-if (raw === null) return;
-const dias = Number.parseInt(raw, 10);
-if (!Number.isFinite(dias) || dias < 1 || dias > 30) {
-return;
-}
-estender.mutate({ tokenId: t.id, dias });
-}}
-title="Estende a validade do link atual"
->
+className=" gap-1 px-2 text-xs" disabled={estender.isPending} onClick={() => { const raw = window.prompt('Estender prazo em quantos dias? (1 a 30)', '7'); if (raw === null) return; const dias = Number.parseInt(raw, 10); if (!Number.isFinite(dias) || dias < 1 || dias > 30) { return; } estender.mutate({ tokenId: t.id, dias }); }} title="Estende a validade do link atual">
 <CalendarPlus className="h-3 w-3" /> Estender
 </Button>
 <Button
 size="sm"
 variant="ghost"
-className="h-7 gap-1 px-2 text-xs text-destructive hover:text-destructive"
-disabled={revogar.isPending}
-onClick={() => {
-const motivo = window.prompt('Motivo da revogação (opcional):') ?? undefined;
-if (motivo === null) return;
-revogar.mutate({ tokenId: t.id, motivo });
-}}
->
+className=" gap-1 px-2 text-xs text-destructive hover:text-destructive" disabled={revogar.isPending} onClick={() => { const motivo = window.prompt('Motivo da revogação (opcional):') ?? undefined; if (motivo === null) return; revogar.mutate({ tokenId: t.id, motivo }); }}>
 <Ban className="h-3 w-3" /> Revogar
 </Button>
 </div>

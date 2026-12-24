@@ -244,9 +244,7 @@ new Date(prog.data_validade) < new Date()
 <Button
 size="sm"
 variant="outline"
-className="flex-1 text-[10px] h-7 rounded-lg font-body"
-onClick={() => prog.arquivo_url && window.open(safeHref(prog.arquivo_url), '_blank', 'noopener')}
->
+className="flex-1 text-[10px] rounded-lg font-body" onClick={() => prog.arquivo_url && window.open(safeHref(prog.arquivo_url), '_blank', 'noopener')}>
 Visualizar
 </Button>
 {prog.gerado_por ? (
@@ -254,9 +252,7 @@ Visualizar
 size="sm"
 variant="ghost"
 disabled
-className="text-[10px] h-7 rounded-lg font-body text-muted-foreground"
-title="Laudo gerado pelo próprio sistema: não é editável nem excluível, por rastreabilidade."
->
+className="text-[10px] rounded-lg font-body text-muted-foreground" title="Laudo gerado pelo próprio sistema: não é editável nem excluível, por rastreabilidade.">
 Gerado pelo sistema
 </Button>
 ) : (
@@ -264,19 +260,13 @@ Gerado pelo sistema
 <Button
 size="sm"
 variant="ghost"
-className="text-[10px] h-7 rounded-lg font-body"
-aria-label={`Editar ${prog.titulo}`}
-onClick={() => abrirEdicao(prog)}
->
+className="text-[10px] rounded-lg font-body" aria-label={`Editar ${prog.titulo}`} onClick={() => abrirEdicao(prog)}>
 <Pencil className="h-3 w-3" />
 </Button>
 <Button
 size="sm"
 variant="ghost"
-className="text-[10px] h-7 rounded-lg font-body text-destructive"
-aria-label={`Excluir ${prog.titulo}`}
-onClick={() => setExcluindoId(prog.id)}
->
+className="text-[10px] rounded-lg font-body text-destructive" aria-label={`Excluir ${prog.titulo}`} onClick={() => setExcluindoId(prog.id)}>
 <Trash2 className="h-3 w-3" />
 </Button>
 </>

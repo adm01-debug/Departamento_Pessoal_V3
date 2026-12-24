@@ -515,8 +515,7 @@ size="icon"
 aria-label="Página anterior"
 disabled={paginaAtual <= 1}
 onClick={() => onPagina(paginaAtual - 1)}
-className="h-7 w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
->
+className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40">
 <ChevronLeft className="h-3.5 w-3.5" aria-hidden />
 </Button>
 {paginas.map((valor, indice) =>
@@ -533,13 +532,7 @@ size="sm"
 aria-label={`Página ${valor}`}
 aria-current={valor === paginaAtual ? 'page' : undefined}
 onClick={() => onPagina(valor)}
-className={cn(
-'h-7 min-w-7 rounded-lg px-1 text-[10px] tabular-nums',
-valor === paginaAtual
-? 'border border-primary/40 bg-primary/15 font-semibold text-primary hover:bg-primary/20'
-: 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
-)}
->
+className={cn( ' min-w-7 rounded-lg px-1 text-[10px] tabular-nums', valor === paginaAtual ? 'border border-primary/40 bg-primary/15 font-semibold text-primary hover:bg-primary/20' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground' )}>
 {valor}
 </Button>
 )
@@ -551,8 +544,7 @@ size="icon"
 aria-label="Próxima página"
 disabled={paginaAtual >= totalPaginas}
 onClick={() => onPagina(paginaAtual + 1)}
-className="h-7 w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
->
+className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40">
 <ChevronRight className="h-3.5 w-3.5" aria-hidden />
 </Button>
 </div>

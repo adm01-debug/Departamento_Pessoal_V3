@@ -191,10 +191,7 @@ return (
 <Button
 variant="ghost"
 size="icon"
-className="ml-auto h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
-onClick={onFechar}
-aria-label="Fechar detalhes do evento"
->
+className="ml-auto w-6 shrink-0 text-muted-foreground hover:text-foreground" onClick={onFechar} aria-label="Fechar detalhes do evento">
 <X className="h-3.5 w-3.5" />
 </Button>
 </div>
@@ -236,9 +233,7 @@ Dados do registro
 <Button
 variant="ghost"
 size="sm"
-className="h-6 gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
-onClick={copiar}
->
+className=" gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground" onClick={copiar}>
 {copiado ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
 {copiado ? 'Copiado' : 'Copiar'}
 </Button>

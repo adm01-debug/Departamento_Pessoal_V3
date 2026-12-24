@@ -218,9 +218,7 @@ return (
 variant="ghost"
 size="icon"
 aria-label="Excluir"
-className="h-6 w-6 absolute right-2 top-2 text-destructive opacity-0 group-hover:opacity-100"
-onClick={() => setRules(rules.filter((_, i) => i !== idx))}
->
+className=" w-6 absolute right-2 top-2 text-destructive opacity-0 group-hover:opacity-100" onClick={() => setRules(rules.filter((_, i) => i !== idx))}>
 <Trash2 className="h-3 w-3" />
 </Button>
 <div className="grid grid-cols-2 gap-3">

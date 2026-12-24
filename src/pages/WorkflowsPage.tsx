@@ -385,7 +385,7 @@ w.ativo
 </Badge>
 <ConfirmDialog
 trigger={
-<Button size="sm" variant="ghost" className="text-destructive h-7 text-xs rounded-lg">
+<Button size="sm" variant="ghost" className="text-destructive text-xs rounded-lg">
 <Trash2 className="h-3 w-3 mr-1" />
 Excluir
 </Button>
@@ -494,24 +494,14 @@ className="h-1.5 rounded-full"
 <Button
 size="sm"
 variant="outline"
-className="h-7 text-xs rounded-lg text-success border-success/30 hover:bg-success/10"
-onClick={(e_ev) => {
-e_ev.stopPropagation();
-aprovar.mutate(e.id);
-}}
->
+className=" text-xs rounded-lg text-success border-success/30 hover:bg-success/10" onClick={(e_ev) => { e_ev.stopPropagation(); aprovar.mutate(e.id); }}>
 <CheckCircle className="h-3 w-3 mr-1" />
 Aprovar
 </Button>
 <Button
 size="sm"
 variant="outline"
-className="h-7 text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10"
-onClick={(e_ev) => {
-e_ev.stopPropagation();
-rejeitar.mutate(e.id);
-}}
->
+className=" text-xs rounded-lg text-destructive border-destructive/30 hover:bg-destructive/10" onClick={(e_ev) => { e_ev.stopPropagation(); rejeitar.mutate(e.id); }}>
 <XCircle className="h-3 w-3 mr-1" />
 Rejeitar
 </Button>

@@ -437,7 +437,7 @@ Revogado
 {c.aceito && (
 <ConfirmDialog
 trigger={
-<Button size="sm" variant="ghost" className="text-destructive text-xs h-7 rounded-lg">
+<Button size="sm" variant="ghost" className="text-destructive text-xs rounded-lg">
 Revogar
 </Button>
 }
@@ -531,9 +531,7 @@ className={cn('text-xs font-body', prazoCritico && 'text-destructive font-semibo
 <Button
 size="sm"
 variant="outline"
-className="text-xs h-7 rounded-lg"
-onClick={() => concluirSol.mutate(s.id)}
->
+className="text-xs rounded-lg" onClick={() => concluirSol.mutate(s.id)}>
 Concluir
 </Button>
 )}

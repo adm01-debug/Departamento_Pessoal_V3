@@ -674,9 +674,7 @@ title={registro.motivo ?? undefined}
 <Button
 variant="ghost"
 size="icon"
-className="h-[22px] w-[22px] rounded-[6px] text-muted-foreground hover:text-foreground"
-aria-label={`Ações do lançamento de ${nome}`}
->
+className=" w-[22px] rounded-[6px] text-muted-foreground hover:text-foreground" aria-label={`Ações do lançamento de ${nome}`}>
 <MoreHorizontal className="h-[13px] w-[13px]" aria-hidden />
 </Button>
 </DropdownMenuTrigger>

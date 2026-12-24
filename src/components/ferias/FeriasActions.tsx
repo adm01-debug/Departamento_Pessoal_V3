@@ -79,9 +79,7 @@ return (
 aria-label="Aprovar (Gestor)"
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg hover:bg-success/10 text-success"
-onClick={() => props.onAprovarGestor(solicitacao.id)}
->
+className=" w-7 rounded-lg hover:bg-success/10 text-success" onClick={() => props.onAprovarGestor(solicitacao.id)}>
 <UserCheck className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -97,9 +95,7 @@ onClick={() => props.onAprovarGestor(solicitacao.id)}
 aria-label="Assinar Aviso e Aprovar (RH)"
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg hover:bg-success/10 text-success"
-onClick={() => setAssinarOpen(true)}
->
+className=" w-7 rounded-lg hover:bg-success/10 text-success" onClick={() => setAssinarOpen(true)}>
 <FileSignature className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -115,9 +111,7 @@ onClick={() => setAssinarOpen(true)}
 aria-label="Enviar Contabilidade"
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg hover:bg-info/10 text-info"
-onClick={() => props.onEnviarContabilidade(solicitacao.id)}
->
+className=" w-7 rounded-lg hover:bg-info/10 text-info" onClick={() => props.onEnviarContabilidade(solicitacao.id)}>
 <Building2 className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -133,9 +127,7 @@ onClick={() => props.onEnviarContabilidade(solicitacao.id)}
 aria-label="Rejeitar"
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg hover:bg-destructive/10 text-destructive"
-onClick={() => props.onRejeitar(solicitacao.id)}
->
+className=" w-7 rounded-lg hover:bg-destructive/10 text-destructive" onClick={() => props.onRejeitar(solicitacao.id)}>
 <X className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -150,9 +142,7 @@ onClick={() => props.onRejeitar(solicitacao.id)}
 aria-label="Baixar Recibo"
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg hover:bg-primary/10 text-primary"
-onClick={() => void baixarRecibo()}
->
+className=" w-7 rounded-lg hover:bg-primary/10 text-primary" onClick={() => void baixarRecibo()}>
 <FileDown className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -167,9 +157,7 @@ onClick={() => void baixarRecibo()}
 aria-label="Baixar Aviso Assinado"
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg hover:bg-success/10 text-success"
-onClick={() => baixarAvisoAssinado(solicitacao.empresa_id, solicitacao.id)}
->
+className=" w-7 rounded-lg hover:bg-success/10 text-success" onClick={() => baixarAvisoAssinado(solicitacao.empresa_id, solicitacao.id)}>
 <Shield className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -185,10 +173,7 @@ onClick={() => baixarAvisoAssinado(solicitacao.empresa_id, solicitacao.id)}
 aria-label={elegivel13.explicacao}
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg hover:bg-warning/10 text-warning"
-disabled={solicitarAdiant13.isPending || !elegivel13.permitido}
-onClick={() => solicitarAdiant13.mutate({ feriasId: solicitacao.id })}
->
+className=" w-7 rounded-lg hover:bg-warning/10 text-warning" disabled={solicitarAdiant13.isPending || !elegivel13.permitido} onClick={() => solicitarAdiant13.mutate({ feriasId: solicitacao.id })}>
 <Gift className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -203,9 +188,7 @@ onClick={() => solicitarAdiant13.mutate({ feriasId: solicitacao.id })}
 aria-label="Cancelar"
 variant="ghost"
 size="icon"
-className="h-7 w-7 rounded-lg hover:bg-destructive/10 text-destructive"
-onClick={() => props.onCancelar(solicitacao.id)}
->
+className=" w-7 rounded-lg hover:bg-destructive/10 text-destructive" onClick={() => props.onCancelar(solicitacao.id)}>
 <Ban className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>

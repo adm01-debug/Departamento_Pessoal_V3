@@ -224,16 +224,7 @@ c.ativo ? 'bg-success/10 text-success' : 'bg-muted text-muted-foreground'
 <Button
 variant="ghost"
 size="sm"
-className="text-xs h-7 px-2 rounded-lg"
-onClick={() =>
-empresaAtual?.id &&
-salvarConfig({
-empresa_id: empresaAtual.id,
-ambiente: config?.ambiente || '2',
-certificado_id: c.id,
-})
-}
->
+className="text-xs px-2 rounded-lg" onClick={() => empresaAtual?.id && salvarConfig({ empresa_id: empresaAtual.id, ambiente: config?.ambiente || '2', certificado_id: c.id, }) }>
 Usar este
 </Button>
 )}
@@ -242,10 +233,7 @@ Usar este
 variant="ghost"
 size="icon"
 aria-label={`Remover certificado ${c.subject ?? ''}`}
-className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive"
-disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
-onClick={() => excluirCertificado({ id: c.id })}
->
+className=" w-7 rounded-lg text-muted-foreground hover:text-destructive" disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id} onClick={() => excluirCertificado({ id: c.id })}>
 <Trash2 className="h-3.5 w-3.5" />
 </Button>
 )}
@@ -492,12 +480,7 @@ Dados do Evento (JSON)
 variant="ghost"
 size="icon"
 aria-label="Copiar"
-className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
-onClick={() => {
-void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
-toast.success('JSON copiado');
-}}
->
+className="absolute top-2 right-2 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity" onClick={() => { void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2)); toast.success('JSON copiado'); }}>
 <RefreshCw className="h-3.5 w-3.5" />
 </Button>
 </div>

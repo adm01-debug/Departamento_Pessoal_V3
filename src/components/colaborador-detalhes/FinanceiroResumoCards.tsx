@@ -344,16 +344,12 @@ return (
 <Button
 variant="ghost"
 size="icon"
-className="h-5 w-5 rounded-lg"
-aria-label="Baixar holerite"
-title="Baixar PDF"
-onClick={() => onBaixar(h)}
->
+className=" w-5 rounded-lg" aria-label="Baixar holerite" title="Baixar PDF" onClick={() => onBaixar(h)}>
 <Download className="h-2.5 w-2.5" />
 </Button>
 <DropdownMenu>
 <DropdownMenuTrigger asChild>
-<Button variant="ghost" size="icon" className="h-5 w-5 rounded-lg" aria-label="Mais ações">
+<Button variant="ghost" size="icon" className=" w-5 rounded-lg" aria-label="Mais ações">
 <MoreHorizontal className="h-2.5 w-2.5" />
 </Button>
 </DropdownMenuTrigger>

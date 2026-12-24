@@ -433,20 +433,14 @@ Salvar
 size="icon"
 variant="ghost"
 aria-label="Aprovar"
-className="h-7 w-7 rounded-lg hover:bg-success/10 text-success"
-onClick={() => aprovar.mutate(f.id)}
-title="Aprovar"
->
+className=" w-7 rounded-lg hover:bg-success/10 text-success" onClick={() => aprovar.mutate(f.id)} title="Aprovar">
 <Check className="h-3.5 w-3.5" />
 </Button>
 <Button
 size="icon"
 variant="ghost"
 aria-label="Rejeitar"
-className="h-7 w-7 rounded-lg hover:bg-destructive/10 text-destructive"
-onClick={() => rejeitar.mutate(f.id)}
-title="Rejeitar"
->
+className=" w-7 rounded-lg hover:bg-destructive/10 text-destructive" onClick={() => rejeitar.mutate(f.id)} title="Rejeitar">
 <X className="h-3.5 w-3.5" />
 </Button>
 </>
@@ -456,16 +450,13 @@ title="Rejeitar"
 size="icon"
 variant="ghost"
 aria-label="Aplicar desconto"
-className="h-7 w-7 rounded-lg hover:bg-warning/10 text-warning"
-onClick={() => marcarDesconto.mutate(f.id)}
-title="Aplicar desconto"
->
+className=" w-7 rounded-lg hover:bg-warning/10 text-warning" onClick={() => marcarDesconto.mutate(f.id)} title="Aplicar desconto">
 <FileText className="h-3.5 w-3.5" />
 </Button>
 )}
 <ConfirmDialog
 trigger={
-<Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7 rounded-lg">
+<Button size="icon" variant="ghost" aria-label="Excluir" className=" w-7 rounded-lg">
 <Trash2 className="h-3.5 w-3.5 text-destructive" />
 </Button>
 }

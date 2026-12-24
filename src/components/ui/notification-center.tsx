@@ -62,7 +62,7 @@ className="absolute -top-0.5 -right-0.5 h-5 w-5 bg-destructive text-destructive-
 )}
 </div>
 {naoLidas > 0 && (
-<Button variant="ghost" size="sm" onClick={() => marcarTodasComoLidas()} className="text-xs h-7 gap-1 text-muted-foreground hover:text-foreground">
+<Button variant="ghost" size="sm" onClick={() => marcarTodasComoLidas()} className="text-xs gap-1 text-muted-foreground hover:text-foreground">
 <Check className="h-3 w-3" />
 Marcar todas
 </Button>
@@ -119,9 +119,7 @@ className={cn(
 variant="ghost"
 size="icon"
 onClick={(e) => { e.stopPropagation(); excluirNotificacao(notif.id); }}
-className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
-aria-label="Excluir notificação"
->
+className=" w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive" aria-label="Excluir notificação">
 <X className="h-3 w-3" />
 </Button>
 </motion.div>

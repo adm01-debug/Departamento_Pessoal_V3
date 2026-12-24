@@ -300,9 +300,7 @@ onCheckedChange={(v) => toggleAtivo.mutate({ id: c.id, ativo: v })}
 size="icon"
 variant="ghost"
 aria-label="Editar"
-className="h-7 w-7"
-onClick={() => handleEdit(c)}
->
+className=" w-7" onClick={() => handleEdit(c)}>
 <Edit2 className="h-3.5 w-3.5" />
 </Button>
 <ConfirmDialog
@@ -311,8 +309,7 @@ trigger={
 size="icon"
 variant="ghost"
 aria-label="Excluir"
-className="h-7 w-7 text-destructive"
->
+className=" w-7 text-destructive">
 <Trash2 className="h-3.5 w-3.5" />
 </Button>
 }

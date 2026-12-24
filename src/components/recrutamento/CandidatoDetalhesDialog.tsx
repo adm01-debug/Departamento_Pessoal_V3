@@ -173,9 +173,7 @@ className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-1.5 border-b borde
 type="button"
 variant="ghost"
 size="sm"
-className="h-6 gap-1 px-2 text-[11px]"
-onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
->
+className=" gap-1 px-2 text-[11px]" onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}>
 <PhoneCall className="h-3 w-3" aria-hidden />
 Ligar
 </Button>

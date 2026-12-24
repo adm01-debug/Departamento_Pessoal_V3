@@ -134,9 +134,7 @@ className={`text-xs font-body ${vencido ? 'text-destructive font-medium' : 'text
 size="icon"
 variant="ghost"
 aria-label="Editar"
-className="h-7 w-7 rounded-lg"
-onClick={() => onEditar(r)}
->
+className=" w-7 rounded-lg" onClick={() => onEditar(r)}>
 <Pencil className="h-3.5 w-3.5" />
 </Button>
 </TooltipTrigger>
@@ -148,9 +146,7 @@ onClick={() => onEditar(r)}
 size="icon"
 variant="ghost"
 aria-label="Excluir"
-className="h-7 w-7 rounded-lg"
-onClick={() => onExcluir(r.id)}
->
+className=" w-7 rounded-lg" onClick={() => onExcluir(r.id)}>
 <Trash2 className="h-3.5 w-3.5 text-destructive" />
 </Button>
 </TooltipTrigger>
@@ -206,18 +202,14 @@ className={`p-3 rounded-xl border bg-card space-y-2 ${vencido ? 'border-destruct
 size="icon"
 variant="ghost"
 aria-label="Editar"
-className="h-7 w-7"
-onClick={() => onEditar(r)}
->
+className=" w-7" onClick={() => onEditar(r)}>
 <Pencil className="h-3.5 w-3.5" />
 </Button>
 <Button
 size="icon"
 variant="ghost"
 aria-label="Excluir"
-className="h-7 w-7"
-onClick={() => onExcluir(r.id)}
->
+className=" w-7" onClick={() => onExcluir(r.id)}>
 <Trash2 className="h-3.5 w-3.5 text-destructive" />
 </Button>
 </div>
