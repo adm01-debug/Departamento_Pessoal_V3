@@ -458,8 +458,7 @@ Deno.serve(async (req) => {
   // Hierarquia: user_id (autenticado) > IP (anon).
   // IP entra como segundo fator — evita que um usuário autenticado abuse
   // da cota se compartilhar IP (NAT, VPN compartilhada, escritório).
-  // cf-connecting-ip/x-real-ip são headers que o cliente pode injetar
-  // livremente — usar o IP observado pelo gateway (rightmost XFF).
+  // IP real conforme _shared/clientIp.ts (medição de 23/12/2026).
   const ip = getClientIp(req);
   const rlIdentity = user ? `${user.id}|${ip}` : ip;
   const rlKey = isWrite ? `bridge-write:${rlIdentity}` : `bridge-read:${rlIdentity}`;
