@@ -663,7 +663,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'flex-wrap' src/pages/AssinaturasPage.tsx` = 3 (hoje 1, a barra de filtros da L119). Em /assinaturas, 375: o `<main>` tem scrollWidth igual a clientWidth e nenhum texto encosta no selo. Medir no `<main>`, pois o excesso do cabeçalho global é da E001. Em 1366x768 e 1920 cada documento continua numa linha só.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E037 — Fazer os campos do diálogo de agendamento de exames caberem em 375
 
@@ -749,7 +749,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'extendTailwindMerge' src/lib/utils.ts` = 2 (hoje sem resultado). O teste novo passa nos 5 casos; hoje os 5 falham. Em /cargos, 1366x768 e 375: o botão padrão tem font-size calculado de 13px, não 16px (vira 14px com a E044), e o texto continua escuro sobre o limão. Conferir /dashboard, /colaboradores e /login: nenhum botão sem cor ou com texto cortado. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E043 — Criar as 8 cores próprias para texto, legíveis nos dois temas
 
@@ -889,7 +889,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -c -- '--muted-foreground: 240 10% 44%' src/index.css = 1 (hoje nenhuma). Em /colaboradores a 1366x768, tema claro, um texto secundário sobre fundo muted mede 4,5:1 ou mais. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E053 — Usar texto escuro sobre verde, azul e laranja de premiação
 
