@@ -805,7 +805,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           </div>
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex min-w-0 items-center gap-2">
-                              <DialogTitle className="truncate font-display text-lg">{a.nome}</DialogTitle>
+                              <DialogTitle className="truncate">{a.nome}</DialogTitle>
                               <Badge
                                 variant="outline"
                                 className={cn(

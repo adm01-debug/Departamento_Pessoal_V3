@@ -293,7 +293,7 @@ export default function FinanceiroBancarioPage() {
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[500px]">
                   <DialogHeader>
-                    <DialogTitle className="font-display">Configuração Bancária</DialogTitle>
+                    <DialogTitle>Configuração Bancária</DialogTitle>
                     <CardDescription>Informe os dados para geração do arquivo CNAB 240</CardDescription>
                   </DialogHeader>
                   <form onSubmit={handleSaveConfig} className="space-y-4 pt-4">

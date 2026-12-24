@@ -198,7 +198,7 @@ export function PdiDetalheDialog({
                         </span>
                       )}
                       <div className="min-w-0 flex-1">
-                        <DialogTitle className="font-display text-base">{item.titulo}</DialogTitle>
+                        <DialogTitle>{item.titulo}</DialogTitle>
                         <DialogDescription className="text-[11px]">
                           {item.colaborador}
                           {local ? ` · ${local}` : ''}

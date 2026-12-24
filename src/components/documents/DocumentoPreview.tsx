@@ -63,7 +63,7 @@ export function DocumentoPreview({ documento, isOpen, onClose }: DocumentoPrevie
               <FileText className="h-5 w-5" />
             </div>
             <div>
-              <DialogTitle className="font-display text-base">{documento.nome || documento.nome_arquivo}</DialogTitle>
+              <DialogTitle>{documento.nome || documento.nome_arquivo}</DialogTitle>
               <p className="text-xs text-muted-foreground capitalize">
                 {documento.tipo} • {new Date(documento.created_at ?? '').toLocaleDateString('pt-BR')}
               </p>

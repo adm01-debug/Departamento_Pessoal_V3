@@ -156,7 +156,7 @@ export function FeedbackDetalheDialog({
               {iniciais(item.avaliado)}
             </span>
             <div className="min-w-0 flex-1">
-              <DialogTitle className="truncate font-display text-base">{item.avaliado}</DialogTitle>
+              <DialogTitle className="truncate">{item.avaliado}</DialogTitle>
               <DialogDescription className="truncate text-[11px]">
                 {local || 'Sem cargo e departamento cadastrados'}
               </DialogDescription>

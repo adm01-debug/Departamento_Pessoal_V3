@@ -298,7 +298,7 @@ export function MFASetup() {
       <Dialog open={showEnrollDialog} onOpenChange={setShowEnrollDialog}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-display flex items-center gap-2">
+            <DialogTitle className="flex items-center gap-2">
               <Shield className="h-5 w-5 text-primary" />
               Configurar 2FA
             </DialogTitle>
@@ -384,7 +384,7 @@ export function MFASetup() {
       <Dialog open={showDisableDialog} onOpenChange={setShowDisableDialog}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle className="font-display text-destructive flex items-center gap-2">
+            <DialogTitle className="text-destructive flex items-center gap-2">
               <ShieldAlert className="h-5 w-5" />
               Desativar 2FA
             </DialogTitle>
@@ -408,7 +408,7 @@ export function MFASetup() {
       <Dialog open={showBackupCodes} onOpenChange={setShowBackupCodes}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle className="font-display flex items-center gap-2">
+            <DialogTitle className="flex items-center gap-2">
               <Key className="h-5 w-5 text-warning" />
               Códigos de Recuperação
             </DialogTitle>

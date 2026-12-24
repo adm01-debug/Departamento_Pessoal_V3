@@ -88,7 +88,7 @@ export function DialogoGerenciarTurnos({
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="text-heading">Turnos cadastrados</DialogTitle>
+          <DialogTitle>Turnos cadastrados</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {turnos.length} turno(s) no catálogo da empresa.
           </DialogDescription>

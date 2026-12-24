@@ -53,7 +53,7 @@ export function AnimatedCascadeDialog({
       perfilSaida={perfilSaida}
     >
       <motion.div variants={cascadeItemVariants}>
-        <DialogPrimitive.Title className="flex items-center gap-2 text-heading">
+        <DialogPrimitive.Title className="flex items-center gap-2">
           <TitleIcon className={titleIconClassName ?? 'h-4 w-4 text-primary'} /> {title}
         </DialogPrimitive.Title>
       </motion.div>

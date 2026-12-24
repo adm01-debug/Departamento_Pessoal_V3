@@ -56,7 +56,7 @@ export function DialogoProximasEscalas({ aberto, onOpenChange, grupos, turnos, p
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-heading">
+          <DialogTitle className="flex items-center gap-2">
             <CalendarClock className="h-4 w-4 text-primary" aria-hidden />
             Próximas escalas
           </DialogTitle>

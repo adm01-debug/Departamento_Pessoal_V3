@@ -218,7 +218,7 @@ export function NovoFeedbackDialog({
                 >
                   <motion.div variants={cascadeItemVariants}>
                     <DialogHeader>
-                      <DialogTitle className="font-display text-base">
+                      <DialogTitle>
                         {emEdicao ? 'Editar feedback' : 'Novo feedback'}
                       </DialogTitle>
                       <DialogDescription className="text-[11px]">

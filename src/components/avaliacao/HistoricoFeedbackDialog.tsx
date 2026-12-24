@@ -100,7 +100,7 @@ export function HistoricoFeedbackDialog({
               <History className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <DialogTitle className="font-display text-base">Histórico da avaliação</DialogTitle>
+              <DialogTitle>Histórico da avaliação</DialogTitle>
               <DialogDescription className="truncate text-[11px]">
                 {item.avaliado} · {item.cicloNome.estado === 'informado' ? item.cicloNome.valor : 'Ciclo não informado'}
               </DialogDescription>

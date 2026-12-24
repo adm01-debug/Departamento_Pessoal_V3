@@ -222,7 +222,7 @@ function CursoDetalhesDialog({
                 <IconeCurso className="relative h-[18px] w-[18px]" />
               </span>
               <div className="min-w-0 flex-1">
-                <DialogTitle className="line-clamp-2 text-left text-heading text-foreground">
+                <DialogTitle className="line-clamp-2 text-left text-foreground">
                   {curso.nome}
                 </DialogTitle>
                 <DialogDescription

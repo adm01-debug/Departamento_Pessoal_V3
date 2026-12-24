@@ -202,7 +202,7 @@ export function FeriasColetivasTab() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-display">Gerar comunicados de férias coletivas</DialogTitle>
+            <DialogTitle>Gerar comunicados de férias coletivas</DialogTitle>
             <DialogDescription className="text-xs">
               Serão gerados 2 PDFs (MTE/SRTE e Sindicato) conforme CLT art. 139 §2º, com hash SHA-256 e armazenamento em
               bucket privado. A comunicação deve ocorrer com antecedência mínima de 15 dias do início do gozo.
