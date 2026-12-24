@@ -130,7 +130,7 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-display">
+          <DialogTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-primary" />
             Exportar para Contabilidade (Analítico)
           </DialogTitle>

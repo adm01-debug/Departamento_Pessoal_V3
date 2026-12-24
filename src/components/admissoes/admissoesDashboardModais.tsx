@@ -606,7 +606,7 @@ export function SlaAlertasDialog({
       titleIconClassName="h-5 w-5 text-primary"
       emptyMessage="Nenhum processo em andamento."
       items={[
-        <div key="resumo" className="space-y-1 rounded-xl border border-border/30 p-3.5">
+        <div key="resumo" className="space-y-1 border border-border/30 p-3.5">
           <p className="text-caption font-semibold text-foreground">Resumo agora</p>
           <Campo rotulo="Processos em andamento">
             <span className="font-medium tabular-nums">{dentro.length + risco.length + atrasadas.length}</span>

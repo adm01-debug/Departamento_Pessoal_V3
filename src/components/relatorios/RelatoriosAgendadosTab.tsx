@@ -121,9 +121,9 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
               Agendar Novo
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-md rounded-2xl">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="font-display">Novo Agendamento</DialogTitle>
+              <DialogTitle>Novo Agendamento</DialogTitle>
               <CardDescription>O sistema enviará um CSV automaticamente conforme a frequência.</CardDescription>
             </DialogHeader>
             <div className="space-y-4 pt-2">

@@ -162,7 +162,7 @@ describe('AuditoriaEventoDialog — mesma moldura do modal de Pendências', () =
       'overflow-y-auto',
       'border-border/60',
       'bg-card',
-      'sm:rounded-xl',
+      'rounded-2xl',
     ]) {
       expect(caixa.className).toContain(classe);
     }

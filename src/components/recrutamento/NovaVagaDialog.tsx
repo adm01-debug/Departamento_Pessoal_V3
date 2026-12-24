@@ -1189,7 +1189,7 @@ export function NovaVagaDialog({
       open={open}
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
-      className="flex max-h-[88dvh] w-[calc(100vw-1.25rem)] max-w-[720px] flex-col rounded-3xl border-border/40 bg-card shadow-2xl"
+      className="flex max-h-[88dvh] w-[calc(100vw-1.25rem)] max-w-[720px] flex-col border-border/40 bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       {/* 1 · CABEÇALHO — identidade da janela + etapa atual. */}
@@ -1210,7 +1210,7 @@ export function NovaVagaDialog({
             <IconeAtual className="h-[18px] w-[18px]" />
           </span>
           <div className="min-w-0">
-            <DialogPrimitive.Title className="truncate font-display text-[16px] font-semibold leading-tight tracking-tight text-foreground">
+            <DialogPrimitive.Title className="truncate leading-tight tracking-tight text-foreground">
               Anunciar nova vaga
             </DialogPrimitive.Title>
             <DialogPrimitive.Description className="mt-0.5 text-[11.5px] text-muted-foreground">

@@ -1260,7 +1260,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** Devem dar 0: rg 'fixed left-(\[50%\]|1/2)._w-full max-w' src -g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' | wc -l (hoje 8); rg 'text-\[17px\]' src -g '!**/avaliacao/**' | wc -l (hoje 10); rg 'text-\[13px\]' src/components/ui/{dialog,sheet,alert-dialog,animated-cascade-dialog}.tsx | wc -l (hoje 4); rg '<DialogTitle className="[^"]_text-(sm|base|lg|xl|2xl|heading|\[)' src -g '_.tsx' -g '!**/avaliacao/**' | wc -l (hoje 25). Não devem devolver nenhuma linha: rg -U --count-matches --no-filename '<(Alert)?DialogContent[^>]_rounded-' src -g '_.tsx' -g '!**/**tests**/**' -g '!**/avaliacao/**' (hoje soma 44); rg -U --count-matches --no-filename '<(CascadeDialogFrame|AnimatedCascadeDialog|TreinamentosCascadeDialog)\b(?:=>|[^>])_?rounded-' src -g '_.tsx' -g '!**/**tests**/**' -g '!**/avaliacao/**' (hoje soma 21). Em 375x812, /cargos, Novo Cargo: a janela mede 343 px, com 16 px de margem e raio 16. Em 375x500, dá para rolar até Salvar, também em Nova Admissão e no kit de onboarding. Em 1366x768, título com 16 px, descrição com 14 px, e a janela de detalhe de /auditoria continua sem respiro interno extra. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E016, E041, E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E074 — Criar 4 larguras nomeadas de janela e migrar as larguras avulsas
 

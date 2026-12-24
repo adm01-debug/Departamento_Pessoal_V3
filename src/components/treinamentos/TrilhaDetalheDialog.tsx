@@ -103,9 +103,7 @@ export function TrilhaDetalheDialog({ trilha, cursos, inscricoes, onClose }: Tri
               <Route className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <DialogTitle className="line-clamp-2 text-left text-[18px] font-semibold leading-snug sm:text-[19px]">
-                {titulo}
-              </DialogTitle>
+              <DialogTitle className="line-clamp-2 text-left leading-snug">{titulo}</DialogTitle>
               <DialogDescription className="mt-1 line-clamp-2 text-left text-[12.5px] leading-relaxed">
                 {subtitulo}
               </DialogDescription>

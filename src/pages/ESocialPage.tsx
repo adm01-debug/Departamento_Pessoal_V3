@@ -259,11 +259,7 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
@@ -461,7 +457,7 @@ export default function ESocialPage() {
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>
-                              <DialogTitle className="font-display">Gestão de Certificados Digitais</DialogTitle>
+                              <DialogTitle>Gestão de Certificados Digitais</DialogTitle>
                               <CardDescription>Gerencie seus certificados ICP-Brasil (A1/A3)</CardDescription>
                             </DialogHeader>
                             <div className="space-y-4 pt-4">
@@ -524,7 +520,7 @@ export default function ESocialPage() {
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>
-                              <DialogTitle className="font-display">Criar Evento eSocial</DialogTitle>
+                              <DialogTitle>Criar Evento eSocial</DialogTitle>
                             </DialogHeader>
                             <div className="space-y-4 pt-2">
                               <Select value={novoTipo} onValueChange={setNovoTipo}>

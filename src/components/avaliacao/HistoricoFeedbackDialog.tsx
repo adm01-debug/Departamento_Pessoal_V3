@@ -90,7 +90,7 @@ export function HistoricoFeedbackDialog({
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={6}
-      className="max-w-2xl border-border rounded-none sm:rounded-lg"
+      className="max-w-2xl border-border sm:rounded-lg"
       contentClassName="max-h-[86vh] overflow-y-auto p-5 space-y-4"
     >
       <motion.div variants={cascadeItemVariants}>
@@ -100,7 +100,7 @@ export function HistoricoFeedbackDialog({
               <History className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <DialogTitle className="font-display text-base">Histórico da avaliação</DialogTitle>
+              <DialogTitle>Histórico da avaliação</DialogTitle>
               <DialogDescription className="truncate text-[11px]">
                 {item.avaliado} · {item.cicloNome.estado === 'informado' ? item.cicloNome.valor : 'Ciclo não informado'}
               </DialogDescription>
