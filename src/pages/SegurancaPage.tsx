@@ -196,18 +196,10 @@ export default function SegurancaPage() {
                 </Badge>
               ) : null}
             </TabsTrigger>
-            <TabsTrigger value="logins" className="rounded-lg py-2">
-              Tentativas de Login
-            </TabsTrigger>
-            <TabsTrigger value="firewall" className="rounded-lg py-2">
-              Firewall (IPs)
-            </TabsTrigger>
-            <TabsTrigger value="geo" className="rounded-lg py-2">
-              Geo-Firewall
-            </TabsTrigger>
-            <TabsTrigger value="policies" className="rounded-lg py-2">
-              Políticas RLS e Selos
-            </TabsTrigger>
+            <TabsTrigger value="logins">Tentativas de Login</TabsTrigger>
+            <TabsTrigger value="firewall">Firewall (IPs)</TabsTrigger>
+            <TabsTrigger value="geo">Geo-Firewall</TabsTrigger>
+            <TabsTrigger value="policies">Políticas RLS e Selos</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview">

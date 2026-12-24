@@ -580,16 +580,16 @@ export default function PontoPage() {
             onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
             className="space-y-6"
           >
-            <TabsList className="bg-muted/50 p-1 rounded-xl">
+            <TabsList className="p-1">
               <TabsTrigger
                 value="meu-ponto"
-                className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                className="data-[state=active]:bg-background data-[state=active]:shadow-xs"
               >
                 Meu Ponto
               </TabsTrigger>
               <TabsTrigger
                 value="gestao"
-                className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs flex items-center gap-2"
+                className="data-[state=active]:bg-background data-[state=active]:shadow-xs flex items-center gap-2"
               >
                 Gestão da Equipe
                 {!!kpisGestao?.inconsistencias && (
@@ -721,7 +721,7 @@ export default function PontoPage() {
               </div>
 
               <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="w-full">
-                <TabsList className="bg-muted/30 p-1 mb-6">
+                <TabsList className="p-1 mb-6">
                   <TabsTrigger value="overview" className="gap-2">
                     <BarChart3 className="h-4 w-4" /> Visão Geral
                   </TabsTrigger>
