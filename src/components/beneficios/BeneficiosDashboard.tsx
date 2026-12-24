@@ -33,7 +33,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
     return { totalCusto, totalAdesoes, chartData, costData };
   }, [beneficios]);
 
-  const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+  const COLORS = CORES_GRAFICO;
 
   const formatCurrency = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 

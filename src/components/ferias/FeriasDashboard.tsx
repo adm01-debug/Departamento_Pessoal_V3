@@ -11,7 +11,7 @@ interface FeriasDashboardProps {
   data: Ferias[];
 }
 
-const COLORS = ['#10b981', '#f59e0b', '#3b82f6', '#ef4444', '#8b5cf6', '#6366f1'];
+const COLORS = CORES_GRAFICO;
 
 export function FeriasDashboard({ data }: FeriasDashboardProps) {
   // Prepara dados para gráfico de barras (últimos 6 meses)
@@ -63,7 +63,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                   <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.6} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.5} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />
               <XAxis
                 dataKey="name"
                 fontSize={11}

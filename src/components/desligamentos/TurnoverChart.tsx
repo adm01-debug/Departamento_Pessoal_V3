@@ -29,7 +29,7 @@ interface TurnoverChartProps {
  */
 const CATEGORIAS = [
   { key: 'semJusta', label: 'Sem Justa Causa', color: 'hsl(var(--destructive-vivid))' },
-  { key: 'justa', label: 'Justa Causa', color: 'hsl(var(--destructive))' },
+  { key: 'justa', label: 'Justa Causa', color: 'hsl(var(--chart-2))' },
   { key: 'pedido', label: 'Pedido de Demissão', color: 'hsl(var(--info))' },
   { key: 'acordo', label: 'Acordo', color: 'hsl(var(--warning))' },
   { key: 'termino', label: 'Fim de Contrato', color: 'hsl(var(--xp))' },
@@ -41,7 +41,7 @@ const CATEGORIAS = [
  * módulo (`--info`), mas mais clara/viva para se destacar como a série dominante
  * sobre as linhas secundárias.
  */
-const COR_TOTAL = 'hsl(190 92% 52%)';
+const COR_TOTAL = 'hsl(var(--chart-1))';
 
 /* ─── Temporização da animação de ENTRADA (só deste gráfico) ──────────────────
  * Todas as séries são desenhadas da esquerda p/ a direita ao mesmo tempo, em

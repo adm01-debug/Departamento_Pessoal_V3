@@ -196,7 +196,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
     return { interjornadaViolations, excessiveWorkdays, shortIntervals };
   }, [registros]);
 
-  const COLORS = ['#10b981', '#f59e0b', '#ef4444', '#6366f1'];
+  const COLORS = ['hsl(var(--success))', 'hsl(var(--warning))', 'hsl(var(--destructive-vivid))', 'hsl(var(--info))'];
 
   const segmentosRosca = statusDistribution.map((entrada, indice) => ({
     label: entrada.name,

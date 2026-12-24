@@ -326,8 +326,8 @@ function LinhaResumo({
 
 /* ─── Gráfico: tick de duas linhas e tooltips do tema ─────────────────────── */
 
-const COR_LINHA_PAYOUT = '#F59E0B';
-const COR_LINHA_ECONOMIA = '#10B981';
+const COR_LINHA_PAYOUT = 'hsl(var(--warning))';
+const COR_LINHA_ECONOMIA = 'hsl(var(--success))';
 
 function TickCategoria({ x = 0, y = 0, payload }: { x?: number; y?: number; payload?: { value?: string | number } }) {
   const [linha1, linha2] = String(payload?.value ?? '').split('|');
