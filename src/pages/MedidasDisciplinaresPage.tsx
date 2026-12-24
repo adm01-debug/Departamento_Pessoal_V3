@@ -235,7 +235,7 @@ export default function MedidasDisciplinaresPage() {
                 Nova Medida
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+            <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="font-display">Registrar Medida Disciplinar</DialogTitle>
               </DialogHeader>

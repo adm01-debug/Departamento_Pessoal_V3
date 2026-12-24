@@ -435,7 +435,7 @@ export function PontoClockRegister({
       </Card>
 
       <Dialog open={showFaceScan} onOpenChange={setShowFaceScan}>
-        <DialogContent className="sm:max-w-md bg-slate-900 border-slate-800 text-white">
+        <DialogContent size="sm" className="bg-slate-900 border-slate-800 text-white">
           <DialogHeader>
             <DialogTitle className="text-center flex items-center justify-center gap-2 text-primary-glow">
               <Scan className="h-5 w-5" /> Autenticação Biométrica Facial

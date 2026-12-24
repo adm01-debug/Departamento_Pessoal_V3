@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
+
 import {
   cascadeContainerVariants,
   cascadeItemVariants,
@@ -41,6 +43,8 @@ export interface TreinamentosCascadeDialogProps {
   onOpenChange: (open: boolean) => void;
   /** Nº de blocos que cascateiam — define o atraso de saída do shell. */
   blocks: number;
+  /** Faixa de largura (ver `DialogSize` em `@/lib/larguraJanela`). Omitida = `sm`. */
+  size?: DialogSize;
   /** Classes da caixa (largura/scroll específicos; o restante é o padrão). */
   className?: string;
   onCloseAutoFocus?: (event: Event) => void;
@@ -51,6 +55,7 @@ export function TreinamentosCascadeDialog({
   open,
   onOpenChange,
   blocks,
+  size = 'sm',
   className,
   onCloseAutoFocus,
   children,
@@ -93,7 +98,8 @@ export function TreinamentosCascadeDialog({
             >
               <motion.div
                 className={cn(
-                  'fixed left-[50%] top-[50%] z-50 grid w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg',
+                  'fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg',
+                  LARGURA_JANELA[size],
                   className
                 )}
                 style={{ transformOrigin: 'top center' }}

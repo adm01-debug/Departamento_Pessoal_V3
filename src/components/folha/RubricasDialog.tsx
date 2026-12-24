@@ -185,7 +185,7 @@ export function RubricasDialog() {
           <span className="hidden sm:inline">Rubricas</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto rounded-2xl shadow-elevated">
+      <DialogContent size="xl" className="max-h-[80vh] overflow-y-auto rounded-2xl shadow-elevated">
         <DialogHeader>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <DialogTitle className="flex items-center gap-2">

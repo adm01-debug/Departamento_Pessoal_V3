@@ -20,7 +20,7 @@ export function HistoryAuditDetailDialog({ open, onOpenChange, event }: HistoryA
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-sm">
             <Badge

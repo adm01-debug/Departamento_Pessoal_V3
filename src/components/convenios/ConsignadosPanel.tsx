@@ -181,7 +181,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                   <Plus className="mr-2 h-4 w-4" /> Novo consignado
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-lg">
+              <DialogContent size="md">
                 <DialogHeader>
                   <DialogTitle>Contratar consignado</DialogTitle>
                 </DialogHeader>

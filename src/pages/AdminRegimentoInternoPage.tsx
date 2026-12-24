@@ -318,7 +318,7 @@ const AdminRegimentoInternoPage = () => {
               <Plus className="h-4 w-4" /> Novo Documento
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-3xl">
+          <DialogContent size="lg">
             <DialogHeader>
               <DialogTitle>Novo Rascunho — v{proximaVersao}</DialogTitle>
             </DialogHeader>
@@ -539,7 +539,7 @@ const AdminRegimentoInternoPage = () => {
       </Card>
 
       <Dialog open={!!editando} onOpenChange={(open) => !open && setEditando(null)}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Editar Rascunho — v{editando?.versao}</DialogTitle>
           </DialogHeader>

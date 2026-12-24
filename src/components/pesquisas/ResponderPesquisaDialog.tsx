@@ -127,7 +127,7 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
+      <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="font-display">Responder pesquisa</DialogTitle>
           <DialogDescription className="font-body">

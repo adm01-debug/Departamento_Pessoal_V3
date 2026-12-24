@@ -1189,7 +1189,8 @@ export function NovaVagaDialog({
       open={open}
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
-      className="flex max-h-[88dvh] w-[calc(100vw-1.25rem)] max-w-[720px] flex-col rounded-3xl border-border/40 bg-card shadow-2xl"
+      size="lg"
+      className="flex max-h-[88dvh] flex-col rounded-3xl border-border/40 bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       {/* 1 · CABEÇALHO — identidade da janela + etapa atual. */}

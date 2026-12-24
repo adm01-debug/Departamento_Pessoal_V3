@@ -119,7 +119,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
           <span className="hidden sm:inline">Simulador What-if</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl overflow-y-auto max-h-[90vh]">
+      <DialogContent size="lg" className="overflow-y-auto max-h-[90vh]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-display">
             <Calculator className="h-5 w-5 text-primary" />

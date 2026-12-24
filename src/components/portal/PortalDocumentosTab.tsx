@@ -461,7 +461,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
 
       {/* Signature Dialog */}
       <Dialog open={!!docToSign} onOpenChange={(o) => !o && setDocToSign(null)}>
-        <DialogContent className="sm:max-w-lg rounded-2xl">
+        <DialogContent size="md" className="rounded-2xl">
           <DialogHeader>
             <DialogTitle className="font-display">Assinatura de Documento</DialogTitle>
           </DialogHeader>

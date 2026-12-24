@@ -39,7 +39,7 @@ export function Simulador13Dialog() {
           <span className="hidden sm:inline">13º Salário</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md">
+      <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Gift className="h-5 w-5" /> Simulador 13º Salário

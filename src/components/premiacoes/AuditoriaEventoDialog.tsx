@@ -73,7 +73,8 @@ export function AuditoriaEventoDialog({
       // Cabeçalho + 2 linhas de cards + bloco de auditoria + rodapé = 5 blocos.
       // É a mesma contagem que define quando a casca começa a fechar.
       blocks={5}
-      className="max-h-[88vh] max-w-2xl overflow-y-auto border-border/60 bg-card rounded-none sm:rounded-xl"
+      size="lg"
+      className="max-h-[88vh] overflow-y-auto border-border/60 bg-card rounded-none sm:rounded-xl"
       contentClassName="grid gap-3 p-5"
       onCloseAutoFocus={
         retornarFocoPara

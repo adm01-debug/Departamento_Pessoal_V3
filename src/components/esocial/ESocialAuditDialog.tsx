@@ -67,7 +67,7 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md border-border/30 shadow-elevated rounded-2xl p-0 overflow-hidden">
+      <DialogContent size="sm" className="border-border/30 shadow-elevated rounded-2xl p-0 overflow-hidden">
         <div className="bg-gradient-to-br from-primary/10 to-primary/5 p-6 border-b border-primary/10">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-primary/20 text-primary">

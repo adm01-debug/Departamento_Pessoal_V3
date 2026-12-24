@@ -183,7 +183,8 @@ export function DialogoNovaEscala({
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
-      className="rounded-none sm:max-w-[540px] sm:rounded-lg"
+      size="md"
+      className="rounded-none sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
