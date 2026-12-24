@@ -133,9 +133,11 @@ function MenuAcoes({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-variant="ghost"
-size="icon"
-className={cn(' w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)} aria-label={`Ações da pesquisa ${pesquisa.titulo}`}>
+          variant="ghost"
+          size="icon"
+          className={cn(' w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}
+          aria-label={`Ações da pesquisa ${pesquisa.titulo}`}
+        >
           <MoreHorizontal className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
@@ -331,12 +333,7 @@ export function CardPesquisa({
           {formatarAtualizacao(pesquisa.updated_at)}
         </span>
         <div className="flex shrink-0 items-center gap-1">
-          <Button
- variant="outline"
- size="sm"
- onClick={acaoPrincipal.onClick}
- size="sm"
->
+          <Button variant="outline" size="sm" onClick={acaoPrincipal.onClick} size="sm">
             {acaoPrincipal.rotulo}
             <ArrowRight className="h-3 w-3" aria-hidden />
           </Button>

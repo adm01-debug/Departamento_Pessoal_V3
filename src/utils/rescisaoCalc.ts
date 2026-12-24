@@ -327,10 +327,10 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
       const diasRestantes = Math.ceil((fimPrevisto.getTime() - desligamento.getTime()) / DIA_MS);
       if (diasRestantes > 0) {
         // Art. 479/480: indeniza??o do contrato a prazo fica TRUNCADA de prop?sito ?
-  // ? o teto de responsabilidade civil das partes (o valor entra nos proventos
-  // ou nos descontos conforme a iniciativa) e o truncamento ? o crit?rio j?
-  // fixado pela su?te de rescis?o (etapa 117: esperados n?o mudam).
-  const valor = trunc2((salario / 30) * diasRestantes * 0.5);
+        // ? o teto de responsabilidade civil das partes (o valor entra nos proventos
+        // ou nos descontos conforme a iniciativa) e o truncamento ? o crit?rio j?
+        // fixado pela su?te de rescis?o (etapa 117: esperados n?o mudam).
+        const valor = trunc2((salario / 30) * diasRestantes * 0.5);
         if (terminoIniciativa === 'empregado') {
           // Art. 480: a indenização ao empregador é limitada às perdas
           // apuradas, teto = valor do art. 479 (50% dos dias restantes).
@@ -382,7 +382,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
       decimoTerceiro,
       indenizacaoArt479,
       multa477,
-    ]),
+    ])
   );
 
   // Tabela do ano do desligamento — rescisão de ano anterior divergia da

@@ -318,34 +318,34 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                 <div className="flex items-center gap-1.5 mt-auto border-t pt-2 border-border/40 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
                   {podeTratar && inc.tipo === 'forgotten_out' && (
                     <Button
- size="sm"
- variant="secondary"
- size="sm"
- disabled={busyId === inc.id}
- onClick={() => cobrarJustificativa(inc)}
+                      size="sm"
+                      variant="secondary"
+                      size="sm"
+                      disabled={busyId === inc.id}
+                      onClick={() => cobrarJustificativa(inc)}
                     >
                       <MessageSquare className="h-3 w-3" /> Cobrar Justificativa
                     </Button>
                   )}
                   {podeTratar && inc.tipo === 'short_break' && (
                     <Button
- size="sm"
- variant="outline"
- size="sm"
- disabled={busyId === inc.id}
- onClick={() => aprovarExcecao(inc)}
+                      size="sm"
+                      variant="outline"
+                      size="sm"
+                      disabled={busyId === inc.id}
+                      onClick={() => aprovarExcecao(inc)}
                     >
                       <CheckCircle className="h-3 w-3" /> Aprovar Exceção
                     </Button>
                   )}
                   <div className="flex-1" />
                   <Button
- variant="ghost"
- size="icon"
- aria-label="Ocultar"
- title="Ocultar desta lista (não grava nada)"
- size="sm"
- onClick={() => handleOcultar(inc.id)}
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Ocultar"
+                    title="Ocultar desta lista (não grava nada)"
+                    size="sm"
+                    onClick={() => handleOcultar(inc.id)}
                   >
                     <EyeOff className="h-3 w-3" />
                   </Button>
@@ -361,12 +361,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
               <p className="text-[11px] text-muted-foreground font-bold mb-1">
                 + {inconsistencies.length - 6} CONFLITOS
               </p>
-              <Button
- variant="link"
- size="sm"
- size="sm"
- onClick={() => setShowAll(true)}
-              >
+              <Button variant="link" size="sm" size="sm" onClick={() => setShowAll(true)}>
                 Ver lista completa
               </Button>
             </motion.div>

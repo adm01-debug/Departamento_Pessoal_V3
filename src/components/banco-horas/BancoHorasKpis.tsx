@@ -390,11 +390,11 @@ export function BancoHorasKpis({
             /* "Ver lista" dividindo a linha do valor: o atalho continua ali sem
                criar uma quarta faixa (era ele que esticava este card). */
             <Button
- variant="outline"
- onClick={onVerSaldosNegativos}
- disabled={!onVerSaldosNegativos || situacao.negativos === 0}
- size="sm"
->
+              variant="outline"
+              onClick={onVerSaldosNegativos}
+              disabled={!onVerSaldosNegativos || situacao.negativos === 0}
+              size="sm"
+            >
               Ver lista
               <ArrowRight className="h-[10px] w-[10px]" aria-hidden />
             </Button>

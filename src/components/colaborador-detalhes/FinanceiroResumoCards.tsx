@@ -361,12 +361,12 @@ function HoleriteLinhaPreview({
       <TableCell className="px-3 py-2.5">
         <div className="flex items-center justify-center gap-1">
           <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- aria-label="Baixar holerite"
- title="Baixar PDF"
- onClick={() => onBaixar(h)}
+            variant="ghost"
+            size="icon"
+            size="icon-sm"
+            aria-label="Baixar holerite"
+            title="Baixar PDF"
+            onClick={() => onBaixar(h)}
           >
             <Download className="h-2.5 w-2.5" />
           </Button>

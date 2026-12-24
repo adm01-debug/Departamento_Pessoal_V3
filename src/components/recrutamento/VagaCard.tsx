@@ -161,12 +161,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
 
         <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
           <DropdownMenuTrigger asChild>
-            <Button
- variant="ghost"
- size="icon"
- aria-label={`Ações da vaga ${titulo}`}
- size="sm"
->
+            <Button variant="ghost" size="icon" aria-label={`Ações da vaga ${titulo}`} size="sm">
               <MoreVertical className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -337,11 +332,12 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
           </span>
         </span>
         <Button
-type="button"
-variant="outline"
-onClick={() => onGerenciar(vaga)}
-aria-label={`Gerenciar vaga ${titulo}`}
-className="group/botao shrink-0 gap-1.5 rounded-lg border-info/55 bg-background/50 px-3.5 text-[11px] font-semibold text-foreground transition-colors hover:border-info/80 hover:bg-info/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+          type="button"
+          variant="outline"
+          onClick={() => onGerenciar(vaga)}
+          aria-label={`Gerenciar vaga ${titulo}`}
+          className="group/botao shrink-0 gap-1.5 rounded-lg border-info/55 bg-background/50 px-3.5 text-[11px] font-semibold text-foreground transition-colors hover:border-info/80 hover:bg-info/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
           Gerenciar Vaga
           <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/botao:translate-x-0.5" />
         </Button>

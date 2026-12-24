@@ -250,11 +250,11 @@ export default function AuditoriaPage() {
                       </TableCell>
                       <TableCell>
                         <Button
- variant="ghost"
- size="icon"
- size="sm"
- aria-label="Ver detalhes"
- onClick={(e) => {
+                          variant="ghost"
+                          size="icon"
+                          size="sm"
+                          aria-label="Ver detalhes"
+                          onClick={(e) => {
                             e.stopPropagation();
                             setSelectedLog(log);
                           }}

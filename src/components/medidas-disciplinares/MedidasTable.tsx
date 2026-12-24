@@ -194,12 +194,7 @@ export function MedidasTable({
                           )}
                         </Tooltip>
                       ) : (
-                        <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={() => onMarcarCiencia(m.id)}
-                        >
+                        <Button size="sm" variant="outline" size="sm" onClick={() => onMarcarCiencia(m.id)}>
                           Registrar
                         </Button>
                       )}
@@ -218,13 +213,13 @@ export function MedidasTable({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
- aria-label="Ver documento da medida"
- title="Ver documento da medida"
- size="icon"
- variant="ghost"
- size="icon-sm"
- asChild
->
+                                aria-label="Ver documento da medida"
+                                title="Ver documento da medida"
+                                size="icon"
+                                variant="ghost"
+                                size="icon-sm"
+                                asChild
+                              >
                                 <a href={safeHref(m.documento_url)} target="_blank" rel="noopener noreferrer">
                                   <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
                                 </a>
@@ -237,10 +232,10 @@ export function MedidasTable({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onAbrirDocumento(m.pdf_url as string)}
+                                size="icon"
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => onAbrirDocumento(m.pdf_url as string)}
                                 aria-label="Abrir documento gerado"
                               >
                                 <FileText className="h-3.5 w-3.5 text-primary" />
@@ -257,10 +252,10 @@ export function MedidasTable({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onGerarPDF(m.id)}
+                                size="icon"
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => onGerarPDF(m.id)}
                                 disabled={gerandoPDFId === m.id}
                                 aria-label="Gerar documento PDF"
                               >
@@ -280,10 +275,10 @@ export function MedidasTable({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onGerarLinkCiencia(m)}
+                                size="icon"
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => onGerarLinkCiencia(m)}
                                 aria-label="Gerar link de ciência"
                               >
                                 <Link2 className="h-3.5 w-3.5 text-muted-foreground" />
@@ -296,10 +291,10 @@ export function MedidasTable({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onAbrirContestacao(m)}
+                                size="icon"
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => onAbrirContestacao(m)}
                                 aria-label="Contestação"
                               >
                                 <MessageSquareWarning
@@ -319,10 +314,10 @@ export function MedidasTable({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onAbrirIntegracoes(m)}
+                                size="icon"
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => onAbrirIntegracoes(m)}
                                 aria-label="Integrações da medida"
                               >
                                 <Workflow className="h-3.5 w-3.5 text-muted-foreground" />
@@ -336,10 +331,10 @@ export function MedidasTable({
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onEditar(m)}
+                                size="icon"
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => onEditar(m)}
                                 disabled={!podeEditarMedida(m)}
                                 aria-label="Corrigir"
                               >
@@ -353,10 +348,10 @@ export function MedidasTable({
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onExcluir(m.id)}
+                              size="icon"
+                              variant="ghost"
+                              size="icon-sm"
+                              onClick={() => onExcluir(m.id)}
                               aria-label="Excluir"
                             >
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
@@ -412,21 +407,16 @@ export function MedidasTable({
                         Recusou
                       </Badge>
                     ) : (
-                      <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={() => onMarcarCiencia(m.id)}
-                      >
+                      <Button size="sm" variant="outline" size="sm" onClick={() => onMarcarCiencia(m.id)}>
                         Ciência
                       </Button>
                     )}
                     {onEditar && (
                       <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onEditar(m)}
+                        size="icon"
+                        variant="ghost"
+                        size="icon-sm"
+                        onClick={() => onEditar(m)}
                         disabled={!podeEditarMedida(m)}
                         aria-label="Corrigir"
                       >
@@ -434,10 +424,10 @@ export function MedidasTable({
                       </Button>
                     )}
                     <Button
- size="icon"
- variant="ghost"
- size="icon-sm"
- onClick={() => onExcluir(m.id)}
+                      size="icon"
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={() => onExcluir(m.id)}
                       aria-label="Excluir"
                     >
                       <Trash2 className="h-3.5 w-3.5 text-destructive" />

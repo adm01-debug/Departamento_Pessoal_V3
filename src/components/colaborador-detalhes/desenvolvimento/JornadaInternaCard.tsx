@@ -51,12 +51,12 @@ function MarcoLinha({
         )}
         {onEditar && (
           <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- aria-label="Editar período de experiência"
- onClick={onEditar}
->
+            variant="ghost"
+            size="icon"
+            size="icon-sm"
+            aria-label="Editar período de experiência"
+            onClick={onEditar}
+          >
             <Edit2 className="h-3 w-3" />
           </Button>
         )}

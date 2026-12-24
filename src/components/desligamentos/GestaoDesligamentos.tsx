@@ -773,11 +773,7 @@ export function GestaoDesligamentos({
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
- variant="outline"
- size="sm"
- size="sm"
->
+                <Button variant="outline" size="sm" size="sm">
                   <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
                   {ORDENACOES.find((o) => o.value === ordenacao)?.label}
                 </Button>
@@ -803,10 +799,10 @@ export function GestaoDesligamentos({
               </span>
               <div className="flex items-center gap-2">
                 <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => onExportarSelecionados(Array.from(selecionados))}
+                  variant="outline"
+                  size="sm"
+                  size="sm"
+                  onClick={() => onExportarSelecionados(Array.from(selecionados))}
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5" />
                   Exportar selecionados

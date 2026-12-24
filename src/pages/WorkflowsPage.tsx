@@ -510,10 +510,10 @@ export default function WorkflowsPage() {
                               {canAct && (
                                 <div className="flex gap-1">
                                   <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={(e_ev) => {
+                                    size="sm"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={(e_ev) => {
                                       e_ev.stopPropagation();
                                       aprovar.mutate(e.id);
                                     }}
@@ -522,10 +522,10 @@ export default function WorkflowsPage() {
                                     Aprovar
                                   </Button>
                                   <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={(e_ev) => {
+                                    size="sm"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={(e_ev) => {
                                       e_ev.stopPropagation();
                                       rejeitar.mutate(e.id);
                                     }}

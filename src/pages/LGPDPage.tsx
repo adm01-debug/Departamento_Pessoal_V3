@@ -544,12 +544,7 @@ export default function LGPDPage() {
                             </TableCell>
                             <TableCell>
                               {s.status === 'pendente' && (
-                                <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={() => concluirSol.mutate(s.id)}
-                                >
+                                <Button size="sm" variant="outline" size="sm" onClick={() => concluirSol.mutate(s.id)}>
                                   Concluir
                                 </Button>
                               )}

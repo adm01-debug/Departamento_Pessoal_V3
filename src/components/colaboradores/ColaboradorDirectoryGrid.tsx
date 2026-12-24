@@ -82,11 +82,11 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
- variant="ghost"
- size="icon"
- aria-label="Visualizar"
- size="sm"
- onClick={(e) => {
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Visualizar"
+                        size="sm"
+                        onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/colaboradores/${c.id}`);
                         }}
@@ -99,11 +99,11 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
- variant="ghost"
- size="icon"
- aria-label="Editar"
- size="sm"
- onClick={(e) => {
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Editar"
+                        size="sm"
+                        onClick={(e) => {
                           e.stopPropagation();
                           navigate(`/colaboradores/editar/${c.id}`);
                         }}

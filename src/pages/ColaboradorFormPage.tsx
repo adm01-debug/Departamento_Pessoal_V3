@@ -164,16 +164,12 @@ export default function ColaboradorFormPage() {
         actions={
           <div className="flex items-center gap-2">
             {isEditing && id && <DefinirPinQuiosqueDialog colaboradorId={id} />}
-            <Button
- variant="outline"
- size="sm"
- onClick={() => navigate('/colaboradores')}
-            >
+            <Button variant="outline" size="sm" onClick={() => navigate('/colaboradores')}>
               Cancelar
             </Button>
             <Button
- size="sm"
- onClick={handleSubmit((data) => mutation.mutate(data))}
+              size="sm"
+              onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending || !empresaAtual?.id}
             >
               {mutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}

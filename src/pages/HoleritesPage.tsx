@@ -264,11 +264,11 @@ export default function HoleritesPage() {
                                 </TableCell>
                                 <TableCell className="text-center">
                                   <Button
- size="icon"
- variant="ghost"
- aria-label="Baixar"
- size="sm"
- onClick={() => handleDownload(h)}
+                                    size="icon"
+                                    variant="ghost"
+                                    aria-label="Baixar"
+                                    size="sm"
+                                    onClick={() => handleDownload(h)}
                                     title="Baixar Holerite PDF"
                                   >
                                     <Download className="h-4 h-4" />

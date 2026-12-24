@@ -414,10 +414,7 @@ export default function PesquisasClimaPage() {
               {/* Sino REAL do Design System (o mesmo do Header): o badge vermelho
                 aparece com a contagem de notificações não lidas. */}
               <NotificationCenter />
-              <Button
- onClick={abrirCriacao}
- size="sm"
->
+              <Button onClick={abrirCriacao} size="sm">
                 <Plus className="h-4 w-4" aria-hidden /> Nova Pesquisa
               </Button>
             </>
@@ -608,12 +605,7 @@ export default function PesquisasClimaPage() {
                   <p className="text-[13px] font-medium text-foreground">Nenhuma pesquisa encontrada</p>
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
                   {temFiltroAtivo && (
-                    <Button
- variant="outline"
- size="sm"
- onClick={limparFiltros}
- size="sm"
->
+                    <Button variant="outline" size="sm" onClick={limparFiltros} size="sm">
                       Limpar filtros
                     </Button>
                   )}
@@ -775,12 +767,12 @@ export default function PesquisasClimaPage() {
                             onConfirm={() => removerPergunta.mutateAsync(p.id)}
                             trigger={
                               <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- aria-label={`Remover pergunta ${indice + 1}`}
- disabled={removerPergunta.isPending}
->
+                                variant="ghost"
+                                size="icon"
+                                size="icon-sm"
+                                aria-label={`Remover pergunta ${indice + 1}`}
+                                disabled={removerPergunta.isPending}
+                              >
                                 <X className="h-3.5 w-3.5" />
                               </Button>
                             }

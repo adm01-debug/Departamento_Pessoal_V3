@@ -49,12 +49,7 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
                   </Badge>
                   <ConfirmDialog
                     trigger={
-                      <Button
- variant="ghost"
- size="icon"
- aria-label={`Remover fator ${fator.nome}`}
- size="icon-sm"
->
+                      <Button variant="ghost" size="icon" aria-label={`Remover fator ${fator.nome}`} size="icon-sm">
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
                     }

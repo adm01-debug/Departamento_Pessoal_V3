@@ -255,12 +255,7 @@ export function VagasPainel({
               />
             </div>
             {temFiltros ? (
-              <Button
- type="button"
- variant="ghost"
- onClick={limparFiltros}
- size="sm"
->
+              <Button type="button" variant="ghost" onClick={limparFiltros} size="sm">
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
               </Button>

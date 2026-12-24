@@ -206,10 +206,10 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
                   Regras de Premiação
                 </Label>
                 <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={() =>
+                  size="sm"
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
                     setRules([
                       ...rules,
                       { titulo: '', tipo_calculo: 'valor_fixo', valor_base: 0, configuracao: { condicao_metrica: '' } },
@@ -225,11 +225,11 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
                 return (
                   <div key={idx} className="p-3 border rounded-xl space-y-3 relative group">
                     <Button
- variant="ghost"
- size="icon"
- aria-label="Excluir"
- size="sm"
- onClick={() => setRules(rules.filter((_, i) => i !== idx))}
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Excluir"
+                      size="sm"
+                      onClick={() => setRules(rules.filter((_, i) => i !== idx))}
                     >
                       <Trash2 className="h-3 w-3" />
                     </Button>

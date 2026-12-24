@@ -334,11 +334,11 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
                       <div className="flex justify-end gap-0.5">
                         {(d.storage_path || d.arquivo_url) && (
                           <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- aria-label="Abrir em nova aba"
- onClick={() => handleAbrir(d)}
+                            variant="ghost"
+                            size="icon"
+                            size="icon-sm"
+                            aria-label="Abrir em nova aba"
+                            onClick={() => handleAbrir(d)}
                           >
                             <ExternalLink className="h-3.5 w-3.5 text-info" />
                           </Button>

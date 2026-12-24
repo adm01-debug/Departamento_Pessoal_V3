@@ -101,13 +101,7 @@ function MenuAcoes({ item, acoes }: { item: AdmissaoKanban; acoes?: KanbanAcoes 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
- variant="ghost"
- size="icon"
- size="sm"
- disabled={enviando}
- aria-label={`Mais ações de ${item.nome}`}
->
+        <Button variant="ghost" size="icon" size="sm" disabled={enviando} aria-label={`Mais ações de ${item.nome}`}>
           {enviando ? <Spinner size="sm" /> : <MoreVertical className="h-4 w-4" />}
         </Button>
       </DropdownMenuTrigger>

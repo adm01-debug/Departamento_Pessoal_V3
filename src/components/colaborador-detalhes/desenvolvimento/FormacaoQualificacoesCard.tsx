@@ -234,12 +234,7 @@ export function FormacaoQualificacoesCard({
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => setEditDialogOpen(true)}
-            >
+            <Button variant="outline" size="sm" size="sm" onClick={() => setEditDialogOpen(true)}>
               <Edit className="h-3 w-3 mr-1" /> Gerenciar
             </Button>
             <Button size="sm" size="sm" onClick={() => setAddDialogOpen(true)}>

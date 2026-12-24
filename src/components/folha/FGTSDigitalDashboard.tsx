@@ -107,20 +107,20 @@ export function FGTSDigitalDashboard({
         </CardTitle>
         <div className="flex gap-2">
           <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={() => void syncFGTS()}
+            size="sm"
+            variant="outline"
+            size="sm"
+            onClick={() => void syncFGTS()}
             disabled={loading || !empresaId}
           >
             {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : <CloudSync className="h-3.5 w-3.5" />}
             Recalcular
           </Button>
           <Button
- size="sm"
- variant="ghost"
- size="sm"
- onClick={() => window.open('https://fgtsdigital.sistema.gov.br/', '_blank', 'noopener')}
+            size="sm"
+            variant="ghost"
+            size="sm"
+            onClick={() => window.open('https://fgtsdigital.sistema.gov.br/', '_blank', 'noopener')}
           >
             <ExternalLink className="h-3.5 w-3.5" />
             Portal

@@ -96,10 +96,10 @@ export function DialogoConflitos({
                       </span>
                       {podeGerenciar && (
                         <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => onExcluir(escala.id)}
+                          variant="ghost"
+                          size="sm"
+                          size="sm"
+                          onClick={() => onExcluir(escala.id)}
                           disabled={excluindo}
                         >
                           <Trash2 className="h-3 w-3" aria-hidden />

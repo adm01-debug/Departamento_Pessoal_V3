@@ -210,10 +210,10 @@ export function CentralAuditoriaTimeline({
 
         <nav className="flex items-center gap-1" aria-label="Paginação da trilha">
           <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={() => onPagina(paginaAtual - 1)}
+            variant="ghost"
+            size="icon"
+            size="sm"
+            onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1 || carregando}
             aria-label="Página anterior"
           >
@@ -245,10 +245,10 @@ export function CentralAuditoriaTimeline({
           )}
 
           <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={() => onPagina(paginaAtual + 1)}
+            variant="ghost"
+            size="icon"
+            size="sm"
+            onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas || carregando}
             aria-label="Próxima página"
           >

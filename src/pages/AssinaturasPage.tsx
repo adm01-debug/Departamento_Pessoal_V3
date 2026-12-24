@@ -188,12 +188,12 @@ export default function AssinaturasPage(): React.ReactElement {
                     </Badge>
                     <div className="flex gap-1 shrink-0">
                       <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- aria-label="Visualizar documento"
- disabled={loadingAdmissoes}
- onClick={() => visualizar(doc.admissaoId)}
+                        variant="ghost"
+                        size="icon"
+                        size="icon-sm"
+                        aria-label="Visualizar documento"
+                        disabled={loadingAdmissoes}
+                        onClick={() => visualizar(doc.admissaoId)}
                       >
                         <Eye className="w-4 h-4" />
                       </Button>

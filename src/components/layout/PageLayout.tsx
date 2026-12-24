@@ -73,12 +73,12 @@ export function PageLayout({
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
- variant="ghost"
- size="icon"
- onClick={handleBack}
- size="sm"
- aria-label="Voltar à página anterior"
->
+                        variant="ghost"
+                        size="icon"
+                        onClick={handleBack}
+                        size="sm"
+                        aria-label="Voltar à página anterior"
+                      >
                         <ArrowLeft className="h-4 w-4" />
                       </Button>
                     </TooltipTrigger>

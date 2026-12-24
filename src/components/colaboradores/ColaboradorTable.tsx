@@ -238,11 +238,11 @@ export function ColaboradorTable({
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
- variant="ghost"
- size="icon"
- aria-label="Visualizar"
- size="sm"
- onClick={(e) => {
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Visualizar"
+                            size="sm"
+                            onClick={(e) => {
                               e.stopPropagation();
                               navigate(`/colaboradores/${c.id}`);
                             }}
@@ -255,11 +255,11 @@ export function ColaboradorTable({
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <Button
- variant="ghost"
- size="icon"
- aria-label="Editar"
- size="sm"
- onClick={(e) => {
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Editar"
+                            size="sm"
+                            onClick={(e) => {
                               e.stopPropagation();
                               navigate(`/colaboradores/editar/${c.id}`);
                             }}
@@ -274,11 +274,11 @@ export function ColaboradorTable({
                           <TooltipTrigger asChild>
                             <span>
                               <Button
- variant="ghost"
- size="icon"
- aria-label={rotuloExcluir}
- size="sm"
- disabled={!historicoConferido || (motivos?.length ?? 0)> 0 || excluindoId === c.id}
+                                variant="ghost"
+                                size="icon"
+                                aria-label={rotuloExcluir}
+                                size="sm"
+                                disabled={!historicoConferido || (motivos?.length ?? 0) > 0 || excluindoId === c.id}
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   onExcluir?.(c);

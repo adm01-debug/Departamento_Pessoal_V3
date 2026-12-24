@@ -125,10 +125,7 @@ export class RouteErrorBoundary extends Component<Props, State> {
             <Button variant="outline" onClick={this.handleRetry} size="sm">
               <RefreshCw className="h-4 w-4" /> Tentar novamente
             </Button>
-            <Button
- onClick={this.handleGoHome}
- size="sm"
->
+            <Button onClick={this.handleGoHome} size="sm">
               <Home className="h-4 w-4" /> Ir ao início
             </Button>
           </div>

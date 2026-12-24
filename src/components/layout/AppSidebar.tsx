@@ -828,13 +828,13 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
               <Tooltip delayDuration={0}>
                 <TooltipTrigger asChild>
                   <Button
- variant="ghost"
- size="icon"
- size="sm"
- aria-label="Sair da conta"
- title="Sair da conta"
- onClick={handleLogout}
->
+                    variant="ghost"
+                    size="icon"
+                    size="sm"
+                    aria-label="Sair da conta"
+                    title="Sair da conta"
+                    onClick={handleLogout}
+                  >
                     <LogOut className="w-4 h-4" />
                   </Button>
                 </TooltipTrigger>

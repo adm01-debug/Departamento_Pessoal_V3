@@ -254,12 +254,7 @@ export function NovaTurmaDialog({
           >
             Cancelar
           </Button>
-          <Button
- type="button"
- onClick={salvar}
- disabled={!podeSalvar}
- size="sm"
->
+          <Button type="button" onClick={salvar} disabled={!podeSalvar} size="sm">
             {pendente ? 'Salvando...' : 'Salvar'}
           </Button>
         </div>

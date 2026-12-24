@@ -135,10 +135,10 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
     return (
       <div className="mb-3 flex justify-end">
         <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={() => setAberto(true)}
+          size="sm"
+          variant="outline"
+          size="sm"
+          onClick={() => setAberto(true)}
           data-testid="abrir-registro-historico"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden />
@@ -163,12 +163,14 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
           const ativa = aba.id === tipo;
           return (
             <Button
-key={aba.id}
-type="button"
-size="sm"
-variant={ativa ? 'default' : 'outline'}
-aria-pressed={ativa}
-className={cn(' gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold')} onClick={() => setTipo(aba.id)}>
+              key={aba.id}
+              type="button"
+              size="sm"
+              variant={ativa ? 'default' : 'outline'}
+              aria-pressed={ativa}
+              className={cn(' gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold')}
+              onClick={() => setTipo(aba.id)}
+            >
               <Icone className="h-3.5 w-3.5" aria-hidden />
               {aba.label}
             </Button>
@@ -191,13 +193,13 @@ className={cn(' gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold')} onClick
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Formato da entrevista">
               {MODOS_ENTREVISTA.map((m) => (
                 <Button
- key={m.id}
- type="button"
- size="sm"
- variant={modo === m.id ? 'secondary' : 'outline'}
- aria-pressed={modo === m.id}
- size="sm"
- onClick={() => setModo(m.id)}
+                  key={m.id}
+                  type="button"
+                  size="sm"
+                  variant={modo === m.id ? 'secondary' : 'outline'}
+                  aria-pressed={modo === m.id}
+                  size="sm"
+                  onClick={() => setModo(m.id)}
                 >
                   {m.label}
                 </Button>
@@ -262,24 +264,19 @@ className={cn(' gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold')} onClick
 
       <div className="flex items-center justify-end gap-2">
         <Button
- type="button"
- size="sm"
- variant="ghost"
- size="sm"
- disabled={registrar.isPending}
- onClick={() => {
+          type="button"
+          size="sm"
+          variant="ghost"
+          size="sm"
+          disabled={registrar.isPending}
+          onClick={() => {
             limpar();
             setAberto(false);
           }}
         >
           Cancelar
         </Button>
-        <Button
- type="submit"
- size="sm"
- size="sm"
- disabled={incompleto || registrar.isPending}
->
+        <Button type="submit" size="sm" size="sm" disabled={incompleto || registrar.isPending}>
           {registrar.isPending ? 'Registrando…' : 'Registrar'}
         </Button>
       </div>

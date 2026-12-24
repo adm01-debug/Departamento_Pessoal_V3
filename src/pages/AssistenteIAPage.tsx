@@ -225,12 +225,12 @@ export default function AssistenteIAPage() {
                   className="flex-1 h-11 rounded-xl border-border/50 focus:border-primary/50 font-body"
                 />
                 <Button
- aria-label="Enviar mensagem"
- title="Enviar mensagem"
- type="submit"
- disabled={loading || !input.trim()}
- size="sm"
->
+                  aria-label="Enviar mensagem"
+                  title="Enviar mensagem"
+                  type="submit"
+                  disabled={loading || !input.trim()}
+                  size="sm"
+                >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </Button>
               </form>

@@ -86,34 +86,18 @@ export function CabecalhoTurnos({
               setas têm 35 px de alvo (h-7 w-7) dentro de um p-1, então o grupo
               inteiro fecha nos 45 px dos demais controles. */}
           <div className="flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-secondary/40 p-1">
-            <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={onAnterior}
- aria-label="Período anterior"
->
+            <Button variant="ghost" size="icon" size="sm" onClick={onAnterior} aria-label="Período anterior">
               <ChevronLeft className="h-4 w-4" aria-hidden />
             </Button>
             <span className="px-1.5 text-[11px] font-medium tabular-nums whitespace-nowrap text-foreground/90">
               {rotuloPeriodo}
             </span>
-            <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={onProximo}
- aria-label="Próximo período"
->
+            <Button variant="ghost" size="icon" size="sm" onClick={onProximo} aria-label="Próximo período">
               <ChevronRight className="h-4 w-4" aria-hidden />
             </Button>
           </div>
 
-          <Button
- variant="outline"
- size="sm"
- onClick={onHoje}
->
+          <Button variant="outline" size="sm" onClick={onHoje}>
             Hoje
           </Button>
 
@@ -145,21 +129,14 @@ export function CabecalhoTurnos({
           {podeGerenciar && (
             <>
               {/* AÇÃO PRIMÁRIA — lime sólido, texto escuro, hover luminoso. */}
-              <Button
- size="sm"
- onClick={onNovaEscala}
->
+              <Button size="sm" onClick={onNovaEscala}>
                 <Plus className="h-3.5 w-3.5" aria-hidden />
                 Nova Escala
               </Button>
               {/* AÇÃO SECUNDÁRIA — dark levemente elevado, borda mais visível,
                   texto claro e, no hover, borda lime + glow lime discreto. NÃO
                   é um segundo botão lime: o lime aqui só acende o contorno. */}
-              <Button
- variant="outline"
- size="sm"
- onClick={onNovoTurno}
->
+              <Button variant="outline" size="sm" onClick={onNovoTurno}>
                 <Plus
                   className="h-3.5 w-3.5 text-muted-foreground transition-colors duration-200 group-hover:text-primary"
                   aria-hidden

@@ -209,12 +209,7 @@ function TurmasErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
         As turmas existentes continuam preservadas; tente novamente sem alterar filtros ou dados.
       </p>
       {onTentarNovamente && (
-        <Button
- type="button"
- variant="outline"
- onClick={onTentarNovamente}
- size="sm"
->
+        <Button type="button" variant="outline" onClick={onTentarNovamente} size="sm">
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente
         </Button>

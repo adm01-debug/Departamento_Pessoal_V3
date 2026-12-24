@@ -103,10 +103,7 @@ export function CentralAjustesBuscaFiltros({
 
         <Popover>
           <PopoverTrigger asChild>
-            <Button
- variant="outline"
- size="sm"
->
+            <Button variant="outline" size="sm">
               <SlidersHorizontal className="h-[14px] w-[14px]" aria-hidden />
               Filtros
               {filtrosAtivos > 0 && (
@@ -147,13 +144,17 @@ export function CentralAjustesBuscaFiltros({
                   const ativo = risco === opcao.valor;
                   return (
                     <Button
-key={opcao.valor}
-type="button"
-size="sm"
-variant={ativo ? 'secondary' : 'ghost'}
-aria-pressed={ativo}
-onClick={() => onRisco(opcao.valor)}
-className={cn( ' justify-start gap-1.5 px-2 text-[11px]', ativo ? 'font-semibold text-foreground' : 'text-muted-foreground' )}>
+                      key={opcao.valor}
+                      type="button"
+                      size="sm"
+                      variant={ativo ? 'secondary' : 'ghost'}
+                      aria-pressed={ativo}
+                      onClick={() => onRisco(opcao.valor)}
+                      className={cn(
+                        ' justify-start gap-1.5 px-2 text-[11px]',
+                        ativo ? 'font-semibold text-foreground' : 'text-muted-foreground'
+                      )}
+                    >
                       <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', PONTO_RISCO[opcao.valor])} aria-hidden />
                       {opcao.rotulo}
                     </Button>
@@ -162,14 +163,7 @@ className={cn( ' justify-start gap-1.5 px-2 text-[11px]', ativo ? 'font-semibold
               </div>
             </div>
 
-            <Button
- type="button"
- size="sm"
- variant="ghost"
- size="sm"
- onClick={onLimpar}
- disabled={filtrosAtivos === 0}
->
+            <Button type="button" size="sm" variant="ghost" size="sm" onClick={onLimpar} disabled={filtrosAtivos === 0}>
               <RotateCcw className="h-3.5 w-3.5" aria-hidden />
               Limpar filtros
             </Button>

@@ -217,13 +217,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
           if (file) void enviarArquivo(file);
         }}
       />
-      <Button
- variant="outline"
- size="sm"
- size="sm"
- disabled={enviando}
- onClick={() => inputArquivo.current?.click()}
-      >
+      <Button variant="outline" size="sm" size="sm" disabled={enviando} onClick={() => inputArquivo.current?.click()}>
         {enviando ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
         Anexar do RH
       </Button>
@@ -254,12 +248,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         <p className="flex items-center gap-1 text-xs text-destructive-vivid">
           <AlertCircle className="h-3 w-3" /> Não foi possível carregar os anexos.
         </p>
-        <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => void refetch()}
-        >
+        <Button variant="outline" size="sm" size="sm" onClick={() => void refetch()}>
           Tentar de novo
         </Button>
       </div>
@@ -309,11 +298,11 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                     Abrir arquivo
                   </a>
                   <Button
- variant="ghost"
- size="sm"
- size="sm"
- disabled={abrindoId === arquivo.id}
- onClick={() => void renovarLink(arquivo)}
+                    variant="ghost"
+                    size="sm"
+                    size="sm"
+                    disabled={abrindoId === arquivo.id}
+                    onClick={() => void renovarLink(arquivo)}
                   >
                     {abrindoId === arquivo.id ? (
                       <Loader2 className="h-3 w-3 animate-spin" />
@@ -325,9 +314,12 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 </div>
               ) : (
                 <Button
-variant="ghost"
-size="sm"
-className={cn(' shrink-0 gap-1 rounded-lg px-2 text-[11px]')} disabled={abrindoId === arquivo.id} onClick={() => void abrir(arquivo)}>
+                  variant="ghost"
+                  size="sm"
+                  className={cn(' shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
+                  disabled={abrindoId === arquivo.id}
+                  onClick={() => void abrir(arquivo)}
+                >
                   {abrindoId === arquivo.id ? (
                     <Loader2 className="h-3 w-3 animate-spin" />
                   ) : (

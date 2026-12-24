@@ -532,13 +532,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                   : 'Ajuste a busca, o status ou a ordenação para ver outras vagas.'}
               </p>
               {filtrando && detalhes.length > 0 ? (
-                <Button
- type="button"
- variant="outline"
- size="sm"
- onClick={limparFiltros}
- size="sm"
->
+                <Button type="button" variant="outline" size="sm" onClick={limparFiltros} size="sm">
                   Limpar filtros
                 </Button>
               ) : null}

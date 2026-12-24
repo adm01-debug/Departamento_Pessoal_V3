@@ -82,11 +82,7 @@ export default function DepartamentosPage() {
         addLabel={podeGerir ? 'Novo Departamento' : undefined}
         actions={
           <div className="flex gap-2">
-            <Button
- variant="outline"
- size="sm"
- onClick={() => navigate('/organograma')}
-            >
+            <Button variant="outline" size="sm" onClick={() => navigate('/organograma')}>
               <GitBranch className="h-4 w-4 mr-2" />
               Ver Organograma
             </Button>
@@ -142,10 +138,11 @@ export default function DepartamentosPage() {
             <TableCell className="text-right">
               {podeGerir && (
                 <Button
-onClick={() => abrirEditar(dept)}
-variant="ghost"
-size="sm"
-className=" text-[10px] font-bold gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  onClick={() => abrirEditar(dept)}
+                  variant="ghost"
+                  size="sm"
+                  className=" text-[10px] font-bold gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                >
                   DETALHES <ArrowRight className="h-3 w-3" />
                 </Button>
               )}

@@ -560,12 +560,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   />
                 </div>
 
-                <Button
- variant="outline"
- size="sm"
- onClick={handleExportar}
- size="sm"
->
+                <Button variant="outline" size="sm" onClick={handleExportar} size="sm">
                   <Download className="h-3.5 w-3.5" /> Exportar Trilha
                 </Button>
               </div>
@@ -656,11 +651,15 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 </Select>
 
                 <Button
-variant="outline"
-size="sm"
-onClick={() => setPainelAberto((aberto) => !aberto)}
-aria-expanded={painelAberto}
-className={cn( ' shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs', painelAberto ? 'border-primary/40 text-primary' : 'border-border/40' )}>
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPainelAberto((aberto) => !aberto)}
+                  aria-expanded={painelAberto}
+                  className={cn(
+                    ' shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs',
+                    painelAberto ? 'border-primary/40 text-primary' : 'border-border/40'
+                  )}
+                >
                   <SlidersHorizontal className="h-3.5 w-3.5" /> Mais filtros
                   <ChevronDown className={cn('h-3 w-3 transition-transform', painelAberto && 'rotate-180')} />
                 </Button>

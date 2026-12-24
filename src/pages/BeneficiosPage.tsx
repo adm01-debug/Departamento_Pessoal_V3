@@ -196,33 +196,33 @@ export default function BeneficiosPage() {
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-1">
                               <Button
- variant="ghost"
- size="icon"
- aria-label={`Adesões de ${b.nome}`}
- size="sm"
- title="Adesões"
- onClick={() => setAdesoesDe({ id: b.id, nome: b.nome, valor: b.valor })}
+                                variant="ghost"
+                                size="icon"
+                                aria-label={`Adesões de ${b.nome}`}
+                                size="sm"
+                                title="Adesões"
+                                onClick={() => setAdesoesDe({ id: b.id, nome: b.nome, valor: b.valor })}
                               >
                                 <Users className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
                               <Button
- variant="ghost"
- size="icon"
- aria-label="Editar"
- size="sm"
- title="Editar"
- onClick={() => navigate(`/beneficios/${b.id}/editar`)}
+                                variant="ghost"
+                                size="icon"
+                                aria-label="Editar"
+                                size="sm"
+                                title="Editar"
+                                onClick={() => navigate(`/beneficios/${b.id}/editar`)}
                               >
                                 <Edit className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
                               <Button
- variant="ghost"
- size="icon"
- aria-label={b.ativo ? `Inativar ${b.nome}` : `Reativar ${b.nome}`}
- title={b.ativo ? 'Inativar' : 'Reativar'}
- size="sm"
- disabled={alternarAtivo.isPending}
- onClick={() => alternarAtivo.mutate({ id: b.id, ativo: b.ativo })}
+                                variant="ghost"
+                                size="icon"
+                                aria-label={b.ativo ? `Inativar ${b.nome}` : `Reativar ${b.nome}`}
+                                title={b.ativo ? 'Inativar' : 'Reativar'}
+                                size="sm"
+                                disabled={alternarAtivo.isPending}
+                                onClick={() => alternarAtivo.mutate({ id: b.id, ativo: b.ativo })}
                               >
                                 <Power className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
@@ -273,12 +273,7 @@ export default function BeneficiosPage() {
                   <div className="flex items-center gap-2">
                     <History className="h-4 w-4 text-primary" /> Histórico de Movimentações de Benefícios
                   </div>
-                  <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => navigate('/auditoria')}
-                  >
+                  <Button variant="ghost" size="sm" size="sm" onClick={() => navigate('/auditoria')}>
                     Auditoria Global <ArrowRight className="h-3 w-3" />
                   </Button>
                 </CardTitle>

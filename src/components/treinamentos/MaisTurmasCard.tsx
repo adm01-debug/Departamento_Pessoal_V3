@@ -65,12 +65,7 @@ export function MaisTurmasCard({ onNovaTurma, podeCriarTurma = false, className 
       </p>
 
       {exibirBotao && (
-        <Button
- type="button"
- variant="outline"
- onClick={onNovaTurma}
- size="sm"
->
+        <Button type="button" variant="outline" onClick={onNovaTurma} size="sm">
           <Plus className="h-4 w-4 shrink-0" aria-hidden />
           Nova Turma
         </Button>

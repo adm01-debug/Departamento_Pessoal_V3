@@ -148,10 +148,10 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
                     </TooltipProvider>
                     {af.numero_beneficio && (
                       <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => copyToClipboard(af.numero_beneficio!, af.id)}
+                        variant="ghost"
+                        size="sm"
+                        size="sm"
+                        onClick={() => copyToClipboard(af.numero_beneficio!, af.id)}
                       >
                         {copiedId === af.id ? (
                           <CheckCircle2 className="h-3 w-3 text-green-500" />

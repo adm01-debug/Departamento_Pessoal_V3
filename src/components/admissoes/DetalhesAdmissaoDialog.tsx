@@ -850,15 +850,15 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                   sozinho no extremo, desenhado pela própria casca. */}
                         <div className={cn('flex items-center', ACOES_HEADER, ACOES_HEADER_EIXO)}>
                           <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={handleCopiarLinkPortal}
- disabled={copiandoLink || terminal}
- title={
- terminal ? 'Admissão encerrada — o portal do candidato não está disponível' : undefined
- }
->
+                            variant="outline"
+                            size="sm"
+                            size="sm"
+                            onClick={handleCopiarLinkPortal}
+                            disabled={copiandoLink || terminal}
+                            title={
+                              terminal ? 'Admissão encerrada — o portal do candidato não está disponível' : undefined
+                            }
+                          >
                             {copiandoLink ? <Spinner size="sm" /> : <Link2 className="h-4 w-4" />}
                             Copiar link do Portal
                           </Button>
@@ -1032,12 +1032,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             <h3 className="inline-flex items-center gap-2 font-display text-sm font-medium">
                               <Briefcase className="h-4 w-4 text-info" /> Dados da admissão
                             </h3>
-                            <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => setEditando(true)}
-                            >
+                            <Button variant="outline" size="sm" size="sm" onClick={() => setEditando(true)}>
                               <Pencil className="h-3.5 w-3.5" /> Editar
                             </Button>
                           </div>
@@ -1082,12 +1077,12 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                               </span>
                             </h3>
                             <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={handleGerarContrato}
- disabled={gerandoContrato || terminal}
->
+                              variant="outline"
+                              size="sm"
+                              size="sm"
+                              onClick={handleGerarContrato}
+                              disabled={gerandoContrato || terminal}
+                            >
                               {gerandoContrato ? <Spinner size="sm" /> : <FileCheck2 className="h-3.5 w-3.5" />}
                               {gerandoContrato ? 'Gerando...' : 'Gerar contrato'}
                             </Button>
@@ -1144,11 +1139,11 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                             <Tooltip>
                                               <TooltipTrigger asChild>
                                                 <Button
- variant="ghost"
- size="icon"
- aria-label="Aprovar"
- size="sm"
- onClick={() => handleValidar(doc.tipo || doc.id, 'validado')}
+                                                  variant="ghost"
+                                                  size="icon"
+                                                  aria-label="Aprovar"
+                                                  size="sm"
+                                                  onClick={() => handleValidar(doc.tipo || doc.id, 'validado')}
                                                 >
                                                   <CheckCircle2 className="h-4 w-4" />
                                                 </Button>
@@ -1160,11 +1155,11 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                                             <Tooltip>
                                               <TooltipTrigger asChild>
                                                 <Button
- variant="ghost"
- size="icon"
- aria-label="Rejeitar"
- size="sm"
- onClick={() => handleValidar(doc.tipo || doc.id, 'rejeitado')}
+                                                  variant="ghost"
+                                                  size="icon"
+                                                  aria-label="Rejeitar"
+                                                  size="sm"
+                                                  onClick={() => handleValidar(doc.tipo || doc.id, 'rejeitado')}
                                                 >
                                                   <XCircle className="h-4 w-4" />
                                                 </Button>

@@ -280,23 +280,18 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
                     <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       {(doc.storage_path || doc.url) && (
                         <Button
- variant="ghost"
- size="icon"
- aria-label="Abrir em nova aba"
- size="sm"
- onClick={() => handleAbrir(doc)}
+                          variant="ghost"
+                          size="icon"
+                          aria-label="Abrir em nova aba"
+                          size="sm"
+                          onClick={() => handleAbrir(doc)}
                         >
                           <ExternalLink className="h-4 w-4" />
                         </Button>
                       )}
                       <ConfirmDialog
                         trigger={
-                          <Button
- variant="ghost"
- size="icon"
- aria-label="Excluir"
- size="sm"
->
+                          <Button variant="ghost" size="icon" aria-label="Excluir" size="sm">
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         }

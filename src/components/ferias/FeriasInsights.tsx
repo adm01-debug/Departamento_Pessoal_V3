@@ -32,7 +32,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         icon: AlertTriangle,
         color: 'text-rose-500',
         bgColor: 'bg-rose-500/10',
-        borderColor: 'border-rose-500/20'
+        borderColor: 'border-rose-500/20',
       });
     }
 
@@ -47,7 +47,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         icon: TrendingDown,
         color: 'text-amber-500',
         bgColor: 'bg-amber-500/10',
-        borderColor: 'border-amber-500/20'
+        borderColor: 'border-amber-500/20',
       });
     }
 
@@ -62,7 +62,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         icon: BrainCircuit,
         color: 'text-primary',
         bgColor: 'bg-primary/10',
-        borderColor: 'border-primary/20'
+        borderColor: 'border-primary/20',
       });
     }
 
@@ -71,13 +71,14 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         type: 'success',
         title: 'Excelência Operacional',
         description: 'Parabéns! Sua gestão de férias está em dia.',
-        justification: 'Todos os indicadores estão dentro da zona verde. Sem passivos trabalhistas detectados no momento.',
+        justification:
+          'Todos os indicadores estão dentro da zona verde. Sem passivos trabalhistas detectados no momento.',
         action: 'Ver Histórico',
         link: 'solicitacoes',
         icon: CheckCircle2,
         color: 'text-emerald-500',
         bgColor: 'bg-emerald-500/10',
-        borderColor: 'border-emerald-500/20'
+        borderColor: 'border-emerald-500/20',
       });
     }
 
@@ -98,7 +99,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
           <div className="flex items-center gap-2">
             <BrainCircuit className="h-4 w-4" /> Insights IA & Analytics
           </div>
-          <Badge variant="outline" className="text-[9px] bg-background/50 border-primary/20 text-primary">Beta</Badge>
+          <Badge variant="outline" className="text-[9px] bg-background/50 border-primary/20 text-primary">
+            Beta
+          </Badge>
         </CardTitle>
       </CardHeader>
       <CardContent className="p-4 space-y-4 max-h-[600px] overflow-y-auto custom-scrollbar">
@@ -129,19 +132,35 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
               <div className="bg-background/40 rounded-lg p-3 space-y-2 border border-current/5">
                 <div className="flex items-center gap-1.5">
                   <Info className="h-3 w-3 text-muted-foreground" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Evidências e Justificativa IA</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    Evidências e Justificativa IA
+                  </span>
                 </div>
                 <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
                   {insight.justification}
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
-                  <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
-                    KPI Base: {insight.type === 'critical' ? 'Taxa de Vencimento' : insight.type === 'warning' ? 'SLA de Aprovação' : 'Adesão ao Abono'}
+                  <Badge
+                    variant="outline"
+                    className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                  >
+                    KPI Base:{' '}
+                    {insight.type === 'critical'
+                      ? 'Taxa de Vencimento'
+                      : insight.type === 'warning'
+                        ? 'SLA de Aprovação'
+                        : 'Adesão ao Abono'}
                   </Badge>
-                  <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
+                  <Badge
+                    variant="outline"
+                    className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                  >
                     Fonte: Sincronização Hub
                   </Badge>
-                  <Badge variant="outline" className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20">
+                  <Badge
+                    variant="outline"
+                    className="text-[8px] h-3.5 bg-background/50 text-muted-foreground border-muted-foreground/20"
+                  >
                     Status: Validado
                   </Badge>
                 </div>
@@ -152,27 +171,24 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => {
+                        variant="ghost"
+                        size="sm"
+                        size="sm"
+                        onClick={() => {
                           handleLink('solicitacoes');
-                          toast.info("Navegando para a lista de solicitações com trilha de auditoria completa.");
+                          toast.info('Navegando para a lista de solicitações com trilha de auditoria completa.');
                         }}
                       >
                         <History className="h-3 w-3" /> Ver Trilha e Auditoria
                       </Button>
                     </TooltipTrigger>
-                    <TooltipContent><p className="text-[10px]">Rastrear ciclo de vida e auditoria</p></TooltipContent>
+                    <TooltipContent>
+                      <p className="text-[10px]">Rastrear ciclo de vida e auditoria</p>
+                    </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
 
-                <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => handleLink(insight.link)}
-                >
+                <Button variant="ghost" size="sm" size="sm" onClick={() => handleLink(insight.link)}>
                   {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                 </Button>
               </div>

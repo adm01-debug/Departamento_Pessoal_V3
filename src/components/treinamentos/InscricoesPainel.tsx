@@ -506,12 +506,7 @@ function InscricoesErro({ onTentarNovamente }: { onTentarNovamente?: () => void 
         A listagem existente continua preservada; tente novamente sem alterar filtros ou dados.
       </p>
       {onTentarNovamente && (
-        <Button
- type="button"
- variant="outline"
- onClick={onTentarNovamente}
- size="sm"
->
+        <Button type="button" variant="outline" onClick={onTentarNovamente} size="sm">
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente
         </Button>
@@ -533,12 +528,7 @@ function InscricoesVazio({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; onLi
           : 'As inscrições aparecerão aqui quando forem registradas.'}
       </p>
       {filtroAtivo && (
-        <Button
- type="button"
- variant="outline"
- onClick={onLimpar}
- size="sm"
->
+        <Button type="button" variant="outline" onClick={onLimpar} size="sm">
           Limpar filtros
         </Button>
       )}

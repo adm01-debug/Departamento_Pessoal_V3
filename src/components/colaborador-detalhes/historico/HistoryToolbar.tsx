@@ -133,12 +133,7 @@ export function HistoryToolbar({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button
- variant="outline"
- size="icon"
- size="icon-sm"
- aria-label="Registrar alteração"
->
+            <Button variant="outline" size="icon" size="icon-sm" aria-label="Registrar alteração">
               <Plus className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>

@@ -341,11 +341,11 @@ function LinhaEvento({
         <ResponsavelEvento evento={evento} />
         <div className="flex justify-end">
           <Button
- type="button"
- variant="outline"
- size="sm"
- size="sm"
- onClick={(clique) => onDetalhe(clique.currentTarget)}
+            type="button"
+            variant="outline"
+            size="sm"
+            size="sm"
+            onClick={(clique) => onDetalhe(clique.currentTarget)}
             aria-label={`Ver detalhes de ${evento.titulo}`}
           >
             Ver detalhes
@@ -384,11 +384,11 @@ function LinhaEvento({
           </div>
         </div>
         <Button
- type="button"
- variant="outline"
- size="sm"
- size="sm"
- onClick={(clique) => onDetalhe(clique.currentTarget)}
+          type="button"
+          variant="outline"
+          size="sm"
+          size="sm"
+          onClick={(clique) => onDetalhe(clique.currentTarget)}
         >
           Ver detalhes
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -441,10 +441,10 @@ function PaginacaoAuditoria({
         </div>
         <nav className="flex items-center gap-1" aria-label="Paginação da auditoria">
           <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={() => onPagina(paginaAtual - 1)}
+            variant="ghost"
+            size="icon"
+            size="sm"
+            onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1}
             aria-label="Página anterior"
           >
@@ -457,19 +457,28 @@ function PaginacaoAuditoria({
               </span>
             ) : (
               <Button
-key={item}
-variant={item === paginaAtual ? 'default' : 'ghost'}
-size="icon"
-className={cn( ' w-7 rounded-lg text-[10px] tabular-nums', item === paginaAtual ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'text-muted-foreground hover:bg-accent' )} onClick={() => onPagina(item)} aria-label={`Página ${item}`} aria-current={item === paginaAtual ? 'page' : undefined}>
+                key={item}
+                variant={item === paginaAtual ? 'default' : 'ghost'}
+                size="icon"
+                className={cn(
+                  ' w-7 rounded-lg text-[10px] tabular-nums',
+                  item === paginaAtual
+                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                    : 'text-muted-foreground hover:bg-accent'
+                )}
+                onClick={() => onPagina(item)}
+                aria-label={`Página ${item}`}
+                aria-current={item === paginaAtual ? 'page' : undefined}
+              >
                 {item}
               </Button>
             )
           )}
           <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={() => onPagina(paginaAtual + 1)}
+            variant="ghost"
+            size="icon"
+            size="sm"
+            onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas}
             aria-label="Próxima página"
           >
@@ -613,12 +622,7 @@ export function AuditoriaTab({
               Não foi possível carregar a auditoria agora.
             </span>
             {onTentarNovamente && (
-              <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={onTentarNovamente}
->
+              <Button variant="outline" size="sm" size="sm" onClick={onTentarNovamente}>
                 Tentar novamente
               </Button>
             )}
@@ -867,13 +871,7 @@ export function AuditoriaTab({
               Nenhum evento foi lido do servidor — esta tela não representa o histórico registrado.
             </p>
             {onTentarNovamente && (
-              <Button
- type="button"
- variant="outline"
- size="sm"
- size="sm"
- onClick={onTentarNovamente}
->
+              <Button type="button" variant="outline" size="sm" size="sm" onClick={onTentarNovamente}>
                 Tentar novamente
               </Button>
             )}

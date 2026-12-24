@@ -83,11 +83,11 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
- variant="ghost"
- size="icon"
- aria-label="Aprovar"
- size="sm"
- onClick={() => onValidate?.(doc.tipo || doc.id, 'validado')}
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Aprovar"
+                              size="sm"
+                              onClick={() => onValidate?.(doc.tipo || doc.id, 'validado')}
                             >
                               <CheckCircle2 className="w-4 h-4" />
                             </Button>
@@ -100,11 +100,11 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
- variant="ghost"
- size="icon"
- aria-label="Rejeitar"
- size="sm"
- onClick={() => onValidate?.(doc.tipo || doc.id, 'rejeitado')}
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Rejeitar"
+                              size="sm"
+                              onClick={() => onValidate?.(doc.tipo || doc.id, 'rejeitado')}
                             >
                               <XCircle className="w-4 h-4" />
                             </Button>

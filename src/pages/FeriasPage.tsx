@@ -430,21 +430,21 @@ export default function FeriasPage() {
                   <div className="flex items-center gap-2 order-1 sm:order-2">
                     <div className="flex items-center gap-1">
                       <Button
- aria-label="Primeira página"
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => setPage(1)}
+                        aria-label="Primeira página"
+                        variant="outline"
+                        size="sm"
+                        size="sm"
+                        onClick={() => setPage(1)}
                         disabled={page === 1}
                         title="Primeira página"
                       >
                         <ChevronsLeft className="h-4 w-4" />
                       </Button>
                       <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => setPage((p) => Math.max(1, p - 1))}
+                        variant="outline"
+                        size="sm"
+                        size="sm"
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
                         disabled={page === 1}
                       >
                         <ChevronLeft className="h-4 w-4" />
@@ -465,11 +465,11 @@ export default function FeriasPage() {
                           for (let i = startPage; i <= endPage; i++) {
                             pages.push(
                               <Button
- key={i}
- variant={page === i ? 'default' : 'outline'}
- size="sm"
- size="sm"
- onClick={() => setPage(i)}
+                                key={i}
+                                variant={page === i ? 'default' : 'outline'}
+                                size="sm"
+                                size="sm"
+                                onClick={() => setPage(i)}
                               >
                                 {i}
                               </Button>
@@ -480,21 +480,21 @@ export default function FeriasPage() {
                       </div>
 
                       <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => setPage((p) => p + 1)}
+                        variant="outline"
+                        size="sm"
+                        size="sm"
+                        onClick={() => setPage((p) => p + 1)}
                         disabled={page * limit >= totalCount}
                       >
                         Próxima
                         <ChevronRight className="h-4 w-4" />
                       </Button>
                       <Button
- aria-label="Última página"
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => setPage(Math.ceil(totalCount / limit))}
+                        aria-label="Última página"
+                        variant="outline"
+                        size="sm"
+                        size="sm"
+                        onClick={() => setPage(Math.ceil(totalCount / limit))}
                         disabled={page * limit >= totalCount}
                         title="Última página"
                       >

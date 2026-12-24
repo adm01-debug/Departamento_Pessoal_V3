@@ -185,13 +185,7 @@ export function CandidatosPainel({
           A consulta de candidaturas falhou. Verifique a conexão e tente novamente.
         </p>
         {onTentarNovamente ? (
-          <Button
- type="button"
- variant="outline"
- size="sm"
- onClick={onTentarNovamente}
- size="sm"
->
+          <Button type="button" variant="outline" size="sm" onClick={onTentarNovamente} size="sm">
             Tentar novamente
           </Button>
         ) : null}
@@ -290,12 +284,7 @@ export function CandidatosPainel({
           <div className="flex flex-wrap items-center gap-2">
             <MaisFiltros filtros={filtros} extras={extras} aoMudar={aplicarFiltros} />
             {filtrosAtivos ? (
-              <Button
- type="button"
- variant="ghost"
- onClick={limparFiltros}
- size="sm"
->
+              <Button type="button" variant="ghost" onClick={limparFiltros} size="sm">
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
               </Button>
@@ -326,10 +315,11 @@ export function CandidatosPainel({
               </span>
             ) : null}
             <Button
-type="button"
-variant="ghost"
-onClick={() => setSelecionados(new Set())}
-className="ml-auto rounded-md px-1.5 text-[10px] text-muted-foreground hover:text-foreground">
+              type="button"
+              variant="ghost"
+              onClick={() => setSelecionados(new Set())}
+              className="ml-auto rounded-md px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+            >
               Limpar seleção
             </Button>
           </div>
@@ -424,9 +414,13 @@ function MaisFiltros({
     <Popover>
       <PopoverTrigger asChild>
         <Button
-type="button"
-variant="outline"
-className={cn( ' gap-1.5 rounded-lg border-border/80 bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground', extras > 0 && 'border-primary/50 text-primary' )}>
+          type="button"
+          variant="outline"
+          className={cn(
+            ' gap-1.5 rounded-lg border-border/80 bg-background/45 px-3 text-[10.5px] font-medium text-foreground/85 hover:bg-muted/40 hover:text-foreground',
+            extras > 0 && 'border-primary/50 text-primary'
+          )}
+        >
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
           Mais filtros
           {extras > 0 ? (
@@ -529,13 +523,14 @@ function Paginacao({
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-6 gap-y-2">
         <div className="flex items-center gap-2">
           <Button
-type="button"
-variant="outline"
-size="icon"
-aria-label="Página anterior"
-disabled={paginaAtual <= 1}
-onClick={() => onPagina(paginaAtual - 1)}
-className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40">
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Página anterior"
+            disabled={paginaAtual <= 1}
+            onClick={() => onPagina(paginaAtual - 1)}
+            className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
+          >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden />
           </Button>
           {paginas.map((valor, indice) =>
@@ -545,26 +540,33 @@ className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foregrou
               </span>
             ) : (
               <Button
-key={valor}
-type="button"
-variant={valor === paginaAtual ? 'secondary' : 'ghost'}
-size="sm"
-aria-label={`Página ${valor}`}
-aria-current={valor === paginaAtual ? 'page' : undefined}
-onClick={() => onPagina(valor)}
-className={cn( ' min-w-7 rounded-lg px-1 text-[10px] tabular-nums', valor === paginaAtual ? 'border border-primary/40 bg-primary/15 font-semibold text-primary hover:bg-primary/20' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground' )}>
+                key={valor}
+                type="button"
+                variant={valor === paginaAtual ? 'secondary' : 'ghost'}
+                size="sm"
+                aria-label={`Página ${valor}`}
+                aria-current={valor === paginaAtual ? 'page' : undefined}
+                onClick={() => onPagina(valor)}
+                className={cn(
+                  ' min-w-7 rounded-lg px-1 text-[10px] tabular-nums',
+                  valor === paginaAtual
+                    ? 'border border-primary/40 bg-primary/15 font-semibold text-primary hover:bg-primary/20'
+                    : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                )}
+              >
                 {valor}
               </Button>
             )
           )}
           <Button
-type="button"
-variant="outline"
-size="icon"
-aria-label="Próxima página"
-disabled={paginaAtual >= totalPaginas}
-onClick={() => onPagina(paginaAtual + 1)}
-className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40">
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Próxima página"
+            disabled={paginaAtual >= totalPaginas}
+            onClick={() => onPagina(paginaAtual + 1)}
+            className=" w-7 rounded-lg border-border/60 bg-background/50 text-muted-foreground hover:text-foreground disabled:opacity-40"
+          >
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
           </Button>
         </div>
@@ -615,13 +617,7 @@ function EstadoVazio({
           : 'Ajuste os filtros para ver outros candidatos.'}
       </p>
       {filtrosAtivos ? (
-        <Button
- type="button"
- variant="outline"
- size="sm"
- onClick={onLimpar}
- size="sm"
->
+        <Button type="button" variant="outline" size="sm" onClick={onLimpar} size="sm">
           Limpar filtros
         </Button>
       ) : null}

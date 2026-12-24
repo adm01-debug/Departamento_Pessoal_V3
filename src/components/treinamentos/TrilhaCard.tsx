@@ -110,12 +110,7 @@ function MenuTrilha({ nome, onExplorar, onExcluir }: { nome: string; onExplorar:
     <>
       <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
         <DropdownMenuTrigger asChild>
-          <Button
- variant="ghost"
- size="icon"
- aria-label={`Ações de ${nome}`}
- size="sm"
->
+          <Button variant="ghost" size="icon" aria-label={`Ações de ${nome}`} size="sm">
             <MoreVertical className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
@@ -272,12 +267,7 @@ export function TrilhaCard({ trilha, index, animar, inscricoes, onExplorar, onEx
           </p>
         </div>
 
-        <Button
- variant="outline"
- size="sm"
- onClick={onExplorar}
- size="sm"
->
+        <Button variant="outline" size="sm" onClick={onExplorar} size="sm">
           Explorar trilha
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Button>

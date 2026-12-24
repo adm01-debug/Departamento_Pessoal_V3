@@ -291,13 +291,7 @@ export function CentralAjustesPainel({
           <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="min-w-0 flex-1 truncate text-xs font-semibold">Detalhes da Solicitação</p>
-        <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={onFechar}
- aria-label="Fechar detalhes da solicitação"
->
+        <Button variant="ghost" size="icon" size="sm" onClick={onFechar} aria-label="Fechar detalhes da solicitação">
           <X className="h-3.5 w-3.5" />
         </Button>
       </div>
@@ -457,18 +451,10 @@ export function CentralAjustesPainel({
       <div className="shrink-0 space-y-1.5 border-t border-border/50 px-3 py-2">
         {pendente ? (
           <div className="grid grid-cols-2 gap-2">
-            <Button
- size="sm"
- onClick={() => onAprovar(solicitacao.id)}
-              disabled={processando}
-            >
+            <Button size="sm" onClick={() => onAprovar(solicitacao.id)} disabled={processando}>
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> Aprovar ajuste
             </Button>
-            <Button
- size="sm"
- onClick={() => onRejeitar(solicitacao.id)}
-              disabled={processando}
-            >
+            <Button size="sm" onClick={() => onRejeitar(solicitacao.id)} disabled={processando}>
               <XCircle className="h-3.5 w-3.5 shrink-0" /> Rejeitar solicitação
             </Button>
           </div>
@@ -478,12 +464,7 @@ export function CentralAjustesPainel({
           </p>
         )}
 
-        <Button
- size="sm"
- variant="ghost"
- size="sm"
- onClick={() => onVerCompleto(solicitacao)}
-        >
+        <Button size="sm" variant="ghost" size="sm" onClick={() => onVerCompleto(solicitacao)}>
           <FileText className="h-3.5 w-3.5" /> Detalhes completos
         </Button>
       </div>

@@ -505,13 +505,7 @@ function PanelCard({
 /** Ação secundária do cabeçalho ("Ver todas" / "Ver detalhes"). */
 function PanelAction({ label, onClick }: { label: string; onClick?: () => void }) {
   return (
-    <Button
- type="button"
- variant="ghost"
- size="sm"
- onClick={onClick}
- size="sm"
->
+    <Button type="button" variant="ghost" size="sm" onClick={onClick} size="sm">
       {label}
       <ChevronRight className="h-3 w-3" />
     </Button>
@@ -534,13 +528,7 @@ function PeriodoSelector({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
- type="button"
- variant="outline"
- size="sm"
- aria-label={label}
- size="sm"
->
+        <Button type="button" variant="outline" size="sm" aria-label={label} size="sm">
           <Calendar className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">{atual?.label}</span>
           <ChevronDown className="h-3.5 w-3.5 opacity-60" />

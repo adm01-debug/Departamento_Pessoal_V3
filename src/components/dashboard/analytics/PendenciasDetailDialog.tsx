@@ -166,20 +166,10 @@ export function PendenciasDetailDialog({
                   <span className="text-sm font-medium">{selectedIds.length} selecionados</span>
                 </div>
                 <div className="flex gap-2">
-                  <Button
- size="sm"
- variant="gradient-success"
- size="sm"
- onClick={() => onBatchAction('aprovado')}
-                  >
+                  <Button size="sm" variant="gradient-success" size="sm" onClick={() => onBatchAction('aprovado')}>
                     <CheckCircle className="h-3.5 w-3.5" /> Aprovar
                   </Button>
-                  <Button
- size="sm"
- variant="destructive"
- size="sm"
- onClick={() => onBatchAction('recusado')}
-                  >
+                  <Button size="sm" variant="destructive" size="sm" onClick={() => onBatchAction('recusado')}>
                     <AlertOctagon className="h-3.5 w-3.5" /> Recusar
                   </Button>
                 </div>
@@ -281,11 +271,11 @@ export function PendenciasDetailDialog({
 
                         <div className="flex gap-2 shrink-0">
                           <Button
- variant="ghost"
- size="icon"
- aria-label="Visualizar"
- size="sm"
- onClick={() =>
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Visualizar"
+                            size="sm"
+                            onClick={() =>
                               window.open(`/detalhes/${item.referencia_id || item.id}`, '_blank', 'noopener')
                             }
                           >
@@ -294,12 +284,7 @@ export function PendenciasDetailDialog({
 
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button
- variant="ghost"
- size="icon"
- aria-label="Mais opções"
- size="icon-sm"
->
+                              <Button variant="ghost" size="icon" aria-label="Mais opções" size="icon-sm">
                                 <MoreHorizontal className="h-4 w-4" />
                               </Button>
                             </DropdownMenuTrigger>
@@ -435,10 +420,10 @@ export function PendenciasDetailDialog({
 
                           <div className="flex justify-end gap-2 pt-1">
                             <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => {
+                              variant="outline"
+                              size="sm"
+                              size="sm"
+                              onClick={() => {
                                 void registrarAcessoPII('ponto_registros', 'export', {
                                   empresaId: empresaAtual?.id,
                                   registroId: item.id,
@@ -449,10 +434,10 @@ export function PendenciasDetailDialog({
                               <Download className="h-3 w-3" /> Exportar PDF (Portaria 671)
                             </Button>
                             <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => {
+                              variant="ghost"
+                              size="sm"
+                              size="sm"
+                              onClick={() => {
                                 void registrarAcessoPII('ponto_registros', 'export', {
                                   empresaId: empresaAtual?.id,
                                   registroId: item.id,

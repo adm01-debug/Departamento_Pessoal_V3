@@ -333,11 +333,11 @@ export function GestaoRegistrosPonto() {
                       {selecionadosVisiveis.length} selecionados
                     </span>
                     <Button
- variant="ghost"
- size="sm"
- size="sm"
- disabled={aprovarLote.isPending}
- onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
+                      variant="ghost"
+                      size="sm"
+                      size="sm"
+                      disabled={aprovarLote.isPending}
+                      onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
                     >
                       {aprovarLote.isPending ? 'Aprovando...' : 'Aprovar Lote'}
                     </Button>
@@ -523,11 +523,11 @@ export function GestaoRegistrosPonto() {
                               <TableCell className="text-right">
                                 {podeVerHistorico && (
                                   <Button
- variant="ghost"
- size="icon"
- aria-label="Histórico"
- size="sm"
- onClick={() =>
+                                    variant="ghost"
+                                    size="icon"
+                                    aria-label="Histórico"
+                                    size="sm"
+                                    onClick={() =>
                                       setHistorico({ id: r.id, nome: r.colaborador?.nome_completo || '—' })
                                     }
                                   >

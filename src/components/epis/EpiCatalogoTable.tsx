@@ -108,11 +108,11 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
- size="icon"
- variant="ghost"
- aria-label="Editar"
- size="icon-sm"
- onClick={() => onEditar(e)}
+                                size="icon"
+                                variant="ghost"
+                                aria-label="Editar"
+                                size="icon-sm"
+                                onClick={() => onEditar(e)}
                               >
                                 <Pencil className="h-3.5 w-3.5" />
                               </Button>
@@ -123,11 +123,11 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
- size="icon"
- variant="ghost"
- aria-label="Excluir"
- size="icon-sm"
- onClick={() => onExcluir(e.id)}
+                              size="icon"
+                              variant="ghost"
+                              aria-label="Excluir"
+                              size="icon-sm"
+                              onClick={() => onExcluir(e.id)}
                             >
                               <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             </Button>
@@ -192,21 +192,21 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                   <div className="flex items-center gap-1">
                     {onEditar && (
                       <Button
- size="icon"
- variant="ghost"
- aria-label="Editar"
- size="icon-sm"
- onClick={() => onEditar(e)}
+                        size="icon"
+                        variant="ghost"
+                        aria-label="Editar"
+                        size="icon-sm"
+                        onClick={() => onEditar(e)}
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
                     <Button
- size="icon"
- variant="ghost"
- aria-label="Excluir"
- size="icon-sm"
- onClick={() => onExcluir(e.id)}
+                      size="icon"
+                      variant="ghost"
+                      aria-label="Excluir"
+                      size="icon-sm"
+                      onClick={() => onExcluir(e.id)}
                     >
                       <Trash2 className="h-3.5 w-3.5 text-destructive" />
                     </Button>

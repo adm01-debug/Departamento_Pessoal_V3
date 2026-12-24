@@ -352,35 +352,29 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                   <div className="flex gap-1">
                     {doc.tipo === 'Contrato' && !signedPaths.has(docPath(doc) ?? '') && (
                       <Button
- variant="ghost"
- size="icon"
- aria-label="Assinar"
- size="sm"
- onClick={() => setDocToSign(doc)}
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Assinar"
+                        size="sm"
+                        onClick={() => setDocToSign(doc)}
                         title="Assinar"
                       >
                         <PenTool className="h-4 w-4" />
                       </Button>
                     )}
                     <Button
- variant="ghost"
- size="icon"
- aria-label="Baixar"
- size="icon-sm"
- onClick={() => handleDownload(doc)}
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Baixar"
+                      size="icon-sm"
+                      onClick={() => handleDownload(doc)}
                       title="Baixar"
                     >
                       <Download className="h-4 w-4 text-muted-foreground hover:text-success" />
                     </Button>
                     <ConfirmDialog
                       trigger={
-                        <Button
- variant="ghost"
- size="icon"
- aria-label="Excluir"
- size="icon-sm"
- title="Excluir"
->
+                        <Button variant="ghost" size="icon" aria-label="Excluir" size="icon-sm" title="Excluir">
                           <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
                         </Button>
                       }
@@ -447,11 +441,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                 onChange={(e) => setFile(e.target.files?.[0] || null)}
               />
             </div>
-            <Button
- size="sm"
- onClick={handleUpload}
- disabled={uploading || !file || !tipo}
->
+            <Button size="sm" onClick={handleUpload} disabled={uploading || !file || !tipo}>
               {uploading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Upload className="h-4 w-4 mr-2" />}
               Enviar Documento
             </Button>

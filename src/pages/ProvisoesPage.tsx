@@ -218,10 +218,10 @@ export default function ProvisoesPage() {
                     </div>
                   </div>
                   <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => (window.location.href = '/colaboradores')}
+                    variant="outline"
+                    size="sm"
+                    size="sm"
+                    onClick={() => (window.location.href = '/colaboradores')}
                   >
                     Corrigir
                   </Button>
@@ -290,20 +290,10 @@ export default function ProvisoesPage() {
                 />
               </div>
               <div className="flex items-center gap-2">
-                <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => handleExport('csv')}
-                >
+                <Button variant="outline" size="sm" size="sm" onClick={() => handleExport('csv')}>
                   <FileSpreadsheet className="h-4 w-4" /> CSV
                 </Button>
-                <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => handleExport('pdf')}
-                >
+                <Button variant="outline" size="sm" size="sm" onClick={() => handleExport('pdf')}>
                   <FileText className="h-4 w-4" /> PDF
                 </Button>
                 <TooltipProvider>
@@ -518,10 +508,10 @@ export default function ProvisoesPage() {
                   <ShieldCheck className="h-4 w-4 text-primary" /> Detalhes da Auditoria
                 </h3>
                 <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- onClick={() => setSelectedLog(null)}
+                  variant="ghost"
+                  size="icon"
+                  size="icon-sm"
+                  onClick={() => setSelectedLog(null)}
                   aria-label="Fechar"
                 >
                   <X className="h-4 w-4" />

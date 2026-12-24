@@ -530,20 +530,23 @@ function LinhaPagamento({ linha, indice, marcada, onAlternarSelecao, onAcaoPrinc
             na mesma coordenada (nada de grupo isolado na extremidade direita). */}
         <div className="flex items-center justify-start gap-1.5">
           <Button
-size="sm"
-variant="outline"
-className={cn(' min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)} title={acao.label} onClick={() => onAcaoPrincipal(linha, acao.tipo)}>
+            size="sm"
+            variant="outline"
+            className={cn(' min-w-0 gap-1.5 rounded-lg px-1.5 text-[12px] font-medium', tomAcao)}
+            title={acao.label}
+            onClick={() => onAcaoPrincipal(linha, acao.tipo)}
+          >
             <IconeAcao className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{acao.label}</span>
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
- size="icon"
- variant="ghost"
- size="sm"
- aria-label={`Mais ações para ${linha.colaborador?.nome_completo ?? 'o pagamento'}`}
->
+                size="icon"
+                variant="ghost"
+                size="sm"
+                aria-label={`Mais ações para ${linha.colaborador?.nome_completo ?? 'o pagamento'}`}
+              >
                 <MoreVertical className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>

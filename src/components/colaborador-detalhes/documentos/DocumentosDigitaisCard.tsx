@@ -304,11 +304,11 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
                       <div className="flex justify-end gap-0.5">
                         {(doc.storage_path || doc.url) && (
                           <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- aria-label="Abrir em nova aba"
- onClick={() => handleAbrir(doc)}
+                            variant="ghost"
+                            size="icon"
+                            size="icon-sm"
+                            aria-label="Abrir em nova aba"
+                            onClick={() => handleAbrir(doc)}
                           >
                             <ExternalLink className="h-3.5 w-3.5 text-info" />
                           </Button>

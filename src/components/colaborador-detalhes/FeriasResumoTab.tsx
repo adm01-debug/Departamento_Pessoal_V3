@@ -879,11 +879,11 @@ export function FeriasResumoTab({
               <div className="shrink-0 flex flex-col gap-2 pl-3 border-l border-border/20">
                 <div className="flex items-center justify-end gap-0.5">
                   <Button
- variant="outline"
- size="icon"
- aria-label="Mês anterior"
- size="icon-sm"
- onClick={() => setMesAtual((m) => subMonths(m, 1))}
+                    variant="outline"
+                    size="icon"
+                    aria-label="Mês anterior"
+                    size="icon-sm"
+                    onClick={() => setMesAtual((m) => subMonths(m, 1))}
                   >
                     <ChevronLeft className="h-3 w-3" />
                   </Button>
@@ -891,11 +891,11 @@ export function FeriasResumoTab({
                     {MES_NOME[mesAtual.getMonth()]} {mesAtual.getFullYear()}
                   </span>
                   <Button
- variant="outline"
- size="icon"
- aria-label="Próximo mês"
- size="icon-sm"
- onClick={() => setMesAtual((m) => addMonths(m, 1))}
+                    variant="outline"
+                    size="icon"
+                    aria-label="Próximo mês"
+                    size="icon-sm"
+                    onClick={() => setMesAtual((m) => addMonths(m, 1))}
                   >
                     <ChevronRight className="h-3 w-3" />
                   </Button>

@@ -450,21 +450,21 @@ export default function FaltasPage() {
                         {(!f.status || f.status === STATUS_PENDENTE) && (
                           <>
                             <Button
- size="icon"
- variant="ghost"
- aria-label="Aprovar"
- size="sm"
- onClick={() => aprovar.mutate(f.id)}
+                              size="icon"
+                              variant="ghost"
+                              aria-label="Aprovar"
+                              size="sm"
+                              onClick={() => aprovar.mutate(f.id)}
                               title="Aprovar"
                             >
                               <Check className="h-3.5 w-3.5" />
                             </Button>
                             <Button
- size="icon"
- variant="ghost"
- aria-label="Rejeitar"
- size="sm"
- onClick={() => rejeitar.mutate(f.id)}
+                              size="icon"
+                              variant="ghost"
+                              aria-label="Rejeitar"
+                              size="sm"
+                              onClick={() => rejeitar.mutate(f.id)}
                               title="Rejeitar"
                             >
                               <X className="h-3.5 w-3.5" />
@@ -473,11 +473,11 @@ export default function FaltasPage() {
                         )}
                         {f.tipo === 'injustificada' && !f.desconto_aplicado && f.status !== 'rejeitada' && (
                           <Button
- size="icon"
- variant="ghost"
- aria-label="Aplicar desconto"
- size="sm"
- onClick={() => marcarDesconto.mutate(f.id)}
+                            size="icon"
+                            variant="ghost"
+                            aria-label="Aplicar desconto"
+                            size="sm"
+                            onClick={() => marcarDesconto.mutate(f.id)}
                             title="Aplicar desconto"
                           >
                             <FileText className="h-3.5 w-3.5" />

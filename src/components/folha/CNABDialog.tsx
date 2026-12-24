@@ -434,12 +434,12 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               </div>
 
               <Button
- variant="ghost"
- size="sm"
- onClick={handleSaveConfig}
- disabled={saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
- size="sm"
->
+                variant="ghost"
+                size="sm"
+                onClick={handleSaveConfig}
+                disabled={saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
+                size="sm"
+              >
                 {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <CheckCircle2 className="h-3 w-3" />}
                 Salvar Configurações de Remessa
               </Button>
@@ -462,8 +462,10 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
 
           <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
             <Button
-onClick={() => handleGenerate('240')}
-className="rounded-xl gap-2 shadow-lg bg-gradient-to-r from-primary to-primary-glow" disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}>
+              onClick={() => handleGenerate('240')}
+              className="rounded-xl gap-2 shadow-lg bg-gradient-to-r from-primary to-primary-glow"
+              disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
+            >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5" />}
               <div className="flex flex-col items-start leading-tight">
                 <span className="text-sm">CNAB 240</span>
@@ -471,9 +473,17 @@ className="rounded-xl gap-2 shadow-lg bg-gradient-to-r from-primary to-primary-g
               </div>
             </Button>
             <Button
-onClick={() => handleGenerate('400')}
-variant="outline"
-className="rounded-xl gap-2 border-primary/30 hover:bg-primary/5" data-testid="gerar-cnab-400" title={ pagamentoViaEdge ? 'Com o pagamento pelo servidor ligado, a remessa 400 ainda não passa pela aprovação com MFA da edge — gere o 240.' : undefined } disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id || pagamentoViaEdge}>
+              onClick={() => handleGenerate('400')}
+              variant="outline"
+              className="rounded-xl gap-2 border-primary/30 hover:bg-primary/5"
+              data-testid="gerar-cnab-400"
+              title={
+                pagamentoViaEdge
+                  ? 'Com o pagamento pelo servidor ligado, a remessa 400 ainda não passa pela aprovação com MFA da edge — gere o 240.'
+                  : undefined
+              }
+              disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id || pagamentoViaEdge}
+            >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5 text-primary" />}
               <div className="flex flex-col items-start leading-tight">
                 <span className="text-sm">CNAB 400</span>
@@ -483,11 +493,11 @@ className="rounded-xl gap-2 border-primary/30 hover:bg-primary/5" data-testid="g
               </div>
             </Button>
             <Button
- onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
- variant="outline"
- className="rounded-xl gap-2 h-auto min-h-10 py-1.5 border-primary/30 hover:bg-primary/5"
- disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
->
+              onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
+              variant="outline"
+              className="rounded-xl gap-2 h-auto min-h-10 py-1.5 border-primary/30 hover:bg-primary/5"
+              disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
+            >
               {loading ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
               ) : lotePix && !lotePix.criado_por_mim ? (

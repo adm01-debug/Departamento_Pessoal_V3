@@ -220,12 +220,13 @@ export function SystemStatusCard() {
           {acoes.map((a) => (
             <InfoTooltip key={a.id} content={a.tooltip}>
               <Button
-variant="ghost"
-size="icon"
-aria-label={a.label}
-disabled={!!runningAction}
-onClick={() => handleAction(a.id, a.run, a.msg)}
-className=" w-7 rounded-lg text-muted-foreground hover:text-primary">
+                variant="ghost"
+                size="icon"
+                aria-label={a.label}
+                disabled={!!runningAction}
+                onClick={() => handleAction(a.id, a.run, a.msg)}
+                className=" w-7 rounded-lg text-muted-foreground hover:text-primary"
+              >
                 {runningAction === a.id ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (

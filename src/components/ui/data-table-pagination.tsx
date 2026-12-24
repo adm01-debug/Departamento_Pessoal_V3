@@ -24,25 +24,28 @@ export function DataTablePagination({
   return (
     <div className="flex items-center justify-between px-4 py-3">
       <p className="text-sm text-muted-foreground font-body">
-        Mostrando <span className="font-semibold text-foreground">{start}-{end}</span> de{' '}
-        <span className="font-semibold text-foreground">{totalItems}</span>
+        Mostrando{' '}
+        <span className="font-semibold text-foreground">
+          {start}-{end}
+        </span>{' '}
+        de <span className="font-semibold text-foreground">{totalItems}</span>
       </p>
       <div className="flex items-center gap-1">
         <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- onClick={() => onPageChange(1)}
+          variant="ghost"
+          size="icon"
+          size="icon-sm"
+          onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
           aria-label="Primeira página"
         >
           <ChevronsLeft className="h-4 w-4" />
         </Button>
         <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- onClick={() => onPageChange(currentPage - 1)}
+          variant="ghost"
+          size="icon"
+          size="icon-sm"
+          onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
           aria-label="Página anterior"
         >
@@ -63,11 +66,11 @@ export function DataTablePagination({
           }
           return (
             <Button
- key={page}
- variant={page === currentPage ? 'default' : 'ghost'}
- size="icon"
- size="sm"
- onClick={() => onPageChange(page)}
+              key={page}
+              variant={page === currentPage ? 'default' : 'ghost'}
+              size="icon"
+              size="sm"
+              onClick={() => onPageChange(page)}
               aria-label={`Página ${page}`}
               aria-current={page === currentPage ? 'page' : undefined}
             >
@@ -77,20 +80,20 @@ export function DataTablePagination({
         })}
 
         <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- onClick={() => onPageChange(currentPage + 1)}
+          variant="ghost"
+          size="icon"
+          size="icon-sm"
+          onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           aria-label="Próxima página"
         >
           <ChevronRight className="h-4 w-4" />
         </Button>
         <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- onClick={() => onPageChange(totalPages)}
+          variant="ghost"
+          size="icon"
+          size="icon-sm"
+          onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
           aria-label="Última página"
         >

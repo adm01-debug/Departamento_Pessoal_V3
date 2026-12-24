@@ -259,11 +259,7 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
@@ -400,10 +396,10 @@ export default function ESocialPage() {
                                 Transmitir Lote
                               </Button>
                               <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={() => setSelectedIds([])}
+                                variant="ghost"
+                                size="icon"
+                                size="sm"
+                                onClick={() => setSelectedIds([])}
                                 aria-label="Limpar seleção"
                               >
                                 <Trash2 className="h-4 w-4" />
@@ -647,11 +643,11 @@ export default function ESocialPage() {
                                       <Tooltip>
                                         <TooltipTrigger asChild>
                                           <Button
- variant="ghost"
- size="icon"
- aria-label="Visualizar"
- size="icon-sm"
- onClick={() => setSelectedEvento(e)}
+                                            variant="ghost"
+                                            size="icon"
+                                            aria-label="Visualizar"
+                                            size="icon-sm"
+                                            onClick={() => setSelectedEvento(e)}
                                           >
                                             <Eye className="h-4 w-4" />
                                           </Button>
@@ -665,11 +661,11 @@ export default function ESocialPage() {
                                         <Tooltip>
                                           <TooltipTrigger asChild>
                                             <Button
- variant="ghost"
- size="icon"
- aria-label="Baixar"
- size="sm"
- onClick={() => handleExportXML(e)}
+                                              variant="ghost"
+                                              size="icon"
+                                              aria-label="Baixar"
+                                              size="sm"
+                                              onClick={() => handleExportXML(e)}
                                             >
                                               <Download className="h-4 w-4" />
                                             </Button>
@@ -684,11 +680,11 @@ export default function ESocialPage() {
                                         <Tooltip>
                                           <TooltipTrigger asChild>
                                             <Button
- variant="ghost"
- size="icon"
- aria-label="Validar"
- size="sm"
- onClick={() => handleValidar(e)}
+                                              variant="ghost"
+                                              size="icon"
+                                              aria-label="Validar"
+                                              size="sm"
+                                              onClick={() => handleValidar(e)}
                                               disabled={isValidating === e.id}
                                             >
                                               {isValidating === e.id ? (
@@ -801,11 +797,7 @@ export default function ESocialPage() {
                   <span className="text-xs font-medium">Latência de Resposta</span>
                   <span className="text-xs font-bold text-muted-foreground">Não medido</span>
                 </div>
-                <Button
- variant="ghost"
- disabled
- size="sm"
->
+                <Button variant="ghost" disabled size="sm">
                   <Globe className="h-3 w-3" /> Monitoramento externo não configurado
                 </Button>
               </CardContent>

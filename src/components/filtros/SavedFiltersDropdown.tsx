@@ -116,11 +116,11 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                 </div>
                 <div className="flex gap-1 flex-shrink-0">
                   <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- disabled={isAtualizando}
- onClick={(e) => {
+                    variant="ghost"
+                    size="icon"
+                    size="icon-sm"
+                    disabled={isAtualizando}
+                    onClick={(e) => {
                       e.stopPropagation();
                       /* Estrela liga E desliga: sem o desligar, um padrão posto
                          por engano só sairia promovendo outro filtro. */
@@ -137,11 +137,11 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                     <Star className={cn('h-3 w-3', filtro.is_default && 'fill-yellow-500 text-yellow-500')} />
                   </Button>
                   <Button
- variant="ghost"
- size="icon"
- size="icon-sm"
- disabled={!temFiltroAtivo || isAtualizando}
- onClick={(e) => {
+                    variant="ghost"
+                    size="icon"
+                    size="icon-sm"
+                    disabled={!temFiltroAtivo || isAtualizando}
+                    onClick={(e) => {
                       e.stopPropagation();
                       sobrescreverFiltro({ id: filtro.id, filters: currentFilters });
                     }}
@@ -151,10 +151,10 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                     <Save className="h-3 w-3" />
                   </Button>
                   <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={(e) => {
+                    variant="ghost"
+                    size="icon"
+                    size="sm"
+                    onClick={(e) => {
                       e.stopPropagation();
                       excluirFiltro(filtro.id);
                     }}

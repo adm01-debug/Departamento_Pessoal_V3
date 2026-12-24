@@ -388,10 +388,11 @@ export function MetabaseEmbed({
           {/* Toggle entre modos */}
           {showToggle && embedData && (
             <Button
-variant="ghost"
-size="sm"
-onClick={() => setViewMode((v) => (v === 'metabase' ? 'recharts' : 'metabase'))}
-className="text-xs gap-1 ">
+              variant="ghost"
+              size="sm"
+              onClick={() => setViewMode((v) => (v === 'metabase' ? 'recharts' : 'metabase'))}
+              className="text-xs gap-1 "
+            >
               <RefreshCw className={cn('h-3 w-3', isFetching && 'animate-spin')} />
               {viewMode === 'metabase' ? 'Recharts' : 'Metabase'}
               <ChevronDown className="h-3 w-3" />

@@ -263,10 +263,10 @@ export function ComissaoConfigTab() {
                   className="sm:w-80"
                 />
                 <Button
- variant="outline"
- size="sm"
- disabled={autorizar.isPending || !empresaId}
- onClick={() => autorizar.mutate({ autorizarAgora: true })}
+                  variant="outline"
+                  size="sm"
+                  disabled={autorizar.isPending || !empresaId}
+                  onClick={() => autorizar.mutate({ autorizarAgora: true })}
                 >
                   {autorizar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
                   Autorizar

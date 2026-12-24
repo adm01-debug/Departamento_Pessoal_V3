@@ -183,11 +183,11 @@ export const EventTimeline = memo(function EventTimeline({
           ))}
         </div>
         <Button
- variant="ghost"
- size="icon"
- aria-label="Ordenar"
- size="icon-sm"
- onClick={() => setSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
+          variant="ghost"
+          size="icon"
+          aria-label="Ordenar"
+          size="icon-sm"
+          onClick={() => setSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
         >
           <ArrowUpDown className="h-3 w-3" />
         </Button>

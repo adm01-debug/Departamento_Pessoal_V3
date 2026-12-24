@@ -83,11 +83,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
               />
             </div>
           </div>
-          <Button
- size="sm"
- onClick={() => salvar.mutate()}
-            disabled={salvar.isPending}
-          >
+          <Button size="sm" onClick={() => salvar.mutate()} disabled={salvar.isPending}>
             {salvar.isPending ? 'Salvando...' : 'Salvar Alterações'}
           </Button>
         </CardContent>
@@ -545,12 +541,7 @@ export function AlertasKpiTab() {
                       <TableCell className="text-right pr-6">
                         <ConfirmDialog
                           trigger={
-                            <Button
- variant="ghost"
- size="icon"
- aria-label="Excluir"
- size="sm"
->
+                            <Button variant="ghost" size="icon" aria-label="Excluir" size="sm">
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }
@@ -622,28 +613,13 @@ export function IntegracoesTab() {
           </CardHeader>
           <CardContent className="space-y-3 pt-0">
             <div className="flex flex-col gap-2">
-              <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => navigate('/colaboradores')}
-              >
+              <Button variant="outline" size="sm" size="sm" onClick={() => navigate('/colaboradores')}>
                 <Plug className="h-3.5 w-3.5" /> Abrir Colaboradores
               </Button>
-              <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => navigate('/importacao')}
-              >
+              <Button variant="ghost" size="sm" size="sm" onClick={() => navigate('/importacao')}>
                 <Settings className="h-3.5 w-3.5" /> Importar Planilha
               </Button>
-              <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => navigate('/integracoes')}
-              >
+              <Button variant="ghost" size="sm" size="sm" onClick={() => navigate('/integracoes')}>
                 <Settings className="h-3.5 w-3.5" /> Webhook de Mudanças
               </Button>
             </div>

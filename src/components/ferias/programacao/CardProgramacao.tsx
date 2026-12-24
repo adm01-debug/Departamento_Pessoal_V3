@@ -110,10 +110,10 @@ export function CardProgramacao({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
- variant="ghost"
- size="icon"
- size="sm"
- onPointerDown={(e) => e.stopPropagation()}
+                  variant="ghost"
+                  size="icon"
+                  size="sm"
+                  onPointerDown={(e) => e.stopPropagation()}
                   aria-label="Ações da programação"
                 >
                   <MoreVertical className="h-4 w-4" />

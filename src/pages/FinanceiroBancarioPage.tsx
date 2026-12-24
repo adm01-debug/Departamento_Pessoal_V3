@@ -393,11 +393,7 @@ export default function FinanceiroBancarioPage() {
                 <CardDescription>Gerar arquivo para pagamento de salários</CardDescription>
               </CardHeader>
               <CardContent>
-                <Button
- onClick={generateCNAB}
- disabled={generating || !selectedFolha}
- size="sm"
->
+                <Button onClick={generateCNAB} disabled={generating || !selectedFolha} size="sm">
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
@@ -421,12 +417,7 @@ export default function FinanceiroBancarioPage() {
                 <CardDescription>Gere CSV para pagamento instantâneo</CardDescription>
               </CardHeader>
               <CardContent>
-                <Button
- onClick={generatePix}
- variant="outline"
- disabled={generating || !selectedFolha}
- size="sm"
->
+                <Button onClick={generatePix} variant="outline" disabled={generating || !selectedFolha} size="sm">
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
@@ -458,10 +449,7 @@ export default function FinanceiroBancarioPage() {
                     className="absolute inset-0 opacity-0 cursor-pointer z-10"
                     disabled={processingRetorno}
                   />
-                  <Button
- variant="outline"
- size="sm"
->
+                  <Button variant="outline" size="sm">
                     {processingRetorno ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
                     ) : (

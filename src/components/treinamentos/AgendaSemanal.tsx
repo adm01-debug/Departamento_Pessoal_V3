@@ -99,21 +99,23 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
         </div>
         <div className="-mt-0.5 flex shrink-0 items-center gap-0">
           <Button
-type="button"
-variant="ghost"
-size="icon"
-aria-label="Semana anterior"
-onClick={() => setSemana((atual) => somarDias(atual, -7))}
-className=" w-6 rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground">
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Semana anterior"
+            onClick={() => setSemana((atual) => somarDias(atual, -7))}
+            className=" w-6 rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+          >
             <ChevronLeft className="h-3.5 w-3.5" />
           </Button>
           <Button
-type="button"
-variant="ghost"
-size="icon"
-aria-label="Próxima semana"
-onClick={() => setSemana((atual) => somarDias(atual, 7))}
-className=" w-6 rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground">
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Próxima semana"
+            onClick={() => setSemana((atual) => somarDias(atual, 7))}
+            className=" w-6 rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+          >
             <ChevronRight className="h-3.5 w-3.5" />
           </Button>
         </div>

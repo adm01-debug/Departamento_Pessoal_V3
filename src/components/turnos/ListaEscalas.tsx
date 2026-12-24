@@ -196,10 +196,10 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
                   </td>
                   <td className={cn(CLASSE_CELULA, 'text-right')}>
                     <Button
- variant="ghost"
- size="sm"
- size="sm"
- onClick={() => onAbrirEscala(data, [escala])}
+                      variant="ghost"
+                      size="sm"
+                      size="sm"
+                      onClick={() => onAbrirEscala(data, [escala])}
                       aria-label={`Detalhes da escala de ${escala.colaborador?.nome_completo ?? 'colaborador'} em ${rotuloDataCompleta(data)}`}
                     >
                       Detalhes

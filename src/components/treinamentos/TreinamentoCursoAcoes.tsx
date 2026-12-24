@@ -48,10 +48,14 @@ export function TreinamentoCursoAcoes({
       <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
         <DropdownMenuTrigger asChild>
           <Button
-variant="ghost"
-size="icon"
-aria-label={`Ações do curso ${nome}`}
-className={cn( ' w-7 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground', className )}>
+            variant="ghost"
+            size="icon"
+            aria-label={`Ações do curso ${nome}`}
+            className={cn(
+              ' w-7 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground',
+              className
+            )}
+          >
             <MoreVertical className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>

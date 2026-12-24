@@ -194,11 +194,11 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                     </TableCell>
                     <TableCell>
                       <Button
- variant="ghost"
- size="icon"
- aria-label="Excluir"
- size="sm"
- onClick={() => desvincularBeneficio(b.id)}
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Excluir"
+                        size="sm"
+                        onClick={() => desvincularBeneficio(b.id)}
                         title="Remover Benefício"
                       >
                         <Trash2 className="h-4 w-4" />

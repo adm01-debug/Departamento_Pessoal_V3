@@ -390,10 +390,10 @@ function AcoesCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsApp,
     <div className="flex items-center justify-end gap-1">
       <InfoTooltip content="Ver detalhes">
         <Button
- variant="ghost"
- size="icon"
- size="sm"
- onClick={() => onOpenDetalhes(linhaDoBanco(admissao))}
+          variant="ghost"
+          size="icon"
+          size="sm"
+          onClick={() => onOpenDetalhes(linhaDoBanco(admissao))}
           aria-label={`Ver detalhes de ${admissao.nome ?? 'candidato'}`}
         >
           <Eye className="h-4 w-4" />
@@ -403,12 +403,12 @@ function AcoesCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsApp,
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
- variant="ghost"
- size="icon"
- size="sm"
- disabled={enviando}
- aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
->
+            variant="ghost"
+            size="icon"
+            size="sm"
+            disabled={enviando}
+            aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
+          >
             {enviando ? <Spinner size="sm" /> : <MoreHorizontal className="h-4 w-4" />}
           </Button>
         </DropdownMenuTrigger>
@@ -815,12 +815,12 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
- variant="ghost"
- size="icon"
- size="sm"
- disabled={enviando}
- aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
->
+          variant="ghost"
+          size="icon"
+          size="sm"
+          disabled={enviando}
+          aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
+        >
           {enviando ? <Spinner size="sm" /> : <MoreHorizontal className="h-4 w-4" />}
         </Button>
       </DropdownMenuTrigger>
@@ -1038,21 +1038,21 @@ function CardsCandidatos({
               </div>
               <div className="ml-auto flex shrink-0 items-center gap-1.5">
                 <Button
- variant="outline"
- size="sm"
- size="sm"
- disabled={enviando}
- onClick={() => onEnviarLink(linhaDoBanco(a))}
+                  variant="outline"
+                  size="sm"
+                  size="sm"
+                  disabled={enviando}
+                  onClick={() => onEnviarLink(linhaDoBanco(a))}
                 >
                   {enviando ? <Spinner size="sm" /> : <Send className="h-3.5 w-3.5" />}
                   Enviar Link
                 </Button>
                 <Button
- variant="outline"
- size="sm"
- size="sm"
- aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
- onClick={() => onOpenDetalhes(linhaDoBanco(a))}
+                  variant="outline"
+                  size="sm"
+                  size="sm"
+                  aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
+                  onClick={() => onOpenDetalhes(linhaDoBanco(a))}
                 >
                   <FileText className="h-3.5 w-3.5" />
                   Detalhes

@@ -686,11 +686,12 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 icon={Calculator}
                 aside={
                   <Button
-type="button"
-size="sm"
-variant="ghost"
-onClick={() => setMostrarBaseCalculo((v) => !v)}
-className=" shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground">
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setMostrarBaseCalculo((v) => !v)}
+                    className=" shrink-0 gap-1 px-2 font-body text-[11px] text-muted-foreground hover:text-foreground"
+                  >
                     <Info className="h-3 w-3" />
                     {mostrarBaseCalculo ? 'Ocultar base' : 'Ver base de cálculo'}
                   </Button>

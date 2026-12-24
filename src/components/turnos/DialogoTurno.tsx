@@ -248,21 +248,12 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
           <div className="flex items-center">
             {turno &&
               (confirmandoExclusao ? (
-                <Button
- variant="outline"
- size="sm"
- onClick={() => excluir.mutate()}
-                  disabled={excluir.isPending}
-                >
+                <Button variant="outline" size="sm" onClick={() => excluir.mutate()} disabled={excluir.isPending}>
                   <Trash2 className="h-3.5 w-3.5" aria-hidden />
                   {excluir.isPending ? 'Excluindo…' : 'Confirmar exclusão'}
                 </Button>
               ) : (
-                <Button
- variant="ghost"
- size="sm"
- onClick={() => setConfirmandoExclusao(true)}
-                >
+                <Button variant="ghost" size="sm" onClick={() => setConfirmandoExclusao(true)}>
                   <Trash2 className="h-3.5 w-3.5" aria-hidden />
                   Excluir turno
                 </Button>
@@ -273,18 +264,10 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
               primária). Altura 40 px renderizados: o mesmo porte dos campos do
               formulário sem competir com eles. */}
           <div className="ml-auto flex items-center gap-2.5">
-            <Button
- variant="outline"
- size="sm"
- onClick={() => onOpenChange(false)}
-            >
+            <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
-            <Button
- size="sm"
- onClick={() => salvar.mutate()}
-              disabled={!podeSalvar || salvar.isPending}
-            >
+            <Button size="sm" onClick={() => salvar.mutate()} disabled={!podeSalvar || salvar.isPending}>
               {salvar.isPending ? 'Salvando…' : turno ? 'Salvar turno' : 'Criar turno'}
             </Button>
           </div>

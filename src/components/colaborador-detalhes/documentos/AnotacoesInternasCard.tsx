@@ -80,11 +80,11 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
             <Button
- size="icon"
- variant="outline"
- size="icon-sm"
- aria-label="Nova anotação"
- onClick={() => setFormOpen(true)}
+              size="icon"
+              variant="outline"
+              size="icon-sm"
+              aria-label="Nova anotação"
+              onClick={() => setFormOpen(true)}
             >
               <Plus className="h-3.5 w-3.5" />
             </Button>

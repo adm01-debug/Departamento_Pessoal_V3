@@ -262,11 +262,11 @@ export function IPBlockingTab() {
                       </TableCell>
                       <TableCell>
                         <Button
- size="icon"
- variant="ghost"
- aria-label="Remover"
- size="sm"
- onClick={() => desbloquear.mutate(ip.id)}
+                          size="icon"
+                          variant="ghost"
+                          aria-label="Remover"
+                          size="sm"
+                          onClick={() => desbloquear.mutate(ip.id)}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>

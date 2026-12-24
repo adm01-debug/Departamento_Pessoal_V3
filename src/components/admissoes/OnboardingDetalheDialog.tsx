@@ -128,11 +128,11 @@ function LinhaTarefa({
 
       {!feito && (
         <Button
- size="sm"
- variant="ghost"
- size="sm"
- disabled={concluindo}
- onClick={() => {
+          size="sm"
+          variant="ghost"
+          size="sm"
+          disabled={concluindo}
+          onClick={() => {
             if (tarefa.id != null) onConcluir(String(tarefa.id));
           }}
         >
@@ -148,12 +148,12 @@ function LinhaTarefa({
           onConfirm={() => onExcluir(String(tarefa.id))}
           trigger={
             <Button
- size="sm"
- variant="ghost"
- size="sm"
- aria-label={`Excluir tarefa ${tarefa.titulo || ''}`.trim()}
- disabled={!!excluindo}
->
+              size="sm"
+              variant="ghost"
+              size="sm"
+              aria-label={`Excluir tarefa ${tarefa.titulo || ''}`.trim()}
+              disabled={!!excluindo}
+            >
               {excluindo ? <Spinner size="sm" /> : <Trash2 className="h-3.5 w-3.5" />}
             </Button>
           }
@@ -185,13 +185,7 @@ function NovaTarefa({
 
   if (!aberto) {
     return (
-      <Button
- size="sm"
- variant="outline"
- size="sm"
- onClick={() => setAberto(true)}
-        data-testid="abrir-nova-tarefa"
-      >
+      <Button size="sm" variant="outline" size="sm" onClick={() => setAberto(true)} data-testid="abrir-nova-tarefa">
         <Plus className="h-3.5 w-3.5" aria-hidden /> Nova tarefa
       </Button>
     );
@@ -261,22 +255,10 @@ function NovaTarefa({
         </div>
       </div>
       <div className="flex items-center justify-end gap-2">
-        <Button
- type="button"
- size="sm"
- variant="ghost"
- size="sm"
- disabled={pendente}
- onClick={limpar}
->
+        <Button type="button" size="sm" variant="ghost" size="sm" disabled={pendente} onClick={limpar}>
           Cancelar
         </Button>
-        <Button
- type="submit"
- size="sm"
- size="sm"
- disabled={!titulo.trim() || pendente}
->
+        <Button type="submit" size="sm" size="sm" disabled={!titulo.trim() || pendente}>
           {pendente ? 'Adicionando…' : 'Adicionar tarefa'}
         </Button>
       </div>
@@ -423,10 +405,10 @@ export function OnboardingDetalheDialog({
                     className="flex shrink-0 items-center justify-between gap-2 border-t border-border/30 bg-muted/20 px-5 py-3"
                   >
                     <Button
- variant="outline"
- size="sm"
- size="sm"
- onClick={() => onCopiarMensagemBoasVindas(colaborador)}
+                      variant="outline"
+                      size="sm"
+                      size="sm"
+                      onClick={() => onCopiarMensagemBoasVindas(colaborador)}
                     >
                       <Mail className="h-4 w-4" /> Copiar mensagem de boas-vindas
                     </Button>
