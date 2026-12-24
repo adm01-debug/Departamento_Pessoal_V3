@@ -239,9 +239,9 @@ export default function WorkflowsPage() {
                   Novo Workflow
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-lg">
+              <DialogContent className="max-w-lg">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Novo Workflow de Aprovação</DialogTitle>
+                  <DialogTitle>Novo Workflow de Aprovação</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
@@ -665,6 +665,8 @@ export default function WorkflowsPage() {
         <Dialog open={showLog} onOpenChange={setShowLog}>
           <DialogContent className="max-w-2xl rounded-2xl overflow-hidden p-0 gap-0 border-border">
             <div className="bg-muted/30 p-6 border-b border-border">
+          <DialogContent className="max-w-2xl overflow-hidden p-0 gap-0 border-border/40">
+            <div className="bg-muted/30 p-6 border-b border-border/40">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-display font-bold flex items-center gap-2">

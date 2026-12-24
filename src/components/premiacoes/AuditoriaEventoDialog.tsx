@@ -74,6 +74,7 @@ export function AuditoriaEventoDialog({
       // É a mesma contagem que define quando a casca começa a fechar.
       blocks={5}
       className="max-h-[88vh] max-w-2xl overflow-y-auto border-border bg-card rounded-none sm:rounded-xl"
+      className="max-h-[88vh] max-w-2xl overflow-y-auto border-border/60 bg-card sm:rounded-xl"
       contentClassName="grid gap-3 p-5"
       onCloseAutoFocus={
         retornarFocoPara
@@ -94,7 +95,7 @@ export function AuditoriaEventoDialog({
             </Badge>
             <span className="text-[10px] text-muted-foreground">{formatDateTime(evento.dataIso)}</span>
           </div>
-          <DialogTitle className="text-base">{evento.titulo}</DialogTitle>
+          <DialogTitle>{evento.titulo}</DialogTitle>
           <DialogDescription className="text-[11px] leading-relaxed">{evento.descricao}</DialogDescription>
         </DialogHeader>
       </motion.div>
