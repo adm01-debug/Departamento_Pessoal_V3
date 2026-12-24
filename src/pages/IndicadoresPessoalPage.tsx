@@ -22,7 +22,6 @@ import {
   TrendingDown,
   Users,
 } from 'lucide-react';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
   Bar,
   BarChart,
   CartesianGrid,
@@ -34,6 +33,7 @@ import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
   XAxis,
   YAxis,
 } from 'recharts';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 type Janela = '30' | '90' | '180' | '365';
 
