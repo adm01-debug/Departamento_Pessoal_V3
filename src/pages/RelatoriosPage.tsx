@@ -564,7 +564,7 @@ export default function RelatoriosPage() {
       >
         <Tabs defaultValue="analytics">
           <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
-            <TabsList className="rounded-xl">
+            <TabsList className="">
               <TabsTrigger value="analytics" className="rounded-lg font-body">
                 📊 Analytics
               </TabsTrigger>

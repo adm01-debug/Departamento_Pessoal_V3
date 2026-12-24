@@ -183,7 +183,7 @@ export default function SegurancaPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 border border-border/20 rounded-xl overflow-x-auto h-auto">
+          <TabsList className="p-1 border border-border/20 overflow-x-auto">
             <TabsTrigger value="overview" className="rounded-lg py-2">
               Visão Geral
             </TabsTrigger>

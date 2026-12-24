@@ -101,7 +101,7 @@ export function FeriasAuditTimeline({ solicitacaoId }: FeriasAuditTimelineProps)
   return (
     <div className="space-y-4">
       <Tabs value={filtro} onValueChange={setFiltro} className="w-full">
-        <TabsList className="grid grid-cols-4 bg-muted/50 rounded-xl h-8 p-1">
+        <TabsList className="grid grid-cols-4 p-1">
           <TabsTrigger value="all" className="text-[10px] rounded-lg">
             Tudo
           </TabsTrigger>

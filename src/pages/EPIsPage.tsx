@@ -242,7 +242,7 @@ export default function EPIsPage() {
         <EpiKPIs stats={stats} />
 
         <Tabs defaultValue="epis" className="space-y-4">
-          <TabsList className="rounded-xl">
+          <TabsList className="">
             <TabsTrigger value="epis" className="rounded-lg gap-1.5">
               <HardHat className="h-3.5 w-3.5" /> Catálogo ({epis.length})
             </TabsTrigger>

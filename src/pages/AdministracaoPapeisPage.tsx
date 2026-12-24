@@ -172,7 +172,7 @@ export default function AdministracaoPapeisPage() {
         )}
 
         <Tabs defaultValue="papeis" className="space-y-4">
-          <TabsList className="bg-muted/50 p-1">
+          <TabsList className="p-1">
             <TabsTrigger value="papeis" className="rounded-lg">
               Papéis de acesso
             </TabsTrigger>

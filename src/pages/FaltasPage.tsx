@@ -256,7 +256,7 @@ export default function FaltasPage() {
               <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center">
                 <h3 className="text-lg font-display font-semibold">Faltas Registradas</h3>
                 <Tabs value={statusFilter} onValueChange={setStatusFilter} className="max-w-full">
-                  <TabsList className="h-8">
+                  <TabsList className="">
                     <TabsTrigger value="todos" className="text-xs px-2 h-6">
                       Todos
                     </TabsTrigger>

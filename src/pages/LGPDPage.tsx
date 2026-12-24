@@ -369,7 +369,7 @@ export default function LGPDPage() {
         </div>
 
         <Tabs defaultValue="consentimentos">
-          <TabsList className="rounded-xl mb-4">
+          <TabsList className="mb-4">
             <TabsTrigger value="consentimentos" className="rounded-lg font-body">
               <Lock className="mr-1 h-4 w-4" />
               Consentimentos

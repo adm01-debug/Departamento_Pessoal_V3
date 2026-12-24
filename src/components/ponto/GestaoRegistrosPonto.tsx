@@ -350,7 +350,7 @@ export function GestaoRegistrosPonto() {
         <CardContent>
           <Tabs defaultValue="lista" className="w-full">
             <div className="flex items-center justify-between mb-4">
-              <TabsList className="bg-muted/50 p-1 rounded-xl">
+              <TabsList className="p-1">
                 <TabsTrigger value="lista" className="text-xs rounded-lg px-4">
                   <Activity className="h-3 w-3 mr-2" /> Registros
                 </TabsTrigger>

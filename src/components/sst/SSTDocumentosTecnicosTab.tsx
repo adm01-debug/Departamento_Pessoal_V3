@@ -142,7 +142,7 @@ export function SSTDocumentosTecnicosTab() {
 
       <CardContent>
         <Tabs defaultValue="os" className="w-full">
-          <TabsList className="mb-4 rounded-xl bg-muted/30 p-1">
+          <TabsList className="mb-4 p-1">
             <TabsTrigger value="os" className="gap-2">
               <FileText className="h-4 w-4" /> Ordens de Serviço
             </TabsTrigger>

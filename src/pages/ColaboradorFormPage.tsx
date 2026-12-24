@@ -183,7 +183,7 @@ export default function ColaboradorFormPage() {
         }
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-muted/50 rounded-xl p-1 border border-border/30 w-full justify-start overflow-x-auto no-scrollbar">
+          <TabsList className="p-1 border border-border/30 w-full justify-start overflow-x-auto no-scrollbar">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.id}

@@ -181,7 +181,7 @@ export default function DescontosPage() {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <div className="flex items-center justify-between">
-            <TabsList className="bg-muted/50 p-1 rounded-xl">
+            <TabsList className="p-1">
               <TabsTrigger value="emprestimos" className="rounded-lg gap-2">
                 <Landmark className="h-4 w-4" /> Empréstimos
               </TabsTrigger>

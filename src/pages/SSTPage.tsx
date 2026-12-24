@@ -263,7 +263,7 @@ export default function SSTPage() {
         />
 
         <Tabs defaultValue="exames">
-          <TabsList className="rounded-xl mb-4">
+          <TabsList className="mb-4">
             <TabsTrigger value="exames" className="rounded-lg font-body">
               🩺 Exames
             </TabsTrigger>

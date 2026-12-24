@@ -213,7 +213,7 @@ export default function WorkflowsPage() {
 
         <Tabs defaultValue="definicoes">
           <div className="flex justify-between items-center mb-4">
-            <TabsList className="rounded-xl">
+            <TabsList className="">
               <TabsTrigger value="definicoes" className="rounded-lg font-body">
                 Workflows
               </TabsTrigger>

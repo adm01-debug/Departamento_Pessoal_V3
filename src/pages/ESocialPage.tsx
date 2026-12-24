@@ -315,7 +315,7 @@ export default function ESocialPage() {
             </div>
 
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-              <TabsList className="bg-muted/30 p-1 rounded-2xl border border-border/20 flex-wrap h-auto">
+              <TabsList className="p-1 border border-border/20">
                 <TabsTrigger
                   value="eventos"
                   className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"

@@ -436,7 +436,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
 
         <Tabs defaultValue="detalhes" className="flex min-h-0 flex-1 flex-col">
           <div className="shrink-0 px-5 pt-4">
-            <TabsList className="grid h-10 w-full grid-cols-3 gap-1 rounded-xl border border-border/40 bg-card/40 p-1">
+            <TabsList className="grid w-full grid-cols-3 gap-1 border border-border/40 p-1">
               <TabsTrigger
                 value="detalhes"
                 className="rounded-lg font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"

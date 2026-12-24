@@ -155,7 +155,7 @@ export default function DesligamentosPage() {
         }
       >
         <Tabs defaultValue="lista" className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
+          <TabsList className="p-1">
             <TabsTrigger value="lista" className="rounded-lg gap-2">
               <List className="h-4 w-4" /> Gestão de Desligamentos
             </TabsTrigger>

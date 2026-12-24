@@ -487,7 +487,7 @@ export default function ObrigacoesFiscaisPage() {
           </div>
         ) : (
           <Tabs defaultValue="fgts">
-            <TabsList className="rounded-xl mb-4">
+            <TabsList className="mb-4">
               <TabsTrigger value="fgts" className="rounded-lg font-body">
                 <DollarSign className="h-4 w-4 mr-1" />
                 FGTS
