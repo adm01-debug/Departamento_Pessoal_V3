@@ -74,6 +74,7 @@ import type { Tables } from '@/integrations/supabase/types';
 // área de Colaboradores). Eles recebem os dados JÁ derivados daqui — a
 // matemática do card e a lista do modal saem sempre da mesma fonte.
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import {
   AcoesPrioritariasDialog,
   DistribuicaoAreaDialog,
   ProximasAdmissoesDialog,

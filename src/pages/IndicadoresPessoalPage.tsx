@@ -23,6 +23,7 @@ import {
   Users,
 } from 'lucide-react';
 import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import {
   Bar,
   BarChart,
   CartesianGrid,
@@ -267,7 +268,7 @@ export default function IndicadoresPessoalPage() {
                     <YAxis yAxisId="pessoas" tick={EIXO_GRAFICO} />
                     <YAxis yAxisId="fluxo" orientation="right" tick={EIXO_GRAFICO} />
                     <Tooltip contentStyle={TOOLTIP_STYLE} />
-                    <Legend wrapperStyle={LEGENDA_GRAFICO} iconSize={8} formatter={(valor) => <span className="text-muted-foreground">{valor}</span>} />
+                    <Legend />
                     <Bar
                       yAxisId="fluxo"
                       dataKey="admissoes"

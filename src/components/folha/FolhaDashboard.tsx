@@ -19,6 +19,7 @@ import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import {
   competenciaAnterior,
   competenciaParaBanco,
   criarDadosComposicao,
@@ -85,7 +86,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       borderRadius: '12px',
                       border: 'none',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                      fontSize: 12,
+                      fontSize: '11px',
                     }}
                     formatter={(value: unknown) => [
                       new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(value ?? 0)),
@@ -137,7 +138,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       borderRadius: '12px',
                       border: 'none',
                       boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                      fontSize: 12,
+                      fontSize: '11px',
                     }}
                   />
                   <Line
@@ -156,7 +157,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     strokeWidth={2}
                     dot={{ r: 4 }}
                   />
-                  <Legend iconType="circle" wrapperStyle={{ ...LEGENDA_GRAFICO, paddingTop: '10px' }} />
+                  <Legend iconType="circle" wrapperStyle={{ fontSize: '10px', paddingTop: '10px' }} />
                 </LineChart>
               </ResponsiveContainer>
             ) : (
@@ -192,8 +193,8 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: 12 }} />
-                  <Legend iconType="circle" wrapperStyle={LEGENDA_GRAFICO} />
+                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: '11px' }} />
+                  <Legend iconType="circle" wrapperStyle={{ fontSize: '10px' }} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
