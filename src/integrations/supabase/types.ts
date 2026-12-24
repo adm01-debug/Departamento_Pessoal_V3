@@ -2511,108 +2511,6 @@ export type Database = {
           },
         ]
       }
-      bitrix24_config: {
-        Row: {
-          created_at: string | null
-          dias_semana: number[] | null
-          habilitado: boolean | null
-          horario_fim: string | null
-          horario_inicio: string | null
-          id: number
-          intervalo_minutos: number | null
-          max_tentativas: number | null
-          notificar_erros: boolean | null
-          notificar_sucesso: boolean | null
-          proxima_execucao: string | null
-          sync_cargos: boolean | null
-          sync_colaboradores: boolean | null
-          sync_departamentos: boolean | null
-          ultima_execucao: string | null
-          updated_at: string | null
-          webhook_url: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          dias_semana?: number[] | null
-          habilitado?: boolean | null
-          horario_fim?: string | null
-          horario_inicio?: string | null
-          id?: number
-          intervalo_minutos?: number | null
-          max_tentativas?: number | null
-          notificar_erros?: boolean | null
-          notificar_sucesso?: boolean | null
-          proxima_execucao?: string | null
-          sync_cargos?: boolean | null
-          sync_colaboradores?: boolean | null
-          sync_departamentos?: boolean | null
-          ultima_execucao?: string | null
-          updated_at?: string | null
-          webhook_url?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          dias_semana?: number[] | null
-          habilitado?: boolean | null
-          horario_fim?: string | null
-          horario_inicio?: string | null
-          id?: number
-          intervalo_minutos?: number | null
-          max_tentativas?: number | null
-          notificar_erros?: boolean | null
-          notificar_sucesso?: boolean | null
-          proxima_execucao?: string | null
-          sync_cargos?: boolean | null
-          sync_colaboradores?: boolean | null
-          sync_departamentos?: boolean | null
-          ultima_execucao?: string | null
-          updated_at?: string | null
-          webhook_url?: string | null
-        }
-        Relationships: []
-      }
-      bitrix24_sync_logs: {
-        Row: {
-          conflitos: number | null
-          created_at: string | null
-          detalhes: Json | null
-          direcao: string
-          erros: number | null
-          id: string
-          registros_erro: number | null
-          registros_processados: number | null
-          registros_sucesso: number | null
-          sucesso: number | null
-          tipo: string
-        }
-        Insert: {
-          conflitos?: number | null
-          created_at?: string | null
-          detalhes?: Json | null
-          direcao: string
-          erros?: number | null
-          id?: string
-          registros_erro?: number | null
-          registros_processados?: number | null
-          registros_sucesso?: number | null
-          sucesso?: number | null
-          tipo: string
-        }
-        Update: {
-          conflitos?: number | null
-          created_at?: string | null
-          detalhes?: Json | null
-          direcao?: string
-          erros?: number | null
-          id?: string
-          registros_erro?: number | null
-          registros_processados?: number | null
-          registros_sucesso?: number | null
-          sucesso?: number | null
-          tipo?: string
-        }
-        Relationships: []
-      }
       blocked_ips: {
         Row: {
           blocked_at: string | null
@@ -3880,9 +3778,6 @@ export type Database = {
           bairro: string | null
           banco_codigo: string | null
           banco_nome: string | null
-          bitrix_id: string | null
-          bitrix_sync_status: string | null
-          bitrix_ultima_sync: string | null
           cargo: string
           cargo_confianca: boolean | null
           cargo_id: string | null
@@ -4033,9 +3928,6 @@ export type Database = {
           bairro?: string | null
           banco_codigo?: string | null
           banco_nome?: string | null
-          bitrix_id?: string | null
-          bitrix_sync_status?: string | null
-          bitrix_ultima_sync?: string | null
           cargo: string
           cargo_confianca?: boolean | null
           cargo_id?: string | null
@@ -4186,9 +4078,6 @@ export type Database = {
           bairro?: string | null
           banco_codigo?: string | null
           banco_nome?: string | null
-          bitrix_id?: string | null
-          bitrix_sync_status?: string | null
-          bitrix_ultima_sync?: string | null
           cargo?: string
           cargo_confianca?: boolean | null
           cargo_id?: string | null
@@ -22944,9 +22833,6 @@ export type Database = {
           bairro: string | null
           banco_codigo: string | null
           banco_nome: string | null
-          bitrix_id: string | null
-          bitrix_sync_status: string | null
-          bitrix_ultima_sync: string | null
           cargo: string
           cargo_confianca: boolean | null
           cargo_id: string | null
@@ -24683,9 +24569,6 @@ export type Database = {
             bairro: string | null
             banco_codigo: string | null
             banco_nome: string | null
-            bitrix_id: string | null
-            bitrix_sync_status: string | null
-            bitrix_ultima_sync: string | null
             cargo: string
             cargo_confianca: boolean | null
             cargo_id: string | null
