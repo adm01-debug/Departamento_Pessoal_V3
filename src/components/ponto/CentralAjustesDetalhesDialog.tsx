@@ -125,29 +125,29 @@ export function CentralAjustesDetalhesDialog({
             <TabsContent value="info" className="mt-0 space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border bg-card p-3">
-                  <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">Colaborador</p>
+                  <p className="mb-1.5 text-overline font-medium text-muted-foreground">Colaborador</p>
                   <p className="text-sm font-medium">{solicitacao.colaborador?.nome_completo ?? '—'}</p>
                 </div>
                 <div className="rounded-xl border bg-card p-3">
-                  <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">Data do Ponto</p>
+                  <p className="mb-1.5 text-overline font-medium text-muted-foreground">Data do Ponto</p>
                   <p className="text-sm font-medium">
                     {solicitacao.data_ponto ? format(parseISO(solicitacao.data_ponto), 'dd/MM/yyyy') : '—'}
                   </p>
                 </div>
                 <div className="rounded-xl border bg-card p-3">
-                  <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">Hora Original</p>
+                  <p className="mb-1.5 text-overline font-medium text-muted-foreground">Hora Original</p>
                   <p className="text-numeric text-sm">
                     {solicitacao.hora_original ? horaAjuste(solicitacao.hora_original) : 'Original'}
                   </p>
                 </div>
                 <div className="rounded-xl border bg-card p-3">
-                  <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">Hora Sugerida</p>
+                  <p className="mb-1.5 text-overline font-medium text-muted-foreground">Hora Sugerida</p>
                   <p className="text-numeric text-sm text-primary">{horaAjuste(solicitacao.hora_sugerida)}</p>
                 </div>
               </div>
 
               <div className="rounded-xl border bg-card p-3">
-                <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">Tipo e status</p>
+                <p className="mb-1.5 text-overline font-medium text-muted-foreground">Tipo e status</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline" size="sm">
                     {tipo.rotulo}
@@ -160,22 +160,20 @@ export function CentralAjustesDetalhesDialog({
                       Risco {RISCOS_AJUSTE[risco.nivel].rotulo.toLowerCase()}
                     </Badge>
                   )}
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-caption text-muted-foreground">
                     Divergência: {minutosAjuste(conformidade?.divergencia_minutos)}
                   </span>
                 </div>
               </div>
 
               <div className="rounded-xl border bg-card p-3">
-                <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">Motivo do Ajuste</p>
+                <p className="mb-1.5 text-overline font-medium text-muted-foreground">Motivo do Ajuste</p>
                 <p className="text-sm">{solicitacao.motivo}</p>
               </div>
 
               {solicitacao.observacoes_gestor && (
                 <div className="rounded-xl border bg-card p-3">
-                  <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">
-                    Observações do gestor
-                  </p>
+                  <p className="mb-1.5 text-overline font-medium text-muted-foreground">Observações do gestor</p>
                   <p className="text-sm text-muted-foreground">{solicitacao.observacoes_gestor}</p>
                 </div>
               )}
@@ -190,7 +188,7 @@ export function CentralAjustesDetalhesDialog({
                         <div className="rounded-xl border bg-card p-3 shadow-xs">
                           <div className="mb-1.5 flex items-center justify-between">
                             <span className="text-xs font-medium text-primary capitalize">{log.acao}</span>
-                            <span className="text-[10px] text-muted-foreground">
+                            <span className="text-caption text-muted-foreground">
                               {new Date(log.created_at).toLocaleString('pt-BR')}
                             </span>
                           </div>
@@ -241,7 +239,7 @@ export function CentralAjustesDetalhesDialog({
 
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div className="space-y-1">
-                    <p className="text-[10px] font-medium text-muted-foreground uppercase">Timezone</p>
+                    <p className="text-overline font-medium text-muted-foreground">Timezone</p>
                     <div className="flex items-center gap-2">
                       <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
                       <span className="text-sm font-medium text-primary">
@@ -250,7 +248,7 @@ export function CentralAjustesDetalhesDialog({
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] font-medium text-muted-foreground uppercase">Geofencing</p>
+                    <p className="text-overline font-medium text-muted-foreground">Geofencing</p>
                     <span
                       className={`text-sm font-medium ${conformidade?.geofencing ? 'text-success' : 'text-warning'}`}
                     >
@@ -258,17 +256,17 @@ export function CentralAjustesDetalhesDialog({
                     </span>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] font-medium text-muted-foreground uppercase">Divergência de tempo</p>
+                    <p className="text-overline font-medium text-muted-foreground">Divergência de tempo</p>
                     <p className="text-sm font-medium">
                       {minutosAjuste(conformidade?.divergencia_minutos)} em relação ao horário original (
                       {horaAjuste(solicitacao.hora_original)})
                     </p>
                   </div>
                   <div className="col-span-2 space-y-1 border-t pt-2">
-                    <p className="text-[10px] font-medium text-muted-foreground uppercase">
+                    <p className="text-overline font-medium text-muted-foreground">
                       Assinatura digital de integridade (SHA256)
                     </p>
-                    <p className="rounded-lg border bg-muted p-2 font-mono text-[10px] break-all">
+                    <p className="rounded-lg border bg-muted p-2 font-mono text-caption break-all">
                       {conformidade?.sha256_integridade || 'Aguardando processamento'}
                     </p>
                   </div>

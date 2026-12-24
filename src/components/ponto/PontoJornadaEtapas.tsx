@@ -47,13 +47,13 @@ export function PontoJornadaEtapas({
               data-etapa={rotulo}
               data-registrada={registrada ? 'sim' : 'nao'}
               className={cn(
-                'flex h-8 w-8 items-center justify-center rounded-full border text-[10px] font-bold tabular-nums',
+                'flex h-8 w-8 items-center justify-center rounded-full border text-body text-numeric font-bold tabular-nums',
                 registrada ? paleta.registrada : paleta.discreta
               )}
             >
               {horaCurta(valores[indice])}
             </span>
-            <span className="text-[9px] font-semibold uppercase leading-tight text-muted-foreground">{rotulo}</span>
+            <span className="text-overline leading-tight text-muted-foreground">{rotulo}</span>
           </li>
         );
       })}

@@ -112,13 +112,13 @@ interface CentralAjustesPainelProps {
  * `scripts/postcss-escala-rem.mjs` reescreve px arbitrário em rem, então 1 px de
  * fonte escrita aqui vale 1,25 px na tela): raio `rounded-[10px]` = 12,5 px,
  * respiro `px-2.5 py-2.5` = 12,5 px, separação entre cartões `space-y-2.5` =
- * 12,5 px, título `text-[9.5px]` = 11,9 px e valor `text-[11px]` = 13,75 px —
+ * 12,5 px, título `text-caption` = 11,9 px e valor `text-caption` = 13,75 px —
  * as réguas pedidas (raio/respiro/gap de 12 px, título 11–12 px, texto 13–14 px).
  * ============================================================================
  */
 
 /** Título de seção dos cartões: 9,5 px de fonte → 11,9 px de tinta na tela. */
-const TITULO_SECAO = 'flex items-center gap-1 text-[9.5px] leading-tight font-semibold tracking-wide uppercase';
+const TITULO_SECAO = 'flex items-center gap-1 text-overline leading-tight';
 
 /**
  * Rótulo de campo (fica acima do valor) — mesma régua do título de seção.
@@ -128,14 +128,13 @@ const TITULO_SECAO = 'flex items-center gap-1 text-[9.5px] leading-tight font-se
  * reserva o valor da primeira coluna subiria 15 px e as três colunas deixariam
  * de ler como um bloco único.
  */
-const ROTULO_CAMPO =
-  'flex min-h-[2.5em] items-center gap-1 text-[9.5px] leading-tight font-medium tracking-wide uppercase';
+const ROTULO_CAMPO = 'flex min-h-[2.5em] items-center gap-1 text-overline leading-tight font-medium';
 
 /** Superfície comum dos cartões internos: 12,5 px de raio e de respiro. */
 const CARTAO = 'rounded-[10px] border px-2.5 py-2.5';
 
 /** Valor principal de um campo: maior e mais pesado que o rótulo (13,75 px). */
-const VALOR = 'text-[11px] leading-tight font-semibold';
+const VALOR = 'text-caption leading-tight font-semibold';
 
 /** Tom do cartão "Dados da solicitação" — azul-aço neutro. */
 const TOM_DADOS = {
@@ -262,7 +261,7 @@ export function CentralAjustesPainel({
           <ShieldQuestion className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="text-xs font-medium">Selecione uma solicitação</p>
-        <p className="max-w-[220px] text-[11px] leading-snug text-muted-foreground">
+        <p className="max-w-[220px] text-caption leading-snug text-muted-foreground">
           Clique em uma linha da tabela para ver a justificativa, o risco apontado pela IA e o contexto da jornada.
         </p>
       </Card>
@@ -309,9 +308,9 @@ export function CentralAjustesPainel({
           <UserAvatar name={nome} size="md" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[13px] leading-tight font-semibold">{nome}</p>
-            <p className="text-[10px] leading-tight text-muted-foreground">Solicitação de ajuste de ponto</p>
+            <p className="text-caption leading-tight text-muted-foreground">Solicitação de ajuste de ponto</p>
           </div>
-          <Badge variant={STATUS_AJUSTE[estado].badge} size="sm" className="h-[19px] shrink-0 px-2 text-[10px]">
+          <Badge variant={STATUS_AJUSTE[estado].badge} size="sm" className="h-[19px] shrink-0 px-2 text-badge py-0.5">
             {STATUS_AJUSTE[estado].rotulo}
           </Badge>
         </div>
@@ -353,7 +352,7 @@ export function CentralAjustesPainel({
               <p className={cn(VALOR, 'mt-0.5 flex flex-wrap items-baseline gap-x-1.5', TOM_DADOS.valor)}>
                 <span className="text-numeric">{horaAjuste(solicitacao.hora_sugerida)}</span>
                 {solicitacao.hora_original && (
-                  <span className={cn('text-[9.5px] font-normal line-through', TOM_DADOS.rotulo)}>
+                  <span className={cn('text-caption font-normal line-through', TOM_DADOS.rotulo)}>
                     {horaAjuste(solicitacao.hora_original)}
                   </span>
                 )}
@@ -373,7 +372,7 @@ export function CentralAjustesPainel({
           </h4>
           <div className="mt-1.5 flex gap-2">
             <Quote className={cn('mt-px h-3.5 w-3.5 shrink-0', TOM_JUSTIFICATIVA.tinta)} aria-hidden="true" />
-            <p className={cn('min-w-0 text-[11px] leading-relaxed break-words', TOM_JUSTIFICATIVA.texto)}>
+            <p className={cn('min-w-0 text-caption leading-relaxed break-words', TOM_JUSTIFICATIVA.texto)}>
               {solicitacao.motivo}
             </p>
           </div>
@@ -390,12 +389,12 @@ export function CentralAjustesPainel({
               Análise de risco (IA)
             </h4>
             {risco && (
-              <Badge variant="outline" size="sm" className={cn('h-[18px] shrink-0 px-2 text-[10px]', tomRisco.selo)}>
+              <Badge variant="outline" size="sm" className={cn('h-[18px] shrink-0 px-2 text-badge', tomRisco.selo)}>
                 {RISCOS_AJUSTE[risco.nivel].rotulo}
               </Badge>
             )}
           </div>
-          <p className={cn('mt-1.5 text-[10.5px] leading-snug break-words', tomRisco.descricao)}>
+          <p className={cn('mt-1.5 text-caption leading-snug break-words', tomRisco.descricao)}>
             {risco
               ? (risco.resumo ?? 'Parecer sem texto registrado.')
               : 'Esta solicitação não tem parecer de risco registrado — decida pela justificativa e pelos comprovantes.'}
@@ -415,7 +414,7 @@ export function CentralAjustesPainel({
           </h4>
           <dl className="mt-1.5 space-y-1">
             <div className="flex flex-wrap items-baseline gap-x-1">
-              <dt className={cn('text-[9.5px] leading-tight', TOM_JORNADA.rotulo)}>Último registro:</dt>
+              <dt className={cn('text-caption leading-tight', TOM_JORNADA.rotulo)}>Último registro:</dt>
               <dd className={cn(VALOR, 'text-numeric min-w-0 break-words', TOM_JORNADA.valor)}>
                 {contexto.anterior
                   ? `${dataBR(contexto.anterior.data)} às ${contexto.anterior.hora}`
@@ -423,14 +422,14 @@ export function CentralAjustesPainel({
               </dd>
             </div>
             <div className="flex flex-wrap items-baseline gap-x-1">
-              <dt className={cn('text-[9.5px] leading-tight', TOM_JORNADA.rotulo)}>Próxima jornada:</dt>
+              <dt className={cn('text-caption leading-tight', TOM_JORNADA.rotulo)}>Próxima jornada:</dt>
               <dd className={cn(VALOR, 'text-numeric min-w-0 break-words', TOM_JORNADA.valor)}>
                 {contexto.proximo ? dataBR(contexto.proximo.data) : 'não registrada'}
               </dd>
             </div>
           </dl>
           {divergencia > 0 && (
-            <p className={cn('mt-1 text-[9.5px] leading-tight', TOM_JORNADA.aviso)}>
+            <p className={cn('mt-1 text-caption leading-tight', TOM_JORNADA.aviso)}>
               Divergência de {minutosAjuste(divergencia)} no registro apontado
             </p>
           )}
@@ -441,7 +440,7 @@ export function CentralAjustesPainel({
         {solicitacao.observacoes_gestor && (
           <section className={cn(CARTAO, 'border-border/40 bg-muted/20')}>
             <h4 className={cn(TITULO_SECAO, 'text-muted-foreground')}>Decisão registrada</h4>
-            <p className="mt-1.5 text-[10.5px] leading-relaxed break-words text-muted-foreground">
+            <p className="mt-1.5 text-caption leading-relaxed break-words text-muted-foreground">
               {solicitacao.observacoes_gestor}
             </p>
           </section>
@@ -458,14 +457,14 @@ export function CentralAjustesPainel({
         {pendente ? (
           <div className="grid grid-cols-2 gap-2">
             <Button
-              className="h-10 gap-1.5 px-2 text-[11.5px] font-semibold hover:bg-primary-glow"
+              className="h-10 gap-1.5 px-2 text-caption font-semibold hover:bg-primary-glow"
               onClick={() => onAprovar(solicitacao.id)}
               disabled={processando}
             >
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> Aprovar ajuste
             </Button>
             <Button
-              className="h-10 gap-1.5 rounded-lg bg-danger px-2 text-[11.5px] font-semibold text-destructive-foreground hover:bg-danger-hover"
+              className="h-10 gap-1.5 rounded-lg bg-danger px-2 text-caption font-semibold text-destructive-foreground hover:bg-danger-hover"
               onClick={() => onRejeitar(solicitacao.id)}
               disabled={processando}
             >
@@ -473,7 +472,7 @@ export function CentralAjustesPainel({
             </Button>
           </div>
         ) : (
-          <p className="text-[10.5px] leading-snug text-muted-foreground">
+          <p className="text-caption leading-snug text-muted-foreground">
             Esta solicitação já foi {estado === 'aprovado' ? 'aprovada' : 'rejeitada'} e não pode ser decidida de novo.
           </p>
         )}
@@ -481,7 +480,7 @@ export function CentralAjustesPainel({
         <Button
           size="sm"
           variant="ghost"
-          className="h-7 w-full gap-1.5 text-[11px] text-muted-foreground hover:text-foreground"
+          className="h-7 w-full gap-1.5 text-caption text-muted-foreground hover:text-foreground"
           onClick={() => onVerCompleto(solicitacao)}
         >
           <FileText className="h-3.5 w-3.5" /> Detalhes completos

@@ -156,7 +156,7 @@ const CARTAO_EVIDENCIA: Record<EstadoEvidencia, TomEvidencia> = {
 };
 
 /** Título de seção do painel — a mesma régua em todos os blocos. */
-const TITULO_SECAO = 'flex items-center gap-1 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase';
+const TITULO_SECAO = 'flex items-center gap-1 text-overline text-muted-foreground';
 
 export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: CentralAuditoriaDetalhesProps) {
   /** Feedback do "copiar" — zera sozinho depois de 2 s. */
@@ -175,7 +175,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
           <FileText className="h-4 w-4" aria-hidden="true" />
         </span>
         <p className="text-xs font-medium">Nenhum evento selecionado</p>
-        <p className="max-w-[220px] text-[11px] leading-snug text-muted-foreground">
+        <p className="max-w-[220px] text-caption leading-snug text-muted-foreground">
           Clique em um registro da linha do tempo para ver metadados, dados técnicos e o parecer de integridade.
         </p>
       </Card>
@@ -223,7 +223,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
             </Badge>
             <span className="truncate text-[12.5px] font-semibold leading-tight">{tituloDoEvento(evento)}</span>
           </div>
-          <p className="mt-1 flex items-center gap-1 text-[10.5px] text-muted-foreground tabular-nums">
+          <p className="mt-1 flex items-center gap-1 text-body text-numeric text-muted-foreground tabular-nums">
             <CalendarClock className="h-3 w-3" aria-hidden="true" />
             {data} · {hora}
           </p>
@@ -242,7 +242,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
             <FileText className="h-3 w-3" aria-hidden="true" />
             Resumo da operação
           </h4>
-          <p className="text-[11px] leading-relaxed text-foreground/90">{resumoDaOperacao(evento)}</p>
+          <p className="text-caption leading-relaxed text-foreground/90">{resumoDaOperacao(evento)}</p>
         </section>
 
         {/* Dados técnicos */}
@@ -255,14 +255,14 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
             <Button
               variant="ghost"
               size="sm"
-              className="h-6 gap-1 px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+              className="h-6 gap-1 px-1.5 text-caption text-muted-foreground hover:text-foreground"
               onClick={copiar}
             >
               {copiado ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
               {copiado ? 'Copiado' : 'Copiar'}
             </Button>
           </div>
-          <pre className="max-h-[132px] overflow-auto rounded-lg border border-border/40 bg-background/70 p-2.5 font-mono text-[10.5px] leading-relaxed break-words whitespace-pre-wrap text-foreground/90">
+          <pre className="max-h-[132px] overflow-auto rounded-lg border border-border/40 bg-background/70 p-2.5 font-mono text-caption leading-relaxed break-words whitespace-pre-wrap text-foreground/90">
             {json}
           </pre>
         </section>
@@ -279,14 +279,14 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <p className="truncate text-[11px] font-semibold">Integridade da evidência</p>
+              <p className="truncate text-caption font-semibold">Integridade da evidência</p>
               <Badge variant="outline" size="sm" className={cn('ml-auto shrink-0', cartao.selo)}>
                 {parecer.rotulo}
               </Badge>
             </div>
-            <p className={cn('mt-0.5 text-[10px] leading-snug', cartao.descricao)}>{parecer.descricao}</p>
+            <p className={cn('mt-0.5 text-caption leading-snug', cartao.descricao)}>{parecer.descricao}</p>
             {parecer.hashRegistrado && (
-              <p className={cn('mt-1 font-mono text-[9.5px] leading-tight break-all', cartao.digest)}>
+              <p className={cn('mt-1 font-mono text-caption leading-tight break-all', cartao.digest)}>
                 {parecer.algoritmo} gravado: {parecer.hashRegistrado}
                 {parecer.hashCalculado !== parecer.hashRegistrado && <> · recalculado: {parecer.hashCalculado}</>}
               </p>
@@ -311,11 +311,11 @@ function LinhaMetadado({ icone: Icone, rotulo, valor, mono = false }: LinhaMetad
   return (
     <div className="flex items-start gap-2 py-1.5">
       <Icone className="mt-0.5 h-3 w-3 shrink-0 text-muted-foreground" aria-hidden="true" />
-      <dt className="shrink-0 text-[10.5px] text-muted-foreground">{rotulo}</dt>
+      <dt className="shrink-0 text-caption text-muted-foreground">{rotulo}</dt>
       <dd
         className={cn(
-          'ml-auto min-w-0 text-right text-[11px] break-words text-foreground/90',
-          mono && 'rounded border border-border/40 bg-muted/30 px-1.5 font-mono text-[10px]'
+          'ml-auto min-w-0 text-right text-caption break-words text-foreground/90',
+          mono && 'rounded border border-border/40 bg-muted/30 px-1.5 font-mono text-caption'
         )}
         title={valor}
       >

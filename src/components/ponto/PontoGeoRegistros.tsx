@@ -62,18 +62,18 @@ function ColaboradorRegistro({ ponto }: { ponto: PontoGeografico }) {
     <span className="flex min-w-0 items-center gap-2">
       <span
         aria-hidden="true"
-        className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/15 text-[9px] font-semibold text-primary"
+        className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/15 text-caption font-semibold text-primary"
       >
         {iniciaisDoNome(ponto.colaboradorNome)}
       </span>
       <span className="min-w-0">
         <span
-          className="block truncate text-[11px] font-medium leading-tight text-foreground"
+          className="block truncate text-caption font-medium leading-tight text-foreground"
           title={ponto.colaboradorNome}
         >
           {ponto.colaboradorNome}
         </span>
-        <span className="block text-[9px] leading-tight text-muted-foreground">{rotuloDataCurta(ponto.data)}</span>
+        <span className="block text-caption leading-tight text-muted-foreground">{rotuloDataCurta(ponto.data)}</span>
       </span>
     </span>
   );
@@ -85,7 +85,7 @@ function SituacaoRegistro({ dentro }: { dentro: boolean }) {
     <Badge
       variant={dentro ? 'success' : 'destructive'}
       size="sm"
-      className="gap-1 whitespace-nowrap px-1.5 py-0 text-[9px]"
+      className="gap-1 whitespace-nowrap px-1.5 py-0 text-caption"
     >
       <span className={cn('h-1.5 w-1.5 rounded-full', dentro ? 'bg-success' : 'bg-destructive-vivid')} aria-hidden />
       {dentro ? 'Dentro do raio' : 'Fora do raio'}
@@ -142,24 +142,16 @@ export function PontoGeoRegistros({
       <CardContent className="min-h-0 flex-1 p-0">
         {recentes.length === 0 ? (
           <div className="flex h-full min-h-[120px] items-center justify-center px-4">
-            <p className="text-[11px] text-muted-foreground">Nenhum registro no período selecionado.</p>
+            <p className="text-caption text-muted-foreground">Nenhum registro no período selecionado.</p>
           </div>
         ) : (
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
-                <TableHead className="h-7 px-3 text-[9px] uppercase tracking-wide text-muted-foreground">
-                  Colaborador
-                </TableHead>
-                <TableHead className="h-7 px-2 text-[9px] uppercase tracking-wide text-muted-foreground">
-                  Horário
-                </TableHead>
-                <TableHead className="h-7 px-2 text-[9px] uppercase tracking-wide text-muted-foreground">
-                  Distância
-                </TableHead>
-                <TableHead className="h-7 pl-2 pr-3 text-right text-[9px] uppercase tracking-wide text-muted-foreground">
-                  Situação
-                </TableHead>
+                <TableHead className="h-7 px-3 text-overline text-muted-foreground">Colaborador</TableHead>
+                <TableHead className="h-7 px-2 text-overline text-muted-foreground">Horário</TableHead>
+                <TableHead className="h-7 px-2 text-overline text-muted-foreground">Distância</TableHead>
+                <TableHead className="h-7 pl-2 pr-3 text-right text-overline text-muted-foreground">Situação</TableHead>
               </TableRow>
             </TableHeader>
             <AnimatePresence>
@@ -176,11 +168,11 @@ export function PontoGeoRegistros({
                     <TableCell className="px-3 py-1.5 align-middle">
                       <ColaboradorRegistro ponto={ponto} />
                     </TableCell>
-                    <TableCell className="px-2 py-1.5 align-middle text-[11px] tabular-nums text-muted-foreground">
+                    <TableCell className="px-2 py-1.5 align-middle text-body text-numeric tabular-nums text-muted-foreground">
                       {ponto.hora ?? '--:--'}
                     </TableCell>
                     <TableCell className="px-2 py-1.5 align-middle">
-                      <span className="inline-flex items-center gap-1 text-[11px] tabular-nums text-foreground">
+                      <span className="inline-flex items-center gap-1 text-body text-numeric tabular-nums text-foreground">
                         <MapPin className="h-3 w-3 shrink-0 text-primary" />
                         {formatarDistancia(ponto.distanciaMetros)}
                       </span>
@@ -256,21 +248,11 @@ export function PontoGeoRegistros({
           <Table>
             <TableHeader className="sticky top-0 z-10 bg-card">
               <TableRow className="hover:bg-transparent">
-                <TableHead className="h-8 px-3 text-[10px] uppercase tracking-wide text-muted-foreground">
-                  Colaborador
-                </TableHead>
-                <TableHead className="h-8 px-2 text-[10px] uppercase tracking-wide text-muted-foreground">
-                  Data
-                </TableHead>
-                <TableHead className="h-8 px-2 text-[10px] uppercase tracking-wide text-muted-foreground">
-                  Horário
-                </TableHead>
-                <TableHead className="h-8 px-2 text-[10px] uppercase tracking-wide text-muted-foreground">
-                  Distância
-                </TableHead>
-                <TableHead className="h-8 pl-2 pr-3 text-right text-[10px] uppercase tracking-wide text-muted-foreground">
-                  Situação
-                </TableHead>
+                <TableHead className="h-8 px-3 text-overline text-muted-foreground">Colaborador</TableHead>
+                <TableHead className="h-8 px-2 text-overline text-muted-foreground">Data</TableHead>
+                <TableHead className="h-8 px-2 text-overline text-muted-foreground">Horário</TableHead>
+                <TableHead className="h-8 px-2 text-overline text-muted-foreground">Distância</TableHead>
+                <TableHead className="h-8 pl-2 pr-3 text-right text-overline text-muted-foreground">Situação</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -282,13 +264,13 @@ export function PontoGeoRegistros({
                   <TableCell className="px-3 py-1.5 align-middle">
                     <ColaboradorRegistro ponto={ponto} />
                   </TableCell>
-                  <TableCell className="px-2 py-1.5 align-middle text-[11px] tabular-nums text-muted-foreground">
+                  <TableCell className="px-2 py-1.5 align-middle text-body text-numeric tabular-nums text-muted-foreground">
                     {rotuloDataCurta(ponto.data)}
                   </TableCell>
-                  <TableCell className="px-2 py-1.5 align-middle text-[11px] tabular-nums text-muted-foreground">
+                  <TableCell className="px-2 py-1.5 align-middle text-body text-numeric tabular-nums text-muted-foreground">
                     {ponto.hora ?? '--:--'}
                   </TableCell>
-                  <TableCell className="px-2 py-1.5 align-middle text-[11px] tabular-nums text-foreground">
+                  <TableCell className="px-2 py-1.5 align-middle text-body text-numeric tabular-nums text-foreground">
                     {formatarDistancia(ponto.distanciaMetros)}
                   </TableCell>
                   <TableCell className="pl-2 pr-3 py-1.5 align-middle text-right">
@@ -299,7 +281,7 @@ export function PontoGeoRegistros({
             </TableBody>
           </Table>
           {filtrados.length === 0 && (
-            <p className="px-4 py-6 text-center text-[11px] text-muted-foreground">
+            <p className="px-4 py-6 text-center text-caption text-muted-foreground">
               Nenhum registro com esta situação no período.
             </p>
           )}

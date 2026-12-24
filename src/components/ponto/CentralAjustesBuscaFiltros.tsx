@@ -66,7 +66,7 @@ const PONTO_RISCO: Record<FiltroRiscoAjuste, string> = {
 };
 
 /** Título de seção do popover — a mesma régua do painel de detalhes. */
-const TITULO_SECAO = 'text-[10px] font-semibold uppercase tracking-wide text-muted-foreground';
+const TITULO_SECAO = 'text-overline text-muted-foreground';
 
 export function CentralAjustesBuscaFiltros({
   busca,
@@ -95,7 +95,7 @@ export function CentralAjustesBuscaFiltros({
           <Input
             aria-label="Buscar colaborador"
             placeholder="Buscar colaborador..."
-            className="h-[30px] w-full rounded-[10px] pl-[30px] text-[11px]"
+            className="h-[30px] w-full rounded-[10px] pl-[30px] text-caption"
             value={busca}
             onChange={(evento) => onBusca(evento.target.value)}
           />
@@ -105,12 +105,12 @@ export function CentralAjustesBuscaFiltros({
           <PopoverTrigger asChild>
             <Button
               variant="outline"
-              className="h-[30px] shrink-0 gap-[7px] rounded-[10px] px-[12px] text-[11px] font-semibold"
+              className="h-[30px] shrink-0 gap-[7px] rounded-[10px] px-[12px] text-caption font-semibold"
             >
               <SlidersHorizontal className="h-[14px] w-[14px]" aria-hidden />
               Filtros
               {filtrosAtivos > 0 && (
-                <Badge variant="default" size="sm" className="h-4 min-w-4 justify-center px-1 text-[10px] tabular-nums">
+                <Badge variant="default" size="sm" className="h-5 min-w-5 justify-center px-1 text-badge tabular-nums">
                   {filtrosAtivos}
                 </Badge>
               )}
@@ -123,7 +123,7 @@ export function CentralAjustesBuscaFiltros({
               <Select value={periodo} onValueChange={(valor) => onPeriodo(valor as PeriodoAjustes)}>
                 <SelectTrigger
                   aria-label="Período das solicitações (filtros)"
-                  className="h-8 w-full gap-2 whitespace-nowrap rounded-lg border-border/60 bg-background/70 px-3 text-[11px] font-medium"
+                  className="h-8 w-full gap-2 whitespace-nowrap rounded-lg border-border/60 bg-background/70 px-3 text-caption font-medium"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <CalendarDays className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
@@ -154,7 +154,7 @@ export function CentralAjustesBuscaFiltros({
                       aria-pressed={ativo}
                       onClick={() => onRisco(opcao.valor)}
                       className={cn(
-                        'h-7 justify-start gap-1.5 px-2 text-[11px]',
+                        'h-7 justify-start gap-1.5 px-2 text-caption',
                         ativo ? 'font-semibold text-foreground' : 'text-muted-foreground'
                       )}
                     >
@@ -170,7 +170,7 @@ export function CentralAjustesBuscaFiltros({
               type="button"
               size="sm"
               variant="ghost"
-              className="h-7 w-full gap-1.5 text-[11px] text-muted-foreground"
+              className="h-7 w-full gap-1.5 text-caption text-muted-foreground"
               onClick={onLimpar}
               disabled={filtrosAtivos === 0}
             >

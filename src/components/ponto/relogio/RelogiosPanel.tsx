@@ -273,7 +273,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
                 <TableCell className="font-medium">{c.unidade}</TableCell>
                 <TableCell>{c.nome}</TableCell>
                 <TableCell>
-                  <Badge variant="outline" className={cn('text-[11px]', st.className)}>
+                  <Badge variant="outline" className={cn('text-badge', st.className)}>
                     {st.label}
                   </Badge>
                 </TableCell>
@@ -395,7 +395,7 @@ function AbaEnvios({ empresaId }: AbaRelogioProps) {
               <TableCell className="text-right">{l.total_dias}</TableCell>
               <TableCell className="text-right">{l.dias_alterados}</TableCell>
               <TableCell>
-                <Badge variant="outline" className={cn('text-[11px]', st.className)}>
+                <Badge variant="outline" className={cn('text-badge', st.className)}>
                   {st.label}
                 </Badge>
               </TableCell>

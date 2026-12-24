@@ -161,10 +161,10 @@ function TooltipHorasTrabalhadas({ active, payload }: { active?: boolean; payloa
         CLASSE_ENTRADA_TOOLTIP
       )}
     >
-      <p className="font-body text-[10px] font-medium leading-none text-muted-foreground">{ponto.dataLonga}</p>
+      <p className="font-body text-caption font-medium leading-none text-muted-foreground">{ponto.dataLonga}</p>
       <div className="mt-1.5 flex items-center gap-1.5 whitespace-nowrap">
         <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
-        <span className="font-body text-[10px] leading-none text-muted-foreground">Horas trabalhadas</span>
+        <span className="font-body text-caption leading-none text-muted-foreground">Horas trabalhadas</span>
         <span className="font-display text-[12px] font-semibold leading-none tabular-nums text-foreground">
           {ponto.rotulo}
         </span>
@@ -249,11 +249,9 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
           </div>
 
           <div className="flex items-center justify-between gap-2 min-w-0">
-            <p className="text-[9px] uppercase tracking-widest text-muted-foreground leading-none truncate">
-              Últimos 7 dias
-            </p>
+            <p className="text-overline text-muted-foreground leading-none truncate">Últimos 7 dias</p>
             {serie.length > 0 && (
-              <p className="shrink-0 text-[10px] font-display font-semibold tabular-nums leading-none">
+              <p className="shrink-0 text-body text-numeric font-semibold tabular-nums leading-none">
                 {formatarMinutosDuracao(totalMinutos)}
               </p>
             )}
@@ -314,7 +312,7 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
             </div>
           ) : (
             <div className="mt-1 flex h-[145px] items-center justify-center rounded-lg border border-dashed border-border/60">
-              <p className="text-[11px] text-muted-foreground font-body">Sem registros nos últimos 7 dias.</p>
+              <p className="text-caption text-muted-foreground font-body">Sem registros nos últimos 7 dias.</p>
             </div>
           )}
         </CardContent>

@@ -511,7 +511,7 @@ export default function PontoPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-60">
-                <DropdownMenuLabel className="text-[10px] uppercase tracking-widest text-muted-foreground font-body">
+                <DropdownMenuLabel className="text-overline text-muted-foreground font-body">
                   Operação
                 </DropdownMenuLabel>
                 {podeGerirPonto && <GerarAFDDialog />}
@@ -553,7 +553,7 @@ export default function PontoPage() {
               <p className="text-xs font-bold uppercase tracking-widest text-primary">
                 Ambiente Certificado MTP 671/21
               </p>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 Integridade de dados garantida por criptografia de ponta a ponta e auditoria em tempo real.
               </p>
             </div>
@@ -561,11 +561,11 @@ export default function PontoPage() {
           <div className="flex items-center gap-2">
             <Badge
               variant="outline"
-              className="text-[9px] font-bold bg-success/10 text-success border-success/30 px-2 py-1"
+              className="text-caption font-bold bg-success/10 text-success border-success/30 px-2 py-1"
             >
               REP-P HOMOLOGADO
             </Badge>
-            <Badge variant="outline" className="text-[9px] font-bold bg-info/10 text-info border-info/30 px-2 py-1">
+            <Badge variant="outline" className="text-badge font-bold bg-info/10 text-info border-info/30 px-2 py-1">
               BIOMETRIA ATIVA
             </Badge>
           </div>
@@ -605,7 +605,7 @@ export default function PontoPage() {
                 {!!kpisGestao?.inconsistencias && (
                   <Badge
                     variant="destructive"
-                    className="h-4 w-4 p-0 flex items-center justify-center text-[10px] animate-bounce"
+                    className="h-5 min-w-5 px-1 p-0 flex items-center justify-center text-badge animate-bounce"
                   >
                     {kpisGestao.inconsistencias}
                   </Badge>
@@ -689,7 +689,7 @@ export default function PontoPage() {
                       <Zap className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Assiduidade</p>
+                      <p className="text-overline text-muted-foreground">Assiduidade</p>
                       <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.assiduidade.toFixed(1)}%` : '—'}</p>
                     </div>
                   </CardContent>
@@ -700,7 +700,7 @@ export default function PontoPage() {
                       <AlertCircle className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Inconsistências</p>
+                      <p className="text-overline text-muted-foreground">Inconsistências</p>
                       <p className="text-lg font-bold">{kpisGestao ? kpisGestao.inconsistencias : '—'}</p>
                     </div>
                   </CardContent>
@@ -711,7 +711,7 @@ export default function PontoPage() {
                       <BrainCircuit className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Horas Extras (7 dias)</p>
+                      <p className="text-overline text-muted-foreground">Horas Extras (7 dias)</p>
                       <p className="text-lg font-bold">{kpisGestao ? kpisGestao.horasExtras : '—'}</p>
                     </div>
                   </CardContent>
@@ -722,7 +722,7 @@ export default function PontoPage() {
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Compliance</p>
+                      <p className="text-overline text-muted-foreground">Compliance</p>
                       <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.compliance.toFixed(1)}%` : '—'}</p>
                     </div>
                   </CardContent>

@@ -111,12 +111,12 @@ function DicaFaixa({
       style={{ left: posicao.esquerda, top: posicao.topo }}
       className="pointer-events-none absolute left-0 top-0 z-10 w-[136px] rounded-lg border border-border/60 bg-popover px-2 py-1.5 shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.8)]"
     >
-      <p className="text-[10px] font-semibold leading-none text-foreground">{faixa.rotulo}</p>
-      <div className="mt-1 flex items-center justify-between gap-2 text-[10px] leading-none text-muted-foreground">
+      <p className="text-caption font-semibold leading-none text-foreground">{faixa.rotulo}</p>
+      <div className="mt-1 flex items-center justify-between gap-2 text-caption leading-none text-muted-foreground">
         <span>Registros</span>
         <span className="font-semibold tabular-nums text-foreground">{faixa.quantidade}</span>
       </div>
-      <div className="mt-0.5 flex items-center justify-between gap-2 text-[10px] leading-none text-muted-foreground">
+      <div className="mt-0.5 flex items-center justify-between gap-2 text-caption leading-none text-muted-foreground">
         <span>Do total</span>
         <span
           className={cn('font-semibold tabular-nums', faixa.foraDoRaio ? 'text-destructive-vivid' : 'text-primary')}
@@ -203,11 +203,11 @@ export function PontoGeoDistancia({ faixas, total, reduzido, className }: PontoG
           <BarChart3 className="h-4 w-4 shrink-0 text-primary" />
           <span className="truncate">Distribuição por Distância</span>
         </CardTitle>
-        <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">{total} registros</span>
+        <span className="shrink-0 text-body text-numeric tabular-nums text-muted-foreground">{total} registros</span>
       </CardHeader>
 
       <CardContent className="p-4">
-        <p className="mb-3 text-[11px] leading-none text-muted-foreground">
+        <p className="mb-3 text-caption leading-none text-muted-foreground">
           Quantidade de batidas por faixa de distância
         </p>
 
@@ -216,7 +216,7 @@ export function PontoGeoDistancia({ faixas, total, reduzido, className }: PontoG
               `pt-[18px]` pula a faixa dos valores (a mesma altura do rótulo
               acima de cada coluna), então os rótulos continuam alinhados às
               linhas de grade e ao topo/pé das barras. */}
-          <div className="flex h-[112px] shrink-0 flex-col justify-between pt-[18px] text-right text-[9px] leading-none tabular-nums text-muted-foreground">
+          <div className="flex h-[112px] shrink-0 flex-col justify-between pt-[18px] text-right text-body text-numeric leading-none tabular-nums text-muted-foreground">
             {rotulosEixo.map((rotulo) => (
               <span key={`eixo-dist-${rotulo}`}>{rotulo}</span>
             ))}
@@ -264,7 +264,7 @@ export function PontoGeoDistancia({ faixas, total, reduzido, className }: PontoG
                           em relação ao topo da barra é sempre o mesmo e o número
                           nunca ultrapassa a área do gráfico (na coluna mais
                           alta é justamente esta faixa que sobra no topo). */}
-                      <span className="flex h-[18px] w-full shrink-0 items-center justify-center text-[10.5px] font-semibold leading-none tabular-nums text-foreground">
+                      <span className="flex h-[18px] w-full shrink-0 items-center justify-center text-caption font-semibold leading-none tabular-nums text-foreground">
                         {faixa.quantidade}
                       </span>
 
@@ -321,7 +321,7 @@ export function PontoGeoDistancia({ faixas, total, reduzido, className }: PontoG
                 <span
                   key={`rotulo-${faixa.chave}`}
                   className={cn(
-                    'min-w-0 flex-1 truncate text-center text-[9px] tabular-nums',
+                    'min-w-0 flex-1 truncate text-center text-body text-numeric tabular-nums',
                     faixa.foraDoRaio ? 'text-destructive-vivid' : 'text-muted-foreground'
                   )}
                   title={faixa.rotulo}

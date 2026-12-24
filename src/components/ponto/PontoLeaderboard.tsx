@@ -68,7 +68,7 @@ export function PontoLeaderboard() {
             <div className="flex items-center gap-2">
               <Trophy className="h-4 w-4 text-primary" /> Ranking de Assiduidade
             </div>
-            <Badge variant="secondary" className="text-[9px] font-bold">
+            <Badge variant="secondary" className="text-badge font-bold">
               MÊS ATUAL
             </Badge>
           </CardTitle>
@@ -80,7 +80,7 @@ export function PontoLeaderboard() {
             </div>
             <div>
               <p className="text-xs font-bold text-primary">Gamificação Ativa</p>
-              <p className="text-[10px] text-muted-foreground leading-tight">
+              <p className="text-caption text-muted-foreground leading-tight">
                 Ganhe pontos por bater o ponto no horário e manter seu streak!
               </p>
             </div>
@@ -96,7 +96,7 @@ export function PontoLeaderboard() {
             <div className="flex flex-col items-center gap-2 py-6 text-center">
               <Sparkles className="h-5 w-5 text-muted-foreground" />
               <p className="text-xs font-bold text-muted-foreground">Nenhuma batida de ponto no mês corrente</p>
-              <p className="text-[10px] text-muted-foreground/80 max-w-xs leading-relaxed">
+              <p className="text-caption text-muted-foreground/80 max-w-xs leading-relaxed">
                 O ranking aparece assim que a equipe começar a registrar o ponto neste mês.
               </p>
             </div>
@@ -108,11 +108,7 @@ export function PontoLeaderboard() {
                   const separador = minhaForaDoTopo && indice === topo.length;
                   return (
                     <li key={linha.colaboradorId}>
-                      {separador && (
-                        <p className="text-[9px] uppercase font-bold text-muted-foreground text-center py-1">
-                          sua posição
-                        </p>
-                      )}
+                      {separador && <p className="text-overline text-muted-foreground text-center py-1">sua posição</p>}
                       <div
                         className={[
                           'flex items-center justify-between p-2.5 rounded-xl border transition-all group',
@@ -133,11 +129,9 @@ export function PontoLeaderboard() {
                             <div>
                               <p className="text-xs font-bold">
                                 {linha.nome}
-                                {souEu && (
-                                  <span className="ml-1 text-[9px] font-bold uppercase text-primary">(você)</span>
-                                )}
+                                {souEu && <span className="ml-1 text-overline text-primary">(você)</span>}
                               </p>
-                              <p className="text-[9px] text-muted-foreground flex items-center gap-1">
+                              <p className="text-caption text-muted-foreground flex items-center gap-1">
                                 <TrendingUp className="h-2 w-2" /> {linha.streak} dias de streak
                               </p>
                             </div>
@@ -145,7 +139,7 @@ export function PontoLeaderboard() {
                         </div>
                         <div className="text-right">
                           <p className="text-sm font-display font-bold text-primary">{linha.score.toFixed(0)}%</p>
-                          <p className="text-[9px] font-bold text-muted-foreground uppercase">Score</p>
+                          <p className="text-overline text-muted-foreground">Score</p>
                         </div>
                       </div>
                     </li>
@@ -155,7 +149,7 @@ export function PontoLeaderboard() {
 
               {minhaLinha && (
                 <div className="pt-2 text-center">
-                  <p className="text-[10px] text-muted-foreground flex items-center justify-center gap-1 font-medium">
+                  <p className="text-caption text-muted-foreground flex items-center justify-center gap-1 font-medium">
                     <Users className="h-3 w-3" /> Você está na {minhaLinha.posicao}ª posição entre {ranking.length}{' '}
                     colaboradores
                   </p>

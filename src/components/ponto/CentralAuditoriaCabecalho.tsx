@@ -51,7 +51,7 @@ interface CentralAuditoriaCabecalhoProps {
 }
 
 /** Rótulo de campo do painel de datas — a mesma régua do painel de detalhes. */
-const ROTULO_CAMPO = 'block text-[10px] font-medium tracking-wide text-muted-foreground uppercase';
+const ROTULO_CAMPO = 'block text-overline font-medium text-muted-foreground';
 
 export function CentralAuditoriaCabecalho({
   periodo,
@@ -97,7 +97,7 @@ export function CentralAuditoriaCabecalho({
           <h2 className="font-display truncate text-[15px] leading-tight font-semibold tracking-tight">
             Central de Auditoria
           </h2>
-          <p className="truncate text-[11.5px] leading-tight text-muted-foreground">
+          <p className="truncate text-caption leading-tight text-muted-foreground">
             Histórico de operações, rastreabilidade e integridade dos registros.
           </p>
         </div>
@@ -110,7 +110,7 @@ export function CentralAuditoriaCabecalho({
               <Select value={periodo} onValueChange={trocarPeriodo}>
                 <SelectTrigger
                   aria-label="Período da trilha de auditoria"
-                  className="h-9 w-full gap-2 rounded-lg border-border/60 bg-background/70 px-2.5 text-[11.5px] font-medium sm:w-[176px]"
+                  className="h-9 w-full gap-2 rounded-lg border-border/60 bg-background/70 px-2.5 text-caption font-medium sm:w-[176px]"
                 >
                   {/* O `div` é necessário: o trigger aplica `[&>span]:line-clamp-1`
                       nos filhos diretos, e `line-clamp` grava `display:-webkit-box`
@@ -152,7 +152,7 @@ export function CentralAuditoriaCabecalho({
           </PopoverAnchor>
 
           <PopoverContent align="end" sideOffset={6} className="w-[248px] space-y-2 p-3">
-            <p className="text-[11px] font-semibold">Período personalizado</p>
+            <p className="text-caption font-semibold">Período personalizado</p>
             <div className="space-y-1">
               <span className={ROTULO_CAMPO}>De</span>
               <DatePicker
@@ -161,7 +161,7 @@ export function CentralAuditoriaCabecalho({
                 onChange={(de) => onPersonalizado({ ...personalizado, de })}
                 placeholder="dd/mm/aaaa"
                 aria-label="Data inicial da trilha"
-                className="h-8 w-full rounded-lg border-border/60 bg-background/70 text-[11.5px]"
+                className="h-8 w-full rounded-lg border-border/60 bg-background/70 text-caption"
               />
             </div>
             <div className="space-y-1">
@@ -172,10 +172,10 @@ export function CentralAuditoriaCabecalho({
                 onChange={(ate) => onPersonalizado({ ...personalizado, ate })}
                 placeholder="dd/mm/aaaa"
                 aria-label="Data final da trilha"
-                className="h-8 w-full rounded-lg border-border/60 bg-background/70 text-[11.5px]"
+                className="h-8 w-full rounded-lg border-border/60 bg-background/70 text-caption"
               />
             </div>
-            <p className="text-[10px] leading-snug text-muted-foreground">
+            <p className="text-caption leading-snug text-muted-foreground">
               {recorte.inicio === recorte.fim
                 ? 'Recorte de um único dia.'
                 : 'O recorte é aplicado assim que as duas datas estão preenchidas.'}
@@ -183,7 +183,7 @@ export function CentralAuditoriaCabecalho({
             <Button
               size="sm"
               variant="outline"
-              className="h-8 w-full text-[11px]"
+              className="h-8 w-full text-caption"
               onClick={() => setPainelAberto(false)}
             >
               Concluir
@@ -195,7 +195,7 @@ export function CentralAuditoriaCabecalho({
           variant="outline"
           size="sm"
           onClick={onExportar}
-          className="h-9 gap-1.5 rounded-lg px-3 text-[11.5px] font-medium"
+          className="h-9 gap-1.5 rounded-lg px-3 text-caption font-medium"
         >
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           Exportar Trilha
