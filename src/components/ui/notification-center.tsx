@@ -67,7 +67,9 @@ export function NotificationCenter() {
 
 
 
+
               className="text-xs  gap-1 text-muted-foreground hover:text-foreground"
+
 
 
 
@@ -128,7 +130,9 @@ export function NotificationCenter() {
                           {!notif.lida && <div className="h-2 w-2 rounded-full bg-primary shrink-0" />}
                         </div>
                         <p className="text-xs text-muted-foreground font-body mt-0.5 truncate">{notif.mensagem}</p>
+
                         <p className="text-caption text-muted-foreground/60 font-body mt-1">{timeAgo} atrás</p>
+
                       </div>
                       <Button
                         variant="ghost"
@@ -140,7 +144,9 @@ export function NotificationCenter() {
 
 
 
+
                         className="w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
+
 
 
 

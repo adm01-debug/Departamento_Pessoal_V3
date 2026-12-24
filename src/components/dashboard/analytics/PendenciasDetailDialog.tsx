@@ -534,8 +534,10 @@ export function PendenciasDetailDialog({
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-20 text-center">
+
               <div className="p-6 rounded-3xl bg-muted/20 mb-4 border border-border">
                 <X className="h-12 w-12 text-muted-foreground/30" />
+
               </div>
               <h3 className="text-xl font-display font-bold">Nenhuma pendência</h3>
               <p className="text-muted-foreground mt-2 max-w-xs mx-auto">

@@ -455,7 +455,9 @@ export function BotaoMaisFiltros({
           <button type="button" onClick={onLimpar} disabled={!algumAtivo} className={CLASSE_LIMPAR}>
             Limpar filtros
           </button>
+
           <span className="text-caption text-muted-foreground/70">{rotuloPeriodo(periodo)}</span>
+
         </div>
       </PopoverContent>
     </Popover>

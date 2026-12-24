@@ -30,6 +30,8 @@ export function NotificationBell() {
 
 
 
+
+
               {naoLidas > 9 ? '9+' : naoLidas}
             </span>
           )}
@@ -45,7 +47,9 @@ export function NotificationBell() {
 
 
 
+
               className="text-xs  rounded-lg font-body"
+
 
 
 
@@ -79,9 +83,11 @@ export function NotificationBell() {
 
 
 
+
                       <p className="text-muted-foreground font-body text-[11px] mt-0.5 line-clamp-2">{n.mensagem}</p>
                     )}
                     <p className="text-muted-foreground/50 font-body text-[10px] mt-1">
+
 
 
 
@@ -102,7 +108,9 @@ export function NotificationBell() {
 
 
 
+
           <div className="p-2 border-t border-border">
+
 
 
 

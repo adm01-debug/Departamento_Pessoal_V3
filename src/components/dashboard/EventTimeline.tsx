@@ -222,7 +222,9 @@ export const EventTimeline = memo(function EventTimeline({
                 <div className={cn('pb-4 min-w-0', isLast && 'pb-0')}>
                   <p className="text-body font-body font-medium truncate leading-tight">{event.title}</p>
                   <p className="text-caption text-muted-foreground font-body truncate">{event.description}</p>
+
                   <p className="text-caption text-muted-foreground/60 font-body mt-0.5">{event.time}</p>
+
                 </div>
               </motion.div>
             );

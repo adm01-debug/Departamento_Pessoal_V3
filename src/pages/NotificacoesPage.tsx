@@ -369,7 +369,9 @@ export default function NotificacoesPage() {
                               {n.mensagem && (
                                 <p className="text-muted-foreground font-body text-xs mt-0.5">{n.mensagem}</p>
                               )}
+
                               <p className="text-muted-foreground/60 font-body text-caption mt-1">
+
                                 {new Date(n.created_at).toLocaleString('pt-BR')}
                               </p>
                             </div>

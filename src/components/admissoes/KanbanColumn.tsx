@@ -118,7 +118,9 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
                     {items.length}
                   </span>
                 </div>
+
                 <p className="mt-0.5 line-clamp-1 text-caption leading-snug text-muted-foreground/80">
+
                   {coluna.descricao}
                 </p>
               </div>
@@ -132,7 +134,9 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
             ))}
             {items.length === 0 && (
 
+
               <div className="rounded-lg border border-dashed border-border px-3 py-5 text-center text-[10.5px] text-muted-foreground/60">
+
 
                 Solte aqui
               </div>

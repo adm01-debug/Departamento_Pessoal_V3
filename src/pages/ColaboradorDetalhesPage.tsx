@@ -287,8 +287,10 @@ export default function ColaboradorDetalhesPage() {
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
               <div className="relative group">
+
                 <div className="h-24 w-24 rounded-3xl bg-muted flex items-center justify-center border-2 border-border overflow-hidden">
                   <UserIcon className="h-10 w-10 text-muted-foreground/30" />
+
                   {colaborador.foto_url && (
                     <img
                       src={colaborador.foto_url}

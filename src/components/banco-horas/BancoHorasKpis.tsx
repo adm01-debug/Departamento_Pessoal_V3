@@ -202,7 +202,9 @@ function RodapeVariacao({
   return (
     <div className="flex w-full min-w-0 items-center gap-[3px]">
       <SeloVariacao variacao={variacao} inverso={inverso} />
+
       <span className="min-w-0 truncate text-caption leading-none text-muted-foreground/80" title={rotuloJanela}>
+
         {rotuloJanela}
       </span>
     </div>
@@ -343,10 +345,12 @@ export function BancoHorasKpis({
 
             <div className="flex w-full min-w-0 items-center gap-[6px]">
               <SeloVariacao variacao={comparativo.saldo} />
+
               <span
                 className="min-w-0 truncate text-caption leading-none text-muted-foreground/80"
                 title={rotuloComparacao}
               >
+
                 {rotuloComparacao}
               </span>
             </div>
@@ -405,7 +409,9 @@ export function BancoHorasKpis({
           }
           rodape={
             <span
+
               className="w-full truncate text-caption leading-none text-muted-foreground/80"
+
               title={`${pluralColaboradores(situacao.negativos)} · ${descricaoNegativos}`}
             >
               {descricaoNegativos}

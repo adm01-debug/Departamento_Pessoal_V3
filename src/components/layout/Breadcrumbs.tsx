@@ -116,7 +116,7 @@ export function Breadcrumbs({ className }: { className?: string }) {
 
       {crumbs.map((crumb, i) => (
         <span key={i} className="flex items-center gap-1">
-          <ChevronRight className="h-3 w-3 text-muted-foreground/50" />
+          <ChevronRight className="h-3 w-3 text-muted-foreground" />
           {crumb.isLast ? (
             <span className="text-foreground font-medium">{crumb.label}</span>
           ) : (

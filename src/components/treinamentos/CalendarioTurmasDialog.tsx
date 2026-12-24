@@ -201,11 +201,7 @@ export function CalendarioTurmasDialog({
                   <span
                     className={cn(
                       'inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-[10.5px] font-semibold tabular-nums',
-                      ehHoje
-                        ? 'bg-primary/15 text-primary'
-                        : foraDoMes
-                          ? 'text-muted-foreground/60'
-                          : 'text-foreground/90'
+                      ehHoje ? 'bg-primary/15 text-primary' : foraDoMes ? 'text-muted-foreground' : 'text-foreground/90'
                     )}
                   >
                     {numeroDia(dia)}
@@ -279,7 +275,7 @@ export function CalendarioTurmasDialog({
                         <span className="mt-0.5 block truncate text-[9.5px] text-muted-foreground">{detalhe}</span>
                       ) : null}
                     </span>
-                    <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground/50" aria-hidden />
+                    <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden />
                   </button>
                 </li>
               );
