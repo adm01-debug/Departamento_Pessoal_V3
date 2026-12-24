@@ -158,19 +158,22 @@ export default function CalculadoraRescisaoPage() {
    * motores (local e servidor) alimentem a aba do mesmo jeito.
    */
   const [historicoCalculos, setHistoricoCalculos] = useState<HistoricoCalculo[]>([]);
-  const registrarCalculo = useCallback((res: RescisaoResult) => {
-    setResult(res);
-    setHistoricoCalculos((p) => [
-      ...p,
-      {
-        id: `${res.timestamp}-${p.length}`,
-        timestamp: res.timestamp,
-        nome: form.nomeColaborador || '—',
-        tipo: form.tipo,
-        totalLiquido: res.totalLiquido,
-      },
-    ]);
-  }, [form.nomeColaborador, form.tipo]);
+  const registrarCalculo = useCallback(
+    (res: RescisaoResult) => {
+      setResult(res);
+      setHistoricoCalculos((p) => [
+        ...p,
+        {
+          id: `${res.timestamp}-${p.length}`,
+          timestamp: res.timestamp,
+          nome: form.nomeColaborador || '—',
+          tipo: form.tipo,
+          totalLiquido: res.totalLiquido,
+        },
+      ]);
+    },
+    [form.nomeColaborador, form.tipo]
+  );
 
   /**
    * Desfaz um import errado: limpa só o que o import preencheu e zera o

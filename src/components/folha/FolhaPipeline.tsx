@@ -19,9 +19,20 @@ const statusStyles: Record<string, { label: string }> = {
   executado: { label: 'Executado' },
   aprovado: { label: 'Aprovado' },
   aberto: { label: 'Aberto' },
-  fechado: { label: 'Fechado' }};
+  fechado: { label: 'Fechado' },
+};
 
-function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig[0]; status: string; index: number; isLast: boolean }) {
+function PipelineStep({
+  step,
+  status,
+  index,
+  isLast,
+}: {
+  step: (typeof stepConfig)[0];
+  status: string;
+  index: number;
+  isLast: boolean;
+}) {
   const st = statusStyles[status] || statusStyles.pendente;
   const isDone = ['importado', 'conferido', 'executado', 'aprovado', 'fechado'].includes(status);
   const Icon = step.icon;
@@ -34,12 +45,14 @@ function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig
       className="flex items-center gap-3"
     >
       <div className="flex flex-col items-center">
-        <div className={cn(
-          "relative p-3 rounded-2xl border-2 transition-all",
-          isDone ? "bg-success/10 border-success/30" : "bg-card border-border",
-          !isDone && index === 0 && "border-primary/50 shadow-glow-sm"
-        )}>
-          <Icon className={cn("h-5 w-5", isDone ? "text-success" : "text-muted-foreground")} />
+        <div
+          className={cn(
+            'relative p-3 rounded-2xl border-2 transition-all',
+            isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border',
+            !isDone && index === 0 && 'border-primary/50 shadow-glow-sm'
+          )}
+        >
+          <Icon className={cn('h-5 w-5', isDone ? 'text-success' : 'text-muted-foreground')} />
           {isDone && (
             <motion.div
               initial={{ scale: 0 }}
@@ -52,10 +65,18 @@ function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig
         </div>
       </div>
       <div className="flex-1 min-w-0">
-        <p className={cn("text-body font-display font-semibold", isDone ? "text-success" : "text-foreground")}>{step.label}</p>
+        <p className={cn('text-body font-display font-semibold', isDone ? 'text-success' : 'text-foreground')}>
+          {step.label}
+        </p>
         <p className="text-caption text-muted-foreground font-body">{step.desc}</p>
       </div>
-      <Badge variant="outline" className={cn("text-[10px] shrink-0 rounded-full", isDone ? "bg-success/10 text-success border-success/30" : "")}>
+      <Badge
+        variant="outline"
+        className={cn(
+          'text-[10px] shrink-0 rounded-full',
+          isDone ? 'bg-success/10 text-success border-success/30' : ''
+        )}
+      >
         {st.label}
       </Badge>
       {!isLast && <ChevronRight className="h-4 w-4 text-muted-foreground/30 shrink-0 hidden lg:block" />}

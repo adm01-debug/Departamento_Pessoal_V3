@@ -4,9 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Bell, Calendar, AlertTriangle, CheckCircle2,
-  FileText, X, Check, Info} from 'lucide-react';
+import { Bell, Calendar, AlertTriangle, CheckCircle2, FileText, X, Check, Info } from 'lucide-react';
 import { useNotificacoes } from '@/hooks/useNotificacoes';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -18,20 +16,16 @@ const typeConfig: Record<string, { icon: React.ElementType; gradient: string }> 
   documento_vencendo: { icon: AlertTriangle, gradient: 'from-destructive to-streak' },
   sucesso: { icon: CheckCircle2, gradient: 'from-primary to-primary-glow' },
   erro: { icon: AlertTriangle, gradient: 'from-destructive to-streak' },
-  info: { icon: Info, gradient: 'from-primary to-primary-glow' }};
+  info: { icon: Info, gradient: 'from-primary to-primary-glow' },
+};
 
 const defaultConfig = { icon: Bell, gradient: 'from-primary to-primary-glow' };
 
 export function NotificationCenter() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-  const {
-    notificacoes,
-    naoLidas,
-    marcarComoLida,
-    marcarTodasComoLidas,
-    excluirNotificacao,
-    isLoading} = useNotificacoes();
+  const { notificacoes, naoLidas, marcarComoLida, marcarTodasComoLidas, excluirNotificacao, isLoading } =
+    useNotificacoes();
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -66,7 +60,12 @@ export function NotificationCenter() {
             )}
           </div>
           {naoLidas > 0 && (
-            <Button variant="ghost" size="sm" onClick={() => marcarTodasComoLidas()} className="text-xs h-7 gap-1 text-muted-foreground hover:text-foreground">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => marcarTodasComoLidas()}
+              className="text-xs h-7 gap-1 text-muted-foreground hover:text-foreground"
+            >
               <Check className="h-3 w-3" />
               Marcar todas
             </Button>
@@ -102,7 +101,9 @@ export function NotificationCenter() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: 10, height: 0 }}
                       transition={{ delay: i * 0.03 }}
-                      onClick={() => { if (!notif.lida) marcarComoLida(notif.id); }}
+                      onClick={() => {
+                        if (!notif.lida) marcarComoLida(notif.id);
+                      }}
                       className={cn(
                         'flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors group border-b border-border last:border-0',
                         !notif.lida ? 'bg-primary/[0.03]' : 'hover:bg-accent/30'
@@ -113,7 +114,9 @@ export function NotificationCenter() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <p className={cn('text-sm font-body truncate', !notif.lida ? 'font-semibold' : 'font-medium')}>
+                          <p
+                            className={cn('text-sm font-body truncate', !notif.lida ? 'font-semibold' : 'font-medium')}
+                          >
                             {notif.titulo}
                           </p>
                           {!notif.lida && <div className="h-2 w-2 rounded-full bg-primary shrink-0" />}
@@ -124,7 +127,10 @@ export function NotificationCenter() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={(e) => { e.stopPropagation(); excluirNotificacao(notif.id); }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          excluirNotificacao(notif.id);
+                        }}
                         className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
                         aria-label="Excluir notificação"
                       >

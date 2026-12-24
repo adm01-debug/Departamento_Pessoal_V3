@@ -334,10 +334,7 @@ export default function AdminOperacaoPage() {
         ) : (
           <div className="space-y-2">
             {idem.data.map((r) => (
-              <div
-                key={r.endpoint}
-                className="flex items-center justify-between p-3 rounded-md border border-border"
-              >
+              <div key={r.endpoint} className="flex items-center justify-between p-3 rounded-md border border-border">
                 <div className="min-w-0">
                   <p className="font-mono text-sm font-medium truncate">{r.endpoint}</p>
                   <p className="text-xs text-muted-foreground">

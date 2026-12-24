@@ -26,8 +26,7 @@ interface Insight {
 }
 
 export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCardProps) {
-  const { afastamentos, asos, isLoading, isError, janelaAfastamento, janelaAso } =
-    useESocialPendencias();
+  const { afastamentos, asos, isLoading, isError, janelaAfastamento, janelaAso } = useESocialPendencias();
 
   const insights: Insight[] = [];
 
@@ -113,9 +112,7 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
               <div className="flex items-start gap-3">
                 <div
                   className={`p-1.5 rounded-lg ${
-                    insight.type === 'warning'
-                      ? 'bg-warning/10 text-warning'
-                      : 'bg-info/10 text-info'
+                    insight.type === 'warning' ? 'bg-warning/10 text-warning' : 'bg-info/10 text-info'
                   }`}
                 >
                   {insight.type === 'warning' ? (
@@ -131,9 +128,7 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                       Impacto {insight.impact}
                     </span>
                   </div>
-                  <p className="text-[10px] text-muted-foreground leading-relaxed">
-                    {insight.desc}
-                  </p>
+                  <p className="text-[10px] text-muted-foreground leading-relaxed">{insight.desc}</p>
                   <button
                     type="button"
                     onClick={() => onNavigate?.(insight.tab)}

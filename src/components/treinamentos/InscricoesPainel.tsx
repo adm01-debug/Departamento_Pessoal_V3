@@ -468,18 +468,12 @@ function InscricoesSkeleton() {
       <div className="h-11 rounded-xl border border-border bg-muted/20 motion-safe:animate-pulse" />
       <div className="grid grid-cols-2 gap-2 min-[980px]:grid-cols-5">
         {Array.from({ length: 5 }, (_, indice) => (
-          <div
-            key={indice}
-            className="h-9 rounded-full border border-border bg-muted/20 motion-safe:animate-pulse"
-          />
+          <div key={indice} className="h-9 rounded-full border border-border bg-muted/20 motion-safe:animate-pulse" />
         ))}
       </div>
       <div className="overflow-hidden rounded-xl border border-border bg-card/40">
         {Array.from({ length: 6 }, (_, indice) => (
-          <div
-            key={indice}
-            className="flex min-h-[58px] items-center gap-3 border-b border-border px-4 last:border-0"
-          >
+          <div key={indice} className="flex min-h-[58px] items-center gap-3 border-b border-border px-4 last:border-0">
             <div className="h-8 w-8 shrink-0 rounded-full bg-muted/40 motion-safe:animate-pulse" />
             <div className="h-3 w-40 rounded bg-muted/40 motion-safe:animate-pulse" />
             <div className="ml-auto h-3 w-32 rounded bg-muted/30 motion-safe:animate-pulse" />

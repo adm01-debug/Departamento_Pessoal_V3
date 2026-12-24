@@ -278,10 +278,7 @@ export default function FolhaPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <Card
-                    className="border rounded-2xl overflow-hidden"
-                    onClick={() => navigate('/folha/calcular')}
-                  >
+                  <Card className="border rounded-2xl overflow-hidden" onClick={() => navigate('/folha/calcular')}>
                     <CardContent className="p-4 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="font-display font-bold">{f.competencia}</span>

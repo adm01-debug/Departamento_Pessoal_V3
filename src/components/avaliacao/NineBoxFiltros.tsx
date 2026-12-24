@@ -156,9 +156,7 @@ export function NineBoxFiltros({
             <span
               className={cn(
                 'flex h-4 w-4 shrink-0 items-center justify-center rounded border',
-                emAtencao
-                  ? 'border-destructive-vivid bg-destructive-vivid/20 text-destructive-vivid'
-                  : 'border-border'
+                emAtencao ? 'border-destructive-vivid bg-destructive-vivid/20 text-destructive-vivid' : 'border-border'
               )}
             >
               {emAtencao && <Check className="h-3 w-3" />}

@@ -135,10 +135,7 @@ export function AuditoriaEventoDialog({
         </section>
       </motion.div>
 
-      <motion.section
-        variants={cascadeItemVariants}
-        className="rounded-lg border border-border bg-background/40 p-3"
-      >
+      <motion.section variants={cascadeItemVariants} className="rounded-lg border border-border bg-background/40 p-3">
         <h4 className="mb-2 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Auditoria</h4>
         <dl className="grid gap-2 text-xs sm:grid-cols-2">
           <div>

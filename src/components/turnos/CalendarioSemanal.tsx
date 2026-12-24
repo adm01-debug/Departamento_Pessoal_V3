@@ -326,9 +326,7 @@ export function CelulaVazia({
         // e borda e escreve "Folga"; a vazia escreve "Sem escala". O texto fica
         // em `muted-foreground` cheio nos dois casos: a diferença entre eles é
         // fundo/borda, nunca legibilidade.
-        folga
-          ? 'border-border bg-muted/25 text-muted-foreground'
-          : 'border-border bg-muted/10 text-muted-foreground',
+        folga ? 'border-border bg-muted/25 text-muted-foreground' : 'border-border bg-muted/10 text-muted-foreground',
         podeCriar && 'hover:border-primary/40 hover:bg-primary/5 hover:text-primary'
       )}
     >

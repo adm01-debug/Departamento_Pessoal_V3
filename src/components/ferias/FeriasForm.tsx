@@ -334,10 +334,7 @@ function FeriasFormBody({
           </p>
         )}
         {calculoPreview && (
-          <div
-            data-testid="preview-ferias"
-            className="rounded-xl border border-border bg-muted/30 px-3 py-2.5 text-xs"
-          >
+          <div data-testid="preview-ferias" className="rounded-xl border border-border bg-muted/30 px-3 py-2.5 text-xs">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
               Estimativa do cálculo
             </p>

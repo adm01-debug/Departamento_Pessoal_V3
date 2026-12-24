@@ -98,10 +98,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
 
   return (
     <div
-      className={cn(
-        'flex min-h-[20rem] flex-1 flex-col overflow-hidden rounded-2xl border border-border',
-        FUNDO_CARD
-      )}
+      className={cn('flex min-h-[20rem] flex-1 flex-col overflow-hidden rounded-2xl border border-border', FUNDO_CARD)}
       // Ver "ALTURA" no cabeçalho: `contain: size` tira o conteúdo da conta da
       // altura da linha da grade, então quem manda na altura é a coluna.
       style={{ contain: 'size' }}

@@ -275,10 +275,7 @@ export function PontoGeoRegistros({
             </TableHeader>
             <TableBody>
               {filtrados.map((ponto) => (
-                <TableRow
-                  key={`modal-${ponto.id}`}
-                  className="border-border transition-colors hover:bg-background/80"
-                >
+                <TableRow key={`modal-${ponto.id}`} className="border-border transition-colors hover:bg-background/80">
                   <TableCell className="px-3 py-1.5 align-middle">
                     <ColaboradorRegistro ponto={ponto} />
                   </TableCell>
