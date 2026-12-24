@@ -12,12 +12,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AnimatedTabsList, AnimatedTabsTrigger } from '@/components/ui/animated-tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { ColaboradorStatus } from '@/components/ui/status-badge';
 import { Spinner } from '@/components/ui/spinner';
 import { colaboradorService } from '@/services';
 import {
   Users,
   Briefcase,
-  ShieldCheck,
   Landmark,
   FileText,
   Info,
@@ -372,7 +372,7 @@ export default function ColaboradorDetalhesPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Card className="md:col-span-2 border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                   <CardContent className="p-6 space-y-6">
-                    <div className="flex items-center gap-2 font-display font-bold text-lg">
+                    <div className="flex items-center gap-2 text-heading">
                       <Info className="h-5 w-5 text-primary" /> Perfil Executivo
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -416,7 +416,7 @@ export default function ColaboradorDetalhesPage() {
                 {pendenciasDetalhadas.length > 0 && (
                   <Card className="border border-warning/30 rounded-2xl overflow-hidden shadow-elevated">
                     <CardContent className="p-6 space-y-4">
-                      <div className="flex items-center gap-2 font-display font-bold text-lg">
+                      <div className="flex items-center gap-2 text-heading">
                         <AlertTriangle className="h-5 w-5 text-warning" /> Pendências
                         <Badge variant="warning" size="sm" className="ml-auto">
                           {pendenciasDetalhadas.length}
@@ -441,7 +441,7 @@ export default function ColaboradorDetalhesPage() {
 
                 <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                   <CardContent className="p-6 space-y-6">
-                    <div className="flex items-center gap-2 font-display font-bold text-lg">
+                    <div className="flex items-center gap-2 text-heading">
                       <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
                     </div>
                     {/* Dados REAIS de `useProximosEventos`. Antes isto era texto fixo
