@@ -65,14 +65,18 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
                 `tracking-tight`, cor herdada do `body`. Nenhum valor
                 aproximado aqui — é a classe compartilhada, copiada. */}
             <h1 className="text-2xl font-display font-medium tracking-tight">Solicitações de Hora Extra</h1>
+
             <p className="mt-[2px] text-body leading-snug text-muted-foreground">
+
               Gerencie as solicitações de horas extras, aprove ou rejeite e acompanhe o histórico.
             </p>
           </div>
         </div>
 
+
         <Button onClick={onNova} className="h-9 shrink-0 gap-2 rounded-lg px-4 text-control">
           <Plus className="h-4 w-4" aria-hidden />
+
           Nova Solicitação
         </Button>
       </motion.header>
