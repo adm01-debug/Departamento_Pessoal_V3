@@ -91,7 +91,7 @@ import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
  *   • foco de teclado com anel INTERNO na cor do texto: o `--ring` do tema
  *     também é lime e desapareceria sobre o fundo lime — quase-preto sobre lime
  *     dá ~15:1 de contraste;
- *   • `duration-fast` (220 ms) — a faixa pedida de 200–250 ms e o passo de
+ *   • `duration-base` (200 ms) — a faixa pedida de 200–250 ms e o passo de
  *     micro-interação da régua global de movimento (`docs/motion-regua-global.md`).
  *
  * Altura (34 px de classe, 42,5 px renderizados pela escala de 125%), raio,

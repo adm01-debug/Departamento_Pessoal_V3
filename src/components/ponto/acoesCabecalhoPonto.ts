@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
  *   • halo é `box-shadow`: NÃO muda o tamanho do botão, NÃO entra no layout e
  *     NÃO empurra vizinho nenhum (diferente de `scale`/`width`);
  *   • some suavemente ao tirar o mouse, porque a transição é a própria
- *     transição da `box-shadow` (`transition-all` + `duration-fast` = 220ms,
+ *     transição da `box-shadow` (`transition-all` + `duration-base` = 200ms,
  *     dentro da faixa pedida de 200–250ms);
  *   • em `prefers-reduced-motion` o deslocamento/escala é zerado por
  *     `src/index.css` (classe-gancho `ponto-acao-cabecalho`) — o halo e a cor
@@ -68,7 +68,7 @@ const BASE_ACAO_CABECALHO = cn(
   // Superfície escura preservada (a MESMA do `variant="outline"`) + a elevação
   // mínima `shadow-xs` do "Exportar", que é o degrau de onde o halo parte.
   'bg-background shadow-xs',
-  // Micro-interação: 220ms (`duration-fast`, o token de hover do sistema),
+  // Micro-interação: 200ms (`duration-base`, o token de hover do sistema),
   // -2px no hover (o máximo pedido) e pressão de 0.98 no clique.
   // `transition-all` leva cor, borda, fundo, sombra e deslocamento numa curva
   // só (`--ease-standard`), sem saltos.

@@ -12,7 +12,7 @@
  *   borda    : `border-border/60` → `primary/40` a 500ms (`duration-slower`,
  *              o passo do `@theme` para transição de componente) — a MESMA
  *              transição que suaviza fundo e cor
- *   ícone    : o chip escala 1.05 em 360ms (`duration-slow`) via `group-hover`
+ *   ícone    : o chip escala 1.05 em 200ms (`duration-base`) via `group-hover`
  *   sombra   : NENHUMA mudança — o card mantém o `shadow-card` do repouso
  *   cursor   : só vira `pointer` quando o card realmente navega
  *

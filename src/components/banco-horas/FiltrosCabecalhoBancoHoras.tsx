@@ -98,7 +98,7 @@ const CLASSE_GATILHO_PERIODO = cn(
  *   • `hover:shadow-glow` — halo lime de baixa opacidade (`0 0 20px -5px`,
  *     a régua de todos os glows do DS). `box-shadow` não entra no layout, então
  *     nada se desloca ao passar o mouse;
- *   • 220 ms (`duration-fast`), dentro da faixa pedida de 200–250 ms, e NENHUMA
+ *   • 200 ms (`duration-base`), dentro da faixa pedida de 200–250 ms, e NENHUMA
  *     animação em loop/pulso.
  *
  * Texto e ícone continuam em `--foreground` nos dois estados (o `hover:text-*`
