@@ -380,7 +380,9 @@ export default function FinanceiroBancarioPage() {
                       />
                     </div>
                     <DialogFooter>
+
                       <Button type="submit" className="w-full">
+
                         Salvar Configurações
                       </Button>
                     </DialogFooter>
@@ -402,8 +404,10 @@ export default function FinanceiroBancarioPage() {
                 </CardTitle>
                 <CardDescription>Gerar arquivo para pagamento de salários</CardDescription>
               </CardHeader>
+
               <CardContent className="p-4 pt-0">
                 <Button onClick={generateCNAB} disabled={generating || !selectedFolha} className="w-full h-11 sm:h-9">
+
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
