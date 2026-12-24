@@ -64,7 +64,7 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
-                className="h-14 text-center text-xl font-mono tracking-widest rounded-2xl border-2 focus-visible:ring-primary"
+                className="h-14 text-center text-xl font-mono tracking-widest rounded-2xl border-2 focus-visible:ring-ring"
               />
               {error && (
                 <motion.p

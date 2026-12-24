@@ -481,7 +481,7 @@ export default function PesquisasClimaPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar pesquisas..."
                     aria-label="Buscar pesquisas"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
+                    className="h-9 rounded-[10px] border-border/50 bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-ring"
                   />
                   {busca ? (
                     <button
