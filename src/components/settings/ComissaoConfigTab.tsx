@@ -164,7 +164,7 @@ export function ComissaoConfigTab() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
-        <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
+        <div className="h-[2px] " />
         <CardHeader>
           <CardTitle className="font-display">Percentual de Comissão</CardTitle>
           <CardDescription>
@@ -194,7 +194,7 @@ export function ComissaoConfigTab() {
             <Button
               onClick={() => salvar.mutate()}
               disabled={salvar.isPending || !empresaId}
-              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11"
+              className="rounded-xl hover:opacity-90 shadow-lg font-body px-8 h-11"
             >
               {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="h-4 w-4 mr-2" />}
               Salvar percentuais

@@ -470,7 +470,7 @@ export default function FeriasPage() {
                                 size="sm"
                                 className={`h-8 w-8 p-0 rounded-lg transition-all font-body ${
                                   page === i
-                                    ? 'shadow-md shadow-primary/20 bg-gradient-to-r from-primary-glow to-primary border-none text-white'
+                                    ? 'shadow-md shadow-primary/20 border-none text-white'
                                     : 'hover:bg-primary/5 hover:text-primary'
                                 }`}
                                 onClick={() => setPage(i)}
