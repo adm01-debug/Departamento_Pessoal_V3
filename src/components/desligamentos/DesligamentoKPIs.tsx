@@ -69,7 +69,7 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
                 <kpi.icon className={`h-5 w-5 ${kpi.color}`} />
               </motion.div>
               <div className="min-w-0">
-                <p className="text-[10px] text-muted-foreground font-body truncate">{kpi.label}</p>
+                <p className="text-caption text-muted-foreground font-body truncate">{kpi.label}</p>
                 <p className="text-lg font-display font-bold truncate">{kpi.value}</p>
               </div>
             </CardContent>
