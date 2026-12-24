@@ -371,7 +371,7 @@ export default function FinanceiroBancarioPage() {
                       />
                     </div>
                     <DialogFooter>
-                      <Button type="submit" className="w-full">
+                      <Button type="submit" className="w-full rounded-xl">
                         Salvar Configurações
                       </Button>
                     </DialogFooter>

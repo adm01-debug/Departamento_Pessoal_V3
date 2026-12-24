@@ -1327,7 +1327,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -U --count-matches --no-filename '<Button\b(?:[^>]|=>)_?(from-(destructive|warning|info|success|xp|red-600)|\bbg-(info|success) )' src -g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' → nenhuma linha (hoje soma 24 em 18 arquivos). rg 'bg-destructive hover' src/pages/PassivoTrabalhistaPage.tsx | wc -l → 0 (hoje 1). Em 1366x768, nos temas claro e escuro, o botão principal de /afastamentos, /beneficios, /documentos, /desligamentos e /sst é limão liso com texto escuro. Na janela de novo desligamento, o botão de confirmar é vermelho liso.
 - **Impacto:** A · **Esforço:** M · **Risco:** B
 - **Depende de:** E007
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E078 — Fixar o padding dos cards em 24px no computador e 16px no celular
 
