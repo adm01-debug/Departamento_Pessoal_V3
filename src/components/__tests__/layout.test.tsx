@@ -3,7 +3,6 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { PageHeader } from '../layout/PageHeader';
 import { BackButton } from '../layout/BackButton';
 
 vi.mock('framer-motion', () => ({
@@ -18,28 +17,6 @@ const mockNavigate = vi.fn();
 vi.mock('react-router-dom', async (importOriginal) => {
   const actual = (await importOriginal()) as object;
   return { ...actual, useNavigate: () => mockNavigate };
-});
-
-describe('PageHeader', () => {
-  it('renders title', () => {
-    render(<PageHeader title="Colaboradores" />);
-    expect(screen.getByText('Colaboradores')).toBeInTheDocument();
-  });
-
-  it('renders description when provided', () => {
-    render(<PageHeader title="Folha" description="Gestão de folha de pagamento" />);
-    expect(screen.getByText('Gestão de folha de pagamento')).toBeInTheDocument();
-  });
-
-  it('does not render description when omitted', () => {
-    render(<PageHeader title="Dashboard" />);
-    expect(screen.queryByRole('paragraph')).toBeNull();
-  });
-
-  it('renders actions slot', () => {
-    render(<PageHeader title="Cargos" actions={<button>Adicionar</button>} />);
-    expect(screen.getByText('Adicionar')).toBeInTheDocument();
-  });
 });
 
 describe('BackButton', () => {

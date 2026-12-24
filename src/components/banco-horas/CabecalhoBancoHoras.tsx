@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
  * (`horas-extras/CabecalhoSolicitacoes.tsx`): o bloco título/subtítulo vive
  * direto sobre o fundo da página, na escala dos demais módulos — bloco do ícone
  * de 34 px (42,5 px renderizados) e botão de 31 px (38,75 px) —, e a tipografia
- * é a do cabeçalho padrão do sistema (`PageLayout`): `text-2xl` + `font-display`
+ * é a do cabeçalho padrão do sistema (`PageLayout`): `text-h1`
  * + `font-medium` + `tracking-tight`.
  *
  *   [ ícone do módulo ]  Banco de Horas
@@ -35,7 +35,7 @@ import type { ReactNode } from 'react';
  * altura da tabela; agora eles sobem para cá (ver `FiltrosCabecalhoBancoHoras`).
  *
  * Tipografia e ícones são os do cabeçalho padrão do sistema (`PageLayout`):
- * `text-2xl` + `font-display` + `font-medium` + `tracking-tight`, bloco de
+ * `text-h1` + `font-medium` + `tracking-tight`, bloco de
  * ícone de 34 px no gradiente de informação (`from-info` + `glow-info`) que a
  * navegação lateral usa para esta rota. Nada de nova paleta nem novo ícone.
  *
@@ -157,7 +157,7 @@ export function CabecalhoBancoHoras({
             <Scale className="h-[18px] w-[18px]" aria-hidden />
           </span>
           <div className="min-w-0">
-            <h1 className="text-2xl font-display font-medium tracking-tight">Banco de Horas</h1>
+            <h1 className="text-h1">Banco de Horas</h1>
             <p className="mt-[2px] text-[11px] leading-snug text-muted-foreground">
               Acompanhe as movimentações, saldos e históricos de banco de horas da equipe.
             </p>
