@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `de7406d5905d1bcb92c93ae6c17b9b4722117904` (2026-12-23T17:02:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `09942989fefab3cb723b95ea754884288712a6ee` (2026-12-24T00:07:01Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -433,14 +433,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38276 nós · 85220 arestas · 3570 comunidades · grafo do commit `de7406d5`
-- comunidades maiores: lucide-react (694), @tanstack/react-query (654), button.tsx (589), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (421), cn (409), client.ts (402), vitest (386), contract.ts (249), react (204), anon (184)
+- 38279 nós · 85225 arestas · 3557 comunidades · grafo do commit `09942989`
+- comunidades maiores: @tanstack/react-query (888), lucide-react (757), react (590), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (447), App.tsx (400), ref_node_fs (393), vitest (388), contract.ts (340), ref_node_path (246), PontoPage.tsx (244)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (59)
-- docs/qa/05-PROGRESSO.md (41)
+- docs/qa/05-PROGRESSO.md (40)
 - package.json (19)
 - package-lock.json (13)
 - scripts/automation.config.json (13)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-24 `0994298` chore(auditoria): fecha a varredura de orfaos com o estado pos-merge (#1872)
 - 2026-12-23 `de7406d` fix(design): cn() deixa de apagar tamanho de texto e sombra do sistema (E042) (#1866)
 - 2026-12-23 `da34019` fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)
 - 2026-12-23 `75df8bd` chore: reúne a auditoria de design completa em um só documento (#1867)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `c39b6f2` chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)
 - 2026-12-22 `59da92e` chore(deps): bump react-day-picker (#1809)
 - 2026-12-22 `faa65b6` fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)
-- 2026-12-22 `235a302` infra: regera o grafo do Graphify todo dia e entrega por PR (#1843)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

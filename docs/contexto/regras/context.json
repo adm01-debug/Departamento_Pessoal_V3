@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "de7406d5905d1bcb92c93ae6c17b9b4722117904",
+  "sha": "09942989fefab3cb723b95ea754884288712a6ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-23 20:09 UTC",
+  "generated_at": "2026-12-24 00:41 UTC",
   "files_total": 5524,
   "code_files": 4787,
   "code_lines": 701088
@@ -409224,10 +409224,19 @@
   }
  },
  "git": {
-  "sha": "de7406d5905d1bcb92c93ae6c17b9b4722117904",
+  "sha": "09942989fefab3cb723b95ea754884288712a6ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0994298",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): fecha a varredura de orfaos com o estado pos-merge (#1872)",
+    "files": [
+     "docs/auditoria/atualizacao-2026-12-14/orfaos.md"
+    ]
+   },
    {
     "sha": "de7406d",
     "date": "2026-12-23",
@@ -409532,37 +409541,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "9c3cf2b",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(bitrix): desliga a sincronizacao com o Bitrix24 e aponta para o cadastro proprio (RB-206) (#1805)",
-    "files": [
-     "docs/ENVIRONMENT.md",
-     "docs/INTEGRATION.md",
-     "src/components/__tests__/InlineTabs.test.tsx",
-     "src/components/__tests__/SystemHealthTab.test.tsx",
-     "src/components/integracoes/ConfigPanels.tsx",
-     "src/components/settings/InlineTabs.tsx",
-     "src/components/settings/SystemHealthTab.tsx",
-     "src/lib/circuitBreaker.ts",
-     "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-     "src/pages/IntegracoesPage.tsx",
-     "src/services/__tests__/cnabService.edge.test.ts",
-     "src/services/__tests__/cnabService.pix.edge.test.ts",
-     "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
-     "src/services/__tests__/edgeFunctionsService.test.ts",
-     "src/services/edgeFunctionsService.ts",
-     "src/services/tabelas/__tests__/adminService.test.ts",
-     "src/services/tabelas/adminService.ts",
-     "src/services/tabelas/index.ts",
-     "supabase/functions/external-db-bridge/tableCatalog.ts",
-     "supabase/functions/integracao/index.ts",
-     "supabase/functions/sincronizar-bitrix/_legado/implementacao-2025.ts.txt",
-     "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
-     "supabase/functions/sincronizar-bitrix/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -409607,6 +409585,10 @@
     2
    ],
    [
+    "docs/auditoria/atualizacao-2026-12-14/orfaos.md",
+    1
+   ],
+   [
     "src/lib/__tests__/utils.cn.test.ts",
     1
    ],
@@ -409640,10 +409622,6 @@
    ],
    [
     "docs/auditoria-design/BRIEFING.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/PADRAO-ALVO.md",
     1
    ]
   ]
