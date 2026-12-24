@@ -130,6 +130,8 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
       onOpenChange={onOpenChange}
       blocks={blocos}
       className="max-w-2xl border-border sm:rounded-lg"
+      size="lg"
+      className="border-border rounded-none sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>

@@ -240,6 +240,7 @@ export default function FolhaPage() {
                               </Button>
                             </DialogTrigger>
                             <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+                            <DialogContent size="xl" className="max-h-[90vh] overflow-hidden flex flex-col rounded-2xl">
                               <DialogHeader>
                                 <DialogTitle className="flex items-center gap-2">
                                   <ClipboardList className="h-5 w-5 text-primary" />

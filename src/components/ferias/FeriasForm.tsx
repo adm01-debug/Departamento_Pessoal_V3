@@ -43,6 +43,7 @@ export function FeriasForm({ open, onOpenChange, onSubmit, isSubmitting = false 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
+      <DialogContent size="md" className="rounded-2xl">
         <DialogHeader>
           <DialogTitle>Solicitar férias</DialogTitle>
         </DialogHeader>

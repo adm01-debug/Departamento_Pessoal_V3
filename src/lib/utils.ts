@@ -36,6 +36,9 @@ const twMerge = extendTailwindMerge<'texto-numerico'>({
       // grupo o cn() não sabe que ele é duração e não chega a substituir `duration-200`.
       duration: [{ duration: ['base'] }],
       z: [{ z: ['sticky', 'nav', 'modal', 'toast', 'tour'] }],
+      // Largura de janela nomeada: `max-w-modal-lg` precisa competir com
+      // `max-w-xl`/`max-w-[720px]` no mesmo grupo, sen?o o `cn()` mant?m os dois.
+      'max-w': [{ 'max-w': ['modal-sm', 'modal-md', 'modal-lg', 'modal-xl'] }],
     },
   },
 });

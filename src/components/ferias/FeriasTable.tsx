@@ -155,6 +155,7 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                       </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-md">
+                    <DialogContent size="sm" className="rounded-2xl">
                       <DialogHeader>
                         <DialogTitle className="flex items-center gap-2">
                           <History className="h-5 w-5 text-primary" /> Trilha de Auditoria

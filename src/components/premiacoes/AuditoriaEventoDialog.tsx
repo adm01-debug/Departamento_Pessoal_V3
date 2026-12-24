@@ -75,6 +75,8 @@ export function AuditoriaEventoDialog({
       blocks={5}
       className="max-h-[88vh] max-w-2xl overflow-y-auto border-border bg-card rounded-none sm:rounded-xl"
       className="max-h-[88vh] max-w-2xl overflow-y-auto border-border/60 bg-card sm:rounded-xl"
+      size="lg"
+      className="max-h-[88vh] overflow-y-auto border-border/60 bg-card rounded-none sm:rounded-xl"
       contentClassName="grid gap-3 p-5"
       onCloseAutoFocus={
         retornarFocoPara

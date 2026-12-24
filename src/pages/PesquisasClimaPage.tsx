@@ -661,7 +661,7 @@ export default function PesquisasClimaPage() {
             else fecharDialogo();
           }}
           blocks={BLOCOS_CASCATA_JANELA}
-          className="max-w-lg"
+          size="lg"
         >
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
@@ -890,7 +890,7 @@ export default function PesquisasClimaPage() {
             if (!aberto) setResultados(null);
           }}
           blocks={BLOCOS_CASCATA_JANELA}
-          className="max-w-md"
+          size="md"
         >
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>

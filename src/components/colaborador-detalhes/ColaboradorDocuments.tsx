@@ -151,6 +151,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md">
+          <DialogContent size="sm" className="rounded-2xl">
             <DialogHeader>
               <DialogTitle>Adicionar Novo Documento</DialogTitle>
             </DialogHeader>
