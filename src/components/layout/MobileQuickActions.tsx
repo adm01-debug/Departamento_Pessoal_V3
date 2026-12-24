@@ -189,7 +189,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-medium truncate">{action.label}</p>
-                    <p className="text-[9px] text-muted-foreground truncate">{action.desc}</p>
+                    <p className="text-caption text-muted-foreground truncate">{action.desc}</p>
                   </div>
                 </motion.button>
               ))}
