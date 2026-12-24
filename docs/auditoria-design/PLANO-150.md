@@ -1556,7 +1556,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-4|lg:col-span-[13]|"rounded-xl h-11' src/pages/HoleritesPage.tsx | wc -l` dá 0 (hoje 5). Em 1366x768, em /holerites: o quadro da tabela mede cerca de 1062px e os 2 filtros ficam em uma linha, com campos de 36px. Clicar no rótulo leva ao campo. Em 375 os filtros empilham em largura total, com 44px de altura.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E006, E072, E075, E078, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E090 — Compactar os 3 cartões e destacar uma só ação na Gestão Bancária
 
