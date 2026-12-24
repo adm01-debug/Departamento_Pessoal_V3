@@ -116,7 +116,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+            <Button className="rounded-xl font-body">
               <Plus className="mr-2 h-4 w-4" />
               Agendar Novo
             </Button>

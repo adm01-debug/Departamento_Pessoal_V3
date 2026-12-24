@@ -400,11 +400,7 @@ export default function PerfilPage() {
                 </div>
               </div>
 
-              <Button
-                onClick={handleSave}
-                disabled={saving}
-                className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 font-body"
-              >
+              <Button onClick={handleSave} disabled={saving} className="rounded-xl hover:opacity-90 font-body">
                 {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}Salvar
                 Alterações
               </Button>
