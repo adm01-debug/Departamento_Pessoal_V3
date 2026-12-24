@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb5cc510434f6a0219a58a0537a8dedfc7b2441f",
+  "commit": "0cd75b7dbcb5eef4baa0a0b3120b7072a5f00fca",
   "branch": "main",
-  "data_commit": "2026-12-24T21:50:54Z",
+  "data_commit": "2026-12-24T23:29:25Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0cd75b7",
+    "data": "2026-12-24",
+    "assunto": "fix(zapp-sync): le status e data_desligamento do colaborador (#1991)"
+   },
    {
     "sha": "cb5cc51",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "9bc4c45",
     "data": "2026-12-21",
     "assunto": "fix(ci): cataloga os 17 falsos positivos do Gitleaks e documenta os 4 reais (#1835)"
-   },
-   {
-    "sha": "18a3e7d",
-    "data": "2026-12-21",
-    "assunto": "chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)"
    }
   ],
-  "arquivos_mudados_7d": 271,
+  "arquivos_mudados_7d": 265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 39
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "package.json",
@@ -226,15 +226,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": ".github/workflows/security.yml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/security.yml",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5506,
   "arquivos_codigo": 3080,
-  "linhas_codigo": 590873,
+  "linhas_codigo": 590899,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1404,7 +1404,7 @@
   },
   "supabase/functions": {
    "arquivos": 353,
-   "linhas": 45219
+   "linhas": 45245
   },
   "supabase/tests": {
    "arquivos": 3,

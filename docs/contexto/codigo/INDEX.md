@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb5cc510434f6a0219a58a0537a8dedfc7b2441f` (2026-12-24T21:50:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0cd75b7dbcb5eef4baa0a0b3120b7072a5f00fca` (2026-12-24T23:29:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5506 |
 | arquivos_codigo | 3080 |
-| linhas_codigo | 590873 |
+| linhas_codigo | 590899 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,22 +433,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38279 nós · 85225 arestas · 3557 comunidades · grafo do commit `cb5cc510`
-- comunidades maiores: @tanstack/react-query (888), lucide-react (757), react (590), canonical_schema.sql (502), 20260831_corrected_public.sql (492), cn (447), App.tsx (400), ref_node_fs (393), vitest (388), contract.ts (340), ref_node_path (246), PontoPage.tsx (244)
+- 38280 nós · 85227 arestas · 3543 comunidades · grafo do commit `0cd75b7d`
+- comunidades maiores: lucide-react (663), button.tsx (589), cn (573), @tanstack/react-query (532), useEmpresas (532), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (375), vitest (370), contract.ts (281), ColaboradorDetalhesPage.tsx (265), react (255)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (59)
-- docs/qa/05-PROGRESSO.md (40)
+- docs/qa/05-PROGRESSO.md (39)
 - package.json (19)
 - package-lock.json (13)
 - scripts/automation.config.json (13)
 - .github/workflows/ci.yml (11)
 - supabase/functions/external-db-bridge/validation.ts (11)
-- src/integrations/supabase/types.ts (9)
-- src/schemas/tableColumns.ts (9)
 - .github/workflows/security.yml (8)
+- src/integrations/supabase/types.ts (8)
+- src/schemas/tableColumns.ts (8)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
 - docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv (7)
 - inventario/estado/rotas.json (7)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-24 `0cd75b7` fix(zapp-sync): le status e data_desligamento do colaborador (#1991)
 - 2026-12-24 `cb5cc51` fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)
 - 2026-12-24 `9487c84` fix(edge): ajusta os limites por minuto ao uso real do app (#1985)
 - 2026-12-24 `8c0b85e` fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `8060320` docs(resgate): restaura os 3 dumps DDL que ficaram fora da main (#1858)
 - 2026-12-22 `9f41469` docs(bitrix24): inventario exaustivo da substituicao com estado medido no canonico (#1855)
 - 2026-12-22 `314a1d7` fix(deps): sobe es-toolkit para 1.54.0 e fecha GHSA-mc5p-3gj7-h877 (#1859)
-- 2026-12-22 `05fcde7` fix(rls): recria os 15 gatilhos de auditoria do resgate Docker (#1829) + lote canonico (#1853)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cb5cc510434f6a0219a58a0537a8dedfc7b2441f",
+  "sha": "0cd75b7dbcb5eef4baa0a0b3120b7072a5f00fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-24 22:19 UTC",
+  "generated_at": "2026-12-24 23:35 UTC",
   "files_total": 5524,
   "code_files": 4787,
-  "code_lines": 701076
+  "code_lines": 701102
  },
  "version": "1.3.2",
- "facts_hash": "acbe821206aeb04b",
+ "facts_hash": "d69b3350ce58df30",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -117074,7 +117074,7 @@
   {
    "module": "supabase/functions",
    "files": 353,
-   "lines": 45219,
+   "lines": 45245,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -245090,6 +245090,10 @@
    {
     "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
     "name": "sem e-mail o colaborador fica fora do lote e e reportado"
+   },
+   {
+    "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    "name": "numero de teste (11 99000-xxxx e 11 3333-xxxx) nunca vai ao Zapp, em nenhum campo"
    },
    {
     "file": "supabase/functions/zapp-sync-identidades/payload.test.ts",
@@ -401366,13 +401370,14 @@
   },
   "supabase/functions/zapp-sync-identidades/payload.test.ts": {
    "path": "supabase/functions/zapp-sync-identidades/payload.test.ts",
-   "lines": 82,
+   "lines": 95,
    "is_test": true,
    "tests": [
     "colaborador ativo vai com id do DP, e-mail e telefone em digitos",
     "e-mail corporativo tem precedencia sobre o pessoal",
     "colaborador desligado vai como active=false e nada e apagado",
     "sem e-mail o colaborador fica fora do lote e e reportado",
+    "numero de teste (11 99000-xxxx e 11 3333-xxxx) nunca vai ao Zapp, em nenhum campo",
     "telefone invalido nao entra no espelho",
     "time sem grupo_key nao entra no espelho de grupos",
     "blocos respeitam o limite de 200 do contrato",
@@ -401381,13 +401386,14 @@
   },
   "supabase/functions/zapp-sync-identidades/payload.ts": {
    "path": "supabase/functions/zapp-sync-identidades/payload.ts",
-   "lines": 151,
+   "lines": 164,
    "exports": [
     "interface ColaboradorOrigem",
     "interface ColaboradorEspelho",
     "const MAX_POR_CHAMADA",
     "function emailDoColaborador",
     "function estaDesligado",
+    "function ehTelefoneDeTeste",
     "function montarEspelho",
     "function montarLote",
     "function emBlocos",
@@ -409227,10 +409233,21 @@
   }
  },
  "git": {
-  "sha": "cb5cc510434f6a0219a58a0537a8dedfc7b2441f",
+  "sha": "0cd75b7dbcb5eef4baa0a0b3120b7072a5f00fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0cd75b7",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(zapp-sync): le status e data_desligamento do colaborador (#1991)",
+    "files": [
+     "supabase/functions/zapp-sync-identidades/index.ts",
+     "supabase/functions/zapp-sync-identidades/payload.test.ts",
+     "supabase/functions/zapp-sync-identidades/payload.ts"
+    ]
+   },
    {
     "sha": "cb5cc51",
     "date": "2026-12-24",
@@ -409535,15 +409552,6 @@
     "files": [
      "scripts/audit-security-config.mjs"
     ]
-   },
-   {
-    "sha": "0c26ad4",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs(qa): registra a etapa 058 e funde a linha duplicada da 313 no progresso (#1819)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -409557,10 +409565,6 @@
    ],
    [
     "package.json",
-    3
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
     3
    ],
    [
@@ -409580,8 +409584,24 @@
     2
    ],
    [
+    "docs/qa/05-PROGRESSO.md",
+    2
+   ],
+   [
     "e2e/authenticated/colaborador-trabalho-timeline.spec.ts",
     2
+   ],
+   [
+    "supabase/functions/zapp-sync-identidades/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/zapp-sync-identidades/payload.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/zapp-sync-identidades/payload.ts",
+    1
    ],
    [
     "scripts/healthcheck.sh",
@@ -409613,18 +409633,6 @@
    ],
    [
     "src/pages/AssinaturasPage.tsx",
-    1
-   ],
-   [
-    "docs/auditoria/atualizacao-2026-12-14/orfaos.md",
-    1
-   ],
-   [
-    "src/lib/__tests__/utils.cn.test.ts",
-    1
-   ],
-   [
-    "src/lib/utils.ts",
     1
    ]
   ]

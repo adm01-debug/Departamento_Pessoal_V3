@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(zapp-sync): le status e data_desligamento do colaborador (#1991)",
    "fix(ci): healthcheck reconhece o Sentry ligado mesmo com release definida (#1986)",
    "fix(edge): ajusta os limites por minuto ao uso real do app (#1985)",
    "fix(design): texto secundário chega a 4,5:1 sobre o fundo cinza (E052) (#1939)",
-   "fix(auth): trava de login por IP volta a contar (#1896)",
-   "fix(design-e036): dados do documento quebram em linhas no celular em Assinaturas (#1921)"
+   "fix(auth): trava de login por IP volta a contar (#1896)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

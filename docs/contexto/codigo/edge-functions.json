@@ -3273,7 +3273,7 @@
    "nome": "zapp-sync-identidades",
    "entrada": "supabase/functions/zapp-sync-identidades/index.ts",
    "arquivos": 2,
-   "linhas": 332,
+   "linhas": 345,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

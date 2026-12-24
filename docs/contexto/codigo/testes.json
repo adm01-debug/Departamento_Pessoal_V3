@@ -11187,11 +11187,11 @@
   {
    "arquivo": "supabase/functions/zapp-sync-identidades/payload.test.ts",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 95,
    "testa": [
     "supabase/functions/zapp-sync-identidades/payload.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "supabase/tests/ferias_embed.test.ts",
