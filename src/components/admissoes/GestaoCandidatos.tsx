@@ -352,7 +352,7 @@ function PrazoCell({ admissao, hoje }: { admissao: AdmissaoLike; hoje: number })
   return (
     <div className="leading-tight">
       <span className="block text-xs font-medium tabular-nums text-foreground">{data.toLocaleDateString('pt-BR')}</span>
-      <span className={cn('block text-[11px]', tom, dias < 0 && 'font-medium')}>{auxiliar}</span>
+      <span className={cn('block text-caption', tom, dias < 0 && 'font-medium')}>{auxiliar}</span>
     </div>
   );
 }
@@ -465,7 +465,7 @@ function FiltroSelect({
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className={cn('h-10 rounded-lg border-border bg-card px-3', className)}>
         <div className="flex min-w-0 flex-col items-start gap-0.5 text-left [&>span:last-child]:w-full [&>span:last-child]:truncate">
-          <span className="text-[10px] uppercase leading-none tracking-wide text-muted-foreground">{label}</span>
+          <span className="text-overline leading-none text-muted-foreground">{label}</span>
           <SelectValue />
         </div>
       </SelectTrigger>
@@ -565,7 +565,7 @@ function EtapaPills({
             {pill.label}
             <span
               className={cn(
-                'min-w-[16px] shrink-0 rounded-full px-1 text-center text-[10px] font-semibold leading-4 tabular-nums',
+                'min-w-[16px] shrink-0 rounded-full px-1 text-center text-body text-numeric font-semibold leading-4 tabular-nums',
                 isAtivo
                   ? 'bg-primary-foreground/20 text-primary-foreground'
                   : 'bg-muted-foreground/15 text-muted-foreground'
@@ -670,7 +670,7 @@ function chaveDe(a: AdmissaoLike): string {
 }
 
 /** Cabeçalho compartilhado pelas duas visões (mesma régua de colunas). */
-const HEAD_CLASS = 'h-11 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground';
+const HEAD_CLASS = 'h-11 text-overline text-muted-foreground';
 
 function TabelaCandidatos({
   itens,
@@ -790,7 +790,7 @@ function InfoCandidato({
 }) {
   return (
     <div className="min-w-0 flex-1">
-      <p className="flex min-w-0 items-center gap-1 text-[10px] leading-tight text-muted-foreground">
+      <p className="flex min-w-0 items-center gap-1 text-caption leading-tight text-muted-foreground">
         <Icon className="h-3 w-3 shrink-0" aria-hidden />
         <span className="min-w-0">{label}</span>
       </p>
@@ -1033,7 +1033,7 @@ function CardsCandidatos({
                 </Avatar>
                 <div>
                   <p className="whitespace-nowrap text-xs font-medium leading-tight text-foreground">{responsavel}</p>
-                  <p className="text-[10px] leading-tight text-muted-foreground">Responsável</p>
+                  <p className="text-caption leading-tight text-muted-foreground">Responsável</p>
                 </div>
               </div>
               <div className="ml-auto flex shrink-0 items-center gap-1.5">

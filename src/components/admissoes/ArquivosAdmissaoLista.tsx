@@ -288,12 +288,12 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 <p className="truncate text-xs text-foreground">
                   {rotuloTipo(arquivo.tipo)}
                   {substituido ? (
-                    <span className="ml-2 text-[10px] text-muted-foreground">substituído</span>
+                    <span className="ml-2 text-caption text-muted-foreground">substituído</span>
                   ) : (
                     arquivo.validado && <span className="ml-2 text-success">validado</span>
                   )}
                 </p>
-                <p className="truncate text-[10px] text-muted-foreground">
+                <p className="truncate text-caption text-muted-foreground">
                   {arquivo.nome_arquivo}
                   {tamanho && ` · ${tamanho}`}
                 </p>
@@ -344,7 +344,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         })}
       </ul>
       {erro && (
-        <p className="flex items-center gap-1 px-2 text-[10px] text-destructive-vivid">
+        <p className="flex items-center gap-1 px-2 text-caption text-destructive-vivid">
           <AlertCircle className="h-3 w-3" /> {erro}
         </p>
       )}
