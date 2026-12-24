@@ -23,6 +23,10 @@ const twMerge = extendTailwindMerge<'texto-numerico'>({
         'badge',
         'data',
       ],
+      // Sem isto max-w-modal-md (largura nomeada) e max-w-md (escala) não se
+      // reconhecem como o mesmo grupo e o cn() deixa a largura da casca sobrando
+      // ao lado da que a tela passou.
+      'max-w': ['modal-sm', 'modal-md', 'modal-lg', 'modal-xl'],
       shadow: ['card', 'elevated', 'glass', 'glow', (v: string) => v.startsWith('glow-')],
     },
     classGroups: {
