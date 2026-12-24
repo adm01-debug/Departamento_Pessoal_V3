@@ -176,7 +176,6 @@ function KpiCard({ title, value, icon: Icon, tone = 'default', suffix }: KpiCard
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className={`text-data ${toneClass}`}>
         <div className={`text-3xl font-bold ${toneClass}`}>
           {value}
           {suffix ?? ''}

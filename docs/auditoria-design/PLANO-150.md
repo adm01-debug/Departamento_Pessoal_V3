@@ -1349,7 +1349,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nP '<Card(Content|Header|Footer)\b[^>]*[" ](p-3|p-5|pt-4)(?=[" ])' src -g '*.tsx' -g '!**/avaliacao/**' -g '!**/AvaliacaoPage.tsx' -g '!**/__tests__/**' -g '!*.test.tsx' | wc -l` dá 0 (hoje 91). Em 1366x768 o card padrão mede 24px de padding e um card com `p-0` continua em 0. Em 375 o card padrão mede 16px. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** A
 - **Depende de:** E056
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E079 — Fixar o título de card em text-heading (16px, peso 600)
 

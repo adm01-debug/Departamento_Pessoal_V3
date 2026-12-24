@@ -22,7 +22,6 @@ const statusStyles: Record<string, { label: string }> = {
   fechado: { label: 'Fechado' },
 };
 
-function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; status: string; index: number }) {
 function PipelineStep({
   step,
   status,
@@ -48,7 +47,6 @@ function PipelineStep({
       <div className="flex flex-col items-center">
         <div
           className={cn(
-            'relative p-3 xl:p-2 rounded-2xl border-2 transition-all',
             'relative p-3 rounded-2xl border-2 transition-all',
             isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border/30',
             !isDone && index === 0 && 'border-primary/50 shadow-glow-sm'
@@ -76,9 +74,6 @@ function PipelineStep({
       </div>
       <Badge
         variant="outline"
-        className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
-        <span className="text-caption">{st.label}</span>
-        className={cn('text-badge shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
         className={cn(
           'text-[10px] shrink-0 rounded-full',
           isDone ? 'bg-success/10 text-success border-success/30' : ''

@@ -177,8 +177,6 @@ export default function DesignSystemPage() {
                 Body — Plus Jakarta Sans
             <div className="border-t border-border/30 pt-4 space-y-2">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
-                Texto — Plus Jakarta Sans (font-body / font-sans)
-              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
                 Body — Plus Jakarta Sans
               </p>
               <p className="text-base font-body">Body Regular — The quick brown fox jumps over the lazy dog.</p>
@@ -382,9 +380,6 @@ export default function DesignSystemPage() {
             <div
               key={a.name}
               className="h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center"
-          ].map((a) => (
-            <div
-              key={a.name}
             >
               <div className={cn('h-10 w-10 rounded-xl bg-primary', a.class)} />
               <p className="text-[10px] font-mono text-muted-foreground ml-2">{a.name}</p>

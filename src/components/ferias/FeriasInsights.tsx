@@ -71,7 +71,6 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         type: 'success',
         title: 'Excelência Operacional',
         description: 'Parabéns! Sua gestão de férias está em dia.',
-        justification: `Nenhum período aquisitivo vencido e ${stats.pendentes} solicitação(ões) pendente(s). O passivo trabalhista não é consultado aqui.`,
         justification:
           'Todos os indicadores estão dentro da zona verde. Sem passivos trabalhistas detectados no momento.',
         action: 'Ver Histórico',
@@ -135,7 +134,6 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 <div className="flex items-center gap-1.5">
                   <Info className="h-3 w-3 text-muted-foreground" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Como chegamos aqui
                     Evidências e Justificativa IA
                   </span>
                 </div>
@@ -152,10 +150,6 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     {insight.type === 'critical'
                       ? 'Taxa de Vencimento'
                       : insight.type === 'warning'
-                        ? 'Solicitações Pendentes'
-                        : insight.type === 'success'
-                          ? 'Vencimentos e Pendências'
-              <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
                         ? 'SLA de Aprovação'
                         : 'Adesão ao Abono'}
                   </Badge>
@@ -183,8 +177,6 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
-                        className="h-7 px-2 text-caption gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
                         className="h-7 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
                         onClick={() => {
                           handleLink('solicitacoes');

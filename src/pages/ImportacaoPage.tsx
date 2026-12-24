@@ -142,8 +142,8 @@ export default function ImportacaoPage() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
             {/* Summary */}
             <div className="grid grid-cols-3 gap-3">
-              <Card className="rounded-2xl">
-                <CardContent className="p-3 flex items-center gap-3">
+              <Card className="border-border/30 rounded-2xl">
+                <CardContent className="flex items-center gap-3">
                   <CheckCircle className="h-8 w-8 text-success" />
                   <div>
                     <p className="text-lg font-bold font-display">{validCount}</p>
@@ -151,8 +151,8 @@ export default function ImportacaoPage() {
                   </div>
                 </CardContent>
               </Card>
-              <Card className="rounded-2xl">
-                <CardContent className="p-3 flex items-center gap-3">
+              <Card className="border-border/30 rounded-2xl">
+                <CardContent className="flex items-center gap-3">
                   <XCircle className="h-8 w-8 text-destructive" />
                   <div>
                     <p className="text-lg font-bold font-display">{errorCount}</p>
@@ -160,8 +160,8 @@ export default function ImportacaoPage() {
                   </div>
                 </CardContent>
               </Card>
-              <Card className="rounded-2xl">
-                <CardContent className="p-3 flex items-center gap-3">
+              <Card className="border-border/30 rounded-2xl">
+                <CardContent className="flex items-center gap-3">
                   <AlertTriangle className="h-8 w-8 text-warning" />
                   <div>
                     <p className="text-lg font-bold font-display">{dupCount}</p>
@@ -265,20 +265,20 @@ export default function ImportacaoPage() {
             <CheckCircle className="h-16 w-16 text-success mx-auto" />
             <p className="font-display font-bold text-xl">Importação Concluída!</p>
             <div className="grid grid-cols-3 gap-3">
-              <Card className="rounded-xl">
-                <CardContent className="p-3">
+              <Card className="border-border/30 rounded-xl">
+                <CardContent className="">
                   <p className="text-lg font-bold text-success">{importResult.success}</p>
                   <p className="text-[10px] font-body text-muted-foreground">Importados</p>
                 </CardContent>
               </Card>
-              <Card className="rounded-xl">
-                <CardContent className="p-3">
+              <Card className="border-border/30 rounded-xl">
+                <CardContent className="">
                   <p className="text-lg font-bold text-destructive">{importResult.errors}</p>
                   <p className="text-[10px] font-body text-muted-foreground">Erros</p>
                 </CardContent>
               </Card>
-              <Card className="rounded-xl">
-                <CardContent className="p-3">
+              <Card className="border-border/30 rounded-xl">
+                <CardContent className="">
                   <p className="text-lg font-bold text-warning">{importResult.duplicates}</p>
                   <p className="text-[10px] font-body text-muted-foreground">Duplicados</p>
                 </CardContent>

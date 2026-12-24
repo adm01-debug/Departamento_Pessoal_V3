@@ -112,7 +112,6 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
               <div className="flex items-start gap-3">
                 <div
                   className={`p-1.5 rounded-lg ${
-                  className={`shrink-0 p-1.5 rounded-lg ${
                     insight.type === 'warning' ? 'bg-warning/10 text-warning' : 'bg-info/10 text-info'
                   }`}
                 >
@@ -131,10 +130,6 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                   <p className="text-[10px] text-muted-foreground leading-relaxed">{insight.desc}</p>
                     <h4 className="text-xs font-medium truncate">{insight.title}</h4>
                     <span className="text-overline font-medium px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
-                      Impacto {insight.impact}
-                    </span>
-                  </div>
-                  <p className="text-caption text-muted-foreground leading-relaxed">{insight.desc}</p>
                       Impacto {insight.impact}
                     </span>
                   </div>
