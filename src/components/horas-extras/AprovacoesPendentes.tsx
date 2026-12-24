@@ -271,11 +271,7 @@ function CartaoPendente({
             {departamento ?? 'Departamento não informado'}
           </p>
         </div>
-        <Badge
-          variant="outline"
-          size="sm"
-          className={cn('shrink-0 px-[10px] text-badge', seloStatus(s.status))}
-        >
+        <Badge variant="outline" size="sm" className={cn('shrink-0 px-[10px] text-badge', seloStatus(s.status))}>
           {rotuloStatus(s.status)}
         </Badge>
       </div>

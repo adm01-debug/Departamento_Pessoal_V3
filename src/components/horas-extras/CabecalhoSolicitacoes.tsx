@@ -71,10 +71,7 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
           </div>
         </div>
 
-        <Button
-          onClick={onNova}
-          className="h-[31px] shrink-0 gap-[7px] rounded-[10px] px-[14px] text-caption "
-        >
+        <Button onClick={onNova} className="h-[31px] shrink-0 gap-[7px] rounded-[10px] px-[14px] text-caption ">
           <Plus className="h-[14px] w-[14px]" aria-hidden />
           Nova Solicitação
         </Button>

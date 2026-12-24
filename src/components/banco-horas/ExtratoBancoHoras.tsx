@@ -642,7 +642,9 @@ export function ExtratoBancoHoras({
                             </div>
                           </TableCell>
 
-                          <TableCell className={cn(CLASSE_CELULA, 'text-body text-numeric tabular-nums text-muted-foreground')}>
+                          <TableCell
+                            className={cn(CLASSE_CELULA, 'text-body text-numeric tabular-nums text-muted-foreground')}
+                          >
                             {dataDoRegistro(registro)}
                           </TableCell>
 

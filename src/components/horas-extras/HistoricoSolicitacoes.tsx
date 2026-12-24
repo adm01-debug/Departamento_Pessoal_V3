@@ -462,10 +462,7 @@ export function HistoricoSolicitacoes({
                           <div className="flex min-w-0 items-center gap-[8px]">
                             <UserAvatar name={nome} size="sm" className="h-[26px] w-[26px] shrink-0 text-caption" />
                             <div className="min-w-0">
-                              <p
-                                className="truncate text-caption leading-tight text-foreground"
-                                title={nome}
-                              >
+                              <p className="truncate text-caption leading-tight text-foreground" title={nome}>
                                 {nome}
                               </p>
                               <p
@@ -486,7 +483,10 @@ export function HistoricoSolicitacoes({
                           {dataDaSolicitacao(s)}
                         </TableCell>
                         <TableCell
-                          className={cn(CLASSE_CELULA, 'whitespace-nowrap text-body text-numeric tabular-nums text-foreground')}
+                          className={cn(
+                            CLASSE_CELULA,
+                            'whitespace-nowrap text-body text-numeric tabular-nums text-foreground'
+                          )}
                         >
                           {dataDaRealizacao(s)}
                         </TableCell>
