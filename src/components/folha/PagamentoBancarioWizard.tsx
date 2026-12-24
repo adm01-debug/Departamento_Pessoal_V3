@@ -83,7 +83,8 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
       <DialogTrigger asChild>
         <Button
           size="sm"
-          className="rounded-xl gap-1.5 bg-gradient-to-r from-success to-primary hover:opacity-90 shadow-lg font-body"
+          variant="outline"
+          className="rounded-xl gap-1.5 font-body"
           disabled={!folhaId}
         >
           <Landmark className="h-4 w-4" />

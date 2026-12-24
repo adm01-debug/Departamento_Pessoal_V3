@@ -7,6 +7,15 @@ import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
+import type { AuditoriaEvento } from '@/hooks/useFolhaAuditoria';
+
+/** Nomes legíveis dos 4 tipos de `AuditoriaEvento`. Código fora do tipo aparece como veio. */
+const ROTULO_EVENTO: Record<AuditoriaEvento, string> = {
+  CALCULO: 'Cálculo',
+  CONFERENCIA: 'Conferência',
+  ESOCIAL: 'eSocial',
+  AJUSTE: 'Ajuste',
+};
 
 export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: string; empresaId?: string | null }) {
   // Item folha-paga-0358: a consulta só ordenava por `created_at` e trazia os 20
@@ -38,7 +47,7 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
         </CardTitle>
       </CardHeader>
       <CardContent className="p-0">
-        <ScrollArea className="h-[300px]">
+        <ScrollArea className="h-[300px] [&>[data-radix-scroll-area-viewport]>div]:!block">
           <div className="p-4 space-y-4">
             {logs.length === 0 ? (
               <div className="text-center py-12 text-muted-foreground text-xs italic">
@@ -61,12 +70,12 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
                     )}
                   </div>
 
-                  <div className="flex-1 space-y-1">
+                  <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between">
                       <Badge variant="outline" className="text-[9px] h-4 bg-background uppercase font-bold">
-                        {log.tipo_evento}
+                        {ROTULO_EVENTO[log.tipo_evento] ?? log.tipo_evento}
                       </Badge>
-                      <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+                      <span className="text-[10px] text-muted-foreground flex items-center gap-1 shrink-0 whitespace-nowrap">
                         <Calendar className="h-3 w-3" />{' '}
                         {format(new Date(log.created_at), 'dd/MM HH:mm', { locale: ptBR })}
                       </span>
@@ -75,7 +84,9 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
                       {log.colaborador?.nome_completo || 'Sistema'}
                     </p>
                     {log.mensagem && (
-                      <p className="text-[10px] text-muted-foreground italic truncate max-w-[300px]">{log.mensagem}</p>
+                      <p className="text-[10px] text-muted-foreground italic truncate" title={log.mensagem}>
+                        {log.mensagem}
+                      </p>
                     )}
                   </div>
                 </motion.div>
