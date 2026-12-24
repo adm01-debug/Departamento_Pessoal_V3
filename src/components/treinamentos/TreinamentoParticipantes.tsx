@@ -88,7 +88,7 @@ export function TreinamentoParticipantes({
         )}
         title="Nenhum registro em treinamento_participantes para este treinamento."
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border/70 text-muted-foreground/70">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-dashed border-border/70 text-muted-foreground">
           <UserRound className="h-3.5 w-3.5" />
         </span>
         <span>Sem participantes</span>

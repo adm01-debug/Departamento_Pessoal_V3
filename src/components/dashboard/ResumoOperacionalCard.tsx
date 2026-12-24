@@ -128,7 +128,7 @@ export function ResumoOperacionalCard({ briefing, pendencias, isLoading, bare = 
           </div>
           Resumo Operacional
         </CardTitle>
-        <p className="text-overline text-muted-foreground/60 mt-0.5 normal-case tracking-normal">
+        <p className="text-overline text-muted-foreground mt-0.5 normal-case tracking-normal">
           Hoje é um bom dia para manter o foco!
         </p>
       </CardHeader>

@@ -160,7 +160,7 @@ function KpiDesempenho({
         <p className="mt-0.5 font-display text-[18px] font-semibold leading-none tabular-nums text-foreground">
           {valor}
         </p>
-        <p className="mt-0.5 truncate text-[8px] leading-tight text-muted-foreground/80" title={apoio}>
+        <p className="mt-0.5 truncate text-[8px] leading-tight text-muted-foreground" title={apoio}>
           {apoio}
         </p>
       </div>
@@ -497,7 +497,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                 'h-8 shrink-0 gap-1.5 rounded-lg border px-2.5 text-[11px]',
                 filtrando
                   ? 'border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'
-                  : 'border-border/60 bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground disabled:border-border/30 disabled:bg-muted/20 disabled:text-muted-foreground/70'
+                  : 'border-border/60 bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground disabled:border-border/30 disabled:bg-muted/20 disabled:text-muted-foreground'
               )}
             >
               <FilterX className="h-3.5 w-3.5" aria-hidden />
@@ -522,7 +522,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
                 SUPERFICIE_SUAVE
               )}
             >
-              <Search className="h-5 w-5 text-muted-foreground/40" aria-hidden />
+              <Search className="h-5 w-5 text-muted-foreground" aria-hidden />
               <p className="text-[12.5px] font-medium text-foreground/80">
                 {detalhes.length === 0 ? 'Nenhuma vaga no recorte' : 'Nenhuma vaga encontrada'}
               </p>

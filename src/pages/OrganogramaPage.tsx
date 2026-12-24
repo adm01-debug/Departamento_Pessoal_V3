@@ -171,7 +171,7 @@ export default function OrganogramaPage() {
           </div>
         ) : nodes.length === 0 ? (
           <div className="text-center py-16 rounded-xl border border-border/60 bg-card">
-            <Building2 className="h-10 w-10 mx-auto mb-3 text-muted-foreground/60" />
+            <Building2 className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
             <p className="font-display font-medium text-sm">Nenhuma estrutura definida</p>
             <p className="text-xs text-muted-foreground mt-1">
               Cadastre departamentos e defina seus relacionamentos hierárquicos.
@@ -186,7 +186,7 @@ export default function OrganogramaPage() {
             visibleColabs={visibleStats.totalColabs}
             emptyState={
               <div className="text-center py-10">
-                <SearchX className="h-8 w-8 mx-auto mb-2 text-muted-foreground/60" />
+                <SearchX className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
                 <p className="text-sm text-muted-foreground">Nenhum resultado para "{search}"</p>
               </div>
             }

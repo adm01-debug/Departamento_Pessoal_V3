@@ -226,14 +226,14 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
         <span
           className={cn(
             'ml-auto inline-flex items-center gap-0.5 text-[10.5px] font-semibold tabular-nums',
-            cand.nota_geral ? 'text-warning' : 'text-muted-foreground/70'
+            cand.nota_geral ? 'text-warning' : 'text-muted-foreground'
           )}
           title={cand.nota_geral ? `Avaliação ${cand.nota_geral}` : 'Sem avaliação'}
         >
           <Star
             className={cn(
               'h-3 w-3 shrink-0',
-              cand.nota_geral ? 'fill-warning text-warning' : 'text-muted-foreground/40'
+              cand.nota_geral ? 'fill-warning text-warning' : 'text-muted-foreground'
             )}
           />
           {cand.nota_geral ?? 'S/N'}
@@ -262,7 +262,7 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
 
       {/* BLOCO CONTEXTUAL DA ETAPA — rótulo + próxima ação + detalhe */}
       <div data-pipeline-contexto className="rounded-lg border border-border/40 bg-muted/20 px-2 py-1.5">
-        <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/70">
+        <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground">
           {ROTULO_CONTEXTO[etapa.id]}
         </p>
         <p className="mt-0.5 flex items-center gap-1.5 text-[11px] leading-snug text-foreground/90">
@@ -281,7 +281,7 @@ export function PipelineCard({ cand, etapa, dragging, onAbrir, onMoverEtapa, onC
           {entrevistador ? (
             <AvatarIniciais nome={entrevistador} className={cn('h-5 w-5 text-[8.5px]', tom.veu)} />
           ) : (
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border/40 bg-muted/60 text-muted-foreground/70">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border/40 bg-muted/60 text-muted-foreground">
               <UserRound className="h-3 w-3" aria-hidden />
             </span>
           )}

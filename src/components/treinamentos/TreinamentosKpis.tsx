@@ -81,7 +81,7 @@ function TreinamentoKpiCard({
             <span
               className={cn(
                 'truncate font-display text-[26px] font-semibold leading-none',
-                disponivel ? 'text-foreground' : 'text-muted-foreground/60'
+                disponivel ? 'text-foreground' : 'text-muted-foreground'
               )}
               title={disponivel ? undefined : (tooltip ?? 'Sem dados suficientes para calcular este indicador.')}
             >

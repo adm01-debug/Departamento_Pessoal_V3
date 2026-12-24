@@ -115,7 +115,7 @@ export function EmpresaSelector({
               // `duration-200` e o degrau estatico mais proximo dos 220ms de
               // `DROPDOWN_MOTION.openDurationMs`: interpolar o token na classe
               // nao funciona (o Tailwind nao ve a string montada em runtime).
-              'h-3.5 w-3.5 text-muted-foreground/50 transition-transform duration-200 ease-out',
+              'h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 ease-out',
               menuOpen && 'rotate-180'
             )}
           />

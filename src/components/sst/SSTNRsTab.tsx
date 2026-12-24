@@ -49,7 +49,7 @@ export function SSTNRsTab() {
       <p className="text-xs text-muted-foreground font-body flex items-center gap-2 flex-wrap">
         <span>O selo mostra o que o sistema sabe desta empresa — não o texto da norma.</span>
         {data && (
-          <span className="text-[11px] text-muted-foreground/80">
+          <span className="text-[11px] text-muted-foreground">
             ({data.colaboradoresAtivos ?? 0} colaborador(es) ativo(s) · {data.epis ?? 0} EPI(s) ·{' '}
             {data.categoriasRisco.length} risco(s) no inventário)
           </span>
@@ -99,7 +99,7 @@ export function SSTNRsTab() {
                     <p className="font-display font-semibold text-sm">— {nr.titulo}</p>
                   </div>
                   <p className="text-xs text-muted-foreground font-body">{nr.descricao}</p>
-                  {avaliacao && <p className="text-[11px] text-muted-foreground/80 font-body">{avaliacao.motivo}</p>}
+                  {avaliacao && <p className="text-[11px] text-muted-foreground font-body">{avaliacao.motivo}</p>}
                 </div>
                 {estilo ? (
                   <Badge className={cn('font-body text-[10px]', estilo.classe)}>{estilo.texto}</Badge>

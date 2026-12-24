@@ -323,7 +323,7 @@ function PainelAguardando() {
           ))}
         </div>
 
-        <p className="mt-3 text-center text-[11px] font-body text-muted-foreground/80">
+        <p className="mt-3 text-center text-[11px] font-body text-muted-foreground">
           Cálculos baseados nas tabelas INSS/IRRF 2026
         </p>
       </CardContent>
@@ -527,7 +527,7 @@ export function ResultadoRescisao({
           <TabsContent value="historico" className="mt-0">
             {historico.length === 0 ? (
               <div className={cn(SUBCARD_INTERNO, 'border-dashed px-4 py-6 text-center')}>
-                <History className="mx-auto h-5 w-5 text-muted-foreground/60" />
+                <History className="mx-auto h-5 w-5 text-muted-foreground" />
                 <p className="mt-2 text-xs font-body text-muted-foreground">
                   Nenhum cálculo nesta sessão ainda. Cada simulação aparece aqui com o líquido apurado.
                 </p>
@@ -606,7 +606,7 @@ export function ResultadoRescisao({
               <p className="text-pretty text-[11px] font-body leading-snug text-muted-foreground">
                 Cálculo realizado com base nos dados informados ({labelTipoRescisao(form.tipo)}). Confira as informações
                 antes de gerar o TRCT.
-                <span className="mt-0.5 block text-muted-foreground/80">
+                <span className="mt-0.5 block text-muted-foreground">
                   {dataCalculo}
                   {assinatura && ` · ${assinatura}`}
                 </span>

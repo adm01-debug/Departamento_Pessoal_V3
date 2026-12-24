@@ -119,7 +119,7 @@ export function NotificationCenter() {
                           {!notif.lida && <div className="h-2 w-2 rounded-full bg-primary shrink-0" />}
                         </div>
                         <p className="text-xs text-muted-foreground font-body mt-0.5 truncate">{notif.mensagem}</p>
-                        <p className="text-[11px] text-muted-foreground/60 font-body mt-1">{timeAgo} atrás</p>
+                        <p className="text-[11px] text-muted-foreground font-body mt-1">{timeAgo} atrás</p>
                       </div>
                       <Button
                         variant="ghost"

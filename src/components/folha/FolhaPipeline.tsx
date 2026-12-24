@@ -58,7 +58,7 @@ function PipelineStep({ step, status, index, isLast }: { step: typeof stepConfig
       <Badge variant="outline" className={cn("text-[10px] shrink-0 rounded-full", isDone ? "bg-success/10 text-success border-success/30" : "")}>
         {st.label}
       </Badge>
-      {!isLast && <ChevronRight className="h-4 w-4 text-muted-foreground/30 shrink-0 hidden lg:block" />}
+      {!isLast && <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0 hidden lg:block" />}
     </motion.div>
   );
 }

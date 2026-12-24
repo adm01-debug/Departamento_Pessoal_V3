@@ -96,7 +96,7 @@ export function PontoLeaderboard() {
             <div className="flex flex-col items-center gap-2 py-6 text-center">
               <Sparkles className="h-5 w-5 text-muted-foreground" />
               <p className="text-xs font-bold text-muted-foreground">Nenhuma batida de ponto no mês corrente</p>
-              <p className="text-[10px] text-muted-foreground/80 max-w-xs leading-relaxed">
+              <p className="text-[10px] text-muted-foreground max-w-xs leading-relaxed">
                 O ranking aparece assim que a equipe começar a registrar o ponto neste mês.
               </p>
             </div>

@@ -56,7 +56,7 @@ export function NotificationBell() {
                   <div className="flex-1 min-w-0">
                     <p className="font-body font-medium text-xs leading-snug">{n.titulo}</p>
                     {n.mensagem && <p className="text-muted-foreground font-body text-[11px] mt-0.5 line-clamp-2">{n.mensagem}</p>}
-                    <p className="text-muted-foreground/50 font-body text-[10px] mt-1">
+                    <p className="text-muted-foreground font-body text-[10px] mt-1">
                       {new Date(n.created_at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>

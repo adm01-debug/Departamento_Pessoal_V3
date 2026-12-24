@@ -59,7 +59,7 @@ export function HistoryTimeline({
         data-testid="history-timeline"
         className="flex flex-col items-center justify-center gap-2 rounded-xl border border-border/30 py-16 text-center"
       >
-        <History className="h-8 w-8 text-muted-foreground/40" />
+        <History className="h-8 w-8 text-muted-foreground" />
         {hasActiveFilters ? (
           <>
             <p className="text-sm font-medium text-foreground">

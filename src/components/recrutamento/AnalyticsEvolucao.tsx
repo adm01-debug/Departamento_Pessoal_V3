@@ -100,7 +100,7 @@ export function AnalyticsEvolucao({
 
       {!temDados ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-4 py-8 text-center">
-          <ChartNoAxesCombined className="h-5 w-5 text-muted-foreground/40" aria-hidden />
+          <ChartNoAxesCombined className="h-5 w-5 text-muted-foreground" aria-hidden />
           <p className="text-[12px] font-medium text-foreground/80">Sem movimentações no período</p>
           <p className="max-w-[240px] text-[10.5px] leading-snug text-muted-foreground">
             Escolha outro recorte ou acompanhe a evolução quando novas candidaturas entrarem.

@@ -118,7 +118,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
                     {items.length}
                   </span>
                 </div>
-                <p className="mt-0.5 line-clamp-1 text-[10.5px] leading-snug text-muted-foreground/80">
+                <p className="mt-0.5 line-clamp-1 text-[10.5px] leading-snug text-muted-foreground">
                   {coluna.descricao}
                 </p>
               </div>
@@ -131,7 +131,7 @@ export function KanbanColumn({ coluna, items, indice, isActive, acoes, onAdicion
               <DraggableCard key={it.id} item={it} cardIndex={i} acoes={acoes} />
             ))}
             {items.length === 0 && (
-              <div className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-[10.5px] text-muted-foreground/60">
+              <div className="rounded-lg border border-dashed border-border/40 px-3 py-5 text-center text-[10.5px] text-muted-foreground">
                 Solte aqui
               </div>
             )}

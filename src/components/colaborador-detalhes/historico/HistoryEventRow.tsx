@@ -140,7 +140,7 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
             </Badge>
           </div>
           {event.description && <p className="text-xs text-muted-foreground mt-1">{event.description}</p>}
-          {event.secondary && <p className="text-[11px] text-muted-foreground/70 mt-0.5">{event.secondary}</p>}
+          {event.secondary && <p className="text-[11px] text-muted-foreground mt-0.5">{event.secondary}</p>}
         </motion.div>
       </AnimatePresence>
 
