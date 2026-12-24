@@ -172,7 +172,7 @@ export default function ColaboradorFormPage() {
               Cancelar
             </Button>
             <Button
-              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
+              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
               onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending || !empresaAtual?.id}
             >

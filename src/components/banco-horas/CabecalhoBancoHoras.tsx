@@ -110,7 +110,7 @@ import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
 const CLASSES_EXPORTAR = cn(
   'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[16px] text-[12px] font-semibold',
   'border border-primary bg-primary text-primary-foreground',
-  'shadow-xs transition-all duration-fast',
+  'shadow-xs transition-all duration-base',
   'hover:border-primary-glow hover:bg-primary-glow hover:text-primary-foreground hover:shadow-glow',
   'active:scale-[0.98]',
   'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground'

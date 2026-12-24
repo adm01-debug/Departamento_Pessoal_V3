@@ -84,7 +84,7 @@ export const CARD_INTERACAO = 'card-interacao hover:border-primary/40';
  * Não é um efeito novo: é o mesmo do `MetricCard`, e existe para o card ganhar
  * um ponto de vida sem animar número, texto ou gráfico.
  */
-export const CARD_INTERACAO_ICONE = 'transition-transform duration-slow group-hover:scale-105';
+export const CARD_INTERACAO_ICONE = 'transition-transform duration-base group-hover:scale-105';
 
 /* ──────────────────────────────────────────────────────────────────────────
  * PERFIL ESTÁTICO — o OPT-OUT da régua, decidido pela ÁREA, não pelo sistema

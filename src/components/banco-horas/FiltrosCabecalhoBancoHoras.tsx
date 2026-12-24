@@ -70,7 +70,7 @@ import {
  * a hierarquia da faixa depende disso (ver `CLASSE_GATILHO_*` abaixo).
  */
 const CLASSE_GATILHO_BASE =
-  'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[13px] text-[12px] font-medium transition-all duration-fast';
+  'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[13px] text-[12px] font-medium transition-all duration-base';
 
 /**
  * Seletor de período — `SelectTrigger` do DS.

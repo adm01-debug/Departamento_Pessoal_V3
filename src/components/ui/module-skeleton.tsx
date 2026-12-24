@@ -33,7 +33,7 @@ export function KPICardSkeleton({ index = 0 }: { index?: number }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
-      className="relative overflow-hidden border border-border/30 rounded-2xl p-card-space"
+      className="relative overflow-hidden border border-border/30 rounded-2xl p-4 sm:p-6"
     >
       <div className="absolute top-0 left-0 right-0 h-[2px]">
         <ShimmerBar className="h-full rounded-none" />
@@ -97,7 +97,7 @@ export function TableSkeleton({ rows = 5, columns = 5 }: { rows?: number; column
 /* ─── Card Skeleton ─── */
 export function CardSkeleton({ className }: { className?: string }) {
   return (
-    <div className={cn('border border-border/30 rounded-2xl p-card-space space-y-4', className)}>
+    <div className={cn('border border-border/30 rounded-2xl p-4 sm:p-6 space-y-4', className)}>
       <div className="flex items-center gap-3">
         <ShimmerBar className="h-10 w-10 rounded-xl" />
         <div className="space-y-2 flex-1">
@@ -117,7 +117,7 @@ export function CardSkeleton({ className }: { className?: string }) {
 /* ─── Dashboard Full Skeleton ─── */
 export function DashboardSkeleton() {
   return (
-    <div className="space-y-section max-w-[1400px] mx-auto">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-2">
@@ -147,7 +147,7 @@ export function DashboardSkeleton() {
 /* ─── List Page Skeleton ─── */
 export function ListPageSkeleton() {
   return (
-    <div className="space-y-section">
+    <div className="space-y-6">
       {/* Toolbar */}
       <div className="flex items-center gap-3">
         <ShimmerBar className="h-10 flex-1 max-w-sm" />

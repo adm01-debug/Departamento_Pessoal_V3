@@ -72,7 +72,7 @@ const BASE_ACAO_CABECALHO = cn(
   // -2px no hover (o máximo pedido) e pressão de 0.98 no clique.
   // `transition-all` leva cor, borda, fundo, sombra e deslocamento numa curva
   // só (`--ease-standard`), sem saltos.
-  'transition-all duration-fast',
+  'transition-all duration-base',
   'hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]',
   // Foco de teclado visível — o mesmo anel do `Button`, redeclarado aqui para
   // continuar legível também nos botões coloridos.
