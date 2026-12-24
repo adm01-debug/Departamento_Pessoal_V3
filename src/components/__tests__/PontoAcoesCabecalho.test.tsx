@@ -141,13 +141,14 @@ describe('Cabeçalho do Controle de Ponto — linguagem de ação única', () =>
     const { sincronizar } = renderizarReferenciaDoDashboard();
 
     // Referência: `shadow-glow` é `0 0 20px -5px` + alfa do `--primary` — o
-    // mesmo degrau que a ação principal do Ponto usa. O "Exportar" que servia
-    // de par saiu do cabeçalho do Dashboard; o degrau continua vivo nos CTAs
-    // `variant="premium"` (ex.: "Configurações" ao lado do "Sincronizar").
+    // mesmo degrau que a ação principal do Ponto usa. E083/E084: o
+    // "Configurações" do Dashboard deixou de ser CTA `premium` e virou
+    // `outline` h-9, então o glow permanente saiu de lá; o degrau continua
+    // vivo no próprio `hover:shadow-glow` do "Gerar AEJ".
     const configuracoes = Array.from(document.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('Configurações')
     )!;
-    expect(classes(configuracoes.className)).toContain('shadow-glow');
+    expect(classes(configuracoes.className)).not.toContain('shadow-glow');
     expect(classes(aej.className)).toContain('hover:shadow-glow');
     expect(classes(ACOES_CABECALHO_PONTO.gerarAej)).toContain('hover:shadow-glow');
 
