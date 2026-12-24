@@ -258,7 +258,9 @@ function LinhaAjuste({
         }
       }}
       className={cn(
+
         'cursor-pointer border-border focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/60 focus-visible:outline-hidden',
+
         LINHA_HOVER
       )}
     >

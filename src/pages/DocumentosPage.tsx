@@ -294,7 +294,9 @@ export default function DocumentosPage() {
               placeholder="Buscar documento pelo nome..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+
               className="pl-9 rounded-xl border-border focus:ring-primary/20"
+
             />
           </div>
           <div className="flex items-center gap-2 flex-wrap md:flex-nowrap">

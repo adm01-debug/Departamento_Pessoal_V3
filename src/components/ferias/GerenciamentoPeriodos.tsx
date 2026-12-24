@@ -169,7 +169,9 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                     <Input
                       id="ger-periodos-colaborador"
                       placeholder="Buscar por nome ou CPF..."
+
                       className="pl-9 rounded-xl bg-background border-border focus:ring-primary/20"
+
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />

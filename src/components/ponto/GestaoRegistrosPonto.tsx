@@ -250,7 +250,7 @@ export function GestaoRegistrosPonto() {
                         <select
                           value={tipoExcecao}
                           onChange={(e) => setTipoExcecao(e.target.value)}
-                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-primary"
+                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-ring"
                         >
                           <option value="todas">Todas as Batidas</option>
                           <option value="atrasos">Apenas Atrasos</option>
@@ -264,7 +264,7 @@ export function GestaoRegistrosPonto() {
                           aria-label="Origem"
                           value={filtroOrigem}
                           onChange={(e) => setFiltroOrigem(e.target.value as 'todas' | 'relogio' | 'outras')}
-                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-primary"
+                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-ring"
                         >
                           <option value="todas">Todas as origens</option>
                           <option value="relogio">Relógio</option>
