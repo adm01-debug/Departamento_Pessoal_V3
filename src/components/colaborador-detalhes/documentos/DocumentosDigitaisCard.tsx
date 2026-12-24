@@ -178,14 +178,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
           </Button>
         </div>
 
-        <AnimatedCascadeDialog
-          open={open}
-          onOpenChange={setOpen}
-          title="Adicionar Novo Documento"
-          titleIcon={Paperclip}
-          emptyMessage=""
-          items={[
-            <div key="nome" className="space-y-1">
+        <AnimatedCascadeDialog open={open} onOpenChange={setOpen} title="Adicionar Novo Documento" titleIcon={Paperclip} emptyMessage="" items={[ <div key="nome" className="space-y-1">
               <Label htmlFor={idCampo1}>Nome do Documento *</Label>
               <Input
                 placeholder="Ex: Contrato de Trabalho 2024"

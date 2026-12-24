@@ -280,15 +280,7 @@ export function CampanhaLateral({
           em cascata, X, Escape, gerenciamento de foco e o scroll interno do
           miolo). Os registros são os MESMOS já derivados para o card — nenhum
           campo, prazo ou pendência é inventado. */}
-      <AnimatedCascadeDialog
-        open={detalheAberto}
-        onOpenChange={setDetalheAberto}
-        title="Próximas ações"
-        titleIcon={CalendarClock}
-        titleIconClassName="h-5 w-5 text-primary"
-        emptyMessage="Nenhuma ação pendente no momento."
-        items={[
-          <p key="subtitulo" className="text-[13px] leading-relaxed text-muted-foreground">
+      <AnimatedCascadeDialog open={detalheAberto} onOpenChange={setDetalheAberto} title="Próximas ações" titleIcon={CalendarClock} titleIconClassName="h-5 w-5 text-primary" emptyMessage="Nenhuma ação pendente no momento." items={[ <p key="subtitulo" className="text-[13px] leading-relaxed text-muted-foreground">
             Acompanhe as ações pendentes relacionadas às campanhas.
           </p>,
           ...acoes.map((acao) => {

@@ -144,7 +144,7 @@ export function IPBlockingTab() {
                 Bloquear IP
               </Button>
             </DialogTrigger>
-            <DialogContent className="rounded-2xl">
+            <DialogContent className="">
               <DialogHeader>
                 <DialogTitle>Bloquear IP</DialogTitle>
               </DialogHeader>

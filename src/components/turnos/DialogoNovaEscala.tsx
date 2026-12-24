@@ -179,13 +179,7 @@ export function DialogoNovaEscala({
   });
 
   return (
-    <CascadeDialogFrame
-      open={aberto}
-      onOpenChange={onOpenChange}
-      blocks={BLOCOS_CASCATA}
-      className="rounded-none sm:max-w-[540px] sm:rounded-lg"
-      contentClassName="grid gap-3 p-5"
-    >
+    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} blocks={BLOCOS_CASCATA} className=" sm:max-w-[540px] sm:" contentClassName="grid gap-3 p-5">
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">

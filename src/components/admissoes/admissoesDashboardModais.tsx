@@ -409,14 +409,7 @@ interface AcoesPrioritariasDialogProps {
  */
 export function AcoesPrioritariasDialog({ open, onOpenChange, itens }: AcoesPrioritariasDialogProps) {
   return (
-    <AnimatedCascadeDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Ações Prioritárias"
-      titleIcon={Zap}
-      titleIconClassName="h-5 w-5 text-primary"
-      emptyMessage="Nenhuma pendência aberta."
-      items={[...itens.map((item) => <ItemPrioridade key={item.id} item={item} onOpenChange={onOpenChange} />)]}
+    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Ações Prioritárias" titleIcon={Zap} titleIconClassName="h-5 w-5 text-primary" emptyMessage="Nenhuma pendência aberta." items={[...itens.map((item) => <ItemPrioridade key={item.id} item={item} onOpenChange={onOpenChange} />)]}
     />
   );
 }
@@ -442,15 +435,7 @@ export function ProximasAdmissoesDialog({
   admissoes: AdmissaoDetalhe[];
 }) {
   return (
-    <AnimatedCascadeDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Próximas Admissões"
-      titleIcon={Calendar}
-      titleIconClassName="h-5 w-5 text-primary"
-      emptyMessage="Sem admissões agendadas."
-      items={[
-        <div key="lista" className="space-y-2.5">
+    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Próximas Admissões" titleIcon={Calendar} titleIconClassName="h-5 w-5 text-primary" emptyMessage="Sem admissões agendadas." items={[ <div key="lista" className="space-y-2.5">
           <p className="text-caption font-semibold text-foreground">
             {admissoes.length === 1 ? '1 admissão em andamento' : `${admissoes.length} admissões em andamento`}
           </p>
@@ -488,15 +473,7 @@ export function DistribuicaoAreaDialog({
   total: number;
 }) {
   return (
-    <AnimatedCascadeDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Distribuição por Área"
-      titleIcon={PieChart}
-      titleIconClassName="h-5 w-5 text-primary"
-      emptyMessage="Sem áreas com admissões."
-      items={[
-        <div key="lista" className="space-y-2.5">
+    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Distribuição por Área" titleIcon={PieChart} titleIconClassName="h-5 w-5 text-primary" emptyMessage="Sem áreas com admissões." items={[ <div key="lista" className="space-y-2.5">
           <Campo rotulo="Total de admissões consideradas">
             <span className="font-medium tabular-nums">{total}</span> em{' '}
             <span className="font-medium tabular-nums">{areas.length}</span> {areas.length === 1 ? 'área' : 'áreas'}
@@ -598,15 +575,7 @@ export function SlaAlertasDialog({
   variacaoConclusao: number | null;
 }) {
   return (
-    <AnimatedCascadeDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="SLA & Alertas"
-      titleIcon={Gauge}
-      titleIconClassName="h-5 w-5 text-primary"
-      emptyMessage="Nenhum processo em andamento."
-      items={[
-        <div key="resumo" className="space-y-1 rounded-xl border border-border/30 p-3.5">
+    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="SLA & Alertas" titleIcon={Gauge} titleIconClassName="h-5 w-5 text-primary" emptyMessage="Nenhum processo em andamento." items={[ <div key="resumo" className="space-y-1 border border-border/30 p-3.5">
           <p className="text-caption font-semibold text-foreground">Resumo agora</p>
           <Campo rotulo="Processos em andamento">
             <span className="font-medium tabular-nums">{dentro.length + risco.length + atrasadas.length}</span>

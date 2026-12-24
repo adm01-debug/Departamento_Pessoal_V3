@@ -129,9 +129,7 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
   });
 
   return (
-    <CascadeDialogFrame
-      open={aberto}
-      onOpenChange={(valor) => {
+    <CascadeDialogFrame open={aberto} onOpenChange={(valor) => {
         if (!valor) setConfirmandoExclusao(false);
         onOpenChange(valor);
       }}

@@ -47,14 +47,7 @@ const TIPO_TONE: Record<string, 'success' | 'warning' | 'destructive' | 'info'> 
  * que cada categoria (`tipo`) significa e por que ela existe. */
 export function AnotacoesInternasDialog({ open, onOpenChange, anotacoes }: AnotacoesInternasDialogProps) {
   return (
-    <AnimatedCascadeDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Anotações Internas"
-      titleIcon={NotebookText}
-      titleIconClassName="h-4 w-4 text-success"
-      emptyMessage="Nenhuma anotação registrada."
-      items={anotacoes.map((a) => {
+    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Anotações Internas" titleIcon={NotebookText} titleIconClassName="h-4 w-4 text-success" emptyMessage="Nenhuma anotação registrada." items={anotacoes.map((a) => {
         const tipo = a.tipo ?? '';
         const tone = TIPO_TONE[tipo] ?? 'info';
         return (

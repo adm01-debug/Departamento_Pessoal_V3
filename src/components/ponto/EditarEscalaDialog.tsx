@@ -78,15 +78,7 @@ export function EditarEscalaDialog({
   });
 
   return (
-    <AnimatedCascadeDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Alterar Escala"
-      titleIcon={Clock}
-      titleIconClassName="h-5 w-5 text-primary"
-      emptyMessage=""
-      items={[
-        <div key="form" className="space-y-3">
+    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Alterar Escala" titleIcon={Clock} titleIconClassName="h-5 w-5 text-primary" emptyMessage="" items={[ <div key="form" className="space-y-3">
           {colaboradorNome && (
             <div>
               <div className="text-xs text-muted-foreground">Colaborador</div>

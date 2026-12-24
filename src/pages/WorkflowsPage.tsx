@@ -235,7 +235,7 @@ export default function WorkflowsPage() {
                   Novo Workflow
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-lg">
+              <DialogContent className=" max-w-lg">
                 <DialogHeader>
                   <DialogTitle>Novo Workflow de Aprovação</DialogTitle>
                 </DialogHeader>

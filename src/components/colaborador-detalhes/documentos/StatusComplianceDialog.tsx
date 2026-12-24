@@ -33,14 +33,7 @@ interface StatusComplianceDialogProps {
  * mesmos dados já resumidos no card compacto. */
 export function StatusComplianceDialog({ open, onOpenChange, secoes }: StatusComplianceDialogProps) {
   return (
-    <AnimatedCascadeDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Status de Compliance"
-      titleIcon={ShieldCheck}
-      titleIconClassName="h-4 w-4 text-primary"
-      emptyMessage="Nenhum dado de compliance registrado."
-      items={secoes.map((s, i) => (
+    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Status de Compliance" titleIcon={ShieldCheck} titleIconClassName="h-4 w-4 text-primary" emptyMessage="Nenhum dado de compliance registrado." items={secoes.map((s, i) => (
         <div key={i} className="rounded-xl border border-border/30 p-3.5 space-y-2.5">
           <div className="flex items-center gap-2.5">
             <s.icon className="h-4 w-4 shrink-0 text-primary" />

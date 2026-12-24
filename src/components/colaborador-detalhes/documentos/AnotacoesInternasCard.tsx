@@ -98,15 +98,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
           </div>
         </div>
 
-        <AnimatedCascadeDialog
-          open={formOpen}
-          onOpenChange={setFormOpen}
-          title="Nova Anotação"
-          titleIcon={NotebookText}
-          titleIconClassName="h-4 w-4 text-success"
-          emptyMessage=""
-          items={[
-            <div key="titulo" className="space-y-1">
+        <AnimatedCascadeDialog open={formOpen} onOpenChange={setFormOpen} title="Nova Anotação" titleIcon={NotebookText} titleIconClassName="h-4 w-4 text-success" emptyMessage="" items={[ <div key="titulo" className="space-y-1">
               <Label htmlFor={idCampo1}>Título *</Label>
               <Input
                 placeholder="Ex: Feedback de desempenho"

@@ -399,7 +399,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
 
       {/* Upload Dialog */}
       <Dialog open={showUpload} onOpenChange={setShowUpload}>
-        <DialogContent className="rounded-2xl">
+        <DialogContent className="">
           <DialogHeader>
             <DialogTitle>Enviar Documento</DialogTitle>
           </DialogHeader>

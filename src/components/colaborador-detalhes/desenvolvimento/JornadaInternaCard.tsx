@@ -166,13 +166,7 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
         )}
       </CardContent>
 
-      <AnimatedCascadeDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        title="Período de Experiência"
-        titleIcon={ClipboardCheck}
-        emptyMessage="Nenhum período de experiência cadastrado."
-        items={[<ExperienciaTab key="experiencia" colaboradorId={colaboradorId} hideHeader />]}
+      <AnimatedCascadeDialog open={dialogOpen} onOpenChange={setDialogOpen} title="Período de Experiência" titleIcon={ClipboardCheck} emptyMessage="Nenhum período de experiência cadastrado." items={[<ExperienciaTab key="experiencia" colaboradorId={colaboradorId} hideHeader/>]}
         className="max-w-[560px]"
       />
     </MotionCard>

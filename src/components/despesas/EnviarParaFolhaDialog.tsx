@@ -74,7 +74,7 @@ export function EnviarParaFolhaDialog({
         if (!aberto) onFechar();
       }}
     >
-      <DialogContent className="rounded-2xl" data-testid="enviar-folha">
+      <DialogContent className="" data-testid="enviar-folha">
         <DialogHeader>
           <DialogTitle>Enviar para a folha</DialogTitle>
           <DialogDescription>

@@ -67,17 +67,7 @@ export function AuditoriaEventoDialog({
       : null;
 
   return (
-    <CascadeDialogFrame
-      open={aberto}
-      onOpenChange={onOpenChange}
-      // Cabeçalho + 2 linhas de cards + bloco de auditoria + rodapé = 5 blocos.
-      // É a mesma contagem que define quando a casca começa a fechar.
-      blocks={5}
-      className="max-h-[88vh] max-w-2xl overflow-y-auto border-border/60 bg-card rounded-none sm:rounded-xl"
-      contentClassName="grid gap-3 p-5"
-      onCloseAutoFocus={
-        retornarFocoPara
-          ? (event) => {
+    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} // Cabeçalho + 2 linhas de cards + bloco de auditoria + rodapé = 5 blocos. // É a mesma contagem que define quando a casca começa a fechar. blocks={5} className="max-h-[88vh] max-w-2xl overflow-y-auto border-border/60 bg-card sm:" contentClassName="grid gap-3 p-5" onCloseAutoFocus={ retornarFocoPara ? (event) => {
               // Impede o Radix de mandar o foco ao body: devolve ao botão de origem
               // DEPOIS que a saída termina (o Content só desmonta no fim da cascata).
               event.preventDefault();

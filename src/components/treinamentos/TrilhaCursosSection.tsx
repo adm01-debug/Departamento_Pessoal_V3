@@ -110,11 +110,7 @@ export function TrilhaCursosSection({
             Adicionar curso
           </Button>
 
-          <TreinamentosCascadeDialog
-            open={addOpen}
-            onOpenChange={setAddOpen}
-            blocks={2}
-            onCloseAutoFocus={(event) => {
+          <TreinamentosCascadeDialog open={addOpen} onOpenChange={setAddOpen} blocks={2} onCloseAutoFocus={(event) => {
               event.preventDefault();
               addCursoRef.current?.focus();
             }}

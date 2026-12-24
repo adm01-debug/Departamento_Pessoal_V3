@@ -168,7 +168,7 @@ export default function UsuariosPage() {
         </div>
 
         <Dialog open={convidarAberto} onOpenChange={setConvidarAberto}>
-          <DialogContent className="rounded-2xl">
+          <DialogContent className="">
             <DialogHeader>
               <DialogTitle>Convidar usuário</DialogTitle>
               <DialogDescription>

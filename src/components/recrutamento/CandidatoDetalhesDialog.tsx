@@ -91,9 +91,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
     : null;
 
   return (
-    <CascadeDialogFrame
-      open={open}
-      onOpenChange={(aberto) => {
+    <CascadeDialogFrame open={open} onOpenChange={(aberto) => {
         if (!aberto) onClose();
       }}
       blocks={BLOCOS_CASCATA}

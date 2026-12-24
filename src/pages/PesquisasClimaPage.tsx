@@ -653,9 +653,7 @@ export default function PesquisasClimaPage() {
           cascata (`cascadeItemVariants`: cabeçalho → formulário → rodapé). Nenhum
           número é recriado aqui: tudo vem de `ui/cascade-motion.ts`.
           Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
-        <CascadeDialogFrame
-          open={dialogoAberto}
-          onOpenChange={(aberto) => {
+        <CascadeDialogFrame open={dialogoAberto} onOpenChange={(aberto) => {
             if (aberto) setDialogoAberto(true);
             else fecharDialogo();
           }}
@@ -883,9 +881,7 @@ export default function PesquisasClimaPage() {
           />
         )}
 
-        <CascadeDialogFrame
-          open={resultados !== null}
-          onOpenChange={(aberto) => {
+        <CascadeDialogFrame open={resultados !== null} onOpenChange={(aberto) => {
             if (!aberto) setResultados(null);
           }}
           blocks={BLOCOS_CASCATA_JANELA}

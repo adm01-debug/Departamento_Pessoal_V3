@@ -88,9 +88,7 @@ export function DialogoDetalhesEscala({
   const departamento = primeira?.colaborador?.departamento ?? null;
 
   return (
-    <CascadeDialogFrame
-      open={aberto && Boolean(data)}
-      onOpenChange={(valor) => {
+    <CascadeDialogFrame open={aberto && Boolean(data)} onOpenChange={(valor) => {
         if (!valor) setConfirmando(null);
         onOpenChange(valor);
       }}

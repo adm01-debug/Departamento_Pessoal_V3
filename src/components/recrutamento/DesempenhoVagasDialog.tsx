@@ -336,9 +336,7 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
   const alternarDetalhe = (id: string) => setVagaAberta((atual) => (atual === id ? null : id));
 
   return (
-    <CascadeDialogFrame
-      open={open}
-      onOpenChange={(aberto) => {
+    <CascadeDialogFrame open={open} onOpenChange={(aberto) => {
         if (!aberto) onClose();
       }}
       blocks={BLOCOS_CASCATA}

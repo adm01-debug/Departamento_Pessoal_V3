@@ -262,7 +262,7 @@ export default function RubricasPage() {
                   Nova Rubrica
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-lg">
+              <DialogContent className=" max-w-lg">
                 <DialogHeader>
                   <DialogTitle>{editId ? 'Editar Rubrica' : 'Nova Rubrica'}</DialogTitle>
                 </DialogHeader>

@@ -409,7 +409,7 @@ export default function ObrigacoesFiscaisPage() {
                   Gerar Guia
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl">
+              <DialogContent className="">
                 <DialogHeader>
                   <DialogTitle>Gerar Guia de Recolhimento</DialogTitle>
                 </DialogHeader>
@@ -543,7 +543,7 @@ export default function ObrigacoesFiscaisPage() {
                         Registrar guia GFD
                       </Button>
                     </DialogTrigger>
-                    <DialogContent className="rounded-2xl">
+                    <DialogContent className="">
                       <DialogHeader>
                         <DialogTitle>Registrar guia FGTS Digital</DialogTitle>
                       </DialogHeader>

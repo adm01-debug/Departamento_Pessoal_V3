@@ -45,13 +45,7 @@ export function AnimatedCascadeDialog({
   const totalItens = items.length + 1;
 
   return (
-    <CascadeDialogFrame
-      open={open}
-      onOpenChange={onOpenChange}
-      blocks={totalItens}
-      className={className}
-      perfilSaida={perfilSaida}
-    >
+    <CascadeDialogFrame open={open} onOpenChange={onOpenChange} blocks={totalItens} className={className} perfilSaida={perfilSaida}>
       <motion.div variants={cascadeItemVariants}>
         <DialogPrimitive.Title className="flex items-center gap-2">
           <TitleIcon className={titleIconClassName ?? 'h-4 w-4 text-primary'} /> {title}
