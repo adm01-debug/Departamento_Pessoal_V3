@@ -136,13 +136,7 @@ export function ColaboradorTable({
     // página depois dos 5 KPIs + do card de filtros. As linhas de dentro têm
     // sua própria animação por scroll (`ColaboradorRow`, ver mais acima) —
     // esta aqui é só o "envelope" da tabela.
-    <motion.div
-      custom={6}
-      variants={cardVariants}
-      initial="hidden"
-      animate="visible"
-      className="relative"
-    >
+    <motion.div custom={6} variants={cardVariants} initial="hidden" animate="visible" className="relative">
       {isFetching && (
         <div className="absolute inset-0 bg-background/50 backdrop-blur-[1px] flex items-center justify-center z-10">
           <Spinner size="md" />
