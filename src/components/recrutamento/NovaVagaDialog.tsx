@@ -58,25 +58,27 @@ import {
   type ErrosRascunho,
   type RascunhoVaga,
 } from './novaVagaRascunho';
+
 /**
  * ============================================================================
  * NOVA VAGA — “Anunciar nova vaga” em 3 etapas.
  *
- * 1. Informações básicas · 2. Descrição e requisitos · 3. Revisão e publicação
+ *  1. Informações básicas · 2. Descrição e requisitos · 3. Revisão e publicação
  *
  * Regras de convivência com o resto do módulo:
- * • Nada de Supabase aqui: o diálogo só monta o rascunho e devolve por
- * `onPublicar`/`onSalvarRascunho` — quem grava é `RecrutamentoPage`, pelo
- * mesmo `recrutamentoService.criarVaga` (ou pelo mock em memória).
- * • A moldura é a oficial (`CascadeDialogFrame`), então abertura/fechamento
- * são exatamente os das outras janelas do sistema.
- * • Todo token de cor vem do Design System (`primary`, `--chart-4`, `info`,
- * `warning`, `success`) — nenhum hex escrito à mão.
- * • O que a tabela `vagas` não tem coluna (senioridade, localização) continua
- * na tela e na revisão, mas NÃO é enviado ao banco — ver
- * `LIMITACOES_SCHEMA` em `./novaVagaRascunho`.
+ *  • Nada de Supabase aqui: o diálogo só monta o rascunho e devolve por
+ *    `onPublicar`/`onSalvarRascunho` — quem grava é `RecrutamentoPage`, pelo
+ *    mesmo `recrutamentoService.criarVaga` (ou pelo mock em memória).
+ *  • A moldura é a oficial (`CascadeDialogFrame`), então abertura/fechamento
+ *    são exatamente os das outras janelas do sistema.
+ *  • Todo token de cor vem do Design System (`primary`, `--chart-4`, `info`,
+ *    `warning`, `success`) — nenhum hex escrito à mão.
+ *  • O que a tabela `vagas` não tem coluna (senioridade, localização) continua
+ *    na tela e na revisão, mas NÃO é enviado ao banco — ver
+ *    `LIMITACOES_SCHEMA` em `./novaVagaRascunho`.
  * ============================================================================
  */
+
 export interface NovaVagaDialogProps {
   open: boolean;
   onOpenChange: (aberto: boolean) => void;
@@ -87,11 +89,15 @@ export interface NovaVagaDialogProps {
   onPublicar: (rascunho: RascunhoVaga) => void;
   onSalvarRascunho: (rascunho: RascunhoVaga) => void;
 }
+
 /** Quantos blocos da janela entram na cascata (cabeçalho, etapas, corpo, rodapé). */
 const BLOCOS_CASCATA = 4;
+
 /** Sentinela do select de departamento: “não está na lista, vou digitar”. */
 const DEPARTAMENTO_OUTRO = '__outro__';
+
 type Tom = 'primary' | 'violeta' | 'ciano';
+
 /**
  * Acentos por etapa. As classes são literais (o Tailwind precisa vê-las
  * escritas) e saem só de tokens do Design System: lime da marca, violeta
@@ -117,19 +123,23 @@ const TONS: Record<Tom, { texto: string; fundo: string; borda: string; linha: st
     linha: 'bg-info/50',
   },
 };
+
 const ETAPAS: { id: EtapaNovaVaga; titulo: string; resumo: string; tom: Tom; icone: LucideIcon }[] = [
   { id: 1, titulo: 'Informações básicas', resumo: 'Dados principais da vaga', tom: 'primary', icone: FileText },
   { id: 2, titulo: 'Descrição e requisitos', resumo: 'Detalhes da oportunidade', tom: 'violeta', icone: ListChecks },
   { id: 3, titulo: 'Revisão e publicação', resumo: 'Confira antes de publicar', tom: 'ciano', icone: CheckCircle2 },
 ];
+
 /** Skin comum dos campos de texto (altura/padding/raio; cor herda do tema). */
 const CAMPO = 'h-10 rounded-xl border-border/60 bg-background/60 text-control focus-visible:ring-primary/30';
+
 /** Ícones de cada modalidade (o mesmo trio no seletor e na prévia). */
 const ICONE_MODALIDADE: Record<string, LucideIcon> = {
   Presencial: Building2,
   Híbrido: Shuffle,
   Remoto: Laptop,
 };
+
 /** Rótulo de campo: caixa-alta discreta, com o `*` de obrigatório. */
 function Rotulo({
   htmlFor,
@@ -157,6 +167,7 @@ function Rotulo({
     </div>
   );
 }
+
 /** Mensagem de erro do campo — `role="alert"` para leitor de tela anunciar. */
 function ErroCampo({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
@@ -183,6 +194,7 @@ function SeletorModalidade({
   erro?: string;
 }) {
   const botoes = useRef<(HTMLButtonElement | null)[]>([]);
+
   const navegar = (event: ReactKeyboardEvent<HTMLButtonElement>, indice: number) => {
     const passo =
       event.key === 'ArrowRight' || event.key === 'ArrowDown'
@@ -196,6 +208,7 @@ function SeletorModalidade({
     aoMudar(OPCOES_MODALIDADE[proximo]);
     botoes.current[proximo]?.focus();
   };
+
   return (
     <div
       role="radiogroup"
@@ -235,6 +248,7 @@ function SeletorModalidade({
     </div>
   );
 }
+
 /** Quantidade de vagas: campo numérico + os dois passos (− / +). */
 function CampoQuantidade({
   idCampo,
@@ -248,6 +262,7 @@ function CampoQuantidade({
   erro?: string;
 }) {
   const aplicar = (proximo: number) => aoMudar(Math.min(999, Math.max(1, proximo)));
+
   return (
     <div
       className={cn(
@@ -323,6 +338,7 @@ function CampoMoeda({
     </div>
   );
 }
+
 /**
  * Campo de pílulas (uma lista por seção). Enter e vírgula confirmam o item,
  * Backspace com o campo vazio remove o último — o mesmo comportamento dos
@@ -349,12 +365,14 @@ function CampoLista({
 }) {
   const [texto, setTexto] = useState('');
   const limiteAtingido = valores.length >= LIMITES.lista.itens;
+
   const confirmar = () => {
     const limpo = texto.trim();
     if (!limpo) return;
     aoAdicionar(limpo);
     setTexto('');
   };
+
   return (
     <div
       className={cn(
@@ -430,6 +448,7 @@ function PassosAssistente({
         const liberada = passo.id <= maiorEtapa;
         const tom = TONS[passo.tom];
         const Icone = passo.icone;
+
         return (
           <li key={passo.id} className="min-w-0 flex-1">
             <button
@@ -485,6 +504,7 @@ function PassosAssistente({
     </ol>
   );
 }
+
 /** Props comuns aos três passos. */
 interface PropsPasso {
   rascunho: RascunhoVaga;
@@ -503,6 +523,7 @@ function PassoInformacoes({
   // a empresa ainda não tem vaga nenhuma) o campo vira texto livre.
   const mostrarCampoOutro =
     departamentos.length === 0 || (outroDepartamento && !departamentos.includes(rascunho.departamento));
+
   return (
     <div className="space-y-3.5">
       <div className="grid gap-1.5">
@@ -528,6 +549,7 @@ function PassoInformacoes({
         </div>
         <ErroCampo id="vaga-titulo-erro">{erros.titulo}</ErroCampo>
       </div>
+
       <div className="grid gap-3.5 sm:grid-cols-2">
         <div className="grid gap-1.5">
           <Rotulo htmlFor="vaga-departamento" obrigatorio>
@@ -597,6 +619,7 @@ function PassoInformacoes({
           )}
           <ErroCampo id="vaga-departamento-erro">{erros.departamento}</ErroCampo>
         </div>
+
         <div className="grid gap-1.5">
           <Rotulo htmlFor="vaga-tipo-contrato" obrigatorio>
             Tipo de contratação
@@ -649,6 +672,7 @@ function PassoInformacoes({
           </Select>
           <ErroCampo id="vaga-senioridade-erro">{erros.senioridade}</ErroCampo>
         </div>
+
         <div className="grid gap-1.5">
           <Rotulo
             htmlFor="vaga-quantidade"
@@ -666,6 +690,7 @@ function PassoInformacoes({
           <ErroCampo id="vaga-quantidade-erro">{erros.quantidade}</ErroCampo>
         </div>
       </div>
+
       <div className="grid gap-1.5">
         <div className="flex items-center gap-1.5">
           <Label
@@ -717,6 +742,7 @@ function PassoInformacoes({
             ) : null}
           </div>
         </div>
+
         <div className="rounded-xl border border-border/60 bg-background/50 px-3 py-2">
           <div className="flex items-center justify-between gap-2">
             <Label
@@ -739,6 +765,7 @@ function PassoInformacoes({
           </p>
         </div>
       </div>
+
       {rascunho.divulgarFaixa ? (
         <div className="rounded-xl border border-warning/35 bg-warning/[0.07] px-3 py-2.5">
           <p className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground/75">
@@ -774,6 +801,7 @@ function PassoInformacoes({
 /** ETAPA 2 — descrição e requisitos. */
 function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
   const faltam = Math.max(0, LIMITES.descricao.min - rascunho.descricao.trim().length);
+
   return (
     <div className="space-y-3.5">
       <div className="grid gap-1.5">
@@ -811,6 +839,7 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
           ) : null}
         </div>
       </div>
+
       <div className="grid gap-1.5">
         <Rotulo htmlFor="vaga-requisitos" obrigatorio>
           Requisitos
@@ -830,6 +859,7 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
           Enter ou vírgula confirmam cada item. São os requisitos exibidos no card da vaga.
         </p>
       </div>
+
       <div className="grid gap-1.5">
         <Rotulo htmlFor="vaga-responsabilidades">Responsabilidades</Rotulo>
         <CampoLista
@@ -844,6 +874,7 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
           tom="ciano"
         />
       </div>
+
       <div className="grid gap-3.5 sm:grid-cols-2">
         <div className="grid gap-1.5">
           <Rotulo htmlFor="vaga-diferenciais">Diferenciais</Rotulo>
@@ -857,6 +888,7 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
             tom="violeta"
           />
         </div>
+
         <div className="grid gap-1.5">
           <Rotulo htmlFor="vaga-beneficios">Benefícios</Rotulo>
           <CampoLista
@@ -870,6 +902,7 @@ function PassoDescricao({ rascunho, erros, setCampo }: PropsPasso) {
           />
         </div>
       </div>
+
       <div className="flex items-start gap-2 rounded-xl border border-info/30 bg-info/[0.06] px-3 py-2">
         <Info aria-hidden className="mt-px h-3.5 w-3.5 shrink-0 text-info" />
         <p className="text-[10.5px] leading-snug text-muted-foreground">
@@ -893,6 +926,7 @@ function LinhaResumo({ rotulo, children }: { rotulo: string; children?: ReactNod
     </div>
   );
 }
+
 /** Cartão de seção da revisão, com o atalho “Editar” para a etapa de origem. */
 function SecaoRevisao({
   titulo,
@@ -927,6 +961,7 @@ function SecaoRevisao({
     </section>
   );
 }
+
 /** Lista de pílulas somente-leitura (revisão e prévia). */
 function Pilulas({
   valores,
@@ -961,6 +996,7 @@ function PassoRevisao({ rascunho, aoEditar }: { rascunho: RascunhoVaga; aoEditar
   const faixa = !rascunho.divulgarFaixa
     ? 'Não divulgada'
     : (formatarFaixaSalarial(rascunho.faixaMin, rascunho.faixaMax) ?? 'A combinar');
+
   return (
     <div className="space-y-3">
       <SecaoRevisao titulo="Informações da vaga" icone={Briefcase} tom="primary" aoEditar={() => aoEditar(1)}>
@@ -973,12 +1009,15 @@ function PassoRevisao({ rascunho, aoEditar }: { rascunho: RascunhoVaga; aoEditar
         <LinhaResumo rotulo="Localização">{rascunho.localizacao}</LinhaResumo>
         <LinhaResumo rotulo="Faixa salarial">{faixa}</LinhaResumo>
       </SecaoRevisao>
+
       <SecaoRevisao titulo="Descrição" icone={FileText} tom="violeta" aoEditar={() => aoEditar(2)}>
         <p className="whitespace-pre-line text-[11.5px] leading-relaxed text-foreground/80">{rascunho.descricao}</p>
       </SecaoRevisao>
+
       <SecaoRevisao titulo="Requisitos" icone={ListChecks} tom="primary" aoEditar={() => aoEditar(2)}>
         <Pilulas valores={rascunho.requisitos} tom="primary" />
       </SecaoRevisao>
+
       <SecaoRevisao
         titulo="Responsabilidades e diferenciais"
         icone={ClipboardList}
@@ -1000,9 +1039,11 @@ function PassoRevisao({ rascunho, aoEditar }: { rascunho: RascunhoVaga; aoEditar
           </div>
         </div>
       </SecaoRevisao>
+
       <SecaoRevisao titulo="Benefícios" icone={Sparkles} tom="violeta" aoEditar={() => aoEditar(2)}>
         <Pilulas valores={rascunho.beneficios} tom="violeta" vazio="Nenhum benefício informado" />
       </SecaoRevisao>
+
       <div className="rounded-xl border border-primary/30 bg-primary/[0.06] px-3 py-2.5">
         <p className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground/80">
           <Send aria-hidden className="h-3.5 w-3.5 text-primary" />
@@ -1028,6 +1069,7 @@ const CAMPOS_ETAPA_1: readonly CampoRascunho[] = [
   'faixaMin',
   'faixaMax',
 ];
+
 export function NovaVagaDialog({
   open,
   onOpenChange,
@@ -1041,6 +1083,7 @@ export function NovaVagaDialog({
   const [rascunho, setRascunho] = useState<RascunhoVaga>(RASCUNHO_VAZIO);
   const [erros, setErros] = useState<ErrosRascunho>({});
   const [tentouAvancar, setTentouAvancar] = useState(false);
+
   // Cada abertura começa do zero: rascunho publicado ou descartado não volta.
   // O ajuste acontece na RENDERIZAÇÃO (padrão do React para reagir a uma prop),
   // não em `useEffect` — não há efeito colateral aqui, só o formulário voltando
@@ -1056,9 +1099,11 @@ export function NovaVagaDialog({
       setTentouAvancar(false);
     }
   }
+
   const atual = ETAPAS[etapa - 1];
   const IconeAtual = atual.icone;
   const mostrarAlerta = tentouAvancar && temErros(erros);
+
   /** Escreve um campo e apaga só o erro daquele campo (os outros ficam). */
   function setCampo<C extends CampoRascunho>(campo: C, valor: RascunhoVaga[C]) {
     setRascunho((anterior) => ({ ...anterior, [campo]: valor }));
@@ -1069,6 +1114,7 @@ export function NovaVagaDialog({
       return proximos;
     });
   }
+
   /** Troca de etapa limpando os avisos (a validação acontece antes). */
   function irParaEtapa(destino: EtapaNovaVaga) {
     setEtapa(destino);
@@ -1076,6 +1122,7 @@ export function NovaVagaDialog({
     setErros({});
     setTentouAvancar(false);
   }
+
   function avancar() {
     const encontrados = validarEtapa(etapa, rascunho);
     if (temErros(encontrados)) {
@@ -1085,10 +1132,12 @@ export function NovaVagaDialog({
     }
     irParaEtapa(etapa === 3 ? 3 : ((etapa + 1) as EtapaNovaVaga));
   }
+
   function voltar() {
     if (etapa === 1) return;
     irParaEtapa((etapa - 1) as EtapaNovaVaga);
   }
+
   /**
    * Clique na trilha ou em “Editar” da revisão. Voltar é sempre livre; ir para
    * a frente revalida a etapa atual para o usuário não pular um campo inválido.
@@ -1105,6 +1154,7 @@ export function NovaVagaDialog({
     }
     irParaEtapa(destino);
   }
+
   /** Publica: revalida 1 + 2 e, se faltar algo, volta para a etapa do erro. */
   function publicar() {
     const encontrados = errosDaPublicacao(rascunho);
@@ -1120,6 +1170,7 @@ export function NovaVagaDialog({
     setTentouAvancar(false);
     onPublicar(rascunho);
   }
+
   /** Rascunho parcial: só o título é obrigatório (o resto pode ficar para depois). */
   function salvarRascunho() {
     if (!podeSalvarRascunho(rascunho)) {
@@ -1132,6 +1183,7 @@ export function NovaVagaDialog({
     setTentouAvancar(false);
     onSalvarRascunho(rascunho);
   }
+
   return (
     <CascadeDialogFrame
       open={open}
@@ -1167,6 +1219,7 @@ export function NovaVagaDialog({
           </div>
         </div>
       </motion.div>
+
       {/* 2 · TRILHA das três etapas. */}
       <motion.div
         variants={cascadeItemVariants}
@@ -1174,6 +1227,7 @@ export function NovaVagaDialog({
       >
         <PassosAssistente etapa={etapa} maiorEtapa={maiorEtapa} aoEscolher={irPara} />
       </motion.div>
+
       {/* 3 · CORPO — só a faixa do formulário rola; cabeçalho e rodapé ficam. */}
       <motion.div variants={cascadeItemVariants} className="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-6">
         {mostrarAlerta ? (
@@ -1184,6 +1238,7 @@ export function NovaVagaDialog({
             </p>
           </div>
         ) : null}
+
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={etapa}
@@ -1202,6 +1257,7 @@ export function NovaVagaDialog({
           </motion.div>
         </AnimatePresence>
       </motion.div>
+
       {/* 4 · RODAPÉ — Voltar · Salvar rascunho · Continuar/Publicar. */}
       <motion.div
         variants={cascadeItemVariants}
@@ -1219,6 +1275,7 @@ export function NovaVagaDialog({
             <ArrowLeft aria-hidden className="h-3.5 w-3.5" />
             Voltar
           </Button>
+
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Button
               type="button"
@@ -1231,6 +1288,7 @@ export function NovaVagaDialog({
               <FileText aria-hidden className="h-3.5 w-3.5" />
               Salvar rascunho
             </Button>
+
             {etapa < 3 ? (
               <Button
                 type="button"

@@ -12,6 +12,7 @@ import { CandidatoTimeline } from './CandidatoTimeline';
 import { RegistrarEventoHistorico } from './RegistrarEventoHistorico';
 import { ETAPAS, etapaPorId, estiloAvatar, iniciaisDoNome } from './pipelineEtapas';
 import { TONS_PIPELINE } from './pipelineVisual';
+
 /**
  * ============================================================================
  * RECRUTAMENTO — JANELA DE DETALHES DO CANDIDATO (dossiê em faixas)
@@ -34,8 +35,10 @@ import { TONS_PIPELINE } from './pipelineVisual';
  * inventado aqui.
  * ============================================================================
  */
+
 /** Faixas que entram em cascata: cabeçalho, contato, etapas, histórico, rodapé. */
 const BLOCOS_CASCATA = 5;
+
 interface CandidatoDetalhesDialogProps {
   /** Controla a janela. Os dados continuam montados durante a saída animada. */
   open: boolean;
@@ -44,6 +47,7 @@ interface CandidatoDetalhesDialogProps {
   /** Mesma função da página — preserva permissões e validação de transição. */
   onAvancar: () => void;
 }
+
 /** Nota no padrão pt-BR (`4,9`); ausente/inválida → `null` (nada é exibido). */
 function formatarNota(nota: number | null | undefined): string | null {
   if (nota === null || nota === undefined) return null;
@@ -51,13 +55,16 @@ function formatarNota(nota: number | null | undefined): string | null {
   if (!Number.isFinite(numero)) return null;
   return numero.toFixed(1).replace('.', ',');
 }
+
 function limpar(valor: string | null | undefined): string | null {
   const texto = (valor ?? '').trim();
   return texto ? texto : null;
 }
+
 export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar }: CandidatoDetalhesDialogProps) {
   const exibida = candidatura;
   const pii = usePiiMask();
+
   const nome = exibida?.candidato?.nome ?? 'Candidato';
   const etapa = etapaPorId(exibida?.etapa);
   const tom = TONS_PIPELINE[etapa.id];
@@ -82,6 +89,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
         nome: exibida?.candidato?.nome,
       })
     : null;
+
   return (
     <CascadeDialogFrame
       open={open}
@@ -137,6 +145,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   </div>
                 </div>
               </div>
+
               <span
                 className={cn(
                   'ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-none sm:ml-0',
@@ -149,6 +158,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
               </span>
             </div>
           </motion.div>
+
           {/* 2 · CONTATO — faixa horizontal; campos ausentes não são exibidos. */}
           {temContato && (
             <motion.div
@@ -184,9 +194,10 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
               )}
             </motion.div>
           )}
+
           {/* 3 · ETAPAS DO PROCESSO — 5 segmentos; só a etapa ATUAL recebe cor.
-Não há inferência de etapas concluídas: o registro só informa onde o
-candidato está, então as demais faixas ficam neutras. */}
+              Não há inferência de etapas concluídas: o registro só informa onde o
+              candidato está, então as demais faixas ficam neutras. */}
           <motion.div
             variants={cascadeItemVariants}
             data-modal-faixa="etapas"
@@ -225,19 +236,21 @@ candidato está, então as demais faixas ficam neutras. */}
               })}
             </ol>
           </motion.div>
+
           {/* 4 · HISTÓRICO — única faixa rolável quando o conteúdo passa do
-limite de altura; ocupa 100% da largura útil do modal. */}
+              limite de altura; ocupa 100% da largura útil do modal. */}
           <motion.div
             variants={cascadeItemVariants}
             data-modal-faixa="historico"
             className="min-h-0 overflow-y-auto px-5 py-4 sm:px-6"
           >
             {/* A escrita do histórico (entrevista, teste, anotação) vive aqui:
-é o único lugar da UI que grava nas tabelas que a linha do tempo
-abaixo lê. */}
+                é o único lugar da UI que grava nas tabelas que a linha do tempo
+                abaixo lê. */}
             <RegistrarEventoHistorico candidaturaId={exibida.id} />
             <CandidatoTimeline candidaturaId={exibida.id} />
           </motion.div>
+
           {/* 5 · RODAPÉ — imediatamente após o conteúdo; sem `mt-auto`. */}
           <motion.div
             variants={cascadeItemVariants}

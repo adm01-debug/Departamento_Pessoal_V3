@@ -4,6 +4,7 @@ import { CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+
 export interface Documento {
   id: string;
   nome: string;
@@ -12,15 +13,18 @@ export interface Documento {
   tipo?: string;
   observacao?: string;
 }
+
 interface AdmissaoChecklistProps {
   documentos: Documento[];
   onValidate?: (docType: string, status: 'validado' | 'rejeitado') => void;
   isAdmin?: boolean;
 }
+
 export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: AdmissaoChecklistProps) {
   const total = documentos.length;
   const concluidos = documentos.filter((d) => d.status === 'validado').length;
   const progresso = total > 0 ? (concluidos / total) * 100 : 0;
+
   return (
     <Card className="border-border/40 shadow-elevated rounded-2xl overflow-hidden bg-card/50 backdrop-blur-xs">
       <CardHeader className="pb-3 border-b border-border/10">
@@ -72,6 +76,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                       </Badge>
                     )}
                   </div>
+
                   {isAdmin && doc.status === 'enviado' && (
                     <div className="flex items-center gap-1">
                       <TooltipProvider>
@@ -81,7 +86,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                               variant="ghost"
                               size="icon"
                               aria-label="Aprovar"
-                              className="w-7 rounded-lg text-success hover:bg-success/10"
+                              className="w-7  rounded-lg text-success hover:bg-success/10"
                               onClick={() => onValidate?.(doc.tipo || doc.id, 'validado')}
                             >
                               <CheckCircle2 className="w-4 h-4" />
@@ -91,13 +96,14 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                             <p className="text-[10px]">Validar Documento</p>
                           </TooltipContent>
                         </Tooltip>
+
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
                               variant="ghost"
                               size="icon"
                               aria-label="Rejeitar"
-                              className="w-7 rounded-lg text-destructive hover:bg-destructive/10"
+                              className="w-7  rounded-lg text-destructive hover:bg-destructive/10"
                               onClick={() => onValidate?.(doc.tipo || doc.id, 'rejeitado')}
                             >
                               <XCircle className="w-4 h-4" />
@@ -111,6 +117,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                     </div>
                   )}
                 </div>
+
                 <div className="flex items-center gap-3">
                   <Badge
                     variant="secondary"
@@ -124,6 +131,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
                   >
                     {doc.status}
                   </Badge>
+
                   {doc.observacao && (
                     <span className="text-[10px] text-muted-foreground flex items-center gap-1 italic">
                       <AlertCircle className="w-3 h-3" /> {doc.observacao}

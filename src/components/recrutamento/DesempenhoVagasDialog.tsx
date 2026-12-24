@@ -44,6 +44,7 @@ import {
 import { PreenchimentoBarraAnalytics } from './barraProgressoAnalytics';
 import { etapaPorId } from './pipelineEtapas';
 import { variantesDetalheVaga, type VariantesDetalheVaga } from './animacaoDetalheVaga';
+
 /**
  * ============================================================================
  * RECRUTAMENTO — JANELA "VER TODAS" DE DESEMPENHO POR VAGA
@@ -82,8 +83,10 @@ import { variantesDetalheVaga, type VariantesDetalheVaga } from './animacaoDetal
  * enquanto recolhida, para não sobrar filete nem altura fantasma na tabela.
  * ============================================================================
  */
+
 /** Faixas que entram em cascata: cabeçalho, KPIs, filtros, tabela, rodapé. */
 const BLOCOS_CASCATA = 5;
+
 /** Chip + tinta do badge de status (fundo semitransparente, como no resto da aba). */
 const TOM_SITUACAO: Record<SituacaoVaga, string> = {
   aberta: 'border-success/30 bg-success/12 text-success',
@@ -91,6 +94,7 @@ const TOM_SITUACAO: Record<SituacaoVaga, string> = {
   encerrada: 'border-border/60 bg-muted/40 text-muted-foreground',
   indefinida: 'border-border/60 bg-muted/40 text-muted-foreground',
 };
+
 /** Ponto de status da coluna "Vaga" — o mesmo desenho do card de origem. */
 const PONTO_SITUACAO: Record<SituacaoVaga, string> = {
   aberta: 'hsl(var(--success))',
@@ -98,6 +102,7 @@ const PONTO_SITUACAO: Record<SituacaoVaga, string> = {
   encerrada: 'hsl(var(--muted-foreground))',
   indefinida: 'hsl(var(--muted-foreground))',
 };
+
 /**
  * Skin dos três controles da barra de filtros: `h-8` (mesma altura dos botões
  * da janela), superfície da camada 3 (`foreground/4,5%`, ver `analyticsVisual`)
@@ -106,8 +111,10 @@ const PONTO_SITUACAO: Record<SituacaoVaga, string> = {
  */
 const CAMPO_FILTRO =
   'h-8 w-auto min-w-[136px] justify-between gap-1.5 rounded-lg border-border/50 bg-[hsl(var(--foreground)/0.045)] px-2.5 py-0 text-[11.5px] text-foreground/85 transition-colors hover:border-border hover:bg-[hsl(var(--foreground)/0.075)] focus:ring-2 focus:ring-ring/50';
+
 /** Célula numérica: alinhada à direita e com números tabulares em todas as linhas. */
 const CELULA_NUMERO = 'px-2 py-2.5 text-right align-middle text-[12px] tabular-nums';
+
 /**
  * KPI compacto — o MESMO desenho dos indicadores do Analytics (ícone à
  * esquerda em chip de 40px reais, rótulo em uma linha, valor em destaque e
@@ -160,6 +167,7 @@ function KpiDesempenho({
     </div>
   );
 }
+
 /**
  * PAINEL INTERNO da linha — o detalhamento da vaga sem abrir outra janela:
  * identificação completa, os números que não cabem na tabela (candidaturas, em
@@ -177,6 +185,7 @@ function KpiDesempenho({
  */
 function PainelDetalheVaga({ vaga, variantes }: { vaga: DetalheVaga; variantes: VariantesDetalheVaga }) {
   const tempo = vaga.tempoMedioDias;
+
   return (
     <motion.div variants={variantes.conteudo} className={cn('rounded-xl px-3.5 py-3', SUPERFICIE_INTERNA)}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -197,6 +206,7 @@ function PainelDetalheVaga({ vaga, variantes }: { vaga: DetalheVaga; variantes: 
             </span>
           </p>
         </div>
+
         <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px]">
           <div className="flex items-center gap-1.5">
             <dt className="text-muted-foreground">Candidaturas</dt>
@@ -231,6 +241,7 @@ function PainelDetalheVaga({ vaga, variantes }: { vaga: DetalheVaga; variantes: 
           </div>
         </dl>
       </div>
+
       <motion.ol
         variants={variantes.etapas}
         className="mt-2.5 grid grid-cols-2 gap-1.5 sm:grid-cols-5"
@@ -265,6 +276,7 @@ function PainelDetalheVaga({ vaga, variantes }: { vaga: DetalheVaga; variantes: 
     </motion.div>
   );
 }
+
 export interface DesempenhoVagasDialogProps {
   /** Controla a janela. Os dados continuam montados durante a saída animada. */
   open: boolean;
@@ -277,20 +289,25 @@ export interface DesempenhoVagasDialogProps {
    */
   onCloseAutoFocus?: (event: Event) => void;
 }
+
 export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocus }: DesempenhoVagasDialogProps) {
   const reduzirMovimento = useMovimentoReduzido();
+
   const [busca, setBusca] = useState(FILTROS_DESEMPENHO_PADRAO.busca);
   const [situacao, setSituacao] = useState<FiltroSituacao>(FILTROS_DESEMPENHO_PADRAO.situacao);
   const [ordenacao, setOrdenacao] = useState<OrdenacaoDesempenho>(FILTROS_DESEMPENHO_PADRAO.ordenacao);
   const [vagaAberta, setVagaAberta] = useState<string | null>(null);
   const [animarAposAbertura, setAnimarAposAbertura] = useState(false);
+
   const filtros = useMemo(() => ({ busca, situacao, ordenacao }), [busca, situacao, ordenacao]);
   const visiveis = useMemo(() => filtrarDetalheVagas(detalhes, filtros), [detalhes, filtros]);
   const resumo = useMemo(() => resumirDesempenhoVagas(detalhes), [detalhes]);
   const abertas = useMemo(() => detalhes.filter((vaga) => vaga.situacao === 'aberta').length, [detalhes]);
   const filtrando = temFiltroDesempenho(filtros);
+
   /** Variantes da dobra do detalhe (fonte única: `animacaoDetalheVaga.ts`). */
   const variantesDetalhe = useMemo(() => variantesDetalheVaga(reduzirMovimento), [reduzirMovimento]);
+
   /**
    * BARRAS — a coreografia do card "Amplitude de Liderança" roda UMA vez, na
    * primeira abertura da janela, e só depois que a caixa terminou de abrir
@@ -306,14 +323,18 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
     const id = window.setTimeout(() => setAnimarAposAbertura(true), atraso);
     return () => window.clearTimeout(id);
   }, [open, reduzirMovimento]);
+
   const animarBarras = reduzirMovimento || animarAposAbertura;
+
   const limparFiltros = () => {
     setBusca(FILTROS_DESEMPENHO_PADRAO.busca);
     setSituacao(FILTROS_DESEMPENHO_PADRAO.situacao);
     setOrdenacao(FILTROS_DESEMPENHO_PADRAO.ordenacao);
   };
+
   /** O olho da última coluna abre/fecha o painel da PRÓPRIA linha. */
   const alternarDetalhe = (id: string) => setVagaAberta((atual) => (atual === id ? null : id));
+
   return (
     <CascadeDialogFrame
       open={open}
@@ -323,15 +344,15 @@ export function DesempenhoVagasDialog({ open, detalhes, onClose, onCloseAutoFocu
       blocks={BLOCOS_CASCATA}
       onCloseAutoFocus={onCloseAutoFocus}
       /* Largura máxima de 1000px e altura de 85dvh (a régua pedida). O casco é
-`flex-col`: cabeçalho, KPIs, filtros e rodapé são `shrink-0` e só a
-faixa da tabela rola. `bg-card` é o navy dos containers do sistema e a
-borda fica discreta (`border-border/40`), sem brilho nem sombra colorida. */
+         `flex-col`: cabeçalho, KPIs, filtros e rodapé são `shrink-0` e só a
+         faixa da tabela rola. `bg-card` é o navy dos containers do sistema e a
+         borda fica discreta (`border-border/40`), sem brilho nem sombra colorida. */
       className="flex max-h-[85dvh] w-[calc(100vw-1.25rem)] max-w-[1000px] flex-col rounded-2xl border-border/40 bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       <div data-desempenho-vagas className="flex min-h-0 flex-col">
         {/* 1 · CABEÇALHO — título e contexto à esquerda; o X da moldura fica à
-direita (daí o `pr-12`/`pr-14`, para o texto nunca correr por baixo). */}
+            direita (daí o `pr-12`/`pr-14`, para o texto nunca correr por baixo). */}
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="cabecalho"
@@ -349,9 +370,10 @@ direita (daí o `pr-12`/`pr-14`, para o texto nunca correr por baixo). */}
             </DialogPrimitive.Description>
           </div>
         </motion.div>
+
         {/* 2 · INDICADORES GERAIS — quatro KPIs compactos sobre a base INTEIRA
-do recorte (o filtro da tabela não mexe neles). Duas colunas em telas
-menores, quatro a partir de `xl`. Sem gráfico decorativo. */}
+            do recorte (o filtro da tabela não mexe neles). Duas colunas em telas
+            menores, quatro a partir de `xl`. Sem gráfico decorativo. */}
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="indicadores"
@@ -392,9 +414,10 @@ menores, quatro a partir de `xl`. Sem gráfico decorativo. */}
             />
           </div>
         </motion.div>
+
         {/* 3 · FILTROS — busca, status e ordenação na mesma régua de 32px.
-"Limpar filtros" fica neutro em repouso e assume o verde-lime do
-tema (`--primary`) quando QUALQUER filtro está ativo. */}
+            "Limpar filtros" fica neutro em repouso e assume o verde-lime do
+            tema (`--primary`) quando QUALQUER filtro está ativo. */}
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="filtros"
@@ -414,6 +437,7 @@ tema (`--primary`) quando QUALQUER filtro está ativo. */}
                 className="h-8 rounded-lg border-border/50 bg-[hsl(var(--foreground)/0.045)] pl-9 pr-3 text-[11.5px]"
               />
             </div>
+
             <Select value={situacao} onValueChange={(valor) => setSituacao(valor as FiltroSituacao)}>
               <SelectTrigger
                 className={CAMPO_FILTRO}
@@ -421,7 +445,7 @@ tema (`--primary`) quando QUALQUER filtro está ativo. */}
                 title={`Status · ${rotuloSituacaoFiltro(situacao)}`}
               >
                 {/* `div` (e não `span`) como grupo do rótulo: o `[&>span]:line-clamp-1`
-do trigger troca o `display` de span filho direto e desmonta o flex. */}
+                    do trigger troca o `display` de span filho direto e desmonta o flex. */}
                 <div className="flex min-w-0 items-center gap-1.5">
                   <Filter className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   <span className="truncate">
@@ -437,6 +461,7 @@ do trigger troca o `display` de span filho direto e desmonta o flex. */}
                 ))}
               </SelectContent>
             </Select>
+
             <Select value={ordenacao} onValueChange={(valor) => setOrdenacao(valor as OrdenacaoDesempenho)}>
               <SelectTrigger
                 className={CAMPO_FILTRO}
@@ -458,6 +483,7 @@ do trigger troca o `display` de span filho direto e desmonta o flex. */}
                 ))}
               </SelectContent>
             </Select>
+
             <Button
               type="button"
               variant="ghost"
@@ -479,10 +505,11 @@ do trigger troca o `display` de span filho direto e desmonta o flex. */}
             </Button>
           </div>
         </motion.div>
+
         {/* 4 · TABELA — única faixa rolável: rola na vertical dentro do modal e
-na horizontal quando a janela fica estreita (`overflow-auto` +
-`min-w` na tabela), sem cortar texto nem sobrepor colunas. O
-cabeçalho é `sticky` para as sete colunas seguirem legíveis. */}
+            na horizontal quando a janela fica estreita (`overflow-auto` +
+            `min-w` na tabela), sem cortar texto nem sobrepor colunas. O
+            cabeçalho é `sticky` para as sete colunas seguirem legíveis. */}
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="tabela"
@@ -573,7 +600,7 @@ cabeçalho é `sticky` para as sete colunas seguirem legíveis. */}
                     <Fragment key={vaga.id}>
                       <tr className="border-b border-border/25 transition-colors duration-200 hover:bg-[hsl(var(--background)/0.45)]">
                         {/* 1 · VAGA — nome + departamento (o texto completo vive
-no `title`; nenhuma linha é cortada em duas colunas). */}
+                            no `title`; nenhuma linha é cortada em duas colunas). */}
                         <td className="px-2 py-2.5 align-middle">
                           <div className="flex min-w-0 items-center gap-2">
                             <span
@@ -614,8 +641,8 @@ no `title`; nenhuma linha é cortada em duas colunas). */}
                         <td className={cn(CELULA_NUMERO, 'text-muted-foreground')}>{vaga.emProcesso}</td>
                         <td className={CELULA_NUMERO}>{vaga.contratados}</td>
                         {/* 6 · CONVERSÃO — barra (mesmo degradê e mesma coreografia
-do card) + percentual com a cor semântica. O piso de 6%
-mantém visível a barra de quem converteu pouco. */}
+                            do card) + percentual com a cor semântica. O piso de 6%
+                            mantém visível a barra de quem converteu pouco. */}
                         <td className="px-2 py-2.5 align-middle">
                           <div className="flex items-center gap-2">
                             <span aria-hidden className="block w-[88px] shrink-0">
@@ -656,19 +683,19 @@ mantém visível a barra de quem converteu pouco. */}
                         </td>
                       </tr>
                       {/*
-DOBRA — a linha existe SEMPRE (vazia quando recolhida):
-é ela que permite ao `AnimatePresence` terminar a saída
-antes de o painel sair do DOM. Quem anima é o `div`
-interno (`height: 0 ↔ auto` com `overflow: hidden`), não
-o `<tr>`: assim a célula encolhe, a linha acompanha e as
-linhas de baixo deslizam — sem mexer em coluna, largura
-ou no `<table>`. O `pb-3` que separa o painel da próxima
-vaga vive DENTRO do recorte, então ele também encolhe
-junto (nenhum salto de 12px no primeiro/último quadro).
-Recolhida, a linha sai da árvore de acessibilidade
-(`aria-hidden`), para o leitor de tela não anunciar uma
-linha vazia por vaga.
-*/}
+                        DOBRA — a linha existe SEMPRE (vazia quando recolhida):
+                        é ela que permite ao `AnimatePresence` terminar a saída
+                        antes de o painel sair do DOM. Quem anima é o `div`
+                        interno (`height: 0 ↔ auto` com `overflow: hidden`), não
+                        o `<tr>`: assim a célula encolhe, a linha acompanha e as
+                        linhas de baixo deslizam — sem mexer em coluna, largura
+                        ou no `<table>`. O `pb-3` que separa o painel da próxima
+                        vaga vive DENTRO do recorte, então ele também encolhe
+                        junto (nenhum salto de 12px no primeiro/último quadro).
+                        Recolhida, a linha sai da árvore de acessibilidade
+                        (`aria-hidden`), para o leitor de tela não anunciar uma
+                        linha vazia por vaga.
+                      */}
                       <tr id={`detalhe-vaga-${vaga.id}`} aria-hidden={aberto ? undefined : true}>
                         <td colSpan={7} className="px-2 pt-0 align-top">
                           <AnimatePresence initial={false}>
@@ -697,8 +724,9 @@ linha vazia por vaga.
             </table>
           )}
         </motion.div>
+
         {/* 5 · RODAPÉ — fixo. Contagem do que está na tela e o fechamento; sem
-`mt-auto` (ele vem logo depois do conteúdo, como no resto do sistema). */}
+            `mt-auto` (ele vem logo depois do conteúdo, como no resto do sistema). */}
         <motion.div
           variants={cascadeItemVariants}
           data-modal-faixa="rodape"

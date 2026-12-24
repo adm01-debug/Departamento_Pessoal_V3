@@ -21,6 +21,7 @@ import {
   cascadeShellVariants,
 } from '@/components/ui/cascade-motion';
 import { Plus, X } from 'lucide-react';
+
 /**
  * ============================================================================
  * DIÁLOGO "NOVA META" — Gestão de Desempenho.
@@ -34,13 +35,17 @@ import { Plus, X } from 'lucide-react';
  * `ui/cascade-motion`) — nenhuma animação nova.
  * ============================================================================
  */
+
 const BLOCOS_CASCATA = 3;
 const SHELL_CASCATA = cascadeShellVariants(BLOCOS_CASCATA);
 const OVERLAY_CASCATA = cascadeOverlayVariants(BLOCOS_CASCATA);
+
 const MotionDialogHeader = motion.create(DialogHeader);
 const MotionDialogFooter = motion.create(DialogFooter);
+
 /** Sentinela de "sem seleção" — `SelectItem` não aceita value vazio. */
 const VAZIO = '__vazio';
+
 export interface NovaMetaDados {
   titulo: string;
   descricao: string | null;
@@ -51,18 +56,21 @@ export interface NovaMetaDados {
   valor_atual: number;
   data_limite: string | null;
 }
+
 /** Tipos de meta — o default da coluna `tipo` em `metas_okrs` é `individual`. */
 const TIPOS = [
   { valor: 'individual', rotulo: 'Individual' },
   { valor: 'equipe', rotulo: 'Equipe' },
   { valor: 'empresa', rotulo: 'Empresa' },
 ];
+
 interface NovaMetaDialogProps {
   colaboradores: { id: string; nome_completo: string }[];
   ciclos: { id: string; nome: string }[];
   onSubmit: (dados: NovaMetaDados) => void;
   salvando?: boolean;
 }
+
 export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: NovaMetaDialogProps) {
   const [aberto, setAberto] = useState(false);
   const [titulo, setTitulo] = useState('');
@@ -73,7 +81,9 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
   const [metaValor, setMetaValor] = useState('');
   const [valorAtual, setValorAtual] = useState('');
   const [dataLimite, setDataLimite] = useState('');
+
   const valido = titulo.trim().length > 0;
+
   const limpar = () => {
     setTitulo('');
     setDescricao('');
@@ -84,12 +94,14 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
     setValorAtual('');
     setDataLimite('');
   };
+
   const numero = (v: string): number | null => {
     const t = v.trim();
     if (!t) return null;
     const n = Number(t.replace(',', '.'));
     return Number.isFinite(n) ? n : null;
   };
+
   const enviar = () => {
     if (!valido) return;
     onSubmit({
@@ -105,6 +117,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
     limpar();
     setAberto(false);
   };
+
   return (
     <Dialog
       open={aberto}
@@ -116,7 +129,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
       <DialogTrigger asChild>
         <Button
           size="sm"
-          className="h-11 sm:h-9 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
+          className="h-9 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
         >
           <Plus className="h-4 w-4" /> Nova Meta
         </Button>
@@ -133,6 +146,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
                 exit="closed"
               />
             </DialogPrimitive.Overlay>
+
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] overflow-hidden border bg-background shadow-lg sm:max-w-[480px] sm:rounded-lg"
@@ -153,6 +167,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
                     <DialogTitle>Nova Meta / OKR</DialogTitle>
                     <DialogDescription>Defina o objetivo, o responsável e o prazo da meta.</DialogDescription>
                   </MotionDialogHeader>
+
                   <motion.div variants={cascadeItemVariants} className="space-y-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="nova-meta-titulo">Título *</Label>
@@ -163,6 +178,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
                         placeholder="Ex.: Reduzir turnover em 10%"
                       />
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="nova-meta-descricao">Descrição</Label>
                       <Textarea
@@ -173,6 +189,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
                         rows={2}
                       />
                     </div>
+
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
                         <Label htmlFor="nova-meta-tipo">Tipo</Label>
@@ -252,6 +269,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
                       </div>
                     </div>
                   </motion.div>
+
                   <MotionDialogFooter variants={cascadeItemVariants}>
                     <Button variant="outline" onClick={() => setAberto(false)}>
                       Cancelar
@@ -261,6 +279,7 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
                     </Button>
                   </MotionDialogFooter>
                 </motion.div>
+
                 <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>

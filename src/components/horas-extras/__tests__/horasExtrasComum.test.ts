@@ -329,9 +329,9 @@ describe('horasExtrasComum — medidas da barra de filtros', () => {
     return achado ? Number(achado[1]) : 0;
   };
 
-  it('os controles mantêm a régua dos formulários (32 px no desktop, raio 10)', () => {
+  it('os controles mantêm a régua dos formulários (38 px de altura, raio 10)', () => {
     for (const classe of [CLASSE_CONTROLE_FILTRO, CLASSE_CAMPO_BUSCA]) {
-      expect(classe).toContain('h-8');
+      expect(classe).toContain('h-[38px]');
       expect(classe).toContain('rounded-[10px]');
     }
   });
@@ -433,7 +433,7 @@ describe('resumoDecisoes — taxa de aprovação', () => {
 describe('horasExtrasComum — controles do cabeçalho da seção', () => {
   it('período e "Ver todas" herdam a mesma régua (altura, respiro, raio)', () => {
     for (const classe of [CLASSE_CONTROLE_SECAO, CLASSE_SELECT_PERIODO, CLASSE_BOTAO_SECUNDARIO_INFO]) {
-      expect(classe).toContain('h-8'); // 32 px na escala do sistema
+      expect(classe).toContain('h-[30px]'); // 37,5 px renderizados
       expect(classe).toContain('px-[11px]'); // 13,75 px renderizados
       expect(classe).toContain('rounded-[9px]');
       expect(classe).toContain('text-[11px]'); // 13,75 px — a fonte dos filtros

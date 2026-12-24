@@ -7,27 +7,34 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+
 interface ProrrogacaoDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   afastamento: AfastamentoCrudItem | null;
 }
+
 const initialForm = { data_fim_nova: '', motivo: '', data_pericia: '', numero_beneficio_novo: '' };
+
 function diasEntre(inicioISO: string, fimISO: string): number {
   const inicio = new Date(`${inicioISO}T00:00:00`);
   const fim = new Date(`${fimISO}T00:00:00`);
   return Math.round((fim.getTime() - inicio.getTime()) / (1000 * 60 * 60 * 24));
 }
+
 export function ProrrogacaoDialog({ open, onOpenChange, afastamento }: ProrrogacaoDialogProps) {
   const { criar, isCriando } = useProrrogacoesAfastamento(afastamento?.id);
   const [form, setForm] = useState(initialForm);
+
   const handleOpenChange = (aberto: boolean) => {
     if (!aberto) setForm(initialForm);
     onOpenChange(aberto);
   };
+
   const fimAnterior = afastamento?.data_fim_prevista ?? '';
   const diasAdicionais = fimAnterior && form.data_fim_nova ? diasEntre(fimAnterior, form.data_fim_nova) : 0;
   const dataInvalida = !!form.data_fim_nova && diasAdicionais <= 0;
+
   const handleSubmit = async () => {
     if (!afastamento || !fimAnterior || diasAdicionais <= 0) return;
     try {
@@ -45,6 +52,7 @@ export function ProrrogacaoDialog({ open, onOpenChange, afastamento }: Prorrogac
       // Erro já notificado pelo onError do hook (toast).
     }
   };
+
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-md">

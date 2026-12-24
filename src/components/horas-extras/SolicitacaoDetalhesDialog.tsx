@@ -18,13 +18,13 @@
  * (`cascadeShellVariants`) e a cascata dos blocos (`cascadeItemVariants`) vêm
  * de `ui/cascade-motion.ts`.
  *
- * • Abertura: véu escurecendo + caixa nascendo pequena e crescendo até o
- * tamanho final (0,9 s, `easeInOut`) e, SÓ DEPOIS que ela termina, os
- * blocos entram de baixo (`y: 8`) — cabeçalho primeiro, rodapé por último.
- * • Fechamento: a cascata some de trás para frente e a caixa só então encolhe
- * (altura, depois largura). O conteúdo permanece MONTADO até o fim da
- * transição (`forceMount` + `AnimatePresence` da moldura), então não há
- * piscada nem salto de layout.
+ *   • Abertura: véu escurecendo + caixa nascendo pequena e crescendo até o
+ *     tamanho final (0,9 s, `easeInOut`) e, SÓ DEPOIS que ela termina, os
+ *     blocos entram de baixo (`y: 8`) — cabeçalho primeiro, rodapé por último.
+ *   • Fechamento: a cascata some de trás para frente e a caixa só então encolhe
+ *     (altura, depois largura). O conteúdo permanece MONTADO até o fim da
+ *     transição (`forceMount` + `AnimatePresence` da moldura), então não há
+ *     piscada nem salto de layout.
  *
  * GEOMETRIA PRESERVADA sobre a casca compartilhada: `sm:max-w-[560px]`,
  * `rounded-none sm:rounded-lg` e o corpo `grid gap-3 p-5` são os do antigo
@@ -55,6 +55,7 @@ import {
   statusDe,
   type SolicitacaoHoraExtra,
 } from './horasExtrasComum';
+
 export interface SolicitacaoDetalhesDialogProps {
   /** Registro em leitura; `null` mantém o diálogo fechado. */
   solicitacao: SolicitacaoHoraExtra | null;
@@ -63,17 +64,20 @@ export interface SolicitacaoDetalhesDialogProps {
   onAprovar?: (s: SolicitacaoHoraExtra) => void;
   onRejeitar?: (s: SolicitacaoHoraExtra) => void;
 }
+
 /**
  * Blocos que cascateiam — a contagem alimenta o `delay` com que a casca começa a
  * encolher na saída (um bloco por seção, na ordem em que aparecem):
  * 1 cabeçalho · 2 identificação · 3 dados · 4 motivo · 5 rodapé.
  */
 const BLOCOS_CASCATA = 5;
+
 /**
  * A solicitação já decidida ganha o bloco "Decisão" antes do rodapé — ele entra
  * na fila, então a cascata passa a ter seis blocos.
  */
 const BLOCOS_CASCATA_COM_DECISAO = BLOCOS_CASCATA + 1;
+
 /** Linha rótulo/valor do bloco de dados. */
 function Fato({ rotulo, valor, className }: { rotulo: string; valor: string; className?: string }) {
   return (
@@ -85,6 +89,7 @@ function Fato({ rotulo, valor, className }: { rotulo: string; valor: string; cla
     </div>
   );
 }
+
 export function SolicitacaoDetalhesDialog({
   solicitacao,
   open,
@@ -103,9 +108,11 @@ export function SolicitacaoDetalhesDialog({
    */
   const [registro, setRegistro] = useState(solicitacao);
   if (solicitacao && solicitacao !== registro) setRegistro(solicitacao);
+
   const pendente = registro ? statusDe(registro.status) === 'pendente' : false;
   const nome = registro ? nomeDoColaborador(registro) : '';
   const departamento = registro ? departamentoDoColaborador(registro) : null;
+
   /**
    * O bloco "Decisão" só existe depois do veredito. A condição sai do REGISTRO
    * (e não da prop) para não mudar no meio da animação de saída — `blocks` é o
@@ -114,6 +121,7 @@ export function SolicitacaoDetalhesDialog({
   const mostrarDecisao = Boolean(
     registro && !pendente && (registro.observacoes_aprovador?.trim() || registro.aprovado_em)
   );
+
   return (
     <CascadeDialogFrame
       // `open` continua sendo a única fonte de verdade da abertura: quando a
@@ -132,15 +140,16 @@ export function SolicitacaoDetalhesDialog({
       {registro && (
         <>
           {/* BLOCO 1 — cabeçalho. Os componentes são os mesmos de antes
-(`DialogHeader`/`DialogTitle`/`DialogDescription`), então o Radix
-continua ligando `aria-labelledby`/`aria-describedby` à janela: a
-animação entra por fora, sem trocar a semântica. */}
+              (`DialogHeader`/`DialogTitle`/`DialogDescription`), então o Radix
+              continua ligando `aria-labelledby`/`aria-describedby` à janela: a
+              animação entra por fora, sem trocar a semântica. */}
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
               <DialogTitle>Detalhes da solicitação</DialogTitle>
               <DialogDescription>Registrada em {dataDaSolicitacao(registro)}</DialogDescription>
             </DialogHeader>
           </motion.div>
+
           {/* BLOCO 2 — identificação: avatar, nome, departamento e selo de status. */}
           <motion.div variants={cascadeItemVariants}>
             <div className="flex items-start gap-3">
@@ -156,6 +165,7 @@ animação entra por fora, sem trocar a semântica. */}
               </Badge>
             </div>
           </motion.div>
+
           {/* BLOCO 3 — o bloco de dados (realização, horas, solicitação, status). */}
           <motion.div variants={cascadeItemVariants}>
             <div className="grid grid-cols-2 gap-3 rounded-xl border border-border/40 bg-muted/20 px-3 py-2.5">
@@ -165,6 +175,7 @@ animação entra por fora, sem trocar a semântica. */}
               <Fato rotulo="Status" valor={rotuloStatus(registro.status)} />
             </div>
           </motion.div>
+
           {/* BLOCO 4 — motivo informado na solicitação. */}
           <motion.div variants={cascadeItemVariants}>
             <div>
@@ -174,6 +185,7 @@ animação entra por fora, sem trocar a semântica. */}
               </p>
             </div>
           </motion.div>
+
           {/* BLOCO 5 (só depois do veredito) — a decisão registrada. */}
           {mostrarDecisao && (
             <motion.div variants={cascadeItemVariants}>
@@ -192,6 +204,7 @@ animação entra por fora, sem trocar a semântica. */}
               </div>
             </motion.div>
           )}
+
           {/* ÚLTIMO BLOCO — rodapé: "Fechar" e, enquanto pendente, a decisão. */}
           <motion.div variants={cascadeItemVariants}>
             <DialogFooter className="gap-2 sm:justify-between">
@@ -201,13 +214,13 @@ animação entra por fora, sem trocar a semântica. */}
               {pendente && (onAprovar || onRejeitar) && (
                 <div className="flex flex-col gap-2 sm:flex-row">
                   {/* Os DOIS botões são o MESMO `Button variant="outline"` com o
-MESMO ícone, tamanho, raio, padding e peso de fonte — a
-única diferença é a cor semântica: `danger` no veredito
-negativo e `success` no positivo. Nada de lime (`primary`)
-aqui: lime é cor de AÇÃO, não de VEREDITO nos cartões e
-nesta janela. O hover escurece o fundo translúcido em
-ambos (não existe token `success-hover`, então o texto
-permanece em `--success`). */}
+                      MESMO ícone, tamanho, raio, padding e peso de fonte — a
+                      única diferença é a cor semântica: `danger` no veredito
+                      negativo e `success` no positivo. Nada de lime (`primary`)
+                      aqui: lime é cor de AÇÃO, não de VEREDITO nos cartões e
+                      nesta janela. O hover escurece o fundo translúcido em
+                      ambos (não existe token `success-hover`, então o texto
+                      permanece em `--success`). */}
                   {onRejeitar && (
                     <Button
                       variant="outline"

@@ -16,12 +16,14 @@ import {
 } from './desempenhoComum';
 import { EntradaPresenca, MAX_ENTRADA_INDEX, MotionCard, entradaCard } from './entradaCards';
 import { BarraProgresso } from './barraProgresso';
+
 /**
  * Classe do percentual central — 24 px (`text-2xl`), a medida da referência
  * aprovada: com o donut de 140 px, o número central precisa ser maior que os
  * 20 px anteriores para manter a hierarquia (número → rótulo) do desenho.
  */
 const CLASSE_VALOR_DONUT = 'text-2xl font-display font-medium leading-none';
+
 /**
  * Lado do donut, em px — espelha `h-[140px] w-[140px]` do container (o Tailwind
  * precisa do literal). Passado como `initialDimension` do `ResponsiveContainer`
@@ -32,6 +34,7 @@ const CLASSE_VALOR_DONUT = 'text-2xl font-display font-medium leading-none';
  * terminar antes de o donut começar a ser desenhado.
  */
 const DONUT_PX = 140;
+
 /**
  * Percentual central — componente PRÓPRIO de propósito.
  *
@@ -54,6 +57,7 @@ function PercentualCentral({
   const texto = useContadorCentral(valor, ativo, reduzirMovimento);
   return <span className={CLASSE_VALOR_DONUT}>{texto}</span>;
 }
+
 /**
  * Contador do percentual central, comandado pelo MESMO gatilho do donut.
  *
@@ -67,6 +71,7 @@ function PercentualCentral({
  */
 function useContadorCentral(valor: number, ativo: boolean, reduzirMovimento: boolean): string {
   const [texto, setTexto] = useState<string | null>(null);
+
   useEffect(() => {
     if (!ativo) return;
     let raf = 0;
@@ -81,29 +86,32 @@ function useContadorCentral(valor: number, ativo: boolean, reduzirMovimento: boo
     raf = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(raf);
   }, [ativo, valor]);
+
   if (reduzirMovimento) return `${valor}%`;
   if (!ativo) return '0%';
   return texto ?? '0%';
 }
+
 /**
  * ============================================================================
  * ÁREA ANALÍTICA — três cards horizontais da Gestão de Desempenho.
  *
- * A. Feedbacks por Status → donut + legenda (métrica REAL equivalente ao
- * "Progresso das Avaliações" do mockup: a área não possui tabela de
- * avaliações com estados próprios, então o donut usa o `status` real de
- * `feedbacks_360` — concluído × pendente).
+ * A. Feedbacks por Status  → donut + legenda (métrica REAL equivalente ao
+ *    "Progresso das Avaliações" do mockup: a área não possui tabela de
+ *    avaliações com estados próprios, então o donut usa o `status` real de
+ *    `feedbacks_360` — concluído × pendente).
  * B. Distribuição das Notas → barras horizontais sobre `feedbacks_360.nota_geral`.
  * C. Metas do Ciclo (Top 5) → 5 maiores progressos dentre as metas do ciclo.
  * ============================================================================
  */
+
 /** Botão discreto de ação no cabeçalho de cada card. */
 function AcaoCard({ rotulo, onClick }: { rotulo: string; onClick?: () => void }) {
   return (
     <Button
       variant="ghost"
       size="sm"
-      className="h-7 gap-1 px-2 text-[11px] text-primary hover:text-primary-glow"
+      className=" gap-1 px-2 text-[11px] text-primary hover:text-primary-glow"
       onClick={onClick}
     >
       {rotulo}
@@ -111,6 +119,7 @@ function AcaoCard({ rotulo, onClick }: { rotulo: string; onClick?: () => void })
     </Button>
   );
 }
+
 /**
  * Cabeçalho padrão dos três cards (mesma hierarquia visual).
  *
@@ -149,6 +158,7 @@ function CabecalhoCard({
     </CardHeader>
   );
 }
+
 /**
  * ============================================================================
  * RÉGUA DA REVELAÇÃO DO CARD (a única fonte de verdade destes números).
@@ -158,11 +168,11 @@ function CabecalhoCard({
  * percentual central partem de 0 e correm os mesmos 1.400 ms; as três legendas
  * entram em cascata COM o desenho ainda em curso (250/430/610 ms, 550 ms cada).
  *
- * Donut ............... 0 ms → 1400 ms
- * Percentual central .. 0 ms → 1400 ms
- * Concluídos .......... 250 ms → 800 ms
- * Pendentes ........... 430 ms → 980 ms
- * Total ............... 610 ms → 1160 ms
+ *   Donut ............... 0 ms → 1400 ms
+ *   Percentual central .. 0 ms → 1400 ms
+ *   Concluídos .......... 250 ms → 800 ms
+ *   Pendentes ........... 430 ms → 980 ms
+ *   Total ............... 610 ms → 1160 ms
  * ============================================================================
  */
 const ANIM_DONUT_MS = 1400;
@@ -183,15 +193,17 @@ const ANIM_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
  */
 const ANIM_ENTRADA_MS = 400;
 const ANIM_ENTRADA_POR_INDICE_MS = 80;
+
 /**
  * Entrada das legendas do donut.
  *
  * `aguardando` = revelação ainda não começou (linha montada, invisível — evita
  * "piscar" quando o gatilho chega);
- * `animar` = entra em cascata acompanhando o desenho do donut;
- * `final` = movimento reduzido: aparece direto no estado final, sem motion.
+ * `animar`     = entra em cascata acompanhando o desenho do donut;
+ * `final`      = movimento reduzido: aparece direto no estado final, sem motion.
  */
 export type EstadoAnimacaoLegenda = 'aguardando' | 'animar' | 'final';
+
 /**
  * Linha de legenda do donut (ponto + rótulo + valor + percentual). A linha
  * inteira entra como UMA unidade (marcador + nome + quantidade + percentual),
@@ -229,9 +241,12 @@ function LinhaLegenda({
       </span>
     </>
   );
+
   const classe = 'flex items-center justify-between gap-3 text-xs';
+
   // Movimento reduzido: sem `motion` — a linha já nasce no estado final.
   if (estado === 'final') return <div className={classe}>{conteudo}</div>;
+
   return (
     <motion.div
       className={classe}
@@ -247,6 +262,7 @@ function LinhaLegenda({
     </motion.div>
   );
 }
+
 /** Card A — donut do status real dos feedbacks. */
 function CardFeedbacksPorStatus({
   feedbacks,
@@ -265,6 +281,7 @@ function CardFeedbacksPorStatus({
   const pctConcluido = total ? limitarPercentual((concluidos / total) * 100) : 0;
   const pctPendentes = total ? limitarPercentual((pendentes / total) * 100) : 0;
   const pctCancelados = total ? limitarPercentual((cancelados / total) * 100) : 0; // fix presente
+
   // Identidade ESTÁVEL do dataset: com o array recriado a cada render, o
   // Recharts trataria todo re-render como "dados atualizados" e reanimaria o
   // donut (movimento duplicado em hover/re-render). Com `useMemo` ele só muda
@@ -279,21 +296,22 @@ function CardFeedbacksPorStatus({
     ],
     [concluidos, pendentes, cancelados]
   );
+
   // ── GATILHO ÚNICO DA REVELAÇÃO ─────────────────────────────────────────
   // A sequência (donut → percentual → legendas) só parte quando AS TRÊS
   // condições são verdadeiras, e todas travam depois de acontecer:
-  // 1. movimento permitido — `useMovimentoReduzido()`, a fonte única do app.
-  // Em PRODUÇÃO ele respeita `prefers-reduced-motion` do usuário; no DEV
-  // ele libera o movimento completo pelo override centralizado
-  // `dp-force-motion` (é o que permite inspecionar a animação numa máquina
-  // com "reduzir movimento" ligado). Ler `useReducedMotion()` direto do
-  // Framer — como este card fazia — ignorava esse override e deixava o
-  // card permanentemente no estado final.
-  // 2. o CONTEÚDO está observável (`useInView`, `once: true`): o donut não é
-  // desenhado antes de o usuário ver, nem é redesenhado no hover.
-  // 3. a entrada EXTERNA do card terminou — a revelação espera só o que falta
-  // do tempo da entrada (ver `ANIM_ENTRADA_MS`), para não acontecer atrás
-  // do fade do card. Em cena depois da entrada, o espera é zero.
+  //   1. movimento permitido — `useMovimentoReduzido()`, a fonte única do app.
+  //      Em PRODUÇÃO ele respeita `prefers-reduced-motion` do usuário; no DEV
+  //      ele libera o movimento completo pelo override centralizado
+  //      `dp-force-motion` (é o que permite inspecionar a animação numa máquina
+  //      com "reduzir movimento" ligado). Ler `useReducedMotion()` direto do
+  //      Framer — como este card fazia — ignorava esse override e deixava o
+  //      card permanentemente no estado final.
+  //   2. o CONTEÚDO está observável (`useInView`, `once: true`): o donut não é
+  //      desenhado antes de o usuário ver, nem é redesenhado no hover.
+  //   3. a entrada EXTERNA do card terminou — a revelação espera só o que falta
+  //      do tempo da entrada (ver `ANIM_ENTRADA_MS`), para não acontecer atrás
+  //      do fade do card. Em cena depois da entrada, o espera é zero.
   // O `Pie` só é montado quando a revelação começa — é isso que garante que o
   // Recharts execute o desenho progressivo AQUI, e não uma vez fora da tela.
   const [montadoEm] = useState(() => performance.now());
@@ -308,16 +326,21 @@ function CardFeedbacksPorStatus({
   const reduzirMovimento = useMovimentoReduzido();
   const [desenhoIniciado, setDesenhoIniciado] = useState(false);
   const [revelacaoConcluida, setRevelacaoConcluida] = useState(false);
+
   const aoIniciarDesenho = useCallback(() => setDesenhoIniciado(true), []);
   const aoTerminarDesenho = useCallback(() => setRevelacaoConcluida(true), []);
+
   const entradaMs = ANIM_ENTRADA_MS + Math.min(indice, MAX_ENTRADA_INDEX) * ANIM_ENTRADA_POR_INDICE_MS;
+
   const revelando = !reduzirMovimento && revelacaoDisparada;
+
   useEffect(() => {
     if (!emVista || reduzirMovimento || revelacaoDisparada) return;
     const restante = Math.max(0, entradaMs - (performance.now() - montadoEm));
     const t = window.setTimeout(() => setRevelacaoDisparada(true), restante);
     return () => window.clearTimeout(t);
   }, [emVista, reduzirMovimento, revelacaoDisparada, entradaMs, montadoEm]);
+
   // Fim da revelação: desliga o `isAnimationActive` do Recharts para que uma
   // atualização de dados só re-renderize os setores (sem desenhar de novo). O
   // `onAnimationEnd` do Recharts é o sinal exato; o timer é a rede de segurança
@@ -327,14 +350,16 @@ function CardFeedbacksPorStatus({
     const t = window.setTimeout(() => setRevelacaoConcluida(true), ANIM_DONUT_MS + 400);
     return () => window.clearTimeout(t);
   }, [desenhoIniciado]);
+
   // Estado ÚNICO que coordena donut + percentual + legendas:
-  // 'final' → movimento reduzido: tudo já no estado final, sem animação;
-  // 'aguardando' → gatilho ainda não partiu: nada desenhado, percentual 0% e
-  // legendas ocultas (é o "frame inicial" da revelação);
-  // 'animar' → desenho em curso: donut desenha, percentual conta, legendas entram.
+  //   'final'      → movimento reduzido: tudo já no estado final, sem animação;
+  //   'aguardando' → gatilho ainda não partiu: nada desenhado, percentual 0% e
+  //                  legendas ocultas (é o "frame inicial" da revelação);
+  //   'animar'     → desenho em curso: donut desenha, percentual conta, legendas entram.
   // `revelando` LATCHA: uma vez disparada, a sequência continua mesmo que o card
   // saia de cena no meio (não reinicia nem cancela no meio do desenho).
   const estadoAnimacao: EstadoAnimacaoLegenda = reduzirMovimento ? 'final' : desenhoIniciado ? 'animar' : 'aguardando';
+
   return (
     <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border/30">
       <CabecalhoCard
@@ -345,12 +370,12 @@ function CardFeedbacksPorStatus({
         onAcao={() => onNavigate?.('feedbacks')}
       />
       {/*
-Conteúdo centralizado verticalmente (`items-center`) — o bloco
-donut + legenda é o único da fileira que não cresce, então é o card que
-mais dependia da compactação do card C. `pt-1.5 pb-1.5` equilibra o
-respiro acima/abaixo do bloco; a legenda logo ao lado do donut
-(`gap-3`, era `gap-4`) encosta o texto no gráfico como na referência.
-*/}
+        Conteúdo centralizado verticalmente (`items-center`) — o bloco
+        donut + legenda é o único da fileira que não cresce, então é o card que
+        mais dependia da compactação do card C. `pt-1.5 pb-1.5` equilibra o
+        respiro acima/abaixo do bloco; a legenda logo ao lado do donut
+        (`gap-3`, era `gap-4`) encosta o texto no gráfico como na referência.
+      */}
       <CardContent ref={conteudoRef} className="flex flex-1 items-center px-4 pb-1.5 pt-1.5">
         {total === 0 ? (
           <p className="w-full py-6 text-center text-xs text-muted-foreground">Nenhum feedback registrado.</p>
@@ -360,16 +385,16 @@ respiro acima/abaixo do bloco; a legenda logo ao lado do donut
               <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: DONUT_PX, height: DONUT_PX }}>
                 <PieChart>
                   {/* Donut: mesmas cores e o mesmo `paddingAngle` de antes,
-numa caixa de 140 px (a medida da referência aprovada) para
-o gráfico preencher a altura útil do card em vez de flutuar
-no meio de espaço vazio — `innerRadius` 52 / `outerRadius`
-70 mantêm a ESPESSURA do anel em 18 px, dentro da faixa
-17–19 px pedida. O que não muda é QUANDO ele existe: o
-`Pie` só é montado no instante do gatilho, então o Recharts
-executa a revelação ali mesmo (e não uma vez fora da tela,
-já concluída). Concluída a revelação, `isAnimationActive`
-volta a `false` — uma atualização de dados re-renderiza os
-setores no estado final, sem redesenhá-los. */}
+                      numa caixa de 140 px (a medida da referência aprovada) para
+                      o gráfico preencher a altura útil do card em vez de flutuar
+                      no meio de espaço vazio — `innerRadius` 52 / `outerRadius`
+                      70 mantêm a ESPESSURA do anel em 18 px, dentro da faixa
+                      17–19 px pedida. O que não muda é QUANDO ele existe: o
+                      `Pie` só é montado no instante do gatilho, então o Recharts
+                      executa a revelação ali mesmo (e não uma vez fora da tela,
+                      já concluída). Concluída a revelação, `isAnimationActive`
+                      volta a `false` — uma atualização de dados re-renderiza os
+                      setores no estado final, sem redesenhá-los. */}
                   {(reduzirMovimento || revelando) && (
                     <Pie
                       data={dados}
@@ -395,10 +420,10 @@ setores no estado final, sem redesenhá-los. */}
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
                 {/* Percentual central sincronizado com o desenho: 0% antes do
-gatilho, contagem 0 → valor REAL durante os mesmos 1.400 ms
-do donut (mesma formatação, só inteiros) e o valor exato
-quando a revelação termina — sem reiniciar em atualização de
-dados. */}
+                    gatilho, contagem 0 → valor REAL durante os mesmos 1.400 ms
+                    do donut (mesma formatação, só inteiros) e o valor exato
+                    quando a revelação termina — sem reiniciar em atualização de
+                    dados. */}
                 {estadoAnimacao === 'final' || revelacaoConcluida ? (
                   <span className={CLASSE_VALOR_DONUT}>{pctConcluido}%</span>
                 ) : desenhoIniciado ? (
@@ -470,6 +495,7 @@ dados. */}
     </MotionCard>
   );
 }
+
 /**
  * Faixas semânticas da distribuição de notas (do topo para a base).
  *
@@ -493,6 +519,7 @@ const FAIXAS_NOTA = [
     tinta: 'text-destructive-vivid',
   },
 ];
+
 /** Card B — distribuição das notas dos feedbacks em barras horizontais. */
 function CardDistribuicaoNotas({
   feedbacks,
@@ -510,6 +537,7 @@ function CardDistribuicaoNotas({
     ...faixa,
     quantidade: feedbacks.filter((f) => Math.round(Number(f?.nota_geral ?? 0)) === faixa.nota).length,
   }));
+
   return (
     <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border/30">
       <CabecalhoCard
@@ -520,13 +548,13 @@ function CardDistribuicaoNotas({
         onAcao={() => onNavigate?.('feedbacks')}
       />
       {/*
-As cinco faixas formam UM BLOCO contínuo de 5 × 26 px com 3 px entre
-linhas (≈ 142 px), centrado verticalmente — não mais distribuídas pela
-altura inteira do card. Era `justify-between`: o card de 225 px esticava
-as cinco linhas até as bordas, deixando ~30 px de vão entre uma e outra
-(o oposto do bloco agrupado da referência). `pt-1.5 pb-2` mantém o
-respiro enxuto acima/abaixo.
-*/}
+        As cinco faixas formam UM BLOCO contínuo de 5 × 26 px com 3 px entre
+        linhas (≈ 142 px), centrado verticalmente — não mais distribuídas pela
+        altura inteira do card. Era `justify-between`: o card de 225 px esticava
+        as cinco linhas até as bordas, deixando ~30 px de vão entre uma e outra
+        (o oposto do bloco agrupado da referência). `pt-1.5 pb-2` mantém o
+        respiro enxuto acima/abaixo.
+      */}
       <CardContent className="flex flex-1 flex-col justify-center gap-[3px] px-4 pb-2 pt-1.5">
         {total === 0 ? (
           <p className="w-full py-6 text-center text-xs text-muted-foreground">Nenhuma nota registrada.</p>
@@ -556,6 +584,7 @@ respiro enxuto acima/abaixo.
     </MotionCard>
   );
 }
+
 /**
  * Grade COMPARTILHADA pelo cabeçalho e pelas linhas do card "Metas do Ciclo
  * (Top 5)" — garante que as três colunas do cabeçalho fiquem exatamente sobre as
@@ -567,21 +596,21 @@ respiro enxuto acima/abaixo.
  * da página, então a largura real varia de ~224 px a ~440 px.
  *
  * · Card largo (≥ 20 rem) → três colunas:
- * Meta `minmax(0,1.15fr)` — maior fatia horizontal, até 2 linhas;
- * Responsável `minmax(0,1fr)` — avatar de 16 px + nome completo (com menos
- * que isto, "William Nunes Cardoso" quebra
- * em 3 linhas);
- * Progresso `minmax(96px,auto)` — piso fixo (barra + "100%"), nunca
- * espremido nem invadindo a coluna anterior.
+ *     Meta        `minmax(0,1.15fr)` — maior fatia horizontal, até 2 linhas;
+ *     Responsável `minmax(0,1fr)`   — avatar de 16 px + nome completo (com menos
+ *                                     que isto, "William Nunes Cardoso" quebra
+ *                                     em 3 linhas);
+ *     Progresso   `minmax(96px,auto)` — piso fixo (barra + "100%"), nunca
+ *                                     espremido nem invadindo a coluna anterior.
  *
  * A queda de `1.3fr/104px` para `1.05fr/96px` (e o avatar de 20 → 16 px) devolve
  * ~30 px para as duas colunas de texto: é o que mantém nomes e títulos em UMA
  * linha nos 416 px de card da resolução de referência, em vez dos três níveis de
  * quebra que empurravam a altura do card.
  * · Card estreito (< 20 rem, ex.: 224 px em 768 px de viewport) → UMA coluna por
- * registro (nome da meta, depois avatar+nome, depois barra+percentual). Sem
- * isso a célula do responsável colapsava para 1 px e o nome quebrava letra por
- * letra (card de 1500 px de altura).
+ *   registro (nome da meta, depois avatar+nome, depois barra+percentual). Sem
+ *   isso a célula do responsável colapsava para 1 px e o nome quebrava letra por
+ *   letra (card de 1500 px de altura).
  *
  * O `minmax(0,…)` nos `fr` é o que permite ao texto QUEBRAR linha em vez de
  * vazar da célula (sem `min-width:auto` implícito).
@@ -598,6 +627,7 @@ respiro enxuto acima/abaixo.
  */
 const COLUNAS_METAS_TOP5 =
   'grid grid-cols-1 gap-1.5 @min-[20rem]:grid-cols-[minmax(0,1.05fr)_minmax(0,1.1fr)_minmax(96px,auto)] @min-[20rem]:items-center @min-[20rem]:gap-2.5';
+
 /** Card C — cinco metas de maior progresso no ciclo. */
 function CardMetasTop5({
   metas,
@@ -614,6 +644,7 @@ function CardMetasTop5({
     .slice()
     .sort((a, b) => progressoMeta(b) - progressoMeta(a))
     .slice(0, 5);
+
   return (
     <MotionCard {...entradaCard(indice)} className="flex h-full flex-col border-border/30">
       <CabecalhoCard
@@ -646,12 +677,12 @@ function CardMetasTop5({
                 return (
                   <div key={meta.id} className={cn(COLUNAS_METAS_TOP5, 'min-h-[27px]')}>
                     {/* Meta: nome COMPLETO — `break-words` em vez de `truncate`:
-uma linha quando couber, duas quando o título for longo e a
-altura da linha cresce naturalmente. `leading-[1.15]` é o
-que mantém a linha de duas linhas em 26 px. */}
+                        uma linha quando couber, duas quando o título for longo e a
+                        altura da linha cresce naturalmente. `leading-[1.15]` é o
+                        que mantém a linha de duas linhas em 26 px. */}
                     <span className="break-words text-[11px] font-medium leading-[1.15]">{meta.titulo}</span>
                     {/* Responsável: avatar circular preservado (16 px) + nome
-completo ao lado, centralizados verticalmente na célula. */}
+                        completo ao lado, centralizados verticalmente na célula. */}
                     <span className="flex min-w-0 items-center gap-1">
                       <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[9px] font-medium text-primary">
                         {iniciais(responsavel)}
@@ -661,9 +692,9 @@ completo ao lado, centralizados verticalmente na célula. */}
                       </span>
                     </span>
                     {/* Progresso: SEM largura fixa própria — a coluna reserva o piso
-de 96px no `minmax()` e o `w-full` cresce a partir dele, de
-modo que barra e percentual ficam alinhados entre os registros
-e o percentual nunca é cortado. */}
+                        de 96px no `minmax()` e o `w-full` cresce a partir dele, de
+                        modo que barra e percentual ficam alinhados entre os registros
+                        e o percentual nunca é cortado. */}
                     <span className="flex w-full items-center gap-1.5">
                       <BarraProgresso
                         percentual={pct}
@@ -691,6 +722,7 @@ e o percentual nunca é cortado. */}
     </MotionCard>
   );
 }
+
 interface AnaliticosDesempenhoProps {
   feedbacks: any[];
   metas: any[];
@@ -698,6 +730,7 @@ interface AnaliticosDesempenhoProps {
   /** Índice inicial da cascata (2 na aba Ciclos: depois de Ciclo Ativo e Alertas). */
   indiceBase?: number;
 }
+
 export function AnaliticosDesempenho({ feedbacks, metas, onNavigate, indiceBase = 0 }: AnaliticosDesempenhoProps) {
   return (
     <EntradaPresenca>

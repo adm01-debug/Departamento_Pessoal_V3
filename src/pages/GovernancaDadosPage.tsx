@@ -45,8 +45,10 @@ import {
   type TitularDados,
 } from '@/schemas/governancaDados';
 import { toast } from 'sonner';
+
 const TODOS = '__todos__';
 const SEM_BASE_LEGAL = '__sem_base__';
+
 const SENSIBILIDADE_LABEL: Record<SensibilidadePii, string> = {
   publico: 'Público',
   interno: 'Interno',
@@ -54,6 +56,7 @@ const SENSIBILIDADE_LABEL: Record<SensibilidadePii, string> = {
   sensivel: 'Sensível',
   critico: 'Crítico',
 };
+
 const BASE_LEGAL_LABEL: Record<BaseLegalLgpd, string> = {
   consentimento: 'Consentimento',
   cumprimento_obrigacao_legal: 'Obrigação legal',
@@ -64,12 +67,14 @@ const BASE_LEGAL_LABEL: Record<BaseLegalLgpd, string> = {
   legitimo_interesse: 'Legítimo interesse',
   protecao_credito: 'Proteção ao crédito',
 };
+
 const TITULAR_LABEL: Record<TitularDados, string> = {
   colaborador: 'Colaborador',
   candidato: 'Candidato',
   dependente: 'Dependente',
   terceiro: 'Terceiro',
 };
+
 function variantePorSensibilidade(
   sensibilidade: SensibilidadePii
 ): 'default' | 'secondary' | 'destructive' | 'outline' {
@@ -78,10 +83,12 @@ function variantePorSensibilidade(
   if (sensibilidade === 'confidencial') return 'secondary';
   return 'outline';
 }
+
 function rotuloBaseLegal(baseLegal: string): string {
   if (!baseLegal) return 'Não declarada';
   return BASE_LEGAL_LABEL[baseLegal as BaseLegalLgpd] ?? baseLegal;
 }
+
 interface FormCatalogo {
   table_name: string;
   column_name: string;
@@ -96,6 +103,7 @@ interface FormCatalogo {
   notes: string;
   justificativa: string;
 }
+
 const FORM_VAZIO: FormCatalogo = {
   table_name: '',
   column_name: '',
@@ -110,6 +118,7 @@ const FORM_VAZIO: FormCatalogo = {
   notes: '',
   justificativa: '',
 };
+
 function formDaEntrada(entrada: EntradaCatalogoComEstado): FormCatalogo {
   return {
     table_name: entrada.table_name,
@@ -128,6 +137,7 @@ function formDaEntrada(entrada: EntradaCatalogoComEstado): FormCatalogo {
     justificativa: '',
   };
 }
+
 const CONFIG_VAZIA = {
   table_name: '',
   audit_reads: false,
@@ -136,6 +146,7 @@ const CONFIG_VAZIA = {
   enabled: true,
   notes: '',
 };
+
 export default function GovernancaDadosPage() {
   const idTabela = useId();
   const idColuna = useId();
@@ -150,22 +161,28 @@ export default function GovernancaDadosPage() {
   const idBusca = useId();
   const idNovaTabela = useId();
   const idNotaPolitica = useId();
+
   const catalogo = useDataCatalog();
   const auditoria = useAuditConfig();
+
   const [busca, setBusca] = useState('');
   const [filtroSensibilidade, setFiltroSensibilidade] = useState<string>(TODOS);
   const [filtroTabela, setFiltroTabela] = useState<string>(TODOS);
   const [filtroBaseLegal, setFiltroBaseLegal] = useState<string>(TODOS);
+
   const [formAberto, setFormAberto] = useState(false);
   const [editando, setEditando] = useState<EntradaCatalogoComEstado | null>(null);
   const [form, setForm] = useState<FormCatalogo>(FORM_VAZIO);
   const [excluindo, setExcluindo] = useState<EntradaCatalogoComEstado | null>(null);
+
   const [politicaAberta, setPoliticaAberta] = useState(false);
   const [formPolitica, setFormPolitica] = useState(CONFIG_VAZIA);
+
   const tabelasCatalogadas = useMemo(
     () => Array.from(new Set(catalogo.entradas.map((e) => e.table_name))).sort((a, b) => a.localeCompare(b)),
     [catalogo.entradas]
   );
+
   const basesLegaisEmUso = useMemo(
     () =>
       Array.from(new Set(catalogo.entradas.map((e) => e.legal_basis).filter((b) => b.length > 0))).sort((a, b) =>
@@ -173,6 +190,7 @@ export default function GovernancaDadosPage() {
       ),
     [catalogo.entradas]
   );
+
   const entradasFiltradas = useMemo(() => {
     const termo = busca.trim().toLowerCase();
     return catalogo.entradas.filter((e) => {
@@ -190,6 +208,7 @@ export default function GovernancaDadosPage() {
       );
     });
   }, [catalogo.entradas, busca, filtroSensibilidade, filtroTabela, filtroBaseLegal]);
+
   /**
    * Retenção por tabela vem do catálogo: `dp_audit_config` não tem coluna de
    * retenção, e o prazo do dado é o que está declarado em `dp_data_catalog`.
@@ -204,6 +223,7 @@ export default function GovernancaDadosPage() {
     }
     return mapa;
   }, [catalogo.entradas]);
+
   const retencaoDaTabela = (tableName: string): string => {
     const prazos = retencaoPorTabela.get(tableName);
     if (!prazos?.length) return '—';
@@ -211,28 +231,33 @@ export default function GovernancaDadosPage() {
     const maior = Math.max(...prazos);
     return menor === maior ? `${menor}` : `${menor}–${maior}`;
   };
+
   const tabelasSemPolitica = useMemo(() => {
     const configuradas = new Set(auditoria.configs.map((c) => c.table_name));
     return Object.keys(TABLE_COLUMNS)
       .filter((t) => !configuradas.has(t))
       .sort((a, b) => a.localeCompare(b));
   }, [auditoria.configs]);
+
   const limparFiltros = () => {
     setBusca('');
     setFiltroSensibilidade(TODOS);
     setFiltroTabela(TODOS);
     setFiltroBaseLegal(TODOS);
   };
+
   const abrirNovaEntrada = () => {
     setEditando(null);
     setForm(FORM_VAZIO);
     setFormAberto(true);
   };
+
   const abrirEdicao = (entrada: EntradaCatalogoComEstado) => {
     setEditando(entrada);
     setForm(formDaEntrada(entrada));
     setFormAberto(true);
   };
+
   const fecharForm = (aberto: boolean) => {
     setFormAberto(aberto);
     if (!aberto) {
@@ -240,6 +265,7 @@ export default function GovernancaDadosPage() {
       setForm(FORM_VAZIO);
     }
   };
+
   const salvarEntrada = async () => {
     const texto = form.retention_days.trim();
     if (texto !== '' && !Number.isInteger(Number(texto))) {
@@ -278,6 +304,7 @@ export default function GovernancaDadosPage() {
       // A mensagem real já foi para a tela pelo onError da mutation.
     }
   };
+
   const confirmarExclusao = async () => {
     if (!excluindo) return;
     try {
@@ -287,6 +314,7 @@ export default function GovernancaDadosPage() {
       // Bloqueio de regra de negócio e falha de banco já foram informados na tela.
     }
   };
+
   const alternarPolitica = (
     config: ConfigAuditoria,
     campo: 'audit_reads' | 'audit_writes' | 'audit_ddl' | 'enabled',
@@ -302,6 +330,7 @@ export default function GovernancaDadosPage() {
     };
     void auditoria.atualizar({ id: config.id, valores }).catch(() => undefined);
   };
+
   const desativarAuditoriaDaTabela = (tableName: string) => {
     const config = auditoria.configs.find((c) => c.table_name === tableName);
     if (!config) {
@@ -311,6 +340,7 @@ export default function GovernancaDadosPage() {
     alternarPolitica(config, 'enabled', false);
     setExcluindo(null);
   };
+
   const salvarNovaPolitica = async () => {
     try {
       await auditoria.criar({
@@ -327,7 +357,9 @@ export default function GovernancaDadosPage() {
       // Erro já exibido pelo onError da mutation.
     }
   };
+
   const semPermissao = !catalogo.podeEscrever;
+
   return (
     <PageLayout
       title="Governança de dados pessoais"
@@ -343,6 +375,7 @@ export default function GovernancaDadosPage() {
           </CardContent>
         </Card>
       )}
+
       <Tabs defaultValue="catalogo" className="space-y-4">
         <TabsList className="bg-muted/50 p-1">
           <TabsTrigger value="catalogo" className="rounded-lg">
@@ -352,6 +385,7 @@ export default function GovernancaDadosPage() {
             Política de auditoria
           </TabsTrigger>
         </TabsList>
+
         <TabsContent value="catalogo" className="mt-0 space-y-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
@@ -368,6 +402,7 @@ export default function GovernancaDadosPage() {
                   onChange={(e) => setBusca(e.target.value)}
                 />
               </div>
+
               <div className="min-w-[170px]">
                 <Label className="text-xs text-muted-foreground">Sensibilidade</Label>
                 <Select value={filtroSensibilidade} onValueChange={setFiltroSensibilidade}>
@@ -384,6 +419,7 @@ export default function GovernancaDadosPage() {
                   </SelectContent>
                 </Select>
               </div>
+
               <div className="min-w-[180px]">
                 <Label className="text-xs text-muted-foreground">Tabela</Label>
                 <Select value={filtroTabela} onValueChange={setFiltroTabela}>
@@ -400,6 +436,7 @@ export default function GovernancaDadosPage() {
                   </SelectContent>
                 </Select>
               </div>
+
               <div className="min-w-[190px]">
                 <Label className="text-xs text-muted-foreground">Base legal</Label>
                 <Select value={filtroBaseLegal} onValueChange={setFiltroBaseLegal}>
@@ -418,10 +455,12 @@ export default function GovernancaDadosPage() {
                 </Select>
               </div>
             </div>
+
             <Button onClick={abrirNovaEntrada} disabled={semPermissao} className="rounded-xl">
               <Plus className="mr-2 h-4 w-4" aria-hidden="true" /> Nova entrada
             </Button>
           </div>
+
           <Card>
             <CardHeader>
               <CardTitle className="text-base">
@@ -516,6 +555,7 @@ export default function GovernancaDadosPage() {
             </CardContent>
           </Card>
         </TabsContent>
+
         <TabsContent value="auditoria" className="mt-0 space-y-4">
           <div className="flex items-center justify-between">
             <p className="text-sm text-muted-foreground">
@@ -531,6 +571,7 @@ export default function GovernancaDadosPage() {
               <Plus className="mr-2 h-4 w-4" aria-hidden="true" /> Incluir tabela
             </Button>
           </div>
+
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Tabelas auditadas</CardTitle>
@@ -612,6 +653,7 @@ export default function GovernancaDadosPage() {
           </Card>
         </TabsContent>
       </Tabs>
+
       <Dialog open={formAberto} onOpenChange={fecharForm}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
@@ -636,6 +678,7 @@ export default function GovernancaDadosPage() {
                 />
               </div>
             </div>
+
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label htmlFor={idSensibilidade}>Sensibilidade</Label>
@@ -675,6 +718,7 @@ export default function GovernancaDadosPage() {
                 </Select>
               </div>
             </div>
+
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label htmlFor={idFinalidade}>Finalidade (categoria LGPD)</Label>
@@ -703,6 +747,7 @@ export default function GovernancaDadosPage() {
                 </Select>
               </div>
             </div>
+
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label htmlFor={idRetencao}>Retenção (dias)</Label>
@@ -734,6 +779,7 @@ export default function GovernancaDadosPage() {
                 </label>
               </div>
             </div>
+
             {form.mascarada && (
               <div>
                 <Label htmlFor={idMascara}>Regra de máscara</Label>
@@ -745,6 +791,7 @@ export default function GovernancaDadosPage() {
                 />
               </div>
             )}
+
             <div>
               <Label htmlFor={idObservacao}>Observações</Label>
               <Textarea
@@ -753,6 +800,7 @@ export default function GovernancaDadosPage() {
                 onChange={(e) => setForm({ ...form, notes: e.target.value })}
               />
             </div>
+
             {editando && (
               <div>
                 <Label htmlFor={idJustificativa}>Justificativa (obrigatória ao reduzir a retenção)</Label>
@@ -775,6 +823,7 @@ export default function GovernancaDadosPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
       <Dialog open={politicaAberta} onOpenChange={setPoliticaAberta}>
         <DialogContent>
           <DialogHeader>
@@ -852,6 +901,7 @@ export default function GovernancaDadosPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
       <AlertDialog open={!!excluindo} onOpenChange={(aberto) => !aberto && setExcluindo(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>

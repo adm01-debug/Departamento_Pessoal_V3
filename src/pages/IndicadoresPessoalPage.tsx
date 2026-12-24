@@ -34,24 +34,29 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+
 type Janela = '30' | '90' | '180' | '365';
+
 const TOOLTIP_STYLE = {
   backgroundColor: 'hsl(var(--card))',
   border: '1px solid hsl(var(--border))',
   borderRadius: '12px',
 };
+
 function formatarDataIso(iso?: string | null) {
   if (!iso) return null;
   const [ano, mes, dia] = iso.split('-');
   if (!ano || !mes || !dia) return null;
   return `${dia}/${mes}/${ano}`;
 }
+
 function formatarDataHora(valor?: string | null) {
   if (!valor) return null;
   const data = new Date(valor);
   if (Number.isNaN(data.getTime())) return null;
   return data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 }
+
 export default function IndicadoresPessoalPage() {
   const { empresaAtualId } = useEmpresas();
   const [janela, setJanela] = useState<Janela>('90');
@@ -60,19 +65,24 @@ export default function IndicadoresPessoalPage() {
     Number(janela),
     12
   );
+
   const serie = data?.turnover_mensal ?? [];
   const ultimoMes = serie.length > 0 ? serie[serie.length - 1] : undefined;
   const mesAnterior = serie.length > 1 ? serie[serie.length - 2] : undefined;
+
   const variacaoEfetivo =
     ultimoMes && mesAnterior && mesAnterior.efetivo_fim > 0
       ? ((ultimoMes.efetivo_fim - mesAnterior.efetivo_fim) / mesAnterior.efetivo_fim) * 100
       : undefined;
+
   const afastamentos = data?.absenteismo ?? [];
   const ferias = data?.ferias_resumo;
   const departamentos = data?.cadastros_por_departamento ?? [];
   const topFerias = (data?.ferias_saldo ?? []).slice(0, 10);
+
   const totalAfastamentos = afastamentos.reduce((soma, item) => soma + item.total, 0);
   const diasAfastamento = afastamentos.reduce((soma, item) => soma + (item.dias_totais ?? 0), 0);
+
   const afastamentosPorTipo = useMemo(() => {
     const mapa = new Map<string, { tipo: string; total: number; dias: number }>();
     (data?.absenteismo ?? []).forEach((item) => {
@@ -83,12 +93,14 @@ export default function IndicadoresPessoalPage() {
     });
     return Array.from(mapa.values()).sort((a, b) => b.total - a.total);
   }, [data?.absenteismo]);
+
   const maiorDepartamento = departamentos.reduce((maior, item) => Math.max(maior, item.total), 0);
   const ultimaAtualizacao = formatarDataHora(data?.atualizacao?.ultima_execucao);
   /* O carimbo do job diz que ele terminou, não que o dado andou — ver
-`avaliarFrescorIndicadores`. O atraso vem da própria série exibida. */
+     `avaliarFrescorIndicadores`. O atraso vem da própria série exibida. */
   const frescor = useMemo(() => avaliarFrescorIndicadores(data), [data]);
   const dadoAte = formatarDataIso(frescor.dadoMaisRecente);
+
   const kpis = [
     {
       label: 'Efetivo (último mês)',
@@ -131,6 +143,7 @@ export default function IndicadoresPessoalPage() {
       alert: false,
     },
   ];
+
   const semDados =
     !isLoading &&
     !isError &&
@@ -138,6 +151,7 @@ export default function IndicadoresPessoalPage() {
     afastamentos.length === 0 &&
     departamentos.length === 0 &&
     (ferias?.colaboradores ?? 0) === 0;
+
   return (
     <>
       <PageTitle
@@ -184,6 +198,7 @@ export default function IndicadoresPessoalPage() {
             className="mb-6"
           />
         )}
+
         {semDados && (
           <EmptyState
             icon={Activity}
@@ -192,6 +207,7 @@ export default function IndicadoresPessoalPage() {
             className="mb-6"
           />
         )}
+
         {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
           {isLoading
@@ -232,6 +248,7 @@ export default function IndicadoresPessoalPage() {
                 </motion.div>
               ))}
         </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
@@ -278,6 +295,7 @@ export default function IndicadoresPessoalPage() {
               )}
             </CardContent>
           </Card>
+
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Turnover mensal (%)</CardTitle>
@@ -300,6 +318,7 @@ export default function IndicadoresPessoalPage() {
               )}
             </CardContent>
           </Card>
+
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Afastamentos por tipo (12 meses)</CardTitle>
@@ -324,6 +343,7 @@ export default function IndicadoresPessoalPage() {
               )}
             </CardContent>
           </Card>
+
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Cadastros por departamento</CardTitle>
@@ -377,6 +397,7 @@ export default function IndicadoresPessoalPage() {
               )}
             </CardContent>
           </Card>
+
           <Card className="border border-border/30 rounded-2xl lg:col-span-2">
             <CardHeader>
               <CardTitle className="text-sm font-display">Maiores saldos de férias</CardTitle>
@@ -412,6 +433,7 @@ export default function IndicadoresPessoalPage() {
             </CardContent>
           </Card>
         </div>
+
         {frescor.atrasado && (
           <div
             className="mt-4 flex items-start gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3"
@@ -428,6 +450,7 @@ export default function IndicadoresPessoalPage() {
             </p>
           </div>
         )}
+
         <p className="text-[11px] text-muted-foreground mt-4" data-testid="atualizacao">
           {ultimaAtualizacao
             ? `Recálculo automático executado em ${ultimaAtualizacao} · agenda ${data?.atualizacao?.agenda ?? 'diária'}`

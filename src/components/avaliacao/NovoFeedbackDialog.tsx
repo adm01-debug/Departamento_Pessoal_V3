@@ -21,6 +21,7 @@ import {
   cascadeOverlayVariants,
   cascadeShellVariants,
 } from '@/components/ui/cascade-motion';
+
 /**
  * ============================================================================
  * DIÁLOGO "NOVO FEEDBACK" — Gestão de Desempenho.
@@ -38,17 +39,17 @@ import {
  * caixa e véu sem animação). Ela reproduz a estrutura real de
  * `AnimatedCascadeDialog`, com as MESMAS variants de `cascade-motion.ts`:
  *
- * • CAIXA — nasce como um quadrado pequeno e estica em três fases no mesmo
- * timeline (`scaleX/scaleY` 0 → 0,16 → largura → altura), 0,9 s, `easeInOut`,
- * origem `top center`;
- * • VÉU — `bg-black/60 backdrop-blur-sm` com opacidade 0 → 1 em 0,25 s (o
- * escurecimento é gradual e o blur entra JUNTO, nunca depois);
- * • CONTEÚDO — só começa quando a caixa termina de abrir
- * (`delayChildren` = 0,9 s) e entra bloco a bloco (`y: 8 → 0`, 0,35 s);
- * • FECHAMENTO — o inverso: os blocos somem de trás para frente e só então a
- * caixa encolhe (altura primeiro, depois largura), com o véu acompanhando a
- * saída inteira. O conteúdo só é desmontado quando a transição termina
- * (`AnimatePresence` + `forceMount`).
+ *   • CAIXA — nasce como um quadrado pequeno e estica em três fases no mesmo
+ *     timeline (`scaleX/scaleY` 0 → 0,16 → largura → altura), 0,9 s, `easeInOut`,
+ *     origem `top center`;
+ *   • VÉU — `bg-black/60 backdrop-blur-sm` com opacidade 0 → 1 em 0,25 s (o
+ *     escurecimento é gradual e o blur entra JUNTO, nunca depois);
+ *   • CONTEÚDO — só começa quando a caixa termina de abrir
+ *     (`delayChildren` = 0,9 s) e entra bloco a bloco (`y: 8 → 0`, 0,35 s);
+ *   • FECHAMENTO — o inverso: os blocos somem de trás para frente e só então a
+ *     caixa encolhe (altura primeiro, depois largura), com o véu acompanhando a
+ *     saída inteira. O conteúdo só é desmontado quando a transição termina
+ *     (`AnimatePresence` + `forceMount`).
  *
  * O contêiner da cascata usa `display: contents`: ele só propaga as variants e
  * NÃO cria caixa, então os blocos continuam sendo os itens do grid da própria
@@ -58,15 +59,19 @@ import {
  * sendo do Radix (`DialogPrimitive`), como na referência.
  * ============================================================================
  */
+
 const TIPOS: TipoFeedback[] = ['gestor', 'par', 'auto', 'subordinado'];
+
 /**
  * Blocos que cascateiam dentro da caixa — a MESMA contagem da referência
  * (`itens + 1`): cabeçalho, grade de campos, textos e rodapé. Desse número sai
  * o atraso com que a caixa começa a encolher no fechamento.
  */
 const BLOCOS_CASCATA = 4;
+
 /** `false` = gravação falhou: o formulário continua aberto e preenchido. */
 export type ResultadoEnvioFeedback = boolean | void | Promise<boolean | void>;
+
 interface NovoFeedbackDialogProps {
   aberto: boolean;
   onOpenChange: (aberto: boolean) => void;
@@ -88,6 +93,7 @@ interface NovoFeedbackDialogProps {
   onSubmit: (dados: Record<string, unknown>) => ResultadoEnvioFeedback;
   salvando?: boolean;
 }
+
 export function NovoFeedbackDialog({
   aberto,
   onOpenChange,
@@ -116,8 +122,10 @@ export function NovoFeedbackDialog({
   const [pontosFortes, setPontosFortes] = useState(() => String(inicial.pontos_fortes ?? ''));
   const [pontosMelhoria, setPontosMelhoria] = useState(() => String(inicial.pontos_melhoria ?? ''));
   const [comentarios, setComentarios] = useState(() => String(inicial.comentarios ?? ''));
+
   const bloqueioEdicao = emEdicao ? impedimentoEdicaoFeedback(inicial.status) : null;
   const podeSalvar = Boolean(avaliadoId && avaliadorId) && !salvando && !bloqueioEdicao;
+
   const enviar = () => {
     if (!podeSalvar) return;
     const dados = {
@@ -138,9 +146,9 @@ export function NovoFeedbackDialog({
       status: 'pendente',
     };
     /* Item 11 da issue #571: fecha/limpa o formulário SÓ depois da gravação
-confirmada. Em erro de rede/validação o texto digitado permanece na tela
-e o usuário reenvia a mesma tentativa (a chave de idempotência é
-reutilizada pelo pai) — nunca se perde o que foi digitado. */
+       confirmada. Em erro de rede/validação o texto digitado permanece na tela
+       e o usuário reenvia a mesma tentativa (a chave de idempotência é
+       reutilizada pelo pai) — nunca se perde o que foi digitado. */
     const concluir = (resultado: boolean | void) => {
       if (resultado === false) return;
       onOpenChange(false);
@@ -158,10 +166,12 @@ reutilizada pelo pai) — nunca se perde o que foi digitado. */
     }
     concluir(resultado);
   };
+
   // Variants da referência (fonte única): o número de blocos só recalcula o
   // instante em que a caixa começa a encolher no fechamento.
   const shellVariants = cascadeShellVariants(BLOCOS_CASCATA);
   const overlayVariants = cascadeOverlayVariants(BLOCOS_CASCATA);
+
   return (
     <DialogPrimitive.Root open={aberto} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -177,10 +187,11 @@ reutilizada pelo pai) — nunca se perde o que foi digitado. */
                 exit="closed"
               />
             </DialogPrimitive.Overlay>
+
             {/* CAIXA — classes visuais do `DialogContent` do Design System
-(largura, padding, borda, raio, sombra) + a coreografia da
-referência. `transformOrigin: top center` é o que faz o quadrado
-nascer ancorado no topo, como em "Pendências". */}
+                (largura, padding, borda, raio, sombra) + a coreografia da
+                referência. `transformOrigin: top center` é o que faz o quadrado
+                nascer ancorado no topo, como em "Pendências". */}
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg"
@@ -194,9 +205,10 @@ nascer ancorado no topo, como em "Pendências". */}
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>
+
                 {/* CONTÊINER DA CASCATA — `contents` para não criar caixa: os
-blocos continuam sendo os itens do grid da própria caixa,
-então o layout do formulário não muda em nada. */}
+                    blocos continuam sendo os itens do grid da própria caixa,
+                    então o layout do formulário não muda em nada. */}
                 <motion.div
                   className="contents"
                   variants={cascadeContainerVariants}
@@ -225,6 +237,7 @@ então o layout do formulário não muda em nada. */}
                       </DialogDescription>
                     </DialogHeader>
                   </motion.div>
+
                   {/* Grade de campos — item da cascata, com as variants da referência. */}
                   <motion.div variants={cascadeItemVariants} className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1.5">
@@ -244,6 +257,7 @@ então o layout do formulário não muda em nada. */}
                         </SelectContent>
                       </Select>
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="feedback-avaliador" className="text-[11px]">
                         Avaliador
@@ -265,6 +279,7 @@ então o layout do formulário não muda em nada. */}
                         </SelectContent>
                       </Select>
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="feedback-tipo" className="text-[11px]">
                         Tipo
@@ -282,6 +297,7 @@ então o layout do formulário não muda em nada. */}
                         </SelectContent>
                       </Select>
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="feedback-ciclo" className="text-[11px]">
                         Ciclo
@@ -300,6 +316,7 @@ então o layout do formulário não muda em nada. */}
                         </SelectContent>
                       </Select>
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="feedback-nota" className="text-[11px]">
                         Nota (1–5)
@@ -314,6 +331,7 @@ então o layout do formulário não muda em nada. */}
                         className="h-9"
                       />
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="feedback-potencial" className="text-[11px]">
                         Potencial (1–5)
@@ -329,6 +347,7 @@ então o layout do formulário não muda em nada. */}
                       />
                     </div>
                   </motion.div>
+
                   <motion.div variants={cascadeItemVariants} className="space-y-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="feedback-pontos-fortes" className="text-[11px]">
@@ -364,6 +383,7 @@ então o layout do formulário não muda em nada. */}
                       />
                     </div>
                   </motion.div>
+
                   <motion.div variants={cascadeItemVariants}>
                     <DialogFooter>
                       <Button variant="outline" size="sm" className="h-9" onClick={() => onOpenChange(false)}>

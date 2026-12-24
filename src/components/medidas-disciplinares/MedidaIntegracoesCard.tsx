@@ -29,24 +29,29 @@ import {
 } from '@/hooks/useMedidaIntegracoes';
 import type { MedidaDisciplinarComColaborador, MedidaIntegracaoRow } from '@/types/medidasDisciplinares';
 import { formatCurrency } from '@/utils/format';
+
 interface MedidaIntegracoesCardProps {
   medida: MedidaDisciplinarComColaborador;
   /** Mesmo papel que a página já calcula por `get_user_roles`: só RH/admin age. */
   isRHOrAdmin: boolean;
 }
+
 type Estado = 'ok' | 'pendente' | 'erro' | 'ausente';
+
 const VARIANTE: Record<Estado, 'success' | 'warning' | 'destructive' | 'outline'> = {
   ok: 'success',
   pendente: 'warning',
   erro: 'destructive',
   ausente: 'outline',
 };
+
 const ROTULO: Record<Estado, string> = {
   ok: 'Concluído',
   pendente: 'Pendente',
   erro: 'Erro',
   ausente: 'Não gerado',
 };
+
 function data(valor: string | null | undefined): string {
   if (!valor) return '—';
   try {
@@ -55,6 +60,7 @@ function data(valor: string | null | undefined): string {
     return valor;
   }
 }
+
 /** Estado de uma linha de `medidas_disciplinares_integracao`. */
 function estadoDaLinha(linha: MedidaIntegracaoRow | null, erro: MedidaIntegracaoRow | undefined): Estado {
   if (linha?.status === 'aplicado') return 'ok';
@@ -62,12 +68,14 @@ function estadoDaLinha(linha: MedidaIntegracaoRow | null, erro: MedidaIntegracao
   if (linha) return 'pendente';
   return erro ? 'erro' : 'ausente';
 }
+
 /** Estado do evento eSocial a partir do `status` da linha em `esocial_eventos`. */
 function estadoDoEvento(status: string | null | undefined): Estado {
   if (status === 'enviado' || status === 'processado') return 'ok';
   if (status === 'erro' || status === 'rejeitado') return 'erro';
   return status ? 'pendente' : 'ausente';
 }
+
 function Item({
   titulo,
   Icon,
@@ -113,6 +121,7 @@ function Item({
     </div>
   );
 }
+
 /**
  * Bloco "Integrações" da medida disciplinar: o que o banco fez quando a medida
  * passou a `aplicada` — afastamento (ou desligamento), desconto enfileirado em
@@ -129,6 +138,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
   const { evento, isLoading: carregandoEvento, erro: erroEvento } = useMedidaEventoESocial(medida.id, empresaId);
   const enfileirar = useEnfileirarEventoESocial(medida.id, empresaId);
   const integrarFolha = useIntegrarFolhaPonto(medida.id, empresaId);
+
   const integraFolha = TIPOS_COM_INTEGRACAO_FOLHA.includes(medida.tipo);
   const eventoEsperado = tipoEventoESocial(medida.tipo);
   const decisaoESocial = podeEnfileirarESocial({
@@ -137,6 +147,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
     temDesligamento: desligamentoRegistrado(integracoes),
   });
   const decisaoFolha = podeIntegrarFolhaPonto({ medida, isRHOrAdmin });
+
   // Motivos de bloqueio mostrados UMA vez por card: as duas ações compartilham
   // as guardas de status e de teto legal, e repetir a mesma frase em cada bloco
   // só polui. Falta de papel sai daqui: tem aviso próprio no pé do card.
@@ -148,9 +159,11 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
       ].filter((m): m is string => !!m && m !== MOTIVO_SEM_PAPEL_ESOCIAL && m !== MOTIVO_SEM_PAPEL_FOLHA)
     )
   );
+
   const erroAfastamento = integracoes.erros.find((l) => l.tipo_integracao === 'afastamento');
   const erroDesligamento = integracoes.erros.find((l) => l.tipo_integracao === 'desligamento');
   const estadoEvento = estadoDoEvento(evento?.status);
+
   if (!integraFolha && !eventoEsperado) {
     return (
       <Card className="border border-border/30">
@@ -165,12 +178,13 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
       </Card>
     );
   }
+
   const botaoFolha =
     integracoes.erros.length > 0 && isRHOrAdmin ? (
       <Button
         size="sm"
         variant="outline"
-        className="mt-1 rounded-lg text-xs"
+        className="mt-1  rounded-lg text-xs"
         disabled={!decisaoFolha.permitido || integrarFolha.isPending}
         title={decisaoFolha.motivo}
         onClick={() => integrarFolha.mutate()}
@@ -183,6 +197,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
         Reprocessar folha e ponto
       </Button>
     ) : null;
+
   // Reenfileirar fica liberado mesmo com o evento já na fila: a função é
   // idempotente por medida e devolve `reused`, então o clique no máximo
   // reconfirma — e é assim que o usuário vê que nada foi duplicado.
@@ -190,7 +205,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
     <Button
       size="sm"
       variant="outline"
-      className="mt-1 rounded-lg text-xs"
+      className="mt-1  rounded-lg text-xs"
       disabled={!decisaoESocial.permitido || enfileirar.isPending}
       title={decisaoESocial.motivo}
       onClick={() => enfileirar.mutate()}
@@ -205,6 +220,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
       {estadoEvento === 'ausente' ? 'Enfileirar evento eSocial' : 'Reenfileirar evento eSocial'}
     </Button>
   ) : null;
+
   return (
     <Card className="border border-border/30">
       <CardHeader className="pb-3">
@@ -235,6 +251,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
                 <AlertDescription className="text-xs">{erroLeitura}</AlertDescription>
               </Alert>
             )}
+
             {medida.tipo === 'suspensao' && (
               <Item
                 titulo="Afastamento (suspensão)"
@@ -252,6 +269,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
                 acao={botaoFolha}
               />
             )}
+
             {medida.tipo !== 'suspensao' && integraFolha && (
               <Item
                 titulo="Desligamento (justa causa)"
@@ -267,6 +285,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
                 acao={botaoFolha}
               />
             )}
+
             {medida.tipo === 'suspensao' && (
               <Item
                 titulo="Desconto em folha"
@@ -285,6 +304,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
                 ]}
               />
             )}
+
             <Item
               titulo={`Evento eSocial ${eventoEsperado ?? ''}`.trim()}
               Icon={Send}
@@ -306,6 +326,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
               erro={erroEvento ?? mensagemErroEvento(evento?.erros)}
               acao={eventoEsperado ? botaoESocial : null}
             />
+
             {bloqueios.map((motivo) => (
               <Alert
                 key={motivo}
@@ -316,6 +337,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
                 <AlertDescription className="text-xs">{motivo}</AlertDescription>
               </Alert>
             ))}
+
             {!isRHOrAdmin && (
               <p className="text-xs text-muted-foreground">
                 Somente RH ou administrador pode agir nas integrações desta medida.

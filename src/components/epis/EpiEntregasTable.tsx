@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import { Package, RotateCcw } from 'lucide-react';
 import { addMonths, format, parseISO, isBefore } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+
 interface EpiEntregasTableProps {
   data: (Tables<'epis_entregas'> & {
     epi?: {
@@ -20,6 +21,7 @@ interface EpiEntregasTableProps {
   })[];
   onDevolver?: (id: string) => void;
 }
+
 export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
   const formatDate = (d: string) => {
     try {
@@ -28,6 +30,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
       return d;
     }
   };
+
   const getVencimento = (entrega: { epi?: { validade_ca?: string | null; ca_validade?: string | null } | null }) => {
     // O cadastro/edição grava `validade_ca`; `ca_validade` é coluna legada.
     const validade = entrega.epi?.validade_ca ?? entrega.epi?.ca_validade;
@@ -38,6 +41,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
       return null;
     }
   };
+
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-accent via-primary to-accent/50" />
@@ -66,6 +70,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
                   const isVencido = vencimento && isBefore(vencimento, new Date());
                   const isProximo = vencimento && !isVencido && isBefore(vencimento, addMonths(new Date(), 1));
                   const isDevolvido = !!e.data_devolucao;
+
                   return (
                     <motion.tr
                       key={e.id}
@@ -153,6 +158,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
               </TableBody>
             </Table>
           </div>
+
           {/* Mobile */}
           <div className="md:hidden space-y-3 px-4">
             {data.map((e, i) => {

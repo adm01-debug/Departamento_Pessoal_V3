@@ -50,6 +50,7 @@ const statusConfig: Record<string, { color: string; icon: LucideIcon; label: str
   rejeitada: { color: 'bg-destructive/15 text-destructive border-0', icon: XCircle, label: 'Rejeitado' },
   cancelado: { color: 'bg-muted-foreground/15 text-muted-foreground border-0', icon: XCircle, label: 'Cancelado' },
 };
+
 const tipoIcons: Record<string, string> = {
   ferias: '🏖️',
   afastamento: '🏥',
@@ -60,11 +61,13 @@ const tipoIcons: Record<string, string> = {
   ajuste_ponto: '⏰',
   custom: '⚙️',
 };
+
 const ETAPAS_PADRAO = [
   { nivel: 1, nome: 'Gestor Direto', descricao: 'Primeira aprovação pelo gestor imediato', sla_horas: 24 },
   { nivel: 2, nome: 'RH / DP', descricao: 'Validação pelo Departamento Pessoal', sla_horas: 48 },
   { nivel: 3, nome: 'Diretoria / Financeiro', descricao: 'Aprovação final pela diretoria', sla_horas: 72 },
 ];
+
 export default function WorkflowsPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -76,16 +79,19 @@ export default function WorkflowsPage() {
   const logEventos = lerLogExecucao(selectedExec?.log_execucao);
   const [form, setForm] = useState({ nome: '', descricao: '', tipo: 'ferias', etapas: ETAPAS_PADRAO.slice(0, 2) });
   const [numEtapas, setNumEtapas] = useState(2);
+
   const { data: definicoes = [], isLoading: loadDef } = useQuery({
     queryKey: ['workflows_def', empresaAtual?.id],
     queryFn: () => workflowService.listarDefinicoes(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: execucoes = [], isLoading: loadExec } = useQuery({
     queryKey: ['workflows_exec', empresaAtual?.id],
     queryFn: () => workflowService.listarExecucoes(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: async () => {
       const { etapas, ...definicao } = form;
@@ -109,6 +115,7 @@ export default function WorkflowsPage() {
     },
     onError: () => toast.error('Erro ao criar workflow'),
   });
+
   const excluir = useMutation({
     mutationFn: (id: string) => workflowService.excluirDefinicao(id, empresaAtual!.id),
     onSuccess: () => {
@@ -116,6 +123,7 @@ export default function WorkflowsPage() {
       toast.success('Workflow excluído');
     },
   });
+
   const aprovar = useMutation({
     mutationFn: (id: string) =>
       workflowService.atualizarExecucao(
@@ -129,6 +137,7 @@ export default function WorkflowsPage() {
     },
     onError: () => toast.error('Erro ao aprovar'),
   });
+
   const rejeitar = useMutation({
     mutationFn: (id: string) =>
       workflowService.atualizarExecucao(
@@ -142,6 +151,7 @@ export default function WorkflowsPage() {
     },
     onError: () => toast.error('Erro ao rejeitar'),
   });
+
   const stats = {
     total: definicoes.length,
     andamento: execucoes.filter((e) => e.status === 'em_andamento').length,
@@ -149,12 +159,14 @@ export default function WorkflowsPage() {
     pendentes: execucoes.filter((e) => e.status === 'pendente').length,
     rejeitados: execucoes.filter((e) => e.status === 'rejeitada').length,
   };
+
   const slaAtrasados = execucoes.filter((e) => {
     if (e.status !== 'pendente' && e.status !== 'em_andamento') return false;
     const created = new Date(e.created_at);
     const diffHours = (now - created.getTime()) / (1000 * 60 * 60);
     return diffHours > 48;
   }).length;
+
   return (
     <>
       <PageTitle title="Workflows" description="Automação de processos" />
@@ -198,6 +210,7 @@ export default function WorkflowsPage() {
             </motion.div>
           ))}
         </div>
+
         <Tabs defaultValue="definicoes">
           <div className="flex justify-between items-center mb-4">
             <TabsList className="rounded-xl">
@@ -287,6 +300,7 @@ export default function WorkflowsPage() {
                       </SelectContent>
                     </Select>
                   </div>
+
                   {/* Approval chain visualization */}
                   <div className="bg-muted/30 rounded-xl p-3">
                     <Label
@@ -314,6 +328,7 @@ export default function WorkflowsPage() {
                       </div>
                     </div>
                   </div>
+
                   <div>
                     <Label className="font-body" htmlFor={`descri-o-label-${uid}`}>
                       Descrição
@@ -336,6 +351,7 @@ export default function WorkflowsPage() {
               </DialogContent>
             </Dialog>
           </div>
+
           <TabsContent value="definicoes">
             {loadDef ? (
               <div className="flex justify-center p-8">
@@ -385,7 +401,7 @@ export default function WorkflowsPage() {
                           </Badge>
                           <ConfirmDialog
                             trigger={
-                              <Button size="sm" variant="ghost" className="text-destructive text-xs rounded-lg">
+                              <Button size="sm" variant="ghost" className="text-destructive  text-xs rounded-lg">
                                 <Trash2 className="h-3 w-3 mr-1" />
                                 Excluir
                               </Button>
@@ -403,6 +419,7 @@ export default function WorkflowsPage() {
               </div>
             )}
           </TabsContent>
+
           <TabsContent value="execucoes">
             {loadExec ? (
               <div className="flex justify-center p-8">
@@ -438,6 +455,7 @@ export default function WorkflowsPage() {
                         const slaExcedido =
                           (e.status === 'pendente' || e.status === 'em_andamento') && horasDecorridas > 48;
                         const canAct = e.status === 'pendente' || e.status === 'em_andamento';
+
                         return (
                           <TableRow
                             key={e.id}
@@ -527,6 +545,7 @@ export default function WorkflowsPage() {
               </Card>
             )}
           </TabsContent>
+
           <TabsContent value="pipeline">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {[
@@ -637,6 +656,7 @@ export default function WorkflowsPage() {
             />
           </TabsContent>
         </Tabs>
+
         {/* Audit Log Modal */}
         <Dialog open={showLog} onOpenChange={setShowLog}>
           <DialogContent className="max-w-2xl rounded-2xl overflow-hidden p-0 gap-0 border-border/40">
@@ -653,11 +673,13 @@ export default function WorkflowsPage() {
                 </Badge>
               </div>
             </div>
+
             <div className="p-6 space-y-6 max-h-[60vh] overflow-y-auto bg-card">
               <div className="space-y-4">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                   <Zap className="h-3 w-3 text-warning fill-warning" /> Linha do Tempo de Execução
                 </h4>
+
                 <div className="space-y-4 relative before:absolute before:inset-0 before:left-2.5 before:w-0.5 before:bg-muted before:z-0">
                   {logEventos.length === 0 ? (
                     <p className="relative pl-8 z-10 text-xs text-muted-foreground font-body">
@@ -684,6 +706,7 @@ export default function WorkflowsPage() {
                 </div>
               </div>
             </div>
+
             <DialogFooter className="p-6 bg-muted/30 border-t border-border/40">
               <Button variant="outline" className="rounded-xl font-body" onClick={() => setShowLog(false)}>
                 Fechar Rastro

@@ -22,6 +22,7 @@ import { ptBR } from 'date-fns/locale';
 import { useRealTimeSubscription } from '@/hooks/useRealTimeSubscription';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+
 export interface TimelineEvent {
   id: string;
   title: string;
@@ -30,6 +31,7 @@ export interface TimelineEvent {
   type: 'admissao' | 'demissao' | 'ferias' | 'folha' | 'ponto' | 'alerta';
   raw_time?: string;
 }
+
 const eventConfig: Record<string, { icon: LucideIcon; gradient: string }> = {
   admissao: { icon: UserPlus, gradient: 'from-primary to-primary-glow' },
   demissao: { icon: UserMinus, gradient: 'from-destructive to-streak' },
@@ -41,11 +43,13 @@ const eventConfig: Record<string, { icon: LucideIcon; gradient: string }> = {
   geofencing: { icon: MapPin, gradient: 'from-warning to-warning/70' },
   timezone: { icon: Globe, gradient: 'from-info to-info/70' },
 };
+
 interface EventTimelineProps {
   events?: TimelineEvent[];
   className?: string;
   empresaId?: string;
 }
+
 export const EventTimeline = memo(function EventTimeline({
   events: initialEvents,
   className,
@@ -53,6 +57,7 @@ export const EventTimeline = memo(function EventTimeline({
 }: EventTimelineProps) {
   const [filterType, setFilterType] = useState('all');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+
   const {
     data: dbEvents,
     isLoading,
@@ -73,7 +78,9 @@ export const EventTimeline = memo(function EventTimeline({
           .order('timestamp', { ascending: false })
           .limit(10),
       ]);
+
       if (complianceResponse.error) throw complianceResponse.error;
+
       const auditEvents = auditLogs.map((log) => ({
         id: log.id,
         title: `${(log.tabela || 'evento').replace(/^./, (value) => value.toUpperCase())}: ${log.acao || 'EVENTO'}`,
@@ -89,6 +96,7 @@ export const EventTimeline = memo(function EventTimeline({
                 ? 'admissao'
                 : 'alerta',
       }));
+
       const complianceEvents = (complianceResponse.data || []).map((log) => ({
         id: log.id,
         title: `Alerta Portaria 671: ${log.tipo_alerta.toUpperCase()}`,
@@ -98,21 +106,26 @@ export const EventTimeline = memo(function EventTimeline({
         type:
           log.tipo_alerta === 'geofencing' ? 'geofencing' : log.tipo_alerta === 'timezone' ? 'timezone' : 'compliance',
       }));
+
       return [...auditEvents, ...complianceEvents].sort(
         (a, b) => new Date(b.raw_time ?? 0).getTime() - new Date(a.raw_time ?? 0).getTime()
       );
     },
   });
+
   useRealTimeSubscription('conformidade_ponto_logs', ['audit-timeline', empresaId], empresaId);
+
   const displayEvents = useMemo(() => {
     const list = dbEvents || initialEvents || [];
     const filtered = filterType === 'all' ? [...list] : list.filter((e) => e.type === filterType);
+
     return filtered.sort((a, b) => {
       const timeA = a.raw_time ? new Date(a.raw_time).getTime() : 0;
       const timeB = b.raw_time ? new Date(b.raw_time).getTime() : 0;
       return sortOrder === 'desc' ? timeB - timeA : timeA - timeB;
     });
   }, [dbEvents, initialEvents, filterType, sortOrder]);
+
   if (isLoading) {
     return (
       <div className="space-y-4 py-4">
@@ -130,6 +143,7 @@ export const EventTimeline = memo(function EventTimeline({
       </div>
     );
   }
+
   if (error) {
     return (
       <div role="alert" className="flex flex-col items-center justify-center gap-3 py-8 text-center">
@@ -141,6 +155,7 @@ export const EventTimeline = memo(function EventTimeline({
       </div>
     );
   }
+
   if (displayEvents.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-8 text-center">
@@ -151,6 +166,7 @@ export const EventTimeline = memo(function EventTimeline({
       </div>
     );
   }
+
   return (
     <div className={cn('space-y-4', className)}>
       <div className="flex items-center justify-between gap-2 px-1">
@@ -176,12 +192,14 @@ export const EventTimeline = memo(function EventTimeline({
           <ArrowUpDown className="h-3 w-3" />
         </Button>
       </div>
+
       <div className="space-y-0 relative">
         <AnimatePresence mode="popLayout">
           {displayEvents.map((event, i) => {
             const config = eventConfig[event.type] || eventConfig.alerta;
             const Icon = config.icon;
             const isLast = i === displayEvents.length - 1;
+
             return (
               <motion.div
                 key={event.id}
@@ -199,6 +217,7 @@ export const EventTimeline = memo(function EventTimeline({
                   </div>
                   {!isLast && <div className="w-px flex-1 bg-border/40 my-1" />}
                 </div>
+
                 {/* Content */}
                 <div className={cn('pb-4 min-w-0', isLast && 'pb-0')}>
                   <p className="text-body font-body font-medium truncate leading-tight">{event.title}</p>

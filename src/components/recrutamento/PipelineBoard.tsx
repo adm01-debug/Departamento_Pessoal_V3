@@ -222,7 +222,13 @@ export function PipelineBoard({
           novamente.
         </p>
         {onTentarNovamente ? (
-          <Button type="button" variant="outline" onClick={onTentarNovamente} size="sm">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={onTentarNovamente}
+            className="mt-3 h-8 rounded-lg text-[11px]"
+          >
             Tentar novamente
           </Button>
         ) : null}

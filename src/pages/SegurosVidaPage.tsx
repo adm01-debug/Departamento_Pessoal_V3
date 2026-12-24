@@ -33,21 +33,25 @@ import { toast } from 'sonner';
 import { Pencil, Plus, ShieldCheck, Trash2, Users, UserPlus } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
+
 // ========== Beneficiários de um Seguro ==========
 function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
+
   const qc = useQueryClient();
   const pii = usePiiMask();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ nome: '', cpf: '', parentesco: '', percentual: '' });
+
   const { data: beneficiarios = [], isLoading } = useQuery({
     queryKey: ['beneficiarios-seguro', seguroId],
     queryFn: () => beneficiariosSeguroService.listar(seguroId),
     enabled: !!seguroId,
   });
+
   const criar = useMutation({
     mutationFn: () =>
       beneficiariosSeguroService.criar({
@@ -66,7 +70,9 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
     },
     onError: () => toast.error('Erro ao incluir'),
   });
+
   const ativos = beneficiarios.filter((b) => b.status !== 'inativo');
+
   return (
     <>
       <PageTitle title="Seguros de Vida" description="Gestão de seguros de vida" />
@@ -149,6 +155,7 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
     </>
   );
 }
+
 export default function SegurosVidaPage() {
   const idCampo5 = useId();
   const idCampo6 = useId();
@@ -163,6 +170,7 @@ export default function SegurosVidaPage() {
   const idCampo15 = useId();
   const idCampo16 = useId();
   const idCampo17 = useId();
+
   const { empresaAtual } = useEmpresas();
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
@@ -170,6 +178,7 @@ export default function SegurosVidaPage() {
   const [tab, setTab] = useState('seguros');
   const [excluirAlvo, setExcluirAlvo] = useState<{ id: string; seguradora: string | null } | null>(null);
   const [expandedSeguro, setExpandedSeguro] = useState<string | null>(null);
+
   // === Seguros ===
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
@@ -182,6 +191,7 @@ export default function SegurosVidaPage() {
     data_fim: '',
   };
   const [form, setForm] = useState(formVazio);
+
   const onOpenChangeSeguro = (v: boolean) => {
     setOpen(v);
     if (!v) {
@@ -189,6 +199,7 @@ export default function SegurosVidaPage() {
       setForm(formVazio);
     }
   };
+
   const { data, isLoading } = useQuery({
     queryKey: ['seguros-vida', empresaAtual?.id],
     queryFn: async () => {
@@ -200,6 +211,7 @@ export default function SegurosVidaPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const { error } = await supabase.from('seguros_vida').insert(
@@ -226,6 +238,7 @@ export default function SegurosVidaPage() {
     },
     onError: (e: unknown) => toast.error(safeErrorMessage(e, 'Erro ao cadastrar seguro')),
   });
+
   const atualizar = useMutation({
     mutationFn: async ({ id, d }: { id: string; d: typeof form }) => {
       const { data: rows, error } = await supabase
@@ -258,6 +271,7 @@ export default function SegurosVidaPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar seguro')),
   });
+
   const abrirEdicao = (r: {
     id: string;
     seguradora: string | null;
@@ -278,6 +292,7 @@ export default function SegurosVidaPage() {
     });
     setOpen(true);
   };
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('seguros_vida').delete().eq('id', id).eq('empresa_id', empresaAtual!.id);
@@ -292,6 +307,7 @@ export default function SegurosVidaPage() {
     },
     onError: (e: unknown) => toast.error(safeErrorMessage(e, 'Erro ao excluir seguro')),
   });
+
   // === Sinistros ===
   const [openSin, setOpenSin] = useState(false);
   const [sinForm, setSinForm] = useState({
@@ -301,6 +317,7 @@ export default function SegurosVidaPage() {
     data_sinistro: '',
     descricao: '',
   });
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-seguro', empresaAtual?.id],
     queryFn: async () => {
@@ -320,6 +337,7 @@ export default function SegurosVidaPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: sinistros = [], isLoading: loadSin } = useQuery({
     queryKey: ['sinistros-seguro', empresaAtual?.id],
     queryFn: async () => {
@@ -332,6 +350,7 @@ export default function SegurosVidaPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criarSinistro = useMutation({
     mutationFn: async (d: typeof sinForm) => {
       const { error } = await supabase.from('sinistros_seguro').insert(
@@ -358,14 +377,17 @@ export default function SegurosVidaPage() {
     },
     onError: () => toast.error('Erro ao registrar sinistro'),
   });
+
   // === Colaboradores Vinculados ===
   const [openVinc, setOpenVinc] = useState(false);
   const [vincForm, setVincForm] = useState({ seguro_vida_id: '', colaborador_id: '' });
+
   const { data: vinculados = [], isLoading: loadVinc } = useQuery({
     queryKey: ['seguros-colaboradores', empresaAtual?.id],
     queryFn: () => segurosColaboradoresService.listar(),
     enabled: !!empresaAtual?.id,
   });
+
   const vincular = useMutation({
     mutationFn: () =>
       segurosColaboradoresService.vincular({
@@ -380,6 +402,7 @@ export default function SegurosVidaPage() {
     },
     onError: () => toast.error('Erro ao vincular'),
   });
+
   const desvincular = useMutation({
     mutationFn: ({ id, seguroVidaId }: { id: string; seguroVidaId: string }) =>
       segurosColaboradoresService.desvincular(seguroVidaId, id),
@@ -388,7 +411,9 @@ export default function SegurosVidaPage() {
       toast.success('Desvinculado');
     },
   });
+
   const fmt = (v: number | null) => (v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '-');
+
   return (
     <PageLayout
       title="Seguros de Vida"
@@ -401,6 +426,7 @@ export default function SegurosVidaPage() {
           <TabsTrigger value="colaboradores">Colaboradores</TabsTrigger>
           <TabsTrigger value="sinistros">Sinistros</TabsTrigger>
         </TabsList>
+
         {/* ========= ABA APÓLICES ========= */}
         <TabsContent value="seguros">
           <div className="flex justify-end mb-4">
@@ -584,6 +610,7 @@ export default function SegurosVidaPage() {
             </CardContent>
           </Card>
         </TabsContent>
+
         {/* ========= ABA COLABORADORES ========= */}
         <TabsContent value="colaboradores">
           <div className="flex justify-end mb-4">
@@ -694,6 +721,7 @@ export default function SegurosVidaPage() {
             </CardContent>
           </Card>
         </TabsContent>
+
         {/* ========= ABA SINISTROS ========= */}
         <TabsContent value="sinistros">
           <div className="flex justify-end mb-4">
@@ -845,6 +873,7 @@ export default function SegurosVidaPage() {
           </Card>
         </TabsContent>
       </Tabs>
+
       <AlertDialog open={!!excluirAlvo} onOpenChange={(v) => !v && !excluir.isPending && setExcluirAlvo(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>

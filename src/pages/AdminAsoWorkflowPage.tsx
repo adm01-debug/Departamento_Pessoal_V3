@@ -17,7 +17,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { FileCheck, Clock, ShieldCheck, XCircle, Inbox, Archive, Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+
 type StatusAso = 'rascunho' | 'emitido_clinica' | 'recebido_rh' | 'validado' | 'arquivado' | 'cancelado';
+
 interface AsoRow {
   id: string;
   colaborador_id: string;
@@ -36,6 +38,7 @@ interface AsoRow {
   colaboradores?: { nome_completo: string } | null;
   clinicas_partners?: { razao_social: string } | null;
 }
+
 const STATUS_META: Record<
   StatusAso,
   { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline'; icon: typeof FileCheck }
@@ -47,6 +50,7 @@ const STATUS_META: Record<
   arquivado: { label: 'Arquivado', variant: 'outline', icon: Archive },
   cancelado: { label: 'Cancelado', variant: 'destructive', icon: XCircle },
 };
+
 const NEXT_STATUS: Record<StatusAso, StatusAso[]> = {
   rascunho: ['emitido_clinica', 'cancelado'],
   emitido_clinica: ['recebido_rh', 'cancelado'],
@@ -55,11 +59,13 @@ const NEXT_STATUS: Record<StatusAso, StatusAso[]> = {
   arquivado: [],
   cancelado: [],
 };
+
 export default function AdminAsoWorkflowPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
+
   const { empresaAtual } = useEmpresas();
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -68,7 +74,9 @@ export default function AdminAsoWorkflowPage() {
   const [motivoCancelamento, setMotivoCancelamento] = useState('');
   const [restricoesEdit, setRestricoesEdit] = useState('');
   const [restricaoDataFim, setRestricaoDataFim] = useState('');
+
   const empresaId = empresaAtual?.id;
+
   const { data: asos, isLoading } = useQuery({
     queryKey: ['aso-workflow', empresaId, filtroStatus],
     enabled: !!empresaId,
@@ -87,6 +95,7 @@ export default function AdminAsoWorkflowPage() {
       return (data as unknown as AsoRow[]) ?? [];
     },
   });
+
   const kpis = useMemo(() => {
     const list = asos ?? [];
     return {
@@ -96,6 +105,7 @@ export default function AdminAsoWorkflowPage() {
       validados: list.filter((a) => a.status === 'validado').length,
     };
   }, [asos]);
+
   const transitionMut = useMutation({
     mutationFn: async ({ aso, next }: { aso: AsoRow; next: StatusAso }) => {
       const patch: Partial<{
@@ -141,12 +151,14 @@ export default function AdminAsoWorkflowPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Falha ao atualizar ASO.')),
   });
+
   const openDetail = (aso: AsoRow) => {
     setSelected(aso);
     setRestricoesEdit(aso.restricoes_descricao ?? '');
     setRestricaoDataFim(aso.restricao_data_fim ?? '');
     setMotivoCancelamento('');
   };
+
   return (
     <div className="container mx-auto p-6 space-y-6">
       <header className="flex items-start justify-between">
@@ -157,6 +169,7 @@ export default function AdminAsoWorkflowPage() {
           </p>
         </div>
       </header>
+
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
@@ -200,6 +213,7 @@ export default function AdminAsoWorkflowPage() {
           </CardContent>
         </Card>
       </div>
+
       <Card>
         <CardHeader className="flex-row items-center justify-between space-y-0">
           <CardTitle>ASOs</CardTitle>
@@ -276,6 +290,7 @@ export default function AdminAsoWorkflowPage() {
           )}
         </CardContent>
       </Card>
+
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
@@ -315,6 +330,7 @@ export default function AdminAsoWorkflowPage() {
                   <div id={`cl-nica-label-${uid}`}>{selected.clinicas_partners?.razao_social ?? '—'}</div>
                 </div>
               </div>
+
               {selected.resultado === 'apto_com_restricoes' && (
                 <div className="space-y-3 border rounded-lg p-3 bg-muted/30">
                   <div>
@@ -337,6 +353,7 @@ export default function AdminAsoWorkflowPage() {
                   </div>
                 </div>
               )}
+
               {NEXT_STATUS[selected.status].includes('cancelado') && (
                 <div>
                   <Label htmlFor={idCampo3}>Motivo (obrigatório para cancelar)</Label>
@@ -348,6 +365,7 @@ export default function AdminAsoWorkflowPage() {
                   />
                 </div>
               )}
+
               <div className="flex flex-wrap gap-2">
                 {NEXT_STATUS[selected.status].map((next) => {
                   const meta = STATUS_META[next];

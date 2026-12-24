@@ -1,19 +1,24 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Eraser, Check } from 'lucide-react';
+
 interface SignaturePadProps {
   onSave: (base64: string) => void;
   onClear?: () => void;
 }
+
 export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [isEmpty, setIsEmpty] = useState(true);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
     // Set canvas size for better resolution on mobile
     const rect = canvas.getBoundingClientRect();
     canvas.width = rect.width * 2;
@@ -23,11 +28,13 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#000000';
   }, []);
+
   const startDrawing = (e: React.MouseEvent | React.TouchEvent) => {
     setIsDrawing(true);
     setIsEmpty(false);
     draw(e);
   };
+
   const stopDrawing = () => {
     setIsDrawing(false);
     const canvas = canvasRef.current;
@@ -35,13 +42,16 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
       onSave(canvas.toDataURL());
     }
   };
+
   const draw = (e: React.MouseEvent | React.TouchEvent) => {
     if (!isDrawing) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
+
     const rect = canvas.getBoundingClientRect();
     let x, y;
+
     if ('touches' in e) {
       x = e.touches[0].clientX - rect.left;
       y = e.touches[0].clientY - rect.top;
@@ -49,11 +59,13 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
       x = (e as React.MouseEvent).clientX - rect.left;
       y = (e as React.MouseEvent).clientY - rect.top;
     }
+
     ctx.lineTo(x, y);
     ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(x, y);
   };
+
   const clear = () => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
@@ -64,6 +76,7 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
       onClear?.();
     }
   };
+
   return (
     <div className="space-y-4">
       <div className="relative border-2 border-dashed border-muted-foreground/30 rounded-2xl bg-white overflow-hidden touch-none h-48 md:h-64">

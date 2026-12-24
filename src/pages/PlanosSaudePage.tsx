@@ -22,21 +22,25 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Heart, Shield, Trash2, Users, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+
 // ========== Beneficiários de um Plano ==========
 function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
+
   const qc = useQueryClient();
   const pii = usePiiMask();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ nome: '', cpf: '', parentesco: '', tipo: 'dependente' });
+
   const { data: beneficiarios = [], isLoading } = useQuery({
     queryKey: ['beneficiarios-plano', planoId],
     queryFn: () => beneficiariosPlanoService.listar(planoId),
     enabled: !!planoId,
   });
+
   const criar = useMutation({
     mutationFn: () =>
       beneficiariosPlanoService.criar({
@@ -53,6 +57,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
     },
     onError: () => toast.error('Erro ao incluir beneficiário'),
   });
+
   const excluir = useMutation({
     mutationFn: (id: string) => beneficiariosPlanoService.excluir(planoId, id),
     onSuccess: () => {
@@ -60,7 +65,9 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
       toast.success('Beneficiário excluído do plano');
     },
   });
+
   const ativos = beneficiarios.filter((b) => b.status !== 'excluido');
+
   return (
     <>
       <PageTitle title="Planos de Saúde" description="Gestão de planos de saúde" />
@@ -158,6 +165,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
     </>
   );
 }
+
 export default function PlanosSaudePage() {
   const idCampo5 = useId();
   const idCampo6 = useId();
@@ -170,6 +178,7 @@ export default function PlanosSaudePage() {
   const idCampo13 = useId();
   const idCampo14 = useId();
   const idCampo15 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [openPlano, setOpenPlano] = useState(false);
@@ -191,6 +200,7 @@ export default function PlanosSaudePage() {
     apolice_numero: '',
     data_vencimento_apolice: '',
   });
+
   const { data: planos = [], isLoading: l1 } = useQuery({
     queryKey: ['planos-saude', empresaAtual?.id],
     queryFn: async () => {
@@ -202,6 +212,7 @@ export default function PlanosSaudePage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: seguros = [], isLoading: l2 } = useQuery({
     queryKey: ['seguros-vida', empresaAtual?.id],
     queryFn: async () => {
@@ -213,6 +224,7 @@ export default function PlanosSaudePage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criarPlano = useMutation({
     mutationFn: async (d: typeof formPlano) => {
       const { data, error } = await supabase
@@ -245,6 +257,7 @@ export default function PlanosSaudePage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar plano de saúde.')),
   });
+
   const atualizarPlano = useMutation({
     mutationFn: async ({ id, d }: { id: string; d: typeof formPlano }) => {
       const { error } = await supabase
@@ -276,6 +289,7 @@ export default function PlanosSaudePage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar plano de saúde.')),
   });
+
   const excluirPlano = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('planos_saude').delete().eq('id', id).eq('empresa_id', empresaAtual!.id);
@@ -287,6 +301,7 @@ export default function PlanosSaudePage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir plano de saúde.')),
   });
+
   const novoPlanoForm = () => ({
     operadora: '',
     tipo: 'saude',
@@ -295,6 +310,7 @@ export default function PlanosSaudePage() {
     ans_registro: '',
     numero_carteirinha: '',
   });
+
   const abrirEdicaoPlano = (p: (typeof planos)[number]) => {
     setEditingPlanoId(p.id);
     setFormPlano({
@@ -307,6 +323,7 @@ export default function PlanosSaudePage() {
     });
     setOpenPlano(true);
   };
+
   const criarSeguro = useMutation({
     mutationFn: async (d: typeof formSeguro) => {
       const { data, error } = await supabase
@@ -337,6 +354,7 @@ export default function PlanosSaudePage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar plano de saúde.')),
   });
+
   const isLoading = l1 || l2;
   if (isLoading)
     return (
@@ -344,6 +362,7 @@ export default function PlanosSaudePage() {
         <Spinner />
       </PageLayout>
     );
+
   return (
     <PageLayout title="Planos de Saúde e Seguros" description="Gerencie planos de saúde e seguros de vida">
       <Tabs defaultValue="planos">
@@ -357,6 +376,7 @@ export default function PlanosSaudePage() {
             Seguros de Vida ({seguros.length})
           </TabsTrigger>
         </TabsList>
+
         <TabsContent value="planos">
           <Card>
             <CardContent className="pt-6">
@@ -550,6 +570,7 @@ export default function PlanosSaudePage() {
             </CardContent>
           </Card>
         </TabsContent>
+
         <TabsContent value="seguros">
           <Card>
             <CardContent className="pt-6">

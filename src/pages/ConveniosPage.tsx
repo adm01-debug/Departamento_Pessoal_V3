@@ -33,6 +33,7 @@ import { Plus, Handshake, Trash2, Pencil } from 'lucide-react';
 import { ConsignadosPanel } from '@/components/convenios/ConsignadosPanel';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
+
 export default function ConveniosPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -40,17 +41,20 @@ export default function ConveniosPage() {
   const idCampo4 = useId();
   const idCampo5 = useId();
   const idCampo6 = useId();
+
   const { empresaAtual } = useEmpresas();
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
   const qc = useQueryClient();
   const [tab, setTab] = useState('convenios');
+
   // === Convênios ===
   const [open, setOpen] = useState(false);
   const formVazio = { nome: '', tipo: '', limite_global: '', ativo: true };
   const [form, setForm] = useState(formVazio);
   const [editId, setEditId] = useState<string | null>(null);
   const [excluirAlvo, setExcluirAlvo] = useState<{ id: string; nome: string } | null>(null);
+
   const onOpenChange = (v: boolean) => {
     setOpen(v);
     if (!v) {
@@ -58,6 +62,7 @@ export default function ConveniosPage() {
       setForm(formVazio);
     }
   };
+
   const { data, isLoading } = useQuery({
     queryKey: ['convenios', empresaAtual?.id],
     queryFn: async () => {
@@ -69,6 +74,7 @@ export default function ConveniosPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const { error } = await supabase.from('convenios').insert(
@@ -91,6 +97,7 @@ export default function ConveniosPage() {
       toast.success('Convênio criado');
     },
   });
+
   const editar = useMutation({
     mutationFn: async ({ id, d }: { id: string; d: typeof form }) => {
       const { data, error } = await supabase
@@ -121,6 +128,7 @@ export default function ConveniosPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar convênio')),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { data, error } = await supabase
@@ -138,9 +146,11 @@ export default function ConveniosPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao excluir convênio')),
   });
+
   // === Convênios ↔ Colaboradores ===
   const [openVinc, setOpenVinc] = useState(false);
   const [vincForm, setVincForm] = useState({ convenio_id: '', colaborador_id: '', limite_individual: '' });
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-conv', empresaAtual?.id],
     queryFn: async () => {
@@ -161,6 +171,7 @@ export default function ConveniosPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: vinculos = [], isLoading: loadVinc } = useQuery({
     queryKey: ['convenios-colaboradores', empresaAtual?.id],
     queryFn: async () => {
@@ -173,6 +184,7 @@ export default function ConveniosPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criarVinculo = useMutation({
     mutationFn: async (d: typeof vincForm) => {
       const { error } = await supabase.from('convenios_colaboradores').insert(
@@ -197,6 +209,7 @@ export default function ConveniosPage() {
     },
     onError: () => toast.error('Erro ao vincular'),
   });
+
   const excluirVinculo = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('convenios_colaboradores').delete().eq('id', id);
@@ -207,7 +220,9 @@ export default function ConveniosPage() {
       toast.success('Vínculo removido');
     },
   });
+
   const fmt = (v: number | null) => (v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '-');
+
   return (
     <>
       <PageTitle title="Convênios" description="Gestão de convênios" />
@@ -222,6 +237,7 @@ export default function ConveniosPage() {
             <TabsTrigger value="colaboradores">Colaboradores Vinculados</TabsTrigger>
             <TabsTrigger value="consignados">Consignados</TabsTrigger>
           </TabsList>
+
           <TabsContent value="convenios">
             <div className="flex justify-end mb-4">
               <Dialog open={open} onOpenChange={onOpenChange}>
@@ -363,6 +379,7 @@ export default function ConveniosPage() {
               </CardContent>
             </Card>
           </TabsContent>
+
           <TabsContent value="colaboradores">
             <div className="flex justify-end mb-4">
               <Dialog open={openVinc} onOpenChange={setOpenVinc}>
@@ -492,6 +509,7 @@ export default function ConveniosPage() {
               </CardContent>
             </Card>
           </TabsContent>
+
           <TabsContent value="consignados">
             {empresaAtual ? (
               <ConsignadosPanel empresaId={empresaAtual.id} podeGerir={podeGerir} />

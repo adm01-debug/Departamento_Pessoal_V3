@@ -13,10 +13,10 @@
  * enquanto isso, nada fictício é exibido.
  *
  * QUATRO ESTADOS, distinguidos com honestidade:
- * A) carregando → esqueleto da grade (nunca "nenhum kit");
- * B) erro de leitura → estado de ERRO explícito + "Tentar novamente";
- * C) não há kits → "nenhum perfil cadastrado";
- * D) há kits → grade + filtros.
+ *   A) carregando        → esqueleto da grade (nunca "nenhum kit");
+ *   B) erro de leitura   → estado de ERRO explícito + "Tentar novamente";
+ *   C) não há kits       → "nenhum perfil cadastrado";
+ *   D) há kits           → grade + filtros.
  * O serviço LANÇA em falha de query/permissão justamente para `isError` chegar
  * aqui e o RH não ler "nenhum kit cadastrado" quando o problema é de leitura.
  */
@@ -50,10 +50,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { cn } from '@/lib/utils';
 import type { KitOnboarding } from '@/services/onboardingJornadaService';
+
 /** Mesmo teto de stagger das demais grades do produto. */
 const MAX_STAGGER_INDEX = 5;
+
 /** Cards do esqueleto de carregamento (uma linha da grade em desktop). */
 const CARTOES_ESQUELETO = 3;
+
 /**
  * SLOTS DA CASCATA DE ENTRADA — a animação é a MESMA dos KPI Cards do Dashboard
  * Executivo (`cardVariants`, importado de `dashboard/MetricCard.tsx`): fade +
@@ -77,6 +80,7 @@ const SLOT = {
   /** Grade de cards — cada card continua a fila a partir daqui. */
   cartoes: 3,
 } as const;
+
 /** Ordenações — todas derivadas de campos REAIS do perfil de kit. */
 const ORDENS_KITS = [
   { value: 'recentes', label: 'Mais recentes' },
@@ -85,8 +89,10 @@ const ORDENS_KITS = [
   { value: 'mais_itens', label: 'Mais itens' },
   { value: 'menos_itens', label: 'Menos itens' },
 ] as const;
+
 type OrdemKit = (typeof ORDENS_KITS)[number]['value'];
 type StatusKit = 'todos' | 'ativos' | 'inativos';
+
 interface GestaoKitsProps {
   kits: KitOnboarding[];
   /** Erro de leitura dos kits (`useKits().isError`) — distinto de "lista vazia". */
@@ -108,10 +114,13 @@ interface GestaoKitsProps {
    */
   revealOffset?: number;
 }
+
 /** Valor do item "todos" nos selects (mesma convenção do resto do produto). */
 const TODOS_DEPARTAMENTOS = 'todos';
+
 /** Perfil ativo a menos que explicitamente inativo (convenção do serviço). */
 const estaAtivo = (kit: KitOnboarding) => kit.ativo !== false;
+
 /**
  * ÍCONE + COR DO KIT — marcadores **visuais**, não dados.
  *
@@ -131,6 +140,7 @@ const estaAtivo = (kit: KitOnboarding) => kit.ativo !== false;
  * tema conhecido, o tom é `primary`.
  */
 type TomChip = 'primary' | 'info' | 'success' | 'warning' | 'violeta' | 'magenta';
+
 const CHIP_POR_TOM: Record<TomChip, string> = {
   primary: 'bg-primary/15 text-primary ring-primary/25',
   info: 'bg-info/15 text-info ring-info/25',
@@ -139,6 +149,7 @@ const CHIP_POR_TOM: Record<TomChip, string> = {
   violeta: 'bg-[hsl(var(--chart-4)/0.15)] text-[hsl(var(--chart-4))] ring-[hsl(var(--chart-4)/0.25)]',
   magenta: 'bg-[hsl(var(--chart-5)/0.15)] text-[hsl(var(--chart-5))] ring-[hsl(var(--chart-5)/0.25)]',
 };
+
 const ICONES_POR_NOME: { termos: string[]; Icone: LucideIcon; tom: TomChip }[] = [
   { termos: ['desenvolv', 'developer', 'engenharia', 'software', 'ti', 'tecnolog'], Icone: Code, tom: 'violeta' },
   { termos: ['marketing', 'comercial', 'vendas', 'growth'], Icone: Megaphone, tom: 'warning' },
@@ -147,6 +158,7 @@ const ICONES_POR_NOME: { termos: string[]; Icone: LucideIcon; tom: TomChip }[] =
   { termos: ['design', 'criativ', 'produto'], Icone: Palette, tom: 'magenta' },
   { termos: ['suporte', 'atendimento', 'logistica', 'operacoes'], Icone: Headphones, tom: 'primary' },
 ];
+
 /** Segunda tentativa: o que os ITENS reais do kit sugerem (ex.: notebooks). */
 const ICONES_POR_ITEM: { termos: string[]; Icone: LucideIcon; tom: TomChip }[] = [
   { termos: ['notebook', 'laptop', 'macbook', 'computador', 'desktop', 'ramal'], Icone: Laptop, tom: 'info' },
@@ -154,6 +166,7 @@ const ICONES_POR_ITEM: { termos: string[]; Icone: LucideIcon; tom: TomChip }[] =
   { termos: ['headset', 'fone', 'auricular'], Icone: Headphones, tom: 'primary' },
   { termos: ['camera', 'webcam'], Icone: Camera, tom: 'magenta' },
 ];
+
 /**
  * Casa o termo por PALAVRA (prefixo), não por substring solta — senão "ti"
  * (de TI) casaria dentro de "marketing" e o ícone sairia errado.
@@ -162,6 +175,7 @@ function contemTermo(texto: string, termos: string[]): boolean {
   const palavras = texto.toLowerCase().split(/[^0-9a-z\u00e0-\u00ff]+/);
   return termos.some((termo) => palavras.some((palavra) => palavra.startsWith(termo)));
 }
+
 /**
  * Tema do kit: ícone + tom do chip (ver `ICONES_POR_NOME`). Nunca lança;
  * `Package`/`primary` é o fallback.
@@ -172,6 +186,7 @@ function temaDoKit(kit: KitOnboarding): { Icone: LucideIcon; tom: TomChip } {
   const porItem = ICONES_POR_ITEM.find(({ termos }) => kit.itens.some((item) => contemTermo(item, termos)));
   return porItem ?? { Icone: Package, tom: 'primary' };
 }
+
 /**
  * Glifo do kit — componente PURO de apresentação que recebe o ícone por prop
  * (mesma convenção de `FilterChip`/`SectionHeader`/`EmptyState`: o componente
@@ -180,6 +195,7 @@ function temaDoKit(kit: KitOnboarding): { Icone: LucideIcon; tom: TomChip } {
 function IconeDoKit({ icone: Icone, className }: { icone: LucideIcon; className?: string }) {
   return <Icone className={className} aria-hidden="true" />;
 }
+
 /**
  * Departamento REAL do kit — `onboarding_kits` não tem coluna de departamento,
  * então usa-se a MESMA inferência pelo nome que o filtro da grade já aplica
@@ -190,12 +206,14 @@ function departamentoDoKit(nome: string, departamentos: readonly string[]): stri
   const alvo = nome.toLowerCase();
   return departamentos.find((opcao) => opcao.length > 0 && alvo.includes(opcao.toLowerCase())) ?? null;
 }
+
 /** Data REAL de criação do perfil (`created_at`), quando o banco devolver uma. */
 function dataDeCriacao(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const data = new Date(iso);
   return Number.isNaN(data.getTime()) ? null : `Criado em ${data.toLocaleDateString('pt-BR')}`;
 }
+
 export function GestaoKits({
   kits,
   isError,
@@ -209,6 +227,7 @@ export function GestaoKits({
   const [departamento, setDepartamento] = useState(TODOS_DEPARTAMENTOS);
   const [status, setStatus] = useState<StatusKit>('todos');
   const [ordem, setOrdem] = useState<OrdemKit>('recentes');
+
   const kitsFiltrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
     const filtrados = kits.filter((kit) => {
@@ -239,8 +258,10 @@ export function GestaoKits({
       }
     });
   }, [kits, busca, departamento, status, ordem]);
+
   const ativos = useMemo(() => kits.filter(estaAtivo).length, [kits]);
   const totalItens = useMemo(() => kits.reduce((soma, kit) => soma + kit.itens.length, 0), [kits]);
+
   // ── ESTADO A: leitura em andamento ≠ "nenhum kit" ─────────────────────────
   if (isLoading) {
     return (
@@ -264,6 +285,7 @@ export function GestaoKits({
       </AnimatePresence>
     );
   }
+
   // ── ESTADO B: erro de leitura ≠ "nenhum kit" ──────────────────────────────
   if (isError) {
     return (
@@ -296,6 +318,7 @@ export function GestaoKits({
       </AnimatePresence>
     );
   }
+
   // ── ESTADO C: nenhum perfil cadastrado ────────────────────────────────────
   if (kits.length === 0) {
     return (
@@ -310,12 +333,13 @@ export function GestaoKits({
       </AnimatePresence>
     );
   }
+
   // ── ESTADO D: busca/filtros + resumo + grade ──────────────────────────────
   return (
     <AnimatePresence>
       <div className="space-y-4">
         {/* FILTROS — diretamente na página, SEM card. Em desktop os QUATRO controles
-ficam na MESMA linha, com a BUSCA ocupando a maior largura. */}
+          ficam na MESMA linha, com a BUSCA ocupando a maior largura. */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <motion.div
             custom={revealOffset + SLOT.filtros}
@@ -333,6 +357,7 @@ ficam na MESMA linha, com a BUSCA ocupando a maior largura. */}
               className="h-10 rounded-xl border-border/40 bg-background/70 pl-9 text-sm"
             />
           </motion.div>
+
           <motion.div
             custom={revealOffset + SLOT.filtros}
             variants={cardVariants}
@@ -357,6 +382,7 @@ ficam na MESMA linha, com a BUSCA ocupando a maior largura. */}
               </SelectContent>
             </Select>
           </motion.div>
+
           <motion.div
             custom={revealOffset + SLOT.filtros}
             variants={cardVariants}
@@ -378,6 +404,7 @@ ficam na MESMA linha, com a BUSCA ocupando a maior largura. */}
               </SelectContent>
             </Select>
           </motion.div>
+
           <motion.div
             custom={revealOffset + SLOT.filtros}
             variants={cardVariants}
@@ -403,6 +430,7 @@ ficam na MESMA linha, com a BUSCA ocupando a maior largura. */}
             </Select>
           </motion.div>
         </div>
+
         {/* ESTATÍSTICAS — contagens REAIS, na própria página (sem card). */}
         <motion.div
           custom={revealOffset + SLOT.resumo}
@@ -425,6 +453,7 @@ ficam na MESMA linha, com a BUSCA ocupando a maior largura. */}
             {totalItens} {totalItens === 1 ? 'item' : 'itens'} no total
           </span>
         </motion.div>
+
         {kitsFiltrados.length === 0 ? (
           <motion.div
             custom={revealOffset + SLOT.estadoVazio}
@@ -458,17 +487,18 @@ ficam na MESMA linha, com a BUSCA ocupando a maior largura. */}
     </AnimatePresence>
   );
 }
+
 /**
  * Card individual de um perfil de kit.
  *
  * ESTRUTURA (fiel à referência de redesign):
  *
- * CARD (flex-col, h-full)
- * ├── CARD-CONTENT → padding 16px
- * │ ├── KIT-HEADER → ícone do kit + nome · subtítulo, status à direita
- * │ ├── KIT-ITEM-COUNT → "5 itens" (ÚNICA aparição da contagem)
- * │ └── ITEMS-LIST → itens reais em DUAS colunas
- * └── CARD-FOOTER → divisória + "Gerenciar kit →"
+ *   CARD (flex-col, h-full)
+ *   ├── CARD-CONTENT            → padding 16px
+ *   │   ├── KIT-HEADER          → ícone do kit + nome · subtítulo, status à direita
+ *   │   ├── KIT-ITEM-COUNT      → "5 itens" (ÚNICA aparição da contagem)
+ *   │   └── ITEMS-LIST          → itens reais em DUAS colunas
+ *   └── CARD-FOOTER             → divisória + "Gerenciar kit →"
  *
  * DADOS: só o que existe de verdade. O subtítulo usa o departamento REAL
  * inferido pelo nome (mesma regra do filtro) ou, na falta dele, a data real de
@@ -492,20 +522,21 @@ function KitOnboardingCard({
   // Subtítulo: SOMENTE dado real (departamento inferido pelo nome ou data de
   // criação). Sem dado real disponível, a linha não é renderizada.
   const subtitulo = departamentoDoKit(kit.nome, departamentos) ?? dataDeCriacao(kit.created_at);
+
   return (
     <Card className="flex h-full flex-col overflow-hidden rounded-2xl border-border/40 bg-card/50 transition-colors hover:border-border/70">
       {/* CARD-CONTENT — uma coluna: não há imagem do kit (sem coluna no banco),
-então a informação real ocupa a largura inteira do card. */}
+          então a informação real ocupa a largura inteira do card. */}
       <div className="p-4">
         {/* KIT-INFO — ícone + nome/subtítulo e status no topo; contagem e lista. */}
         <div className="flex min-w-0 flex-col">
           {/* KIT-HEADER — ícone (esquerda) · nome na FRENTE do ícone · status no
-CANTO SUPERIOR DIREITO. O selo fica EXATAMENTE onde estava (topo-
-direita): `float-right` preserva a posição, mas — ao contrário de um
-item flex que espremeria a linha inteira — só "encurta" a PRIMEIRA
-linha do nome. Se o nome for longo, ele quebra na fronteira da
-palavra e a linha SEGUINTE usa a largura TOTAL da coluna: nunca corta
-a palavra ao meio e nunca passa por baixo do selo. */}
+              CANTO SUPERIOR DIREITO. O selo fica EXATAMENTE onde estava (topo-
+              direita): `float-right` preserva a posição, mas — ao contrário de um
+              item flex que espremeria a linha inteira — só "encurta" a PRIMEIRA
+              linha do nome. Se o nome for longo, ele quebra na fronteira da
+              palavra e a linha SEGUINTE usa a largura TOTAL da coluna: nunca corta
+              a palavra ao meio e nunca passa por baixo do selo. */}
           <div className="flex items-start gap-2.5">
             <span
               className={cn(
@@ -532,14 +563,16 @@ a palavra ao meio e nunca passa por baixo do selo. */}
               )}
             </div>
           </div>
+
           {/* KIT-ITEM-COUNT — quantidade REAL de itens (ÚNICA aparição no card). */}
           <p className="mt-3 inline-flex items-center gap-1.5 text-[12px] text-muted-foreground">
             <Package className="h-3.5 w-3.5 shrink-0" />
             {totalItens} {totalItens === 1 ? 'item' : 'itens'}
           </p>
+
           {/* ITEMS-LIST — itens REAIS em DUAS colunas: sem teto artificial de
-itens e sem "+N mais…" (só o texto individual é que trunca, se
-realmente não couber). */}
+              itens e sem "+N mais…" (só o texto individual é que trunca, se
+              realmente não couber). */}
           {totalItens > 0 ? (
             <ul className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1">
               {kit.itens.map((item) => (
@@ -557,9 +590,10 @@ realmente não couber). */}
           )}
         </div>
       </div>
+
       {/* CARD-FOOTER — divisória fina + ação principal ("Gerenciar kit →").
-É a ÚNICA ação do card; o antigo menu ⋮ foi removido por duplicar
-exatamente esta mesma edição. */}
+          É a ÚNICA ação do card; o antigo menu ⋮ foi removido por duplicar
+          exatamente esta mesma edição. */}
       <div className="mt-auto flex items-center justify-end border-t border-border/40 px-3 py-3">
         <Button
           variant="default"

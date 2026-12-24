@@ -29,6 +29,7 @@ import {
   type CursoCatalogo,
   type ParticipacaoCurso,
 } from './treinamentosDerivacoes';
+
 /**
  * ============================================================================
  * CARD DO CURSO — Catálogo de Treinamentos.
@@ -39,11 +40,11 @@ import {
  *
  * HONESTIDADE DOS DADOS
  * - `catalogo_cursos` NÃO tem coluna de imagem/capa. O curso só usa `<img>`
- * quando a fonte fornecer `imagem_url` de verdade; caso contrário o
- * placeholder usa a família cromática + ícone da categoria (`TreinamentoBadges`),
- * sem URL externa e sem fingir ser uma capa oficial.
+ *   quando a fonte fornecer `imagem_url` de verdade; caso contrário o
+ *   placeholder usa a família cromática + ícone da categoria (`TreinamentoBadges`),
+ *   sem URL externa e sem fingir ser uma capa oficial.
  * - Inscritos vêm de `inscricoes_cursos` (ou do mock visual). Sem inscrição, o
- * grupo é omitido — nenhum avatar, nome ou número é inventado.
+ *   grupo é omitido — nenhum avatar, nome ou número é inventado.
  * - Sem descrição, o card mantém o mesmo alinhamento vertical dos demais.
  *
  * MOVIMENTO: o card NÃO anima por conta própria. A cascata é aplicada pelo
@@ -51,6 +52,7 @@ import {
  * Hub de Premiações) no item do grid — evitando animação duplicada nos filhos.
  * ============================================================================
  */
+
 const ICONE_MODALIDADE: Record<string, LucideIcon> = {
   online: Monitor,
   presencial: MapPin,
@@ -60,7 +62,9 @@ const ICONE_MODALIDADE: Record<string, LucideIcon> = {
   remoto: Monitor,
   semipresencial: Laptop,
 };
+
 const AVATARES_VISIVEIS = 3;
+
 function BadgeObrigatoriedade({ obrigatorio, className }: { obrigatorio: boolean; className?: string }) {
   return (
     <span
@@ -77,6 +81,7 @@ function BadgeObrigatoriedade({ obrigatorio, className }: { obrigatorio: boolean
     </span>
   );
 }
+
 /**
  * Capa do curso — delegada ao `TrainingCover` (camada única de imagens do Hub).
  * Mantém o mesmo enquadramento quadrado do card e o mesmo fallback por
@@ -93,10 +98,12 @@ function CursoCapa({ curso }: { curso: CursoCatalogo }) {
     />
   );
 }
+
 function CursoParticipantes({ participacao, className }: { participacao: ParticipacaoCurso; className?: string }) {
   const visiveis = participacao.colaboradores.slice(0, AVATARES_VISIVEIS);
   const excedente = Math.max(0, participacao.inscritos - visiveis.length);
   const rotulo = `${participacao.inscritos} ${participacao.inscritos === 1 ? 'inscrito' : 'inscritos'}`;
+
   return (
     <div className={cn('flex flex-col items-end gap-1', className)} title={rotulo}>
       <div className="flex items-center">
@@ -121,6 +128,7 @@ function CursoParticipantes({ participacao, className }: { participacao: Partici
     </div>
   );
 }
+
 /**
  * Metadado da ficha do curso: label discreto + valor com ícone real do sistema.
  * Não é KPI Card: sem fundo próprio, sem destaque numérico.
@@ -156,6 +164,7 @@ function Metadado({
     </div>
   );
 }
+
 /**
  * Visualização do curso — ficha compacta de consulta.
  *
@@ -180,11 +189,13 @@ function CursoDetalhesDialog({
   const estilo = estiloCategoriaTreinamento(curso.categoria);
   const IconeCurso = estilo.icone;
   const descricao = curso.descricao?.trim();
+
   const inscritos = participacao?.inscritos ?? 0;
   const colaboradores = participacao?.colaboradores ?? [];
   const visiveis = colaboradores.slice(0, AVATARES_VISIVEIS);
   const obrigatorio = curso.obrigatorio === true;
   const rotuloParticipantes = `${inscritos} ${inscritos === 1 ? 'participante vinculado' : 'participantes vinculados'}`;
+
   return (
     <TreinamentosCascadeDialog
       open={aberto}
@@ -225,6 +236,7 @@ function CursoDetalhesDialog({
           </DialogHeader>
         </div>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="flex flex-wrap items-center gap-2">
           <TreinamentoCategoriaBadge
@@ -242,6 +254,7 @@ function CursoDetalhesDialog({
           />
         </div>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="h-px bg-gradient-to-r from-transparent via-border/70 to-transparent" />
         <dl className="mt-3.5 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
@@ -271,6 +284,7 @@ function CursoDetalhesDialog({
           />
         </dl>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="h-px bg-gradient-to-r from-transparent via-border/70 to-transparent" />
         <div className="mt-3.5 rounded-xl border border-border/60 bg-[linear-gradient(135deg,hsl(var(--info)/0.07),hsl(var(--background))_52%,hsl(var(--success)/0.055))] px-3 py-3 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.05)]">
@@ -288,6 +302,7 @@ function CursoDetalhesDialog({
               </span>
             )}
           </div>
+
           {inscritos > 0 ? (
             <div className="mt-2 flex items-center gap-2.5">
               {visiveis.length > 0 && (
@@ -313,18 +328,21 @@ function CursoDetalhesDialog({
     </TreinamentosCascadeDialog>
   );
 }
+
 export interface TreinamentoCursoCardProps {
   curso: CursoCatalogo;
   participacao?: ParticipacaoCurso;
   onEditar: () => void;
   onExcluir: (curso: CursoCatalogo) => void;
 }
+
 export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir }: TreinamentoCursoCardProps) {
   const [detalhes, setDetalhes] = useState(false);
   const IconeModalidade = ICONE_MODALIDADE[chaveModalidade(curso.modalidade)] ?? Monitor;
   const modalidade = rotuloModalidade(curso.modalidade);
   const carga = formatarCargaHoraria(curso.carga_horaria);
   const obrigatorio = curso.obrigatorio === true;
+
   return (
     <div className="@container h-full">
       <article
@@ -335,6 +353,7 @@ export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir 
         <div className="h-[92px] w-[92px] shrink-0 overflow-hidden rounded-[9px] @[420px]:h-[104px] @[420px]:w-[104px] @[560px]:h-[112px] @[560px]:w-[112px]">
           <CursoCapa curso={curso} />
         </div>
+
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 py-0.5">
           <div className="flex min-w-0 items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
@@ -355,6 +374,7 @@ export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir 
                 </p>
               ) : null}
             </div>
+
             <div className="flex shrink-0 flex-col items-end gap-1 @[430px]:flex-row @[430px]:items-start">
               {participacao && participacao.inscritos > 0 && (
                 <CursoParticipantes participacao={participacao} className="hidden @[430px]:flex" />
@@ -367,6 +387,7 @@ export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir 
               )}
             </div>
           </div>
+
           <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-muted-foreground">
               <span className="inline-flex items-center gap-1.5" title={`Modalidade: ${modalidade}`}>
@@ -379,6 +400,7 @@ export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir 
               </span>
               <BadgeObrigatoriedade obrigatorio={obrigatorio} />
             </div>
+
             <Button
               type="button"
               variant="outline"
@@ -393,6 +415,7 @@ export function TreinamentoCursoCard({ curso, participacao, onEditar, onExcluir 
           </div>
         </div>
       </article>
+
       <CursoDetalhesDialog curso={curso} participacao={participacao} aberto={detalhes} onOpenChange={setDetalhes} />
     </div>
   );

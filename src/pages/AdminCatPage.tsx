@@ -18,10 +18,13 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { AlertTriangle, FileText, Plus, Send, ShieldAlert, Clock, Skull, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { catParaForm, opcaoValida, podeEditarCat, prazoLimiteCat, vazioParaNull } from './adminCatEdicao';
+
 const CAT_FORM_COLUMNS =
   'colaborador_id,data_acidente,hora_acidente,tipo_acidente,tipo_cat,cid_principal,parte_corpo_atingida,agente_causador,local_acidente,tipo_local,situacao_geradora,minutos_trabalhados_antes,houve_afastamento,dias_afastamento_estimado,houve_obito,houve_internacao,ultimo_dia_trabalhado,observacoes';
+
 // Input numérico limpo ('') vira null: z.coerce mandaria 0 e o UPDATE gravaria 0 no lugar de vazio.
 const numeroOpcional = z.preprocess((v) => (v === '' ? null : v), z.coerce.number().min(0).nullable().optional());
+
 const catSchema = z.object({
   colaborador_id: z.string().uuid('Colaborador obrigatório'),
   data_acidente: z.string().min(1, 'Data obrigatória'),
@@ -42,8 +45,11 @@ const catSchema = z.object({
   ultimo_dia_trabalhado: z.string().optional(),
   observacoes: z.string().optional(),
 });
+
 type CatForm = z.infer<typeof catSchema>;
+
 const CAMPOS_DATA_HORA_OPCIONAIS = ['hora_acidente', 'ultimo_dia_trabalhado'] as const;
+
 type CatRow = {
   id: string;
   numero_cat: string | null;
@@ -59,6 +65,7 @@ type CatRow = {
   protocolo_esocial: string | null;
   colaborador_id: string | null;
 };
+
 export default function AdminCatPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -75,10 +82,12 @@ export default function AdminCatPage() {
   const idCampo14 = useId();
   const idCampo15 = useId();
   const idCampo12 = useId();
+
   const { empresaAtual } = useEmpresas();
   const [open, setOpen] = useState(false);
   // CAT em correção (antes da transmissão); null = registrando nova.
   const [editingId, setEditingId] = useState<string | null>(null);
+
   const form = useForm<CatForm>({
     resolver: zodResolver(catSchema) as unknown as Resolver<CatForm>,
     defaultValues: {
@@ -89,12 +98,15 @@ export default function AdminCatPage() {
       houve_internacao: false,
     } as Partial<CatForm>,
   });
+
   // Selects controlados: exibem os valores carregados ao corrigir uma CAT.
   const [colaboradorSel, tipoCatSel, tipoAcidenteSel, tipoLocalSel] = useWatch({
     control: form.control,
     name: ['colaborador_id', 'tipo_cat', 'tipo_acidente', 'tipo_local'],
   });
+
   const empresaId = empresaAtual?.id;
+
   // Data fetching via React Query: cache por empresa (multi-tenant), sem efeitos manuais.
   const catsQuery = useQuery({
     queryKey: ['sst-cat', empresaId],
@@ -125,6 +137,7 @@ export default function AdminCatPage() {
       };
     },
   });
+
   const EMPTY_CATS: CatRow[] = useMemo(() => [], []);
   const EMPTY_COLS: { id: string; nome: string }[] = useMemo(() => [], []);
   const EMPTY_DASH: Record<string, unknown> = useMemo(() => ({}), []);
@@ -132,9 +145,11 @@ export default function AdminCatPage() {
   const colaboradores = catsQuery.data?.colaboradores ?? EMPTY_COLS;
   const dashboard = catsQuery.data?.dashboard ?? EMPTY_DASH;
   const loading = catsQuery.isPending && !!empresaId;
+
   const carregar = () => {
     void catsQuery.refetch();
   };
+
   const onSubmit = async (values: CatForm) => {
     if (!empresaId) return;
     try {
@@ -184,6 +199,7 @@ export default function AdminCatPage() {
       toast.error(safeErrorMessage(e, 'Erro ao salvar CAT.'));
     }
   };
+
   const abrirEdicao = async (id: string) => {
     if (!empresaId) return;
     try {
@@ -209,6 +225,7 @@ export default function AdminCatPage() {
       toast.error(safeErrorMessage(e, 'Erro ao carregar CAT para edição.'));
     }
   };
+
   const onOpenChange = (v: boolean) => {
     setOpen(v);
     // Ao fechar uma correção, o formulário volta ao estado de "Nova CAT".
@@ -217,7 +234,9 @@ export default function AdminCatPage() {
       form.reset();
     }
   };
+
   const nomeColab = useMemo(() => new Map(colaboradores.map((c) => [c.id, c.nome])), [colaboradores]);
+
   const kpi = (label: string, value: unknown, Icon: typeof AlertTriangle, tone: string) => (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
@@ -229,6 +248,7 @@ export default function AdminCatPage() {
       </CardContent>
     </Card>
   );
+
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
@@ -390,6 +410,7 @@ export default function AdminCatPage() {
           </DialogContent>
         </Dialog>
       </div>
+
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {kpi('Total', dashboard.total_cats, FileText, 'text-primary')}
         {kpi('Pendentes envio', dashboard.pendentes_envio, Clock, 'text-warning')}
@@ -398,6 +419,7 @@ export default function AdminCatPage() {
         {kpi('Com afastamento', dashboard.com_afastamento, FileText, 'text-muted-foreground')}
         {kpi('Óbitos (ano)', dashboard.obitos_ano, Skull, 'text-destructive')}
       </div>
+
       <Card>
         <CardHeader>
           <CardTitle>CATs registradas</CardTitle>

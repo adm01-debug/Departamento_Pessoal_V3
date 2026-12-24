@@ -58,7 +58,13 @@ export function SearchInput({
         <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 animate-spin text-muted-foreground" />
       ) : (
         value && (
-          <Button variant="ghost" size="sm" onClick={clear} aria-label="Limpar pesquisa">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="absolute right-1 top-1/2 -translate-y-1/2  w-7"
+            onClick={clear}
+            aria-label="Limpar pesquisa"
+          >
             <X className="h-4 w-4" />
           </Button>
         )

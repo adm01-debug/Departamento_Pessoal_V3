@@ -39,8 +39,10 @@ import {
   rotuloDataCurta,
   type PontoGeografico,
 } from '@/utils/pontoGeofencing';
+
 /** Filtro de situação da janela "todos os registros". */
 type FiltroSituacao = 'todas' | 'dentro' | 'fora';
+
 export interface PontoGeoRegistrosProps {
   pontos: PontoGeografico[];
   /** Rótulo do período selecionado ("Últimos 7 dias", "Hoje"…). */
@@ -53,6 +55,7 @@ export interface PontoGeoRegistrosProps {
   limite?: number;
   className?: string;
 }
+
 /** Célula de colaborador: iniciais + nome + data, como no card de batidas. */
 function ColaboradorRegistro({ ponto }: { ponto: PontoGeografico }) {
   return (
@@ -75,6 +78,7 @@ function ColaboradorRegistro({ ponto }: { ponto: PontoGeografico }) {
     </span>
   );
 }
+
 /** Badge de situação — as cores semânticas do sistema. */
 function SituacaoRegistro({ dentro }: { dentro: boolean }) {
   return (
@@ -88,6 +92,7 @@ function SituacaoRegistro({ dentro }: { dentro: boolean }) {
     </Badge>
   );
 }
+
 export function PontoGeoRegistros({
   pontos,
   rotuloPeriodo,
@@ -99,6 +104,7 @@ export function PontoGeoRegistros({
   const [aberto, setAberto] = useState(false);
   const [filtro, setFiltro] = useState<FiltroSituacao>('todas');
   const gatilhoRef = useRef<HTMLButtonElement | null>(null);
+
   const todos = useMemo(() => registrosRecentes(pontos), [pontos]);
   const recentes = useMemo(() => todos.slice(0, Math.max(0, limite)), [todos, limite]);
   const dentro = todos.filter((ponto) => ponto.dentroRaio).length;
@@ -110,7 +116,9 @@ export function PontoGeoRegistros({
         : todos.filter((ponto) => (filtro === 'dentro' ? ponto.dentroRaio : !ponto.dentroRaio)),
     [todos, filtro]
   );
+
   const variantes = reduzido ? linhaTabelaVariantsReduzido : linhaTabelaVariants;
+
   return (
     <Card className={cn('flex flex-col overflow-hidden rounded-2xl border border-border/40 shadow-xs', className)}>
       <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-border/40 bg-muted/30 px-4 py-2.5">
@@ -130,6 +138,7 @@ export function PontoGeoRegistros({
           <ArrowRight className="h-3 w-3" />
         </Button>
       </CardHeader>
+
       <CardContent className="min-h-0 flex-1 p-0">
         {recentes.length === 0 ? (
           <div className="flex h-full min-h-[120px] items-center justify-center px-4">
@@ -186,6 +195,7 @@ export function PontoGeoRegistros({
           </Table>
         )}
       </CardContent>
+
       <CascadeDialogFrame
         open={aberto}
         onOpenChange={setAberto}
@@ -207,6 +217,7 @@ export function PontoGeoRegistros({
             </DialogDescription>
           </DialogHeader>
         </motion.div>
+
         <motion.div variants={cascadeItemVariants} className="flex flex-wrap items-center gap-1.5">
           <FilterChip
             variante="compacto"
@@ -237,6 +248,7 @@ export function PontoGeoRegistros({
             onClick={() => setFiltro('fora')}
           />
         </motion.div>
+
         <motion.div
           variants={cascadeItemVariants}
           className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-border/50"

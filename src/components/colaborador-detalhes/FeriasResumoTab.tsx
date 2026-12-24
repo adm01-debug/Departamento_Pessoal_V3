@@ -38,6 +38,7 @@ import { todayLocalISO, formatDateLocalISO } from '@/utils/dateLocal';
 import { cn } from '@/lib/utils';
 import { rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
 import { FalhaConsulta } from './FalhaConsulta';
+
 const STATUS_LABEL: Record<string, string> = {
   pendente: 'Pendente',
   aprovada: 'Aprovada',
@@ -62,6 +63,7 @@ const PERIODO_STATUS_LABEL: Record<string, string> = {
   pago: 'Pago',
 };
 const isLicenca = (tipo: string) => tipo.startsWith('licenca_');
+
 const MES_ABREV = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const MES_NOME = [
   'Janeiro',
@@ -78,6 +80,7 @@ const MES_NOME = [
   'Dezembro',
 ];
 const DIA_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
 function parseLocalDate(iso?: string | null): Date | null {
   if (!iso) return null;
   const [y, m, d] = iso.split('-').map(Number);
@@ -102,6 +105,7 @@ function toneParaStatusFerias(status: string): 'success' | 'info' | 'warning' | 
   if (status === 'aprovada' || status === 'em_gozo' || status === 'concluida') return 'success';
   return 'warning';
 }
+
 interface FeriasRow {
   id: string;
   data_inicio: string;
@@ -134,6 +138,7 @@ interface EventoFerias {
   sub?: string;
   tone: EventoTone;
 }
+
 const TONE_DOT: Record<EventoTone, string> = {
   success: 'bg-success',
   info: 'bg-info',
@@ -146,6 +151,7 @@ const CATEGORIA_CLASSE: Record<string, string> = {
   retorno: 'bg-info/15 text-info',
   afastamento: 'bg-destructive/15 text-red-500 font-bold',
 };
+
 /** Anel de percentual compacto para o card "Saldo de férias" — sem
  * equivalente pronto no design system (o `DonutChart` fixa "Total" no
  * centro), por isso um SVG local mínimo em vez de adaptar um componente
@@ -176,8 +182,8 @@ function AnelPercentual({ percent }: { percent: number }) {
         strokeWidth={stroke}
       />
       {/* Mesma técnica de traçado progressivo do `DonutChart` ("Tipo de
-Vínculo"): anima do anel vazio até o valor final uma única vez,
-quando o elemento entra na viewport. */}
+          Vínculo"): anima do anel vazio até o valor final uma única vez,
+          quando o elemento entra na viewport. */}
       <motion.circle
         cx={center}
         cy={center}
@@ -204,7 +210,9 @@ quando o elemento entra na viewport. */}
     </svg>
   );
 }
+
 const MotionCard = motion.create(Card);
+
 /** Um dos 4 cards da faixa de KPIs no topo — mesma linguagem visual do
  * indicador de resumo já usado em TrabalhoHierarquiaTab (ícone + título +
  * valor em destaque), com espaço opcional para gráfico/rodapé. */
@@ -261,6 +269,7 @@ function KpiCard({
     </MotionCard>
   );
 }
+
 /** Cabeçalho compacto dos cards de segunda/terceira linha — ícone + título
  * (+ subtítulo) à esquerda, slot livre (navegação, ação) à direita. */
 function SecaoHeader({
@@ -287,6 +296,7 @@ function SecaoHeader({
     </div>
   );
 }
+
 function VerTodosButton({ onClick, label = 'Ver todos' }: { onClick: () => void; label?: string }) {
   return (
     <button
@@ -298,6 +308,7 @@ function VerTodosButton({ onClick, label = 'Ver todos' }: { onClick: () => void;
     </button>
   );
 }
+
 function EventoItem({ evento, layout = 'stacked' }: { evento: EventoFerias; layout?: 'stacked' | 'linha' }) {
   if (layout === 'linha') {
     return (
@@ -322,6 +333,7 @@ function EventoItem({ evento, layout = 'stacked' }: { evento: EventoFerias; layo
     </div>
   );
 }
+
 function LinhaResumoMes({
   icon: Icon,
   valor,
@@ -341,6 +353,7 @@ function LinhaResumoMes({
     </div>
   );
 }
+
 function LinhaAfastamentoResumo({
   icon: Icon,
   corIcone,
@@ -367,6 +380,7 @@ function LinhaAfastamentoResumo({
     </div>
   );
 }
+
 export function FeriasResumoTab({
   colaboradorId,
   onVerTodosMarcos,
@@ -392,6 +406,7 @@ export function FeriasResumoTab({
   } = useAfastamentosRecentes(colaboradorId, 365);
   const [mesAtual, setMesAtual] = useState(new Date());
   const [historicoDialogOpen, setHistoricoDialogOpen] = useState(false);
+
   if (isLoadingFerias || isLoadingPeriodos || isLoadingAfastamentos) {
     return (
       <div className="flex items-center justify-center h-32">
@@ -399,32 +414,40 @@ export function FeriasResumoTab({
       </div>
     );
   }
+
   // Sem este corte, uma consulta de afastamentos fora do ar faz o KPI
   // "Situação atual" pintar de verde "Sem afastamentos ativos" para alguém que
   // está afastado pelo INSS — e o saldo de férias contar sobre lista vazia.
   if (erroFerias || erroPeriodos || erroAfastamentos) {
     return <FalhaConsulta o="as férias e os afastamentos" />;
   }
+
   const lista = (feriasData ?? []) as FeriasRow[];
   const periodos = (periodosData ?? []) as PeriodoAquisitivoRow[];
   const afastamentos = (afastamentosData ?? []) as AfastamentoLite[];
+
   const hoje = todayLocalISO();
   const hojeDate = parseLocalDate(hoje)!;
+
   const feriasValidas = lista.filter((f) => f.status !== 'cancelada' && f.status !== 'rejeitada');
   const proxima = lista
     .filter((f) => ['pendente', 'aprovada'].includes(f.status) && f.data_inicio >= hoje)
     .sort((a, b) => a.data_inicio.localeCompare(b.data_inicio))[0];
   const historico = lista.filter((f) => f.status === 'concluida');
+
   const periodoAtual =
     periodos.find((p) => p.status !== 'vencido' && p.status !== 'gozado' && p.status !== 'pago') ?? periodos[0] ?? null;
+
   const afastamentoAtivo = afastamentos.find((a) => !a.data_fim_real);
   const afastamentosHistorico = afastamentos.filter((a) => a.data_fim_real);
   const ultimoAfastamentoConcluido = afastamentosHistorico[0];
+
   // KPI 1 — Saldo de férias: dias de direito líquidos de faltas, no período aquisitivo atual.
   const diasDireitoBruto = periodoAtual?.dias_direito ?? null;
   const diasDescontados = periodoAtual?.dias_descontados ?? 0;
   const diasLiquidos = diasDireitoBruto !== null ? Math.max(0, diasDireitoBruto - diasDescontados) : null;
   const percentualSaldo = diasDireitoBruto ? Math.round(((diasLiquidos ?? 0) / diasDireitoBruto) * 100) : 0;
+
   // KPI 3 — Progresso do período aquisitivo atual (dias decorridos / duração total da janela).
   const periodoInicio = parseLocalDate(periodoAtual?.data_inicio);
   const periodoFim = parseLocalDate(periodoAtual?.data_fim);
@@ -438,6 +461,7 @@ export function FeriasResumoTab({
     diasDecorridos = Math.min(diasTotaisPeriodo, differenceInCalendarDays(referencia, periodoInicio) + 1);
     percentualPeriodo = diasTotaisPeriodo > 0 ? Math.round((diasDecorridos / diasTotaisPeriodo) * 100) : 0;
   }
+
   // Eventos reais derivados de férias/afastamentos/período — alimentam "Próximos
   // marcos", "Agenda do mês" e a coloração do calendário (nenhuma data inventada).
   const eventos: EventoFerias[] = [];
@@ -488,8 +512,10 @@ export function FeriasResumoTab({
     }
   }
   eventos.sort((a, b) => a.data.getTime() - b.data.getTime());
+
   const proximosMarcos = eventos.filter((e) => e.data.getTime() >= hojeDate.getTime()).slice(0, 4);
   const agendaDoMes = eventos.filter((e) => isSameMonth(e.data, mesAtual));
+
   // Calendário — mapa dia → categoria (prioridade: afastamento > licença > retorno > férias).
   const monthStart = startOfMonth(mesAtual);
   const monthEnd = endOfMonth(mesAtual);
@@ -521,8 +547,10 @@ export function FeriasResumoTab({
     const fim = parseLocalDate(a.data_fim_real) ?? parseLocalDate(a.data_fim_prevista);
     marcarIntervalo(inicio, fim, isLicenca(a.tipo) ? 'licenca' : 'afastamento');
   }
+
   const diasDoMes = eachDayOfInterval({ start: monthStart, end: monthEnd });
   const espacosVazios = Array.from({ length: getDay(monthStart) });
+
   // Resumo do mês — dias sobrepostos com o mês exibido no calendário.
   const overlapDias = (inicio: Date | null, fim: Date | null) => {
     if (!inicio || !fim) return 0;
@@ -558,6 +586,7 @@ export function FeriasResumoTab({
       0
     );
   const diasUteisNoMes = diasDoMes.filter((d) => d.getDay() !== 0 && d.getDay() !== 6).length;
+
   // Afastamentos — resumo por categoria (janela de 365 dias já buscada pelo hook).
   const duracaoDias = (inicio: Date | null, fim: Date | null) =>
     inicio && fim ? differenceInCalendarDays(fim, inicio) + 1 : 0;
@@ -584,6 +613,7 @@ export function FeriasResumoTab({
         )),
     0
   );
+
   return (
     <>
       <div className="space-y-4">
@@ -644,8 +674,8 @@ export function FeriasResumoTab({
                   <div className="flex items-center gap-1.5">
                     <div className="h-1 flex-1 rounded-full bg-muted overflow-hidden">
                       {/* Mesma técnica de animação das barras de "Amplitude de Liderança"
-(DashboardExecutivoPage): `motion.div` com `width` de 0 até o
-percentual final, uma vez, ao montar. */}
+                      (DashboardExecutivoPage): `motion.div` com `width` de 0 até o
+                      percentual final, uma vez, ao montar. */}
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${percentualPeriodo}%` }}
@@ -685,6 +715,7 @@ percentual final, uma vez, ao montar. */}
             }
           />
         </div>
+
         {/* Linha 2 — Histórico recente, próximos marcos, resumo de afastamentos */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr_1.15fr] gap-3">
           <MotionCard
@@ -733,6 +764,7 @@ percentual final, uma vez, ao montar. */}
               )}
             </CardContent>
           </MotionCard>
+
           <MotionCard
             custom={5}
             initial="hidden"
@@ -757,6 +789,7 @@ percentual final, uma vez, ao montar. */}
               )}
             </CardContent>
           </MotionCard>
+
           <MotionCard
             custom={6}
             initial="hidden"
@@ -798,6 +831,7 @@ percentual final, uma vez, ao montar. */}
             </CardContent>
           </MotionCard>
         </div>
+
         {/* Linha 3 — Calendário de ausências, agenda do mês, resumo do mês */}
         <div className="grid grid-cols-1 lg:grid-cols-[2fr_1.05fr_0.75fr] gap-3">
           <MotionCard
@@ -883,6 +917,7 @@ percentual final, uma vez, ao montar. */}
               </div>
             </CardContent>
           </MotionCard>
+
           <MotionCard
             custom={8}
             initial="hidden"
@@ -903,6 +938,7 @@ percentual final, uma vez, ao montar. */}
               )}
             </CardContent>
           </MotionCard>
+
           <MotionCard
             custom={9}
             initial="hidden"
@@ -946,9 +982,10 @@ percentual final, uma vez, ao montar. */}
           </MotionCard>
         </div>
       </div>
+
       {/* Mesmo popup/coreografia de entrada usado em "Pendências" — a caixa
-e a animação moram em AnimatedCascadeDialog, aqui só descrevemos o
-conteúdo (um item por período de férias concluído). */}
+        e a animação moram em AnimatedCascadeDialog, aqui só descrevemos o
+        conteúdo (um item por período de férias concluído). */}
       <AnimatedCascadeDialog
         open={historicoDialogOpen}
         onOpenChange={setHistoricoDialogOpen}

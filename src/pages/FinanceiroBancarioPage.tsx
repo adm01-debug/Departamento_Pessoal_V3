@@ -28,6 +28,7 @@ export default function FinanceiroBancarioPage() {
   const idCampo5 = useId();
   const idCampo6 = useId();
   const idCampo7 = useId();
+
   const { empresaAtual } = useEmpresas();
   const [config, setConfig] = useState<CNABConfig | null>(null);
   /** Espelha `cnab_remessas` (campos opcionais = nem sempre selecionados) */
@@ -63,6 +64,7 @@ export default function FinanceiroBancarioPage() {
     total?: number;
     tipo?: string;
   }
+
   const [remessas, setRemessas] = useState<Remessa[]>([]);
   const [pixLotes, setPixLotes] = useState<PixLote[]>([]);
   const [folhas, setFolhas] = useState<FolhaResumo[]>([]);
@@ -71,6 +73,7 @@ export default function FinanceiroBancarioPage() {
   const [processingRetorno, setProcessingRetorno] = useState(false);
   const [selectedFolha, setSelectedFolha] = useState('');
   const [configDialogOpen, setConfigDialogOpen] = useState(false);
+
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const loadData = useCallback(async () => {
     if (!empresaAtual?.id) return;
@@ -97,6 +100,7 @@ export default function FinanceiroBancarioPage() {
       setLoading(false);
     }
   }, [empresaAtual?.id]);
+
   useEffect(() => {
     let cancelled = false;
     queueMicrotask(() => {
@@ -106,6 +110,7 @@ export default function FinanceiroBancarioPage() {
       cancelled = true;
     };
   }, [loadData]);
+
   const handleSaveConfig = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -118,6 +123,7 @@ export default function FinanceiroBancarioPage() {
       convenio: formData.get('convenio') as string,
       nome_empresa: formData.get('nome_empresa') as string,
     };
+
     try {
       await cnabService.saveConfig(empresaAtual!.id, newConfig);
       setConfig(newConfig);
@@ -127,6 +133,7 @@ export default function FinanceiroBancarioPage() {
       toast.error('Erro ao salvar configuração');
     }
   };
+
   const generateCNAB = async () => {
     if (!selectedFolha) {
       toast.warning('Selecione uma folha de pagamento');
@@ -137,6 +144,7 @@ export default function FinanceiroBancarioPage() {
       setConfigDialogOpen(true);
       return;
     }
+
     try {
       setGenerating(true);
       // Etapa 071: mesmo gate de PagamentoBancarioWizard.tsx — com a flag
@@ -146,6 +154,7 @@ export default function FinanceiroBancarioPage() {
         import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true'
           ? await cnabService.generateCNAB240ViaEdge(empresaAtual!.id, selectedFolha)
           : await cnabService.generateCNAB240(empresaAtual!.id, selectedFolha);
+
       // Download file
       const blob = new Blob([content], { type: 'text/plain' });
       const url = window.URL.createObjectURL(blob);
@@ -153,11 +162,13 @@ export default function FinanceiroBancarioPage() {
       a.href = url;
       a.download = `REMESSA_${config.banco_codigo}_${todayLocalISO()}.rem`;
       a.click();
+
       // Trilha LGPD — a remessa carrega conta bancária de toda a folha.
       void registrarAcessoPII('folha_pagamentos', 'export', {
         empresaId: empresaAtual!.id,
         registroId: selectedFolha,
       });
+
       toast.success('Remessa CNAB gerada com sucesso');
       loadData();
     } catch (error) {
@@ -166,14 +177,17 @@ export default function FinanceiroBancarioPage() {
       setGenerating(false);
     }
   };
+
   const generatePix = async () => {
     if (!selectedFolha) {
       toast.warning('Selecione uma folha de pagamento');
       return;
     }
+
     try {
       setGenerating(true);
       const content = await cnabService.generatePIXBatch(empresaAtual!.id, selectedFolha);
+
       // Download CSV
       const blob = new Blob([content], { type: 'text/csv' });
       const url = window.URL.createObjectURL(blob);
@@ -181,11 +195,13 @@ export default function FinanceiroBancarioPage() {
       a.href = url;
       a.download = `PIX_LOTE_${todayLocalISO()}.csv`;
       a.click();
+
       // Trilha LGPD — o lote carrega chaves PIX de toda a folha.
       void registrarAcessoPII('folha_pagamentos', 'export', {
         empresaId: empresaAtual!.id,
         registroId: selectedFolha,
       });
+
       toast.success('Lote PIX gerado com sucesso');
       loadData();
     } catch (error) {
@@ -194,13 +210,16 @@ export default function FinanceiroBancarioPage() {
       setGenerating(false);
     }
   };
+
   const handleImportRetorno = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
     try {
       setProcessingRetorno(true);
       const content = await file.text();
       const results = await cnabService.parseRetornoCNAB(empresaAtual!.id, content);
+
       const total =
         results.sucesso + results.erro + results.falhasTecnicas + results.semVinculoFolha + results.naoEncontrados;
       if (total === 0) {
@@ -234,8 +253,10 @@ export default function FinanceiroBancarioPage() {
       e.target.value = '';
     }
   };
+
   const formatCurrency = (val: number) =>
     new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+
   return (
     <>
       <PageTitle title="Bancário" description="Gestão de pagamentos bancários (CNAB/Pix)" />
@@ -358,6 +379,7 @@ export default function FinanceiroBancarioPage() {
               </Dialog>
             </div>
           </div>
+
           <div className="grid md:grid-cols-3 gap-4">
             <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-info to-primary" />
@@ -374,7 +396,7 @@ export default function FinanceiroBancarioPage() {
                 <Button
                   onClick={generateCNAB}
                   disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body h-11 sm:h-9"
+                  className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body h-9"
                 >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -386,6 +408,7 @@ export default function FinanceiroBancarioPage() {
                 </Button>
               </CardContent>
             </Card>
+
             <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
               <CardHeader>
@@ -402,7 +425,7 @@ export default function FinanceiroBancarioPage() {
                   onClick={generatePix}
                   variant="outline"
                   disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body h-11 sm:h-9"
+                  className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body h-9"
                 >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -414,6 +437,7 @@ export default function FinanceiroBancarioPage() {
                 </Button>
               </CardContent>
             </Card>
+
             <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
               <CardHeader>
@@ -436,7 +460,7 @@ export default function FinanceiroBancarioPage() {
                   />
                   <Button
                     variant="outline"
-                    className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body h-11 sm:h-9 pointer-events-none"
+                    className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body h-9 pointer-events-none"
                   >
                     {processingRetorno ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
@@ -450,6 +474,7 @@ export default function FinanceiroBancarioPage() {
               </CardContent>
             </Card>
           </div>
+
           <Tabs defaultValue="remessas" className="w-full">
             <TabsList className="grid w-full grid-cols-2 max-w-[400px] mb-4">
               <TabsTrigger value="remessas">Remessas CNAB</TabsTrigger>

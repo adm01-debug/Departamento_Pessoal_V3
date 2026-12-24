@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+
 import { Button } from '@/components/ui/button';
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CascadeDialogFrame } from '@/components/ui/cascade-dialog';
 import { cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+
 import {
   MIN_CARACTERES_JUSTIFICATIVA_DEVOLUCAO,
   validarJustificativaDevolucao,
   type PendenciaAprovacao,
 } from './aprovacaoGestor';
+
 /**
  * ============================================================================
  * DIÁLOGO "DEVOLVER PARA CORREÇÃO" — UM componente, dois pontos de entrada.
@@ -23,6 +26,7 @@ import {
  * decidida pelo chamador (real × demonstração).
  * ============================================================================
  */
+
 export interface DialogoDevolucaoProps {
   pendencia: PendenciaAprovacao | null;
   aberto: boolean;
@@ -30,6 +34,7 @@ export interface DialogoDevolucaoProps {
   onOpenChange: (aberto: boolean) => void;
   onConfirmar: (justificativa: string) => void;
 }
+
 export function DialogoDevolucao({
   pendencia,
   aberto,
@@ -39,15 +44,18 @@ export function DialogoDevolucao({
 }: DialogoDevolucaoProps) {
   const [justificativa, setJustificativa] = useState('');
   const minimoNaoAtingido = !validarJustificativaDevolucao(justificativa).pode;
+
   const fechar = () => {
     setJustificativa('');
     onOpenChange(false);
   };
+
   const confirmar = () => {
     if (minimoNaoAtingido) return;
     onConfirmar(justificativa.trim());
     setJustificativa('');
   };
+
   return (
     <CascadeDialogFrame
       open={aberto}
@@ -64,6 +72,7 @@ export function DialogoDevolucao({
           </DialogDescription>
         </DialogHeader>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants} className="space-y-1.5">
         <Label
           htmlFor="justificativa-devolucao"
@@ -84,6 +93,7 @@ export function DialogoDevolucao({
           caracteres). O histórico é preservado.
         </p>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <DialogFooter className="items-center gap-2">
           <Button variant="outline" size="sm" className="h-8 text-xs" disabled={salvando} onClick={fechar}>

@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { HandCoins } from 'lucide-react';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { ColaboradorResumoBasico, NovoAdiantamentoInput } from '@/types/descontos';
+
 export function NewAdvanceDialog({
   colaboradores,
   onSave,
@@ -21,6 +22,7 @@ export function NewAdvanceDialog({
     competencia_desconto: currentCompetenciaLocal(),
     motivo: '',
   });
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>

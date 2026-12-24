@@ -12,7 +12,9 @@ import { motion } from 'framer-motion';
 import { Building2, Save } from 'lucide-react';
 import { REGIMES_OPTIONS, type RegimeTributario } from '@/constants/regimes';
 import { toast } from 'sonner';
+
 const percentToFraction = (value: number) => Number((value / 100).toFixed(8));
+
 export function EmpresaSettingsTab() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -29,6 +31,7 @@ export function EmpresaSettingsTab() {
   const idCampo13 = useId();
   const idCampo14 = useId();
   const idCampo15 = useId();
+
   const { empresaAtual, atualizarEmpresa, loadingEmpresas } = useEmpresas();
   // Formulário derivado da empresa ativa (multi-tenant): troca de empresa ressincroniza.
   const [form, setForm] = useSyncedState(empresaAtual, (e) => ({
@@ -48,6 +51,7 @@ export function EmpresaSettingsTab() {
     terceiros_percentual: String((e?.terceiros ?? 0.058) * 100),
     aliquota_encargos_percentual: e?.aliquota_encargos_folha == null ? '' : String(e.aliquota_encargos_folha * 100),
   }));
+
   const handleSave = () => {
     if (!empresaAtual?.id) return;
     const rat = Number(form.rat_percentual);
@@ -90,12 +94,14 @@ export function EmpresaSettingsTab() {
       aliquota_encargos_folha: encargoEfetivo === null ? null : percentToFraction(encargoEfetivo),
     });
   };
+
   if (loadingEmpresas)
     return (
       <div className="p-8 flex justify-center">
         <Spinner />
       </div>
     );
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">

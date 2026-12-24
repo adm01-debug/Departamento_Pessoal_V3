@@ -26,6 +26,7 @@ import { ETAPAS, type EtapaPipelineId } from './pipelineEtapas';
 import { temaDaCompetencia } from './competenciasComum';
 import { gradienteDaVaga } from './vagasGradients';
 import { formatarFaixaSalarial, rotuloTipoContrato, type VagaComResumo } from './vagasComum';
+
 /**
  * ============================================================================
  * CARD DE VAGA — identidade visual + funil real por etapa.
@@ -51,6 +52,7 @@ export interface VagaCardProps {
   /** Pede a exclusão ao pai; a confirmação é o AlertDialog da página. */
   onExcluir: (vaga: VagaRow) => void;
 }
+
 const COR_ETAPA: Record<EtapaPipelineId, string> = {
   triagem: 'bg-info',
   entrevista: 'bg-[hsl(var(--chart-4))]',
@@ -58,6 +60,7 @@ const COR_ETAPA: Record<EtapaPipelineId, string> = {
   proposta: 'bg-success',
   contratado: 'bg-[hsl(var(--aqua))]',
 };
+
 /**
  * Fórmula única de identidade cromática dos cards. O accent e a opacidade
  * alimentam o ÍCONE (preservado); o FUNDO e a BORDA externa vêm da configuração
@@ -65,6 +68,7 @@ const COR_ETAPA: Record<EtapaPipelineId, string> = {
  */
 const ICONE_IDENTIDADE =
   'border-[rgb(var(--vaga-accent)/0.36)] bg-[rgb(var(--vaga-accent)/0.13)] text-[rgb(var(--vaga-accent))]';
+
 /**
  * FUNDO NEUTRO (avaliação temporária) — `true` aplica a TODOS os cards a mesma
  * superfície navy do design system (`bg-card`) com borda neutra, sem degradê.
@@ -73,6 +77,7 @@ const ICONE_IDENTIDADE =
  * alterado em nenhum dos modos; o ícone continua colorido.
  */
 const FUNDO_NEUTRO = false;
+
 export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises, onExcluir }: VagaCardProps) {
   const {
     vaga,
@@ -107,6 +112,7 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
     // como cor de base do design system.
     backgroundImage: FUNDO_NEUTRO ? undefined : gradiente.fundo,
   } as CSSProperties;
+
   return (
     <motion.article
       id={`vaga-card-${vaga.id}`}
@@ -134,8 +140,8 @@ export function VagaCard({ resumo, indice, onGerenciar, onEditar, onVerAnalises,
             <Icone className="h-5 w-5" />
           </span>
           {/* Status "Fechada": pill SEM indicador circular — apenas o texto,
-centralizado, com o vermelho vibrante aprovado (#f87171 no texto,
-#ef4444 na borda e fundo translúcido da mesma cor a 15%). */}
+              centralizado, com o vermelho vibrante aprovado (#f87171 no texto,
+              #ef4444 na borda e fundo translúcido da mesma cor a 15%). */}
           <span
             className={cn(
               'inline-flex h-5 items-center justify-center rounded-full border px-2 text-[9.5px] font-semibold leading-none',
@@ -152,6 +158,7 @@ centralizado, com o vermelho vibrante aprovado (#f87171 no texto,
             <span className="truncate text-[10px] font-medium leading-none text-foreground/75">{temporal}</span>
           ) : null}
         </div>
+
         <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
           <DropdownMenuTrigger asChild>
             <Button
@@ -197,6 +204,7 @@ centralizado, com o vermelho vibrante aprovado (#f87171 no texto,
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+
       <h3
         id={`vaga-card-titulo-${vaga.id}`}
         title={titulo}
@@ -204,6 +212,7 @@ centralizado, com o vermelho vibrante aprovado (#f87171 no texto,
       >
         {titulo}
       </h3>
+
       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-tight text-foreground/75">
         <span className="flex min-w-0 items-center gap-1">
           <Building2 className="h-3 w-3 shrink-0 text-foreground/65" aria-hidden />
@@ -215,8 +224,9 @@ centralizado, com o vermelho vibrante aprovado (#f87171 no texto,
           <span className="truncate">{vaga.modalidade?.trim() || 'Modalidade não informada'}</span>
         </span>
       </div>
+
       {/* Faixa salarial e tipo de contrato só aparecem quando a vaga os tem:
-vagas antigas (sem esses campos) mantêm a altura do card inalterada. */}
+          vagas antigas (sem esses campos) mantêm a altura do card inalterada. */}
       {faixaSalarial || tipoContrato ? (
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-tight text-foreground/75">
           {faixaSalarial ? (
@@ -236,9 +246,10 @@ vagas antigas (sem esses campos) mantêm a altura do card inalterada. */}
           ) : null}
         </div>
       ) : null}
+
       {/* `mt-2.5` (10px) em vez de 12px: as pills de 24px são 2px mais altas que
-as antigas de 22px, então a margem absorve a diferença e a altura do
-card não muda. */}
+          as antigas de 22px, então a margem absorve a diferença e a altura do
+          card não muda. */}
       <div className="mt-2.5 flex min-h-[24px] flex-wrap gap-1.5">
         {visiveis.map((requisito) => {
           const tema = temaDaCompetencia(requisito);
@@ -270,6 +281,7 @@ card não muda. */}
           <span className="text-[10px] leading-tight text-foreground/70">Sem competências informadas</span>
         ) : null}
       </div>
+
       <div data-vaga-funil className="mt-3 rounded-lg border border-border/60 bg-background p-2.5">
         <p className="flex items-baseline gap-1.5 leading-none">
           <span className="text-[14px] font-semibold tabular-nums text-foreground">{totalCandidatos}</span>
@@ -277,11 +289,13 @@ card não muda. */}
             {totalCandidatos === 1 ? 'candidato' : 'candidatos'}
           </span>
         </p>
+
         <div className="mt-1.5 flex gap-1" aria-hidden>
           {ETAPAS.map((etapa) => (
             <span key={etapa.id} className={cn('h-1.5 flex-1 rounded-full', COR_ETAPA[etapa.id])} />
           ))}
         </div>
+
         <div className="mt-1.5 grid grid-cols-5 gap-1">
           {ETAPAS.map((etapa) => {
             const quantidade = candidatosPorEtapa[etapa.id] ?? 0;
@@ -305,14 +319,16 @@ card não muda. */}
             );
           })}
         </div>
+
         {/* Soma das colunas < total: o card DECLARA o que ficou fora das cinco
-etapas monitoradas em vez de deixar a diferença sem explicação. */}
+            etapas monitoradas em vez de deixar a diferença sem explicação. */}
         {foraDoFunil > 0 ? (
           <p className="mt-1.5 text-[9px] leading-tight text-foreground/70">
             {foraDoFunil} {foraDoFunil === 1 ? 'candidatura' : 'candidaturas'} fora das etapas monitoradas
           </p>
         ) : null}
       </div>
+
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border/45 pt-2.5">
         <span className="flex min-w-0 items-center gap-1 text-[10px] leading-tight text-foreground/70">
           <Clock className="h-3 w-3 shrink-0 text-foreground/60" aria-hidden />
@@ -325,7 +341,7 @@ etapas monitoradas em vez de deixar a diferença sem explicação. */}
           variant="outline"
           onClick={() => onGerenciar(vaga)}
           aria-label={`Gerenciar vaga ${titulo}`}
-          className="group/botao shrink-0 gap-1.5 rounded-lg border-info/55 bg-background/50 px-3.5 text-[11px] font-semibold text-foreground transition-colors hover:border-info/80 hover:bg-info/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="group/botao  shrink-0 gap-1.5 rounded-lg border-info/55 bg-background/50 px-3.5 text-[11px] font-semibold text-foreground transition-colors hover:border-info/80 hover:bg-info/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           Gerenciar Vaga
           <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/botao:translate-x-0.5" />

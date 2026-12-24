@@ -17,6 +17,7 @@ import {
   useExcluirFormacao,
 } from '@/hooks/useColaboradorDetalhes';
 import type { Tables } from '@/integrations/supabase/database.types';
+
 const ESCOLARIDADES = [
   'Fundamental incompleto',
   'Fundamental completo',
@@ -28,7 +29,9 @@ const ESCOLARIDADES = [
   'Mestrado',
   'Doutorado',
 ];
+
 const initialForm = { tipo_escolaridade: '', curso: '', instituicao: '', ano_conclusao: '' };
+
 export function FormacaoTab({
   colaboradorId,
   /** Embutido num diálogo que já tem título próprio (Dossiê → Desenvolvimento):
@@ -42,6 +45,7 @@ export function FormacaoTab({
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
+
   const { data, isLoading } = useFormacoes(colaboradorId);
   const criar = useCriarFormacao();
   const atualizar = useAtualizarFormacao(colaboradorId);
@@ -49,11 +53,13 @@ export function FormacaoTab({
   const [open, setOpen] = useState(false);
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [form, setForm] = useState(initialForm);
+
   const fecharEResetar = () => {
     setOpen(false);
     setEditandoId(null);
     setForm(initialForm);
   };
+
   const abrirEdicao = (f: Tables<'formacoes_academicas'>) => {
     setEditandoId(f.id);
     setForm({
@@ -64,6 +70,7 @@ export function FormacaoTab({
     });
     setOpen(true);
   };
+
   const handleSubmit = async () => {
     if (!form.tipo_escolaridade) {
       toast.error('Escolaridade é obrigatória');
@@ -90,6 +97,7 @@ export function FormacaoTab({
       toast.error(editandoId ? 'Erro ao atualizar formação' : 'Erro ao adicionar formação');
     }
   };
+
   return (
     <Card className={hideHeader ? 'border-0 bg-transparent shadow-none' : undefined}>
       <CardHeader className={`flex flex-row items-center ${hideHeader ? 'justify-end px-0 pt-0' : 'justify-between'}`}>

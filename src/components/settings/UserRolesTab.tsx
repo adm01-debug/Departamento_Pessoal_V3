@@ -14,12 +14,14 @@ import { toast } from 'sonner';
 import { auditLogger } from '@/utils/auditLogger';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Enums } from '@/integrations/supabase/database.types';
+
 interface UserRoleRow {
   id: string;
   user_id: string;
   role: Enums<'app_role'>;
   created_at: string;
 }
+
 // Perfis que a tela pode atribuir além de admin. supervisor/coordenador são
 // os únicos que alteram a configuração de ponto (20261112010000).
 const PERFIS_ATRIBUIVEIS: { value: Enums<'app_role'>; label: string }[] = [
@@ -28,6 +30,7 @@ const PERFIS_ATRIBUIVEIS: { value: Enums<'app_role'>; label: string }[] = [
   { value: 'gestor', label: 'Gestor' },
   { value: 'rh', label: 'RH' },
 ];
+
 export function UserRolesTab() {
   const qc = useQueryClient();
   const { data: roles = [], isLoading } = useQuery({
@@ -41,6 +44,7 @@ export function UserRolesTab() {
       return (data as UserRoleRow[]) || [];
     },
   });
+
   const atribuirPerfil = useMutation({
     mutationFn: async ({ userId, role }: { userId: string; role: Enums<'app_role'> }) => {
       const { error } = await supabase.rpc('admin_set_user_role', {
@@ -61,9 +65,11 @@ export function UserRolesTab() {
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Erro ao atualizar perfil do usuário.')),
   });
+
   // Remoção por linha: espelha o onSuccess/onError do atribuirPerfil, porque o
   // resultado contábil é o mesmo (o conjunto de perfis do usuário mudou).
   const [removendo, setRemovendo] = useState<{ userId: string; role: Enums<'app_role'> } | null>(null);
+
   const removerPerfil = useMutation({
     mutationFn: async ({ userId, role }: { userId: string; role: Enums<'app_role'> }) => {
       // A RPC recusa (42501) remover o próprio admin e o último admin do
@@ -87,9 +93,11 @@ export function UserRolesTab() {
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Erro ao remover perfil do usuário.')),
     onSettled: () => setRemovendo(null),
   });
+
   // Um usuário pode ter várias linhas (uma por perfil); o seletor só oferece
   // perfis que ele ainda não tem.
   const perfisDoUsuario = (userId: string) => new Set(roles.filter((x) => x.user_id === userId).map((x) => x.role));
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
@@ -201,6 +209,7 @@ export function UserRolesTab() {
           )}
         </CardContent>
       </Card>
+
       <ConfirmDialog
         abertoExterno={!!removendo}
         onAbertoExternoChange={(aberto) => {
@@ -218,6 +227,7 @@ export function UserRolesTab() {
         }}
         pendente={removerPerfil.isPending}
       />
+
       <Card className="border border-border/30 bg-muted/20">
         <CardContent className="p-4 flex gap-3">
           <ShieldAlert className="h-5 w-5 text-warning shrink-0" />

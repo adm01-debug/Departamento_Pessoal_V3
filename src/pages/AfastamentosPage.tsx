@@ -48,18 +48,22 @@ import { Separator } from '@/components/ui/separator';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { TIPOS_AFASTAMENTO, rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
+
 export default function AfastamentosPage() {
   const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
   const { empresaAtual } = useEmpresas();
   const { prorrogacoes, isLoading: loadProrr } = useProrrogacoesAfastamento(undefined);
+
   const [activeTab, setActiveTab] = useState('afastamentos');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTipo, setSelectedTipo] = useState<TipoAfastamento | null>(null);
+
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDocOpen, setIsDocOpen] = useState(false);
   const [isTimelineOpen, setIsTimelineOpen] = useState(false);
   const [isProrrOpen, setIsProrrOpen] = useState(false);
   const [selectedAfastamento, setSelectedAfastamento] = useState<AfastamentoCrudItem | null>(null);
+
   const stats = {
     total: afastamentos.length,
     ativos: afastamentos.filter((a) => a.status === 'ativo').length,
@@ -67,50 +71,63 @@ export default function AfastamentosPage() {
     finalizados: afastamentos.filter((a) => a.status === 'encerrado').length,
     diasTotais: afastamentos.reduce<number>((sum, a) => sum + Number(a.dias_total || 0), 0),
   };
+
   const filteredAfastamentos = afastamentos.filter((a) => {
     const matchSearch = !searchTerm || a.colaborador?.nome_completo?.toLowerCase().includes(searchTerm.toLowerCase());
+
     const matchCID =
       !filtros.cid ||
       a.cid?.toLowerCase().includes(filtros.cid.toLowerCase()) ||
       a.cid_descricao?.toLowerCase().includes(filtros.cid.toLowerCase());
+
     const matchTipo = !selectedTipo || a.tipo === selectedTipo;
     const matchStatus =
       !filtros.status ||
       (filtros.status === 'aguardando_inss'
         ? a.status === 'ativo' && a.data_pericia != null
         : a.status === filtros.status);
+
     return matchSearch && matchCID && matchTipo && matchStatus;
   });
+
   const chartData = useMemo(() => {
     const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
     const data = months.map((m) => ({ name: m, total: 0 }));
+
     afastamentos.forEach((af) => {
       const date = new Date(af.data_inicio);
       const monthIndex = date.getMonth();
       data[monthIndex].total += 1;
     });
+
     return data;
   }, [afastamentos]);
+
   const handleEdit = (af: AfastamentoCrudItem) => {
     setSelectedAfastamento({ ...af });
     setIsFormOpen(true);
   };
+
   const handleDocuments = (af: AfastamentoCrudItem) => {
     setSelectedAfastamento({ ...af });
     setIsDocOpen(true);
   };
+
   const handleProrrogacao = (af: AfastamentoCrudItem) => {
     setSelectedAfastamento({ ...af });
     setIsProrrOpen(true);
   };
+
   const handleTimeline = (af: AfastamentoCrudItem) => {
     setSelectedAfastamento({ ...af });
     setIsTimelineOpen(true);
   };
+
   const handleNew = () => {
     setSelectedAfastamento(null);
     setIsFormOpen(true);
   };
+
   return (
     <PageLayout
       title="Gestão de Afastamentos"
@@ -127,6 +144,7 @@ export default function AfastamentosPage() {
       }
     >
       <AfastamentoStats stats={stats} />
+
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <TabsList className="bg-muted/50 p-1">
@@ -137,6 +155,7 @@ export default function AfastamentosPage() {
               Prorrogações
             </TabsTrigger>
           </TabsList>
+
           <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             <div className="relative flex-1 min-w-[200px] md:w-64">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -147,6 +166,7 @@ export default function AfastamentosPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
+
             <div className="relative flex-1 min-w-[150px] md:w-48 group">
               <div className="absolute left-3 top-2.5 h-4 w-4 text-primary/60 group-focus-within:text-primary transition-colors">
                 <FileText className="h-4 w-4" />
@@ -158,6 +178,7 @@ export default function AfastamentosPage() {
                 onChange={(e) => setFiltros({ ...filtros, cid: e.target.value })}
               />
             </div>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="shadow-xs border-muted-foreground/20 hover:bg-accent">
@@ -197,6 +218,7 @@ export default function AfastamentosPage() {
                 >
                   Prorrogados
                 </DropdownMenuItem>
+
                 <DropdownMenuSeparator />
                 <DropdownMenuLabel className="text-xs uppercase text-muted-foreground font-bold">
                   Tipo de Licença
@@ -253,6 +275,7 @@ export default function AfastamentosPage() {
                       diasInss: af.dias_inss || 0,
                       pericia: af.data_pericia ? format(new Date(af.data_pericia), 'dd/MM/yyyy') : '-',
                     }));
+
                     void registrarAcessoPII('afastamentos', 'export', {
                       empresaId: empresaAtual?.id,
                       registroCount: dataToExport.length,
@@ -275,6 +298,7 @@ export default function AfastamentosPage() {
             </DropdownMenu>
           </div>
         </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           <div className="lg:col-span-3">
             <TabsContent value="afastamentos" className="mt-0">
@@ -294,6 +318,7 @@ export default function AfastamentosPage() {
                 />
               )}
             </TabsContent>
+
             <TabsContent value="prorrogacoes" className="mt-0">
               <Card className="border border-border/50 shadow-xs rounded-xl overflow-hidden">
                 <CardHeader className="bg-muted/30 pb-4">
@@ -346,6 +371,7 @@ export default function AfastamentosPage() {
               </Card>
             </TabsContent>
           </div>
+
           <div className="space-y-6">
             <Card className="border border-border/50 shadow-xs rounded-xl">
               <CardHeader className="pb-3">
@@ -390,6 +416,7 @@ export default function AfastamentosPage() {
                 </ScrollArea>
               </CardContent>
             </Card>
+
             <Card className="border border-border/50 shadow-xs rounded-xl bg-card">
               <CardHeader className="pb-2">
                 <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
@@ -445,6 +472,7 @@ export default function AfastamentosPage() {
           </div>
         </div>
       </Tabs>
+
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
@@ -459,6 +487,7 @@ export default function AfastamentosPage() {
           />
         </DialogContent>
       </Dialog>
+
       <Dialog open={isDocOpen} onOpenChange={setIsDocOpen}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
@@ -470,6 +499,7 @@ export default function AfastamentosPage() {
           {selectedAfastamento && <AfastamentoDocumentManager afastamentoId={selectedAfastamento.id} />}
         </DialogContent>
       </Dialog>
+
       <Dialog open={isTimelineOpen} onOpenChange={setIsTimelineOpen}>
         <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
@@ -481,6 +511,7 @@ export default function AfastamentosPage() {
           {selectedAfastamento && <AfastamentoTimeline afastamentoId={selectedAfastamento.id} />}
         </DialogContent>
       </Dialog>
+
       <ProrrogacaoDialog open={isProrrOpen} onOpenChange={setIsProrrOpen} afastamento={selectedAfastamento} />
     </PageLayout>
   );

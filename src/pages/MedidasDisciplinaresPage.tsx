@@ -33,7 +33,9 @@ import type { MedidaFormState } from '@/components/medidas-disciplinares/medidaF
 import { safeErrorMessage } from '@/utils/safeError';
 import { safeHref } from '@/utils/safeUrl';
 import { Plus, AlertTriangle } from 'lucide-react';
+
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
+
 export default function MedidasDisciplinaresPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
@@ -45,7 +47,9 @@ export default function MedidasDisciplinaresPage() {
   const [contestMedida, setContestMedida] = useState<MedidaDisciplinarComColaborador | null>(null);
   const [integracoesMedida, setIntegracoesMedida] = useState<MedidaDisciplinarComColaborador | null>(null);
   const [linkMedida, setLinkMedida] = useState<Record<string, unknown> | null>(null);
+
   const { user } = useAuth();
+
   const { data: userRoles = [] } = useQuery({
     queryKey: ['user-roles-current', user?.id],
     queryFn: async () => {
@@ -56,22 +60,26 @@ export default function MedidasDisciplinaresPage() {
     enabled: !!user?.id,
   });
   const isRHOrAdmin = (userRoles as string[]).some((r: string) => r === 'admin' || r === 'rh');
+
   const { data: medidas = [], isLoading } = useQuery({
     queryKey: ['medidas-disciplinares', empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores', empresaAtual?.id],
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: sugestao } = useQuery({
     queryKey: ['medida-sugestao', form.colaborador_id, empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.sugerirProxima(form.colaborador_id, empresaAtual!.id),
     enabled: !!form.colaborador_id && !!empresaAtual?.id && open,
     staleTime: 60_000,
   });
+
   const criar = useMutation({
     mutationFn: (d: MedidaFormState) => {
       if (!empresaAtual?.id) {
@@ -101,6 +109,7 @@ export default function MedidasDisciplinaresPage() {
         motivo_recusa: d.motivo_recusa || null,
       });
     },
+
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['medidas-disciplinares'] });
       setOpen(false);
@@ -109,6 +118,7 @@ export default function MedidasDisciplinaresPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao registrar medida disciplinar.')),
   });
+
   const gerarPDF = useMutation({
     mutationFn: (id: string) => medidasDisciplinaresService.gerarPDF(id),
     onSuccess: (data) => {
@@ -118,6 +128,7 @@ export default function MedidasDisciplinaresPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Falha ao gerar documento.')),
   });
+
   // O documento fica no bucket privado `medidas-disciplinares`: a URL assinada
   // devolvida na geração expira em 1h. Sem este caminho, reabrir a advertência
   // de ontem só era possível regerando o arquivo — o que troca o
@@ -130,6 +141,7 @@ export default function MedidasDisciplinaresPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Falha ao abrir o documento da medida.')),
   });
+
   const marcarCiencia = useMutation({
     mutationFn: (id: string) =>
       medidasDisciplinaresService.atualizar(
@@ -145,6 +157,7 @@ export default function MedidasDisciplinaresPage() {
       toast.success('Ciência registrada!');
     },
   });
+
   const excluir = useMutation({
     mutationFn: (id: string) => medidasDisciplinaresService.excluir(id, empresaAtual!.id),
     onSuccess: () => {
@@ -152,6 +165,7 @@ export default function MedidasDisciplinaresPage() {
       toast.success('Registro excluído!');
     },
   });
+
   const filtered = useMemo(
     () =>
       medidas.filter((m) => {
@@ -164,6 +178,7 @@ export default function MedidasDisciplinaresPage() {
       }),
     [medidas, tipoFilter, search]
   );
+
   const stats = useMemo(
     () => ({
       total: medidas.length,
@@ -181,6 +196,7 @@ export default function MedidasDisciplinaresPage() {
     }),
     [medidas]
   );
+
   return (
     <>
       <PageTitle title="Medidas Disciplinares" description="Controle de medidas disciplinares" />
@@ -191,6 +207,7 @@ export default function MedidasDisciplinaresPage() {
         gradient="from-destructive to-warning"
       >
         <MedidasKPIs stats={stats} />
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           <div className="lg:col-span-2">
             <MedidasTimeline medidas={medidas} onMarcarCiencia={(id) => marcarCiencia.mutate(id)} />
@@ -199,6 +216,7 @@ export default function MedidasDisciplinaresPage() {
             <MedidasGravityScale medidas={medidas} />
           </div>
         </div>
+
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
           <DataTableToolbar
             search={search}
@@ -223,6 +241,7 @@ export default function MedidasDisciplinaresPage() {
               </DialogHeader>
               <div className="space-y-3">
                 <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
+
                 <Button
                   className="w-full rounded-xl"
                   onClick={() => criar.mutate(form)}
@@ -239,6 +258,7 @@ export default function MedidasDisciplinaresPage() {
             </DialogContent>
           </Dialog>
         </div>
+
         <Tabs defaultValue="lista" className="mt-4">
           <TabsList>
             <TabsTrigger value="lista">Lista</TabsTrigger>
@@ -266,24 +286,28 @@ export default function MedidasDisciplinaresPage() {
             <MedidasKanban />
           </TabsContent>
         </Tabs>
+
         <MedidaEditarDialog
           medida={editarMedida}
           colaboradores={colaboradores}
           open={!!editarMedida}
           onOpenChange={(v) => !v && setEditarMedida(null)}
         />
+
         <MedidaIntegracoesDialog
           medida={integracoesMedida}
           open={!!integracoesMedida}
           onOpenChange={(v) => !v && setIntegracoesMedida(null)}
           isRHOrAdmin={isRHOrAdmin}
         />
+
         <GerarLinkCienciaDialog
           medidaId={(linkMedida?.id as string) ?? null}
           colaboradorNome={(linkMedida?.colaborador as { nome_completo?: string } | undefined)?.nome_completo ?? null}
           open={!!linkMedida}
           onOpenChange={(v: boolean) => !v && setLinkMedida(null)}
         />
+
         <MedidaContestacaoDialog
           medida={contestMedida}
           open={!!contestMedida}

@@ -24,18 +24,21 @@ import { ptBR } from 'date-fns/locale';
 import { safeHref } from '@/utils/safeUrl';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
 import { motivoBloqueioEdicao, podeEditarMedida } from './medidaEdicao';
+
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Adv. Verbal',
   advertencia_escrita: 'Adv. Escrita',
   suspensao: 'Suspensão',
   justa_causa: 'Justa Causa',
 };
+
 const gravidade: Record<string, 'secondary' | 'default' | 'destructive'> = {
   advertencia_verbal: 'secondary',
   advertencia_escrita: 'default',
   suspensao: 'destructive',
   justa_causa: 'destructive',
 };
+
 const artigosCLT: Record<string, string> = {
   art_482_a: 'Art. 482, a — Improbidade',
   art_482_b: 'Art. 482, b — Incontinência',
@@ -50,6 +53,7 @@ const artigosCLT: Record<string, string> = {
   art_482_k: 'Art. 482, k — Ato lesivo',
   outro: 'Outro',
 };
+
 interface MedidasTableProps {
   data: MedidaDisciplinarComColaborador[];
   onMarcarCiencia: (id: string) => void;
@@ -65,6 +69,7 @@ interface MedidasTableProps {
   onAbrirIntegracoes?: (m: MedidaDisciplinarComColaborador) => void;
   gerandoPDFId?: string | null;
 }
+
 export function MedidasTable({
   data,
   onMarcarCiencia,
@@ -84,6 +89,7 @@ export function MedidasTable({
       return d;
     }
   };
+
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-destructive via-warning to-primary" />
@@ -308,6 +314,7 @@ export function MedidasTable({
                             </TooltipContent>
                           </Tooltip>
                         )}
+
                         {onAbrirIntegracoes && (
                           <Tooltip>
                             <TooltipTrigger asChild>
@@ -324,6 +331,7 @@ export function MedidasTable({
                             <TooltipContent>Integrações: folha, ponto e eSocial</TooltipContent>
                           </Tooltip>
                         )}
+
                         {onEditar && (
                           <Tooltip>
                             <TooltipTrigger asChild>
@@ -341,6 +349,7 @@ export function MedidasTable({
                             <TooltipContent>{motivoBloqueioEdicao(m)}</TooltipContent>
                           </Tooltip>
                         )}
+
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
@@ -373,6 +382,7 @@ export function MedidasTable({
               </TableBody>
             </Table>
           </div>
+
           {/* Mobile Cards */}
           <div className="md:hidden space-y-3 px-4">
             {data.map((m, i) => (

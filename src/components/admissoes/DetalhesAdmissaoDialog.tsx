@@ -5,20 +5,20 @@
  * Antes: um modal com três abas (Geral / Documentos / Histórico) que espalhava
  * a leitura do processo. Agora: uma única janela compacta (~1040px, 85vh) que
  * reúne, na ordem em que o RH decide, tudo o que antes estava separado:
- * 1. HEADER — avatar, nome, etapa, cargo/departamento, datas, responsável
- * e "Copiar link do Portal" (a janela tem o X do Radix).
- * 2. PROGRESSO — stepper horizontal de 7 etapas + "Concluída", com o número
- * real de etapas concluídas e o percentual do processo.
- * 3. PRÓXIMA AÇÃO — bloco destacado; o texto vem de `proximaAcaoDaEtapa`
- * (`admissoesDashboardModais.tsx`) — a MESMA fonte dos modais
- * do dashboard, nunca um texto inventado aqui.
- * 4. GRID — esquerda "Dados da admissão"; direita "Documentos (X/Y)" com
- * TODOS os documentos numa lista compacta (a linha abre os
- * detalhes inline).
- * 5. LINHA FINAL — esquerda "eSocial" (evento/protocolo/transmissão/retorno);
- * direita "Histórico" — a linha do tempo COMPLETA do workflow
- * (descrição longa abre inline).
- * 6. FOOTER — "Cancelar admissão" | "Fechar" e "Editar informações".
+ *   1. HEADER     — avatar, nome, etapa, cargo/departamento, datas, responsável
+ *                   e "Copiar link do Portal" (a janela tem o X do Radix).
+ *   2. PROGRESSO  — stepper horizontal de 7 etapas + "Concluída", com o número
+ *                   real de etapas concluídas e o percentual do processo.
+ *   3. PRÓXIMA AÇÃO — bloco destacado; o texto vem de `proximaAcaoDaEtapa`
+ *                   (`admissoesDashboardModais.tsx`) — a MESMA fonte dos modais
+ *                   do dashboard, nunca um texto inventado aqui.
+ *   4. GRID       — esquerda "Dados da admissão"; direita "Documentos (X/Y)" com
+ *                   TODOS os documentos numa lista compacta (a linha abre os
+ *                   detalhes inline).
+ *   5. LINHA FINAL — esquerda "eSocial" (evento/protocolo/transmissão/retorno);
+ *                   direita "Histórico" — a linha do tempo COMPLETA do workflow
+ *                   (descrição longa abre inline).
+ *   6. FOOTER     — "Cancelar admissão" | "Fechar" e "Editar informações".
  *
  * REGRA DE IDENTIDADE: só permanecem fiéis ao sistema as CORES (tokens de
  * `src/index.css`), os ÍCONES (`lucide-react`) e a TIPOGRAFIA
@@ -32,29 +32,29 @@
  * "ROLAGEM DO MIOLO" junto ao corpo).
  *
  * FUNCIONALIDADE: nenhum botão é decorativo — cada um reusa um caminho real:
- * • Copiar link do Portal → token vigente (ou novo, via
- * `contratacaoService.enviarLinkCandidato`) COPIADO
- * para a área de transferência. O RH não abre o
- * portal: ele autentica só pelo token e permite
- * assinar o contrato como o candidato (correção da
- * main preservada aqui);
- * • Ir para ação → salto DENTRO desta janela até a seção onde a próxima
- * ação acontece (ver `DESTINO_POR_ETAPA`), com
- * destaque temporário; some quando a etapa não tem
- * destino real (nunca um botão morto);
- * • Editar / Editar infos → `NovaAdmissaoDialog` em modo edição (reusa
- * `useAdmissoes().atualizar`);
- * • Transmitir agora → `contratacaoService.transmitirESocial` (S-2200):
- * claim_admission_esocial_event cria/reutiliza o
- * evento e devolve o evento_id REAL — mandar
- * `admissao.id` como eventoId falhava sempre;
- * • Gerar contrato → `contratoTemplateService.gerarPdf` (template ativo);
- * • Ver detalhes (eSocial)→ rota `/esocial` (módulo real do evento/protocolo);
- * • Validar / Rejeitar → `useContratacaoDigital().validarDocumento` (a MESMA
- * ação que o antigo diálogo de documentos oferecia,
- * agora dentro da linha expandida do documento);
- * • Cancelar admissão → `admissaoService.cancelar` com confirmação;
- * • Fechar → fecha o modal.
+ *   • Copiar link do Portal → token vigente (ou novo, via
+ *                             `contratacaoService.enviarLinkCandidato`) COPIADO
+ *                             para a área de transferência. O RH não abre o
+ *                             portal: ele autentica só pelo token e permite
+ *                             assinar o contrato como o candidato (correção da
+ *                             main preservada aqui);
+ *   • Ir para ação         → salto DENTRO desta janela até a seção onde a próxima
+ *                             ação acontece (ver `DESTINO_POR_ETAPA`), com
+ *                             destaque temporário; some quando a etapa não tem
+ *                             destino real (nunca um botão morto);
+ *   • Editar / Editar infos → `NovaAdmissaoDialog` em modo edição (reusa
+ *                             `useAdmissoes().atualizar`);
+ *   • Transmitir agora      → `contratacaoService.transmitirESocial` (S-2200):
+ *                             claim_admission_esocial_event cria/reutiliza o
+ *                             evento e devolve o evento_id REAL — mandar
+ *                             `admissao.id` como eventoId falhava sempre;
+ *   • Gerar contrato        → `contratoTemplateService.gerarPdf` (template ativo);
+ *   • Ver detalhes (eSocial)→ rota `/esocial` (módulo real do evento/protocolo);
+ *   • Validar / Rejeitar    → `useContratacaoDigital().validarDocumento` (a MESMA
+ *                             ação que o antigo diálogo de documentos oferecia,
+ *                             agora dentro da linha expandida do documento);
+ *   • Cancelar admissão     → `admissaoService.cancelar` com confirmação;
+ *   • Fechar                → fecha o modal.
  * ============================================================================
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -133,9 +133,12 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react';
+
 /* ─── Contrato de dados e derivações (puras — mesma entrada, mesma saída) ──── */
+
 /** Registro real da admissão (a MESMA assinatura que `AssinaturasPage` passa). */
 type AdmissaoDetalhe = Tables<'admissoes'>;
+
 /**
  * Evento do histórico do workflow. Os campos de autor NÃO existem na tabela
  * (`workflows_historico` só guarda `usuario_id`); ficam opcionais aqui porque o
@@ -148,13 +151,16 @@ type EventoHistorico = Tables<'workflows_historico'> & {
   usuario_nome?: string | null;
   usuario_email?: string | null;
 };
+
 /** JSON livre da admissão — é dele que saem responsável e tipo de contratação. */
 type MetadataAdmissao = { responsavel?: string | null; tipo_contratacao?: string | null };
+
 interface DetalhesAdmissaoDialogProps {
   admissao: AdmissaoDetalhe | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
+
 /**
  * As 7 etapas operacionais do processo + o nó terminal "Concluída".
  * Mesma sequência do Kanban/`ETAPA_FLUXO`, menos a trava `pendente` (ela não é
@@ -169,8 +175,10 @@ const ETAPAS_PROGRESSO = [
   { key: 'assinatura', label: 'Assinatura' },
   { key: 'esocial', label: 'eSocial' },
 ] as const;
+
 /** A etapa `pendente` não é um nó do fluxo — é uma trava dentro de Documentos. */
 const ETAPA_PARA_PROGRESSO: Record<string, string> = { pendente: 'documentos' };
+
 /** Rótulo + tinta de cada status possível de documento da admissão. */
 const DOC_STATUS: Record<string, { label: string; className: string; Icon: typeof CheckCircle2 }> = {
   validado: { label: 'Concluído', className: 'text-success', Icon: CheckCircle2 },
@@ -178,6 +186,7 @@ const DOC_STATUS: Record<string, { label: string; className: string; Icon: typeo
   pendente: { label: 'Pendente', className: 'text-warning', Icon: Clock },
   rejeitado: { label: 'Rejeitado', className: 'text-destructive-vivid', Icon: XCircle },
 };
+
 /** Checklist real da admissão (colunas booleanas) na forma que o checklist espera. */
 function documentosDaAdmissao(a: AdmissaoDetalhe | null): Documento[] {
   const item = (id: string, nome: string, ok: boolean | null, obrigatorio: boolean, tipo: string): Documento => ({
@@ -202,6 +211,7 @@ function documentosDaAdmissao(a: AdmissaoDetalhe | null): Documento[] {
     item('contrato', 'Contrato', a?.checklist_contrato_assinado ?? null, true, 'contrato_assinado'),
   ];
 }
+
 /**
  * Progresso REAL do processo a partir da etapa atual (a mesma coluna que o
  * Kanban move): etapas antes da atual = concluídas, a atual = ativa, as demais
@@ -232,6 +242,7 @@ function progressoDaAdmissao(a: AdmissaoDetalhe | null) {
     concluida: false,
   };
 }
+
 /** Texto curto de prazo a partir de `data_prevista` (usa a mesma régua `diasAteHoje`). */
 function prazoTexto(dias: number | null): string {
   if (dias === null) return 'Sem prazo';
@@ -240,6 +251,7 @@ function prazoTexto(dias: number | null): string {
   const atraso = Math.abs(dias);
   return `${atraso} dia${atraso > 1 ? 's' : ''} em atraso`;
 }
+
 /**
  * Autor do evento do histórico, QUANDO o registro traz um valor legível.
  *
@@ -257,21 +269,23 @@ function responsavelDoEvento(h: EventoHistorico): string {
   // Um UUID não é um nome: melhor omitir do que exibir o hash.
   return /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(texto) ? '' : texto;
 }
+
 /** Data curta `dd/MM` (reusa `formatDate` do sistema, que devolve `dd/MM/aaaa`). */
 function dataCurta(iso?: string | null): string | null {
   if (!iso) return null;
   const formatada = formatDate(iso, '');
   return formatada ? formatada.slice(0, 5) : null;
 }
+
 /**
  * Data exibida sob CADA nó do stepper (as 7 etapas + o nó terminal "Concluída"),
  * quando existir. Nenhum valor é inventado — só fontes reais, sem tocar na régua
  * de progresso (`progressoDaAdmissao`):
- * • linha do tempo do workflow (`historico`, já carregado): o k-ésimo evento em
- * ordem cronológica data a k-ésima etapa — a MESMA sequência em que o
- * processo avançou;
- * • campos diretos da admissão como reforço (`created_at` em "Solicitação",
- * `data_transmissao_esocial` em "eSocial", `updated_at` em "Concluída").
+ *   • linha do tempo do workflow (`historico`, já carregado): o k-ésimo evento em
+ *     ordem cronológica data a k-ésima etapa — a MESMA sequência em que o
+ *     processo avançou;
+ *   • campos diretos da admissão como reforço (`created_at` em "Solicitação",
+ *     `data_transmissao_esocial` em "eSocial", `updated_at` em "Concluída").
  * Sem data → `''` (a UI mostra "–").
  */
 function datasDasEtapas(a: AdmissaoDetalhe | null, historico: EventoHistorico[]): string[] {
@@ -279,14 +293,17 @@ function datasDasEtapas(a: AdmissaoDetalhe | null, historico: EventoHistorico[])
     .map((h) => h.created_at)
     .filter((v): v is string => !!v)
     .sort();
+
   const operacionais = ETAPAS_PROGRESSO.map((etapa, i) => {
     if (etapa.key === 'solicitacao') return dataCurta(a?.created_at) ?? dataCurta(timeline[i]) ?? '';
     if (etapa.key === 'esocial') return dataCurta(a?.data_transmissao_esocial) ?? dataCurta(timeline[i]) ?? '';
     return dataCurta(timeline[i]) ?? '';
   });
+
   const concluida = a?.etapa === 'concluida' ? (dataCurta(a?.updated_at) ?? '') : '';
   return [...operacionais, concluida];
 }
+
 /** Par rótulo/valor com ícone — o mesmo casco nos dois lados do grid. */
 function LinhaCampo({
   icon: Icon,
@@ -309,6 +326,7 @@ function LinhaCampo({
     </div>
   );
 }
+
 /**
  * Superfície dos painéis internos do modal (Dados / Documentos / eSocial /
  * Histórico recente).
@@ -322,6 +340,7 @@ function LinhaCampo({
  * glow. O destaque deve vir do CONTEÚDO, não do fundo.
  */
 const CARD_PANEL = 'rounded-2xl border border-border/40 bg-background/50 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
+
 /**
  * Preenchimento do painel "Progresso da Admissão" — o ÚNICO bloco "herói" do
  * corpo do modal (o cabeçalho com o candidato e a barra de ações são FAIXAS).
@@ -342,7 +361,9 @@ const CARD_PANEL = 'rounded-2xl border border-border/40 bg-background/50 p-4 sha
  * passe de estilo futuro e o círculo viraria um remendo visível sobre a track.
  */
 const FUNDO_PROGRESSO = 'bg-background/60';
+
 const CARD_PROGRESSO = `rounded-2xl border border-border/70 ${FUNDO_PROGRESSO} px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.4)]`;
+
 /**
  * Base OPAQUE do miolo dos nós do stepper. O visual vazado do círculo depende de
  * duas camadas EMPILHADAS EM ELEMENTOS SEPARADOS: `bg-card` (tapa a track) e,
@@ -357,6 +378,7 @@ const CARD_PROGRESSO = `rounded-2xl border border-border/70 ${FUNDO_PROGRESSO} p
  * garantido por `FUNDO_PROGRESSO`, usado nos dois lugares.
  */
 const MIOLO_STEPPER_OPACO = 'bg-card';
+
 /* ROLAGEM DO MIOLO — uma viewport só para o modal inteiro.
  *
  * "Documentos" e "Histórico" já tiveram viewport própria (`max-h-[200px]` +
@@ -378,6 +400,7 @@ const MIOLO_STEPPER_OPACO = 'bg-card';
  * (as três listas dos widgets de altura fixa do `OnboardingDashboard`) — este
  * modal simplesmente não é esse caso.
  */
+
 /**
  * A partir de quantos caracteres a descrição de um evento do histórico ganha o
  * "Ver mais". A coluna da timeline tem ~420px úteis com `text-xs` (~64
@@ -386,6 +409,7 @@ const MIOLO_STEPPER_OPACO = 'bg-card';
  * recolhido e a linha se expande no lugar, sem abrir nenhuma janela.
  */
 const LIMITE_DESCRICAO = 120;
+
 /**
  * Faixa reservada ao botão X do Radix, para o botão do portal NÃO encostar nele.
  *
@@ -402,6 +426,7 @@ const LIMITE_DESCRICAO = 120;
  * fechar isolado no extremo direito.
  */
 const ACOES_HEADER = 'shrink-0 pr-9';
+
 /**
  * Alinha o botão do portal ao MESMO eixo do X: o centro do X está a 26px do topo,
  * então o botão de 36px (`h-9`) precisa começar em 26 − 18 = 8px, ou seja, 8px
@@ -410,6 +435,7 @@ const ACOES_HEADER = 'shrink-0 pr-9';
  * eixo do fechar em vez de deixá-lo 8px abaixo dele.
  */
 const ACOES_HEADER_EIXO = '-mt-2';
+
 /**
  * Quantos blocos cascateiam nesta janela: cabeçalho, corpo e rodapé. É esse
  * número que a coreografia compartilhada usa para saber por quanto tempo o
@@ -417,6 +443,7 @@ const ACOES_HEADER_EIXO = '-mt-2';
  * `cascadeShellVariants`) — trocar a contagem aqui reajusta o fechamento inteiro.
  */
 const BLOCOS_CASCATA = 3;
+
 /**
  * A MESMA coreografia do popup "Pendências" (`ui/animated-cascade-dialog.tsx`),
  * importada — nenhum valor é repetido aqui: a caixa nasce pequena, estica as
@@ -425,6 +452,7 @@ const BLOCOS_CASCATA = 3;
  */
 const SHELL_CASCATA = cascadeShellVariants(BLOCOS_CASCATA);
 const OVERLAY_CASCATA = cascadeOverlayVariants(BLOCOS_CASCATA);
+
 /**
  * Cabeçalho e rodapé animáveis SEM trocar de componente: `motion.create`
  * preserva as classes base do `DialogHeader`/`DialogFooter` e só acrescenta a
@@ -432,12 +460,14 @@ const OVERLAY_CASCATA = cascadeOverlayVariants(BLOCOS_CASCATA);
  */
 const MotionDialogHeader = motion.create(DialogHeader);
 const MotionDialogFooter = motion.create(DialogFooter);
+
 /**
  * Seções do corpo da Central que podem ser DESTINO do "Ir para ação". São
  * exatamente os cards que existem hoje: nenhum destino fora daqui, para não
  * existir botão que aponte para lugar nenhum.
  */
 type SecaoDestino = 'dados' | 'documentos' | 'esocial' | 'historico';
+
 /**
  * Destino de cada etapa — pela CHAVE REAL da etapa (`a.etapa`), nunca pelo texto
  * da próxima ação. A chave é o MESMO identificador que o Kanban move e que
@@ -449,15 +479,15 @@ type SecaoDestino = 'dados' | 'documentos' | 'esocial' | 'historico';
  * no mesmo caso, via `?? null`.
  *
  * Por que cada etapa cai onde cai:
- * • solicitacao — a ação é conferir a REQUISIÇÃO/cadastro → "Dados da admissão";
- * • documentos / validacao / pendente — coleta, conferência e destrave do
- * checklist → "Documentos" (`pendente` é uma trava DENTRO de Documentos, a
- * mesma régua de `ETAPA_PARA_PROGRESSO`);
- * • exame / contrato / assinatura — os artefatos dessas etapas são itens DO
- * checklist que vive no card "Documentos" (ASO, Contrato, Contrato
- * assinado) → "Documentos";
- * • esocial — transmissão/protocolo do S-2200 → "eSocial";
- * • concluida / cancelada — estados terminais: não há próxima ação a executar.
+ *   • solicitacao — a ação é conferir a REQUISIÇÃO/cadastro → "Dados da admissão";
+ *   • documentos / validacao / pendente — coleta, conferência e destrave do
+ *     checklist → "Documentos" (`pendente` é uma trava DENTRO de Documentos, a
+ *     mesma régua de `ETAPA_PARA_PROGRESSO`);
+ *   • exame / contrato / assinatura — os artefatos dessas etapas são itens DO
+ *     checklist que vive no card "Documentos" (ASO, Contrato, Contrato
+ *     assinado) → "Documentos";
+ *   • esocial — transmissão/protocolo do S-2200 → "eSocial";
+ *   • concluida / cancelada — estados terminais: não há próxima ação a executar.
  */
 const DESTINO_POR_ETAPA: Record<string, SecaoDestino | null> = {
   solicitacao: 'dados',
@@ -471,6 +501,7 @@ const DESTINO_POR_ETAPA: Record<string, SecaoDestino | null> = {
   concluida: null,
   cancelada: null,
 };
+
 /** Nome da seção de destino — vira o `title` do botão ("Ir para Documentos"). */
 const DESTINO_LABEL: Record<SecaoDestino, string> = {
   dados: 'Dados da admissão',
@@ -478,10 +509,13 @@ const DESTINO_LABEL: Record<SecaoDestino, string> = {
   esocial: 'eSocial',
   historico: 'Histórico',
 };
+
 /** Quanto tempo a seção de destino fica destacada depois do salto (~1s). */
 const DESTAQUE_MS = 1000;
+
 /** Respiro entre o topo da viewport do corpo e a seção posicionada. */
 const RECUO_SCROLL = 12;
+
 /**
  * Destaque TEMPORÁRIO do destino: linha da `--primary` sobre o fundo do próprio
  * card (nenhum glow, nenhuma faixa nova). As duas classes vencem as do
@@ -490,13 +524,16 @@ const RECUO_SCROLL = 12;
  * quando o destaque sai.
  */
 const DESTAQUE_DESTINO = 'border-primary/40 bg-primary/5';
+
 /* ─── Componente ──────────────────────────────────────────────────────────── */
+
 export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: DetalhesAdmissaoDialogProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { validarDocumento } = useContratacaoDigital();
   const { workflow, isLoading: historicoCarregando, isError: historicoErro } = useAdmissaoWorkflow(admissao?.id);
   const { empresaAtual } = useEmpresas();
+
   /**
    * Campos recém-gravados pela edição, para a janela refletir sem esperar o
    * refetch do pai. Ficam AMARRADOS ao `id` da admissão editada: a
@@ -505,6 +542,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
    * com os dados da A.
    */
   const [edicao, setEdicao] = useState<{ id: string; dados: Record<string, unknown> } | null>(null);
+
   const [docExpandido, setDocExpandido] = useState<string | null>(null);
   const [eventoExpandido, setEventoExpandido] = useState<string | null>(null);
   const [cancelamentoAberto, setCancelamentoAberto] = useState(false);
@@ -512,6 +550,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
   const [copiandoLink, setCopiandoLink] = useState(false);
   const [gerandoContrato, setGerandoContrato] = useState(false);
   const [enviandoESocial, setEnviandoESocial] = useState(false);
+
   /** Viewport rolável do corpo — é ELA que o "Ir para ação" movimenta. */
   const corpoRef = useRef<HTMLDivElement>(null);
   /** Cada seção-destino se registra aqui pelo seu id (ver `SecaoDestino`). */
@@ -519,6 +558,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
   /** Destino destacado agora (o realce sai sozinho depois de `DESTAQUE_MS`). */
   const [destaque, setDestaque] = useState<SecaoDestino | null>(null);
   const destaqueTimer = useRef<number | null>(null);
+
   // O timer do destaque não pode sobreviver ao modal (ele desmonta ao fechar).
   useEffect(
     () => () => {
@@ -526,15 +566,18 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
     },
     []
   );
+
   // Memoizado porque o ramo de edição cria objeto novo a cada render, e `a` é
   // dependência dos useMemo de documentos/progresso logo abaixo.
   const a = useMemo(
     () => (admissao && edicao?.id === admissao.id ? ({ ...admissao, ...edicao.dados } as AdmissaoDetalhe) : admissao),
     [admissao, edicao]
   );
+
   const documentos = useMemo(() => documentosDaAdmissao(a), [a]);
   const progresso = useMemo(() => progressoDaAdmissao(a), [a]);
   const historico = useMemo(() => (workflow?.historico ?? []) as EventoHistorico[], [workflow]);
+
   /**
    * Histórico COMPLETO do workflow, do mais recente para o mais antigo — a MESMA
    * ordem que o card já usava, agora sem o `slice(0, 3)` que obrigava a abrir a
@@ -545,10 +588,13 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
     () => [...historico].sort((x, y) => String(y.created_at).localeCompare(String(x.created_at))),
     [historico]
   );
+
   // Data real de cada nó do stepper (7 etapas + "Concluída"); `''` quando não há.
   const datasEtapas = useMemo(() => datasDasEtapas(a, historico), [a, historico]);
+
   // `a` só é nulo quando o pai não passou admissão — nada a mostrar.
   if (!a) return null;
+
   const meta = (a.metadata ?? null) as MetadataAdmissao | null;
   const responsavel = (meta?.responsavel ?? '').trim() || 'Não atribuído';
   const proximaAcao = proximaAcaoDaEtapa(a.etapa);
@@ -563,6 +609,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
   const esocialEnviado = a.status_esocial === 'enviado';
   const terminal = a.etapa === 'concluida' || a.etapa === 'cancelada';
   const dias = diasAteHoje(a.data_prevista, inicioDoDia(new Date()));
+
   // Nós do stepper: as 7 etapas operacionais + o nó terminal "Concluída", cada um
   // com seu estado visual (mesma régua de `progresso` — nada é recalculado aqui).
   const nosStepper = [
@@ -584,12 +631,14 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
   // Transições verdes da trilha: do centro do 1º nó até o centro do último nó
   // concluído = (nós concluídos − 1). Em 0% → 0 (nenhum trecho verde).
   const transicoesVerdes = Math.max(0, nosStepper.filter((no) => no.concluida).length - 1);
+
   /**
    * Seção onde a próxima ação desta admissão acontece — derivada da CHAVE da
    * etapa (`a.etapa`), não do texto. `null` quando não há destino real dentro
    * desta janela (etapa terminal ou desconhecida): o "Ir para ação" some.
    */
   const destino = DESTINO_POR_ETAPA[a.etapa] ?? null;
+
   // O RH não abre o portal do candidato: o portal autentica só pelo token e
   // permite assinar o contrato (admissao_assinar_contrato) como o candidato.
   // Aqui só se copia o link (token vigente ou novo) para enviar ao candidato;
@@ -623,6 +672,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
       setCopiandoLink(false);
     }
   };
+
   // gerarPdf sem template_id resolve o template ativo pela RPC
   // contrato_resolver_template na edge. Único caminho de UI que gera o contrato
   // da admissão — sem ele a etapa "Contrato" fica sem artefato.
@@ -638,9 +688,11 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
       setGerandoContrato(false);
     }
   };
+
   const handleValidar = (docType: string, status: 'validado' | 'rejeitado') => {
     validarDocumento.mutate({ admissaoId: a.id, docType, status });
   };
+
   // Fluxo correto: claim_admission_esocial_event cria/reutiliza o evento S-2200
   // vinculado à admissão (esocial_eventos.admissao_id) e devolve o evento_id
   // real + concessão exclusiva. O botão antigo enviava admissao.id como
@@ -660,6 +712,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
       setEnviandoESocial(false);
     }
   };
+
   const handleCancelar = async () => {
     if (!empresaAtual?.id) return;
     try {
@@ -672,7 +725,9 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
       toast.error(safeErrorMessage(error, 'Erro ao cancelar a admissão.'));
     }
   };
+
   const handleEdicaoSalva = (dados: Record<string, unknown>) => setEdicao({ id: a.id, dados });
+
   /**
    * "Ir para ação" — leva a viewport do corpo até a seção onde a próxima ação
    * acontece e a destaca por ~1s. Não fecha a janela, não troca de aba e não
@@ -693,15 +748,16 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
     if (destaqueTimer.current) window.clearTimeout(destaqueTimer.current);
     destaqueTimer.current = window.setTimeout(() => setDestaque(null), DESTAQUE_MS);
   };
+
   return (
     <>
       {/* RADIX + FRAMER na MESMA montagem do popup "Pendências": `AnimatePresence`
-+ `forceMount` mantêm a árvore viva durante o exit, e as variants vêm
-de `ui/animated-cascade-dialog.tsx` (coreografia única do sistema).
-Véu (`bg-black/60` + `backdrop-blur-sm`), casca, botão X e cascata de
-entrada/saída são os mesmos — o que muda é só o TAMANHO e a tinta desta
-janela, que são dela (o conjunto de classes da casca é o MESMO que o
-`DialogContent` produzia, `sm:rounded-lg` inclusive). */}
+          + `forceMount` mantêm a árvore viva durante o exit, e as variants vêm
+          de `ui/animated-cascade-dialog.tsx` (coreografia única do sistema).
+          Véu (`bg-black/60` + `backdrop-blur-sm`), casca, botão X e cascata de
+          entrada/saída são os mesmos — o que muda é só o TAMANHO e a tinta desta
+          janela, que são dela (o conjunto de classes da casca é o MESMO que o
+          `DialogContent` produzia, `sm:rounded-lg` inclusive). */}
       <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
         <AnimatePresence>
           {open && (
@@ -725,9 +781,9 @@ janela, que são dela (o conjunto de classes da casca é o MESMO que o
                   exit="closed"
                 >
                   {/* CONTÊINER da cascata: cabeçalho, corpo e rodapé entram em
-sequência (e somem de trás para frente). Ele ocupa o lugar
-que a casca ocupava no flex — as classes dos filhos não
-mudam, então layout/scroll seguem idênticos. */}
+                      sequência (e somem de trás para frente). Ele ocupa o lugar
+                      que a casca ocupava no flex — as classes dos filhos não
+                      mudam, então layout/scroll seguem idênticos. */}
                   <motion.div
                     className="flex min-h-0 flex-1 flex-col gap-0"
                     variants={cascadeContainerVariants}
@@ -742,7 +798,7 @@ mudam, então layout/scroll seguem idênticos. */}
                     >
                       <div className="flex items-start gap-4">
                         {/* BLOCO PRINCIPAL (esquerda) — avatar + identificação do
-candidato. Fica com todo o espaço livre; as ações vêm depois. */}
+                  candidato. Fica com todo o espaço livre; as ações vêm depois. */}
                         <div className="flex min-w-0 flex-1 items-start gap-4">
                           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/15 font-display text-lg text-primary">
                             {iniciais(a.nome)}
@@ -788,9 +844,10 @@ candidato. Fica com todo o espaço livre; as ações vêm depois. */}
                             </div>
                           </div>
                         </div>
+
                         {/* AÇÕES (direita) — o grupo reserva a faixa do X (`ACOES_HEADER`)
-e se alinha ao eixo dele (`ACOES_HEADER_EIXO`); o X continua
-sozinho no extremo, desenhado pela própria casca. */}
+                  e se alinha ao eixo dele (`ACOES_HEADER_EIXO`); o X continua
+                  sozinho no extremo, desenhado pela própria casca. */}
                         <div className={cn('flex items-center', ACOES_HEADER, ACOES_HEADER_EIXO)}>
                           <Button
                             variant="outline"
@@ -808,25 +865,26 @@ sozinho no extremo, desenhado pela própria casca. */}
                         </div>
                       </div>
                     </MotionDialogHeader>
+
                     {/* CORPO — é A viewport de rolagem do modal (o único
-`overflow-y` da janela: cabeçalho e rodapé ficam FORA
-dela e não rolam). O `min-h-0` é o que permite este
-flex-item encolher dentro do casco `max-h-[85vh]` em vez
-de esticar; sem ele o `overflow-y-auto` não teria efeito.
-Também é a viewport que o "Ir para ação" movimenta
-(`corpoRef`). */}
+                        `overflow-y` da janela: cabeçalho e rodapé ficam FORA
+                        dela e não rolam). O `min-h-0` é o que permite este
+                        flex-item encolher dentro do casco `max-h-[85vh]` em vez
+                        de esticar; sem ele o `overflow-y-auto` não teria efeito.
+                        Também é a viewport que o "Ir para ação" movimenta
+                        (`corpoRef`). */}
                     <motion.div
                       ref={corpoRef}
                       variants={cascadeItemVariants}
                       className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-5"
                     >
                       {/* 2. PROGRESSO DA ADMISSÃO — painel "herói" do corpo (ver
-`CARD_PROGRESSO`): superfície mais fechada que o modal, moldura
-perceptível e sombra curta, para o bloco ser lido como SEÇÃO e não
-se confundir com as faixas de header/footer. */}
+                `CARD_PROGRESSO`): superfície mais fechada que o modal, moldura
+                perceptível e sombra curta, para o bloco ser lido como SEÇÃO e não
+                se confundir com as faixas de header/footer. */}
                       <section className={CARD_PROGRESSO}>
                         {/* HEADER — título à esquerda; resumo à direita com o percentual em
-destaque. Tudo numa ÚNICA linha, centralizado na vertical. */}
+                  destaque. Tudo numa ÚNICA linha, centralizado na vertical. */}
                         <div className="mb-4 flex items-center justify-between gap-4">
                           <h3 className="inline-flex items-center gap-2 whitespace-nowrap font-display text-sm font-medium leading-none">
                             <Zap className="h-4 w-4 text-primary" /> Progresso da Admissão
@@ -838,23 +896,24 @@ destaque. Tudo numa ÚNICA linha, centralizado na vertical. */}
                             <span className="text-base font-semibold text-foreground">{progresso.percentual}%</span>
                           </p>
                         </div>
+
                         {/*
-STEPPER — 8 nós em `grid-cols-8` (= `repeat(8, minmax(0,1fr))`):
-cada etapa ocupa exatamente 1/8 da largura e a posição vem SÓ do
-grid (nenhuma medida à mão). As duas linhas absolutas atravessam
-o CENTRO dos círculos: `left/right-[6.25%]` é a METADE de uma
-coluna (1/16) — o centro do 1º e do último nó — então a linha
-começa e termina dentro dos círculos, sem gaps nem "segmentos".
-Os círculos são opacos (`z-10`) e cobrem a linha por baixo.
-*/}
+                STEPPER — 8 nós em `grid-cols-8` (= `repeat(8, minmax(0,1fr))`):
+                cada etapa ocupa exatamente 1/8 da largura e a posição vem SÓ do
+                grid (nenhuma medida à mão). As duas linhas absolutas atravessam
+                o CENTRO dos círculos: `left/right-[6.25%]` é a METADE de uma
+                coluna (1/16) — o centro do 1º e do último nó — então a linha
+                começa e termina dentro dos círculos, sem gaps nem "segmentos".
+                Os círculos são opacos (`z-10`) e cobrem a linha por baixo.
+              */}
                         <div className="relative">
                           {/* TRACK ÚNICO (elemento absoluto independente): linha neutra do
-CENTRO do 1º ao CENTRO do último círculo, com o topo na
-altura do centro dos círculos (22px → 11px), 2px de altura.
-NÃO existe linha por etapa — é um único fio contínuo. */}
+                    CENTRO do 1º ao CENTRO do último círculo, com o topo na
+                    altura do centro dos círculos (22px → 11px), 2px de altura.
+                    NÃO existe linha por etapa — é um único fio contínuo. */}
                           <div className="pointer-events-none absolute left-[6.25%] right-[6.25%] top-[11px] h-0.5 -translate-y-1/2 rounded-full bg-border/70" />
                           {/* Sobre a track: o trecho CONCLUÍDO em `success`, do centro do 1º
-nó até o centro do último nó concluído. */}
+                    nó até o centro do último nó concluído. */}
                           <div
                             className="pointer-events-none absolute left-[6.25%] top-[11px] h-0.5 -translate-y-1/2 rounded-full bg-success barra-progresso-preenchimento"
                             style={{ width: `${(transicoesVerdes / (nosStepper.length - 1)) * 87.5}%` }}
@@ -869,8 +928,8 @@ nó até o centro do último nó concluído. */}
                                   </span>
                                 ) : (
                                   /* ESTADO 2 — ATUAL: vazada (interior = fundo do card),
-borda lime 2px + ponto central lime de 6px.
-ESTADO 3 — FUTURA: vazada, borda neutra 2px, sem nada. */
+                           borda lime 2px + ponto central lime de 6px.
+                           ESTADO 3 — FUTURA: vazada, borda neutra 2px, sem nada. */
                                   <span
                                     className={cn(
                                       'relative z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border-2',
@@ -878,11 +937,11 @@ ESTADO 3 — FUTURA: vazada, borda neutra 2px, sem nada. */
                                     )}
                                   >
                                     {/* Miolo vazado = DUAS camadas em elementos SEPARADOS
-(`MIOLO_STEPPER_OPACO` ⊕ `FUNDO_PROGRESSO`), que
-juntas dão a MESMA tinta do painel: a base opaca
-tapa a track e a segunda repõe a profundidade. Num
-só `cn()` o tailwind-merge descartaria a base — ver
-o comentário da constante. */}
+                              (`MIOLO_STEPPER_OPACO` ⊕ `FUNDO_PROGRESSO`), que
+                              juntas dão a MESMA tinta do painel: a base opaca
+                              tapa a track e a segunda repõe a profundidade. Num
+                              só `cn()` o tailwind-merge descartaria a base — ver
+                              o comentário da constante. */}
                                     <span
                                       aria-hidden
                                       className={cn('absolute inset-0 rounded-full', MIOLO_STEPPER_OPACO)}
@@ -914,6 +973,7 @@ o comentário da constante. */}
                           </div>
                         </div>
                       </section>
+
                       {/* 3. PRÓXIMA AÇÃO */}
                       <section className="flex items-center gap-4 rounded-2xl border border-info/30 bg-info/10 p-4">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-info/15 text-info">
@@ -956,10 +1016,11 @@ o comentário da constante. */}
                           </Button>
                         )}
                       </section>
+
                       {/* 4. GRID PRINCIPAL */}
                       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         {/* Dados da admissão — destino do "Ir para ação" quando a
-próxima ação é conferir a requisição/cadastro. */}
+                            próxima ação é conferir a requisição/cadastro. */}
                         <section
                           data-secao="dados"
                           ref={(el) => {
@@ -1001,10 +1062,11 @@ próxima ação é conferir a requisição/cadastro. */}
                             />
                           </dl>
                         </section>
+
                         {/* Documentos — TODOS os documentos aqui dentro; o card não abre
-mais a janela aninhada ("Ver todos" removido) e NÃO tem scroll
-próprio: a lista vai inteira e rola junto com o corpo do modal.
-Cada linha expande os detalhes no lugar em vez de navegar. */}
+                  mais a janela aninhada ("Ver todos" removido) e NÃO tem scroll
+                  próprio: a lista vai inteira e rola junto com o corpo do modal.
+                  Cada linha expande os detalhes no lugar em vez de navegar. */}
                         <section
                           data-secao="documentos"
                           ref={(el) => {
@@ -1037,8 +1099,8 @@ Cada linha expande os detalhes no lugar em vez de navegar. */}
                               return (
                                 <li key={doc.id}>
                                   {/* Linha compacta (nome + status). Ela MESMA é o
-acionador da expansão: nada de modal, nada de
-navegação. */}
+                            acionador da expansão: nada de modal, nada de
+                            navegação. */}
                                   <button
                                     type="button"
                                     aria-expanded={aberto}
@@ -1056,8 +1118,8 @@ navegação. */}
                                     />
                                   </button>
                                   {/* Detalhes NA PRÓPRIA LINHA: obrigatoriedade, observação
-e — exatamente como o antigo diálogo aninhado fazia —
-as ações de validação do documento enviado. */}
+                            e — exatamente como o antigo diálogo aninhado fazia —
+                            as ações de validação do documento enviado. */}
                                   {aberto && (
                                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 pb-2 pl-9">
                                       <Badge
@@ -1121,9 +1183,9 @@ as ações de validação do documento enviado. */}
                             })}
                           </ul>
                           {/* Anexos que o candidato enviou pelo portal público
-/contratacao. O registro sempre existiu em
-`documentos_admissao`, mas nenhuma tela o lia — daí o
-RH nunca conseguia abrir o documento enviado. */}
+                              /contratacao. O registro sempre existiu em
+                              `documentos_admissao`, mas nenhuma tela o lia — daí o
+                              RH nunca conseguia abrir o documento enviado. */}
                           <div className="mt-3 border-t border-border/40 pt-2">
                             <h4 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                               Arquivos enviados pelo candidato
@@ -1132,6 +1194,7 @@ RH nunca conseguia abrir o documento enviado. */}
                           </div>
                         </section>
                       </div>
+
                       {/* 5. LINHA INFERIOR — eSocial + Histórico */}
                       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         <section
@@ -1186,10 +1249,11 @@ RH nunca conseguia abrir o documento enviado. */}
                             </Button>
                           </div>
                         </section>
+
                         {/* Histórico — a linha do tempo COMPLETA do workflow dentro
-do card (botão "Ver histórico" e a janela aninhada removidos).
-Sem scroll próprio: a timeline inteira rola com o corpo do
-modal. */}
+                  do card (botão "Ver histórico" e a janela aninhada removidos).
+                  Sem scroll próprio: a timeline inteira rola com o corpo do
+                  modal. */}
                         <section
                           data-secao="historico"
                           ref={(el) => {
@@ -1203,9 +1267,9 @@ modal. */}
                             </h3>
                           </div>
                           {/* Três estados DISTINTOS: a frase de vazio só aparece
-quando a consulta terminou SEM erro — a linha do tempo
-tem peso de auditoria no eSocial e não pode afirmar
-ausência de evento quando a leitura falhou. */}
+                      quando a consulta terminou SEM erro — a linha do tempo
+                      tem peso de auditoria no eSocial e não pode afirmar
+                      ausência de evento quando a leitura falhou. */}
                           {historicoCarregando ? (
                             <p className="flex items-center justify-center gap-2 py-4 text-xs text-muted-foreground">
                               <Spinner size="sm" /> Carregando histórico…
@@ -1229,9 +1293,9 @@ ausência de evento quando a leitura falhou. */}
                                 return (
                                   <li key={h.id} className="relative flex gap-3 px-2 py-1.5">
                                     {/* Fio vertical da timeline: desce do PÉ do marcador
-(py-1.5 = 6px + mt-0.5 = 2px + 16px de altura = 24px
-→ `top-6`) até o fim da linha. O marcador tem
-`z-10` e cobre o fio na sua altura. */}
+                              (py-1.5 = 6px + mt-0.5 = 2px + 16px de altura = 24px
+                              → `top-6`) até o fim da linha. O marcador tem
+                              `z-10` e cobre o fio na sua altura. */}
                                     {i < historicoCompleto.length - 1 && (
                                       <span aria-hidden className="absolute bottom-0 left-4 top-6 w-px bg-border/30" />
                                     )}
@@ -1287,6 +1351,7 @@ ausência de evento quando a leitura falhou. */}
                         </section>
                       </div>
                     </motion.div>
+
                     {/* FOOTER (fixo) */}
                     <MotionDialogFooter
                       variants={cascadeItemVariants}
@@ -1303,10 +1368,10 @@ ausência de evento quando a leitura falhou. */}
                       </Button>
                       <div className="flex items-center gap-2">
                         {/* ATALHO CONTEXTUAL (FASE 17): quando a admissão está
-CONCLUÍDA, o processo admissionAL terminou e o que
-importa é a integração — abre a Jornada já focada
-neste colaborador (`?colaborador=<id da admissão>`).
-Admissões NÃO reproduz o onboarding: só aponta. */}
+                            CONCLUÍDA, o processo admissionAL terminou e o que
+                            importa é a integração — abre a Jornada já focada
+                            neste colaborador (`?colaborador=<id da admissão>`).
+                            Admissões NÃO reproduz o onboarding: só aponta. */}
                         {admissao?.etapa === 'concluida' && (
                           <Button
                             variant="outline"
@@ -1331,10 +1396,11 @@ Admissões NÃO reproduz o onboarding: só aponta. */}
                       </div>
                     </MotionDialogFooter>
                   </motion.div>
+
                   {/* X no extremo direito — mesmas classes/posição de antes
-(`right-3 top-3`, 28px) para o header continuar com a faixa
-reservada (`ACOES_HEADER`). Fica por último no DOM, como no
-`DialogContent`, para não mudar a ordem de foco. */}
+                      (`right-3 top-3`, 28px) para o header continuar com a faixa
+                      reservada (`ACOES_HEADER`). Fica por último no DOM, como no
+                      `DialogContent`, para não mudar a ordem de foco. */}
                   <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                     <X className="h-4 w-4" />
                     <span className="sr-only">Fechar</span>
@@ -1345,13 +1411,16 @@ reservada (`ACOES_HEADER`). Fica por último no DOM, como no
           )}
         </AnimatePresence>
       </DialogPrimitive.Root>
+
       {/* Documentos e Histórico NÃO têm mais diálogo aninhado: os dois são
-consultados por inteiro dentro dos próprios cards do modal principal
-(listas com rolagem própria), sem abrir janela sobre janela. */}
+          consultados por inteiro dentro dos próprios cards do modal principal
+          (listas com rolagem própria), sem abrir janela sobre janela. */}
+
       {/* Edição real: reaproveita o formulário de admissão (NovaAdmissaoDialog) */}
       {editando && (
         <NovaAdmissaoDialog admissao={a} open onOpenChange={(v) => setEditando(v)} onSaved={handleEdicaoSalva} />
       )}
+
       {/* Confirmação do cancelamento real (`admissaoService.cancelar`) */}
       <AlertDialog open={cancelamentoAberto} onOpenChange={setCancelamentoAberto}>
         <AlertDialogContent>

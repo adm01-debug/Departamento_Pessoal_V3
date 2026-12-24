@@ -37,8 +37,11 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import type { Colaborador } from '@/types/entities';
+
 const MotionCard = motion.create(Card);
+
 const MES_ABREV = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
 /** Converte competência `YYYY-MM` em rótulo curto `Ago/2026` — mesmo critério
  * de abreviação de mês já usado em "Próximos Eventos" (ColaboradorDetalhesPage),
  * aplicado aqui a partir da string ISO vinda de `folhas_pagamento.competencia`. */
@@ -50,6 +53,7 @@ function formatCompetenciaAbrev(competencia?: string | null): string | undefined
   if (idx < 0 || idx > 11) return competencia;
   return `${MES_ABREV[idx]}/${m[1]}`;
 }
+
 interface BeneficioVinculo {
   id: string;
   valor: number | null;
@@ -75,6 +79,7 @@ interface ContaBancariaLite {
   id: string;
   principal?: boolean;
 }
+
 /** Agrega os 3 recortes de dado já usados nas abas Contas/Benefícios/Holerites
  * (mesmas query keys — o React Query dedupa a busca, nenhuma chamada extra à
  * rede) para alimentar o resumo cross-aba: KPIs, "Resumo da remuneração",
@@ -83,15 +88,19 @@ function useFinanceiroAgregado(colaboradorId: string) {
   const { beneficios, isLoading: isLoadingBeneficios } = useBeneficiosColaborador(colaboradorId);
   const { data: holeritesData, isLoading: isLoadingHolerites } = useHoleritesColaborador(colaboradorId);
   const { data: contasData, isLoading: isLoadingContas } = useContasBancarias(colaboradorId);
+
   const listaBeneficios = (beneficios ?? []) as BeneficioVinculo[];
   const beneficiosAtivos = listaBeneficios.filter((b) => b.status_vinculo === 'ativo');
   const beneficiosComDesconto = beneficiosAtivos.filter((b) => Number(b.desconto) > 0);
   const valorTotalBeneficios = beneficiosAtivos.reduce((s, b) => s + Number(b.valor || 0), 0);
   const descontoTotalBeneficios = beneficiosAtivos.reduce((s, b) => s + Number(b.desconto || 0), 0);
+
   const holerites = (holeritesData ?? []) as HoleriteLite[];
   const ultimoHolerite = holerites[0];
+
   const contas = (contasData ?? []) as ContaBancariaLite[];
   const principalCount = contas.filter((c) => c.principal).length;
+
   return {
     isLoading: isLoadingBeneficios || isLoadingHolerites || isLoadingContas,
     listaBeneficios,
@@ -104,6 +113,7 @@ function useFinanceiroAgregado(colaboradorId: string) {
     principalCount,
   };
 }
+
 /** Um dos 4 cards da faixa de resumo no topo — mesma linguagem visual do
  * indicador de resumo já usado em TrabalhoHierarquiaTab/FeriasResumoTab
  * (ícone circular + rótulo/valor/complemento), aqui compacto o bastante para
@@ -144,6 +154,7 @@ function KpiCard({
     </MotionCard>
   );
 }
+
 /** Faixa de 4 KPIs no topo da área "Financeiro & Benefícios" — visível
  * independente da sub-aba selecionada (Contas/Benefícios/Holerites), já que
  * resume as 3 ao mesmo tempo. Nenhum valor é inventado: tudo vem das mesmas
@@ -163,13 +174,16 @@ export function FinanceiroKpiRow({
     descontoTotalBeneficios,
     ultimoHolerite,
   } = useFinanceiroAgregado(colaboradorId);
+
   if (isLoading)
     return (
       <div className="flex items-center justify-center h-20">
         <Spinner />
       </div>
     );
+
   const competencia = formatCompetenciaAbrev(ultimoHolerite?.competencia);
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
       <KpiCard
@@ -223,6 +237,7 @@ export function FinanceiroKpiRow({
     </div>
   );
 }
+
 function LinhaResumo({ label, valor, destaque }: { label: string; valor: ReactNode; destaque?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-3 py-2 border-b border-border/20 last:border-0">
@@ -231,6 +246,7 @@ function LinhaResumo({ label, valor, destaque }: { label: string; valor: ReactNo
     </div>
   );
 }
+
 /** Card compacto emparelhado com "Dados bancários" (coluna menor da 2ª
  * fileira) — só os 4 valores que já existem nos dados do colaborador,
  * benefícios ativos e holerite mais recente. */
@@ -244,6 +260,7 @@ export function ResumoRemuneracaoCard({
   const { isLoading, valorTotalBeneficios, descontoTotalBeneficios, ultimoHolerite } =
     useFinanceiroAgregado(colaboradorId);
   const competencia = formatCompetenciaAbrev(ultimoHolerite?.competencia);
+
   return (
     <MotionCard
       custom={5}
@@ -279,6 +296,7 @@ export function ResumoRemuneracaoCard({
     </MotionCard>
   );
 }
+
 /** Baixa o PDF do holerite (mesma geração usada em HoleritesPage) a partir
  * dos campos já trazidos por listarHoleritesColaborador — sem chamada extra
  * à rede, os dados vêm da própria linha do holerite. */
@@ -310,6 +328,7 @@ function baixarHoleritePDF(h: HoleriteLite, mascararCpf: (v: string) => string, 
     toast.error('Erro ao gerar PDF do holerite.');
   }
 }
+
 function HoleriteLinhaPreview({
   h,
   onVerDetalhes,
@@ -373,6 +392,7 @@ function HoleriteLinhaPreview({
     </TableRow>
   );
 }
+
 /** Card compacto emparelhado com "Benefícios" (coluna menor da 3ª fileira) —
  * prévia dos últimos holerites, com atalho pra sub-aba "Holerites" completa. */
 export function HoleritesPreviewCard({
@@ -387,6 +407,7 @@ export function HoleritesPreviewCard({
   const pii = usePiiMask();
   const { empresaAtualId } = useEmpresas();
   const baixar = (h: HoleriteLite) => baixarHoleritePDF(h, pii.cpf, empresaAtualId ?? undefined);
+
   return (
     <MotionCard
       custom={6}
@@ -441,18 +462,21 @@ export function HoleritesPreviewCard({
     </MotionCard>
   );
 }
+
 interface ItemPendencia {
   icon: ComponentType<{ className?: string }>;
   titulo: string;
   sub: string;
   tone: 'success' | 'warning' | 'destructive' | 'info';
 }
+
 const TONE_CLASSES: Record<ItemPendencia['tone'], string> = {
   success: 'bg-success/10 text-success',
   warning: 'bg-warning/10 text-warning',
   destructive: 'bg-destructive/10 text-destructive',
   info: 'bg-info/10 text-info',
 };
+
 function ItemPendenciaCard({ item }: { item: ItemPendencia }) {
   const Icon = item.icon;
   return (
@@ -467,6 +491,7 @@ function ItemPendenciaCard({ item }: { item: ItemPendencia }) {
     </div>
   );
 }
+
 /** Card full-width no rodapé da área "Financeiro & Benefícios" — reorganiza
  * sinais que já existiam (alerta de conta principal da ContasBancariasTab,
  * status ativo/inativo dos benefícios, assinatura do holerite mais recente)
@@ -474,8 +499,11 @@ function ItemPendenciaCard({ item }: { item: ItemPendencia }) {
 export function FinanceiroPendenciasCard({ colaboradorId }: { colaboradorId: string }) {
   const { isLoading, principalCount, listaBeneficios, beneficiosAtivos, ultimoHolerite } =
     useFinanceiroAgregado(colaboradorId);
+
   if (isLoading) return null;
+
   const itens: ItemPendencia[] = [];
+
   itens.push(
     principalCount === 0
       ? { icon: AlertTriangle, titulo: 'Dados bancários', sub: 'Nenhuma conta principal definida', tone: 'warning' }
@@ -483,6 +511,7 @@ export function FinanceiroPendenciasCard({ colaboradorId }: { colaboradorId: str
         ? { icon: AlertTriangle, titulo: 'Dados bancários', sub: 'Mais de uma conta principal', tone: 'destructive' }
         : { icon: CheckCircle2, titulo: 'Dados bancários', sub: 'Tudo certo', tone: 'success' }
   );
+
   itens.push(
     listaBeneficios.length === 0
       ? { icon: Info, titulo: 'Benefícios', sub: 'Nenhum benefício vinculado', tone: 'info' }
@@ -495,6 +524,7 @@ export function FinanceiroPendenciasCard({ colaboradorId }: { colaboradorId: str
             tone: 'warning',
           }
   );
+
   const competenciaHolerite = formatCompetenciaAbrev(ultimoHolerite?.competencia);
   itens.push(
     !ultimoHolerite
@@ -508,12 +538,14 @@ export function FinanceiroPendenciasCard({ colaboradorId }: { colaboradorId: str
             tone: 'warning',
           }
   );
+
   const semPendencias = itens.every((i) => i.tone === 'success');
   itens.push(
     semPendencias
       ? { icon: Info, titulo: 'Nenhuma pendência financeira', sub: 'Situação regular', tone: 'info' }
       : { icon: AlertTriangle, titulo: 'Atenção necessária', sub: 'Revise os itens sinalizados acima', tone: 'warning' }
   );
+
   return (
     <MotionCard
       custom={7}

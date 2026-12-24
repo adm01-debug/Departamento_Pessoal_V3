@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Search, X, Download, Plus, Filter, SlidersHorizontal, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+
 interface DataTableToolbarProps {
   search?: string;
   onSearchChange?: (value: string) => void;
@@ -25,6 +26,7 @@ interface DataTableToolbarProps {
   isRefreshing?: boolean;
   className?: string;
 }
+
 export function DataTableToolbar({
   search,
   onSearchChange,
@@ -39,6 +41,7 @@ export function DataTableToolbar({
   className,
 }: DataTableToolbarProps) {
   const hasActiveFilters = filters?.some((f) => f.value && f.value !== '' && f.value !== 'all');
+
   return (
     <div className={cn('flex flex-col gap-4 mb-6', className)}>
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -61,7 +64,7 @@ export function DataTableToolbar({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-7 w-7 rounded-lg hover:bg-muted"
+                  className=" w-7 rounded-lg hover:bg-muted"
                   onClick={() => onSearchChange?.('')}
                   aria-label="Limpar pesquisa"
                 >
@@ -71,6 +74,7 @@ export function DataTableToolbar({
             )}
           </AnimatePresence>
         </div>
+
         <div className="flex items-center gap-2 w-full md:w-auto">
           <div className="hidden sm:flex items-center gap-2 mr-2">
             {filters?.slice(0, 2).map((filter) => (
@@ -89,26 +93,24 @@ export function DataTableToolbar({
               </Select>
             ))}
           </div>
+
           <div className="flex items-center gap-2 ml-auto">
             {hasActiveFilters && onClearFilters && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={onClearFilters}
-                className="h-11 sm:h-9 rounded-xl px-4 text-muted-foreground hover:text-foreground"
+                className="h-9 rounded-xl px-4 text-muted-foreground hover:text-foreground"
               >
                 <X className="h-4 w-4 mr-2" />
                 Limpar
               </Button>
             )}
+
             {filters && filters.length > 0 && (
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className="h-11 sm:h-9 w-11 p-0 rounded-xl sm:hidden"
-                    aria-label="Abrir filtros"
-                  >
+                  <Button variant="outline" className="h-9 w-11 p-0 rounded-xl sm:hidden" aria-label="Abrir filtros">
                     <SlidersHorizontal className="h-4 w-4" />
                   </Button>
                 </SheetTrigger>
@@ -140,6 +142,7 @@ export function DataTableToolbar({
                 </SheetContent>
               </Sheet>
             )}
+
             {onRefresh && (
               <Button
                 aria-label="Atualizar dados"
@@ -147,28 +150,30 @@ export function DataTableToolbar({
                 size="sm"
                 onClick={onRefresh}
                 disabled={isRefreshing}
-                className="h-11 sm:h-9 w-11 p-0 rounded-xl bg-card/50 shadow-xs transition-all active:scale-95"
+                className="h-9 w-11 p-0 rounded-xl bg-card/50 shadow-xs transition-all active:scale-95"
                 title="Atualizar dados"
               >
                 <RefreshCw className={cn('h-4 w-4', isRefreshing && 'animate-spin')} />
               </Button>
             )}
+
             {onExport && (
               <Button
                 variant="outline"
                 size="sm"
                 onClick={onExport}
-                className="h-11 sm:h-9 rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
+                className="h-9 rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
               >
                 <Download className="h-4 w-4" />
                 <span className="hidden lg:inline">Exportar</span>
               </Button>
             )}
+
             {onAdd && (
               <Button
                 size="sm"
                 onClick={onAdd}
-                className="h-11 sm:h-9 rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
+                className="h-9 rounded-xl px-5 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
               >
                 <Plus className="h-4 w-4" />
                 <span>{addLabel}</span>
@@ -177,6 +182,7 @@ export function DataTableToolbar({
           </div>
         </div>
       </div>
+
       {filters && filters.length > 2 && (
         <div className="flex flex-wrap gap-2 items-center">
           <div className="flex items-center gap-2 text-[10px] font-bold text-muted-foreground uppercase tracking-widest mr-2">

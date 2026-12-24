@@ -20,6 +20,7 @@ import { toast } from 'sonner';
 import { UtensilsCrossed, Bus, CreditCard, Plus, RefreshCw, Pencil, Ban } from 'lucide-react';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+
 export default function ValesPage() {
   const idCampo10 = useId();
   const idCampo11 = useId();
@@ -32,8 +33,10 @@ export default function ValesPage() {
   const idCampo7 = useId();
   const idCampo8 = useId();
   const idCampo9 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
+
   const { data: va, isLoading: loadVA } = useQuery({
     queryKey: ['vales-alimentacao', empresaAtual?.id],
     queryFn: async () => {
@@ -45,6 +48,7 @@ export default function ValesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   // vales_transporte não tem empresa_id: o escopo de tenant vem do colaborador (join !inner).
   const { data: vt, isLoading: loadVT } = useQuery({
     queryKey: ['vales-transporte', empresaAtual?.id],
@@ -58,6 +62,7 @@ export default function ValesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   // === Recargas ===
   const [openRec, setOpenRec] = useState(false);
   const [recForm, setRecForm] = useState({
@@ -67,6 +72,7 @@ export default function ValesPage() {
     data_recarga: '',
     mes_referencia: currentCompetenciaLocal(),
   });
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-vale', empresaAtual?.id],
     queryFn: async () => {
@@ -80,6 +86,7 @@ export default function ValesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: recargas = [], isLoading: loadRec } = useQuery({
     queryKey: ['recargas-vale', empresaAtual?.id],
     queryFn: async () => {
@@ -93,6 +100,7 @@ export default function ValesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criarRecarga = useMutation({
     mutationFn: async (d: typeof recForm) => {
       const { error } = await supabase.from('recargas_vale').insert(
@@ -124,11 +132,13 @@ export default function ValesPage() {
     },
     onError: () => toast.error('Erro ao registrar recarga'),
   });
+
   // === Adesões VA/VR ===
   const vaVazio = { colaborador_id: '', tipo: 'VA', valor_por_dia: '', dias_uteis: '22' };
   const [openVA, setOpenVA] = useState(false);
   const [editVAId, setEditVAId] = useState<string | null>(null);
   const [vaForm, setVaForm] = useState(vaVazio);
+
   const salvarVA = useMutation({
     mutationFn: async (d: typeof vaForm) => {
       const valorDia = Number(d.valor_por_dia);
@@ -169,6 +179,7 @@ export default function ValesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar VA/VR.')),
   });
+
   const inativarVA = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase
@@ -184,11 +195,13 @@ export default function ValesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao inativar VA/VR.')),
   });
+
   // === Adesões VT ===
   const vtVazio = { colaborador_id: '', optante: 'sim', valor_diario: '', dias_uteis: '22' };
   const [openVT, setOpenVT] = useState(false);
   const [editVTId, setEditVTId] = useState<string | null>(null);
   const [vtForm, setVtForm] = useState(vtVazio);
+
   const salvarVT = useMutation({
     mutationFn: async (d: typeof vtForm) => {
       const valorDia = Number(d.valor_diario);
@@ -233,6 +246,7 @@ export default function ValesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar VT.')),
   });
+
   const inativarVT = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('vales_transporte').update({ optante: false }).eq('id', id);
@@ -244,6 +258,7 @@ export default function ValesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao desativar VT.')),
   });
+
   const colaboradorSelect = (value: string, onChange: (v: string) => void, id?: string) => (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger id={id}>
@@ -258,7 +273,9 @@ export default function ValesPage() {
       </SelectContent>
     </Select>
   );
+
   const fmt = (v: number | null) => (v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '-');
+
   return (
     <>
       <PageTitle title="Vales" description="Gestão de vales" />
@@ -282,6 +299,7 @@ export default function ValesPage() {
               Recargas
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="alimentacao">
             <div className="flex justify-end mb-4">
               <Dialog
@@ -446,6 +464,7 @@ export default function ValesPage() {
               </CardContent>
             </Card>
           </TabsContent>
+
           <TabsContent value="transporte">
             <div className="flex justify-end mb-4">
               <Dialog
@@ -608,6 +627,7 @@ export default function ValesPage() {
               </CardContent>
             </Card>
           </TabsContent>
+
           <TabsContent value="recargas">
             <div className="flex justify-end mb-4">
               <Dialog open={openRec} onOpenChange={setOpenRec}>

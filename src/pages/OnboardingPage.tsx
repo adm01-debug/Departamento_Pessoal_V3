@@ -29,6 +29,7 @@
  * status: ela é ferramenta auxiliar da jornada (equipamentos/kits), não um
  * estado do colaborador.
  */
+
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
@@ -92,8 +93,10 @@ import {
   type OrdemOnboarding,
 } from '@/components/admissoes/onboardingDerivacoes';
 import type { KitOnboarding, KitOnboardingInput } from '@/services/onboardingJornadaService';
+
 /** Teto do `custom` da cascata (mesma trava das outras grades do produto). */
 const MAX_STAGGER_INDEX = 5;
+
 /**
  * SLOTS DA CASCATA DE ENTRADA (Jornada de Onboarding).
  *
@@ -124,6 +127,7 @@ const REVELA = {
   cartoes: 4,
   paginacao: 10,
 } as const;
+
 /**
  * SLOTS DA CASCATA DA GESTÃO DE KITS (painel aberto pelo botão do cabeçalho).
  * Mesma animação/valores acima; `conteudo` é a base repassada ao `GestaoKits`,
@@ -135,17 +139,21 @@ const REVELA_KITS = {
   cabecalho: 1,
   conteudo: 2,
 } as const;
+
 /**
  * Largura da página da lista (paginação frontend). A lista é curta (admissões
  * em integração), então a fatia é generosa e a navegação só aparece quando
  * existem mais itens que isso.
  */
 const ITENS_POR_PAGINA = 12;
+
 /** Sentinela dos selects com opção "todos" (o Radix proíbe `SelectItem value=""`). */
 const VALOR_TODOS = '__todos__';
+
 type ChipAtivo = SituacaoOnboarding | 'todos';
 type ChipConcluido = 'todos' | 'mes' | 'no_prazo' | 'fora_prazo';
 type PeriodoOnboarding = 'todos' | '7' | '30' | '90';
+
 /** Chips rápidos da aba "Em Andamento" — o mapa de SITUAÇÃO da jornada. */
 const CHIPS_ATIVOS: { value: ChipAtivo; label: string; ponto?: string }[] = [
   { value: 'todos', label: 'Todos' },
@@ -154,6 +162,7 @@ const CHIPS_ATIVOS: { value: ChipAtivo; label: string; ponto?: string }[] = [
   { value: 'atrasado', label: 'Atrasados', ponto: 'bg-[hsl(var(--destructive-vivid))]' },
   { value: 'sem_proxima_acao', label: 'Sem próxima ação' },
 ];
+
 /** Chips rápidos da aba "Concluídos" — prazo de fechamento e recência. */
 const CHIPS_CONCLUIDOS: { value: ChipConcluido; label: string; ponto?: string }[] = [
   { value: 'todos', label: 'Todos' },
@@ -161,14 +170,17 @@ const CHIPS_CONCLUIDOS: { value: ChipConcluido; label: string; ponto?: string }[
   { value: 'no_prazo', label: 'No prazo', ponto: 'bg-success' },
   { value: 'fora_prazo', label: 'Fora do prazo', ponto: 'bg-[hsl(var(--destructive-vivid))]' },
 ];
+
 const PERIODOS_ONBOARDING: { value: PeriodoOnboarding; label: string }[] = [
   { value: 'todos', label: 'Qualquer período' },
   { value: '7', label: 'Últimos 7 dias' },
   { value: '30', label: 'Últimos 30 dias' },
   { value: '90', label: 'Últimos 90 dias' },
 ];
+
 /** Opções de "Etapa" — os MESMOS marcos que a régua do card desenha. */
 const ETAPAS_ONBOARDING = MARCOS_ONBOARDING.map((label, indice) => ({ value: String(indice), label }));
+
 /**
  * CAUSA do "Todos os..." nos filtros: o `SelectTrigger` compartilhado
  * (`components/ui/select.tsx`) carrega a classe `[&>span]:line-clamp-1`, que
@@ -178,11 +190,12 @@ const ETAPAS_ONBOARDING = MARCOS_ONBOARDING.map((label, indice) => ({ value: Str
  *
  * Estes overrides neutralizam o corte SOMENTE nos selects desta página
  * (o componente global segue intacto para as demais telas):
- * • `line-clamp-none` → devolve `overflow`, `display` e `-webkit-line-clamp`
- * • `whitespace-nowrap`→ rótulo em UMA única linha, sem quebra
- * • `overflow-visible` → nada de recorte/elipse na caixa do span
+ *   • `line-clamp-none`  → devolve `overflow`, `display` e `-webkit-line-clamp`
+ *   • `whitespace-nowrap`→ rótulo em UMA única linha, sem quebra
+ *   • `overflow-visible` → nada de recorte/elipse na caixa do span
  */
 const LABEL_SELECT_INTEIRO = '[&>span]:line-clamp-none [&>span]:whitespace-nowrap [&>span]:overflow-visible';
+
 /**
  * A linha casa com o chip rápido? `todos` é sempre verdadeiro (é o estado sem
  * destaque). Os chips de atraso/espera leem `situacao` — a régua única de status
@@ -206,6 +219,7 @@ function combinaChip(linha: LinhaOnboarding, chip: ChipAtivo | ChipConcluido): b
       return linha.situacao === chip;
   }
 }
+
 /**
  * Grade de cards — UMA implementação para as duas abas. Mantém a cascata
  * `cardVariants` e o teto de stagger das outras grades do produto.
@@ -236,6 +250,7 @@ function GradeOnboarding({ linhas, acoes }: { linhas: LinhaOnboarding[]; acoes: 
     </div>
   );
 }
+
 /** Estado vazio padrão da jornada (mesma moldura nas duas abas). */
 function EstadoVazioJornada({
   icone: Icone,
@@ -258,6 +273,7 @@ function EstadoVazioJornada({
     </motion.div>
   );
 }
+
 /**
  * ESTADO DE ERRO DA JORNADA — a leitura de `['onboarding-list']` falhou.
  *
@@ -285,6 +301,7 @@ function EstadoErroJornada({ onTentarNovamente }: { onTentarNovamente: () => voi
     </motion.div>
   );
 }
+
 export default function OnboardingPage() {
   const [activeTab, setActiveTab] = useState('ativos');
   const { empresaAtual } = useEmpresas();
@@ -297,6 +314,7 @@ export default function OnboardingPage() {
   // correspondente é criar uma nova admissão, que vive em `/admissoes` — o CTA
   // leva o usuário até lá em vez de ser um botão morto.
   const navigate = useNavigate();
+
   const [colaboradorDetalhe, setColaboradorDetalhe] = useState<ColaboradorOnboarding | null>(null);
   const [tarefaConcluindo, setTarefaConcluindo] = useState<string | null>(null);
   const [tarefaExcluindo, setTarefaExcluindo] = useState<string | null>(null);
@@ -305,6 +323,7 @@ export default function OnboardingPage() {
   const [kitsAbertos, setKitsAbertos] = useState(false);
   // Formulário de perfil de kit: `null` = fechado; `{kit: null}` = criar.
   const [kitEmEdicao, setKitEmEdicao] = useState<{ kit: KitOnboarding | null } | null>(null);
+
   // ── FILTROS combináveis (busca/selects/painel) ────────────────────────────
   const [termo, setTermo] = useState('');
   const [departamento, setDepartamento] = useState(VALOR_TODOS);
@@ -319,6 +338,7 @@ export default function OnboardingPage() {
   // ANTES da fatia da página.
   const [ordem, setOrdem] = useState<OrdemOnboarding>(ORDEM_ONBOARDING_PADRAO);
   const [pagina, setPagina] = useState(1);
+
   const qc = useQueryClient();
   /** Empresa do escopo: toda leitura da jornada/kits é isolada por ela. */
   const empresaId = empresaAtual?.id ?? '';
@@ -352,6 +372,7 @@ export default function OnboardingPage() {
   const excluirTarefa = useExcluirTarefaJornada();
   const criarKit = useCriarKit();
   const atualizarKit = useAtualizarKit();
+
   const concluir = (tarefaId: string) => {
     setTarefaConcluindo(tarefaId);
     concluirTarefa.mutate(tarefaId, {
@@ -367,6 +388,7 @@ export default function OnboardingPage() {
       onError: () => toast.error('Não foi possível concluir a tarefa.'),
     });
   };
+
   /**
    * Acrescenta uma tarefa ao checklist da admissão aberta no detalhe. Devolve a
    * Promise porque o formulário só se limpa quando a gravação dá certo.
@@ -385,6 +407,7 @@ export default function OnboardingPage() {
         throw erro;
       });
   };
+
   const removerTarefa = (tarefaId: string) => {
     setTarefaExcluindo(tarefaId);
     excluirTarefa.mutate(tarefaId, {
@@ -393,6 +416,7 @@ export default function OnboardingPage() {
       onSettled: () => setTarefaExcluindo(null),
     });
   };
+
   /**
    * COMUNICAÇÃO COM O COLABORADOR — HONESTIDADE.
    *
@@ -413,6 +437,7 @@ export default function OnboardingPage() {
       toast.info(`Mensagem de boas-vindas de ${nome} preparada: "${texto}"`);
     }
   };
+
   const acoes: OnboardingAcoes = {
     onVerOnboarding: (colaborador) => setColaboradorDetalhe(colaborador),
     onCopiarMensagemBoasVindas: (colaborador) => void copiarMensagemBoasVindas(colaborador),
@@ -420,6 +445,7 @@ export default function OnboardingPage() {
       if (tarefa.id != null) concluir(String(tarefa.id));
     },
   };
+
   const hoje = useMemo(() => inicioDoDia(new Date()), []);
   const listaLimpa = onboarding as ColaboradorOnboarding[];
   /**
@@ -443,6 +469,7 @@ export default function OnboardingPage() {
    */
   const emAndamento = useMemo(() => linhas.filter((l) => !l.concluido || l.cancelada), [linhas]);
   const concluidos = useMemo(() => linhas.filter((l) => l.concluido && !l.cancelada), [linhas]);
+
   /** Filtros combináveis — tudo MENOS o chip rápido (o chip é a última camada). */
   const passaFiltros = (linha: LinhaOnboarding): boolean => {
     // Deep link `?colaborador=<id>`: foca UM colaborador (o atalho de Admissões).
@@ -462,27 +489,33 @@ export default function OnboardingPage() {
     }
     return true;
   };
+
   /**
    * ORDEM DE EXECUÇÃO da coleção derivada (uma só coleção, um só caminho):
-   * base da aba → filtros → chip → ORDENAÇÃO → PAGINAÇÃO.
+   *   base da aba → filtros → chip → ORDENAÇÃO → PAGINAÇÃO.
    * A ordenação vem ANTES da fatia (a página 1 sempre tem os mais críticos) e as
    * contagens dos chips saem da base FILTRADA (nunca da página).
    */
   const baseDaAba = activeTab === 'ativos' ? emAndamento : concluidos;
   const chips: { value: ChipAtivo | ChipConcluido; label: string; ponto?: string }[] =
     activeTab === 'ativos' ? CHIPS_ATIVOS : CHIPS_CONCLUIDOS;
+
   const termoNormalizado = termo.trim().toLowerCase();
+
   const baseFiltrada = baseDaAba.filter(passaFiltros);
   const listaOrdenada = ordenarLinhas(
     baseFiltrada.filter((l) => combinaChip(l, chip)),
     ordem
   );
+
   /** PAGINAÇÃO (frontend): fatia a lista JÁ ordenada; a página nunca estoura. */
   const totalPaginas = Math.max(1, Math.ceil(listaOrdenada.length / ITENS_POR_PAGINA));
   const paginaAtual = Math.min(pagina, totalPaginas);
   const listaExibida = listaOrdenada.slice((paginaAtual - 1) * ITENS_POR_PAGINA, paginaAtual * ITENS_POR_PAGINA);
+
   /** Contagem real de cada chip sobre a MESMA base filtrada (sem o chip). */
   const totalDoChip = (valor: ChipAtivo | ChipConcluido) => baseFiltrada.filter((l) => combinaChip(l, valor)).length;
+
   const opcoesDepartamento = useMemo(
     () => [...new Set(linhas.map((l) => l.colaborador.departamento).filter((v): v is string => !!v))].sort(),
     [linhas]
@@ -491,6 +524,7 @@ export default function OnboardingPage() {
     () => [...new Set(linhas.map((l) => l.responsavel).filter((v): v is string => !!v))].sort(),
     [linhas]
   );
+
   const temFiltro =
     termo !== '' ||
     departamento !== VALOR_TODOS ||
@@ -498,6 +532,7 @@ export default function OnboardingPage() {
     etapa !== VALOR_TODOS ||
     periodo !== 'todos' ||
     chip !== 'todos';
+
   const limparFiltros = () => {
     setTermo('');
     setDepartamento(VALOR_TODOS);
@@ -507,21 +542,25 @@ export default function OnboardingPage() {
     setChip('todos');
     setPagina(1); // filtro mudou → volta para a primeira página
   };
+
   /** Trocar de aba reinicia o chip: cada aba tem o SEU conjunto de chips. */
   const trocarAba = (aba: string) => {
     setActiveTab(aba);
     setChip('todos');
     setPagina(1);
   };
+
   /** Qualquer troca de critério reinicia a paginação (página 1). */
   const alterarOrdenacao = (valor: string) => {
     setOrdem(valor as OrdemOnboarding);
     setPagina(1);
   };
+
   const alterarChip = (valor: ChipAtivo | ChipConcluido) => {
     setChip(valor);
     setPagina(1);
   };
+
   /**
    * SALVAR PERFIL DE KIT (criar/editar) — o diálogo devolve o payload e a
    * gravação vai para o serviço canônico (via mutation do hook).
@@ -555,6 +594,7 @@ export default function OnboardingPage() {
       }
     );
   };
+
   return (
     <>
       <PageTitle title="Onboarding" description="Acompanhamento de novos colaboradores" />
@@ -576,8 +616,8 @@ export default function OnboardingPage() {
             // borda ou tamanho — o botão e os estados dele seguem idênticos.
             <AnimatePresence>
               {/* AÇÃO AUXILIAR do cabeçalho — violeta (chart-4), fora do grupo de
-abas de status: kit é ferramenta da jornada, não estado do
-colaborador. */}
+                  abas de status: kit é ferramenta da jornada, não estado do
+                  colaborador. */}
               <motion.div
                 key="acao-kits"
                 custom={REVELA.acoesCabecalho}
@@ -597,7 +637,7 @@ colaborador. */}
                 </Button>
               </motion.div>
               {/* CTA PRINCIPAL — lime. Leva ao processo REAL que inicia a jornada
-(nova admissão em `/admissoes`); não é um botão morto. */}
+                  (nova admissão em `/admissoes`); não é um botão morto. */}
               <motion.div
                 key="acao-onboarding"
                 custom={REVELA.acoesCabecalho}
@@ -623,13 +663,14 @@ colaborador. */}
           {kitsAbertos ? (
             <AnimatePresence>
               {/* HEADER DA GESTÃO DE KITS — composição PRÓPRIA (o `PageLayout` não
-é alterado, pois é compartilhado por todo o produto). Segue a
-referência: "Voltar" ACIMA do título → linha do título (ícone +
-título + descrição) com "Novo Kit" à direita → divisória; os
-filtros entram logo abaixo, dentro de `GestaoKits`.
-`AnimatePresence` local: o painel monta no clique do botão do
-cabeçalho e cada bloco entra com a MESMA animação dos KPI Cards
-(`cardVariants`), na ordem declarada em `REVELA_KITS`. */}
+                  é alterado, pois é compartilhado por todo o produto). Segue a
+                  referência: "Voltar" ACIMA do título → linha do título (ícone +
+                  título + descrição) com "Novo Kit" à direita → divisória; os
+                  filtros entram logo abaixo, dentro de `GestaoKits`.
+
+                  `AnimatePresence` local: o painel monta no clique do botão do
+                  cabeçalho e cada bloco entra com a MESMA animação dos KPI Cards
+                  (`cardVariants`), na ordem declarada em `REVELA_KITS`. */}
               <div key="kits-cabecalho" className="space-y-3">
                 <motion.div
                   custom={REVELA_KITS.voltar}
@@ -648,6 +689,7 @@ cabeçalho e cada bloco entra com a MESMA animação dos KPI Cards
                     Voltar para Jornada
                   </Button>
                 </motion.div>
+
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <motion.div
                     custom={REVELA_KITS.cabecalho}
@@ -666,9 +708,10 @@ cabeçalho e cada bloco entra com a MESMA animação dos KPI Cards
                       </p>
                     </div>
                   </motion.div>
+
                   {/* ÚNICO ponto de criação de kit (o card "Novo Kit" da grade foi
-removido); abre o MESMO formulário de sempre. Alinhado ao
-bloco do título (topo), não ao botão "Voltar". */}
+                      removido); abre o MESMO formulário de sempre. Alinhado ao
+                      bloco do título (topo), não ao botão "Voltar". */}
                   <motion.div
                     custom={REVELA_KITS.cabecalho}
                     variants={cardVariants}
@@ -687,12 +730,14 @@ bloco do título (topo), não ao botão "Voltar". */}
                     </Button>
                   </motion.div>
                 </div>
+
                 <div className="border-t border-border/40" />
               </div>
+
               {/* GESTÃO DE KITS — grade redesenhada em `GestaoKits`: busca, filtro
-de status, ordenação e resumo com contagens reais. Os quatro
-estados (carregando / erro de leitura / nenhum perfil / grade)
-vivem dentro do componente. */}
+                  de status, ordenação e resumo com contagens reais. Os quatro
+                  estados (carregando / erro de leitura / nenhum perfil / grade)
+                  vivem dentro do componente. */}
               <GestaoKits
                 key="kits-grade"
                 kits={kits}
@@ -720,9 +765,9 @@ vivem dentro do componente. */}
                 <motion.div custom={REVELA.abas} variants={cardVariants} initial="hidden" animate="visible">
                   <TabsList className="relative inline-grid h-auto grid-cols-2 gap-0 rounded-xl border border-border/40 bg-muted/40 p-1">
                     {/* MESMA animação do toggle "Tabela/Cards" (GestaoCandidatos):
-um indicador único que desliza por `transform` (CSS puro/GPU)
-em vez de trocar a borda estática. `SlidingIndicator` é a peça
-COMPARTILHADA entre as duas telas. */}
+                    um indicador único que desliza por `transform` (CSS puro/GPU)
+                    em vez de trocar a borda estática. `SlidingIndicator` é a peça
+                    COMPARTILHADA entre as duas telas. */}
                     <SlidingIndicator atual={activeTab === 'concluidos' ? 1 : 0} />
                     <TabsTrigger
                       value="ativos"
@@ -738,9 +783,10 @@ COMPARTILHADA entre as duas telas. */}
                     </TabsTrigger>
                   </TabsList>
                 </motion.div>
+
                 {/* 2. BUSCA E FILTROS — uma ÚNICA linha compacta no desktop: busca
-expansível, selects de largura controlada e as ações fixas no
-fim. Em telas estreitas a faixa rola na horizontal. */}
+                  expansível, selects de largura controlada e as ações fixas no
+                  fim. Em telas estreitas a faixa rola na horizontal. */}
                 <div className="space-y-3 rounded-2xl border border-border/40 bg-card p-2.5 shadow-sm">
                   <div className="overflow-x-auto">
                     <div className="flex items-center gap-2">
@@ -762,6 +808,7 @@ fim. Em telas estreitas a faixa rola na horizontal. */}
                           />
                         </div>
                       </motion.div>
+
                       {[
                         {
                           valor: departamento,
@@ -817,6 +864,7 @@ fim. Em telas estreitas a faixa rola na horizontal. */}
                           </Select>
                         </motion.div>
                       ))}
+
                       <motion.div
                         custom={REVELA.filtros}
                         variants={cardVariants}
@@ -850,6 +898,7 @@ fim. Em telas estreitas a faixa rola na horizontal. */}
                           </SelectContent>
                         </Select>
                       </motion.div>
+
                       <div className="flex shrink-0 items-center gap-2">
                         <motion.div
                           custom={REVELA.filtros}
@@ -892,6 +941,7 @@ fim. Em telas estreitas a faixa rola na horizontal. */}
                       </div>
                     </div>
                   </div>
+
                   {/* Painel avançado — monta só quando "Mais filtros" está aberto */}
                   {painelAberto && (
                     <div className="flex flex-wrap items-end gap-2 border-t border-border/40 pt-3">
@@ -927,10 +977,11 @@ fim. Em telas estreitas a faixa rola na horizontal. */}
                     </div>
                   )}
                 </div>
+
                 {/* 3. CHIPS + ORDENAÇÃO — filtros rápidos à esquerda e "Ordenar por"
-à direita, na MESMA faixa horizontal (o select de ordenação saiu
-da barra de filtros e veio para cá). Em telas estreitas só a
-faixa de chips rola; a ordenação fica ancorada à direita. */}
+                  à direita, na MESMA faixa horizontal (o select de ordenação saiu
+                  da barra de filtros e veio para cá). Em telas estreitas só a
+                  faixa de chips rola; a ordenação fica ancorada à direita. */}
                 <div className="flex items-center gap-3">
                   <div className="min-w-0 flex-1 overflow-x-auto py-0.5">
                     <div className="flex items-center gap-2">
@@ -974,12 +1025,13 @@ faixa de chips rola; a ordenação fica ancorada à direita. */}
                     </Select>
                   </div>
                 </div>
+
                 {/* 4. CONTEÚDO — `AnimatePresence` LOCAL (mesmo escudo da aba antiga
-de Admissões): a rota já vem de um
-`<AnimatePresence initial={false}>` (`PageTransition.tsx`) e esse
-`initial={false}` é lido por CONTEXTO por todo `motion.*`
-descendente, suprimindo o keyframe `hidden`. Aberto aqui, o
-contexto novo devolve a entrada em cascata (`cardVariants`). */}
+                  de Admissões): a rota já vem de um
+                  `<AnimatePresence initial={false}>` (`PageTransition.tsx`) e esse
+                  `initial={false}` é lido por CONTEXTO por todo `motion.*`
+                  descendente, suprimindo o keyframe `hidden`. Aberto aqui, o
+                  contexto novo devolve a entrada em cascata (`cardVariants`). */}
                 <AnimatePresence>
                   <TabsContent key="aba-ativos" value="ativos">
                     {baseDaAba.length === 0 ? (
@@ -998,6 +1050,7 @@ contexto novo devolve a entrada em cascata (`cardVariants`). */}
                       <GradeOnboarding linhas={listaExibida} acoes={acoes} />
                     )}
                   </TabsContent>
+
                   <TabsContent key="aba-concluidos" value="concluidos">
                     {concluidos.length === 0 ? (
                       <EstadoVazioJornada
@@ -1017,9 +1070,10 @@ contexto novo devolve a entrada em cascata (`cardVariants`). */}
                     )}
                   </TabsContent>
                 </AnimatePresence>
+
                 {/* 5. PAGINAÇÃO — a fatia acontece DEPOIS da ordenação; o contador
-usa a lista ORDENADA/FILTRADA (não a página). Só aparece quando
-há mais de uma página. */}
+                  usa a lista ORDENADA/FILTRADA (não a página). Só aparece quando
+                  há mais de uma página. */}
                 {totalPaginas > 1 && (
                   <AnimatePresence>
                     <motion.div
@@ -1052,6 +1106,7 @@ há mais de uma página. */}
           )}
         </div>
       </PageLayout>
+
       <OnboardingDetalheDialog
         colaborador={detalheAtual}
         open={!!colaboradorDetalhe}

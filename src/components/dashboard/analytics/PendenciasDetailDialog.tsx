@@ -48,8 +48,11 @@ import { exportPortaria671PDF, exportPontoCSV, type Portaria671Solicitacao } fro
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Pendencia } from '@/hooks/usePendencias';
+
 export type PendenciaListItem = Pendencia & { source: 'db' | 'ponto'; raw?: Portaria671Solicitacao };
+
 type BatchStatus = 'aprovado' | 'recusado' | 'em_analise' | 'concluido';
+
 interface PendenciasDetailDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -71,6 +74,7 @@ interface PendenciasDetailDialogProps {
   onPontoRespond: (vars: { id: string; status: 'aprovado' | 'recusado'; observacoes?: string }) => void;
   onPendenciaStatus: (vars: { id: string; status: 'em_analise' | 'concluido' }) => void;
 }
+
 const getPriorityColor = (priority: string) => {
   switch (priority) {
     case 'alta':
@@ -83,6 +87,7 @@ const getPriorityColor = (priority: string) => {
       return 'text-muted-foreground bg-muted';
   }
 };
+
 export function PendenciasDetailDialog({
   open,
   onOpenChange,
@@ -119,6 +124,7 @@ export function PendenciasDetailDialog({
               </DialogDescription>
             </div>
           </div>
+
           <div className="flex flex-col sm:flex-row gap-3 mt-6 items-center">
             <div className="relative flex-1 group w-full">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -136,7 +142,7 @@ export function PendenciasDetailDialog({
                   variant={filterType === type ? 'default' : 'outline'}
                   size="sm"
                   className={cn(
-                    'rounded-lg h-11 sm:h-9 px-4 font-medium transition-all text-xs whitespace-nowrap',
+                    'rounded-lg h-9 px-4 font-medium transition-all text-xs whitespace-nowrap',
                     filterType === type ? 'shadow-lg shadow-primary/20' : 'bg-muted/20 border-border/10'
                   )}
                   onClick={() => onFilterTypeChange(type)}
@@ -146,6 +152,7 @@ export function PendenciasDetailDialog({
               ))}
             </div>
           </div>
+
           <AnimatePresence>
             {selectedIds.length > 0 && (
               <motion.div
@@ -180,6 +187,7 @@ export function PendenciasDetailDialog({
             )}
           </AnimatePresence>
         </DialogHeader>
+
         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar bg-muted/5">
           <div className="flex items-center gap-3 mb-4 p-1 px-2">
             <Checkbox
@@ -217,6 +225,7 @@ export function PendenciasDetailDialog({
                     className="group p-5 rounded-2xl glass border border-border/30 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all relative overflow-hidden"
                   >
                     <div className="absolute top-0 left-0 w-1 h-full bg-primary/20 group-hover:bg-primary transition-colors" />
+
                     <div className="flex flex-col gap-4">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex gap-4">
@@ -269,6 +278,7 @@ export function PendenciasDetailDialog({
                             </p>
                           </div>
                         </div>
+
                         <div className="flex gap-2 shrink-0">
                           <Button
                             variant="ghost"
@@ -281,6 +291,7 @@ export function PendenciasDetailDialog({
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
+
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button
@@ -329,6 +340,7 @@ export function PendenciasDetailDialog({
                           </DropdownMenu>
                         </div>
                       </div>
+
                       {/* Compliance & History Highlight for Ponto */}
                       {item.source === 'ponto' && item.raw && (
                         <div className="mt-2 space-y-4">
@@ -341,6 +353,7 @@ export function PendenciasDetailDialog({
                                 Histórico de Alterações
                               </TabsTrigger>
                             </TabsList>
+
                             <TabsContent value="highlights" className="mt-0">
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                 <div className="p-3 rounded-xl bg-primary/5 border border-primary/10 flex items-center gap-2 group/card">
@@ -381,6 +394,7 @@ export function PendenciasDetailDialog({
                                 </div>
                               </div>
                             </TabsContent>
+
                             <TabsContent value="history" className="mt-0">
                               <div className="p-4 rounded-xl bg-muted/20 border border-border/10">
                                 <div className="flex items-center justify-between text-[10px] mb-3 pb-2 border-b border-border/5">
@@ -418,6 +432,7 @@ export function PendenciasDetailDialog({
                               </div>
                             </TabsContent>
                           </Tabs>
+
                           <div className="flex justify-end gap-2 pt-1">
                             <Button
                               variant="outline"
@@ -457,6 +472,7 @@ export function PendenciasDetailDialog({
                   </motion.div>
                 ))}
               </AnimatePresence>
+
               {/* Pagination Controls */}
               {totalPages > 1 && (
                 <div className="flex items-center justify-between mt-6 p-4 bg-muted/20 rounded-2xl border border-border/10">
@@ -525,6 +541,7 @@ export function PendenciasDetailDialog({
             </div>
           )}
         </div>
+
         <DialogFooter className="p-6 border-t border-border/10 bg-muted/5">
           <Button variant="outline" className="rounded-xl px-8" onClick={() => onOpenChange(false)}>
             Fechar

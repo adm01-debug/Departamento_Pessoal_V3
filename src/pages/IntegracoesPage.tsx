@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { CnabConfigPanel, WebhookConfigPanel, WhatsAppConfigPanel } from '@/components/integracoes/ConfigPanels';
 import { RelogiosPanel } from '@/components/ponto/relogio/RelogiosPanel';
 import { useEmpresas } from '@/hooks/useEmpresas';
+
 interface Integracao {
   id: string;
   nome: string;
@@ -21,6 +22,7 @@ interface Integracao {
   icon: string;
   rota: string;
 }
+
 const integracoesFixas: Integracao[] = [
   {
     id: 'contabilidade',
@@ -50,16 +52,19 @@ const integracoesFixas: Integracao[] = [
     rota: '/ponto',
   },
 ];
+
 const statusConfig: Record<string, { label: string; color: string; icon: React.ElementType }> = {
   ativo: { label: 'Ativo', color: 'bg-success/10 text-success', icon: CheckCircle },
   inativo: { label: 'Inativo', color: 'bg-muted text-muted-foreground', icon: XCircle },
   configurando: { label: 'Configurando', color: 'bg-warning/10 text-warning', icon: RefreshCw },
 };
+
 export default function IntegracoesPage() {
   const [cnabOpen, setCnabOpen] = useState(false);
   const [webhookOpen, setWebhookOpen] = useState(false);
   const [whatsappOpen, setWhatsappOpen] = useState(false);
   const { empresaAtual } = useEmpresas();
+
   return (
     <>
       <PageTitle title="Integrações" description="Conectores e integrações externas" />
@@ -103,6 +108,7 @@ export default function IntegracoesPage() {
               </CardContent>
             </Card>
           </motion.div>
+
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
             <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-success to-success/60" />
@@ -141,6 +147,7 @@ export default function IntegracoesPage() {
               </CardContent>
             </Card>
           </motion.div>
+
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
             <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
@@ -181,6 +188,7 @@ export default function IntegracoesPage() {
               </CardContent>
             </Card>
           </motion.div>
+
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
             <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/80 to-primary" />
@@ -221,6 +229,7 @@ export default function IntegracoesPage() {
               </CardContent>
             </Card>
           </motion.div>
+
           {integracoesFixas.map((integ, i) => {
             const statusInfo = statusConfig[integ.status];
             const StatusIcon = statusInfo.icon;
@@ -264,6 +273,7 @@ export default function IntegracoesPage() {
             );
           })}
         </div>
+
         <div className="mt-6">
           <RelogiosPanel empresaId={empresaAtual?.id} />
         </div>

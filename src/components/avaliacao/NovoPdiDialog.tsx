@@ -21,6 +21,7 @@ import {
   cascadeShellVariants,
 } from '@/components/ui/cascade-motion';
 import { Plus, X } from 'lucide-react';
+
 /**
  * ============================================================================
  * DIÁLOGO "NOVO PDI" — Gestão de Desempenho.
@@ -34,11 +35,14 @@ import { Plus, X } from 'lucide-react';
  * dois estados iniciais. Coreografia idêntica a `NovoCicloDialog`.
  * ============================================================================
  */
+
 const BLOCOS_CASCATA = 3;
 const SHELL_CASCATA = cascadeShellVariants(BLOCOS_CASCATA);
 const OVERLAY_CASCATA = cascadeOverlayVariants(BLOCOS_CASCATA);
+
 const MotionDialogHeader = motion.create(DialogHeader);
 const MotionDialogFooter = motion.create(DialogFooter);
+
 export interface NovoPdiDados {
   titulo: string;
   colaborador_id: string;
@@ -47,16 +51,19 @@ export interface NovoPdiDados {
   prazo: string | null;
   status: string;
 }
+
 /** Estados iniciais permitidos pelo CHECK de `pdi_plano_desenvolvimento`. */
 const STATUS_INICIAIS = [
   { valor: 'pendente', rotulo: 'Pendente' },
   { valor: 'em_andamento', rotulo: 'Em andamento' },
 ];
+
 interface NovoPdiDialogProps {
   colaboradores: { id: string; nome_completo: string }[];
   onSubmit: (dados: NovoPdiDados) => void;
   salvando?: boolean;
 }
+
 export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDialogProps) {
   const [aberto, setAberto] = useState(false);
   const [titulo, setTitulo] = useState('');
@@ -65,7 +72,9 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
   const [acao, setAcao] = useState('');
   const [prazo, setPrazo] = useState('');
   const [status, setStatus] = useState('pendente');
+
   const valido = titulo.trim().length > 0 && colaboradorId.trim().length > 0;
+
   const limpar = () => {
     setTitulo('');
     setColaboradorId('');
@@ -74,6 +83,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
     setPrazo('');
     setStatus('pendente');
   };
+
   const enviar = () => {
     if (!valido) return;
     onSubmit({
@@ -87,6 +97,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
     limpar();
     setAberto(false);
   };
+
   return (
     <Dialog
       open={aberto}
@@ -98,7 +109,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
       <DialogTrigger asChild>
         <Button
           size="sm"
-          className="h-11 sm:h-9 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
+          className="h-9 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
         >
           <Plus className="h-4 w-4" /> Novo PDI
         </Button>
@@ -115,6 +126,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                 exit="closed"
               />
             </DialogPrimitive.Overlay>
+
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] overflow-hidden border bg-background shadow-lg sm:max-w-[480px] sm:rounded-lg"
@@ -135,6 +147,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                     <DialogTitle>Novo Plano de Desenvolvimento</DialogTitle>
                     <DialogDescription>Defina o dono do plano, a competência foco e o prazo.</DialogDescription>
                   </MotionDialogHeader>
+
                   <motion.div variants={cascadeItemVariants} className="space-y-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="novo-pdi-titulo">Título *</Label>
@@ -145,6 +158,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                         placeholder="Ex.: Plano de liderança 2027"
                       />
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="novo-pdi-colaborador">Colaborador *</Label>
                       <Select value={colaboradorId} onValueChange={setColaboradorId}>
@@ -160,6 +174,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                         </SelectContent>
                       </Select>
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="novo-pdi-competencia">Competência foco</Label>
                       <Input
@@ -169,6 +184,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                         placeholder="Ex.: Comunicação"
                       />
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="novo-pdi-acao">Ação de desenvolvimento</Label>
                       <Textarea
@@ -179,6 +195,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                         rows={2}
                       />
                     </div>
+
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
                         <Label htmlFor="novo-pdi-prazo">Prazo</Label>
@@ -206,6 +223,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                       </div>
                     </div>
                   </motion.div>
+
                   <MotionDialogFooter variants={cascadeItemVariants}>
                     <Button variant="outline" onClick={() => setAberto(false)}>
                       Cancelar
@@ -215,6 +233,7 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                     </Button>
                   </MotionDialogFooter>
                 </motion.div>
+
                 <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>

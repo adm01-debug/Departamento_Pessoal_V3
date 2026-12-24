@@ -10,7 +10,9 @@ import { Activity, CheckCircle2, XCircle, Loader2, RefreshCw, AlertTriangle } fr
 import { useSystemHealthHistory } from '@/hooks/useSystemHealthHistory';
 import { resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
+
 type Status = 'idle' | 'running' | 'ok' | 'warn' | 'fail';
+
 interface Check {
   id: string;
   label: string;
@@ -18,6 +20,7 @@ interface Check {
   status: Status;
   detail?: string;
 }
+
 const CRITICAL_TABLES = ['colaboradores', 'empresas', 'user_roles', 'folhas_pagamento', 'profiles'] as const;
 const EDGE_FUNCTIONS = ['healthcheck', 'metricas', 'external-db-bridge'];
 const EXPECTED_BUCKETS = [
@@ -42,6 +45,7 @@ const EXPECTED_BUCKETS = [
   'sst-programas',
 ];
 const EXPECTED_CRON_JOBS = ['sec-audit-policies-daily', 'sec-policy-regressions-purge', 'sec-verify-seals-weekly'];
+
 const initialChecks = (): Check[] => [
   { id: 'env', label: 'VITE_SUPABASE_URL definida', category: 'infra', status: 'idle' },
   { id: 'auth', label: 'Sessão Auth acessível', category: 'infra', status: 'idle' },
@@ -60,6 +64,7 @@ const initialChecks = (): Check[] => [
   { id: 'cron', label: `Cron jobs (${EXPECTED_CRON_JOBS.length} esperados)`, category: 'cron', status: 'idle' },
   { id: 'storage', label: `Buckets (${EXPECTED_BUCKETS.length} esperados)`, category: 'storage', status: 'idle' },
 ];
+
 export default function AdminDiagnosticoMigracaoPage() {
   const [checks, setChecks] = useState<Check[]>(initialChecks());
   const [running, setRunning] = useState(false);
@@ -68,19 +73,24 @@ export default function AdminDiagnosticoMigracaoPage() {
     generic: genericBreaker.snapshot(),
   }));
   const health = useSystemHealthHistory(60_000, 20);
+
   const refreshBreakers = () =>
     setBreakers({
       resend: resendBreaker.snapshot(),
       generic: genericBreaker.snapshot(),
     });
+
   const update = (id: string, patch: Partial<Check>) =>
     setChecks((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)));
+
   const run = async () => {
     setRunning(true);
     setChecks(initialChecks().map((c) => ({ ...c, status: 'running' as Status })));
+
     // 1. env
     const url = import.meta.env.VITE_SUPABASE_URL;
     update('env', url ? { status: 'ok', detail: String(url) } : { status: 'fail', detail: 'não definida' });
+
     // 2. auth session
     try {
       const { data, error } = await supabase.auth.getSession();
@@ -89,6 +99,7 @@ export default function AdminDiagnosticoMigracaoPage() {
     } catch (e) {
       update('auth', { status: 'fail', detail: (e as Error).message });
     }
+
     // 3. tabelas críticas — head + count + latência
     await Promise.all(
       CRITICAL_TABLES.map(async (t) => {
@@ -103,6 +114,7 @@ export default function AdminDiagnosticoMigracaoPage() {
         }
       })
     );
+
     // 4. edge functions (com latência)
     await Promise.all(
       EDGE_FUNCTIONS.map(async (fn) => {
@@ -144,6 +156,7 @@ export default function AdminDiagnosticoMigracaoPage() {
         }
       })
     );
+
     // 5. cron jobs — comparar com allowlist esperada
     try {
       const { data, error } = await supabase.rpc('get_cron_jobs_health');
@@ -164,6 +177,7 @@ export default function AdminDiagnosticoMigracaoPage() {
     } catch (e) {
       update('cron', { status: 'warn', detail: (e as Error).message });
     }
+
     // 6. storage buckets — comparar com allowlist esperada
     try {
       const { data, error } = await supabase.storage.listBuckets();
@@ -184,12 +198,15 @@ export default function AdminDiagnosticoMigracaoPage() {
     } catch (e) {
       update('storage', { status: 'fail', detail: (e as Error).message });
     }
+
     refreshBreakers();
     setRunning(false);
   };
+
   useOnMount(() => {
     run();
   });
+
   const grouped = {
     infra: checks.filter((c) => c.category === 'infra'),
     tabelas: checks.filter((c) => c.category === 'tabelas'),
@@ -197,10 +214,12 @@ export default function AdminDiagnosticoMigracaoPage() {
     cron: checks.filter((c) => c.category === 'cron'),
     storage: checks.filter((c) => c.category === 'storage'),
   };
+
   const counts = checks.reduce(
     (acc, c) => ({ ...acc, [c.status]: (acc[c.status] ?? 0) + 1 }),
     {} as Record<Status, number>
   );
+
   return (
     <>
       <PageTitle title="Diagnóstico da Migração" description="Sanity-check pós-cutover Supabase" />
@@ -227,6 +246,7 @@ export default function AdminDiagnosticoMigracaoPage() {
             Rodar novamente
           </Button>
         </div>
+
         {/* Health monitor persistente */}
         <Card className="mb-6">
           <CardHeader className="pb-3">
@@ -273,6 +293,7 @@ export default function AdminDiagnosticoMigracaoPage() {
             </div>
           </CardContent>
         </Card>
+
         <div className="grid gap-4 md:grid-cols-2">
           {(['infra', 'tabelas', 'edge', 'cron', 'storage'] as const).map((cat) => (
             <Card key={cat}>
@@ -297,6 +318,7 @@ export default function AdminDiagnosticoMigracaoPage() {
               </CardContent>
             </Card>
           ))}
+
           {/* Circuit breakers */}
           <Card>
             <CardHeader>
@@ -340,6 +362,7 @@ export default function AdminDiagnosticoMigracaoPage() {
             </CardContent>
           </Card>
         </div>
+
         <Card className="mt-6 border-amber-500/30 bg-amber-500/5">
           <CardContent className="pt-6 text-sm space-y-2">
             <p className="font-semibold flex items-center gap-2">
@@ -370,6 +393,7 @@ export default function AdminDiagnosticoMigracaoPage() {
     </>
   );
 }
+
 function StatusIcon({ status }: { status: Status }) {
   if (status === 'ok') return <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />;
   if (status === 'fail') return <XCircle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />;
@@ -377,6 +401,7 @@ function StatusIcon({ status }: { status: Status }) {
   if (status === 'running') return <Loader2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5 animate-spin" />;
   return <div className="h-4 w-4 rounded-full bg-muted shrink-0 mt-0.5" />;
 }
+
 function Stat({ label, value, tone }: { label: string; value: string; tone?: 'ok' | 'warn' | 'fail' }) {
   const color =
     tone === 'ok' ? 'text-emerald-600' : tone === 'warn' ? 'text-amber-600' : tone === 'fail' ? 'text-destructive' : '';

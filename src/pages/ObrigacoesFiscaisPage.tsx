@@ -28,9 +28,11 @@ import { SimuladorWhatIf } from '@/components/folha/SimuladorWhatIf';
 import { resumoSimulacao } from '@/components/obrigacoes/simulacaoResumo';
 import { validateTablePayload } from '@/schemas/validate';
 import { formatDateLocalISO } from '@/utils/dateLocal';
+
 function formatCurrency(v: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
+
 function gerarCompetencias(): string[] {
   const items: string[] = [];
   const hoje = new Date();
@@ -40,6 +42,7 @@ function gerarCompetencias(): string[] {
   }
   return items.reverse();
 }
+
 export default function ObrigacoesFiscaisPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -53,6 +56,7 @@ export default function ObrigacoesFiscaisPage() {
   const [openDctf, setOpenDctf] = useState(false);
   const [gerandoFgtsDigital, setGerandoFgtsDigital] = useState(false);
   const [fgtsDigitalValor, setFgtsDigitalValor] = useState('');
+
   const { data: dctf = [], isLoading: l1 } = useQuery({
     queryKey: ['dctfweb', empresaAtual?.id],
     queryFn: async () => {
@@ -123,6 +127,7 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: certificados = [], isLoading: l5 } = useQuery({
     queryKey: ['certificados', empresaAtual?.id],
     queryFn: async () => {
@@ -148,6 +153,7 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const {
     data: darfIrrf,
     isLoading: loadingIrrf,
@@ -174,6 +180,7 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const gerarGuia = useMutation({
     mutationFn: async () => {
       const [mes, ano] = competencia.split('/');
@@ -202,6 +209,7 @@ export default function ObrigacoesFiscaisPage() {
     },
     onError: () => toast.error('Erro ao gerar guia'),
   });
+
   const marcarPaga = useMutation({
     mutationFn: async ({ id, tabela }: { id: string; tabela: GuiaTabela }) => {
       // `.select('id')` devolve as linhas efetivamente alteradas: sem isso a
@@ -233,6 +241,7 @@ export default function ObrigacoesFiscaisPage() {
       toast.success('Guia marcada como paga!');
     },
   });
+
   const marcarPagaFgtsDigital = useMutation({
     mutationFn: async (id: string) => {
       // `.select('id')` devolve as linhas efetivamente alteradas. Sem isso a
@@ -258,6 +267,7 @@ export default function ObrigacoesFiscaisPage() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao marcar guia como paga.')),
   });
+
   /**
    * Emite uma guia FGTS Digital de verdade pela edge `fgts-digital` (tabela
    * `guias_fgts_digital` + `fgts_digital_logs`, com protocolo GFD e hash
@@ -297,6 +307,7 @@ export default function ObrigacoesFiscaisPage() {
       setGerandoFgtsDigital(false);
     }
   };
+
   const gerarGuiasServidor = async () => {
     if (!empresaAtual?.id) return;
     setGerandoServidor(true);
@@ -343,6 +354,7 @@ export default function ObrigacoesFiscaisPage() {
       setGerandoServidor(false);
     }
   };
+
   const totalFgts = guiasFgts.reduce((acc, g) => acc + (g.valor_total || 0), 0);
   // O diálogo da guia mensal precisa do total DA COMPETÊNCIA, não do histórico:
   // somar todas as guias sugeria a um mês o valor de vários.
@@ -358,6 +370,7 @@ export default function ObrigacoesFiscaisPage() {
   const guiasVencidas = [...guiasFgts, ...guiasInss].filter(
     (g) => g.status !== 'paga' && g.data_vencimento && new Date(g.data_vencimento) < hoje
   ).length;
+
   return (
     <>
       <PageTitle title="Obrigações Fiscais" description="Gestão de obrigações fiscais trabalhistas" />
@@ -467,6 +480,7 @@ export default function ObrigacoesFiscaisPage() {
           totalInss={formatCurrency(totalInss)}
           guiasVencidas={guiasVencidas}
         />
+
         {l1 || l2 || l3 || l4 || l5 || l6 ? (
           <div className="flex justify-center p-12">
             <Spinner size="lg" />

@@ -20,8 +20,10 @@ import { AdmissoesDashboard } from '@/components/admissoes/AdmissoesDashboard';
 import { GestaoCandidatos } from '@/components/admissoes/GestaoCandidatos';
 import AuditoriaAdmissoesContent from '@/components/admissoes/AuditoriaAdmissoesContent';
 import type { Tables } from '@/integrations/supabase/types';
+
 export default function AdmissoesPage() {
   const navigate = useNavigate();
+
   const { admissoes, isLoading, error, refetch } = useAdmissoes();
   // Sem empresa selecionada a query de admissões fica DESABILITADA
   // (`enabled: !!empresaId` no hook) e, no react-query v5, `isLoading` é false:
@@ -45,6 +47,7 @@ export default function AdmissoesPage() {
    * admissão durante o fechamento — é o que deixa a saída animar.
    */
   const [admissaoDoModal, setAdmissaoDoModal] = useState<Tables<'admissoes'> | null>(null);
+
   const handleEnviarLink = async (admissao: Tables<'admissoes'>) => {
     if (!admissao.email) {
       toast.error('Candidato sem e-mail cadastrado');
@@ -82,6 +85,7 @@ export default function AdmissoesPage() {
       setSendingLink(null);
     }
   };
+
   const handleEnviarWhatsApp = async (admissao: Tables<'admissoes'>) => {
     if (!admissao.telefone) {
       toast.error('Candidato sem telefone cadastrado');
@@ -91,6 +95,7 @@ export default function AdmissoesPage() {
     try {
       const tokenData = await contratacaoService.enviarLinkCandidato(admissao.id, admissao.email || '');
       await contratacaoService.enviarWhatsApp(admissao.id, admissao.telefone, tokenData.token);
+
       toast.success('Link gerado para WhatsApp!');
     } catch (error) {
       toast.error(safeErrorMessage(error, 'Erro ao gerar link.'));
@@ -98,6 +103,7 @@ export default function AdmissoesPage() {
       setSendingLink(null);
     }
   };
+
   return (
     <>
       <PageTitle title="Admissões" description="Gestão de processos admissionais" />
@@ -135,6 +141,7 @@ export default function AdmissoesPage() {
               <History className="h-4 w-4" /> Auditoria
             </TabsTrigger>
           </TabsList>
+
           {dadosIndisponiveis && (
             <div
               role={semEmpresa ? 'status' : 'alert'}
@@ -156,6 +163,7 @@ export default function AdmissoesPage() {
               )}
             </div>
           )}
+
           <TabsContent value="kanban" className="space-y-4">
             {!dadosIndisponiveis &&
               (isLoading ? (
@@ -177,6 +185,7 @@ export default function AdmissoesPage() {
                 />
               ))}
           </TabsContent>
+
           <TabsContent value="dashboard" className="space-y-6">
             {!dadosIndisponiveis &&
               (isLoading ? (
@@ -187,6 +196,7 @@ export default function AdmissoesPage() {
                 <AdmissoesDashboard admissoes={admissoes || []} onAbrirAba={setActiveTab} />
               ))}
           </TabsContent>
+
           <TabsContent value="gestao" className="space-y-6">
             {!dadosIndisponiveis && (
               <GestaoCandidatos
@@ -204,11 +214,13 @@ export default function AdmissoesPage() {
               />
             )}
           </TabsContent>
+
           <TabsContent value="auditoria">
             <AuditoriaAdmissoesContent />
           </TabsContent>
         </Tabs>
       </PageLayout>
+
       <DetalhesAdmissaoDialog
         key={admissaoDoModal?.id ?? 'sem-admissao'}
         admissao={admissaoDoModal}

@@ -39,10 +39,12 @@ import {
   cascadeOverlayVariants,
   cascadeShellVariants,
 } from '@/components/ui/cascade-motion';
+
 /** Blocos da cascata: cabeçalho + corpo + rodapé. */
 const BLOCOS_CASCATA = 3;
 const SHELL_CASCATA = cascadeShellVariants(BLOCOS_CASCATA);
 const OVERLAY_CASCATA = cascadeOverlayVariants(BLOCOS_CASCATA);
+
 export interface OnboardingDetalheDialogProps {
   colaborador: ColaboradorOnboarding | null;
   open: boolean;
@@ -66,6 +68,7 @@ export interface OnboardingDetalheDialogProps {
   /** Id da tarefa em exclusão (spinner + bloqueio). */
   tarefaExcluindo?: string | null;
 }
+
 /** Linha de tarefa do checklist (com "Concluir" quando ainda pendente). */
 function LinhaTarefa({
   tarefa,
@@ -84,6 +87,7 @@ function LinhaTarefa({
 }) {
   const feito = tarefa.concluida === true;
   const prazo = formatarPrazo(prazoDaTarefa(tarefa), hoje);
+
   return (
     <div
       className={cn(
@@ -99,6 +103,7 @@ function LinhaTarefa({
       >
         {feito && <CheckCircle2 className="h-3 w-3" />}
       </span>
+
       <div className="min-w-0 flex-1">
         <p className={cn('text-[13px] font-medium text-foreground', feito && 'text-muted-foreground line-through')}>
           {tarefa.titulo || 'Tarefa sem título'}
@@ -120,6 +125,7 @@ function LinhaTarefa({
           {tarefa.responsavel_nome && <span className="truncate">{tarefa.responsavel_nome}</span>}
         </div>
       </div>
+
       {!feito && (
         <Button
           size="sm"
@@ -133,6 +139,7 @@ function LinhaTarefa({
           {concluindo ? <Spinner size="sm" /> : <CheckCircle2 className="h-3.5 w-3.5" />} Concluir
         </Button>
       )}
+
       {onExcluir && tarefa.id != null && (
         <ConfirmDialog
           titulo={`Excluir "${tarefa.titulo || 'tarefa sem título'}"?`}
@@ -155,6 +162,7 @@ function LinhaTarefa({
     </div>
   );
 }
+
 /** Formulário de tarefa nova (título obrigatório; descrição e prazo opcionais). */
 function NovaTarefa({
   onCriar,
@@ -167,12 +175,14 @@ function NovaTarefa({
   const [titulo, setTitulo] = useState('');
   const [descricao, setDescricao] = useState('');
   const [prazo, setPrazo] = useState('');
+
   const limpar = () => {
     setTitulo('');
     setDescricao('');
     setPrazo('');
     setAberto(false);
   };
+
   if (!aberto) {
     return (
       <Button
@@ -186,7 +196,9 @@ function NovaTarefa({
       </Button>
     );
   }
+
   const prazoDias = Number.parseInt(prazo, 10);
+
   return (
     <form
       data-testid="nova-tarefa-jornada"
@@ -271,6 +283,7 @@ function NovaTarefa({
     </form>
   );
 }
+
 export function OnboardingDetalheDialog({
   colaborador,
   open,
@@ -289,6 +302,7 @@ export function OnboardingDetalheDialog({
   const resumo = resumoOnboarding(tarefas, hoje);
   const corBarra =
     progresso.valor >= 100 ? 'bg-success' : resumo.atrasadas > 0 ? 'bg-[hsl(var(--destructive-vivid))]' : 'bg-primary';
+
   return (
     <DialogPrimitive.Root open={open && !!colaborador} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -303,6 +317,7 @@ export function OnboardingDetalheDialog({
                 exit="closed"
               />
             </DialogPrimitive.Overlay>
+
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border/50 bg-card p-0 shadow-2xl"
@@ -328,6 +343,7 @@ export function OnboardingDetalheDialog({
                     <DialogPrimitive.Description className="sr-only">
                       Acompanhamento das tarefas de integração do colaborador
                     </DialogPrimitive.Description>
+
                     <div className="flex items-start gap-3">
                       <span
                         aria-hidden
@@ -350,12 +366,14 @@ export function OnboardingDetalheDialog({
                         {progresso.valor}%
                       </p>
                     </div>
+
                     <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
                       <div
                         className={cn('h-full rounded-full barra-progresso-preenchimento', corBarra)}
                         style={{ width: `${progresso.valor}%` }}
                       />
                     </div>
+
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
                       <span className="inline-flex items-center gap-1 text-success">
                         <CheckCircle2 className="h-3 w-3" /> {resumo.concluidas} concluída(s)
@@ -370,6 +388,7 @@ export function OnboardingDetalheDialog({
                       )}
                     </div>
                   </motion.div>
+
                   {/* CORPO — o checklist completo (a única viewport de rolagem) */}
                   <motion.div
                     variants={cascadeItemVariants}
@@ -397,6 +416,7 @@ export function OnboardingDetalheDialog({
                     )}
                     {onCriarTarefa && <NovaTarefa onCriar={onCriarTarefa} pendente={criandoTarefa} />}
                   </motion.div>
+
                   {/* RODAPÉ — e-mail + fechar */}
                   <motion.div
                     variants={cascadeItemVariants}
@@ -417,6 +437,7 @@ export function OnboardingDetalheDialog({
                     </DialogPrimitive.Close>
                   </motion.div>
                 </motion.div>
+
                 <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>

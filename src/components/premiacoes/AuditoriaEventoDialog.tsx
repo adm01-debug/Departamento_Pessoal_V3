@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatCurrency, formatDateTime } from '@/utils/format';
 import type { EventoAuditoria } from './auditoriaComum';
+
 function Valor({ rotulo, valor }: { rotulo: string; valor: number | null }) {
   return (
     <div>
@@ -14,6 +15,7 @@ function Valor({ rotulo, valor }: { rotulo: string; valor: number | null }) {
     </div>
   );
 }
+
 function Snapshot({ titulo, dados }: { titulo: string; dados: Record<string, unknown> | null }) {
   const entradas = dados ? Object.entries(dados) : [];
   return (
@@ -29,6 +31,7 @@ function Snapshot({ titulo, dados }: { titulo: string; dados: Record<string, unk
     </section>
   );
 }
+
 /**
  * ============================================================================
  * AUDITORIA (Hub de Premiações) — DETALHE DO EVENTO.
@@ -62,6 +65,7 @@ export function AuditoriaEventoDialog({
     evento.valorAnterior !== null && evento.valorPosterior !== null
       ? evento.valorPosterior - evento.valorAnterior
       : null;
+
   return (
     <CascadeDialogFrame
       open={aberto}
@@ -94,6 +98,7 @@ export function AuditoriaEventoDialog({
           <DialogDescription className="text-[11px] leading-relaxed">{evento.descricao}</DialogDescription>
         </DialogHeader>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants} className="grid gap-3 sm:grid-cols-2">
         <section className="rounded-lg border border-border/40 bg-background/40 p-3">
           <h4 className="mb-2 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Identificação</h4>
@@ -115,6 +120,7 @@ export function AuditoriaEventoDialog({
             </div>
           </dl>
         </section>
+
         <section className="rounded-lg border border-border/40 bg-background/40 p-3">
           <h4 className="mb-2 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
             Informações financeiras
@@ -128,6 +134,7 @@ export function AuditoriaEventoDialog({
           {evento.valorLegenda && <p className="mt-2 text-[10px] text-muted-foreground">{evento.valorLegenda}</p>}
         </section>
       </motion.div>
+
       <motion.section
         variants={cascadeItemVariants}
         className="rounded-lg border border-border/40 bg-background/40 p-3"
@@ -148,10 +155,12 @@ export function AuditoriaEventoDialog({
           </div>
         </dl>
       </motion.section>
+
       <motion.div variants={cascadeItemVariants} className="grid gap-3 sm:grid-cols-2">
         <Snapshot titulo="Dados anteriores" dados={evento.dadosAnteriores} />
         <Snapshot titulo="Dados posteriores" dados={evento.dadosNovos} />
       </motion.div>
+
       <motion.div
         variants={cascadeItemVariants}
         className="flex flex-wrap items-center justify-between gap-2 border-t border-border/40 pt-3"

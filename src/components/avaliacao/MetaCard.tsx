@@ -33,6 +33,7 @@ import {
   tomTipo,
   type MetaDerivada,
 } from './metasComum';
+
 /**
  * ============================================================================
  * CARD DE META / OKR — aba "Metas & OKRs".
@@ -65,6 +66,7 @@ import {
  * existem de fato — ver `metasComum.ts`.
  * ============================================================================
  */
+
 /** Ícone da coluna `tipo` (o dado real traz individual/equipe/empresa/okr). */
 const ICONE_TIPO: Record<string, LucideIcon> = {
   individual: User,
@@ -72,6 +74,7 @@ const ICONE_TIPO: Record<string, LucideIcon> = {
   empresa: Building2,
   okr: Target,
 };
+
 /**
  * Chave normalizada do tipo REAL para o mapa de ícones. 'okr' (inclusive em
  * valores compostos como "okr - equipe") cai em `Target`, o mesmo ícone da
@@ -83,6 +86,7 @@ function chaveIcone(tipo: unknown): string {
     .toLowerCase();
   return t.includes('okr') ? 'okr' : t;
 }
+
 interface MetaCardProps {
   item: MetaDerivada;
   /** Posição na cascata de entrada (mesma régua do Dashboard Executivo). */
@@ -96,6 +100,7 @@ interface MetaCardProps {
   /** Pede a exclusão da meta (a confirmação vive na página). */
   onExcluir?: (item: MetaDerivada) => void;
 }
+
 export function MetaCard({
   item,
   indice,
@@ -110,6 +115,7 @@ export function MetaCard({
   const podeAbrirCiclo = Boolean(cicloId) && Boolean(onAbrirCiclo);
   const podeFiltrar = responsavel !== '—' && Boolean(onFiltrarResponsavel);
   const podeExcluir = Boolean(meta?.id) && Boolean(onExcluir);
+
   return (
     <MotionCard
       {...entradaCard(indice)}
@@ -118,17 +124,18 @@ export function MetaCard({
       {/* ── Região A: cabeçalho — [ícone + tipo] · situação · menu ───────── */}
       <div className="flex items-center gap-2">
         {/* Superfície ÚNICA do tipo: o ícone vive dentro da própria pílula e
-herda a cor do texto. Etiqueta DISCRETA — a cor vem de `tomTipo`,
-derivada do valor REAL da coluna `tipo` (compostos como
-"okr - equipe" caem no lime de OKR). O destaque do cabeçalho fica
-com o badge de situação, logo à direita. */}
+            herda a cor do texto. Etiqueta DISCRETA — a cor vem de `tomTipo`,
+            derivada do valor REAL da coluna `tipo` (compostos como
+            "okr - equipe" caem no lime de OKR). O destaque do cabeçalho fica
+            com o badge de situação, logo à direita. */}
         <span className={cn(ETIQUETA_BASE, 'shrink', tomTipo(meta?.tipo))}>
           <Icone className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">{rotuloTipo(meta?.tipo)}</span>
         </span>
+
         <div className="ml-auto flex shrink-0 items-center gap-1">
           {/* Mesma base geométrica da etiqueta de tipo, um degrau acima em
-intensidade de cor: o status é a informação que precisa saltar. */}
+              intensidade de cor: o status é a informação que precisa saltar. */}
           <Badge variant="outline" size="sm" className={cn(ETIQUETA_BASE, 'shrink-0', CLASSE_SITUACAO[situacao])}>
             {ROTULO_SITUACAO[situacao]}
           </Badge>
@@ -138,7 +145,7 @@ intensidade de cor: o status é a informação que precisa saltar. */}
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-7 w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  className=" w-7 rounded-md text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   aria-label={`Ações da meta ${meta?.titulo ?? ''}`}
                 >
                   <MoreHorizontal className="h-4 w-4" />
@@ -168,6 +175,7 @@ intensidade de cor: o status é a informação que precisa saltar. */}
           )}
         </div>
       </div>
+
       {/* ── Região B: identificação — título + descrição ─────────────────── */}
       <div className="space-y-1">
         <h3 className="font-display text-[13px] font-semibold leading-tight tracking-tight">{meta?.titulo}</h3>
@@ -178,12 +186,13 @@ intensidade de cor: o status é a informação que precisa saltar. */}
           <p className="min-h-[1.9rem] text-[11px] leading-snug text-muted-foreground">{meta.descricao}</p>
         )}
       </div>
+
       {/* ── Região C: donut do percentual real + subpainel de prazo ──────── */}
       <div className="flex items-center gap-3.5">
         <ProgressoDonut percentual={percentual} cor={COR_DONUT[situacao]} reduzirMovimento={reduzirMovimento} />
         <div className="min-w-0 flex-1 space-y-2">
           {/* Subpainel do prazo: superfície interna própria (mais escura que o
-card), como a referência — nada de texto solto sobre o fundo. */}
+              card), como a referência — nada de texto solto sobre o fundo. */}
           <div className="rounded-lg border border-border/50 bg-background/50 px-2.5 py-1.5">
             <p className={cn('flex items-center gap-1.5 text-[11px] font-medium leading-tight', TINTA_PRAZO[situacao])}>
               <Calendar className="h-3.5 w-3.5 shrink-0" />
@@ -203,6 +212,7 @@ card), como a referência — nada de texto solto sobre o fundo. */}
           )}
         </div>
       </div>
+
       {/* ── Região D: responsável + ação real ────────────────────────────── */}
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/20 pt-2.5">
         <div className="flex min-w-0 items-center gap-2">
@@ -216,11 +226,12 @@ card), como a referência — nada de texto solto sobre o fundo. */}
             )}
           </span>
         </div>
+
         {podeAbrirCiclo && (
           <Button
             variant="outline"
             size="sm"
-            className="group h-7 shrink-0 gap-1 rounded-lg border-border/60 bg-secondary/30 px-3 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+            className="group  shrink-0 gap-1 rounded-lg border-border/60 bg-secondary/30 px-3 text-[11px] font-normal text-foreground/90 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
             onClick={() => onAbrirCiclo?.(cicloId)}
           >
             Ver ciclo

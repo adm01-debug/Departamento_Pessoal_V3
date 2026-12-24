@@ -21,6 +21,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useGerarComunicadoColetivas, baixarComunicadoColetivas } from '@/hooks/ferias/useGerarComunicadoColetivas';
 import { toast } from 'sonner';
+
 type Coletiva = {
   id: string;
   data_inicio: string;
@@ -35,12 +36,15 @@ type Coletiva = {
   comunicado_sindicato_nome: string | null;
   comunicado_gerado_em: string | null;
 };
+
 export function FeriasColetivasTab() {
   const { empresaAtual } = useEmpresas();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selecionada, setSelecionada] = useState<Coletiva | null>(null);
   const [sindicato, setSindicato] = useState({ nome: '', endereco: '', cnpj: '' });
+
   const gerar = useGerarComunicadoColetivas();
+
   const {
     data: coletivas,
     isLoading,
@@ -60,6 +64,7 @@ export function FeriasColetivasTab() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const abrirDialog = (c: Coletiva) => {
     setSelecionada(c);
     setSindicato({
@@ -69,6 +74,7 @@ export function FeriasColetivasTab() {
     });
     setDialogOpen(true);
   };
+
   const confirmar = async () => {
     if (!selecionada || !empresaAtual?.id) return;
     if (!sindicato.nome.trim()) {
@@ -91,6 +97,7 @@ export function FeriasColetivasTab() {
       /* toast já emitido no hook */
     }
   };
+
   const baixar = async (path: string) => {
     try {
       const url = await baixarComunicadoColetivas(path);
@@ -99,6 +106,7 @@ export function FeriasColetivasTab() {
       toast.error(`Não foi possível baixar: ${e instanceof Error ? e.message : String(e)}`);
     }
   };
+
   return (
     <Card className="rounded-2xl">
       <CardHeader>
@@ -190,6 +198,7 @@ export function FeriasColetivasTab() {
           </Table>
         )}
       </CardContent>
+
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-md rounded-2xl">
           <DialogHeader>

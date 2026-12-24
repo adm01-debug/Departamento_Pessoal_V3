@@ -6,11 +6,11 @@
  * ── POR QUE ESTA FAIXA VIVE NA DIREITA ─────────────────────────────────────
  * A composição aprovada é retangular e dividida em duas colunas (~70/30):
  *
- * LINHA 1 [ ícone · Central de Ajustes ] [ 🔍 busca ] [ Filtros ]
- * LINHA 2 [ quatro KPIs ] ┌───────────────┐
- * LINHA 3 [ chips de status · período ] │ Detalhes da │
- * LINHA 4 [ tabela de solicitações ] │ Solicitação │
- * LINHA 5 [ barra de paginação ] └───────────────┘
+ *   LINHA 1   [ ícone · Central de Ajustes ]        [ 🔍 busca ] [ Filtros ]
+ *   LINHA 2   [ quatro KPIs ]                       ┌───────────────┐
+ *   LINHA 3   [ chips de status · período ]          │ Detalhes da   │
+ *   LINHA 4   [ tabela de solicitações ]             │ Solicitação   │
+ *   LINHA 5   [ barra de paginação ]                 └───────────────┘
  *
  * A busca NÃO pertence ao cabeçalho do módulo: ela é o primeiro item da coluna
  * do painel, alinhada horizontalmente ao título (o cabeçalho é a linha 1 da
@@ -42,6 +42,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { EntradaPresenca, entradaCard } from '@/components/ui/entrada-cards';
 import { cn } from '@/lib/utils';
 import { PERIODOS_AJUSTES, RISCOS_FILTRO, type FiltroRiscoAjuste, type PeriodoAjustes } from './centralAjustes';
+
 interface CentralAjustesBuscaFiltrosProps {
   busca: string;
   onBusca: (texto: string) => void;
@@ -55,6 +56,7 @@ interface CentralAjustesBuscaFiltrosProps {
   /** Posição na fila de entrada da página (a faixa é o slot 0 da coluna). */
   index?: number;
 }
+
 /** Cor da bolinha de cada nível de risco — os tokens do status, não do módulo. */
 const PONTO_RISCO: Record<FiltroRiscoAjuste, string> = {
   todos: 'bg-muted-foreground/40',
@@ -62,8 +64,10 @@ const PONTO_RISCO: Record<FiltroRiscoAjuste, string> = {
   medio: 'bg-warning',
   alto: 'bg-destructive',
 };
+
 /** Título de seção do popover — a mesma régua do painel de detalhes. */
 const TITULO_SECAO = 'text-[10px] font-semibold uppercase tracking-wide text-muted-foreground';
+
 export function CentralAjustesBuscaFiltros({
   busca,
   onBusca,
@@ -96,6 +100,7 @@ export function CentralAjustesBuscaFiltros({
             onChange={(evento) => onBusca(evento.target.value)}
           />
         </div>
+
         <Popover>
           <PopoverTrigger asChild>
             <Button
@@ -111,6 +116,7 @@ export function CentralAjustesBuscaFiltros({
               )}
             </Button>
           </PopoverTrigger>
+
           <PopoverContent align="end" className="w-[252px] space-y-3 p-3">
             <div className="space-y-1.5">
               <p className={TITULO_SECAO}>Período</p>
@@ -133,6 +139,7 @@ export function CentralAjustesBuscaFiltros({
                 </SelectContent>
               </Select>
             </div>
+
             <div className="space-y-1.5">
               <p className={TITULO_SECAO}>Risco IA</p>
               <div className="grid grid-cols-2 gap-1.5">
@@ -158,6 +165,7 @@ export function CentralAjustesBuscaFiltros({
                 })}
               </div>
             </div>
+
             <Button
               type="button"
               size="sm"

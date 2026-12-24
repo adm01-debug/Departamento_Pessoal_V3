@@ -16,22 +16,27 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+
 interface Props {
   competencia: string; // YYYY-MM
 }
+
 const CANAIS = [
   { key: 'portal', label: 'Portal do Colaborador', description: 'Notificação in-app (imediato)' },
   { key: 'email', label: 'E-mail', description: 'Envio pelo provedor configurado' },
   { key: 'whatsapp', label: 'WhatsApp', description: 'Requer integração ativa' },
 ] as const;
+
 /** Só folha fechada/paga gera holerite visível ao colaborador. */
 const STATUS_DISTRIBUIVEL = new Set(['fechada', 'paga']);
+
 export function DistribuirHoleritesButton({ competencia }: Props) {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Record<string, boolean>>({ portal: true });
+
   const { data: folha } = useQuery({
     queryKey: ['folha-por-competencia', empresaId, competencia],
     queryFn: async () => {
@@ -47,6 +52,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
     },
     enabled: !!empresaId && !!competencia,
   });
+
   const { data: stats } = useQuery({
     queryKey: ['dist-stats', folha?.id],
     queryFn: async () => {
@@ -66,6 +72,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
     },
     enabled: !!folha?.id,
   });
+
   const canaisSelecionados = useMemo(
     () =>
       Object.entries(selected)
@@ -73,6 +80,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
         .map(([k]) => k),
     [selected]
   );
+
   const distribuir = useMutation({
     mutationFn: async () => {
       if (!folha?.id) throw new Error('Folha não encontrada para essa competência');
@@ -100,6 +108,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Falha na distribuição de holerites.')),
   });
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -127,6 +136,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
                 : 'Selecione os canais para envio a todos os colaboradores desta folha.'}
           </DialogDescription>
         </DialogHeader>
+
         <div className="space-y-3 py-2">
           {CANAIS.map((c) => {
             const s = stats?.[c.key];
@@ -159,6 +169,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
             );
           })}
         </div>
+
         <DialogFooter>
           <Button variant="ghost" onClick={() => setOpen(false)} disabled={distribuir.isPending}>
             Cancelar

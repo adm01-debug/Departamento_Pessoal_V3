@@ -6,11 +6,12 @@ import { EntradaPresenca, entradaCard } from '@/components/ui/entrada-cards';
 import { cn } from '@/lib/utils';
 import { FiltroSelect, type OpcaoFiltro } from './treinamentosFiltrosComum';
 import type { ObrigatoriedadeFiltro, OrdenacaoCatalogo } from './treinamentosDerivacoes';
+
 /**
  * Barra de filtros do Catálogo.
  *
  * - Busca em nome, categoria e palavra-chave (descrição/modalidade/NR) sobre os
- * cursos JÁ carregados — nenhuma consulta nova ao backend.
+ *   cursos JÁ carregados — nenhuma consulta nova ao backend.
  * - Categoria, Modalidade e Obrigatoriedade derivadas dos dados reais.
  * - Ordenação apenas entre critérios sustentados pelos campos do catálogo.
  * - “Limpar filtros” só ganha o destaque Lime quando existe filtro ativo.
@@ -18,6 +19,7 @@ import type { ObrigatoriedadeFiltro, OrdenacaoCatalogo } from './treinamentosDer
  * MOVIMENTO: cada controle entra na MESMA cascata dos KPI Cards do Dashboard
  * (`entradaCard`), uma única vez por montagem — mudar um filtro não reanima.
  */
+
 export interface TreinamentosCatalogoFiltrosProps {
   busca: string;
   onBusca: (valor: string) => void;
@@ -36,6 +38,7 @@ export interface TreinamentosCatalogoFiltrosProps {
   filtroAtivo: boolean;
   onLimpar: () => void;
 }
+
 export function TreinamentosCatalogoFiltros({
   busca,
   onBusca,
@@ -77,6 +80,7 @@ export function TreinamentosCatalogoFiltros({
             </button>
           )}
         </motion.div>
+
         <motion.div {...entradaCard(6)} className="grid min-w-0 flex-1 grid-cols-2 gap-2 @[720px]:grid-cols-4">
           <FiltroSelect label="Categoria" value={categoria} onChange={onCategoria} options={categoriaOpcoes} />
           <FiltroSelect label="Modalidade" value={modalidade} onChange={onModalidade} options={modalidadeOpcoes} />
@@ -93,6 +97,7 @@ export function TreinamentosCatalogoFiltros({
             options={ordenacaoOpcoes}
           />
         </motion.div>
+
         <motion.div {...entradaCard(7)} className="min-w-0 self-end @[900px]:shrink-0">
           <Button
             type="button"
@@ -100,7 +105,7 @@ export function TreinamentosCatalogoFiltros({
             onClick={onLimpar}
             aria-label="Limpar filtros"
             className={cn(
-              'h-11 sm:h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors @[560px]:w-auto',
+              'h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors @[560px]:w-auto',
               filtroAtivo
                 ? 'border-primary/60 bg-primary/10 text-primary shadow-[0_0_14px_hsl(var(--primary)/0.16)] hover:bg-primary/15 hover:text-primary'
                 : 'border-border/60 bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'

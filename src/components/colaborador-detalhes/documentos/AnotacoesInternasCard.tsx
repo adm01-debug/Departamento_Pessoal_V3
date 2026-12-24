@@ -16,13 +16,16 @@ import { cardVariants } from '@/components/dashboard/MetricCard';
 import { AnotacoesInternasDialog } from './AnotacoesInternasDialog';
 import { dataLocalDoEvento } from '../historico/eventDate';
 import { FalhaConsulta } from '../FalhaConsulta';
+
 const MotionCard = motion.create(Card);
+
 const TIPOS = [
   { value: 'elogio', label: 'Elogio' },
   { value: 'feedback', label: 'Feedback' },
   { value: 'geral', label: 'Geral' },
   { value: 'advertencia', label: 'Advertência' },
 ];
+
 /** Painel "Anotações Internas" — prévia compacta das anotações mais recentes
  * (useAnotacoes, mesma query key de AnotacoesTab). "Nova anotação" cria um
  * registro (useCriarAnotacao, mesma mutation de AnotacoesTab) classificado
@@ -34,6 +37,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
+
   const [dialogOpen, setDialogOpen] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState({ titulo: '', tipo: 'geral', conteudo: '' });
@@ -41,6 +45,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
   const criarAnotacao = useCriarAnotacao();
   const todas = data ?? [];
   const recentes = todas.slice(0, 8);
+
   const handleSubmit = async () => {
     if (!form.titulo.trim()) {
       toast.error('Título é obrigatório');
@@ -55,6 +60,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
       toast.error('Erro ao adicionar anotação');
     }
   };
+
   return (
     <MotionCard
       custom={3}
@@ -91,6 +97,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
             </button>
           </div>
         </div>
+
         <AnimatedCascadeDialog
           open={formOpen}
           onOpenChange={setFormOpen}
@@ -141,6 +148,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
             </div>,
           ]}
         />
+
         {isLoading ? (
           <div className="flex justify-center py-4">
             <Spinner />

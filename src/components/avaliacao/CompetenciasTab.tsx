@@ -23,6 +23,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { avaliacaoService } from '@/services/avaliacaoService';
 import { safeErrorMessage } from '@/utils/safeError';
+
 /**
  * ABA "COMPETÊNCIAS" — o cadastro que faltava.
  *
@@ -36,8 +37,10 @@ import { safeErrorMessage } from '@/utils/safeError';
 interface CompetenciasTabProps {
   empresaId?: string;
 }
+
 /** Níveis de 1 a 5; o default da coluna `nivel_esperado` é 3. */
 const NIVEIS = [1, 2, 3, 4, 5] as const;
+
 const ROTULO_NIVEL: Record<number, string> = {
   1: '1 — Básico',
   2: '2 — Em desenvolvimento',
@@ -45,6 +48,7 @@ const ROTULO_NIVEL: Record<number, string> = {
   4: '4 — Avançado',
   5: '5 — Referência',
 };
+
 interface CompetenciaLinha {
   id: string;
   nome: string;
@@ -53,6 +57,7 @@ interface CompetenciaLinha {
   nivel_esperado: number | null;
   ativo: boolean | null;
 }
+
 export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
   const qc = useQueryClient();
   const [criando, setCriando] = useState(false);
@@ -61,13 +66,17 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
   const [descricao, setDescricao] = useState('');
   const [nivel, setNivel] = useState('3');
   const [excluindo, setExcluindo] = useState<CompetenciaLinha | null>(null);
+
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['competencias', empresaId],
     enabled: !!empresaId,
     queryFn: () => avaliacaoService.listarCompetencias(empresaId!),
   });
+
   const competencias = useMemo(() => (data ?? []) as CompetenciaLinha[], [data]);
+
   const invalidar = () => qc.invalidateQueries({ queryKey: ['competencias'] });
+
   const fecharCriacao = () => {
     setCriando(false);
     setNome('');
@@ -75,6 +84,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
     setDescricao('');
     setNivel('3');
   };
+
   const criar = useMutation({
     mutationFn: () =>
       avaliacaoService.criarCompetencia({
@@ -92,6 +102,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Não foi possível cadastrar a competência.')),
   });
+
   const excluir = useMutation({
     mutationFn: (competencia: CompetenciaLinha) => avaliacaoService.excluirCompetencia(competencia.id, empresaId!),
     onSuccess: () => {
@@ -101,6 +112,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Não foi possível excluir a competência.')),
   });
+
   return (
     <Card className="rounded-2xl border-border/30 shadow-elevated" data-testid="competencias-tab">
       <CardHeader className="flex flex-row items-start justify-between gap-3">
@@ -183,6 +195,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
             </TableBody>
           </Table>
         )}
+
         <Dialog
           open={criando}
           onOpenChange={(aberto) => {
@@ -250,6 +263,7 @@ export function CompetenciasTab({ empresaId }: CompetenciasTabProps) {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
         <ConfirmDialog
           abertoExterno={!!excluindo}
           onAbertoExternoChange={(aberto) => {

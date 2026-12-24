@@ -14,11 +14,13 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { eventosVariaveisService, rubricasFolhaService } from '@/services/tabelas/folhaService';
 import { useEmpresas } from '@/hooks/useEmpresas';
+
 interface LancamentosDialogProps {
   empresaId?: string;
   // Competência no formato 'YYYY-MM' (mesmo gravado em eventos_variaveis).
   competencia: string;
 }
+
 /**
  * Lançamento manual de eventos variáveis (comissão, bônus, adicionais e
  * descontos por rubrica) — a entrada que faltava para alimentar o cálculo:
@@ -30,11 +32,13 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
   const queryClient = useQueryClient();
   const { empresaAtual } = useEmpresas();
   const empId = empresaId ?? empresaAtual?.id;
+
   const { data: eventos, isLoading } = useQuery({
     queryKey: ['eventos_variaveis', empId, competencia],
     queryFn: () => eventosVariaveisService.listar(empId!, competencia),
     enabled: isOpen && !!empId,
   });
+
   const { data: colaboradores } = useQuery({
     queryKey: ['colaboradores-lancamentos', empId],
     queryFn: async () => {
@@ -49,11 +53,13 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
     },
     enabled: isOpen && !!empId,
   });
+
   const { data: rubricas } = useQuery({
     queryKey: ['rubricas_folha', empId],
     queryFn: () => rubricasFolhaService.listar(empId!),
     enabled: isOpen && !!empId,
   });
+
   const criarMutation = useMutation({
     mutationFn: async () => {
       const valor = Number(String(novo.valor).replace(',', '.'));
@@ -81,6 +87,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao registrar lançamento.')),
   });
+
   const excluirMutation = useMutation({
     mutationFn: (id: string) => eventosVariaveisService.excluir(id, empId!),
     onSuccess: () => {
@@ -89,8 +96,10 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao excluir lançamento.')),
   });
+
   const fmt = (v: number | string | null) =>
     Number(v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
@@ -103,6 +112,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
         <DialogHeader>
           <DialogTitle>Eventos Variáveis — {competencia}</DialogTitle>
         </DialogHeader>
+
         <div className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end border rounded-xl p-3">
           <div className="col-span-2 md:col-span-2 space-y-1">
             <Label htmlFor="lancamentos-colaborador" className="text-xs">
@@ -186,6 +196,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
             <Plus className="h-4 w-4" /> Lançar
           </Button>
         </div>
+
         <div className="border rounded-xl overflow-hidden">
           <Table>
             <TableHeader>

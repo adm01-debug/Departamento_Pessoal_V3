@@ -5,10 +5,13 @@ import { useNotificacoes } from '@/hooks/useNotificacoes';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+
 export function NotificationBell() {
   const { notificacoes, naoLidas, marcarComoLida, marcarTodasComoLidas } = useNotificacoes();
   const [open, setOpen] = useState(false);
+
   const recentes = notificacoes.slice(0, 10);
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -33,7 +36,7 @@ export function NotificationBell() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-xs rounded-lg font-body"
+              className="text-xs  rounded-lg font-body"
               onClick={() => marcarTodasComoLidas()}
             >
               <CheckCheck className="h-3.5 w-3.5 mr-1" />
@@ -95,4 +98,5 @@ export function NotificationBell() {
     </Popover>
   );
 }
+
 export default NotificationBell;

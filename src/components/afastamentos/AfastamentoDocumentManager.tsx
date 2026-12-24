@@ -13,34 +13,42 @@ import { safeHref } from '@/utils/safeUrl';
 import { toast } from 'sonner';
 import { hasValidSignature, type SignedFileType } from '@/utils/fileSignature';
 import { loggerService } from '@/services/loggerService';
+
 interface AfastamentoDocumentManagerProps {
   afastamentoId: string;
 }
+
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'];
+
 export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumentManagerProps) {
   const { documentos, isLoading, upload, isUploading, excluir } = useDocumentosAfastamento(afastamentoId);
   const [file, setFile] = useState<File | null>(null);
   const [tipo, setTipo] = useState('atestado');
+
   const validateFile = async (file: File) => {
     // 1. Validação de Tamanho
     if (file.size > MAX_FILE_SIZE) {
       toast.error('O arquivo é muito grande. O limite é de 10MB.');
       return false;
     }
+
     // 2. Validação de Tipo MIME
     if (!ALLOWED_TYPES.includes(file.type)) {
       toast.error('Tipo de arquivo não suportado. Use PDF, JPG ou PNG.');
       return false;
     }
+
     // 3. Verificação de integridade básica
     if (file.size === 0) {
       toast.error('O arquivo está vazio ou corrompido.');
       return false;
     }
+
     // 4. Verificação Avançada de Metadados (Excellence 10/10)
     try {
       const isValidHeader = await hasValidSignature(file, file.type as SignedFileType);
+
       if (!isValidHeader) {
         toast.error('Erro de Segurança', {
           description:
@@ -49,6 +57,7 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
         });
         return false;
       }
+
       // Feedback de Qualidade
     } catch (e: unknown) {
       loggerService.error(
@@ -58,8 +67,10 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
       );
       return false;
     }
+
     return true;
   };
+
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (selectedFile) {
@@ -76,6 +87,7 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
       }
     }
   };
+
   const handleUpload = async () => {
     if (!file) return;
     try {
@@ -99,6 +111,7 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
       });
     }
   };
+
   const handleExcluir = async (id: string) => {
     try {
       await excluir(id);
@@ -106,6 +119,7 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
       toast.error('Não foi possível excluir o documento agora.');
     }
   };
+
   return (
     <div className="space-y-6">
       <Card className="border-dashed border-2 bg-muted/20">
@@ -151,11 +165,13 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
           </Button>
         </CardContent>
       </Card>
+
       <div className="space-y-3">
         <h4 className="text-sm font-semibold flex items-center gap-2">
           <FileText className="h-4 w-4" />
           Documentos Anexados ({documentos?.length || 0})
         </h4>
+
         {isLoading ? (
           <div className="flex justify-center p-4">
             <Spinner />

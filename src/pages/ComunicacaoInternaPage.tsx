@@ -42,6 +42,7 @@ import {
   Send,
   Filter,
 } from 'lucide-react';
+
 const tipoColors: Record<string, string> = {
   aviso: 'bg-warning/15 text-warning',
   mural: 'bg-info/15 text-info',
@@ -60,6 +61,7 @@ const statusEticaColors: Record<string, NonNullable<React.ComponentProps<typeof 
   resolvido: 'outline',
   arquivado: 'outline',
 };
+
 export default function ComunicacaoInternaPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -74,6 +76,7 @@ export default function ComunicacaoInternaPage() {
   const [formEtica, setFormEtica] = useState({ categoria: 'outro', descricao: '', anonimo: true });
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [cienteEdicao, setCienteEdicao] = useState(false);
+
   // Realtime for comunicados
   useEffect(() => {
     const channel = supabase
@@ -88,11 +91,13 @@ export default function ComunicacaoInternaPage() {
       supabase.removeChannel(channel);
     };
   }, [qc]);
+
   const { data: comunicados = [], isLoading: loadCom } = useQuery({
     queryKey: ['comunicados', empresaAtual?.id],
     queryFn: () => comunicacaoService.listarComunicados(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: leituras = [] } = useQuery({
     queryKey: ['comunicados-leituras', empresaAtual?.id, user?.id],
     enabled: !!empresaAtual?.id && !!user?.id,
@@ -105,11 +110,13 @@ export default function ComunicacaoInternaPage() {
       return data?.map((l) => l.comunicado_id) || [];
     },
   });
+
   const { data: denuncias = [], isLoading: loadEtica } = useQuery({
     queryKey: ['canal_etica', empresaAtual?.id],
     queryFn: () => comunicacaoService.listarDenuncias(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const comunicadosFiltrados = comunicados.filter((c) => {
     if (filtroTipo !== 'todos' && c.tipo !== filtroTipo) return false;
     if (
@@ -120,6 +127,7 @@ export default function ComunicacaoInternaPage() {
       return false;
     return true;
   });
+
   const criarCom = useMutation({
     mutationFn: () => comunicacaoService.criarComunicado({ ...formCom, empresa_id: empresaAtual?.id, ativo: true }),
     onSuccess: () => {
@@ -130,6 +138,7 @@ export default function ComunicacaoInternaPage() {
     },
     onError: () => toast.error('Erro ao publicar'),
   });
+
   const editarCom = useMutation({
     mutationFn: (id: string) => comunicacaoService.atualizarComunicado(id, formCom, empresaAtual!.id),
     onSuccess: () => {
@@ -142,6 +151,7 @@ export default function ComunicacaoInternaPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar comunicado')),
   });
+
   const abrirEdicao = (c: Tables<'comunicados'>) => {
     setEditandoId(c.id);
     setCienteEdicao(false);
@@ -153,6 +163,7 @@ export default function ComunicacaoInternaPage() {
     });
     setOpenCom(true);
   };
+
   const onOpenComChange = (open: boolean) => {
     setOpenCom(open);
     if (!open && editandoId) {
@@ -161,6 +172,7 @@ export default function ComunicacaoInternaPage() {
       setFormCom({ titulo: '', conteudo: '', tipo: 'aviso', prioridade: 1 });
     }
   };
+
   const criarEtica = useMutation({
     mutationFn: () => comunicacaoService.criarDenuncia({ ...formEtica, empresa_id: empresaAtual?.id }),
     onSuccess: () => {
@@ -171,6 +183,7 @@ export default function ComunicacaoInternaPage() {
     },
     onError: () => toast.error('Erro ao registrar'),
   });
+
   const marcarLido = useMutation({
     mutationFn: async (comunicadoId: string) => {
       if (!user?.id) return;
@@ -178,6 +191,7 @@ export default function ComunicacaoInternaPage() {
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['comunicados-leituras'] }),
   });
+
   const excluirCom = useMutation({
     mutationFn: (id: string) => comunicacaoService.excluirComunicado(id, empresaAtual!.id),
     onSuccess: () => {
@@ -185,7 +199,9 @@ export default function ComunicacaoInternaPage() {
       toast.success('Comunicado excluído');
     },
   });
+
   const naoLidos = comunicados.filter((c) => !leituras.includes(c.id)).length;
+
   const renderComunicado = (c: Tables<'comunicados'>, i: number) => {
     const isLido = leituras.includes(c.id);
     const Icon = tipoIcons[c.tipo ?? ''] || Megaphone;
@@ -277,6 +293,7 @@ export default function ComunicacaoInternaPage() {
       </motion.div>
     );
   };
+
   return (
     <>
       <PageTitle title="Comunicação Interna" description="Comunicados e mensagens internas" />
@@ -291,6 +308,7 @@ export default function ComunicacaoInternaPage() {
           <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
           <span className="text-xs text-muted-foreground font-body">Comunicados em tempo real</span>
         </div>
+
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
           {[
@@ -330,6 +348,7 @@ export default function ComunicacaoInternaPage() {
             </motion.div>
           ))}
         </div>
+
         <Tabs defaultValue="comunicados">
           <TabsList className="mb-4">
             <TabsTrigger value="comunicados">
@@ -344,6 +363,7 @@ export default function ComunicacaoInternaPage() {
               Canal de Ética
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="comunicados">
             {/* Filters + Actions */}
             <div className="flex flex-wrap gap-3 mb-4">
@@ -458,6 +478,7 @@ export default function ComunicacaoInternaPage() {
                 </DialogContent>
               </Dialog>
             </div>
+
             {loadCom ? (
               <div className="flex justify-center p-8">
                 <Spinner size="lg" />
@@ -475,6 +496,7 @@ export default function ComunicacaoInternaPage() {
               </div>
             )}
           </TabsContent>
+
           <TabsContent value="etica">
             <div className="flex justify-end mb-4">
               <Dialog open={openEtica} onOpenChange={setOpenEtica}>

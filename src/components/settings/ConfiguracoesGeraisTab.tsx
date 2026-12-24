@@ -16,16 +16,19 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { CHAVE_PERCENTUAL_NOTURNO, normalizarPercentualNoturno } from '@/services/folha/parametrosFolhaService';
+
 export function ConfiguracoesGeraisTab() {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampoValorEditado = useId();
   const idCampoNoturno = useId();
+
   const qc = useQueryClient();
   const [openNew, setOpenNew] = useState(false);
   const [form, setForm] = useState({ chave: '', valor: '' });
   // seguranca--0079: editar o valor de uma chave existente
   const [editando, setEditando] = useState<{ id: string; chave: string; valor: string } | null>(null);
+
   const { data: configs = [], isLoading } = useQuery({
     queryKey: ['configuracoes'],
     queryFn: async () => {
@@ -37,12 +40,14 @@ export function ConfiguracoesGeraisTab() {
       return data || [];
     },
   });
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const chave = d.chave.trim().slice(0, 100);
       const valor = d.valor.trim().slice(0, 500);
       if (!chave) throw new Error('Chave é obrigatória.');
       if (!/^[a-zA-Z0-9_.-]+$/.test(chave)) throw new Error('Chave deve conter apenas letras, números, _ . e -');
+
       const { error } = await supabase.from('configuracoes').insert(
         validateTablePayload(
           'configuracoes',
@@ -63,6 +68,7 @@ export function ConfiguracoesGeraisTab() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao criar configuração.')),
   });
+
   const editar = useMutation({
     mutationFn: async (d: { id: string; valor: string }) => {
       const valor = d.valor.trim().slice(0, 500);
@@ -79,6 +85,7 @@ export function ConfiguracoesGeraisTab() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar configuração.')),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('configuracoes').delete().eq('id', id);
@@ -89,6 +96,7 @@ export function ConfiguracoesGeraisTab() {
       toast.success('Configuração removida');
     },
   });
+
   // Adicional noturno: o percentual é global (a tabela `configuracoes` em
   // produção é chave/valor sem coluna de empresa).
   const [percentualNoturnoForm, setPercentualNoturnoForm] = useState('');
@@ -101,10 +109,12 @@ export function ConfiguracoesGeraisTab() {
     Number.isFinite(percentualNoturnoNum) &&
     percentualNoturnoNum > 0 &&
     percentualNoturnoNum <= 100;
+
   const salvarPercentualNoturno = useMutation({
     mutationFn: async (valor: string) => {
       const n = Number(valor.replace(',', '.'));
       if (!Number.isFinite(n) || n <= 0 || n > 100) throw new Error('Percentual deve estar entre 1 e 100.');
+
       const { error } = await supabase.from('configuracoes').upsert(
         validateTablePayload(
           'configuracoes',
@@ -124,6 +134,7 @@ export function ConfiguracoesGeraisTab() {
     },
     onError: (error: Error) => toast.error(safeErrorMessage(error, 'Falha ao salvar o percentual.')),
   });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -182,6 +193,7 @@ export function ConfiguracoesGeraisTab() {
           </p>
         </CardContent>
       </Card>
+
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
@@ -238,7 +250,7 @@ export function ConfiguracoesGeraisTab() {
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.chave || !form.valor || criar.isPending}
-                    className="w-full rounded-xl shadow-glow h-11 sm:h-9 mt-2"
+                    className="w-full rounded-xl shadow-glow h-9 mt-2"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Parâmetro
@@ -342,6 +354,7 @@ export function ConfiguracoesGeraisTab() {
           </div>
         </CardContent>
       </Card>
+
       <Dialog open={editando !== null} onOpenChange={(aberto) => !aberto && setEditando(null)}>
         <DialogContent className="rounded-2xl max-w-md">
           <DialogHeader>
@@ -365,7 +378,7 @@ export function ConfiguracoesGeraisTab() {
             <Button
               onClick={() => editando && editar.mutate({ id: editando.id, valor: editando.valor })}
               disabled={!editando || !editando.valor.trim() || editar.isPending}
-              className="w-full rounded-xl shadow-glow h-11 sm:h-9"
+              className="w-full rounded-xl shadow-glow h-9"
             >
               {editar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
               Salvar Alteração
@@ -373,6 +386,7 @@ export function ConfiguracoesGeraisTab() {
           </div>
         </DialogContent>
       </Dialog>
+
       <div className="bg-primary/5 p-4 rounded-2xl border border-primary/10 flex items-start gap-3">
         <Database className="h-5 w-5 text-primary shrink-0 mt-0.5" />
         <div className="space-y-1">

@@ -11,6 +11,7 @@ import { estiloCategoriaTreinamento } from './TreinamentoBadges';
 import { corAvatarColaborador, iniciaisColaborador } from './TreinamentoParticipantes';
 import { formatarDataTreinamento } from './treinamentosDerivacoes';
 import type { Certificado } from './certificadosDerivacoes';
+
 /**
  * PRÉVIA DO CERTIFICADO — somente leitura.
  *
@@ -24,6 +25,7 @@ export interface CertificadoDetalheDialogProps {
   certificado: Certificado | null;
   onOpenChange: (aberto: boolean) => void;
 }
+
 export function CertificadoDetalheDialog({ certificado, onOpenChange }: CertificadoDetalheDialogProps) {
   const [copiado, setCopiado] = useState(false);
   const timer = useRef<number | null>(null);
@@ -33,19 +35,24 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
     if (certificado) setUltimoCertificado(certificado);
   }, [certificado]);
   const exibido = certificado ?? ultimoCertificado;
+
   useEffect(
     () => () => {
       if (timer.current) window.clearTimeout(timer.current);
     },
     []
   );
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- novo certificado reinicia o feedback de cópia
     setCopiado(false);
   }, [exibido?.id]);
+
   if (!exibido) return null;
+
   const estilo = estiloCategoriaTreinamento(exibido.categoria);
   const Icone = estilo.icone;
+
   const copiar = async () => {
     if (!exibido.codigo) return;
     try {
@@ -58,6 +65,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
       toast.error('Não foi possível copiar o código');
     }
   };
+
   return (
     <TreinamentosCascadeDialog open={!!certificado} onOpenChange={onOpenChange} blocks={6} className="max-w-[560px]">
       <TreinamentosCascadeItem>
@@ -70,6 +78,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
           <DialogDescription className="text-left text-xs leading-relaxed">{exibido.cursoNome}</DialogDescription>
         </DialogHeader>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className={cn('relative overflow-hidden rounded-xl border border-border/60 p-4 text-center', estilo.capa)}>
           <span className="pointer-events-none absolute inset-2 rounded-lg border border-white/10" />
@@ -93,6 +102,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
           </span>
         </div>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="grid grid-cols-2 gap-2">
           <div className="rounded-lg border border-border/40 bg-background/40 px-2.5 py-2">
@@ -125,6 +135,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
           </div>
         </div>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="flex items-center gap-2.5 rounded-xl border border-border/50 bg-muted/20 p-3">
           <Avatar className="h-9 w-9 border border-border/50">
@@ -152,6 +163,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
           ) : null}
         </div>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <p className="rounded-lg border border-dashed border-border/50 bg-muted/10 px-3 py-2 text-[10.5px] leading-relaxed text-muted-foreground">
           Esta é uma representação informativa com os dados registrados. O certificado em si fica na aba Certificados:
@@ -159,6 +171,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
           certificado é gerado para download.
         </p>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="flex flex-wrap items-center justify-end gap-2">
           {exibido.codigo && (

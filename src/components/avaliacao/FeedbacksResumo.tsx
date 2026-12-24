@@ -5,25 +5,27 @@ import { cn } from '@/lib/utils';
 import { BarraProgresso } from './barraProgresso';
 import { entradaCard, MotionCard } from './entradaCards';
 import { ROTULO_TIPO_FEEDBACK, formatarNota, type LinhaDistribuicao, type LinhaTipo } from './feedbacksComum';
+
 /**
  * ============================================================================
  * RESUMO LATERAL — coluna direita da aba "Feedbacks".
  *
  * Três cards, todos sobre dado real:
- * 1. DICA — texto curto de orientação + o CTA real "Novo Feedback" (abre a
- * coluna: era o último e passou a ser o primeiro por pedido do usuário);
- * 2. DISTRIBUIÇÃO DE NOTAS — barras de 5 a 1 (na MESMA animação e no mesmo
- * degradê semântico do módulo, via `BarraProgresso`), com o total por
- * faixa e o rodapé de nota média (e a diferença para o ciclo anterior —
- * só quando os dois ciclos têm nota, nada de delta inventado);
- * 3. TIPOS DE FEEDBACK — donut SVG com o total no centro e legenda lateral
- * com quantidade e percentual de cada tipo presente nos dados.
+ *   1. DICA — texto curto de orientação + o CTA real "Novo Feedback" (abre a
+ *      coluna: era o último e passou a ser o primeiro por pedido do usuário);
+ *   2. DISTRIBUIÇÃO DE NOTAS — barras de 5 a 1 (na MESMA animação e no mesmo
+ *      degradê semântico do módulo, via `BarraProgresso`), com o total por
+ *      faixa e o rodapé de nota média (e a diferença para o ciclo anterior —
+ *      só quando os dois ciclos têm nota, nada de delta inventado);
+ *   3. TIPOS DE FEEDBACK — donut SVG com o total no centro e legenda lateral
+ *      com quantidade e percentual de cada tipo presente nos dados.
  *
  * GEOMETRIA E ANIMAÇÃO: os três cards entram na cascata do módulo
  * (`entradaCard`) e as barras/segmentos animam na régua aprovada
  * (`barraProgressoAnim` / draw do donut).
  * ============================================================================
  */
+
 /** Casco dos cards laterais: título + conteúdo, mesma pele dos cards do módulo. */
 function CardResumo({
   icone,
@@ -49,6 +51,7 @@ function CardResumo({
     </MotionCard>
   );
 }
+
 /**
  * Donut dos tipos: um arco por tipo presente, com o total no centro. Usa o
  * MESMO desenho de anel do módulo (`stroke-dasharray` sobre um `circle`, como
@@ -70,6 +73,7 @@ function DonutTipos({
   const ESP = 14;
   const P = 2 * Math.PI * R;
   let acumulado = 0;
+
   return (
     <div className="relative h-[112px] w-[112px] shrink-0">
       <svg viewBox={`0 0 ${TAM} ${TAM}`} className="h-[112px] w-[112px]" aria-hidden="true">
@@ -115,6 +119,7 @@ function DonutTipos({
     </div>
   );
 }
+
 interface FeedbacksResumoProps {
   /** Distribuição das notas (5 → 1), já derivada. */
   distribuicao: LinhaDistribuicao[];
@@ -132,6 +137,7 @@ interface FeedbacksResumoProps {
   /** Ação real: abre o dialog de novo feedback. */
   onNovoFeedback?: () => void;
 }
+
 export function FeedbacksResumo({
   distribuicao,
   media,
@@ -149,6 +155,7 @@ export function FeedbacksResumo({
     neutra: { Icone: Minus, tinta: 'text-muted-foreground' },
   } as const;
   const { Icone: IconeDelta, tinta: tintaDelta } = APARENCIA_DELTA[tomDelta];
+
   return (
     <div className="space-y-4">
       {/* ── 1. Dica + CTA real (abre a coluna) ─────────── */}
@@ -175,6 +182,7 @@ export function FeedbacksResumo({
           Novo Feedback
         </Button>
       </MotionCard>
+
       {/* ── 2. Distribuição de notas ──────────────── */}
       <CardResumo icone={<Star className="h-3.5 w-3.5" />} titulo="Distribuição de notas" indice={indiceBase + 1}>
         <div className="space-y-1.5">
@@ -195,6 +203,7 @@ export function FeedbacksResumo({
             </div>
           ))}
         </div>
+
         <div className="mt-3 flex items-end justify-between gap-3 border-t border-border/30 pt-2.5">
           <div>
             <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Nota média</p>
@@ -216,10 +225,12 @@ export function FeedbacksResumo({
           )}
         </div>
       </CardResumo>
+
       {/* ── 3. Tipos de feedback ─────────────────────────────────────────── */}
       <CardResumo icone={<Star className="h-3.5 w-3.5" />} titulo="Tipos de feedback" indice={indiceBase + 2}>
         <div className="flex items-center gap-3">
           <DonutTipos tipos={tipos} total={total} reduzirMovimento={reduzirMovimento} />
+
           <ul className="min-w-0 flex-1 space-y-1.5">
             {tipos.length === 0 && <li className="text-[11px] text-muted-foreground">Nenhum feedback no ciclo.</li>}
             {tipos.map((linha) => (

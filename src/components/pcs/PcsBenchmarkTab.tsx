@@ -10,8 +10,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Plus, Trash2 } from 'lucide-react';
 import { usePcsBenchmark } from '@/hooks/usePcs';
 import { todayLocalISO } from '@/utils/dateLocal';
+
 const brl = (v: number | null) =>
   v === null ? '—' : Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
 const FORM_INICIAL = {
   cargo_referencia: '',
   fonte: '',
@@ -23,16 +25,19 @@ const FORM_INICIAL = {
   p90: '',
   amostra: '',
 };
+
 /** Benchmarking de mercado — percentis por cargo de referência. */
 export function PcsBenchmarkTab() {
   const { pesquisas, isLoading, criar, excluir } = usePcsBenchmark();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(FORM_INICIAL);
+
   const num = (v: string): number | null => {
     if (v.trim() === '') return null;
     const n = Number(v);
     return Number.isFinite(n) && n >= 0 ? n : null;
   };
+
   const submit = () => {
     if (form.cargo_referencia.trim().length < 2 || form.fonte.trim().length < 2) return;
     criar.mutate(
@@ -55,6 +60,7 @@ export function PcsBenchmarkTab() {
       }
     );
   };
+
   const campo = (key: keyof typeof FORM_INICIAL, label: string, type = 'text') => (
     <div className="space-y-1.5">
       <Label htmlFor={`bm-${key}`}>{label}</Label>
@@ -66,6 +72,7 @@ export function PcsBenchmarkTab() {
       />
     </div>
   );
+
   return (
     <div className="space-y-4">
       <Card className="border-border/30 rounded-2xl bg-card/50">
@@ -106,6 +113,7 @@ export function PcsBenchmarkTab() {
           </Dialog>
         </CardContent>
       </Card>
+
       {isLoading ? (
         <div className="flex justify-center p-8">
           <Spinner size="lg" />

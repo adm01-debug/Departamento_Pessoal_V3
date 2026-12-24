@@ -60,6 +60,7 @@ import { AuditoriaEventoDialog } from './AuditoriaEventoDialog';
 // própria desta aba (ver `auditoriaEntrada.ts`). Nada de um segundo sistema.
 import { EntradaPresenca } from './premiacoesEntrada';
 import { linhaAuditoriaVariants } from './auditoriaEntrada';
+
 /**
  * Botão e trigger de Select ANIMADOS sem nó extra no DOM (`motion.create`):
  * o elemento que entra em cascata é o próprio controle — o grid, as larguras e
@@ -67,10 +68,12 @@ import { linhaAuditoriaVariants } from './auditoriaEntrada';
  */
 const MotionButton = motion.create(Button);
 const MotionSelectTrigger = motion.create(SelectTrigger);
+
 /** Props da entrada de referência do Dashboard, por índice (delay = i × 0,08s). */
 function entradaFiltro(indice: number) {
   return { custom: indice, variants: cardVariants, initial: 'hidden', animate: 'visible' } as const;
 }
+
 interface AuditoriaTabProps {
   auditoria: AuditoriaHub[];
   pagamentos: PagamentoHub[];
@@ -80,6 +83,7 @@ interface AuditoriaTabProps {
   onTentarNovamente?: () => void;
   onExportar: (formato: 'csv' | 'pdf') => void;
 }
+
 const ICONE_CATEGORIA: Record<CategoriaAuditoriaId, LucideIcon> = {
   todas: Activity,
   campanhas: Trophy,
@@ -89,6 +93,7 @@ const ICONE_CATEGORIA: Record<CategoriaAuditoriaId, LucideIcon> = {
   integracoes: Plug,
   aprovacoes: CheckCircle2,
 };
+
 /**
  * Cores semânticas dos chips da Auditoria. A paleta é a MESMA do Design System
  * de chips coloridos (`chipFiltroComum`), sem criar tons paralelos:
@@ -104,6 +109,7 @@ const TEMA_CATEGORIA: Record<CategoriaAuditoriaId, TemaChip> = {
   integracoes: PALETAS_CHIP.blue,
   aprovacoes: PALETAS_CHIP.emerald,
 };
+
 /** Borda ativa da categoria (65–70%), mais evidente que a de repouso. */
 const BORDA_ATIVA_CATEGORIA: Record<CategoriaAuditoriaId, string> = {
   todas: 'border-primary/70',
@@ -114,6 +120,7 @@ const BORDA_ATIVA_CATEGORIA: Record<CategoriaAuditoriaId, string> = {
   integracoes: 'border-info/70',
   aprovacoes: 'border-success/70',
 };
+
 /**
  * Glow suave por categoria. Usa SOMENTE os tokens de cor existentes e fica
  * restrito ao estado selecionado; o hover aumenta a mesma cor, sem criar um
@@ -128,12 +135,14 @@ const GLOW_CATEGORIA: Record<CategoriaAuditoriaId, string> = {
   integracoes: 'shadow-[0_0_16px_hsl(var(--info)/0.16)] hover:shadow-[0_0_20px_hsl(var(--info)/0.20)]',
   aprovacoes: 'shadow-[0_0_16px_hsl(var(--success)/0.16)] hover:shadow-[0_0_20px_hsl(var(--success)/0.20)]',
 };
+
 const ICONE_ENTIDADE: Record<string, LucideIcon> = {
   campanha: Trophy,
   pagamento: FileText,
   regra: Settings2,
   integracao: Plug,
 };
+
 const TOM_ICONE: Record<TomAuditoria, string> = {
   success: 'border-success/35 bg-success/12 text-success',
   warning: 'border-warning/40 bg-warning/12 text-warning',
@@ -142,6 +151,7 @@ const TOM_ICONE: Record<TomAuditoria, string> = {
   primary: 'border-primary/40 bg-primary/12 text-primary',
   muted: 'border-border/50 bg-muted/40 text-muted-foreground',
 };
+
 const TOM_PONTO: Record<TomAuditoria, string> = {
   success: 'bg-success',
   warning: 'bg-warning',
@@ -150,6 +160,7 @@ const TOM_PONTO: Record<TomAuditoria, string> = {
   primary: 'bg-primary',
   muted: 'bg-muted-foreground',
 };
+
 const TOM_BADGE: Record<TomAuditoria, string> = {
   success: 'border-success/35 bg-success/10 text-success',
   warning: 'border-warning/40 bg-warning/10 text-warning',
@@ -158,9 +169,11 @@ const TOM_BADGE: Record<TomAuditoria, string> = {
   primary: 'border-primary/35 bg-primary/10 text-primary',
   muted: 'border-border/50 bg-muted/40 text-muted-foreground',
 };
+
 function ValorEvento({ evento, compacto = false }: { evento: EventoAuditoria; compacto?: boolean }) {
   const temTransicao =
     evento.valorAnterior !== null && evento.valorPosterior !== null && evento.valorAnterior !== evento.valorPosterior;
+
   if (temTransicao) {
     return (
       <div className={cn('min-w-0', compacto && 'text-right')}>
@@ -173,6 +186,7 @@ function ValorEvento({ evento, compacto = false }: { evento: EventoAuditoria; co
       </div>
     );
   }
+
   if (evento.valor === null) {
     return (
       <div className={cn('min-w-0', compacto && 'text-right')}>
@@ -181,6 +195,7 @@ function ValorEvento({ evento, compacto = false }: { evento: EventoAuditoria; co
       </div>
     );
   }
+
   return (
     <div className={cn('min-w-0', compacto && 'text-right')}>
       <p className="truncate text-[12px] font-semibold tabular-nums">{formatCurrency(evento.valor)}</p>
@@ -188,6 +203,7 @@ function ValorEvento({ evento, compacto = false }: { evento: EventoAuditoria; co
     </div>
   );
 }
+
 function EntidadeEvento({ evento }: { evento: EventoAuditoria }) {
   const Icone = ICONE_ENTIDADE[evento.entidadeTipo] ?? FileText;
   return (
@@ -209,6 +225,7 @@ function EntidadeEvento({ evento }: { evento: EventoAuditoria }) {
     </div>
   );
 }
+
 function ResponsavelEvento({ evento }: { evento: EventoAuditoria }) {
   return (
     <div className="flex min-w-0 items-center gap-2">
@@ -228,6 +245,7 @@ function ResponsavelEvento({ evento }: { evento: EventoAuditoria }) {
     </div>
   );
 }
+
 function BadgesEvento({ evento }: { evento: EventoAuditoria }) {
   return (
     <div className="flex flex-wrap items-center gap-1 pt-0.5">
@@ -245,8 +263,10 @@ function BadgesEvento({ evento }: { evento: EventoAuditoria }) {
     </div>
   );
 }
+
 const GRID_EVENTO =
   'lg:grid-cols-[42px_16px_34px_minmax(145px,2fr)_minmax(72px,1fr)_minmax(92px,1.1fr)_minmax(70px,1fr)_88px] xl:grid-cols-[46px_18px_38px_minmax(170px,2fr)_minmax(92px,1fr)_minmax(120px,1.1fr)_minmax(96px,1fr)_104px] items-center gap-2 xl:gap-2.5 px-3';
+
 function LinhaTempo({ primeiro, ultimo, tom }: { primeiro: boolean; ultimo: boolean; tom: TomAuditoria }) {
   return (
     <div className="relative flex h-full min-h-[72px] items-center justify-center self-stretch" aria-hidden="true">
@@ -257,6 +277,7 @@ function LinhaTempo({ primeiro, ultimo, tom }: { primeiro: boolean; ultimo: bool
     </div>
   );
 }
+
 function LinhaEvento({
   evento,
   indice,
@@ -332,6 +353,7 @@ function LinhaEvento({
           </Button>
         </div>
       </div>
+
       <div className="p-3 lg:hidden">
         <div className="flex items-start gap-2.5">
           <span
@@ -375,6 +397,7 @@ function LinhaEvento({
     </motion.li>
   );
 }
+
 function PaginacaoAuditoria({
   pagina,
   total,
@@ -393,6 +416,7 @@ function PaginacaoAuditoria({
   const inicio = total === 0 ? 0 : (paginaAtual - 1) * porPagina + 1;
   const fim = Math.min(total, paginaAtual * porPagina);
   const rotulo = total === 0 ? 'Mostrando 0 de 0 eventos' : `Mostrando ${inicio}–${fim} de ${total} eventos`;
+
   return (
     <div className="flex flex-col gap-2 border-t border-border/40 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-[10px] text-muted-foreground">{rotulo}</p>
@@ -465,6 +489,7 @@ function PaginacaoAuditoria({
     </div>
   );
 }
+
 export function AuditoriaTab({
   auditoria,
   pagamentos,
@@ -493,6 +518,7 @@ export function AuditoriaTab({
     setDetalheAberto(true);
   };
   const agora = useMemo(() => new Date(), []);
+
   const eventos = useMemo(
     () =>
       normalizarEventosAuditoria(auditoria, pagamentos, campanhas, {
@@ -568,6 +594,7 @@ export function AuditoriaTab({
   /** Props da cascata de um controle; com movimento reduzido, entra visível. */
   const entradaControle = (indice: number) =>
     movimentoReduzido ? ({ initial: false } as const) : entradaFiltro(indice);
+
   const atualizar = (patch: Partial<FiltrosAuditoria>) => {
     setFiltros((atual) => ({ ...atual, ...patch }));
     setPagina(1);
@@ -580,6 +607,7 @@ export function AuditoriaTab({
     setPorPagina(valor);
     setPagina(1);
   };
+
   return (
     // Contexto de presença local (não renderiza DOM): o `AnimatePresence
     // initial={false}` de um ancestral pularia o keyframe `hidden` de todo
@@ -605,11 +633,12 @@ export function AuditoriaTab({
             )}
           </div>
         )}
+
         {/* Cascata REAL dos controles: o painel (borda/fundo) é estático e cada
-unidade entra com o MESMO `cardVariants` dos KPI Cards do Dashboard
-(fade + y 20 · 0,4s · delay 0,08s por índice). Como o container não
-anima, não existe movimento acumulado nem cascata "toda de uma vez".
-As badges de categoria contam como UMA unidade (evita cascata longa). */}
+            unidade entra com o MESMO `cardVariants` dos KPI Cards do Dashboard
+            (fade + y 20 · 0,4s · delay 0,08s por índice). Como o container não
+            anima, não existe movimento acumulado nem cascata "toda de uma vez".
+            As badges de categoria contam como UMA unidade (evita cascata longa). */}
         {!ocultarFiltros && (
           <section
             className="rounded-xl border border-border/40 bg-card/40 p-3 shadow-xs"
@@ -647,6 +676,7 @@ As badges de categoria contam como UMA unidade (evita cascata longa). */}
                     ))}
                   </SelectContent>
                 </Select>
+
                 <Select value={filtros.entidade} onValueChange={(valor) => atualizar({ entidade: valor })}>
                   <MotionSelectTrigger
                     {...entradaControle(2)}
@@ -664,6 +694,7 @@ As badges de categoria contam como UMA unidade (evita cascata longa). */}
                     ))}
                   </SelectContent>
                 </Select>
+
                 <Select value={filtros.usuario} onValueChange={(valor) => atualizar({ usuario: valor })}>
                   <MotionSelectTrigger
                     {...entradaControle(3)}
@@ -681,6 +712,7 @@ As badges de categoria contam como UMA unidade (evita cascata longa). */}
                     ))}
                   </SelectContent>
                 </Select>
+
                 <Select
                   value={filtros.periodo}
                   onValueChange={(valor) => atualizar({ periodo: valor as FiltrosAuditoria['periodo'] })}
@@ -703,6 +735,7 @@ As badges de categoria contam como UMA unidade (evita cascata longa). */}
                 </Select>
               </div>
             </div>
+
             <div className="audit-filter-secondary mt-2.5">
               <motion.div
                 {...entradaControle(5)}
@@ -741,6 +774,7 @@ As badges de categoria contam como UMA unidade (evita cascata longa). */}
                   );
                 })}
               </motion.div>
+
               <div className="flex flex-wrap items-center justify-end gap-1 min-[1280px]:flex-nowrap min-[1600px]:gap-2">
                 <motion.div {...entradaControle(6)} className="flex shrink-0 items-center gap-1">
                   <span className="hidden whitespace-nowrap text-[10px] text-muted-foreground min-[1600px]:inline">
@@ -809,6 +843,7 @@ As badges de categoria contam como UMA unidade (evita cascata longa). */}
             </div>
           </section>
         )}
+
         {carregando ? (
           <div className="space-y-3" aria-busy="true" aria-label="Carregando auditoria">
             {[0, 1, 2].map((grupo) => (
@@ -890,10 +925,10 @@ As badges de categoria contam como UMA unidade (evita cascata longa). */}
                   </Badge>
                 </motion.div>
                 {/* `AnimatePresence` local (sem props) + `key` de identidade da
-lista: mesmo mecanismo do `<tbody>` da tabela de Campanhas. Ao
-trocar página/ordenação/filtros as linhas remontam e cascateiam
-de novo; o cabeçalho do dia e a moldura do grupo ficam montados,
-então o agrupamento nunca se desorganiza. */}
+                  lista: mesmo mecanismo do `<tbody>` da tabela de Campanhas. Ao
+                  trocar página/ordenação/filtros as linhas remontam e cascateiam
+                  de novo; o cabeçalho do dia e a moldura do grupo ficam montados,
+                  então o agrupamento nunca se desorganiza. */}
                 <AnimatePresence>
                   <motion.ul key={`${grupo.chave}|${chaveCascata}`} className="m-0 list-none p-0">
                     {grupo.eventos.map((evento, indice) => (
@@ -913,6 +948,7 @@ então o agrupamento nunca se desorganiza. */}
             ))}
           </div>
         )}
+
         {!carregando && !falhaSemEventos && (
           <div className="overflow-hidden rounded-xl border border-border/40 bg-card/30">
             <PaginacaoAuditoria
@@ -924,6 +960,7 @@ então o agrupamento nunca se desorganiza. */}
             />
           </div>
         )}
+
         <AuditoriaEventoDialog
           evento={eventoDetalhe}
           aberto={detalheAberto}

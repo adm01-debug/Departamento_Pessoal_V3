@@ -93,7 +93,7 @@ export function CentralAjustesPaginacao({
             >
               Rejeitar em lote
             </MutationButton>
-            <Button variant="ghost" size="sm" onClick={onLimparSelecao}>
+            <Button size="sm" variant="ghost" className=" px-2 text-[10.5px]" onClick={onLimparSelecao}>
               Limpar
             </Button>
           </>

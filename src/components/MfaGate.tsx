@@ -29,8 +29,10 @@ import { Label } from '@/components/ui/label';
 import { loggerService } from '@/services/loggerService';
 import { useAuth } from '@/hooks/useAuth';
 import { bypassMfaAtivo } from '@/lib/e2eBypassMfa';
+
 // 'pending-challenge' = enrolled but aal1 session — must complete TOTP before access
 type MfaState = 'checking' | 'verified' | 'pending-challenge' | 'missing';
+
 /** Tela de espera enquanto autenticacao/papeis/permissoes nao resolveram. */
 export function VerificandoPrivilegios() {
   return (
@@ -44,6 +46,7 @@ export function VerificandoPrivilegios() {
     </div>
   );
 }
+
 /** Negativa de acesso: a verificacao CONCLUIU e a permissao nao esta concedida. */
 export function AcessoRestrito() {
   return (
@@ -56,6 +59,7 @@ export function AcessoRestrito() {
     </div>
   );
 }
+
 /**
  * Falha TECNICA de verificacao — nao e negativa de acesso.
  *
@@ -70,6 +74,7 @@ export function ErroVerificacaoPermissao({ permission, detalhe }: { permission: 
   useEffect(() => {
     loggerService.warn('Falha ao verificar permissão de rota', { permission, detalhe });
   }, [permission, detalhe]);
+
   return (
     <div className="flex flex-col items-center justify-center gap-4 p-12 text-center">
       <ShieldAlert className="h-16 w-16 text-warning/70" />
@@ -84,6 +89,7 @@ export function ErroVerificacaoPermissao({ permission, detalhe }: { permission: 
     </div>
   );
 }
+
 /** Portao de MFA. Renderiza `children` somente com a sessao em `aal2`. */
 export function MfaGate({ children }: { children: React.ReactNode }) {
   const { user, isReady } = useAuth();
@@ -94,9 +100,11 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
   const [challengeLoading, setChallengeLoading] = useState(false);
   const [challengeError, setChallengeError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (!isReady || !user) return;
     if (bypassMfaAtivo()) return;
+
     let cancelled = false;
     supabase.auth.mfa
       .getAuthenticatorAssuranceLevel()
@@ -131,15 +139,18 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
           setMfaState('missing');
         }
       });
+
     return () => {
       cancelled = true;
     };
   }, [isReady, user]);
+
   useEffect(() => {
     if (mfaState === 'pending-challenge') {
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [mfaState]);
+
   const handleTotpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!totpCode || !factorId) return;
@@ -160,6 +171,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
       setChallengeLoading(false);
     }
   };
+
   if (mfaState === 'checking') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -172,6 +184,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
+
   if (mfaState === 'pending-challenge') {
     return (
       <div className="flex flex-col items-center justify-center gap-6 p-12 text-center min-h-screen bg-background">
@@ -215,6 +228,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
+
   if (mfaState === 'missing') {
     return (
       <div className="flex flex-col items-center justify-center gap-6 p-12 text-center min-h-screen bg-background">
@@ -234,5 +248,6 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
+
   return <>{children}</>;
 }

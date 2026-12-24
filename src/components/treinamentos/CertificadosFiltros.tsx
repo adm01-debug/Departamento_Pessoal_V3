@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { FiltroSelect, type OpcaoFiltro } from './treinamentosFiltrosComum';
 import type { OrdenacaoCertificado, SituacaoCertificado } from './certificadosDerivacoes';
 import type { PeriodoTreinamento } from './treinamentosDerivacoes';
+
 /**
  * Barra de filtros da aba Certificados — mesmo padrão de Catálogo/Auditoria.
  * A “Situação” é o MESMO estado das badges de segmentação (o painel passa o
@@ -34,6 +35,7 @@ export interface CertificadosFiltrosProps {
   filtroAtivo: boolean;
   onLimpar: () => void;
 }
+
 export function CertificadosFiltros({
   busca,
   onBusca,
@@ -75,6 +77,7 @@ export function CertificadosFiltros({
             </button>
           )}
         </motion.div>
+
         <motion.div
           {...entradaCard(6)}
           className="grid min-w-0 grid-cols-2 gap-2 @[940px]:flex @[940px]:shrink-0 @[940px]:items-end"
@@ -114,7 +117,7 @@ export function CertificadosFiltros({
             onClick={onLimpar}
             aria-label="Limpar filtros"
             className={cn(
-              'col-span-2 h-11 sm:h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors @[560px]:col-span-1 @[940px]:w-auto @[940px]:shrink-0',
+              'col-span-2 h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors @[560px]:col-span-1 @[940px]:w-auto @[940px]:shrink-0',
               filtroAtivo
                 ? 'border-primary/60 bg-primary/10 text-primary shadow-[0_0_14px_hsl(var(--primary)/0.16)] hover:bg-primary/15 hover:text-primary'
                 : 'border-border/60 bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'

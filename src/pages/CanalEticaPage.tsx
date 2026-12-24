@@ -20,13 +20,16 @@ import { validateTablePayload } from '@/schemas/validate';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Tables } from '@/integrations/supabase/types';
+
 // 'aberto' é o DEFAULT da coluna; 'em_analise' e 'resolvido' são os estados já exibidos na listagem.
 const STATUS_DENUNCIA = [
   { value: 'aberto', label: 'Aberto' },
   { value: 'em_analise', label: 'Em análise' },
   { value: 'resolvido', label: 'Resolvido' },
 ];
+
 const PAGE_SIZE = 25;
+
 export default function CanalEticaPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -39,6 +42,7 @@ export default function CanalEticaPage() {
   const [selecionada, setSelecionada] = useState<Tables<'canal_etica'> | null>(null);
   const [page, setPage] = useState(1);
   const [tratamento, setTratamento] = useState({ status: 'aberto', resposta: '' });
+
   // Etapa 250: recorte e contagem no servidor. `id desc` desempata — dois
   // registros no mesmo segundo fariam a paginação repetir/perder linha.
   const { data: pagina, isLoading } = useQuery({
@@ -58,13 +62,16 @@ export default function CanalEticaPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const data = pagina?.linhas ?? [];
   const total = pagina?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de excluir a última linha ou trocar de empresa; sem o clamp a tabela mostra vazio.
     if (page > totalPages) setPage(totalPages);
   }, [page, totalPages]);
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const { error } = await supabase
@@ -85,6 +92,7 @@ export default function CanalEticaPage() {
       toast.success('Denúncia registrada');
     },
   });
+
   const tratar = useMutation({
     mutationFn: async () => {
       if (!selecionada || !empresaAtual?.id) throw new Error('Denúncia ou empresa não selecionada');
@@ -102,12 +110,15 @@ export default function CanalEticaPage() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar denúncia')),
   });
+
   const abrirTratamento = (r: Tables<'canal_etica'>) => {
     setSelecionada(r);
     setTratamento({ status: r.status || 'aberto', resposta: r.resposta || '' });
   };
+
   const statusColor = (s: string | null) =>
     s === 'resolvido' ? 'default' : s === 'em_analise' ? 'secondary' : 'outline';
+
   return (
     <>
       <PageTitle title="Canal de Ética" description="Canal de denúncias e ética" />
@@ -186,6 +197,7 @@ export default function CanalEticaPage() {
             </DialogContent>
           </Dialog>
         </div>
+
         <Card>
           <CardContent className="p-0">
             {isLoading ? (
@@ -246,6 +258,7 @@ export default function CanalEticaPage() {
             />
           </CardContent>
         </Card>
+
         <Dialog open={!!selecionada} onOpenChange={(o) => !o && setSelecionada(null)}>
           <DialogContent className="max-h-[90vh] overflow-y-auto">
             <DialogHeader>

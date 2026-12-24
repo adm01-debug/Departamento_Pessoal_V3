@@ -14,19 +14,21 @@
  * disparada (a guarda de `escritaOperacional.ts` bloqueia em qualquer caminho).
  *
  * ── QUEM DECIDE O QUÊ ───────────────────────────────────────────────────────
- * • front (aqui): não OFERECER controle que a máquina de estados/papel recusa
- * (`statusFeedback.ts` + `acoesFeedback.ts`) e validar o texto obrigatório
- * antes de enviar;
- * • servidor (RPC `finalizar_feedback` / `validar_potencial_avaliacao`):
- * autorização real, transição, vínculo com a versão canônica e auditoria na
- * MESMA transação. Sucesso só é anunciado DEPOIS da resposta.
+ *  • front (aqui): não OFERECER controle que a máquina de estados/papel recusa
+ *    (`statusFeedback.ts` + `acoesFeedback.ts`) e validar o texto obrigatório
+ *    antes de enviar;
+ *  • servidor (RPC `finalizar_feedback` / `validar_potencial_avaliacao`):
+ *    autorização real, transição, vínculo com a versão canônica e auditoria na
+ *    MESMA transação. Sucesso só é anunciado DEPOIS da resposta.
  * ============================================================================
  */
+
 import { useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import { Ban, CheckCircle2, RotateCcw, ShieldCheck, UserCheck } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
 import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
@@ -37,6 +39,7 @@ import { cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { avaliacaoService } from '@/services/avaliacaoService';
+
 import { idDemonstrativo } from './escritaOperacional';
 import { confirmarFinalizacao, mensagemFinalizacao, resolverDestinoAcao } from './execucaoFeedback';
 import { notaNaEscala } from './nineBoxConsolidacao';
@@ -73,20 +76,24 @@ import {
   validarJustificativaDevolucao,
   type EstadoAprovacao,
 } from './aprovacaoGestor';
+
 /** Ações de status oferecidas por este rodapé. */
 type AcaoStatusRodape = 'concluir' | 'cancelar' | 'reabrir';
+
 /** Mensagem REAL do erro (RPC/validação/rede) para o aviso ao usuário. */
 function mensagemDeErro(erro: unknown): string {
   if (erro instanceof Error && erro.message) return erro.message;
   const mensagem = (erro as { message?: unknown } | null)?.message;
   return mensagem ? String(mensagem) : 'erro inesperado.';
 }
+
 /** Pele discreta do indicador de Potencial (mesma família dos badges da aba). */
 const TOM_SITUACAO: Record<SituacaoPotencial, string> = {
   sem_validacao: 'border-border/50 bg-muted/40 text-muted-foreground',
   validada: 'border-success/30 bg-success/10 text-success',
   desatualizada: 'border-warning/30 bg-warning/10 text-warning',
 };
+
 /** Ícone e rótulo de cada ação (ícones já usados no sistema). */
 const ESTILO_ACAO: Record<
   AcaoStatusRodape,
@@ -96,6 +103,7 @@ const ESTILO_ACAO: Record<
   cancelar: { icone: Ban, variante: 'outline', destrutiva: true },
   reabrir: { icone: RotateCcw, variante: 'outline', destrutiva: false },
 };
+
 /**
  * Contrato mínimo do serviço usado pelo rodapé (o serviço real satisfaz por
  * estrutura, então não há duplicação de tipos).
@@ -110,31 +118,33 @@ export interface ServicoAcoes {
   /** DECISÃO DA APROVAÇÃO FORMAL do gestor (aprovar/devolver) — a mesma RPC da fila. */
   decidirAprovacaoGestor: typeof avaliacaoService.decidirAprovacaoGestor;
 }
+
 /**
  * ETAPA em que o modal foi aberto — decide QUAIS ações o rodapé oferece.
  *
  * O MESMO modal serve três etapas do fluxo, e cada uma tem um conjunto PRÓPRIO
  * de ações (nunca todas ao mesmo tempo):
  *
- * • `avaliacoes` — aba Avaliações: só as ações do STATUS do registro
- * (`pendente` → Concluir/Cancelar; `concluido`/
- * `cancelado` → nenhuma). Sempre SEM ações de
- * aprovação.
- * • `aguardando_gestor` — fila de aprovação: SOMENTE Aprovar/Devolver, para o
- * gestor responsável daquela avaliação.
- * • `rh` — etapa de validação: SOMENTE "Validar Potencial"
- * (com aprovação formal vigente), sem conclusão nem
- * aprovação.
+ *   • `avaliacoes`        — aba Avaliações: só as ações do STATUS do registro
+ *                           (`pendente` → Concluir/Cancelar; `concluido`/
+ *                           `cancelado` → nenhuma). Sempre SEM ações de
+ *                           aprovação.
+ *   • `aguardando_gestor` — fila de aprovação: SOMENTE Aprovar/Devolver, para o
+ *                           gestor responsável daquela avaliação.
+ *   • `rh`                — etapa de validação: SOMENTE "Validar Potencial"
+ *                           (com aprovação formal vigente), sem conclusão nem
+ *                           aprovação.
  */
 export type ContextoAcoes = 'avaliacoes' | 'aguardando_gestor' | 'rh';
+
 /**
  * Injeções EXCLUSIVAS DE PRÉVIA LOCAL — nunca em produção.
  *
  * Só produzem efeito quando `import.meta.env.DEV` é verdadeiro: no build de
  * produção esse valor é substituído por `false`, o bloco é eliminado pelo
  * empacotador e não existe caminho de prévia:
- * • `servico` — serviço SIMULADO (nenhuma RPC, nenhum Supabase);
- * • `papel` — papel simulado, para conferir os controles de cada perfil.
+ *   • `servico` — serviço SIMULADO (nenhuma RPC, nenhum Supabase);
+ *   • `papel`   — papel simulado, para conferir os controles de cada perfil.
  */
 export interface PreviewAcoes {
   servico?: ServicoAcoes;
@@ -146,6 +156,7 @@ export interface PreviewAcoes {
    */
   responsavel?: boolean;
 }
+
 export function FeedbackAcoesRodape({
   item,
   previa,
@@ -169,12 +180,14 @@ export function FeedbackAcoesRodape({
   const qc = useQueryClient();
   const { user, isAdmin, hasRole } = useAuth();
   const f = (item?.feedback ?? {}) as Record<string, unknown>;
+
   const feedbackId = String(f?.id ?? '').trim();
   const empresaId = String(f?.empresa_id ?? '').trim();
   const cicloId = String(f?.ciclo_id ?? '').trim();
   const statusAtual = normalizarStatus(f?.status);
   /** Status canônico do registro — badge de fallback quando não há aprovação. */
   const statusRegistro = statusCanonico(f?.status);
+
   /* ─── Prévia local (DEV) × operação real ─────────────────────────────────── */
   const emPrevia = import.meta.env.DEV && !!previa;
   /**
@@ -188,10 +201,10 @@ export function FeedbackAcoesRodape({
   // revalida na RPC de qualquer forma.
   /**
    * SERVIÇO + ORIGEM = UMA ÚNICA DECISÃO POR REGISTRO.
-   * • real (não demonstrativo) → `avaliacaoService`/RPC, mesmo em tela mista;
-   * • `mock-*`/`demo-*` → `servicoDemo` (localStorage);
-   * • prévia DEV → serviço simulado;
-   * • sem ID/serviço → indisponível.
+   *   • real (não demonstrativo) → `avaliacaoService`/RPC, mesmo em tela mista;
+   *   • `mock-*`/`demo-*` → `servicoDemo` (localStorage);
+   *   • prévia DEV → serviço simulado;
+   *   • sem ID/serviço → indisponível.
    * O toast usa a MESMA origem do serviço executado.
    */
   const destino = resolverDestinoAcao<ServicoAcoes>({
@@ -204,6 +217,7 @@ export function FeedbackAcoesRodape({
   const servico: ServicoAcoes = destino.servico ?? avaliacaoService;
   const modoDemoLocal = destino.origem === 'demo';
   const modoRealOuPrevia = destino.origem !== 'indisponivel';
+
   /* ─── Papel do operador (o servidor revalida de qualquer forma) ─────────── */
   const roles = useMemo(() => (user?.roles ?? []).map((r) => String(r).toLowerCase().trim()), [user]);
   const papeisConta = useMemo(
@@ -238,6 +252,7 @@ export function FeedbackAcoesRodape({
   const podeValidar = podeValidarPotencial(
     emPrevia && previa?.papel !== undefined ? papelStatus : temRh ? 'rh' : papelStatus
   );
+
   /* ─── Dados do Potencial (só no modo real; erro não quebra o modal) ─────── */
   const consultaPotencialAtiva = modoRealOuPrevia && !!empresaId && !!feedbackId;
   const { data: validacoes = [] } = useQuery({
@@ -252,8 +267,10 @@ export function FeedbackAcoesRodape({
     enabled: consultaPotencialAtiva && podeValidar,
     retry: false,
   });
+
   const validacoesLidas = validacoes as (ValidacaoPotencialLida & { feedback_id?: unknown })[];
   const validacaoVigente = validacoesLidas.find((v) => String(v?.feedback_id ?? '') === feedbackId) ?? null;
+
   // HK-22: supressao preserve-manual-memoization removida; deps completas.
   const versaoAtual = ((): string | null => {
     const linha = (versoes as { feedback_id?: unknown; versao_avaliacao?: unknown }[]).find(
@@ -261,13 +278,15 @@ export function FeedbackAcoesRodape({
     );
     return linha ? String(linha.versao_avaliacao ?? '') : null;
   })();
+
   const situacao = situacaoPotencial(validacaoVigente, versaoAtual, f?.status);
+
   /* ─── GESTOR RESPONSÁVEL (vínculo, não o tipo da avaliação) ───────────────
-A conclusão só é oferecida a quem PROVA o vínculo: papel real `gestor` +
-ser o `supervisor_id` do avaliado (ou o próprio avaliado). A prova vem dos
-vínculos escopados à empresa; o servidor revalida em
-`pode_aprovar_colaborador` antes de gravar. Sem prova, o controle não
-aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil. */
+     A conclusão só é oferecida a quem PROVA o vínculo: papel real `gestor` +
+     ser o `supervisor_id` do avaliado (ou o próprio avaliado). A prova vem dos
+     vínculos escopados à empresa; o servidor revalida em
+     `pode_aprovar_colaborador` antes de gravar. Sem prova, o controle não
+     aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil. */
   const avaliadoId = String(f?.avaliado_id ?? '').trim();
   const consultaVinculosAtiva =
     modoRealOuPrevia &&
@@ -288,6 +307,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
     emPrevia && previa?.responsavel !== undefined
       ? previa.responsavel === true
       : ehGestorResponsavel({ avaliadoId, vinculos, usuarioId: user?.id });
+
   /* ─── Elegibilidade dos controles ───────────────────────────────────────── */
   /**
    * CONCLUSÃO ≠ APROVAÇÃO. A conclusão usa a autorização do REGISTRO:
@@ -322,6 +342,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
   const aprovacao = estadoAprovacao ?? null;
   /** Solicitação de aprovação pendente para esta avaliação? */
   const aprovacaoPendente = aprovacao?.pendente === true;
+
   const podeValidarAgora =
     podeValidar &&
     ehAvaliacaoDoGestor &&
@@ -337,6 +358,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
    * o sistema não inventa estado.
    */
   const mostrarSituacao = podeValidar && ehAvaliacaoDoGestor && potencialValido;
+
   /* ─── Idempotência: uma chave por OPERAÇÃO (reaproveitada no reenvio) ───── */
   const chavesRef = useRef<Map<AcaoStatusRodape, ChaveIdempotente> | null>(null);
   // Inicialização preguiçosa no formato que a regra `react-hooks/refs` aceita
@@ -347,12 +369,14 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
     if (!mapa.has(acao)) mapa.set(acao, criarChaveIdempotente());
     return (mapa.get(acao) as ChaveIdempotente).para(`${acao}:${feedbackId}:${observacao}`);
   };
+
   /* ─── Estado dos diálogos de justificativa ──────────────────────────────── */
   const [motivoAberto, setMotivoAberto] = useState<'cancelar' | 'reabrir' | null>(null);
   const [motivo, setMotivo] = useState('');
   /** Devolução da APROVAÇÃO (ação do gestor responsável) — diálogo próprio. */
   const [devolucaoAberta, setDevolucaoAberta] = useState(false);
   const [justificativaDevolucao, setJustificativaDevolucao] = useState('');
+
   /* ─── APROVAÇÃO FORMAL: quem decide (o estado já foi derivado acima) ────── */
   /**
    * REGISTRO REAL → exige o vínculo provado (`responsavel`), reconferido no
@@ -368,11 +392,11 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
   const motivoBloqueioAprovacao = aprovacao?.motivoBloqueio ?? null;
   /**
    * DECISÃO — a MESMA regra do servidor:
-   * • requisitos obrigatórios: gestor identificado + proposta consolidada com
-   * Desempenho/Potencial válidos (`motivoBloqueio` já traz o texto);
-   * • ESCOPO real: ser o gestor vinculado (ou exceção confirmada pelo
-   * servidor); RH/admin NÃO aprovam;
-   * • VITRINE: papel `gestor`, com os mesmos requisitos.
+   *   • requisitos obrigatórios: gestor identificado + proposta consolidada com
+   *     Desempenho/Potencial válidos (`motivoBloqueio` já traz o texto);
+   *   • ESCOPO real: ser o gestor vinculado (ou exceção confirmada pelo
+   *     servidor); RH/admin NÃO aprovam;
+   *   • VITRINE: papel `gestor`, com os mesmos requisitos.
    *
    * A conclusão do REGISTRO não entra aqui: conclusão ≠ aprovação.
    */
@@ -393,6 +417,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
               : 'Somente o gestor responsável pela avaliação pode aprovar ou devolver.'));
   const chaveAprovacaoRef = useRef<ChaveIdempotente | null>(null);
   if (chaveAprovacaoRef.current == null) chaveAprovacaoRef.current = criarChaveIdempotente();
+
   const decidirAprovacao = useMutation({
     mutationFn: (v: { decisao: 'aprovado' | 'devolvido'; justificativa?: string | null }) => {
       // VITRINE (registro fictício): persiste LOCALMENTE — nada vai ao banco,
@@ -456,7 +481,9 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
       toast.error(`Decisão NÃO registrada: ${mensagemDeErro(erro)}`);
     },
   });
+
   const minimaDevolucao = !validarJustificativaDevolucao(justificativaDevolucao).pode;
+
   /* ─── Escritas (RPC transacional/local; nada otimista) ─────────────────── */
   const finalizar = useMutation({
     mutationFn: async (v: { acao: AcaoStatusRodape; observacao: string | null; chave: string }) => {
@@ -478,6 +505,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
     onSuccess: (confirmado, v) => {
       // Confirmação do serviço: operação fechada (a próxima recebe chave nova).
       chavesRef.current?.get(v.acao)?.confirmar();
+
       /**
        * CACHE ÚNICO DO FLUXO. Inclui a lista, consolidações, versões,
        * aprovações, Potencial, histórico, trilha e a raiz do Nine-Box. Demonstrativo
@@ -499,6 +527,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
       if (destino.origem === 'demo') {
         qc.invalidateQueries({ queryKey: [CHAVE_QUERY_DEMO] });
       }
+
       setMotivoAberto(null);
       setMotivo('');
       const repetida = Boolean(confirmado.idempotente);
@@ -509,6 +538,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
       toast.error(`Não foi possível atualizar a avaliação: ${mensagemDeErro(erro)}`);
     },
   });
+
   const validarPotencial = useMutation({
     mutationFn: () =>
       servico.validarPotencialAvaliacao({
@@ -536,8 +566,10 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
       toast.error(`Potencial não validado: ${mensagemDeErro(erro)}`);
     },
   });
+
   /* ─── Envios (validam o texto ANTES de chamar a RPC) ────────────────────── */
   const emAndamento = finalizar.isPending || validarPotencial.isPending || decidirAprovacao.isPending;
+
   function concluir() {
     if (!conclusao.podeConcluir) {
       toast.error('A avaliação ainda não reúne os dados mínimos para ser concluída.');
@@ -545,6 +577,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
     }
     finalizar.mutate({ acao: 'concluir', observacao: null, chave: chaveDe('concluir', '') });
   }
+
   const minimaCancelamento = !validarCancelamento({ motivo }).podeCancelar;
   function confirmarCancelamento() {
     const texto = motivo.trim();
@@ -554,6 +587,7 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
     }
     finalizar.mutate({ acao: 'cancelar', observacao: texto, chave: chaveDe('cancelar', texto) });
   }
+
   const minimaReabertura = !validarReabertura({ justificativa: motivo }).podeReabrir;
   function confirmarReabertura() {
     const texto = motivo.trim();
@@ -563,14 +597,15 @@ aparece (fail-closed) — nem para `admin`/`rh`, que também não têm o perfil.
     }
     finalizar.mutate({ acao: 'reabrir', observacao: texto, chave: chaveDe('reabrir', texto) });
   }
+
   /* ── REGRA ÚNICA DE AÇÕES POR ETAPA (nunca todas ao mesmo tempo) ──────────
-O rodapé é o mesmo; o CONJUNTO de ações vem da etapa explícita:
-• `avaliacoes` → só ações do STATUS (pendente: Concluir/Cancelar);
-• `aguardando_gestor` → só Aprovar/Devolver (gestor responsável);
-• `rh` → só Validar Potencial (aprov. vigente + papel RH).
-Conclusão do feedback ≠ aprovação do gestor: são operações distintas e
-nunca dividem a mesma etapa. O status do registro não autoriza ninguém — a
-autorização continua no servidor. */
+     O rodapé é o mesmo; o CONJUNTO de ações vem da etapa explícita:
+       • `avaliacoes`        → só ações do STATUS (pendente: Concluir/Cancelar);
+       • `aguardando_gestor` → só Aprovar/Devolver (gestor responsável);
+       • `rh`                → só Validar Potencial (aprov. vigente + papel RH).
+     Conclusão do feedback ≠ aprovação do gestor: são operações distintas e
+     nunca dividem a mesma etapa. O status do registro não autoriza ninguém — a
+     autorização continua no servidor. */
   const mostrarAcoesStatus = contexto === 'avaliacoes';
   const mostrarValidacaoRh = contexto === 'rh';
   /** Ações do STATUS que PERTENCEM a esta etapa (a tabela decide o resto). */
@@ -584,18 +619,21 @@ autorização continua no servidor. */
   const botoesValidacaoRh = mostrarValidacaoRh && modoRealOuPrevia && podeValidarAgora;
   const seloVisivel = true;
   const temAcoes = acoesDaEtapa.length > 0 || botoesDecisaoGestor || botoesValidacaoRh;
+
   /* Sem selo e sem ação da etapa, o bloco NÃO existe (evita rodapé vazio e
-rodapé exibindo ação de outra etapa). */
+     rodapé exibindo ação de outra etapa). */
   if (!modoRealOuPrevia && !aprovacao) return null;
   if (!seloVisivel && !temAcoes) return null;
+
   return (
     <>
       <Separator className="bg-border/50" />
+
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         {/* Selo do estado — ordem de autoridade: (1) APROVAÇÃO formal quando
-existe; (2) situação do Potencial para o RH (mesma leitura de antes);
-(3) status canônico do registro. Fica à ESQUERDA, na mesma linha de
-base das ações. */}
+            existe; (2) situação do Potencial para o RH (mesma leitura de antes);
+            (3) status canônico do registro. Fica à ESQUERDA, na mesma linha de
+            base das ações. */}
         {seloVisivel && (
           <span
             role="status"
@@ -612,10 +650,11 @@ base das ações. */}
                 : statusRegistro.rotulo}
           </span>
         )}
+
         {temAcoes && (
           <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
             {/* DECISÃO DO GESTOR RESPONSÁVEL — reusa os MESMOS controles
-aprovados da fila (Aprovar / Devolver + justificativa). */}
+                aprovados da fila (Aprovar / Devolver + justificativa). */}
             {botoesDecisaoGestor && (
               <>
                 <Button
@@ -652,8 +691,8 @@ aprovados da fila (Aprovar / Devolver + justificativa). */}
               </>
             )}
             {/* Ações do STATUS — SOMENTE na etapa `avaliacoes` e SOMENTE as que a
-tabela de transições autoriza para o status atual (pendente →
-Concluir/Cancelar; concluído/cancelado → nenhuma). */}
+              tabela de transições autoriza para o status atual (pendente →
+              Concluir/Cancelar; concluído/cancelado → nenhuma). */}
             {acoesDaEtapa.map((a: AcaoDisponivel) => {
               const estilo = ESTILO_ACAO[a.acao as AcaoStatusRodape];
               const Icone = estilo.icone;
@@ -662,6 +701,7 @@ Concluir/Cancelar; concluído/cancelado → nenhuma). */}
                 : a.acao === 'concluir' && !conclusao.podeConcluir
                   ? 'A avaliação ainda não reúne os dados mínimos para ser concluída.'
                   : null;
+
               return (
                 <Button
                   key={a.acao}
@@ -684,6 +724,7 @@ Concluir/Cancelar; concluído/cancelado → nenhuma). */}
                 </Button>
               );
             })}
+
             {botoesValidacaoRh && (
               <Button
                 variant="outline"
@@ -704,10 +745,11 @@ Concluir/Cancelar; concluído/cancelado → nenhuma). */}
           </div>
         )}
       </div>
+
       {/* Diálogo de justificativa — cancelamento (motivo) ou reabertura.
-ANIMAÇÃO: a MESMA da janela "Pendências" (`CascadeDialogFrame`, a
-moldura compartilhada de `ui/cascade-dialog`): abertura em cascata e
-fechamento completo — sem coreografia nova. */}
+          ANIMAÇÃO: a MESMA da janela "Pendências" (`CascadeDialogFrame`, a
+          moldura compartilhada de `ui/cascade-dialog`): abertura em cascata e
+          fechamento completo — sem coreografia nova. */}
       <CascadeDialogFrame
         open={motivoAberto !== null}
         onOpenChange={(aberto) => {
@@ -730,6 +772,7 @@ fechamento completo — sem coreografia nova. */}
             </DialogDescription>
           </DialogHeader>
         </motion.div>
+
         <motion.div variants={cascadeItemVariants} className="space-y-1.5">
           <Label
             htmlFor={`motivo-${feedbackId}`}
@@ -755,6 +798,7 @@ fechamento completo — sem coreografia nova. */}
               : `A avaliação volta para "pendente" e pode exigir nova validação de Potencial (mínimo de ${MIN_CARACTERES_JUSTIFICATIVA} caracteres).`}
           </p>
         </motion.div>
+
         <motion.div variants={cascadeItemVariants}>
           <DialogFooter className="items-center gap-2">
             <Button
@@ -785,9 +829,10 @@ fechamento completo — sem coreografia nova. */}
           </DialogFooter>
         </motion.div>
       </CascadeDialogFrame>
+
       {/* DECISÃO DA APROVAÇÃO — devolução exige justificativa (mesmo mínimo da
-RPC e do diálogo aprovado na fila "Aguardando gestor"). ANIMAÇÃO: a
-MESMA de Pendências (moldura compartilhada). */}
+          RPC e do diálogo aprovado na fila "Aguardando gestor"). ANIMAÇÃO: a
+          MESMA de Pendências (moldura compartilhada). */}
       <CascadeDialogFrame
         open={devolucaoAberta}
         onOpenChange={(aberto) => {
@@ -808,6 +853,7 @@ MESMA de Pendências (moldura compartilhada). */}
             </DialogDescription>
           </DialogHeader>
         </motion.div>
+
         <motion.div variants={cascadeItemVariants} className="space-y-1.5">
           <Label
             htmlFor={`devolucao-${feedbackId}`}
@@ -828,6 +874,7 @@ MESMA de Pendências (moldura compartilhada). */}
             caracteres). O histórico é preservado.
           </p>
         </motion.div>
+
         <motion.div variants={cascadeItemVariants}>
           <DialogFooter className="items-center gap-2">
             <Button

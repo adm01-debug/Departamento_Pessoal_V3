@@ -45,16 +45,20 @@ import { exportPontoPDF } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+
 const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088FE', '#00C49F'];
+
 const DIAS_POR_ANO = 30;
 const TERCO = 1 / 3;
 const ALIQ_FGTS = 0.08;
 const MULTA_FGTS = 0.4;
 const ALIQ_INSS = 0.2;
+
 /** Raio externo do anel "Composição do Passivo" (px). O lado da caixa é 2× isto. */
 const PASSIVO_DONUT_OUTER_RADIUS = 94;
 const PASSIVO_DONUT_INNER_RADIUS = 66;
 const PASSIVO_DONUT_LADO_PX = `${PASSIVO_DONUT_OUTER_RADIUS * 2}px`;
+
 interface RiskEmp {
   id: string;
   nome: string;
@@ -71,6 +75,7 @@ interface RiskEmp {
   periodoAquisitivo: string;
   dataVencimento: string;
 }
+
 function calcFerias(salario: number, admissao: string, ultimaFim: string | null, hoje: Date) {
   const admiss = new Date(admissao);
   const ultFim = ultimaFim ? new Date(ultimaFim) : null;
@@ -83,14 +88,17 @@ function calcFerias(salario: number, admissao: string, ultimaFim: string | null,
   const tc = vf * TERCO;
   return { dias: vencidas, vf, tc, vencimento };
 }
+
 function calc13(salario: number, admissao: string, hoje: Date) {
   const iniAno = new Date(hoje.getFullYear(), 0, 1);
   const ini = new Date(admissao) > iniAno ? new Date(admissao) : iniAno;
   const meses = Math.min(12, Math.max(1, differenceInMonths(hoje, ini) + 1));
   return salario * (meses / 12);
 }
+
 export default function PassivoTrabalhistaPage() {
   const { empresaAtualId } = useEmpresas();
+
   const { data: folhaAtual } = useQuery({
     queryKey: ['folha-ultima-competencia', empresaAtualId],
     enabled: !!empresaAtualId,
@@ -105,9 +113,11 @@ export default function PassivoTrabalhistaPage() {
       return data;
     },
   });
+
   const competenciaLabel = folhaAtual?.competencia
     ? format(parseISO(folhaAtual.competencia), 'MMM/yyyy', { locale: ptBR })
     : format(new Date(), 'MMM/yyyy', { locale: ptBR });
+
   const { data, isLoading, refetch } = useQuery({
     queryKey: ['passivo-trabalhista-v2', empresaAtualId, folhaAtual?.competencia],
     enabled: !!empresaAtualId,
@@ -119,11 +129,13 @@ export default function PassivoTrabalhistaPage() {
         .eq('empresa_id', empresaAtualId!)
         .eq('status', 'ativo');
       if (!colabs?.length) return null;
+
       const { data: fer } = await supabase
         .from('ferias')
         .select('colaborador_id, data_fim, status')
         .eq('empresa_id', empresaAtualId!)
         .neq('status', 'cancelada');
+
       const { data: provs } = await supabase
         .from('provisoes_mensais')
         .select('colaborador_id, tipo, total')
@@ -131,6 +143,7 @@ export default function PassivoTrabalhistaPage() {
         .eq('competencia', folhaAtual?.competencia ? `${folhaAtual.competencia}-01` : format(new Date(), 'yyyy-MM-dd'));
       const provMap = new Map<string, number>();
       for (const p of provs ?? []) provMap.set(`${p.colaborador_id}_${p.tipo}`, Number(p.total));
+
       const hoje = new Date();
       let tVac = 0,
         t13 = 0,
@@ -139,6 +152,7 @@ export default function PassivoTrabalhistaPage() {
         tInss = 0;
       const risks: RiskEmp[] = [];
       const divergencias: { nome: string; tipo: string; diff: number }[] = [];
+
       for (const c of colabs) {
         const sal = Number(c.salario_proj || 0);
         if (!sal) continue;
@@ -159,6 +173,7 @@ export default function PassivoTrabalhistaPage() {
         tFgts += fgtsTotal;
         tMulta += multa;
         tInss += inss;
+
         if (dias >= 365) {
           risks.push({
             id: c.id,
@@ -192,8 +207,10 @@ export default function PassivoTrabalhistaPage() {
           });
         }
       }
+
       const tCharges = tFgts + tMulta + tInss;
       const tTotal = tVac + t13 + tCharges;
+
       return {
         competencia: folhaAtual?.competencia,
         totalLiability: tTotal,
@@ -219,8 +236,10 @@ export default function PassivoTrabalhistaPage() {
       };
     },
   });
+
   const formatCurrency = (v: number) =>
     new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+
   return (
     <PageLayout
       title="Passivo Trabalhista"
@@ -296,6 +315,7 @@ export default function PassivoTrabalhistaPage() {
           </p>
         </div>
       )}
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
         {isLoading
           ? Array.from({ length: 5 }).map((_, i) => <KPICardSkeleton key={i} index={i} />)
@@ -377,6 +397,7 @@ export default function PassivoTrabalhistaPage() {
               </motion.div>
             ))}
       </div>
+
       {/* P5-077: Alerta de divergências provisionamento vs calculado */}
       {data?.divergencias && data.divergencias.length > 0 && (
         <Card className="mb-6 border border-warning/40 bg-warning/5 rounded-2xl">
@@ -418,6 +439,7 @@ export default function PassivoTrabalhistaPage() {
           </CardContent>
         </Card>
       )}
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <Card className="lg:col-span-2 border border-border/30 rounded-2xl shadow-xs">
           <CardHeader>
@@ -475,6 +497,7 @@ export default function PassivoTrabalhistaPage() {
             </div>
           </CardContent>
         </Card>
+
         <Card className="border border-border/30 rounded-2xl shadow-xs">
           <CardHeader>
             <CardTitle className="text-base font-display flex items-center gap-2">
@@ -484,9 +507,9 @@ export default function PassivoTrabalhistaPage() {
           </CardHeader>
           <CardContent>
             {/* Rosca + legendas centralizados como um só bloco na largura útil do
-card. A caixa do gráfico usa o DIÂMETRO DO ANEL em px inline (2 ×
-PASSIVO_DONUT_OUTER_RADIUS): a classe em rem mede mais que o anel quando
-a base do <html> não é 16px e abre vão morto de um lado só. */}
+                card. A caixa do gráfico usa o DIÂMETRO DO ANEL em px inline (2 ×
+                PASSIVO_DONUT_OUTER_RADIUS): a classe em rem mede mais que o anel quando
+                a base do <html> não é 16px e abre vão morto de um lado só. */}
             <div className="flex w-full items-center justify-center gap-12">
               <div
                 className="shrink-0"
@@ -530,6 +553,7 @@ a base do <html> não é 16px e abre vão morto de um lado só. */}
           </CardContent>
         </Card>
       </div>
+
       <Card className="border border-border/30 rounded-2xl shadow-xs overflow-hidden">
         <CardHeader className="bg-muted/30 border-b border-border/30">
           <CardTitle className="text-base font-display flex items-center gap-2">

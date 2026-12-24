@@ -28,6 +28,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { edgeFunctionsService, type PerfilConvidavel } from '@/services/edgeFunctionsService';
 import { BloqueiosLoginCard } from '@/components/usuarios/BloqueiosLoginCard';
+
 const PERFIS_CONVITE: { value: PerfilConvidavel; label: string }[] = [
   { value: 'gestor', label: 'Gestor' },
   { value: 'rh', label: 'RH' },
@@ -35,6 +36,7 @@ const PERFIS_CONVITE: { value: PerfilConvidavel; label: string }[] = [
   { value: 'coordenador', label: 'Coordenador' },
   { value: 'admin', label: 'Administrador' },
 ];
+
 export default function UsuariosPage() {
   // Os vínculos usuário→empresa mudam com a empresa ativa, então o id entra
   // na chave: sem ele a troca de tenant mostrava os vínculos anteriores.
@@ -54,11 +56,13 @@ export default function UsuariosPage() {
       return data || [];
     },
   });
+
   const qc = useQueryClient();
   const [convidarAberto, setConvidarAberto] = useState(false);
   const [email, setEmail] = useState('');
   const [perfil, setPerfil] = useState<PerfilConvidavel>('gestor');
   const [desativando, setDesativando] = useState<{ id: string; nome: string } | null>(null);
+
   const convidar = useMutation({
     mutationFn: () =>
       edgeFunctionsService.convidarUsuario({
@@ -75,6 +79,7 @@ export default function UsuariosPage() {
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Não foi possível enviar o convite.')),
   });
+
   const desativar = useMutation({
     mutationFn: (userId: string) => edgeFunctionsService.desativarUsuario({ userId }),
     onSuccess: () => {
@@ -84,6 +89,7 @@ export default function UsuariosPage() {
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Não foi possível desativar o acesso.')),
   });
+
   return (
     <>
       <PageTitle title="Usuários" description="Gestão de usuários do sistema" />
@@ -156,9 +162,11 @@ export default function UsuariosPage() {
             </Table>
           </motion.div>
         )}
+
         <div className="mt-6">
           <BloqueiosLoginCard />
         </div>
+
         <Dialog open={convidarAberto} onOpenChange={setConvidarAberto}>
           <DialogContent className="rounded-2xl">
             <DialogHeader>
@@ -207,6 +215,7 @@ export default function UsuariosPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
         <ConfirmDialog
           abertoExterno={!!desativando}
           onAbertoExternoChange={(aberto) => {

@@ -2,21 +2,22 @@
  * WorkflowDesigner — P5-083: Visual BPMN-like editor for approval workflows
  *
  * Features:
- * - Canvas-based node editor (SVG)
- * - Node types: Start, End, Aprovador, Gateway (XOR), Delay, Email, Webhook
- * - Drag-and-drop repositioning (pointer events)
- * - Click node to open property panel
- * - SVG bezier connections between nodes
- * - Toolbar: save, clear, zoom, undo
- * - Outputs serializable workflow JSON for workflowService.criarDefinicao()
+ *   - Canvas-based node editor (SVG)
+ *   - Node types: Start, End, Aprovador, Gateway (XOR), Delay, Email, Webhook
+ *   - Drag-and-drop repositioning (pointer events)
+ *   - Click node to open property panel
+ *   - SVG bezier connections between nodes
+ *   - Toolbar: save, clear, zoom, undo
+ *   - Outputs serializable workflow JSON for workflowService.criarDefinicao()
  *
  * Cenários de falha simulados:
- * 1. Save sem conexão saída → erro de validação com highlight vermelho
- * 2. Nó órfão sem entrada → warning mas permite salvar
- * 3. Ciclo (A→B→A) → detecção e prevenção de loop
- * 4. Limite de 50 nós → Canvas limitado para não degradar performance
- * 5. Mobile → desabilitado com aviso (editor requer desktop)
+ *   1. Save sem conexão saída → erro de validação com highlight vermelho
+ *   2. Nó órfão sem entrada → warning mas permite salvar
+ *   3. Ciclo (A→B→A) → detecção e prevenção de loop
+ *   4. Limite de 50 nós → Canvas limitado para não degradar performance
+ *   5. Mobile → desabilitado com aviso (editor requer desktop)
  */
+
 import { useState, useRef, useCallback, useMemo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -37,17 +38,20 @@ import {
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { NodeInspector } from './NodeInspector';
+
 // ── Types ───────────────────────────────────────────────────────
 // Definidos em `workflowTypes.ts` (item outros-0451: evita o ciclo com o
 // NodeInspector) e reexportados aqui para não quebrar quem já importava daqui.
 export type { WfConnection, WfNode, WfNodeType } from './workflowTypes';
 import type { WfConnection, WfNode, WfNodeType } from './workflowTypes';
+
 export interface WfDesignerProps {
   initialNodes?: WfNode[];
   initialConnections?: WfConnection[];
   onSave: (nodes: WfNode[], connections: WfConnection[]) => void;
   disabled?: boolean;
 }
+
 interface NodeTemplate {
   type: WfNodeType;
   label: string;
@@ -56,6 +60,7 @@ interface NodeTemplate {
   description: string;
   hasConfig: boolean;
 }
+
 const NODE_TEMPLATES: NodeTemplate[] = [
   {
     type: 'start',
@@ -122,6 +127,7 @@ const NODE_TEMPLATES: NodeTemplate[] = [
     hasConfig: true,
   },
 ];
+
 // ── Constants ───────────────────────────────────────────────────
 const NODE_W = 160;
 const NODE_H = 56;
@@ -130,18 +136,22 @@ const GW_H = 56;
 const PORT_R = 7;
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 2;
+
 function nodeSize(type: WfNodeType): { w: number; h: number } {
   if (type === 'gateway_xor' || type === 'gateway_and') return { w: GW_W, h: GW_H };
   return { w: NODE_W, h: NODE_H };
 }
+
 let idCounter = 0;
 function uid(): string {
   return Math.random().toString(36).slice(2, 9) + ++idCounter;
 }
+
 // ── Path helpers ────────────────────────────────────────────────
 function bezierPath(x1: number, y1: number, x2: number, y2: number, dx = Math.abs(x2 - x1) * 0.5): string {
   return `M ${x1} ${y1} C ${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}`;
 }
+
 // ── Main Component ──────────────────────────────────────────────
 export function WorkflowDesigner({ initialNodes = [], initialConnections = [], onSave, disabled }: WfDesignerProps) {
   const [nodes, setNodes] = useState<WfNode[]>(initialNodes);
@@ -157,8 +167,10 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
   const canvasRef = useRef<HTMLDivElement>(null);
   // Offset de pan do canvas (state, não ref: é lido durante o render).
   const [pan] = useState({ x: 0, y: 0 });
+
   // ── Helpers ───────────────────────────────────────────────────
   const getNode = useCallback((id: string) => nodes.find((n) => n.id === id), [nodes]);
+
   const getPortPos = (node: WfNode, side: 'right' | 'bottom' | 'left' | 'top') => {
     const { w, h } = nodeSize(node.type);
     const cx = node.x + w / 2,
@@ -168,6 +180,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
     if (side === 'bottom') return { x: cx, y: node.y + h };
     return { x: cx, y: node.y };
   };
+
   // ── Add node ──────────────────────────────────────────────────
   const addNode = (type: WfNodeType, x: number, y: number) => {
     if (nodes.length >= 50) {
@@ -194,8 +207,10 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
     };
     setNodes((prev) => [...prev, newNode]);
   };
+
   // ── Connection ────────────────────────────────────────────────
   const startConnection = (fromId: string) => setPendingFrom(fromId);
+
   const completeConnection = (toId: string) => {
     if (!pendingFrom || pendingFrom === toId) {
       setPendingFrom(null);
@@ -209,7 +224,9 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
     setConnections((prev) => [...prev, { id: uid(), from: pendingFrom, to: toId }]);
     setPendingFrom(null);
   };
+
   const removeConnection = (id: string) => setConnections((prev) => prev.filter((c) => c.id !== id));
+
   // ── Delete node ───────────────────────────────────────────────
   const deleteNode = (id: string) => {
     setNodes((prev) => prev.filter((n) => n.id !== id));
@@ -217,6 +234,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
     setPendingFrom((prev) => (prev === id ? null : prev));
     setSelectedId(null);
   };
+
   // ── Validate ──────────────────────────────────────────────────
   const validate = useCallback(() => {
     const errors = new Set<string>();
@@ -225,11 +243,13 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
       return !connections.some((c) => c.to === n.id);
     });
     orphans.forEach((n) => errors.add(n.id));
+
     const noOutput = nodes.filter((n) => {
       if (n.type === 'end') return false;
       return !connections.some((c) => c.from === n.id);
     });
     noOutput.forEach((n) => errors.add(n.id));
+
     // Detect cycle (DFS)
     const visited = new Set<string>();
     const recStack = new Set<string>();
@@ -252,9 +272,11 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
         break;
       }
     }
+
     setValidationErrors(errors);
     return errors.size === 0;
   }, [nodes, connections]);
+
   // ── Save ──────────────────────────────────────────────────────
   const handleSave = () => {
     if (!validate()) {
@@ -263,6 +285,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
     }
     onSave(nodes, connections);
   };
+
   // ── Drag node ────────────────────────────────────────────────
   const onPointerDown = (e: React.PointerEvent, nodeId: string) => {
     if (disabled) return;
@@ -273,6 +296,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
     nodeSize(node.type); // ensure type is valid
     setDragOffset({ x: e.clientX - node.x, y: e.clientY - node.y });
   };
+
   const onPointerMove = useCallback(
     (e: React.PointerEvent) => {
       if (!draggingId) {
@@ -295,22 +319,29 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
     },
     [draggingId, dragOffset, pendingFrom, getNode]
   );
+
   const onPointerUp = () => {
     setDraggingId(null);
     setConnectPreview(null);
   };
+
   // ── Canvas click → deselect ────────────────────────────────────
   const onCanvasClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) setSelectedId(null);
   };
+
   // ── Zoom ──────────────────────────────────────────────────────
   const zoomIn = () => setZoom((z) => Math.min(z + 0.1, MAX_ZOOM));
   const zoomOut = () => setZoom((z) => Math.max(z - 0.1, MIN_ZOOM));
+
   // ── Templates for left sidebar ─────────────────────────────────
+
   // ── Node property panel ────────────────────────────────────────
   const selectedNode = useMemo(() => nodes.find((n) => n.id === selectedId), [nodes, selectedId]);
+
   const updateNode = (id: string, patch: Partial<WfNode>) =>
     setNodes((prev) => prev.map((n) => (n.id === id ? { ...n, ...patch } : n)));
+
   if (disabled) {
     return (
       <Card className="rounded-2xl border-border/30">
@@ -321,6 +352,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
       </Card>
     );
   }
+
   return (
     <div className="flex gap-4 h-[600px]">
       {/* ── Toolbar / sidebar ─────────────────────────────── */}
@@ -354,7 +386,9 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
               </button>
             );
           })}
+
           <div className="border-t border-border/30 my-2" />
+
           {/* Zoom controls */}
           <div className="flex items-center gap-1 px-1">
             <Button
@@ -379,10 +413,11 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
               <ZoomIn className="h-3 w-3" aria-hidden="true" />
             </Button>
           </div>
+
           <Button
             variant="ghost"
             size="sm"
-            className="w-full rounded-lg text-xs text-destructive"
+            className="w-full  rounded-lg text-xs text-destructive"
             onClick={() => {
               setNodes([]);
               setConnections([]);
@@ -396,6 +431,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
           </Button>
         </CardContent>
       </Card>
+
       {/* ── Canvas ───────────────────────────────────────── */}
       <div className="flex-1 relative rounded-2xl border border-border/30 overflow-hidden bg-muted/10">
         <div
@@ -485,6 +521,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                   </g>
                 );
               })}
+
               {/* ── Pending connection preview ─────────────── */}
               {pendingFrom &&
                 connectPreview &&
@@ -497,12 +534,14 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                     <path d={path} stroke="#3b82f6" strokeWidth="2" fill="none" strokeDasharray="6 3" opacity="0.7" />
                   );
                 })()}
+
               {/* ── Nodes ───────────────────────────────── */}
               {nodes.map((node) => {
                 const isSelected = selectedId === node.id;
                 const hasError = validationErrors.has(node.id);
                 const template = NODE_TEMPLATES.find((t) => t.type === node.type)!;
                 const Icon = template.icon;
+
                 if (node.type === 'gateway_xor' || node.type === 'gateway_and') {
                   return (
                     <g
@@ -574,6 +613,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                     </g>
                   );
                 }
+
                 if (node.type === 'start') {
                   return (
                     <g
@@ -613,6 +653,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                     </g>
                   );
                 }
+
                 if (node.type === 'end') {
                   return (
                     <g
@@ -659,6 +700,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                     </g>
                   );
                 }
+
                 // Generic node: Start port + card + End port
                 return (
                   <g
@@ -736,6 +778,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
             </g>
           </svg>
         </div>
+
         {/* ── Canvas controls overlay ─────────────────── */}
         <div className="absolute bottom-4 right-4 flex gap-2">
           <Button
@@ -747,6 +790,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
             Salvar Workflow
           </Button>
         </div>
+
         {/* Validation summary */}
         {validationErrors.size > 0 && (
           <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-destructive/90 text-white px-4 py-2 rounded-xl text-xs font-body flex items-center gap-2 shadow-lg">
@@ -754,6 +798,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
             {validationErrors.size} erro(s) de validação — verifique os nós destacados
           </div>
         )}
+
         {/* Stats */}
         <div className="absolute top-4 left-4 flex gap-2">
           <Badge variant="outline" className="bg-background/80 font-mono text-xs">
@@ -764,6 +809,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
           </Badge>
         </div>
       </div>
+
       {/* ── Property panel (right) ──────────────────────── */}
       {selectedNode && (
         <NodeInspector

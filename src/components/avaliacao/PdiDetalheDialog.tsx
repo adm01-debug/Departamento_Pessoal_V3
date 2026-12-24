@@ -32,6 +32,7 @@ import {
   TINTA_PRAZO,
   type PdiDerivado,
 } from './pdiComum';
+
 /**
  * ============================================================================
  * DETALHE DO PDI — modal de leitura do plano.
@@ -54,18 +55,18 @@ import {
  * animação). Ela reproduz a estrutura real de `AnimatedCascadeDialog`, com as
  * MESMAS variants de `cascade-motion.ts`:
  *
- * • CAIXA — nasce como um quadrado pequeno e estica em três fases no mesmo
- * timeline (`scaleX`/`scaleY` 0 → 0,16 → largura → altura), 0,9 s,
- * `easeInOut`, origem `top center`;
- * • VÉU — `bg-black/60 backdrop-blur-sm` com opacidade 0 → 1 em 0,25 s (o
- * escurecimento é gradual e o blur entra junto, nunca depois);
- * • CONTEÚDO — só começa quando a caixa termina de abrir (`delayChildren`),
- * bloco a bloco (`y: 8 → 0`, 0,35 s): aqui são DOIS blocos — cabeçalho e a
- * grade de blocos de leitura;
- * • FECHAMENTO — o inverso: os blocos somem de trás para frente e só então a
- * caixa encolhe (altura primeiro, depois largura), com o véu acompanhando a
- * saída inteira; o conteúdo só é desmontado no fim (`AnimatePresence` +
- * `forceMount`).
+ *   • CAIXA — nasce como um quadrado pequeno e estica em três fases no mesmo
+ *     timeline (`scaleX`/`scaleY` 0 → 0,16 → largura → altura), 0,9 s,
+ *     `easeInOut`, origem `top center`;
+ *   • VÉU — `bg-black/60 backdrop-blur-sm` com opacidade 0 → 1 em 0,25 s (o
+ *     escurecimento é gradual e o blur entra junto, nunca depois);
+ *   • CONTEÚDO — só começa quando a caixa termina de abrir (`delayChildren`),
+ *     bloco a bloco (`y: 8 → 0`, 0,35 s): aqui são DOIS blocos — cabeçalho e a
+ *     grade de blocos de leitura;
+ *   • FECHAMENTO — o inverso: os blocos somem de trás para frente e só então a
+ *     caixa encolhe (altura primeiro, depois largura), com o véu acompanhando a
+ *     saída inteira; o conteúdo só é desmontado no fim (`AnimatePresence` +
+ *     `forceMount`).
  *
  * O contêiner da cascata usa `display: contents`: propaga as variants sem criar
  * caixa, então cabeçalho e grade continuam sendo os itens do grid da própria
@@ -75,11 +76,13 @@ import {
  * (`DialogPrimitive`), como na referência.
  * ============================================================================
  */
+
 /**
  * Blocos que cascateiam dentro da caixa — MESMA contagem da referência
  * (`itens + 1`): cabeçalho e a grade de blocos de leitura.
  */
 const BLOCOS_CASCATA = 2;
+
 interface PdiDetalheDialogProps {
   /** Plano aberto (`null` mantém o diálogo fechado). */
   item: PdiDerivado | null;
@@ -90,6 +93,7 @@ interface PdiDetalheDialogProps {
   /** Filtra a lista pela competência foco e fecha o diálogo. */
   onFiltrarCompetencia?: (item: PdiDerivado) => void;
 }
+
 /** Bloco de leitura — a MESMA pele dos blocos do dialog de feedback. */
 function Bloco({
   icone: Icone,
@@ -117,6 +121,7 @@ function Bloco({
     </div>
   );
 }
+
 export function PdiDetalheDialog({
   item,
   aberto,
@@ -125,11 +130,14 @@ export function PdiDetalheDialog({
   onFiltrarCompetencia,
 }: PdiDetalheDialogProps) {
   if (!item) return null;
+
   const local = [item.cargo, item.departamento].filter(Boolean).join(' · ');
+
   // Variants da referência (fonte única): o número de blocos só recalcula o
   // instante em que a caixa começa a encolher no fechamento.
   const shellVariants = cascadeShellVariants(BLOCOS_CASCATA);
   const overlayVariants = cascadeOverlayVariants(BLOCOS_CASCATA);
+
   return (
     <DialogPrimitive.Root open={aberto} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -145,10 +153,11 @@ export function PdiDetalheDialog({
                 exit="closed"
               />
             </DialogPrimitive.Overlay>
+
             {/* CAIXA — classes visuais do `DialogContent` do Design System
-(largura, padding, borda, raio, sombra) + a coreografia da
-referência. `transformOrigin: top center` é o que faz o quadrado
-nascer ancorado no topo, como em "Pendências". */}
+                (largura, padding, borda, raio, sombra) + a coreografia da
+                referência. `transformOrigin: top center` é o que faz o quadrado
+                nascer ancorado no topo, como em "Pendências". */}
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 grid w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg"
@@ -159,11 +168,12 @@ nascer ancorado no topo, como em "Pendências". */}
                 exit="closed"
               >
                 {/* Os controles do canto superior direito (⋯ e X) NÃO ficam mais
-aqui em posição absoluta: eles vivem lado a lado no cluster do
-cabeçalho, abaixo. */}
+                    aqui em posição absoluta: eles vivem lado a lado no cluster do
+                    cabeçalho, abaixo. */}
+
                 {/* CONTÊINER DA CASCATA — `contents` para não criar caixa: o
-cabeçalho e a grade seguem sendo os itens do grid da caixa,
-então o layout do modal não muda em nada. */}
+                    cabeçalho e a grade seguem sendo os itens do grid da caixa,
+                    então o layout do modal não muda em nada. */}
                 <motion.div
                   className="contents"
                   variants={cascadeContainerVariants}
@@ -206,11 +216,12 @@ então o layout do modal não muda em nada. */}
                           )}
                         </div>
                       </div>
+
                       {/* Cluster único do canto superior direito: [ ⋯ ] [ X ],
-lado a lado (gap-2 = 8px), mesma altura (40px) e alvos
-de clique independentes. O X continua sendo o MESMO
-`DialogPrimitive.Close` — só saiu do posicionamento
-absoluto, que o empilhava sobre o ⋯. */}
+                          lado a lado (gap-2 = 8px), mesma altura (40px) e alvos
+                          de clique independentes. O X continua sendo o MESMO
+                          `DialogPrimitive.Close` — só saiu do posicionamento
+                          absoluto, que o empilhava sobre o ⋯. */}
                       <div className="flex shrink-0 items-center gap-2">
                         {(onFiltrarColaborador || onFiltrarCompetencia) && (
                           <DropdownMenu>
@@ -252,8 +263,9 @@ absoluto, que o empilhava sobre o ⋯. */}
                             </DropdownMenuContent>
                           </DropdownMenu>
                         )}
+
                         {/* Fechar — o MESMO `DialogPrimitive.Close` de antes (um só
-botão funcional), agora como irmão do ⋯ no cluster. */}
+                          botão funcional), agora como irmão do ⋯ no cluster. */}
                         <DialogPrimitive.Close asChild>
                           <Button
                             variant="ghost"
@@ -267,11 +279,13 @@ botão funcional), agora como irmão do ⋯ no cluster. */}
                       </div>
                     </div>
                   </motion.div>
+
                   <motion.div variants={cascadeItemVariants} className="grid gap-3 sm:grid-cols-2">
                     <Bloco icone={TrendingUp} titulo="Progresso">
                       <p className="text-[12px] leading-relaxed text-muted-foreground">{TEXTO_PROGRESSO_AUSENTE}</p>
                       <p className="text-[11px] leading-snug text-muted-foreground/70">{DETALHE_PROGRESSO_AUSENTE}</p>
                     </Bloco>
+
                     <Bloco icone={Calendar} titulo="Prazo" tinta={TINTA_PRAZO[item.situacao]}>
                       <p className={cn('text-[13px] font-semibold tabular-nums', TINTA_PRAZO[item.situacao])}>
                         {item.prazoTexto}
@@ -281,6 +295,7 @@ botão funcional), agora como irmão do ⋯ no cluster. */}
                         {ROTULO_PRAZO[item.situacao]} · {item.prazoDescricao}
                       </p>
                     </Bloco>
+
                     <div className="sm:col-span-2">
                       <Bloco icone={BookOpen} titulo="Ação de desenvolvimento">
                         <p className="text-[12px] leading-relaxed text-muted-foreground">
@@ -288,6 +303,7 @@ botão funcional), agora como irmão do ⋯ no cluster. */}
                         </p>
                       </Bloco>
                     </div>
+
                     {item.comentarios && (
                       <div className="sm:col-span-2">
                         <Bloco icone={BookOpen} titulo="Comentários">
@@ -295,6 +311,7 @@ botão funcional), agora como irmão do ⋯ no cluster. */}
                         </Bloco>
                       </div>
                     )}
+
                     <div className="sm:col-span-2">
                       <Bloco icone={Clock} titulo="Registro">
                         <p className="text-[11px] text-muted-foreground">

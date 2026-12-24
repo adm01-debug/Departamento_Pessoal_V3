@@ -25,6 +25,7 @@ import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { auditoriaService } from '@/services/auditoriaService';
 import { toCsv } from '@/utils/csv';
+
 const relatorios: ReportDef[] = [
   {
     id: 'colaboradores',
@@ -83,11 +84,13 @@ const relatorios: ReportDef[] = [
     emailEnabled: false,
   },
 ];
+
 const EMAIL_REPORT_TYPE = {
   colaboradores: 'lista_colaboradores',
   folha: 'folha_resumo',
   ferias: 'ferias_proximas',
 } as const;
+
 /**
  * Leitura paginada do PostgREST — sem `.range()` a consulta para no teto de
  * 1000 linhas sem erro e o relatório sai faltando linhas (etapa 247/TR-20).
@@ -96,8 +99,10 @@ const EMAIL_REPORT_TYPE = {
 function lerPaginado<T>(consultar: (inicio: number, fim: number) => unknown, rotulo: string): Promise<T[]> {
   return lerTodasAsPaginas<T>((inicio, fim) => consultar(inicio, fim) as PromiseLike<RespostaPagina<T>>, rotulo);
 }
+
 async function fetchReportData(id: string, empresaId?: string) {
   if (!empresaId) throw new Error('Selecione uma empresa');
+
   switch (id) {
     case 'colaboradores': {
       const data = await lerPaginado<{
@@ -169,6 +174,7 @@ async function fetchReportData(id: string, empresaId?: string) {
         .maybeSingle();
       if (folhaErr) throw folhaErr;
       if (!folhaAtual) return { title: `Folha Analítica - ${comp}`, rows: [], columns: [] };
+
       const itens = await lerPaginado<{
         colaborador: { nome_completo: string } | { nome_completo: string }[] | null;
         inss_mes: number | null;
@@ -185,6 +191,7 @@ async function fetchReportData(id: string, empresaId?: string) {
             .range(inicio, fim),
         'folha_itens (analítica)'
       );
+
       const linhas = itens.flatMap((item) => {
         const colab = Array.isArray(item.colaborador) ? item.colaborador[0] : item.colaborador;
         const eventos = item.detalhes?.detalheEventos ?? [];
@@ -200,6 +207,7 @@ async function fetchReportData(id: string, empresaId?: string) {
           base_fgts_mes: item.fgts_mes ?? 0,
         }));
       });
+
       return {
         title: `Folha Analítica - ${comp}`,
         rows: linhas,
@@ -270,6 +278,7 @@ async function fetchReportData(id: string, empresaId?: string) {
       const inicio = new Date();
       inicio.setFullYear(inicio.getFullYear() - 1);
       const inicioISO = formatDateLocalISO(inicio);
+
       const [ativosRes] = await Promise.all([
         supabase
           .from('v_colaboradores_pii_projetada')
@@ -278,6 +287,7 @@ async function fetchReportData(id: string, empresaId?: string) {
           .eq('status', 'ativo'),
       ]);
       if (ativosRes.error) throw ativosRes.error;
+
       // Os dois lados abaixo contam mês a mês: sem paginação o mês perdido
       // aparece como taxa de turnover errada (etapa 247/TR-20).
       const [desligados, admitidos] = await Promise.all([
@@ -318,6 +328,7 @@ async function fetchReportData(id: string, empresaId?: string) {
         cur.admissoes += 1;
         byMes.set(m, cur);
       });
+
       const rows = Array.from(byMes.entries())
         .sort(([a], [b]) => a.localeCompare(b))
         .map(([competencia, v]) => ({
@@ -326,6 +337,7 @@ async function fetchReportData(id: string, empresaId?: string) {
           desligamentos: v.desligamentos,
           taxa_turnover: ativos > 0 ? Number((((v.admissoes + v.desligamentos) / 2 / ativos) * 100).toFixed(2)) : 0,
         }));
+
       return {
         title: 'Análise de Turnover',
         rows,
@@ -350,6 +362,7 @@ async function fetchReportData(id: string, empresaId?: string) {
       return { title: 'Relatório', rows: [], columns: [] };
   }
 }
+
 function exportCSV(title: string, rows: Record<string, unknown>[], columns: string[]) {
   if (!rows.length) {
     toast.info('Sem dados');
@@ -364,6 +377,7 @@ function exportCSV(title: string, rows: Record<string, unknown>[], columns: stri
   URL.revokeObjectURL(url);
   toast.success('CSV exportado!');
 }
+
 export default function RelatoriosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -375,6 +389,7 @@ export default function RelatoriosPage() {
   const [emailDialog, setEmailDialog] = useState<string | null>(null);
   const [emailTo, setEmailTo] = useState('');
   const [sendingEmail, setSendingEmail] = useState(false);
+
   const { data: analytics } = useQuery({
     queryKey: ['relatorios_analytics', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
@@ -468,6 +483,7 @@ export default function RelatoriosPage() {
       };
     },
   });
+
   const handleExport = async (id: string) => {
     if (!empresaAtual?.id) {
       toast.error('Selecione uma empresa');
@@ -489,6 +505,7 @@ export default function RelatoriosPage() {
       } else {
         exportCSV(r.title, rows, r.columns);
       }
+
       await auditoriaService.registrarEvento({
         tabela: 'relatorios',
         acao: 'EXPORT',
@@ -506,6 +523,7 @@ export default function RelatoriosPage() {
       setGenerating(null);
     }
   };
+
   const handleSendEmail = async () => {
     if (!emailDialog || !emailTo || !empresaAtual?.id) return;
     const tipoRelatorio = EMAIL_REPORT_TYPE[emailDialog as keyof typeof EMAIL_REPORT_TYPE];
@@ -534,6 +552,7 @@ export default function RelatoriosPage() {
       setSendingEmail(false);
     }
   };
+
   return (
     <>
       <PageTitle title="Relatórios" description="Relatórios gerenciais" />

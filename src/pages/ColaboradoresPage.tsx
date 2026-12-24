@@ -37,6 +37,7 @@ import type { Colaborador } from '@/types/entities';
 import { loggerService } from '@/services/loggerService';
 import { SavedFiltersDropdown } from '@/components/filtros/SavedFiltersDropdown';
 import { useSavedFilters } from '@/hooks/useSavedFilters';
+
 export default function ColaboradoresPage() {
   const navigate = useNavigate();
   const { exportarExcel } = useExcelExport();
@@ -46,6 +47,7 @@ export default function ColaboradoresPage() {
   // Tabela segue sendo o padrão (é o que o RH já conhece); a grade de cartões
   // da `muri` entra como alternativa, não como substituta.
   const [viewMode, setViewMode] = useState<ColaboradorViewMode>('tabela');
+
   const {
     colaboradores,
     total,
@@ -70,10 +72,12 @@ export default function ColaboradoresPage() {
     excluir,
     isDeleting,
   } = useColaboradores();
+
   // Etapa 171: exclusão de cadastro só para admin — decisão explícita, porque
   // apagar registro é irreversível. RH/gestor continuam com o desligamento.
   const { isAdmin } = useAuth();
   const [alvoExclusao, setAlvoExclusao] = useState<Colaborador | null>(null);
+
   // Histórico que bloqueia a exclusão, uma consulta por tabela para a página
   // inteira (ver colaboradorService.contarHistorico). `data` indefinido = ainda
   // conferindo, e o botão fica desabilitado até haver resposta.
@@ -84,17 +88,20 @@ export default function ColaboradoresPage() {
     enabled: isAdmin && idsDaPagina.length > 0,
     staleTime: 30_000,
   });
+
   // Uma consulta so para a pagina inteira (`.in('colaborador_id', ids)`), nao
   // uma por linha — ver vinculoService.contarPassagensPorColaboradores. Alimenta
   // o selo de recontratacao na tabela E na grade: a grade ja sabia desenhar o
   // selo, mas ninguem passava o dado, entao ele nunca aparecia.
   const { data: passagensPorId } = useVinculosResumo(colaboradores.map((c) => c.id));
+
   const handlePageChange = useCallback(
     (p: number) => {
       setPage(p);
     },
     [setPage]
   );
+
   // Reset page when search or filters change
   const handleSearchChange = useCallback(
     (val: string) => {
@@ -103,6 +110,7 @@ export default function ColaboradoresPage() {
     },
     [setSearch, setPage]
   );
+
   const handleStatusChange = useCallback(
     (val: string) => {
       setStatus(val);
@@ -110,6 +118,7 @@ export default function ColaboradoresPage() {
     },
     [setStatus, setPage]
   );
+
   const handleDeptoChange = useCallback(
     (val: string) => {
       setDepartamento(val);
@@ -117,6 +126,7 @@ export default function ColaboradoresPage() {
     },
     [setDepartamento, setPage]
   );
+
   const handleCargoChange = useCallback(
     (val: string) => {
       setCargo(val);
@@ -124,6 +134,7 @@ export default function ColaboradoresPage() {
     },
     [setCargo, setPage]
   );
+
   // Limpa os 4 filtros de uma vez e volta para a primeira pagina (senao o
   // usuario cairia numa pagina que pode nao existir mais no conjunto sem filtro).
   const handleClearAllFilters = useCallback(() => {
@@ -133,6 +144,7 @@ export default function ColaboradoresPage() {
     setCargo('all');
     setPage(1);
   }, [setSearch, setStatus, setDepartamento, setCargo, setPage]);
+
   // Filtros salvos (etapa 237). O hook e o dropdown existiam e foram apagados
   // por 784098567 ("Refactor project structure"); a tabela public.saved_filters
   // ficou viva e sem nenhuma tela. `filtroPadrao` e o unico com is_default no
@@ -140,6 +152,7 @@ export default function ColaboradoresPage() {
   // trigger_single_default_filter e por ux_saved_filters_um_padrao_por_entidade.
   const { filtroPadrao } = useSavedFilters('colaboradores');
   const padraoJaAplicado = useRef(false);
+
   // Texto vindo do JSON do filtro salvo. `'all'` e `''` sao o jeito desta tela
   // dizer "sem filtro", entao e para eles que o valor ausente cai.
   const aplicarFiltroSalvo = useCallback(
@@ -153,6 +166,7 @@ export default function ColaboradoresPage() {
     },
     [setSearch, setStatus, setDepartamento, setCargo, setPage]
   );
+
   // Uma vez por montagem: se o usuario limpar os filtros depois, nao queremos
   // que o padrao volte sozinho e pareca que a tela ignorou o clique.
   useEffect(() => {
@@ -160,6 +174,7 @@ export default function ColaboradoresPage() {
     padraoJaAplicado.current = true;
     aplicarFiltroSalvo(filtroPadrao.filters);
   }, [filtroPadrao, aplicarFiltroSalvo]);
+
   const statusOptions = [
     { value: 'ativo', label: 'Ativos' },
     // 'inativo' NAO existe no enum `status_colaborador` (ativo, ferias,
@@ -171,6 +186,7 @@ export default function ColaboradoresPage() {
     { value: 'ferias', label: 'Em Férias' },
     { value: 'afastado', label: 'Afastados' },
   ];
+
   // Chips de filtro ativo (vem da `muri`). A busca por texto NAO vira chip: o
   // proprio campo ja tem como limpar, e o texto pode ser longo. 'all' significa
   // "sem filtro", entao nao gera chip.
@@ -191,12 +207,14 @@ export default function ColaboradoresPage() {
       onRemove: () => handleCargoChange('all'),
     },
   ].filter(Boolean) as ActiveFilter[];
+
   const handleExportExcel = async () => {
     if (!empresaAtual?.id) return;
     try {
       toast.info('Preparando exportação completa...', {
         description: 'Isso pode levar alguns segundos dependendo do tamanho da base.',
       });
+
       const { data } = await colaboradorService.listar({
         pageSize: 5000,
         filters: {
@@ -207,10 +225,12 @@ export default function ColaboradoresPage() {
         },
         search: search || undefined,
       });
+
       if (!data.length) {
         toast.error('Nenhum dado encontrado para exportar');
         return;
       }
+
       void registrarAcessoPII('colaboradores', 'export', {
         empresaId: empresaAtual.id,
         registroCount: data.length,
@@ -231,12 +251,14 @@ export default function ColaboradoresPage() {
       toast.error('Falha ao exportar dados');
     }
   };
+
   const handleExportPDF = async () => {
     if (!empresaAtual?.id) return;
     try {
       toast.info('Preparando PDF...', {
         description: 'Gerando documento com os filtros atuais.',
       });
+
       const { data } = await colaboradorService.listar({
         pageSize: 1000,
         filters: {
@@ -247,10 +269,12 @@ export default function ColaboradoresPage() {
         },
         search: search || undefined,
       });
+
       if (!data.length) {
         toast.error('Nenhum dado encontrado para exportar');
         return;
       }
+
       void registrarAcessoPII('colaboradores', 'export', {
         empresaId: empresaAtual.id,
         registroCount: data.length,
@@ -266,6 +290,7 @@ export default function ColaboradoresPage() {
       toast.error('Falha ao exportar PDF');
     }
   };
+
   return (
     <>
       <EntityPageContainer<Colaborador>
@@ -290,15 +315,17 @@ export default function ColaboradoresPage() {
         actions={
           <div className="flex items-center gap-2">
             <ColaboradorViewSwitcher value={viewMode} onChange={setViewMode} />
+
             <SavedFiltersDropdown
               entityType="colaboradores"
               currentFilters={{ search, status, departamento, cargo }}
               onApplyFilter={aplicarFiltroSalvo}
               className="h-11 rounded-xl px-4 shadow-xs bg-card/50"
             />
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="h-11 sm:h-9 rounded-xl gap-2 px-4 shadow-xs bg-card/50">
+                <Button variant="outline" className="h-9 rounded-xl gap-2 px-4 shadow-xs bg-card/50">
                   <Download className="h-4 w-4" />
                   <span>Exportar Dados</span>
                 </Button>
@@ -314,9 +341,10 @@ export default function ColaboradoresPage() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+
             <Button
               onClick={() => navigate('/colaboradores/novo')}
-              className="h-11 sm:h-9 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
+              className="h-9 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
             >
               <Users className="h-4 w-4" />
               Novo Colaborador
@@ -328,8 +356,8 @@ export default function ColaboradoresPage() {
             statusOptions={statusOptions}
             activeStatus={status}
             /* Mesmo comportamento do bloco inline anterior: clicar no KPI já
-ativo volta o filtro para "all". A decisão fica aqui porque é a
-página que é dona do estado do filtro. */
+             ativo volta o filtro para "all". A decisão fica aqui porque é a
+             página que é dona do estado do filtro. */
             onToggle={(statusKey) => setStatus(status === statusKey ? 'all' : statusKey)}
             summary={summary as Record<string, number> | null | undefined}
             isLoading={isLoading}
@@ -342,8 +370,8 @@ página que é dona do estado do filtro. */
             onDeptoChange={handleDeptoChange}
             onCargoChange={handleCargoChange}
             /* Opções vindas dos valores gravados em `colaboradores` (texto livre),
-não das tabelas mestre: ver colaboradorService.listarOpcoesFiltro.
-O componente espera {id, nome} — o próprio nome serve de id aqui. */
+             não das tabelas mestre: ver colaboradorService.listarOpcoesFiltro.
+             O componente espera {id, nome} — o próprio nome serve de id aqui. */
             departamentos={departamentosDisponiveis.map((nome) => ({ id: nome, nome }))}
             cargos={cargosDisponiveis.map((nome) => ({ id: nome, nome }))}
             currentFilters={{
@@ -357,13 +385,13 @@ O componente espera {id, nome} — o próprio nome serve de id aqui. */
           />
         }
         /* Contagem de colunas do esqueleto de carregamento. A tabela que desenha
-de fato e a `ColaboradorTable`, entao as colunas vem dela — assim o
-esqueleto nunca fica com numero de colunas diferente do conteudo. */
+         de fato e a `ColaboradorTable`, entao as colunas vem dela — assim o
+         esqueleto nunca fica com numero de colunas diferente do conteudo. */
         columns={COLABORADOR_TABLE_COLUMNS}
         /* As DUAS visoes entram por `renderBody`: a grade de cartoes e a tabela
-densa da `muri` (6 colunas, com Admissao e o selo de recontratacao).
-A tabela genérica do container nao e mais usada nesta pagina; o resto
-(paginacao, filtros, KPIs, estados de erro/vazio) segue igual. */
+         densa da `muri` (6 colunas, com Admissao e o selo de recontratacao).
+         A tabela genérica do container nao e mais usada nesta pagina; o resto
+         (paginacao, filtros, KPIs, estados de erro/vazio) segue igual. */
         renderBody={
           viewMode === 'diretorio' ? (
             <ColaboradorDirectoryGrid items={colaboradores} isFetching={isFetching} passagensPorId={passagensPorId} />
@@ -382,8 +410,8 @@ A tabela genérica do container nao e mais usada nesta pagina; o resto
         }
       />
       {/* Confirmação única da Onda 1 — nome completo e CPF aparecem para não
-apagar o homônimo errado. A guarda de histórico já desabilitou o botão;
-isto aqui é a segunda barreira, na ação irreversível. */}
+          apagar o homônimo errado. A guarda de histórico já desabilitou o botão;
+          isto aqui é a segunda barreira, na ação irreversível. */}
       <ConfirmDialog
         abertoExterno={alvoExclusao !== null}
         onAbertoExternoChange={(aberto) => {

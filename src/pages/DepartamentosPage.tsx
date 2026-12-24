@@ -26,6 +26,7 @@ export default function DepartamentosPage() {
     refetch,
     isRefreshing,
   } = useDepartamentos();
+
   const handleSearchChange = useCallback(
     (val: string) => {
       setSearch(val);
@@ -33,6 +34,7 @@ export default function DepartamentosPage() {
     },
     [setSearch, setPage]
   );
+
   const handlePageChange = useCallback(
     (p: number) => {
       setPage(p);
@@ -43,6 +45,7 @@ export default function DepartamentosPage() {
   // Criar/editar/inativar departamento é atribuição do RH/admin (mesma regra do #514).
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
+
   const abrirNovo = () => {
     setEditando(null);
     setDialogOpen(true);
@@ -51,6 +54,7 @@ export default function DepartamentosPage() {
     setEditando(d);
     setDialogOpen(true);
   };
+
   return (
     <>
       <EntityPageContainer<Departamento>
@@ -80,7 +84,7 @@ export default function DepartamentosPage() {
           <div className="flex gap-2">
             <Button
               variant="outline"
-              className="h-11 sm:h-9 rounded-xl font-bold bg-card/50 shadow-xs"
+              className="h-9 rounded-xl font-bold bg-card/50 shadow-xs"
               onClick={() => navigate('/organograma')}
             >
               <GitBranch className="h-4 w-4 mr-2" />

@@ -25,17 +25,20 @@ import {
   validarSaldoFerias,
 } from '@/utils/regrasSolicitacaoFerias';
 import type { Insertable } from '@/integrations/supabase/database.types';
+
 interface FeriasFormProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (data: Insertable<'ferias'>) => Promise<unknown>;
   isSubmitting?: boolean;
 }
+
 /** Último dia de gozo: início + (dias - 1). */
 function calcularDataFimFerias(dataInicio: string, diasGozo: number): string {
   if (!dataInicio || !Number.isFinite(diasGozo) || diasGozo < 1) return '';
   return format(addDays(parseISO(dataInicio), diasGozo - 1), 'yyyy-MM-dd');
 }
+
 export function FeriasForm({ open, onOpenChange, onSubmit, isSubmitting = false }: FeriasFormProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -50,6 +53,7 @@ export function FeriasForm({ open, onOpenChange, onSubmit, isSubmitting = false 
     </Dialog>
   );
 }
+
 function FeriasFormBody({
   onCancel,
   onSubmit,
@@ -69,12 +73,15 @@ function FeriasFormBody({
   const [diasAbono, setDiasAbono] = useState('0');
   const [observacoes, setObservacoes] = useState('');
   const [erro, setErro] = useState<string | null>(null);
+
   const { periodos, isLoading: loadingPeriodos } = usePeriodosAquisitivos(colaboradorId || undefined);
+
   const colaboradorQuery = useQuery({
     queryKey: ['colaborador', colaboradorId, empresaId],
     queryFn: () => colaboradorService.buscarPorId(colaboradorId, empresaId!),
     enabled: !!colaboradorId && !!empresaId,
   });
+
   const usoQuery = useQuery({
     queryKey: ['ferias-uso-colaborador', colaboradorId, empresaId],
     queryFn: () => feriasService.listarUsoPorColaborador(colaboradorId, empresaId!),
@@ -82,9 +89,11 @@ function FeriasFormBody({
     // Saldo não pode vir de cache: outra solicitação pode ter sido lançada há pouco.
     staleTime: 0,
   });
+
   // Por período: dias já consumidos (gozo + abono), abono convertido e partes já lançadas.
   const usoPorPeriodo = useMemo(() => resumirUsoPorPeriodo(usoQuery.data ?? []), [usoQuery.data]);
   const saldoDe = (p: { id: string; dias_direito: number }) => p.dias_direito - (usoPorPeriodo.get(p.id)?.usado ?? 0);
+
   // Só períodos já adquiridos (Art. 134 CLT) ou vencidos; em aquisição, gozados e pagos ficam fora.
   const periodosDisponiveis = periodos.filter(
     (p) => (p.status === 'adquirido' || p.status === 'vencido') && !p.perdeu_direito
@@ -93,12 +102,15 @@ function FeriasFormBody({
   const periodoPadraoId = [...periodosDisponiveis].reverse().find((p) => saldoDe(p) > 0)?.id ?? '';
   const periodoId = periodoIdManual || periodoPadraoId;
   const periodo = periodosDisponiveis.find((p) => p.id === periodoId);
+
   const dias = Number.parseInt(diasGozo, 10);
   const abono = Number.parseInt(diasAbono, 10) || 0;
   const dataFim = calcularDataFimFerias(dataInicio, dias);
   const hoje = format(new Date(), 'yyyy-MM-dd');
   const avisoAntecedencia = avisoAntecedenciaFerias(dataInicio, hoje);
+
   const ativos = (colaboradores ?? []).filter((c) => c.status !== 'desligado');
+
   // Estimativa em tempo real com o mesmo motor do envio (`calculoFerias.calcular`)
   // ? o servidor recalcula ao solicitar, então aqui é só leitura para o RH conferir.
   const calculoPreview = useCalculoFeriasPreview({
@@ -107,6 +119,7 @@ function FeriasFormBody({
     diasAbono: abono,
     emDobra: periodo?.em_dobra === true,
   });
+
   const handleSalvar = async () => {
     setErro(null);
     const base = {
@@ -118,6 +131,7 @@ function FeriasFormBody({
       dias_abono: abono,
       observacoes: observacoes.trim() || undefined,
     };
+
     const parsed = feriasSchema.safeParse(base);
     if (!parsed.success) {
       setErro(parsed.error.issues[0]?.message ?? 'Dados inválidos.');
@@ -157,12 +171,14 @@ function FeriasFormBody({
       setErro(erroSaldo);
       return;
     }
+
     const calc = calculoFerias.calcular({
       salarioBase,
       diasFerias: base.dias_gozo,
       diasAbono: abono,
       emDobra: periodo.em_dobra === true,
     });
+
     try {
       await onSubmit({
         colaborador_id: colaboradorId,
@@ -192,6 +208,7 @@ function FeriasFormBody({
       // Toast de erro já exibido pela mutation (useFerias); mantém o formulário aberto.
     }
   };
+
   return (
     <>
       <div className="space-y-3">
@@ -223,6 +240,7 @@ function FeriasFormBody({
             </SelectContent>
           </Select>
         </div>
+
         {colaboradorId && !loadingPeriodos && periodosDisponiveis.length === 0 && (
           <p className="text-sm text-muted-foreground">
             Nenhum período aquisitivo adquirido ou vencido para este colaborador. Cadastre-o na aba Períodos
@@ -246,6 +264,7 @@ function FeriasFormBody({
             </Select>
           </div>
         )}
+
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <Label htmlFor="ferias-data-inicio">Início</Label>
@@ -283,6 +302,7 @@ function FeriasFormBody({
             />
           </div>
         </div>
+
         <div className="space-y-1.5">
           <Label htmlFor="ferias-observacoes">Observações</Label>
           <Textarea
@@ -292,6 +312,7 @@ function FeriasFormBody({
             onChange={(e) => setObservacoes(e.target.value)}
           />
         </div>
+
         {colaboradorQuery.isError && (
           <p role="alert" className="text-sm text-destructive">
             Falha ao carregar os dados do colaborador.

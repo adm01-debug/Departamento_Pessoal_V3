@@ -95,8 +95,13 @@ export function ComplianceESocialCard({ dados, className }: ComplianceESocialCar
             </div>
             <span className="mt-1 flex w-full items-center justify-center gap-1 text-center text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
               Aceitação
-              <Button type="button" variant="ghost" aria-label="O que é a aceitação do eSocial" size="sm">
-                {' '}
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="O que é a aceitação do eSocial"
+                className="h-4 w-4 p-0 text-muted-foreground/70 hover:text-foreground"
+              >
                 <Info className="h-3 w-3" />
               </Button>
             </span>

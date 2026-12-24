@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { datetimeLocalToISO } from '@/utils/dateLocal';
+
 type Agend = {
   id: string;
   colaborador_id: string;
@@ -29,6 +30,7 @@ type Agend = {
   clinicas_partners?: { razao_social: string; cidade: string | null; uf: string | null };
   colaboradores?: { nome_completo: string; matricula: string | null };
 };
+
 type ClinicaProxima = {
   id: string;
   razao_social: string;
@@ -40,6 +42,7 @@ type ClinicaProxima = {
   tipos_exame: string[];
   distancia_km: number;
 };
+
 const TIPOS_EXAME = [
   { v: 'admissional', l: 'Admissional' },
   { v: 'periodico', l: 'Periódico' },
@@ -47,9 +50,12 @@ const TIPOS_EXAME = [
   { v: 'mudanca_funcao', l: 'Mudança de função' },
   { v: 'retorno_trabalho', l: 'Retorno ao trabalho' },
 ];
+
 // Status em aberto (CHECK exames_agendamentos_status_check): só estes aceitam ações na linha.
 const STATUS_EM_ABERTO = ['agendado', 'confirmado', 'reagendado'];
+
 type AcaoPatch = { status: 'realizado' | 'cancelado' | 'reagendado'; data_agendada?: string };
+
 export default function AdminAgendamentoExamesPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -58,6 +64,7 @@ export default function AdminAgendamentoExamesPage() {
   const idCampo5 = useId();
   const idCampo6 = useId();
   const idCampo7 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -72,7 +79,9 @@ export default function AdminAgendamentoExamesPage() {
   const [obs, setObs] = useState('');
   const [acaoAlvo, setAcaoAlvo] = useState<{ ag: Agend; tipo: 'remarcar' | 'cancelar' } | null>(null);
   const [novaData, setNovaData] = useState('');
+
   const empresaId = empresaAtual?.id;
+
   const { data: agendamentos, isLoading } = useQuery({
     queryKey: ['exames-agendamentos', empresaId],
     enabled: !!empresaId,
@@ -88,6 +97,7 @@ export default function AdminAgendamentoExamesPage() {
       return (data ?? []) as unknown as Agend[];
     },
   });
+
   const { data: colaboradores } = useQuery({
     queryKey: ['colab-mini', empresaId],
     enabled: !!empresaId && dialogOpen,
@@ -101,7 +111,9 @@ export default function AdminAgendamentoExamesPage() {
       return data ?? [];
     },
   });
+
   const [clinicasProximas, setClinicasProximas] = useState<ClinicaProxima[]>([]);
+
   const buscarClinicas = async () => {
     if (!empresaId || !lat || !lng) {
       toast.error('Informe latitude e longitude do colaborador');
@@ -127,6 +139,7 @@ export default function AdminAgendamentoExamesPage() {
       setBuscando(false);
     }
   };
+
   const usarLocalizacaoAtual = () => {
     if (!navigator.geolocation) return toast.error('Geolocalização indisponível no navegador');
     navigator.geolocation.getCurrentPosition(
@@ -137,6 +150,7 @@ export default function AdminAgendamentoExamesPage() {
       () => toast.error('Não foi possível obter localização')
     );
   };
+
   const agendar = useMutation({
     mutationFn: async () => {
       if (!empresaId || !colaboradorId || !clinicaEscolhida || !dataAgendada) {
@@ -177,6 +191,7 @@ export default function AdminAgendamentoExamesPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao agendar exame.')),
   });
+
   const atualizarAgendamento = useMutation({
     mutationFn: async ({ id, patch }: { id: string; patch: AcaoPatch }) => {
       if (!empresaId) throw new Error('Selecione uma empresa.');
@@ -204,6 +219,7 @@ export default function AdminAgendamentoExamesPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao atualizar agendamento.')),
   });
+
   const kpis = useMemo(() => {
     const total = agendamentos?.length ?? 0;
     const agendados = agendamentos?.filter((a) => a.status === 'agendado').length ?? 0;
@@ -217,8 +233,10 @@ export default function AdminAgendamentoExamesPage() {
       }).length ?? 0;
     return { total, agendados, realizados, proximos7d };
   }, [agendamentos]);
+
   const statusColor = (s: string): 'default' | 'destructive' | 'secondary' =>
     s === 'realizado' ? 'default' : s === 'cancelado' || s === 'faltou' ? 'destructive' : 'secondary';
+
   return (
     <>
       <PageTitle title="Autoagendamento de Exames" description="Agende exames ocupacionais pela clínica mais próxima" />
@@ -262,6 +280,7 @@ export default function AdminAgendamentoExamesPage() {
             </CardContent>
           </Card>
         </div>
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="flex items-center gap-2">
@@ -351,6 +370,7 @@ export default function AdminAgendamentoExamesPage() {
                       Buscar clínicas próximas
                     </Button>
                   </div>
+
                   {clinicasProximas.length > 0 && (
                     <div className="md:col-span-2 border rounded-md">
                       <Table>
@@ -394,6 +414,7 @@ export default function AdminAgendamentoExamesPage() {
                       </Table>
                     </div>
                   )}
+
                   <div className="md:col-span-2">
                     <Label htmlFor={idCampo7}>Observações</Label>
                     <Input value={obs} onChange={(e) => setObs(e.target.value)} id={idCampo7} />
@@ -498,6 +519,7 @@ export default function AdminAgendamentoExamesPage() {
             )}
           </CardContent>
         </Card>
+
         <Dialog open={!!acaoAlvo} onOpenChange={(open) => !open && setAcaoAlvo(null)}>
           <DialogContent>
             <DialogHeader>

@@ -18,6 +18,7 @@ import {
   listarOrdensServico,
   urlDocumentoSst,
 } from '@/services/sst/documentosTecnicosService';
+
 const VARIANTE_STATUS: Record<string, 'success' | 'secondary' | 'outline'> = {
   ativa: 'success',
   ativo: 'success',
@@ -26,10 +27,12 @@ const VARIANTE_STATUS: Record<string, 'success' | 'secondary' | 'outline'> = {
   arquivada: 'secondary',
   arquivado: 'secondary',
 };
+
 function dataBr(iso: string | null): string {
   if (!iso) return '—';
   return new Date(iso).toLocaleDateString('pt-BR');
 }
+
 function Hash({ valor }: { valor: string | null }) {
   if (!valor) return <span className="text-muted-foreground">—</span>;
   return (
@@ -39,10 +42,12 @@ function Hash({ valor }: { valor: string | null }) {
     </span>
   );
 }
+
 /** Abre o PDF numa URL assinada nova. A URL que a edge devolve na geração vale
  * 5 minutos; sem este botão o documento ficava inacessível depois disso. */
 function BotaoBaixar({ path }: { path: string | null }) {
   const [abrindo, setAbrindo] = useState(false);
+
   if (!path) {
     return (
       <span className="text-xs text-muted-foreground" title="Registro sem PDF no bucket">
@@ -50,6 +55,7 @@ function BotaoBaixar({ path }: { path: string | null }) {
       </span>
     );
   }
+
   const abrir = async () => {
     setAbrindo(true);
     try {
@@ -61,6 +67,7 @@ function BotaoBaixar({ path }: { path: string | null }) {
       setAbrindo(false);
     }
   };
+
   return (
     <Button variant="ghost" size="sm" onClick={abrir} disabled={abrindo}>
       {abrindo ? <Spinner className="h-4 w-4" /> : <Download className="h-4 w-4" />}
@@ -68,6 +75,7 @@ function BotaoBaixar({ path }: { path: string | null }) {
     </Button>
   );
 }
+
 /**
  * ORDENS DE SERVIÇO (NR-01) E LTCAT EMITIDOS.
  *
@@ -80,6 +88,7 @@ function BotaoBaixar({ path }: { path: string | null }) {
 export function SSTDocumentosTecnicosTab() {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
+
   const os = useQuery({
     queryKey: ['sst-ordens-servico', empresaId],
     enabled: !!empresaId,
@@ -95,12 +104,16 @@ export function SSTDocumentosTecnicosTab() {
     enabled: !!empresaId,
     queryFn: () => listarCargosDaEmpresa(empresaId as string),
   });
+
   const nomeCargo = (id: string | null) =>
     id ? ((cargos.data ?? []).find((c) => c.id === id)?.nome ?? 'cargo não encontrado') : '—';
+
   if (!empresaId) {
     return <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>;
   }
+
   const carregando = os.isLoading || ltcat.isLoading;
+
   return (
     <Card className="rounded-2xl border border-border/30">
       <CardHeader className="flex flex-row items-center justify-between gap-4">
@@ -126,6 +139,7 @@ export function SSTDocumentosTecnicosTab() {
           <span className="ml-2">Atualizar</span>
         </Button>
       </CardHeader>
+
       <CardContent>
         <Tabs defaultValue="os" className="w-full">
           <TabsList className="mb-4 rounded-xl bg-muted/30 p-1">
@@ -136,6 +150,7 @@ export function SSTDocumentosTecnicosTab() {
               <ShieldCheck className="h-4 w-4" /> LTCAT
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="os">
             {os.isError ? (
               <EstadoErroConsulta
@@ -205,6 +220,7 @@ export function SSTDocumentosTecnicosTab() {
               </Table>
             )}
           </TabsContent>
+
           <TabsContent value="ltcat">
             {ltcat.isError ? (
               <EstadoErroConsulta

@@ -20,6 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { StatusBadge } from '@/components/ui/status-badge';
 import { Separator } from '@/components/ui/separator';
 import type { Ferias } from '@/types/entities';
+
 // P2-051 (batch 2026-07-26): tipo concreto do tipo Ferias (já definido em entities.ts)
 // é usado em vez de um novo local. Mantém o componente em sync com o schema.
 // Substitui `useState` sem tipo — props acessadas sem checagem geravam
@@ -33,12 +34,14 @@ export type FeriasItem = Ferias & {
     cargo?: { nome?: string };
   };
 };
+
 // Quantos registros buscar por lote ao expandir a agenda. O servi?o usa keyset
 // (`id > cursor`), ent?o a leitura de uma p?gina inteira custa o mesmo com 1 mil
 // ou 100 mil solicita??es na empresa.
 const LOTE_CALENDARIO = 200;
 /** Teto de seguran?a para uma agenda carregada no navegador (10 mil solicita??es). */
 const LIMITE_CALENDARIO = 10_000;
+
 export function CalendarioFerias() {
   const {
     data: ferias,
@@ -49,10 +52,13 @@ export function CalendarioFerias() {
   } = useFeriasCursor({ limit: LOTE_CALENDARIO });
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState<FeriasItem | null>(null);
+
   const monthStart = startOfMonth(currentDate);
   const monthEnd = endOfMonth(currentDate);
+
   const nextMonth = () => setCurrentDate(addMonths(currentDate, 1));
   const prevMonth = () => setCurrentDate(subMonths(currentDate, 1));
+
   const feriasNoMes = (ferias as FeriasItem[])
     .filter((f) => {
       if (f.status === 'cancelada' || f.status === 'rejeitada') return false;
@@ -65,6 +71,7 @@ export function CalendarioFerias() {
       );
     })
     .sort((a, b) => new Date(a.data_inicio).getTime() - new Date(b.data_inicio).getTime());
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'aprovada':
@@ -81,6 +88,7 @@ export function CalendarioFerias() {
         return 'bg-muted/10 border-border/20';
     }
   };
+
   return (
     <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
       <CardHeader className="bg-muted/30 pb-4 border-b border-border/40">
@@ -173,6 +181,7 @@ export function CalendarioFerias() {
             </div>
           )}
         </div>
+
         <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>
           <DialogContent className="max-w-md rounded-2xl">
             <DialogHeader>
@@ -194,6 +203,7 @@ export function CalendarioFerias() {
                     </p>
                   </div>
                 </div>
+
                 <div className="grid grid-cols-2 gap-6">
                   <div className="space-y-1">
                     <p className="text-xs text-muted-foreground font-body">Data Início</p>
@@ -216,7 +226,9 @@ export function CalendarioFerias() {
                     <StatusBadge status={selectedEvent.status} />
                   </div>
                 </div>
+
                 <Separator className="bg-border/40" />
+
                 <div className="space-y-3">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Abono Pecuniário</span>
@@ -231,6 +243,7 @@ export function CalendarioFerias() {
                     </Badge>
                   </div>
                 </div>
+
                 <Button
                   className="w-full rounded-xl font-body"
                   variant="outline"

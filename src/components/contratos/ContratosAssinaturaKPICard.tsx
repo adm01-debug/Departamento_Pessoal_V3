@@ -17,15 +17,18 @@ import {
 } from 'lucide-react';
 import { useContratosAssinaturaKPI } from '@/hooks/useContratosAssinaturaKPI';
 import { ContratoTokenTimelineDialog } from './ContratoTokenTimelineDialog';
+
 function fmtHoras(h: number | null): string {
   if (h === null || h === undefined) return '—';
   if (h < 1) return `${Math.round(h * 60)} min`;
   if (h < 24) return `${h.toFixed(1)} h`;
   return `${(h / 24).toFixed(1)} d`;
 }
+
 export function ContratosAssinaturaKPICard() {
   const { kpi, pendentes, revogar, reenviar, estender } = useContratosAssinaturaKPI();
   const [timelineTokenId, setTimelineTokenId] = useState<string | null>(null);
+
   if (kpi.isLoading) {
     return (
       <Card>
@@ -38,8 +41,10 @@ export function ContratosAssinaturaKPICard() {
       </Card>
     );
   }
+
   const k = kpi.data;
   const tokensPendentes = pendentes.data ?? [];
+
   return (
     <Card>
       <CardHeader>
@@ -93,6 +98,7 @@ export function ContratosAssinaturaKPICard() {
             </div>
           </div>
         </div>
+
         {tokensPendentes.length > 0 && (
           <div className="rounded-lg border">
             <div className="flex items-center justify-between border-b px-3 py-2">

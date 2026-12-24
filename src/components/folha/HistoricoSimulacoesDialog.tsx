@@ -7,9 +7,11 @@ import { supabase } from '@/integrations/supabase/client';
 import { safeErrorMessage } from '@/utils/safeError';
 import { formatDateTime } from '@/utils/format';
 import { resumoSimulacao } from '@/components/obrigacoes/simulacaoResumo';
+
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
 }
+
 function ListaSimulacoes({ empresaId }: { empresaId: string }) {
   // Mesma queryKey da aba "Simulações" de Obrigações Fiscais: o cache é compartilhado e invalidado ao salvar.
   const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
@@ -25,6 +27,7 @@ function ListaSimulacoes({ empresaId }: { empresaId: string }) {
     },
     refetchOnMount: 'always',
   });
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
@@ -33,6 +36,7 @@ function ListaSimulacoes({ empresaId }: { empresaId: string }) {
       </div>
     );
   }
+
   if (isError) {
     return (
       <div className="flex flex-col items-center gap-3 py-10 text-center text-sm">
@@ -43,6 +47,7 @@ function ListaSimulacoes({ empresaId }: { empresaId: string }) {
       </div>
     );
   }
+
   const simulacoes = data ?? [];
   if (simulacoes.length === 0) {
     return (
@@ -51,6 +56,7 @@ function ListaSimulacoes({ empresaId }: { empresaId: string }) {
       </div>
     );
   }
+
   return (
     <ul className="space-y-2">
       {simulacoes.map((s) => {
@@ -71,8 +77,10 @@ function ListaSimulacoes({ empresaId }: { empresaId: string }) {
     </ul>
   );
 }
+
 export function HistoricoSimulacoesDialog({ empresaId }: { empresaId?: string }) {
   const [open, setOpen] = useState(false);
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>

@@ -16,6 +16,7 @@ import {
   validarJanela,
   type JanelaAuditoria,
 } from '@/components/admin/janelaAuditoria';
+
 export interface AuditRow {
   id: string;
   source_table: string;
@@ -29,13 +30,17 @@ export interface AuditRow {
   ip_address: string | null;
   occurred_at: string;
 }
+
 // Limite máximo de eventos por chamada (espelha o teto da RPC search_audit_unified).
 export const AUDIT_UNIFIED_LIMIT = 100;
+
 export function UnifiedAuditSection() {
   const [sourceFilter, setSourceFilter] = useState<string>('');
   const [janela, setJanela] = useState<JanelaAuditoria>(() => janelaPadrao());
   const [enabled, setEnabled] = useState(false);
+
   const problemaJanela = validarJanela(janela);
+
   const audit = useQuery({
     queryKey: ['admin-op', 'audit-unified', sourceFilter, janela.de, janela.ate],
     enabled: enabled && !problemaJanela,
@@ -53,7 +58,9 @@ export function UnifiedAuditSection() {
     },
     staleTime: 30_000,
   });
+
   const noTeto = (audit.data?.length ?? 0) >= AUDIT_UNIFIED_LIMIT;
+
   return (
     <Card className="border-border/60">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">

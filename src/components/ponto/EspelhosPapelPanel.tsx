@@ -19,14 +19,17 @@ import {
   type ColaboradorEspelho,
   type EspelhoPapel,
 } from '@/services/relogio/espelhosPapelService';
+
 function mesAtual(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
+
 function ddmm(iso: string): string {
   const d = new Date(iso);
   return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
+
 /** Controle do espelho de ponto devolvido assinado em papel, por competência.
  * A assinatura continua no papel; aqui o DP marca quem já devolveu. */
 export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
@@ -34,6 +37,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
   const [rascunhos, setRascunhos] = useState<Record<string, string>>({});
   const [salvando, setSalvando] = useState<string | null>(null);
   const queryClient = useQueryClient();
+
   const competencia = useMemo(() => {
     try {
       return competenciaDoMes(mes);
@@ -41,6 +45,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
       return null;
     }
   }, [mes]);
+
   const queryKey = ['ponto-espelhos-papel', empresaId, competencia];
   const { data, isLoading, error, refetch } = useQuery({
     queryKey,
@@ -59,11 +64,14 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
   const erro = error ? safeErrorMessage(error, 'Não foi possível carregar os espelhos.') : null;
   const colaboradores: ColaboradorEspelho[] = data?.colaboradores ?? [];
   const espelhos: Record<string, EspelhoPapel> = data?.espelhos ?? {};
+
   const pendentes = colaboradores.filter((c) => !espelhos[c.id]?.devolvido_em).length;
+
   const aplicar = (r: EspelhoPapel) =>
     queryClient.setQueryData<typeof data>(queryKey, (prev) =>
       prev ? { ...prev, espelhos: { ...prev.espelhos, [r.colaborador_id]: r } } : prev
     );
+
   const alternarDevolvido = async (colaboradorId: string) => {
     if (!competencia) return;
     const devolvido = !!espelhos[colaboradorId]?.devolvido_em;
@@ -81,6 +89,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
       setSalvando(null);
     }
   };
+
   const salvarObservacao = async (colaboradorId: string) => {
     if (!competencia) return;
     const rascunho = rascunhos[colaboradorId];
@@ -106,6 +115,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
       setSalvando(null);
     }
   };
+
   const anexar = async (colaboradorId: string, file: File | undefined) => {
     if (!competencia || !file) return;
     setSalvando(colaboradorId);
@@ -118,6 +128,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
       setSalvando(null);
     }
   };
+
   const abrir = async (arquivoPath: string) => {
     try {
       window.open(await urlDigitalizacao(arquivoPath), '_blank', 'noopener');
@@ -125,6 +136,7 @@ export function EspelhosPapelPanel({ empresaId }: { empresaId: string }) {
       toast.error(safeErrorMessage(e, 'Não foi possível abrir o arquivo.'));
     }
   };
+
   return (
     <Card>
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 space-y-0">

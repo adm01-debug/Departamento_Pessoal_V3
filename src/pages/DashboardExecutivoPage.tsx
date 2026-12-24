@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { KPICardSkeleton, ChartSkeleton } from '@/components/ui/module-skeleton';
+
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useColaboradores } from '@/hooks/useColaboradores';
 import { useDepartamentos } from '@/hooks/useDepartamentos';
@@ -68,6 +69,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 // Tooltip dos gráficos sem `content` próprio (default do Recharts) — mesma régua.
 const TooltipUI = TooltipGrafico;
+
 const COLORS = [
   'hsl(var(--primary))',
   'hsl(var(--warning))',
@@ -76,6 +78,7 @@ const COLORS = [
   'hsl(var(--destructive))',
   'hsl(var(--accent))',
 ];
+
 export default function DashboardExecutivoPage() {
   const navigate = useNavigate();
   const { empresaAtualId } = useEmpresas();
@@ -89,11 +92,13 @@ export default function DashboardExecutivoPage() {
   } = useColaboradores();
   const { departamentos, isLoading: carregandoDepartamentos } = useDepartamentos();
   const { cargos, isLoading: carregandoCargos } = useCargos();
+
   // Subscribe to real-time updates for KPIs
   useRealTimeSubscription('colaboradores', ['executive-kpis', empresaAtualId, periodo], empresaAtualId ?? undefined);
   useRealTimeSubscription('folhas_pagamento', ['executive-kpis', empresaAtualId, periodo], empresaAtualId ?? undefined);
   useRealTimeSubscription('ferias', ['executive-kpis', empresaAtualId, periodo], empresaAtualId ?? undefined);
   useRealTimeSubscription('afastamentos', ['executive-kpis', empresaAtualId, periodo], empresaAtualId ?? undefined);
+
   const kpis = [
     {
       label: 'Headcount',
@@ -143,12 +148,14 @@ export default function DashboardExecutivoPage() {
       format: 'number',
     },
   ];
+
   const formatValue = (v: number, fmt: string) => {
     if (fmt === 'currency')
       return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
     if (fmt === 'percent') return `${v.toFixed(1)}%`;
     return v.toString();
   };
+
   /**
    * Times da empresa com seus liderados — fonte das faixas do card
    * "Amplitude de Liderança". `times.lider_id` aponta para o colaborador que
@@ -169,6 +176,7 @@ export default function DashboardExecutivoPage() {
     },
     enabled: !!empresaAtualId,
   });
+
   /**
    * Cada time vira uma faixa: nome do time, número de membros e o percentual
    * do maior time (o menor nunca zera). Ordenado do maior para o menor, seis
@@ -190,6 +198,7 @@ export default function DashboardExecutivoPage() {
       .slice(0, 6)
       .map((linha) => ({ ...linha, pct: Math.round((linha.liderados / maior) * 1000) / 10 }));
   }, [times, colaboradores]);
+
   /**
    * Números do card "Mapa da Estrutura" (aba Estrutura). `null` enquanto as
    * fontes carregam — o card fica na casca com placeholders.
@@ -224,6 +233,7 @@ export default function DashboardExecutivoPage() {
     colaboradores,
     times,
   ]);
+
   /**
    * Fatias do card "Tipo de Vínculo": quantos colaboradores ativos há em cada
    * um dos 5 regimes. A ORDEM é fixa (CLT, PJ, Estágio, Aprendiz, Temporário)
@@ -258,6 +268,7 @@ export default function DashboardExecutivoPage() {
     }
     return regimes.map((nome) => ({ nome, value: contagem.get(nome) ?? 0 }));
   }, [colaboradores, carregandoColaboradores, carregandoResumoColaboradores]);
+
   return (
     <>
       <PageTitle title="Dashboard Executivo" description="Painel executivo de indicadores" />
@@ -333,8 +344,9 @@ export default function DashboardExecutivoPage() {
                 </MotionCard>
               ))}
         </div>
+
         {/* CONTEÚDO — mesmo relógio dos KPIs, fila própria: o 1º card de cada aba
-parte no slot 0 (junto do 1º KPI), não depois da faixa de KPIs. */}
+            parte no slot 0 (junto do 1º KPI), não depois da faixa de KPIs. */}
         <motion.div
           custom={0}
           variants={entradaConteudoGlobal}
@@ -365,6 +377,7 @@ parte no slot 0 (junto do 1º KPI), não depois da faixa de KPIs. */}
                 Análise Detalhada
               </TabsTrigger>
             </TabsList>
+
             <TabsContent value="evolucao">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <Card className="border border-border/30 rounded-2xl">
@@ -407,6 +420,7 @@ parte no slot 0 (junto do 1º KPI), não depois da faixa de KPIs. */}
                     )}
                   </CardContent>
                 </Card>
+
                 <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-display">Turnover Mensal (%)</CardTitle>
@@ -445,6 +459,7 @@ parte no slot 0 (junto do 1º KPI), não depois da faixa de KPIs. */}
                 </Card>
               </div>
             </TabsContent>
+
             <TabsContent value="custos">
               <Card className="border border-border/30 rounded-2xl">
                 <CardHeader>
@@ -493,10 +508,11 @@ parte no slot 0 (junto do 1º KPI), não depois da faixa de KPIs. */}
                 </CardContent>
               </Card>
             </TabsContent>
+
             <TabsContent value="estrutura" className="space-y-4">
               {/* Os dois cards animados da aba. Cada um é montado do zero só
-depois da entrada do próprio card e com os dados na mão
-(ver o cabeçalho de cada componente). */}
+                depois da entrada do próprio card e com os dados na mão
+                (ver o cabeçalho de cada componente). */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <MapaEstruturaCard
                   dados={mapaEstrutura}
@@ -540,6 +556,7 @@ depois da entrada do próprio card e com os dados na mão
                     </ResponsiveContainer>
                   </CardContent>
                 </Card>
+
                 <Card className="border border-border/30 rounded-2xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-display">Headcount por Departamento</CardTitle>
@@ -564,6 +581,7 @@ depois da entrada do próprio card e com os dados na mão
                 </Card>
               </div>
             </TabsContent>
+
             <TabsContent value="estrategia" className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Personnel Cost Projection */}
@@ -617,6 +635,7 @@ depois da entrada do próprio card e com os dados na mão
                     </div>
                   </CardContent>
                 </Card>
+
                 {/* Budget vs Actual */}
                 <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
@@ -673,12 +692,12 @@ depois da entrada do próprio card e com os dados na mão
                       </p>
                     )}
                     {/* "Amplitude de Liderança" — a barra de referência do sistema.
-Uma faixa por pessoa da liderança, com a quantidade de
-liderados diretos e o percentual que ela representa do
-maior time. É a coreografia que TODAS as outras barras
-copiam: `width: 0 → pct%` em `BARRA_PROGRESSO_DURACAO_S`
-(1,2 s), curva `easeOut` e cascata de
-`0,15 s + índice × 0,1 s` (`ui/progressMotion.ts`). */}
+                      Uma faixa por pessoa da liderança, com a quantidade de
+                      liderados diretos e o percentual que ela representa do
+                      maior time. É a coreografia que TODAS as outras barras
+                      copiam: `width: 0 → pct%` em `BARRA_PROGRESSO_DURACAO_S`
+                      (1,2 s), curva `easeOut` e cascata de
+                      `0,15 s + índice × 0,1 s` (`ui/progressMotion.ts`). */}
                     <div className="mt-4 space-y-2">
                       {amplitudeLideranca.length === 0 ? (
                         <p className="text-[10px] text-muted-foreground">Sem liderança cadastrada na estrutura.</p>

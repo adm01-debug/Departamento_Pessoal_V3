@@ -8,6 +8,7 @@ import { PONTO_STATUS } from './statusTurmaVisual';
 import { TurmasDoDiaPopover } from './TurmasDoDiaPopover';
 import { TreinamentosCascadeDialog, TreinamentosCascadeItem } from './TreinamentosCascadeDialog';
 import { abreviacaoDiaSemana, inicioSemana, numeroDia, somarDias, type Turma } from './turmasDerivacoes';
+
 /**
  * ============================================================================
  * CALENDÁRIO MENSAL DE TURMAS — visão completa aberta pela agenda semanal.
@@ -33,17 +34,22 @@ export interface CalendarioTurmasDialogProps {
   turmas: readonly Turma[];
   onAbrirTurma: (turma: Turma) => void;
 }
+
 const MES_LONGO = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
+
 function rotuloMes(data: Date): string {
   const texto = MES_LONGO.format(data);
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
+
 function chaveDia(data: Date): number {
   return new Date(data.getFullYear(), data.getMonth(), data.getDate()).getTime();
 }
+
 function detalheTurma(turma: Turma): string {
   return [turma.hora, turma.local].filter(Boolean).join(' · ');
 }
+
 function TurmaChip({ turma, onAbrir }: { turma: Turma; onAbrir: (turma: Turma) => void }) {
   const detalhe = detalheTurma(turma);
   return (
@@ -65,6 +71,7 @@ function TurmaChip({ turma, onAbrir }: { turma: Turma; onAbrir: (turma: Turma) =
     </button>
   );
 }
+
 export function CalendarioTurmasDialog({
   open,
   onOpenChange,
@@ -73,11 +80,13 @@ export function CalendarioTurmasDialog({
   onAbrirTurma,
 }: CalendarioTurmasDialogProps) {
   const [mes, setMes] = useState(() => startOfMonth(mesInicial ?? new Date()));
+
   const dias = useMemo(() => {
     const inicio = inicioSemana(startOfMonth(mes));
     const fim = somarDias(inicioSemana(endOfMonth(mes)), 6);
     return eachDayOfInterval({ start: inicio, end: fim });
   }, [mes]);
+
   const porDia = useMemo(() => {
     const mapa = new Map<number, Turma[]>();
     for (const turma of turmas) {
@@ -95,6 +104,7 @@ export function CalendarioTurmasDialog({
     }
     return mapa;
   }, [turmas]);
+
   const turmasDoMes = useMemo(() => {
     const doMes = turmas.filter((turma): turma is Turma & { data: Date } =>
       Boolean(turma.data && turma.data.getFullYear() === mes.getFullYear() && turma.data.getMonth() === mes.getMonth())
@@ -106,9 +116,11 @@ export function CalendarioTurmasDialog({
         a.cursoNome.localeCompare(b.cursoNome, 'pt-BR')
     );
   }, [turmas, mes]);
+
   const primeiroDia = dias[0] ?? mes;
   const cabecalhos = Array.from({ length: 7 }, (_, indice) => abreviacaoDiaSemana(somarDias(primeiroDia, indice)));
   const hoje = new Date();
+
   return (
     <TreinamentosCascadeDialog
       open={open}
@@ -132,6 +144,7 @@ export function CalendarioTurmasDialog({
           </div>
         </DialogHeader>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem className="flex items-center justify-between gap-2">
         <Button
           type="button"
@@ -157,6 +170,7 @@ export function CalendarioTurmasDialog({
           <ChevronRight className="h-4 w-4" />
         </Button>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border border-border/50 bg-border/50">
           {cabecalhos.map((rotulo) => (
@@ -167,10 +181,12 @@ export function CalendarioTurmasDialog({
               {rotulo}
             </div>
           ))}
+
           {dias.map((dia) => {
             const lista = porDia.get(chaveDia(dia)) ?? [];
             const foraDoMes = dia.getMonth() !== mes.getMonth();
             const ehHoje = isSameDay(dia, hoje);
+
             return (
               <div
                 key={dia.toISOString()}
@@ -200,6 +216,7 @@ export function CalendarioTurmasDialog({
                     </span>
                   ) : null}
                 </div>
+
                 <div className="mt-1 hidden min-w-0 flex-col gap-0.5 sm:flex">
                   {lista.slice(0, 2).map((turma) => (
                     <TurmaChip key={turma.id} turma={turma} onAbrir={onAbrirTurma} />
@@ -215,6 +232,7 @@ export function CalendarioTurmasDialog({
                     />
                   ) : null}
                 </div>
+
                 <div className="mt-1 flex items-center gap-0.5 sm:hidden" aria-hidden>
                   {lista.slice(0, 3).map((turma) => (
                     <span key={turma.id} className={cn('h-1 w-1 rounded-full', PONTO_STATUS[turma.statusInfo.tom])} />
@@ -224,10 +242,12 @@ export function CalendarioTurmasDialog({
             );
           })}
         </div>
+
         {turmasDoMes.length === 0 ? (
           <p className="mt-2 text-center text-[10.5px] text-muted-foreground">Nenhuma turma neste mês.</p>
         ) : null}
       </TreinamentosCascadeItem>
+
       {turmasDoMes.length > 0 ? (
         <TreinamentosCascadeItem className="sm:hidden">
           <h4 className="text-[11px] font-semibold text-foreground">Turmas do mês</h4>

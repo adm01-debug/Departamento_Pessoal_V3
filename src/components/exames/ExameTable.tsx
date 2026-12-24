@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import { Trash2, Stethoscope, Pencil } from 'lucide-react';
 import { format, parseISO, isBefore } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+
 const tipoLabels: Record<string, string> = {
   admissional: 'Admissional',
   periodico: 'Periódico',
@@ -15,6 +16,7 @@ const tipoLabels: Record<string, string> = {
   mudanca_funcao: 'Mudança de Função',
   demissional: 'Demissional',
 };
+
 const resultadoBadge = (resultado: string | null) => {
   if (!resultado)
     return (
@@ -40,14 +42,18 @@ const resultadoBadge = (resultado: string | null) => {
     </Badge>
   );
 };
+
 type ExameRow = Tables<'exames'> & { colaborador?: { nome_completo?: string | null } | null };
+
 interface ExameTableProps {
   data: ExameRow[];
   onExcluir: (id: string) => void;
   onEditar: (row: ExameRow) => void;
 }
+
 export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
   const now = new Date();
+
   const formatDate = (d: string | null) => {
     if (!d) return '—';
     try {
@@ -56,6 +62,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
       return d;
     }
   };
+
   const isVencido = (d: string | null) => {
     if (!d) return false;
     try {
@@ -64,6 +71,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
       return false;
     }
   };
+
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary via-accent to-primary/50" />
@@ -175,6 +183,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
               </TableBody>
             </Table>
           </div>
+
           {/* Mobile */}
           <div className="md:hidden space-y-3 px-4">
             {data.map((r, i) => {

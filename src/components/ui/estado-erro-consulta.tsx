@@ -55,8 +55,7 @@ export function EstadoErroConsulta({
       <p className={cn('font-display font-medium text-foreground', compacto && 'text-sm')}>{titulo}</p>
       <p className="mt-1 text-sm text-muted-foreground">{descricao}</p>
       {onTentarNovamente && (
-        <Button variant="outline" onClick={onTentarNovamente} size="sm">
-          {' '}
+        <Button variant="outline" size="sm" onClick={onTentarNovamente} className="mt-4 h-9 gap-1.5 rounded-xl text-xs">
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Tentar novamente
         </Button>
       )}

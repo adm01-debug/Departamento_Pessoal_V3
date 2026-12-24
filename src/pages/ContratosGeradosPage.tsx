@@ -30,6 +30,7 @@ import { loggerService } from '@/services/loggerService';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { csvEscapeCell } from '@/utils/csv';
+
 type EventoContrato = {
   id: string;
   evento: string;
@@ -38,6 +39,7 @@ type EventoContrato = {
   user_agent: string | null;
   created_at: string;
 };
+
 const EVENTO_LABELS: Record<string, string> = {
   token_gerado: 'Token de assinatura gerado',
   token_revogado: 'Token revogado',
@@ -47,7 +49,9 @@ const EVENTO_LABELS: Record<string, string> = {
   cpf_invalido: 'Tentativa com CPF inválido',
   lembrete_enviado: 'Lembrete enviado ao gestor',
 };
+
 type StatusFilter = 'todos' | ContratoGerado['status'];
+
 const STATUS_META: Record<
   ContratoGerado['status'],
   { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }
@@ -58,12 +62,14 @@ const STATUS_META: Record<
   assinado: { label: 'Assinado', variant: 'default' },
   cancelado: { label: 'Cancelado', variant: 'destructive' },
 };
+
 interface ColaboradorLite {
   id: string;
   nome_completo: string | null;
   /** Etapa 053: a listagem le a view, que devolve o CPF ja mascarado na coluna cpf_proj. */
   cpf_proj: string | null;
 }
+
 export default function ContratosGeradosPage() {
   const { empresaAtual } = useEmpresas();
   const [status, setStatus] = useState<StatusFilter>('todos');
@@ -72,6 +78,7 @@ export default function ContratosGeradosPage() {
   const [drawerContrato, setDrawerContrato] = useState<ContratoGerado | null>(null);
   const [eventos, setEventos] = useState<EventoContrato[]>([]);
   const [loadingEventos, setLoadingEventos] = useState(false);
+
   const abrirTimeline = async (c: ContratoGerado) => {
     setDrawerContrato(c);
     setLoadingEventos(true);
@@ -90,7 +97,9 @@ export default function ContratosGeradosPage() {
       setLoadingEventos(false);
     }
   };
+
   const empresaId = empresaAtual?.id;
+
   // Data fetching declarativo com cache por empresa (tenant-scoped).
   const contratosQuery = useQuery({
     queryKey: ['contratos-gerados', empresaId],
@@ -116,6 +125,7 @@ export default function ContratosGeradosPage() {
       return { contratos: gerados, colaboradores: map };
     },
   });
+
   if (contratosQuery.error) {
     loggerService.error(
       'Erro ao carregar contratos gerados',
@@ -123,17 +133,21 @@ export default function ContratosGeradosPage() {
       contratosQuery.error instanceof Error ? contratosQuery.error : new Error(String(contratosQuery.error))
     );
   }
+
   const EMPTY_CONTRATOS: ContratoGerado[] = useMemo(() => [], []);
   const EMPTY_COLS: Record<string, ColaboradorLite> = useMemo(() => ({}), []);
   const contratos = contratosQuery.data?.contratos ?? EMPTY_CONTRATOS;
   const colaboradores = contratosQuery.data?.colaboradores ?? EMPTY_COLS;
   const loading = contratosQuery.isPending && !!empresaId;
+
   const carregar = () => {
     void contratosQuery.refetch();
   };
+
   // Instante do último carregamento: usado como "agora" nos filtros por período,
   // mantendo o render puro (sem Date.now() durante a renderização).
   const agora = contratosQuery.dataUpdatedAt || contratosQuery.errorUpdatedAt || 0;
+
   const filtrados = useMemo(() => {
     const term = busca.trim().toLowerCase();
     // Relógio de referência estável: instante do último fetch (render puro).
@@ -149,11 +163,13 @@ export default function ContratosGeradosPage() {
       return true;
     });
   }, [contratos, status, busca, colaboradores, periodo, agora]);
+
   const PAGE_SIZE = 25;
   // Página reinicia sempre que os filtros mudam (estado derivado, sem efeito).
   const [pagina, setPagina] = useSyncedState(`${status}|${busca}|${periodo}`, () => 1);
   const totalPaginas = Math.max(1, Math.ceil(filtrados.length / PAGE_SIZE));
   const paginados = useMemo(() => filtrados.slice((pagina - 1) * PAGE_SIZE, pagina * PAGE_SIZE), [filtrados, pagina]);
+
   const kpis = useMemo(() => {
     const total = contratos.length;
     const assinados = contratos.filter((c) => c.status === 'assinado').length;
@@ -161,10 +177,12 @@ export default function ContratosGeradosPage() {
     const conversao = enviados + assinados > 0 ? Math.round((assinados / (enviados + assinados)) * 100) : 0;
     return { total, assinados, enviados, conversao };
   }, [contratos]);
+
   const copiarLinkVerificacao = async (hash: string) => {
     await navigator.clipboard.writeText(`${window.location.origin}/verificar-contrato/${hash}`);
     toast.success('Link de verificação copiado');
   };
+
   const baixarPdf = async (path: string) => {
     try {
       const url = await contratoTemplateService.downloadUrl(path);
@@ -174,6 +192,7 @@ export default function ContratosGeradosPage() {
       toast.error('Não foi possível gerar o link de download');
     }
   };
+
   const reenviarLink = async (contratoId: string) => {
     try {
       const { url } = await contratoTemplateService.gerarTokenAssinatura(contratoId, { validadeDias: 7 });
@@ -189,6 +208,7 @@ export default function ContratosGeradosPage() {
       toast.error('Falha ao gerar link de assinatura');
     }
   };
+
   const exportarCsv = () => {
     if (!filtrados.length) {
       toast.error('Nenhum contrato para exportar');
@@ -227,6 +247,7 @@ export default function ContratosGeradosPage() {
     });
     toast.success(`${filtrados.length} contrato(s) exportado(s)`);
   };
+
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-start justify-between gap-4 flex-wrap">
@@ -247,6 +268,7 @@ export default function ContratosGeradosPage() {
           </Button>
         </div>
       </div>
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Card>
           <CardHeader className="pb-2">
@@ -273,6 +295,7 @@ export default function ContratosGeradosPage() {
           </CardHeader>
         </Card>
       </div>
+
       <Card>
         <CardHeader>
           <div className="flex flex-wrap gap-2 items-center">
@@ -448,10 +471,12 @@ export default function ContratosGeradosPage() {
           )}
         </CardContent>
       </Card>
+
       <p className="text-xs text-muted-foreground flex items-center gap-1 justify-center">
         <ShieldCheck className="h-3 w-3" /> Contratos assinados possuem verificação pública por hash SHA-256 (MP
         2.200-2/2001)
       </p>
+
       <Sheet open={!!drawerContrato} onOpenChange={(o) => !o && setDrawerContrato(null)}>
         <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
           <SheetHeader>
@@ -484,6 +509,7 @@ export default function ContratosGeradosPage() {
                   </div>
                 )}
               </div>
+
               {loadingEventos ? (
                 <div className="space-y-2">
                   {Array.from({ length: 4 }).map((_, i) => (

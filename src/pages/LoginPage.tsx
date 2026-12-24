@@ -16,12 +16,14 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import govbrLogo from '@/assets/govbr-logo.svg';
+
 const features = [
   { icon: Users, label: 'Gestão completa de Colaboradores', desc: 'Cadastro, documentos, benefícios e histórico' },
   { icon: Shield, label: 'Validação eSocial', desc: 'Validação de eventos; transmissão depende de homologação' },
   { icon: BarChart3, label: 'Relatórios Inteligentes', desc: 'Dashboards com KPIs em tempo real' },
   { icon: FileText, label: 'Folha de Pagamento', desc: 'Cálculos trabalhistas atualizados 2026' },
 ];
+
 const SECURITY_REASONS: Record<string, string> = {
   session_anomaly: 'Sessão encerrada por motivos de segurança. Faça login novamente.',
   idle_timeout: 'Sessão expirada por inatividade. Faça login novamente.',
@@ -29,12 +31,15 @@ const SECURITY_REASONS: Record<string, string> = {
   // de uma escrita. O formulário em edição fica em sessionStorage.
   sessao_expirada: 'Sua sessão expirou. Entre novamente — voltaremos para onde você estava.',
 };
+
 const RASCUNHO_SESSAO_EXPIRADA_PREFIX = 'dp_rascunho_sessao_expirada:';
+
 /** Só aceita caminho interno — nunca `//host` nem URL absoluta (open redirect). */
 function destinoInternoSeguro(destino: string | null): string | null {
   if (!destino || !destino.startsWith('/') || destino.startsWith('//') || destino.startsWith('/login')) return null;
   return destino;
 }
+
 function ultimoRascunhoDeSessao(): { rota: string; quando: number } | null {
   try {
     let maisRecente: { rota: string; quando: number } | null = null;
@@ -52,6 +57,7 @@ function ultimoRascunhoDeSessao(): { rota: string; quando: number } | null {
     return null;
   }
 }
+
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -73,6 +79,7 @@ export default function LoginPage() {
   const destinoPosLogin = destinoInternoSeguro(searchParams.get('redirect')) ?? ultimoRascunhoDeSessao()?.rota ?? null;
   // Google OAuth só aparece quando o provider está habilitado no Supabase (senão /authorize devolve 400).
   const googleAuthEnabled = import.meta.env.VITE_AUTH_GOOGLE_ENABLED === 'true';
+
   const handleGoogleSignIn = async () => {
     setGoogleLoading(true);
     setError('');
@@ -89,6 +96,7 @@ export default function LoginPage() {
       setGoogleLoading(false);
     }
   };
+
   const handleGovBrSignIn = async () => {
     setGovBrLoading(true);
     try {
@@ -113,6 +121,7 @@ export default function LoginPage() {
       setGovBrLoading(false);
     }
   };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (lockState.isLocked) return;
@@ -149,6 +158,7 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+
   const handleMfaSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!mfaPending || !totpCode) return;
@@ -168,6 +178,7 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) {
@@ -194,6 +205,7 @@ export default function LoginPage() {
       setLoading(false);
     }
   };
+
   return (
     <>
       <PageTitle title="Login" description="Acesse o Sistema de Departamento Pessoal" />
@@ -204,6 +216,7 @@ export default function LoginPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-primary/4" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-primary/10 to-transparent rounded-full -translate-y-1/4 translate-x-1/4" />
           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-primary/6 to-transparent rounded-full translate-y-1/3 -translate-x-1/4" />
+
           <div className="relative z-10 flex flex-col justify-between p-12 w-full">
             {/* Top - Logo */}
             <motion.div
@@ -220,6 +233,7 @@ export default function LoginPage() {
                 <p className="text-xs text-white/40 font-body tracking-wider uppercase">Departamento Pessoal</p>
               </div>
             </motion.div>
+
             {/* Center - Value prop */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -237,6 +251,7 @@ export default function LoginPage() {
                   Automatize processos, reduza erros e ganhe tempo com uma plataforma inteligente e moderna.
                 </p>
               </div>
+
               <div className="grid grid-cols-2 gap-4 max-w-lg">
                 {features.map(({ icon: Icon, label, desc }, i) => (
                   <motion.div
@@ -255,6 +270,7 @@ export default function LoginPage() {
                 ))}
               </div>
             </motion.div>
+
             {/* Bottom - Social proof */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -275,6 +291,7 @@ export default function LoginPage() {
             </motion.div>
           </div>
         </div>
+
         {/* Right Panel - Login Form */}
         <div className="flex-1 flex items-center justify-center p-6">
           <motion.div
@@ -290,6 +307,7 @@ export default function LoginPage() {
               </div>
               <h1 className="text-xl font-display font-bold">Sistema DP</h1>
             </div>
+
             <Card className="border border-border/30 shadow-elevated rounded-xl overflow-hidden">
               <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
               <CardHeader className="text-center pb-2 pt-8">
@@ -344,7 +362,7 @@ export default function LoginPage() {
                     )}
                     <Button
                       type="submit"
-                      className="w-full h-11 sm:h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                      className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                       disabled={loading || totpCode.replace(/\s/g, '').length !== 6}
                     >
                       {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -440,7 +458,7 @@ export default function LoginPage() {
                           )}
                           <Button
                             type="submit"
-                            className="w-full h-11 sm:h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                            className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                             disabled={loading}
                           >
                             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -530,12 +548,13 @@ export default function LoginPage() {
                         )}
                         <Button
                           type="submit"
-                          className="w-full h-11 sm:h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                          className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                           disabled={loading || authLoading || lockState.isLocked}
                         >
                           {(loading || authLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                           Entrar
                         </Button>
+
                         <div className="relative my-2">
                           <div className="absolute inset-0 flex items-center">
                             <span className="w-full border-t border-border/50" />
@@ -544,12 +563,13 @@ export default function LoginPage() {
                             <span className="bg-card px-2 text-muted-foreground font-body">ou</span>
                           </div>
                         </div>
+
                         <div className={cn('grid gap-2', googleAuthEnabled ? 'grid-cols-2' : 'grid-cols-1')}>
                           {googleAuthEnabled && (
                             <Button
                               type="button"
                               variant="outline"
-                              className="h-11 sm:h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2"
+                              className="h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2"
                               onClick={handleGoogleSignIn}
                               disabled={googleLoading}
                             >
@@ -580,10 +600,11 @@ export default function LoginPage() {
                               )}
                             </Button>
                           )}
+
                           <Button
                             type="button"
                             variant="outline"
-                            className="h-11 sm:h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
+                            className="h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
                             onClick={handleGovBrSignIn}
                             disabled={govBrLoading}
                           >
@@ -604,6 +625,7 @@ export default function LoginPage() {
                 )}
               </CardContent>
             </Card>
+
             {/* Security badge */}
             <motion.div
               initial={{ opacity: 0 }}

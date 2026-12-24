@@ -22,6 +22,7 @@ import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/co
 import { rotuloDataCompleta } from './turnosCalendario';
 import { normalizarHex } from './turnosCores';
 import { faixaHoraria, type ConflitoEscala, type EscalaRegistro, type TurnoRegistro } from './turnosMetricas';
+
 export interface DialogoConflitosProps {
   aberto: boolean;
   onOpenChange: (aberto: boolean) => void;
@@ -31,8 +32,10 @@ export interface DialogoConflitosProps {
   onExcluir: (escalaId: string) => void;
   excluindo?: boolean;
 }
+
 /** Blocos que cascateiam: cabeçalho · lista · rodapé. */
 const BLOCOS_CASCATA = 3;
+
 export function DialogoConflitos({
   aberto,
   onOpenChange,
@@ -43,6 +46,7 @@ export function DialogoConflitos({
   excluindo = false,
 }: DialogoConflitosProps) {
   const turnosPorId = new Map(turnos.map((turno) => [turno.id, turno]));
+
   return (
     <CascadeDialogFrame
       open={aberto}
@@ -65,6 +69,7 @@ export function DialogoConflitos({
           </DialogDescription>
         </DialogHeader>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants} className="max-h-[55vh] space-y-2 overflow-y-auto">
         {conflitos.length === 0 ? (
           <p className="px-1 py-6 text-center text-[13px] text-muted-foreground">
@@ -75,6 +80,7 @@ export function DialogoConflitos({
             <div key={conflito.chave} className="rounded-xl border border-border/40 bg-muted/20 px-3 py-2.5">
               <p className="text-[13px] font-medium">{conflito.colaboradorNome}</p>
               <p className="text-[10px] text-muted-foreground">{rotuloDataCompleta(conflito.data)}</p>
+
               <ul className="mt-1.5 space-y-1">
                 {conflito.escalas.map((escala: EscalaRegistro) => {
                   const turno = turnosPorId.get(escala.turno_id) ?? null;
@@ -108,6 +114,7 @@ export function DialogoConflitos({
           ))
         )}
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>

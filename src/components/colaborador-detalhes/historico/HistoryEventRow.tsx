@@ -14,6 +14,7 @@ import type { TimelineEvent } from '@/types/timelineEvent';
 import { EVENT_TYPE_CONFIG } from './eventTypeConfig';
 import { dataLocalDoEvento } from './eventDate';
 import { HistoryAuditDetailDialog } from './HistoryAuditDetailDialog';
+
 interface HistoryEventRowProps {
   event: TimelineEvent;
   index: number;
@@ -22,6 +23,7 @@ interface HistoryEventRowProps {
   /** Mesma cor do donut "Tipos de eventos" pro tipo deste evento — ver eventTypeConfig.ts. */
   badgeColor?: string;
 }
+
 // Cascata de entrada: data desliza da esquerda → ícone "abre" de dentro pra
 // fora (scale) → texto desliza da esquerda, nessa ordem, dentro de UMA
 // linha; a linha seguinte começa sua própria sequência ROW_STAGGER segundos
@@ -31,14 +33,17 @@ interface HistoryEventRowProps {
 const ROW_STAGGER = 0.12;
 const SUB_STEP = 0.14;
 const EASE = [0.25, 0.46, 0.45, 0.94] as const;
+
 const slideVariants = {
   hidden: { opacity: 0, x: -24 },
   visible: (delay: number) => ({ opacity: 1, x: 0, transition: { duration: 0.45, delay, ease: EASE } }),
 };
+
 const iconVariants = {
   hidden: { opacity: 0, scale: 0.2 },
   visible: (delay: number) => ({ opacity: 1, scale: 1, transition: { duration: 0.4, delay, ease: EASE } }),
 };
+
 /** "10 NOV" / "2026" a partir de um ISO (yyyy-MM-dd ou timestamp completo) — sem depender de nova lib, só Intl (mesmo locale pt-BR já usado no resto do app). */
 function splitDate(iso: string): { diaMes: string; ano: string } {
   const date = dataLocalDoEvento(iso);
@@ -53,12 +58,14 @@ function splitDate(iso: string): { diaMes: string; ano: string } {
   const ano = new Intl.DateTimeFormat('pt-BR', { year: 'numeric' }).format(date);
   return { diaMes, ano };
 }
+
 export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: HistoryEventRowProps) {
   const [detailOpen, setDetailOpen] = useState(false);
   const config = EVENT_TYPE_CONFIG[event.type];
   const Icon = config.icon;
   const { diaMes, ano } = splitDate(event.date);
   const hasDetail = !!event.auditDetail;
+
   // Mesma cor do donut "Tipos de eventos" (ver eventTypeConfig.ts) aplicada
   // via color-mix (padrão já usado em DashboardExecutivoPage.tsx) — o token
   // é `hsl(var(--x))`, não um hex, então dá pra misturar com `transparent`
@@ -70,20 +77,22 @@ export function HistoryEventRow({ event, index, isFirst, isLast, badgeColor }: H
         backgroundColor: `color-mix(in srgb, ${badgeColor} 14%, transparent)`,
       }
     : undefined;
+
   // Acima de ~14 linhas a cascata pura ficaria longa demais pra esperar —
   // achata o incremento por linha sem cortar a animação.
   const rowBase = Math.min(index, 14) * ROW_STAGGER;
   const dateDelay = rowBase;
   const iconDelay = rowBase + SUB_STEP;
   const textDelay = rowBase + SUB_STEP * 2;
+
   return (
     <div className="group flex gap-3 border-b border-border/20 px-2 py-3 last:border-0 hover:bg-muted/20 transition-colors">
       {/* `AnimatePresence` local sem props: toda rota da app já vive dentro de
-<AnimatePresence initial={false}> (PageTransition.tsx), que se
-propaga por contexto pra QUALQUER motion.* descendente e bloqueia
-a entrada — mesmo caso documentado em HeadcountOverviewCard.tsx.
-Um AnimatePresence aninhado aqui cria um novo contexto de presença
-(initial=true por padrão), blindando a cascata contra esse bloqueio. */}
+          <AnimatePresence initial={false}> (PageTransition.tsx), que se
+          propaga por contexto pra QUALQUER motion.* descendente e bloqueia
+          a entrada — mesmo caso documentado em HeadcountOverviewCard.tsx.
+          Um AnimatePresence aninhado aqui cria um novo contexto de presença
+          (initial=true por padrão), blindando a cascata contra esse bloqueio. */}
       <AnimatePresence>
         <motion.div
           key="date"
@@ -97,6 +106,7 @@ Um AnimatePresence aninhado aqui cria um novo contexto de presença
           <p className="text-[10px] text-muted-foreground tabular-nums">{ano}</p>
         </motion.div>
       </AnimatePresence>
+
       <div className="relative flex w-9 shrink-0 justify-center">
         {!isFirst && <span className="absolute top-0 h-1/2 w-px bg-border/50" aria-hidden />}
         {!isLast && <span className="absolute bottom-0 h-1/2 w-px bg-border/50" aria-hidden />}
@@ -113,6 +123,7 @@ Um AnimatePresence aninhado aqui cria um novo contexto de presença
           </motion.div>
         </AnimatePresence>
       </div>
+
       <AnimatePresence>
         <motion.div
           key="text"
@@ -132,6 +143,7 @@ Um AnimatePresence aninhado aqui cria um novo contexto de presença
           {event.secondary && <p className="text-[11px] text-muted-foreground/70 mt-0.5">{event.secondary}</p>}
         </motion.div>
       </AnimatePresence>
+
       <div className="flex shrink-0 items-start gap-1 pt-1">
         {hasDetail && (
           <Button variant="ghost" size="sm" className=" rounded-lg px-2 text-xs" onClick={() => setDetailOpen(true)}>
@@ -153,6 +165,7 @@ Um AnimatePresence aninhado aqui cria um novo contexto de presença
           </DropdownMenu>
         )}
       </div>
+
       {event.auditDetail && <HistoryAuditDetailDialog open={detailOpen} onOpenChange={setDetailOpen} event={event} />}
     </div>
   );

@@ -7,6 +7,7 @@ import { EntradaPresenca, entradaCard } from '@/components/ui/entrada-cards';
 import { cn } from '@/lib/utils';
 import { FiltroSelect, type OpcaoFiltro } from './treinamentosFiltrosComum';
 import { PERIODO_OPCOES, type PeriodoTreinamento } from './treinamentosDerivacoes';
+
 /**
  * Barra de filtros da aba Treinamentos.
  *
@@ -17,7 +18,9 @@ import { PERIODO_OPCOES, type PeriodoTreinamento } from './treinamentosDerivacoe
  * Quando a tabela não fornece categoria (sem vínculo com o catálogo), o select
  * fica desabilitado e explica o motivo — nada de opções inventadas.
  */
+
 type Opcao = OpcaoFiltro;
+
 export interface TreinamentosFiltrosProps {
   busca: string;
   onBusca: (valor: string) => void;
@@ -32,6 +35,7 @@ export interface TreinamentosFiltrosProps {
   filtroAtivo: boolean;
   onLimpar: () => void;
 }
+
 export function TreinamentosFiltros({
   busca,
   onBusca,
@@ -47,6 +51,7 @@ export function TreinamentosFiltros({
   onLimpar,
 }: TreinamentosFiltrosProps) {
   const semCategoria = categoriaOpcoes.length === 0;
+
   return (
     <EntradaPresenca>
       <motion.div {...entradaCard(5)} className="flex flex-col gap-2 min-[1200px]:flex-row min-[1200px]:items-center">
@@ -70,6 +75,7 @@ export function TreinamentosFiltros({
             </button>
           )}
         </div>
+
         <div className="grid min-w-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
           <FiltroSelect label="Status" value={status} onChange={onStatus} options={statusOpcoes} />
           <FiltroSelect
@@ -87,6 +93,7 @@ export function TreinamentosFiltros({
             options={PERIODO_OPCOES}
           />
         </div>
+
         <TooltipProvider delayDuration={200}>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -97,7 +104,7 @@ export function TreinamentosFiltros({
                   onClick={onLimpar}
                   aria-label="Limpar filtros"
                   className={cn(
-                    'h-11 sm:h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors sm:w-auto',
+                    'h-9 w-full gap-2 rounded-xl px-3.5 text-[12px] font-medium transition-colors sm:w-auto',
                     filtroAtivo
                       ? 'border-primary/60 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary'
                       : 'border-border/60 bg-card text-muted-foreground hover:bg-muted/40 hover:text-foreground'

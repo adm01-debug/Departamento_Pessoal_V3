@@ -15,12 +15,15 @@ import { useImportacaoColaboradores } from '@/hooks/useImportacaoColaboradores';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { downloadTemplate as downloadImportTemplate } from '@/utils/importacao/template';
 import { loggerService } from '@/services/loggerService';
+
 export default function ImportacaoPage() {
   const pii = usePiiMask();
   const fileRef = useRef<HTMLInputElement>(null);
   const [step, setStep] = useState<'upload' | 'preview' | 'importing' | 'done'>('upload');
   const { rows, progress, processarArquivo, importar, setRows } = useImportacaoColaboradores();
+
   const [importResult, setImportResult] = useState({ success: 0, errors: 0, duplicates: 0 });
+
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -36,6 +39,7 @@ export default function ImportacaoPage() {
       toast.error('Falha ao processar o arquivo. Verifique o formato e tente novamente.');
     }
   };
+
   const handleImport = async () => {
     await importar();
     setImportResult({
@@ -45,6 +49,7 @@ export default function ImportacaoPage() {
     });
     setStep('done');
   };
+
   const downloadTemplate = async () => {
     try {
       await downloadImportTemplate();
@@ -53,9 +58,11 @@ export default function ImportacaoPage() {
       toast.error(safeErrorMessage(err, 'Erro ao gerar modelo de importação.'));
     }
   };
+
   const validCount = rows.filter((r) => r.status === 'valido').length;
   const errorCount = rows.filter((r) => r.status === 'erro').length;
   const dupCount = rows.filter((r) => r.status === 'duplicado').length;
+
   return (
     <>
       <PageTitle title="Importação" description="Importação de dados em massa" />
@@ -83,6 +90,7 @@ export default function ImportacaoPage() {
                 <input ref={fileRef} type="file" accept=".xlsx" className="hidden" onChange={handleFile} />
               </CardContent>
             </Card>
+
             <Card className="border-border/30 rounded-2xl">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
@@ -97,6 +105,7 @@ export default function ImportacaoPage() {
                 </div>
               </CardContent>
             </Card>
+
             <Card className="border-border/30 rounded-2xl">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-display">Colunas Reconhecidas</CardTitle>
@@ -128,6 +137,7 @@ export default function ImportacaoPage() {
             </Card>
           </div>
         )}
+
         {step === 'preview' && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
             {/* Summary */}
@@ -160,6 +170,7 @@ export default function ImportacaoPage() {
                 </CardContent>
               </Card>
             </div>
+
             {/* Table */}
             <Card className="rounded-2xl border-border/30 overflow-hidden">
               <Table>
@@ -216,6 +227,7 @@ export default function ImportacaoPage() {
                 </div>
               )}
             </Card>
+
             <div className="flex gap-3 justify-end">
               <Button
                 variant="outline"
@@ -238,6 +250,7 @@ export default function ImportacaoPage() {
             </div>
           </motion.div>
         )}
+
         {step === 'importing' && (
           <div className="max-w-md mx-auto text-center space-y-4 py-12">
             <Loader2 className="h-12 w-12 animate-spin text-primary mx-auto" />
@@ -246,6 +259,7 @@ export default function ImportacaoPage() {
             <p className="text-sm text-muted-foreground font-body">{progress}% concluído</p>
           </div>
         )}
+
         {step === 'done' && (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}

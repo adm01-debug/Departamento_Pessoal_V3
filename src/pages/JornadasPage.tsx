@@ -17,6 +17,7 @@ import type { TablesInsert } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, CalendarClock, Pencil } from 'lucide-react';
+
 const DIAS_SEMANA = [
   { value: 0, label: 'Dom' },
   { value: 1, label: 'Seg' },
@@ -26,16 +27,19 @@ const DIAS_SEMANA = [
   { value: 5, label: 'Sex' },
   { value: 6, label: 'Sáb' },
 ];
+
 // Editor da grade semanal (jornadas_horarios) — alimenta o resolverJornada
 // do processar-ponto (dia_util=false = folga configurada → HE 100%). Antes
 // a grade só podia ser escrita via SQL; serviço/hook já existiam sem UI.
 function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: string }) {
   const idCampo1 = useId();
+
   const [open, setOpen] = useState(false);
   const { data: horarios = [] } = useJornadaHorarios(open ? jornadaId : '');
   const salvarGrade = useSalvarGradeHorarios();
   // draft por dia_semana sobrepõe o servidor enquanto o usuário edita.
   const [draft, setDraft] = useState<Record<number, { entrada: string; saida: string; dia_util: boolean }>>({});
+
   const linha = (dia: number) => {
     if (draft[dia]) return draft[dia];
     const h = horarios.find((x) => x.dia_semana === dia);
@@ -43,6 +47,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
       ? { entrada: (h.entrada || '').slice(0, 5), saida: (h.saida || '').slice(0, 5), dia_util: h.dia_util !== false }
       : { entrada: '', saida: '', dia_util: false };
   };
+
   const salvar = () => {
     const registros: TablesInsert<'jornadas_horarios'>[] = DIAS_SEMANA.map(({ value }) => {
       const l = linha(value);
@@ -56,6 +61,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
     });
     salvarGrade.mutate({ jornadaId, horarios: registros }, { onSuccess: () => setOpen(false) });
   };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -109,8 +115,10 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
     </Dialog>
   );
 }
+
 export default function JornadasPage() {
   const { jornadas, isLoading, criar, atualizar, excluir } = useJornadas();
+
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
@@ -127,6 +135,7 @@ export default function JornadasPage() {
     intervalo_minutos: '60',
   });
   const [editandoId, setEditandoId] = useState<string | null>(null);
+
   // O formulário guarda tudo como texto; o hook/serviço recebem os números.
   const formPayload = {
     nome: form.nome,
@@ -136,6 +145,7 @@ export default function JornadasPage() {
     horario_saida: form.horario_saida,
     intervalo_minutos: Number(form.intervalo_minutos),
   };
+
   const handleOpenChange = (o: boolean) => {
     setOpen(o);
     if (!o && editandoId) {
@@ -150,12 +160,14 @@ export default function JornadasPage() {
       });
     }
   };
+
   if (isLoading)
     return (
       <PageLayout title="Jornadas">
         <Spinner />
       </PageLayout>
     );
+
   return (
     <>
       <PageTitle title="Jornadas" description="Gestão de jornadas de trabalho" />

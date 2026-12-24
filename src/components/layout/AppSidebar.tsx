@@ -75,6 +75,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { DownloadCloud } from 'lucide-react';
+
 interface MenuItem {
   icon: LucideIcon;
   label: string;
@@ -90,6 +91,7 @@ interface MenuGroup {
   color: string;
   items: MenuItem[];
 }
+
 // Exportado só para teste (`__tests__/AppSidebar.menu.test.ts`): é esta config
 // que alimenta o `to` de cada NavLink, e montar o AppSidebar inteiro exigiria
 // mockar auth/PWA/notificações/edge functions que não têm mock neste arquivo.
@@ -121,6 +123,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: UserMinus, label: 'Desligamentos', path: '/desligamentos', color: 'text-destructive' },
       { icon: Target, label: 'Avaliação & Performance', path: '/avaliacao', color: 'text-warning' },
       { icon: Trophy, label: 'Premiações 10/10', path: '/premiacoes', color: 'text-primary' },
+
       { icon: GraduationCap, label: 'Treinamentos', path: '/treinamentos', color: 'text-info' },
       { icon: UserSearch, label: 'Recrutamento', path: '/recrutamento', color: 'text-success' },
       { icon: ClipboardList, label: 'Pesquisas Clima', path: '/pesquisas-clima', color: 'text-info' },
@@ -364,10 +367,13 @@ export const menuGroups: MenuGroup[] = [
     ],
   },
 ];
+
 const portalItem: MenuItem = { icon: UserCircle, label: 'Meu Portal', path: '/portal', color: 'text-success' };
+
 interface AppSidebarProps {
   onSearchOpen?: () => void;
 }
+
 const SidebarMenuItem = memo(function SidebarMenuItem({
   item,
   isActive,
@@ -383,6 +389,7 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
   // propria), entao a chamada ficava pendurada sem emitir requisicao.
   // Removido em vez de inventar consulta nova; para voltar, passar o queryFn
   // real da tela que consome a chave.
+
   const content = (
     <NavLink
       to={item.path}
@@ -429,6 +436,7 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
   }
   return content;
 });
+
 const SidebarMenuGroup = memo(function SidebarMenuGroup({
   group,
   collapsed,
@@ -444,6 +452,7 @@ const SidebarMenuGroup = memo(function SidebarMenuGroup({
 }) {
   const hasActiveItem = group.items.some((item) => currentPath.startsWith(item.path));
   const GroupIcon = group.icon;
+
   if (collapsed) {
     return (
       <div className="space-y-1">
@@ -458,6 +467,7 @@ const SidebarMenuGroup = memo(function SidebarMenuGroup({
       </div>
     );
   }
+
   return (
     <Collapsible open={isOpen} onOpenChange={onToggle}>
       <CollapsibleTrigger asChild>
@@ -499,6 +509,7 @@ const SidebarMenuGroup = memo(function SidebarMenuGroup({
     </Collapsible>
   );
 });
+
 const ColaboradoresCount = memo(function ColaboradoresCount() {
   const { empresaAtual } = useEmpresas();
   // QA 158 (HK-18): o badge somava ativos de todas as empresas do usuário.
@@ -515,16 +526,20 @@ const ColaboradoresCount = memo(function ColaboradoresCount() {
     enabled: !!empresaAtual?.id,
     staleTime: 60000,
   });
+
   if (isLoading || !count) return null;
+
   return (
     <span className="ml-auto bg-primary/10 text-primary text-overline font-medium px-1.5 py-0.5 rounded-full ring-1 ring-primary/20">
       {count}
     </span>
   );
 });
+
 const SecurityAlertsCount = memo(function SecurityAlertsCount() {
   const queryClient = useQueryClient();
   const queryKey = ['sidebar-security-alerts-count'];
+
   const { data: count } = useQuery({
     queryKey,
     queryFn: async () => {
@@ -542,6 +557,7 @@ const SecurityAlertsCount = memo(function SecurityAlertsCount() {
     refetchInterval: 60_000, // fallback caso realtime caia
     retry: false,
   });
+
   // Realtime: invalida contador e página de alertas ao detectar mudança
   useEffect(() => {
     const channel = supabase
@@ -552,18 +568,22 @@ const SecurityAlertsCount = memo(function SecurityAlertsCount() {
         queryClient.invalidateQueries({ queryKey: ['security_alerts'] });
       })
       .subscribe();
+
     return () => {
       supabase.removeChannel(channel);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queryClient]);
+
   if (!count) return null;
+
   return (
     <span className="ml-auto bg-destructive/10 text-destructive text-overline font-medium px-1.5 py-0.5 rounded-full ring-1 ring-destructive/30 animate-pulse">
       {count > 99 ? '99+' : count}
     </span>
   );
 });
+
 const SystemStatus = memo(function SystemStatus({ collapsed }: { collapsed: boolean }) {
   const { data: isHealthy, isLoading } = useQuery({
     queryKey: ['system-health'],
@@ -577,6 +597,7 @@ const SystemStatus = memo(function SystemStatus({ collapsed }: { collapsed: bool
     },
     refetchInterval: 60000, // Cada 1 minuto
   });
+
   if (collapsed) {
     return (
       <Tooltip delayDuration={0}>
@@ -594,6 +615,7 @@ const SystemStatus = memo(function SystemStatus({ collapsed }: { collapsed: bool
       </Tooltip>
     );
   }
+
   return (
     <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-sidebar-accent/10 border border-sidebar-border/30">
       <div
@@ -612,6 +634,7 @@ const SystemStatus = memo(function SystemStatus({ collapsed }: { collapsed: bool
     </div>
   );
 });
+
 export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
@@ -634,6 +657,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
     [isAdmin]
   );
   const { isInstallable, installApp } = usePWA();
+
   const handleLogout = async () => {
     try {
       await signOut();
@@ -643,6 +667,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
       toast.error(safeErrorMessage(e, 'Erro ao encerrar sessão.'));
     }
   };
+
   const toggleGroup = useCallback((groupId: string) => {
     setOpenGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
   }, []);
@@ -654,6 +679,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
       .toUpperCase()
       .slice(0, 2);
   const currentPath = location.pathname;
+
   return (
     <TooltipProvider delayDuration={0}>
       <aside
@@ -702,6 +728,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
             </div>
           )}
         </div>
+
         {/* Search */}
         <div className="px-2 py-2">
           <Button
@@ -723,11 +750,13 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
             )}
           </Button>
         </div>
+
         {/* Portal */}
         <div className="px-2 pb-2">
           <SidebarMenuItem item={portalItem} isActive={currentPath === portalItem.path} collapsed={collapsed} />
         </div>
         <div className="mx-3 h-px bg-sidebar-border" />
+
         {/* Navigation */}
         <nav className="flex-1 p-2 space-y-1 overflow-y-auto scrollbar-thin">
           {visibleGroups.map((group) => (
@@ -741,6 +770,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
             />
           ))}
         </nav>
+
         <div className="px-3 py-2 space-y-1">
           <Button
             variant="ghost"
@@ -774,6 +804,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
           )}
           <SystemStatus collapsed={collapsed} />
         </div>
+
         {/* Footer */}
         <div className={cn('border-t border-sidebar-border transition-all duration-200', collapsed ? 'p-2' : 'p-3')}>
           {collapsed ? (

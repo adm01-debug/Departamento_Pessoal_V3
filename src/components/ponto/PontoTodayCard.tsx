@@ -12,6 +12,7 @@ import { turnoService } from '@/services/turnoService';
 import { EditarEscalaDialog } from '@/components/ponto/EditarEscalaDialog';
 import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { PontoJornadaEtapas } from './PontoJornadaEtapas';
+
 interface PontoTodayCardProps {
   registroHoje: Tables<'registros_ponto'> | null;
   /** Sem os três identificadores o card apenas exibe a escala do registro, como antes. */
@@ -19,6 +20,7 @@ interface PontoTodayCardProps {
   colaboradorNome?: string;
   empresaId?: string;
 }
+
 function formatInterval(val: string | null | undefined) {
   if (!val) return '00:00';
   if (typeof val === 'string') {
@@ -27,11 +29,13 @@ function formatInterval(val: string | null | undefined) {
   }
   return '00:00';
 }
+
 function timeToMinutes(time: string) {
   if (!time) return 0;
   const [h, m] = time.split(':').map(Number);
   return h * 60 + m;
 }
+
 /**
  * Lápis + diálogo da escala do dia. Fica isolado num componente porque só ele
  * precisa de `react-query`: o card continua renderizável sem provedor (é o que
@@ -49,6 +53,7 @@ function EditarEscalaDoDia({
 }) {
   const [aberto, setAberto] = useState(false);
   const hojeStr = format(new Date(), 'yyyy-MM-dd');
+
   // Mesma fonte da aba Turnos & Escalas: a escala do dia é a linha de
   // `escalas_trabalho` para este colaborador nesta data (ver
   // `turnoService.obterEscalaDoDia`). Sem consulta o diálogo não saberia se
@@ -57,6 +62,7 @@ function EditarEscalaDoDia({
     queryKey: ['escala-hoje', colaboradorId, empresaId, hojeStr],
     queryFn: () => turnoService.obterEscalaDoDia(colaboradorId, empresaId, hojeStr),
   });
+
   return (
     <>
       <Button
@@ -81,25 +87,33 @@ function EditarEscalaDoDia({
     </>
   );
 }
+
 export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, empresaId }: PontoTodayCardProps) {
   const progress = useMemo(() => {
     if (!registroHoje || !registroHoje.entrada_esperada || !registroHoje.saida_esperada) return 0;
+
     const startMins = timeToMinutes(registroHoje.entrada_esperada);
     const endMins = timeToMinutes(registroHoje.saida_esperada);
     const totalMins = endMins - startMins;
+
     if (totalMins <= 0) return 0;
+
     const workedMins = timeToMinutes(formatInterval(registroHoje.horas_trabalhadas));
     const p = (workedMins / totalMins) * 100;
     return Math.min(100, Math.max(0, p));
   }, [registroHoje]);
+
   const estimatedEndTime = useMemo(() => {
     if (!registroHoje || !registroHoje.entrada_1 || !registroHoje.entrada_esperada || !registroHoje.saida_esperada)
       return null;
+
     const [eh, em] = registroHoje.entrada_esperada.split(':').map(Number);
     const [sh, sm] = registroHoje.saida_esperada.split(':').map(Number);
     const expectedDurationMins = sh * 60 + sm - (eh * 60 + em);
+
     const [h1, m1] = registroHoje.entrada_1.split(':').map(Number);
     const startMins = h1 * 60 + m1;
+
     // Add lunch time if already taken or expected
     let lunchMins = 60; // default 1h
     if (registroHoje.saida_intervalo && registroHoje.retorno_intervalo) {
@@ -107,11 +121,14 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
       const [rh_int, rm_int] = registroHoje.retorno_intervalo.split(':').map(Number);
       lunchMins = rh_int * 60 + rm_int - (sh_int * 60 + sm_int);
     }
+
     const totalDurationMins = startMins + expectedDurationMins + lunchMins;
     const endH = Math.floor(totalDurationMins / 60) % 24;
     const endM = totalDurationMins % 60;
+
     return `${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`;
   }, [registroHoje]);
+
   const pares = registroHoje
     ? [
         { e: registroHoje.entrada_1, s: registroHoje.saida_1, label: 'Turno 1' },
@@ -119,6 +136,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
         { e: registroHoje.entrada_3, s: registroHoje.saida_3, label: 'Turno 3' },
       ].filter((p) => p.e || p.s)
     : [];
+
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
@@ -165,6 +183,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                   />
                 </div>
               </div>
+
               {/* Quatro etapas do dia com cor propria (paleta `jornadaEtapas`). */}
               <PontoJornadaEtapas
                 entrada={registroHoje.entrada_1}
@@ -172,6 +191,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                 retornoIntervalo={registroHoje.retorno_intervalo}
                 saida={registroHoje.saida_1}
               />
+
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-2.5 rounded-2xl bg-success/5 border border-success/10 text-center group hover:bg-success/10 transition-colors">
                   <p className="text-lg font-display font-bold text-success tabular-nums">
@@ -192,6 +212,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                   <p className="text-[9px] text-muted-foreground font-bold uppercase">Débito</p>
                 </div>
               </div>
+
               {((registroHoje.atraso_minutos ?? 0) > 0 || (registroHoje.saida_antecipada_minutos ?? 0) > 0) && (
                 <div className="flex flex-wrap gap-2">
                   {(registroHoje.atraso_minutos ?? 0) > 0 && (
@@ -209,6 +230,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                   )}
                 </div>
               )}
+
               {estimatedEndTime && !registroHoje.saida_1 && (
                 <div className="p-3 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -220,6 +242,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                   </Badge>
                 </div>
               )}
+
               <div className="space-y-2.5">
                 <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
                   <Clock className="h-3 w-3" /> Linha do Tempo
@@ -240,7 +263,9 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                             </div>
                           </div>
                         </div>
+
                         <div className="h-8 w-[1px] bg-border/40" />
+
                         <div className="flex items-center gap-3 text-right">
                           <div className="flex flex-col items-end">
                             <span className="text-[9px] font-bold text-muted-foreground uppercase">
@@ -259,6 +284,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                       <p className="text-sm text-muted-foreground font-body">Aguardando primeira batida</p>
                     </div>
                   )}
+
                   {registroHoje.saida_intervalo && !registroHoje.retorno_intervalo && (
                     <div className="flex items-center justify-center gap-2 p-2 rounded-lg bg-orange-500/10 text-orange-500 border border-orange-500/20 animate-pulse">
                       <Coffee className="h-3 w-3" />

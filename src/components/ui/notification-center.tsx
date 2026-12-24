@@ -8,6 +8,7 @@ import { Bell, Calendar, AlertTriangle, CheckCircle2, FileText, X, Check, Info }
 import { useNotificacoes } from '@/hooks/useNotificacoes';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+
 const typeConfig: Record<string, { icon: React.ElementType; gradient: string }> = {
   periodo_aquisitivo: { icon: Calendar, gradient: 'from-primary-glow to-primary' },
   ferias_vencendo: { icon: Calendar, gradient: 'from-primary to-primary-glow' },
@@ -17,12 +18,15 @@ const typeConfig: Record<string, { icon: React.ElementType; gradient: string }> 
   erro: { icon: AlertTriangle, gradient: 'from-destructive to-streak' },
   info: { icon: Info, gradient: 'from-primary to-primary-glow' },
 };
+
 const defaultConfig = { icon: Bell, gradient: 'from-primary to-primary-glow' };
+
 export function NotificationCenter() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const { notificacoes, naoLidas, marcarComoLida, marcarTodasComoLidas, excluirNotificacao, isLoading } =
     useNotificacoes();
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -60,13 +64,14 @@ export function NotificationCenter() {
               variant="ghost"
               size="sm"
               onClick={() => marcarTodasComoLidas()}
-              className="text-xs gap-1 text-muted-foreground hover:text-foreground"
+              className="text-xs  gap-1 text-muted-foreground hover:text-foreground"
             >
               <Check className="h-3 w-3" />
               Marcar todas
             </Button>
           )}
         </div>
+
         {/* List */}
         <div className="max-h-[400px] overflow-y-auto no-scrollbar">
           {isLoading ? (
@@ -88,6 +93,7 @@ export function NotificationCenter() {
                   const config = typeConfig[notif.tipo] || defaultConfig;
                   const Icon = config.icon;
                   const timeAgo = formatDistanceToNow(new Date(notif.created_at), { addSuffix: false, locale: ptBR });
+
                   return (
                     <motion.div
                       key={notif.id}
@@ -137,6 +143,7 @@ export function NotificationCenter() {
             </AnimatePresence>
           )}
         </div>
+
         {/* Porta de entrada para a página completa de notificações */}
         <div className="border-t border-border/30 px-4 py-2">
           <Button

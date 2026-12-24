@@ -45,6 +45,7 @@ import {
   Download,
   Fingerprint,
 } from 'lucide-react';
+
 const statusColors: Record<string, string> = {
   pendente: 'bg-warning/15 text-warning border-0',
   em_andamento: 'bg-info/15 text-info border-0',
@@ -64,6 +65,7 @@ const tipoSolicitacao: Record<string, string> = {
   portabilidade: 'Portabilidade',
   revogacao: 'Revogação de Consentimento',
 };
+
 const MAPEAMENTO_DADOS = [
   {
     categoria: 'Dados Pessoais',
@@ -108,7 +110,9 @@ const MAPEAMENTO_DADOS = [
     finalidade: 'Processo seletivo',
   },
 ];
+
 const PAGE_SIZE = 25;
+
 export default function LGPDPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -119,6 +123,7 @@ export default function LGPDPage() {
   const [formSol, setFormSol] = useState({ colaborador_id: '', tipo: 'acesso', descricao: '' });
   const [pageCons, setPageCons] = useState(1);
   const [pageSol, setPageSol] = useState(1);
+
   // Etapa 250: as duas listagens trazem só a página pedida (recorte e contagem
   // no servidor). Os cards usam contagens `head: true`, sem baixar linhas.
   const { data: paginaCons, isLoading: loadCons } = useQuery({
@@ -137,14 +142,17 @@ export default function LGPDPage() {
   const totalSol = paginaSol?.total ?? 0;
   const totalPagesCons = Math.max(1, Math.ceil(totalCons / PAGE_SIZE));
   const totalPagesSol = Math.max(1, Math.ceil(totalSol / PAGE_SIZE));
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de revogar/concluir a última linha; sem o clamp a tabela mostra vazio.
     if (pageCons > totalPagesCons) setPageCons(totalPagesCons);
   }, [pageCons, totalPagesCons]);
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- idem para a aba de solicitações.
     if (pageSol > totalPagesSol) setPageSol(totalPagesSol);
   }, [pageSol, totalPagesSol]);
+
   const { data: contagensLgpd } = useQuery({
     queryKey: ['lgpd_contagens', empresaAtual?.id, now],
     queryFn: async () => {
@@ -192,6 +200,7 @@ export default function LGPDPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criarSol = useMutation({
     mutationFn: () =>
       lgpdService.criarSolicitacao({
@@ -208,6 +217,7 @@ export default function LGPDPage() {
     },
     onError: () => toast.error('Erro ao registrar'),
   });
+
   const concluirSol = useMutation({
     mutationFn: (id: string) =>
       lgpdService.atualizarSolicitacao(
@@ -221,6 +231,7 @@ export default function LGPDPage() {
       toast.success('Solicitação concluída!');
     },
   });
+
   const revogar = useMutation({
     mutationFn: (id: string) => lgpdService.revogarConsentimento(id, empresaAtual!.id),
     onSuccess: () => {
@@ -229,9 +240,11 @@ export default function LGPDPage() {
       toast.success('Consentimento revogado');
     },
   });
+
   const aceitos = contagensLgpd?.aceitos ?? 0;
   const pendentes = contagensLgpd?.pendentes ?? 0;
   const vencendo = contagensLgpd?.vencendo ?? 0;
+
   return (
     <>
       <PageTitle title="LGPD" description="Conformidade com Lei Geral de Proteção de Dados" />
@@ -354,6 +367,7 @@ export default function LGPDPage() {
             </motion.div>
           ))}
         </div>
+
         <Tabs defaultValue="consentimentos">
           <TabsList className="rounded-xl mb-4">
             <TabsTrigger value="consentimentos" className="rounded-lg font-body">
@@ -385,6 +399,7 @@ export default function LGPDPage() {
               Trilha de acesso
             </TabsTrigger>
           </TabsList>
+
           {/* Consentimentos */}
           <TabsContent value="consentimentos">
             {loadCons ? (
@@ -437,7 +452,7 @@ export default function LGPDPage() {
                             {c.aceito && (
                               <ConfirmDialog
                                 trigger={
-                                  <Button size="sm" variant="ghost" className="text-destructive text-xs rounded-lg">
+                                  <Button size="sm" variant="ghost" className="text-destructive text-xs  rounded-lg">
                                     Revogar
                                   </Button>
                                 }
@@ -466,6 +481,7 @@ export default function LGPDPage() {
               </Card>
             )}
           </TabsContent>
+
           {/* Solicitações */}
           <TabsContent value="solicitacoes">
             {loadSol ? (
@@ -531,7 +547,7 @@ export default function LGPDPage() {
                                 <Button
                                   size="sm"
                                   variant="outline"
-                                  className="text-xs rounded-lg"
+                                  className="text-xs  rounded-lg"
                                   onClick={() => concluirSol.mutate(s.id)}
                                 >
                                   Concluir
@@ -554,6 +570,7 @@ export default function LGPDPage() {
               </Card>
             )}
           </TabsContent>
+
           {/* Mapeamento de Dados - NEW */}
           <TabsContent value="mapeamento">
             <div className="space-y-4">
@@ -603,6 +620,7 @@ export default function LGPDPage() {
               ))}
             </div>
           </TabsContent>
+
           {/* Conformidade - NEW */}
           <TabsContent value="conformidade">
             <div className="space-y-4">
@@ -746,6 +764,7 @@ export default function LGPDPage() {
               </Card>
             </div>
           </TabsContent>
+
           {/* Retenção de logs */}
           <TabsContent value="retencao">
             <div className="space-y-4">
@@ -753,10 +772,12 @@ export default function LGPDPage() {
               <RetencaoAuditoriaPanel />
             </div>
           </TabsContent>
+
           {/* Alertas de leitura em massa de dado pessoal */}
           <TabsContent value="alertas">
             <AlertasPiiPanel empresaId={empresaAtual?.id} />
           </TabsContent>
+
           {/* Trilha de acesso a PII (art. 37) */}
           <TabsContent value="trilha">
             <TrilhaAcessoPiiTab />

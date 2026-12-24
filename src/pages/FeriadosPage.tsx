@@ -22,6 +22,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+
 export default function FeriadosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
@@ -31,11 +32,13 @@ export default function FeriadosPage() {
   const [data, setData] = useState('');
   const [tipo, setTipo] = useState('nacional');
   const [editandoId, setEditandoId] = useState<string | null>(null);
+
   const { data: feriados, isLoading } = useQuery({
     queryKey: ['feriados', empresaAtual?.id],
     queryFn: () => feriadoService.listar(empresaAtual?.id ?? null),
     enabled: !!empresaAtual?.id,
   });
+
   const criarFeriado = useMutation({
     mutationFn: async () => {
       const dados: Omit<TablesInsert<'feriados'>, 'empresa_id'> = { descricao: nome, data, tipo };
@@ -54,6 +57,7 @@ export default function FeriadosPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar feriado.')),
   });
+
   const excluirFeriado = useMutation({
     mutationFn: async (id: string) => {
       await feriadoService.excluir(id, empresaAtual?.id ?? '');
@@ -64,6 +68,7 @@ export default function FeriadosPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir feriado.')),
   });
+
   const abrirEdicao = (f: { id: string; descricao: string; data: string; tipo: string | null }) => {
     setEditandoId(f.id);
     setNome(f.descricao);
@@ -71,6 +76,7 @@ export default function FeriadosPage() {
     setTipo(f.tipo ?? 'nacional');
     setOpen(true);
   };
+
   const onOpenChange = (v: boolean) => {
     setOpen(v);
     if (!v && editandoId) {
@@ -80,12 +86,14 @@ export default function FeriadosPage() {
       setTipo('nacional');
     }
   };
+
   const tipoColor: Record<string, string> = {
     nacional: 'bg-primary/10 text-primary',
     estadual: 'bg-info/10 text-info',
     municipal: 'bg-warning/10 text-warning',
     facultativo: 'bg-success/10 text-success',
   };
+
   return (
     <>
       <PageTitle title="Feriados" description="Calendário de feriados" />

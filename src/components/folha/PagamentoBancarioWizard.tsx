@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { cnabService } from '@/services/cnabService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
+
 export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
@@ -17,9 +18,11 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
   const [isProcessing, setIsProcessing] = useState(false);
   const { empresaAtual } = useEmpresas();
   const pagamentoViaEdge = import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true';
+
   const handleProcess = async () => {
     if (!method || !folhaId || !empresaAtual?.id) return;
     setIsProcessing(true);
+
     try {
       // QA-070: com a flag ligada o PIX não baixa arquivo — cria o lote e fica
       // aguardando a aprovação de outro responsável (a tela de aprovação é o
@@ -30,6 +33,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
         toast.success('Lote PIX criado e enviado para aprovação de outro responsável.');
         return;
       }
+
       let content = '';
       if (method === 'pix') {
         content = await cnabService.generatePIXBatch(empresaAtual.id, folhaId);
@@ -39,9 +43,11 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
             ? await cnabService.generateCNAB240ViaEdge(empresaAtual.id, folhaId)
             : await cnabService.generateCNAB240(empresaAtual.id, folhaId);
       }
+
       // O lote contém dados bancários de TODOS os colaboradores da folha
       // (conta, agência, chave PIX) — trilha LGPD antes do download.
       void registrarAcessoPII('colaboradores', 'export', { empresaId: empresaAtual.id });
+
       // Automatic download of the generated file
       const blob = new Blob([content], { type: method === 'pix' ? 'text/csv' : 'text/plain' });
       const url = URL.createObjectURL(blob);
@@ -52,6 +58,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+
       setCurrentStep(3);
       toast.success(
         method === 'pix'
@@ -64,6 +71,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
       setIsProcessing(false);
     }
   };
+
   return (
     <Dialog
       open={isOpen}
@@ -94,6 +102,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
             </div>
           </div>
         </div>
+
         <div className="p-6">
           <AnimatePresence mode="wait">
             {currentStep === 1 && (
@@ -124,6 +133,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                       </div>
                     </CardContent>
                   </Card>
+
                   <Card
                     className={cn(
                       'cursor-pointer transition-all border-2',
@@ -144,6 +154,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                     </CardContent>
                   </Card>
                 </div>
+
                 <div className="bg-muted/30 p-4 rounded-xl border border-border/30 flex items-start gap-3">
                   <ShieldCheck className="h-5 w-5 text-success mt-0.5" />
                   <p className="text-xs text-muted-foreground italic">
@@ -151,6 +162,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                     conformidade com a LGPD.
                   </p>
                 </div>
+
                 <DialogFooter className="pt-4">
                   <Button variant="outline" className="rounded-xl" onClick={() => setIsOpen(false)}>
                     Cancelar
@@ -161,6 +173,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                 </DialogFooter>
               </motion.div>
             )}
+
             {currentStep === 2 && (
               <motion.div
                 key="step2"
@@ -201,6 +214,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                 )}
               </motion.div>
             )}
+
             {currentStep === 4 && (
               <motion.div
                 key="step4"
@@ -216,11 +230,13 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                   O lote PIX foi registrado, mas o arquivo só é liberado depois que outro responsável de RH com
                   verificação em duas etapas aprovar. Você encontra a aprovação em "Exportar Bancário".
                 </p>
+
                 <Button className="w-full rounded-xl" onClick={() => setIsOpen(false)}>
                   Finalizar
                 </Button>
               </motion.div>
             )}
+
             {currentStep === 3 && (
               <motion.div
                 key="step3"
@@ -237,6 +253,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                     ? 'O arquivo do lote PIX foi baixado. Os pagamentos só ocorrem após você enviá-lo ao banco pelo internet banking.'
                     : 'O arquivo de remessa CNAB foi baixado. Os pagamentos só ocorrem após você enviá-lo ao banco pelo internet banking.'}
                 </p>
+
                 <Button className="w-full rounded-xl" onClick={() => setIsOpen(false)}>
                   Finalizar
                 </Button>

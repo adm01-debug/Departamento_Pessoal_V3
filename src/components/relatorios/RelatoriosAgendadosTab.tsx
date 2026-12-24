@@ -16,6 +16,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { buildReportScheduleInsert, isReportScheduleType, type ReportScheduleForm } from './reportScheduleContract';
 import { validateTablePayload } from '@/schemas/validate';
+
 const DIAS_SEMANA = [
   { value: 0, label: 'Domingo' },
   { value: 1, label: 'Segunda-feira' },
@@ -25,7 +26,9 @@ const DIAS_SEMANA = [
   { value: 5, label: 'Sexta-feira' },
   { value: 6, label: 'Sábado' },
 ] as const;
+
 const DIAS_MES = Array.from({ length: 31 }, (_, index) => index + 1);
+
 export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -38,6 +41,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
     dia_semana: new Date().getDay(),
     dia_mes: new Date().getDate(),
   });
+
   const { data: agendamentos = [], isLoading } = useQuery({
     queryKey: ['relatorios_agendados', empresaId],
     queryFn: async () => {
@@ -51,6 +55,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
     },
     enabled: !!empresaId,
   });
+
   const criar = useMutation({
     mutationFn: async (d: ReportScheduleForm) => {
       const payload = buildReportScheduleInsert(d, empresaId);
@@ -69,6 +74,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao agendar relatório.')),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('relatorios_agendados').delete().eq('id', id);
@@ -79,8 +85,10 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
       toast.success('Agendamento removido');
     },
   });
+
   const agendamentosPorId = new Map(agendamentos.map((agendamento) => [agendamento.id, agendamento]));
   const agendamentoIds = agendamentos.map((agendamento) => agendamento.id);
+
   const { data: logs = [], isLoading: logsLoading } = useQuery({
     queryKey: ['log_envio_relatorios', empresaId, agendamentoIds],
     queryFn: async () => {
@@ -96,6 +104,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
     },
     enabled: !!empresaId && agendamentoIds.length > 0,
   });
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
@@ -248,6 +257,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
           </DialogContent>
         </Dialog>
       </div>
+
       <div className="grid gap-4">
         {isLoading ? (
           <div className="flex justify-center py-12">
@@ -314,6 +324,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
           ))
         )}
       </div>
+
       {/* Logs Card */}
       <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
         <CardHeader className="bg-muted/20 border-b border-border/20 py-4 px-6 flex flex-row items-center justify-between">

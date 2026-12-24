@@ -24,6 +24,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { lgpdService, type LgpdRegraRetencao } from '@/services/lgpdService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { DIAS_MAXIMO, formatarPrazo, validarRegraRetencao, type RegraRetencaoValores } from './retencaoRegra';
+
 /**
  * RETENÇÃO DE LOGS — a única tela sobre o que a limpeza do sistema apaga.
  *
@@ -40,6 +41,7 @@ export function RetencaoLogsPanel() {
   const [emEdicao, setEmEdicao] = useState<LgpdRegraRetencao | null>(null);
   const [valores, setValores] = useState<RegraRetencaoValores | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+
   const {
     data: regras,
     isLoading,
@@ -51,6 +53,7 @@ export function RetencaoLogsPanel() {
     staleTime: 60_000,
     enabled: isAdmin,
   });
+
   const salvar = useMutation({
     mutationFn: ({ id, dados }: { id: string; dados: RegraRetencaoValores }) =>
       lgpdService.atualizarRegraRetencao(id, dados),
@@ -61,16 +64,19 @@ export function RetencaoLogsPanel() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar a regra de retenção.')),
   });
+
   const abrir = (regra: LgpdRegraRetencao) => {
     setEmEdicao(regra);
     setValores({ dias: regra.dias, ativo: regra.ativo, observacao: regra.observacao ?? null });
     setErro(null);
   };
+
   const fechar = () => {
     setEmEdicao(null);
     setValores(null);
     setErro(null);
   };
+
   const enviar = () => {
     if (!emEdicao || !valores) return;
     const problema = validarRegraRetencao(valores);
@@ -81,11 +87,13 @@ export function RetencaoLogsPanel() {
     setErro(null);
     salvar.mutate({ id: emEdicao.id, dados: valores });
   };
+
   const alternar = (regra: LgpdRegraRetencao, ativo: boolean) =>
     salvar.mutate({
       id: regra.id,
       dados: { dias: regra.dias, ativo, observacao: regra.observacao ?? null },
     });
+
   if (!isAdmin) {
     return (
       <Card className="rounded-2xl" data-testid="retencao-logs-sem-permissao">
@@ -99,7 +107,9 @@ export function RetencaoLogsPanel() {
       </Card>
     );
   }
+
   const ativas = (regras ?? []).filter((r) => r.ativo);
+
   return (
     <div className="space-y-4" data-testid="painel-retencao-logs">
       <Card className="rounded-2xl">
@@ -117,6 +127,7 @@ export function RetencaoLogsPanel() {
               sistema. Não há desfazer nem lixeira.
             </p>
           </div>
+
           {isLoading ? (
             <div className="flex justify-center p-8">
               <Spinner size="lg" />
@@ -192,6 +203,7 @@ export function RetencaoLogsPanel() {
           )}
         </CardContent>
       </Card>
+
       <Dialog open={!!emEdicao} onOpenChange={(v) => !v && fechar()}>
         <DialogContent data-testid="dialog-regra-retencao">
           <DialogHeader>
@@ -200,6 +212,7 @@ export function RetencaoLogsPanel() {
               Registros com {emEdicao?.coluna_data} mais antigo que o prazo são apagados na próxima limpeza do sistema.
             </DialogDescription>
           </DialogHeader>
+
           {valores && (
             <div className="space-y-4">
               <div className="space-y-2">
@@ -216,6 +229,7 @@ export function RetencaoLogsPanel() {
                   Apaga o que tiver mais de {formatarPrazo(valores.dias)}.
                 </p>
               </div>
+
               <div className="space-y-2">
                 <Label htmlFor="regra-observacao">Observação</Label>
                 <Textarea
@@ -228,6 +242,7 @@ export function RetencaoLogsPanel() {
                   }
                 />
               </div>
+
               <div className="flex items-center justify-between rounded-xl border p-3">
                 <Label htmlFor="regra-ativo" className="font-body">
                   Regra ligada
@@ -238,6 +253,7 @@ export function RetencaoLogsPanel() {
                   onCheckedChange={(v) => setValores({ ...valores, ativo: v })}
                 />
               </div>
+
               {erro && (
                 <p role="alert" className="text-sm text-destructive" data-testid="erro-regra-retencao">
                   {erro}
@@ -245,6 +261,7 @@ export function RetencaoLogsPanel() {
               )}
             </div>
           )}
+
           <DialogFooter>
             <Button variant="outline" onClick={fechar} disabled={salvar.isPending}>
               Cancelar

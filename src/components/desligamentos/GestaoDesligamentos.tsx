@@ -59,8 +59,11 @@ import {
   type DesligamentoLike,
 } from './desligamentosDerivacoes';
 import { ProximaAcaoCell } from './ProximaAcaoCell';
+
 export type GestaoVisualizacao = 'tabela' | 'cards';
+
 const HEAD_CLASS = 'text-[10px] font-display font-semibold uppercase tracking-wider text-muted-foreground';
+
 /** Pills de etapa (filtro rápido) — ordem real do fluxo. */
 const ETAPA_PILULAS: readonly { value: string; label: string }[] = [
   { value: 'todos', label: 'Todos' },
@@ -70,14 +73,17 @@ const ETAPA_PILULAS: readonly { value: string; label: string }[] = [
   { value: 'homologacao', label: 'Aprovação' },
   { value: 'finalizacao', label: 'Finalização' },
 ];
+
 const ORDENACOES: readonly { value: string; label: string }[] = [
   { value: 'recentes', label: 'Mais recentes' },
   { value: 'antigos', label: 'Mais antigos' },
   { value: 'nome', label: 'Nome (A–Z)' },
   { value: 'valor', label: 'Maior valor' },
 ];
+
 const POR_PAGINA: readonly number[] = [5, 10, 20, 50];
 const POR_PAGINA_CARDS: readonly number[] = [6, 12, 24];
+
 /** Uma etapa "casa" com a pill? `finalizacao` agrupa pagamento + finalizado. */
 function etapaCasa(etapa: string | null | undefined, alvo: string): boolean {
   if (alvo === 'todos') return true;
@@ -87,12 +93,15 @@ function etapaCasa(etapa: string | null | undefined, alvo: string): boolean {
   if (alvo === 'finalizacao') return chave === 'pagamento' || chave === 'finalizado';
   return chave === alvo;
 }
+
 function valoresUnicos(valores: (string | null | undefined)[]): string[] {
   return Array.from(new Set(valores.map((v) => (v ?? '').trim()).filter(Boolean))).sort((a, b) =>
     a.localeCompare(b, 'pt-BR')
   );
 }
+
 /* ─── Células reutilizadas pela tabela e pelos cards ──────────────────────── */
+
 function ColaboradorAvatar({ nome, className }: { nome?: string | null; className?: string }) {
   return (
     <div
@@ -105,6 +114,7 @@ function ColaboradorAvatar({ nome, className }: { nome?: string | null; classNam
     </div>
   );
 }
+
 function EtapaBadge({ etapa }: { etapa?: string | null }) {
   const chave = etapa ?? '';
   return (
@@ -119,7 +129,9 @@ function EtapaBadge({ etapa }: { etapa?: string | null }) {
     </Badge>
   );
 }
+
 /* ─── Paginação ───────────────────────────────────────────────────────── */
+
 function Paginacao({
   inicio,
   fim,
@@ -159,7 +171,9 @@ function Paginacao({
     </div>
   );
 }
+
 /* ─── Pills de etapa + alternância de visualização ────────────────────────── */
+
 function EtapaPills({
   ativo,
   contagens,
@@ -214,6 +228,7 @@ function EtapaPills({
     </div>
   );
 }
+
 /**
  * Alternância Tabela/Cards (Tabela é o padrão).
  *
@@ -241,13 +256,15 @@ function VisualizacaoToggle({
   ];
   // Estado VISUAL (só do indicador): muda na hora e dirige apenas o `transform`.
   const [visual, setVisual] = useState<GestaoVisualizacao>(value);
+
   const trocar = (v: GestaoVisualizacao) => {
     if (v === visual) return;
     // 1) URGENTE: aplica o `transform` novo agora → a transição de `transform`
-    // (GPU) já inicia neste quadro. 2) O pai adia a troca real de visão.
+    //    (GPU) já inicia neste quadro. 2) O pai adia a troca real de visão.
     setVisual(v);
     onChange(v);
   };
+
   return (
     <div className="relative grid grid-cols-2 rounded-xl border border-border/40 bg-card/50 p-1">
       {/* UM contorno único e permanente — CSS puro, só `transform` (GPU). */}
@@ -275,13 +292,17 @@ function VisualizacaoToggle({
     </div>
   );
 }
+
 /* ─── Ações da linha (compartilhadas por tabela e cards) ───────────────────── */
+
 interface AcoesLinha {
   onOpenDetalhes: (d: DesligamentoLike) => void;
   onCalcular: () => void;
   onExcluir: (id: string, e?: React.MouseEvent) => void;
 }
+
 /* ─── Tabela ──────────────────────────────────────────────────────────────── */
+
 function TabelaDesligamentos({
   itens,
   hojeMs,
@@ -300,6 +321,7 @@ function TabelaDesligamentos({
 } & AcoesLinha) {
   const idsPagina = itens.map((d) => String(d.id));
   const todosMarcados = idsPagina.length > 0 && idsPagina.every((id) => selecionados.has(id));
+
   return (
     <div className="overflow-x-auto">
       <Table>
@@ -320,7 +342,7 @@ function TabelaDesligamentos({
             <TableHead className={cn(HEAD_CLASS, 'min-w-[168px]')}>Próxima Ação</TableHead>
             <TableHead className={cn(HEAD_CLASS, 'text-right')}>Valor Líquido</TableHead>
             {/* Mantida da tabela anterior desta tela: o motivo era visível na
-lista e sair daqui seria perder informação da tela. */}
+                lista e sair daqui seria perder informação da tela. */}
             <TableHead className={HEAD_CLASS}>Motivo</TableHead>
             <TableHead className={cn(HEAD_CLASS, 'w-[72px] text-right')}>Ações</TableHead>
           </TableRow>
@@ -384,6 +406,7 @@ lista e sair daqui seria perder informação da tela. */}
     </div>
   );
 }
+
 function AcoesDropdown({ d, onOpenDetalhes, onCalcular, onExcluir }: { d: DesligamentoLike } & AcoesLinha) {
   return (
     <DropdownMenu>
@@ -417,11 +440,13 @@ function AcoesDropdown({ d, onOpenDetalhes, onCalcular, onExcluir }: { d: Deslig
     </DropdownMenu>
   );
 }
+
 /* ─── Cards (visualização alternativa) ────────────────────────────────────── */
+
 function CardsDesligamentos({ itens, hojeMs, ...acoes }: { itens: DesligamentoLike[]; hojeMs: number } & AcoesLinha) {
   return (
     /* `EntradaPresenca` libera o keyframe `hidden` do grid inteiro (ver
-entradaCards.tsx) — os cards de processo mantêm o próprio `index`. */
+       entradaCards.tsx) — os cards de processo mantêm o próprio `index`. */
     <EntradaPresenca>
       <div className="grid gap-3 p-3 sm:grid-cols-2 xl:grid-cols-3">
         {itens.map((d, indice) => {
@@ -451,10 +476,12 @@ entradaCards.tsx) — os cards de processo mantêm o próprio `index`. */
                   <AcoesDropdown d={d} {...acoes} />
                 </div>
               </div>
+
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                 <TipoBadge tipo={d.tipo ?? ''} />
                 <StatusBadge status={d.status ?? ''} />
               </div>
+
               <div className="mt-2.5 flex items-end justify-between gap-2">
                 <ProximaAcaoCell desligamento={d} hojeMs={hojeMs} />
                 <div className="shrink-0 text-right">
@@ -473,7 +500,9 @@ entradaCards.tsx) — os cards de processo mantêm o próprio `index`. */
     </EntradaPresenca>
   );
 }
+
 /* ─── Tela ─────────────────────────────────────────────────────────────────── */
+
 interface GestaoDesligamentosProps {
   desligamentos: DesligamentoLike[];
   isLoading?: boolean;
@@ -496,6 +525,7 @@ interface GestaoDesligamentosProps {
    * controle morto). Recebe os IDs selecionados. */
   onExportarSelecionados: (ids: string[]) => void;
 }
+
 export function GestaoDesligamentos({
   desligamentos,
   isLoading,
@@ -510,28 +540,33 @@ export function GestaoDesligamentos({
 }: GestaoDesligamentosProps) {
   const agora = useMemo(() => new Date(), []);
   const hojeMs = useMemo(() => new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()).getTime(), [agora]);
+
   const [busca, setBusca] = useState('');
   const [etapa, setEtapa] = useState('todos');
   const [status, setStatus] = useState('todos');
   const [tipo, setTipo] = useState('todos');
   const [departamento, setDepartamento] = useState('todos');
   const [periodo, setPeriodo] = useState('todos');
+
   const [visualizacao, setVisualizacao] = useState<GestaoVisualizacao>('tabela');
   const [ordenacao, setOrdenacao] = useState('recentes');
   const [pagina, setPagina] = useState(1);
   const [porPagina, setPorPagina] = useState(5);
   const [selecionados, setSelecionados] = useState<Set<string>>(new Set());
   const [, startTransition] = useTransition();
+
   const opcoesDepartamento = useMemo(
     () => valoresUnicos(desligamentos.map((d) => d.colaborador?.departamento)),
     [desligamentos]
   );
+
   const comReset =
     <T,>(setter: (v: T) => void) =>
     (valor: T) => {
       setter(valor);
       setPagina(1);
     };
+
   /** Base já filtrada por TUDO, menos a etapa (que vira pills + contagem). */
   const baseSemEtapa = useMemo(() => {
     const termo = busca.trim().toLowerCase();
@@ -551,6 +586,7 @@ export function GestaoDesligamentos({
     if (periodo !== 'todos') lista = recortarPorPeriodo(lista, Number(periodo), agora);
     return lista;
   }, [desligamentos, busca, status, tipo, departamento, atencaoAtiva, hojeMs, periodo, agora]);
+
   const contagens = useMemo(() => {
     const c: Record<string, number> = { todos: baseSemEtapa.length };
     ETAPA_PILULAS.forEach((p) => {
@@ -559,7 +595,9 @@ export function GestaoDesligamentos({
     });
     return c;
   }, [baseSemEtapa]);
+
   const filtrados = useMemo(() => baseSemEtapa.filter((d) => etapaCasa(d.etapa, etapa)), [baseSemEtapa, etapa]);
+
   const ordenados = useMemo(() => {
     const arr = [...filtrados];
     switch (ordenacao) {
@@ -575,16 +613,19 @@ export function GestaoDesligamentos({
         return arr.sort((a, b) => (b.data_desligamento ?? '').localeCompare(a.data_desligamento ?? ''));
     }
   }, [filtrados, ordenacao]);
+
   const totalPaginas = Math.max(1, Math.ceil(ordenados.length / porPagina));
   const paginaAtual = Math.min(pagina, totalPaginas);
   const inicioIdx = (paginaAtual - 1) * porPagina;
   const visiveis = useMemo(() => ordenados.slice(inicioIdx, inicioIdx + porPagina), [ordenados, inicioIdx, porPagina]);
+
   // Identidade de `idsFiltrados` só muda quando `ordenados` muda, então o efeito
   // não dispara a cada render (o pai guarda o valor em estado).
   const idsFiltrados = useMemo(() => ordenados.map((d) => String(d.id)), [ordenados]);
   useEffect(() => {
     onFiltradosChange?.(idsFiltrados);
   }, [idsFiltrados, onFiltradosChange]);
+
   /**
    * Chave da CASCATA de entrada da tabela: muda quando a LISTA muda de
    * identidade — página, ordenação e filtros. É o `key` do `<tbody>` (via
@@ -596,6 +637,7 @@ export function GestaoDesligamentos({
    * filtrada normalmente — só a cascata não reinicia).
    */
   const chaveCascata = `${paginaAtual}|${ordenacao}|${etapa}|${status}|${tipo}|${departamento}|${periodo}`;
+
   const toggleLinha = (id: string) => {
     setSelecionados((prev) => {
       const proximo = new Set(prev);
@@ -604,6 +646,7 @@ export function GestaoDesligamentos({
       return proximo;
     });
   };
+
   const toggleTodos = (marcar: boolean) => {
     setSelecionados((prev) => {
       const proximo = new Set(prev);
@@ -615,6 +658,7 @@ export function GestaoDesligamentos({
       return proximo;
     });
   };
+
   const limparFiltros = () => {
     setBusca('');
     setEtapa('todos');
@@ -625,6 +669,7 @@ export function GestaoDesligamentos({
     setPagina(1);
     onLimparAtencao?.();
   };
+
   const filtroAtivo =
     busca.trim() !== '' ||
     etapa !== 'todos' ||
@@ -633,6 +678,7 @@ export function GestaoDesligamentos({
     departamento !== 'todos' ||
     periodo !== 'todos' ||
     !!atencaoAtiva;
+
   const aoTrocarVisualizacao = (v: GestaoVisualizacao) => {
     startTransition(() => {
       setVisualizacao(v);
@@ -643,21 +689,24 @@ export function GestaoDesligamentos({
       setSelecionados(new Set());
     });
   };
+
   const opcoesPorPagina = visualizacao === 'tabela' ? POR_PAGINA : POR_PAGINA_CARDS;
+
   return (
     <div className="space-y-4">
       {/* ── CASCATA DA SEÇÃO ──────────────────────────────────────────────────
-`EntradaPresenca` (ui/entrada-cards.tsx) devolve o keyframe inicial que
-o `initial={false}` do `PageTransition` bloqueia; sem ela a barra de
-filtros — que já trazia `custom/variants/initial/animate` — ficava com
-animação MORTA (o elemento nascia na posição final). Não renderiza DOM:
-cabeçalho, filtros e pills seguem filhos diretos do `space-y-4`.
-HIERARQUIA (cada peça com UM único controle de entrada):
-seção cabeçalho 0 · filtros 1–4 · pills 5–10
-painel índice 7 da página (KPIs 0–4, alerta 5, gráfico 6)
-lista linhas do painel com a cascata própria do sistema
-(`CascadeTableBody`/`CascadeRow`), que toca DENTRO do
-painel já visível — uma camada, não duas no mesmo nó. */}
+          `EntradaPresenca` (ui/entrada-cards.tsx) devolve o keyframe inicial que
+          o `initial={false}` do `PageTransition` bloqueia; sem ela a barra de
+          filtros — que já trazia `custom/variants/initial/animate` — ficava com
+          animação MORTA (o elemento nascia na posição final). Não renderiza DOM:
+          cabeçalho, filtros e pills seguem filhos diretos do `space-y-4`.
+
+          HIERARQUIA (cada peça com UM único controle de entrada):
+            seção     cabeçalho 0 · filtros 1–4 · pills 5–10
+            painel    índice 7 da página (KPIs 0–4, alerta 5, gráfico 6)
+            lista     linhas do painel com a cascata própria do sistema
+                      (`CascadeTableBody`/`CascadeRow`), que toca DENTRO do
+                      painel já visível — uma camada, não duas no mesmo nó. */}
       <EntradaPresenca>
         <motion.div {...entradaCard(0)} className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-2">
@@ -671,6 +720,7 @@ painel já visível — uma camada, não duas no mesmo nó. */}
           </div>
           <VisualizacaoToggle value={visualizacao} onChange={aoTrocarVisualizacao} />
         </motion.div>
+
         <DesligamentoFilters
           indexBase={1}
           search={busca}
@@ -687,6 +737,7 @@ painel já visível — uma camada, não duas no mesmo nó. */}
           onLimpar={limparFiltros}
           filtroAtivo={filtroAtivo}
         />
+
         {atencaoAtiva && (
           <div className="flex items-center gap-2">
             <Badge variant="outline" className="gap-1.5 border-warning/30 bg-warning/10 text-warning">
@@ -702,13 +753,15 @@ painel já visível — uma camada, não duas no mesmo nó. */}
             </button>
           </div>
         )}
+
         <EtapaPills indexBase={5} ativo={etapa} contagens={contagens} onSelecionar={comReset(setEtapa)} />
       </EntradaPresenca>
+
       {/* Painel de gestão: mesmo `Card` de sempre (layout/dimensões intactos),
-agora com a entrada de referência no CONTAINER — é o 7º bloco da
-cascata da página (KPIs 0–4, alerta 5, gráfico 6, painel 7), na mesma
-sequência em que aparecem na tela. `EntradaPresenca` é o que libera o
-keyframe inicial bloqueado pelo `PageTransition`. */}
+          agora com a entrada de referência no CONTAINER — é o 7º bloco da
+          cascata da página (KPIs 0–4, alerta 5, gráfico 6, painel 7), na mesma
+          sequência em que aparecem na tela. `EntradaPresenca` é o que libera o
+          keyframe inicial bloqueado pelo `PageTransition`. */}
       <EntradaPresenca>
         <MotionCard {...entradaCard(7)} className="overflow-hidden rounded-2xl border-border/40 bg-card/60">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/30 px-4 py-3">
@@ -717,6 +770,7 @@ keyframe inicial bloqueado pelo `PageTransition`. */}
               Processos
               <span className="text-sm font-normal text-muted-foreground">({ordenados.length})</span>
             </h3>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className=" gap-2 rounded-lg border-border/40 font-body text-xs">
@@ -733,9 +787,10 @@ keyframe inicial bloqueado pelo `PageTransition`. */}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
+
           {/* Barra das linhas marcadas: a coluna de checkbox veio da reconstrução
-original sem nenhuma ação ligada a ela. A ação aqui é a exportação
-que a página já oferece — aplicada só ao recorte marcado. */}
+            original sem nenhuma ação ligada a ela. A ação aqui é a exportação
+            que a página já oferece — aplicada só ao recorte marcado. */}
           {selecionados.size > 0 && (
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/30 bg-primary/5 px-4 py-2">
               <span className="text-xs font-body text-muted-foreground">
@@ -762,6 +817,7 @@ que a página já oferece — aplicada só ao recorte marcado. */}
               </div>
             </div>
           )}
+
           {isLoading ? (
             <div className="flex justify-center py-16">
               <Spinner size="lg" />
@@ -773,11 +829,11 @@ que a página já oferece — aplicada só ao recorte marcado. */}
           ) : (
             <>
               {/* Transição discreta ao alternar Tabela/Cards — MESMA peça da
-referência (`GestaoCandidatos`): um cross-fade curto (0.15s) que
-troca a VISUALIZAÇÃO. Ela não anima as linhas: quem faz a cascata
-da lista é o `CascadeTableBody`, que continua tocando por dentro
-(o `AnimatePresence` local dele ignora o `initial={false}` deste
-contexto, exatamente como na tabela Candidatos). */}
+                referência (`GestaoCandidatos`): um cross-fade curto (0.15s) que
+                troca a VISUALIZAÇÃO. Ela não anima as linhas: quem faz a cascata
+                da lista é o `CascadeTableBody`, que continua tocando por dentro
+                (o `AnimatePresence` local dele ignora o `initial={false}` deste
+                contexto, exatamente como na tabela Candidatos). */}
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={visualizacao}
@@ -809,6 +865,7 @@ contexto, exatamente como na tabela Candidatos). */}
                   )}
                 </motion.div>
               </AnimatePresence>
+
               <Paginacao
                 inicio={inicioIdx + 1}
                 fim={Math.min(inicioIdx + porPagina, ordenados.length)}

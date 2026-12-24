@@ -24,7 +24,9 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { assistenteIAService, type ChatMessage, type AssistenteIAError } from '@/services/assistenteIAService';
 import { toast } from 'sonner';
+
 interface Message extends ChatMessage {}
+
 const SUGGESTED_QUESTIONS = [
   { icon: Calculator, text: 'Como calcular rescisão de um funcionário com 3 anos de CLT?' },
   { icon: Calendar, text: 'Quantos dias de férias um funcionário com 10 faltas tem direito?' },
@@ -33,6 +35,7 @@ const SUGGESTED_QUESTIONS = [
   { icon: HelpCircle, text: 'Como funciona o aviso prévio proporcional?' },
   { icon: Calendar, text: 'Qual o prazo para pagamento das verbas rescisórias?' },
 ];
+
 export default function AssistenteIAPage() {
   const { user } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -40,11 +43,13 @@ export default function AssistenteIAPage() {
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages]);
+
   const sendMessage = async (text: string) => {
     // P5-081: validação client-side antes de enviar
     const validation = assistenteIAService.validateMessage(text);
@@ -56,15 +61,18 @@ export default function AssistenteIAPage() {
       toast.error('Faça login para usar o assistente.');
       return;
     }
+
     const userMessage: Message = {
       id: crypto.randomUUID(),
       role: 'user',
       content: text.trim(),
       timestamp: new Date(),
     };
+
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setLoading(true);
+
     try {
       // P5-081: Usa serviço com timeout 30s, cancelamento automático,
       // retry em 401 e parse seguro de resposta
@@ -72,6 +80,7 @@ export default function AssistenteIAPage() {
         message: text.trim(),
         history: messages.slice(-10).map((m) => ({ role: m.role, content: m.content })),
       });
+
       const assistantMessage: Message = {
         id: crypto.randomUUID(),
         role: 'assistant',
@@ -83,12 +92,14 @@ export default function AssistenteIAPage() {
     } catch (err: unknown) {
       const iaErr = err as AssistenteIAError;
       if (iaErr?.code === 'CANCELLED') return; // cancelado por novo request — silencioso
+
       const icon =
         iaErr?.code === 'NETWORK' || iaErr?.code === 'TIMEOUT' ? (
           <WifiOff className="h-4 w-4" />
         ) : (
           <AlertCircle className="h-4 w-4" />
         );
+
       toast.error(iaErr?.message ?? 'Erro ao processar pergunta.', {
         icon,
         duration: 5000,
@@ -98,10 +109,12 @@ export default function AssistenteIAPage() {
       inputRef.current?.focus();
     }
   };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     sendMessage(input);
   };
+
   return (
     <>
       <PageTitle title="Assistente IA" description="Assistente inteligente do Departamento Pessoal" />
@@ -115,6 +128,7 @@ export default function AssistenteIAPage() {
           {/* Chat area */}
           <Card className="lg:col-span-3 border border-border/30 shadow-elevated rounded-2xl overflow-hidden flex flex-col">
             <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
+
             {/* Messages */}
             <ScrollArea className="flex-1 p-4" ref={scrollRef}>
               {messages.length === 0 ? (
@@ -183,6 +197,7 @@ export default function AssistenteIAPage() {
                       </motion.div>
                     ))}
                   </AnimatePresence>
+
                   {loading && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3">
                       <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow">
@@ -197,6 +212,7 @@ export default function AssistenteIAPage() {
                 </div>
               )}
             </ScrollArea>
+
             {/* Input */}
             <div className="border-t border-border/30 p-4">
               <form onSubmit={handleSubmit} className="flex gap-2">
@@ -213,13 +229,14 @@ export default function AssistenteIAPage() {
                   title="Enviar mensagem"
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="h-11 sm:h-9 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow"
+                  className="h-9 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </Button>
               </form>
             </div>
           </Card>
+
           {/* Sidebar - Suggestions */}
           <div className="hidden lg:flex flex-col gap-4">
             <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
@@ -243,6 +260,7 @@ export default function AssistenteIAPage() {
                 ))}
               </CardContent>
             </Card>
+
             {messages.length > 0 && (
               <Button
                 variant="outline"

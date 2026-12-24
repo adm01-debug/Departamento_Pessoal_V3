@@ -19,11 +19,14 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import { FileUploadField } from './FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
+
 const BUCKET = 'documentos';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { FileTypeIcon } from './FileTypeIcon';
 import { dataLocalDoEvento } from '../historico/eventDate';
+
 const MotionCard = motion.create(Card);
+
 const TIPOS = [
   'Contrato de Trabalho',
   'Aditivo Contratual',
@@ -35,6 +38,7 @@ const TIPOS = [
   'Treinamento',
   'Outros',
 ];
+
 /** Painel compacto de "Gestão de Documentos Digitais" — mesmos dados/mutations
  * de ColaboradorDocuments (useDocumentos, mesma query key), reconstruído em
  * layout denso pra ficar logo abaixo de "Documentos Pessoais" na coluna
@@ -53,6 +57,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
   const idCampo3 = useId();
   const idCampo5 = useId();
   const idCampo4 = useId();
+
   const { documentos, isLoading, criarDocumento, excluirDocumento } = useDocumentos(colaboradorId);
   const { empresaAtualId } = useEmpresas();
   // Meia-noite local: comparar com `new Date()` (agora) marcava como vencido
@@ -63,10 +68,12 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
   const [form, setForm] = useState({ nome: '', tipo: 'Outros', observacoes: '', data_validade: '', url: '' });
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+
   const resetForm = () => {
     setFile(null);
     setForm({ nome: '', tipo: 'Outros', observacoes: '', data_validade: '', url: '' });
   };
+
   const handleSubmit = async () => {
     if (!form.nome) {
       toast.error('Nome do documento é obrigatório');
@@ -76,6 +83,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
       toast.error('Empresa não identificada.');
       return;
     }
+
     let enviado: Awaited<ReturnType<typeof uploadDocumentFile>> | null = null;
     try {
       if (file) {
@@ -88,6 +96,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
         });
         setUploading(false);
       }
+
       await criarDocumento.mutateAsync({
         ...form,
         data_validade: form.data_validade.trim() === '' ? null : form.data_validade,
@@ -119,6 +128,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
       toast.error(safeErrorMessage(e, 'Erro ao salvar documento.'));
     }
   };
+
   const handleAbrir = async (doc: { storage_path?: string | null; url: string | null }) => {
     try {
       const url = await resolveDocumentUrl({ storage_path: doc.storage_path, url: doc.url }, BUCKET);
@@ -131,6 +141,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
       toast.error(safeErrorMessage(e, 'Não foi possível abrir o arquivo.'));
     }
   };
+
   const handleExcluir = async (doc: { id: string; storage_path?: string | null }) => {
     try {
       // Arquivo primeiro: Storage recusou, a linha fica — melhor documento
@@ -141,6 +152,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
       toast.error(safeErrorMessage(e, 'Erro ao excluir documento.'));
     }
   };
+
   return (
     <MotionCard
       custom={1}
@@ -165,6 +177,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
             Novo documento
           </Button>
         </div>
+
         <AnimatedCascadeDialog
           open={open}
           onOpenChange={setOpen}
@@ -236,6 +249,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
             </div>,
           ]}
         />
+
         {isLoading ? (
           <div className="flex justify-center py-4">
             <Spinner />

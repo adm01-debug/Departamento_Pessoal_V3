@@ -35,6 +35,7 @@ import {
   Inbox,
 } from 'lucide-react';
 import { formatDateTime } from '@/utils/format';
+
 const categoriaLabels: Record<ThreadCategoria, string> = {
   folha: 'Folha',
   esocial: 'eSocial',
@@ -62,6 +63,7 @@ const statusLabels: Record<ThreadStatus, string> = {
   resolvido: 'Resolvido',
   arquivado: 'Arquivado',
 };
+
 export default function CanalContabilidadePage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -72,6 +74,7 @@ export default function CanalContabilidadePage() {
   const idCampo7 = useId();
   const idCampo8 = useId();
   const idCampo9 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [activeThread, setActiveThread] = useState<string | null>(null);
@@ -88,6 +91,7 @@ export default function CanalContabilidadePage() {
     mensagemInicial: '',
   });
   const [contatoForm, setContatoForm] = useState({ nome: '', email: '', telefone: '', escritorio: '' });
+
   const { data: threads = [], isLoading: loadingThreads } = useQuery({
     queryKey: ['contab-threads', empresaAtual?.id, filtroStatus],
     queryFn: () =>
@@ -105,6 +109,7 @@ export default function CanalContabilidadePage() {
     enabled: !!activeThread,
     refetchInterval: 15000,
   });
+
   const criarThread = useMutation({
     mutationFn: () =>
       canalContabilidadeService.criarThread(empresaAtual!.id, {
@@ -119,6 +124,7 @@ export default function CanalContabilidadePage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar solicitação.')),
   });
+
   const criarContato = useMutation({
     mutationFn: () => canalContabilidadeService.criarContato(empresaAtual!.id, contatoForm),
     onSuccess: () => {
@@ -129,6 +135,7 @@ export default function CanalContabilidadePage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar solicitação.')),
   });
+
   const enviarMsg = useMutation({
     mutationFn: async () => {
       let anexos: Json[] = [];
@@ -146,6 +153,7 @@ export default function CanalContabilidadePage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar solicitação.')),
   });
+
   const mudarStatus = useMutation({
     mutationFn: (s: ThreadStatus) => canalContabilidadeService.atualizarStatus(empresaAtual!.id, activeThread!, s),
     onSuccess: () => {
@@ -153,12 +161,15 @@ export default function CanalContabilidadePage() {
       toast.success('Status atualizado');
     },
   });
+
   const abrirAnexo = async (path: string) => {
     const url = await canalContabilidadeService.getAnexoUrl(path);
     if (url) window.open(safeHref(url), '_blank', 'noopener');
     else toast.error('Não foi possível abrir anexo');
   };
+
   const threadAtiva = threads.find((t) => t.id === activeThread);
+
   return (
     <>
       <PageTitle title="Canal Contabilidade" description="Comunicação direta com contabilidade externa" />
@@ -177,6 +188,7 @@ export default function CanalContabilidadePage() {
               Contatos ({contatos.length})
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="mensagens" className="mt-4">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 h-[calc(100vh-260px)]">
               {/* Lista de threads */}
@@ -331,6 +343,7 @@ export default function CanalContabilidadePage() {
                   )}
                 </CardContent>
               </Card>
+
               {/* Thread ativa */}
               <Card className="lg:col-span-2 flex flex-col">
                 {!activeThread ? (
@@ -426,6 +439,7 @@ export default function CanalContabilidadePage() {
               </Card>
             </div>
           </TabsContent>
+
           <TabsContent value="contatos" className="mt-4">
             <div className="flex justify-end mb-3">
               <Dialog open={newContatoOpen} onOpenChange={setNewContatoOpen}>

@@ -16,6 +16,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Ferias } from '@/types/entities';
+
 interface FeriasActionsProps {
   solicitacao: Ferias;
   onAprovarGestor: (id: string) => void;
@@ -24,6 +25,7 @@ interface FeriasActionsProps {
   onRejeitar: (id: string) => void;
   onCancelar: (id: string) => void;
 }
+
 export function FeriasActions(props: FeriasActionsProps) {
   const { solicitacao } = props;
   const [assinarOpen, setAssinarOpen] = useState(false);
@@ -33,7 +35,9 @@ export function FeriasActions(props: FeriasActionsProps) {
   // Espelha a RLS de `recibos_ferias`: só admin ou RH da empresa grava recibo.
   const { isAdmin, hasRole } = useAuth();
   const podeGerirRH = isAdmin || hasRole('rh');
+
   if (solicitacao.cancelado || solicitacao.status === 'rejeitada') return null;
+
   // Baixa o PDF e persiste o recibo em recibos_ferias (a tabela era órfã:
   // o recibo existia só no PDF client-side — §6.2).
   const baixarRecibo = async () => {
@@ -55,6 +59,7 @@ export function FeriasActions(props: FeriasActionsProps) {
     );
     if (error) toast.error(safeErrorMessage(error, 'Recibo baixado, mas não foi gravado no servidor.'));
   };
+
   const podeAprovarGestor = !solicitacao.aprovado_gestor;
   const podeAssinarRH = solicitacao.aprovado_gestor && !solicitacao.aprovado_rh;
   const podeEnviarContab = solicitacao.aprovado_rh && !solicitacao.enviado_contabilidade;
@@ -69,6 +74,7 @@ export function FeriasActions(props: FeriasActionsProps) {
   // O botão some quando já foi solicitado ou a férias saiu para a contabilidade;
   // nos demais bloqueios ele aparece desabilitado com o motivo no tooltip.
   const podeSolicitar13 = elegivel13.motivo !== 'ja_solicitado' && elegivel13.motivo !== 'enviado_contabilidade';
+
   return (
     <TooltipProvider>
       <div className="flex gap-0.5">
@@ -90,6 +96,7 @@ export function FeriasActions(props: FeriasActionsProps) {
             </TooltipContent>
           </Tooltip>
         )}
+
         {podeAssinarRH && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -108,6 +115,7 @@ export function FeriasActions(props: FeriasActionsProps) {
             </TooltipContent>
           </Tooltip>
         )}
+
         {podeEnviarContab && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -126,6 +134,7 @@ export function FeriasActions(props: FeriasActionsProps) {
             </TooltipContent>
           </Tooltip>
         )}
+
         {podeRejeitar && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -144,6 +153,7 @@ export function FeriasActions(props: FeriasActionsProps) {
             </TooltipContent>
           </Tooltip>
         )}
+
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -160,6 +170,7 @@ export function FeriasActions(props: FeriasActionsProps) {
             <p className="text-xs">Baixar Recibo</p>
           </TooltipContent>
         </Tooltip>
+
         {temAvisoAssinado && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -178,6 +189,7 @@ export function FeriasActions(props: FeriasActionsProps) {
             </TooltipContent>
           </Tooltip>
         )}
+
         {podeSolicitar13 && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -197,6 +209,7 @@ export function FeriasActions(props: FeriasActionsProps) {
             </TooltipContent>
           </Tooltip>
         )}
+
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -214,6 +227,7 @@ export function FeriasActions(props: FeriasActionsProps) {
           </TooltipContent>
         </Tooltip>
       </div>
+
       <AssinarAvisoDialog open={assinarOpen} onOpenChange={setAssinarOpen} solicitacao={solicitacao} />
     </TooltipProvider>
   );

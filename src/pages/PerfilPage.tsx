@@ -44,12 +44,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+
 export default function PerfilPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { user, session, isAdmin } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
   // Estado real do MFA (mesma consulta de MFASetup): fator TOTP verificado = habilitado.
   const { data: mfaFactors, isLoading: mfaLoading } = useQuery({
     queryKey: ['mfa-factors', user?.id],
@@ -61,6 +63,7 @@ export default function PerfilPage() {
     },
   });
   const mfaHabilitado = !!mfaFactors?.totp?.some((f) => f.status === 'verified');
+
   const { data: profile, isLoading } = useQuery({
     queryKey: ['meu-perfil', user?.id],
     enabled: !!user?.id,
@@ -70,11 +73,13 @@ export default function PerfilPage() {
       return data;
     },
   });
+
   // `avatars` e cofre privado: o que fica gravado em profiles.avatar_url e o
   // PATH ({user_id}/avatar.ext), nunca URL publica. Ver migration
   // 20261203200000_storage_higiene_buckets.
   const pathAvatar = profile?.avatar_url?.startsWith('http') ? undefined : profile?.avatar_url || undefined;
   const { data: urlAvatar } = useSignedUrl(pathAvatar ? 'avatars' : null, pathAvatar);
+
   const [nome, setNome] = useState('');
   const [telefone, setTelefone] = useState('');
   const [cargo, setCargo] = useState('');
@@ -88,6 +93,7 @@ export default function PerfilPage() {
   const [confirmarSenha, setConfirmarSenha] = useState('');
   const [alterandoSenha, setAlterandoSenha] = useState(false);
   const ultimoAcesso = session?.user?.last_sign_in_at;
+
   useEffect(() => {
     async function checkPush() {
       const supported = await pushNotificationService.isSupported();
@@ -100,6 +106,7 @@ export default function PerfilPage() {
     }
     checkPush();
   }, []);
+
   const handleTogglePush = async () => {
     if (!user) return;
     try {
@@ -116,6 +123,7 @@ export default function PerfilPage() {
       toast.error(safeErrorMessage(e, 'Erro ao atualizar perfil.'));
     }
   };
+
   useEffect(() => {
     let cancelled = false;
     queueMicrotask(() => {
@@ -133,6 +141,7 @@ export default function PerfilPage() {
       cancelled = true;
     };
   }, [profile, user?.name]);
+
   const handleSave = async () => {
     if (!user) return;
     setSaving(true);
@@ -154,6 +163,7 @@ export default function PerfilPage() {
       setSaving(false);
     }
   };
+
   const handleAlterarSenha = async () => {
     if (novaSenha !== confirmarSenha) {
       toast.error('As senhas não coincidem.');
@@ -173,9 +183,11 @@ export default function PerfilPage() {
       setAlterandoSenha(false);
     }
   };
+
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !user || !profile) return;
+
     try {
       await validateUploadFile(file, { maxSizeMB: 2 });
     } catch (err: unknown) {
@@ -187,17 +199,20 @@ export default function PerfilPage() {
       toast.error('Avatar deve ser JPG, PNG ou WebP');
       return;
     }
+
     setUploadingAvatar(true);
     try {
       const ext = file.name.split('.').pop();
       const path = `${user.id}/avatar.${ext}`;
       const { error: uploadError } = await supabase.storage.from('avatars').upload(path, file, { upsert: true });
       if (uploadError) throw uploadError;
+
       const { error: updateError } = await supabase
         .from('profiles')
         .update(validateTablePayload('profiles', { avatar_url: path }, 'PerfilPage:profiles'))
         .eq('id', profile.id);
       if (updateError) throw updateError;
+
       queryClient.invalidateQueries({ queryKey: ['meu-perfil'] });
       toast.success('Avatar atualizado!');
     } catch (e: unknown) {
@@ -206,7 +221,9 @@ export default function PerfilPage() {
       setUploadingAvatar(false);
     }
   };
+
   const initials = (nome || user?.email || 'U').charAt(0).toUpperCase();
+
   return (
     <>
       <PageTitle title="Meu Perfil" description="Configurações do perfil do usuário" />
@@ -253,6 +270,7 @@ export default function PerfilPage() {
                   </Button>
                 )}
               </div>
+
               <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border/10">
                 <div className="flex items-center gap-3">
                   <Monitor className="h-6 w-6 text-info" />
@@ -269,6 +287,7 @@ export default function PerfilPage() {
               </div>
             </CardContent>
           </Card>
+
           <Card className="border border-border/30 rounded-2xl shadow-elevated">
             <CardHeader>
               <CardTitle className="font-display flex items-center gap-2">
@@ -313,6 +332,7 @@ export default function PerfilPage() {
                   </p>
                 </div>
               </div>
+
               {/* Form fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -379,6 +399,7 @@ export default function PerfilPage() {
                   />
                 </div>
               </div>
+
               <Button
                 onClick={handleSave}
                 disabled={saving}
@@ -421,6 +442,7 @@ export default function PerfilPage() {
                   </Button>
                 )}
               </div>
+
               <div className="flex items-center justify-between p-4 rounded-xl bg-muted/20 border border-border/10">
                 <div className="flex items-center gap-3">
                   <History className="h-6 w-6 text-info" />
@@ -442,6 +464,7 @@ export default function PerfilPage() {
                   </Button>
                 )}
               </div>
+
               <Button
                 variant="outline"
                 className="w-full rounded-xl border-dashed"

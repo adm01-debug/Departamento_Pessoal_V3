@@ -9,6 +9,7 @@ import { LIMITE_DIAS_CONTRATO, TIPO_CONTRATO_LABELS, type TipoContrato } from '@
 import { ProrrogarContratoDialog } from '@/components/contratos/ProrrogarContratoDialog';
 import type { ContratoVencendoRow } from '@/hooks/useContratosVencendo';
 import { parseDateLocalISO } from '@/utils/dateLocal';
+
 const SEV_BADGE: Record<
   SeveridadeContrato,
   { label: string; variant: 'destructive' | 'secondary' | 'outline' | 'default' }
@@ -18,15 +19,18 @@ const SEV_BADGE: Record<
   atencao: { label: 'Atenção', variant: 'secondary' },
   ok: { label: 'Em dia', variant: 'outline' },
 };
+
 function fmtDias(d: number): string {
   if (d < 0) return `Vencido há ${Math.abs(d)} dia(s)`;
   if (d === 0) return 'Vence hoje';
   if (d === 1) return 'Vence amanhã';
   return `Vence em ${d} dias`;
 }
+
 export function ContratosVencendoPanel() {
   const { contratos, resumo, isLoading, isError, refetch, gerarLink, prorrogar } = useContratosVencendo();
   const [prorrogando, setProrrogando] = useState<ContratoVencendoRow | null>(null);
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-start justify-between gap-4">
@@ -44,6 +48,7 @@ export function ContratosVencendoPanel() {
           Atualizar
         </Button>
       </CardHeader>
+
       <CardContent className="space-y-4">
         {/* KPIs de resumo */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -67,6 +72,7 @@ export function ContratosVencendoPanel() {
           />
           <ResumoCard label="Em dia" value={resumo.ok} tone="muted" icon={<CheckCircle2 className="h-4 w-4" />} />
         </div>
+
         {isLoading ? (
           <div className="space-y-2">
             <Skeleton className="h-14 w-full" />
@@ -142,6 +148,7 @@ export function ContratosVencendoPanel() {
             })}
           </ul>
         )}
+
         <ProrrogarContratoDialog
           key={prorrogando?.id ?? 'sem-contrato'}
           contrato={prorrogando}
@@ -156,6 +163,7 @@ export function ContratosVencendoPanel() {
     </Card>
   );
 }
+
 function ResumoCard({
   label,
   value,

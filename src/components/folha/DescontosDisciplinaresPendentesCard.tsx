@@ -19,11 +19,13 @@ import {
   type HoleriteDaCompetencia,
   type PendenciaDescontoRow,
 } from './descontosDisciplinares';
+
 interface Props {
   empresaId?: string | null;
   /** Competência no formato 'YYYY-MM', a mesma do filtro da tela. */
   competencia: string;
 }
+
 /**
  * DESCONTO DISCIPLINAR PENDENTE → HOLERITE.
  *
@@ -43,6 +45,7 @@ interface Props {
 export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: Props) {
   const qc = useQueryClient();
   const { user } = useAuth();
+
   const { data: userRoles = [] } = useQuery({
     queryKey: ['user-roles-current', user?.id],
     queryFn: async () => {
@@ -53,6 +56,7 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
     enabled: !!user?.id,
   });
   const podeAplicar = (userRoles as string[]).some((r) => r === 'admin' || r === 'rh');
+
   const pendenciasQuery = useQuery({
     queryKey: ['medidas-desconto-pendente', empresaId],
     queryFn: async () => {
@@ -69,6 +73,7 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
     enabled: !!empresaId,
     retry: false,
   });
+
   const holeritesQuery = useQuery({
     queryKey: ['holerites-mensais-competencia', empresaId, competencia],
     queryFn: async () => {
@@ -85,11 +90,13 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
     enabled: !!empresaId,
     retry: false,
   });
+
   const pendencias = useMemo(
     () => consolidarPendencias(pendenciasQuery.data ?? [], holeritesQuery.data ?? [], competencia, podeAplicar),
     [pendenciasQuery.data, holeritesQuery.data, competencia, podeAplicar]
   );
   const resumo = useMemo(() => resumirPendencias(pendencias), [pendencias]);
+
   const aplicar = useMutation({
     mutationFn: async (vars: { holeriteId: string; colaboradorId: string }) => {
       const { data, error } = await supabase.rpc('consumir_pendencias_medida_no_holerite', {
@@ -108,9 +115,12 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao lançar o desconto disciplinar no holerite.')),
   });
+
   const erro = pendenciasQuery.error ?? holeritesQuery.error;
   const carregando = pendenciasQuery.isLoading || holeritesQuery.isLoading;
+
   if (!empresaId) return null;
+
   return (
     <Card className="border border-border/30 rounded-2xl" data-testid="descontos-disciplinares-card">
       <CardHeader className="pb-3">
@@ -121,17 +131,20 @@ export function DescontosDisciplinaresPendentesCard({ empresaId, competencia }: 
       </CardHeader>
       <CardContent className="space-y-3">
         {carregando && <Spinner />}
+
         {!carregando && erro && (
           <p className="text-xs text-destructive" data-testid="descontos-disciplinares-erro">
             {safeErrorMessage(erro, 'Falha ao ler a fila de descontos disciplinares.')} Isto NÃO significa que não haja
             desconto pendente.
           </p>
         )}
+
         {!carregando && !erro && resumo.total === 0 && (
           <p className="text-xs text-muted-foreground">
             Nenhum desconto disciplinar na fila para {competencia} ou competências anteriores.
           </p>
         )}
+
         {!carregando && !erro && resumo.total > 0 && (
           <>
             <p className="text-xs text-muted-foreground">

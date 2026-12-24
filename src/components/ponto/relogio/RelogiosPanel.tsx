@@ -39,35 +39,43 @@ import type { ColetorPonto, LoteColetor } from '@/services/relogio/coletoresServ
 import { statusColetor, type StatusColetor } from './statusColetor';
 import { VinculosRelogioTab } from './VinculosRelogioTab';
 import { JustificativasRelogioTab } from './JustificativasRelogioTab';
+
 /** Contexto que toda aba do painel recebe. */
 export interface AbaRelogioProps {
   empresaId: string;
   isAdmin: boolean;
 }
+
 export interface AbaRelogio {
   id: string;
   label: string;
   render: (props: AbaRelogioProps) => ReactNode;
 }
+
 const MAX_CAMPO = 60;
+
 const STATUS_VISUAL: Record<StatusColetor, { label: string; className: string }> = {
   online: { label: 'Online', className: 'bg-success/10 text-success border-success/30' },
   atrasado: { label: 'Atrasado', className: 'bg-warning/10 text-warning border-warning/30' },
   nunca: { label: 'Nunca conectou', className: 'bg-muted text-muted-foreground' },
   revogado: { label: 'Revogado', className: 'bg-destructive/10 text-destructive border-destructive/30' },
 };
+
 function dataHora(iso: string | null): string {
   return iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
 }
+
 /** `YYYY-MM-DD` → `DD/MM/YYYY` sem passar por Date (evita deslocar o dia pelo fuso). */
 function dataCurta(d: string | null): string {
   if (!d) return '—';
   const [a, m, dia] = d.split('-');
   return `${dia}/${m}/${a}`;
 }
+
 function mensagemErro(e: unknown): string {
   return e instanceof Error ? e.message : (e as { message?: string } | null)?.message || 'Erro inesperado';
 }
+
 function EstadoCarregando() {
   return (
     <div className="space-y-2" data-testid="relogio-carregando">
@@ -77,6 +85,7 @@ function EstadoCarregando() {
     </div>
   );
 }
+
 function EstadoErro({ erro, onTentar }: { erro: unknown; onTentar: () => void }) {
   return (
     <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm" role="alert">
@@ -87,6 +96,7 @@ function EstadoErro({ erro, onTentar }: { erro: unknown; onTentar: () => void })
     </div>
   );
 }
+
 function TokenGeradoDialog({ token, onClose }: { token: string | null; onClose: () => void }) {
   const copiar = async () => {
     if (!token) return;
@@ -122,6 +132,7 @@ function TokenGeradoDialog({ token, onClose }: { token: string | null; onClose: 
     </Dialog>
   );
 }
+
 function NovoColetorDialog({
   open,
   onOpenChange,
@@ -137,6 +148,7 @@ function NovoColetorDialog({
   const [nome, setNome] = useState('');
   const gerar = useGerarTokenColetor(empresaId);
   const valido = unidade.trim() !== '' && nome.trim() !== '';
+
   const enviar = (e: FormEvent) => {
     e.preventDefault();
     if (!valido) return;
@@ -153,6 +165,7 @@ function NovoColetorDialog({
       }
     );
   };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
@@ -197,7 +210,9 @@ function NovoColetorDialog({
     </Dialog>
   );
 }
+
 type Confirmacao = { tipo: 'rotacionar' | 'revogar'; coletor: ColetorPonto } | null;
+
 function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
   const { data, isLoading, isError, error, refetch } = useColetoresPonto(empresaId);
   const gerar = useGerarTokenColetor(empresaId);
@@ -205,6 +220,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
   const [novoAberto, setNovoAberto] = useState(false);
   const [token, setToken] = useState<string | null>(null);
   const [confirmacao, setConfirmacao] = useState<Confirmacao>(null);
+
   const confirmar = () => {
     if (!confirmacao) return;
     const { tipo, coletor } = confirmacao;
@@ -224,6 +240,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
       });
     }
   };
+
   let corpo: ReactNode;
   if (isLoading) corpo = <EstadoCarregando />;
   else if (isError) corpo = <EstadoErro erro={error} onTentar={() => void refetch()} />;
@@ -293,6 +310,7 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
         </TableBody>
       </Table>
     );
+
   return (
     <div className="space-y-3">
       {isAdmin && (
@@ -331,12 +349,14 @@ function AbaColetores({ empresaId, isAdmin }: AbaRelogioProps) {
     </div>
   );
 }
+
 const STATUS_LOTE: Record<string, { label: string; className: string }> = {
   recebido: { label: 'Recebido', className: 'bg-muted text-muted-foreground' },
   processado: { label: 'Processado', className: 'bg-success/10 text-success border-success/30' },
   parcial: { label: 'Parcial', className: 'bg-warning/10 text-warning border-warning/30' },
   erro: { label: 'Erro', className: 'bg-destructive/10 text-destructive border-destructive/30' },
 };
+
 function AbaEnvios({ empresaId }: AbaRelogioProps) {
   const { data, isLoading, isError, error, refetch } = useLotesColetores(empresaId);
   if (isLoading) return <EstadoCarregando />;
@@ -389,6 +409,7 @@ function AbaEnvios({ empresaId }: AbaRelogioProps) {
     </Table>
   );
 }
+
 /** Abas do painel. Para acrescentar uma aba, inclua um item aqui. */
 const ABAS_RELOGIO: AbaRelogio[] = [
   { id: 'coletores', label: 'Coletores', render: (p) => <AbaColetores {...p} /> },
@@ -400,6 +421,7 @@ const ABAS_RELOGIO: AbaRelogio[] = [
     render: ({ empresaId }) => <JustificativasRelogioTab empresaId={empresaId} />,
   },
 ];
+
 export function RelogiosPanel({
   empresaId,
   abas = ABAS_RELOGIO,

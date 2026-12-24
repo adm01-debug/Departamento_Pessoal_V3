@@ -27,6 +27,7 @@ import type { AfastamentoCrudItem } from '@/types/afastamentos';
 import { format } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { rotuloCompactoTipoAfastamento } from '@/constants/tiposAfastamento';
+
 const statusColors: Record<string, string> = {
   ativo: 'bg-blue-100 text-blue-700 border-blue-200',
   aprovado: 'bg-green-100 text-green-700 border-green-200',
@@ -34,10 +35,13 @@ const statusColors: Record<string, string> = {
   pendente: 'bg-orange-100 text-orange-700 border-orange-200',
   rejeitado: 'bg-red-100 text-red-700 border-red-200',
 };
+
 type AfastamentoItem = AfastamentoCrudItem & { documentos_count?: number | null };
+
 /** Espelha o trigger tr_impedir_alteracao_afastamento_encerrado: encerrado/cancelado/aprovado é imutável. */
 const podeProrrogar = (af: AfastamentoItem): boolean =>
   af.status !== 'encerrado' && af.status !== 'cancelado' && !af.aprovado_em;
+
 interface AfastamentoTableProps {
   data: AfastamentoItem[];
   onEdit: (afastamento: AfastamentoItem) => void;
@@ -45,17 +49,21 @@ interface AfastamentoTableProps {
   onDocuments: (afastamento: AfastamentoItem) => void;
   onTimeline: (afastamento: AfastamentoItem) => void;
 }
+
 export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onTimeline }: AfastamentoTableProps) {
   const { excluir } = useAfastamentos();
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
   const handleExcluir = async (id: string) => {
     await excluir(id);
   };
+
   const copyToClipboard = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   };
+
   return (
     <div className="rounded-xl border border-border/50 overflow-hidden bg-card">
       <Table>

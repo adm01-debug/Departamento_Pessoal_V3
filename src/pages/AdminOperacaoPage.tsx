@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { UnifiedAuditSection } from '@/components/admin/UnifiedAuditSection';
 import { BackupHealthSection } from '@/components/admin/BackupHealthSection';
+
 interface DlqRow {
   tipo_tarefa: string;
   total_dlq: number;
@@ -60,6 +61,7 @@ interface AlertRow {
   created_at: string;
   age_minutes: number;
 }
+
 function SectionCard({
   title,
   icon: Icon,
@@ -84,9 +86,11 @@ function SectionCard({
     </Card>
   );
 }
+
 function EmptyState({ msg }: { msg: string }) {
   return <p className="text-sm text-muted-foreground py-6 text-center">{msg}</p>;
 }
+
 export default function AdminOperacaoPage() {
   const dlq = useQuery({
     queryKey: ['admin-op', 'dlq'],
@@ -97,6 +101,7 @@ export default function AdminOperacaoPage() {
     },
     staleTime: 60_000,
   });
+
   const conflitos = useQuery({
     queryKey: ['admin-op', 'folha-conflicts'],
     queryFn: async () => {
@@ -106,6 +111,7 @@ export default function AdminOperacaoPage() {
     },
     staleTime: 60_000,
   });
+
   const telemetry = useQuery({
     queryKey: ['admin-op', 'query-telemetry'],
     queryFn: async () => {
@@ -115,6 +121,7 @@ export default function AdminOperacaoPage() {
     },
     staleTime: 60_000,
   });
+
   const idem = useQuery({
     queryKey: ['admin-op', 'idempotency-health'],
     queryFn: async () => {
@@ -124,6 +131,7 @@ export default function AdminOperacaoPage() {
     },
     staleTime: 60_000,
   });
+
   const cron = useQuery({
     queryKey: ['admin-op', 'cron-health'],
     queryFn: async () => {
@@ -133,6 +141,7 @@ export default function AdminOperacaoPage() {
     },
     staleTime: 60_000,
   });
+
   const alerts = useQuery({
     queryKey: ['admin-op', 'security-alerts'],
     queryFn: async () => {
@@ -143,6 +152,7 @@ export default function AdminOperacaoPage() {
     staleTime: 30_000,
     refetchInterval: 60_000,
   });
+
   const qc = useQueryClient();
   const resolveAlert = useMutation({
     mutationFn: async (id: string) => {
@@ -155,6 +165,7 @@ export default function AdminOperacaoPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao resolver alerta.')),
   });
+
   const refetchAll = () => {
     dlq.refetch();
     conflitos.refetch();
@@ -165,10 +176,12 @@ export default function AdminOperacaoPage() {
     qc.invalidateQueries({ queryKey: ['admin-op', 'backup-runs'] });
     qc.invalidateQueries({ queryKey: ['admin-op', 'backup-stale'] });
   };
+
   const totalDlq = dlq.data?.reduce((s, r) => s + Number(r.total_dlq || 0), 0) ?? 0;
   const totalConflitos = conflitos.data?.reduce((s, r) => s + Number(r.conflitos || 0), 0) ?? 0;
   const idemFailingHigh = idem.data?.filter((r) => Number(r.failure_rate_pct) > 5).length ?? 0;
   const criticalAlerts = alerts.data?.filter((a) => a.severity === 'critical' || a.severity === 'high').length ?? 0;
+
   return (
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
@@ -180,6 +193,7 @@ export default function AdminOperacaoPage() {
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
       </div>
+
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
@@ -218,9 +232,10 @@ export default function AdminOperacaoPage() {
           </CardContent>
         </Card>
       </div>
+
       {/* DLQ — Etapa 096 do QA: a fila está vazia porque nada a alimenta nem a
-consome. Antes o painel dizia "Fila saudável", o que dava ao operador a
-falsa impressão de que não havia processamento travado. */}
+          consome. Antes o painel dizia "Fila saudável", o que dava ao operador a
+          falsa impressão de que não havia processamento travado. */}
       <SectionCard
         title="Dead-Letter Queue (fila_processamento)"
         icon={ShieldAlert}
@@ -254,6 +269,7 @@ falsa impressão de que não havia processamento travado. */}
           </div>
         )}
       </SectionCard>
+
       {/* Conflitos de folha */}
       <SectionCard title="Conflitos de Concorrência (folha_pagamento)" icon={GitBranch} badge="últimos 7 dias">
         {conflitos.isLoading ? (
@@ -279,6 +295,7 @@ falsa impressão de que não havia processamento travado. */}
           </div>
         )}
       </SectionCard>
+
       {/* Query Telemetry */}
       <SectionCard title="Top 10 Queries Mais Lentas" icon={Activity} badge="pg_stat_statements">
         {telemetry.isLoading ? (
@@ -307,6 +324,7 @@ falsa impressão de que não havia processamento travado. */}
           </div>
         )}
       </SectionCard>
+
       {/* Idempotency Health */}
       <SectionCard title="Saúde de Idempotência (24h)" icon={AlertTriangle}>
         {idem.isLoading ? (
@@ -334,6 +352,7 @@ falsa impressão de que não havia processamento travado. */}
           </div>
         )}
       </SectionCard>
+
       {/* Cron Jobs Health */}
       <SectionCard title="Cron Jobs — Rotinas Automáticas" icon={Clock} badge={`${cron.data?.length ?? 0} jobs`}>
         {cron.isLoading ? (
@@ -381,6 +400,7 @@ falsa impressão de que não havia processamento travado. */}
           </div>
         )}
       </SectionCard>
+
       {/* Security Alerts */}
       <SectionCard
         title="Alertas de Segurança Ativos"
@@ -445,10 +465,13 @@ falsa impressão de que não havia processamento travado. */}
           </div>
         )}
       </SectionCard>
+
       <BackupHealthSection />
+
       <UnifiedAuditSection />
     </div>
   );
 }
+
 // UnifiedAuditSection foi extraído para src/components/admin/UnifiedAuditSection.tsx
 // para viabilizar testes de integração isolados.

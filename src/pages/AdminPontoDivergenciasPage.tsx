@@ -22,7 +22,9 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { formatDateTime } from '@/utils/format';
 import { usePiiMask } from '@/hooks/usePiiMask';
+
 type TipoDiv = 'ok' | 'sem_colaborador' | 'sem_batida' | 'duplicado';
+
 interface Divergencia {
   id: string;
   importacao_id: string;
@@ -37,17 +39,20 @@ interface Divergencia {
   observacao: string | null;
   created_at: string;
 }
+
 interface ColaboradorMin {
   id: string;
   nome: string;
   matricula: string | null;
 }
+
 const TIPO_LABEL: Record<TipoDiv, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
   ok: { label: 'OK', variant: 'default' },
   sem_colaborador: { label: 'Sem colaborador', variant: 'destructive' },
   sem_batida: { label: 'Sem batida', variant: 'secondary' },
   duplicado: { label: 'Duplicado', variant: 'outline' },
 };
+
 export default function AdminPontoDivergenciasPage() {
   const pii = usePiiMask();
   const { empresaAtual } = useEmpresas();
@@ -60,7 +65,9 @@ export default function AdminPontoDivergenciasPage() {
   const [dialogAssociar, setDialogAssociar] = useState<Divergencia | null>(null);
   const [motivoIgnorar, setMotivoIgnorar] = useState('');
   const [colabParaAssociar, setColabParaAssociar] = useState('');
+
   const empresaId = empresaAtual?.id;
+
   const {
     data: divergencias = [],
     isLoading,
@@ -84,6 +91,7 @@ export default function AdminPontoDivergenciasPage() {
     },
     staleTime: 30_000,
   });
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-min', empresaId],
     enabled: !!empresaId,
@@ -100,6 +108,7 @@ export default function AdminPontoDivergenciasPage() {
     },
     staleTime: 5 * 60_000,
   });
+
   // Realtime: refetch em INSERT/UPDATE/DELETE de divergências da empresa atual
   useEffect(() => {
     if (!empresaId) return;
@@ -124,6 +133,7 @@ export default function AdminPontoDivergenciasPage() {
       supabase.removeChannel(channel);
     };
   }, [empresaId, qc]);
+
   const divergenciasFiltradas = useMemo(() => {
     if (!busca.trim()) return divergencias;
     const b = busca.toLowerCase().trim();
@@ -131,6 +141,7 @@ export default function AdminPontoDivergenciasPage() {
       (d) => d.pis?.toLowerCase().includes(b) || d.observacao?.toLowerCase().includes(b) || d.id.includes(b)
     );
   }, [divergencias, busca]);
+
   const stats = useMemo(() => {
     const pending = divergencias.filter((d) => !d.resolvido);
     return {
@@ -140,6 +151,7 @@ export default function AdminPontoDivergenciasPage() {
       semBatida: pending.filter((d) => d.tipo === 'sem_batida').length,
     };
   }, [divergencias]);
+
   const mIgnorar = useMutation({
     mutationFn: async ({ id, obs }: { id: string; obs: string }) => {
       const { error } = await supabase.rpc('resolver_divergencia_afdt', {
@@ -156,6 +168,7 @@ export default function AdminPontoDivergenciasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar divergência.')),
   });
+
   const mCriarBatida = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.rpc('criar_batida_da_divergencia_afdt', {
@@ -170,6 +183,7 @@ export default function AdminPontoDivergenciasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar divergência.')),
   });
+
   const mAssociar = useMutation({
     mutationFn: async ({ id, colaboradorId }: { id: string; colaboradorId: string }) => {
       const { error } = await supabase.rpc('associar_pis_colaborador_afdt', {
@@ -186,6 +200,7 @@ export default function AdminPontoDivergenciasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar divergência.')),
   });
+
   const bulkIgnorar = async () => {
     const ids = Array.from(selecionadas);
     if (!ids.length) return;
@@ -203,15 +218,18 @@ export default function AdminPontoDivergenciasPage() {
     setSelecionadas(new Set());
     qc.invalidateQueries({ queryKey: ['afdt-divergencias'] });
   };
+
   const toggleSel = (id: string) => {
     const n = new Set(selecionadas);
     if (n.has(id)) n.delete(id);
     else n.add(id);
     setSelecionadas(n);
   };
+
   if (!empresaId) {
     return <div className="p-8 text-muted-foreground">Selecione uma empresa.</div>;
   }
+
   return (
     <div className="space-y-6 p-6">
       <header className="flex items-center justify-between">
@@ -225,6 +243,7 @@ export default function AdminPontoDivergenciasPage() {
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
       </header>
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: 'Total', value: stats.total, icon: AlertTriangle, color: 'text-muted-foreground' },
@@ -243,6 +262,7 @@ export default function AdminPontoDivergenciasPage() {
           </Card>
         ))}
       </div>
+
       <Card>
         <CardHeader>
           <CardTitle>Filtros</CardTitle>
@@ -286,6 +306,7 @@ export default function AdminPontoDivergenciasPage() {
           )}
         </CardContent>
       </Card>
+
       <Card>
         <CardContent className="p-0">
           {isLoading ? (
@@ -378,6 +399,7 @@ export default function AdminPontoDivergenciasPage() {
           )}
         </CardContent>
       </Card>
+
       {/* Dialog Ignorar */}
       <Dialog open={!!dialogIgnorar} onOpenChange={(v) => !v && setDialogIgnorar(null)}>
         <DialogContent>
@@ -404,6 +426,7 @@ export default function AdminPontoDivergenciasPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
       {/* Dialog Associar */}
       <Dialog open={!!dialogAssociar} onOpenChange={(v) => !v && setDialogAssociar(null)}>
         <DialogContent>

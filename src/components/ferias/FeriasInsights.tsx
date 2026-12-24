@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { toast } from 'sonner';
+
 interface FeriasInsightsProps {
   stats: {
     total: number;
@@ -15,9 +16,11 @@ interface FeriasInsightsProps {
     abonoPecuniario: number;
   };
 }
+
 export function FeriasInsights({ stats }: FeriasInsightsProps) {
   const getInsights = () => {
     const insights = [];
+
     if (stats.vencidas > 0) {
       insights.push({
         type: 'critical',
@@ -32,6 +35,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         borderColor: 'border-rose-500/20',
       });
     }
+
     if (stats.pendentes > 5) {
       insights.push({
         type: 'warning',
@@ -46,6 +50,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         borderColor: 'border-amber-500/20',
       });
     }
+
     if (stats.abonoPecuniario > stats.total * 0.4 && stats.total > 0) {
       insights.push({
         type: 'info',
@@ -60,6 +65,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         borderColor: 'border-primary/20',
       });
     }
+
     if (stats.vencidas === 0 && stats.pendentes < 3 && stats.total > 0) {
       insights.push({
         type: 'success',
@@ -75,13 +81,17 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         borderColor: 'border-emerald-500/20',
       });
     }
+
     return insights;
   };
+
   const insights = getInsights();
+
   const handleLink = (tab: string) => {
     const tabsElement = document.querySelector(`[data-value="${tab}"]`) as HTMLElement;
     if (tabsElement) tabsElement.click();
   };
+
   return (
     <Card className="border-primary/20 shadow-lg shadow-primary/5 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-primary/5 h-full">
       <CardHeader className="border-b border-primary/10 bg-primary/5 py-4">
@@ -118,6 +128,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   <p className="text-xs text-muted-foreground leading-relaxed font-body">{insight.description}</p>
                 </div>
               </div>
+
               <div className="bg-background/40 rounded-lg p-3 space-y-2 border border-current/5">
                 <div className="flex items-center gap-1.5">
                   <Info className="h-3 w-3 text-muted-foreground" />
@@ -154,6 +165,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                   </Badge>
                 </div>
               </div>
+
               <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
                 <TooltipProvider>
                   <Tooltip>
@@ -175,10 +187,11 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
+
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={` px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+                  className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
                   onClick={() => handleLink(insight.link)}
                 >
                   {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />

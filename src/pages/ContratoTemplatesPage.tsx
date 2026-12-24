@@ -15,6 +15,7 @@ import { TIPO_CONTRATO_LABELS, type ContratoTemplate, type TipoContrato } from '
 import { sanitizeContractHtml } from '@/utils/sanitizeHtml';
 import { ContratosVencendoPanel } from '@/components/contratos/ContratosVencendoPanel';
 import { ContratosAssinaturaKPICard } from '@/components/contratos/ContratosAssinaturaKPICard';
+
 const PLACEHOLDERS = [
   { key: 'empresa.razao_social', label: 'Razão social' },
   { key: 'empresa.cnpj', label: 'CNPJ' },
@@ -28,6 +29,7 @@ const PLACEHOLDERS = [
   { key: 'admissao.data_prevista', label: 'Data prevista' },
   { key: 'gerado_em', label: 'Data/hora de emissão' },
 ];
+
 const EMPTY: Partial<ContratoTemplate> = {
   nome: '',
   tipo_contrato: 'clt_indeterminado',
@@ -35,13 +37,16 @@ const EMPTY: Partial<ContratoTemplate> = {
   descricao: '',
   ativo: true,
 };
+
 export default function ContratoTemplatesPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { templates, isLoading, salvar, duplicar, excluir } = useContratoTemplates();
   const [openEditor, setOpenEditor] = useState(false);
   const [openPreview, setOpenPreview] = useState<ContratoTemplate | null>(null);
   const [form, setForm] = useState<Partial<ContratoTemplate>>(EMPTY);
+
   const previewHtml = useMemo(() => sanitizeContractHtml(openPreview?.corpo_html ?? ''), [openPreview]);
+
   const onEdit = (t: ContratoTemplate) => {
     setForm(t);
     setOpenEditor(true);
@@ -50,14 +55,17 @@ export default function ContratoTemplatesPage() {
     setForm(EMPTY);
     setOpenEditor(true);
   };
+
   const insertPlaceholder = (k: string) => {
     setForm((f) => ({ ...f, corpo_html: (f.corpo_html ?? '') + ` {{${k}}}` }));
   };
+
   const handleSave = async () => {
     if (!form.nome || !form.tipo_contrato || !form.corpo_html) return;
     await salvar.mutateAsync(form);
     setOpenEditor(false);
   };
+
   return (
     <div className="container mx-auto py-6 space-y-6">
       <div className="flex items-center justify-between">
@@ -74,8 +82,10 @@ export default function ContratoTemplatesPage() {
           <Plus className="h-4 w-4 mr-2" /> Novo modelo
         </Button>
       </div>
+
       <ContratosVencendoPanel />
       <ContratosAssinaturaKPICard />
+
       <Card>
         <CardHeader>
           <CardTitle>Biblioteca ({templates.length})</CardTitle>
@@ -132,6 +142,7 @@ export default function ContratoTemplatesPage() {
           )}
         </CardContent>
       </Card>
+
       {/* Editor */}
       <Dialog open={openEditor} onOpenChange={setOpenEditor}>
         <DialogContent className="max-w-4xl">
@@ -215,6 +226,7 @@ export default function ContratoTemplatesPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
       {/* Preview */}
       <Dialog open={!!openPreview} onOpenChange={(o) => !o && setOpenPreview(null)}>
         <DialogContent className="max-w-3xl">

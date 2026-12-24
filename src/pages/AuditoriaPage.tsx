@@ -30,6 +30,7 @@ const acaoColors: Record<string, string> = {
   UPDATE: 'bg-info/15 text-info border-0',
   DELETE: 'bg-destructive/15 text-destructive border-0',
 };
+
 /** Linha de log de auditoria exibida no drawer de detalhes */
 interface AuditLogRow {
   id?: string | null;
@@ -45,16 +46,19 @@ interface AuditLogRow {
   dados_novos?: unknown;
   [key: string]: unknown;
 }
+
 export default function AuditoriaPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [search, setSearch] = useState('');
   const [tabelaFilter, setTabelaFilter] = useState('todos');
   const [acaoFilter, setAcaoFilter] = useState('todos');
   const [selectedLog, setSelectedLog] = useState<AuditLogRow | null>(null);
+
   const { exportarExcel } = useExcelExport();
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   const empresaId = empresaAtual?.id || '';
+
   const {
     data: logs,
     isLoading,
@@ -65,15 +69,19 @@ export default function AuditoriaPage() {
     queryFn: () => auditoriaService.listar(empresaId, { limite: 500 }),
     enabled: !!empresaId,
   });
+
   // O RPC `listar_auditoria` retorna colunas canônicas; campos do log de origem
   // (user_email, ip_address, dados_anteriores, dados_novos...) vivem em `payload`.
   const rows = useMemo<AuditLogRow[]>(() => (logs ?? []).map((l) => ({ ...l, ...(l.payload ?? {}) })), [logs]);
+
   // Quem aparece na trilha carregada — alimenta o seletor do painel por usuário
   // sem uma segunda consulta ao banco.
   const usuarios = useMemo(() => usuariosDaTrilha(rows), [rows]);
+
   const uniqueTables = useMemo((): string[] => {
     return Array.from(new Set(rows.map((l) => l.tabela).filter((t): t is string => typeof t === 'string'))).sort();
   }, [rows]);
+
   const filtered = useMemo(() => {
     return rows.filter((l) => {
       const matchSearch =
@@ -89,6 +97,7 @@ export default function AuditoriaPage() {
       return matchSearch && matchTabela && matchAcao;
     });
   }, [rows, search, tabelaFilter, acaoFilter]);
+
   const handleExport = () => {
     if (!filtered.length) return;
     void registrarAcessoPII('auditoria', 'export', {
@@ -115,6 +124,7 @@ export default function AuditoriaPage() {
       </pre>
     );
   };
+
   return (
     <>
       <PageTitle title="Auditoria" description="Logs e trilha de auditoria do sistema" />
@@ -172,7 +182,9 @@ export default function AuditoriaPage() {
             </Select>
           </div>
         </div>
+
         <AtividadeUsuarioPanel usuarios={usuarios} />
+
         {isLoading ? (
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
@@ -257,6 +269,7 @@ export default function AuditoriaPage() {
             </Table>
           </motion.div>
         )}
+
         <Dialog open={!!selectedLog} onOpenChange={() => setSelectedLog(null)}>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated rounded-2xl">
             <DialogHeader className="p-6 pb-2">
@@ -273,6 +286,7 @@ export default function AuditoriaPage() {
                 </div>
               </div>
             </DialogHeader>
+
             <ScrollArea className="flex-1 p-6 pt-2">
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <Card className="bg-muted/30 border-none shadow-none">
@@ -319,6 +333,7 @@ export default function AuditoriaPage() {
                   </CardContent>
                 </Card>
               </div>
+
               <div className="space-y-4">
                 <div>
                   <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block">
@@ -350,6 +365,7 @@ export default function AuditoriaPage() {
                 )}
               </div>
             </ScrollArea>
+
             <div className="p-4 bg-muted/20 border-t border-border/20 flex justify-end">
               <Button variant="outline" onClick={() => setSelectedLog(null)} className="rounded-xl">
                 Fechar

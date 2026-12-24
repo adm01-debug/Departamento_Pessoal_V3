@@ -30,6 +30,7 @@ import { formatarPeriodo, mediaProgresso } from './desempenhoComum';
 import { motion } from 'framer-motion';
 import { entradaCard } from './entradaCards';
 import { BarraProgresso } from './barraProgresso';
+
 /**
  * ============================================================================
  * TABELA "TODOS OS CICLOS" — Gestão de Desempenho.
@@ -49,6 +50,7 @@ import { BarraProgresso } from './barraProgresso';
  * anima) e a moldura da seção continua com o `entradaCard` de sempre.
  * ============================================================================
  */
+
 interface TodosCiclosTableProps {
   ciclos: any[];
   metas: any[];
@@ -67,19 +69,20 @@ interface TodosCiclosTableProps {
   /** Posição na cascata de entrada (mesma régua do Dashboard Executivo). */
   indice?: number;
 }
+
 /**
  * Tinta do ponto, do badge e do PROGRESSO por status real de `ciclos_avaliacao`.
  *
  * Semântica única da tabela (refino cromático):
- * · ativo → verde-lima oficial (`--primary`): ponto, badge sólida com
- * texto escuro e barra verde → verde-lima;
- * · concluido → verde de sucesso (`--success`): ponto, badge translúcida
- * com contorno sutil e barra no degradê de sucesso
- * (substitui o azul-ciano de `--info`);
- * · em_andamento → âmbar (`--warning`): ponto, badge translúcida com contorno
- * discreto, texto âmbar e barra âmbar;
- * · rascunho → cinza-azulado discreto (`--muted-foreground`) e trilho
- * neutro, sem cor de status.
+ *   · ativo        → verde-lima oficial (`--primary`): ponto, badge sólida com
+ *                    texto escuro e barra verde → verde-lima;
+ *   · concluido    → verde de sucesso (`--success`): ponto, badge translúcida
+ *                    com contorno sutil e barra no degradê de sucesso
+ *                    (substitui o azul-ciano de `--info`);
+ *   · em_andamento → âmbar (`--warning`): ponto, badge translúcida com contorno
+ *                    discreto, texto âmbar e barra âmbar;
+ *   · rascunho     → cinza-azulado discreto (`--muted-foreground`) e trilho
+ *                    neutro, sem cor de status.
  *
  * A cor vem do STATUS, não de faixas de percentual: um ciclo concluído com 40%
  * segue verde de sucesso e um ciclo em andamento com 90% segue âmbar — a cor
@@ -111,15 +114,18 @@ const ESTILO_STATUS: Record<string, { ponto: string; badge: string; barra: strin
     tinta: 'text-muted-foreground',
   },
 };
+
 /**
  * Trilho neutro + tinta secundária quando o ciclo NÃO tem progresso mensurável
  * (nenhuma meta vinculada): nenhuma cor de status, nenhum percentual inventado —
  * o valor continua sendo "—".
  */
 const PROGRESSO_INDISPONIVEL = { barra: 'bg-muted-foreground/40', tinta: 'text-muted-foreground' };
+
 function estiloStatus(status: unknown) {
   return ESTILO_STATUS[String(status ?? '')] ?? ESTILO_STATUS.rascunho;
 }
+
 export function TodosCiclosTable({
   ciclos,
   metas,
@@ -137,10 +143,12 @@ export function TodosCiclosTable({
   // Movimento reduzido (fonte única do app): com ele ligado as barras de
   // progresso nascem já cheias, sem espera.
   const reduzirMovimento = useMovimentoReduzido();
+
   const statusDisponiveis = useMemo(
     () => Array.from(new Set(ciclos.map((c) => String(c.status ?? '')))).filter(Boolean),
     [ciclos]
   );
+
   const progressoPorCiclo = useMemo(() => {
     const mapa = new Map<string, number | null>();
     ciclos.forEach((c) => {
@@ -149,6 +157,7 @@ export function TodosCiclosTable({
     });
     return mapa;
   }, [ciclos, metas]);
+
   const filtrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
     return ciclos.filter((c) => {
@@ -158,11 +167,13 @@ export function TodosCiclosTable({
       return casaBusca && casaStatus;
     });
   }, [ciclos, busca, statusFiltro]);
+
   const totalPaginas = Math.max(1, Math.ceil(filtrados.length / porPagina));
   const paginaAtual = Math.min(pagina, totalPaginas);
   const visiveis = filtrados.slice((paginaAtual - 1) * porPagina, paginaAtual * porPagina);
   const inicio = filtrados.length === 0 ? 0 : (paginaAtual - 1) * porPagina + 1;
   const fim = Math.min(paginaAtual * porPagina, filtrados.length);
+
   /**
    * Chave da cascata — MESMA régua do `chaveCascata` da tabela "Processos"
    * (`GestaoDesligamentos.tsx`): o `<tbody>` remonta quando a LISTA troca de
@@ -171,6 +182,7 @@ export function TodosCiclosTable({
    * montadas e não reanimam.
    */
   const chaveCascata = `${paginaAtual}|${busca}|${statusFiltro}`;
+
   return (
     <motion.section {...entradaCard(indice)} className="space-y-3">
       {/* ─── Cabeçalho da seção ─────────────────────────────────────── */}
@@ -213,6 +225,7 @@ export function TodosCiclosTable({
           </Select>
         </div>
       </div>
+
       {/* ─── Tabela ─────────────────────────────────────────────────── */}
       <div className="overflow-hidden rounded-2xl border border-border/30 bg-card shadow-elevated">
         <Table>
@@ -236,8 +249,8 @@ export function TodosCiclosTable({
             </TableRow>
           </TableHeader>
           {/* Moldura da cascata: `AnimatePresence` local (devolve o keyframe
-`hidden` que o `initial={false}` do PageTransition bloquearia) +
-`<tbody>` com `key` — a MESMA peça usada pela tabela "Processos". */}
+              `hidden` que o `initial={false}` do PageTransition bloquearia) +
+              `<tbody>` com `key` — a MESMA peça usada pela tabela "Processos". */}
           <CascadeTableBody cascadeKey={chaveCascata}>
             {visiveis.length === 0 ? (
               <TableRow>
@@ -282,7 +295,7 @@ export function TodosCiclosTable({
                     </TableCell>
                     <TableCell className="max-w-[280px] py-2.5">
                       {/* Descrição um tom acima de "Tipo/Período": cinza-azulado
-legível, sem competir com o nome do ciclo. */}
+                          legível, sem competir com o nome do ciclo. */}
                       <span className="line-clamp-1 text-xs text-foreground/70" title={c.descricao}>
                         {c.descricao || '—'}
                       </span>
@@ -319,7 +332,7 @@ legível, sem competir com o nome do ciclo. */}
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-muted-foreground"
+                            className=" w-7 text-muted-foreground"
                             aria-label={`Ações do ciclo ${c.nome}`}
                           >
                             <MoreHorizontal className="h-4 w-4" />
@@ -349,6 +362,7 @@ legível, sem competir com o nome do ciclo. */}
             )}
           </CascadeTableBody>
         </Table>
+
         {/* ─── Rodapé: paginação (padrão único do sistema) ────────────── */}
         <div className="border-t border-border/20 px-4 py-1.5">
           <AppPagination
@@ -374,6 +388,7 @@ legível, sem competir com o nome do ciclo. */}
           />
         </div>
       </div>
+
       <AlertDialog
         open={!!paraExcluir}
         onOpenChange={(aberto) => {

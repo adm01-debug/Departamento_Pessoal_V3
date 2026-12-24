@@ -18,6 +18,7 @@ import {
   type CriterioOrdemPdi,
   type FiltroPrazo,
 } from './pdiComum';
+
 /**
  * ============================================================================
  * BUSCA, FILTROS, ORDENAÇÃO E FILTROS RÁPIDOS — PDI.
@@ -27,9 +28,9 @@ import {
  * registros: competências (`competencia_foco`) e colaboradores dos planos —
  * nenhuma opção fixa copiada da referência.
  *
- * · linha 1 → busca + Status + Competência + Colaborador + "Mais filtros"
- * (prazo) + "Limpar filtros" (contextual) + "Ordenar por";
- * · linha 2 → pílulas de status com contador real derivado dos registros.
+ *   · linha 1 → busca + Status + Competência + Colaborador + "Mais filtros"
+ *     (prazo) + "Limpar filtros" (contextual) + "Ordenar por";
+ *   · linha 2 → pílulas de status com contador real derivado dos registros.
  *
  * ── POR QUE "STATUS" APARECE NO SELECT **E** NAS PÍLULAS ────────────────────
  * É UM filtro só, com DUAS formas de acionar: o select (leitura da barra) e as
@@ -56,8 +57,10 @@ import {
  * Alturas uniformes (`h-9`) para alinhar campo, selects e botões na mesma linha.
  * ============================================================================
  */
+
 /** Sentinela dos selects: Radix não aceita `value=""` em `SelectItem`. */
 const TODOS = '__todos';
+
 interface PdiFiltrosProps {
   /** Posição na cascata de entrada (mesma régua do Dashboard Executivo). */
   indice?: number;
@@ -86,6 +89,7 @@ interface PdiFiltrosProps {
   onLimpar: () => void;
   onLimparAtencao: () => void;
 }
+
 export function PdiFiltros({
   indice = 1,
   busca,
@@ -120,6 +124,7 @@ export function PdiFiltros({
     colaboradorId !== '' ||
     prazo !== 'todos' ||
     emAtencao;
+
   return (
     <motion.div {...entradaCard(indice)} className="space-y-2">
       {/* ── Linha 1: busca + filtros + ordenação ─────────────────────────── */}
@@ -130,6 +135,7 @@ export function PdiFiltros({
           placeholder="Buscar por colaborador, PDI ou competência..."
           className="min-w-[240px] flex-1"
         />
+
         <Select value={status} onValueChange={(v) => onStatus(v as CategoriaPdi)}>
           <SelectTrigger aria-label="Status" className="h-9 w-full rounded-lg sm:w-[170px]">
             <SelectValue placeholder="Status" />
@@ -142,6 +148,7 @@ export function PdiFiltros({
             ))}
           </SelectContent>
         </Select>
+
         <Select value={competencia || TODOS} onValueChange={(v) => onCompetencia(v === TODOS ? '' : v)}>
           <SelectTrigger aria-label="Competência" className="h-9 w-full rounded-lg sm:w-[190px]">
             <SelectValue placeholder="Competência" />
@@ -155,6 +162,7 @@ export function PdiFiltros({
             ))}
           </SelectContent>
         </Select>
+
         <Select value={colaboradorId || TODOS} onValueChange={(v) => onColaboradorId(v === TODOS ? '' : v)}>
           <SelectTrigger aria-label="Colaborador" className="h-9 w-full rounded-lg sm:w-[190px]">
             <SelectValue placeholder="Colaborador" />
@@ -168,8 +176,9 @@ export function PdiFiltros({
             ))}
           </SelectContent>
         </Select>
+
         {/* "Mais filtros" — recorte de prazo, o único adicional que os campos
-atuais sustentam. O badge conta os filtros ativos além da busca. */}
+            atuais sustentam. O badge conta os filtros ativos além da busca. */}
         <Popover>
           <PopoverTrigger asChild>
             <Button
@@ -209,6 +218,7 @@ atuais sustentam. O badge conta os filtros ativos além da busca. */}
             </div>
           </PopoverContent>
         </Popover>
+
         {/* "Limpar filtros" — CONTEXTUAL, verde-lima oficial, mesma altura. */}
         {temFiltroAtivo && (
           <Button
@@ -222,6 +232,7 @@ atuais sustentam. O badge conta os filtros ativos além da busca. */}
             Limpar filtros
           </Button>
         )}
+
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden whitespace-nowrap text-xs text-muted-foreground sm:inline">Ordenar por</span>
           <Select value={ordem} onValueChange={(v) => onOrdem(v as CriterioOrdemPdi)}>
@@ -238,10 +249,11 @@ atuais sustentam. O badge conta os filtros ativos além da busca. */}
           </Select>
         </div>
       </div>
+
       {/* ── Linha 2: chips coloridos de status + chip contextual de atenção ──
-MESMA anatomia e MESMA animação de glow dos chips da Auditoria: o
-desenho vive no componente único `ColoredFilterChip`; aqui só entra a
-cor de cada categoria (`TEMA_CHIP_PDI`). */}
+          MESMA anatomia e MESMA animação de glow dos chips da Auditoria: o
+          desenho vive no componente único `ColoredFilterChip`; aqui só entra a
+          cor de cada categoria (`TEMA_CHIP_PDI`). */}
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por status">
         {CHIPS_PDI.map((c) => (
           <ColoredFilterChip
@@ -253,9 +265,10 @@ cor de cada categoria (`TEMA_CHIP_PDI`). */}
             onClick={() => onStatus(c.valor)}
           />
         ))}
+
         {/* Chip contextual do banner: existe SÓ enquanto o filtro de atenção
-está ligado e sai junto com ele — nenhum filtro invisível na lista.
-Mesmo formato dos demais; a cor é a vermelha do Design System. */}
+            está ligado e sai junto com ele — nenhum filtro invisível na lista.
+            Mesmo formato dos demais; a cor é a vermelha do Design System. */}
         {emAtencao && (
           <ColoredFilterChip
             label="Em atenção"

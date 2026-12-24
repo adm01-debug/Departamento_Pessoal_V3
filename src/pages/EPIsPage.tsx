@@ -20,6 +20,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, HardHat, Package } from 'lucide-react';
 import { addMonths, parseISO, isBefore } from 'date-fns';
+
 const categorias = ['cabeca', 'olhos', 'auditiva', 'respiratoria', 'maos', 'pes', 'corpo', 'queda', 'outros'];
 const categoriaLabels: Record<string, string> = {
   cabeca: 'Cabeça',
@@ -43,6 +44,7 @@ const FORM_EPI_VAZIO = {
   estoque_atual: '0',
   estoque_minimo: '0',
 };
+
 export default function EPIsPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -55,6 +57,7 @@ export default function EPIsPage() {
   const idCampo9 = useId();
   const idCampo10 = useId();
   const idCampo11 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [openEpi, setOpenEpi] = useState(false);
@@ -65,21 +68,25 @@ export default function EPIsPage() {
   const [searchCatalogo, setSearchCatalogo] = useState('');
   const [catFilter, setCatFilter] = useState('');
   const [searchEntregas, setSearchEntregas] = useState('');
+
   const { data: epis = [], isLoading } = useQuery({
     queryKey: ['epis', empresaAtual?.id],
     queryFn: () => episService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: entregas = [] } = useQuery({
     queryKey: ['epis-entregas', empresaAtual?.id],
     queryFn: () => episEntregasService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores', empresaAtual?.id],
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const criarEpi = useMutation({
     mutationFn: (d: Record<string, unknown>) =>
       episService.criar({
@@ -96,7 +103,9 @@ export default function EPIsPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar EPI.')),
   });
+
   const atualizarEpi = useAtualizarEpi();
+
   const fecharDialogEpi = (open: boolean) => {
     if (!open && atualizarEpi.isPending) return;
     setOpenEpi(open);
@@ -105,6 +114,7 @@ export default function EPIsPage() {
       setFormEpi(FORM_EPI_VAZIO);
     }
   };
+
   const abrirEdicaoEpi = (epi: Tables<'epis'>) => {
     setEditingEpiId(epi.id);
     setFormEpi({
@@ -119,6 +129,7 @@ export default function EPIsPage() {
     });
     setOpenEpi(true);
   };
+
   const salvarEpi = () => {
     if (!editingEpiId) {
       criarEpi.mutate(formEpi);
@@ -139,6 +150,7 @@ export default function EPIsPage() {
       { onSuccess: () => fecharDialogEpi(false) }
     );
   };
+
   const criarEntrega = useMutation({
     mutationFn: (d: Record<string, unknown>) =>
       episEntregasService.criar({
@@ -154,6 +166,7 @@ export default function EPIsPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar EPI.')),
   });
+
   const excluirEpi = useMutation({
     mutationFn: (id: string) => episService.excluir(id, empresaAtual!.id),
     onSuccess: () => {
@@ -161,6 +174,7 @@ export default function EPIsPage() {
       toast.success('EPI excluído!');
     },
   });
+
   const devolverEpi = useMutation({
     mutationFn: (id: string) => episEntregasService.registrarDevolucao(id, todayLocalISO(), empresaAtual!.id),
     onSuccess: () => {
@@ -168,6 +182,7 @@ export default function EPIsPage() {
       toast.success('Devolução registrada!');
     },
   });
+
   const filteredEpis = useMemo(
     () =>
       epis.filter((e) => {
@@ -177,6 +192,7 @@ export default function EPIsPage() {
       }),
     [epis, catFilter, searchCatalogo]
   );
+
   const filteredEntregas = useMemo(
     () =>
       entregas.filter((e) => {
@@ -187,6 +203,7 @@ export default function EPIsPage() {
       }),
     [entregas, searchEntregas]
   );
+
   const stats = useMemo(() => {
     const uniqueCats = new Set(epis.map((e) => e.categoria).filter(Boolean));
     const now = new Date();
@@ -199,6 +216,7 @@ export default function EPIsPage() {
         return false;
       }
     }).length;
+
     return {
       totalEpis: epis.length,
       totalEntregas: entregas.length,
@@ -211,6 +229,7 @@ export default function EPIsPage() {
       totalEstoque: epis.reduce((acc: number, e) => acc + (e.estoque_atual || 0), 0),
     };
   }, [epis, entregas]);
+
   return (
     <>
       <PageTitle title="EPIs" description="Controle de equipamentos de proteção individual" />
@@ -221,6 +240,7 @@ export default function EPIsPage() {
         gradient="from-primary to-accent"
       >
         <EpiKPIs stats={stats} />
+
         <Tabs defaultValue="epis" className="space-y-4">
           <TabsList className="rounded-xl">
             <TabsTrigger value="epis" className="rounded-lg gap-1.5">
@@ -230,6 +250,7 @@ export default function EPIsPage() {
               <Package className="h-3.5 w-3.5" /> Entregas ({entregas.length})
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="epis" className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
               <div className="lg:col-span-3 space-y-4">
@@ -353,6 +374,7 @@ export default function EPIsPage() {
                     </DialogContent>
                   </Dialog>
                 </div>
+
                 {isLoading ? (
                   <TableSkeleton rows={5} columns={5} />
                 ) : (
@@ -363,11 +385,13 @@ export default function EPIsPage() {
                   />
                 )}
               </div>
+
               <div>
                 <EpiCategoryChart epis={epis} />
               </div>
             </div>
           </TabsContent>
+
           <TabsContent value="entregas" className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <DataTableToolbar
@@ -456,6 +480,7 @@ export default function EPIsPage() {
                 </DialogContent>
               </Dialog>
             </div>
+
             <EpiEntregasTable data={filteredEntregas} onDevolver={(id) => devolverEpi.mutate(id)} />
           </TabsContent>
         </Tabs>

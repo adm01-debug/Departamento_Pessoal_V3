@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Bell, Check } from 'lucide-react';
+
 export interface Notificacao {
   id: string;
   titulo: string;
@@ -18,6 +19,7 @@ export interface Notificacao {
   lida: boolean;
   created_at: string;
 }
+
 interface NotificationsDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -25,6 +27,7 @@ interface NotificationsDialogProps {
   onMarkRead: (id: string) => void;
   onMarkAllRead: () => void;
 }
+
 export function NotificationsDialog({
   open,
   onOpenChange,

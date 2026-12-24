@@ -84,7 +84,12 @@ function EstadoErroCatalogo({ onTentarNovamente }: { onTentarNovamente?: () => v
         A lista de cursos não pôde ser lida; isso não significa que o catálogo esteja vazio.
       </p>
       {onTentarNovamente && (
-        <Button variant="outline" size="sm" onClick={onTentarNovamente}>
+        <Button
+          variant="outline"
+          size="sm"
+          className="mt-2 h-8 gap-2 rounded-lg px-3 text-[11.5px]"
+          onClick={onTentarNovamente}
+        >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente
         </Button>
@@ -102,7 +107,7 @@ function EstadoVazioCatalogo({ filtroAtivo, onLimpar }: { filtroAtivo: boolean; 
       <p className="text-sm font-medium text-foreground">Nenhum curso encontrado</p>
       <p className="text-xs text-muted-foreground">Ajuste os filtros para visualizar outros cursos.</p>
       {filtroAtivo && (
-        <Button variant="outline" size="sm" onClick={onLimpar}>
+        <Button variant="outline" size="sm" className="mt-2 h-8 rounded-lg px-3 text-[11.5px]" onClick={onLimpar}>
           Limpar filtros
         </Button>
       )}

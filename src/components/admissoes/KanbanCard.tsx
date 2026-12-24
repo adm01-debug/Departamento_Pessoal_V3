@@ -3,13 +3,13 @@
  * da etapa (não um bloco solto).
  *
  * HIERARQUIA (a leitura que o card entrega de relance):
- * 1. nome do candidato (principal — `font-display`, cor de texto cheia)
- * 2. cargo (secundário — muted, uma linha)
- * 3. badge do departamento (chip discreto)
- * 4. bloco contextual da etapa (rótulo + status + progresso/alertas) — muda por
- * etapa e vem de `contextoDoCard`/`statusDoCard`
- * 5. responsável (avatar de iniciais + nome, no rodapé)
- * 6. prazo (data_prevista, no canto direito do rodapé)
+ *   1. nome do candidato           (principal — `font-display`, cor de texto cheia)
+ *   2. cargo                       (secundário — muted, uma linha)
+ *   3. badge do departamento       (chip discreto)
+ *   4. bloco contextual da etapa   (rótulo + status + progresso/alertas) — muda por
+ *                                  etapa e vem de `contextoDoCard`/`statusDoCard`
+ *   5. responsável                 (avatar de iniciais + nome, no rodapé)
+ *   6. prazo                       (data_prevista, no canto direito do rodapé)
  *
  * O contexto do card NÃO é frase inventada: `statusDoCard` lê checklist, pendência
  * registrada e recibo do eSocial do próprio registro, e `contextoDoCard` monta o
@@ -28,6 +28,7 @@
  * a ser do menu de ações (pedido da referência) e a affordance de arraste é o
  * próprio cursor + o realce no hover.
  */
+
 import { type CSSProperties } from 'react';
 import { useDraggable } from '@dnd-kit/core';
 import { CalendarClock, ExternalLink, Mail, MessageSquare, MoreVertical } from 'lucide-react';
@@ -54,6 +55,7 @@ import {
   type AdmissaoKanban,
   type TomLinha,
 } from './kanbanComum';
+
 /**
  * Cor de cada linha de contexto do card. `alerta` usa a variante vibrante do
  * vermelho (a mesma dos estados críticos da área); `ok` o verde semântico;
@@ -66,6 +68,7 @@ const COR_LINHA: Record<TomLinha, string> = {
   alerta: 'text-destructive-vivid',
   ok: 'text-success',
 };
+
 /** Ações do card — as MESMAS da Gestão de Candidatos, vindas da página. */
 export interface KanbanAcoes {
   /**
@@ -83,6 +86,7 @@ export interface KanbanAcoes {
   onEnviarWhatsApp?: (admissao: Tables<'admissoes'>) => void;
   onOpenDetalhes?: (admissao: Tables<'admissoes'>) => void;
 }
+
 /**
  * Menu de três pontos do card — pequeno e discreto no canto superior direito. Os
  * três itens são exatamente os da tabela de candidatos (`GestaoCandidatos`), com
@@ -122,6 +126,7 @@ function MenuAcoes({ item, acoes }: { item: AdmissaoKanban; acoes?: KanbanAcoes 
     </DropdownMenu>
   );
 }
+
 /** Avatar de iniciais — usado no candidato (36px) e no responsável (20px). */
 function AvatarIniciais({ nome, className }: { nome?: string | null; className?: string }) {
   return (
@@ -136,18 +141,21 @@ function AvatarIniciais({ nome, className }: { nome?: string | null; className?:
     </span>
   );
 }
+
 export interface KanbanCardProps {
   item: AdmissaoKanban;
   /** Clone do card no `DragOverlay` (elevado, montado já no estado final). */
   dragging?: boolean;
   acoes?: KanbanAcoes;
 }
+
 export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
   const tom = TOM_KANBAN[colunaDaEtapa(item.etapa)?.tom ?? 'primary'];
   const status = statusDoCard(item);
   const ctx = contextoDoCard(item);
   const responsavel = responsavelDaAdmissao(item);
   const pct = ctx.progresso ? Math.round((ctx.progresso.feito / ctx.progresso.total) * 100) : 0;
+
   return (
     <Card
       className={cn(
@@ -175,19 +183,23 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
         </div>
         <MenuAcoes item={item} acoes={acoes} />
       </div>
+
       {/* DEPARTAMENTO — chip pequeno */}
       {item.departamento && (
         <span className="inline-flex max-w-full items-center truncate rounded-md border border-border/50 bg-muted/40 px-1.5 py-0.5 text-[10px] font-medium leading-tight text-muted-foreground">
           {item.departamento}
         </span>
       )}
+
       {/* BLOCO CONTEXTUAL DA ETAPA — rótulo + status + progresso + alertas */}
       <div className="rounded-lg border border-border/40 bg-muted/20 px-2 py-1.5">
         <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/70">{ctx.rotulo}</p>
+
         <p className="mt-0.5 flex items-center gap-1.5 text-[11px] leading-snug text-foreground/90">
           <status.icone className={cn('h-3.5 w-3.5 shrink-0', tom.tinta)} />
           <span className="truncate">{status.texto}</span>
         </p>
+
         {ctx.progresso && (
           <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-muted/70">
             <div
@@ -203,6 +215,7 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
             />
           </div>
         )}
+
         {ctx.linhas.map((linha) => (
           <p
             key={linha.texto}
@@ -213,6 +226,7 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
           </p>
         ))}
       </div>
+
       {/* RODAPÉ — responsável (esquerda) + prazo (direita) */}
       <div className="flex items-center justify-between gap-2 border-t border-border/40 pt-1.5">
         <span className="flex min-w-0 items-center gap-1.5">
@@ -229,8 +243,10 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
     </Card>
   );
 }
+
 /** CSS custom property do stagger dos cards (tipada sem `any`). */
 type VarsCard = CSSProperties & Record<'--card-index', string | number>;
+
 /**
  * Wrapper do card: ENTRADA (CSS) + arraste. Dois nós de propósito — o `<div>`
  * EXTERNO (`.kanban-card`) carrega `--card-index` e recebe a keyframe

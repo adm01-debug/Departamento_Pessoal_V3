@@ -23,7 +23,9 @@ import { cn } from '@/lib/utils';
 import { Plus, Edit2, Trash2, Hash, TrendingUp, TrendingDown, Info, CheckCircle, XCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+
 type TipoEvento = 'provento' | 'desconto' | 'informativo';
+
 interface Rubrica {
   id: string;
   codigo: string;
@@ -36,12 +38,15 @@ interface Rubrica {
   ativo: boolean | null;
   formula: string | null;
 }
+
 const tipoConfig: Record<TipoEvento, { label: string; color: string; icon: LucideIcon }> = {
   provento: { label: 'Provento', color: 'bg-success/15 text-success border-0', icon: TrendingUp },
   desconto: { label: 'Desconto', color: 'bg-destructive/15 text-destructive border-0', icon: TrendingDown },
   informativo: { label: 'Informativo', color: 'bg-info/15 text-info border-0', icon: Info },
 };
+
 const PAGE_SIZE = 25;
+
 const emptyForm = {
   codigo: '',
   descricao: '',
@@ -52,6 +57,7 @@ const emptyForm = {
   automatico: false,
   formula: '',
 };
+
 export default function RubricasPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const idCampo1 = useId();
@@ -62,6 +68,7 @@ export default function RubricasPage() {
   const idCampo6 = useId();
   const idCampo7 = useId();
   const idCampo8 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -70,6 +77,7 @@ export default function RubricasPage() {
   const [filtroTipo, setFiltroTipo] = useState<string>('todos');
   const [page, setPage] = useState(1);
   const tipoServidor = filtroTipo === 'todos' ? null : (filtroTipo as TipoEvento);
+
   // QA 158 (HK-08/HK-18): chave global para dado por tenant deixava usuário
   // multiempresa vendo (e escolhendo em lançamento) rubrica de outra empresa.
   // Etapa 249: recorte e contagem no servidor — a tela deixou de baixar a
@@ -93,6 +101,7 @@ export default function RubricasPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const rubricas = pagina?.linhas ?? [];
   const total = pagina?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -100,6 +109,7 @@ export default function RubricasPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de excluir a última linha ou trocar de empresa; sem o clamp a tabela mostra vazio.
     if (page > totalPages) setPage(totalPages);
   }, [page, totalPages]);
+
   // Contadores dos cards: três contagens no servidor (`head: true`, sem corpo)
   // em vez de varrer a tabela.
   const { data: contagens } = useQuery({
@@ -126,6 +136,7 @@ export default function RubricasPage() {
       };
     },
   });
+
   const salvar = useMutation({
     mutationFn: async () => {
       const payload = {
@@ -163,6 +174,7 @@ export default function RubricasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar rubrica.')),
   });
+
   const toggleAtivo = useMutation({
     mutationFn: async ({ id, ativo }: { id: string; ativo: boolean }) => {
       const { error } = await supabase
@@ -174,6 +186,7 @@ export default function RubricasPage() {
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['rubricas_folha'] }),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('rubricas_folha').delete().eq('id', id).eq('empresa_id', empresaAtual!.id);
@@ -186,6 +199,7 @@ export default function RubricasPage() {
     },
     onError: () => toast.error('Erro: rubrica pode estar em uso'),
   });
+
   const openEdit = (r: Rubrica) => {
     setEditId(r.id);
     setForm({
@@ -200,9 +214,11 @@ export default function RubricasPage() {
     });
     setOpen(true);
   };
+
   const proventos = contagens?.provento ?? 0;
   const descontos = contagens?.desconto ?? 0;
   const informativos = contagens?.informativo ?? 0;
+
   return (
     <>
       <PageTitle title="Rubricas" description="Gestão de rubricas da folha de pagamento" />
@@ -398,6 +414,7 @@ export default function RubricasPage() {
             </motion.div>
           ))}
         </div>
+
         {isLoading ? (
           <div className="flex justify-center p-8">
             <Spinner size="lg" />

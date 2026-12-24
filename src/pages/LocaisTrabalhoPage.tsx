@@ -11,6 +11,7 @@ import { TableCell, TableRow } from '@/components/ui/table';
 import { Plus, Trash2, MapPin, Pencil } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EntityPageContainer } from '@/components/layout/EntityPageContainer';
+
 export default function LocaisTrabalhoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const {
@@ -30,9 +31,11 @@ export default function LocaisTrabalhoPage() {
     isDeleting,
     refetch,
   } = useLocaisTrabalho();
+
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ nome: '', endereco: '', cidade: '', uf: '', cep: '', telefone: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
+
   const handleSearchChange = useCallback(
     (val: string) => {
       setSearch(val);
@@ -40,12 +43,14 @@ export default function LocaisTrabalhoPage() {
     },
     [setSearch, setPage]
   );
+
   const handlePageChange = useCallback(
     (p: number) => {
       setPage(p);
     },
     [setPage]
   );
+
   const handleSubmit = async () => {
     if (!form.nome) return;
     try {
@@ -59,6 +64,7 @@ export default function LocaisTrabalhoPage() {
     setEditandoId(null);
     setShowForm(false);
   };
+
   const iniciarEdicao = (l: Tables<'locais_trabalho'>) => {
     setEditandoId(l.id);
     setForm({
@@ -71,6 +77,7 @@ export default function LocaisTrabalhoPage() {
     });
     setShowForm(true);
   };
+
   return (
     <EntityPageContainer<Tables<'locais_trabalho'>>
       pageTitle="Locais de Trabalho"

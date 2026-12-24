@@ -17,6 +17,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, MapPin, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+
 export default function LotacoesPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -24,6 +25,7 @@ export default function LotacoesPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ nome: '', codigo: '', endereco: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
+
   const { data, isLoading } = useQuery({
     queryKey: ['lotacoes', empresaAtual?.id],
     queryFn: async () => {
@@ -35,6 +37,7 @@ export default function LotacoesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const { error } = await supabase
@@ -54,6 +57,7 @@ export default function LotacoesPage() {
       toast.success('Lotação criada');
     },
   });
+
   const atualizar = useMutation({
     mutationFn: async ({ id, ...d }: typeof form & { id: string }) => {
       const { data, error } = await supabase
@@ -81,6 +85,7 @@ export default function LotacoesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar lotação.')),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('lotacoes').delete().eq('id', id).eq('empresa_id', empresaAtual!.id);
@@ -92,6 +97,7 @@ export default function LotacoesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir lotação.')),
   });
+
   const handleOpenChange = (o: boolean) => {
     setOpen(o);
     if (!o && editandoId) {
@@ -99,6 +105,7 @@ export default function LotacoesPage() {
       setForm({ nome: '', codigo: '', endereco: '' });
     }
   };
+
   return (
     <>
       <PageTitle title="Lotações" description="Gestão de lotações" />

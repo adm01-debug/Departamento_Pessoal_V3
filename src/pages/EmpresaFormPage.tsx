@@ -16,6 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { empresaService } from '@/services';
 import type { Empresa } from '@/types/entities';
 import { empresaSchema, type EmpresaSchema, type EmpresaSchemaInput } from '@/schemas';
+
 import { useNotification } from '@/contexts';
 import { Building2, MapPin, Phone, Mail, ArrowLeft, Save, Loader2, Camera, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -25,6 +26,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
+
 export default function EmpresaFormPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { id } = useParams();
@@ -34,11 +36,13 @@ export default function EmpresaFormPage() {
   const { handleServerError } = useServerValidation<EmpresaSchemaInput>();
   const [activeTab, setActiveTab] = useState('geral');
   const isEditing = !!id;
+
   const { data: empresa, isLoading } = useQuery<Empresa | null>({
     queryKey: ['empresa', id],
     queryFn: () => empresaService.buscarPorId(id!),
     enabled: isEditing,
   });
+
   const {
     register,
     handleSubmit,
@@ -51,8 +55,10 @@ export default function EmpresaFormPage() {
     resolver: zodResolver(empresaSchema),
     defaultValues: { ativa: true },
   });
+
   // Proteção contra perda de dados
   useFormGuard(isDirty);
+
   useEffect(() => {
     if (empresa) {
       reset({
@@ -72,6 +78,7 @@ export default function EmpresaFormPage() {
       });
     }
   }, [empresa, reset]);
+
   const mutation = useMutation({
     mutationFn: (data: EmpresaSchema) => (isEditing ? empresaService.atualizar(id!, data) : empresaService.criar(data)),
     onSuccess: () => {
@@ -81,6 +88,7 @@ export default function EmpresaFormPage() {
     },
     onError: (err) => handleServerError(err, setError),
   });
+
   const handleAddressFound = (addr: Address) => {
     setValue('logradouro', addr.logradouro);
     setValue('bairro', addr.bairro);
@@ -88,17 +96,20 @@ export default function EmpresaFormPage() {
     setValue('uf', addr.uf);
     setValue('cep', addr.cep);
   };
+
   if (isLoading)
     return (
       <div className="flex justify-center p-12">
         <Spinner size="lg" />
       </div>
     );
+
   const tabs = [
     { id: 'geral', label: 'Dados Cadastrais', icon: Building2 },
     { id: 'contato', label: 'Contato', icon: Phone },
     { id: 'endereco', label: 'Endereço', icon: MapPin },
   ];
+
   return (
     <>
       <PageTitle title={isEditing ? 'Editar Empresa' : 'Nova Empresa'} />
@@ -141,6 +152,7 @@ export default function EmpresaFormPage() {
               </TabsTrigger>
             ))}
           </TabsList>
+
           <TabsContent value="geral">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
@@ -205,6 +217,7 @@ export default function EmpresaFormPage() {
                       </div>
                     </div>
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-border/20">
                     <FormField
                       label="Inscrição Estadual"
@@ -221,7 +234,7 @@ export default function EmpresaFormPage() {
                         </p>
                       </div>
                       {/* QA 168 (UI-14): era só ícone — `ativa` nunca saía de `true` e
-empresa cadastrada por engano ficava para sempre nos seletores. */}
+                          empresa cadastrada por engano ficava para sempre nos seletores. */}
                       <div className="flex items-center gap-2">
                         <ShieldCheck
                           className={cn(
@@ -241,6 +254,7 @@ empresa cadastrada por engano ficava para sempre nos seletores. */}
               </Card>
             </motion.div>
           </TabsContent>
+
           <TabsContent value="contato">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
@@ -276,6 +290,7 @@ empresa cadastrada por engano ficava para sempre nos seletores. */}
               </Card>
             </motion.div>
           </TabsContent>
+
           <TabsContent value="endereco">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
@@ -293,16 +308,19 @@ empresa cadastrada por engano ficava para sempre nos seletores. */}
                     </Label>
                     <CEPInput id={`empresa-cep-${uid}`} value={watch('cep')} onAddressFound={handleAddressFound} />
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="md:col-span-2">
                       <FormField label="Logradouro" {...register('logradouro')} placeholder="Rua, Avenida, etc" />
                     </div>
                     <FormField label="Número" {...register('numero')} />
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FormField label="Bairro" {...register('bairro')} />
                     <FormField label="Cidade" {...register('cidade')} />
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <FormField label="UF" {...register('uf')} maxLength={2} placeholder="SP" />
                   </div>
@@ -311,6 +329,7 @@ empresa cadastrada por engano ficava para sempre nos seletores. */}
             </motion.div>
           </TabsContent>
         </Tabs>
+
         <div className="flex justify-end gap-3 pt-6 border-t border-border/20">
           <Button type="button" variant="outline" className="rounded-xl px-8" onClick={() => navigate('/empresas')}>
             Descartar Alterações

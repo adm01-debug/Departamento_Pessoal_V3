@@ -29,6 +29,7 @@ import {
 import { GerarPgrButton } from '@/components/sst/GerarPgrButton';
 import { GerarLtcatOsButton } from '@/components/sst/GerarLtcatOsButton';
 import type { AsoComColaborador } from '@/types/entities';
+
 const RISCO_LEVELS = [
   { label: 'Trivial', value: 1 },
   { label: 'Tolerável', value: 2 },
@@ -36,6 +37,7 @@ const RISCO_LEVELS = [
   { label: 'Substancial', value: 4 },
   { label: 'Intolerável', value: 5 },
 ];
+
 export default function SSTPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
@@ -51,6 +53,7 @@ export default function SSTPage() {
     local: '',
     gravidade: '3',
   });
+
   const registrarIncidente = useMutation({
     mutationFn: async () => {
       if (!empresaAtual?.id) throw new Error('Selecione uma empresa.');
@@ -81,6 +84,7 @@ export default function SSTPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao registrar incidente.')),
   });
+
   const { data: asos = [], isLoading: loadAsos } = useQuery({
     queryKey: ['sst_asos', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
@@ -94,6 +98,7 @@ export default function SSTPage() {
       return (data ?? []) as AsoComColaborador[];
     },
   });
+
   const { data: epis = [] } = useQuery({
     queryKey: ['sst_epis', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
@@ -103,6 +108,7 @@ export default function SSTPage() {
       return data || [];
     },
   });
+
   const { data: entregas = [] } = useQuery({
     queryKey: ['sst_entregas', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
@@ -116,6 +122,7 @@ export default function SSTPage() {
       return data || [];
     },
   });
+
   // testes-qua-1285: `new Date()` dentro do useMemo com deps [asos] congelava o
   // "hoje" na primeira renderização — com a aba aberta, um ASO que vencia no dia
   // continuava "válido" e um que venceu não aparecia em "vencidos". O dia entra
@@ -142,6 +149,7 @@ export default function SSTPage() {
     const porDepartamento = Array.from(deptMap.entries()).map(([name, value]) => ({ name, value }));
     return { vencidos, vencendo, validos, porTipo, porDepartamento };
   }, [asos, diaDeHoje]);
+
   return (
     <>
       <PageTitle title="SST" description="Saúde e Segurança do Trabalho" />
@@ -253,6 +261,7 @@ export default function SSTPage() {
           totalEpis={epis.length}
           totalEntregas={entregas.length}
         />
+
         <Tabs defaultValue="exames">
           <TabsList className="rounded-xl mb-4">
             <TabsTrigger value="exames" className="rounded-lg font-body">

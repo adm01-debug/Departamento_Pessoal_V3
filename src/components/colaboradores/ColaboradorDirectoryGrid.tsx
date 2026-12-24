@@ -16,6 +16,7 @@ import type { VinculosResumo } from '@/services/vinculoService';
 // uma grade com 20+ colaboradores levaria segundos pro último card entrar.
 import { cardVariants } from '@/components/dashboard/MetricCard';
 const DIRECTORY_MAX_STAGGER_INDEX = 5;
+
 function formatAdmissao(data?: string | null) {
   if (!data) return '—';
   try {
@@ -28,12 +29,14 @@ function formatAdmissao(data?: string | null) {
     return '—';
   }
 }
+
 interface ColaboradorDirectoryGridProps {
   items: Colaborador[];
   isFetching?: boolean;
   /** Resumo de passagens por colaborador_id (ver useVinculosResumo — 1 query para a página toda). */
   passagensPorId?: Record<string, VinculosResumo>;
 }
+
 // Visão "Diretório" — grade de cards com a mesma fonte de dados e as mesmas
 // ações (ver perfil/editar) da ColaboradorTable, só a apresentação muda.
 // PII: na branch de origem esta grade imprimia o e-mail cru. O hook é chamado
@@ -42,6 +45,7 @@ interface ColaboradorDirectoryGridProps {
 export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: ColaboradorDirectoryGridProps) {
   const navigate = useNavigate();
   const pii = usePiiMask();
+
   return (
     <TooltipProvider>
       <div className="relative">
@@ -111,6 +115,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                   </Tooltip>
                 </div>
               </div>
+
               <div className="flex items-center gap-1.5 text-xs min-w-0">
                 <Briefcase className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                 <span className="font-body font-medium text-foreground truncate">{c.cargo || '—'}</span>
@@ -120,6 +125,7 @@ export function ColaboradorDirectoryGrid({ items, isFetching, passagensPorId }: 
                   </span>
                 )}
               </div>
+
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/20">
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
                   <Calendar className="h-3.5 w-3.5 shrink-0" />

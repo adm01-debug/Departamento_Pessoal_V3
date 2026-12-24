@@ -62,6 +62,7 @@ const statusOptions = [
   { value: 'concluida', label: 'Concluída' },
   { value: 'cancelada', label: 'Cancelada' },
 ];
+
 export default function FeriasPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -87,8 +88,11 @@ export default function FeriasPage() {
     search: search.length >= 3 ? search : undefined,
     status: statusFilter,
   });
+
   useDataAccessLog('ferias', empresaAtual?.id, empresaAtual?.id);
+
   const { aprovarGestor, aprovarRH, enviarContabilidade, rejeitar, cancelar } = useFeriasAprovacao();
+
   const handleOpenSolicitar = (open: boolean) => {
     setOpenSolicitar(open);
     if (!open && searchParams.has('solicitar')) {
@@ -97,6 +101,7 @@ export default function FeriasPage() {
       setSearchParams(next, { replace: true });
     }
   };
+
   const handleRefresh = async () => {
     if (!empresaAtual?.id) return;
     setRefreshLoading(true);
@@ -110,6 +115,7 @@ export default function FeriasPage() {
       setRefreshLoading(false);
     }
   };
+
   const handleCalcFerias = async () => {
     setCalcLoading(true);
     // Instant client-side calculation for better UX
@@ -119,6 +125,7 @@ export default function FeriasPage() {
       diasAbono: parseInt(calcForm.diasAbono) || 0,
     });
     setCalcResult(toFeriasCalcView(instant as unknown as Record<string, unknown>) as UiRecord);
+
     try {
       // Refresh with authoritative backend calculation
       const result = await edgeFunctionsService.calcularFerias({
@@ -141,7 +148,9 @@ export default function FeriasPage() {
       setCalcLoading(false);
     }
   };
+
   const fmt = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
   const stats = {
     total: totalCount,
     pendentes:
@@ -152,6 +161,7 @@ export default function FeriasPage() {
     abonoPecuniario: ferias?.filter((s) => s.abono_pecuniario).length || 0,
     vencidas: ferias?.filter((s) => s.status === 'vencida').length || 0,
   };
+
   return (
     <>
       <PageTitle title="Férias" description="Gestão de férias dos colaboradores" />
@@ -321,6 +331,7 @@ export default function FeriasPage() {
             <FeriasInsights stats={stats} />
           </div>
         </div>
+
         <Tabs defaultValue="dashboard" className="space-y-6">
           <TabsList className="bg-muted/50 p-1 rounded-xl">
             <TabsTrigger value="dashboard" className="rounded-lg gap-2 font-display">
@@ -339,6 +350,7 @@ export default function FeriasPage() {
               <FileDown className="h-4 w-4" /> Coletivas
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="dashboard" className="space-y-6">
             <FeriasAlertasCriticosCard />
             <div className="grid gap-6 lg:grid-cols-2">
@@ -349,6 +361,7 @@ export default function FeriasPage() {
             <FeriasSaldoReport />
             <FeriasDashboard data={ferias} />
           </TabsContent>
+
           <TabsContent value="solicitacoes" className="space-y-6">
             <DataTableToolbar
               search={search}
@@ -375,6 +388,7 @@ export default function FeriasPage() {
                 setPage(1);
               }}
             />
+
             {isLoading ? (
               <TableSkeleton rows={6} columns={7} />
             ) : error ? (
@@ -436,15 +450,18 @@ export default function FeriasPage() {
                         <ChevronLeft className="h-4 w-4" />
                         Anterior
                       </Button>
+
                       <div className="flex items-center gap-1 mx-2">
                         {(() => {
                           const totalPages = Math.ceil(totalCount / limit);
                           const pages = [];
                           let startPage = Math.max(1, page - 2);
                           const endPage = Math.min(totalPages, startPage + 4);
+
                           if (endPage - startPage < 4) {
                             startPage = Math.max(1, endPage - 4);
                           }
+
                           for (let i = startPage; i <= endPage; i++) {
                             pages.push(
                               <Button
@@ -465,6 +482,7 @@ export default function FeriasPage() {
                           return pages;
                         })()}
                       </div>
+
                       <Button
                         variant="outline"
                         size="sm"
@@ -492,14 +510,17 @@ export default function FeriasPage() {
               </>
             )}
           </TabsContent>
+
           <TabsContent value="calendario">
             <CalendarioFerias />
           </TabsContent>
+
           <TabsContent value="periodos">
             <div className="grid gap-6">
               <GerenciamentoPeriodos />
             </div>
           </TabsContent>
+
           <TabsContent value="coletivas">
             <FeriasColetivasTab />
           </TabsContent>

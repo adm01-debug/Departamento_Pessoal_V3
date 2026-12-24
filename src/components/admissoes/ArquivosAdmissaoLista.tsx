@@ -8,10 +8,12 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { documentosAdmissaoService } from '@/services/tabelas';
 import { cn } from '@/lib/utils';
+
 const BUCKET = 'documentos';
 /** Mesmos limites da edge `admissao-publica` (o portal e o RH nao divergem). */
 const MAX_BYTES = 10 * 1024 * 1024;
 const EXTENSOES = new Set(['pdf', 'jpg', 'jpeg', 'png', 'webp']);
+
 /** Rótulos dos tipos gravados pela edge `admissao-publica`. */
 const TIPO_LABEL: Record<string, string> = {
   rg: 'RG ou CNH',
@@ -20,6 +22,7 @@ const TIPO_LABEL: Record<string, string> = {
   foto: 'Foto',
   ctps: 'Carteira de trabalho',
 };
+
 /**
  * O tipo vem de um INSERT do candidato (token público) e não é validado por
  * enum no banco: um valor como "constructor" cairia em Object.prototype e o
@@ -31,11 +34,13 @@ function rotuloTipo(tipo: string | null | undefined): string {
   }
   return typeof tipo === 'string' && tipo.trim() ? tipo : 'Documento';
 }
+
 function formatarTamanho(bytes: number | null): string | null {
   if (!bytes || bytes <= 0) return null;
   const mb = bytes / (1024 * 1024);
   return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
+
 interface ArquivosAdmissaoListaProps {
   admissaoId: string;
   /**
@@ -45,6 +50,7 @@ interface ArquivosAdmissaoListaProps {
    */
   empresaId?: string | null;
 }
+
 /**
  * Anexos que o candidato enviou pelo portal público `/contratacao`.
  *
@@ -64,6 +70,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
   const [enviando, setEnviando] = useState(false);
   const inputArquivo = useRef<HTMLInputElement | null>(null);
   const queryClient = useQueryClient();
+
   const {
     data: arquivos = [],
     isLoading,
@@ -84,11 +91,13 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
     refetchOnReconnect: true,
     refetchInterval: 30_000,
   });
+
   const assinar = useCallback(async (arquivo: Tables<'documentos_admissao'>) => {
     const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(arquivo.url, 300);
     if (error || !data?.signedUrl) throw error ?? new Error('URL assinada indisponível');
     return data.signedUrl;
   }, []);
+
   const abrir = useCallback(
     async (arquivo: Tables<'documentos_admissao'>) => {
       setErro(null);
@@ -115,6 +124,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
     },
     [assinar]
   );
+
   // A URL assinada vale 5 minutos: reabrir o link antigo dá erro do Storage. O
   // "Novo link" assina outra na mesma linha, sem depender de pop-up liberado.
   const renovarLink = useCallback(
@@ -132,6 +142,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
     },
     [assinar]
   );
+
   // Documento que chega por e-mail, WhatsApp ou presencial: o candidato não tem
   // sessão e o RH não tinha por onde gravar. Usa o MESMO formato de path do
   // portal (`<empresa_id>/admissao/<admissao_id>/...`), gravado por RPC que
@@ -178,6 +189,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
     },
     [admissaoId, empresaId, tipoEnvio, queryClient]
   );
+
   const seletorEnvio = empresaId ? (
     <div className="flex items-center gap-1 px-2 pb-1">
       <Select value={tipoEnvio} onValueChange={setTipoEnvio}>
@@ -217,6 +229,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       </Button>
     </div>
   ) : null;
+
   // Envio novo do mesmo tipo não apaga o anterior: a migration
   // 20261126140000 fecha a versão antiga em `substituido_em` (trigger BEFORE
   // INSERT). O RH precisa continuar conseguindo abrir o histórico, então a
@@ -226,6 +239,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
     const bv = b.substituido_em ? 1 : 0;
     return av - bv;
   });
+
   if (isLoading) {
     return (
       <p className="flex items-center gap-1.5 px-2 py-1 text-xs text-muted-foreground">
@@ -233,6 +247,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       </p>
     );
   }
+
   if (isError) {
     return (
       <div className="space-y-1 px-2 py-1">
@@ -250,6 +265,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       </div>
     );
   }
+
   if (arquivos.length === 0) {
     return (
       <div className="space-y-1">
@@ -258,6 +274,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       </div>
     );
   }
+
   return (
     <div className="space-y-1">
       <ul className="divide-y divide-border/60">

@@ -15,6 +15,7 @@ import {
   type CriterioOrdem,
   type FiltroStatus,
 } from './metasComum';
+
 /**
  * ============================================================================
  * BARRA DE BUSCA, FILTROS, ORDENAÇÃO E FILTROS RÁPIDOS — Metas & OKRs.
@@ -25,7 +26,7 @@ import {
  * nenhuma opção fixa copiada da referência.
  *
  * · linha 1 → busca + Tipo + Responsável + "Mais filtros" (ciclo) +
- * "Limpar filtros" (aparece só com filtro ativo) + "Ordenar por";
+ *   "Limpar filtros" (aparece só com filtro ativo) + "Ordenar por";
  * · linha 2 → pílulas de status com o contador derivado das metas em tela.
  *
  * "LIMPAR FILTROS": botão CONTEXTUAL — só existe quando algum filtro está
@@ -40,8 +41,10 @@ import {
  * System) para não haver desalinhamento entre campo, select e botão.
  * ============================================================================
  */
+
 /** Sentinela dos selects: Radix não aceita `value=""` em `SelectItem`. */
 const TODOS = '__todos';
+
 interface MetasFiltrosProps {
   /** Posição na cascata de entrada (mesma régua do Dashboard Executivo). */
   indice?: number;
@@ -65,6 +68,7 @@ interface MetasFiltrosProps {
   filtrosAtivos: number;
   onLimpar: () => void;
 }
+
 export function MetasFiltros({
   indice = 1,
   busca,
@@ -93,6 +97,7 @@ export function MetasFiltros({
    */
   const temFiltroAtivo =
     busca.trim() !== '' || tipo !== '' || responsavel !== '' || cicloId !== '' || status !== 'todas';
+
   return (
     <motion.div {...entradaCard(indice)} className="space-y-2">
       {/* ── Linha 1: busca + filtros + ordenação ─────────────────────────── */}
@@ -103,6 +108,7 @@ export function MetasFiltros({
           placeholder="Buscar metas ou OKRs..."
           className="min-w-[220px] flex-1"
         />
+
         <Select value={tipo || TODOS} onValueChange={(v) => onTipo(v === TODOS ? '' : v)}>
           <SelectTrigger aria-label="Tipo" className="h-9 w-full rounded-lg sm:w-[150px]">
             <SelectValue placeholder="Tipo" />
@@ -116,6 +122,7 @@ export function MetasFiltros({
             ))}
           </SelectContent>
         </Select>
+
         <Select value={responsavel || TODOS} onValueChange={(v) => onResponsavel(v === TODOS ? '' : v)}>
           <SelectTrigger aria-label="Responsável" className="h-9 w-full rounded-lg sm:w-[190px]">
             <SelectValue placeholder="Responsável" />
@@ -129,9 +136,10 @@ export function MetasFiltros({
             ))}
           </SelectContent>
         </Select>
+
         {/* "Mais filtros" — hoje guarda o filtro por CICLO, que existe de fato
-em `metas_okrs.ciclo_id`. O badge conta os filtros ativos além da
-busca; sem filtro nenhum, o botão fica neutro. */}
+            em `metas_okrs.ciclo_id`. O badge conta os filtros ativos além da
+            busca; sem filtro nenhum, o botão fica neutro. */}
         <Popover>
           <PopoverTrigger asChild>
             <Button
@@ -169,9 +177,10 @@ busca; sem filtro nenhum, o botão fica neutro. */}
             </div>
           </PopoverContent>
         </Popover>
+
         {/* "Limpar filtros" — CONTEXTUAL: só existe com filtro ativo, na mesma
-linha e imediatamente à direita de "Mais filtros". Verde-lima oficial
-(`--primary`) translúcido, mesma altura (`h-9`) dos vizinhos. */}
+            linha e imediatamente à direita de "Mais filtros". Verde-lima oficial
+            (`--primary`) translúcido, mesma altura (`h-9`) dos vizinhos. */}
         {temFiltroAtivo && (
           <Button
             type="button"
@@ -184,6 +193,7 @@ linha e imediatamente à direita de "Mais filtros". Verde-lima oficial
             Limpar filtros
           </Button>
         )}
+
         {/* Ordenação — critérios suportados pelos campos reais. */}
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden whitespace-nowrap text-xs text-muted-foreground sm:inline">Ordenar por</span>
@@ -201,10 +211,11 @@ linha e imediatamente à direita de "Mais filtros". Verde-lima oficial
           </Select>
         </div>
       </div>
+
       {/* ── Linha 2: chips coloridos de status com contador ──────────────────
-MESMA anatomia e MESMA animação de glow dos chips da Auditoria: o
-desenho vive no componente único `ColoredFilterChip`; aqui só entra a
-cor de cada status (`TEMA_CHIP_METAS`). */}
+          MESMA anatomia e MESMA animação de glow dos chips da Auditoria: o
+          desenho vive no componente único `ColoredFilterChip`; aqui só entra a
+          cor de cada status (`TEMA_CHIP_METAS`). */}
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por situação">
         {FILTROS_STATUS.map((f) => (
           <ColoredFilterChip

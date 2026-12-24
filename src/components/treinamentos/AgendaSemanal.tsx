@@ -15,6 +15,7 @@ import {
   somarDias,
   type Turma,
 } from './turmasDerivacoes';
+
 /**
  * AGENDA DA SEMANA — painel lateral do Hub de Turmas.
  *
@@ -50,15 +51,19 @@ export interface AgendaSemanalProps {
   /** Destino real do rodapé: recebe a data de referência do mês (primeiro dia com turma na semana; senão a segunda-feira exibida). */
   onVerCalendarioCompleto?: (dataReferencia: Date) => void;
 }
+
 const MAX_EVENTOS_POR_DIA = 2;
+
 export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioCompleto }: AgendaSemanalProps) {
   const [semana, setSemana] = useState<Date>(() => inicioSemana(semanaInicial ?? new Date()));
   const inicializada = useRef(false);
+
   useEffect(() => {
     if (inicializada.current || !semanaInicial) return;
     inicializada.current = true;
     setSemana(inicioSemana(semanaInicial));
   }, [semanaInicial]);
+
   const dias = diasDaSemanaComTurmas(turmas, semana);
   /**
    * Mês de referência do calendário: o primeiro dia da semana que realmente
@@ -68,6 +73,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
   const dataCalendario = dias.find((dia) => dia.turmas.length > 0)?.data ?? semana;
   const hoje = new Date();
   const hojeChave = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()).getTime();
+
   return (
     <motion.section
       {...entradaCard(7)}
@@ -114,11 +120,13 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
           </Button>
         </div>
       </header>
+
       <ul data-agenda-lista className="grid min-h-0 flex-1 grid-rows-[repeat(7,minmax(auto,1fr))]">
         {dias.map(({ data, turmas: turmasDoDia }) => {
           const ehHoje = data.getTime() === hojeChave;
           const visiveis = turmasDoDia.slice(0, MAX_EVENTOS_POR_DIA);
           const excedente = turmasDoDia.length - visiveis.length;
+
           return (
             <li
               key={data.toISOString()}
@@ -143,6 +151,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
                   {numeroDia(data)}
                 </span>
               </div>
+
               <div className="min-w-0">
                 {visiveis.length === 0 ? (
                   <p className="py-1 text-[9.5px] leading-snug text-muted-foreground/70">
@@ -157,6 +166,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
                           : turma.hora
                         : null;
                       const detalhe = [horario, turma.local].filter(Boolean).join(' · ');
+
                       return (
                         <button
                           key={turma.id}
@@ -201,6 +211,7 @@ export function AgendaSemanal({ turmas, semanaInicial, onAbrir, onVerCalendarioC
           );
         })}
       </ul>
+
       {onVerCalendarioCompleto ? (
         <div className="mt-2 shrink-0">
           <Button

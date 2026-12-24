@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { FileText, Loader2, Download, ShieldCheck } from 'lucide-react';
+
 interface Programa {
   id: string;
   versao: number;
@@ -20,12 +21,14 @@ interface Programa {
   hash_sha256: string | null;
   arquivo_url: string | null;
 }
+
 export function GerarPgrButton() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [responsavel, setResponsavel] = useState('');
   const [registro, setRegistro] = useState('');
+
   const { data: programas } = useQuery({
     queryKey: ['sst-programas-pgr', empresaAtual?.id],
     enabled: !!empresaAtual?.id && open,
@@ -41,6 +44,7 @@ export function GerarPgrButton() {
       return (data ?? []) as Programa[];
     },
   });
+
   const gerarMut = useMutation({
     mutationFn: async () => {
       if (!empresaAtual?.id) throw new Error('Empresa não selecionada');
@@ -63,11 +67,13 @@ export function GerarPgrButton() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Falha ao gerar PGR.')),
   });
+
   const baixar = async (path: string) => {
     const { data, error } = await supabase.storage.from('sst-programas').createSignedUrl(path, 300);
     if (error) return toast.error('Falha ao gerar link');
     if (data?.signedUrl) window.open(safeHref(data.signedUrl), '_blank', 'noopener');
   };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -83,6 +89,7 @@ export function GerarPgrButton() {
             Gerador de PGR — NR-01
           </DialogTitle>
         </DialogHeader>
+
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -104,6 +111,7 @@ export function GerarPgrButton() {
               />
             </div>
           </div>
+
           <Button onClick={() => gerarMut.mutate()} disabled={gerarMut.isPending} className="w-full">
             {gerarMut.isPending ? (
               <>
@@ -117,6 +125,7 @@ export function GerarPgrButton() {
               </>
             )}
           </Button>
+
           <div>
             <h3 className="font-semibold text-sm mb-2">Histórico de versões</h3>
             <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -158,6 +167,7 @@ export function GerarPgrButton() {
             </div>
           </div>
         </div>
+
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
             Fechar

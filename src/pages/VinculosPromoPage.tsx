@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Link, Trash2, Plus, Users, Gift, ArrowRight } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+
 export default function VinculosPromoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const qc = useQueryClient();
@@ -25,6 +26,7 @@ export default function VinculosPromoPage() {
     brinde_id: '',
     quantidade: 0,
   });
+
   // Fetch times
   const { data: times = [] } = useQuery({
     queryKey: ['times'],
@@ -34,6 +36,7 @@ export default function VinculosPromoPage() {
       return data || [];
     },
   });
+
   // Fetch brindes
   const { data: brindes = [] } = useQuery({
     queryKey: ['promo_brindes'],
@@ -43,22 +46,24 @@ export default function VinculosPromoPage() {
       return data || [];
     },
   });
+
   // Fetch links
   const { data: vinculos = [], isLoading } = useQuery({
     queryKey: ['times_brindes'],
     queryFn: async () => {
       const { data, error } = await supabase.from('times_brindes').select(`
-id,
-time_id,
-brinde_id,
-quantidade_alocada,
-times (nome),
-promo_brindes (nome, estoque)
-`);
+          id,
+          time_id,
+          brinde_id,
+          quantidade_alocada,
+          times (nome),
+          promo_brindes (nome, estoque)
+        `);
       if (error) throw error;
       return data || [];
     },
   });
+
   const criarVinculo = useMutation({
     mutationFn: async (d: { time_id: string; brinde_id: string; quantidade: number }) => {
       const { error } = await supabase.from('times_brindes').insert(
@@ -88,6 +93,7 @@ promo_brindes (nome, estoque)
       }
     },
   });
+
   const removerVinculo = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('times_brindes').delete().eq('id', id);
@@ -99,12 +105,14 @@ promo_brindes (nome, estoque)
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar vínculo.')),
   });
+
   if (isLoading)
     return (
       <PageLayout title="Vínculos Promo">
         <Spinner />
       </PageLayout>
     );
+
   return (
     <>
       <PageTitle title="Vínculos Promo" description="Gerenciar brindes por time" />
@@ -177,6 +185,7 @@ promo_brindes (nome, estoque)
               </DialogContent>
             </Dialog>
           </div>
+
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">Relacionamentos Ativos</CardTitle>

@@ -22,8 +22,11 @@ import { cardVariants } from '@/components/dashboard/MetricCard';
 import { FalhaConsulta } from '../FalhaConsulta';
 import { FileUploadField } from './FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
+
 const BUCKET = 'documentos-colaboradores';
+
 const MotionCard = motion.create(Card);
+
 const TIPOS = [
   'RG',
   'CPF',
@@ -38,6 +41,7 @@ const TIPOS = [
   'Foto 3x4',
   'Outro',
 ];
+
 /** Painel compacto de "Documentos Pessoais" — mesmos dados/mutations de
  * DocumentosPessoaisTab (useDocumentosPessoais/useCriarDocumentoPessoal/
  * useExcluirDocumentoPessoal, mesmas query keys, sem duplicar lógica),
@@ -55,6 +59,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
   const idCampo4 = useId();
   const idCampo6 = useId();
   const idCampo5 = useId();
+
   const { data, isLoading, isError } = useDocumentosPessoais(colaboradorId);
   const criar = useCriarDocumentoPessoal();
   const excluir = useExcluirDocumentoPessoal(colaboradorId);
@@ -70,6 +75,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
     data_validade: '',
     arquivo_url: '',
   });
+
   const resetForm = () => {
     setFile(null);
     setForm({
@@ -81,6 +87,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
       arquivo_url: '',
     });
   };
+
   const handleSubmit = async () => {
     if (!form.tipo_documento) {
       toast.error('Tipo de documento é obrigatório');
@@ -90,11 +97,13 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
       toast.error('Empresa não identificada.');
       return;
     }
+
     // `data_emissao`/`data_validade` são validadas por regex ISO
     // (schemas/referencias.ts): string vazia REPROVA. O formulário começa com
     // '' nos dois campos, então salvar sem data era recusado com uma mensagem
     // de formato de data que não explicava nada.
     const vazioParaNulo = (v: string) => (v.trim() === '' ? null : v);
+
     let enviado: Awaited<ReturnType<typeof uploadDocumentFile>> | null = null;
     try {
       if (file) {
@@ -107,6 +116,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
         });
         setUploading(false);
       }
+
       await criar.mutateAsync({
         colaborador_id: colaboradorId,
         tipo_documento: form.tipo_documento,
@@ -143,6 +153,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
       toast.error(safeErrorMessage(e, 'Erro ao adicionar documento.'));
     }
   };
+
   const handleAbrir = async (doc: { storage_path?: string | null; arquivo_url: string | null }) => {
     try {
       const url = await resolveDocumentUrl({ storage_path: doc.storage_path, url: doc.arquivo_url }, BUCKET);
@@ -155,6 +166,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
       toast.error(safeErrorMessage(e, 'Não foi possível abrir o arquivo.'));
     }
   };
+
   const handleExcluir = async (doc: { id: string; storage_path?: string | null }) => {
     try {
       // Arquivo primeiro: se o Storage recusar, a linha continua no banco e o
@@ -165,6 +177,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
       toast.error(safeErrorMessage(e, 'Erro ao excluir documento.'));
     }
   };
+
   return (
     <MotionCard
       custom={0}
@@ -189,6 +202,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
             Adicionar
           </Button>
         </div>
+
         <AnimatedCascadeDialog
           open={open}
           onOpenChange={setOpen}
@@ -270,6 +284,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
             </div>,
           ]}
         />
+
         {isLoading ? (
           <div className="flex justify-center py-4">
             <Spinner />

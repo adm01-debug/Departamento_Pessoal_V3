@@ -6,15 +6,15 @@
  * aprovação anterior (`premiacoesService.atualizarStatusPagamento` e
  * `reconciliarFolha` — disparadas por `PagamentosTab`):
  *
- * 1. APROVAÇÃO / REJEIÇÃO / REINÍCIO — um único diálogo de confirmação, com o
- * comentário opcional que vai para o histórico do pagamento (o "Último
- * comentário" que o quadro antigo exibia). Título e rótulo do botão dizem
- * exatamente o que vai acontecer.
- * 2. CONCILIAÇÃO COM A FOLHA — valor real lido da folha + justificativa; quem
- * decide entre `conciliado` e `divergente` é o SERVIÇO (compara com o valor
- * aprovado) — nenhuma regra é duplicada aqui.
- * 3. DETALHES — leitura do registro: valores, status, conciliação e o histórico
- * completo de mudanças (a trilha que já era gravada no banco).
+ *   1. APROVAÇÃO / REJEIÇÃO / REINÍCIO — um único diálogo de confirmação, com o
+ *      comentário opcional que vai para o histórico do pagamento (o "Último
+ *      comentário" que o quadro antigo exibia). Título e rótulo do botão dizem
+ *      exatamente o que vai acontecer.
+ *   2. CONCILIAÇÃO COM A FOLHA — valor real lido da folha + justificativa; quem
+ *      decide entre `conciliado` e `divergente` é o SERVIÇO (compara com o valor
+ *      aprovado) — nenhuma regra é duplicada aqui.
+ *   3. DETALHES — leitura do registro: valores, status, conciliação e o histórico
+ *      completo de mudanças (a trilha que já era gravada no banco).
  *
  * São componentes de APRESENTAÇÃO controlados: o estado das ações e a invalidação
  * das queries ficam em `PagamentosTab`.
@@ -31,12 +31,14 @@ import { cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { formatCurrency, formatDateTime } from '@/utils/format';
 import { type PagamentoHub } from './premiacoesComum';
 import { rotuloStatusPagamento, valorDoPagamento } from './pagamentosComum';
+
 /** Ação de escrita carregada no diálogo de confirmação. */
 export interface AcaoPendente {
   pagamento: PagamentoHub;
   /** Status de destino real (`revisando`, `rejeitado`, `calculado`, ...). */
   nextStatus: string;
 }
+
 interface PagamentosDialogsProps {
   aprovacao: AcaoPendente | null;
   onFecharAprovacao: () => void;
@@ -49,6 +51,7 @@ interface PagamentosDialogsProps {
   /** Enquanto o serviço grava, os botões de confirmação ficam desabilitados. */
   salvando?: boolean;
 }
+
 /** Título/rótulo do diálogo conforme o destino REAL da escrita. */
 function textosAcao(nextStatus: string | undefined) {
   if (nextStatus === 'rejeitado') {
@@ -74,6 +77,7 @@ function textosAcao(nextStatus: string | undefined) {
     destrutivo: false,
   };
 }
+
 export function PagamentosDialogs({
   aprovacao,
   onFecharAprovacao,
@@ -88,21 +92,25 @@ export function PagamentosDialogs({
   const [comentario, setComentario] = useState('');
   const [valorFolha, setValorFolha] = useState('');
   const [justificativa, setJustificativa] = useState('');
+
   const textos = textosAcao(aprovacao?.nextStatus);
+
   const fecharAprovacao = () => {
     setComentario('');
     onFecharAprovacao();
   };
+
   const fecharConciliacao = () => {
     setValorFolha('');
     setJustificativa('');
     onFecharConciliacao();
   };
+
   return (
     <>
       {/* 1 · Aprovar / rejeitar / reiniciar — MESMA moldura de "Pendências"
-(`CascadeDialogFrame`): véu com blur, caixa de dentro para fora,
-cascata dos três blocos e saída na ordem inversa. */}
+          (`CascadeDialogFrame`): véu com blur, caixa de dentro para fora,
+          cascata dos três blocos e saída na ordem inversa. */}
       <CascadeDialogFrame
         open={!!aprovacao}
         onOpenChange={(aberto) => !aberto && fecharAprovacao()}
@@ -165,6 +173,7 @@ cascata dos três blocos e saída na ordem inversa. */}
           </DialogFooter>
         </motion.div>
       </CascadeDialogFrame>
+
       {/* 2 · Conciliação com a folha — mesma moldura compartilhada. */}
       <CascadeDialogFrame
         open={!!conciliacao}
@@ -244,6 +253,7 @@ cascata dos três blocos e saída na ordem inversa. */}
           </DialogFooter>
         </motion.div>
       </CascadeDialogFrame>
+
       {/* 3 · Detalhes (leitura) — mesma moldura compartilhada. */}
       <CascadeDialogFrame
         open={!!detalhes}
@@ -286,14 +296,17 @@ cascata dos três blocos e saída na ordem inversa. */}
                 </>
               )}
             </dl>
+
             {detalhes?.justificativa_divergencia && (
               <p className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-[11px] text-warning">
                 {detalhes.justificativa_divergencia}
               </p>
             )}
+
             {detalhes?.observacoes && (
               <p className="text-[11px] italic text-muted-foreground">{detalhes.observacoes}</p>
             )}
+
             <div>
               <p className="mb-2 text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
                 Histórico de mudanças

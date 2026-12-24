@@ -4,10 +4,10 @@
  *
  * O painel lateral resolve a decisão do dia a dia; este diálogo guarda o que só
  * cabe numa superfície maior e continua sendo necessário para auditar:
- * · Informações — colaborador, data, horas e motivo, em cartões;
- * · Auditoria — trilha de `trilha_auditoria_ponto` do registro;
- * · Conformidade 671 — timezone, geofencing, divergência, SHA256 e o botão de
- * exportar o relatório em PDF (`exportPortaria671PDF`).
+ *   · Informações — colaborador, data, horas e motivo, em cartões;
+ *   · Auditoria — trilha de `trilha_auditoria_ponto` do registro;
+ *   · Conformidade 671 — timezone, geofencing, divergência, SHA256 e o botão de
+ *     exportar o relatório em PDF (`exportPortaria671PDF`).
  *
  * Foi preservado do modal antigo (a tela passou a mostrar os detalhes correntes
  * no painel ao lado), com a MESMA consulta de auditoria e o MESMO fluxo de
@@ -43,6 +43,7 @@ import {
   statusAjuste,
   type SolicitacaoAjustePonto,
 } from './centralAjustes';
+
 /** Linha da trilha do registro como o diálogo a exibe (mesmos campos de `audit_log`). */
 interface TrilhaAuditoriaPonto {
   id: string;
@@ -50,6 +51,7 @@ interface TrilhaAuditoriaPonto {
   created_at: string;
   user_email?: string | null;
 }
+
 interface CentralAjustesDetalhesDialogProps {
   /** Solicitação aberta; `null` mantém o diálogo fechado. */
   solicitacao: SolicitacaoAjustePonto | null;
@@ -60,6 +62,7 @@ interface CentralAjustesDetalhesDialogProps {
   empresaId?: string;
   processando?: boolean;
 }
+
 export function CentralAjustesDetalhesDialog({
   solicitacao,
   onFechar,
@@ -92,12 +95,15 @@ export function CentralAjustesDetalhesDialog({
       })) as TrilhaAuditoriaPonto[];
     },
   });
+
   if (!solicitacao) return null;
+
   const estado = statusAjuste(solicitacao.status);
   const risco = riscoDoAjuste(solicitacao);
   const tipo = metaTipoAjuste(solicitacao.tipo_ponto);
   const conformidade = solicitacao.relatorio_conformidade;
   const pendente = estado === 'pendente';
+
   return (
     <Dialog open onOpenChange={(aberto) => !aberto && onFechar()}>
       <DialogContent className="flex max-h-[90vh] max-w-3xl flex-col overflow-hidden p-0">
@@ -107,6 +113,7 @@ export function CentralAjustesDetalhesDialog({
           </DialogTitle>
           <DialogDescription>Informações completas, trilha de auditoria e conformidade legal.</DialogDescription>
         </DialogHeader>
+
         <div className="flex-1 overflow-y-auto bg-muted/5 p-5">
           <Tabs defaultValue="info" className="w-full">
             <TabsList className="mb-4 grid w-full grid-cols-3">
@@ -114,6 +121,7 @@ export function CentralAjustesDetalhesDialog({
               <TabsTrigger value="audit">Auditoria</TabsTrigger>
               <TabsTrigger value="conformidade">Conformidade 671</TabsTrigger>
             </TabsList>
+
             <TabsContent value="info" className="mt-0 space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border bg-card p-3">
@@ -137,6 +145,7 @@ export function CentralAjustesDetalhesDialog({
                   <p className="text-numeric text-sm text-primary">{horaAjuste(solicitacao.hora_sugerida)}</p>
                 </div>
               </div>
+
               <div className="rounded-xl border bg-card p-3">
                 <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">Tipo e status</p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -156,10 +165,12 @@ export function CentralAjustesDetalhesDialog({
                   </span>
                 </div>
               </div>
+
               <div className="rounded-xl border bg-card p-3">
                 <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">Motivo do Ajuste</p>
                 <p className="text-sm">{solicitacao.motivo}</p>
               </div>
+
               {solicitacao.observacoes_gestor && (
                 <div className="rounded-xl border bg-card p-3">
                   <p className="mb-1.5 text-[10px] font-medium text-muted-foreground uppercase">
@@ -196,6 +207,7 @@ export function CentralAjustesDetalhesDialog({
                 </div>
               </ScrollArea>
             </TabsContent>
+
             <TabsContent value="conformidade" className="mt-0 space-y-3">
               <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
                 <div className="mb-4 flex items-center justify-between">
@@ -226,6 +238,7 @@ export function CentralAjustesDetalhesDialog({
                     <Download className="h-4 w-4" /> Exportar PDF
                   </Button>
                 </div>
+
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <div className="space-y-1">
                     <p className="text-[10px] font-medium text-muted-foreground uppercase">Timezone</p>
@@ -264,6 +277,7 @@ export function CentralAjustesDetalhesDialog({
             </TabsContent>
           </Tabs>
         </div>
+
         <DialogFooter className="flex items-center justify-between border-t bg-muted/5 p-5">
           <div className="flex gap-2">
             {pendente && (

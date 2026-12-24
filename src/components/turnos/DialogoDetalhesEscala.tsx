@@ -38,6 +38,7 @@ import {
   type EscalaRegistro,
   type TurnoRegistro,
 } from './turnosMetricas';
+
 export interface DialogoDetalhesEscalaProps {
   aberto: boolean;
   onOpenChange: (aberto: boolean) => void;
@@ -52,12 +53,15 @@ export interface DialogoDetalhesEscalaProps {
   onExcluir: (escalaId: string) => void;
   excluindo?: boolean;
 }
+
 /** Blocos que cascateiam: cabeçalho · colaborador · escalas · rodapé. */
 const BLOCOS_CASCATA = 4;
+
 interface AlvoDetalhes {
   data: string;
   escalas: EscalaRegistro[];
 }
+
 export function DialogoDetalhesEscala({
   aberto,
   onOpenChange,
@@ -73,12 +77,16 @@ export function DialogoDetalhesEscala({
   if (data && (alvo?.data !== data || alvo.escalas.length !== escalas.length)) {
     setAlvo({ data, escalas: [...escalas] });
   }
+
   const [confirmando, setConfirmando] = useState<string | null>(null);
+
   const conteudo = alvo;
   if (!conteudo) return null;
+
   const primeira = conteudo.escalas[0];
   const nome = primeira?.colaborador?.nome_completo ?? 'Colaborador';
   const departamento = primeira?.colaborador?.departamento ?? null;
+
   return (
     <CascadeDialogFrame
       open={aberto && Boolean(data)}
@@ -98,6 +106,7 @@ export function DialogoDetalhesEscala({
           </DialogDescription>
         </DialogHeader>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <div className="flex items-center gap-2.5">
           <UserAvatar name={nome} size="md" />
@@ -107,12 +116,14 @@ export function DialogoDetalhesEscala({
           </div>
         </div>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <ul className="space-y-2">
           {conteudo.escalas.map((escala) => {
             const turno = turnos.find((t) => t.id === escala.turno_id) ?? null;
             const cor = normalizarHex(turno?.cor ?? escala.turno?.cor);
             const duracao = duracaoLiquidaMinutos(turno ?? escala.turno ?? null);
+
             return (
               <li key={escala.id} className="rounded-xl border border-border/40 bg-muted/20 px-3 py-2.5">
                 <div className="flex items-start justify-between gap-2">
@@ -131,6 +142,7 @@ export function DialogoDetalhesEscala({
                     {escala.status || 'agendado'}
                   </Badge>
                 </div>
+
                 {podeGerenciar && (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
                     <Button
@@ -182,6 +194,7 @@ export function DialogoDetalhesEscala({
           })}
         </ul>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>

@@ -20,12 +20,15 @@ import { temaTipo, type PesquisaListada } from '@/components/pesquisas/pesquisas
 import { pesquisaService } from '@/services';
 import { formatDate } from '@/utils/format';
 import { cn } from '@/lib/utils';
+
 interface PortalPesquisasTabProps {
   empresaId?: string;
 }
+
 export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
   const qc = useQueryClient();
   const [respondendo, setRespondendo] = useState<PesquisaListada | null>(null);
+
   const {
     data = [],
     isLoading,
@@ -46,10 +49,13 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
       }));
     },
   });
+
   const abertas = useMemo(() => data.filter((p) => p.status === 'ativa'), [data]);
+
   if (!empresaId) {
     return <p className="py-6 text-sm text-muted-foreground">Sem empresa ativa para buscar as pesquisas.</p>;
   }
+
   if (isLoading) {
     return (
       <div className="flex justify-center p-8">
@@ -57,6 +63,7 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
       </div>
     );
   }
+
   if (isError) {
     return (
       <EstadoErroConsulta
@@ -67,6 +74,7 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
       />
     );
   }
+
   return (
     <div className="space-y-4" data-testid="portal-pesquisas">
       {!abertas.length ? (
@@ -115,8 +123,9 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
           })}
         </div>
       )}
+
       {/* Montado só com pesquisa escolhida: o diálogo lê o usuário do contexto
-de autenticação no topo e não deve rodar essa consulta à toa. */}
+          de autenticação no topo e não deve rodar essa consulta à toa. */}
       {respondendo && (
         <ResponderPesquisaDialog
           pesquisa={respondendo}

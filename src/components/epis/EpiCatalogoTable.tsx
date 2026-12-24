@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { motion } from 'framer-motion';
 import { Trash2, ShieldCheck, ShieldAlert, HardHat, Pencil } from 'lucide-react';
+
 const categoryLabels: Record<string, string> = {
   cabeca: 'Cabeça',
   olhos: 'Olhos/Face',
@@ -18,16 +19,19 @@ const categoryLabels: Record<string, string> = {
   queda: 'Queda',
   outros: 'Outros',
 };
+
 // O cadastro/edição grava `validade_ca`; `ca_validade` é coluna legada.
 function formatValidadeCa(e: Pick<Tables<'epis'>, 'validade_ca' | 'ca_validade'>): string {
   const validade = e.validade_ca ?? e.ca_validade;
   return validade ? format(parseISO(validade), 'dd/MM/yyyy') : '—';
 }
+
 interface EpiCatalogoTableProps {
   data: Tables<'epis'>[];
   onExcluir: (id: string) => void;
   onEditar?: (epi: Tables<'epis'>) => void;
 }
+
 export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTableProps) {
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
@@ -148,6 +152,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
               </TableBody>
             </Table>
           </div>
+
           {/* Mobile */}
           <div className="md:hidden space-y-3 px-4">
             {data.map((e, i) => (

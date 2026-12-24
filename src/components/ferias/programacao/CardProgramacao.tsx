@@ -15,6 +15,7 @@ import {
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import type { ProgramacaoFerias, ProgramacaoStatus } from '@/hooks/ferias/useProgramacaoFerias';
+
 const STATUS_LABEL: Record<ProgramacaoStatus, string> = {
   rascunho: 'Rascunho',
   sugerido_gestor: 'Sugerido',
@@ -24,6 +25,7 @@ const STATUS_LABEL: Record<ProgramacaoStatus, string> = {
   rejeitado: 'Rejeitado',
   cancelado: 'Cancelado',
 };
+
 const STATUS_TONE: Record<ProgramacaoStatus, string> = {
   rascunho: 'bg-muted text-muted-foreground',
   sugerido_gestor: 'bg-blue-500/15 text-blue-500',
@@ -33,6 +35,7 @@ const STATUS_TONE: Record<ProgramacaoStatus, string> = {
   rejeitado: 'bg-destructive/15 text-destructive',
   cancelado: 'bg-muted text-muted-foreground line-through',
 };
+
 interface Props {
   programacao: ProgramacaoFerias;
   canManage: boolean;
@@ -42,6 +45,7 @@ interface Props {
   onRejeitar: (p: ProgramacaoFerias) => void;
   onConverter: (p: ProgramacaoFerias) => void;
 }
+
 export function CardProgramacao({
   programacao: p,
   canManage,
@@ -56,10 +60,13 @@ export function CardProgramacao({
     id: p.id,
     disabled: !isDraggable,
   });
+
   const style = { transform: CSS.Translate.toString(transform) } as React.CSSProperties;
+
   // Art. 137 CLT (dobra) — período estourado
   const limite = p.periodo_aquisitivo?.data_limite_concessao;
   const emDobra = limite && new Date(`${p.ano}-${String(p.mes_previsto).padStart(2, '0')}-01`) > new Date(limite);
+
   const iniciais =
     p.colaborador?.nome_completo
       ?.split(' ')
@@ -67,6 +74,7 @@ export function CardProgramacao({
       .map((n) => n[0])
       .join('')
       .toUpperCase() ?? '?';
+
   return (
     <TooltipProvider>
       <div
@@ -145,6 +153,7 @@ export function CardProgramacao({
             </DropdownMenu>
           )}
         </div>
+
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <Badge variant="outline" className={cn('text-[10px]', STATUS_TONE[p.status])}>
             {p.status === 'aprovado_gestor' && <Check className="mr-1 h-3 w-3" />}

@@ -19,14 +19,17 @@ import {
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { FalhaConsulta } from './FalhaConsulta';
 import type { Tables } from '@/integrations/supabase/database.types';
+
 const PARENTESCOS = ['Pai/Mãe', 'Cônjuge', 'Irmão/Irmã', 'Filho(a)', 'Amigo(a)', 'Outro'];
 const initialForm = { nome: '', parentesco: '', telefone: '', celular: '', email: '' };
+
 export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
   const idCampo5 = useId();
+
   const { data, isLoading, isError } = useContatosEmergencia(colaboradorId);
   const criar = useCriarContatoEmergencia();
   const atualizar = useAtualizarContatoEmergencia(colaboradorId);
@@ -35,11 +38,13 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [form, setForm] = useState(initialForm);
   const pii = usePiiMask();
+
   const fecharEResetar = () => {
     setOpen(false);
     setEditandoId(null);
     setForm(initialForm);
   };
+
   // O formulário abre com o valor REAL do banco, não com o que a tabela exibe:
   // a máscara de `usePiiMask` é só de exibição, salvar o texto mascarado por
   // cima destruiria o telefone de emergência do colaborador. Consequência: quem
@@ -60,6 +65,7 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
     });
     setOpen(true);
   };
+
   const handleSubmit = async () => {
     if (!form.nome.trim()) {
       toast.error('Nome é obrigatório');
@@ -92,6 +98,7 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
       toast.error(editandoId ? 'Erro ao atualizar contato' : 'Erro ao adicionar contato');
     }
   };
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">

@@ -10,8 +10,8 @@ import type { ReactNode } from 'react';
  * é a do cabeçalho padrão do sistema (`PageLayout`): `text-2xl` + `font-display`
  * + `font-medium` + `tracking-tight`.
  *
- * [ ícone do módulo ] Banco de Horas
- * Saldos, créditos e débitos… [ Exportar ]
+ *   [ ícone do módulo ]  Banco de Horas
+ *                        Saldos, créditos e débitos…          [ Exportar ]
  *
  * O ícone é o `Scale` que a navegação lateral usa para esta rota
  * (`AppSidebar` → `color: 'text-info'`), no gradiente de informação do Design
@@ -25,8 +25,8 @@ import type { ReactNode } from 'react';
  * ============================================================================
  * CABEÇALHO DA PÁGINA — uma única linha: título à esquerda, controles à direita.
  *
- * [ícone] Banco de Horas [período] [Mais filtros] [Exportar]
- * Acompanhe as movimentações…
+ *   [ícone] Banco de Horas            [período] [Mais filtros] [Exportar]
+ *           Acompanhe as movimentações…
  *
  * A composição segue a terceira imagem de referência (aprovada): o bloco
  * título/subtítulo fica à esquerda, e os TRÊS controles ficam na mesma linha,
@@ -47,15 +47,15 @@ import type { ReactNode } from 'react';
  * (8 px) e a mesma tipografia (`text-[12px] font-medium`), para a linha ler
  * como um bloco só:
  *
- * [período] Select do DS (`ui/select.tsx`) — fundo escuro, borda
- * neutra, calendário à esquerda e chevron que gira ao abrir;
- * hover só acende a borda em lime fosco (SEM halo).
- * [Mais filtros] `outline` escuro no repouso; no hover ganha borda lime +
- * halo lime de baixa opacidade; com QUALQUER filtro ativo
- * usa o estado padronizado de "filtro ligado" (tinta lime
- * 10% + borda 50% + texto lime), o mesmo dos chips compactos
- * de `ui/filter-chip`.
- * [Exportar] único preenchido em lime (`--primary`), a ação principal.
+ *   [período]        Select do DS (`ui/select.tsx`) — fundo escuro, borda
+ *                    neutra, calendário à esquerda e chevron que gira ao abrir;
+ *                    hover só acende a borda em lime fosco (SEM halo).
+ *   [Mais filtros]   `outline` escuro no repouso; no hover ganha borda lime +
+ *                    halo lime de baixa opacidade; com QUALQUER filtro ativo
+ *                    usa o estado padronizado de "filtro ligado" (tinta lime
+ *                    10% + borda 50% + texto lime), o mesmo dos chips compactos
+ *                    de `ui/filter-chip`.
+ *   [Exportar]       único preenchido em lime (`--primary`), a ação principal.
  *
  * Halo (`shadow-glow`) só existe onde há intenção de destaque: "Mais filtros"
  * no hover e "Exportar" no hover. Nada de animação pulsante em estado nenhum.
@@ -68,6 +68,7 @@ import { EntradaPresenca, entradaCard } from '@/components/ui/entrada-cards';
 import { cn } from '@/lib/utils';
 import { BotaoMaisFiltros, SeletorPeriodoBancoHoras } from './FiltrosCabecalhoBancoHoras';
 import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
+
 /**
  * ── "EXPORTAR" — O LIME DO SISTEMA (ação principal da faixa) ───────────────
  *
@@ -76,22 +77,22 @@ import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
  * recorte) não se distinguia das duas que só mudam o recorte. Agora ele é o
  * único preenchido:
  *
- * • fundo `--primary` (68 100% 48%, o lime "Bombon Lime" do DS) e texto
- * `--primary-foreground` (240 20% 6%, o quase-preto do fundo principal) —
- * a MESMA dupla `bg-primary`/`text-primary-foreground` do variant `default`
- * do Button, da pill de etapa ativa e do CTA do Dashboard. Nenhum tom novo:
- * o ícone não tem cor própria e herda o `currentColor` (vem escuro junto);
- * • hover sobe UM DEGRAU de brilho no lime — `--primary-glow` (58% no tema
- * claro, 60% no escuro; é o token que os degradês do DS já usam) — e acende
- * o halo lime `shadow-glow` (`0 0 20px -5px`, a régua de todo glow do
- * sistema). Halo é `box-shadow`: não muda tamanho nem empurra vizinho;
- * • `active:scale-[0.98]` na pressão (2%, o mesmo passo dos CTAs), sem pulso
- * contínuo em nenhum estado;
- * • foco de teclado com anel INTERNO na cor do texto: o `--ring` do tema
- * também é lime e desapareceria sobre o fundo lime — quase-preto sobre lime
- * dá ~15:1 de contraste;
- * • `duration-fast` (220 ms) — a faixa pedida de 200–250 ms e o passo de
- * micro-interação da régua global de movimento (`docs/motion-regua-global.md`).
+ *   • fundo `--primary` (68 100% 48%, o lime "Bombon Lime" do DS) e texto
+ *     `--primary-foreground` (240 20% 6%, o quase-preto do fundo principal) —
+ *     a MESMA dupla `bg-primary`/`text-primary-foreground` do variant `default`
+ *     do Button, da pill de etapa ativa e do CTA do Dashboard. Nenhum tom novo:
+ *     o ícone não tem cor própria e herda o `currentColor` (vem escuro junto);
+ *   • hover sobe UM DEGRAU de brilho no lime — `--primary-glow` (58% no tema
+ *     claro, 60% no escuro; é o token que os degradês do DS já usam) — e acende
+ *     o halo lime `shadow-glow` (`0 0 20px -5px`, a régua de todo glow do
+ *     sistema). Halo é `box-shadow`: não muda tamanho nem empurra vizinho;
+ *   • `active:scale-[0.98]` na pressão (2%, o mesmo passo dos CTAs), sem pulso
+ *     contínuo em nenhum estado;
+ *   • foco de teclado com anel INTERNO na cor do texto: o `--ring` do tema
+ *     também é lime e desapareceria sobre o fundo lime — quase-preto sobre lime
+ *     dá ~15:1 de contraste;
+ *   • `duration-fast` (220 ms) — a faixa pedida de 200–250 ms e o passo de
+ *     micro-interação da régua global de movimento (`docs/motion-regua-global.md`).
  *
  * Altura (34 px de classe, 42,5 px renderizados pela escala de 125%), raio,
  * `px` e `gap` são os mesmos dos outros dois controles: a linha continua
@@ -107,13 +108,14 @@ import type { FiltrosExtrato, PeriodoExtrato } from './bancoHorasComum';
  * declarados aqui — nada é herdado do variant.
  */
 const CLASSES_EXPORTAR = cn(
-  'h-8 shrink-0 gap-[8px] rounded-[10px] px-[16px] text-[12px] font-semibold',
+  'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[16px] text-[12px] font-semibold',
   'border border-primary bg-primary text-primary-foreground',
   'shadow-xs transition-all duration-fast',
   'hover:border-primary-glow hover:bg-primary-glow hover:text-primary-foreground hover:shadow-glow',
   'active:scale-[0.98]',
   'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground'
 );
+
 export interface CabecalhoBancoHorasProps {
   /** Recorte de datas da página (o mesmo que alimenta KPIs, gráficos e extrato). */
   periodo: PeriodoExtrato;
@@ -132,6 +134,7 @@ export interface CabecalhoBancoHorasProps {
   /** Posição do bloco na fila de entrada (0 = abre a página). */
   index?: number;
 }
+
 export function CabecalhoBancoHoras({
   periodo,
   onPeriodoChange,
@@ -160,6 +163,7 @@ export function CabecalhoBancoHoras({
             </p>
           </div>
         </div>
+
         {/* Controles do recorte: período → filtros avançados → exportação. */}
         <div className="flex flex-wrap items-center justify-end gap-[8px]">
           <SeletorPeriodoBancoHoras periodo={periodo} onPeriodoChange={onPeriodoChange} />

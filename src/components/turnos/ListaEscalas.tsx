@@ -19,16 +19,16 @@
  * coincide com a base do último card da lateral em qualquer recorte. Quem rola
  * é só o miolo, com o cabeçalho das colunas parado no topo:
  *
- * • `contain: 'size'` no card — o conteúdo deixa de contribuir para a altura
- * da linha da grade. Sem isso o `flex-1` só funcionaria enquanto a lista
- * fosse mais curta que a lateral, e o mês inteiro (centenas de linhas)
- * voltaria a empurrar a página;
- * • `min-h-[20rem]` é piso de usabilidade em tela baixa, não número de
- * alinhamento;
- * • `overflow-auto` + `scroll-interno` (a barra fina do DS, já escura);
- * • `<thead>` `sticky` — e para ele funcionar de verdade a tabela é escrita
- * aqui: o `Table` do DS embrulha o `<table>` num `div overflow-auto` que
- * vira o scrollport e desativaria o `sticky`.
+ *   • `contain: 'size'` no card — o conteúdo deixa de contribuir para a altura
+ *     da linha da grade. Sem isso o `flex-1` só funcionaria enquanto a lista
+ *     fosse mais curta que a lateral, e o mês inteiro (centenas de linhas)
+ *     voltaria a empurrar a página;
+ *   • `min-h-[20rem]` é piso de usabilidade em tela baixa, não número de
+ *     alinhamento;
+ *   • `overflow-auto` + `scroll-interno` (a barra fina do DS, já escura);
+ *   • `<thead>` `sticky` — e para ele funcionar de verdade a tabela é escrita
+ *     aqui: o `Table` do DS embrulha o `<table>` num `div overflow-auto` que
+ *     vira o scrollport e desativaria o `sticky`.
  *
  * `border-separate border-spacing-0` é o que mantém o `sticky` dos `<th>` com a
  * divisória junto do cabeçalho (o Preflight deixa a tabela em `collapse`).
@@ -49,20 +49,25 @@ import { rotuloDataCompleta, rotuloDiaMes, rotuloDiaSemana } from './turnosCalen
 import { normalizarHex } from './turnosCores';
 import { faixaHoraria, escalaEhFolga, type EscalaRegistro, type TurnoRegistro } from './turnosMetricas';
 import { FUNDO_CARD, FUNDO_CARD_OPACO } from './turnosSuperficies';
+
 export interface ListaEscalasProps {
   escalas: readonly EscalaRegistro[];
   turnos: readonly TurnoRegistro[];
   onAbrirEscala: (data: string, escalas: EscalaRegistro[]) => void;
 }
+
 /** Cabeçalho fixo: 36px de classe, alinhado ao `px-1.5` das células. */
 const CLASSE_CABECALHO = cn(
   'sticky top-0 z-10 h-9 border-b border-border/40 px-1.5 text-left text-[10px] font-medium uppercase tracking-wide text-muted-foreground',
   FUNDO_CARD_OPACO
 );
+
 /** Célula padrão (mesma régua horizontal do cabeçalho). */
 const CLASSE_CELULA = 'border-b border-border/40 px-1.5 py-2 align-middle';
+
 export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasProps) {
   const turnosPorId = useMemo(() => new Map(turnos.map((turno) => [turno.id, turno])), [turnos]);
+
   const ordenadas = useMemo(
     () =>
       [...escalas].sort((a, b) => {
@@ -72,6 +77,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
       }),
     [escalas]
   );
+
   if (ordenadas.length === 0) {
     return (
       <div
@@ -89,6 +95,7 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
       </div>
     );
   }
+
   return (
     <div
       className={cn(
@@ -102,15 +109,15 @@ export function ListaEscalas({ escalas, turnos, onAbrirEscala }: ListaEscalasPro
       <div className="min-h-0 flex-1 overflow-auto scroll-interno">
         <table className="w-full min-w-[34rem] table-fixed border-separate border-spacing-0 text-left">
           {/*
-Uma régua só de larguras (`table-fixed` + `colgroup`): o `<col>`
-manda na coluna inteira, então cabeçalho e células caem exatamente
-na mesma caixa e o texto que não couber é truncado (nome e turno já
-têm `truncate`). Sem isso o auto-layout dimensionava cada coluna pelo
-conteúdo e a soma passava da largura do card em telas médias (~12 px
-em 1440), cortando o botão "Detalhes" na borda direita.
-`min-w-[34rem]` continua sendo o piso: abaixo disso (mobile) a
-tabela rola na horizontal DENTRO do card, nunca na página.
-*/}
+            Uma régua só de larguras (`table-fixed` + `colgroup`): o `<col>`
+            manda na coluna inteira, então cabeçalho e células caem exatamente
+            na mesma caixa e o texto que não couber é truncado (nome e turno já
+            têm `truncate`). Sem isso o auto-layout dimensionava cada coluna pelo
+            conteúdo e a soma passava da largura do card em telas médias (~12 px
+            em 1440), cortando o botão "Detalhes" na borda direita.
+            `min-w-[34rem]` continua sendo o piso: abaixo disso (mobile) a
+            tabela rola na horizontal DENTRO do card, nunca na página.
+          */}
           <colgroup>
             <col className="w-[34%]" />
             <col className="w-[13%]" />
@@ -145,6 +152,7 @@ tabela rola na horizontal DENTRO do card, nunca na página.
               const turno = turnosPorId.get(escala.turno_id) ?? null;
               const folga = escalaEhFolga(escala);
               const data = escala.data.slice(0, 10);
+
               return (
                 <tr key={escala.id} className="transition-colors hover:bg-muted/20">
                   <td className={CLASSE_CELULA}>

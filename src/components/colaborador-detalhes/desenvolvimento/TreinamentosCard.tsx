@@ -17,7 +17,9 @@ import { catalogoCursoService } from '@/services';
 import { formatDate } from '@/utils/format';
 import { toast } from 'sonner';
 import { mockOr, getMockCursos } from '@/mocks/colaboradoresMock';
+
 const MotionCard = motion.create(Card);
+
 /** Status gravados em `inscricoes_cursos` (conferidos no projeto canônico). */
 const STATUS_INSCRICAO: Record<string, { rotulo: string; variant: 'success' | 'warning' | 'info' | 'secondary' }> = {
   inscrito: { rotulo: 'Inscrito', variant: 'info' },
@@ -26,6 +28,7 @@ const STATUS_INSCRICAO: Record<string, { rotulo: string; variant: 'success' | 'w
   concluida: { rotulo: 'Concluído', variant: 'success' },
   cancelado: { rotulo: 'Cancelado', variant: 'secondary' },
 };
+
 export interface InscricaoCursoLinha {
   id: string;
   status: string | null;
@@ -34,6 +37,7 @@ export interface InscricaoCursoLinha {
   nota: number | null;
   curso: { nome: string | null; carga_horaria: number | null } | null;
 }
+
 function TreinamentoLinha({ t }: { t: InscricaoCursoLinha }) {
   const nome = t.curso?.nome ?? 'Curso';
   const cargaHoraria = t.curso?.carga_horaria;
@@ -41,6 +45,7 @@ function TreinamentoLinha({ t }: { t: InscricaoCursoLinha }) {
   const concluido = chave === 'concluido' || chave === 'concluida';
   const status = STATUS_INSCRICAO[chave] ?? { rotulo: t.status ?? '—', variant: 'secondary' as const };
   const data = t.data_conclusao ?? t.data_inicio;
+
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_28px_96px_110px] items-center gap-2.5 rounded-xl border-2 border-border/80 p-3 mb-2 last:mb-0">
       <div className="min-w-0">
@@ -58,6 +63,7 @@ function TreinamentoLinha({ t }: { t: InscricaoCursoLinha }) {
     </div>
   );
 }
+
 function AdicionarTreinamentoDialog({
   open,
   onOpenChange,
@@ -69,14 +75,17 @@ function AdicionarTreinamentoDialog({
 }) {
   const idCampo1 = useId();
   const idCampo2 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [form, setForm] = useState({ curso_id: '', data_inicio: '' });
+
   const { data: cursos = [] } = useQuery({
     queryKey: ['catalogo_cursos', empresaAtual?.id],
     queryFn: async () => mockOr(getMockCursos()) ?? catalogoCursoService.listarCursos(empresaAtual!.id),
     enabled: !!empresaAtual?.id && open,
   });
+
   const criarInsc = useMutation({
     mutationFn: () =>
       catalogoCursoService.criarInscricao({
@@ -97,6 +106,7 @@ function AdicionarTreinamentoDialog({
     },
     onError: () => toast.error('Erro ao inscrever em treinamento'),
   });
+
   return (
     <AnimatedCascadeDialog
       open={open}
@@ -143,6 +153,7 @@ function AdicionarTreinamentoDialog({
     />
   );
 }
+
 /** Card "Treinamentos" — mesmos dados de useTreinamentosColaborador (já usados
  * no antigo bloco de badges de DesenvolvimentoResumoTab), agora em rows
  * compactas seguindo a ordem nome/subtítulo → carga horária → calendário+data
@@ -164,6 +175,7 @@ export function TreinamentosCard({ colaboradorId }: { colaboradorId: string }) {
   });
   const navigate = useNavigate();
   const [dialogOpen, setDialogOpen] = useState(false);
+
   return (
     <MotionCard
       custom={1}
@@ -186,6 +198,7 @@ export function TreinamentosCard({ colaboradorId }: { colaboradorId: string }) {
             Adicionar
           </Button>
         </div>
+
         {isLoading ? (
           <div className="flex justify-center py-4">
             <Spinner />
@@ -203,6 +216,7 @@ export function TreinamentosCard({ colaboradorId }: { colaboradorId: string }) {
             ))}
           </div>
         )}
+
         <button
           type="button"
           onClick={() => navigate('/treinamentos')}
@@ -211,6 +225,7 @@ export function TreinamentosCard({ colaboradorId }: { colaboradorId: string }) {
           Ver mais treinamentos <ChevronRight className="h-3 w-3" />
         </button>
       </CardContent>
+
       <AdicionarTreinamentoDialog open={dialogOpen} onOpenChange={setDialogOpen} colaboradorId={colaboradorId} />
     </MotionCard>
   );

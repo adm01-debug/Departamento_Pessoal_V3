@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { entradaCard } from '@/components/ui/entrada-cards';
 import { STATUS_LABELS, TIPO_LABELS } from './desligamentosComum';
+
 interface FiltersProps {
   search: string;
   onSearchChange: (v: string) => void;
@@ -31,20 +32,24 @@ interface FiltersProps {
    */
   indexBase?: number;
 }
+
 const STATUS_OPTIONS = [
   { value: 'todos', label: 'Todos os Status' },
   ...Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label })),
 ];
+
 const TIPO_OPTIONS = [
   { value: 'todos', label: 'Todos os Tipos' },
   ...Object.entries(TIPO_LABELS).map(([value, label]) => ({ value, label })),
 ];
+
 const PERIODO_OPTIONS = [
   { value: 'todos', label: 'Todo o período' },
   { value: '3', label: 'Últimos 3 meses' },
   { value: '6', label: 'Últimos 6 meses' },
   { value: '12', label: 'Últimos 12 meses' },
 ];
+
 /**
  * Célula de filtro: rótulo em caixa de frase sobre o valor atual — nunca usa o
  * "Todos os..." como rótulo do trigger e nunca trunca o rótulo. O corte (quando
@@ -87,6 +92,7 @@ function FiltroSelect({
     </Select>
   );
 }
+
 /** Barra de filtros compacta (uma linha no desktop) da Gestão de Desligamentos. */
 export function DesligamentoFilters({
   search,
@@ -105,18 +111,20 @@ export function DesligamentoFilters({
   indexBase = 0,
 }: FiltersProps) {
   const [maisFiltros, setMaisFiltros] = useState(false);
+
   const departamentoOpts = [
     // Rótulo curto de propósito: o valor vive num trigger estreito e o rótulo
     // de filtro não pode ser truncado (só o "Todos" curto cabe em uma linha).
     { value: 'todos', label: 'Todos' },
     ...departamentoOptions.map((d) => ({ value: d, label: d })),
   ];
+
   return (
     <div className="space-y-2.5">
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         {/* Cada peça da barra recebe UM único controle de entrada, com o índice
-corrido da seção (`entradaCard` — a MESMA régua dos KPI Cards do
-Dashboard Executivo). O `motion.div` é o mesmo nó `div` de antes. */}
+            corrido da seção (`entradaCard` — a MESMA régua dos KPI Cards do
+            Dashboard Executivo). O `motion.div` é o mesmo nó `div` de antes. */}
         <motion.div {...entradaCard(indexBase)} className="relative min-w-[140px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -127,6 +135,7 @@ Dashboard Executivo). O `motion.div` é o mesmo nó `div` de antes. */}
             className="h-10 rounded-lg border-border/40 bg-card pl-9"
           />
         </motion.div>
+
         <motion.div {...entradaCard(indexBase + 1)}>
           <FiltroSelect
             label="Status"
@@ -146,13 +155,13 @@ Dashboard Executivo). O `motion.div` é o mesmo nó `div` de antes. */}
           />
         </motion.div>
         {/* Departamento e "Mais filtros" (período) só existem quando o chamador
-oferece o callback correspondente. A página de Desligamentos de hoje
-passa busca, status e tipo — nos outros dois o controle cairia num
-handler vazio: o usuário escolheria "Últimos 3 meses" e a lista não
-mudaria, com o seletor voltando sozinho para "Todo o período".
-Controle que aceita clique e não faz nada é pior que controle ausente;
-quando a nova Gestão de Desligamentos entrar e passar os callbacks,
-os dois aparecem sem mudar nada aqui. */}
+            oferece o callback correspondente. A página de Desligamentos de hoje
+            passa busca, status e tipo — nos outros dois o controle cairia num
+            handler vazio: o usuário escolheria "Últimos 3 meses" e a lista não
+            mudaria, com o seletor voltando sozinho para "Todo o período".
+            Controle que aceita clique e não faz nada é pior que controle ausente;
+            quando a nova Gestão de Desligamentos entrar e passar os callbacks,
+            os dois aparecem sem mudar nada aqui. */}
         {onDepartamentoChange && (
           <motion.div {...entradaCard(indexBase + 3)}>
             <FiltroSelect
@@ -164,12 +173,13 @@ os dois aparecem sem mudar nada aqui. */}
             />
           </motion.div>
         )}
+
         {/* Fecho da barra: os dois botões de AÇÃO entram como UM grupo (índice
-seguinte ao do Departamento), mantendo a geometria original — em
-coluna no mobile e em linha no desktop, como antes. O grupo monta uma
-única vez, então "Limpar filtros" (que aparece/some conforme o estado
-dos filtros) NÃO reanima a cada mudança: a animação é de
-apresentação, não de estado. */}
+            seguinte ao do Departamento), mantendo a geometria original — em
+            coluna no mobile e em linha no desktop, como antes. O grupo monta uma
+            única vez, então "Limpar filtros" (que aparece/some conforme o estado
+            dos filtros) NÃO reanima a cada mudança: a animação é de
+            apresentação, não de estado. */}
         <motion.div {...entradaCard(indexBase + 4)} className="flex flex-col gap-2 sm:flex-row sm:items-center">
           {filtroAtivo && onLimpar && (
             <Button
@@ -182,6 +192,7 @@ apresentação, não de estado. */}
               Limpar filtros
             </Button>
           )}
+
           {onPeriodoChange && (
             <Button
               variant="outline"
@@ -196,6 +207,7 @@ apresentação, não de estado. */}
           )}
         </motion.div>
       </div>
+
       {maisFiltros && onPeriodoChange && (
         <motion.div
           initial={{ opacity: 0, height: 0 }}

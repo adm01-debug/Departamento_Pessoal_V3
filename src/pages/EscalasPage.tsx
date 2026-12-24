@@ -18,6 +18,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, CalendarRange, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+
 export default function EscalasPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -26,6 +27,7 @@ export default function EscalasPage() {
   const idCampo5 = useId();
   const idCampo6 = useId();
   const idCampo7 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -48,6 +50,7 @@ export default function EscalasPage() {
     horario_saida: d.horario_saida || null,
     intervalo_minutos: d.intervalo_minutos ? Number(d.intervalo_minutos) : null,
   });
+
   const { data, isLoading } = useQuery({
     queryKey: ['escalas', empresaAtual?.id],
     queryFn: async () => {
@@ -59,6 +62,7 @@ export default function EscalasPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const { error } = await supabase.from('escalas').insert(
@@ -85,6 +89,7 @@ export default function EscalasPage() {
       toast.success('Escala criada');
     },
   });
+
   const atualizar = useMutation({
     mutationFn: async ({ id, ...d }: typeof form & { id: string }) => {
       const { data, error } = await supabase
@@ -114,6 +119,7 @@ export default function EscalasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar escala.')),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('escalas').delete().eq('id', id).eq('empresa_id', empresaAtual!.id);
@@ -125,6 +131,7 @@ export default function EscalasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir escala.')),
   });
+
   const handleOpenChange = (o: boolean) => {
     setOpen(o);
     if (!o && editandoId) {
@@ -140,6 +147,7 @@ export default function EscalasPage() {
       });
     }
   };
+
   return (
     <>
       <PageTitle title="Escalas" description="Gestão de escalas de trabalho" />

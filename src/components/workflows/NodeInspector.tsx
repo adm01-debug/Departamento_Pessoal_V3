@@ -4,12 +4,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { X, Trash2 } from 'lucide-react';
 import type { WfNode } from './workflowTypes';
+
 interface NodeInspectorProps {
   selectedNode: WfNode;
   onClose: () => void;
   onUpdate: (id: string, patch: Partial<WfNode>) => void;
   onDelete: (id: string) => void;
 }
+
 export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: NodeInspectorProps) {
   return (
     <Card className="w-64 flex-shrink-0 rounded-2xl border-border/30 overflow-hidden">
@@ -38,6 +40,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
             onChange={(e) => onUpdate(selectedNode.id, { label: e.target.value })}
           />
         </div>
+
         {selectedNode.type === 'aprovador' && (
           <>
             <div>
@@ -90,6 +93,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
             </div>
           </>
         )}
+
         {selectedNode.type === 'email' && (
           <>
             <div>
@@ -126,6 +130,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
             </div>
           </>
         )}
+
         {selectedNode.type === 'delay' && (
           <>
             <div>
@@ -163,6 +168,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
             </div>
           </>
         )}
+
         {selectedNode.type === 'webhook' && (
           <>
             <div>
@@ -196,6 +202,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
             </div>
           </>
         )}
+
         {selectedNode.type === 'gateway_xor' && (
           <div className="bg-warning/10 rounded-lg p-2 border border-warning/20">
             <p className="text-[10px] font-body text-muted-foreground">
@@ -204,11 +211,12 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
             </p>
           </div>
         )}
+
         <div className="border-t border-border/30 pt-2">
           <Button
             variant="destructive"
             size="sm"
-            className="w-full rounded-lg text-xs font-body"
+            className="w-full  rounded-lg text-xs font-body"
             onClick={() => onDelete(selectedNode.id)}
           >
             <Trash2 className="h-3 w-3 mr-1" />

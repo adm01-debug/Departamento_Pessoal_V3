@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { entradaCard } from './entradaCards';
+
 /**
  * ============================================================================
  * BANNER "FOCO AGORA" — PDI.
@@ -14,9 +15,9 @@ import { entradaCard } from './entradaCards';
  * ── OS NÚMEROS VÊM DO DADO ──────────────────────────────────────────────────
  * `total`/`vencidos`/`pendentes` chegam prontos de `pdiComum.resumoAtencao`, que
  * usa apenas duas regras comprováveis:
- * • prazo vencido e plano não concluído (`estaAtrasado`, a MESMA regra que o
- * `PerformanceDashboard` já aplica aos PDIs);
- * • status `pendente` no registro.
+ *   • prazo vencido e plano não concluído (`estaAtrasado`, a MESMA regra que o
+ *     `PerformanceDashboard` já aplica aos PDIs);
+ *   • status `pendente` no registro.
  * Nenhum limiar inventado ("sem atualização há N dias" NÃO é usado — a tabela
  * não tem regra de estagnação aprovada). Sem nenhum PDI em atenção o componente
  * devolve `null`: a cor de alerta nunca é decorativa.
@@ -25,6 +26,7 @@ import { entradaCard } from './entradaCards';
  * usado no resumo), então o botão nunca fica sem efeito.
  * ============================================================================
  */
+
 interface PdiFocoBannerProps {
   /** Total de PDIs em atenção (vencidos + pendentes, sem repetir). */
   total: number;
@@ -39,6 +41,7 @@ interface PdiFocoBannerProps {
   /** Aplica/remove o filtro de atenção — ação real da aba. */
   onVerAtencao?: () => void;
 }
+
 export function PdiFocoBanner({
   total,
   vencidos,
@@ -48,9 +51,11 @@ export function PdiFocoBanner({
   onVerAtencao,
 }: PdiFocoBannerProps) {
   if (total <= 0) return null;
+
   const resumo = [vencidos > 0 && `${vencidos} com prazo vencido`, pendentes > 0 && `${pendentes} aguardando início`]
     .filter(Boolean)
-    .join(' • ');
+    .join('  •  ');
+
   return (
     <motion.div
       {...entradaCard(indice)}
@@ -68,6 +73,7 @@ export function PdiFocoBanner({
           {resumo && <p className="text-[11px] leading-tight text-muted-foreground">{resumo}</p>}
         </div>
       </div>
+
       <Button
         variant="outline"
         size="sm"

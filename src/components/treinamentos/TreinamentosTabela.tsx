@@ -303,7 +303,12 @@ function EstadoErro({ onTentarNovamente }: { onTentarNovamente?: () => void }) {
         A lista não pôde ser lida; isso não significa que não existam treinamentos cadastrados.
       </p>
       {onTentarNovamente && (
-        <Button variant="outline" size="sm" onClick={onTentarNovamente}>
+        <Button
+          variant="outline"
+          size="sm"
+          className="mt-2 h-8 gap-2 rounded-lg px-3 text-[11.5px]"
+          onClick={onTentarNovamente}
+        >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden />
           Tentar novamente
         </Button>

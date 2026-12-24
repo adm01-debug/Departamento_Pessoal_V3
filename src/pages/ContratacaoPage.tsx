@@ -40,12 +40,14 @@ import type { OCRResult } from '@/hooks/useDocumentOCR';
 import { useDocumentOCR } from '@/hooks/useDocumentOCR';
 import { contratacaoService } from '@/services/contratacaoService';
 import { TokenInput } from '@/components/contratacao/TokenInput';
+
 const STEPS = [
   { id: 'dados', label: 'Dados', icon: User },
   { id: 'documentos', label: 'Documentos', icon: Upload },
   { id: 'contrato', label: 'Contrato', icon: FileText },
   { id: 'assinatura', label: 'Assinatura', icon: PenTool },
 ] as const;
+
 function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInvalidToken: () => void }) {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const idCampo1 = useId();
@@ -57,6 +59,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
   const idCampo7 = useId();
   const idCampo8 = useId();
   const idCampo9 = useId();
+
   const [step, setStep] = useState(0);
   const queryClient = useQueryClient();
   const [formData, setFormData] = useState({
@@ -78,6 +81,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
     Record<string, { name: string; status: 'uploading' | 'success' | 'error'; result?: OCRResult }>
   >({});
   const { processDocument } = useDocumentOCR();
+
   const { data: tokenData, isLoading } = useQuery({
     queryKey: ['contratacao-token', token],
     queryFn: async () => {
@@ -93,6 +97,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
       return { ...row.token_row, admissao: row.admissao };
     },
   });
+
   useEffect(() => {
     let cancelled = false;
     const hydrate = async () => {
@@ -119,9 +124,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
       cancelled = true;
     };
   }, [tokenData]);
+
   const saveDados = useMutation({
     mutationFn: async () => {
       if (!tokenData?.id) return;
+
       // Writes vão por RPCs SECURITY DEFINER token-scoped — INSERT/UPDATE
       // direto em admissao_tokens/admissoes é revogado desde o P0-004.
       const { error } = await supabase.rpc('admissao_salvar_dados', {
@@ -132,6 +139,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
         _email: formData.email,
         _telefone: formData.telefone,
       });
+
       if (error) throw error;
     },
     onSuccess: () => {
@@ -142,6 +150,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao salvar dados.')),
   });
+
   const markDocsUploaded = useMutation({
     mutationFn: async () => {
       if (!tokenData?.id) return;
@@ -156,6 +165,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao processar contratação.')),
   });
+
   const signContract = useMutation({
     mutationFn: async () => {
       if (!tokenData?.id || !signature) return;
@@ -175,6 +185,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao processar contratação.')),
   });
+
   const handleAddressFound = (addr: Address) => {
     setFormData((prev) => ({
       ...prev,
@@ -186,11 +197,13 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
   };
   const handleFileUpload = async (docId: string, docType: string, file: File) => {
     setUploadedDocs((prev) => ({ ...prev, [docId]: { name: file.name, status: 'uploading' } }));
+
     try {
       // Envio e OCR na mesma chamada: o candidato não tem sessão, então o upload
       // direto no Storage é negado por RLS. A edge function valida o token e
       // grava com service_role (ver supabase/functions/admissao-publica).
       const result = await processDocument(file, docType, token ?? '');
+
       if (!result.uploaded) {
         setUploadedDocs((prev) => ({
           ...prev,
@@ -199,16 +212,19 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
         toast.error(result.error || 'Não foi possível enviar o documento.');
         return;
       }
+
       setUploadedDocs((prev) => ({
         ...prev,
         [docId]: { name: file.name, status: 'success', result },
       }));
+
       if (result.valid) {
         toast.success(`${docType.toUpperCase()} enviado com sucesso!`);
       } else {
         // O documento foi recebido; só a validação automática é que falhou.
         toast.warning(`Documento enviado, mas não foi validado automaticamente: ${result.error ?? ''}`.trim());
       }
+
       if (result.extractedData) {
         const data = result.extractedData;
         if (data.nome && !formData.nome_completo) setFormData((p) => ({ ...p, nome_completo: data.nome! }));
@@ -225,12 +241,14 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
       toast.error(safeErrorMessage(error, 'Erro no upload do documento.'));
     }
   };
+
   if (isLoading)
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="w-10 h-10 animate-spin text-primary" />
       </div>
     );
+
   // Token da URL que não resolve (inválido/expirado): mostra erro em vez de
   // montar o workflow — sem isso os passos andavam sem salvar nada.
   if (!tokenData)
@@ -248,7 +266,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
         </Card>
       </div>
     );
+
   const progress = ((step + (step === 3 ? 1 : 0)) / STEPS.length) * 100;
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Mobile Top Header */}
@@ -265,6 +285,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
           </Badge>
         </div>
       </div>
+
       <div className="flex-1 max-w-3xl w-full mx-auto p-4 md:p-8 space-y-6">
         {/* Stepper Card */}
         <Card className="border-0 shadow-xs rounded-3xl overflow-hidden bg-white">
@@ -306,6 +327,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
             </div>
           </CardContent>
         </Card>
+
         {/* Form Area with AnimatePresence */}
         <AnimatePresence mode="wait">
           <motion.div
@@ -328,6 +350,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         <p className="text-xs text-muted-foreground">Confirme e complete suas informações básicas.</p>
                       </div>
                     </div>
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2 md:col-span-2">
                         <Label htmlFor={idCampo1} className="font-bold flex items-center gap-2">
@@ -340,6 +363,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           id={idCampo1}
                         />
                       </div>
+
                       <div className="space-y-2">
                         <Label htmlFor={idCampo2} className="font-bold flex items-center gap-2">
                           <Fingerprint className="w-4 h-4 text-muted-foreground" /> CPF
@@ -351,6 +375,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           id={idCampo2}
                         />
                       </div>
+
                       <div className="space-y-2">
                         <Label htmlFor={idCampo3} className="font-bold flex items-center gap-2">
                           <Calendar className="w-4 h-4 text-muted-foreground" /> Data de Nascimento
@@ -363,6 +388,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           id={idCampo3}
                         />
                       </div>
+
                       <div className="space-y-2">
                         <Label htmlFor={idCampo4} className="font-bold flex items-center gap-2">
                           <Mail className="w-4 h-4 text-muted-foreground" /> E-mail
@@ -375,6 +401,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           id={idCampo4}
                         />
                       </div>
+
                       <div className="space-y-2">
                         <Label htmlFor={idCampo5} className="font-bold flex items-center gap-2">
                           <Phone className="w-4 h-4 text-muted-foreground" /> Celular
@@ -386,6 +413,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           id={idCampo5}
                         />
                       </div>
+
                       <div className="space-y-2 md:col-span-2">
                         <div className="h-px bg-slate-100 my-2" />
                         <Label htmlFor={idCampo6} className="font-bold flex items-center gap-2">
@@ -399,6 +427,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           id={idCampo6}
                         />
                       </div>
+
                       {formData.logradouro && (
                         <>
                           <div className="space-y-2 md:col-span-2">
@@ -438,11 +467,12 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         </>
                       )}
                     </div>
+
                     <div className="flex justify-end pt-6 border-t border-slate-100">
                       <Button
                         onClick={() => saveDados.mutate()}
                         disabled={saveDados.isPending || !formData.nome_completo || !formData.cpf}
-                        className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className=" px-10 rounded-2xl text-lg font-bold shadow-glow"
                       >
                         {saveDados.isPending ? <Loader2 className="w-5 h-5 animate-spin mr-2" /> : null}
                         Próxima Etapa <ArrowRight className="w-5 h-5 ml-2" />
@@ -450,6 +480,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
                   </div>
                 )}
+
                 {step === 1 && (
                   <div className="space-y-6">
                     <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
@@ -461,6 +492,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         <p className="text-xs text-muted-foreground">Tire fotos legíveis ou envie arquivos PDF.</p>
                       </div>
                     </div>
+
                     <div className="grid gap-4">
                       {[
                         {
@@ -569,20 +601,22 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         );
                       })}
                     </div>
+
                     <div className="flex justify-between pt-6 border-t border-slate-100">
-                      <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">
+                      <Button variant="ghost" onClick={() => setStep(0)} className=" rounded-xl">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
                         onClick={() => markDocsUploaded.mutate()}
                         disabled={markDocsUploaded.isPending}
-                        className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className=" px-10 rounded-2xl text-lg font-bold shadow-glow"
                       >
                         Tudo Pronto <ArrowRight className="w-5 h-5 ml-2" />
                       </Button>
                     </div>
                   </div>
                 )}
+
                 {step === 2 && (
                   <div className="space-y-6">
                     <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
@@ -594,6 +628,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         <p className="text-xs text-muted-foreground">Leia atentamente as cláusulas do seu contrato.</p>
                       </div>
                     </div>
+
                     <div className="p-6 md:p-10 rounded-3xl border-2 border-slate-100 bg-slate-50 shadow-inner max-h-[500px] overflow-y-auto">
                       {contractHtml ? (
                         <div
@@ -606,7 +641,9 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           <p className="text-sm text-muted-foreground">Gerando seu contrato personalizado...</p>
                         </div>
                       )}
+
                       <div className="h-px bg-slate-200 my-8" />
+
                       <div className="space-y-6">
                         <h4 className="font-bold text-sm uppercase text-slate-800 tracking-wider">
                           Assinatura Eletrônica
@@ -614,18 +651,20 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         <p className="text-sm italic">
                           Ao assinar abaixo, você declara que leu e concorda com todos os termos deste contrato.
                         </p>
+
                         <SignaturePad onSave={setSignature} onClear={() => setSignature(null)} />
                       </div>
                     </div>
+
                     <div className="flex justify-between pt-6 border-t border-slate-100">
-                      <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">
+                      <Button variant="ghost" onClick={() => setStep(1)} className=" rounded-xl">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
                         onClick={() => signContract.mutate()}
                         disabled={signContract.isPending || !signature}
                         className={cn(
-                          'h-14 px-10 rounded-2xl text-lg font-bold transition-all',
+                          ' px-10 rounded-2xl text-lg font-bold transition-all',
                           signature
                             ? 'bg-success hover:bg-success/90 text-white shadow-success/20 shadow-lg'
                             : 'bg-slate-200 text-slate-400'
@@ -641,6 +680,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                     </div>
                   </div>
                 )}
+
                 {step === 3 && (
                   <div className="text-center space-y-8 py-10">
                     <motion.div
@@ -652,6 +692,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         <CheckCircle2 className="w-12 h-12 text-success" />
                       </div>
                     </motion.div>
+
                     <div className="space-y-3">
                       <h2 className="text-3xl font-display font-bold text-slate-800">Tudo Pronto!</h2>
                       <p className="text-lg text-muted-foreground max-w-md mx-auto">
@@ -659,6 +700,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         RH.
                       </p>
                     </div>
+
                     <div className="p-6 bg-slate-50 rounded-3xl border-2 border-slate-100 max-w-sm mx-auto space-y-4">
                       <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Próximos Passos</p>
                       <div className="space-y-3 text-left">
@@ -682,7 +724,8 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         </div>
                       </div>
                     </div>
-                    <Button variant="outline" className="rounded-2xl h-12" onClick={() => window.location.reload()}>
+
+                    <Button variant="outline" className="rounded-2xl " onClick={() => window.location.reload()}>
                       Sair do Portal
                     </Button>
                   </div>
@@ -692,6 +735,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
           </motion.div>
         </AnimatePresence>
       </div>
+
       {/* Footer Branding */}
       <div className="p-8 text-center text-slate-400">
         <div className="flex items-center justify-center gap-2 mb-2">
@@ -705,11 +749,13 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
     </div>
   );
 }
+
 export default function ContratacaoPage(): React.ReactElement {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [searchParams] = useSearchParams();
   const tokenFromUrl = searchParams.get('token');
   const [validToken, setValidToken] = useState<string | null>(tokenFromUrl);
+
   return (
     <>
       <PageTitle title="Admissão Digital" description="Portal de Contratação do Candidato" />

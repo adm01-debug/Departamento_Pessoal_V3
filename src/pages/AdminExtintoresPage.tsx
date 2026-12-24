@@ -28,6 +28,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import { z } from 'zod';
 import { validateTablePayload } from '@/schemas/validate';
+
 interface Dashboard {
   total: number;
   ativos: number;
@@ -38,6 +39,7 @@ interface Dashboard {
   inspecoes_mes: number;
   nao_conformes_mes: number;
 }
+
 interface Extintor {
   id: string;
   codigo_patrimonio: string;
@@ -49,6 +51,7 @@ interface Extintor {
   status: string;
   qr_code: string | null;
 }
+
 const extintorSchema = z.object({
   codigo_patrimonio: z.string().trim().min(1).max(50),
   tipo: z.enum(['AGUA', 'PO_QUIMICO_ABC', 'PO_QUIMICO_BC', 'CO2', 'ESPUMA', 'CLASSE_K']),
@@ -57,6 +60,7 @@ const extintorSchema = z.object({
   data_proxima_recarga: z.string().min(1),
   data_proximo_teste_hidrostatico: z.string().min(1),
 });
+
 const STATUS = [
   { value: 'ATIVO', label: 'Ativo' },
   { value: 'MANUTENCAO', label: 'Em manutenção' },
@@ -64,9 +68,11 @@ const STATUS = [
   { value: 'DESATIVADO', label: 'Desativado (inativo)' },
   { value: 'EXTRAVIADO', label: 'Extraviado' },
 ] as const;
+
 const extintorEdicaoSchema = extintorSchema.extend({
   status: z.enum(['ATIVO', 'MANUTENCAO', 'VENCIDO', 'DESATIVADO', 'EXTRAVIADO']),
 });
+
 const FORM_VAZIO = {
   codigo_patrimonio: '',
   tipo: 'PO_QUIMICO_ABC',
@@ -76,6 +82,7 @@ const FORM_VAZIO = {
   data_proximo_teste_hidrostatico: '',
   status: 'ATIVO',
 };
+
 const TIPOS = [
   { value: 'AGUA', label: 'Água' },
   { value: 'PO_QUIMICO_ABC', label: 'Pó Químico ABC' },
@@ -84,8 +91,10 @@ const TIPOS = [
   { value: 'ESPUMA', label: 'Espuma' },
   { value: 'CLASSE_K', label: 'Classe K' },
 ];
+
 const statusVariant = (s: string) =>
   s === 'ATIVO' ? 'default' : s === 'VENCIDO' ? 'destructive' : s === 'MANUTENCAO' ? 'secondary' : 'outline';
+
 export default function AdminExtintoresPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -95,12 +104,15 @@ export default function AdminExtintoresPage() {
   const idCampo6 = useId();
   const idCampo7 = useId();
   const idCampo8 = useId();
+
   const { empresaAtual } = useEmpresas();
   const [openNovo, setOpenNovo] = useState(false);
   const [openInsp, setOpenInsp] = useState<Extintor | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [excluir, setExcluir] = useState<Extintor | null>(null);
+
   const [form, setForm] = useState(FORM_VAZIO);
+
   const [insp, setInsp] = useState({
     lacre_ok: true,
     pressao_ok: true,
@@ -111,7 +123,9 @@ export default function AdminExtintoresPage() {
     corpo_integro: true,
     observacoes: '',
   });
+
   const empresaId = empresaAtual?.id;
+
   // Data fetching via React Query: cache por empresa, revalidação declarativa.
   const extintoresQuery = useQuery({
     queryKey: ['sst-extintores', empresaId],
@@ -136,6 +150,7 @@ export default function AdminExtintoresPage() {
       };
     },
   });
+
   if (extintoresQuery.error) {
     loggerService.error(
       'Erro ao carregar extintores',
@@ -143,13 +158,16 @@ export default function AdminExtintoresPage() {
       extintoresQuery.error instanceof Error ? extintoresQuery.error : new Error(String(extintoresQuery.error))
     );
   }
+
   const EMPTY_EXT: Extintor[] = useMemo(() => [], []);
   const dashboard = extintoresQuery.data?.dashboard ?? null;
   const extintores = extintoresQuery.data?.extintores ?? EMPTY_EXT;
   const loading = extintoresQuery.isPending && !!empresaId;
+
   const carregar = () => {
     void extintoresQuery.refetch();
   };
+
   const criarExtintor = async () => {
     if (!empresaAtual?.id) return;
     const parsed = extintorSchema.safeParse({ ...form, capacidade_kg: Number(form.capacidade_kg) });
@@ -176,6 +194,7 @@ export default function AdminExtintoresPage() {
     setForm(FORM_VAZIO);
     carregar();
   };
+
   const abrirEdicao = (e: Extintor) => {
     setEditId(e.id);
     setForm({
@@ -189,6 +208,7 @@ export default function AdminExtintoresPage() {
     });
     setOpenNovo(true);
   };
+
   const fecharDialogExtintor = (open: boolean) => {
     setOpenNovo(open);
     if (!open && editId) {
@@ -196,6 +216,7 @@ export default function AdminExtintoresPage() {
       setForm(FORM_VAZIO);
     }
   };
+
   const atualizarMutation = useMutation({
     mutationFn: async (id: string) => {
       const parsed = extintorEdicaoSchema.safeParse({ ...form, capacidade_kg: Number(form.capacidade_kg) });
@@ -216,6 +237,7 @@ export default function AdminExtintoresPage() {
     },
     onError: (error) => toast.error(safeErrorMessage(error, 'Erro ao atualizar extintor.')),
   });
+
   const excluirMutation = useMutation({
     mutationFn: async (id: string) => {
       const { data, error } = await supabase
@@ -240,10 +262,12 @@ export default function AdminExtintoresPage() {
     },
     onError: (error) => toast.error(safeErrorMessage(error, 'Erro ao excluir extintor.')),
   });
+
   const salvarExtintor = () => {
     if (editId) atualizarMutation.mutate(editId);
     else void criarExtintor();
   };
+
   const registrarInspecao = async () => {
     if (!openInsp || !empresaAtual?.id) return;
     const { data: userRes } = await supabase.auth.getUser();
@@ -287,6 +311,7 @@ export default function AdminExtintoresPage() {
     });
     carregar();
   };
+
   const kpis = [
     { icon: Flame, label: 'Total', value: dashboard?.total ?? 0, color: 'text-primary' },
     { icon: ShieldCheck, label: 'Ativos', value: dashboard?.ativos ?? 0, color: 'text-green-500' },
@@ -295,6 +320,7 @@ export default function AdminExtintoresPage() {
     { icon: Timer, label: 'Hidrostático ≤90d', value: dashboard?.hidro_90d ?? 0, color: 'text-orange-500' },
     { icon: ClipboardCheck, label: 'Inspeções (mês)', value: dashboard?.inspecoes_mes ?? 0, color: 'text-blue-500' },
   ];
+
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center justify-between">
@@ -409,6 +435,7 @@ export default function AdminExtintoresPage() {
           </DialogContent>
         </Dialog>
       </div>
+
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {kpis.map((k) => (
           <Card key={k.label}>
@@ -422,6 +449,7 @@ export default function AdminExtintoresPage() {
           </Card>
         ))}
       </div>
+
       <Card>
         <CardHeader>
           <CardTitle>Inventário</CardTitle>
@@ -495,6 +523,7 @@ export default function AdminExtintoresPage() {
           )}
         </CardContent>
       </Card>
+
       <Dialog open={!!openInsp} onOpenChange={(v) => !v && setOpenInsp(null)}>
         <DialogContent>
           <DialogHeader>
@@ -535,6 +564,7 @@ export default function AdminExtintoresPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
       <AlertDialog open={!!excluir} onOpenChange={(v) => !v && setExcluir(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>

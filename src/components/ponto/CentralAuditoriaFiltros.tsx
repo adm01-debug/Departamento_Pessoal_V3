@@ -111,8 +111,13 @@ export function CentralAuditoriaFiltros({
           />
         </div>
 
-        <Button variant="outline" onClick={onLimpar} disabled={filtrosAtivos === 0} size="sm">
-          {' '}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onLimpar}
+          disabled={filtrosAtivos === 0}
+          className="h-9 shrink-0 gap-1.5 rounded-lg px-2.5 text-[11.5px] font-medium"
+        >
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           Limpar filtros
           {filtrosAtivos > 0 && (

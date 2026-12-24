@@ -49,27 +49,29 @@ import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { entradaCard, EntradaPresenca } from './entradaCards';
 import { AssinaturaRescisao } from './AssinaturaRescisao';
+
 /**
  * ============================================================================
  * Drawer de detalhes do Desligamento (3 abas: Detalhes / Checklist / Rescisão).
  *
  * O QUE É REAL x O QUE É VISUAL
- * • Real (já existia e continua igual): calcular/recalcular a rescisão
- * (`rescisaoService.calcularESalvar`), homologar (`rescisaoService.homologar`),
- * exportar o TRCT (`gerarPDFRescisao`), abrir a Calculadora Avançada
- * (`navigate('/calculadora-rescisao')`), marcar um item do checklist e
- * concluir todas as pendências de uma vez (`desligamentoService.atualizar`).
- * • Visual (leitura do MESMO registro, sem campo novo no banco): os cards de
- * resumo do cabeçalho, o stepper de etapas, os blocos de
- * proventos/descontos e a lista "Documentos vinculados" — cujo status é
- * DERIVADO de campos reais (`valor_liquido`, `status`, `checklist_esocial`).
- * Só o TRCT tem download, porque só ele tem gerador de PDF.
+ *   • Real (já existia e continua igual): calcular/recalcular a rescisão
+ *     (`rescisaoService.calcularESalvar`), homologar (`rescisaoService.homologar`),
+ *     exportar o TRCT (`gerarPDFRescisao`), abrir a Calculadora Avançada
+ *     (`navigate('/calculadora-rescisao')`), marcar um item do checklist e
+ *     concluir todas as pendências de uma vez (`desligamentoService.atualizar`).
+ *   • Visual (leitura do MESMO registro, sem campo novo no banco): os cards de
+ *     resumo do cabeçalho, o stepper de etapas, os blocos de
+ *     proventos/descontos e a lista "Documentos vinculados" — cujo status é
+ *     DERIVADO de campos reais (`valor_liquido`, `status`, `checklist_esocial`).
+ *     Só o TRCT tem download, porque só ele tem gerador de PDF.
  *
  * Nenhum campo foi inventado: todos os valores saem do próprio registro
  * `desligamento` ou dos helpers compartilhados (`desligamentosComum`,
  * `desligamentosDerivacoes`, `@/utils/format`).
  * ============================================================================
  */
+
 interface ParametrosCalculo {
   aviso_trabalhado?: boolean;
   ferias_vencidas?: boolean;
@@ -79,8 +81,10 @@ interface ParametrosCalculo {
   termino_iniciativa?: 'empregador' | 'empregado' | 'natural';
   indenizacao_art_480_prejuizo?: number;
 }
+
 type Icone = ComponentType<{ className?: string }>;
 type Tom = 'primary' | 'info' | 'success' | 'warning' | 'destructive';
+
 const TOM_TEXTO: Record<Tom, string> = {
   primary: 'text-primary',
   info: 'text-info',
@@ -88,6 +92,7 @@ const TOM_TEXTO: Record<Tom, string> = {
   warning: 'text-warning',
   destructive: 'text-destructive-vivid',
 };
+
 const TOM_BG: Record<Tom, string> = {
   primary: 'bg-primary/15 text-primary',
   info: 'bg-info/15 text-info',
@@ -95,6 +100,7 @@ const TOM_BG: Record<Tom, string> = {
   warning: 'bg-warning/15 text-warning',
   destructive: 'bg-destructive-vivid/15 text-destructive-vivid',
 };
+
 /**
  * ============================================================================
  * CASCATA DO DRAWER — a MESMA linguagem dos KPI do Dashboard Executivo
@@ -106,8 +112,9 @@ const TOM_BG: Record<Tom, string> = {
  * ============================================================================
  */
 /** O bloco de identificação do cabeçalho ocupa 0 e os três cards de resumo 1–3;
- * o conteúdo da aba continua a MESMA sequência a partir daqui. */
+ *  o conteúdo da aba continua a MESMA sequência a partir daqui. */
 const BASE_CONTEUDO_ABA = 4;
+
 /**
  * Ritmo da revelação progressiva do "Andamento do processo" — a MESMA família do
  * "Histórico Profissional" (`colaborador-detalhes/TrabalhoHierarquiaTab.tsx`):
@@ -118,8 +125,9 @@ const BASE_CONTEUDO_ABA = 4;
  */
 const ANDAMENTO_GAP = 0.22;
 /** Espera a entrada externa do card (índice 5 ≈ 0.40s + 0.40s de duração) para
- * a linha não terminar de se desenhar com o card ainda praticamente invisível. */
+ *  a linha não terminar de se desenhar com o card ainda praticamente invisível. */
 const ANDAMENTO_INICIO = 0.6;
+
 interface DetailSheetProps {
   desligamento:
     | (DesligamentoComColaborador & {
@@ -129,12 +137,14 @@ interface DetailSheetProps {
   open: boolean;
   onClose: () => void;
 }
+
 interface DocumentoProcesso {
   nome: string;
   descricao: string;
   disponivel: boolean;
   baixavel?: boolean;
 }
+
 export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailSheetProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -158,6 +168,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     setParamsLoaded(d.id);
     setParams((d.detalhes_calculo as { _parametros?: ParametrosCalculo } | null | undefined)?._parametros ?? {});
   }
+
   // Itemizado das verbas: o cálculo passa a gravar a rescisão linha a linha em
   // `verbas_rescisorias` (rescisaoService.calcularESalvar). Registros calculados
   // antes disso têm a tabela vazia — a aba cai nas colunas decompostas de
@@ -170,6 +181,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
   });
   const verbasProvento = verbas.filter((v) => v.tipo === 'provento');
   const verbasDesconto = verbas.filter((v) => v.tipo === 'desconto');
+
   // Próxima conferência da homologação vem do que está gravado (não do clique):
   // sem isso o botão reaplicava sempre "rh" e o fluxo nunca avançava.
   const homologacaoFinalizada = d?.status === 'homologado' || d?.status === 'finalizado' || d?.status === 'pago';
@@ -180,7 +192,9 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     enabled: Boolean(d?.id && d.valor_liquido && !homologacaoFinalizada),
     staleTime: 0,
   });
+
   if (!d) return null;
+
   const tipoNormalizado = normalizarTipoRescisao(d.tipo || 'sem_justa_causa');
   // Percentual da multa do FGTS, derivado da MESMA condição do motor
   // (`rescisaoCalc.ts:320-323`): 40% na dispensa sem justa causa e no término
@@ -196,6 +210,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       : tipoNormalizado === 'acordo_mutuo' || tipoNormalizado === 'culpa_reciproca'
         ? 20
         : null;
+
   /* ── Derivados de exibição (só leitura do registro) ───────────────────── */
   const nome = d.colaborador?.nome_completo || 'Colaborador';
   const cargo = d.colaborador?.cargo || 'Cargo não informado';
@@ -205,6 +220,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
   const admissao = d.colaborador?.data_admissao ?? '';
   const tempoEmpresa = tempoDeEmpresa(admissao, d.data_desligamento);
   const etapasConcluidas = d.etapa === 'finalizado' ? ETAPA_FLUXO.length : Math.max(0, indiceEtapa(d.etapa));
+
   /**
    * Documentos do processo. Nenhuma linha é um dado novo: o status de cada item
    * é DERIVADO do próprio registro (cálculo salvo, homologação concluída e
@@ -232,11 +248,14 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       disponivel: d.checklist_esocial === true,
     },
   ];
+
   /* ── Ações (as mesmas de antes) ───────────────────────────────────────── */
+
   const handleChecklistToggle = async (key: string, value: boolean) => {
     try {
       // Regras de transição de etapa baseadas no checklist
       const updates: Updatable<'desligamentos'> = { [key]: value };
+
       if (key === 'checklist_comunicacao' && value) {
         updates.etapa = 'documentacao';
         // Item rescisao-d-0177: 'comunicado' está fora de chk_desligamentos_status.
@@ -245,6 +264,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
         // Se concluiu documentação, habilita etapa de cálculo
         if (d.etapa === 'documentacao') updates.etapa = 'calculo_rescisao';
       }
+
       await desligamentoService.atualizar(d.id, updates, d.empresa_id ?? '');
       queryClient.invalidateQueries({ queryKey: ['desligamentos'] });
       toast.success('Checklist atualizado');
@@ -252,6 +272,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       toast.error(safeErrorMessage(err, 'Erro ao atualizar checklist.'));
     }
   };
+
   /** Conclui todas as pendências numa única gravação (mesma rota do toggle). */
   const handleConcluirPendencias = async (keys: string[]) => {
     if (!keys.length) return;
@@ -259,6 +280,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     keys.forEach((k) => {
       updates[k] = true;
     });
+
     // As mesmas transições do toggle individual, aplicadas em sequência sobre o
     // estado resultante das duas marcações. Sem isto o cadastro ficava em
     // `comunicacao` com o checklist cheio e o cálculo seguinte era recusado por
@@ -274,6 +296,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     const documentacaoConcluida = updates.checklist_documentacao === true || d.checklist_documentacao === true;
     if (documentacaoConcluida && etapa === 'documentacao') etapa = 'calculo_rescisao';
     if (etapa !== (d.etapa || 'comunicacao')) updates.etapa = etapa;
+
     try {
       await desligamentoService.atualizar(d.id, updates, d.empresa_id ?? '');
       queryClient.invalidateQueries({ queryKey: ['desligamentos'] });
@@ -282,6 +305,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       toast.error(safeErrorMessage(err, 'Erro ao concluir as pendências.'));
     }
   };
+
   /**
    * Item rescisao-d-0001: `rescisaoService.processarPagamento` existia, chamava
    * a edge `pagar-desligamento` (CSRF + RPC transacional) e não era chamado por
@@ -301,6 +325,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       setPagando(false);
     }
   };
+
   const handleCalcular = async () => {
     if (!d.salario_base || !d.data_desligamento) {
       toast.error('Salário base e data de desligamento são obrigatórios para o cálculo');
@@ -337,6 +362,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       setCalculating(false);
     }
   };
+
   const handleHomologar = async () => {
     setHomologating(true);
     try {
@@ -354,6 +380,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       setHomologating(false);
     }
   };
+
   const handleBaixarTRCT = () => {
     const form = {
       ...d,
@@ -367,14 +394,15 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     };
     gerarPDFRescisao(form, mapearResultadoDeDesligamento(d));
   };
+
   return (
     <Sheet open={open} onOpenChange={(v) => !v && onClose()}>
       <SheetContent className="flex w-full flex-col gap-0 overflow-hidden p-0 font-body sm:max-w-xl">
         {/* ── Cabeçalho (fixo) ─────────────────────────────────────────── */}
         <SheetHeader className="shrink-0 space-y-0 border-b border-border/40 bg-card/30 px-5 pb-4 pr-12 pt-5 text-left">
           {/* Bloco de identificação — UM grupo animado (não cada label solto),
-primeiro na cascata. `EntradaPresenca` devolve o keyframe inicial
-que o `initial={false}` do `PageTransition` bloqueia. */}
+              primeiro na cascata. `EntradaPresenca` devolve o keyframe inicial
+              que o `initial={false}` do `PageTransition` bloqueia. */}
           <EntradaPresenca>
             <motion.div {...entradaCard(0)} className="flex items-start gap-3">
               <UserAvatar name={nome} className="h-12 w-12 shrink-0 ring-2 ring-primary/20" />
@@ -396,14 +424,16 @@ que o `initial={false}` do `PageTransition` bloqueia. */}
               </div>
             </motion.div>
           </EntradaPresenca>
+
           {/* Cards de resumo (leitura do registro) — continuam a cascata do
-cabeçalho (índices 1–3), com a abertura do drawer. */}
+              cabeçalho (índices 1–3), com a abertura do drawer. */}
           <div className="grid grid-cols-3 gap-2 pt-3.5">
             <ResumoCard index={1} icon={CalendarDays} label="Desligamento" valor={formatDate(d.data_desligamento)} />
             <ResumoCard index={2} icon={CalendarClock} label="Aviso prévio" valor={formatDate(d.data_aviso_previo)} />
             <ResumoCard index={3} icon={Wallet} label="Salário-base" valor={formatCurrency(d.salario_base)} destaque />
           </div>
         </SheetHeader>
+
         <Tabs defaultValue="detalhes" className="flex min-h-0 flex-1 flex-col">
           <div className="shrink-0 px-5 pt-4">
             <TabsList className="grid h-10 w-full grid-cols-3 gap-1 rounded-xl border border-border/40 bg-card/40 p-1">
@@ -427,11 +457,12 @@ cabeçalho (índices 1–3), com a abertura do drawer. */}
               </TabsTrigger>
             </TabsList>
           </div>
+
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
             {/* ══ Aba: Detalhes ═══════════════════════════════════════════
-Cada card da aba leva o seu `index` na cascata de entrada (a
-ORDEM em que aparecem na tela). O container da aba não anima:
-animar container + filhos somaria dois movimentos. */}
+                Cada card da aba leva o seu `index` na cascata de entrada (a
+                ORDEM em que aparecem na tela). O container da aba não anima:
+                animar container + filhos somaria dois movimentos. */}
             <TabsContent value="detalhes" className="mt-0 space-y-3.5">
               <SecaoCard index={BASE_CONTEUDO_ABA + 0} titulo="Informações principais" icon={Info}>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-3">
@@ -445,6 +476,7 @@ animar container + filhos somaria dois movimentos. */}
                   <InfoPar label="Salário-base" valor={formatCurrency(d.salario_base)} />
                 </div>
               </SecaoCard>
+
               {d.etapa && (
                 <SecaoCard
                   index={BASE_CONTEUDO_ABA + 1}
@@ -459,11 +491,13 @@ animar container + filhos somaria dois movimentos. */}
                   <EtapaStepper etapa={d.etapa} />
                 </SecaoCard>
               )}
+
               <SecaoCard index={BASE_CONTEUDO_ABA + 2} titulo="Observações" icon={FileText}>
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
                   {d.motivo || 'Nenhuma observação registrada para este desligamento.'}
                 </p>
               </SecaoCard>
+
               <SecaoCard
                 index={BASE_CONTEUDO_ABA + 3}
                 titulo="Documentos vinculados"
@@ -476,6 +510,7 @@ animar container + filhos somaria dois movimentos. */}
               >
                 <DocumentosLista documentos={documentos} onBaixarTRCT={handleBaixarTRCT} />
               </SecaoCard>
+
               <div className="grid grid-cols-2 gap-2">
                 <MetaCard
                   index={BASE_CONTEUDO_ABA + 4}
@@ -491,6 +526,7 @@ animar container + filhos somaria dois movimentos. */}
                 />
               </div>
             </TabsContent>
+
             {/* ══ Aba: Checklist ══════════════════════════════════════════ */}
             <TabsContent value="checklist" className="mt-0">
               <DesligamentoChecklist
@@ -499,14 +535,15 @@ animar container + filhos somaria dois movimentos. */}
                 onConcluirPendencias={handleConcluirPendencias}
               />
             </TabsContent>
+
             {/* ══ Aba: Rescisão ═══════════════════════════════════════════
-Mesma regra da aba Detalhes: o `index` de cada card segue a ORDEM
-de leitura da aba (cálculo → KPIs → blocos de verba → resumo →
-documentos), com cascata de 0.08s entre eles. */}
+                Mesma regra da aba Detalhes: o `index` de cada card segue a ORDEM
+                de leitura da aba (cálculo → KPIs → blocos de verba → resumo →
+                documentos), com cascata de 0.08s entre eles. */}
             <TabsContent value="rescisao" className="mt-0 space-y-3.5">
               {/* Parametros do calculo — bloco da main, com a UI desta tela.
-Sem ele a rescisao volta a ser calculada com defaults fixos
-(aviso sempre indenizado, ferias simples, FGTS zero). */}
+                  Sem ele a rescisao volta a ser calculada com defaults fixos
+                  (aviso sempre indenizado, ferias simples, FGTS zero). */}
               {d.status !== 'homologado' && d.status !== 'finalizado' && d.status !== 'pago' && (
                 <SecaoCard index={BASE_CONTEUDO_ABA} titulo="Parâmetros do cálculo" icon={SlidersHorizontal}>
                   <div className="space-y-3">
@@ -680,6 +717,7 @@ Sem ele a rescisao volta a ser calculada com defaults fixos
                     {d.valor_liquido ? 'Recalcular' : 'Calcular'}
                   </Button>
                 </div>
+
                 {mostrarBaseCalculo && (
                   <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl border border-border/40 bg-muted/20 p-3">
                     <InfoPar label="Salário-base" valor={formatCurrency(d.salario_base)} />
@@ -689,6 +727,7 @@ Sem ele a rescisao volta a ser calculada com defaults fixos
                   </div>
                 )}
               </SecaoCard>
+
               <div className="grid grid-cols-3 gap-2">
                 <KpiCard
                   index={BASE_CONTEUDO_ABA + 1}
@@ -713,6 +752,7 @@ Sem ele a rescisao volta a ser calculada com defaults fixos
                   destaque
                 />
               </div>
+
               <BlocoValores
                 index={BASE_CONTEUDO_ABA + 4}
                 titulo="Proventos"
@@ -735,6 +775,7 @@ Sem ele a rescisao volta a ser calculada com defaults fixos
                   </>
                 )}
               </BlocoValores>
+
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <BlocoValores
                   index={BASE_CONTEUDO_ABA + 5}
@@ -744,7 +785,7 @@ Sem ele a rescisao volta a ser calculada com defaults fixos
                   total={formatCurrency(d.total_descontos)}
                 >
                   {/* INSS e IRRF nao sao colunas de `desligamentos`: saem do
-resultado do calculo, em `detalhes_calculo`. */}
+                      resultado do calculo, em `detalhes_calculo`. */}
                   {verbasDesconto.length > 0 ? (
                     verbasDesconto.map((verba) => (
                       <LinhaValor key={verba.codigo || verba.descricao} rotulo={verba.descricao} valor={verba.valor} />
@@ -756,6 +797,7 @@ resultado do calculo, em `detalhes_calculo`. */}
                     </>
                   )}
                 </BlocoValores>
+
                 <BlocoValores
                   index={BASE_CONTEUDO_ABA + 6}
                   titulo="Multas e depósitos"
@@ -769,6 +811,7 @@ resultado do calculo, em `detalhes_calculo`. */}
                   />
                 </BlocoValores>
               </div>
+
               {/* Resumo final */}
               <EntradaPresenca>
                 <motion.div
@@ -793,14 +836,17 @@ resultado do calculo, em `detalhes_calculo`. */}
                   </div>
                 </motion.div>
               </EntradaPresenca>
+
               <SecaoCard index={BASE_CONTEUDO_ABA + 8} titulo="Observações" icon={FileText}>
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
                   {d.motivo || 'Nenhuma observação registrada para este desligamento.'}
                 </p>
               </SecaoCard>
+
               <SecaoCard index={BASE_CONTEUDO_ABA + 9} titulo="Documentos vinculados" icon={FolderOpen}>
                 <DocumentosLista documentos={documentos} onBaixarTRCT={handleBaixarTRCT} />
               </SecaoCard>
+
               {/* Ações */}
               <div className="space-y-2 pb-1">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -887,18 +933,22 @@ resultado do calculo, em `detalhes_calculo`. */}
     </Sheet>
   );
 }
+
 /* ══════════════════════════════════════════════════════════════════════════
  * Peças internas do drawer (nenhuma delas inventa dado: só formatam/mostram o
  * que vem do registro `desligamento`).
  * ══════════════════════════════════════════════════════════════════════════ */
+
 /** Tempo de empresa entre admissão e desligamento ("3 anos e 4 meses"). */
 function tempoDeEmpresa(admissao?: string | null, desligamento?: string | null): string {
   const inicio = dataValida(admissao);
   const fim = dataValida(desligamento);
   if (!inicio || !fim || fim.getTime() < inicio.getTime()) return '—';
+
   let meses = (fim.getFullYear() - inicio.getFullYear()) * 12 + (fim.getMonth() - inicio.getMonth());
   if (fim.getDate() < inicio.getDate()) meses -= 1;
   if (meses < 0) meses = 0;
+
   const anos = Math.floor(meses / 12);
   const resto = meses % 12;
   const partes: string[] = [];
@@ -906,6 +956,7 @@ function tempoDeEmpresa(admissao?: string | null, desligamento?: string | null):
   if (resto > 0 || anos === 0) partes.push(`${resto} ${resto === 1 ? 'mês' : 'meses'}`);
   return partes.join(' e ');
 }
+
 /**
  * Card compacto de seção (título + ícone + slot de ação opcional).
  *
@@ -943,6 +994,7 @@ function SecaoCard({
     </EntradaPresenca>
   );
 }
+
 /** Par rótulo/valor do grid de informações. */
 function InfoPar({ label, valor }: { label: string; valor: string }) {
   return (
@@ -954,6 +1006,7 @@ function InfoPar({ label, valor }: { label: string; valor: string }) {
     </div>
   );
 }
+
 /** Card de resumo do cabeçalho (data/valor curto + rótulo). */
 function ResumoCard({
   icon: Icon,
@@ -994,6 +1047,7 @@ function ResumoCard({
     </EntradaPresenca>
   );
 }
+
 /** Rodapé informacional (auditoria leve do registro). */
 function MetaCard({
   icon: Icon,
@@ -1018,6 +1072,7 @@ function MetaCard({
     </EntradaPresenca>
   );
 }
+
 /**
  * Stepper horizontal do fluxo real de desligamento (`ETAPA_FLUXO`).
  *
@@ -1038,6 +1093,7 @@ function MetaCard({
 function EtapaStepper({ etapa }: { etapa: string }) {
   const atual = indiceEtapa(etapa);
   const ultimo = ETAPA_FLUXO.length - 1;
+
   return (
     <div className="flex items-start pt-0.5">
       {ETAPA_FLUXO.map((e, i) => {
@@ -1049,7 +1105,7 @@ function EtapaStepper({ etapa }: { etapa: string }) {
           <div key={e} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
             <div className="flex w-full items-center">
               {/* Conexão da esquerda: "desenhada" da esquerda para a direita,
-chegando um pouco antes do marcador desta etapa. */}
+                  chegando um pouco antes do marcador desta etapa. */}
               <motion.span
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
@@ -1061,7 +1117,7 @@ chegando um pouco antes do marcador desta etapa. */}
                 )}
               />
               {/* Marcador: "de dentro para fora", no instante em que a linha o
-alcança (mesmo ease de overshoot do Histórico Profissional). */}
+                  alcança (mesmo ease de overshoot do Histórico Profissional). */}
               <motion.span
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -1107,6 +1163,7 @@ alcança (mesmo ease de overshoot do Histórico Profissional). */}
     </div>
   );
 }
+
 /** Lista "Documentos vinculados" — status derivado de campos reais. */
 function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoProcesso[]; onBaixarTRCT?: () => void }) {
   return (
@@ -1155,6 +1212,7 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
     </div>
   );
 }
+
 /** Card de KPI do cálculo (proventos / descontos / líquido). */
 function KpiCard({
   icon: Icon,
@@ -1197,6 +1255,7 @@ function KpiCard({
     </EntradaPresenca>
   );
 }
+
 /** Bloco de verbas com total no cabeçalho (proventos, descontos, multas). */
 function BlocoValores({
   titulo,
@@ -1234,6 +1293,7 @@ function BlocoValores({
     </EntradaPresenca>
   );
 }
+
 /** Linha rótulo/valor das verbas (`formatCurrency` trata nulo como "—"). */
 function LinhaValor({ rotulo, valor, tom }: { rotulo: string; valor?: number | null; tom?: 'negativo' }) {
   return (

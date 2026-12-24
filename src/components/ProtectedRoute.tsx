@@ -9,13 +9,16 @@ import { Label } from '@/components/ui/label';
 import { motion } from 'framer-motion';
 import { loggerService } from '@/services/loggerService';
 import { bypassMfaAtivo } from '@/lib/e2eBypassMfa';
+
 interface ProtectedRouteProps {
   children: React.ReactNode;
 }
+
 // H19: MFA gate for users who have enrolled TOTP.
-// 'ok' = no TOTP enrolled OR session already at aal2 — access granted
+// 'ok'               = no TOTP enrolled OR session already at aal2 — access granted
 // 'pending-challenge' = enrolled TOTP but session still at aal1 — TOTP required
 type MfaGate = 'checking' | 'ok' | 'pending-challenge' | 'indisponivel';
+
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { user, isReady, loading } = useAuth();
   const [mfaGate, setMfaGate] = useState<MfaGate>(bypassMfaAtivo() ? 'ok' : 'checking');
@@ -24,9 +27,11 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const [challengeLoading, setChallengeLoading] = useState(false);
   const [challengeError, setChallengeError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     if (!isReady || !user) return;
     if (bypassMfaAtivo()) return;
+
     let cancelled = false;
     supabase.auth.mfa
       .getAuthenticatorAssuranceLevel()
@@ -77,15 +82,18 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
           }
         }
       });
+
     return () => {
       cancelled = true;
     };
   }, [isReady, user]);
+
   useEffect(() => {
     if (mfaGate === 'pending-challenge') {
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [mfaGate]);
+
   const handleTotpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!totpCode || !factorId) return;
@@ -106,6 +114,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       setChallengeLoading(false);
     }
   };
+
   // Espera a inicialização completa (RESTORE SESSION) antes de decidir
   if (!isReady || (loading && !user)) {
     return (
@@ -130,6 +139,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
             className="absolute -bottom-1/4 -left-1/4 w-1/2 h-1/2 bg-primary/5 rounded-full blur-[100px]"
           />
         </div>
+
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -155,6 +165,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
               <Lock className="w-4 h-4 text-primary-foreground" />
             </motion.div>
           </div>
+
           <div className="flex flex-col items-center gap-3 text-center">
             <h2 className="text-h3 font-display font-bold tracking-tight">Sessão Segura</h2>
             <div className="flex items-center gap-2">
@@ -164,6 +175,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
               </p>
             </div>
           </div>
+
           <div className="flex gap-1">
             {[0, 1, 2].map((i) => (
               <motion.div
@@ -178,9 +190,11 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       </div>
     );
   }
+
   if (!user) {
     return <Navigate to="/login" replace />;
   }
+
   if (mfaGate === 'checking') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -193,6 +207,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       </div>
     );
   }
+
   if (mfaGate === 'pending-challenge') {
     return (
       <div className="flex flex-col items-center justify-center gap-6 p-12 text-center min-h-screen bg-background">
@@ -237,5 +252,6 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       </div>
     );
   }
+
   return <>{children}</>;
 }

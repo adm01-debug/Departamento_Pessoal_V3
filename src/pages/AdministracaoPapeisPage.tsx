@@ -6,14 +6,14 @@
  *
  * UMA página com DUAS abas, e não duas páginas, por três razões concretas:
  * 1. O público é o mesmo e é um só: quem administra papéis do subsistema dp_*
- * (papel `admin`) é quem opera o gateway MCP — a view do gateway exige
- * `admin|rh|auditoria`, subconjunto de quem já lê esta tela.
+ *    (papel `admin`) é quem opera o gateway MCP — a view do gateway exige
+ *    `admin|rh|auditoria`, subconjunto de quem já lê esta tela.
  * 2. As duas dependem do MESMO destravamento: sem papel vigente em
- * `dp_user_roles`, nem a lista de papéis nem a configuração do gateway
- * devolvem linha. Em telas separadas o aviso de "ninguém tem papel" teria
- * de ser repetido, e o usuário veria duas telas vazias sem conexão entre si.
+ *    `dp_user_roles`, nem a lista de papéis nem a configuração do gateway
+ *    devolvem linha. Em telas separadas o aviso de "ninguém tem papel" teria
+ *    de ser repetido, e o usuário veria duas telas vazias sem conexão entre si.
  * 3. Cada aba é pequena (uma lista + um formulário; uma lista agrupada):
- * duas entradas de menu para isso só aumentaria o caminho até a ação.
+ *    duas entradas de menu para isso só aumentaria o caminho até a ação.
  * O precedente do repo é o mesmo: `GovernancaDadosPage` reúne catálogo LGPD e
  * política de auditoria em abas pela mesma lógica.
  *
@@ -47,64 +47,79 @@ import {
   type PapelDp,
 } from '@/schemas/papeisAcesso';
 import type { EstadoConexaoGateway, ItemConfigMcp } from '@/schemas/gatewayMcp';
+
 const SEM_VENCIMENTO = '';
+
 interface FormConcessao {
   userId: string;
   papel: PapelDp;
   expiresAt: string;
   notes: string;
 }
+
 const FORM_VAZIO: FormConcessao = {
   userId: '',
   papel: 'rh',
   expiresAt: SEM_VENCIMENTO,
   notes: '',
 };
+
 function dataHora(iso: string | null): string {
   if (!iso) return '—';
   const data = new Date(iso);
   return Number.isNaN(data.getTime()) ? '—' : data.toLocaleString('pt-BR');
 }
+
 function variantePorPapel(papel: PapelDp): 'default' | 'secondary' | 'destructive' | 'outline' {
   if (papel === 'admin') return 'destructive';
   if (papel === 'dpo') return 'default';
   if (papel === 'rh' || papel === 'auditoria') return 'secondary';
   return 'outline';
 }
+
 const CORES_CONEXAO: Record<EstadoConexaoGateway, string> = {
   ativo: 'border-success/40 bg-success/5',
   pronto_para_ativar: 'border-warning/40 bg-warning/5',
   pendente: 'border-destructive/40 bg-destructive/5',
   desconhecido: 'border-border bg-muted/20',
 };
+
 /** Identificação possível: `profiles` só libera o próprio registro (RLS). */
 function identificacao(usuario: UsuarioComPapeis): string {
   return usuario.euMesmo ? `${usuario.userId} (você)` : usuario.userId;
 }
+
 export default function AdministracaoPapeisPage() {
   const idUsuario = useId();
   const idPapel = useId();
   const idVencimento = useId();
   const idObservacao = useId();
+
   const papeis = useDpUserRoles();
   const gateway = useMcpConfig();
+
   const [formAberto, setFormAberto] = useState(false);
   const [form, setForm] = useState<FormConcessao>(FORM_VAZIO);
   const [revogando, setRevogando] = useState<AtribuicaoComEstado | null>(null);
+
   const historico = useMemo(
     () =>
       [...papeis.atribuicoes].sort((a, b) => (a.granted_at < b.granted_at ? 1 : a.granted_at > b.granted_at ? -1 : 0)),
     [papeis.atribuicoes]
   );
+
   const semPermissao = !papeis.podeConceder;
+
   const abrirForm = (userId?: string) => {
     setForm({ ...FORM_VAZIO, userId: userId ?? '' });
     setFormAberto(true);
   };
+
   const fecharForm = (aberto: boolean) => {
     setFormAberto(aberto);
     if (!aberto) setForm(FORM_VAZIO);
   };
+
   const salvarConcessao = async () => {
     try {
       await papeis.conceder({
@@ -119,6 +134,7 @@ export default function AdministracaoPapeisPage() {
       // pelo onError da mutation.
     }
   };
+
   const confirmarRevogacao = async () => {
     if (!revogando) return;
     try {
@@ -128,9 +144,11 @@ export default function AdministracaoPapeisPage() {
       // Bloqueio de último admin / próprio admin já informado na tela.
     }
   };
+
   const reativar = (id: string) => {
     void papeis.reativar({ id }).catch(() => undefined);
   };
+
   return (
     <>
       <PageTitle
@@ -152,6 +170,7 @@ export default function AdministracaoPapeisPage() {
             </CardContent>
           </Card>
         )}
+
         <Tabs defaultValue="papeis" className="space-y-4">
           <TabsList className="bg-muted/50 p-1">
             <TabsTrigger value="papeis" className="rounded-lg">
@@ -161,6 +180,7 @@ export default function AdministracaoPapeisPage() {
               Gateway MCP
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="papeis" className="mt-0 space-y-4">
             {papeis.tabelaVazia && (
               <Alert variant="destructive" data-testid="aviso-tabela-vazia">
@@ -181,6 +201,7 @@ export default function AdministracaoPapeisPage() {
                 </AlertDescription>
               </Alert>
             )}
+
             <Alert>
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               <AlertTitle>Quem pode o quê</AlertTitle>
@@ -191,6 +212,7 @@ export default function AdministracaoPapeisPage() {
                 histórico, com quem concedeu e quando.
               </AlertDescription>
             </Alert>
+
             <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
               <p className="text-sm text-muted-foreground">
                 {papeis.administradoresVigentes.length} administrador(es) com papel vigente.
@@ -199,6 +221,7 @@ export default function AdministracaoPapeisPage() {
                 <Plus className="mr-2 h-4 w-4" aria-hidden="true" /> Conceder papel
               </Button>
             </div>
+
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">Usuários e papéis</CardTitle>
@@ -309,6 +332,7 @@ export default function AdministracaoPapeisPage() {
                 )}
               </CardContent>
             </Card>
+
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">Histórico de concessões</CardTitle>
@@ -369,6 +393,7 @@ export default function AdministracaoPapeisPage() {
               </CardContent>
             </Card>
           </TabsContent>
+
           <TabsContent value="gateway" className="mt-0 space-y-4">
             <Card className={CORES_CONEXAO[gateway.conexao.estado]}>
               <CardHeader>
@@ -387,6 +412,7 @@ export default function AdministracaoPapeisPage() {
                 ))}
               </CardContent>
             </Card>
+
             <Alert>
               <KeyRound className="h-4 w-4" aria-hidden="true" />
               <AlertTitle>Chaves sensíveis não são exibidas</AlertTitle>
@@ -396,6 +422,7 @@ export default function AdministracaoPapeisPage() {
                 de atualização — o valor não é lido do banco pelo navegador, nem truncado nem mascarado.
               </AlertDescription>
             </Alert>
+
             {gateway.isLoading ? (
               <Card>
                 <CardContent className="pt-6">
@@ -453,6 +480,7 @@ export default function AdministracaoPapeisPage() {
             )}
           </TabsContent>
         </Tabs>
+
         <Dialog open={formAberto} onOpenChange={fecharForm}>
           <DialogContent className="max-w-lg">
             <DialogHeader>
@@ -485,6 +513,7 @@ export default function AdministracaoPapeisPage() {
                   </div>
                 )}
               </div>
+
               <div>
                 <Label htmlFor={idPapel}>Papel</Label>
                 <Select value={form.papel} onValueChange={(v) => setForm({ ...form, papel: v as PapelDp })}>
@@ -501,6 +530,7 @@ export default function AdministracaoPapeisPage() {
                 </Select>
                 <p className="mt-1 text-xs text-muted-foreground">{PAPEL_DESCRICAO[form.papel]}</p>
               </div>
+
               <div>
                 <Label htmlFor={idVencimento}>Vencimento (opcional)</Label>
                 <Input
@@ -513,6 +543,7 @@ export default function AdministracaoPapeisPage() {
                   Sem data, o papel vale até ser revogado. Com data, deixa de valer sozinho no dia informado.
                 </p>
               </div>
+
               <div>
                 <Label htmlFor={idObservacao}>Justificativa</Label>
                 <Textarea
@@ -534,6 +565,7 @@ export default function AdministracaoPapeisPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
         <ConfirmDialog
           abertoExterno={!!revogando}
           onAbertoExternoChange={(aberto) => {
@@ -556,6 +588,7 @@ export default function AdministracaoPapeisPage() {
     </>
   );
 }
+
 /**
  * Célula de valor. Para chave sensível NADA do valor aparece: nem texto, nem
  * `title`, nem `data-*`. O que se mostra é metadado calculado no banco.

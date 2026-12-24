@@ -48,9 +48,12 @@ export default function ContabilidadePage() {
     total?: number;
     status?: string;
   }
+
   const [processing, setProcessing] = useState(false);
   const [selectedFolha, setSelectedFolha] = useState('');
+
   const empresaId = empresaAtual?.id;
+
   // Data fetching declarativo: cache por empresa (tenant-scoped), sem efeitos manuais.
   const contabilQuery = useQuery({
     queryKey: ['contabilidade', empresaId],
@@ -68,6 +71,7 @@ export default function ContabilidadePage() {
       };
     },
   });
+
   if (contabilQuery.error) {
     loggerService.error(
       'Erro ao carregar dados contábeis',
@@ -75,6 +79,7 @@ export default function ContabilidadePage() {
       contabilQuery.error instanceof Error ? contabilQuery.error : new Error(String(contabilQuery.error))
     );
   }
+
   const EMPTY_LAN: Lancamento[] = useMemo(() => [], []);
   const EMPTY_PLA: PlanoConta[] = useMemo(() => [], []);
   const EMPTY_FLS: FolhaResumo[] = useMemo(() => [], []);
@@ -82,14 +87,17 @@ export default function ContabilidadePage() {
   const planoContas = contabilQuery.data?.planoContas ?? EMPTY_PLA;
   const folhas = contabilQuery.data?.folhas ?? EMPTY_FLS;
   const loading = contabilQuery.isPending && !!empresaId;
+
   const loadData = () => {
     void contabilQuery.refetch();
   };
+
   const gerarLancamentos = async () => {
     if (!selectedFolha) {
       toast.warning('Selecione uma folha de pagamento');
       return;
     }
+
     try {
       setProcessing(true);
       await contabilidadeService.gerarLancamentosFolha(empresaAtual!.id, selectedFolha);
@@ -101,6 +109,7 @@ export default function ContabilidadePage() {
       setProcessing(false);
     }
   };
+
   const exportarSPED = async () => {
     try {
       const content = await contabilidadeService.exportarSPED(empresaAtual!.id);
@@ -120,8 +129,10 @@ export default function ContabilidadePage() {
       toast.error('Erro ao exportar SPED');
     }
   };
+
   const formatCurrency = (val: number) =>
     new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+
   return (
     <>
       <PageTitle title="Contabilidade" description="Integração Contábil e SPED" />
@@ -171,6 +182,7 @@ export default function ContabilidadePage() {
               </Button>
             </div>
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <Card className="border border-border/30 rounded-2xl overflow-hidden bg-card/50">
               <CardContent className="p-4 flex items-center gap-4">
@@ -206,12 +218,14 @@ export default function ContabilidadePage() {
               </CardContent>
             </Card>
           </div>
+
           <Tabs defaultValue="lancamentos" className="w-full">
             <TabsList className="grid w-full grid-cols-3 max-w-[560px] mb-4">
               <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
               <TabsTrigger value="plano">Plano de Contas</TabsTrigger>
               <TabsTrigger value="provisoes">Provisões</TabsTrigger>
             </TabsList>
+
             <TabsContent value="lancamentos">
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader className="flex flex-row items-center justify-between">
@@ -293,6 +307,7 @@ export default function ContabilidadePage() {
                 </CardContent>
               </Card>
             </TabsContent>
+
             <TabsContent value="plano">
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
@@ -325,6 +340,7 @@ export default function ContabilidadePage() {
                 </CardContent>
               </Card>
             </TabsContent>
+
             <TabsContent value="provisoes">
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>

@@ -200,9 +200,9 @@ describe('ações secundárias dos cards de Ponto — contrato de código', () =
     const { verDetalhes, verRelatorio, verTodas } = renderizarAcoes();
 
     for (const botao of [verDetalhes, verRelatorio, verTodas]) {
-      // Altura vem da escala `sm` do Button (32px); o resto é local.
+      // h-6 = 24px, rounded-lg = 8px, px-2 = 8px, gap-1 = 4px, 10px, font-body.
       expect(classes(botao.className)).toEqual(
-        expect.arrayContaining(['shrink-0', 'gap-1', 'rounded-lg', 'px-2', 'font-body', 'text-[10px]'])
+        expect.arrayContaining(['h-6', 'shrink-0', 'gap-1', 'rounded-lg', 'px-2', 'font-body', 'text-[10px]'])
       );
       // O peso vem da base do `Button` — continua `font-medium`.
       expect(classes(botao.className)).toContain('font-medium');

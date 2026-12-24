@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { EntradaPresenca } from './entradaCards';
 import type { ResumoAtencao } from './desligamentosDerivacoes';
+
 interface Props {
   /** Contagem derivada da própria lista (ver `resumoAtencao`). */
   resumo: ResumoAtencao;
@@ -12,6 +13,7 @@ interface Props {
   /** Índice na cascata de entrada da página. */
   index?: number;
 }
+
 /**
  * Faixa horizontal compacta logo abaixo dos KPIs: NÃO é uma subárea — é um
  * resumo inteligente dos processos que precisam de atenção, com os mesmos
@@ -21,14 +23,16 @@ interface Props {
 export function DesligamentoAtencaoBanner({ resumo, onVerProcessos, index = 0 }: Props) {
   const temAlerta = resumo.total > 0;
   const destacados = resumo.total;
+
   const segmentos = [
     { valor: resumo.atrasados, label: resumo.atrasados === 1 ? 'atrasado' : 'atrasados' },
     { valor: resumo.pendentes, label: resumo.pendentes === 1 ? 'pendente' : 'pendentes' },
     { valor: resumo.hoje, label: 'com prazo hoje' },
   ];
+
   return (
     /* `EntradaPresenca`: sem ela o `initial={false}` do `PageTransition` bloqueia
-o keyframe `hidden` e a faixa não entra (ver entradaCards.tsx). */
+       o keyframe `hidden` e a faixa não entra (ver entradaCards.tsx). */
     <EntradaPresenca>
       <motion.div
         custom={index}
@@ -58,9 +62,9 @@ o keyframe `hidden` e a faixa não entra (ver entradaCards.tsx). */
                 : 'Nenhum processo precisa de atenção'}
             </p>
             {/* Tópicos em destaque: um pouco maiores (13px de 12px), números em
-vermelho vibrante + negrito e rótulos em `foreground` (os mesmos
-três recortes de `resumoAtencao`: atrasados / pendentes / prazo
-hoje). Valores 0 voltam ao tom discreto para não poluir. */}
+              vermelho vibrante + negrito e rótulos em `foreground` (os mesmos
+              três recortes de `resumoAtencao`: atrasados / pendentes / prazo
+              hoje). Valores 0 voltam ao tom discreto para não poluir. */}
             <p className="mt-1 text-[13px] leading-snug">
               {segmentos.map((s, i) => (
                 <span key={i}>
@@ -84,9 +88,10 @@ hoje). Valores 0 voltam ao tom discreto para não poluir. */}
             </p>
           </div>
         </div>
+
         {/* Botão no MESMO tom do card (vermelho vibrante quando há alerta) com
-contorno mais vibrante que o da faixa (`/70` no normal, cheio no hover,
-contra `/30` do card) — reforça a ação principal sem sair da paleta. */}
+          contorno mais vibrante que o da faixa (`/70` no normal, cheio no hover,
+          contra `/30` do card) — reforça a ação principal sem sair da paleta. */}
         <Button
           variant="outline"
           size="sm"

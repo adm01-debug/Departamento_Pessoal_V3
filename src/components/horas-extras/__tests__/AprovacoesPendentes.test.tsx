@@ -177,7 +177,7 @@ describe('AprovacoesPendentes — "Ver detalhes" acende o lime só no hover/foco
 
     for (const botao of botoesDetalhes()) {
       const cls = classes(botao);
-      expect(cls).toContain('h-8');
+      expect(cls).toContain('h-[31px]');
       expect(cls).toContain('rounded-[8px]');
       expect(cls).toContain('px-[6px]');
       expect(cls).toContain('text-[11px]');

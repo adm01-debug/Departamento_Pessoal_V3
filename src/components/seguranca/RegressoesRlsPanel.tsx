@@ -16,13 +16,16 @@ import {
   type RegressaoRls,
 } from '@/services/seguranca/regressoesRlsService';
 import { formatDateTime } from '@/utils/format';
+
 const ROTULO_MOTIVO: Record<string, string> = {
   'USING (true) - unrestricted': 'Política libera todas as linhas da tabela',
   'authenticated role without tenant correlation': 'Política não separa os dados por empresa',
 };
+
 function rotuloMotivo(motivo: string): string {
   return ROTULO_MOTIVO[motivo] ?? motivo;
 }
+
 function baixarCsv(achados: RegressaoRls[]) {
   if (!achados.length) {
     toast.info('Nada a exportar.');
@@ -37,14 +40,18 @@ function baixarCsv(achados: RegressaoRls[]) {
   URL.revokeObjectURL(url);
   toast.success('CSV exportado.');
 }
+
 export function RegressoesRlsPanel() {
   const [filtro, setFiltro] = useState('');
+
   const { data, isLoading, isError, refetch, isRefetching } = useQuery({
     queryKey: ['regressoes-rls'],
     queryFn: () => listarRegressoesRls(),
     staleTime: 60_000,
   });
+
   const panorama = useMemo(() => montarPanorama(data ?? []), [data]);
+
   const visiveis = useMemo(() => {
     const termo = filtro.trim().toLowerCase();
     if (!termo) return panorama.achados;
@@ -52,7 +59,9 @@ export function RegressoesRlsPanel() {
       [l.tabela, l.policy_name, l.cmd ?? '', l.motivo, rotuloMotivo(l.motivo)].join(' ').toLowerCase().includes(termo)
     );
   }, [filtro, panorama.achados]);
+
   const chavesNovas = useMemo(() => new Set(panorama.novas.map(chaveRegressao)), [panorama.novas]);
+
   if (isError) {
     return (
       <EstadoErroConsulta
@@ -64,6 +73,7 @@ export function RegressoesRlsPanel() {
       />
     );
   }
+
   return (
     <Card data-testid="painel-regressoes-rls">
       <CardHeader className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
@@ -98,6 +108,7 @@ export function RegressoesRlsPanel() {
           </Button>
         </div>
       </CardHeader>
+
       <CardContent className="space-y-4">
         {isLoading ? (
           <p className="text-sm text-muted-foreground">Carregando varredura...</p>
@@ -114,6 +125,7 @@ export function RegressoesRlsPanel() {
                 ? ` · ${panorama.novas.length} nova(s) e ${panorama.corrigidas.length} corrigida(s) desde a varredura anterior`
                 : ''}
             </p>
+
             <Input
               placeholder="Filtrar por tabela, política ou motivo"
               value={filtro}
@@ -121,6 +133,7 @@ export function RegressoesRlsPanel() {
               aria-label="Filtrar regressões"
               data-testid="filtro-regressoes-rls"
             />
+
             {visiveis.length === 0 ? (
               <p className="text-sm text-muted-foreground" data-testid="regressoes-rls-sem-filtro">
                 Nenhuma política corresponde ao filtro.
@@ -154,6 +167,7 @@ export function RegressoesRlsPanel() {
                 </TableBody>
               </Table>
             )}
+
             {!panorama.janelaCompleta && (
               <p className="text-xs text-muted-foreground">
                 Histórico limitado às varreduras mais recentes carregadas.

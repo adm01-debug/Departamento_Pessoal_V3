@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Check, FilterX, SlidersHorizontal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { entradaCard } from './entradaCards';
+
 /**
  * ============================================================================
  * BUSCA E FILTROS — Nine-Box.
@@ -31,8 +32,10 @@ import { entradaCard } from './entradaCards';
  * KPIs de evolução ficam indisponíveis em vez de mostrarem zero.
  * ============================================================================
  */
+
 /** Sentinela dos selects: Radix não aceita `value=""` em `SelectItem`. */
 const TODOS = '__todos';
+
 interface NineBoxFiltrosProps {
   indice?: number;
   busca: string;
@@ -52,6 +55,7 @@ interface NineBoxFiltrosProps {
   filtrosAtivos: number;
   onLimpar: () => void;
 }
+
 export function NineBoxFiltros({
   indice = 2,
   busca,
@@ -72,6 +76,7 @@ export function NineBoxFiltros({
   onLimpar,
 }: NineBoxFiltrosProps) {
   const temFiltroAtivo = busca.trim() !== '' || departamento !== '' || cargo !== '' || comPdi || emAtencao;
+
   return (
     <motion.div {...entradaCard(indice)} className="flex flex-wrap items-center gap-2">
       <SearchInput
@@ -80,6 +85,7 @@ export function NineBoxFiltros({
         placeholder="Buscar colaborador, cargo, departamento..."
         className="min-w-[220px] flex-1"
       />
+
       <Select value={departamento || TODOS} onValueChange={(v) => onDepartamento(v === TODOS ? '' : v)}>
         <SelectTrigger aria-label="Departamento" className="h-9 w-full rounded-lg sm:w-[180px]">
           <SelectValue placeholder="Departamento" />
@@ -93,6 +99,7 @@ export function NineBoxFiltros({
           ))}
         </SelectContent>
       </Select>
+
       <Select value={cargo || TODOS} onValueChange={(v) => onCargo(v === TODOS ? '' : v)}>
         <SelectTrigger aria-label="Cargo" className="h-9 w-full rounded-lg sm:w-[180px]">
           <SelectValue placeholder="Cargo" />
@@ -106,6 +113,7 @@ export function NineBoxFiltros({
           ))}
         </SelectContent>
       </Select>
+
       <Popover>
         <PopoverTrigger asChild>
           <Button
@@ -159,6 +167,7 @@ export function NineBoxFiltros({
           </button>
         </PopoverContent>
       </Popover>
+
       {temFiltroAtivo && (
         <Button
           type="button"
@@ -171,6 +180,7 @@ export function NineBoxFiltros({
           Limpar filtros
         </Button>
       )}
+
       <div className="ml-auto flex flex-wrap items-center gap-2">
         <Button
           type="button"

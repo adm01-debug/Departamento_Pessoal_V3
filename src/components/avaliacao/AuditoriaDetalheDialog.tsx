@@ -11,6 +11,7 @@ import { Check, Copy, Database, History, User } from 'lucide-react';
 import { toast } from 'sonner';
 import type { EventoDerivado } from './auditoriaComum';
 import { cn } from '@/lib/utils';
+
 /**
  * ============================================================================
  * AUDITORIA — DETALHES DO EVENTO.
@@ -27,6 +28,7 @@ import { cn } from '@/lib/utils';
  * não perder acessibilidade.
  * ============================================================================
  */
+
 /**
  * O bloco de JSON só existe quando há conteúdo real. A MESMA condição é usada
  * para contar quantos blocos a cascata do modal vai animar (ver `blocos`).
@@ -36,6 +38,7 @@ function temJson(valor: unknown): boolean {
   const texto = JSON.stringify(valor, null, 2);
   return Boolean(texto) && texto !== '{}' && texto !== 'null';
 }
+
 function BlocoJson({ titulo, valor }: { titulo: string; valor: unknown }) {
   if (!temJson(valor)) return null;
   const texto = JSON.stringify(valor, null, 2);
@@ -48,6 +51,7 @@ function BlocoJson({ titulo, valor }: { titulo: string; valor: unknown }) {
     </div>
   );
 }
+
 function Linha({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div className="flex items-baseline gap-2 text-[12px]">
@@ -56,6 +60,7 @@ function Linha({ rotulo, valor }: { rotulo: string; valor: string }) {
     </div>
   );
 }
+
 /**
  * "Copiar ID do registro" — ação herdada do menu de 3 pontos da linha (removido
  * da timeline). Vive junto do próprio ID para continuar acessível; o ícone vira
@@ -63,12 +68,14 @@ function Linha({ rotulo, valor }: { rotulo: string; valor: string }) {
  */
 function BotaoCopiarId({ id }: { id: string }) {
   const [copiado, setCopiado] = useState(false);
+
   const copiar = () => {
     void navigator.clipboard?.writeText(id);
     setCopiado(true);
     toast.success('ID do registro copiado');
     window.setTimeout(() => setCopiado(false), 1500);
   };
+
   return (
     <Button
       type="button"
@@ -76,17 +83,19 @@ function BotaoCopiarId({ id }: { id: string }) {
       size="icon"
       aria-label="Copiar ID do registro"
       onClick={copiar}
-      className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
+      className=" w-6 shrink-0 text-muted-foreground hover:text-foreground"
     >
       {copiado ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
     </Button>
   );
 }
+
 interface AuditoriaDetalheDialogProps {
   derivado: EventoDerivado | null;
   aberto: boolean;
   onOpenChange: (aberto: boolean) => void;
 }
+
 export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: AuditoriaDetalheDialogProps) {
   /**
    * O DADO só some quando não existe nenhum evento (primeira montagem). Quem
@@ -97,6 +106,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
    */
   if (!derivado) return null;
   const { evento, modulo, titulo, subtitulo, complemento, responsavel, rotuloAcao } = derivado;
+
   /**
    * Quantos blocos a cascata do modal anima (título + cada seção do corpo).
    * É esse número que define quando a caixa começa a encolher no fechamento —
@@ -113,6 +123,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
     1 + // registro
     (temAnteriores ? 1 : 0) +
     (temNovos ? 1 : 0);
+
   return (
     <CascadeDialogFrame
       open={aberto}
@@ -129,6 +140,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
           </DialogTitle>
         </DialogHeader>
       </motion.div>
+
       <div className="space-y-4">
         <motion.div variants={cascadeItemVariants} className="flex flex-wrap items-center gap-1.5">
           <Badge variant="outline" className={cn('h-5 rounded-md px-1.5 text-[10px] font-medium', modulo.tinta)}>
@@ -144,6 +156,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
             {format(evento.criadoEm, "dd 'de' MMMM 'de' yyyy 'às' HH:mm", { locale: ptBR })}
           </span>
         </motion.div>
+
         {subtitulo && (
           <motion.p variants={cascadeItemVariants} className="text-[12px] text-muted-foreground">
             {subtitulo}
@@ -154,6 +167,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
             {complemento}
           </motion.p>
         )}
+
         <motion.div
           variants={cascadeItemVariants}
           className="space-y-2 rounded-lg border border-border/40 bg-background/40 p-3"
@@ -166,6 +180,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
           {evento.ipAddress && <Linha rotulo="IP" valor={evento.ipAddress} />}
           {evento.userAgent && <Linha rotulo="Dispositivo" valor={evento.userAgent} />}
         </motion.div>
+
         <motion.div
           variants={cascadeItemVariants}
           className="space-y-2 rounded-lg border border-border/40 bg-background/40 p-3"
@@ -182,6 +197,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
           </div>
           <Linha rotulo="Campos" valor={evento.camposAlterados.length > 0 ? evento.camposAlterados.join(', ') : '—'} />
         </motion.div>
+
         {temAnteriores && (
           <motion.div variants={cascadeItemVariants}>
             <BlocoJson titulo="Dados anteriores" valor={evento.dadosAnteriores} />

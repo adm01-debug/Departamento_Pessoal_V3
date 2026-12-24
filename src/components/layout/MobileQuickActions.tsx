@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { usePermissions } from '@/hooks/usePermissions';
+
 interface QuickAction {
   label: string;
   icon: LucideIcon;
@@ -34,6 +35,7 @@ interface QuickAction {
    */
   permissao?: string;
 }
+
 const actions: QuickAction[] = [
   {
     label: 'Novo Colaborador',
@@ -103,6 +105,7 @@ const actions: QuickAction[] = [
   },
   { label: 'Organograma', icon: Network, gradient: 'from-primary to-info', path: '/organograma', desc: 'Estrutura' },
 ];
+
 export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const navigate = useNavigate();
   const { isAdmin, hasRole } = useAuth();
@@ -118,10 +121,12 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
     }
     return true;
   });
+
   const handleAction = (path: string) => {
     onOpenChange(false);
     navigate(path);
   };
+
   return (
     <AnimatePresence>
       {open && (
@@ -134,6 +139,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
             onClick={() => onOpenChange(false)}
             className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-md md:hidden"
           />
+
           {/* Sheet */}
           <motion.div
             initial={{ y: '100%' }}
@@ -144,6 +150,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
           >
             {/* Handle */}
             <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mb-8" />
+
             <div className="flex items-center justify-between mb-6 px-2">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-xl bg-primary/10">
@@ -164,6 +171,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                 <X className="h-5 w-5" />
               </Button>
             </div>
+
             <div className="grid grid-cols-2 gap-3 mb-4">
               {visibleActions.map((action, i) => (
                 <motion.button
@@ -186,9 +194,10 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                 </motion.button>
               ))}
             </div>
+
             <Button
               variant="outline"
-              className="w-full h-12 rounded-2xl border-dashed border-primary/30 text-primary hover:bg-primary/5 mt-2"
+              className="w-full  rounded-2xl border-dashed border-primary/30 text-primary hover:bg-primary/5 mt-2"
               onClick={() => onOpenChange(false)}
             >
               Fechar Painel

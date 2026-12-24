@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Plus } from 'lucide-react';
+
 const tiposExame = [
   { value: 'admissional', label: 'Admissional' },
   { value: 'periodico', label: 'Periódico' },
@@ -13,11 +14,13 @@ const tiposExame = [
   { value: 'mudanca_funcao', label: 'Mudança de Função' },
   { value: 'demissional', label: 'Demissional' },
 ];
+
 const resultados = [
   { value: 'apto', label: 'Apto' },
   { value: 'inapto', label: 'Inapto' },
   { value: 'apto_restricao', label: 'Apto com Restrição' },
 ];
+
 interface ExameFormDialogProps {
   colaboradores: Pick<Tables<'colaboradores'>, 'id' | 'nome_completo'>[];
   /** `onSaved` deve ser chamado só após salvar com sucesso: fecha e limpa o formulário. */
@@ -40,6 +43,7 @@ interface ExameFormDialogProps {
   onOpenChange?: (open: boolean) => void;
   title?: string;
 }
+
 const emptyForm = {
   colaborador_id: '',
   tipo: '',
@@ -49,6 +53,7 @@ const emptyForm = {
   crm: '',
   resultado: '',
 };
+
 export function ExameFormDialog({
   colaboradores,
   onSubmit,
@@ -63,6 +68,7 @@ export function ExameFormDialog({
   const controlled = openProp !== undefined;
   const open = controlled ? openProp : openState;
   const setOpen = (o: boolean) => (controlled ? onOpenChange?.(o) : setOpenState(o));
+
   // Modo edição: ao receber um novo registro, preenche o formulário com seus valores.
   const [prevInitial, setPrevInitial] = useState(initial);
   if (initial !== prevInitial) {
@@ -73,8 +79,10 @@ export function ExameFormDialog({
       setForm(base);
     }
   }
+
   // Validade anterior à data do exame viola o CHECK exames_validade_coerente no banco.
   const validadeInvalida = !!form.data_exame && !!form.data_validade && form.data_validade < form.data_exame;
+
   const handleSubmit = () => {
     // Fecha só quando o pai confirmar o sucesso; em erro o diálogo fica aberto com os dados digitados.
     onSubmit(form, () => {
@@ -82,6 +90,7 @@ export function ExameFormDialog({
       setOpen(false);
     });
   };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       {!controlled && (
@@ -112,6 +121,7 @@ export function ExameFormDialog({
               </SelectContent>
             </Select>
           </div>
+
           <div>
             <Label htmlFor="exame-tipo-de-exame">Tipo de Exame *</Label>
             <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
@@ -127,6 +137,7 @@ export function ExameFormDialog({
               </SelectContent>
             </Select>
           </div>
+
           <div className="grid grid-cols-2 gap-3">
             <div>
               <Label htmlFor="exame-data-do-exame">Data do Exame</Label>
@@ -150,6 +161,7 @@ export function ExameFormDialog({
           {validadeInvalida && (
             <p className="text-sm text-destructive">A validade não pode ser anterior à data do exame.</p>
           )}
+
           <div className="grid grid-cols-2 gap-3">
             <div>
               <Label htmlFor="exame-medico-responsavel">Médico Responsável</Label>
@@ -170,6 +182,7 @@ export function ExameFormDialog({
               />
             </div>
           </div>
+
           <div>
             <Label htmlFor="exame-resultado">Resultado</Label>
             <Select value={form.resultado} onValueChange={(v) => setForm((p) => ({ ...p, resultado: v }))}>
@@ -185,6 +198,7 @@ export function ExameFormDialog({
               </SelectContent>
             </Select>
           </div>
+
           <Button
             className="w-full rounded-xl"
             onClick={handleSubmit}

@@ -18,6 +18,7 @@ import {
 import { TreinamentosCascadeAlertDialog } from './TreinamentosCascadeAlertDialog';
 import { TreinamentosCascadeItem } from './TreinamentosCascadeDialog';
 import { cn } from '@/lib/utils';
+
 /**
  * Menu de ações do CARD do Catálogo.
  *
@@ -41,6 +42,7 @@ export function TreinamentoCursoAcoes({
 }) {
   const [confirmar, setConfirmar] = useState(false);
   const [menuAberto, setMenuAberto] = useState(false);
+
   return (
     <>
       <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
@@ -82,6 +84,7 @@ export function TreinamentoCursoAcoes({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
       <TreinamentosCascadeAlertDialog open={confirmar} onOpenChange={setConfirmar} blocks={2}>
         <TreinamentosCascadeItem>
           <AlertDialogHeader>

@@ -10,6 +10,7 @@ import { TreinamentoCategoriaBadge, TreinamentoStatusBadge } from './Treinamento
 import { corAvatarColaborador, iniciaisColaborador } from './TreinamentoParticipantes';
 import { chaveModalidade } from './treinamentosDerivacoes';
 import { formatarDataTurma, type Turma } from './turmasDerivacoes';
+
 /**
  * Visualização da TURMA.
  *
@@ -25,6 +26,7 @@ export interface TurmaDetalheDialogProps {
   /** Abre o formulário de edição desta turma. Ausente = diálogo só de leitura. */
   onEditar?: (turma: Turma) => void;
 }
+
 function LinhaDetalhe({ icone: Icone, rotulo, children }: { icone: LucideIcon; rotulo: string; children: ReactNode }) {
   return (
     <div className="min-w-0 rounded-lg border border-border/40 bg-background/40 px-2.5 py-2">
@@ -36,6 +38,7 @@ function LinhaDetalhe({ icone: Icone, rotulo, children }: { icone: LucideIcon; r
     </div>
   );
 }
+
 export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetalheDialogProps) {
   const [ultimaTurma, setUltimaTurma] = useState<Turma | null>(null);
   useEffect(() => {
@@ -44,8 +47,10 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
   }, [turma]);
   const exibida = turma ?? ultimaTurma;
   if (!exibida) return null;
+
   const local = exibida.local ?? (chaveModalidade(exibida.modalidade) === 'online' ? 'Online' : 'Não informado');
   const IconeModalidade = chaveModalidade(exibida.modalidade) === 'online' ? Monitor : MapPin;
+
   return (
     <TreinamentosCascadeDialog open={!!turma} onOpenChange={onOpenChange} blocks={4} className="max-w-[540px]">
       <TreinamentosCascadeItem>
@@ -60,6 +65,7 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
           </DialogDescription>
         </DialogHeader>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="flex items-center gap-2.5 rounded-xl border border-border/50 bg-muted/20 p-3">
           <Avatar className="h-10 w-10 border border-border/50">
@@ -86,6 +92,7 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
           </div>
         </div>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem className="mt-1">
         <dl className="grid grid-cols-2 gap-2">
           <LinhaDetalhe icone={CalendarDays} rotulo="Data de início">
@@ -108,6 +115,7 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
           </LinhaDetalhe>
         </dl>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem className="mt-1">
         <p className="rounded-lg border border-dashed border-border/50 bg-muted/10 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
           {exibida.ocupacao

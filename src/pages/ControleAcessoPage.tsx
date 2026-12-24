@@ -17,12 +17,14 @@ import { useEmpresas } from '@/hooks';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { toast } from 'sonner';
 import { Plus, MapPin, Fingerprint, LogIn, LogOut } from 'lucide-react';
+
 export default function ControleAcessoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ colaborador_id: '', tipo: 'entrada', metodo: 'manual', local: '', area: '' });
+
   const {
     data: registros = [],
     isLoading,
@@ -38,6 +40,7 @@ export default function ControleAcessoPage() {
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const registrar = useMutation({
     mutationFn: () => controleAcessoService.registrar({ ...form, empresa_id: empresaAtual?.id }),
     onSuccess: () => {
@@ -48,8 +51,10 @@ export default function ControleAcessoPage() {
     },
     onError: () => toast.error('Erro ao registrar'),
   });
+
   const entradas = registros.filter((r) => r.tipo === 'entrada').length;
   const saidas = registros.filter((r) => r.tipo === 'saida').length;
+
   return (
     <>
       <PageTitle title="Controle de Acesso" description="Gerenciamento de permissões e acessos" />
@@ -92,6 +97,7 @@ export default function ControleAcessoPage() {
             </CardContent>
           </Card>
         </div>
+
         <div className="flex justify-end mb-4">
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
@@ -183,6 +189,7 @@ export default function ControleAcessoPage() {
             </DialogContent>
           </Dialog>
         </div>
+
         {isLoading ? (
           <Spinner />
         ) : isError ? (

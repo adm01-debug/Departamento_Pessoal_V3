@@ -20,7 +20,9 @@ import { loggerService } from '@/services/loggerService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { FileUploadField } from './documentos/FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
+
 const BUCKET = 'documentos';
+
 export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string }) {
   const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const idCampo1 = useId();
@@ -28,6 +30,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
   const idCampo3 = useId();
   const idCampo5 = useId();
   const idCampo4 = useId();
+
   const { documentos, isLoading, criarDocumento, excluirDocumento } = useDocumentos(colaboradorId);
   const { empresaAtualId } = useEmpresas();
   const [open, setOpen] = useState(false);
@@ -40,6 +43,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
     observacoes: '',
     data_validade: '',
   });
+
   const TIPOS = [
     'Contrato de Trabalho',
     'Aditivo Contratual',
@@ -51,6 +55,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
     'Treinamento',
     'Outros',
   ];
+
   const handleSubmit = async () => {
     if (!form.nome) {
       toast.error('Nome do documento é obrigatório');
@@ -60,6 +65,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
       toast.error('Selecione uma empresa antes de enviar o arquivo.');
       return;
     }
+
     let enviado: Awaited<ReturnType<typeof uploadDocumentFile>> | null = null;
     try {
       if (file && empresaAtualId) {
@@ -72,6 +78,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
         });
         setUploading(false);
       }
+
       await criarDocumento.mutateAsync({
         ...form,
         data_validade: form.data_validade.trim() === '' ? null : form.data_validade,
@@ -104,6 +111,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
       toast.error(safeErrorMessage(e, 'Erro ao salvar documento.'));
     }
   };
+
   const handleAbrir = async (doc: { storage_path?: string | null; url?: string | null }) => {
     try {
       const url = await resolveDocumentUrl({ storage_path: doc.storage_path, url: doc.url }, BUCKET);
@@ -116,6 +124,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
       toast.error(safeErrorMessage(e, 'Não foi possível abrir o arquivo.'));
     }
   };
+
   const handleExcluir = async (doc: { id: string; storage_path?: string | null }) => {
     try {
       // Arquivo primeiro: Storage recusou, a linha fica — melhor documento
@@ -126,6 +135,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
       toast.error(safeErrorMessage(e, 'Erro ao excluir documento.'));
     }
   };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -207,6 +217,7 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
           </DialogContent>
         </Dialog>
       </div>
+
       <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
         <Table>
           <TableHeader>

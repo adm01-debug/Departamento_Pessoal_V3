@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { recrutamentoService } from '@/services/recrutamentoService';
 import { datetimeLocalToISO } from '@/utils/dateLocal';
 import { safeErrorMessage } from '@/utils/safeError';
+
 /**
  * REGISTRAR NO HISTÓRICO DO CANDIDATO — a escrita que faltava na tela.
  *
@@ -28,27 +29,35 @@ import { safeErrorMessage } from '@/utils/safeError';
  * aqui. `empresa_id` NÃO é enviado — o trigger `fill_recrutamento_child_empresa`
  * preenche a partir da candidatura.
  */
+
 type TipoEvento = 'entrevista' | 'teste' | 'anotacao';
+
 /** `recrutamento_entrevistas_tipo_check`. */
 const MODOS_ENTREVISTA = [
   { id: 'presencial', label: 'Presencial' },
   { id: 'remoto', label: 'Remoto' },
   { id: 'telefone', label: 'Telefone' },
 ] as const;
+
 type ModoEntrevista = (typeof MODOS_ENTREVISTA)[number]['id'];
+
 const ABAS: { id: TipoEvento; label: string; icone: typeof CalendarClock }[] = [
   { id: 'entrevista', label: 'Entrevista', icone: CalendarClock },
   { id: 'teste', label: 'Teste', icone: ClipboardList },
   { id: 'anotacao', label: 'Anotação', icone: MessageSquarePlus },
 ];
+
 interface RegistrarEventoHistoricoProps {
   candidaturaId: string;
 }
+
 export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHistoricoProps) {
   const { user } = useAuth();
   const qc = useQueryClient();
+
   const [aberto, setAberto] = useState(false);
   const [tipo, setTipo] = useState<TipoEvento>('entrevista');
+
   // Entrevista
   const [data, setData] = useState('');
   const [hora, setHora] = useState('');
@@ -60,6 +69,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
   // Anotação
   const [anotacao, setAnotacao] = useState('');
   const [privada, setPrivada] = useState(false);
+
   function limpar() {
     setData('');
     setHora('');
@@ -69,6 +79,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
     setAnotacao('');
     setPrivada(false);
   }
+
   const registrar = useMutation({
     mutationFn: async () => {
       if (tipo === 'entrevista') {
@@ -112,12 +123,14 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Falha ao registrar o evento no histórico.')),
   });
+
   const incompleto =
     tipo === 'entrevista'
       ? !data || !hora
       : tipo === 'teste'
         ? nomeTeste.trim().length === 0
         : anotacao.trim().length === 0;
+
   if (!aberto) {
     return (
       <div className="mb-3 flex justify-end">
@@ -134,6 +147,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
       </div>
     );
   }
+
   return (
     <form
       data-testid="registro-historico"
@@ -163,6 +177,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
           );
         })}
       </div>
+
       {tipo === 'entrevista' && (
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -202,6 +217,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
           </div>
         </div>
       )}
+
       {tipo === 'teste' && (
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -224,6 +240,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
           </div>
         </div>
       )}
+
       {tipo === 'anotacao' && (
         <div className="space-y-3">
           <div className="space-y-1.5">
@@ -244,6 +261,7 @@ export function RegistrarEventoHistorico({ candidaturaId }: RegistrarEventoHisto
           </div>
         </div>
       )}
+
       <div className="flex items-center justify-end gap-2">
         <Button
           type="button"

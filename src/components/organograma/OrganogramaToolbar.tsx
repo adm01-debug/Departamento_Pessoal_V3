@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { HEADER_REVEAL } from './organogramaHeaderReveal';
+
 interface OrganogramaToolbarProps {
   search: string;
   onSearchChange: (value: string) => void;
@@ -18,6 +19,7 @@ interface OrganogramaToolbarProps {
    */
   acoesDesabilitadas?: boolean;
 }
+
 /**
  * Destaque lime das duas ações do cabeçalho, no mesmo vocabulário dos botões de
  * destaque que já existem no projeto (fundo, borda, texto e halo saem TODOS do
@@ -31,22 +33,22 @@ interface OrganogramaToolbarProps {
  * garante que nenhum fallback do variant (ou de um estado que eu não previ)
  * volte a pintar o texto de claro em cima do lime.
  *
- * Tinta `text-primary-foreground` em todos os estados =
- * `hsl(240 20% 6%)` nos DOIS temas (light e dark), ou seja
- * near-black sobre o lime: contraste 15,6:1 no repouso e 17,3:1 no
- * lime claro do hover/active (medido por luminância relativa WCAG).
- * É o par do `variant="default"`/`premium`, e o ícone segue a mesma
- * tinta porque o lucide desenha com `stroke="currentColor"` — não
- * existe caso de ícone sumir sem o rótulo sumir junto.
- * Fundo `bg-primary` no repouso/foco, `bg-primary-glow` no hover e no
- * pressionado (lime um passo mais claro, texto continua near-black).
- * Borda `border-primary` no lugar do `border-input` cinza do
- * `variant="outline"` — mesma espessura, altura h-11 preservada.
- * Foco anel INTEIRO dentro do botão (`ring-inset` do design system) com
- * `ring-primary-foreground`: o `:focus-visible { ring-ring }` global
- * de src/index.css é lime e desapareceria por cima do lime.
- * Halo `shadow-glow` (`boxShadow.glow`), o mesmo brilho lime que
- * `variant="premium"`/`gradient-success` usam.
+ *   Tinta    `text-primary-foreground` em todos os estados =
+ *            `hsl(240 20% 6%)` nos DOIS temas (light e dark), ou seja
+ *            near-black sobre o lime: contraste 15,6:1 no repouso e 17,3:1 no
+ *            lime claro do hover/active (medido por luminância relativa WCAG).
+ *            É o par do `variant="default"`/`premium`, e o ícone segue a mesma
+ *            tinta porque o lucide desenha com `stroke="currentColor"` — não
+ *            existe caso de ícone sumir sem o rótulo sumir junto.
+ *   Fundo    `bg-primary` no repouso/foco, `bg-primary-glow` no hover e no
+ *            pressionado (lime um passo mais claro, texto continua near-black).
+ *   Borda    `border-primary` no lugar do `border-input` cinza do
+ *            `variant="outline"` — mesma espessura, altura h-11 preservada.
+ *   Foco     anel INTEIRO dentro do botão (`ring-inset` do design system) com
+ *            `ring-primary-foreground`: o `:focus-visible { ring-ring }` global
+ *            de src/index.css é lime e desapareceria por cima do lime.
+ *   Halo     `shadow-glow` (`boxShadow.glow`), o mesmo brilho lime que
+ *            `variant="premium"`/`gradient-success` usam.
  *
  * Como é só classe de cor (+ o `active:scale` padrão do `premium`), tamanho,
  * raio, espaçamento e ordem dos elementos do cabeçalho ficam como estavam.
@@ -82,6 +84,7 @@ const LIME_DESTAQUE = [
   'active:border-primary active:bg-primary-glow active:text-primary-foreground active:scale-[0.99]',
   'focus-visible:border-primary focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:ring-primary-foreground',
 ].join(' ');
+
 /**
  * Microanimação das duas ações: o mesmo "gesto de 2px" que o MetricCard já usa no
  * hover (`whileHover={{ y: -2 }}`), só que aqui o alvo é o ÍCONE do botão, não o
@@ -91,6 +94,7 @@ const LIME_DESTAQUE = [
  * `[0.25, 0.46, 0.45, 0.94]`): é resposta de gesto, não transição de tela.
  */
 const MICRO_ACAO = { duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] } as const;
+
 /**
  * Feedback de pressionar. Fica no WRAPPER (o `motion.div` que já carrega a
  * entrada), nunca no botão: assim o botão continua sem `style` inline e o
@@ -98,17 +102,18 @@ const MICRO_ACAO = { duration: 0.18, ease: [0.25, 0.46, 0.45, 0.94] } as const;
  * wrapper" acima.
  */
 const TAP_ACAO = { scale: 0.98, transition: MICRO_ACAO };
+
 /**
  * Variantes do ícone de uma ação, com as DUAS chaves que o ícone precisa ter:
  *
- * - `visible` — rótulo que o ícone já herda do wrapper (`animate="visible"` do
- * `cardVariants`). Não é entrada aqui, é REPOUSO: `y: 0` com o `MICRO_ACAO`,
- * que garante a VOLTA do hover como tween de 180ms. Sem esta chave, a Motion
- * animaria o `y` que o hover deixou para trás com a transição padrão dela —
- * uma mola, que passa do ponto antes de parar;
- * - `hover` — rótulo disparado pelo `whileHover="hover"` do wrapper. É
- * PROPAGAÇÃO de variante: o ícone não tem `whileHover` próprio, então o gesto
- * do botão inteiro vale para ele (o hover não fica preso aos 14px do ícone).
+ *   - `visible` — rótulo que o ícone já herda do wrapper (`animate="visible"` do
+ *     `cardVariants`). Não é entrada aqui, é REPOUSO: `y: 0` com o `MICRO_ACAO`,
+ *     que garante a VOLTA do hover como tween de 180ms. Sem esta chave, a Motion
+ *     animaria o `y` que o hover deixou para trás com a transição padrão dela —
+ *     uma mola, que passa do ponto antes de parar;
+ *   - `hover` — rótulo disparado pelo `whileHover="hover"` do wrapper. É
+ *     PROPAGAÇÃO de variante: o ícone não tem `whileHover` próprio, então o gesto
+ *     do botão inteiro vale para ele (o hover não fica preso aos 14px do ícone).
  *
  * O deslocamento aponta para onde a árvore vai: "Expandir tudo" desce (+2px),
  * "Recolher tudo" sobe (-2px). Só `y` — nada de cor, tamanho, opacidade ou
@@ -120,8 +125,10 @@ function variantesIconeAcao(deslocamentoEmPx: number): Variants {
     hover: { y: deslocamentoEmPx, transition: MICRO_ACAO },
   };
 }
+
 const ICONE_EXPANDIR = variantesIconeAcao(2);
 const ICONE_RECOLHER = variantesIconeAcao(-2);
+
 export function OrganogramaToolbar({
   search,
   onSearchChange,
@@ -155,6 +162,7 @@ export function OrganogramaToolbar({
           onChange={(e) => onSearchChange(e.target.value)}
         />
       </motion.div>
+
       <motion.div
         custom={HEADER_REVEAL.expandirTudo}
         variants={cardVariants}
@@ -178,6 +186,7 @@ export function OrganogramaToolbar({
           Expandir tudo
         </Button>
       </motion.div>
+
       <motion.div
         custom={HEADER_REVEAL.recolherTudo}
         variants={cardVariants}

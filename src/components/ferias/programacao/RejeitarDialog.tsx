@@ -3,12 +3,14 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+
 interface Props {
   open: boolean;
   onOpenChange: (v: boolean) => void;
   onConfirm: (motivo: string) => Promise<void> | void;
   isPending?: boolean;
 }
+
 export function RejeitarDialog({ open, onOpenChange, onConfirm, isPending }: Props) {
   const [motivo, setMotivo] = useState('');
   return (

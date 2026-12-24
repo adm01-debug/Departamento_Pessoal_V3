@@ -33,22 +33,27 @@ import {
   type EspelhoAssinado,
   type VerificacaoEspelho,
 } from '@/services/ponto/espelhosAssinadosService';
+
 const VARIANTE_SITUACAO = {
   assinado: 'success',
   revogado: 'destructive',
   pendente: 'secondary',
 } as const;
+
 const ROTULO_SITUACAO = {
   assinado: 'Assinado',
   revogado: 'Revogado',
   pendente: 'Sem hash',
 } as const;
+
 function dataHoraBr(iso: string | null): string {
   return iso ? new Date(iso).toLocaleString('pt-BR') : '—';
 }
+
 interface Props {
   empresaId: string;
 }
+
 /**
  * ESPELHOS DE PONTO ASSINADOS DIGITALMENTE.
  *
@@ -69,6 +74,7 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
   const [revogando, setRevogando] = useState<EspelhoAssinado | null>(null);
   const [motivo, setMotivo] = useState('');
   const [salvandoRevogacao, setSalvandoRevogacao] = useState(false);
+
   const espelhos = useQuery({
     queryKey: ['ponto-espelhos-assinados', empresaId],
     queryFn: () => listarEspelhosAssinados(empresaId),
@@ -77,26 +83,31 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
     queryKey: ['ponto-espelhos-colaboradores', empresaId],
     queryFn: () => listarColaboradoresAtivos(empresaId),
   });
+
   const ids = useMemo(() => (espelhos.data ?? []).map((e) => e.id), [espelhos.data]);
   const revogacoes = useQuery({
     queryKey: ['ponto-espelhos-revogacoes', ids],
     enabled: ids.length > 0,
     queryFn: () => listarRevogacoes(ids),
   });
+
   const motivoPorEspelho = useMemo(() => {
     const m = new Map<string, string>();
     for (const r of revogacoes.data ?? []) if (!m.has(r.espelho_id)) m.set(r.espelho_id, r.motivo);
     return m;
   }, [revogacoes.data]);
+
   const nomePorColaborador = useMemo(
     () => new Map((colaboradores.data ?? []).map((c) => [c.id, c.nome_completo])),
     [colaboradores.data]
   );
   const nomeColaborador = (id: string | null) => (id ? (nomePorColaborador.get(id) ?? `${id.slice(0, 8)}…`) : '—');
+
   const recarregar = () => {
     void espelhos.refetch();
     void revogacoes.refetch();
   };
+
   const verificar = async (espelhoId: string) => {
     setVerificando(espelhoId);
     try {
@@ -113,6 +124,7 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
       setVerificando(null);
     }
   };
+
   const confirmarRevogacao = async () => {
     if (!revogando) return;
     setSalvandoRevogacao(true);
@@ -129,7 +141,9 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
       setSalvandoRevogacao(false);
     }
   };
+
   const colaboradorSelecionado = (colaboradores.data ?? []).find((c) => c.id === colaboradorId);
+
   return (
     <Card className="rounded-2xl border border-border/30">
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
@@ -170,6 +184,7 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
           </Button>
         </div>
       </CardHeader>
+
       <CardContent>
         {espelhos.isError ? (
           <EstadoErroConsulta
@@ -292,6 +307,7 @@ export function EspelhosAssinadosPanel({ empresaId }: Props) {
           </Table>
         )}
       </CardContent>
+
       <Dialog open={!!revogando} onOpenChange={(aberto) => !aberto && setRevogando(null)}>
         <DialogContent>
           <DialogHeader>

@@ -11,17 +11,21 @@ import type { FolhaItemDetalhes } from '@/services/folhaPagamentoService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
+
 type ItemContabil = Tables<'folha_itens'> & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo' | 'departamento' | 'centro_custo' | 'cpf'> | null;
 };
+
 interface RelatorioContabilDialogProps {
   folhaId: string;
 }
+
 export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProps) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
+
   const handleExport = async () => {
     // O CSV usa CPF como chave de conciliação no ERP — mascarado não serve.
     if (!pii.canViewPii) {
@@ -35,26 +39,31 @@ export function RelatorioContabilDialog({ folhaId }: RelatorioContabilDialogProp
         .from('folha_itens')
         .select(
           `
-*,
-colaborador:colaboradores(nome_completo, departamento, centro_custo, cpf)
-`
+          *,
+          colaborador:colaboradores(nome_completo, departamento, centro_custo, cpf)
+        `
         )
         .eq('folha_id', folhaId);
+
       if (hError) throw hError;
       const itensTyped = itens as ItemContabil[] | null;
       if (!itensTyped || itensTyped.length === 0) throw new Error('Nenhum dado encontrado para esta folha.');
+
       // Header para Reconciliação Contábil Analítica (Padrão SPED/ERP)
       void registrarAcessoPII('folha_itens', 'export', {
         empresaId: empresaAtual?.id,
         registroCount: itensTyped.length,
       });
+
       const csvLines = ['Data;Conta Contabil;Centro de Custo;Debito;Credito;Descricao;Colaborador;CPF'];
       const dataHoje = new Date().toLocaleDateString('pt-BR');
+
       itensTyped.forEach((item) => {
         const colab = item.colaborador;
         const detalhes = item.detalhes as FolhaItemDetalhes | null;
         const eventos = detalhes?.detalheEventos || [];
         const cc = colab?.centro_custo || 'GERAL';
+
         eventos.forEach((ev) => {
           const isProvento = ev.tipo === 'provento';
           // Lançamento de Provento (D: Despesa Salarial, C: Salários a Pagar)
@@ -75,6 +84,7 @@ colaborador:colaboradores(nome_completo, departamento, centro_custo, cpf)
             );
           }
         });
+
         // Provisão de FGTS (Encargo Patronal)
         const fgts = Number(item.fgts_mes);
         if (fgts > 0) {
@@ -86,6 +96,7 @@ colaborador:colaboradores(nome_completo, departamento, centro_custo, cpf)
           );
         }
       });
+
       const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -95,6 +106,7 @@ colaborador:colaboradores(nome_completo, departamento, centro_custo, cpf)
       a.click();
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
+
       toast.success('Relatório analítico para reconciliação contábil gerado!');
       setOpen(false);
     } catch (err) {
@@ -103,6 +115,7 @@ colaborador:colaboradores(nome_completo, departamento, centro_custo, cpf)
       setLoading(false);
     }
   };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -135,7 +148,7 @@ colaborador:colaboradores(nome_completo, departamento, centro_custo, cpf)
               <p>• Encargos Patronais (FGTS/INSS)</p>
             </CardContent>
           </Card>
-          <Button onClick={handleExport} className="w-full rounded-xl gap-2 h-11 sm:h-9" disabled={loading}>
+          <Button onClick={handleExport} className="w-full rounded-xl gap-2 h-9" disabled={loading}>
             {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
             Gerar Lançamentos Contábeis
           </Button>

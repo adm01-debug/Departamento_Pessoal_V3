@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { X, ChevronRight, ChevronLeft, Sparkles, CheckCircle2 } from 'lucide-react';
+
 interface TourStep {
   title: string;
   description: string;
@@ -11,6 +12,7 @@ interface TourStep {
   position?: 'top' | 'bottom' | 'left' | 'right';
   emoji: string;
 }
+
 const tourSteps: TourStep[] = [
   {
     title: 'Sidebar de Navegação',
@@ -43,11 +45,14 @@ const tourSteps: TourStep[] = [
     emoji: '🎨',
   },
 ];
+
 const STORAGE_KEY = 'dp-tour-completed';
+
 export const GuidedTour = memo(function GuidedTour() {
   const [active, setActive] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
   const [completed, setCompleted] = useState(false);
+
   useEffect(() => {
     const done = localStorage.getItem(STORAGE_KEY);
     if (!done) {
@@ -56,10 +61,12 @@ export const GuidedTour = memo(function GuidedTour() {
       return () => clearTimeout(timer);
     }
   }, []);
+
   const close = useCallback(() => {
     setActive(false);
     localStorage.setItem(STORAGE_KEY, 'true');
   }, []);
+
   const next = useCallback(() => {
     if (currentStep < tourSteps.length - 1) {
       setCurrentStep((prev) => prev + 1);
@@ -70,10 +77,13 @@ export const GuidedTour = memo(function GuidedTour() {
       }, 2000);
     }
   }, [currentStep, close]);
+
   const prev = useCallback(() => {
     if (currentStep > 0) setCurrentStep((prev) => prev - 1);
   }, [currentStep]);
+
   const step = tourSteps[currentStep];
+
   return (
     <AnimatePresence>
       {active && (
@@ -86,6 +96,7 @@ export const GuidedTour = memo(function GuidedTour() {
             className="fixed inset-0 bg-background/60 backdrop-blur-xs z-[200]"
             onClick={close}
           />
+
           {/* Tour Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -124,6 +135,7 @@ export const GuidedTour = memo(function GuidedTour() {
                     <X className="h-3.5 w-3.5" />
                   </Button>
                 </div>
+
                 {/* Progress bar */}
                 <div className="h-1 bg-muted/50">
                   <motion.div
@@ -133,6 +145,7 @@ export const GuidedTour = memo(function GuidedTour() {
                     transition={{ duration: BARRA_PROGRESSO_DURACAO_S }}
                   />
                 </div>
+
                 {/* Content */}
                 <div className="p-6">
                   <AnimatePresence mode="wait">
@@ -157,6 +170,7 @@ export const GuidedTour = memo(function GuidedTour() {
                     </motion.div>
                   </AnimatePresence>
                 </div>
+
                 {/* Navigation */}
                 <div className="flex items-center justify-between px-5 py-3 border-t border-border/30 bg-muted/20">
                   <Button
@@ -169,6 +183,7 @@ export const GuidedTour = memo(function GuidedTour() {
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Anterior
                   </Button>
+
                   {/* Dots */}
                   <div className="flex gap-1.5">
                     {tourSteps.map((_, i) => (
@@ -186,6 +201,7 @@ export const GuidedTour = memo(function GuidedTour() {
                       />
                     ))}
                   </div>
+
                   <Button
                     size="sm"
                     onClick={next}
@@ -203,6 +219,7 @@ export const GuidedTour = memo(function GuidedTour() {
     </AnimatePresence>
   );
 });
+
 /* Hook to restart tour */
 // eslint-disable-next-line react-refresh/only-export-components
 export function useGuidedTour() {

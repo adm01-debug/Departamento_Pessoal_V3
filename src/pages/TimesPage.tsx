@@ -29,6 +29,7 @@ export default function TimesPage() {
   // Aviso ao grupo de trabalho do time: sai sempre pelo Zapp Web V2.
   const [grupoTime, setGrupoTime] = useState<LooseRow<'times'> | null>(null);
   const [grupoTexto, setGrupoTexto] = useState('');
+
   const { data: times = [], isLoading } = useQuery({
     queryKey: ['times', empresaAtual?.id],
     queryFn: async () => {
@@ -40,6 +41,7 @@ export default function TimesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const handleSubmit = useMutation({
     mutationFn: async (d: { nome: string; descricao: string; grupo_key: string }) => {
       if (editingItem) {
@@ -65,6 +67,7 @@ export default function TimesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar equipe.')),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase
@@ -79,6 +82,7 @@ export default function TimesPage() {
       toast.success('Time excluído!');
     },
   });
+
   const avisarGrupo = useMutation({
     mutationFn: async (d: { timeId: string; texto: string }) =>
       whatsappService.sendTeamMessage({ empresaId: empresaAtual?.id ?? '', timeId: d.timeId, message: d.texto }),
@@ -89,12 +93,14 @@ export default function TimesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Não foi possível enviar ao grupo do time.')),
   });
+
   if (isLoading)
     return (
       <PageLayout title="Times">
         <Spinner />
       </PageLayout>
     );
+
   return (
     <>
       <PageTitle title="Times" description="Gestão de equipes" />
@@ -233,6 +239,7 @@ export default function TimesPage() {
             </Table>
           </CardContent>
         </Card>
+
         <Dialog open={!!grupoTime} onOpenChange={(val) => !val && setGrupoTime(null)}>
           <DialogContent>
             <DialogHeader>

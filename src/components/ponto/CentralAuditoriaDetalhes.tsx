@@ -6,17 +6,17 @@
  * quem investiga precisa comparar o evento com os vizinhos enquanto lê o json.
  *
  * O QUE ELE MOSTRA (e de onde vem)
- * · identificação selo da operação, título legível e data/hora do registro;
- * · metadados Responsável (e-mail), Entidade (tabela) e Identificador
- * (id do registro) — cada linha com ícone, rótulo e valor;
- * · resumo `resumoDaOperacao` (texto derivado, sem json);
- * · dados o json de `dados_novos`/`dados_anteriores` com fonte
- * monoespaçada, rolagem interna e botão de copiar;
- * · integridade o parecer de `evidenciaDoEvento` — "Verificada" só quando o
- * SHA-256 foi realmente recalculado e confere (ver o
- * comentário de `centralAuditoria.ts`). É esse parecer que
- * escolhe o tom do cartão: verde apenas no veredito
- * confirmado, vermelho nos demais (ver `TOM_VERIFICADO`).
+ *  · identificação   selo da operação, título legível e data/hora do registro;
+ *  · metadados       Responsável (e-mail), Entidade (tabela) e Identificador
+ *                    (id do registro) — cada linha com ícone, rótulo e valor;
+ *  · resumo          `resumoDaOperacao` (texto derivado, sem json);
+ *  · dados           o json de `dados_novos`/`dados_anteriores` com fonte
+ *                    monoespaçada, rolagem interna e botão de copiar;
+ *  · integridade     o parecer de `evidenciaDoEvento` — "Verificada" só quando o
+ *                    SHA-256 foi realmente recalculado e confere (ver o
+ *                    comentário de `centralAuditoria.ts`). É esse parecer que
+ *                    escolhe o tom do cartão: verde apenas no veredito
+ *                    confirmado, vermelho nos demais (ver `TOM_VERIFICADO`).
  *
  * SEM EVENTO SELECIONADO o painel mostra o estado de espera com a instrução de
  * clicar em um registro; ele nunca fica em branco.
@@ -54,6 +54,7 @@ import {
   type EventoAuditoria,
   type OperacaoAuditoria,
 } from './centralAuditoria';
+
 interface CentralAuditoriaDetalhesProps {
   /** Evento aberto; `null` mostra o estado de espera. */
   evento: EventoAuditoria | null;
@@ -61,6 +62,7 @@ interface CentralAuditoriaDetalhesProps {
   evidencia?: EvidenciaAuditoria;
   onFechar: () => void;
 }
+
 /**
  * Parecer exibido enquanto a página ainda não calculou o hash do evento: nunca
  * "Verificada" sem criptografia — a tela cai em "sem comprovação".
@@ -73,6 +75,7 @@ const EVIDENCIA_SEM_CALCULO: EvidenciaAuditoria = {
   hashRegistrado: null,
   hashCalculado: null,
 };
+
 /** Selo da operação no cabeçalho do painel. */
 const SELO_OPERACAO: Record<OperacaoAuditoria, 'success' | 'info' | 'destructive' | 'outline'> = {
   INSERT: 'success',
@@ -80,6 +83,7 @@ const SELO_OPERACAO: Record<OperacaoAuditoria, 'success' | 'info' | 'destructive
   DELETE: 'destructive',
   OUTRA: 'outline',
 };
+
 /**
  * ============================================================================
  * INTEGRIDADE DA EVIDÊNCIA — DUAS LEITURAS VISUAIS, QUATRO PARECERES
@@ -87,13 +91,13 @@ const SELO_OPERACAO: Record<OperacaoAuditoria, 'success' | 'info' | 'destructive
  * A cor é consequência do PARECER de `evidenciaDoEvento`, nunca da simples
  * existência de um hash no json (hash de receita desconhecida não prova nada):
  *
- * VERDE (verificada) ....... o SHA-256 do registro foi recalculado no cliente
- * e confere com o digest gravado. É o único estado
- * que pode afirmar integridade confirmada.
- * VERMELHO (os demais) ..... `divergente` (recalculado ≠ gravado), `revisao`
- * (exclusão sem digest para conferir) e
- * `sem_comprovacao` (hash ausente ou de receita
- * desconhecida).
+ *   VERDE (verificada) ....... o SHA-256 do registro foi recalculado no cliente
+ *                              e confere com o digest gravado. É o único estado
+ *                              que pode afirmar integridade confirmada.
+ *   VERMELHO (os demais) ..... `divergente` (recalculado ≠ gravado), `revisao`
+ *                              (exclusão sem digest para conferir) e
+ *                              `sem_comprovacao` (hash ausente ou de receita
+ *                              desconhecida).
  *
  * O vermelho é ATENÇÃO, não acusação: a diferença entre os três casos vive nas
  * palavras (`rotulo` e `descricao` do parecer), não na cor — pintar três
@@ -106,6 +110,7 @@ const SELO_OPERACAO: Record<OperacaoAuditoria, 'success' | 'info' | 'destructive
  * (mesmo critério de `vermelhoVibrante.ts`).
  * ============================================================================
  */
+
 /** Tinta e superfícies de um estado do cartão. */
 interface TomEvidencia {
   /** Contorno e fundo do cartão. */
@@ -121,6 +126,7 @@ interface TomEvidencia {
   /** Ícone do estado. */
   icone: LucideIcon;
 }
+
 /** Evidência confirmada: fundo verde-escuro, contorno e glifo verdes. */
 const TOM_VERIFICADO: TomEvidencia = {
   caixa: 'border-[#146C4B] bg-[#0C2922]',
@@ -130,6 +136,7 @@ const TOM_VERIFICADO: TomEvidencia = {
   digest: 'text-[#7CC5A7]',
   icone: ShieldCheck,
 };
+
 /** Evidência ausente, pendente ou inválida: fundo vermelho-escuro. */
 const TOM_NAO_VERIFICADO: TomEvidencia = {
   caixa: 'border-[#87313A] bg-[#30191E]',
@@ -139,6 +146,7 @@ const TOM_NAO_VERIFICADO: TomEvidencia = {
   digest: 'text-[#D08F96]',
   icone: ShieldAlert,
 };
+
 /** Cartão de integridade: qual tom cada um dos quatro pareceres veste. */
 const CARTAO_EVIDENCIA: Record<EstadoEvidencia, TomEvidencia> = {
   verificada: TOM_VERIFICADO,
@@ -146,16 +154,20 @@ const CARTAO_EVIDENCIA: Record<EstadoEvidencia, TomEvidencia> = {
   revisao: TOM_NAO_VERIFICADO,
   sem_comprovacao: TOM_NAO_VERIFICADO,
 };
+
 /** Título de seção do painel — a mesma régua em todos os blocos. */
 const TITULO_SECAO = 'flex items-center gap-1 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase';
+
 export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: CentralAuditoriaDetalhesProps) {
   /** Feedback do "copiar" — zera sozinho depois de 2 s. */
   const [copiado, setCopiado] = useState(false);
+
   useEffect(() => {
     if (!copiado) return;
     const timer = window.setTimeout(() => setCopiado(false), 2000);
     return () => window.clearTimeout(timer);
   }, [copiado]);
+
   if (!evento) {
     return (
       <Card className="flex h-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 bg-card/60 px-4 py-10 text-center">
@@ -169,11 +181,13 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
       </Card>
     );
   }
+
   const parecer = evidencia ?? EVIDENCIA_SEM_CALCULO;
   const cartao = CARTAO_EVIDENCIA[parecer.estado];
   const IconeEvidencia = cartao.icone;
   const json = jsonDoEvento(evento);
   const { data, hora } = dataHoraDoEvento(evento.criadoEm);
+
   const copiar = async () => {
     try {
       await navigator.clipboard.writeText(json);
@@ -183,6 +197,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
       toast.error('O navegador bloqueou a cópia. Selecione o texto manualmente.');
     }
   };
+
   return (
     <Card className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border/60">
       <div className="flex items-center gap-2 border-b border-border/50 px-3.5 py-2.5">
@@ -191,13 +206,14 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
         <Button
           variant="ghost"
           size="icon"
-          className="ml-auto w-6 shrink-0 text-muted-foreground hover:text-foreground"
+          className="ml-auto  w-6 shrink-0 text-muted-foreground hover:text-foreground"
           onClick={onFechar}
           aria-label="Fechar detalhes do evento"
         >
           <X className="h-3.5 w-3.5" />
         </Button>
       </div>
+
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3.5 py-3">
         {/* Identificação do evento */}
         <div className="min-w-0">
@@ -212,12 +228,14 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
             {data} · {hora}
           </p>
         </div>
+
         {/* Metadados — cada linha com ícone, rótulo e valor alinhado */}
         <dl className="divide-y divide-border/40">
           <LinhaMetadado icone={UserRound} rotulo="Responsável" valor={responsavelDoEvento(evento)} />
           <LinhaMetadado icone={Table2} rotulo="Entidade" valor={evento.tabela} />
           <LinhaMetadado icone={Fingerprint} rotulo="Identificador" valor={evento.registroId ?? '—'} mono />
         </dl>
+
         {/* Resumo da operação */}
         <section>
           <h4 className={cn(TITULO_SECAO, 'mb-1')}>
@@ -226,6 +244,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
           </h4>
           <p className="text-[11px] leading-relaxed text-foreground/90">{resumoDaOperacao(evento)}</p>
         </section>
+
         {/* Dados técnicos */}
         <section>
           <div className="mb-1 flex items-center justify-between gap-2">
@@ -248,6 +267,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
           </pre>
         </section>
       </div>
+
       {/* Integridade da evidência — sempre no pé do painel */}
       <div className="border-t border-border/50 px-3.5 py-2.5">
         <div className={cn('flex items-start gap-2 rounded-lg border px-2.5 py-2.5', cartao.caixa)}>
@@ -277,6 +297,7 @@ export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: Centra
     </Card>
   );
 }
+
 interface LinhaMetadadoProps {
   icone: LucideIcon;
   rotulo: string;
@@ -284,6 +305,7 @@ interface LinhaMetadadoProps {
   /** Identificador técnico (fonte monoespaçada, em pílula). */
   mono?: boolean;
 }
+
 /** Uma linha de metadado: ícone · rótulo · valor alinhado à direita. */
 function LinhaMetadado({ icone: Icone, rotulo, valor, mono = false }: LinhaMetadadoProps) {
   return (

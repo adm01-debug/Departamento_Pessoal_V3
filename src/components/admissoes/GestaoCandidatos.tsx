@@ -4,13 +4,13 @@
  *
  * RECONSTRUÇÃO COMPLETA da área (antes: grade de cards grandes). A tela agora
  * segue a referência de painel operacional, em quatro faixas:
- * 1. KPIs compactos (4 `MetricCard` — MESMO card do Dashboard de Admissões);
- * 2. barra de filtros horizontal (busca em destaque + selects compactos +
- * "Mais filtros" + "Limpar filtros");
- * 3. faixa de etapas em pills (filtro rápido, contador em badge);
- * 4. container principal da listagem com cabeçalho interno (título, contador,
- * alternância Tabela/Cards e ordenação), a TABELA (padrão) ou a grade de
- * cards densos e o rodapé de paginação.
+ *   1. KPIs compactos (4 `MetricCard` — MESMO card do Dashboard de Admissões);
+ *   2. barra de filtros horizontal (busca em destaque + selects compactos +
+ *      "Mais filtros" + "Limpar filtros");
+ *   3. faixa de etapas em pills (filtro rápido, contador em badge);
+ *   4. container principal da listagem com cabeçalho interno (título, contador,
+ *      alternância Tabela/Cards e ordenação), a TABELA (padrão) ou a grade de
+ *      cards densos e o rodapé de paginação.
  *
  * REGRA DE IDENTIDADE: só permanecem fiéis ao sistema as CORES (tokens de
  * `src/index.css`), os ÍCONES (`lucide-react`) e a TIPOGRAFIA (`font-display` /
@@ -87,7 +87,9 @@ import {
   progressoValor,
   type AdmissaoLike,
 } from './admissoesDerivacoes';
+
 /* ─── Constantes de apresentação ─────────────────────────────────────────── */
+
 /**
  * Etapas na ordem do fluxo, com os rótulos que o RH usa nesta tela (os mesmos
  * da referência: "Aguardando Exame" / "Contrato Gerado" em vez de "Exame" /
@@ -105,17 +107,21 @@ const ETAPA_PILULAS: readonly { value: string; label: string }[] = [
   { value: 'concluida', label: 'Concluída' },
   { value: 'cancelada', label: 'Cancelada' },
 ];
+
 const ETAPA_LABELS: Record<string, string> = Object.fromEntries(
   ETAPA_PILULAS.filter((p) => p.value !== 'todos').map((p) => [p.value, p.label])
 );
+
 /** Ordem usada pela ordenação "Etapa" (índice do rótulo na faixa de pills). */
 const ETAPA_ORDEM: Record<string, number> = Object.fromEntries(ETAPA_PILULAS.map((p, i) => [p.value, i]));
+
 const STATUS_LABELS: Record<string, string> = {
   rascunho: 'Rascunho',
   em_andamento: 'Em andamento',
   concluido: 'Concluído',
   cancelado: 'Cancelado',
 };
+
 const PERIODOS: readonly { value: string; label: string }[] = [
   { value: 'todos', label: 'Todo o período' },
   { value: '30', label: 'Últimos 30 dias' },
@@ -123,6 +129,7 @@ const PERIODOS: readonly { value: string; label: string }[] = [
   { value: '180', label: 'Últimos 6 meses' },
   { value: '365', label: 'Último ano' },
 ];
+
 const ORDENACOES: readonly { value: string; label: string }[] = [
   { value: 'recentes', label: 'Mais recentes' },
   { value: 'antigos', label: 'Mais antigos' },
@@ -131,8 +138,10 @@ const ORDENACOES: readonly { value: string; label: string }[] = [
   { value: 'etapa', label: 'Etapa' },
   { value: 'responsavel', label: 'Responsável' },
 ];
+
 /** Idade máxima da cascata de entrada (mesma trava do restante do módulo). */
 const MAX_STAGGER = 5;
+
 /**
  * Tom do KPI → degradê do `MetricCard` (a prop `gradient` é obrigatória e é o
  * que pinta ícone, borda superior e fundo do card).
@@ -143,6 +152,7 @@ const TONE_GRADIENT: Record<'primary' | 'info' | 'success' | 'destructive', stri
   success: 'from-success to-success/70',
   destructive: 'from-destructive to-destructive/70',
 };
+
 /* ─── Orquestração da ENTRADA em ONDAS (overlap suave) ──────────────────────
  * A animação VISUAL de cada peça continua sendo a MESMA `cardVariants` dos KPI
  * Cards do Dashboard Executivo (opacity 0→1, y 20→0, 0.4s, `[0.25, 0.46, 0.45,
@@ -154,10 +164,10 @@ const TONE_GRADIENT: Record<'primary' | 'info' | 'success' | 'destructive', stri
  * Nada de `PRÓXIMA_ETAPA = ETAPA_ANTERIOR_FIM`; offsets absolutos, fáceis de
  * afinar no olho:
  *
- * FILTROS início 0,05s · stagger 28ms
- * CHIPS início 0,18s · stagger 22ms
- * CARD início 0,38s
- * LINHAS início 0,52s · stagger 40ms (valores em `ui/table-row-reveal.ts`)
+ *   FILTROS   início 0,05s · stagger 28ms
+ *   CHIPS     início 0,18s · stagger 22ms
+ *   CARD      início 0,38s
+ *   LINHAS    início 0,52s · stagger 40ms (valores em `ui/table-row-reveal.ts`)
  *
  * Os KPIs (acima) rodam a própria animação, intactos, em paralelo.
  * `cardVariants` calcula `delay = custom × 0.08s`; `slot()` converte o atraso em
@@ -167,19 +177,25 @@ const PASSO_FILTROS = 0.028;
 const INICIO_CHIPS = 0.18;
 const PASSO_CHIPS = 0.022;
 const INICIO_CARD = 0.38;
+
 const PASSO_CARD_VARIANTS = 0.08; // == passo de delay da `cardVariants`
 const slot = (segundos: number) => segundos / PASSO_CARD_VARIANTS;
+
 /** `custom` da `cardVariants` para o item `i` da onda de FILTROS. */
 const slotFiltro = (i: number) => slot(INICIO_FILTROS + i * PASSO_FILTROS);
 /** `custom` da `cardVariants` para o chip `j` da onda de CHIPS. */
 const slotChip = (j: number) => slot(INICIO_CHIPS + j * PASSO_CHIPS);
+
 /* A cascata de ENTRADA das linhas da tabela (variant + timings) vem de
  * `ui/table-row-reveal.ts` — FONTE ÚNICA compartilhada com a Auditoria Global,
  * para que as duas listas nunca divirjam. */
+
 /** `Card` animável pela MESMA `cardVariants` dos KPIs — `motion.create(Card)`,
- * exatamente o caminho do `DashboardExecutivoPage`. */
+ *  exatamente o caminho do `DashboardExecutivoPage`. */
 const MotionCard = motion.create(Card);
+
 export type GestaoVisualizacao = 'tabela' | 'cards';
+
 /**
  * Quantidade por página POR MODO. A Tabela mantém o de sempre (10/20/50); os
  * Cards usam múltiplos de 3 — a grade entrega 3 cards por linha no desktop, e
@@ -189,11 +205,13 @@ const POR_PAGINA_POR_MODO: Record<GestaoVisualizacao, readonly number[]> = {
   tabela: [10, 20, 50],
   cards: [12, 24, 36],
 };
+
 /** Itens por página padrão de cada modo (o 1º da respectiva lista). */
 const PADRAO_POR_MODO: Record<GestaoVisualizacao, number> = {
   tabela: 10,
   cards: 12,
 };
+
 /** Props do componente: dados + os três handlers que a página já possuía. */
 export interface GestaoCandidatosProps {
   /** Linhas de `admissoes` como vêm do banco (`metadata` é `Json`). */
@@ -205,6 +223,7 @@ export interface GestaoCandidatosProps {
   onEnviarWhatsApp: (admissao: Tables<'admissoes'>) => void | Promise<void>;
   onOpenDetalhes: (admissao: Tables<'admissoes'>) => void;
 }
+
 /** Ações repassadas às linhas da tabela e aos cards. */
 type AcoesProps = Pick<
   GestaoCandidatosProps,
@@ -212,6 +231,7 @@ type AcoesProps = Pick<
 > & {
   admissao: AdmissaoLike;
 };
+
 /**
  * Ponte entre as DUAS leituras do MESMO registro: a tela o lê na forma frouxa
  * (`AdmissaoLike`, ver `lista`) e as ações da página esperam a linha de
@@ -221,23 +241,28 @@ type AcoesProps = Pick<
 function linhaDoBanco(admissao: AdmissaoLike): Tables<'admissoes'> {
   return admissao as unknown as Tables<'admissoes'>;
 }
+
 /* ─── Helpers puros de filtro/derivação de tela ──────────────────────────── */
+
 /** Responsável do processo (vem do metadata; sem valor cai no rótulo padrão). */
 function responsavelDe(a: AdmissaoLike): string {
   return (a.metadata?.responsavel ?? '').trim() || 'Não atribuído';
 }
+
 /** Salário proposto (a coluna pode não existir em toda base). */
 function salarioDe(a: AdmissaoLike): number {
   const valor = (a as { salario_proposto?: number | string | null }).salario_proposto;
   const numero = typeof valor === 'string' ? Number(valor) : valor;
   return typeof numero === 'number' && Number.isFinite(numero) ? numero : 0;
 }
+
 /** Valores únicos e ordenados (alimenta os selects de filtro). */
 function valoresUnicos(valores: (string | null | undefined)[]): string[] {
   return Array.from(new Set(valores.map((v) => (v ?? '').trim()).filter(Boolean))).sort((a, b) =>
     a.localeCompare(b, 'pt-BR')
   );
 }
+
 /**
  * Variação percentual dos últimos 30 dias contra os 30 anteriores (`created_at`).
  * `referencia` entra por parâmetro (e não `Date.now()` aqui dentro) para a
@@ -260,7 +285,9 @@ function variacaoRecente(lista: AdmissaoLike[], referencia: number): { value: nu
   if (anterior === 0) return undefined;
   return { value: Math.round(((atual - anterior) / anterior) * 100), label: 'vs. período anterior' };
 }
+
 /* ─── Peças de célula (reaproveitadas pela tabela e pelo modo cards) ──────── */
+
 function CandidatoAvatar({ nome, className }: { nome?: string | null; className?: string }) {
   return (
     <Avatar className={cn('h-8 w-8 border border-border/40', className)}>
@@ -268,6 +295,7 @@ function CandidatoAvatar({ nome, className }: { nome?: string | null; className?
     </Avatar>
   );
 }
+
 /**
  * Selo de etapa — MESMO mapa de cores de `admissoesComum.ts` (card e modal).
  *
@@ -297,6 +325,7 @@ function EtapaBadge({ etapa }: { etapa?: string | null }) {
     </Badge>
   );
 }
+
 /** Barra de progresso compacta + percentual — identidade cromática do sistema. */
 function ProgressoBar({ admissao }: { admissao: AdmissaoLike }) {
   const valor = progressoValor(admissao);
@@ -307,6 +336,7 @@ function ProgressoBar({ admissao }: { admissao: AdmissaoLike }) {
     </div>
   );
 }
+
 /**
  * Prazo com o texto auxiliar do estado. Estados críticos ganham destaque:
  * atraso na variante vibrante da área, vencimento em <= 7 dias em âmbar.
@@ -326,6 +356,7 @@ function PrazoCell({ admissao, hoje }: { admissao: AdmissaoLike; hoje: number })
     </div>
   );
 }
+
 /** Responsável: avatar pequeno com iniciais + nome. */
 function ResponsavelCell({ nome }: { nome: string }) {
   return (
@@ -339,6 +370,7 @@ function ResponsavelCell({ nome }: { nome: string }) {
     </div>
   );
 }
+
 /**
  * Botões de ação de uma linha/card: atalho para o detalhe + menu com o envio de
  * link (mesmas ações e mesmo tratamento de `sendingLink` da tela anterior).
@@ -367,6 +399,7 @@ function AcoesCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsApp,
           <Eye className="h-4 w-4" />
         </Button>
       </InfoTooltip>
+
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
@@ -395,7 +428,9 @@ function AcoesCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsApp,
     </div>
   );
 }
+
 /* ─── Controles da barra de filtros / faixa de etapas ────────────────────── */
+
 /**
  * Select compacto de duas linhas (rótulo pequeno + valor), no padrão da
  * referência. O valor `'todos'` é o sentinela de "sem filtro" (o Radix Select
@@ -435,24 +470,24 @@ function FiltroSelect({
         </div>
       </SelectTrigger>
       {/* ABERTURA SEMPRE PARA BAIXO — `side="bottom"` + `align="start"` +
-`avoidCollisions={false}` (bottom-start, alinhado ao próprio trigger,
-com o `sideOffset = 4` que o `SelectContent` do app já aplica).
-Por que: com o padrão do Radix, o Floating UI troca o lado do popup
-quando ele não cabe abaixo do trigger (middleware `flip`) — e na
-página real, com o header + tablist acima, a faixa de filtros fica
-perto do fim da janela. Medido em Chromium real (1366x700, sidebar
-aberta): "Departamento" (10 opções ≈ 325px) e "Cargo" (39 opções, teto
-de 384px) abriam PARA CIMA e passavam por cima dos KPI cards.
-`avoidCollisions={false}` desliga `flip` E `shift`, congelando o
-`bottom-start` — o menu nunca mais sobe.
-O `max-h` pela altura disponível do popper é o contrapeso
-obrigatório: sem o `flip`, um menu mais alto que o espaço abaixo
-passaria da janela com as últimas opções inalcançáveis. O middleware
-`size` continua ativo mesmo com `avoidCollisions={false}` (ele não
-está atrás dessa flag no `PopperContent`) e escreve
-`--radix-popper-available-height` no próprio elemento flutuante — do
-qual o Radix deriva `--radix-select-content-available-height` — então
-o menu assume a altura do espaço real e ROLA por dentro dele. */}
+          `avoidCollisions={false}` (bottom-start, alinhado ao próprio trigger,
+          com o `sideOffset = 4` que o `SelectContent` do app já aplica).
+          Por que: com o padrão do Radix, o Floating UI troca o lado do popup
+          quando ele não cabe abaixo do trigger (middleware `flip`) — e na
+          página real, com o header + tablist acima, a faixa de filtros fica
+          perto do fim da janela. Medido em Chromium real (1366x700, sidebar
+          aberta): "Departamento" (10 opções ≈ 325px) e "Cargo" (39 opções, teto
+          de 384px) abriam PARA CIMA e passavam por cima dos KPI cards.
+          `avoidCollisions={false}` desliga `flip` E `shift`, congelando o
+          `bottom-start` — o menu nunca mais sobe.
+          O `max-h` pela altura disponível do popper é o contrapeso
+          obrigatório: sem o `flip`, um menu mais alto que o espaço abaixo
+          passaria da janela com as últimas opções inalcançáveis. O middleware
+          `size` continua ativo mesmo com `avoidCollisions={false}` (ele não
+          está atrás dessa flag no `PopperContent`) e escreve
+          `--radix-popper-available-height` no próprio elemento flutuante — do
+          qual o Radix deriva `--radix-select-content-available-height` — então
+          o menu assume a altura do espaço real e ROLA por dentro dele. */}
       <SelectContent
         side="bottom"
         align="start"
@@ -468,6 +503,7 @@ o menu assume a altura do espaço real e ROLA por dentro dele. */}
     </Select>
   );
 }
+
 /**
  * Faixa de etapas: filtro rápido em pills, com o contador no badge.
  *
@@ -543,6 +579,7 @@ function EtapaPills({
     </div>
   );
 }
+
 /**
  * Alternância Tabela/Cards (Tabela é o padrão).
  *
@@ -584,20 +621,22 @@ function VisualizacaoToggle({
   // Estado VISUAL (só do indicador): muda na hora e dirige apenas o `transform`.
   const [visual, setVisual] = useState<GestaoVisualizacao>(value);
   const [, startTransition] = useTransition();
+
   const trocar = (v: GestaoVisualizacao) => {
     if (v === visual) return;
     // 1) URGENTE: aplica o `transform` novo agora → o navegador inicia a
-    // transição de `transform` (GPU) já neste quadro.
+    //    transição de `transform` (GPU) já neste quadro.
     setVisual(v);
     // 2) NÃO urgente: a troca REAL de visão (render pesado de tabela/grade) vai
-    // como transição do React, fora do caminho crítico do slide.
+    //    como transição do React, fora do caminho crítico do slide.
     startTransition(() => onChange(v));
   };
+
   return (
     <div className="relative grid grid-cols-2 rounded-xl border border-border/40 bg-card/50 p-1">
       {/* UM contorno único e permanente — CSS puro, só `transform` (GPU).
-Peça COMPARTILHADA (`SlidingIndicator`): a MESMA animação também roda
-nos tabs de status da Jornada de Onboarding. */}
+          Peça COMPARTILHADA (`SlidingIndicator`): a MESMA animação também roda
+          nos tabs de status da Jornada de Onboarding. */}
       <SlidingIndicator atual={visual === 'cards' ? 1 : 0} />
       {opcoes.map(({ value: v, label, icon: Icon }) => {
         const ativo = visual === v;
@@ -622,13 +661,17 @@ nos tabs de status da Jornada de Onboarding. */}
     </div>
   );
 }
+
 /* ─── Tabela (visão padrão) ──────────────────────────────────────────────── */
+
 /** Chave estável de uma linha (usa o id; sem ele, cai no nome). */
 function chaveDe(a: AdmissaoLike): string {
   return String(a.id ?? a.nome ?? '');
 }
+
 /** Cabeçalho compartilhado pelas duas visões (mesma régua de colunas). */
 const HEAD_CLASS = 'h-11 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground';
+
 function TabelaCandidatos({
   itens,
   hoje,
@@ -641,7 +684,7 @@ function TabelaCandidatos({
   itens: AdmissaoLike[];
   hoje: number;
   /** Muda quando a LISTA muda de identidade (página/ordenação/filtros). É o
-   * `key` do `<tbody>`, então reativa a cascata de entrada das linhas. */
+   *  `key` do `<tbody>`, então reativa a cascata de entrada das linhas. */
   chaveCascata: string;
 } & Omit<AcoesProps, 'admissao'>) {
   return (
@@ -659,11 +702,11 @@ function TabelaCandidatos({
         </TableRow>
       </TableHeader>
       {/* MECANISMO da cascata de entrada das linhas: `CascadeTableBody` +
-`CascadeTableRow` (ui/cascade-table.tsx) — a MESMA unidade usada pela
-lista da Auditoria, então as duas nunca divergem. A moldura
-(`AnimatePresence` sem props + `TableBody key={chaveCascata}`) e a
-linha (`motion.tr` com o variant compartilhado) vêm prontas de lá;
-aqui só passamos o `key` da cascata, o índice e o visual desta tela. */}
+          `CascadeTableRow` (ui/cascade-table.tsx) — a MESMA unidade usada pela
+          lista da Auditoria, então as duas nunca divergem. A moldura
+          (`AnimatePresence` sem props + `TableBody key={chaveCascata}`) e a
+          linha (`motion.tr` com o variant compartilhado) vêm prontas de lá;
+          aqui só passamos o `key` da cascata, o índice e o visual desta tela. */}
       <CascadeTableBody cascadeKey={chaveCascata}>
         {itens.map((a, i) => {
           return (
@@ -710,7 +753,9 @@ aqui só passamos o `key` da cascata, o índice e o visual desta tela. */}
     </Table>
   );
 }
+
 /* ─── Cards (visão alternativa, densa e horizontal) ──────────────────────── */
+
 /**
  * Bloco de informação da ficha compacta: ícone + rótulo pequeno e o valor logo
  * abaixo — a leitura de três colunas laterais da referência.
@@ -755,6 +800,7 @@ function InfoCandidato({
     </div>
   );
 }
+
 /**
  * Menu ⋮ do card (canto superior direito). Repete EXATAMENTE o conteúdo do menu
  * da coluna "Ações" da tabela (`AcoesCandidato`) — "Abrir detalhes", "Enviar por
@@ -793,16 +839,17 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
     </DropdownMenu>
   );
 }
+
 /**
  * Grade de cards — a ficha compacta da referência do RH, em quatro faixas:
- * 1. TOPO: `[avatar] [Nome + Cargo] … [Selo] [⋮]` — a tag/status fica SEMPRE
- * no canto superior direito e NUNCA desce para baixo do nome (ver o
- * contrato do header);
- * 2. PROGRESSO: barra larga + percentual, em uma linha baixa;
- * 3. INFORMAÇÕES: `Departamento` / `Admissão prevista` / `Salário` LADO A
- * LADO (summary card), cada um com ícone + rótulo pequeno + valor;
- * 4. RODAPÉ: responsável à esquerda, ações ("Enviar Link" / "Detalhes") à
- * direita.
+ *   1. TOPO: `[avatar] [Nome + Cargo] … [Selo] [⋮]` — a tag/status fica SEMPRE
+ *      no canto superior direito e NUNCA desce para baixo do nome (ver o
+ *      contrato do header);
+ *   2. PROGRESSO: barra larga + percentual, em uma linha baixa;
+ *   3. INFORMAÇÕES: `Departamento` / `Admissão prevista` / `Salário` LADO A
+ *      LADO (summary card), cada um com ícone + rótulo pequeno + valor;
+ *   4. RODAPÉ: responsável à esquerda, ações ("Enviar Link" / "Detalhes") à
+ *      direita.
  *
  * DENSIDADE (o objetivo desta rodada): o card é montado como faixas de ALTURA
  * MÍNIMA, com o espaço distribuído na HORIZONTAL. Medido em Chromium real
@@ -860,6 +907,7 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
  * "Salário" só aparece quando o dado existe na base (`salario_proposto > 0`) —
  * sem valor, mostra "—", nunca um número inventado.
  */
+
 function CardsCandidatos({
   itens,
   hoje,
@@ -887,24 +935,25 @@ function CardsCandidatos({
             className="flex flex-col rounded-xl border border-border/40 bg-card/85 p-3.5 shadow-sm shadow-black/25 transition-[background-color,border-color,box-shadow] hover:border-primary/25 hover:bg-card hover:shadow-md"
           >
             {/* TOPO — identidade à esquerda e status/ações FIXOS no topo-direita.
-REGRA DEFINITIVA: TODA tag/status fica SEMPRE no canto superior
-direito — nunca abaixo do nome, nunca em 2 linhas, em card nenhum.
-O header é UMA linha em `flex items-start` e NÃO tem `flex-wrap`
-(num flex sem wrap um item JAMAIS desce para a linha de baixo).
-São três blocos, nesta ordem:
-a) AVATAR à esquerda, `shrink-0`;
-b) bloco de texto nome+cargo (`flex-1 min-w-0` + `flex-col`) —
-é o ÚNICO que cede espaço: nome e cargo truncam em 1 linha
-com reticências (`truncate` + `overflow-hidden` +
-`whitespace-nowrap` + `text-ellipsis`);
-c) bloco status/ações (`shrink-0 whitespace-nowrap self-start
-items-center`): o `shrink-0` RESERVA a largura natural da tag
-+ menu (a maior tag do sistema — "Aguardando Exame",
-"Em Validação", "Docs Pendentes" — cabe inteira), o
-`whitespace-nowrap` impede qualquer quebra e o `self-start`
-ancora o bloco ao TOPO-direita.
-Quando falta espaço, quem trunca é o NOME (prioridade menor que a
-tag): a tag nunca é esmagada nem reposicionada. */}
+                REGRA DEFINITIVA: TODA tag/status fica SEMPRE no canto superior
+                direito — nunca abaixo do nome, nunca em 2 linhas, em card nenhum.
+                O header é UMA linha em `flex items-start` e NÃO tem `flex-wrap`
+                (num flex sem wrap um item JAMAIS desce para a linha de baixo).
+                São três blocos, nesta ordem:
+                  a) AVATAR à esquerda, `shrink-0`;
+                  b) bloco de texto nome+cargo (`flex-1 min-w-0` + `flex-col`) —
+                     é o ÚNICO que cede espaço: nome e cargo truncam em 1 linha
+                     com reticências (`truncate` + `overflow-hidden` +
+                     `whitespace-nowrap` + `text-ellipsis`);
+                  c) bloco status/ações (`shrink-0 whitespace-nowrap self-start
+                     items-center`): o `shrink-0` RESERVA a largura natural da tag
+                     + menu (a maior tag do sistema — "Aguardando Exame",
+                     "Em Validação", "Docs Pendentes" — cabe inteira), o
+                     `whitespace-nowrap` impede qualquer quebra e o `self-start`
+                     ancora o bloco ao TOPO-direita.
+                Quando falta espaço, quem trunca é o NOME (prioridade menor que a
+                tag): a tag nunca é esmagada nem reposicionada. */}
+
             <div className="flex items-start gap-3">
               <CandidatoAvatar nome={a.nome} className="h-9 w-9 shrink-0" />
               <div className="flex min-w-0 flex-1 flex-col">
@@ -926,33 +975,35 @@ tag): a tag nunca é esmagada nem reposicionada. */}
                 />
               </div>
             </div>
+
             {/* PROGRESSO — faixa 2: barra larga + percentual, uma linha baixa
-(a barra ocupa toda a sobra horizontal; o `w-9` fixa a coluna do
-percentual para os cards da linha ficarem alinhados). */}
+                (a barra ocupa toda a sobra horizontal; o `w-9` fixa a coluna do
+                percentual para os cards da linha ficarem alinhados). */}
             <div className="mt-1.5 flex items-center gap-2">
               <Progress value={progresso} className="h-1.5 flex-1 bg-muted" />
               <span className="w-9 shrink-0 text-right text-xs font-semibold tabular-nums text-foreground">
                 {progresso}%
               </span>
             </div>
+
             {/* INFORMAÇÕES — faixa 3: os três blocos LADO A LADO, ocupando um
-TERÇO cada (`flex-1` = `flex: 1 1 0%` + `min-w-0`). É a grade
-lateral da referência — Departamento / Admissão prevista /
-Salário — e a distribuição é FIXA (frações iguais), não
-"largura natural + quebra": assim os três NUNCA se empilham, em
-viewport nenhum, e as colunas ficam alinhadas de um card para o
-outro.
-Cabe sem aperto: a soma das larguras naturais (≈266px — cada
-bloco é o máximo entre "Admissão prevista" com o ícone, 103px, e
-os valores) fica abaixo dos ≈415px úteis a 1920px, dos ≈327px a
-1440px e do ≈114px por coluna da faixa de 2 colunas. Só abaixo de
-~1400px (card de 332px a 1366 e de 303px a 1280) a coluna de
-1/3 fica menor que o rótulo mais longo — aí ele quebra em duas
-linhas, o que custa 12,5px e mantém os três blocos na mesma
-horizontal, como pede a referência.
-A divisória superior é a MESMA borda sutil do rodapé
-(`border-border/20`): separa identidade / resumo / ações sem
-criar "cards dentro do card". */}
+                TERÇO cada (`flex-1` = `flex: 1 1 0%` + `min-w-0`). É a grade
+                lateral da referência — Departamento / Admissão prevista /
+                Salário — e a distribuição é FIXA (frações iguais), não
+                "largura natural + quebra": assim os três NUNCA se empilham, em
+                viewport nenhum, e as colunas ficam alinhadas de um card para o
+                outro.
+                Cabe sem aperto: a soma das larguras naturais (≈266px — cada
+                bloco é o máximo entre "Admissão prevista" com o ícone, 103px, e
+                os valores) fica abaixo dos ≈415px úteis a 1920px, dos ≈327px a
+                1440px e do ≈114px por coluna da faixa de 2 colunas. Só abaixo de
+                ~1400px (card de 332px a 1366 e de 303px a 1280) a coluna de
+                1/3 fica menor que o rótulo mais longo — aí ele quebra em duas
+                linhas, o que custa 12,5px e mantém os três blocos na mesma
+                horizontal, como pede a referência.
+                A divisória superior é a MESMA borda sutil do rodapé
+                (`border-border/20`): separa identidade / resumo / ações sem
+                criar "cards dentro do card". */}
             <div className="mt-2 flex items-start gap-x-2 border-t border-border/20 pt-2">
               <InfoCandidato icon={Building2} label="Departamento" value={a.departamento || '—'} />
               <InfoCandidato
@@ -967,11 +1018,12 @@ criar "cards dentro do card". */}
                 value={salario > 0 ? formatCurrency(salario) : '—'}
               />
             </div>
+
             {/* RODAPÉ — faixa 4: responsável à esquerda, ações à direita. Aqui NÃO
-há truncamento (ao contrário do header): `flex-wrap` + nome em
-`whitespace-nowrap`. Se o nome do responsável for longo, o bloco
-[Enviar Link + Detalhes] (atômico, `shrink-0`) desce inteiro — o
-nome continua completo, sem "…". */}
+                há truncamento (ao contrário do header): `flex-wrap` + nome em
+                `whitespace-nowrap`. Se o nome do responsável for longo, o bloco
+                [Enviar Link + Detalhes] (atômico, `shrink-0`) desce inteiro — o
+                nome continua completo, sem "…". */}
             <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-border/20 pt-2">
               <div className="flex flex-1 items-center gap-2">
                 <Avatar className="h-6 w-6 shrink-0 border border-border/40">
@@ -1013,7 +1065,9 @@ nome continua completo, sem "…". */}
     </div>
   );
 }
+
 /* ─── Paginação ──────────────────────────────────────────────────────────── */
+
 function Paginacao({
   inicio,
   fim,
@@ -1055,7 +1109,9 @@ function Paginacao({
     </div>
   );
 }
+
 /* ─── Tela ───────────────────────────────────────────────────────────────── */
+
 export function GestaoCandidatos({
   admissoes,
   isLoading,
@@ -1071,6 +1127,7 @@ export function GestaoCandidatos({
   const agora = useMemo(() => new Date(), []);
   const agoraMs = agora.getTime();
   const hoje = useMemo(() => inicioDoDia(agora), [agora]);
+
   // Filtros
   const [busca, setBusca] = useState('');
   const [etapa, setEtapa] = useState('todos');
@@ -1082,11 +1139,13 @@ export function GestaoCandidatos({
   const [salarioMin, setSalarioMin] = useState('');
   const [somenteAtrasados, setSomenteAtrasados] = useState(false);
   const [maisFiltros, setMaisFiltros] = useState(false);
+
   // Visualização / ordenação / paginação
   const [visualizacao, setVisualizacao] = useState<GestaoVisualizacao>('tabela');
   const [ordenacao, setOrdenacao] = useState('recentes');
   const [pagina, setPagina] = useState(1);
   const [porPagina, setPorPagina] = useState<number>(PADRAO_POR_MODO.tabela);
+
   /* Opções dos selects (derivadas dos próprios dados; `todos` = sem filtro). */
   const opcoesDepartamento = useMemo(
     () => [
@@ -1116,6 +1175,7 @@ export function GestaoCandidatos({
     ],
     [lista]
   );
+
   /**
    * Base = todos os filtros EXCETO a etapa. É dela que saem tanto as contagens
    * das pills (para os números nunca mentirem sobre o que cada pill mostraria)
@@ -1154,6 +1214,7 @@ export function GestaoCandidatos({
     }
     return out;
   }, [lista, departamento, cargo, status, responsavel, periodo, salarioMin, somenteAtrasados, busca, hoje, agoraMs]);
+
   const contagens = useMemo(() => {
     const c: Record<string, number> = { todos: base.length };
     ETAPA_PILULAS.forEach((p) => {
@@ -1165,10 +1226,12 @@ export function GestaoCandidatos({
     });
     return c;
   }, [base]);
+
   const filtrados = useMemo(
     () => (etapa === 'todos' ? base : base.filter((a) => (a.etapa ?? '') === etapa)),
     [base, etapa]
   );
+
   const ordenados = useMemo(() => {
     const arr = [...filtrados];
     switch (ordenacao) {
@@ -1202,6 +1265,7 @@ export function GestaoCandidatos({
   const paginaAtual = Math.min(pagina, totalPaginas);
   const inicioIdx = (paginaAtual - 1) * porPagina;
   const visiveis = useMemo(() => ordenados.slice(inicioIdx, inicioIdx + porPagina), [ordenados, inicioIdx, porPagina]);
+
   /**
    * Chave da CASCATA de entrada da tabela: muda quando a LISTA muda de
    * identidade — página, ordenação e filtros. É o `key` do `<tbody>`, então
@@ -1210,6 +1274,7 @@ export function GestaoCandidatos({
    * "exagero" a evitar (a tabela piscaria enquanto se digita).
    */
   const cascataChave = `${paginaAtual}|${ordenacao}|${departamento}|${cargo}|${status}|${responsavel}|${periodo}|${salarioMin}|${somenteAtrasados}|${etapa}`;
+
   /**
    * Toda troca de filtro/ordenação/quantidade volta para a 1ª página — feito no
    * PRÓPRIO handler (mesmo padrão de `ColaboradoresPage`) em vez de um efeito,
@@ -1221,22 +1286,27 @@ export function GestaoCandidatos({
       aplicar(valor);
       setPagina(1);
     };
+
   const aoBuscar = (valor: string) => {
     setBusca(valor);
     setPagina(1);
   };
+
   const aoFiltrarSalario = (valor: string) => {
     setSalarioMin(valor);
     setPagina(1);
   };
+
   const aoMarcarAtrasados = (valor: boolean) => {
     setSomenteAtrasados(valor);
     setPagina(1);
   };
+
   const aoTrocarPorPagina = (valor: number) => {
     setPorPagina(valor);
     setPagina(1);
   };
+
   /**
    * Troca Tabela/Cards. Cada modo tem o SEU tamanho de página (Tabela 10,
    * Cards 12), então alternar aplica o padrão do modo de destino e volta para a
@@ -1249,6 +1319,7 @@ export function GestaoCandidatos({
     setPorPagina(PADRAO_POR_MODO[modo]);
     setPagina(1);
   };
+
   const limparFiltros = () => {
     setBusca('');
     setEtapa('todos');
@@ -1260,9 +1331,11 @@ export function GestaoCandidatos({
     setSalarioMin('');
     setSomenteAtrasados(false);
   };
+
   /* Os dois campos do painel "Mais filtros" têm nome próprio para entrarem na
-condição abaixo sem virar cauda anônima de um `or` comprido. */
+     condição abaixo sem virar cauda anônima de um `or` comprido. */
   const outrosFiltrosAtivos = salarioMin.trim() !== '' || somenteAtrasados;
+
   /**
    * ÚNICO critério de "existe filtro ativo" — o mesmo que acende o botão
    * "Limpar filtros". Declarado FILTRO A FILTRO (e não como um `!== 'todos'`
@@ -1283,10 +1356,11 @@ condição abaixo sem virar cauda anônima de um `or` comprido. */
     responsavel !== 'todos' ||
     periodo !== 'todos' ||
     outrosFiltrosAtivos;
+
   /* KPIs — MESMO `MetricCard` do Dashboard de Admissões e MESMA composição
-aprovada para esta tela: ícone circular à esquerda + UM único bloco
-textual (título, valor em destaque e linha de apoio). SEM micro gráfico no
-canto direito — o card é de área única, sem coluna lateral decorativa. */
+     aprovada para esta tela: ícone circular à esquerda + UM único bloco
+     textual (título, valor em destaque e linha de apoio). SEM micro gráfico no
+     canto direito — o card é de área única, sem coluna lateral decorativa. */
   const kpis = useMemo(() => {
     const finalizados = lista.filter((a) => a.etapa === 'concluida');
     const cancelados = lista.filter((a) => a.etapa === 'cancelada');
@@ -1333,7 +1407,9 @@ canto direito — o card é de área única, sem coluna lateral decorativa. */
       trend: variacaoRecente(kpi.amostra, agoraMs),
     }));
   }, [lista, agoraMs]);
+
   const acoes = { sendingLink, onEnviarLink, onEnviarWhatsApp, onOpenDetalhes };
+
   return (
     <div className="space-y-5">
       {/* ── 1. KPIs ───────────────────────────────────────────────────────── */}
@@ -1355,18 +1431,18 @@ canto direito — o card é de área única, sem coluna lateral decorativa. */
       <div className="space-y-2.5">
         <Collapsible open={maisFiltros} onOpenChange={setMaisFiltros}>
           {/* BLOCO 1 — busca + filtros + ações numa ÚNICA linha, SEMPRE.
-· `flex-nowrap` (sem prefixo): a linha NUNCA quebra, em nenhum
-viewport — era o defeito ("Limpar filtros" caindo para baixo).
-· Quem absorve a sobra da linha é SÓ a busca (`flex-1`), que por
-isso é sempre o maior elemento; os filtros ficam com largura
-fixa e controlada.
-· Se a coluna ficar mais estreita que a soma dos `min-w`, o
-`overflow-auto` do `<main>` (MainLayout) rola na horizontal —
-encolher/rolar, nunca empilhar. */}
+              · `flex-nowrap` (sem prefixo): a linha NUNCA quebra, em nenhum
+                viewport — era o defeito ("Limpar filtros" caindo para baixo).
+              · Quem absorve a sobra da linha é SÓ a busca (`flex-1`), que por
+                isso é sempre o maior elemento; os filtros ficam com largura
+                fixa e controlada.
+              · Se a coluna ficar mais estreita que a soma dos `min-w`, o
+                `overflow-auto` do `<main>` (MainLayout) rola na horizontal —
+                encolher/rolar, nunca empilhar. */}
           <div className="flex flex-nowrap items-center gap-2">
             {/* Busca: único item elástico (`flex-1` = basis 0 + grow 1) e com
-piso de `min-w-[180px]` para nunca ser esmagada — é sempre o
-maior elemento da linha. `h-10` = mesma altura dos filtros. */}
+                piso de `min-w-[180px]` para nunca ser esmagada — é sempre o
+                maior elemento da linha. `h-10` = mesma altura dos filtros. */}
             <motion.div
               custom={slotFiltro(0)}
               variants={cardVariants}
@@ -1383,17 +1459,18 @@ maior elemento da linha. `h-10` = mesma altura dos filtros. */}
                 className="h-10 rounded-lg border-border/40 bg-card pl-9"
               />
             </motion.div>
+
             {/* Filtros: MESMA largura controlada (136px), mesma altura (h-10) e
-mesmo gap — ritmo uniforme. Os 136px saem da medição real do
-MAIOR conteúdo dos cinco, que é o VALOR "Todo o período" (94px) —
-o rótulo mais largo ("Departamento") fica em 82px, mas quem
-manda é o valor, que era o defeito: com os 124px antigos (que só
-mediam o rótulo) sobravam 86px e o texto quebrava em duas linhas.
-Conteúdo (94px) + padding (24px) + chevron (14px) + folga = 136px,
-então nenhum rótulo/valor é cortado nem colide com o chevron.
-`min-w-[100px]` deixa encolher quando a coluna aperta (aí sim o
-valor corta com "…" — `[&>span:last-child]:truncate` —, nunca
-quebra a linha). */}
+                mesmo gap — ritmo uniforme. Os 136px saem da medição real do
+                MAIOR conteúdo dos cinco, que é o VALOR "Todo o período" (94px) —
+                o rótulo mais largo ("Departamento") fica em 82px, mas quem
+                manda é o valor, que era o defeito: com os 124px antigos (que só
+                mediam o rótulo) sobravam 86px e o texto quebrava em duas linhas.
+                Conteúdo (94px) + padding (24px) + chevron (14px) + folga = 136px,
+                então nenhum rótulo/valor é cortado nem colide com o chevron.
+                `min-w-[100px]` deixa encolher quando a coluna aperta (aí sim o
+                valor corta com "…" — `[&>span:last-child]:truncate` —, nunca
+                quebra a linha). */}
             <motion.div custom={slotFiltro(1)} variants={cardVariants} initial="hidden" animate="visible">
               <FiltroSelect
                 label="Departamento"
@@ -1439,10 +1516,11 @@ quebra a linha). */}
                 className="w-[136px] min-w-[100px]"
               />
             </motion.div>
+
             {/* Ações: bloco atômico (`shrink-0`) no fim da MESMA linha — como a
-busca (`flex-1`) consome toda a sobra, não sobra espaço livre
-para `ml-auto` (que fica em 0, inócuo, mas mantido por clareza
-caso a linha passe a ter folga). */}
+                busca (`flex-1`) consome toda a sobra, não sobra espaço livre
+                para `ml-auto` (que fica em 0, inócuo, mas mantido por clareza
+                caso a linha passe a ter folga). */}
             <motion.div
               custom={slotFiltro(6)}
               variants={cardVariants}
@@ -1457,49 +1535,50 @@ caso a linha passe a ter folga). */}
                   <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', maisFiltros && 'rotate-180')} />
                 </Button>
               </CollapsibleTrigger>
+
               {/* "Limpar filtros" tem DOIS estados, e a cor comunica qual está
-ativo — tamanho, padding, tipografia e posição não mudam.
-(1) NEUTRO — nenhum filtro aplicado (`possuiFiltroAtivo` falso):
-preenchimento e borda neutros com sombra discreta sobre texto
-`foreground`. O `ghost` puro herdava `text-muted-foreground`
-sem fundo nem borda — ficava com contraste baixo e lia como
-texto "apagado" ao lado do "Mais filtros" (`outline` com
-`bg-card`). Continua sendo ação SECUNDÁRIA, daí nada de lime.
-(2) LIME — qualquer filtro ativo: o lime do sistema é o
-próprio `--primary` (tema "Bombon Lime", 68 100% 48%) com
-`text-primary-foreground` (240 20% 6%, quase preto) — MESMA
-dupla `bg-primary`/`text-primary-foreground` da pill de etapa
-ativa logo abaixo, 15,61:1 de contraste nos dois temas. O
-ícone não tem cor própria (só `h-3.5 w-3.5`): herda o
-`currentColor` do botão e vem escuro junto com o texto.
-Hover = `bg-primary/90`, a mesma variação de lime que o
-variant `default` do Button já usa — um degrau mais escuro,
-sem glow (o `shadow-xs` continua sendo só a elevação), com
-`hover:text-primary-foreground` fixando o texto: o variant
-`ghost` injeta `hover:text-accent-foreground`, que vazava para
-DENTRO do estado lime (no hover o texto trocava de cor). Os
-dois estados agora declaram fundo, texto e borda por inteiro —
-nada de cor herdada do variant: o `cn` do próprio Button passa
-por `twMerge` e, vendo `hover:bg-primary/90` DEPOIS das
-classes do variant, descarta `hover:bg-accent` e
-`hover:text-accent-foreground` (e o `h-8`/`rounded-md` do
-`size="sm"`): a string final do `class` só tem o que está
-escrito aqui.
-`possuiFiltroAtivo` é o único critério, com cada filtro
-NOMEADO um a um — busca, etapa, departamento, cargo, status,
-responsável, período e os 2 extras do "Mais filtros". Só o
-painel ABERTO não entra — é disclosure de UI e `limparFiltros`
-não o fecha; contá-lo impediria o botão de voltar ao neutro ao
-limpar. No neutro desabilitado o `opacity-50` do próprio
-Button cai sobre fundo/borda visíveis: segue legível, só sem
-afordância. */}
+                  ativo — tamanho, padding, tipografia e posição não mudam.
+                  (1) NEUTRO — nenhum filtro aplicado (`possuiFiltroAtivo` falso):
+                  preenchimento e borda neutros com sombra discreta sobre texto
+                  `foreground`. O `ghost` puro herdava `text-muted-foreground`
+                  sem fundo nem borda — ficava com contraste baixo e lia como
+                  texto "apagado" ao lado do "Mais filtros" (`outline` com
+                  `bg-card`). Continua sendo ação SECUNDÁRIA, daí nada de lime.
+                  (2) LIME — qualquer filtro ativo: o lime do sistema é o
+                  próprio `--primary` (tema "Bombon Lime", 68 100% 48%) com
+                  `text-primary-foreground` (240 20% 6%, quase preto) — MESMA
+                  dupla `bg-primary`/`text-primary-foreground` da pill de etapa
+                  ativa logo abaixo, 15,61:1 de contraste nos dois temas. O
+                  ícone não tem cor própria (só `h-3.5 w-3.5`): herda o
+                  `currentColor` do botão e vem escuro junto com o texto.
+                  Hover = `bg-primary/90`, a mesma variação de lime que o
+                  variant `default` do Button já usa — um degrau mais escuro,
+                  sem glow (o `shadow-xs` continua sendo só a elevação), com
+                  `hover:text-primary-foreground` fixando o texto: o variant
+                  `ghost` injeta `hover:text-accent-foreground`, que vazava para
+                  DENTRO do estado lime (no hover o texto trocava de cor). Os
+                  dois estados agora declaram fundo, texto e borda por inteiro —
+                  nada de cor herdada do variant: o `cn` do próprio Button passa
+                  por `twMerge` e, vendo `hover:bg-primary/90` DEPOIS das
+                  classes do variant, descarta `hover:bg-accent` e
+                  `hover:text-accent-foreground` (e o `h-8`/`rounded-md` do
+                  `size="sm"`): a string final do `class` só tem o que está
+                  escrito aqui.
+                  `possuiFiltroAtivo` é o único critério, com cada filtro
+                  NOMEADO um a um — busca, etapa, departamento, cargo, status,
+                  responsável, período e os 2 extras do "Mais filtros". Só o
+                  painel ABERTO não entra — é disclosure de UI e `limparFiltros`
+                  não o fecha; contá-lo impediria o botão de voltar ao neutro ao
+                  limpar. No neutro desabilitado o `opacity-50` do próprio
+                  Button cai sobre fundo/borda visíveis: segue legível, só sem
+                  afordância. */}
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={limparFiltros}
                 disabled={!possuiFiltroAtivo}
                 /* Espelho do estado no DOM: permite conferir no DevTools, em um
-olhar, QUAL ramo da condição foi renderizado (não pinta nada). */
+                   olhar, QUAL ramo da condição foi renderizado (não pinta nada). */
                 data-filtro-ativo={possuiFiltroAtivo ? 'true' : 'false'}
                 className={cn(
                   'h-10 gap-2 rounded-lg border text-xs shadow-xs',
@@ -1513,18 +1592,19 @@ olhar, QUAL ramo da condição foi renderizado (não pinta nada). */
               </Button>
             </motion.div>
           </div>
+
           {/* `forceMount` + framer-motion no lugar do `animate-accordion-down`
-(keyframe do Tailwind): aquela classe lê
-`--radix-accordion-content-height`, variável que só o primitivo
-Accordion define — o Collapsible usa outro nome, então a transição
-CSS nunca dispara o `animationend` que ele espera. Controlando a
-ALTURA aqui (0 ↔ "auto") a ABERTURA e o FECHAMENTO animam nos dois
-sentidos, sem depender de variável do Radix — MESMO padrão do
-`HistoryYearGroup` (ease/durações idênticos). O
-`AnimatePresence initial={false}` é local; o `motion.div` só entra
-quando o painel abre, e é o `CardsEntrada` da aba (ver
-`AdmissoesPage`) que garante o contexto de presença com `initial`
-verdadeiro. */}
+              (keyframe do Tailwind): aquela classe lê
+              `--radix-accordion-content-height`, variável que só o primitivo
+              Accordion define — o Collapsible usa outro nome, então a transição
+              CSS nunca dispara o `animationend` que ele espera. Controlando a
+              ALTURA aqui (0 ↔ "auto") a ABERTURA e o FECHAMENTO animam nos dois
+              sentidos, sem depender de variável do Radix — MESMO padrão do
+              `HistoryYearGroup` (ease/durações idênticos). O
+              `AnimatePresence initial={false}` é local; o `motion.div` só entra
+              quando o painel abre, e é o `CardsEntrada` da aba (ver
+              `AdmissoesPage`) que garante o contexto de presença com `initial`
+              verdadeiro. */}
           <CollapsibleContent forceMount>
             <AnimatePresence initial={false}>
               {maisFiltros && (
@@ -1565,6 +1645,7 @@ verdadeiro. */}
             </AnimatePresence>
           </CollapsibleContent>
         </Collapsible>
+
         <EtapaPills ativo={etapa} contagens={contagens} onSelecionar={comReset(setEtapa)} />
       </div>
       {/* ── 4-7. Container principal: cabeçalho + tabela/cards + paginação ── */}
@@ -1581,41 +1662,43 @@ verdadeiro. */}
             Candidatos
             <span className="text-sm font-normal text-muted-foreground">({ordenados.length})</span>
           </h2>
+
           <div className="flex flex-wrap items-center gap-2">
             <VisualizacaoToggle value={visualizacao} onChange={aoTrocarVisualizacao} />
+
             {/* Ordenação — mesma altura EXTERNA da MOLDURA do grupo
-Tabela/Cards: `h-[42px]` (`p-1` 4px + `border` 1px + `h-8` 32px
-+ `border` 1px + `p-1` 4px). Nivelar pela moldura — e não pelos
-32px dos botões internos — é o que faz os DOIS BLOCOS caírem no
-mesmo centro: eles são irmãos no `flex items-center` do
-cabeçalho, então mesma altura = mesmo alinhamento vertical.
-`rounded-lg` e `border-border/40` mantidos: cores, tipografia,
-ícones, opções e a lógica de ordenação ficam intocados.
-Largura enxuta mas FIXA (`w-[150px]`, não `w-auto`) — o rótulo
-mais largo é "Mais recentes" (85,1px na fonte do app) e os 150px
-o mantêm em UMA linha com folga até o chevron; sendo fixa, o
-controle não encolhe/empurra o grupo quando a ordenação muda
-("Etapa" é bem mais curto). Padding enxuto (`px-2.5 py-0` no
-lugar do `px-3 py-1.5` base).
-DIAGRAMAÇÃO `[↕ Mais recentes ˅]` EM UMA LINHA: o trigger já é
-`flex items-center justify-between` na base do `select.tsx` e o
-grupo interno é `flex flex-row items-center gap-2 min-w-0` — o
-ícone fica à ESQUERDA do texto (mesmo eixo Y, nunca acima), o
-rótulo nasce encostado nele (o `justify-between` não o empurra
-para o meio, porque quem é "o conteúdo" da linha é o grupo todo)
-e o chevron herdado fecha o controle no extremo DIREITO.
-ARMADILHA — ERA O DEFEITO: o `SelectTrigger` base carrega
-`[&>span]:line-clamp-1`, que compila para
-`.\[\&\>span\]\:line-clamp-1 > span` — especificidade (0,1,1),
-que GANHA do `.flex` (0,1,0). Com o grupo em um `<span>` (filho
-DIRETO do trigger), o `display` virava `-webkit-box` com
-`-webkit-box-orient: vertical` e o `ArrowUpDown` subia para cima
-do texto. Por isso o grupo é um `<div>` (o variante só casa
-`> span`) — mesmo recurso do `FiltroSelect` acima, que também usa
-`<div>` como filho do trigger. `whitespace-nowrap` no trigger
-(herdado pelo grupo) e `[&>span]:whitespace-nowrap` no grupo
-travam o rótulo numa linha só: o `SelectValue` do Radix descarta
-`className`, então o corte tem de vir do PAI. */}
+                Tabela/Cards: `h-[42px]` (`p-1` 4px + `border` 1px + `h-8` 32px
+                + `border` 1px + `p-1` 4px). Nivelar pela moldura — e não pelos
+                32px dos botões internos — é o que faz os DOIS BLOCOS caírem no
+                mesmo centro: eles são irmãos no `flex items-center` do
+                cabeçalho, então mesma altura = mesmo alinhamento vertical.
+                `rounded-lg` e `border-border/40` mantidos: cores, tipografia,
+                ícones, opções e a lógica de ordenação ficam intocados.
+                Largura enxuta mas FIXA (`w-[150px]`, não `w-auto`) — o rótulo
+                mais largo é "Mais recentes" (85,1px na fonte do app) e os 150px
+                o mantêm em UMA linha com folga até o chevron; sendo fixa, o
+                controle não encolhe/empurra o grupo quando a ordenação muda
+                ("Etapa" é bem mais curto). Padding enxuto (`px-2.5 py-0` no
+                lugar do `px-3 py-1.5` base).
+                DIAGRAMAÇÃO `[↕ Mais recentes ˅]` EM UMA LINHA: o trigger já é
+                `flex items-center justify-between` na base do `select.tsx` e o
+                grupo interno é `flex flex-row items-center gap-2 min-w-0` — o
+                ícone fica à ESQUERDA do texto (mesmo eixo Y, nunca acima), o
+                rótulo nasce encostado nele (o `justify-between` não o empurra
+                para o meio, porque quem é "o conteúdo" da linha é o grupo todo)
+                e o chevron herdado fecha o controle no extremo DIREITO.
+                ARMADILHA — ERA O DEFEITO: o `SelectTrigger` base carrega
+                `[&>span]:line-clamp-1`, que compila para
+                `.\[\&\>span\]\:line-clamp-1 > span` — especificidade (0,1,1),
+                que GANHA do `.flex` (0,1,0). Com o grupo em um `<span>` (filho
+                DIRETO do trigger), o `display` virava `-webkit-box` com
+                `-webkit-box-orient: vertical` e o `ArrowUpDown` subia para cima
+                do texto. Por isso o grupo é um `<div>` (o variante só casa
+                `> span`) — mesmo recurso do `FiltroSelect` acima, que também usa
+                `<div>` como filho do trigger. `whitespace-nowrap` no trigger
+                (herdado pelo grupo) e `[&>span]:whitespace-nowrap` no grupo
+                travam o rótulo numa linha só: o `SelectValue` do Radix descarta
+                `className`, então o corte tem de vir do PAI. */}
             <Select value={ordenacao} onValueChange={comReset(setOrdenacao)}>
               <SelectTrigger className="flex h-[42px] w-[150px] flex-row items-center justify-between gap-2 whitespace-nowrap rounded-lg border-border/40 bg-card px-2.5 py-0">
                 <div className="flex min-w-0 flex-row items-center gap-2 [&>span]:whitespace-nowrap">
@@ -1624,15 +1707,15 @@ travam o rótulo numa linha só: o `SelectValue` do Radix descarta
                 </div>
               </SelectTrigger>
               {/* Abre SEMPRE para BAIXO, com o mesmo contrato dos selects da
-faixa de filtros (ver `FiltroSelect`): `side="bottom"` congela o
-lado e `align="end"` encosta o menu na borda DIREITA do trigger
-— ele é o último item da linha, então abrir pelo início jogaria
-o popup para fora da janela (o `shift` está desligado aqui).
-`avoidCollisions={false}` desliga `flip`/`shift` do Floating UI
-(sem isso o popup troca de lado quando não cabe abaixo) e o
-`max-h` pela altura disponível do popper é o contrapeso
-obrigatório: o middleware `size` continua ativo e o menu rola
-por dentro do espaço real. */}
+                  faixa de filtros (ver `FiltroSelect`): `side="bottom"` congela o
+                  lado e `align="end"` encosta o menu na borda DIREITA do trigger
+                  — ele é o último item da linha, então abrir pelo início jogaria
+                  o popup para fora da janela (o `shift` está desligado aqui).
+                  `avoidCollisions={false}` desliga `flip`/`shift` do Floating UI
+                  (sem isso o popup troca de lado quando não cabe abaixo) e o
+                  `max-h` pela altura disponível do popper é o contrapeso
+                  obrigatório: o middleware `size` continua ativo e o menu rola
+                  por dentro do espaço real. */}
               <SelectContent
                 side="bottom"
                 align="end"
@@ -1648,6 +1731,7 @@ por dentro do espaço real. */}
             </Select>
           </div>
         </div>
+
         {isLoading ? (
           <div className="flex justify-center py-16">
             <Spinner size="lg" />
@@ -1674,6 +1758,7 @@ por dentro do espaço real. */}
                 )}
               </motion.div>
             </AnimatePresence>
+
             <Paginacao
               inicio={inicioIdx + 1}
               fim={Math.min(inicioIdx + porPagina, ordenados.length)}

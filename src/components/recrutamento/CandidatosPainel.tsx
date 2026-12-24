@@ -43,6 +43,7 @@ import {
   type OrdenacaoCandidato,
   type SituacaoCandidato,
 } from './candidatosComum';
+
 /**
  * ============================================================================
  * CANDIDATOS — composição da referência: 5 indicadores, painel único de
@@ -63,7 +64,9 @@ interface CandidatosPainelProps {
   erro?: boolean;
   onTentarNovamente?: () => void;
 }
+
 const TAMANHOS_PAGINA = [8, 16, 24] as const;
+
 const TEMA_INDICADOR: Record<SituacaoCandidato, { icone: typeof Users; chip: string; ativo: string; hover: string }> = {
   todas: {
     icone: Users,
@@ -96,6 +99,7 @@ const TEMA_INDICADOR: Record<SituacaoCandidato, { icone: typeof Users; chip: str
     hover: 'hover:border-border/80',
   },
 };
+
 export function CandidatosPainel({
   candidaturas,
   vagas,
@@ -108,10 +112,12 @@ export function CandidatosPainel({
   const [pagina, setPagina] = useState(1);
   const [tamanhoPagina, setTamanhoPagina] = useState<number>(TAMANHOS_PAGINA[0]);
   const [selecionados, setSelecionados] = useState<ReadonlySet<string>>(new Set());
+
   const vagasPorId = useMemo(() => new Map(vagas.map((vaga) => [vaga.id, vaga])), [vagas]);
   const vagasOpcoes = useMemo(() => vagasComCandidaturas(candidaturas, vagas), [candidaturas, vagas]);
   const origens = useMemo(() => origensDisponiveis(candidaturas), [candidaturas]);
   const contagens = useMemo(() => contarSituacoes(candidaturas), [candidaturas]);
+
   const filtradas = useMemo(
     () => ordenarCandidaturas(filtrarCandidaturas(candidaturas, filtros), filtros.ordenacao),
     [candidaturas, filtros]
@@ -121,23 +127,28 @@ export function CandidatosPainel({
     [filtradas, pagina, tamanhoPagina]
   );
   const resumo = useMemo(() => resumoSelecao(candidaturas, selecionados), [candidaturas, selecionados]);
+
   // Mesma identidade de lista usada por Desligamentos → Processos: quando a
   // página, a ordenação ou um filtro mudam, o `<tbody>` remonta e a cascata das
   // linhas toca de novo. Seleção, hover e menus não alteram esta chave.
   const chaveCascata = `${paginaDados.paginaAtual}|${filtros.ordenacao}|${filtros.situacao}|${filtros.vagaId}|${filtros.etapa}|${filtros.origem}|${filtros.apenasAvaliados}|${filtros.apenasComPretensao}|${tamanhoPagina}`;
+
   const aplicarFiltros = (patch: Partial<FiltrosCandidatos>) => {
     setFiltros((atual) => ({ ...atual, ...patch }));
     setPagina(1);
     setSelecionados(new Set());
   };
+
   const limparFiltros = () => {
     setFiltros({ ...FILTROS_CANDIDATOS_PADRAO });
     setPagina(1);
     setSelecionados(new Set());
   };
+
   const idsDaPagina = paginaDados.itens.map((cand) => cand.id);
   const todosDaPagina = idsDaPagina.length > 0 && idsDaPagina.every((id) => selecionados.has(id));
   const algunsDaPagina = idsDaPagina.some((id) => selecionados.has(id));
+
   const alternarSelecao = (id: string) => {
     setSelecionados((atual) => {
       const proximo = new Set(atual);
@@ -146,6 +157,7 @@ export function CandidatosPainel({
       return proximo;
     });
   };
+
   const alternarTodos = () => {
     setSelecionados((atual) => {
       const proximo = new Set(atual);
@@ -154,8 +166,10 @@ export function CandidatosPainel({
       return proximo;
     });
   };
+
   const filtrosAtivos = temFiltrosAtivos(filtros);
   const extras = contarFiltrosExtras(filtros);
+
   if (erro) {
     return (
       <motion.div
@@ -184,6 +198,7 @@ export function CandidatosPainel({
       </motion.div>
     );
   }
+
   return (
     <div className="flex flex-col gap-4">
       {/* 1 · INDICADORES — filtros rápidos sincronizados com a tabela. */}
@@ -223,6 +238,7 @@ export function CandidatosPainel({
           );
         })}
       </div>
+
       {/* 2 · FILTROS — painel único navy, labels dentro do controle. */}
       <motion.div {...entradaCard(5)} className="rounded-xl border border-border/55 bg-card p-3">
         <div className="flex flex-col gap-3 xl:flex-row xl:flex-wrap xl:items-center xl:justify-between">
@@ -270,6 +286,7 @@ export function CandidatosPainel({
               />
             </div>
           </div>
+
           <div className="flex flex-wrap items-center gap-2">
             <MaisFiltros filtros={filtros} extras={extras} aoMudar={aplicarFiltros} />
             {filtrosAtivos ? (
@@ -286,6 +303,7 @@ export function CandidatosPainel({
           </div>
         </div>
       </motion.div>
+
       {/* 3 · TABELA / CARTÕES + 4 · PAGINAÇÃO */}
       <div className="overflow-hidden rounded-2xl border border-border/50 bg-card">
         {resumo.total > 0 ? (
@@ -311,12 +329,13 @@ export function CandidatosPainel({
               type="button"
               variant="ghost"
               onClick={() => setSelecionados(new Set())}
-              className="ml-auto rounded-md px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
+              className="ml-auto  rounded-md px-1.5 text-[10px] text-muted-foreground hover:text-foreground"
             >
               Limpar seleção
             </Button>
           </div>
         ) : null}
+
         {paginaDados.itens.length > 0 ? (
           <TabelaCandidatos
             candidaturas={paginaDados.itens}
@@ -333,6 +352,7 @@ export function CandidatosPainel({
         ) : (
           <EstadoVazio semDados={candidaturas.length === 0} filtrosAtivos={filtrosAtivos} onLimpar={limparFiltros} />
         )}
+
         {paginaDados.total > 0 ? (
           <Paginacao
             inicio={paginaDados.inicio}
@@ -352,6 +372,7 @@ export function CandidatosPainel({
     </div>
   );
 }
+
 function FiltroSelect({
   label,
   valor,
@@ -389,6 +410,7 @@ function FiltroSelect({
     </div>
   );
 }
+
 function MaisFiltros({
   filtros,
   extras,
@@ -443,6 +465,7 @@ function MaisFiltros({
               />
             </div>
           </div>
+
           <div className="space-y-2">
             <label htmlFor={`${id}-avaliados`} className="flex items-start gap-2 text-[10.5px] text-foreground/85">
               <Checkbox
@@ -468,6 +491,7 @@ function MaisFiltros({
     </Popover>
   );
 }
+
 function Paginacao({
   inicio,
   fim,
@@ -503,9 +527,10 @@ function Paginacao({
           {total === 1 ? 'candidato' : 'candidatos'}
         </p>
       </div>
+
       {/* Grupo único à direita: navegação e itens por página ficam juntos,
-sem centralização artificial. Em telas estreitas ele quebra por
-dentro, mas continua alinhado ao canto direito. */}
+          sem centralização artificial. Em telas estreitas ele quebra por
+          dentro, mas continua alinhado ao canto direito. */}
       <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-6 gap-y-2">
         <div className="flex items-center gap-2">
           <Button
@@ -556,6 +581,7 @@ dentro, mas continua alinhado ao canto direito. */}
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
           </Button>
         </div>
+
         <div className="flex items-center gap-2">
           <span className="text-[9px] uppercase tracking-[0.06em] text-muted-foreground">Itens por página</span>
           <Select value={String(tamanho)} onValueChange={(valor) => onTamanho(Number(valor))}>
@@ -578,6 +604,7 @@ dentro, mas continua alinhado ao canto direito. */}
     </motion.div>
   );
 }
+
 function EstadoVazio({
   semDados,
   filtrosAtivos,

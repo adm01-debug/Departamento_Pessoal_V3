@@ -21,7 +21,9 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { PreferenciasNotificacao } from '@/components/settings/PreferenciasNotificacao';
 import { useAuth } from '@/contexts/AuthContext';
 import { validateTablePayload } from '@/schemas/validate';
+
 type AuthUser = { name?: string } | null | undefined;
+
 export function PreferenciasTab({ user }: { user: AuthUser }) {
   const { theme, setTheme } = useTheme();
   const qc = useQueryClient();
@@ -30,6 +32,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
   const nome = draftNome ?? user?.name ?? '';
   const modoEscuro =
     theme === 'dark' || (theme === 'system' && !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches);
+
   const salvar = useMutation({
     mutationFn: async () => {
       const name = nome.trim();
@@ -52,6 +55,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao salvar preferências.')),
   });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -80,7 +84,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
+            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-9"
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
@@ -91,6 +95,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
     </motion.div>
   );
 }
+
 export function NotificacoesTab() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
@@ -99,7 +104,7 @@ export function NotificacoesTab() {
         <CardHeader>
           <CardTitle className="font-display">Notificações</CardTitle>
           {/* Só os canais que o sistema entrega: prometer WhatsApp sem canal de
-envio é o mesmo defeito que a aba tinha antes, só mais bonito. */}
+              envio é o mesmo defeito que a aba tinha antes, só mais bonito. */}
           <CardDescription>Escolha o que você quer receber por e-mail e push</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 pt-2 font-body">
@@ -109,14 +114,17 @@ envio é o mesmo defeito que a aba tinha antes, só mais bonito. */}
     </motion.div>
   );
 }
+
 export function FolhaConfigTab() {
   const qc = useQueryClient();
   const { empresaAtual } = useEmpresas();
   // Edições do usuário sobre o que veio do servidor (estado derivado — sem
   // setState em render nem em effect).
   const [draft, setDraft] = useState<Record<string, string>>({});
+
   // Parâmetros por empresa em parametros_sistema (empresa_id, nome, valor).
   const PARAM_KEYS = ['folha.dia_fechamento', 'folha.dia_pagamento', 'folha.calculo_automatico'] as const;
+
   const { data: params = [] } = useQuery({
     queryKey: ['parametros-folha', empresaAtual?.id],
     queryFn: async () => {
@@ -130,6 +138,7 @@ export function FolhaConfigTab() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const server = Object.fromEntries(params.map((p) => [p.nome, p.valor ?? '']));
   const val = (k: string, def: string) => draft[k] ?? server[k] ?? def;
   const form = {
@@ -137,6 +146,7 @@ export function FolhaConfigTab() {
     dia_pagamento: val('folha.dia_pagamento', '5'),
     calculo_automatico: val('folha.calculo_automatico', 'true') !== 'false',
   };
+
   const salvar = useMutation({
     mutationFn: async () => {
       if (!empresaAtual?.id) throw new Error('Nenhuma empresa selecionada');
@@ -158,6 +168,7 @@ export function FolhaConfigTab() {
     },
     onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro ao salvar configurações.')),
   });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -196,7 +207,7 @@ export function FolhaConfigTab() {
           <Button
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
+            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-9"
           >
             {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Salvar Configurações
@@ -206,6 +217,7 @@ export function FolhaConfigTab() {
     </motion.div>
   );
 }
+
 export function PontoConfigTab() {
   const qc = useQueryClient();
   const { empresaAtual } = useEmpresas();
@@ -213,6 +225,7 @@ export function PontoConfigTab() {
   const { hasRole } = useAuth();
   const podeAlterar = hasRole('supervisor') || hasRole('coordenador');
   const [draft, setDraft] = useState<Record<string, string>>({});
+
   // Os switches de Tolerância/Geo/Facial/Offline agora persistem em
   // configuracoes_ponto (a mesma tabela que pontoService.getSettings lê
   // para geofence/raio). Antes os campos eram decorativos (achado #24).
@@ -229,6 +242,7 @@ export function PontoConfigTab() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const cval = (k: string, def: string) => draft[k] ?? String((cfgRow as Record<string, unknown> | null)?.[k] ?? def);
   const cfg = {
     tolerancia_minutos: cval('tolerancia_minutos', '10'),
@@ -236,6 +250,7 @@ export function PontoConfigTab() {
     exige_reconhecimento_facial: cval('exige_reconhecimento_facial', 'false') === 'true',
     permite_ponto_offline: cval('permite_ponto_offline', 'true') === 'true',
   };
+
   const salvarConfig = useMutation({
     mutationFn: async () => {
       if (!empresaAtual?.id) throw new Error('Nenhuma empresa selecionada');
@@ -261,6 +276,7 @@ export function PontoConfigTab() {
     },
     onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro ao salvar regras.')),
   });
+
   const definirExigirPin = useMutation({
     mutationFn: async (exigir: boolean) => {
       if (!empresaAtual?.id) throw new Error('Nenhuma empresa selecionada');
@@ -276,6 +292,7 @@ export function PontoConfigTab() {
     },
     onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro ao atualizar configuração.')),
   });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -332,7 +349,7 @@ export function PontoConfigTab() {
           <Button
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
-            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
+            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-9"
           >
             {salvarConfig.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Atualizar Regras
@@ -342,13 +359,16 @@ export function PontoConfigTab() {
     </motion.div>
   );
 }
+
 export function AlertasKpiTab() {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
+
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ tipo: '', limite_atencao: '', limite_critico: '' });
+
   const { data: alertasConfig = [], isLoading } = useQuery({
     queryKey: ['config-alertas-indicadores'],
     queryFn: async () => {
@@ -357,6 +377,7 @@ export function AlertasKpiTab() {
       return data || [];
     },
   });
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const { error } = await supabase.from('config_alertas_indicadores').insert(
@@ -380,6 +401,7 @@ export function AlertasKpiTab() {
     },
     onError: () => toast.error('Erro ao criar configuração'),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('config_alertas_indicadores').delete().eq('id', id);
@@ -390,6 +412,7 @@ export function AlertasKpiTab() {
       toast.success('Configuração removida');
     },
   });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -467,7 +490,7 @@ export function AlertasKpiTab() {
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.tipo || !form.limite_atencao || !form.limite_critico || criar.isPending}
-                    className="w-full rounded-xl shadow-glow h-11 sm:h-9 mt-2"
+                    className="w-full rounded-xl shadow-glow h-9 mt-2"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Configuração
@@ -558,6 +581,7 @@ export function AlertasKpiTab() {
     </motion.div>
   );
 }
+
 export function IntegracoesTab() {
   const navigate = useNavigate();
   const { data: integracoes = [], isLoading } = useQuery({
@@ -571,6 +595,7 @@ export function IntegracoesTab() {
       return data || [];
     },
   });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -625,6 +650,7 @@ export function IntegracoesTab() {
           </CardContent>
         </Card>
       </div>
+
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
@@ -692,6 +718,7 @@ export function IntegracoesTab() {
     </motion.div>
   );
 }
+
 export function WebhooksLogsTab() {
   const { data: webhooksLogs = [], isLoading } = useQuery({
     queryKey: ['webhooks-logs'],
@@ -708,6 +735,7 @@ export function WebhooksLogsTab() {
       return data || [];
     },
   });
+
   const { data: webhookConfigs = [] } = useQuery({
     queryKey: ['webhooks-config-urls'],
     queryFn: async () => {
@@ -719,7 +747,9 @@ export function WebhooksLogsTab() {
       return data || [];
     },
   });
+
   const urlByWebhookId = new Map(webhookConfigs.map((c) => [c.id, c.url]));
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">

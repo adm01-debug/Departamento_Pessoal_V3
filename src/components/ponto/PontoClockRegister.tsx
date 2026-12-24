@@ -50,12 +50,14 @@ interface PontoClockRegisterProps {
   colaboradorId?: string | null;
   empresaId?: string | null;
 }
+
 const buttons = [
   { tipo: 'entrada' as const, label: 'Entrada', icon: LogIn, gradient: 'from-primary to-primary-glow' },
   { tipo: 'saida_almoco' as const, label: 'Saída Almoço', icon: Coffee, gradient: 'from-primary-glow to-primary' },
   { tipo: 'retorno_almoco' as const, label: 'Retorno Almoço', icon: Coffee, gradient: 'from-primary to-primary-glow' },
   { tipo: 'saida' as const, label: 'Saída', icon: LogOut, gradient: 'from-destructive to-destructive/70/70' },
 ];
+
 export function PontoClockRegister({
   time,
   loading,
@@ -79,6 +81,7 @@ export function PontoClockRegister({
   const [stream, setStream] = useState<MediaStream | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
   const handleSync = useCallback(async () => {
     if (isSyncing || !navigator.onLine) return;
     setIsSyncing(true);
@@ -103,12 +106,14 @@ export function PontoClockRegister({
       void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     }
   }, [isSyncing]);
+
   useOnMount(() => {
     void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     if (navigator.onLine) {
       handleSync();
     }
   });
+
   useEffect(() => {
     const interval = setInterval(() => {
       void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
@@ -118,6 +123,7 @@ export function PontoClockRegister({
       if (stream) stream.getTracks().forEach((track) => track.stop());
     };
   }, [stream]);
+
   const startScan = async (tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida') => {
     setSelectedTipo(tipo);
     // Biometria opcional por empresa: sem a flag configurada, o registro é
@@ -134,12 +140,14 @@ export function PontoClockRegister({
     setScanProgress(0);
     setScanStage('Posicione seu rosto...');
     setScanOutcome(null);
+
     try {
       const mediaStream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'user', width: 480, height: 480 },
       });
       setStream(mediaStream);
       if (videoRef.current) videoRef.current.srcObject = mediaStream;
+
       // Janela para o usuário se posicionar antes da captura (UX). Sobe só
       // até 60% — os 40% restantes refletem trabalho assíncrono REAL
       // (upload + validação biométrica), não mais um timer decorativo até
@@ -163,6 +171,7 @@ export function PontoClockRegister({
       setShowFaceScan(false);
     }
   };
+
   const captureAndFinalize = async (
     tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida',
     mediaStream: MediaStream
@@ -171,6 +180,7 @@ export function PontoClockRegister({
     let fotoBase64: string | null = null;
     setScanStage('Capturando foto...');
     setScanProgress(70);
+
     if (videoRef.current && canvasRef.current) {
       const video = videoRef.current;
       const canvas = canvasRef.current;
@@ -178,8 +188,10 @@ export function PontoClockRegister({
       canvas.height = video.videoHeight;
       const context = canvas.getContext('2d');
       context?.drawImage(video, 0, 0, canvas.width, canvas.height);
+
       fotoBase64 = canvas.toDataURL('image/jpeg', 0.7);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.7));
+
       if (blob && user?.id && navigator.onLine) {
         setScanStage('Enviando foto...');
         setScanProgress(80);
@@ -195,6 +207,7 @@ export function PontoClockRegister({
         // eslint-disable-next-line react-hooks/purity -- roda em handler assíncrono de captura de foto (ação do usuário), não em render
         const fileName = `${colab.empresa_id}/${colab.id}/${Date.now()}.jpg`;
         const { error } = await supabase.storage.from('ponto-biometria').upload(fileName, blob);
+
         if (error) {
           // Antes a falha era silenciosa: a batida era gravada sem foto e
           // ninguem sabia. O registro continua (o ponto nunca deixa de ser
@@ -209,18 +222,21 @@ export function PontoClockRegister({
         }
       }
     }
+
     // Stop camera
     mediaStream.getTracks().forEach((track) => track.stop());
     setStream(null);
     await finalizeRegister(tipo, fotoUrl, fotoBase64);
     setShowFaceScan(false);
   };
+
   const finalizeRegister = async (
     tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida',
     fotoUrl: string | null,
     fotoBase64: string | null
   ) => {
     if (!user) return;
+
     if (navigator.onLine) {
       setScanStage('Validando identidade...');
       setScanProgress(95);
@@ -236,6 +252,7 @@ export function PontoClockRegister({
       setTimeout(() => setShowConfetti(false), 5000);
       return;
     }
+
     // Modo Offline
     try {
       // HK-11: usa o id já resolvido; a empresa vem da query da página.
@@ -243,6 +260,7 @@ export function PontoClockRegister({
         throw new Error('Colaborador ou empresa não identificados localmente');
       }
       const colab = { id: colaboradorId, empresa_id: empresaId };
+
       const hashPayload = {
         tipo,
         colaborador_id: colab.id,
@@ -251,10 +269,12 @@ export function PontoClockRegister({
         dispositivoId: navigator.userAgent,
         foto_base64: fotoBase64,
       };
+
       await pontoOfflineService.queueRegistro({
         ...hashPayload,
         hash: await pontoOfflineService.generateIntegrityHash(hashPayload),
       });
+
       setScanProgress(100);
       toast.warning(`Ponto registrado em modo OFFLINE. Será sincronizado quando a conexão voltar.`, {
         icon: <WifiOff className="h-4 w-4" />,
@@ -264,6 +284,7 @@ export function PontoClockRegister({
       toast.error(safeErrorMessage(e, 'Erro no registro offline.'));
     }
   };
+
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
@@ -288,7 +309,7 @@ export function PontoClockRegister({
                 title="Sincronizar registros pendentes"
                 variant="ghost"
                 size="icon"
-                className="h-6 w-6 ml-1"
+                className=" w-6 ml-1"
                 onClick={handleSync}
                 disabled={isSyncing}
               >
@@ -319,7 +340,7 @@ export function PontoClockRegister({
                   onClick={() => startScan(tipo)}
                   disabled={loading !== null}
                   className={cn(
-                    'h-12 rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
+                    ' rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
                     gradient
                   )}
                 >
@@ -338,6 +359,7 @@ export function PontoClockRegister({
               ))}
             </div>
           )}
+
           <AnimatePresence>
             {showConfetti && (
               <motion.div
@@ -377,6 +399,7 @@ export function PontoClockRegister({
               </motion.div>
             )}
           </AnimatePresence>
+
           {ultimoRegistro && (
             <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border/20 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -395,6 +418,7 @@ export function PontoClockRegister({
               </Badge>
             </div>
           )}
+
           <p className="text-xs text-muted-foreground font-body text-center mt-3 flex items-center justify-center gap-1">
             <MapPin className="h-3 w-3" />
             {geoStatus === 'capturing'
@@ -409,6 +433,7 @@ export function PontoClockRegister({
           </p>
         </CardContent>
       </Card>
+
       <Dialog open={showFaceScan} onOpenChange={setShowFaceScan}>
         <DialogContent className="sm:max-w-md bg-slate-900 border-slate-800 text-white">
           <DialogHeader>
@@ -424,8 +449,10 @@ export function PontoClockRegister({
                 transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
                 className="absolute left-0 right-0 h-1 bg-primary-glow/60 shadow-[0_0_15px_rgba(34,197,94,1)] z-10"
               />
+
               <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover rounded-full" />
               <canvas ref={canvasRef} className="hidden" />
+
               {/* Progress Ring */}
               <svg className="absolute inset-0 w-full h-full -rotate-90">
                 <circle
@@ -450,6 +477,7 @@ export function PontoClockRegister({
                 />
               </svg>
             </div>
+
             <div className="mt-8 text-center space-y-2">
               <p className="text-sm font-medium animate-pulse text-primary-glow">
                 {scanProgress < 100

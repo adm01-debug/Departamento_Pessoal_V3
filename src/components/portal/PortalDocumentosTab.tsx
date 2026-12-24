@@ -30,6 +30,7 @@ import { SignatureCanvas } from '@/components/ui/signature/SignatureCanvas';
 import { validateTablePayload } from '@/schemas/validate';
 const BUCKET = 'documentos';
 const TIPOS_DOCUMENTO = ['Atestado', 'Certificado', 'Comprovante', 'Contrato', 'RG', 'CPF', 'Outro'];
+
 /**
  * Em qual etapa a exclusao parou. A exclusao tem duas, nessa ordem: apagar o
  * arquivo do Storage e depois apagar a linha do banco. O aviso ao usuario tem
@@ -39,15 +40,18 @@ const TIPOS_DOCUMENTO = ['Atestado', 'Certificado', 'Comprovante', 'Contrato', '
  * justamente o caso comum de falha do banco.
  */
 type EtapaExclusao = 'storage' | 'banco' | 'banco-sem-arquivo';
+
 function marcarEtapa(erro: unknown, etapa: EtapaExclusao): unknown {
   if (erro && typeof erro === 'object') {
     (erro as { etapaExclusao?: EtapaExclusao }).etapaExclusao = etapa;
   }
   return erro;
 }
+
 function etapaDoErro(erro: unknown): EtapaExclusao | undefined {
   return erro && typeof erro === 'object' ? (erro as { etapaExclusao?: EtapaExclusao }).etapaExclusao : undefined;
 }
+
 function fallbackExclusao(etapa: EtapaExclusao | undefined): string {
   // Falha no banco = o arquivo JA saiu do Storage e sobrou a linha apontando
   // para ele. Repetir a exclusao resolve (remover um caminho que nao existe
@@ -62,11 +66,13 @@ function fallbackExclusao(etapa: EtapaExclusao | undefined): string {
   }
   return 'Nao foi possivel remover o documento. O arquivo continua guardado.';
 }
+
 interface PortalDocumentosTabProps {
   navigate: (path: string) => void;
   colaboradorId?: string;
   empresaId?: string;
 }
+
 export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: PortalDocumentosTabProps) {
   const [showUpload, setShowUpload] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -75,11 +81,13 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
   const [docToSign, setDocToSign] = useState<DocumentoListItem | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
+
   const { data: documentos, isLoading } = useQuery({
     queryKey: ['portal-documentos', empresaId, colaboradorId],
     queryFn: () => documentoService.listarDocumentos(empresaId!, colaboradorId),
     enabled: !!colaboradorId && !!empresaId,
   });
+
   const { data: assinaturas = [] } = useQuery({
     queryKey: ['portal-assinaturas', colaboradorId],
     enabled: !!colaboradorId,
@@ -92,6 +100,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       return data ?? [];
     },
   });
+
   // `documentos` não tem coluna de storage — o path vem do `storage_path` ou da URL gravada em `url`.
   const docPath = (doc: DocumentoListItem) => doc.storage_path || doc.url?.split(`${BUCKET}/`).pop()?.split('?')[0];
   const signedPaths = useMemo(
@@ -101,6 +110,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       ),
     [assinaturas]
   );
+
   const handleUpload = async () => {
     if (!file || !tipo || !colaboradorId || !empresaId) {
       toast.error('Selecione um arquivo e tipo');
@@ -112,12 +122,15 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       toast.error(safeErrorMessage(err, 'Arquivo inválido.'));
       return;
     }
+
     setUploading(true);
     try {
       const ext = file.name.split('.').pop();
       const storagePath = `${empresaId}/${colaboradorId}/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+
       const { error: uploadErr } = await supabase.storage.from(BUCKET).upload(storagePath, file);
       if (uploadErr) throw uploadErr;
+
       // Guarda só o caminho: a URL assinada é gerada sob demanda (e caduca em minutos).
       await documentoService.criar({
         nome: file.name,
@@ -126,6 +139,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
         colaborador_id: colaboradorId,
         empresa_id: empresaId,
       });
+
       queryClient.invalidateQueries({ queryKey: ['portal-documentos'] });
       queryClient.invalidateQueries({ queryKey: ['documentos'] });
       toast.success('Documento enviado com sucesso');
@@ -138,6 +152,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       setUploading(false);
     }
   };
+
   const deleteMutation = useMutation({
     mutationFn: async (doc: DocumentoListItem) => {
       if (!empresaId) throw new Error('Empresa não identificada');
@@ -170,6 +185,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       toast.error(safeErrorMessage(e, fallbackExclusao(etapaDoErro(e))));
     },
   });
+
   const handleDownload = async (doc: DocumentoListItem) => {
     try {
       const path = doc.storage_path || docPath(doc);
@@ -186,19 +202,24 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       toast.error('Erro ao baixar arquivo');
     }
   };
+
   const [signing, setSigning] = useState(false);
+
   const handleSaveSignature = async (base64: string) => {
     if (!docToSign || !colaboradorId || signing) return;
     setSigning(true);
+
     try {
       // 1. Upload signature image
       if (!empresaId) throw new Error('Empresa não identificada');
       const fileName = `${empresaId}/${colaboradorId}/assinaturas/doc_${docToSign.id}_${Date.now()}.png`;
       const binary = Uint8Array.from(atob(base64.split(',')[1]), (c) => c.charCodeAt(0));
+
       const { error: uploadErr } = await supabase.storage
         .from(BUCKET)
         .upload(fileName, binary, { contentType: 'image/png' });
       if (uploadErr) throw uploadErr;
+
       // 2. Register the signature (documentos_assinatura is the signing ledger;
       // `documentos` has no status/documento_id columns, so the link to the
       // original document is `conteudo_url` = the document's own storage URL).
@@ -214,6 +235,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
         setDocToSign(null);
         return;
       }
+
       const { error: signErr } = await supabase.from('documentos_assinatura').insert(
         validateTablePayload(
           'documentos_assinatura',
@@ -232,6 +254,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
         )
       );
       if (signErr) throw signErr;
+
       queryClient.invalidateQueries({ queryKey: ['portal-documentos'] });
       queryClient.invalidateQueries({ queryKey: ['portal-assinaturas'] });
       toast.success('Documento assinado com sucesso!');
@@ -242,11 +265,13 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       setSigning(false);
     }
   };
+
   const quickLinks = [
     { label: 'Documentos Pessoais', path: '/documentos', icon: FileText, desc: 'Consulte seus documentos' },
     { label: 'Assinar Docs', path: '/assinaturas', icon: PenTool, desc: 'Pendências de assinatura' },
     { label: 'Holerites', path: '/holerites', icon: DollarSign, desc: 'Seus contracheques' },
   ];
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
@@ -259,6 +284,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
           Enviar Novo
         </Button>
       </div>
+
       {/* Quick Links */}
       <div className="grid gap-3 md:grid-cols-3">
         {quickLinks.map(({ label, path, icon: Icon, desc }) => (
@@ -281,6 +307,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
           </Card>
         ))}
       </div>
+
       {/* Documentos Recentes */}
       <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
         <CardHeader className="bg-muted/30 border-b border-border/20 py-4 px-6">
@@ -369,6 +396,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
           )}
         </CardContent>
       </Card>
+
       {/* Upload Dialog */}
       <Dialog open={showUpload} onOpenChange={setShowUpload}>
         <DialogContent className="rounded-2xl">
@@ -420,7 +448,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               />
             </div>
             <Button
-              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-11 sm:h-9"
+              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-9"
               onClick={handleUpload}
               disabled={uploading || !file || !tipo}
             >
@@ -430,6 +458,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
           </div>
         </DialogContent>
       </Dialog>
+
       {/* Signature Dialog */}
       <Dialog open={!!docToSign} onOpenChange={(o) => !o && setDocToSign(null)}>
         <DialogContent className="sm:max-w-lg rounded-2xl">

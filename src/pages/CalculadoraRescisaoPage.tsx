@@ -29,6 +29,7 @@ import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import type { Json, Database } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
+
 // O enum `tipo_desligamento` do banco usa nomes distintos dos tipos do motor
 // (e não cobre culpa_reciproca — esse tipo fica só no histórico).
 function mapTipoDesligamentoDB(tipo: string): Database['public']['Enums']['tipo_desligamento'] | null {
@@ -49,6 +50,7 @@ function mapTipoDesligamentoDB(tipo: string): Database['public']['Enums']['tipo_
       return null;
   }
 }
+
 /**
  * Contorno de foco do campo de busca do combobox, resgatado da PR #546
  * (muri), FormularioRescisao.tsx:183-209.
@@ -78,6 +80,7 @@ const CAMPO_BUSCA_COLABORADOR =
   '[&_[cmdk-input-wrapper]:focus-within]:ring-1 ' +
   '[&_[cmdk-input-wrapper]:focus-within]:ring-inset ' +
   '[&_[cmdk-input-wrapper]:focus-within]:ring-primary';
+
 export default function CalculadoraRescisaoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const idCampo16 = useId();
@@ -96,6 +99,7 @@ export default function CalculadoraRescisaoPage() {
   const idCampo13 = useId();
   const idCampo14 = useId();
   const idCampo15 = useId();
+
   const { user } = useAuth();
   const { empresaAtual } = useEmpresas();
   const [loadingColab, setLoadingColab] = useState(false);
@@ -117,7 +121,9 @@ export default function CalculadoraRescisaoPage() {
     matricula: string;
     fotoUrl: string | null;
   } | null>(null);
+
   useDataAccessLog('colaboradores', selectedColabId, empresaAtual?.id);
+
   const [form, setForm] = useState({
     nomeColaborador: '',
     cpf: '',
@@ -168,6 +174,7 @@ export default function CalculadoraRescisaoPage() {
     },
     [form.nomeColaborador, form.tipo]
   );
+
   /**
    * Desfaz um import errado: limpa só o que o import preencheu e zera o
    * resultado em cena, pela mesma razão do `set` — mostrar o cálculo velho ao
@@ -180,6 +187,7 @@ export default function CalculadoraRescisaoPage() {
     setForm((p) => ({ ...p, nomeColaborador: '', cpf: '', cargo: '', salario: '', dataAdmissao: '' }));
     setColabImportado(null);
   };
+
   const handleSelectColaborador = async (id: string) => {
     if (!id) return;
     setLoadingColab(true);
@@ -213,6 +221,7 @@ export default function CalculadoraRescisaoPage() {
       setLoadingColab(false);
     }
   };
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-select', empresaAtual?.id],
     queryFn: async () => {
@@ -233,8 +242,11 @@ export default function CalculadoraRescisaoPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const colaboradorSelecionado = colaboradores.find((c) => c.id === selectedColabId);
+
   const queryClient = useQueryClient();
+
   /**
    * A tela GRAVAVA em `historico_rescisoes` (ver `salvarHistorico`) e NUNCA lia:
    * o botão "Salvar" mandava o cálculo para uma tabela que nenhuma tela exibia.
@@ -262,6 +274,7 @@ export default function CalculadoraRescisaoPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const validarForm = useCallback(() => {
     if (!form.salario || !form.dataAdmissao || !form.dataDesligamento) {
       toast.error('Preencha salário, data de admissão e desligamento');
@@ -273,6 +286,7 @@ export default function CalculadoraRescisaoPage() {
     }
     return true;
   }, [form]);
+
   const handleCalcServidor = async () => {
     if (!validarForm()) return;
     setCalcServidor(true);
@@ -294,6 +308,7 @@ export default function CalculadoraRescisaoPage() {
           ? Number(form.indenizacaoArt480Prejuizo)
           : undefined,
       });
+
       const data = result;
       if (data?.resultado) {
         registrarCalculo(data.resultado as RescisaoResult);
@@ -308,8 +323,10 @@ export default function CalculadoraRescisaoPage() {
       setCalcServidor(false);
     }
   };
+
   const handleCalc = useCallback(async () => {
     if (!validarForm()) return;
+
     // Etapa 111 do QA: sem tabela de INSS/IRRF homologada para o exercício do
     // desligamento o cálculo é bloqueado — antes o front usava a tabela do ano
     // vizinho e gravava imposto inventado. A tela avisa em vez de quebrar.
@@ -338,10 +355,12 @@ export default function CalculadoraRescisaoPage() {
       );
       return;
     }
+
     registrarCalculo(result);
     setOrigemCalculo('local');
     toast.success('Rescisão calculada com sucesso!');
   }, [form, validarForm, registrarCalculo]);
+
   const salvarHistorico = useCallback(async () => {
     if (!result || !user || !empresaAtual) return;
     setSaving(true);
@@ -375,7 +394,9 @@ export default function CalculadoraRescisaoPage() {
         )
         .select()
         .single();
+
       if (histError) throw histError;
+
       // 2. Integration with Desligamentos Table
       // Casar por NOME aqui registrava o desligamento na PESSOA ERRADA quando
       // existem homônimos: `find` devolve o primeiro da lista, não o que o RH
@@ -390,11 +411,13 @@ export default function CalculadoraRescisaoPage() {
           : undefined;
       const homonimos = colaboradores.filter((c) => c.nome_completo === form.nomeColaborador);
       const colabDesl = colabPorId ?? (homonimos.length === 1 ? homonimos[0] : undefined);
+
       if (form.dataDesligamento && !colabDesl && homonimos.length > 1 && mapTipoDesligamentoDB(form.tipo)) {
         toast.info(
           `Há ${homonimos.length} colaboradores com este nome. Importe a pessoa pelo seletor para registrar o desligamento.`
         );
       }
+
       if (form.dataDesligamento && colabDesl && mapTipoDesligamentoDB(form.tipo)) {
         const { error: deslError } = await supabase.from('desligamentos').insert(
           validateTablePayload(
@@ -415,10 +438,12 @@ export default function CalculadoraRescisaoPage() {
             'CalculadoraRescisaoPage:desligamentos'
           )
         );
+
         if (!deslError) {
           toast.success('Desligamento registrado no módulo de Pessoas!');
         }
       }
+
       // Sem isto o cálculo recém-salvo não aparece na lista abaixo até a tela
       // ser recarregada.
       void queryClient.invalidateQueries({ queryKey: ['historico-rescisoes', empresaAtual.id] });
@@ -440,6 +465,7 @@ export default function CalculadoraRescisaoPage() {
     setOrigemCalculo(null);
     setForm((p) => ({ ...p, [k]: v }));
   };
+
   return (
     <>
       <PageTitle title="Calculadora de Rescisão" description="Cálculo rescisório trabalhista" />
@@ -464,9 +490,9 @@ export default function CalculadoraRescisaoPage() {
                   Importar Colaborador Ativo
                 </Label>
                 {/* Combobox com busca digitável, resgatado da PR #546
-(FormularioRescisao.tsx:274-335). Com muitos ativos, o
-`Select` simples obrigava a rolar a lista inteira. O `X`
-desfaz um import errado, que antes não tinha como desfazer. */}
+                    (FormularioRescisao.tsx:274-335). Com muitos ativos, o
+                    `Select` simples obrigava a rolar a lista inteira. O `X`
+                    desfaz um import errado, que antes não tinha como desfazer. */}
                 <div className="flex items-center gap-2">
                   <Popover open={seletorAberto} onOpenChange={setSeletorAberto}>
                     <PopoverTrigger asChild>
@@ -570,6 +596,7 @@ desfaz um import errado, que antes não tinha como desfazer. */}
                   </div>
                 )}
               </div>
+
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <Label htmlFor={idCampo1} className="font-body text-xs">
@@ -704,8 +731,8 @@ desfaz um import errado, que antes não tinha como desfazer. */}
                     Perdas apuradas do empregador — Art. 480 (opcional)
                   </Label>
                   {/* Era `Input type="number"`, o único campo de dinheiro da tela
-sem máscara: aceitava 1500 e 1500.00 sem formatar, enquanto
-salário e os demais já usam CurrencyInput. */}
+                      sem máscara: aceitava 1500 e 1500.00 sem formatar, enquanto
+                      salário e os demais já usam CurrencyInput. */}
                   <CurrencyInput
                     value={form.indenizacaoArt480Prejuizo ? Number(form.indenizacaoArt480Prejuizo) : undefined}
                     onChange={(v) => set('indenizacaoArt480Prejuizo', v ? String(v) : '')}
@@ -778,6 +805,7 @@ salário e os demais já usam CurrencyInput. */}
                   id={idCampo15}
                 />
               </div>
+
               <div className="grid grid-cols-2 gap-3">
                 <Button
                   onClick={handleCalc}
@@ -802,6 +830,7 @@ salário e os demais já usam CurrencyInput. */}
               </div>
             </CardContent>
           </Card>
+
           {/**
            * Painel de resultado em abas (etapa 309): o bloco de leitura que a
            * página trazia em cartão único virou o ResultadoRescisao — KPI no
@@ -829,6 +858,7 @@ salário e os demais já usam CurrencyInput. */}
             }}
           />
         </div>
+
         {/* Histórico — a contraparte de leitura do botão "Salvar". */}
         <Card className="mt-6 border-border/30 rounded-2xl">
           <CardHeader className="pb-3">

@@ -53,6 +53,7 @@ import { ESocialTimeline } from '@/components/esocial/ESocialTimeline';
 import { ESocialAuditDialog } from '@/components/esocial/ESocialAuditDialog';
 import { ESocialLogsTab, ESocialConfigTab, ESocialEventDetailsDialog } from '@/components/esocial/tabs';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
+
 const tiposEvento = [
   'S-1000',
   'S-1005',
@@ -74,6 +75,7 @@ const tiposEvento = [
   'S-2399',
   'S-2400',
 ];
+
 export default function ESocialPage() {
   const {
     eventos,
@@ -111,21 +113,26 @@ export default function ESocialPage() {
   const [auditOpen, setAuditOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('eventos');
   const [agora] = useState(() => Date.now());
+
   const certificadoAtivo = certificados.find((c) => c.ativo);
   const diasCertificado = certificadoAtivo?.valid_to
     ? Math.ceil((new Date(certificadoAtivo.valid_to).getTime() - agora) / 86_400_000)
     : null;
   const certificadoValido = diasCertificado !== null && diasCertificado >= 0;
+
   const filteredEventos = useMemo(() => {
     return eventos.filter((e) => {
       const matchesSearch =
         e.tipo_evento.toLowerCase().includes(searchTerm.toLowerCase()) ||
         getEventoDescricao(e.tipo_evento).toLowerCase().includes(searchTerm.toLowerCase()) ||
         (e.protocolo && e.protocolo.toLowerCase().includes(searchTerm.toLowerCase()));
+
       const matchesStatus = filterStatus === 'all' || (e.status || 'pendente') === filterStatus;
+
       return matchesSearch && matchesStatus;
     });
   }, [eventos, searchTerm, filterStatus]);
+
   const handleValidar = async (evento: ESocialEvento) => {
     if (!evento.dados) return;
     setIsValidating(evento.id);
@@ -142,6 +149,7 @@ export default function ESocialPage() {
       setIsValidating(null);
     }
   };
+
   const handleExportXML = (evento: ESocialEvento) => {
     if (!evento.xml) {
       toast.error('XML não disponível. Envie o evento primeiro.');
@@ -163,6 +171,7 @@ export default function ESocialPage() {
     });
     toast.success('XML exportado com sucesso');
   };
+
   const statusVariant = (s: string) => (s === 'enviado' ? 'success' : s === 'erro' ? 'error' : 'warning');
   const errosObj = (erros: ESocialEvento['erros']): Record<string, unknown> | null =>
     erros && typeof erros === 'object' && !Array.isArray(erros) ? (erros as Record<string, unknown>) : null;
@@ -180,12 +189,14 @@ export default function ESocialPage() {
     if (s === 'erro') return <AlertCircle className="h-5 w-5 text-destructive" />;
     return <Send className="h-5 w-5 text-warning" />;
   };
+
   const handleCriar = () => {
     if (!novoTipo || !empresaAtual?.id) return;
     void criarEvento({ empresa_id: empresaAtual.id, tipo_evento: novoTipo });
     setNovoTipo('');
     setDialogOpen(false);
   };
+
   const toggleSelectAll = () => {
     if (selectedIds.length === filteredEventos.length) {
       setSelectedIds([]);
@@ -193,14 +204,17 @@ export default function ESocialPage() {
       setSelectedIds(filteredEventos.map((e) => e.id));
     }
   };
+
   const handleToggleSelect = (id: string) => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
   };
+
   const handleEnviarLote = () => {
     if (selectedIds.length === 0 || !empresaAtual?.id) return;
     enviarLote({ eventoIds: selectedIds, empresaId: empresaAtual.id });
     setSelectedIds([]);
   };
+
   const statsData = [
     { label: 'Enviados', value: String(stats.enviados), gradient: 'from-success to-success/70' },
     { label: 'Pendentes', value: String(stats.pendentes), gradient: 'from-warning to-warning/70' },
@@ -211,6 +225,7 @@ export default function ESocialPage() {
       gradient: 'from-primary to-primary-glow',
     },
   ];
+
   return (
     <>
       <PageTitle title="eSocial" description="Gestão de eventos eSocial" />
@@ -294,6 +309,7 @@ export default function ESocialPage() {
                 </motion.div>
               ))}
             </div>
+
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
               <TabsList className="bg-muted/30 p-1 rounded-2xl border border-border/20 flex-wrap h-auto">
                 <TabsTrigger
@@ -328,14 +344,17 @@ export default function ESocialPage() {
                   <Settings2 className="h-4 w-4" /> Configurações
                 </TabsTrigger>
               </TabsList>
+
               <TabsContent value="conciliacao" className="space-y-6">
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                   <ESocialConciliacao />
                 </motion.div>
               </TabsContent>
+
               <TabsContent value="logs" className="space-y-6">
                 <ESocialLogsTab logs={logs} eventos={eventos} refreshLogs={refreshLogs} />
               </TabsContent>
+
               <TabsContent value="eventos" className="space-y-6">
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
                   <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
@@ -347,6 +366,7 @@ export default function ESocialPage() {
                         </div>
                         <CardTitle className="font-display">Eventos eSocial</CardTitle>
                       </div>
+
                       <div className="flex flex-wrap items-center gap-2">
                         <AnimatePresence>
                           {selectedIds.length > 0 && (
@@ -387,6 +407,7 @@ export default function ESocialPage() {
                             </motion.div>
                           )}
                         </AnimatePresence>
+
                         <div className="flex items-center gap-2 bg-muted/20 p-1 rounded-xl border">
                           <Calendar className="h-4 w-4 text-muted-foreground ml-2" />
                           <Input
@@ -405,6 +426,7 @@ export default function ESocialPage() {
                             onChange={(e) => setSearchTerm(e.target.value)}
                           />
                         </div>
+
                         <Select value={filterStatus} onValueChange={setFilterStatus}>
                           <SelectTrigger className="w-[140px] rounded-xl h-9">
                             <SelectValue placeholder="Status" />
@@ -416,6 +438,7 @@ export default function ESocialPage() {
                             <SelectItem value="erro">Com Erro</SelectItem>
                           </SelectContent>
                         </Select>
+
                         <Dialog>
                           <DialogTrigger asChild>
                             <Button
@@ -572,6 +595,7 @@ export default function ESocialPage() {
                                 ) : (
                                   statusIcon(e.status || 'pendente')
                                 )}
+
                                 <div>
                                   <p className="font-body font-medium flex items-center gap-2">
                                     {e.tipo_evento} - {getEventoDescricao(e.tipo_evento)}
@@ -632,6 +656,7 @@ export default function ESocialPage() {
                                           <p>Ver Detalhes</p>
                                         </TooltipContent>
                                       </Tooltip>
+
                                       {e.xml && (
                                         <Tooltip>
                                           <TooltipTrigger asChild>
@@ -650,6 +675,7 @@ export default function ESocialPage() {
                                           </TooltipContent>
                                         </Tooltip>
                                       )}
+
                                       {e.status === 'pendente' && (
                                         <Tooltip>
                                           <TooltipTrigger asChild>
@@ -675,6 +701,7 @@ export default function ESocialPage() {
                                       )}
                                     </div>
                                   </TooltipProvider>
+
                                   {e.status === 'pendente' && empresaAtual?.id && (
                                     <Button
                                       size="sm"
@@ -717,6 +744,7 @@ export default function ESocialPage() {
                   </Card>
                 </motion.div>
               </TabsContent>
+
               <TabsContent value="timeline">
                 <Card className="border border-border/30 rounded-2xl overflow-hidden">
                   <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
@@ -731,6 +759,7 @@ export default function ESocialPage() {
                   </CardContent>
                 </Card>
               </TabsContent>
+
               <TabsContent value="config">
                 <ESocialConfigTab
                   certificados={certificados}
@@ -745,9 +774,12 @@ export default function ESocialPage() {
               </TabsContent>
             </Tabs>
           </div>
+
           <div className="lg:col-span-1 space-y-6">
             <ESocialComplianceScore stats={stats} />
+
             <ESocialPendenciasCard stats={stats} onNavigate={setActiveTab} />
+
             <Card className="border border-border/30 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
@@ -777,6 +809,7 @@ export default function ESocialPage() {
           </div>
         </div>
       </PageLayout>
+
       <ESocialEventDetailsDialog
         selectedEvento={selectedEvento}
         onClose={() => setSelectedEvento(null)}
@@ -784,6 +817,7 @@ export default function ESocialPage() {
         onExportXML={handleExportXML}
         onValidar={handleValidar}
       />
+
       <ESocialAuditDialog open={auditOpen} onOpenChange={setAuditOpen} eventos={eventos} />
     </>
   );

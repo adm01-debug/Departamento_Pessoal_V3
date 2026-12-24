@@ -2,15 +2,15 @@
  * ============================================================================
  * INDICADORES DO BANCO DE HORAS — UM CARD PROTAGONISTA + QUATRO SECUNDÁRIOS.
  *
- * ┌───────────────────────────┐ ┌──────────────┐ ┌──────────────┐
- * │ (⚖) Saldo total da equipe│ │ (≡) Moviment.│ │ (↑) Créditos │
- * │ +14h15 │ │ 24 │ │ 32h30 │
- * │ 32h30 créditos · … │ │ — vs. ant. │ │ — vs. ant. │
- * │ ↑ +12% vs. anterior │ └──────────────┘ └──────────────┘
- * └───────────────────────────┘ ┌──────────────┐ ┌──────────────┐
- * │ (↓) Débitos │ │ (⚠) Colab. 3 │
- * │ 18h15 │ │ 5h00 a comp. │
- * └──────────────┘ └──────────────┘
+ *   ┌───────────────────────────┐ ┌──────────────┐ ┌──────────────┐
+ *   │ (⚖)  Saldo total da equipe│ │ (≡) Moviment.│ │ (↑) Créditos │
+ *   │      +14h15               │ │     24       │ │     32h30    │
+ *   │      32h30 créditos · …   │ │  —  vs. ant. │ │  —  vs. ant. │
+ *   │      ↑ +12% vs. anterior  │ └──────────────┘ └──────────────┘
+ *   └───────────────────────────┘ ┌──────────────┐ ┌──────────────┐
+ *                                 │ (↓) Débitos  │ │ (⚠) Colab. 3 │
+ *                                 │     18h15    │ │ 5h00 a comp. │
+ *                                 └──────────────┘ └──────────────┘
  *
  * A referência de organização interna (imagem 5 — Hub de Treinamentos) é uma
  * LINHA: bloco do ícone à esquerda, coluna de leitura à direita com título,
@@ -67,6 +67,7 @@ import {
   type SituacaoSaldos,
   type VariacaoMetrica,
 } from './bancoHorasComum';
+
 export interface BancoHorasKpisProps {
   /** Recorte de MOVIMENTO do período escolhido no extrato. */
   resumo: ResumoHoras;
@@ -81,6 +82,7 @@ export interface BancoHorasKpisProps {
   /** Posição da faixa na BANDA de KPI Cards (fila intercalada do sistema). */
   index?: number;
 }
+
 /**
  * Proporção da faixa: o protagonista leva ~28% da largura e divide a linha com
  * os quatro secundários. `minmax(0,…)` impede que um nome comprido force a
@@ -96,6 +98,7 @@ export interface BancoHorasKpisProps {
  */
 const GRADE =
   'grid auto-rows-fr grid-cols-1 gap-[12px] min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 min-[1480px]:grid-cols-[minmax(0,1.38fr)_repeat(3,minmax(0,1fr))_minmax(0,1.07fr)]';
+
 /**
  * ── ANATOMIA DE UM KPI CARD (a mesma do Hub de Treinamentos) ────────────────
  * `Card` → linha flex centralizada: bloco do ÍCONE à esquerda, coluna de
@@ -115,19 +118,23 @@ const ICONE = 'h-[15px] w-[15px]';
  */
 const TITULO_CARTAO = 'line-clamp-2 min-h-[23px] w-full text-[10px] font-medium leading-[1.15] text-muted-foreground';
 const VALOR_CARTAO = 'min-w-0 max-w-full truncate text-[20px] font-semibold leading-none tabular-nums text-foreground';
+
 /** `+14h15` para crédito e `-3h45` para débito (o formatador segue o do sistema). */
 function horasComSinalTexto(horas: number): string {
   const texto = formatarHorasBanco(horas);
   return horas > 0 ? `+${texto}` : texto;
 }
+
 /** `1 colaborador` / `N colaboradores`. */
 function pluralColaboradores(quantidade: number): string {
   return quantidade === 1 ? '1 colaborador' : `${quantidade} colaboradores`;
 }
+
 /** `1 lançamento` / `N lançamentos`. */
 function pluralLancamentos(quantidade: number): string {
   return quantidade === 1 ? '1 lançamento' : `${quantidade} lançamentos`;
 }
+
 /**
  * Selo compacto de variação ("↑ +12%").
  *
@@ -156,10 +163,12 @@ function SeloVariacao({
       </span>
     );
   }
+
   const subiu = variacao.percentual > 0;
   const neutro = variacao.percentual === 0;
   const favoravel = inverso ? !subiu : subiu;
   const Icone = subiu ? ArrowUpRight : ArrowDownRight;
+
   return (
     <span
       className={cn(
@@ -177,6 +186,7 @@ function SeloVariacao({
     </span>
   );
 }
+
 /** Rodapé padrão de um card secundário: selo de variação + janela comparada. */
 function RodapeVariacao({
   variacao,
@@ -196,6 +206,7 @@ function RodapeVariacao({
     </div>
   );
 }
+
 interface CartaoSecundarioProps {
   index: number;
   icone: LucideIcon;
@@ -207,15 +218,16 @@ interface CartaoSecundarioProps {
   acao?: ReactNode;
   destaque?: boolean;
 }
+
 /**
  * Card secundário — a anatomia da referência (Hub de Treinamentos), sem o
  * minigráfico:
  *
- * ┌──────────────────────────────────┐
- * │ [≡] Movimentações │ ← ícone 40 px à esquerda (centrado)
- * │ 24 │ ← valor em destaque
- * │ ↑ +20% vs. anterior │ ← leitura auxiliar
- * └──────────────────────────────────┘
+ *   ┌──────────────────────────────────┐
+ *   │ [≡]  Movimentações               │  ← ícone 40 px à esquerda (centrado)
+ *   │      24                          │  ← valor em destaque
+ *   │      ↑ +20%  vs. anterior        │  ← leitura auxiliar
+ *   └──────────────────────────────────┘
  *
  * O título reserva DUAS linhas (`min-h`) para que os quatro secundários alinhem
  * valor e rodapé mesmo quando um rótulo é mais comprido — e o card não guarda
@@ -240,19 +252,23 @@ function CartaoSecundario({
       <span className={cn(BLOCO_ICONE, tom)}>
         <Icone className={ICONE} aria-hidden />
       </span>
+
       <div className={COLUNA_TEXTO}>
         <p className={TITULO_CARTAO} title={rotulo}>
           {rotulo}
         </p>
+
         <div className="flex w-full min-w-0 items-center gap-[6px]">
           <p className={VALOR_CARTAO}>{valor}</p>
           {acao}
         </div>
+
         {rodape}
       </div>
     </MotionCard>
   );
 }
+
 export function BancoHorasKpis({
   resumo,
   situacao,
@@ -263,22 +279,25 @@ export function BancoHorasKpis({
 }: BancoHorasKpisProps) {
   const saldoPositivo = resumo.saldo >= 0;
   const semMovimento = resumo.registros === 0;
+
   const rotuloComparacao =
     comparativo.saldo.percentual === null
       ? 'sem base no período anterior'
       : periodoAtivo
         ? 'em relação ao período anterior'
         : 'em relação ao recorte anterior';
+
   const descricaoNegativos =
     situacao.negativos === 0
       ? 'Nenhum colaborador no vermelho'
       : `${formatarHorasBanco(situacao.horasNegativas)} a compensar`;
+
   return (
     <EntradaPresenca>
       <div className={GRADE}>
         {/* PROTAGONISTA — o único card com fundo tingido; valor em maior peso.
-Em 2 e 3 colunas ele ocupa a linha inteira (o grid fecha sem célula
-vazia); na faixa de 5, volta a ser uma coluna só. */}
+            Em 2 e 3 colunas ele ocupa a linha inteira (o grid fecha sem célula
+            vazia); na faixa de 5, volta a ser uma coluna só. */}
         <MotionCard
           {...propsEntradaGlobal(index, entradaKpiGlobal)}
           data-entrada="cascata"
@@ -299,10 +318,12 @@ vazia); na faixa de 5, volta a ser uma coluna só. */}
           >
             <Scale className={ICONE} aria-hidden />
           </span>
+
           <div className={COLUNA_TEXTO}>
             <p className="w-full truncate text-[11px] font-medium leading-tight text-muted-foreground">
               Saldo total da equipe
             </p>
+
             <p
               className={cn(
                 'max-w-full truncate text-[23px] font-semibold leading-none tracking-tight tabular-nums',
@@ -311,11 +332,13 @@ vazia); na faixa de 5, volta a ser uma coluna só. */}
             >
               {horasComSinalTexto(resumo.saldo)}
             </p>
+
             <p className="w-full truncate text-[10px] leading-tight text-muted-foreground">
               {semMovimento
                 ? 'Sem movimentações no recorte'
                 : `${formatarHorasBanco(resumo.creditos)} créditos · ${formatarHorasBanco(resumo.debitos)} débitos`}
             </p>
+
             <div className="flex w-full min-w-0 items-center gap-[6px]">
               <SeloVariacao variacao={comparativo.saldo} />
               <span
@@ -327,6 +350,7 @@ vazia); na faixa de 5, volta a ser uma coluna só. */}
             </div>
           </div>
         </MotionCard>
+
         {/* SECUNDÁRIOS — quatro cards de mesma anatomia e mesma altura. */}
         <CartaoSecundario
           index={index + 1}
@@ -336,6 +360,7 @@ vazia); na faixa de 5, volta a ser uma coluna só. */}
           valor={String(resumo.registros)}
           rodape={<RodapeVariacao variacao={comparativo.movimentacoes} rotuloJanela={comparativo.rotuloJanela} />}
         />
+
         <CartaoSecundario
           index={index + 2}
           icone={TrendingUp}
@@ -344,6 +369,7 @@ vazia); na faixa de 5, volta a ser uma coluna só. */}
           valor={formatarHorasBanco(resumo.creditos)}
           rodape={<RodapeVariacao variacao={comparativo.creditos} rotuloJanela={comparativo.rotuloJanela} />}
         />
+
         <CartaoSecundario
           index={index + 3}
           icone={TrendingDown}
@@ -352,6 +378,7 @@ vazia); na faixa de 5, volta a ser uma coluna só. */}
           valor={formatarHorasBanco(resumo.debitos)}
           rodape={<RodapeVariacao variacao={comparativo.debitos} inverso rotuloJanela={comparativo.rotuloJanela} />}
         />
+
         <CartaoSecundario
           index={index + 4}
           icone={TriangleAlert}
@@ -361,12 +388,12 @@ vazia); na faixa de 5, volta a ser uma coluna só. */}
           destaque={situacao.negativos > 0}
           acao={
             /* "Ver lista" dividindo a linha do valor: o atalho continua ali sem
-criar uma quarta faixa (era ele que esticava este card). */
+               criar uma quarta faixa (era ele que esticava este card). */
             <Button
               variant="outline"
               onClick={onVerSaldosNegativos}
               disabled={!onVerSaldosNegativos || situacao.negativos === 0}
-              className="ml-auto shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold"
+              className="ml-auto  shrink-0 justify-center gap-[4px] rounded-[6px] px-[7px] text-[9.5px] font-semibold"
             >
               Ver lista
               <ArrowRight className="h-[10px] w-[10px]" aria-hidden />

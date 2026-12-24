@@ -12,15 +12,18 @@ import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { FormField, FormSelect } from '@/components/forms';
 import { useForm, Controller } from 'react-hook-form';
+
 interface BeneficiosTabProps {
   colaboradorId: string;
 }
+
 type VinculoForm = {
   tipo_beneficio_id: string;
   valor: number;
   desconto: number;
   data_inicio: string;
 };
+
 export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
   const { beneficios, isLoading, vincularBeneficio, desvincularBeneficio } = useBeneficiosColaborador(colaboradorId);
   const { data: planosDisponiveis = [] } = useQuery({
@@ -36,6 +39,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
     },
   });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   const { register, handleSubmit, reset, watch, control } = useForm<VinculoForm>({
     defaultValues: {
       tipo_beneficio_id: '',
@@ -44,10 +48,13 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
       data_inicio: todayLocalISO(),
     },
   });
+
   // eslint-disable-next-line react-hooks/incompatible-library
   const selectedPlanId = watch('tipo_beneficio_id');
   const selectedPlan = planosDisponiveis.find((p) => p.id === selectedPlanId) ?? null;
+
   const formatCurrency = (v: number | null) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
   const onVincular = async (data: VinculoForm) => {
     await vincularBeneficio({
       ...data,
@@ -57,18 +64,21 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
     setIsDialogOpen(false);
     reset();
   };
+
   if (isLoading)
     return (
       <div className="flex justify-center p-8">
         <Spinner />
       </div>
     );
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-display font-bold flex items-center gap-2">
           <Gift className="h-5 w-5 text-primary" /> Benefícios Ativos
         </h3>
+
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button size="sm" className="rounded-xl gap-2 shadow-xs">
@@ -93,6 +103,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                   />
                 )}
               />
+
               <div className="grid grid-cols-2 gap-4">
                 <FormField
                   label="Valor (R$)"
@@ -103,9 +114,11 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                 />
                 <FormField label="Desconto (R$)" type="number" step="0.01" {...register('desconto')} />
               </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <FormField label="Data Início" type="date" {...register('data_inicio')} />
               </div>
+
               <Button type="submit" className="w-full rounded-xl mt-4">
                 Vincular Agora
               </Button>
@@ -113,6 +126,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
           </DialogContent>
         </Dialog>
       </div>
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="border-info/20 bg-info/5 rounded-2xl md:col-span-3">
           <CardContent className="p-4 flex items-center gap-3">
@@ -124,6 +138,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
           </CardContent>
         </Card>
       </div>
+
       <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
         <CardContent className="p-0">
           <Table>

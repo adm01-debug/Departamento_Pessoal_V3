@@ -3,16 +3,16 @@
  * PESQUISAS DE CLIMA & eNPS — página do módulo (rota `/pesquisas-clima`).
  *
  * ESTRUTURA (de cima para baixo), na ordem da referência aprovada:
- * 1. cabeçalho: título + subtítulo à esquerda, sino de notificações e
- * "+ Nova Pesquisa" à direita;
- * 2. faixa horizontal e densa de MÉTRICAS: os 4 indicadores ocupando 100% da
- * largura útil (grid de 4 colunas iguais, sem coluna reservada);
- * 3. barra de FILTROS: busca (com o atalho ⌘K) + tipo · status · período ·
- * ordenação numa MESMA linha, a busca absorvendo o espaço restante;
- * 4. pílulas de navegação por STATUS, com contagem real em cada uma;
- * 5. grade de cartões (ativa/encerrada/rascunho) — termina no último cartão
- * real; a criação mora SÓ no "+ Nova Pesquisa" do cabeçalho (o slot vazio
- * tracejado que fechava a grade foi removido por ser ação redundante).
+ *   1. cabeçalho: título + subtítulo à esquerda, sino de notificações e
+ *      "+ Nova Pesquisa" à direita;
+ *   2. faixa horizontal e densa de MÉTRICAS: os 4 indicadores ocupando 100% da
+ *      largura útil (grid de 4 colunas iguais, sem coluna reservada);
+ *   3. barra de FILTROS: busca (com o atalho ⌘K) + tipo · status · período ·
+ *      ordenação numa MESMA linha, a busca absorvendo o espaço restante;
+ *   4. pílulas de navegação por STATUS, com contagem real em cada uma;
+ *   5. grade de cartões (ativa/encerrada/rascunho) — termina no último cartão
+ *      real; a criação mora SÓ no "+ Nova Pesquisa" do cabeçalho (o slot vazio
+ *      tracejado que fechava a grade foi removido por ser ação redundante).
  *
  * O que é CALCULADO e o que é VITRINE está separado em `pesquisasComum`:
  * contagens, adesão e participação média saem dos dados da tela; a variação
@@ -30,6 +30,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MotionConfig, motion } from 'framer-motion';
 import { ArrowUpDown, ClipboardList, Gauge, HeartPulse, Plus, Search, SearchX, UserCheck, X } from 'lucide-react';
 import { toast } from 'sonner';
+
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -73,12 +74,15 @@ import {
   type StatusPesquisa,
   type TipoPesquisa,
 } from '@/components/pesquisas/pesquisasComum';
+
 import { pesquisaService } from '@/services/pesquisaService';
 import { useEmpresas } from '@/hooks';
 import { MOTION_REDUCED_MODE } from '@/lib/motionMode';
 // MOCK VISUAL — ver src/mocks/pesquisasClimaMock.ts.
 import { bloquearEscritaPesquisas, getMockPesquisas, isPesquisasMockEnabled } from '@/mocks/pesquisasClimaMock';
+
 /* ─── Coreografia das janelas (a MESMA do popup “Pendências”) ───────────────── */
+
 /**
  * Quantos blocos cascateiam em cada janela deste módulo: cabeçalho + corpo +
  * rodapé. É o número que `cascadeShellVariants`/`cascadeOverlayVariants` usam
@@ -87,7 +91,9 @@ import { bloquearEscritaPesquisas, getMockPesquisas, isPesquisasMockEnabled } fr
  * inventa uma coreografia própria.
  */
 const BLOCOS_CASCATA_JANELA = 3;
+
 /* ─── Configuração das pílulas de status ────────────────────────────────────── */
+
 /**
  * Cada aba usa a pílula do módulo (`PilulaFiltroPesquisa`) com a paleta da SUA
  * categoria: lime para o agregador "Todas", verde para Ativas, azul para
@@ -100,6 +106,7 @@ const ABAS: Array<{ valor: AbaFiltro; rotulo: string; tema: (typeof PALETAS_CHIP
   { valor: 'encerrada', rotulo: 'Encerradas', tema: PALETAS_CHIP.blue },
   { valor: 'rascunho', rotulo: 'Rascunhos', tema: PALETAS_CHIP.amber },
 ];
+
 /**
  * Tipos de pergunta. `pesquisas_perguntas.tipo` é `text` sem CHECK no banco,
  * então o conjunto fechado vive aqui — e some do formulário se alguém abrir o
@@ -111,6 +118,7 @@ const TIPOS_PERGUNTA = [
   { valor: 'sim_nao', rotulo: 'Sim / Não' },
 ] as const;
 type TipoPergunta = (typeof TIPOS_PERGUNTA)[number]['valor'];
+
 interface FormPesquisa {
   titulo: string;
   descricao: string;
@@ -119,6 +127,7 @@ interface FormPesquisa {
   data_inicio: string;
   data_fim: string;
 }
+
 const FORM_VAZIO: FormPesquisa = {
   titulo: '',
   descricao: '',
@@ -127,15 +136,18 @@ const FORM_VAZIO: FormPesquisa = {
   data_inicio: '',
   data_fim: '',
 };
+
 /** eNPS sempre com sinal explícito ("+42" / "-12"), como na referência. */
 function formatarEnps(valor: number): string {
   return valor > 0 ? `+${valor}` : String(valor);
 }
+
 export default function PesquisasClimaPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const buscaRef = useRef<HTMLInputElement>(null);
+
   /* ─── Estado da grade ────────────────────────────────────────────────────── */
   const [busca, setBusca] = useState('');
   const [aba, setAba] = useState<AbaFiltro>('todas');
@@ -143,6 +155,7 @@ export default function PesquisasClimaPage() {
   const [statusDropdown, setStatusDropdown] = useState<StatusPesquisa | 'todos'>('todos');
   const [periodo, setPeriodo] = useState<PeriodoFiltro>('qualquer');
   const [ordenacao, setOrdenacao] = useState<Ordenacao>('recentes');
+
   /* ─── Diálogos ───────────────────────────────────────────────────────────── */
   const [dialogoAberto, setDialogoAberto] = useState(false);
   const [editando, setEditando] = useState<PesquisaListada | null>(null);
@@ -153,6 +166,7 @@ export default function PesquisasClimaPage() {
   const [novaPergunta, setNovaPergunta] = useState('');
   const [novoTipoPergunta, setNovoTipoPergunta] = useState<TipoPergunta>('escala');
   const [novaObrigatoria, setNovaObrigatoria] = useState(true);
+
   // Atalho ⌘/Ctrl+K leva o foco à busca (o mesmo hint exibido dentro do campo).
   useEffect(() => {
     const aoTeclar = (event: KeyboardEvent) => {
@@ -164,6 +178,7 @@ export default function PesquisasClimaPage() {
     window.addEventListener('keydown', aoTeclar);
     return () => window.removeEventListener('keydown', aoTeclar);
   }, []);
+
   /* ─── Dados ──────────────────────────────────────────────────────────────── */
   // MOCK VISUAL — ver src/mocks/pesquisasClimaMock.ts.
   const mockAtivo = isPesquisasMockEnabled();
@@ -184,7 +199,9 @@ export default function PesquisasClimaPage() {
     },
     enabled: !!empresaAtual?.id || mockAtivo,
   });
+
   const invalidar = () => qc.invalidateQueries({ queryKey: ['pesquisas'] });
+
   /**
    * Cria OU atualiza, conforme o diálogo: sem `editando` é uma pesquisa nova
    * (nasce como rascunho); com `editando` é o rascunho retomado pelo botão
@@ -212,6 +229,7 @@ export default function PesquisasClimaPage() {
     },
     onError: () => toast.error(editando ? 'Não foi possível atualizar o rascunho' : 'Erro ao criar pesquisa'),
   });
+
   const alterarStatus = useMutation({
     mutationFn: ({ id, status }: { id: string; status: StatusPesquisa }) =>
       pesquisaService.atualizar(id, { status }, empresaAtual!.id),
@@ -221,6 +239,7 @@ export default function PesquisasClimaPage() {
     },
     onError: () => toast.error('Não foi possível alterar o status da pesquisa'),
   });
+
   const excluir = useMutation({
     mutationFn: (id: string) => pesquisaService.excluir(id, empresaAtual!.id),
     onSuccess: () => {
@@ -229,6 +248,7 @@ export default function PesquisasClimaPage() {
     },
     onError: () => toast.error('Não foi possível excluir a pesquisa'),
   });
+
   /* ─── Perguntas do rascunho ──────────────────────────────────────────────────
    * `pesquisaService` já expunha listarPerguntas/criarPergunta/excluirPergunta
    * desde sempre e NINGUÉM chamava: dava para criar e publicar uma pesquisa com
@@ -246,8 +266,10 @@ export default function PesquisasClimaPage() {
     queryFn: () => pesquisaService.listarPerguntas(pesquisaEmEdicao!),
     enabled: !!pesquisaEmEdicao,
   });
+
   const invalidarPerguntas = (pesquisaId: string) =>
     qc.invalidateQueries({ queryKey: ['pesquisas-perguntas', pesquisaId] });
+
   const adicionarPergunta = useMutation({
     mutationFn: async () => {
       const texto = novaPergunta.trim();
@@ -268,6 +290,7 @@ export default function PesquisasClimaPage() {
     },
     onError: () => toast.error('Não foi possível adicionar a pergunta'),
   });
+
   const removerPergunta = useMutation({
     mutationFn: (id: string) => pesquisaService.excluirPergunta(id, empresaAtual!.id),
     onSuccess: () => {
@@ -276,6 +299,7 @@ export default function PesquisasClimaPage() {
     },
     onError: () => toast.error('Não foi possível remover a pergunta'),
   });
+
   /* ─── Derivados ──────────────────────────────────────────────────────────── */
   // Mesmo padrão de `PremiacoesPage`: "hoje" é fixado uma vez por render e a
   // inteligência fica em funções puras (`pesquisasComum`) — nada de cálculo
@@ -284,20 +308,24 @@ export default function PesquisasClimaPage() {
   const metricas = calcularMetricas(pesquisas);
   const filtros: FiltrosPesquisas = { aba, tipo, status: statusDropdown, periodo, busca, ordenacao };
   const pesquisasFiltradas = filtrarPesquisas(pesquisas, filtros, hoje);
+
   const contagens: Record<AbaFiltro, number> = {
     todas: metricas.total,
     ativa: metricas.ativas,
     encerrada: metricas.encerradas,
     rascunho: metricas.rascunhos,
   };
+
   const temFiltroAtivo =
     busca.trim() !== '' || tipo !== 'todos' || statusDropdown !== 'todos' || periodo !== 'qualquer';
+
   /* ─── Handlers ───────────────────────────────────────────────────────────── */
   function abrirCriacao() {
     setEditando(null);
     setForm(FORM_VAZIO);
     setDialogoAberto(true);
   }
+
   function abrirEdicao(pesquisa: PesquisaListada) {
     setEditando(pesquisa);
     setForm({
@@ -310,15 +338,18 @@ export default function PesquisasClimaPage() {
     });
     setDialogoAberto(true);
   }
+
   function fecharDialogo() {
     setDialogoAberto(false);
     setEditando(null);
     setForm(FORM_VAZIO);
   }
+
   function salvarPesquisa() {
     if (bloquearEscritaPesquisas(editando ? 'Editar rascunho' : 'Criar pesquisa')) return;
     salvar.mutate();
   }
+
   async function publicar(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Publicar pesquisa')) return;
     // Publicar sem pergunta abre uma pesquisa que não pode ser respondida —
@@ -336,16 +367,19 @@ export default function PesquisasClimaPage() {
     }
     alterarStatus.mutate({ id: pesquisa.id, status: 'ativa' });
   }
+
   function encerrar(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Encerrar pesquisa')) return;
     alterarStatus.mutate({ id: pesquisa.id, status: 'encerrada' });
   }
+
   function excluirPesquisa(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Excluir pesquisa')) return;
     void excluir.mutateAsync(pesquisa.id).catch(() => {
       /* toast no onError da mutation */
     });
   }
+
   function limparFiltros() {
     setBusca('');
     setTipo('todos');
@@ -353,6 +387,7 @@ export default function PesquisasClimaPage() {
     setPeriodo('qualquer');
     setAba('todas');
   }
+
   // Estado vazio: a criação agora mora apenas no "+ Nova Pesquisa" do
   // cabeçalho, então o texto aponta para o botão do topo — e não mais para o
   // card tracejado, que não existe mais na grade.
@@ -360,10 +395,12 @@ export default function PesquisasClimaPage() {
     pesquisas.length === 0
       ? 'Nenhuma pesquisa cadastrada ainda. Use “+ Nova Pesquisa”, no topo, para montar a primeira.'
       : 'Nenhuma pesquisa corresponde aos filtros aplicados.';
+
   // Dados do diálogo de acompanhamento, calculados fora do JSX.
   const adesaoResultados = resultados ? adesaoDe(resultados) : null;
   const temaResultados = resultados ? temaTipo(resultados.tipo) : null;
   const statusResultados = resultados ? temaStatus(resultados.status) : null;
+
   return (
     <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
       <>
@@ -375,7 +412,7 @@ export default function PesquisasClimaPage() {
           actions={
             <>
               {/* Sino REAL do Design System (o mesmo do Header): o badge vermelho
-aparece com a contagem de notificações não lidas. */}
+                aparece com a contagem de notificações não lidas. */}
               <NotificationCenter />
               <Button
                 onClick={abrirCriacao}
@@ -387,8 +424,8 @@ aparece com a contagem de notificações não lidas. */}
           }
         >
           {/* 1 · FAIXA DE MÉTRICAS — os quatro indicadores ocupam 100% da largura
-útil em colunas IGUAIS (a busca saiu daqui e foi para a barra de
-filtros, logo abaixo). */}
+            útil em colunas IGUAIS (a busca saiu daqui e foi para a barra de
+            filtros, logo abaixo). */}
           <EntradaPresenca>
             <div className="grid min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
               <IndicadorPesquisa
@@ -425,10 +462,11 @@ filtros, logo abaixo). */}
               />
             </div>
           </EntradaPresenca>
+
           {/* 2 · BARRA DE FILTROS (busca + dropdowns) + 3 · PÍLULAS DE STATUS.
-A busca abre a linha ocupando o espaço restante; os dropdowns
-recortam tipo, status e período; a ordenação fica no extremo direito
-com o ícone de setas opostas, como na referência. */}
+            A busca abre a linha ocupando o espaço restante; os dropdowns
+            recortam tipo, status e período; a ordenação fica no extremo direito
+            com o ícone de setas opostas, como na referência. */}
           <EntradaPresenca>
             <div className="space-y-2">
               <div className="grid min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-[minmax(240px,1.6fr)_repeat(3,minmax(0,1fr))_minmax(180px,210px)]">
@@ -459,6 +497,7 @@ com o ícone de setas opostas, como na referência. */}
                     ⌘K
                   </kbd>
                 </div>
+
                 <Select value={tipo} onValueChange={(valor) => setTipo(valor as TipoPesquisa | 'todos')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de pesquisa"
@@ -474,6 +513,7 @@ com o ícone de setas opostas, como na referência. */}
                     ))}
                   </SelectContent>
                 </Select>
+
                 <Select
                   value={statusDropdown}
                   onValueChange={(valor) => setStatusDropdown(valor as StatusPesquisa | 'todos')}
@@ -492,6 +532,7 @@ com o ícone de setas opostas, como na referência. */}
                     ))}
                   </SelectContent>
                 </Select>
+
                 <Select value={periodo} onValueChange={(valor) => setPeriodo(valor as PeriodoFiltro)}>
                   <SelectTrigger
                     aria-label="Filtrar por período"
@@ -507,6 +548,7 @@ com o ícone de setas opostas, como na referência. */}
                     ))}
                   </SelectContent>
                 </Select>
+
                 <div className="relative min-w-0">
                   <ArrowUpDown
                     className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
@@ -529,10 +571,11 @@ com o ícone de setas opostas, como na referência. */}
                   </Select>
                 </div>
               </div>
+
               {/* Pílulas de status: contagem REAL de cada estado (as mesmas
-contagens que alimentam os indicadores do topo). Anatomia SEM a
-bolinha colorida: só o rótulo centralizado e o badge numérico na
-ponta direita, com as MESMAS cores — ver `PilulaFiltroPesquisa`. */}
+                contagens que alimentam os indicadores do topo). Anatomia SEM a
+                bolinha colorida: só o rótulo centralizado e o badge numérico na
+                ponta direita, com as MESMAS cores — ver `PilulaFiltroPesquisa`. */}
               <div className="flex min-w-0 flex-wrap items-center gap-2">
                 {ABAS.map((item) => (
                   <div key={item.valor} className="flex min-w-fit flex-1">
@@ -549,9 +592,10 @@ ponta direita, com as MESMAS cores — ver `PilulaFiltroPesquisa`. */}
               </div>
             </div>
           </EntradaPresenca>
+
           {/* 4 · GRADE DE PESQUISAS — cada cartão carrega tipo, status, título,
-descrição, período, identificação, adesão e as ações; o ÚLTIMO slot
-é sempre o card tracejado de criação. */}
+            descrição, período, identificação, adesão e as ações; o ÚLTIMO slot
+            é sempre o card tracejado de criação. */}
           {isLoading ? (
             <div className="flex items-center justify-center py-16">
               <Spinner />
@@ -564,12 +608,18 @@ descrição, período, identificação, adesão e as ações; o ÚLTIMO slot
                   <p className="text-[13px] font-medium text-foreground">Nenhuma pesquisa encontrada</p>
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
                   {temFiltroAtivo && (
-                    <Button variant="outline" size="sm" onClick={limparFiltros} className="mt-1 rounded-lg text-[11px]">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={limparFiltros}
+                      className="mt-1  rounded-lg text-[11px]"
+                    >
                       Limpar filtros
                     </Button>
                   )}
                 </div>
               )}
+
               <EntradaPresenca>
                 <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 md:grid-cols-2 xl:grid-cols-3">
                   {pesquisasFiltradas.map((pesquisa, indice) => (
@@ -590,17 +640,19 @@ descrição, período, identificação, adesão e as ações; o ÚLTIMO slot
             </>
           )}
         </PageLayout>
+
         {/* ── DIÁLOGO DE CRIAÇÃO / EDIÇÃO ────────────────────────────────────────
-O MESMO diálogo para as duas ações: aberto pelo "+ Nova Pesquisa" (sem
-`editando`) ou por "Continuar edição" (com o rascunho carregado).
-ANIMAÇÃO: clonada do popup "Pendências" (`ui/animated-cascade-dialog.tsx`)
-— a moldura é a `CascadeDialogFrame`, a MESMA que ele usa: `AnimatePresence`
-+ `forceMount` (entrada e saída), véu `bg-black/60 backdrop-blur-sm` em
-fade, caixa que nasce pequena, estica as laterais e depois a altura
-(`cascadeShellVariants`, `transformOrigin: top center`) e conteúdo em
-cascata (`cascadeItemVariants`: cabeçalho → formulário → rodapé). Nenhum
-número é recriado aqui: tudo vem de `ui/cascade-motion.ts`.
-Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
+          O MESMO diálogo para as duas ações: aberto pelo "+ Nova Pesquisa" (sem
+          `editando`) ou por "Continuar edição" (com o rascunho carregado).
+
+          ANIMAÇÃO: clonada do popup "Pendências" (`ui/animated-cascade-dialog.tsx`)
+          — a moldura é a `CascadeDialogFrame`, a MESMA que ele usa: `AnimatePresence`
+          + `forceMount` (entrada e saída), véu `bg-black/60 backdrop-blur-sm` em
+          fade, caixa que nasce pequena, estica as laterais e depois a altura
+          (`cascadeShellVariants`, `transformOrigin: top center`) e conteúdo em
+          cascata (`cascadeItemVariants`: cabeçalho → formulário → rodapé). Nenhum
+          número é recriado aqui: tudo vem de `ui/cascade-motion.ts`.
+          Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
         <CascadeDialogFrame
           open={dialogoAberto}
           onOpenChange={(aberto) => {
@@ -620,6 +672,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
               </DialogDescription>
             </DialogHeader>
           </motion.div>
+
           <motion.div variants={cascadeItemVariants}>
             <div className="space-y-4">
               <div className="space-y-1.5">
@@ -631,6 +684,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
                   placeholder="Ex: Pesquisa de Clima Q1 2026"
                 />
               </div>
+
               <div className="space-y-1.5">
                 <Label htmlFor="pesquisa-tipo">Tipo</Label>
                 <Select
@@ -649,6 +703,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
                   </SelectContent>
                 </Select>
               </div>
+
               <div className="space-y-1.5">
                 <Label htmlFor="pesquisa-descricao">Descrição</Label>
                 <Textarea
@@ -658,6 +713,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
                   placeholder="Objetivo da pesquisa em uma frase"
                 />
               </div>
+
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="pesquisa-inicio">Data início</Label>
@@ -678,6 +734,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
                   />
                 </div>
               </div>
+
               <div className="flex items-center gap-2">
                 <Switch
                   id="pesquisa-anonima"
@@ -686,6 +743,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
                 />
                 <Label htmlFor="pesquisa-anonima">Respostas anônimas</Label>
               </div>
+
               {editando ? (
                 <div className="space-y-2 rounded-xl border border-border/40 bg-muted/30 p-3">
                   <div className="flex items-baseline justify-between">
@@ -696,6 +754,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
                         : `${perguntas.length} ${perguntas.length === 1 ? 'pergunta' : 'perguntas'}`}
                     </span>
                   </div>
+
                   {carregandoPerguntas ? (
                     <Spinner />
                   ) : (
@@ -730,6 +789,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
                       ))}
                     </ul>
                   )}
+
                   <div className="flex items-end gap-2">
                     <div className="min-w-0 flex-1 space-y-1">
                       <Label htmlFor="nova-pergunta" className="text-[11px]">
@@ -767,6 +827,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
                       Adicionar
                     </Button>
                   </div>
+
                   <div className="flex items-center gap-2">
                     <Switch id="nova-obrigatoria" checked={novaObrigatoria} onCheckedChange={setNovaObrigatoria} />
                     <Label htmlFor="nova-obrigatoria" className="text-[11px]">
@@ -782,6 +843,7 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
               )}
             </div>
           </motion.div>
+
           <motion.div variants={cascadeItemVariants}>
             <DialogFooter>
               <Button variant="outline" onClick={fecharDialogo}>
@@ -793,19 +855,20 @@ Fechamento (X, rodapé, Esc, clique fora) continua 100% do Radix. */}
             </DialogFooter>
           </motion.div>
         </CascadeDialogFrame>
+
         {/* ── DIÁLOGO DE ACOMPANHAMENTO / RESULTADOS ─────────────────────────────
-Ação principal de "Acompanhar" (ativa) e "Ver resultados" (encerrada).
-Reúne o que o módulo JÁ tem: status, período, identificação e adesão.
-O detalhamento por pergunta não é oferecido aqui — a nota no rodapé do
-painel deixa isso explícito em vez de exibir gráfico decorativo.
-MESMA moldura/clonagem da janela de criação — que é a do popup
-"Pendências" (`CascadeDialogFrame` + `cascadeItemVariants`): a janela
-emerge pequena e se abre, e o véu entra em fade junto (`backdrop-blur-sm`
-incluso), sem nenhuma animação paralela inventada aqui. */}
+          Ação principal de "Acompanhar" (ativa) e "Ver resultados" (encerrada).
+          Reúne o que o módulo JÁ tem: status, período, identificação e adesão.
+          O detalhamento por pergunta não é oferecido aqui — a nota no rodapé do
+          painel deixa isso explícito em vez de exibir gráfico decorativo.
+          MESMA moldura/clonagem da janela de criação — que é a do popup
+          "Pendências" (`CascadeDialogFrame` + `cascadeItemVariants`): a janela
+          emerge pequena e se abre, e o véu entra em fade junto (`backdrop-blur-sm`
+          incluso), sem nenhuma animação paralela inventada aqui. */}
         {/* Montado só quando há pesquisa escolhida: o diálogo lê o usuário
-logado (`useAuth`) para identificar o respondente, e manter isso
-vivo com a janela fechada acoplaria a página inteira ao contexto de
-autenticação sem necessidade. */}
+            logado (`useAuth`) para identificar o respondente, e manter isso
+            vivo com a janela fechada acoplaria a página inteira ao contexto de
+            autenticação sem necessidade. */}
         {respondendo && (
           <ResponderPesquisaDialog
             pesquisa={respondendo}
@@ -819,6 +882,7 @@ autenticação sem necessidade. */}
             }}
           />
         )}
+
         <CascadeDialogFrame
           open={resultados !== null}
           onOpenChange={(aberto) => {
@@ -833,6 +897,7 @@ autenticação sem necessidade. */}
               <DialogDescription>{resultados?.titulo}</DialogDescription>
             </DialogHeader>
           </motion.div>
+
           <motion.div variants={cascadeItemVariants}>
             {resultados && adesaoResultados && temaResultados && statusResultados && (
               <div className="space-y-3">
@@ -849,12 +914,14 @@ autenticação sem necessidade. */}
                     {statusResultados.rotulo}
                   </span>
                 </div>
+
                 <div className="space-y-1 text-[12px] text-muted-foreground">
                   <p>{formatarPeriodo(resultados.data_inicio, resultados.data_fim)}</p>
                   <p>
                     {resultados.anonima ? 'Anônima' : 'Identificada'} · {formatarAtualizacao(resultados.updated_at)}
                   </p>
                 </div>
+
                 {adesaoResultados.disponivel ? (
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] text-muted-foreground">
@@ -862,9 +929,9 @@ autenticação sem necessidade. */}
                       <span className="font-semibold tabular-nums text-foreground">{adesaoResultados.percentual}%</span>
                     </div>
                     {/* Mesma barra animada dos cartões (`BarraAdesao`): cresce
-de zero até o percentual com a régua de "Amplitude de
-Liderança". O degradê deste painel continua o mesmo
-(`primary` → `primary-glow`). */}
+                        de zero até o percentual com a régua de "Amplitude de
+                        Liderança". O degradê deste painel continua o mesmo
+                        (`primary` → `primary-glow`). */}
                     <BarraAdesao
                       value={adesaoResultados.percentual}
                       aria-label={`Adesão de ${adesaoResultados.percentual}%`}
@@ -880,14 +947,16 @@ Liderança". O degradê deste painel continua o mesmo
                     Participação ainda não calculada para esta pesquisa.
                   </p>
                 )}
+
                 {/* Detalhamento por pergunta lido de `pesquisas_respostas`
-(`ResultadosPesquisa`). Antes havia aqui uma nota dizendo
-que o módulo não detalhava por pergunta: detalha, agora que
-existe tela para responder. */}
+                    (`ResultadosPesquisa`). Antes havia aqui uma nota dizendo
+                    que o módulo não detalhava por pergunta: detalha, agora que
+                    existe tela para responder. */}
                 <ResultadosPesquisa pesquisaId={resultados.id} anonima={resultados.anonima} />
               </div>
             )}
           </motion.div>
+
           <motion.div variants={cascadeItemVariants}>
             <DialogFooter>
               {resultados?.status === 'ativa' && (

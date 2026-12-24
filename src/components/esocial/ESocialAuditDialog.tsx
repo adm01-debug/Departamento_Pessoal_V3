@@ -5,11 +5,13 @@ import { ShieldAlert, CheckCircle, AlertTriangle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { ESocialEvento } from '@/services/esocialService';
 import { cn } from '@/lib/utils';
+
 interface ESocialAuditDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   eventos: ESocialEvento[];
 }
+
 export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAuditDialogProps) {
   // Sem eventos não há o que checar: não exibir score 100%/nota A nem "tudo conforme".
   const semEventos = eventos.length === 0;
@@ -17,19 +19,23 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
     // Regras determinísticas sobre os eventos carregados (sem IA).
     const pendentes = eventos.filter((e) => e.status === 'pendente');
     const erros = eventos.filter((e) => e.status === 'erro');
+
     const issues: { type: 'critical' | 'warning' | 'info'; message: string; event?: string }[] = [];
+
     if (erros.length > 0) {
       issues.push({
         type: 'critical' as const,
         message: `${erros.length} eventos estão com erro e bloqueiam o fechamento da folha.`,
       });
     }
+
     if (pendentes.length > 5) {
       issues.push({
         type: 'warning' as const,
         message: 'Volume alto de eventos pendentes para a competência atual.',
       });
     }
+
     const s1200WithoutS1210 = eventos.filter(
       (e) =>
         e.tipo_evento === 'S-1200' &&
@@ -45,17 +51,20 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
         message: `${s1200WithoutS1210.length} remunerações (S-1200) sem o respectivo pagamento (S-1210).`,
       });
     }
+
     if (issues.length === 0) {
       issues.push({
         type: 'info' as const,
         message: 'Todos os eventos analisados estão em conformidade com as regras básicas.',
       });
     }
+
     return {
       score: Math.max(0, 100 - erros.length * 20 - pendentes.length * 2),
       issues,
     };
   }, [eventos]);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md border-border/30 shadow-elevated rounded-2xl p-0 overflow-hidden">
@@ -72,6 +81,7 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
             </div>
           </div>
         </div>
+
         <div className="p-6">
           <AnimatePresence mode="wait">
             <motion.div
@@ -109,6 +119,7 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
                       {results.score > 80 ? 'A' : results.score > 50 ? 'B' : 'C'}
                     </div>
                   </div>
+
                   <div className="space-y-3">
                     <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest px-1">
                       Alertas Detectados
@@ -140,6 +151,7 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
                   </div>
                 </>
               )}
+
               <Button
                 onClick={() => onOpenChange(false)}
                 className="w-full rounded-xl border-primary/20 hover:bg-primary/5"

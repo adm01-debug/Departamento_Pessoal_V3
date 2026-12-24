@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Tables } from '@/integrations/supabase/types';
+
 const statusColors: Record<string, string> = {
   pendente: 'bg-warning/15 text-warning border-0',
   gerada: 'bg-info/15 text-info border-0',
@@ -12,12 +13,15 @@ const statusColors: Record<string, string> = {
   enviada: 'bg-success/15 text-success border-0',
   processada: 'bg-success/15 text-success border-0',
 };
+
 function formatCurrency(v: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
+
 interface DctfTableProps {
   data: Tables<'dctfweb_declaracoes'>[];
 }
+
 export function DctfTable({ data }: DctfTableProps) {
   return (
     <Card className="rounded-2xl border-border/30 overflow-hidden">
@@ -60,6 +64,7 @@ export function DctfTable({ data }: DctfTableProps) {
     </Card>
   );
 }
+
 function baixarSefip(competencia: string, conteudo: string) {
   const url = URL.createObjectURL(new Blob([conteudo], { type: 'text/plain;charset=utf-8' }));
   const a = document.createElement('a');
@@ -68,9 +73,11 @@ function baixarSefip(competencia: string, conteudo: string) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
 interface SefipTableProps {
   data: Tables<'sefip_arquivos'>[];
 }
+
 export function SefipTable({ data }: SefipTableProps) {
   return (
     <Card className="rounded-2xl border-border/30 overflow-hidden">

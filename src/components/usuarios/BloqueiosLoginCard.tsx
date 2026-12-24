@@ -21,6 +21,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { edgeFunctionsService, type BloqueioLogin } from '@/services/edgeFunctionsService';
 import { formatDateTime } from '@/utils/format';
 import { safeErrorMessage } from '@/utils/safeError';
+
 /**
  * Travado é só quem tem `lockout_until` no futuro: a função de login libera a
  * conta sozinha quando o prazo vence, então mostrar `is_locked` cru faria o
@@ -29,13 +30,16 @@ import { safeErrorMessage } from '@/utils/safeError';
 function estaTravado(b: BloqueioLogin, agora: number): boolean {
   return b.is_locked && !!b.lockout_until && new Date(b.lockout_until).getTime() > agora;
 }
+
 export function BloqueiosLoginCard() {
   const qc = useQueryClient();
   const [liberando, setLiberando] = useState<BloqueioLogin | null>(null);
+
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['login-bloqueios'],
     queryFn: async () => (await edgeFunctionsService.listarBloqueiosLogin()).bloqueios,
   });
+
   const desbloquear = useMutation({
     mutationFn: (b: BloqueioLogin) =>
       edgeFunctionsService.desbloquearLogin({
@@ -49,6 +53,7 @@ export function BloqueiosLoginCard() {
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Não foi possível liberar a conta.')),
   });
+
   // Quem nunca errou a senha (attempts 0) não interessa aqui: a linha só existe
   // porque o contador foi zerado num login bem-sucedido.
   const linhas = useMemo(() => (data ?? []).filter((b) => b.attempts > 0 || b.is_locked), [data]);
@@ -56,6 +61,7 @@ export function BloqueiosLoginCard() {
   // para não ler o relógio no meio do render.
   const agora = useMemo(() => new Date().getTime(), []);
   const travados = linhas.filter((b) => estaTravado(b, agora)).length;
+
   return (
     <Card className="rounded-2xl border-border/30 shadow-elevated" data-testid="bloqueios-login">
       <CardHeader>
@@ -138,6 +144,7 @@ export function BloqueiosLoginCard() {
             </Table>
           </>
         )}
+
         <ConfirmDialog
           abertoExterno={!!liberando}
           onAbertoExternoChange={(aberto) => {

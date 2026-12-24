@@ -9,6 +9,7 @@ import { TrainingCover } from './TrainingCover';
 import { corAvatarColaborador, iniciaisColaborador } from './TreinamentoParticipantes';
 import { formatarDataTreinamento } from './treinamentosDerivacoes';
 import type { Certificado } from './certificadosDerivacoes';
+
 /**
  * CARD DE CERTIFICADO.
  *
@@ -29,10 +30,12 @@ export interface CertificadoCardProps {
   /** `true` quando o registro tem `arquivo_url` — define rótulo e ícone de `onVer`. */
   temArquivo?: boolean;
 }
+
 const TOM_DETALHE: Record<'a_vencer' | 'vencido', string> = {
   a_vencer: 'text-warning',
   vencido: 'text-[hsl(var(--destructive-vivid))]',
 };
+
 /**
  * Miniatura DECORATIVA do certificado — nunca um documento com aparência de
  * emissão oficial. Delegada ao `TrainingCover` (formato `miniatura`), que usa a
@@ -54,15 +57,18 @@ function MiniaturaCertificado({ certificado }: { certificado: Certificado }) {
     </div>
   );
 }
+
 export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo = false }: CertificadoCardProps) {
   const [copiado, setCopiado] = useState(false);
   const timer = useRef<number | null>(null);
+
   useEffect(
     () => () => {
       if (timer.current) window.clearTimeout(timer.current);
     },
     []
   );
+
   const copiarCodigo = async () => {
     if (!certificado.codigo) return;
     try {
@@ -75,10 +81,12 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
       toast.error('Não foi possível copiar o código');
     }
   };
+
   const detalheValidade =
     certificado.detalheValidade && (certificado.situacao === 'a_vencer' || certificado.situacao === 'vencido')
       ? TOM_DETALHE[certificado.situacao]
       : null;
+
   return (
     <article
       data-certificado-card={certificado.id}
@@ -87,6 +95,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
     >
       <div className="flex min-w-0 gap-3">
         <MiniaturaCertificado certificado={certificado} />
+
         <div className="@container flex min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <CertificadoStatusBadge situacao={certificado.situacao} />
@@ -94,6 +103,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
               Emitido em {formatarDataTreinamento(certificado.dataEmissao)}
             </span>
           </div>
+
           <h3
             id={`certificado-${certificado.id}`}
             title={certificado.cursoNome}
@@ -101,6 +111,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
           >
             {certificado.cursoNome}
           </h3>
+
           <p className="mt-1 truncate text-[10px] leading-tight text-muted-foreground">
             {certificado.categoria?.trim() || 'Sem categoria'}
             {certificado.cargaHoraria ? (
@@ -110,6 +121,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
               </>
             ) : null}
           </p>
+
           <div className="mt-auto flex min-w-0 items-center gap-2 pt-2">
             <Avatar className="h-[30px] w-[30px] shrink-0 border border-border/50">
               {certificado.colaboradorFoto && (
@@ -137,6 +149,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
           </div>
         </div>
       </div>
+
       <dl
         data-certificado-metadados
         className="mt-2.5 grid grid-cols-[minmax(0,0.87fr)_minmax(0,1.12fr)_minmax(0,1.11fr)] items-start gap-x-2.5 rounded-lg border-y border-border/40 px-3 py-3"
@@ -152,6 +165,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
             {formatarDataTreinamento(certificado.dataEmissao)}
           </dd>
         </div>
+
         <div data-meta="validade" className="min-w-0">
           <dt className="text-[10px] font-medium uppercase leading-tight tracking-[0.08em] text-muted-foreground">
             Validade
@@ -169,6 +183,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
             </span>
           </dd>
         </div>
+
         <div data-meta="codigo" className="min-w-0">
           <dt className="text-[10px] font-medium uppercase leading-tight tracking-[0.08em] text-muted-foreground">
             Código
@@ -194,6 +209,7 @@ export function CertificadoCard({ certificado, onVisualizar, onVer, temArquivo =
           </dd>
         </div>
       </dl>
+
       <div className="mt-auto flex items-center gap-2 pt-2.5">
         <Button
           type="button"

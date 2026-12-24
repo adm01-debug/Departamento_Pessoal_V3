@@ -16,10 +16,12 @@ import {
 import { CheckCircle2, Pencil, PlusCircle, XCircle } from 'lucide-react';
 import type { EmprestimoItem, EmprestimoPatch } from '@/types/descontos';
 import { motivoBloqueioEdicaoEmprestimo, podeEditarEmprestimo } from './emprestimoEdicao';
+
 export type EmprestimoUpdate = {
   id: string;
   patch: EmprestimoPatch;
 };
+
 export function EmprestimosTable({
   emprestimos,
   fmt,
@@ -40,6 +42,7 @@ export function EmprestimosTable({
     nome: string;
     status: 'quitado' | 'cancelado';
   } | null>(null);
+
   return (
     <>
       <Table>

@@ -15,6 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import type { Cargo } from '@/types/entities';
 import { parseMoedaBR } from '@/utils/format';
+
 interface CargoForm {
   nome: string;
   cbo: string;
@@ -23,6 +24,7 @@ interface CargoForm {
   salario_base: string;
   ativo: boolean;
 }
+
 const EMPTY_FORM: CargoForm = {
   nome: '',
   cbo: '',
@@ -31,6 +33,7 @@ const EMPTY_FORM: CargoForm = {
   salario_base: '',
   ativo: true,
 };
+
 function toForm(cargo: Cargo): CargoForm {
   return {
     nome: cargo.nome ?? '',
@@ -41,6 +44,7 @@ function toForm(cargo: Cargo): CargoForm {
     ativo: cargo.ativo !== false,
   };
 }
+
 export default function CargosPage() {
   const {
     cargos,
@@ -60,19 +64,23 @@ export default function CargosPage() {
     isCreating,
     isUpdating,
   } = useCargos();
+
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Cargo | null>(null);
   const [form, setForm] = useState<CargoForm>(EMPTY_FORM);
+
   const openNovo = useCallback(() => {
     setEditing(null);
     setForm(EMPTY_FORM);
     setDialogOpen(true);
   }, []);
+
   const openEditar = useCallback((cargo: Cargo) => {
     setEditing(cargo);
     setForm(toForm(cargo));
     setDialogOpen(true);
   }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nome = form.nome.trim();
@@ -113,6 +121,7 @@ export default function CargosPage() {
       // erro já notificado via toast pelo useGenericCrud; mantém o diálogo aberto
     }
   };
+
   const handleToggleAtivo = async (cargo: Cargo) => {
     try {
       await atualizar({ id: cargo.id, data: { ativo: cargo.ativo === false } });
@@ -120,7 +129,9 @@ export default function CargosPage() {
       // erro já notificado via toast pelo useGenericCrud
     }
   };
+
   const isSaving = isCreating || isUpdating;
+
   const handleSearchChange = useCallback(
     (val: string) => {
       setSearch(val);
@@ -128,13 +139,16 @@ export default function CargosPage() {
     },
     [setSearch, setPage]
   );
+
   const handlePageChange = useCallback(
     (p: number) => {
       setPage(p);
     },
     [setPage]
   );
+
   const formatCurrency = (v: number | null) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
   return (
     <>
       <EntityPageContainer<Cargo>

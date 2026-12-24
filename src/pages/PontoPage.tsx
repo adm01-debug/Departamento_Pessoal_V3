@@ -78,6 +78,7 @@ import { resumirEquipeDoDia, temSaidaPendente } from '@/utils/pontoEquipe';
 import { loggerService } from '@/services/loggerService';
 import { Skeleton } from '@/components/ui/skeleton';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+
 export default function PontoPage() {
   const [loading, setLoading] = useState<string | null>(null);
   const [time, setTime] = useState(new Date());
@@ -86,6 +87,7 @@ export default function PontoPage() {
   const { user } = useAuth();
   const { addOffline, offlineBatidasCount } = usePontoOffline();
   const { empresaAtual } = useEmpresas();
+
   // configuracoes_ponto.exige_reconhecimento_facial — alimenta
   // PontoClockRegister (o switch da aba Configurações agora tem efeito).
   const [abaPrincipal, setAbaPrincipal] = useState<'meu-ponto' | 'gestao'>('meu-ponto');
@@ -94,6 +96,7 @@ export default function PontoPage() {
   // aba de gestão, onde está a tabela completa.
   const irParaGestao = useCallback(() => setAbaPrincipal('gestao'), []);
   const [abaAtiva, setAbaAtiva] = useState('overview');
+
   const qPontoCfg = useQuery({
     queryKey: ['configuracoes-ponto-clock', empresaAtual?.id],
     queryFn: async () => {
@@ -107,6 +110,7 @@ export default function PontoPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const qLocaisTrabalho = useQuery({
     queryKey: ['locais-trabalho-ponto', empresaAtual?.id],
     queryFn: async () => {
@@ -120,11 +124,13 @@ export default function PontoPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   useEffect(() => {
     const i = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(i);
   }, []);
   const today = todayLocalISO();
+
   const qMeuColaborador = useQuery({
     queryKey: ['me-colaborador-ponto', user?.email],
     queryFn: async () => {
@@ -141,9 +147,11 @@ export default function PontoPage() {
     // cada refetch de 30s das queries de ponto refazia esta busca.
     staleTime: Infinity,
   });
+
   // HK-11: fonte única do colaboradorId. As queries abaixo e o handler de
   // registro consomem este valor em vez de resolver o e-mail de novo.
   const colaboradorId = qMeuColaborador.data?.id ?? null;
+
   // D2: quem bate no relógio da unidade não registra pelo app. Erro na consulta
   // não bloqueia a tela — o banco recusa a batida de qualquer forma (gatilho).
   const qUsaRelogio = useQuery({
@@ -155,6 +163,7 @@ export default function PontoPage() {
     },
     enabled: !!user?.id,
   });
+
   const qRegistroHoje = useQuery({
     queryKey: ['registro-ponto-hoje', colaboradorId, today],
     queryFn: async () => {
@@ -171,12 +180,14 @@ export default function PontoPage() {
     enabled: !!colaboradorId,
     refetchInterval: 30000,
   });
+
   const qBatidasHoje = useQuery({
     queryKey: ['batidas-hoje', empresaAtual?.id, today],
     queryFn: () => batidasPontoService.listarPorData(today, empresaAtual?.id ?? ''),
     enabled: !!empresaAtual?.id,
     refetchInterval: 30000,
   });
+
   const qRegistrosSemana = useQuery({
     queryKey: ['registros-semana', colaboradorId],
     queryFn: async () => {
@@ -194,22 +205,27 @@ export default function PontoPage() {
     },
     enabled: !!colaboradorId,
   });
+
   // KPIs da aba Gestão calculados dos mesmos registros que alimentam GestaoPontoAnalytics.
   const qBancoResumo = useQuery({
     queryKey: ['banco-horas-resumo', colaboradorId],
     queryFn: async () => {
       if (!colaboradorId) return null;
+
       const { data: bancoData } = await supabase
         .from('banco_horas')
         .select('horas, tipo')
         .eq('colaborador_id', colaboradorId);
+
       if (!bancoData) return { saldo: '00:00', saldoMinutos: 0, tipo: 'credito' } as BancoHorasResumo;
+
       let totalMinutos = 0;
       bancoData.forEach((b) => {
         const [h, m] = (b.horas || '00:00').split(':').map(Number);
         const mins = h * 60 + (m || 0);
         totalMinutos += b.tipo === 'credito' ? mins : -mins;
       });
+
       const absMins = Math.abs(totalMinutos);
       const h = Math.floor(absMins / 60);
       const m = absMins % 60;
@@ -223,6 +239,7 @@ export default function PontoPage() {
   });
   const bancoResumo = qBancoResumo.data;
   const registrosSemana = useMemo(() => qRegistrosSemana.data ?? [], [qRegistrosSemana.data]);
+
   const kpisGestao = useMemo(() => {
     const total = registrosSemana.length;
     if (!total) return null;
@@ -247,6 +264,7 @@ export default function PontoPage() {
       compliance: ((total - comViolacao) / total) * 100,
     };
   }, [registrosSemana]);
+
   // Etapa 075 do QA: as 8 consultas da tela usavam só `data` com default
   // []/false, e `error` era descartado — falha e ausência de dado ficavam
   // idênticas, numa tela de marcação de ponto. Aqui o estado é agrupado: o
@@ -259,6 +277,7 @@ export default function PontoPage() {
   const refetchRegistro = qRegistroHoje.refetch;
   const batidasHoje = useMemo(() => qBatidasHoje.data ?? [], [qBatidasHoje.data]);
   const refetchBatidas = qBatidasHoje.refetch;
+
   const consultasPonto = [
     qPontoCfg,
     qLocaisTrabalho,
@@ -274,7 +293,9 @@ export default function PontoPage() {
   const recarregarPonto = () => {
     consultasPonto.forEach((q) => void q.refetch());
   };
+
   const podeGerirPonto = usePodeGerirPonto();
+
   // Resumos do dashboard (Situação da Equipe, Pendências e Fechamento): fonte
   // única por empresa em `usePontoDashboard`, então os três cards mostram
   // números coerentes entre si e não abrem consulta própria.
@@ -282,15 +303,18 @@ export default function PontoPage() {
   const { data: colaboradoresEquipe = [] } = useColaboradoresEquipePonto();
   const { data: registrosCompetencia = [] } = useRegistrosPontoEmpresa(periodoCompetencia);
   const { data: ajustesPendentes = 0 } = useSolicitacoesAjustePontoPendentes();
+
   const resumoEquipe = useMemo(
     () => resumirEquipeDoDia(batidasHoje, colaboradoresEquipe.length),
     [batidasHoje, colaboradoresEquipe.length]
   );
+
   const fechamento = useMemo(() => {
     const processados = new Set(registrosCompetencia.map((registro) => registro.colaborador_id)).size;
     const pendentes = registrosCompetencia.filter(temSaidaPendente).length;
     return { processados, pendentes };
   }, [registrosCompetencia]);
+
   const captureGeo = (): Promise<{ lat: number; lng: number; accuracy: number } | null> =>
     new Promise((resolve) => {
       if (!navigator.geolocation) {
@@ -310,6 +334,7 @@ export default function PontoPage() {
         { enableHighAccuracy: true, timeout: 8000 }
       );
     });
+
   const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => {
     const R = 6371e3; // metres
     const φ1 = (lat1 * Math.PI) / 180;
@@ -320,6 +345,7 @@ export default function PontoPage() {
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c; // in metres
   };
+
   const registrar = async (
     tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida',
     options?: { foto_biometria_url?: string | null; foto_base64?: string | null }
@@ -328,6 +354,7 @@ export default function PontoPage() {
     try {
       const geo = await captureGeo();
       if (!user?.id) throw new Error('Usuário não autenticado');
+
       // Geofencing Check
       if (geo && locaisTrabalho && locaisTrabalho.length > 0) {
         const isWithinRange = locaisTrabalho.some((local) => {
@@ -335,14 +362,17 @@ export default function PontoPage() {
           const dist = calculateDistance(geo.lat, geo.lng, Number(local.latitude), Number(local.longitude));
           return dist <= 500; // 500 meters radius
         });
+
         if (!isWithinRange) {
           setGeoStatus('out_of_range');
           toast.warning('Você está fora do raio permitido para registro de ponto presencial.');
         }
       }
+
       // HK-11: reaproveita a resolução já feita por qMeuColaborador.
       if (!colaboradorId) throw new Error('Colaborador não encontrado');
       const colab = { id: colaboradorId };
+
       if (!navigator.onLine) {
         // Agora passando a foto para o modo offline (biometria real mesmo offline)
         if (!empresaAtual?.id) throw new Error('Empresa ativa obrigatória para registro offline');
@@ -353,6 +383,7 @@ export default function PontoPage() {
         });
         return undefined;
       }
+
       const batida = await pontoService.registrar(tipo, colab.id, {
         latitude: geo?.lat,
         longitude: geo?.lng,
@@ -361,11 +392,13 @@ export default function PontoPage() {
         metadata: geoStatus === 'out_of_range' ? { out_of_range: true } : undefined,
         foto_biometria_url: options?.foto_biometria_url,
       });
+
       toast.success(
         `Ponto registrado: ${tipo.replace(/_/g, ' ')} às ${new Date().toLocaleTimeString('pt-BR')}${geo ? ` (📍 ${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)})` : ''}`
       );
       refetchRegistro();
       refetchBatidas();
+
       // QA-043: a foto vai para a fila de conferência humana do RH. Não existe
       // verificação automática de identidade — o modelo de conversa recebia só
       // a foto capturada e o "match" era palpite. O ponto NUNCA é bloqueado
@@ -395,6 +428,7 @@ export default function PontoPage() {
       setTimeout(() => setGeoStatus('idle'), 3000);
     }
   };
+
   const processarPontoServidor = async () => {
     if (!empresaAtual?.id) return;
     setProcessando(true);
@@ -415,6 +449,7 @@ export default function PontoPage() {
       setProcessando(false);
     }
   };
+
   return (
     <>
       <PageTitle title="Registro de Ponto" description="Controle de ponto eletrônico" />
@@ -438,11 +473,11 @@ export default function PontoPage() {
               </Badge>
             )}
             {/* Ordem do cabeçalho: espelho legal → importação → geração → menu.
-Os quatro controles têm a mesma altura/raio (36px / `rounded-lg`)
-para a faixa ficar alinhada como na referência, e o visual dos
-quatro vem de `ponto/acoesCabecalhoPonto.ts` — a MESMA linguagem
-de halo do "Exportar"/"Sincronizar" do Dashboard principal, com
-o lime marcando a ação principal (Gerar AEJ). */}
+                Os quatro controles têm a mesma altura/raio (36px / `rounded-lg`)
+                para a faixa ficar alinhada como na referência, e o visual dos
+                quatro vem de `ponto/acoesCabecalhoPonto.ts` — a MESMA linguagem
+                de halo do "Exportar"/"Sincronizar" do Dashboard principal, com
+                o lime marcando a ação principal (Gerar AEJ). */}
             <Button
               size="sm"
               variant="outline"
@@ -535,6 +570,7 @@ o lime marcando a ação principal (Gerar AEJ). */}
             </Badge>
           </div>
         </motion.div>
+
         {carregandoPonto ? (
           <div className="space-y-4" data-testid="ponto-carregando" aria-busy="true">
             {[0, 1, 2].map((i) => (
@@ -576,9 +612,10 @@ o lime marcando a ação principal (Gerar AEJ). */}
                 )}
               </TabsTrigger>
             </TabsList>
+
             <TabsContent value="meu-ponto" className="space-y-6">
               {/* Indicadores pessoais dos últimos 7 dias (pontualidade, média
-diária, saldo da semana, dias com registro). */}
+                diária, saldo da semana, dias com registro). */}
               <PontoIndicadoresKpi registrosSemana={registrosSemana} />
               <div className="grid gap-6 lg:grid-cols-3">
                 <PontoClockRegister
@@ -610,7 +647,7 @@ diária, saldo da semana, dias com registro). */}
                 </div>
               </div>
               {/* Linha 2 — Situação da Equipe · Pendências de Ponto · Fechamento
-da competência. Mesmo recorte de dados do mês corrente. */}
+                da competência. Mesmo recorte de dados do mês corrente. */}
               <div className="grid gap-6 lg:grid-cols-3">
                 <PontoEquipeStatusCard
                   batidasHoje={batidasHoje}
@@ -636,13 +673,14 @@ da competência. Mesmo recorte de dados do mês corrente. */}
                 <PontoStreakCard colaboradorId={colaboradorId} />
               </div>
               {/* Horas trabalhadas nos ultimos 7 dias dia a dia: o card ja existia
-com testes, mas nenhuma tela o usava. Le `registrosSemana` da
-propria pagina e "Ver relatorio" leva para a aba de gestao. */}
+                  com testes, mas nenhuma tela o usava. Le `registrosSemana` da
+                  propria pagina e "Ver relatorio" leva para a aba de gestao. */}
               <div className="mt-6">
                 <PontoHorasSemanaCard registrosSemana={registrosSemana} onVerRelatorio={irParaGestao} />
               </div>
               <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
+
             <TabsContent value="gestao" className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 <Card className="bg-primary/5 border-primary/20">
@@ -690,6 +728,7 @@ propria pagina e "Ver relatorio" leva para a aba de gestao. */}
                   </CardContent>
                 </Card>
               </div>
+
               <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="w-full">
                 <TabsList className="bg-muted/30 p-1 mb-6">
                   <TabsTrigger value="overview" className="gap-2">
@@ -717,21 +756,27 @@ propria pagina e "Ver relatorio" leva para a aba de gestao. */}
                     <FileDigit className="h-4 w-4" /> Arquivos fiscais
                   </TabsTrigger>
                 </TabsList>
+
                 <TabsContent value="overview">
                   <GestaoPontoAnalytics registros={registrosSemana} />
                 </TabsContent>
+
                 <TabsContent value="geofencing">
                   <PontoGeofencingPainel empresaId={empresaAtual?.id} />
                 </TabsContent>
+
                 <TabsContent value="registros" className="space-y-4">
                   <PontoAdjustmentRequests />
                 </TabsContent>
+
                 <TabsContent value="ajustes" className="space-y-6">
                   <GestaoRegistrosPonto />
                 </TabsContent>
+
                 <TabsContent value="auditoria">
                   <AuditoriaPonto />
                 </TabsContent>
+
                 <TabsContent value="espelhos-papel">
                   {empresaAtual ? (
                     <EspelhosPapelPanel empresaId={empresaAtual.id} />
@@ -739,6 +784,7 @@ propria pagina e "Ver relatorio" leva para a aba de gestao. */}
                     <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
                   )}
                 </TabsContent>
+
                 <TabsContent value="espelhos-assinados">
                   {empresaAtual ? (
                     <EspelhosAssinadosPanel empresaId={empresaAtual.id} />
@@ -746,6 +792,7 @@ propria pagina e "Ver relatorio" leva para a aba de gestao. */}
                     <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
                   )}
                 </TabsContent>
+
                 <TabsContent value="arquivos-fiscais">
                   {empresaAtual ? (
                     <ArquivosFiscaisPanel empresaId={empresaAtual.id} />
@@ -757,14 +804,15 @@ propria pagina e "Ver relatorio" leva para a aba de gestao. */}
             </TabsContent>
           </Tabs>
         )}
+
         {/* Últimas Batidas: o recorte do dia que o RH confere. Além de
-colaborador/hora/marcação, mostra a ORIGEM da batida (Web, Kiosk,
-Mobile, AFD, Manual, Offline) e a SITUAÇÃO (Ajustado, Offline,
-Fora do raio, Validado, Registrado) — ambas derivadas das colunas
-reais de `batidas_ponto` que `listarPorData` já traz (`origem`,
-`ajustado`, `is_offline`/`offline`, `dentro_raio`); nenhuma delas
-aparecia em tela antes. "Ver todas" leva à aba de gestão, onde está
-a tabela completa. O card trata o caso vazio por conta própria. */}
+            colaborador/hora/marcação, mostra a ORIGEM da batida (Web, Kiosk,
+            Mobile, AFD, Manual, Offline) e a SITUAÇÃO (Ajustado, Offline,
+            Fora do raio, Validado, Registrado) — ambas derivadas das colunas
+            reais de `batidas_ponto` que `listarPorData` já traz (`origem`,
+            `ajustado`, `is_offline`/`offline`, `dentro_raio`); nenhuma delas
+            aparecia em tela antes. "Ver todas" leva à aba de gestão, onde está
+            a tabela completa. O card trata o caso vazio por conta própria. */}
         <div className="mt-6">
           <PontoUltimasBatidasCard batidas={batidasHoje} onVerTodas={irParaGestao} />
         </div>

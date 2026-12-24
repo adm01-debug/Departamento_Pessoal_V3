@@ -5,6 +5,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { CheckCircle2, XCircle, Ban } from 'lucide-react';
 import type { AdiantamentoItem, AdiantamentoStatus } from '@/types/descontos';
 import { podeCancelarAdiantamento } from './adiantamentoEdicao';
+
 export function AdiantamentosTable({
   adiantamentos,
   fmt,

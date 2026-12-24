@@ -5,18 +5,18 @@
  * (colunas de texto puro, sem avatar, sem ação por linha). Agora é um painel de
  * conformidade — a leitura de cima para baixo:
  *
- * 1. RESUMO — 4 cards de métrica (Eventos, Sucesso, Pendentes, Falhas) com
- * ícone, número grande, descrição e indicador secundário REAL;
- * 2. FILTROS — busca + Status/Etapa/Responsável/Período na mesma linha, com
- * "Mais filtros" (tipo do evento, recibo do eSocial e
- * intervalo de datas) e "Limpar filtros";
- * 3. CHIPS — atalhos arredondados por status e por etapa, com contagem;
- * 4. HISTÓRICO — bloco "Histórico de Auditoria – Admissões" com cabeçalho
- * (ícone + título + subtítulo) e "Ordenar por";
- * 5. TABELA — Data/Hora, Evento (ícone + título + descrição), Candidato
- * (avatar + cargo • departamento), Etapa (badge), Status
- * (badge), Responsável (avatar + função) e Ações (ver
- * detalhes, abrir registro e mais ações).
+ *   1. RESUMO     — 4 cards de métrica (Eventos, Sucesso, Pendentes, Falhas) com
+ *                   ícone, número grande, descrição e indicador secundário REAL;
+ *   2. FILTROS    — busca + Status/Etapa/Responsável/Período na mesma linha, com
+ *                   "Mais filtros" (tipo do evento, recibo do eSocial e
+ *                   intervalo de datas) e "Limpar filtros";
+ *   3. CHIPS      — atalhos arredondados por status e por etapa, com contagem;
+ *   4. HISTÓRICO  — bloco "Histórico de Auditoria – Admissões" com cabeçalho
+ *                   (ícone + título + subtítulo) e "Ordenar por";
+ *   5. TABELA     — Data/Hora, Evento (ícone + título + descrição), Candidato
+ *                   (avatar + cargo • departamento), Etapa (badge), Status
+ *                   (badge), Responsável (avatar + função) e Ações (ver
+ *                   detalhes, abrir registro e mais ações).
  *
  * DADOS: a trilha vem de `listarTrilhaAdmissoes` (`auditoriaAdmissoesService`,
  * sobre `public.audit_log`), pela empresa atual — NENHUM mock. Na PR #546
@@ -134,12 +134,14 @@ import {
   seloStatus,
   type ChaveResumo,
 } from './auditoriaComum';
+
 /**
  * Sentinela dos selects com opção "todos". O Radix proíbe `value=""` em
  * `SelectItem`, então "todos" precisa de um valor próprio — e é ele que
  * `atualizar` traduz de volta para a string vazia (o estado do filtro).
  */
 const VALOR_TODOS = '__todos__';
+
 /**
  * Destino de "Ver logs globais": a TRILHA GLOBAL do sistema, que JÁ EXISTE e já
  * está registrada no router (`App.tsx`: `path="auditoria"` → `AuditoriaPage` —
@@ -154,6 +156,7 @@ const VALOR_TODOS = '__todos__';
  * é a tela "Acesso Restrito" do próprio guard, nunca uma 404).
  */
 const ROTA_LOGS_GLOBAIS = '/auditoria';
+
 /** Classes do avatar de iniciais (mesma linguagem dos avatares do módulo). */
 const CORES_AVATAR = [
   'bg-primary/15 text-primary',
@@ -162,6 +165,7 @@ const CORES_AVATAR = [
   'bg-warning/15 text-warning',
   'bg-destructive-vivid/15 text-destructive-vivid',
 ];
+
 /** Avatar circular de iniciais, cor estável por nome (não muda entre reloads). */
 function AvatarIniciais({ nome, className }: { nome?: string | null; className?: string }) {
   let hash = 0;
@@ -180,11 +184,14 @@ function AvatarIniciais({ nome, className }: { nome?: string | null; className?:
     </span>
   );
 }
+
 /** Classe do quadradinho de ícone do evento — tinta do tom da etapa. */
 function chipDoEvento(etapa: string): string {
   return TOM_KANBAN[etapaDaTrilha(etapa).tom].chip;
 }
+
 /* ─── Peças do topo ───────────────────────────────────────────────────────── */
+
 /** Linha rótulo/valor do detalhe do evento. */
 function CampoDetalhe({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
@@ -194,6 +201,7 @@ function CampoDetalhe({ rotulo, children }: { rotulo: string; children: React.Re
     </div>
   );
 }
+
 /**
  * Blocos que cascateiam nesta janela: cabeçalho (título + descrição), a grade de
  * campos e o bloco do eSocial. Mesma ideia do popup "Pendências"
@@ -203,6 +211,7 @@ function CampoDetalhe({ rotulo, children }: { rotulo: string; children: React.Re
 const BLOCOS_CASCATA_EVENTO = 3;
 const SHELL_CASCATA = cascadeShellVariants(BLOCOS_CASCATA_EVENTO);
 const OVERLAY_CASCATA = cascadeOverlayVariants(BLOCOS_CASCATA_EVENTO);
+
 /**
  * Detalhe do evento — o destino do botão "Ver detalhes" da linha. Mostra o
  * registro COMPLETO (nada truncado) para a ação da tabela ter função real, e
@@ -225,10 +234,12 @@ function DetalheEventoDialog({
   onOpenChange: (aberto: boolean) => void;
 }) {
   if (!evento) return null;
+
   const etapa = etapaDaTrilha(evento.etapa);
   const IconeStatus = ICONE_STATUS[evento.status];
   const IconeEvento = evento.acao === ACAO_PROCESSO_CRIADO ? ICONE_EVENTO_CRIACAO : etapa.icon;
   const quando = formatarDataHora(evento.data_hora);
+
   return (
     <DialogPrimitive.Root open={aberto} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -256,8 +267,8 @@ function DetalheEventoDialog({
                 exit="closed"
               >
                 {/* CONTÊINER da cascata: cabeçalho, campos e eSocial entram em
-sequência (e somem de trás para frente). Carrega o `grid gap-3`
-que antes ficava na casca — o espaçamento interno não muda. */}
+                    sequência (e somem de trás para frente). Carrega o `grid gap-3`
+                    que antes ficava na casca — o espaçamento interno não muda. */}
                 <motion.div
                   className="grid gap-3"
                   variants={cascadeContainerVariants}
@@ -281,6 +292,7 @@ que antes ficava na casca — o espaçamento interno não muda. */}
                       <DialogDescription className="pl-11">{evento.detalhe}</DialogDescription>
                     </DialogHeader>
                   </motion.div>
+
                   <motion.div variants={cascadeItemVariants}>
                     <dl className="grid grid-cols-2 gap-x-4 gap-y-3 pt-2">
                       <CampoDetalhe rotulo="Candidato">{evento.candidato}</CampoDetalhe>
@@ -315,6 +327,7 @@ que antes ficava na casca — o espaçamento interno não muda. */}
                       <CampoDetalhe rotulo="Função">{evento.responsavel_cargo || '—'}</CampoDetalhe>
                     </dl>
                   </motion.div>
+
                   {evento.evento_esocial && (
                     <motion.div variants={cascadeItemVariants}>
                       <div className="mt-1 rounded-xl border border-border/40 bg-muted/30 p-3">
@@ -333,6 +346,7 @@ que antes ficava na casca — o espaçamento interno não muda. */}
                     </motion.div>
                   )}
                 </motion.div>
+
                 <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
@@ -345,6 +359,7 @@ que antes ficava na casca — o espaçamento interno não muda. */}
     </DialogPrimitive.Root>
   );
 }
+
 /**
  * Botão-ícone pequeno da coluna de ações, sempre com tooltip. `disabled` existe
  * porque "Abrir registro" só faz sentido quando o evento tem recibo/documento.
@@ -378,6 +393,7 @@ function BotaoAcao({
     </Tooltip>
   );
 }
+
 /** Copia o recibo do eSocial (com guarda para ambiente sem clipboard). */
 function copiarProtocolo(protocolo: string) {
   const copia = navigator.clipboard?.writeText(protocolo);
@@ -390,6 +406,7 @@ function copiarProtocolo(protocolo: string) {
     () => toast.error('Não foi possível copiar o protocolo.')
   );
 }
+
 /**
  * Moldura dos estados que não têm tabela para mostrar (erro, sem empresa e
  * trilha vazia). É o MESMO cartão que a muri usava no vazio — só o ícone, o
@@ -427,7 +444,9 @@ function BlocoEstado({
     </motion.div>
   );
 }
+
 /* ─── Tela ────────────────────────────────────────────────────────────────── */
+
 export default function AuditoriaAdmissoesContent() {
   const navigate = useNavigate();
   // "Ver logs globais" é PONTO DE NAVEGAÇÃO do sistema: fica sempre visível e NÃO é
@@ -435,6 +454,7 @@ export default function AuditoriaAdmissoesContent() {
   // rota (`PermissionRoute`) — a visibilidade do atalho não decide acesso.
   // "Hoje" resolvido uma vez por montagem — mesma régua (`inicioDoDia`) do módulo.
   const hoje = useMemo(() => hojeAuditoria(), []);
+
   // DADO REAL: a trilha da EMPRESA ATUAL. `enabled` evita a consulta enquanto a
   // empresa não resolveu — sem ela a query não tem recorte e não há o que ler.
   const { empresaAtual, loadingEmpresas } = useEmpresas();
@@ -448,6 +468,7 @@ export default function AuditoriaAdmissoesContent() {
     queryFn: () => listarTrilhaAdmissoes(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const [filtros, setFiltros] = useState<FiltrosAuditoria>(FILTROS_AUDITORIA_VAZIOS);
   // FONTE ÚNICA do destaque da linha de chips — mutuamente exclusiva por
   // construção, nunca derivada de `status`/`etapa` (que são combináveis).
@@ -459,6 +480,7 @@ export default function AuditoriaAdmissoesContent() {
   // animação de SAÍDA (Radix + `AnimatePresence`), exatamente como no popup
   // "Pendências" — sem isso a janela sumiria de uma vez, sem transição.
   const [detalheAberto, setDetalheAberto] = useState(false);
+
   /**
    * Atualiza UM campo do filtro. Mexer MANUALMENTE em `status`/`etapa` (nos
    * selects) solta o chip rápido — assim o chip aceso nunca mente sobre o filtro.
@@ -467,11 +489,13 @@ export default function AuditoriaAdmissoesContent() {
     if (campo === 'status' || campo === 'etapa') setQuickFilter(QUICK_FILTER_PADRAO);
     setFiltros((atual) => ({ ...atual, [campo]: valor }));
   };
+
   /** Traduz a sentinela do Radix de volta para "sem filtro". */
   const atualizarDeSelect =
     <C extends keyof FiltrosAuditoria>(campo: C) =>
     (valor: string) =>
       atualizar(campo, (valor === VALOR_TODOS ? '' : valor) as FiltrosAuditoria[C]);
+
   /**
    * Chip rápido (e card de status, que é da mesma família): grava o id E
    * reescreve `status`/`etapa` de uma vez — é o que apaga o resíduo do chip
@@ -481,14 +505,17 @@ export default function AuditoriaAdmissoesContent() {
     setQuickFilter(quick);
     setFiltros((atual) => aplicarQuickFilter(atual, quick));
   };
+
   /** Limpar TUDO: os filtros combináveis E o chip rápido (volta para "Todos"). */
   const limparFiltros = () => {
     setFiltros(FILTROS_AUDITORIA_VAZIOS);
     setQuickFilter(QUICK_FILTER_PADRAO);
   };
+
   const resumo = useMemo(() => resumoAuditoria(eventos, hoje), [eventos, hoje]);
   const filtrados = useMemo(() => filtrarAuditoria(eventos, filtros, hoje), [eventos, filtros, hoje]);
   const lista = useMemo(() => ordenarAuditoria(filtrados, ordem), [filtrados, ordem]);
+
   /**
    * Chave da CASCATA de linhas: muda quando a listagem troca de identidade
    * (ordenação, chip rápido ou filtros), remontando o `<tbody>` compartilhado
@@ -500,18 +527,21 @@ export default function AuditoriaAdmissoesContent() {
   const opcoesResponsavel = useMemo(() => responsaveisDisponiveis(eventos), [eventos]);
   const opcoesTipo = useMemo(() => tiposDeEvento(eventos), [eventos]);
   const temFiltro = possuiFiltrosAtivos(filtros);
+
   const valorDoCard: Record<ChaveResumo, number> = {
     eventos: resumo.total,
     sucesso: resumo.sucesso,
     pendentes: resumo.pendentes,
     falhas: resumo.falhas,
   };
+
   /** Total por status — os chips e o select usam os MESMOS números do resumo. */
   const totalPorStatus: Record<StatusAuditoria, number> = {
     sucesso: resumo.sucesso,
     pendente: resumo.pendentes,
     falha: resumo.falhas,
   };
+
   /** Contador de cada chip rápido — sempre o número REAL da trilha. */
   const totalDoChip = (quick: QuickFilter): number => {
     const { status, etapa } = QUICK_FILTER_VALORES[quick];
@@ -519,8 +549,9 @@ export default function AuditoriaAdmissoesContent() {
     if (etapa) return contagemPorEtapa[etapa] ?? 0;
     return resumo.total;
   };
+
   /* CARREGANDO — skeleton com a forma final (4 KPIs + tabela de 7 colunas),
-usando as peças compartilhadas de `ui/module-skeleton.tsx`. */
+     usando as peças compartilhadas de `ui/module-skeleton.tsx`. */
   if (loadingEmpresas || isLoading) {
     return (
       <div className="space-y-4">
@@ -535,6 +566,7 @@ usando as peças compartilhadas de `ui/module-skeleton.tsx`. */
       </div>
     );
   }
+
   /* SEM EMPRESA — a trilha é lida por empresa; sem recorte não há consulta. */
   if (!empresaAtual?.id) {
     return (
@@ -544,6 +576,7 @@ usando as peças compartilhadas de `ui/module-skeleton.tsx`. */
       </BlocoEstado>
     );
   }
+
   /* ERRO — a consulta falhou; a tela diz isso e oferece nova tentativa. */
   if (isError) {
     return (
@@ -567,10 +600,11 @@ usando as peças compartilhadas de `ui/module-skeleton.tsx`. */
       </BlocoEstado>
     );
   }
+
   /* VAZIO — a consulta deu certo e não há evento NESTE RECORTE. A frase precisa
-dizer o motivo real: a trilha por empresa começa em 19/11/2026, e evento
-mais antigo não tem `empresa_id`, logo não é lido aqui. Dizer "nenhum
-evento" sem isso daria a entender que a trilha é completa — e não é. */
+     dizer o motivo real: a trilha por empresa começa em 19/11/2026, e evento
+     mais antigo não tem `empresa_id`, logo não é lido aqui. Dizer "nenhum
+     evento" sem isso daria a entender que a trilha é completa — e não é. */
   if (eventos.length === 0) {
     return (
       <BlocoEstado
@@ -589,14 +623,15 @@ evento" sem isso daria a entender que a trilha é completa — e não é. */
       </BlocoEstado>
     );
   }
+
   return (
     <TooltipProvider delayDuration={200}>
       <div className="space-y-4">
         {/* 1. KPIs — MESMO componente, mesma grade e mesmo chrome dos KPI Cards
-do Dashboard de Admissões (`MetricCard`, com a cascata do
-`cardVariants` vinda do próprio componente via `index`): ícone com o
-tom semântico, título em caixa de frase, valor claro e a frase de
-apoio. A ordem da cascata é Eventos → Sucesso → Pendentes → Falhas. */}
+            do Dashboard de Admissões (`MetricCard`, com a cascata do
+            `cardVariants` vinda do próprio componente via `index`): ícone com o
+            tom semântico, título em caixa de frase, valor claro e a frase de
+            apoio. A ordem da cascata é Eventos → Sucesso → Pendentes → Falhas. */}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {CARDS_RESUMO.map((card, indice) => (
             <MetricCard
@@ -612,16 +647,17 @@ apoio. A ordem da cascata é Eventos → Sucesso → Pendentes → Falhas. */}
             />
           ))}
         </div>
+
         {/* 2. BUSCA E FILTROS — UMA ÚNICA LINHA (`flex` sem `wrap`): busca
-expansível à esquerda, os quatro selects com largura controlada no
-meio e as ações de largura fixa no fim. Se a tela ficar menor que a
-soma dos mínimos, o container rola na horizontal — nada desce. */}
+            expansível à esquerda, os quatro selects com largura controlada no
+            meio e as ações de largura fixa no fim. Se a tela ficar menor que a
+            soma dos mínimos, o container rola na horizontal — nada desce. */}
         <div className="space-y-3 rounded-2xl border border-border/40 bg-card p-3 shadow-sm">
           <div className="overflow-x-auto">
             <div className="flex items-center gap-2.5">
               {/* Busca — cresce 3× mais que os selects e nunca abaixo de 180px.
-A GEOMETRIA (largura/flex) vai para o wrapper Motion — ele é o
-item do flex; o conteúdo interno só preenche. */}
+                  A GEOMETRIA (largura/flex) vai para o wrapper Motion — ele é o
+                  item do flex; o conteúdo interno só preenche. */}
               <motion.div
                 custom={0}
                 variants={cardVariants}
@@ -641,7 +677,7 @@ item do flex; o conteúdo interno só preenche. */}
                 </div>
               </motion.div>
               {/* Selects — MESMOS limites (encolhem até 140px, crescem até 200px).
-Os limites ficam no wrapper Motion; o trigger preenche (`w-full`). */}
+                  Os limites ficam no wrapper Motion; o trigger preenche (`w-full`). */}
               <motion.div
                 custom={1}
                 variants={cardVariants}
@@ -664,6 +700,7 @@ Os limites ficam no wrapper Motion; o trigger preenche (`w-full`). */}
                   </SelectContent>
                 </Select>
               </motion.div>
+
               <motion.div
                 custom={2}
                 variants={cardVariants}
@@ -679,10 +716,10 @@ Os limites ficam no wrapper Motion; o trigger preenche (`w-full`). */}
                     <SelectValue placeholder="Etapa" />
                   </SelectTrigger>
                   {/* SEMPRE abre para BAIXO: `side="bottom"` + `avoidCollisions={false}`
-desligam o flip automático do Popper (que subia este menu e cobria
-o topo da interface). `align="start"` mantém o alinhamento pela
-ESQUERDA do campo e `sideOffset={4}` o mesmo respiro dos demais
-selects. Vale SÓ para este filtro. */}
+                      desligam o flip automático do Popper (que subia este menu e cobria
+                      o topo da interface). `align="start"` mantém o alinhamento pela
+                      ESQUERDA do campo e `sideOffset={4}` o mesmo respiro dos demais
+                      selects. Vale SÓ para este filtro. */}
                   <SelectContent position="popper" side="bottom" align="start" avoidCollisions={false} sideOffset={4}>
                     <SelectItem value={VALOR_TODOS}>Todas as etapas</SelectItem>
                     {OPCOES_ETAPA.map((etapa) => (
@@ -693,6 +730,7 @@ selects. Vale SÓ para este filtro. */}
                   </SelectContent>
                 </Select>
               </motion.div>
+
               <motion.div
                 custom={3}
                 variants={cardVariants}
@@ -717,6 +755,7 @@ selects. Vale SÓ para este filtro. */}
                   </SelectContent>
                 </Select>
               </motion.div>
+
               <motion.div
                 custom={4}
                 variants={cardVariants}
@@ -741,8 +780,8 @@ selects. Vale SÓ para este filtro. */}
                 </Select>
               </motion.div>
               {/* Ações — largura fixa no fim da linha; o rótulo nunca quebra.
-Cada botão ganha o PRÓPRIO wrapper Motion (itens 6 e 7 da
-cascata); `shrink-0` vai para o wrapper, que passa a ser o item. */}
+                  Cada botão ganha o PRÓPRIO wrapper Motion (itens 6 e 7 da
+                  cascata); `shrink-0` vai para o wrapper, que passa a ser o item. */}
               <div className="flex shrink-0 items-center gap-2">
                 <motion.div
                   custom={5}
@@ -763,11 +802,11 @@ cascata); `shrink-0` vai para o wrapper, que passa a ser o item. */}
                   </Button>
                 </motion.div>
                 {/* "Limpar filtros" é o TERMÔMETRO dos filtros: com QUALQUER filtro
-ativo (busca, selects, chips ou o painel avançado) ele assume o
-visual primário LIME do sistema; sem nada a limpar, fica na ação
-secundária neutra (fundo escuro, borda sutil, texto discreto) e
-desabilitado. O flag é o `temFiltro` (`possuiFiltrosAtivos`), o
-MESMO que já governa a lógica — nada de filtro mudou aqui. */}
+                    ativo (busca, selects, chips ou o painel avançado) ele assume o
+                    visual primário LIME do sistema; sem nada a limpar, fica na ação
+                    secundária neutra (fundo escuro, borda sutil, texto discreto) e
+                    desabilitado. O flag é o `temFiltro` (`possuiFiltrosAtivos`), o
+                    MESMO que já governa a lógica — nada de filtro mudou aqui. */}
                 <motion.div
                   custom={6}
                   variants={cardVariants}
@@ -817,6 +856,7 @@ MESMO que já governa a lógica — nada de filtro mudou aqui. */}
                   </SelectContent>
                 </Select>
               </div>
+
               <div className="flex flex-col gap-1">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">De</span>
                 <Input
@@ -827,6 +867,7 @@ MESMO que já governa a lógica — nada de filtro mudou aqui. */}
                   className="h-9 w-[156px] rounded-xl border-border/40 bg-background/70"
                 />
               </div>
+
               <div className="flex flex-col gap-1">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Até</span>
                 <Input
@@ -837,6 +878,7 @@ MESMO que já governa a lógica — nada de filtro mudou aqui. */}
                   className="h-9 w-[156px] rounded-xl border-border/40 bg-background/70"
                 />
               </div>
+
               <Button
                 variant={filtros.somenteComProtocolo ? 'default' : 'outline'}
                 size="sm"
@@ -849,12 +891,13 @@ MESMO que já governa a lógica — nada de filtro mudou aqui. */}
             </div>
           )}
         </div>
+
         {/* 3. CHIPS — filtros rápidos em faixa PRÓPRIA (fora da caixa de filtros),
-com contagem real. Clicar alterna o filtro; o ativo fica em destaque.
-A faixa OCUPA 100% da largura útil: cada chip cresce por igual
-(`flex-1`), então não sobra vão à direita — e, como cada chip tem
-`min-w-fit`, rótulos longos ("Docs Pendentes", "Em Validação") nunca
-são cortados; em telas estreitas a faixa rola na horizontal. */}
+            com contagem real. Clicar alterna o filtro; o ativo fica em destaque.
+            A faixa OCUPA 100% da largura útil: cada chip cresce por igual
+            (`flex-1`), então não sobra vão à direita — e, como cada chip tem
+            `min-w-fit`, rótulos longos ("Docs Pendentes", "Em Validação") nunca
+            são cortados; em telas estreitas a faixa rola na horizontal. */}
         <div className="overflow-x-auto py-0.5">
           <div className="flex items-center gap-2">
             {QUICK_FILTERS.map((quick, indice) => {
@@ -886,6 +929,7 @@ são cortados; em telas estreitas a faixa rola na horizontal. */}
             })}
           </div>
         </div>
+
         {/* 4. BLOCO PRINCIPAL */}
         <motion.div custom={0} variants={cardVariants} initial="hidden" animate="visible">
           <div className="overflow-hidden rounded-2xl border border-border/40 bg-card shadow-xs">
@@ -904,6 +948,7 @@ são cortados; em telas estreitas a faixa rola na horizontal. */}
                   </p>
                 </div>
               </div>
+
               <div className="flex shrink-0 items-center gap-2">
                 <span className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
                   <ArrowUpDown className="h-3 w-3" /> Ordenar por
@@ -925,6 +970,7 @@ são cortados; em telas estreitas a faixa rola na horizontal. */}
                 </Select>
               </div>
             </div>
+
             {/* Tabela — largura mínima legível; rola na horizontal só se não couber */}
             <div className="overflow-x-auto">
               <Table className="min-w-[1080px]">
@@ -944,10 +990,10 @@ são cortados; em telas estreitas a faixa rola na horizontal. */}
                   </TableRow>
                 </TableHeader>
                 {/* CASCATA DAS LINHAS: mecanismo COMPARTILHADO (`CascadeTableBody`
-+ `CascadeTableRow`, de `ui/cascade-table.tsx`) — o MESMO que a
-Auditoria Global (`/auditoria`) importa. Moldura
-(`AnimatePresence` sem props + `tbody key`) + `motion.tr` com o
-variant compartilhado. */}
+                    + `CascadeTableRow`, de `ui/cascade-table.tsx`) — o MESMO que a
+                    Auditoria Global (`/auditoria`) importa. Moldura
+                    (`AnimatePresence` sem props + `tbody key`) + `motion.tr` com o
+                    variant compartilhado. */}
                 <CascadeTableBody cascadeKey={cascataChave}>
                   {lista.map((evento, index) => {
                     const etapa = etapaDaTrilha(evento.etapa);
@@ -960,6 +1006,7 @@ variant compartilhado. */}
                       setEventoDetalhe(evento);
                       setDetalheAberto(true);
                     };
+
                     return (
                       <CascadeTableRow
                         key={evento.id}
@@ -975,6 +1022,7 @@ variant compartilhado. */}
                             {quando.hora || '—'}
                           </span>
                         </TableCell>
+
                         {/* Evento — ícone do tipo + título + descrição (+ recibo) */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-3">
@@ -1001,6 +1049,7 @@ variant compartilhado. */}
                             </div>
                           </div>
                         </TableCell>
+
                         {/* Candidato — avatar + nome + cargo • departamento */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
@@ -1018,12 +1067,12 @@ variant compartilhado. */}
                           </div>
                         </TableCell>
                         {/* Etapa — badge com o ícone canônico da coluna do board.
-NUNCA quebra: `whitespace-nowrap` + `w-fit min-w-max
-shrink-0` na badge (sem `truncate`/ellipsis/overflow) e
-`min-w-[168px]` na coluna — largura suficiente para
-"Docs Pendentes" inteiro em UMA linha. Em telas
-estreitas a tabela rola na horizontal (o wrapper já tem
-`overflow-x-auto`); nunca corta nem invade o vizinho. */}
+                            NUNCA quebra: `whitespace-nowrap` + `w-fit min-w-max
+                            shrink-0` na badge (sem `truncate`/ellipsis/overflow) e
+                            `min-w-[168px]` na coluna — largura suficiente para
+                            "Docs Pendentes" inteiro em UMA linha. Em telas
+                            estreitas a tabela rola na horizontal (o wrapper já tem
+                            `overflow-x-auto`); nunca corta nem invade o vizinho. */}
                         <TableCell className="min-w-[168px] align-top">
                           <span
                             className={cn(
@@ -1034,6 +1083,7 @@ estreitas a tabela rola na horizontal (o wrapper já tem
                             <IconeEtapa className="h-3 w-3 shrink-0" /> {etapa.label}
                           </span>
                         </TableCell>
+
                         {/* Status — badge em caixa alta, como na referência */}
                         <TableCell className="align-top">
                           <span
@@ -1045,6 +1095,7 @@ estreitas a tabela rola na horizontal (o wrapper já tem
                             <IconeStatus className="h-3 w-3 shrink-0" /> {LABEL_STATUS[evento.status]}
                           </span>
                         </TableCell>
+
                         {/* Responsável — avatar + nome + função */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
@@ -1059,8 +1110,9 @@ estreitas a tabela rola na horizontal (o wrapper já tem
                             </div>
                           </div>
                         </TableCell>
+
                         {/* Ações — cada ícone tem função real: ver detalhes, abrir o
-registro do eSocial (quando existe) e o menu completo. */}
+                            registro do eSocial (quando existe) e o menu completo. */}
                         <TableCell className="pr-5 align-top">
                           <div className="flex items-center justify-end gap-0.5">
                             <BotaoAcao label="Ver detalhes" icon={Eye} onClick={abrirDetalhe} />
@@ -1111,8 +1163,8 @@ registro do eSocial (quando existe) e o menu completo. */}
                                   <Filter className="h-3.5 w-3.5" /> Filtrar por este responsável
                                 </DropdownMenuItem>
                                 {/* Atalho da trilha global: ponto de navegação do
-sistema, sempre visível — a AUTORIZAÇÃO da página
-é decidida pelo guard da rota. */}
+                                    sistema, sempre visível — a AUTORIZAÇÃO da página
+                                    é decidida pelo guard da rota. */}
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem
                                   className="gap-2 text-xs"
@@ -1130,6 +1182,7 @@ sistema, sempre visível — a AUTORIZAÇÃO da página
                 </CascadeTableBody>
               </Table>
             </div>
+
             {/* Nenhum resultado para o filtro atual (a trilha existe) */}
             {lista.length === 0 && (
               <div className="flex flex-col items-center gap-2 border-t border-border/40 px-4 py-12 text-center">
@@ -1149,6 +1202,7 @@ sistema, sempre visível — a AUTORIZAÇÃO da página
                 </Button>
               </div>
             )}
+
             {/* Rodapé do bloco — contagem do recorte + atalho para os logs do sistema */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/40 bg-muted/20 px-4 py-2.5">
               <p className="text-[11px] text-muted-foreground">
@@ -1169,6 +1223,7 @@ sistema, sempre visível — a AUTORIZAÇÃO da página
           </div>
         </motion.div>
       </div>
+
       <DetalheEventoDialog evento={eventoDetalhe} aberto={detalheAberto} onOpenChange={setDetalheAberto} />
     </TooltipProvider>
   );

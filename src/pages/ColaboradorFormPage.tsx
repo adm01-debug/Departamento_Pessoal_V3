@@ -29,8 +29,10 @@ import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
 import { useEmpresas } from '@/hooks';
 import { DefinirPinQuiosqueDialog } from '@/components/ponto/DefinirPinQuiosqueDialog';
+
 type FormData = ColaboradorFormData;
 type FormInput = ColaboradorFormInput;
+
 export default function ColaboradorFormPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -39,17 +41,20 @@ export default function ColaboradorFormPage() {
   const { handleServerError } = useServerValidation<FormInput>();
   const [activeTab, setActiveTab] = useState('geral');
   const isEditing = !!id;
+
   // pageSize 100 (teto do BaseService): os selects do formulario precisam da
   // lista inteira da empresa, nao da primeira pagina da tela administrativa.
   // QA 169: inativo não aparece em cadastro novo.
   const { departamentos } = useDepartamentos({ pageSize: 100, apenasAtivos: true });
   const { cargos } = useCargos({ pageSize: 100 });
   const { empresaAtual } = useEmpresas();
+
   const { data: colaborador, isLoading } = useQuery({
     queryKey: ['colaborador', id, empresaAtual?.id],
     queryFn: () => colaboradorService.buscarPorId(id!, empresaAtual!.id),
     enabled: isEditing && !!empresaAtual?.id,
   });
+
   const {
     register,
     handleSubmit,
@@ -68,6 +73,7 @@ export default function ColaboradorFormPage() {
       sexo: 'masculino',
     },
   });
+
   // QA 169: o atual pode estar em departamento já inativado. Escondê-lo deixaria o
   // campo vazio e o próximo salvamento apagaria a lotação.
   const opcoesDepartamento = useMemo(() => {
@@ -76,6 +82,7 @@ export default function ColaboradorFormPage() {
     const lista = atual && !nomes.includes(atual) ? [...nomes, atual] : nomes;
     return lista.map((nome) => ({ value: nome, label: nome }));
   }, [departamentos, getValues]);
+
   // QA 169 (mesmo cuidado de `opcoesDepartamento`): o cargo atual pode estar
   // inativo ou ter sido renomeado. Se ele sumir da lista, o campo abre vazio e
   // o próximo salvamento apaga o vínculo do colaborador.
@@ -85,13 +92,16 @@ export default function ColaboradorFormPage() {
     const lista = atual && !nomes.includes(atual) ? [...cargos, { nome: atual }] : cargos;
     return lista.map((c) => ({ value: c.nome, label: c.nome }));
   }, [cargos, getValues]);
+
   // Proteção contra perda de dados
   useFormGuard(isDirty);
+
   useEffect(() => {
     if (colaborador) {
       reset(colaborador as unknown as FormInput);
     }
   }, [colaborador, reset]);
+
   const mutation = useMutation({
     mutationFn: (data: FormData) => {
       if (!empresaAtual?.id) throw new Error('Empresa atual não identificada');
@@ -102,6 +112,7 @@ export default function ColaboradorFormPage() {
         ? colaboradorService.atualizar(id!, payload, empresaAtual.id)
         : colaboradorService.criar({ ...payload, empresa_id: empresaAtual.id });
     },
+
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['colaboradores'] });
       // ['colaboradores'] (plural) NÃO casa com ['colaborador', id, empresaId]:
@@ -114,6 +125,7 @@ export default function ColaboradorFormPage() {
     },
     onError: (err: unknown) => handleServerError(err, setError),
   });
+
   const handleAddressFound = (addr: Address) => {
     setValue('logradouro', addr.logradouro);
     setValue('bairro', addr.bairro);
@@ -121,12 +133,14 @@ export default function ColaboradorFormPage() {
     setValue('uf', addr.uf);
     setValue('cep', addr.cep);
   };
+
   if (isLoading)
     return (
       <div className="flex justify-center p-12">
         <Spinner size="lg" />
       </div>
     );
+
   const tabs = [
     { id: 'geral', label: 'Dados Gerais', icon: User },
     { id: 'profissional', label: 'Profissional', icon: Briefcase },
@@ -134,6 +148,7 @@ export default function ColaboradorFormPage() {
     { id: 'bancario', label: 'Financeiro', icon: Landmark },
     { id: 'documentos', label: 'Documentação', icon: FileText },
   ];
+
   return (
     <>
       <PageTitle title={isEditing ? colaborador?.nome_completo || 'Editar Colaborador' : 'Novo Colaborador'} />
@@ -151,13 +166,13 @@ export default function ColaboradorFormPage() {
             {isEditing && id && <DefinirPinQuiosqueDialog colaboradorId={id} />}
             <Button
               variant="outline"
-              className="h-11 sm:h-9 rounded-xl px-4 shadow-xs bg-card/50"
+              className="h-9 rounded-xl px-4 shadow-xs bg-card/50"
               onClick={() => navigate('/colaboradores')}
             >
               Cancelar
             </Button>
             <Button
-              className="h-11 sm:h-9 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
+              className="h-9 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
               onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending || !empresaAtual?.id}
             >
@@ -180,6 +195,7 @@ export default function ColaboradorFormPage() {
               </TabsTrigger>
             ))}
           </TabsList>
+
           {/* TAB GERAL */}
           <TabsContent value="geral">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
@@ -214,18 +230,21 @@ export default function ColaboradorFormPage() {
                         error={errors.nome_social?.message}
                         placeholder="Como o colaborador prefere ser chamado"
                       />
+
                       <div className="space-y-2">
                         <label className="text-sm font-medium">CPF</label>
                         {/* eslint-disable-next-line react-hooks/incompatible-library */}
                         <CPFInput value={watch('cpf')} onChange={(v) => setValue('cpf', v)} />
                         {errors.cpf && <p className="text-xs text-destructive">{errors.cpf.message}</p>}
                       </div>
+
                       <FormField
                         label="Data Nascimento"
                         type="date"
                         {...register('data_nascimento')}
                         error={errors.data_nascimento?.message}
                       />
+
                       <FormField
                         label="Email Pessoal"
                         type="email"
@@ -233,12 +252,13 @@ export default function ColaboradorFormPage() {
                         error={errors.email?.message}
                         placeholder="joao@exemplo.com"
                       />
+
                       {/* Dois campos independentes. Antes havia UM só, que
-mostrava `celular || telefone` e gravava apenas em
-`celular`: o telefone fixo do cadastro aparecia dentro
-da caixa do celular e não tinha como ser corrigido nem
-cadastrado pela tela — editar ali criava um celular e
-deixava o fixo desatualizado para sempre. */}
+                          mostrava `celular || telefone` e gravava apenas em
+                          `celular`: o telefone fixo do cadastro aparecia dentro
+                          da caixa do celular e não tinha como ser corrigido nem
+                          cadastrado pela tela — editar ali criava um celular e
+                          deixava o fixo desatualizado para sempre. */}
                       <div className="space-y-2">
                         <label className="text-sm font-medium" htmlFor="colaborador-celular">
                           Celular (WhatsApp)
@@ -249,6 +269,7 @@ deixava o fixo desatualizado para sempre. */}
                           onChange={(v) => setValue('celular', v, { shouldDirty: true })}
                         />
                       </div>
+
                       <div className="space-y-2">
                         <label className="text-sm font-medium" htmlFor="colaborador-telefone">
                           Telefone fixo
@@ -261,6 +282,7 @@ deixava o fixo desatualizado para sempre. */}
                       </div>
                     </div>
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-border/20">
                     <FormSelect
                       label="Sexo"
@@ -279,6 +301,7 @@ deixava o fixo desatualizado para sempre. */}
                     />
                     <FormField label="Matrícula Interna" {...register('matricula')} placeholder="Ex: 0001" />
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FormField label="Nome da Mãe" {...register('nome_mae')} error={errors.nome_mae?.message} />
                     <FormField label="Nome do Pai (Opcional)" {...register('nome_pai')} />
@@ -287,6 +310,7 @@ deixava o fixo desatualizado para sempre. */}
               </Card>
             </motion.div>
           </TabsContent>
+
           {/* TAB PROFISSIONAL */}
           <TabsContent value="profissional">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
@@ -322,6 +346,7 @@ deixava o fixo desatualizado para sempre. */}
                       onChange={(v) => setValue('tipo_contrato', v as FormData['tipo_contrato'])}
                     />
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FormSelect
                       label="Cargo"
@@ -346,8 +371,9 @@ deixava o fixo desatualizado para sempre. */}
                       error={errors.departamento?.message}
                     />
                   </div>
+
                   {/* Etapa 136 do QA: sem estes dois campos o adicional de risco nunca
-entrava na folha, porque nao havia onde registrar o grau. */}
+                      entrava na folha, porque nao havia onde registrar o grau. */}
                   <div className="pt-4 border-t border-border/20 space-y-4">
                     <div>
                       <p className="text-sm font-medium">Adicionais de risco</p>
@@ -385,6 +411,7 @@ entrava na folha, porque nao havia onde registrar o grau. */}
                       </div>
                     </div>
                   </div>
+
                   <div className="pt-4 border-t border-border/20">
                     <FormSelect
                       label="Status Atual"
@@ -408,6 +435,7 @@ entrava na folha, porque nao havia onde registrar o grau. */}
               </Card>
             </motion.div>
           </TabsContent>
+
           {/* TAB ENDEREÇO */}
           <TabsContent value="endereco">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
@@ -423,16 +451,19 @@ entrava na folha, porque nao havia onde registrar o grau. */}
                     <label className="text-sm font-medium">CEP</label>
                     <CEPInput value={watch('cep')} onAddressFound={handleAddressFound} />
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="md:col-span-2">
                       <FormField label="Logradouro" {...register('logradouro')} placeholder="Rua, Avenida, etc" />
                     </div>
                     <FormField label="Número" {...register('numero')} />
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FormField label="Bairro" {...register('bairro')} />
                     <FormField label="Complemento" {...register('complemento')} />
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="md:col-span-2">
                       <FormField label="Cidade" {...register('cidade')} />
@@ -443,6 +474,7 @@ entrava na folha, porque nao havia onde registrar o grau. */}
               </Card>
             </motion.div>
           </TabsContent>
+
           {/* TAB FINANCEIRO */}
           <TabsContent value="bancario">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
@@ -476,6 +508,7 @@ entrava na folha, porque nao havia onde registrar o grau. */}
               </Card>
             </motion.div>
           </TabsContent>
+
           {/* TAB DOCUMENTOS */}
           <TabsContent value="documentos">
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>

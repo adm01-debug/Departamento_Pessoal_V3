@@ -5,6 +5,7 @@ import { Button } from './button';
 import { Loader2, Search, CheckCircle2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/useToast';
+
 interface CNPJData {
   cnpj: string;
   razao_social: string;
@@ -20,6 +21,7 @@ interface CNPJData {
   email: string;
   capital_social: number;
 }
+
 interface CNPJInputProps {
   value?: string;
   onChange?: (value: string) => void;
@@ -30,6 +32,7 @@ interface CNPJInputProps {
   /** QA 253 (UI-22): liga o rótulo ao campo. */
   id?: string;
 }
+
 const formatCNPJ = (value: string): string => {
   const cleaned = value.replace(/\D/g, '').slice(0, 14);
   return cleaned
@@ -38,6 +41,7 @@ const formatCNPJ = (value: string): string => {
     .replace(/(\d{3})(\d)/, '$1/$2')
     .replace(/(\d{4})(\d{1,2})/, '$1-$2');
 };
+
 const validateCNPJ = (cnpj: string): boolean => {
   const cleaned = cnpj.replace(/\D/g, '');
   if (cleaned.length !== 14 || /^(\d)\1+$/.test(cleaned)) return false;
@@ -54,6 +58,7 @@ const validateCNPJ = (cnpj: string): boolean => {
   };
   return calc(12) === parseInt(cleaned[12]) && calc(13) === parseInt(cleaned[13]);
 };
+
 export function CNPJInput({
   value: controlledValue,
   onChange,
@@ -68,11 +73,13 @@ export function CNPJInput({
   const [loading, setLoading] = useState(false);
   const [found, setFound] = useState(false);
   const { toast } = useToast();
+
   // Sincroniza com a prop controlada durante o render (sem useEffect/setState-in-effect).
   if (controlledValue !== lastControlled) {
     setLastControlled(controlledValue);
     if (controlledValue) setDisplayValue(formatCNPJ(controlledValue));
   }
+
   const searchCNPJ = async () => {
     const raw = displayValue.replace(/\D/g, '');
     if (raw.length !== 14 || !validateCNPJ(raw)) {
@@ -99,6 +106,7 @@ export function CNPJInput({
       setLoading(false);
     }
   };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatCNPJ(e.target.value);
     setDisplayValue(formatted);
@@ -107,12 +115,14 @@ export function CNPJInput({
     onChange?.(raw);
     if (raw.length === 14) onValidate?.(validateCNPJ(raw));
   };
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
       e.preventDefault();
       searchCNPJ();
     }
   };
+
   return (
     <div className="flex gap-2">
       <Input

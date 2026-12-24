@@ -2,19 +2,20 @@
  * P5-086: MetabaseEmbed — iframe + recharts fallback
  *
  * Comportamento:
- * 1. Pede token JWT à Edge Function /functions/v1/metabase-embed
- * 2. Se Metabase OK → renderiza <iframe> com Signed Embed URL
- * 3. Se Metabase OFFLINE → renderiza gráficos recharts com dados reais da API
- * 4. Refresh manual via botão
- * 5. Loading skeleton enquanto token é gerado
- * 6. Erro → toast + retry
+ *   1. Pede token JWT à Edge Function /functions/v1/metabase-embed
+ *   2. Se Metabase OK → renderiza <iframe> com Signed Embed URL
+ *   3. Se Metabase OFFLINE → renderiza gráficos recharts com dados reais da API
+ *   4. Refresh manual via botão
+ *   5. Loading skeleton enquanto token é gerado
+ *   6. Erro → toast + retry
  *
  * Cenários de falha:
- * - Token expirado em iframe → reload via forceRefresh
- * - Rede offline → detecta e usa cache local (IndexedDB)
- * - Dados vazios → estado vazio com ilustração
- * - Erro de rede → toast + opção de retry manual
+ *   - Token expirado em iframe → reload via forceRefresh
+ *   - Rede offline → detecta e usa cache local (IndexedDB)
+ *   - Dados vazios → estado vazio com ilustração
+ *   - Erro de rede → toast + opção de retry manual
  */
+
 import { useState, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -41,6 +42,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { loggerService } from '@/services/loggerService';
+
 // ── Tipos ─────────────────────────────────────────────────────
 interface EmbedResponse {
   metabaseOk: boolean;
@@ -51,6 +53,7 @@ interface EmbedResponse {
   filterParams?: Record<string, string | string[]>;
   message?: string;
 }
+
 interface MetabaseEmbedProps {
   /** Empresa do usuário — valida o tenant e preenche o filtro do Metabase */
   empresaId: string;
@@ -67,7 +70,9 @@ interface MetabaseEmbedProps {
   /** Comportamento de refresh automático (ms) */
   autoRefreshMs?: number;
 }
+
 type ViewMode = 'metabase' | 'recharts';
+
 /** Agregados reais do dashboard — alimentam o fallback quando o Metabase não está configurado. */
 export interface DadosFallback {
   /** Headcount por departamento (colaboradores ativos) */
@@ -79,7 +84,9 @@ export interface DadosFallback {
   /** Provisões acumuladas (R$ mil) por mês */
   provisoes: { mes: string; ferias: number; decimo: number; fgts: number; total: number }[];
 }
+
 type ConfigGrafico = { type: 'bar' | 'line' | 'pie' | 'area'; title: string; data: object[] };
+
 function montarFallback(dashboardId: number, dados: DadosFallback | null): ConfigGrafico | undefined {
   if (!dados) return undefined;
   switch (dashboardId) {
@@ -101,6 +108,7 @@ function montarFallback(dashboardId: number, dados: DadosFallback | null): Confi
       return undefined;
   }
 }
+
 function RechartsFallback({
   dashboardId,
   dados,
@@ -111,6 +119,7 @@ function RechartsFallback({
   height: string;
 }) {
   const config = montarFallback(dashboardId, dados);
+
   if (!config) {
     return (
       <Card className="border-border/30">
@@ -124,13 +133,16 @@ function RechartsFallback({
       </Card>
     );
   }
+
   // Paleta grafite + um acento — evita o gradiente roxo/violeta genérico.
   const COLORS = ['#334155', '#0f766e', '#b45309', '#7c3aed', '#be123c', '#475569'];
+
   const renderChart = () => {
     const baseProps = {
       data: config.data as Record<string, unknown>[],
       margin: { top: 8, right: 24, left: 0, bottom: 8 },
     };
+
     switch (config.type) {
       case 'bar':
         return (
@@ -151,6 +163,7 @@ function RechartsFallback({
             </BarChart>
           </ResponsiveContainer>
         );
+
       case 'line':
         return (
           <ResponsiveContainer width="100%" height={parseInt(height) - 80}>
@@ -165,6 +178,7 @@ function RechartsFallback({
             </LineChart>
           </ResponsiveContainer>
         );
+
       case 'area':
         return (
           <ResponsiveContainer width="100%" height={parseInt(height) - 80}>
@@ -204,6 +218,7 @@ function RechartsFallback({
             </AreaChart>
           </ResponsiveContainer>
         );
+
       case 'pie':
         return (
           <ResponsiveContainer width="100%" height={parseInt(height) - 80}>
@@ -226,10 +241,12 @@ function RechartsFallback({
             </PieChart>
           </ResponsiveContainer>
         );
+
       default:
         return null;
     }
   };
+
   return (
     <Card className="border-border/30 shadow-elevated">
       <div className="h-[2px] bg-primary/60 rounded-t-2xl" />
@@ -245,6 +262,7 @@ function RechartsFallback({
     </Card>
   );
 }
+
 // ── Skeleton de loading ────────────────────────────────────────
 function EmbedSkeleton({ height }: { height: string }) {
   return (
@@ -256,6 +274,7 @@ function EmbedSkeleton({ height }: { height: string }) {
     </Card>
   );
 }
+
 // ── MetabaseEmbed — componente principal ─────────────────────────
 export function MetabaseEmbed({
   empresaId,
@@ -271,6 +290,7 @@ export function MetabaseEmbed({
   const [viewMode, setViewMode] = useState<ViewMode>(defaultView);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [tokenError, setTokenError] = useState<string | null>(null);
+
   // ── Query: buscar token de embed ──────────────────────────────
   const {
     data: embedData,
@@ -300,10 +320,12 @@ export function MetabaseEmbed({
         },
         body: JSON.stringify({ empresaId, dashboardId, params: filters }),
       });
+
       if (!res.ok) {
         const body = await res.text().catch(() => '');
         throw new Error(`HTTP ${res.status}: ${body}`);
       }
+
       const json: EmbedResponse = await res.json();
       return json;
     },
@@ -315,22 +337,26 @@ export function MetabaseEmbed({
       return err?.message?.includes('fetch') ?? false;
     },
   });
+
   // ── Auto-refresh ──────────────────────────────────────────────
   useEffect(() => {
     if (!autoRefreshMs || autoRefreshMs <= 0) return;
     const interval = setInterval(() => refetch(), autoRefreshMs);
     return () => clearInterval(interval);
   }, [autoRefreshMs, refetch]);
+
   // ── Force refresh do iframe quando token muda ──────────────────
   useEffect(() => {
     if (embedData?.dashboardUrl && iframeRef.current) {
       iframeRef.current.src = embedData.dashboardUrl;
     }
   }, [embedData?.dashboardUrl]);
+
   // ── Render ─────────────────────────────────────────────────────
   const isFallbackMode = !embedData?.metabaseOk || viewMode === 'recharts';
   // A Edge Function devolve a URL de embed já assinada (`/embed/dashboard/<jwt>`).
   const iframeUrl = embedData?.metabaseOk && embedData.dashboardUrl ? embedData.dashboardUrl : null;
+
   return (
     <div className="flex flex-col gap-3">
       {/* Header: título + controles */}
@@ -358,6 +384,7 @@ export function MetabaseEmbed({
               )}
             </Badge>
           )}
+
           {/* Toggle entre modos */}
           {showToggle && embedData && (
             <Button
@@ -371,6 +398,7 @@ export function MetabaseEmbed({
               <ChevronDown className="h-3 w-3" />
             </Button>
           )}
+
           {/* Refresh manual */}
           <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching} className="h-8 gap-1.5">
             <RefreshCw className={cn('h-3.5 w-3.5', isFetching && 'animate-spin')} />
@@ -378,6 +406,7 @@ export function MetabaseEmbed({
           </Button>
         </div>
       </div>
+
       {/* Erro */}
       {error && (
         <Card className="border-red-500/20 bg-red-500/5">
@@ -393,10 +422,13 @@ export function MetabaseEmbed({
           </CardContent>
         </Card>
       )}
+
       {/* Loading skeleton */}
       {isLoading && <EmbedSkeleton height={height} />}
+
       {/* Fallback Recharts */}
       {!isLoading && isFallbackMode && <RechartsFallback dashboardId={dashboardId} dados={dados} height={height} />}
+
       {/* Iframe Metabase */}
       {!isLoading && !isFallbackMode && iframeUrl && (
         <Card className="border-border/30 shadow-elevated overflow-hidden">
@@ -416,6 +448,7 @@ export function MetabaseEmbed({
           />
         </Card>
       )}
+
       {/* Mensagem do Metabase (offline) */}
       {!isLoading && embedData?.message && (
         <p className="text-caption text-muted-foreground text-center">{embedData.message}</p>
@@ -423,6 +456,7 @@ export function MetabaseEmbed({
     </div>
   );
 }
+
 // ── Helper: obter access token do Supabase ──────────────────────
 async function getAccessToken(): Promise<string> {
   const { supabase } = await import('@/integrations/supabase/client');

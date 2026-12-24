@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Breadcrumbs } from './Breadcrumbs';
+
 interface PageLayoutProps {
   children: React.ReactNode;
   title?: string;
@@ -18,6 +19,7 @@ interface PageLayoutProps {
   /** Override the default back behavior. Pass false to hide the back button. */
   backTo?: string | false;
 }
+
 export function PageLayout({
   children,
   title,
@@ -34,6 +36,7 @@ export function PageLayout({
   const segments = location.pathname.split('/').filter(Boolean);
   const isSubPage = segments.length > 1;
   const showBack = backTo !== false && (isSubPage || backTo);
+
   const handleBack = () => {
     if (backTo) {
       navigate(backTo);
@@ -44,6 +47,7 @@ export function PageLayout({
       navigate(-1);
     }
   };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -51,6 +55,7 @@ export function PageLayout({
       </div>
     );
   }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}

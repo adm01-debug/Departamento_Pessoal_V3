@@ -18,6 +18,7 @@ import {
 import { TreinamentosCascadeAlertDialog } from './TreinamentosCascadeAlertDialog';
 import { TreinamentosCascadeItem } from './TreinamentosCascadeDialog';
 import { cn } from '@/lib/utils';
+
 /**
  * Menu de ações da linha de treinamento.
  *
@@ -38,6 +39,7 @@ export function TreinamentoAcoes({
 }) {
   const [confirmar, setConfirmar] = useState(false);
   const [menuAberto, setMenuAberto] = useState(false);
+
   return (
     <>
       <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
@@ -69,6 +71,7 @@ export function TreinamentoAcoes({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
       <TreinamentosCascadeAlertDialog open={confirmar} onOpenChange={setConfirmar} blocks={2}>
         <TreinamentosCascadeItem>
           <AlertDialogHeader>

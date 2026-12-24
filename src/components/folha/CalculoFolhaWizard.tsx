@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { formatDateLocalISO } from '@/utils/dateLocal';
 import { safeHref } from '@/utils/safeUrl';
+
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -31,12 +32,14 @@ import { FolhaComposicao } from './FolhaComposicao';
 import type { CalculoResultado } from '@/utils/folhaCalc';
 import { cnabService } from '@/services/cnabService';
 import { validateTablePayload } from '@/schemas/validate';
+
 interface StepProps {
   isActive: boolean;
   isCompleted: boolean;
   label: string;
   icon: React.ElementType;
 }
+
 function Step({ isActive, isCompleted, label, icon: Icon }: StepProps) {
   return (
     <div className="flex flex-col items-center gap-2 flex-1 relative">
@@ -63,6 +66,7 @@ function Step({ isActive, isCompleted, label, icon: Icon }: StepProps) {
     </div>
   );
 }
+
 export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
   const { empresaAtualId } = useEmpresas();
   const [isOpen, setIsOpen] = useState(false);
@@ -72,6 +76,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
   const [resultadoCalculo, setResultadoCalculo] = useState<CalculoResultado | null>(null);
   const { executarCalculoLote, progressoLote } = useCalculoFolha();
   const queryClient = useQueryClient();
+
   // Queries for validation
   const { data: pendingPoints } = useQuery({
     queryKey: ['pending-points', empresaAtualId, competencia],
@@ -88,38 +93,45 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
     },
     enabled: isOpen && currentStep === 1,
   });
+
   const handleCalculate = async () => {
     setIsProcessing(true);
     try {
       // 1. Validação Final de Rubricas
       const rubricas = await rubricasFolhaService.listar(empresaAtualId!);
       const rubricasInvalidas = rubricas.filter((r) => !validarRubricaESocial(r).valid);
+
       if (rubricasInvalidas.length > 0) {
         throw new Error(
           `Existem ${rubricasInvalidas.length} rubricas com divergências eSocial. Corrija-as antes de calcular.`
         );
       }
+
       // 2. Executar cálculo em lote via hook
       const [mes, ano] = competencia.split('/');
       const competenciaDB = `${ano}-${mes}`;
+
       const resultadoLote = await executarCalculoLote({
         empresaId: empresaAtualId!,
         competencia: competenciaDB,
       });
+
       // Busca um resumo para exibição final
       const { data: itens } = await supabase
         .from('folha_itens')
         .select(
           `
-*,
-folha:folhas_pagamento(*)
-`
+          *,
+          folha:folhas_pagamento(*)
+        `
         )
         .eq('folha.competencia', competenciaDB)
         .eq('folha.empresa_id', empresaAtualId!)
         .limit(1);
+
       if (itens && itens.length > 0) {
         setCurrentFolhaId(itens[0].folha_id);
+
         // 3. Registrar fechamento automático da fase de processamento na auditoria
         await supabase.from('folha_auditoria').insert(
           validateTablePayload(
@@ -148,7 +160,9 @@ folha:folhas_pagamento(*)
           faixaIrrf: detalhes.faixaIrrf || 'Progressiva',
         });
       }
+
       toast.info(`Cálculo em lote concluído: ${resultadoLote.success} sucessos.`);
+
       queryClient.invalidateQueries({ queryKey: ['folha-resumo', competencia] });
       setCurrentStep(4);
     } catch (err) {
@@ -157,12 +171,14 @@ folha:folhas_pagamento(*)
       setIsProcessing(false);
     }
   };
+
   const steps = [
     { id: 1, label: 'Consistência', icon: Clock },
     { id: 2, label: 'Lançamentos', icon: FileText },
     { id: 3, label: 'Processamento', icon: Calculator },
     { id: 4, label: 'Conclusão', icon: CheckCircle2 },
   ];
+
   return (
     <Dialog
       open={isOpen}
@@ -191,6 +207,7 @@ folha:folhas_pagamento(*)
               <p className="text-xs opacity-80">Competência {competencia}</p>
             </div>
           </div>
+
           <div className="flex items-center justify-between relative">
             <div className="absolute top-5 left-0 right-0 h-[2px] bg-white/20 -z-0 mx-8" />
             {steps.map((s) => (
@@ -204,6 +221,7 @@ folha:folhas_pagamento(*)
             ))}
           </div>
         </div>
+
         <div className="p-6">
           <AnimatePresence mode="wait">
             {currentStep === 1 && (
@@ -232,6 +250,7 @@ folha:folhas_pagamento(*)
                     </p>
                   </div>
                 </div>
+
                 <div className="p-4 rounded-2xl border border-border/30 text-sm space-y-2">
                   <p className="font-semibold">O que será verificado:</p>
                   <ul className="space-y-1 text-xs text-muted-foreground">
@@ -246,6 +265,7 @@ folha:folhas_pagamento(*)
                     </li>
                   </ul>
                 </div>
+
                 <div className="flex justify-end gap-3 pt-4">
                   <Button variant="outline" className="rounded-xl" onClick={() => setIsOpen(false)}>
                     Cancelar
@@ -256,6 +276,7 @@ folha:folhas_pagamento(*)
                 </div>
               </motion.div>
             )}
+
             {currentStep === 2 && (
               <motion.div
                 key="step2"
@@ -280,6 +301,7 @@ folha:folhas_pagamento(*)
                     O sistema integra automaticamente horas extras aprovadas no ponto e calcula o DSR proporcional.
                   </p>
                 </div>
+
                 <div className="flex justify-end gap-3 pt-4">
                   <Button variant="outline" className="rounded-xl" onClick={() => setCurrentStep(1)}>
                     Voltar
@@ -290,6 +312,7 @@ folha:folhas_pagamento(*)
                 </div>
               </motion.div>
             )}
+
             {currentStep === 3 && (
               <motion.div
                 key="step3"
@@ -339,6 +362,7 @@ folha:folhas_pagamento(*)
                 )}
               </motion.div>
             )}
+
             {currentStep === 4 && (
               <motion.div
                 key="step4"
@@ -353,6 +377,7 @@ folha:folhas_pagamento(*)
                 <p className="text-sm text-muted-foreground mt-2 mb-4">
                   A folha da competência {competencia} foi encerrada com sucesso.
                 </p>
+
                 {resultadoCalculo && (
                   <div className="w-full mb-6 scale-90 origin-top">
                     <FolhaComposicao
@@ -370,6 +395,7 @@ folha:folhas_pagamento(*)
                     />
                   </div>
                 )}
+
                 <div className="grid grid-cols-2 gap-3 w-full max-w-sm mb-6">
                   <Button
                     variant="outline"
@@ -421,6 +447,7 @@ folha:folhas_pagamento(*)
                     <span className="text-[10px]">Arquivo CNAB</span>
                   </Button>
                 </div>
+
                 <Button className="w-full rounded-xl" onClick={() => setIsOpen(false)}>
                   Concluir
                 </Button>

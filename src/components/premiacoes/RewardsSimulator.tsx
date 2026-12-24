@@ -4,49 +4,49 @@
  *
  * Quatro regiões:
  *
- * ┌───────────────────────────────┬──────────────────────────┐
- * │ 1. Configure seu cenário │ Resultados da simulação │
- * ├───────────────────────────────┼──────────────────────────┤
- * │ 2. Visualize o impacto │ 3. Compare cenários │
- * ├───────────────────────────────┴──────────────────────────┤
- * │ Cenários salvos │
- * └──────────────────────────────────────────────────────────┘
+ *   ┌───────────────────────────────┬──────────────────────────┐
+ *   │ 1. Configure seu cenário      │ Resultados da simulação  │
+ *   ├───────────────────────────────┼──────────────────────────┤
+ *   │ 2. Visualize o impacto        │ 3. Compare cenários      │
+ *   ├───────────────────────────────┴──────────────────────────┤
+ *   │ Cenários salvos                                          │
+ *   └──────────────────────────────────────────────────────────┘
  *
  * ── O QUE VEIO DO MIOLO CORRIGIDO (não regredir) ───────────────────────────
- * · `CenarioROI` / `CenarioROIInput` do serviço (campos opcionais), com
- * `s.nome` como nome real da coluna.
- * · `buildCenarioInput`, `saveMutation` tipada e `deleteMutation` sobre
- * `premiacoesService.excluirCenariosROI` — Duplicar e Excluir cenário
- * funcionam de verdade, cada um com seu handler.
- * · Os cinco parâmetros, seus limites de slider e as fórmulas, agora no motor
- * puro `./simuladorRoiComum` (fonte única, com teste próprio).
+ *  · `CenarioROI` / `CenarioROIInput` do serviço (campos opcionais), com
+ *    `s.nome` como nome real da coluna.
+ *  · `buildCenarioInput`, `saveMutation` tipada e `deleteMutation` sobre
+ *    `premiacoesService.excluirCenariosROI` — Duplicar e Excluir cenário
+ *    funcionam de verdade, cada um com seu handler.
+ *  · Os cinco parâmetros, seus limites de slider e as fórmulas, agora no motor
+ *    puro `./simuladorRoiComum` (fonte única, com teste próprio).
  *
  * ── FÓRMULAS (iguais às anteriores — ver simuladorRoiComum.ts) ─────────────
- * payout = colaboradores × salário médio × (% bônus/100) × (meta/100)
- * custo de reposição = salário médio × 3 × colaboradores × 0,15
- * economia = custo de reposição × (% redução turnover/100)
- * ROI = economia ÷ payout (multiplicador, ex.: 0,26x)
- * resultado líquido = economia − payout (derivada, só exibição)
+ *   payout             = colaboradores × salário médio × (% bônus/100) × (meta/100)
+ *   custo de reposição = salário médio × 3 × colaboradores × 0,15
+ *   economia           = custo de reposição × (% redução turnover/100)
+ *   ROI                = economia ÷ payout            (multiplicador, ex.: 0,26x)
+ *   resultado líquido  = economia − payout            (derivada, só exibição)
  *
  * ── HONESTIDADE DOS INDICADORES ───────────────────────────────────────────
- * · Sem payout (0 colaboradores, 0% de bônus ou 0% de meta) não existe ROI:
- * o KPI, o resumo, a linha da comparação e o cartão do cenário salvo mostram
- * "—", nunca "0,00x" afirmado como resultado.
- * · Se a leitura dos cenários salvos falhar, a tela não afirma "nenhum cenário"
- * nem conta zero: mostra a falha com "Tentar novamente" e o contador em "—".
- * · "Por colaborador" e "custo por retido" só aparecem quando há divisor.
- * · A visão temporal usa SOMENTE cenários salvos (um ponto na data de
- * criação) mais a configuração atual. Sem cenário salvo não há evolução a
- * mostrar: a visão exibe estado vazio. Nenhuma projeção é inventada.
- * · Não há seletor de "Período": a fórmula é instantânea e não usa data.
+ *  · Sem payout (0 colaboradores, 0% de bônus ou 0% de meta) não existe ROI:
+ *    o KPI, o resumo, a linha da comparação e o cartão do cenário salvo mostram
+ *    "—", nunca "0,00x" afirmado como resultado.
+ *  · Se a leitura dos cenários salvos falhar, a tela não afirma "nenhum cenário"
+ *    nem conta zero: mostra a falha com "Tentar novamente" e o contador em "—".
+ *  · "Por colaborador" e "custo por retido" só aparecem quando há divisor.
+ *  · A visão temporal usa SOMENTE cenários salvos (um ponto na data de
+ *    criação) mais a configuração atual. Sem cenário salvo não há evolução a
+ *    mostrar: a visão exibe estado vazio. Nenhuma projeção é inventada.
+ *  · Não há seletor de "Período": a fórmula é instantânea e não usa data.
  *
  * ── NÃO TRAZIDO DE PROPÓSITO ──────────────────────────────────────────────
- * · Contagem animada dos KPIs: depende de `AnimatedNumber` com `decimals`,
- * que não existe neste `src/components/dashboard/AnimatedNumber.tsx` (sem
- * ele a contagem arredonda e um ROI de 0,26x exibe "0,00x").
- * · Crescimento manual das barras/linhas por variáveis CSS (`.roi-grafico`):
- * as regras não existem em `src/index.css`, o controlador ficaria sem
- * leitor. O gráfico usa a animação nativa do Recharts.
+ *  · Contagem animada dos KPIs: depende de `AnimatedNumber` com `decimals`,
+ *    que não existe neste `src/components/dashboard/AnimatedNumber.tsx` (sem
+ *    ele a contagem arredonda e um ROI de 0,26x exibe "0,00x").
+ *  · Crescimento manual das barras/linhas por variáveis CSS (`.roi-grafico`):
+ *    as regras não existem em `src/index.css`, o controlador ficaria sem
+ *    leitor. O gráfico usa a animação nativa do Recharts.
  * ============================================================================
  */
 import React from 'react';
@@ -85,6 +85,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -115,10 +116,13 @@ import {
   useCrescimentoBarras,
 } from '@/components/ui/crescimentoBarras';
 import { useMovimentoReduzido } from '@/lib/motionMode';
+
 // Régua do crescimento das barras deste card (fonte única: `ui/crescimentoBarras`).
 const BARRA_CRESCIMENTO_MS = CRESCIMENTO_BARRA_DURACAO_MS;
 const BARRA_INTERVALO_MS = CRESCIMENTO_BARRA_INTERVALO_MS;
+
 /* ─── Parâmetros ──────────────────────────────────────────────────────────── */
+
 const BASE = {
   employees: 50,
   avgSalary: 4500,
@@ -126,9 +130,12 @@ const BASE = {
   performanceLevel: 85,
   retentionImpact: 5,
 } as const;
+
 type ParametroChave = keyof typeof BASE;
+
 /** Visões analíticas da seção 2. */
 type VisaoImpacto = 'financeira' | 'retencao' | 'temporal' | 'colaborador';
+
 /** Limites REAIS dos sliders (os mesmos da implementação anterior). */
 const LIMITES: Record<ParametroChave, { min: number; max: number; step: number }> = {
   employees: { min: 0, max: 1000, step: 10 },
@@ -137,23 +144,34 @@ const LIMITES: Record<ParametroChave, { min: number; max: number; step: number }
   performanceLevel: { min: 0, max: 150, step: 5 },
   retentionImpact: { min: 0, max: 20, step: 0.5 },
 };
+
 const numero = (v: number, casas = 0) =>
   v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
 const percentual = (v: number, casas = 0) => `${numero(v, casas)}%`;
+
 const moeda = (v: number) => formatCurrency(v);
+
 /** Multiplicador de ROI no formato da referência: 0,26x. */
 const multiplicador = (v: number) => `${numero(v, 2)}x`;
+
 /** Eixo Y do gráfico sem centavos: R$ 30.000. */
 const moedaEixo = (v: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
+
 /** Indicador sem divisor válido não é zero: é desconhecido. */
 const ouTraco = (v: number | null, formato: (valor: number) => string) => (v === null ? '—' : formato(v));
+
 /** ROI só é resultado quando houve payout; sem payout é desconhecido, não zero. */
 const roiHonesto = (payout: number, roiBruto: number) => (payout > 0 ? roiBruto : null);
+
 const nomeDoCenario = (s: CenarioROI) => s.nome || 'Cenário';
+
 /* ─── Peças visuais ───────────────────────────────────────────────────────── */
+
 /** Cartão-base de cada região (mesmo raio/borda/fundo dos cards do Hub). */
 const CARTAO = 'flex min-w-0 flex-col rounded-2xl border border-border/50 bg-card/60 p-4 sm:p-5';
+
 interface DefinicaoParametro {
   chave: ParametroChave;
   nome: string;
@@ -162,6 +180,7 @@ interface DefinicaoParametro {
   caixa: string;
   tipo: ScenarioParameterUnit;
 }
+
 const PARAMETROS: DefinicaoParametro[] = [
   {
     chave: 'employees',
@@ -204,6 +223,7 @@ const PARAMETROS: DefinicaoParametro[] = [
     tipo: 'percentage',
   },
 ];
+
 /** Cabeçalho de seção numerada (ícone + título + subtítulo). */
 function CabecalhoSecao({
   numero: ordem,
@@ -235,6 +255,7 @@ function CabecalhoSecao({
     </motion.div>
   );
 }
+
 /** KPI de resultado (2×2) — ícone, rótulo, valor e complemento real. */
 function KpiResultado({
   titulo,
@@ -281,6 +302,7 @@ function KpiResultado({
     </motion.div>
   );
 }
+
 /** Linha do resumo financeiro (bolinha + nome + valor). */
 function LinhaResumo({
   cor,
@@ -301,9 +323,12 @@ function LinhaResumo({
     </motion.li>
   );
 }
+
 /* ─── Gráfico: tick de duas linhas e tooltips do tema ─────────────────────── */
+
 const COR_LINHA_PAYOUT = '#F59E0B';
 const COR_LINHA_ECONOMIA = '#10B981';
+
 function TickCategoria({ x = 0, y = 0, payload }: { x?: number; y?: number; payload?: { value?: string | number } }) {
   const [linha1, linha2] = String(payload?.value ?? '').split('|');
   return (
@@ -317,6 +342,7 @@ function TickCategoria({ x = 0, y = 0, payload }: { x?: number; y?: number; payl
     </g>
   );
 }
+
 function TooltipPayout({
   active,
   payload,
@@ -337,6 +363,7 @@ function TooltipPayout({
     </div>
   );
 }
+
 /** Tooltip da visão temporal — uma linha por série (Payout / Economia). */
 function TooltipSerie({
   active,
@@ -359,11 +386,14 @@ function TooltipSerie({
     </div>
   );
 }
+
 /* ─── Linhas da comparação ────────────────────────────────────────────────── */
+
 type LinhaChave = ParametroChave | 'totalBudget' | 'savings' | 'resultadoLiquido' | 'roi';
 type LinhaTipo = 'numero' | 'moeda' | 'pp' | 'percentual';
 /** Semântica da variação: define se subir é bom, ruim ou indiferente. */
 type LinhaDirecao = 'maior-melhor' | 'menor-melhor' | 'neutro';
+
 const LINHAS: {
   chave: LinhaChave;
   rotulo: string;
@@ -387,6 +417,7 @@ const LINHAS: {
   { chave: 'resultadoLiquido', rotulo: 'Resultado líquido', formato: moeda, tipo: 'moeda', direcao: 'maior-melhor' },
   { chave: 'roi', rotulo: 'ROI', formato: multiplicador, tipo: 'percentual', direcao: 'maior-melhor' },
 ];
+
 /** Variação do cenário comparado em relação ao cenário base (atual). */
 function variacao(atual: number, base: number, tipo: LinhaTipo) {
   const delta = atual - base;
@@ -401,22 +432,27 @@ function variacao(atual: number, base: number, tipo: LinhaTipo) {
   if (Math.abs(pctDelta) < 0.05) return { texto: '0,0%', valor: 0 };
   return { texto: `${pctDelta > 0 ? '+' : ''}${percentual(pctDelta, 1)}`, valor: pctDelta };
 }
+
 /** Verde quando a variação é boa para o negócio, vermelho quando é ruim. */
 function corDaVariacao(direcao: LinhaDirecao, valor: number): string {
   if (direcao === 'neutro' || valor === 0) return 'text-muted-foreground';
   const bom = direcao === 'maior-melhor' ? valor > 0 : valor < 0;
   return bom ? 'text-success' : 'text-[hsl(var(--destructive-vivid))]';
 }
+
 /* ─── Componente ─────────────────────────────────────────────────────────── */
+
 export function RewardsSimulator() {
   const queryClient = useQueryClient();
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id || '';
+
   const [employees, setEmployees] = React.useState<number>(BASE.employees);
   const [avgSalary, setAvgSalary] = React.useState<number>(BASE.avgSalary);
   const [bonusPercent, setBonusPercent] = React.useState<number>(BASE.bonusPercent);
   const [performanceLevel, setPerformanceLevel] = React.useState<number>(BASE.performanceLevel);
   const [retentionImpact, setRetentionImpact] = React.useState<number>(BASE.retentionImpact);
+
   /** id do cenário salvo carregado; `base` = configuração em edição. */
   const [cenarioAtual, setCenarioAtual] = React.useState('base');
   /** Seleção da comparação; `null` = ainda não tocada (usa o mais recente). */
@@ -424,6 +460,7 @@ export function RewardsSimulator() {
   const [verTodos, setVerTodos] = React.useState(false);
   /** Visão analítica da seção "2. Visualize o impacto". */
   const [visao, setVisao] = React.useState<VisaoImpacto>('financeira');
+
   const {
     data: scenarios = [],
     isError: erroCenarios,
@@ -433,8 +470,10 @@ export function RewardsSimulator() {
     queryFn: () => premiacoesService.listarCenariosROI(empresaId),
     enabled: !!empresaId,
   });
+
   /** Leitura falhou e nada em cache: a tela não pode afirmar ausência de registro. */
   const semLeitura = erroCenarios && scenarios.length === 0;
+
   const saveMutation = useMutation({
     mutationFn: (cenario: CenarioROIInput) => premiacoesService.salvarCenarioROI(cenario, empresaId),
     onSuccess: () => {
@@ -443,6 +482,7 @@ export function RewardsSimulator() {
     },
     onError: () => toast.error('Não foi possível salvar o cenário.'),
   });
+
   const deleteMutation = useMutation({
     mutationFn: (ids: string[]) => premiacoesService.excluirCenariosROI(ids),
     onSuccess: () => {
@@ -451,15 +491,19 @@ export function RewardsSimulator() {
     },
     onError: () => toast.error('Não foi possível excluir o cenário.'),
   });
+
   const [cenarioAExcluir, setCenarioAExcluir] = React.useState<CenarioROI | null>(null);
   const excluirCenario = (s: CenarioROI) => setCenarioAExcluir(s);
+
   const metricas = calcularMetricas({ employees, avgSalary, bonusPercent, performanceLevel, retentionImpact });
   const { totalBudget, savings, roi, resultadoLiquido } = metricas;
   const positivo = resultadoLiquido >= 0;
+
   /** Sem payout não há retorno a calcular; sem quadro não há valor por pessoa. */
   const roiExibido = totalBudget > 0 ? roi : null;
   const porColaborador = (v: number) => (employees > 0 ? v : null);
   const custoPorRetido = metricas.retidos > 0 ? metricas.custoPorRetido : null;
+
   const valores: Record<ParametroChave, number> = {
     employees,
     avgSalary,
@@ -467,6 +511,7 @@ export function RewardsSimulator() {
     performanceLevel,
     retentionImpact,
   };
+
   const setters: Record<ParametroChave, (v: number) => void> = {
     employees: setEmployees,
     avgSalary: setAvgSalary,
@@ -474,11 +519,13 @@ export function RewardsSimulator() {
     performanceLevel: setPerformanceLevel,
     retentionImpact: setRetentionImpact,
   };
+
   /** Qualquer ajuste manual vira o novo "cenário base" (a config em edição). */
   const alterarParametro = (chave: ParametroChave, valor: number) => {
     setters[chave](valor);
     setCenarioAtual('base');
   };
+
   const resetarBase = () => {
     setEmployees(BASE.employees);
     setAvgSalary(BASE.avgSalary);
@@ -487,6 +534,7 @@ export function RewardsSimulator() {
     setRetentionImpact(BASE.retentionImpact);
     setCenarioAtual('base');
   };
+
   /** Carrega os parâmetros de um cenário salvo (operação real do serviço). */
   const aplicarCenario = (s: CenarioROI) => {
     setEmployees(s.configuracoes.employees ?? 0);
@@ -497,11 +545,13 @@ export function RewardsSimulator() {
     setCenarioAtual(s.id);
     toast.info(`Cenário "${nomeDoCenario(s)}" carregado.`);
   };
+
   const buildCenarioInput = (
     name: string,
     cfg: Pick<CenarioROIInput, 'employees' | 'avgSalary' | 'bonusPercent' | 'performanceLevel' | 'retentionImpact'>,
     res: Pick<CenarioROIInput, 'totalBudget' | 'savings' | 'roi'>
   ): CenarioROIInput => ({ name, ...cfg, ...res });
+
   const saveScenario = () => {
     saveMutation.mutate(
       buildCenarioInput(
@@ -511,6 +561,7 @@ export function RewardsSimulator() {
       )
     );
   };
+
   /** Duplicar snapshot: mesma configuração e mesmos resultados já gravados. */
   const duplicarCenario = (s: CenarioROI) => {
     saveMutation.mutate(
@@ -531,7 +582,9 @@ export function RewardsSimulator() {
       )
     );
   };
+
   const selecionados = comparados ?? (scenarios[0] ? [scenarios[0].id] : []);
+
   const alternarComparado = (id: string) => {
     if (selecionados.includes(id)) {
       setComparados(selecionados.filter((x) => x !== id));
@@ -543,9 +596,11 @@ export function RewardsSimulator() {
     }
     setComparados([...selecionados, id]);
   };
+
   const cenariosSelecionados = selecionados
     .map((id) => scenarios.find((s) => s.id === id))
     .filter((s): s is CenarioROI => Boolean(s));
+
   const valorDoCenario = (s: CenarioROI, chave: LinhaChave): number => {
     switch (chave) {
       case 'totalBudget':
@@ -560,8 +615,11 @@ export function RewardsSimulator() {
         return s.configuracoes[chave] ?? 0;
     }
   };
+
   const visiveis = verTodos ? scenarios : scenarios.slice(0, 3);
+
   /* ─── Dados das quatro visões (seção 2) ─────────────────────────────────── */
+
   /** Cenários salvos no formato do motor puro (campos opcionais resolvidos). */
   const cenariosTemporais: CenarioTemporal[] = scenarios.map((s) => ({
     id: s.id,
@@ -575,6 +633,7 @@ export function RewardsSimulator() {
     resultados: { totalBudget: s.resultados.totalBudget ?? 0, savings: s.resultados.savings ?? 0 },
     created_at: s.created_at ?? undefined,
   }));
+
   const serieTemporal = montarSerieTemporal(cenariosTemporais, { metricas });
   const pontosSalvos = serieTemporal.filter((p) => !p.atual);
   /** Sem cenário salvo com data não existe evolução: nada a desenhar. */
@@ -582,6 +641,7 @@ export function RewardsSimulator() {
   /** Base declarada da variação: o cenário salvo mais recente (não o mais antigo). */
   const ultimoSalvo = pontosSalvos[pontosSalvos.length - 1];
   const variacaoEconomia = ultimoSalvo ? variacaoPercentual(savings, ultimoSalvo.economia) : null;
+
   const dadosFinanceiros = [
     { nome: 'Payout|Investimento', valor: totalBudget, contorno: COR_LINHA_PAYOUT },
     { nome: 'Economia|Redução de turnover', valor: savings, contorno: COR_LINHA_ECONOMIA },
@@ -596,10 +656,13 @@ export function RewardsSimulator() {
   ];
   const dadosBarras =
     visao === 'retencao' ? dadosRetencao : visao === 'colaborador' ? dadosColaborador : dadosFinanceiros;
+
   const reduzirMovimento = useMovimentoReduzido();
   const refCrescimento = useCrescimentoBarras({ total: dadosBarras.length, reduzir: reduzirMovimento });
+
   const formatarNaVisao = visao === 'retencao' ? (v: number) => numero(v, Number.isInteger(v) ? 0 : 1) : moeda;
   const formatarEixoNaVisao = visao === 'retencao' ? (v: number) => numero(v) : moedaEixo;
+
   /** Título, quatro linhas e nota metodológica do painel direito. */
   const resumoVisao: { titulo: string; linhas: { cor: string; rotulo: string; valor: string }[]; nota: string } =
     visao === 'retencao'
@@ -672,6 +735,7 @@ export function RewardsSimulator() {
               ],
               nota: 'A economia é o custo de reposição (3 salários × 15% do quadro) multiplicado pela redução de turnover.',
             };
+
   /** Valor do cenário BASE (configuração em edição) para cada linha da tabela. */
   const valorBase = (chave: LinhaChave): number => {
     switch (chave) {
@@ -687,6 +751,7 @@ export function RewardsSimulator() {
         return valores[chave];
     }
   };
+
   /** Linhas formatadas — a comparação só apresenta; cálculo continua no pai. */
   const linhasComparadas: LinhaComparacao[] = LINHAS.map((linha) => {
     const base = valorBase(linha.chave);
@@ -709,6 +774,7 @@ export function RewardsSimulator() {
     };
   });
   const cenariosComparados = cenariosSelecionados.map((s) => ({ id: s.id, nome: nomeDoCenario(s) }));
+
   return (
     <EntradaPresenca>
       <div className="space-y-4">
@@ -754,6 +820,7 @@ export function RewardsSimulator() {
                 </Select>
               </motion.div>
             </div>
+
             <div className="mt-4 grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {PARAMETROS.slice(0, 3).map((p, indice) => (
                 <ScenarioParameterCard
@@ -791,6 +858,7 @@ export function RewardsSimulator() {
               ))}
             </div>
           </motion.section>
+
           {/* ─── RESULTADOS DA SIMULAÇÃO ─────────────────────────────────── */}
           <motion.section {...entradaSimulador(1)} className={CARTAO}>
             <CabecalhoSecao
@@ -800,6 +868,7 @@ export function RewardsSimulator() {
               caixa="bg-success/10 text-success"
               indice={0}
             />
+
             <div className="mt-4 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
               <KpiResultado
                 titulo="Payout estimado"
@@ -846,6 +915,7 @@ export function RewardsSimulator() {
                 indice={4}
               />
             </div>
+
             <motion.footer
               {...entradaSimulador(5)}
               className={cn(
@@ -868,6 +938,7 @@ export function RewardsSimulator() {
               </p>
             </motion.footer>
           </motion.section>
+
           {/* ─── 2 · VISUALIZE O IMPACTO ──────────────────────────────────── */}
           <motion.section {...entradaSimulador(2)} className={CARTAO}>
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -903,6 +974,7 @@ export function RewardsSimulator() {
                 </Select>
               </motion.div>
             </div>
+
             <div className="mt-4 grid min-w-0 flex-1 grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
               <motion.div
                 {...entradaSimulador(2)}
@@ -1030,6 +1102,7 @@ export function RewardsSimulator() {
                   )}
                 </div>
               </motion.div>
+
               <motion.div
                 {...entradaSimulador(3)}
                 className="flex min-w-0 flex-col rounded-xl border border-border/40 bg-muted/10 p-3.5"
@@ -1058,6 +1131,7 @@ export function RewardsSimulator() {
               </motion.div>
             </div>
           </motion.section>
+
           {/* ─── 3 · COMPARE CENÁRIOS ─────────────────────────────────────── */}
           <motion.section {...entradaSimulador(3)} className={CARTAO}>
             <div className="flex items-center justify-between gap-4">
@@ -1118,7 +1192,7 @@ export function RewardsSimulator() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="mt-1.5 w-full rounded-md text-[11px]"
+                            className="mt-1.5  w-full rounded-md text-[11px]"
                             onClick={() => void recarregarCenarios()}
                           >
                             Tentar novamente
@@ -1131,6 +1205,7 @@ export function RewardsSimulator() {
                 </DropdownMenu>
               </motion.div>
             </div>
+
             {cenariosSelecionados.length === 0 ? (
               <motion.div
                 {...entradaSimulador(2)}
@@ -1153,6 +1228,7 @@ export function RewardsSimulator() {
             )}
           </motion.section>
         </div>
+
         {/* ─── CENÁRIOS SALVOS ───────────────────────────────────────────── */}
         <motion.section {...entradaSimulador(4)} className={CARTAO}>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1189,6 +1265,7 @@ export function RewardsSimulator() {
               </motion.div>
             </div>
           </div>
+
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {/* Cenário base — a configuração em edição (não é um snapshot). */}
             <motion.div
@@ -1212,6 +1289,7 @@ export function RewardsSimulator() {
                 </Badge>
               </motion.div>
             </motion.div>
+
             {visiveis.map((s, indice) => (
               <motion.div
                 key={s.id}
@@ -1244,7 +1322,7 @@ export function RewardsSimulator() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="absolute right-1.5 top-1.5 w-6 text-muted-foreground"
+                      className="absolute right-1.5 top-1.5  w-6 text-muted-foreground"
                       aria-label={`Ações de ${nomeDoCenario(s)}`}
                     >
                       <MoreVertical className="h-3.5 w-3.5" />
@@ -1277,6 +1355,7 @@ export function RewardsSimulator() {
                 </DropdownMenu>
               </motion.div>
             ))}
+
             {scenarios.length === 0 && (
               <motion.div
                 {...entradaSimulador(3)}
@@ -1288,7 +1367,7 @@ export function RewardsSimulator() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="mt-1 gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
+                      className="mt-1  gap-1.5 rounded-lg border-border/50 bg-background px-2.5 text-[11px]"
                       onClick={() => void recarregarCenarios()}
                     >
                       Tentar novamente

@@ -24,6 +24,7 @@ import { useNavigate } from 'react-router-dom';
 import { FolhaAuditoriaTable } from '@/components/folha/FolhaAuditoriaTable';
 import { CalculoFolhaWizard } from '@/components/folha/CalculoFolhaWizard';
 import { motion } from 'framer-motion';
+
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { useExcelExport } from '@/hooks/useExcelExport';
@@ -36,15 +37,18 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
+
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 }).format(value);
 }
+
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
   const navigate = useNavigate();
   const { exportarExcel } = useExcelExport();
   const { exportarPDF } = usePDFExport();
   const { folhas, isLoading } = useFolha(competencia || undefined);
+
   // Summary KPIs from loaded data
   const totais = (folhas || []).reduce(
     (acc, f) => ({
@@ -66,6 +70,7 @@ export default function FolhaPage() {
       'status',
     ]);
   };
+
   const handleExportPDF = () => {
     if (!folhas?.length) return;
     exportarPDF('Histórico de Folhas', folhas, ['competencia', 'tipo', 'total_liquido', 'status']);
@@ -168,11 +173,13 @@ export default function FolhaPage() {
             ))}
           </div>
         )}
+
         <DataTableToolbar
           search={competencia}
           onSearchChange={setCompetencia}
           searchPlaceholder="Filtrar por competência (AAAA-MM)"
         />
+
         {isLoading ? (
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
@@ -244,6 +251,7 @@ export default function FolhaPage() {
                               </div>
                             </DialogContent>
                           </Dialog>
+
                           <Button
                             variant="ghost"
                             size="icon"
@@ -260,6 +268,7 @@ export default function FolhaPage() {
                 </TableBody>
               </Table>
             </motion.div>
+
             {/* Mobile Cards */}
             <div className="md:hidden space-y-3">
               {folhas.map((f, i) => (

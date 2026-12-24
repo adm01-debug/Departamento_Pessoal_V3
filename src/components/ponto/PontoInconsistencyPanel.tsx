@@ -13,6 +13,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { criarNotificacao } from '@/services/notificacoesService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { useAuth } from '@/contexts';
+
 interface Inconsistency {
   id: string;
   registro_id: string | null;
@@ -24,9 +25,11 @@ interface Inconsistency {
   descricao: string;
   gravidade: 'high' | 'medium' | 'low';
 }
+
 export type RegistroComColaborador = Tables<'registros_ponto'> & {
   colaborador?: { nome_completo?: string | null } | null;
 };
+
 export function PontoInconsistencyPanel({ registros }: { registros: RegistroComColaborador[] }) {
   const queryClient = useQueryClient();
   const { isAdmin, hasRole } = useAuth();
@@ -34,16 +37,20 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
   const podeTratar = isAdmin || hasRole('rh') || hasRole('gestor');
   const [resolvedIds, setResolvedIds] = useState<string[]>([]);
   const [showAll, setShowAll] = useState(false);
+
   const detectInconsistencies = (): Inconsistency[] => {
     const list: Inconsistency[] = [];
+
     registros.forEach((r) => {
       if (resolvedIds.includes(`f-${r.id}`) || resolvedIds.includes(`b-${r.id}`) || resolvedIds.includes(`e-${r.id}`))
         return;
+
       // 1. Forgotten Clock-out
       if (r.entrada_1 && !r.saida_1) {
         const dataBatida = new Date(`${r.data}T${r.entrada_1}`);
         const agora = new Date();
         const diffHoras = (agora.getTime() - dataBatida.getTime()) / (1000 * 60 * 60);
+
         if (diffHoras > 12) {
           list.push({
             id: `f-${r.id}`,
@@ -58,6 +65,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
           });
         }
       }
+
       // 2. Short Break (CLT: min 1h for >6h work)
       // Registro já aprovado pelo gestor = exceção aceita; não volta a alertar.
       if (r.saida_intervalo && r.retorno_intervalo && !r.aprovado) {
@@ -66,6 +74,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
         const min1 = h1 * 60 + m1;
         const min2 = h2 * 60 + m2;
         const diff = min2 - min1;
+
         if (diff > 0 && diff < 60) {
           list.push({
             id: `b-${r.id}`,
@@ -80,6 +89,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
           });
         }
       }
+
       // 3. Excessive Overtime (>2h)
       if (r.horas_extras) {
         const extrasStr = String(r.horas_extras);
@@ -99,6 +109,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
         }
       }
     });
+
     // 4. Predictive Fatigue (Last 7 days excessive overtime)
     const overtimeByColab: Record<string, { mins: number; count: number; name: string; empresaId: string | null }> = {};
     registros.forEach((r) => {
@@ -119,6 +130,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
         }
       }
     });
+
     Object.entries(overtimeByColab).forEach(([id, data]) => {
       if (data.mins > 480 && !resolvedIds.includes(`fatigue-${id}`)) {
         list.push({
@@ -134,14 +146,18 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
         });
       }
     });
+
     return list;
   };
+
   const [busyId, setBusyId] = useState<string | null>(null);
   // Já gravados (aprovados/cobrados): "Mostrar ocultas" não pode trazê-los de
   // volta, pois `registros` em cache ainda tem o estado anterior à gravação.
   const [tratadosIds, setTratadosIds] = useState<string[]>([]);
+
   // Ocultar é só local (nesta tela/sessão): nada é gravado.
   const handleOcultar = (id: string) => setResolvedIds((prev) => [...prev, id]);
+
   const runAction = async (inc: Inconsistency, action: () => Promise<string>) => {
     setBusyId(inc.id);
     try {
@@ -155,6 +171,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
       setBusyId(null);
     }
   };
+
   // Notifica o próprio colaborador (notificacoes, RLS por empresa) pedindo a
   // justificativa da saída não registrada.
   const cobrarJustificativa = (inc: Inconsistency) =>
@@ -182,6 +199,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
       });
       return `Justificativa solicitada a ${inc.colaborador}.`;
     });
+
   // Aprova o registro do dia (registros_ponto.aprovado), aceitando a exceção.
   const aprovarExcecao = (inc: Inconsistency) =>
     runAction(inc, async () => {
@@ -209,7 +227,9 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
       void queryClient.invalidateQueries({ queryKey: ['gestao-registros-ponto'] });
       return `Exceção aprovada para ${inc.colaborador}.`;
     });
+
   const inconsistencies = detectInconsistencies();
+
   if (inconsistencies.length === 0)
     return (
       <AnimatePresence>
@@ -237,6 +257,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
         )}
       </AnimatePresence>
     );
+
   return (
     <Card className="border-warning/30 bg-warning/5 shadow-xs mb-6 overflow-hidden">
       <div className="h-1 bg-gradient-to-r from-warning/40 via-warning to-warning/40" />
@@ -293,6 +314,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
                     <p className="text-[10px] text-muted-foreground leading-snug line-clamp-2">{inc.descricao}</p>
                   </div>
                 </div>
+
                 <div className="flex items-center gap-1.5 mt-auto border-t pt-2 border-border/40 opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300">
                   {podeTratar && inc.tipo === 'forgotten_out' && (
                     <Button

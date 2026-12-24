@@ -17,6 +17,7 @@ import {
   cascadeOverlayVariants,
   cascadeShellVariants,
 } from '@/components/ui/cascade-motion';
+
 /**
  * A MESMA coreografia da janela "Pendências" (`ui/animated-cascade-dialog.tsx`;
  * fonte única em `ui/cascade-motion.ts`): véu `bg-black/60` + `backdrop-blur-sm`
@@ -31,8 +32,10 @@ import {
 const BLOCOS_CASCATA = 3;
 const SHELL_CASCATA = cascadeShellVariants(BLOCOS_CASCATA);
 const OVERLAY_CASCATA = cascadeOverlayVariants(BLOCOS_CASCATA);
+
 /** `DialogHeader` animável — mesmo padrão do `DetalhesAdmissaoDialog`. */
 const MotionDialogHeader = motion.create(DialogHeader);
+
 const departamentos = [
   'Administrativo',
   'Comercial',
@@ -45,6 +48,7 @@ const departamentos = [
   'TI',
   'Outro',
 ];
+
 /**
  * Formulário vazio (criar) ou preenchido com a admissão (editar).
  *
@@ -68,6 +72,7 @@ function formDe(admissao?: Tables<'admissoes'> | null) {
     observacoes: admissao?.observacoes ?? '',
   };
 }
+
 interface NovaAdmissaoDialogProps {
   children?: React.ReactNode;
   /**
@@ -85,6 +90,7 @@ interface NovaAdmissaoDialogProps {
   /** Recebe os campos gravados após criar/editar (a janela de detalhes reflete). */
   onSaved?: (dados: Record<string, unknown>) => void;
 }
+
 export function NovaAdmissaoDialog({
   children,
   admissao = null,
@@ -98,18 +104,22 @@ export function NovaAdmissaoDialog({
   const open = controlado ? openProp : openInterno;
   const [loading, setLoading] = useState(false);
   const { criar, atualizar } = useAdmissoes();
+
   const [form, setForm] = useState(() => formDe(admissao));
   // Item admissao-o-0074: o CPF ia para o banco sem dígito verificador. Mesmo
   // validador de `src/lib/documentos.ts` e do `admissaoSchema`; aqui é só para
   // a mensagem aparecer no formulário em vez do erro do banco.
   const [erroCpf, setErroCpf] = useState<string | null>(null);
+
   const setOpen = (valor: boolean) => {
     setOpenInterno(valor);
     onOpenChange?.(valor);
   };
+
   const handleChange = (field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.nome || !form.cargo || !form.departamento || !form.data_prevista || !form.salario_proposto) {
@@ -148,12 +158,14 @@ export function NovaAdmissaoDialog({
       setLoading(false);
     }
   };
+
   // Se a admissão em edição tem um departamento fora da lista fixa, ele entra
   // como opção para o Select não exibir o valor em branco.
   const opcoesDepartamento =
     form.departamento && !departamentos.includes(form.departamento)
       ? [form.departamento, ...departamentos]
       : departamentos;
+
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
       {!controlado && (
@@ -166,10 +178,11 @@ export function NovaAdmissaoDialog({
           )}
         </DialogPrimitive.Trigger>
       )}
+
       {/* RADIX + FRAMER na MESMA montagem do popup "Pendências" (`AnimatePresence`
-+ `forceMount` mantêm a árvore viva no exit; variants de
-`ui/cascade-motion.ts`). Véu, casca, X e cascata são os MESMOS — o que
-muda é só o tamanho/layout desta janela, que são dela. */}
+          + `forceMount` mantêm a árvore viva no exit; variants de
+          `ui/cascade-motion.ts`). Véu, casca, X e cascata são os MESMOS — o que
+          muda é só o tamanho/layout desta janela, que são dela. */}
       <AnimatePresence>
         {open && (
           <DialogPrimitive.Portal forceMount>
@@ -192,8 +205,8 @@ muda é só o tamanho/layout desta janela, que são dela. */}
                 exit="closed"
               >
                 {/* CONTÊINER da cascata: cabeçalho, corpo e rodapé entram em
-sequência (e somem de trás para frente). Carrega o `grid gap-3
-p-5` que antes vivia no `DialogContent` — layout idêntico. */}
+                    sequência (e somem de trás para frente). Carrega o `grid gap-3
+                    p-5` que antes vivia no `DialogContent` — layout idêntico. */}
                 <motion.div
                   className="grid max-h-[90vh] gap-3 overflow-y-auto p-5"
                   variants={cascadeContainerVariants}
@@ -346,6 +359,7 @@ p-5` que antes vivia no `DialogContent` — layout idêntico. */}
                         />
                       </div>
                     </motion.div>
+
                     {/* RODAPÉ — bloco próprio da cascata (entra por último). */}
                     <motion.div variants={cascadeItemVariants} className="flex justify-end gap-2 pt-2">
                       <Button type="button" variant="outline" onClick={() => setOpen(false)}>
@@ -361,6 +375,7 @@ p-5` que antes vivia no `DialogContent` — layout idêntico. */}
                     </motion.div>
                   </form>
                 </motion.div>
+
                 <DialogPrimitive.Close className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>

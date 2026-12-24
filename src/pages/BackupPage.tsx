@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { exportarBackupCSV, exportarBackupJSON, downloadBlob } from '@/services/backupService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { useEmpresa } from '@/contexts/EmpresaContext';
+
 interface BackupHistoryItem {
   id: string;
   data: string;
@@ -20,10 +21,12 @@ interface BackupHistoryItem {
   registros: number;
   tabelas: number;
 }
+
 export default function BackupPage() {
   const { empresaAtual } = useEmpresa();
   const [backing, setBacking] = useState<'csv' | 'json' | null>(null);
   const [historico, setHistorico] = useState<BackupHistoryItem[]>([]);
+
   const handleBackup = async (formato: 'csv' | 'json') => {
     if (!empresaAtual?.id) {
       toast.error('Selecione uma empresa antes de realizar o backup');
@@ -33,12 +36,15 @@ export default function BackupPage() {
     try {
       const result =
         formato === 'csv' ? await exportarBackupCSV(empresaAtual.id) : await exportarBackupJSON(empresaAtual.id);
+
       downloadBlob(result.blob, result.fileName);
+
       // Trilha LGPD — backup exporta TODAS as tabelas com PII da empresa.
       void registrarAcessoPII('backup_completo', 'export', {
         empresaId: empresaAtual.id,
         registroCount: result.stats.registros || 1,
       });
+
       const entry: BackupHistoryItem = {
         id: crypto.randomUUID(),
         data: new Date().toLocaleString('pt-BR'),
@@ -48,6 +54,7 @@ export default function BackupPage() {
         tabelas: result.stats.tabelas,
       };
       setHistorico((prev) => [entry, ...prev]);
+
       toast.success(
         `Backup ${formato.toUpperCase()} concluído! ${result.stats.registros} registros de ${result.stats.tabelas} tabelas (${result.stats.tamanho})`
       );
@@ -57,6 +64,7 @@ export default function BackupPage() {
       setBacking(null);
     }
   };
+
   return (
     <>
       <PageTitle title="Backup" description="Gerenciamento de backups do sistema" />
@@ -132,6 +140,7 @@ export default function BackupPage() {
             </motion.div>
           ))}
         </div>
+
         <Card className="border border-border/30 rounded-2xl shadow-elevated">
           <CardHeader>
             <CardTitle className="font-display">Histórico de Backups (Sessão Atual)</CardTitle>

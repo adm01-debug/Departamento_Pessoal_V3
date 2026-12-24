@@ -16,11 +16,13 @@ import { colaboradorService } from '@/services/colaboradorService';
 import { validateTablePayload } from '@/schemas/validate';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { safeErrorMessage } from '@/utils/safeError';
+
 export interface BeneficioResumo {
   id: string;
   nome: string;
   valor: number | null;
 }
+
 interface AdesaoRow {
   id: string;
   colaborador_id: string;
@@ -30,6 +32,7 @@ interface AdesaoRow {
   ativo: boolean | null;
   colaborador: { nome_completo: string | null } | null;
 }
+
 interface AdesoesBeneficioDialogProps {
   beneficio: BeneficioResumo | null;
   empresaId?: string;
@@ -38,16 +41,19 @@ interface AdesoesBeneficioDialogProps {
   /** Atualiza o contador de adesões da lista de planos. */
   onMudou: () => void;
 }
+
 function formatCurrency(v: number | null) {
   return v === null || v === undefined
     ? '—'
     : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
+
 function formatData(d: string | null) {
   if (!d) return '—';
   const [ano, mes, dia] = d.slice(0, 10).split('-');
   return `${dia}/${mes}/${ano}`;
 }
+
 /**
  * Quem recebe o plano (`beneficios_colaboradores`). A tabela já guardava as
  * adesões e a lista de planos só mostrava a contagem: não havia tela para ver,
@@ -69,6 +75,7 @@ export function AdesoesBeneficioDialog({
   const [novoColaborador, setNovoColaborador] = useState('');
   const [inicio, setInicio] = useState('');
   const [valor, setValor] = useState('');
+
   const { data: adesoes = [], isLoading } = useQuery({
     queryKey: ['beneficio-adesoes', beneficioId],
     enabled: !!beneficioId && open,
@@ -84,26 +91,31 @@ export function AdesoesBeneficioDialog({
       return (data || []) as unknown as AdesaoRow[];
     },
   });
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores', 'adesoes-beneficio', empresaId],
     enabled: !!empresaId && open,
     queryFn: () => colaboradorService.list(empresaId!),
   });
+
   // Quem já tem adesão ativa não aparece no seletor: a tabela não tem UNIQUE
   // (beneficio, colaborador), logo o banco aceitaria duplicar o mesmo plano.
   const disponiveis = useMemo(() => {
     const comAdesao = new Set(adesoes.filter((a) => a.ativo !== false).map((a) => a.colaborador_id));
     return (colaboradores as { id: string; nome_completo?: string | null }[]).filter((c) => !comAdesao.has(c.id));
   }, [adesoes, colaboradores]);
+
   const limpar = () => {
     setNovoColaborador('');
     setInicio('');
     setValor('');
   };
+
   const atualizarTudo = () => {
     qc.invalidateQueries({ queryKey: ['beneficio-adesoes', beneficioId] });
     onMudou();
   };
+
   const incluir = useMutation({
     mutationFn: async () => {
       if (!beneficioId) throw new Error('Nenhum benefício selecionado.');
@@ -129,6 +141,7 @@ export function AdesoesBeneficioDialog({
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao incluir a adesão.')),
   });
+
   const encerrar = useMutation({
     mutationFn: async (adesao: AdesaoRow) => {
       const hoje = todayLocalISO();
@@ -148,6 +161,7 @@ export function AdesoesBeneficioDialog({
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao encerrar a adesão.')),
   });
+
   const remover = useMutation({
     mutationFn: async (id: string) => {
       const { data, error } = await supabase.from('beneficios_colaboradores').delete().eq('id', id).select('id');
@@ -160,7 +174,9 @@ export function AdesoesBeneficioDialog({
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao apagar a adesão.')),
   });
+
   const podeIncluir = !!novoColaborador && inicio !== '' && !incluir.isPending;
+
   return (
     <Dialog
       open={open}
@@ -177,6 +193,7 @@ export function AdesoesBeneficioDialog({
             próprio.
           </DialogDescription>
         </DialogHeader>
+
         <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-end">
           <div className="space-y-1.5">
             <Label htmlFor="adesao-colaborador" className="font-body text-xs">
@@ -232,6 +249,7 @@ export function AdesoesBeneficioDialog({
             Incluir
           </Button>
         </div>
+
         {isLoading ? (
           <div className="flex justify-center py-8">
             <Spinner size="lg" />

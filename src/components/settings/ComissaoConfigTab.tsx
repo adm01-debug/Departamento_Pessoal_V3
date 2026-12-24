@@ -13,6 +13,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { safeErrorMessage } from '@/utils/safeError';
+
 // DD-32 / RD:8 — o percentual de comissao e 4% e mora em parametros_sistema;
 // o Champions le por comissao_percentual_vigente. RD:17 — quem ajusta e a
 // Diretora Financeira, autorizada explicitamente (admin concede).
@@ -21,6 +22,7 @@ const PAPEIS = [
   { chave: 'comissao.percentual.closer', papel: 'closer', label: 'Closer' },
   { chave: 'comissao.percentual.sdr', papel: 'sdr', label: 'SDR' },
 ] as const;
+
 type Historico = {
   id: string;
   papel: string;
@@ -29,11 +31,14 @@ type Historico = {
   usuario_email: string | null;
   alterado_em: string;
 };
+
 type Autorizado = { id: string; user_email: string | null; revogado_em: string | null };
+
 const formatarPercentual = (valor: string) => {
   const n = Number(valor.replace(',', '.'));
   return Number.isFinite(n) ? n : NaN;
 };
+
 export function ComissaoConfigTab() {
   const qc = useQueryClient();
   const { isAdmin } = useAuth();
@@ -42,6 +47,7 @@ export function ComissaoConfigTab() {
   // Edicoes do usuario sobre o que veio do servidor (estado derivado).
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [emailAutorizar, setEmailAutorizar] = useState('');
+
   const { data: params = [] } = useQuery({
     queryKey: ['parametros-comissao', empresaId],
     queryFn: async () => {
@@ -58,6 +64,7 @@ export function ComissaoConfigTab() {
     },
     enabled: !!empresaId,
   });
+
   const { data: podeAjustar = false } = useQuery({
     queryKey: ['comissao-pode-ajustar', empresaId],
     queryFn: async () => {
@@ -67,6 +74,7 @@ export function ComissaoConfigTab() {
     },
     enabled: !!empresaId,
   });
+
   const { data: historico = [] } = useQuery({
     queryKey: ['comissao-historico', empresaId],
     queryFn: async () => {
@@ -81,6 +89,7 @@ export function ComissaoConfigTab() {
     },
     enabled: !!empresaId && podeAjustar,
   });
+
   const { data: autorizados = [] } = useQuery({
     queryKey: ['comissao-autorizados', empresaId],
     queryFn: async () => {
@@ -94,8 +103,10 @@ export function ComissaoConfigTab() {
     },
     enabled: !!empresaId && podeAjustar,
   });
+
   const server = Object.fromEntries(params.map((p) => [p.nome, p.valor ?? '']));
   const valorDe = (chave: string) => draft[chave] ?? server[chave] ?? '4';
+
   const salvar = useMutation({
     mutationFn: async () => {
       if (!empresaId) throw new Error('Nenhuma empresa selecionada');
@@ -126,6 +137,7 @@ export function ComissaoConfigTab() {
     },
     onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro ao salvar percentual de comissão.')),
   });
+
   const autorizar = useMutation({
     mutationFn: async ({ email: emailInformado, autorizarAgora }: { email?: string; autorizarAgora: boolean }) => {
       if (!empresaId) throw new Error('Nenhuma empresa selecionada');
@@ -148,6 +160,7 @@ export function ComissaoConfigTab() {
     },
     onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro ao alterar a permissão de comissão.')),
   });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -176,11 +189,12 @@ export function ComissaoConfigTab() {
               />
             ))}
           </div>
+
           {podeAjustar ? (
             <Button
               onClick={() => salvar.mutate()}
               disabled={salvar.isPending || !empresaId}
-              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11 sm:h-9"
+              className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-9"
             >
               {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="h-4 w-4 mr-2" />}
               Salvar percentuais
@@ -194,6 +208,7 @@ export function ComissaoConfigTab() {
               </span>
             </div>
           )}
+
           {podeAjustar && historico.length > 0 && (
             <div className="space-y-2">
               <p className="text-sm font-medium font-body">Histórico de alterações</p>
@@ -228,6 +243,7 @@ export function ComissaoConfigTab() {
               </div>
             </div>
           )}
+
           {isAdmin && (
             <div className="space-y-3 rounded-2xl border border-border/20 bg-muted/30 p-4">
               <div className="flex items-center gap-2">

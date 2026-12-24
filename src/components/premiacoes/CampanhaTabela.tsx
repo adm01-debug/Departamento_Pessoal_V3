@@ -7,15 +7,15 @@
  * · Status · Ações), cabeçalho discreto e rodapé com o resumo + paginação.
  *
  * REGRAS
- * · Só apresentação: recebe as métricas já calculadas (`MetricasCampanha`) e as
- * ações de cada linha; quem filtra, ordena e pagina é a página.
- * · Nenhum dado fictício: avatar é o FALLBACK de iniciais do nome real do
- * colaborador (o embed de pagamentos não traz foto), barras usam as métricas
- * reais e as datas vêm de `data_inicio`/`data_fim`.
- * · Sem sombras nem cards por linha — divisórias horizontais discretas, hover
- * sutil e rolagem horizontal LOCALIZADA quando a largura não basta.
- * · Botão de ação único por linha + menu de três pontos com ações que já
- * existem no hub (ver pagamentos da campanha / exportar relatório).
+ *  · Só apresentação: recebe as métricas já calculadas (`MetricasCampanha`) e as
+ *    ações de cada linha; quem filtra, ordena e pagina é a página.
+ *  · Nenhum dado fictício: avatar é o FALLBACK de iniciais do nome real do
+ *    colaborador (o embed de pagamentos não traz foto), barras usam as métricas
+ *    reais e as datas vêm de `data_inicio`/`data_fim`.
+ *  · Sem sombras nem cards por linha — divisórias horizontais discretas, hover
+ *    sutil e rolagem horizontal LOCALIZADA quando a largura não basta.
+ *  · Botão de ação único por linha + menu de três pontos com ações que já
+ *    existem no hub (ver pagamentos da campanha / exportar relatório).
  * ============================================================================
  */
 import {
@@ -55,6 +55,7 @@ import {
   type MetricasCampanha,
   type OrdenacaoCampanha,
 } from './premiacoesComum';
+
 interface CampanhaTabelaProps {
   /** Linhas da página atual (já filtradas e ordenadas). */
   linhas: MetricasCampanha[];
@@ -84,6 +85,7 @@ interface CampanhaTabelaProps {
   /** Repete a leitura (botão do aviso de falha). */
   onTentarNovamente?: () => void;
 }
+
 /** Blocos de ícone por campanha — paleta do design system, estável por id. */
 const PALETA_ICONE: { caixa: string; Icone: LucideIcon }[] = [
   { caixa: 'bg-primary/15 text-primary', Icone: Rocket },
@@ -92,12 +94,14 @@ const PALETA_ICONE: { caixa: string; Icone: LucideIcon }[] = [
   { caixa: 'bg-warning/15 text-warning', Icone: Lightbulb },
   { caixa: 'bg-success/15 text-success', Icone: Sparkles },
 ];
+
 /** Índice estável derivado do id (mesma campanha mantém cor e ícone). */
 function indicePaleta(id: string): number {
   let soma = 0;
   for (let i = 0; i < id.length; i += 1) soma = (soma + id.charCodeAt(i) * (i + 1)) % 997;
   return soma % PALETA_ICONE.length;
 }
+
 /** Rótulo e ícone do botão principal conforme o status REAL da campanha. */
 function acaoPrincipal(status: string): { label: string; Icone: LucideIcon } {
   if (status === 'ativo') return { label: 'Ver campanha', Icone: ArrowRight };
@@ -105,6 +109,7 @@ function acaoPrincipal(status: string): { label: string; Icone: LucideIcon } {
   if (status === 'suspenso') return { label: 'Ver campanha', Icone: ArrowRight };
   return { label: 'Revisar campanha', Icone: ChevronRight };
 }
+
 /**
  * IDENTIDADE ÚNICA dos botões da coluna Ações: azul-ciano do Design System
  * (`--info` = `hsl(199 89% 50%)` ≈ `#0EA5E9`), com fundo translúcido, borda
@@ -120,6 +125,7 @@ function acaoPrincipal(status: string): { label: string; Icone: LucideIcon } {
  */
 const TOM_BOTAO_ACOES =
   'border-info/40 bg-info/10 text-info transition-colors duration-200 ease-in-out hover:border-info/60 hover:bg-info/20 hover:text-info';
+
 /**
  * Situação temporal da coluna Período — sempre calculada das datas reais.
  * Texto curto ("restam N dias") para caber na coluna sem truncar; campanha
@@ -137,6 +143,7 @@ function situacaoTexto(linha: MetricasCampanha): { texto: string; classe: string
   }
   return { texto: 'Encerrada', classe: 'text-muted-foreground' };
 }
+
 /** Indicador secundário do status: atenção, dia, configuração… (só com dado real). */
 function indicadorSecundario(linha: MetricasCampanha): { texto: string; ponto: string } | null {
   const { campanha } = linha;
@@ -149,6 +156,7 @@ function indicadorSecundario(linha: MetricasCampanha): { texto: string; ponto: s
   if (campanha.status_aprovacao === 'revisando') return { texto: 'Em revisão', ponto: 'bg-warning' };
   return { texto: 'Configuração', ponto: 'bg-muted-foreground' };
 }
+
 /** Cabeçalhos na ordem da referência; `coluna` casa com `ORDENACAO_POR_COLUNA`. */
 const COLUNAS: { id: string; label: string; className: string; ordenavel?: boolean }[] = [
   { id: 'campanha', label: 'Campanha', className: 'text-left', ordenavel: true },
@@ -159,6 +167,7 @@ const COLUNAS: { id: string; label: string; className: string; ordenavel?: boole
   { id: 'status', label: 'Status', className: 'text-left' },
   { id: 'acoes', label: 'Ações', className: 'text-left' },
 ];
+
 /** Barra horizontal compacta de percentual (null = sem dado: trilho vazio). */
 function BarraValor({ percentual, cor }: { percentual: number | null; cor: string }) {
   const largura = percentual === null ? 0 : Math.max(0, Math.min(100, percentual));
@@ -174,12 +183,14 @@ function BarraValor({ percentual, cor }: { percentual: number | null; cor: strin
     </span>
   );
 }
+
 /** Percentual formatado no padrão pt-BR, sem casas quando é inteiro. */
 function textoPercentual(percentual: number | null): string {
   if (percentual === null) return '—';
   const arredondado = Math.round(percentual * 10) / 10;
   return `${String(arredondado).replace('.', ',')}%`;
 }
+
 /**
  * Avatares sobrepostos com FALLBACK DE INICIAIS (não há foto no embed de
  * pagamentos). Mostra no máximo 5 e agrega o restante em "+N".
@@ -199,8 +210,8 @@ function PilhaAvatares({ nomes, total }: { nomes: string[]; total: number }) {
       <div className="flex -space-x-[6px]">
         {visiveis.map((nome, indice) => (
           /* Mesma paleta estável do UserAvatar (`tomDoAvatar`): a mesma pessoa
-tem a mesma cor em qualquer lugar do sistema, com iniciais legíveis
-no navy — antes todas eram cinza sobre cinza. */
+             tem a mesma cor em qualquer lugar do sistema, com iniciais legíveis
+             no navy — antes todas eram cinza sobre cinza. */
           <span
             key={`${nome}-${indice}`}
             title={nome}
@@ -227,6 +238,7 @@ no navy — antes todas eram cinza sobre cinza. */
     </div>
   );
 }
+
 /** Uma linha da tabela — todos os valores vêm das métricas reais da campanha. */
 function LinhaCampanha({
   linha,
@@ -267,13 +279,14 @@ function LinhaCampanha({
     linha.pctAprovado === null ? 'bg-muted' : linha.pctAprovado >= 100 ? 'bg-success' : 'bg-primary';
   const corBarraOrcamento =
     linha.pctOrcamento === null ? 'bg-muted' : linha.pctOrcamento > 100 ? 'bg-warning' : 'bg-info';
+
   return (
     /* Linha da cascata compartilhada (`ui/cascade-table`) — o MESMO movimento da
-lista de Processos de Desligamentos: opacity + y(10px) + scaleX(0.94→1)
-abrindo do centro, ease [0.22, 1, 0.36, 1]. A cadência é a do Hub
-(`linhaEntradaHubVariants`): 0,8s por linha, atraso `0,46s + índice ×
-0,08s` — intervalo maior que o global (0,04s) para a cascata ficar
-perceptível. O hover da linha (fundo escurecendo) continua igual. */
+       lista de Processos de Desligamentos: opacity + y(10px) + scaleX(0.94→1)
+       abrindo do centro, ease [0.22, 1, 0.36, 1]. A cadência é a do Hub
+       (`linhaEntradaHubVariants`): 0,8s por linha, atraso `0,46s + índice ×
+       0,08s` — intervalo maior que o global (0,04s) para a cascata ficar
+       perceptível. O hover da linha (fundo escurecendo) continua igual. */
     <motion.div
       role="row"
       custom={indice}
@@ -299,6 +312,7 @@ perceptível. O hover da linha (fundo escurecendo) continua igual. */
           </div>
         </div>
       </div>
+
       {/* Período */}
       <div role="cell" className={cn(PAD_LATERAL, 'min-w-0 py-[26px]')}>
         <div className="flex flex-col gap-1">
@@ -313,6 +327,7 @@ perceptível. O hover da linha (fundo escurecendo) continua igual. */
           </span>
         </div>
       </div>
+
       {/* Desempenho — % de LIQUIDAÇÃO do cálculo (não é o orçamento) */}
       <div role="cell" className={cn(PAD_LATERAL, 'min-w-0 py-[26px]')}>
         <div className="flex min-w-0 flex-col gap-1.5">
@@ -341,6 +356,7 @@ perceptível. O hover da linha (fundo escurecendo) continua igual. */
           </span>
         </div>
       </div>
+
       {/* Orçamento */}
       <div role="cell" className={cn(PAD_LATERAL, 'min-w-0 py-[26px]')}>
         <div className="flex min-w-0 flex-col gap-1.5">
@@ -369,10 +385,12 @@ perceptível. O hover da linha (fundo escurecendo) continua igual. */
           </span>
         </div>
       </div>
+
       {/* Participantes */}
       <div role="cell" className={cn(PAD_LATERAL, 'min-w-0 py-[26px]')}>
         <PilhaAvatares nomes={linha.participantes.nomes} total={linha.participantes.total} />
       </div>
+
       {/* Status */}
       <div role="cell" className={cn(PAD_LATERAL, 'min-w-0 py-[26px]')}>
         <div className="flex flex-col items-start gap-1.5">
@@ -392,9 +410,10 @@ perceptível. O hover da linha (fundo escurecendo) continua igual. */
           )}
         </div>
       </div>
+
       {/* Ações — título e conteúdo alinhados ao INÍCIO da coluna (mesmo padding
-lateral das demais), em vez de empurrados para a extremidade direita:
-é o que fazia "AÇÕES" parecer isolado no cabeçalho. */}
+          lateral das demais), em vez de empurrados para a extremidade direita:
+          é o que fazia "AÇÕES" parecer isolado no cabeçalho. */}
       <div role="cell" className={cn(PAD_LATERAL, 'min-w-0 py-[26px]')}>
         <div className="flex flex-wrap items-center justify-start gap-1.5">
           <Button
@@ -426,8 +445,9 @@ lateral das demais), em vez de empurrados para a extremidade direita:
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
+
           {/* Rascunho: lançar (vira campanha ativa) e excluir — os MESMOS botões
-e as mesmas permissões do hub anterior, agora dentro da linha. */}
+              e as mesmas permissões do hub anterior, agora dentro da linha. */}
           {acoesRascunho && (
             <>
               {podeExcluirRascunho && (
@@ -456,22 +476,26 @@ e as mesmas permissões do hub anterior, agora dentro da linha. */}
     </motion.div>
   );
 }
+
 /**
  * Template ÚNICO das colunas — usado pelo CABEÇALHO e por CADA LINHA (grid
  * compartilhado). As proporções pedidas (22/12/14/14/12/12/14) valem quando há
  * largura sobrando; os mínimos (`minmax`) vêm do conteúdo REAL de cada coluna e
  * impedem compressão de títulos, valores e do botão de ação em telas menores:
- * Campanha 216 · Período 90 · Desempenho 123 · Orçamento 123 ·
- * Participantes 111 · Status 90 · Ações 153.
+ *   Campanha 216 · Período 90 · Desempenho 123 · Orçamento 123 ·
+ *   Participantes 111 · Status 90 · Ações 153.
  * A soma dos mínimos (906px) é o piso do grid — abaixo disso ele rola POR DENTRO
  * do card, sem espremer as colunas.
  */
 const GRID_COLUNAS =
   'minmax(216px,22fr) minmax(90px,12fr) minmax(123px,14fr) minmax(123px,14fr) minmax(111px,12fr) minmax(90px,12fr) minmax(153px,14fr)';
+
 /** Piso de largura do grid: abaixo disso ele rola por dentro do próprio card. */
 const LARGURA_MINIMA_GRADE = 'min-w-[906px]';
+
 /** Padding lateral único de cabeçalho e células (mesma origem em todas). */
 const PAD_LATERAL = 'px-2';
+
 export function CampanhaTabela({
   linhas,
   total,
@@ -493,6 +517,7 @@ export function CampanhaTabela({
 }: CampanhaTabelaProps) {
   const colunaOrdenada = ORDENACAO_POR_COLUNA[ordenacaoAtual];
   const exibidos = linhas.length;
+
   /**
    * Identidade da lista visível (página + ordenação + registros): é a `key` do
    * contêiner de linhas (`rowgroup`). Quando o conjunto/ordem muda a cascata toca
@@ -500,17 +525,18 @@ export function CampanhaTabela({
    * reinicia à toa — o MESMO mecanismo da lista de Processos de Desligamentos.
    */
   const chaveCascata = [pagina, ordenacaoAtual, ...linhas.map((l) => l.campanha.id)].join('|');
+
   return (
     <motion.section
       {...entradaCard(indiceEntrada('tabela', 0))}
       className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border/50 bg-card/60"
     >
       {/* Rolagem horizontal LOCALIZADA: em telas estreitas o grid rola por
-dentro em vez de esmagar as colunas; a página não rola na horizontal. */}
+          dentro em vez de esmagar as colunas; a página não rola na horizontal. */}
       <div className="overflow-x-auto">
         <div role="table" aria-label="Campanhas" className={cn('w-full text-left', LARGURA_MINIMA_GRADE)}>
           {/* Cabeçalho — MESMO `gridTemplateColumns` das linhas (grid compartilhado).
-Não anima: na referência só as linhas entram em cascata. */}
+              Não anima: na referência só as linhas entram em cascata. */}
           <div role="rowgroup">
             <div
               role="row"
@@ -546,12 +572,12 @@ Não anima: na referência só as linhas entram em cascata. */}
             </div>
           </div>
           {/* Corpo em cascata — mesmo mecanismo de `CascadeTableBody`
-(Processos/Desligamentos): `AnimatePresence` local + `key` que muda
-quando a lista troca de identidade (página, ordenação, filtros). */}
+              (Processos/Desligamentos): `AnimatePresence` local + `key` que muda
+              quando a lista troca de identidade (página, ordenação, filtros). */}
           <AnimatePresence>
             <div key={chaveCascata} role="rowgroup" className="divide-y divide-border/25">
               {/* Falha de leitura NÃO é lista vazia: em vez de "nenhuma campanha",
-a tabela avisa o erro e oferece a releitura. */}
+                  a tabela avisa o erro e oferece a releitura. */}
               {erro && (
                 <div role="row" style={{ gridTemplateColumns: GRID_COLUNAS }} className="grid">
                   <div role="cell" style={{ gridColumn: '1 / -1' }} className="px-4 py-12 text-center">
@@ -574,6 +600,7 @@ a tabela avisa o erro e oferece a releitura. */}
                   </div>
                 </div>
               )}
+
               {!erro &&
                 linhas.map((linha, indiceLinha) => (
                   <LinhaCampanha
@@ -590,6 +617,7 @@ a tabela avisa o erro e oferece a releitura. */}
                     pagamentosCarregando={pagamentosCarregando}
                   />
                 ))}
+
               {!erro && exibidos === 0 && (
                 <motion.div
                   role="row"
@@ -614,13 +642,14 @@ a tabela avisa o erro e oferece a releitura. */}
           </AnimatePresence>
         </div>
       </div>
+
       {/* Rodapé (§5.7): DUAS regiões independentes — a contagem de registros
-encosta na borda ESQUERDA e o grupo de paginação na DIREITA. O
-`w-full` é o que dá largura à raiz do `AppPagination` (que é um item
-flex e, sem ele, encolheria ao próprio conteúdo, deixando o
-`justify-between` sem efeito). */}
+          encosta na borda ESQUERDA e o grupo de paginação na DIREITA. O
+          `w-full` é o que dá largura à raiz do `AppPagination` (que é um item
+          flex e, sem ele, encolheria ao próprio conteúdo, deixando o
+          `justify-between` sem efeito). */}
       {/* Sem rodapé quando a leitura falhou: "Mostrando 0 de 0" seria um zero
-inventado para um conjunto que o sistema não conhece. */}
+          inventado para um conjunto que o sistema não conhece. */}
       {!erro && (
         <motion.footer
           {...entradaCard(linhas.length)}

@@ -20,6 +20,7 @@ import {
 import { Filter, Star, Trash2, Plus, Loader2, Check, Save } from 'lucide-react';
 import { useSavedFilters, type FiltroSalvo } from '@/hooks/useSavedFilters';
 import { cn } from '@/lib/utils';
+
 export interface SavedFiltersDropdownProps {
   /** Tipo de entidade da tela: 'colaboradores', 'ferias', 'folha'... */
   entityType: string;
@@ -29,6 +30,7 @@ export interface SavedFiltersDropdownProps {
   onApplyFilter: (filters: Record<string, unknown>) => void;
   className?: string;
 }
+
 /**
  * Valor que conta como "filtro ativo". A tela guarda os quatro campos sempre
  * preenchidos — `'all'` e `''` são o jeito dela dizer "sem filtro" —, então
@@ -36,6 +38,7 @@ export interface SavedFiltersDropdownProps {
  * botão de salvar nunca ficaria desabilitado.
  */
 const temValor = (v: unknown) => v !== undefined && v !== null && v !== '' && v !== 'all';
+
 export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
   entityType,
   currentFilters,
@@ -45,6 +48,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
   const [dialogAberto, setDialogAberto] = useState(false);
   const [nome, setNome] = useState('');
   const [comoPadrao, setComoPadrao] = useState(false);
+
   const {
     filtros,
     isLoading,
@@ -56,7 +60,9 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
     isSalvando,
     isAtualizando,
   } = useSavedFilters(entityType);
+
   const temFiltroAtivo = Object.values(currentFilters).some(temValor);
+
   const handleSalvar = () => {
     const limpo = nome.trim();
     if (!limpo) return;
@@ -65,6 +71,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
     setComoPadrao(false);
     setDialogAberto(false);
   };
+
   return (
     <>
       <DropdownMenu>
@@ -84,15 +91,19 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
             <Plus className="h-4 w-4" />
             {temFiltroAtivo ? 'Salvar filtro atual' : 'Nenhum filtro ativo para salvar'}
           </DropdownMenuItem>
+
           {filtros.length > 0 && <DropdownMenuSeparator />}
+
           {isLoading && (
             <div className="flex items-center justify-center py-4">
               <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-label="Carregando filtros" />
             </div>
           )}
+
           {!isLoading && filtros.length === 0 && (
             <div className="px-2 py-4 text-center text-sm text-muted-foreground">Nenhum filtro salvo</div>
           )}
+
           {!isLoading &&
             filtros.map((filtro: FiltroSalvo) => (
               <DropdownMenuItem
@@ -111,10 +122,9 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                     disabled={isAtualizando}
                     onClick={(e) => {
                       e.stopPropagation();
-                      /* Estrela liga E desliga: sem o desligar, um padrão posto por engano só sairia promovendo outro filtro. */ if (
-                        filtro.is_default
-                      )
-                        limparPadrao(filtro.id);
+                      /* Estrela liga E desliga: sem o desligar, um padrão posto
+                         por engano só sairia promovendo outro filtro. */
+                      if (filtro.is_default) limparPadrao(filtro.id);
                       else definirPadrao(filtro.id);
                     }}
                     title={filtro.is_default ? 'Deixar de ser o padrão' : 'Definir como padrão'}
@@ -158,12 +168,14 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
             ))}
         </DropdownMenuContent>
       </DropdownMenu>
+
       <Dialog open={dialogAberto} onOpenChange={setDialogAberto}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Salvar filtro</DialogTitle>
             <DialogDescription>Salve a combinação atual de filtros para reutilizar depois.</DialogDescription>
           </DialogHeader>
+
           <div className="space-y-4 py-4">
             <div className="space-y-2">
               <Label htmlFor="nome-do-filtro">Nome do filtro</Label>
@@ -178,6 +190,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                 }}
               />
             </div>
+
             <div className="flex items-center gap-2">
               <Button
                 type="button"
@@ -193,6 +206,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
               <span className="text-xs text-muted-foreground">Aplicado sozinho ao abrir a tela</span>
             </div>
           </div>
+
           <DialogFooter>
             <Button variant="outline" onClick={() => setDialogAberto(false)}>
               Cancelar
@@ -207,4 +221,5 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
     </>
   );
 });
+
 export default SavedFiltersDropdown;

@@ -61,6 +61,7 @@ import {
   type FolhaResumo,
 } from './folhaResumo';
 import { ReabrirFolhaDialog } from '@/components/folha/ReabrirFolhaDialog';
+
 /* ─── Helpers ─── */
 function gerarCompetencias(): string[] {
   const competencias: string[] = [];
@@ -72,10 +73,12 @@ function gerarCompetencias(): string[] {
   }
   return competencias.reverse();
 }
+
 function getCompetenciaAtual(): string {
   const hoje = new Date();
   return `${String(hoje.getMonth() + 1).padStart(2, '0')}/${hoje.getFullYear()}`;
 }
+
 /* ─── Data Hook ─── */
 function useFolhaResumo(competencia: string, empresaId?: string, encargos?: EncargosEmpresa | null) {
   return useQuery<FolhaResumo>({
@@ -83,6 +86,7 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
     queryFn: async () => {
       const [mes, ano] = competencia.split('/');
       const competenciaDB = `${ano}-${mes}`;
+
       // Start from the unique, tenant-scoped header. Filtering an embedded
       // relation from folha_itens does not constrain the root rows in
       // PostgREST unless an inner embed is explicitly used, which previously
@@ -91,30 +95,33 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
         .from('folhas_pagamento')
         .select(
           `
-id,
-status,
-alerta_calculo,
-folha_itens(
-folha_id,
-total_proventos,
-total_descontos,
-inss_mes,
-irrf_mes,
-fgts_mes
-)
-`
+          id,
+          status,
+          alerta_calculo,
+          folha_itens(
+            folha_id,
+            total_proventos,
+            total_descontos,
+            inss_mes,
+            irrf_mes,
+            fgts_mes
+          )
+        `
         )
         .eq('empresa_id', empresaId!)
         .eq('competencia', competenciaDB)
         .eq('tipo', 'mensal')
         .maybeSingle();
+
       if (error) throw error;
+
       return buildFolhaResumo(data as FolhaCabecalhoResumo | null, encargos);
     },
     enabled: !!empresaId,
     staleTime: 2 * 60 * 1000,
   });
 }
+
 /**
  * Totais de proventos das competências anteriores já finalizadas (`fechada` ou
  * `paga`), da mais recente para a mais antiga. Alimenta o alerta de variação
@@ -126,6 +133,7 @@ function useProventosAnteriores(competencia: string, empresaId?: string) {
     queryFn: async () => {
       const [mes, ano] = competencia.split('/');
       const competenciaDB = `${ano}-${mes}`;
+
       const { data, error } = await supabase
         .from('folhas_pagamento')
         .select('competencia, total_proventos')
@@ -135,6 +143,7 @@ function useProventosAnteriores(competencia: string, empresaId?: string) {
         .lt('competencia', competenciaDB)
         .order('competencia', { ascending: false })
         .limit(COMPETENCIAS_COMPARADAS);
+
       if (error) throw error;
       return (data ?? []).map((f) => Number(f.total_proventos ?? 0)).filter((v) => Number.isFinite(v) && v > 0);
     },
@@ -142,6 +151,7 @@ function useProventosAnteriores(competencia: string, empresaId?: string) {
     staleTime: 5 * 60 * 1000,
   });
 }
+
 /* ─── Main Page ─── */
 export default function FolhaPagamentoPage() {
   const { empresaAtual } = useEmpresas();
@@ -152,11 +162,14 @@ export default function FolhaPagamentoPage() {
   const { data: proventosAnteriores } = useProventosAnteriores(competencia, empresaAtual?.id);
   const queryClient = useQueryClient();
   const [calcServidor, setCalcServidor] = useState(false);
+
   useDataAccessLog('folhas_pagamento', resumo?.id, empresaAtual?.id);
+
   const { key: idemKey, reset: idemReset } = useIdempotencyKey();
   const stepUp = useStepUpMfa();
   const [mesComp, anoComp] = competencia.split('/');
   const competenciaDB = `${anoComp}-${mesComp}`;
+
   const calcularFolhaServidor = async () => {
     const empresaId = empresaAtual?.id;
     if (!empresaId) {
@@ -195,6 +208,7 @@ export default function FolhaPagamentoPage() {
       setCalcServidor(false);
     }
   };
+
   const encerrarFolha = useMutation({
     mutationFn: async () => {
       if (!resumo?.id) throw new Error('Nenhuma folha encontrada para encerramento');
@@ -218,6 +232,7 @@ export default function FolhaPagamentoPage() {
       });
     },
   });
+
   return (
     <>
       <PageTitle title="Cálculo de Folha" description="Processamento de folha de pagamento" />
@@ -313,10 +328,13 @@ export default function FolhaPagamentoPage() {
         }
       >
         <FolhaKPIs resumo={resumo} isLoading={isLoading} />
+
         {!isLoading && <FolhaDashboard competencia={competencia} empresaId={empresaAtual?.id} resumo={resumo} />}
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
+
             {!isLoading && resumo && (
               <FolhaValidationAlerts
                 resumo={resumo}
@@ -324,6 +342,7 @@ export default function FolhaPagamentoPage() {
                 proventosAnteriores={proventosAnteriores ?? []}
               />
             )}
+
             {!isLoading && resumo && resumo.colaboradores > 0 && (
               <FolhaComposicao
                 totalProventos={resumo.totalProventos}
@@ -336,6 +355,7 @@ export default function FolhaPagamentoPage() {
               />
             )}
           </div>
+
           <div className="space-y-6">
             <FolhaESocialSync competencia={competencia} />
             <FolhaAuditTimeline competencia={competencia} empresaId={empresaAtual?.id} />

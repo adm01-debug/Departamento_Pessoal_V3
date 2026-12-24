@@ -22,6 +22,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, UserX, Trash2, Check, X, FileText, Stethoscope } from 'lucide-react';
 import { motion } from 'framer-motion';
+
 const tipoLabels: Record<string, string> = {
   justificada: 'Justificada',
   injustificada: 'Injustificada',
@@ -41,6 +42,7 @@ const tipoLabels: Record<string, string> = {
   consulta_prenatal: 'Consulta Pré-natal',
   acompanhamento_filho: 'Acomp. Filho Médico',
 };
+
 // Item ponto-jorn-0317: a tela usava 'registrada', 'aprovada' e 'descontada',
 // que não existem no CHECK de `faltas` (pendente, justificada, abonada,
 // injustificada, em_analise, rejeitada). O filtro ficava vazio e "Aprovar"
@@ -54,6 +56,7 @@ const statusLabels: Record<string, string> = {
   injustificada: 'Injustificada',
   rejeitada: 'Rejeitada',
 };
+
 const statusVariant: Record<string, 'secondary' | 'default' | 'destructive' | 'outline'> = {
   pendente: 'outline',
   em_analise: 'secondary',
@@ -62,6 +65,7 @@ const statusVariant: Record<string, 'secondary' | 'default' | 'destructive' | 'o
   injustificada: 'destructive',
   rejeitada: 'destructive',
 };
+
 const initialForm = {
   colaborador_id: '',
   data: '',
@@ -74,6 +78,7 @@ const initialForm = {
   medico_crm: '',
   documento_anexo: '',
 };
+
 export default function FaltasPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -85,11 +90,13 @@ export default function FaltasPage() {
   const idCampo8 = useId();
   const idCampo9 = useId();
   const idCampo10 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
   const [statusFilter, setStatusFilter] = useState('todos');
+
   const { data: faltas = [], isLoading } = useQuery({
     queryKey: ['faltas', empresaAtual?.id],
     queryFn: () => faltasService.listar(empresaAtual!.id),
@@ -100,6 +107,7 @@ export default function FaltasPage() {
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: (d: typeof initialForm) => {
       const payload: Insertable<'faltas'> = {
@@ -128,6 +136,7 @@ export default function FaltasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao registrar falta.')),
   });
+
   const aprovar = useMutation({
     mutationFn: (id: string) =>
       // CLT: aprovar uma falta é aceitá-la como justificada (não desconta).
@@ -137,6 +146,7 @@ export default function FaltasPage() {
       toast.success('Falta aprovada!');
     },
   });
+
   const rejeitar = useMutation({
     mutationFn: (id: string) => faltasService.atualizar(id, { status: 'rejeitada' }, empresaAtual!.id),
     onSuccess: () => {
@@ -144,6 +154,7 @@ export default function FaltasPage() {
       toast.success('Falta rejeitada!');
     },
   });
+
   const marcarDesconto = useMutation({
     mutationFn: (id: string) =>
       // O desconto mora em `desconto_aplicado`; não há status equivalente no CHECK.
@@ -153,6 +164,7 @@ export default function FaltasPage() {
       toast.success('Desconto aplicado!');
     },
   });
+
   const excluir = useMutation({
     mutationFn: (id: string) => faltasService.excluir(id, empresaAtual!.id),
     onSuccess: () => {
@@ -160,13 +172,16 @@ export default function FaltasPage() {
       toast.success('Falta excluída!');
     },
   });
+
   if (isLoading)
     return (
       <PageLayout title="Faltas">
         <Spinner />
       </PageLayout>
     );
+
   const filtered = statusFilter === 'todos' ? faltas : faltas.filter((f) => f.status === statusFilter);
+
   const stats = {
     total: faltas.length,
     justificadas: faltas.filter((f) => f.tipo === 'justificada' || f.tipo === 'atestado_medico').length,
@@ -174,12 +189,14 @@ export default function FaltasPage() {
     pendentes: faltas.filter((f) => !f.status || f.status === STATUS_PENDENTE).length,
     descontadas: faltas.filter((f) => f.desconto_aplicado).length,
   };
+
   const needsMedicalInfo = [
     'atestado_medico',
     'acidente_trabalho',
     'consulta_prenatal',
     'acompanhamento_filho',
   ].includes(form.tipo);
+
   return (
     <>
       <PageTitle title="Faltas" description="Controle de faltas e ausências" />
@@ -231,6 +248,7 @@ export default function FaltasPage() {
             </Card>
           </motion.div>
         </div>
+
         <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-destructive to-destructive/70/70" />
           <CardContent className="pt-6">
@@ -329,6 +347,7 @@ export default function FaltasPage() {
                         id={idCampo5}
                       />
                     </div>
+
                     {needsMedicalInfo && (
                       <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border/30">
                         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
@@ -363,6 +382,7 @@ export default function FaltasPage() {
                         </div>
                       </div>
                     )}
+
                     <div>
                       <Label htmlFor={idCampo9}>URL Documento/Atestado</Label>
                       <Input

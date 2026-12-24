@@ -25,18 +25,23 @@ import {
   ROTULO_ACAO,
   type FiltroTrilhaPii,
 } from '@/services/lgpd/trilhaAcessoPiiService';
+
 /** Valor do `Select` para "sem filtro" — string vazia some no Radix. */
 const TODOS = '__todos__';
+
 const ACOES = ['select', 'export', 'print', 'download'] as const;
+
 function dataHoraBr(iso: string): string {
   return new Date(iso).toLocaleString('pt-BR');
 }
+
 /** `YYYY-MM-DD` de hoje menos `dias`, no fuso local. */
 function diaIso(dias: number): string {
   const d = new Date();
   d.setDate(d.getDate() - dias);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
+
 function baixarCsv(conteudo: string, nome: string) {
   const blob = new Blob(['\ufeff', conteudo], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
@@ -48,6 +53,7 @@ function baixarCsv(conteudo: string, nome: string) {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+
 /**
  * TRILHA DE ACESSO A PII (LGPD art. 37).
  *
@@ -62,7 +68,9 @@ function baixarCsv(conteudo: string, nome: string) {
 export function TrilhaAcessoPiiTab() {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
+
   const [filtro, setFiltro] = useState<FiltroTrilhaPii>({ de: diaIso(30), ate: diaIso(0) });
+
   const eventos = useQuery({
     queryKey: ['pii-access-logs', empresaId, filtro],
     enabled: !!empresaId,
@@ -88,11 +96,13 @@ export function TrilhaAcessoPiiTab() {
     retry: false,
     queryFn: listarOperadores,
   });
+
   const nomePorUsuario = useMemo(
     () => new Map((operadores.data ?? []).map((o) => [o.userId, o.nome])),
     [operadores.data]
   );
   const nomeOperador = (userId: string) => nomePorUsuario.get(userId) ?? `${userId.slice(0, 8)}…`;
+
   // O alerta persistido repete a janela que a view ainda mostra como viva: sem
   // esta exclusão o mesmo evento apareceria duas vezes na tela.
   const alertasHistoricos = useMemo(() => {
@@ -101,15 +111,19 @@ export function TrilhaAcessoPiiTab() {
     );
     return (alertas.data ?? []).filter((a) => !vivos.has(`${a.user_id}|${a.tabela}|${a.acao}|${a.janela}`));
   }, [alertas.data, suspeitos.data]);
+
   const tabelasVistas = useMemo(
     () => Array.from(new Set((eventos.data ?? []).map((e) => e.tabela))).sort(),
     [eventos.data]
   );
+
   const totalRegistros = (eventos.data ?? []).reduce((s, e) => s + e.registro_count, 0);
   const saidas = (eventos.data ?? []).filter((e) => acaoEhSaidaDeDados(e.acao)).length;
+
   if (!empresaId) {
     return <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>;
   }
+
   const exportar = () => {
     const linhas = eventos.data ?? [];
     if (linhas.length === 0) {
@@ -125,6 +139,7 @@ export function TrilhaAcessoPiiTab() {
       toast.error(safeErrorMessage(e, 'Não foi possível gerar o CSV.'));
     }
   };
+
   return (
     <div className="space-y-4">
       {suspeitos.isError ? (
@@ -153,6 +168,7 @@ export function TrilhaAcessoPiiTab() {
           </CardContent>
         </Card>
       ) : null}
+
       {alertas.isError ? (
         <EstadoErroConsulta
           variante="compacto"
@@ -179,6 +195,7 @@ export function TrilhaAcessoPiiTab() {
           </CardContent>
         </Card>
       ) : null}
+
       <Card className="rounded-2xl border border-border/30">
         <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
           <div>
@@ -210,6 +227,7 @@ export function TrilhaAcessoPiiTab() {
             </Button>
           </div>
         </CardHeader>
+
         <CardContent className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="space-y-1">
@@ -292,6 +310,7 @@ export function TrilhaAcessoPiiTab() {
               </Select>
             </div>
           </div>
+
           {eventos.isError ? (
             <EstadoErroConsulta
               variante="compacto"
@@ -313,6 +332,7 @@ export function TrilhaAcessoPiiTab() {
                   <Badge variant="warning">Mostrando os {LIMITE_TRILHA} mais recentes — estreite o período</Badge>
                 ) : null}
               </div>
+
               <Table data-testid="tabela-trilha-pii">
                 <TableHeader>
                   <TableRow>

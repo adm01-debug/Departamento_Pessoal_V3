@@ -19,9 +19,11 @@ import { Shield, ShieldCheck, ShieldAlert, Copy, Key, Smartphone, Loader2, Trash
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+
 export function MFASetup() {
   const uid = useId().replace(/:/g, ''); // QA 254 (UI-22)
   const idCampo1 = useId();
+
   const { user } = useAuth();
   const qc = useQueryClient();
   const [showEnrollDialog, setShowEnrollDialog] = useState(false);
@@ -30,6 +32,7 @@ export function MFASetup() {
   const [verifyCode, setVerifyCode] = useState('');
   const [enrollData, setEnrollData] = useState<{ id: string; qr: string; secret: string; uri: string } | null>(null);
   const [enrolling, setEnrolling] = useState(false);
+
   // Check MFA factors
   const {
     data: factors,
@@ -44,6 +47,7 @@ export function MFASetup() {
       return data;
     },
   });
+
   // Get user_mfa record
   const { data: mfaRecord } = useQuery({
     queryKey: ['user-mfa-record', user?.id],
@@ -53,8 +57,10 @@ export function MFASetup() {
       return data;
     },
   });
+
   const activeFactor = factors?.totp?.find((f) => f.status === 'verified');
   const isEnabled = !!activeFactor;
+
   const handleEnroll = async () => {
     setEnrolling(true);
     try {
@@ -76,18 +82,21 @@ export function MFASetup() {
       setEnrolling(false);
     }
   };
+
   const handleVerifyAndActivate = async () => {
     if (!enrollData || verifyCode.length !== 6) return;
     setEnrolling(true);
     try {
       const challenge = await supabase.auth.mfa.challenge({ factorId: enrollData.id });
       if (challenge.error) throw challenge.error;
+
       const verify = await supabase.auth.mfa.verify({
         factorId: enrollData.id,
         challengeId: challenge.data.id,
         code: verifyCode,
       });
       if (verify.error) throw verify.error;
+
       await supabase.from('user_mfa').upsert(
         validateTablePayload(
           'user_mfa',
@@ -103,6 +112,7 @@ export function MFASetup() {
         ),
         { onConflict: 'user_id' }
       );
+
       toast.success('Autenticação de dois fatores ativada com sucesso!');
       setShowEnrollDialog(false);
       setVerifyCode('');
@@ -115,12 +125,14 @@ export function MFASetup() {
       setEnrolling(false);
     }
   };
+
   const handleDisable = async () => {
     if (!activeFactor) return;
     setEnrolling(true);
     try {
       const { error } = await supabase.auth.mfa.unenroll({ factorId: activeFactor.id });
       if (error) throw error;
+
       await supabase.from('user_mfa').upsert(
         validateTablePayload(
           'user_mfa',
@@ -136,6 +148,7 @@ export function MFASetup() {
         ),
         { onConflict: 'user_id' }
       );
+
       toast.success('Autenticação de dois fatores desativada');
       setShowDisableDialog(false);
       refetch();
@@ -146,10 +159,12 @@ export function MFASetup() {
       setEnrolling(false);
     }
   };
+
   const copySecret = (text: string) => {
     navigator.clipboard.writeText(text);
     toast.success('Copiado!');
   };
+
   if (isLoading) {
     return (
       <Card className="border border-border/30 shadow-elevated rounded-2xl">
@@ -159,6 +174,7 @@ export function MFASetup() {
       </Card>
     );
   }
+
   return (
     <>
       <div className="space-y-6">
@@ -207,6 +223,7 @@ export function MFASetup() {
                 </div>
               </div>
             </div>
+
             {isEnabled ? (
               <div className="flex items-center justify-between p-4 rounded-xl border border-border/30">
                 <div className="flex items-center gap-3">
@@ -239,6 +256,7 @@ export function MFASetup() {
                 Ativar 2FA
               </Button>
             )}
+
             {mfaRecord?.backup_codes && mfaRecord.backup_codes.length > 0 && (
               <Button variant="outline" size="sm" className="rounded-xl" onClick={() => setShowBackupCodes(true)}>
                 <Eye className="h-4 w-4 mr-1" />
@@ -247,6 +265,7 @@ export function MFASetup() {
             )}
           </CardContent>
         </Card>
+
         {/* Security Tips */}
         <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
           <div className="h-[2px] bg-gradient-to-r from-info to-info/70" />
@@ -274,6 +293,7 @@ export function MFASetup() {
           </CardContent>
         </Card>
       </div>
+
       {/* Enroll Dialog */}
       <Dialog open={showEnrollDialog} onOpenChange={setShowEnrollDialog}>
         <DialogContent className="max-w-md">
@@ -286,12 +306,14 @@ export function MFASetup() {
               Escaneie o QR code abaixo com seu app autenticador
             </DialogDescription>
           </DialogHeader>
+
           {enrollData && (
             <div className="space-y-4">
               {/* QR Code */}
               <div className="flex justify-center p-4 bg-white rounded-xl">
                 <img src={enrollData.qr} alt="QR Code MFA" className="w-48 h-48" />
               </div>
+
               {/* Manual Secret */}
               <div className="space-y-1">
                 <Label
@@ -315,6 +337,7 @@ export function MFASetup() {
                   </Button>
                 </div>
               </div>
+
               {/* Verification Code */}
               <div className="space-y-2">
                 <Label htmlFor={idCampo1} className="font-body">
@@ -333,6 +356,7 @@ export function MFASetup() {
               </div>
             </div>
           )}
+
           <DialogFooter>
             <Button
               variant="outline"
@@ -355,6 +379,7 @@ export function MFASetup() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
       {/* Disable Dialog */}
       <Dialog open={showDisableDialog} onOpenChange={setShowDisableDialog}>
         <DialogContent className="max-w-sm">
@@ -378,6 +403,7 @@ export function MFASetup() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
       {/* Backup Codes Dialog */}
       <Dialog open={showBackupCodes} onOpenChange={setShowBackupCodes}>
         <DialogContent className="max-w-sm">

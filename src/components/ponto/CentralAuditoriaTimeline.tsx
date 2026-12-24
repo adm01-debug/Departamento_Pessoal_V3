@@ -73,6 +73,7 @@ import {
   type EventoAuditoria,
   type OperacaoAuditoria,
 } from './centralAuditoria';
+
 interface CentralAuditoriaTimelineProps {
   /** Somente os eventos da PÁGINA atual, já filtrados. */
   eventos: readonly EventoAuditoria[];
@@ -94,6 +95,7 @@ interface CentralAuditoriaTimelineProps {
   onPagina: (pagina: number) => void;
   onLimparFiltros: () => void;
 }
+
 /** Moldura de cada operação — ícone e tinta dos tokens semânticos do sistema. */
 const MOLDURA_OPERACAO: Record<
   OperacaoAuditoria,
@@ -108,6 +110,7 @@ const MOLDURA_OPERACAO: Record<
   },
   OUTRA: { icone: CircleDashed, chip: 'bg-muted text-muted-foreground', selo: 'outline' },
 };
+
 /** Anel do marcador do trilho (mesma família do chip da operação). */
 const ANEL_MARCADOR: Record<OperacaoAuditoria, string> = {
   INSERT: 'border-success/60',
@@ -115,6 +118,7 @@ const ANEL_MARCADOR: Record<OperacaoAuditoria, string> = {
   DELETE: 'border-destructive-vivid/60',
   OUTRA: 'border-border',
 };
+
 /** Texto e tinta do selo de integridade (badge pequeno da linha). */
 const SELO_EVIDENCIA: Record<
   EstadoEvidencia,
@@ -125,6 +129,7 @@ const SELO_EVIDENCIA: Record<
   revisao: { rotulo: 'Revisão recomendada', variante: 'warning', icone: TriangleAlert },
   sem_comprovacao: { rotulo: 'Sem comprovação', variante: 'outline', icone: ShieldQuestion },
 };
+
 export function CentralAuditoriaTimeline({
   eventos,
   total,
@@ -142,6 +147,7 @@ export function CentralAuditoriaTimeline({
   const totalPaginas = Math.max(1, Math.ceil(total / Math.max(1, tamanhoPagina)));
   const paginaAtual = Math.min(Math.max(1, pagina), totalPaginas);
   const faixa = faixaExibidaAuditoria(paginaAtual, tamanhoPagina, total);
+
   return (
     <Card className="@container flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border/60">
       <div className="flex items-center gap-2 border-b border-border/50 px-3.5 py-2.5">
@@ -151,6 +157,7 @@ export function CentralAuditoriaTimeline({
           {total} evento{total === 1 ? '' : 's'}
         </span>
       </div>
+
       <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
         {carregando ? (
           <div className="space-y-1.5" aria-busy="true" aria-label="Carregando trilha de auditoria">
@@ -195,10 +202,12 @@ export function CentralAuditoriaTimeline({
           </div>
         )}
       </div>
+
       <footer className="mt-auto flex flex-col gap-1.5 border-t border-border/50 px-3.5 py-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[11px] text-muted-foreground tabular-nums">
           {total === 0 ? '0 evento' : `${faixa.inicio}–${faixa.fim} de ${total} evento${total === 1 ? '' : 's'}`}
         </p>
+
         <nav className="flex items-center gap-1" aria-label="Paginação da trilha">
           <Button
             variant="ghost"
@@ -210,6 +219,7 @@ export function CentralAuditoriaTimeline({
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </Button>
+
           {paginasVisiveisAuditoria(paginaAtual, totalPaginas).map((numero, indice) =>
             numero === null ? (
               <span key={`gap-${indice}`} className="px-1 text-[11px] text-muted-foreground" aria-hidden="true">
@@ -233,6 +243,7 @@ export function CentralAuditoriaTimeline({
               </button>
             )
           )}
+
           <Button
             variant="ghost"
             size="icon"
@@ -248,7 +259,9 @@ export function CentralAuditoriaTimeline({
     </Card>
   );
 }
+
 /* ─── Uma linha da trilha ─────────────────────────────────────────────────── */
+
 interface LinhaEventoProps {
   evento: EventoAuditoria;
   ativo: boolean;
@@ -256,6 +269,7 @@ interface LinhaEventoProps {
   evidencia?: EvidenciaAuditoria;
   onSelecionar: (id: string) => void;
 }
+
 /**
  * Evento compacto: marcador + chip da operação + (selo, título, responsável ·
  * data · hora) + (entidade, integridade, chevron).
@@ -267,6 +281,7 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
   const IconeEvidencia = seloEvidencia.icone;
   const { data, hora } = dataHoraDoEvento(evento.criadoEm);
   const responsavel = responsavelDoEvento(evento);
+
   return (
     <li className="relative flex items-stretch gap-2">
       {/* Marcador centrado no trilho (a linha vertical é do contêiner). */}
@@ -285,6 +300,7 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
           />
         </span>
       </span>
+
       <button
         type="button"
         onClick={() => onSelecionar(evento.id)}
@@ -301,6 +317,7 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
         <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-lg', moldura.chip)}>
           <Icone className="h-4 w-4" aria-hidden="true" />
         </span>
+
         <span className="min-w-0">
           <span className="flex min-w-0 items-center gap-1.5">
             <Badge variant={moldura.selo} size="sm" className="shrink-0 px-1.5 py-0 text-[9.5px] font-semibold">
@@ -317,6 +334,7 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
             </span>
           </span>
         </span>
+
         <span className="flex shrink-0 items-center gap-2">
           <span className="hidden items-center gap-1 rounded-full border border-border/40 bg-muted/30 px-2 py-0.5 text-[10px] text-muted-foreground @min-[760px]:inline-flex">
             <Layers className="h-2.5 w-2.5" aria-hidden="true" />
@@ -338,7 +356,9 @@ function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProp
     </li>
   );
 }
+
 /* ─── Estado vazio / de erro ──────────────────────────────────────────────── */
+
 interface EstadoVazioProps {
   icone: LucideIcon;
   titulo: string;
@@ -346,6 +366,7 @@ interface EstadoVazioProps {
   tom?: 'muted' | 'destructive';
   acao?: { rotulo: string; onClick: () => void };
 }
+
 /** Bloco de espera/erro — mesma diagramação nos dois casos. */
 function EstadoVazio({ icone: Icone, titulo, descricao, tom = 'muted', acao }: EstadoVazioProps) {
   return (
@@ -361,7 +382,7 @@ function EstadoVazio({ icone: Icone, titulo, descricao, tom = 'muted', acao }: E
       <p className="text-xs font-medium">{titulo}</p>
       <p className="max-w-[300px] text-[11px] leading-snug text-muted-foreground">{descricao}</p>
       {acao && (
-        <Button variant="outline" size="sm" className="mt-1 text-[11px]" onClick={acao.onClick}>
+        <Button variant="outline" size="sm" className="mt-1  text-[11px]" onClick={acao.onClick}>
           {acao.rotulo}
         </Button>
       )}

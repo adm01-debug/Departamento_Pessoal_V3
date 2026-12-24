@@ -84,6 +84,7 @@ import {
   getMockTrilhas,
   isTreinamentosMockEnabled,
 } from '@/mocks/treinamentosMock';
+
 /**
  * Quantos blocos cascateiam no modal “Novo Treinamento” — cabeçalho + grade de
  * campos. A coreografia (números, easing e variants) NÃO é local: vem de
@@ -91,6 +92,7 @@ import {
  * define o atraso com que a caixa começa a encolher no fechamento.
  */
 const BLOCOS_CASCATA_NOVO_TREINAMENTO = 2;
+
 // === Treinamentos Service (tabela treinamentos) ===
 const treinamentosService = {
   listar: async (empresaId?: string) => {
@@ -119,6 +121,7 @@ const treinamentosService = {
     if (error) throw error;
   },
 };
+
 /**
  * Ações de CRIAÇÃO do cabeçalho (canto superior direito).
  *
@@ -130,23 +133,29 @@ const treinamentosService = {
  */
 const ACAO_CABECALHO_CLASS =
   'h-11 w-auto shrink-0 gap-2 rounded-[10px] px-4 text-sm font-semibold shadow-sm transition-shadow hover:shadow-md sm:h-10';
+
 // Certificado sem arquivo digitalizado é gerado em PDF com os dados do
 // registro — "Ver" sempre produz um documento real, nunca um toast fake.
 function gerarCertificadoPdf(cert: CertificadoComJoins, empresaNome?: string) {
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
   const cx = doc.internal.pageSize.getWidth() / 2;
+
   doc.setDrawColor(60);
   doc.setLineWidth(1.2);
   doc.rect(12, 12, doc.internal.pageSize.getWidth() - 24, doc.internal.pageSize.getHeight() - 24);
+
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(30);
   doc.text('CERTIFICADO', cx, 45, { align: 'center' });
+
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(13);
   doc.text('Certificamos que', cx, 65, { align: 'center' });
+
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(20);
   doc.text(cert.colaborador?.nome_completo ?? '—', cx, 80, { align: 'center' });
+
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(13);
   doc.text(
@@ -155,6 +164,7 @@ function gerarCertificadoPdf(cert: CertificadoComJoins, empresaNome?: string) {
     95,
     { align: 'center', maxWidth: 240 }
   );
+
   doc.setFontSize(11);
   const linhas = [
     `Emitido em ${parseISO(cert.data_emissao).toLocaleDateString('pt-BR')}`,
@@ -163,14 +173,17 @@ function gerarCertificadoPdf(cert: CertificadoComJoins, empresaNome?: string) {
       : 'Validade: vitalício',
     empresaNome ? `Empresa: ${empresaNome}` : '',
   ].filter(Boolean);
-  doc.text(linhas.join(' · '), cx, 120, { align: 'center' });
+  doc.text(linhas.join('   ·   '), cx, 120, { align: 'center' });
+
   doc.setFontSize(9);
   doc.setTextColor(100);
   doc.text(`Código de autenticação: ${cert.codigo_autenticacao}`, cx, doc.internal.pageSize.getHeight() - 20, {
     align: 'center',
   });
+
   return doc;
 }
+
 export default function TreinamentosPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -189,6 +202,7 @@ export default function TreinamentosPage() {
   const idCampo15 = useId();
   const idCampo17 = useId();
   const idCampo16 = useId();
+
   const { empresaAtual } = useEmpresas();
   const abrirCertificado = (cert: CertificadoComJoins) => {
     // Só abrimos URLs http(s) — um arquivo_url 'javascript:' gravado no banco
@@ -205,10 +219,12 @@ export default function TreinamentosPage() {
       registroId: cert.id,
     });
   };
+
   const qc = useQueryClient();
   const [tab, setTab] = useState('treinamentos');
   // O hook de permissões é de outra área da muri e ainda não foi portado para a main.
   const podeCriarTurma = true;
+
   // === Queries ===
   // MOCK VISUAL — ver src/mocks/treinamentosMock.ts. Com o mock ligado, cada
   // leitura curto-circuita o Supabase e `enabled` também vale sem empresa ativa.
@@ -282,6 +298,7 @@ export default function TreinamentosPage() {
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   /**
    * CAPAS — leitura única por empresa (desligada por padrão). O mapa alimenta as
    * quatro áreas sem tocar em serviços de escrita: os registros continuam sendo
@@ -290,6 +307,7 @@ export default function TreinamentosPage() {
    * indexado por curso), então NÃO há geração por turma/certificado.
    */
   const imagensTreinamento = useTrainingImages(empresaAtual?.id);
+
   const cursosComImagem = useMemo(() => {
     if (imagensTreinamento.size === 0) return cursos;
     return (cursos as CursoCatalogo[]).map((curso) => {
@@ -297,6 +315,7 @@ export default function TreinamentosPage() {
       return url ? { ...curso, imagem_url: url } : curso;
     });
   }, [cursos, imagensTreinamento]);
+
   /**
    * Certificados já carregados, no mesmo modelo de apresentação da aba
    * Certificados. Serve apenas para a ação contextual “Certificado” das
@@ -306,6 +325,7 @@ export default function TreinamentosPage() {
     () => montarCertificados(certificados as any[], cursosComImagem as any[], colaboradores as any[]),
     [certificados, cursosComImagem, colaboradores]
   );
+
   const trilhasComImagem = useMemo(() => {
     if (imagensTreinamento.size === 0) return trilhas;
     return (trilhas as TrilhaRegistro[]).map((trilha) => {
@@ -313,6 +333,7 @@ export default function TreinamentosPage() {
       return url ? { ...trilha, imagem_url: url } : trilha;
     });
   }, [trilhas, imagensTreinamento]);
+
   // Participantes POR treinamento — única relação real disponível no schema
   // (`treinamento_participantes`). Os ids vêm da lista JÁ filtrada por empresa,
   // então a consulta continua isolada por tenant. No modo demonstração a
@@ -337,6 +358,7 @@ export default function TreinamentosPage() {
     },
     enabled: !!empresaAtual?.id || mockAtivo,
   });
+
   // === Treinamentos ===
   const [openTrein, setOpenTrein] = useState(false);
   const novoTreinamentoRef = useRef<HTMLButtonElement>(null);
@@ -365,6 +387,7 @@ export default function TreinamentosPage() {
     },
     onError: () => toast.error('Erro ao excluir treinamento'),
   });
+
   // === Filtros / paginação / indicadores (aba Treinamentos) ===
   const [busca, setBusca] = useState('');
   const [statusFiltro, setStatusFiltro] = useState('todos');
@@ -372,7 +395,9 @@ export default function TreinamentosPage() {
   const [periodoFiltro, setPeriodoFiltro] = useState<PeriodoTreinamento>('todos');
   const [paginaAtual, setPaginaAtual] = useState(1);
   const [porPagina, setPorPagina] = useState<number>(TREINAMENTOS_POR_PAGINA_PADRAO);
+
   const listaTreinamentos = useMemo(() => treinamentos as TreinamentoRegistro[], [treinamentos]);
+
   // Opções SEMPRE derivadas dos dados reais (nunca da imagem de referência).
   const statusOpcoes = useMemo(
     () => [{ value: 'todos', label: 'Todos' }, ...opcoesStatusTreinamento(listaTreinamentos)],
@@ -382,8 +407,10 @@ export default function TreinamentosPage() {
     () => [{ value: 'todos', label: 'Todas' }, ...opcoesCategoriaTreinamento(listaTreinamentos)],
     [listaTreinamentos]
   );
+
   const filtroAtivo =
     busca.trim().length > 0 || statusFiltro !== 'todos' || categoriaFiltro !== 'todos' || periodoFiltro !== 'todos';
+
   const filtrados = useMemo(
     () =>
       filtrarTreinamentos(listaTreinamentos, {
@@ -394,10 +421,12 @@ export default function TreinamentosPage() {
       }),
     [listaTreinamentos, busca, statusFiltro, categoriaFiltro, periodoFiltro]
   );
+
   const pagina = useMemo(
     () => paginarTreinamentos(filtrados, paginaAtual, porPagina),
     [filtrados, paginaAtual, porPagina]
   );
+
   // No modo demonstração a ocupação (avatares + "+N" + barra "X de Y") vem do
   // mock visual da referência aprovada; no caminho real vem da agregação de
   // `treinamento_participantes`. Um único formato (`ResumoParticipacao`) chega
@@ -406,6 +435,7 @@ export default function TreinamentosPage() {
     const ocupacaoMock = getMockParticipacaoTreinamentos();
     return ocupacaoMock ? resumirOcupacoes(ocupacaoMock) : agruparParticipantes(participantes);
   }, [participantes]);
+
   /**
    * Participação dos cards do Catálogo.
    *
@@ -418,10 +448,12 @@ export default function TreinamentosPage() {
     const participacaoMock = getMockParticipacaoCursos();
     return participacaoMock ?? agruparInscricoesPorCurso(inscricoes, colaboradores);
   }, [inscricoes, colaboradores]);
+
   const indicadores = useMemo(
     () => calcularIndicadoresTreinamentos({ inscricoes, cursos, certificados }),
     [inscricoes, cursos, certificados]
   );
+
   const limparFiltros = () => {
     setBusca('');
     setStatusFiltro('todos');
@@ -429,10 +461,12 @@ export default function TreinamentosPage() {
     setPeriodoFiltro('todos');
     setPaginaAtual(1);
   };
+
   const excluirTreinamento = (treinamento: TreinamentoRegistro) => {
     if (bloquearEscritaTreinamentos('Excluir treinamento')) return;
     excluirTrein.mutate(treinamento.id);
   };
+
   // === Cursos ===
   const cursoFormVazio = {
     nome: '',
@@ -486,11 +520,13 @@ export default function TreinamentosPage() {
       toast.success('Curso excluído');
     },
   });
+
   /** Ação do card do Catálogo — mesma confirmação e mesmas permissões de antes. */
   const excluirCursoCatalogo = (curso: CursoCatalogo) => {
     if (bloquearEscritaTreinamentos('Excluir curso')) return;
     excluirCurso.mutate(curso.id);
   };
+
   // === Trilhas ===
   const [openTrilha, setOpenTrilha] = useState(false);
   const [trilhaForm, setTrilhaForm] = useState({ nome: '', descricao: '', nivel: 'basico' });
@@ -511,6 +547,7 @@ export default function TreinamentosPage() {
       toast.success('Trilha excluída');
     },
   });
+
   // === Aba Trilhas — filtros, paginação, detalhe e cascata de entrada ===
   const [buscaTrilha, setBuscaTrilha] = useState('');
   const [nivelTrilhaFiltro, setNivelTrilhaFiltro] = useState('todos');
@@ -518,6 +555,7 @@ export default function TreinamentosPage() {
   const [paginaTrilhaAtual, setPaginaTrilhaAtual] = useState(1);
   const [porPaginaTrilhas, setPorPaginaTrilhas] = useState<number>(TRILHAS_POR_PAGINA_PADRAO);
   const [trilhaDetalhe, setTrilhaDetalhe] = useState<TrilhaRegistro | null>(null);
+
   /**
    * Latch da cascata: a entrada toca a cada acesso à aba Trilhas e depois os
    * cards passam a usar variants estáticas — filtrar, paginar, dar hover ou
@@ -538,6 +576,7 @@ export default function TreinamentosPage() {
       if (timerEntradaTrilhas.current) window.clearTimeout(timerEntradaTrilhas.current);
     };
   }, [tab, loadTrilhas, entradaTrilhasPendente]);
+
   /** Troca de aba: ao ENTRAR em Trilhas, reabre o latch antes da montagem dos cards. */
   const mudarAba = (valor: string) => {
     setTab(valor);
@@ -545,7 +584,9 @@ export default function TreinamentosPage() {
     setAnimarTrilhas(true);
     setEntradaTrilhasPendente(true);
   };
+
   const statusOpcoesTrilhas = useMemo(() => opcoesStatusTrilha(trilhas as TrilhaRegistro[]), [trilhas]);
+
   const trilhasFiltradas = useMemo(
     () =>
       filtrarTrilhas(trilhasComImagem as TrilhaRegistro[], {
@@ -555,18 +596,22 @@ export default function TreinamentosPage() {
       }),
     [trilhasComImagem, buscaTrilha, nivelTrilhaFiltro, statusTrilhaFiltro]
   );
+
   const paginaTrilhas = useMemo(
     () => paginarTreinamentos(trilhasFiltradas, paginaTrilhaAtual, porPaginaTrilhas),
     [trilhasFiltradas, paginaTrilhaAtual, porPaginaTrilhas]
   );
+
   const filtroTrilhaAtivo =
     Boolean(buscaTrilha.trim()) || nivelTrilhaFiltro !== 'todos' || statusTrilhaFiltro !== 'todos';
+
   const limparFiltrosTrilhas = () => {
     setBuscaTrilha('');
     setNivelTrilhaFiltro('todos');
     setStatusTrilhaFiltro('todos');
     setPaginaTrilhaAtual(1);
   };
+
   // === Inscrições ===
   const [openInsc, setOpenInsc] = useState(false);
   const novaInscricaoRef = useRef<HTMLButtonElement>(null);
@@ -602,6 +647,7 @@ export default function TreinamentosPage() {
     },
     onError: () => toast.error('Erro ao atualizar inscrição'),
   });
+
   // === Turmas / Instâncias ===
   // Criação e edição usam as operações JÁ existentes `criarInstancia` e
   // `atualizarInstancia`; não há API nova.
@@ -629,6 +675,7 @@ export default function TreinamentosPage() {
     },
     onError: () => toast.error('Erro ao atualizar turma'),
   });
+
   // Estável entre renders: o formulário recarrega os campos quando `inicial` muda.
   const turmaInicial = useMemo<TurmaInicial | null>(
     () =>
@@ -644,7 +691,9 @@ export default function TreinamentosPage() {
         : null,
     [turmaEditando]
   );
+
   const isLoading = loadTrein || loadCursos || loadTrilhas || loadInsc || loadInst || loadCert;
+
   return (
     <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
       <PageTitle
@@ -750,13 +799,13 @@ export default function TreinamentosPage() {
           ) : (
             <div className="flex max-w-full flex-wrap items-center justify-end gap-2.5 xl:shrink-0">
               {/*
-AÇÕES DAS DEMAIS ABAS (a aba Inscrições tem CTA próprio acima):
-· “Novo Treinamento” cria uma linha em `treinamentos`;
-· “Novo Curso” cria um item em `catalogo_cursos` (aba Catálogo).
-Na aba Catálogo o CTA lime é “Novo Curso” (como na referência) e o
-“Novo Treinamento” vira secundário. Trilhas e Inscrições têm CTA
-próprios; Turmas/Certificados mantêm o comportamento anterior.
-*/}
+              AÇÕES DAS DEMAIS ABAS (a aba Inscrições tem CTA próprio acima):
+              · “Novo Treinamento” cria uma linha em `treinamentos`;
+              · “Novo Curso” cria um item em `catalogo_cursos` (aba Catálogo).
+              Na aba Catálogo o CTA lime é “Novo Curso” (como na referência) e o
+              “Novo Treinamento” vira secundário. Trilhas e Inscrições têm CTA
+              próprios; Turmas/Certificados mantêm o comportamento anterior.
+            */}
               <Button
                 ref={novoTreinamentoRef}
                 variant={tab === 'catalogo' ? 'outline' : 'default'}
@@ -790,6 +839,7 @@ próprios; Turmas/Certificados mantêm o comportamento anterior.
                     <DialogTitle>Novo Treinamento</DialogTitle>
                   </DialogHeader>
                 </TreinamentosCascadeItem>
+
                 <TreinamentosCascadeItem className="grid gap-3">
                   <div>
                     <Label htmlFor={idCampo4}>Nome *</Label>
@@ -842,9 +892,10 @@ próprios; Turmas/Certificados mantêm o comportamento anterior.
                   </div>
                 </TreinamentosCascadeItem>
               </TreinamentosCascadeDialog>
+
               {/* NOVO CURSO — ação PRÓPRIA do catálogo (`catalogo_cursos`), distinta
-de “Novo Treinamento”. O formulário e a mutation são os mesmos de
-antes; só mudou o lugar do gatilho. */}
+              de “Novo Treinamento”. O formulário e a mutation são os mesmos de
+              antes; só mudou o lugar do gatilho. */}
               <TreinamentosCascadeDialog
                 open={openCurso}
                 onOpenChange={(aberto) => {
@@ -960,6 +1011,7 @@ antes; só mudou o lugar do gatilho. */}
           erroCertificados={erroCert}
           erroCursos={erroCursos}
         />
+
         {isLoading && tab !== 'catalogo' ? (
           <div className="flex justify-center py-12">
             <Spinner />
@@ -971,6 +1023,7 @@ antes; só mudou o lugar do gatilho. */}
                 <TreinamentosTabsList value={tab} onValueChange={mudarAba} />
               </motion.div>
             </EntradaPresenca>
+
             {/* TREINAMENTOS */}
             <TabsContent value="treinamentos">
               <TreinamentosFiltros
@@ -999,6 +1052,7 @@ antes; só mudou o lugar do gatilho. */}
                 filtroAtivo={filtroAtivo}
                 onLimpar={limparFiltros}
               />
+
               <div className="mt-4">
                 <TreinamentosTabela
                   pagina={pagina}
@@ -1016,6 +1070,7 @@ antes; só mudou o lugar do gatilho. */}
                 />
               </div>
             </TabsContent>
+
             {/* CERTIFICADOS */}
             <TabsContent value="certificados">
               <CertificadosPainel
@@ -1028,9 +1083,10 @@ antes; só mudou o lugar do gatilho. */}
                 onVer={(certificado) => abrirCertificado(certificado as unknown as CertificadoComJoins)}
               />
             </TabsContent>
+
             {/* CATÁLOGO — grid de cards horizontais (substitui a tabela antiga).
-Filtros, busca, ordenação e paginação são de apresentação sobre a
-lista já carregada; nenhuma consulta/escrita nova. */}
+                Filtros, busca, ordenação e paginação são de apresentação sobre a
+                lista já carregada; nenhuma consulta/escrita nova. */}
             <TabsContent value="catalogo">
               <TreinamentosCatalogo
                 cursos={cursosComImagem as CursoCatalogo[]}
@@ -1042,6 +1098,7 @@ lista já carregada; nenhuma consulta/escrita nova. */}
                 onExcluir={excluirCursoCatalogo}
               />
             </TabsContent>
+
             {/* TRILHAS — grade de jornadas de aprendizagem */}
             <TabsContent value="trilhas">
               <div className="space-y-4">
@@ -1065,6 +1122,7 @@ lista já carregada; nenhuma consulta/escrita nova. */}
                   filtroAtivo={filtroTrilhaAtivo}
                   onLimpar={limparFiltrosTrilhas}
                 />
+
                 {loadTrilhas ? (
                   <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-hidden>
                     {[0, 1, 2].map((i) => (
@@ -1146,6 +1204,7 @@ lista já carregada; nenhuma consulta/escrita nova. */}
                         ))}
                       </div>
                     </EntradaPresenca>
+
                     <EntradaPresenca>
                       <motion.div {...entradaCard(5 + paginaTrilhas.itens.length)}>
                         <AppPagination
@@ -1174,6 +1233,7 @@ lista já carregada; nenhuma consulta/escrita nova. */}
                   </>
                 )}
               </div>
+
               {/* Criação da trilha: o gatilho é o botão do cabeçalho contextual. */}
               <TreinamentosCascadeDialog open={openTrilha} onOpenChange={setOpenTrilha} blocks={2}>
                 <TreinamentosCascadeItem>
@@ -1231,6 +1291,7 @@ lista já carregada; nenhuma consulta/escrita nova. */}
                   </div>
                 </TreinamentosCascadeItem>
               </TreinamentosCascadeDialog>
+
               <TrilhaDetalheDialog
                 trilha={trilhaDetalhe}
                 cursos={cursos}
@@ -1238,6 +1299,7 @@ lista já carregada; nenhuma consulta/escrita nova. */}
                 onClose={() => setTrilhaDetalhe(null)}
               />
             </TabsContent>
+
             {/* INSCRIÇÕES */}
             <TabsContent value="inscricoes">
               <InscricoesPainel
@@ -1261,6 +1323,7 @@ lista já carregada; nenhuma consulta/escrita nova. */}
                 }}
               />
             </TabsContent>
+
             {/* TURMAS */}
             <TabsContent value="turmas">
               <TurmasPainel
@@ -1277,6 +1340,7 @@ lista já carregada; nenhuma consulta/escrita nova. */}
             </TabsContent>
           </Tabs>
         )}
+
         <NovaTurmaDialog
           open={openTurma || !!turmaEditando}
           cursos={cursos as any[]}

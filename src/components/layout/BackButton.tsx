@@ -3,17 +3,22 @@ import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+
 interface BackButtonProps {
   className?: string;
   fallbackPath?: string;
 }
+
 export function BackButton({ className, fallbackPath = '/dashboard' }: BackButtonProps) {
   const navigate = useNavigate();
   const location = useLocation();
+
   // Define as rotas raiz onde o botão não deve aparecer
   const rootPaths = ['/', '/dashboard', '/login', '/auth/callback'];
   const isRootPath = rootPaths.includes(location.pathname);
+
   if (isRootPath) return null;
+
   const handleBack = () => {
     // Se o histórico estiver vazio (ex: abriu link direto), vai para o fallback
     if (window.history.length <= 2) {
@@ -22,6 +27,7 @@ export function BackButton({ className, fallbackPath = '/dashboard' }: BackButto
       navigate(-1);
     }
   };
+
   return (
     <AnimatePresence>
       <motion.div

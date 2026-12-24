@@ -32,16 +32,19 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+
 type TransferenciaComJoins = Tables<'transferencias'> & {
   colaborador: { nome_completo: string; empresa_id: string | null } | null;
   departamento_anterior: { nome: string } | null;
   departamento_novo: { nome: string } | null;
 };
+
 type PromocaoComJoins = Tables<'promocoes'> & {
   colaborador: { nome_completo: string; empresa_id: string | null } | null;
   cargo_anterior: { nome: string } | null;
   cargo_novo: { nome: string } | null;
 };
+
 const initialFormTransf = {
   colaborador_id: '',
   departamento_anterior_id: '',
@@ -58,6 +61,7 @@ const initialFormPromo = {
   data_vigencia: '',
   motivo: '',
 };
+
 export default function MovimentacoesPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -71,6 +75,7 @@ export default function MovimentacoesPage() {
   const idCampo10 = useId();
   const idCampo11 = useId();
   const idCampo12 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [openTransf, setOpenTransf] = useState(false);
@@ -80,11 +85,13 @@ export default function MovimentacoesPage() {
   const [editTransfId, setEditTransfId] = useState<string | null>(null);
   const [editPromoId, setEditPromoId] = useState<string | null>(null);
   const [excluirAlvo, setExcluirAlvo] = useState<{ tabela: 'transferencias' | 'promocoes'; id: string } | null>(null);
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores', empresaAtual?.id],
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: departamentos = [] } = useQuery({
     queryKey: ['departamentos', empresaAtual?.id],
     queryFn: async () => {
@@ -98,6 +105,7 @@ export default function MovimentacoesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: cargos = [] } = useQuery({
     queryKey: ['cargos', empresaAtual?.id],
     queryFn: async () => {
@@ -111,6 +119,7 @@ export default function MovimentacoesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: transferencias = [], isLoading: loadTransf } = useQuery<TransferenciaComJoins[]>({
     queryKey: ['transferencias', empresaAtual?.id],
     queryFn: async () => {
@@ -126,6 +135,7 @@ export default function MovimentacoesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: promocoes = [], isLoading: loadPromo } = useQuery<PromocaoComJoins[]>({
     queryKey: ['promocoes', empresaAtual?.id],
     queryFn: async () => {
@@ -141,6 +151,7 @@ export default function MovimentacoesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   // Aplica a movimentação no cadastro do colaborador (cargo/salário/departamento).
   // Sem linha afetada = RLS bloqueou (perfil sem gestão de RH): falha explícita, nunca sucesso falso.
   const aplicarNoColaborador = async (colaboradorId: string, patch: Updatable<'colaboradores'>) => {
@@ -153,6 +164,7 @@ export default function MovimentacoesPage() {
     if (error) throw error;
     if (!data || data.length === 0) throw new Error('Sem permissão para atualizar o cadastro do colaborador.');
   };
+
   // A movimentação só vale para o cadastro se for a vigente mais recente do colaborador naquela tabela;
   // senão uma edição/lançamento retroativo sobrescreveria cargo/salário/departamento atuais.
   const ehMaisRecente = async (tabela: 'transferencias' | 'promocoes', colaboradorId: string, id: string) => {
@@ -180,8 +192,10 @@ export default function MovimentacoesPage() {
     if (error) throw error;
     return data?.id === id;
   };
+
   const ERRO_DESFAZER =
     'O cadastro do colaborador não foi atualizado e não foi possível desfazer a alteração no histórico. Revise o registro.';
+
   const criarTransf = useMutation({
     mutationFn: async ({ d, id }: { d: typeof initialFormTransf; id: string | null }) => {
       const payload: Insertable<'transferencias'> = {
@@ -270,6 +284,7 @@ export default function MovimentacoesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar movimentação.')),
   });
+
   const criarPromo = useMutation({
     mutationFn: async ({ d, id }: { d: typeof initialFormPromo; id: string | null }) => {
       const payload: Insertable<'promocoes'> = {
@@ -389,6 +404,7 @@ export default function MovimentacoesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar movimentação.')),
   });
+
   const excluir = useMutation({
     mutationFn: async (alvo: { tabela: 'transferencias' | 'promocoes'; id: string }) => {
       // Tabelas sem empresa_id: confirma pela empresa do colaborador antes de excluir.
@@ -410,6 +426,7 @@ export default function MovimentacoesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir movimentação.')),
   });
+
   const editarTransf = (t: TransferenciaComJoins) => {
     setFormTransf({
       colaborador_id: t.colaborador_id ?? '',
@@ -421,6 +438,7 @@ export default function MovimentacoesPage() {
     setEditTransfId(t.id);
     setOpenTransf(true);
   };
+
   const editarPromo = (p: PromocaoComJoins) => {
     setFormPromo({
       colaborador_id: p.colaborador_id ?? '',
@@ -434,6 +452,7 @@ export default function MovimentacoesPage() {
     setEditPromoId(p.id);
     setOpenPromo(true);
   };
+
   const isLoading = loadTransf || loadPromo;
   if (isLoading)
     return (
@@ -441,6 +460,7 @@ export default function MovimentacoesPage() {
         <Spinner />
       </PageLayout>
     );
+
   return (
     <>
       <PageTitle title="Movimentações" description="Histórico de movimentações" />
@@ -456,6 +476,7 @@ export default function MovimentacoesPage() {
               Promoções ({promocoes.length})
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="transferencias">
             <Card>
               <CardContent className="pt-6">
@@ -612,6 +633,7 @@ export default function MovimentacoesPage() {
               </CardContent>
             </Card>
           </TabsContent>
+
           <TabsContent value="promocoes">
             <Card>
               <CardContent className="pt-6">
@@ -793,6 +815,7 @@ export default function MovimentacoesPage() {
             </Card>
           </TabsContent>
         </Tabs>
+
         <AlertDialog open={!!excluirAlvo} onOpenChange={(o) => !o && setExcluirAlvo(null)}>
           <AlertDialogContent>
             <AlertDialogHeader>

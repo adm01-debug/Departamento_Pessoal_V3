@@ -18,7 +18,9 @@ import {
 } from '@/hooks/useColaboradorDetalhes';
 import type { Tables } from '@/integrations/supabase/types';
 import { FalhaConsulta } from './FalhaConsulta';
+
 type CampoCustomizado = Tables<'campos_customizados'>;
+
 /**
  * `campos_customizados.opcoes` é `Json` no banco — pode ser qualquer coisa.
  * Só aproveitamos strings não vazias de um array; o resto é descartado em vez
@@ -28,6 +30,7 @@ function lerOpcoes(opcoes: CampoCustomizado['opcoes']): string[] {
   if (!Array.isArray(opcoes)) return [];
   return opcoes.filter((o): o is string => typeof o === 'string' && o.length > 0);
 }
+
 /**
  * Valores dos campos customizados de UM colaborador.
  *
@@ -38,6 +41,7 @@ function lerOpcoes(opcoes: CampoCustomizado['opcoes']): string[] {
 export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string }) {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
+
   const { data: campos = [], isLoading: carregandoCampos, isError: erroCampos } = useCamposCustomizados(empresaId);
   const {
     data: valores = [],
@@ -45,6 +49,7 @@ export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string
     isError: erroValores,
   } = useValoresCamposCustomizados(colaboradorId);
   const salvar = useSalvarValorCampoCustomizado(colaboradorId);
+
   // `edicoes` guarda só os campos que o usuário tocou nesta sessão — o valor
   // exibido é sempre `edicoes[id] ?? valorSalvo[id] ?? ''`. Evita sincronizar
   // estado local a partir da query via useEffect.
@@ -61,17 +66,20 @@ export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string
   }>({ colaboradorId, valores: {} });
   const edicoes = edicoesPorColaborador.colaboradorId === colaboradorId ? edicoesPorColaborador.valores : {};
   const [erroSalvar, setErroSalvar] = useState<string | null>(null);
+
   const valorSalvo = useMemo(() => {
     const mapa: Record<string, string> = {};
     for (const v of valores) mapa[v.campo_customizado_id] = v.valor ?? '';
     return mapa;
   }, [valores]);
+
   const valorAtual = (campoId: string) => edicoes[campoId] ?? valorSalvo[campoId] ?? '';
   const editar = (campoId: string, valor: string) =>
     setEdicoes((e) => ({
       colaboradorId,
       valores: { ...(e.colaboradorId === colaboradorId ? e.valores : {}), [campoId]: valor },
     }));
+
   const carregando = carregandoCampos || carregandoValores;
   const falhou = erroCampos || erroValores;
   const pendentes = Object.keys(edicoes).filter((id) => edicoes[id] !== (valorSalvo[id] ?? ''));
@@ -82,6 +90,7 @@ export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string
   const obrigatoriosVazios = pendentes.filter(
     (id) => campos.find((c) => c.id === id)?.obrigatorio && edicoes[id].trim() === ''
   );
+
   const handleSalvar = async () => {
     setErroSalvar(null);
     if (obrigatoriosVazios.length > 0) {
@@ -100,6 +109,7 @@ export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string
       toast.error(mensagem);
     }
   };
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -172,10 +182,10 @@ export function CamposCustomizadosTab({ colaboradorId }: { colaboradorId: string
                       </SelectContent>
                     </Select>
                     {/* Radix Select nao desseleciona e as opcoes vindas de
-`lerOpcoes` nunca sao vazias: sem este botao, uma opcao
-salva por engano em campo OPCIONAL nao tinha como sair —
-dava para trocar, nunca para remover. Campo obrigatorio
-nao oferece (a validacao de salvar ja barra vazio). */}
+                        `lerOpcoes` nunca sao vazias: sem este botao, uma opcao
+                        salva por engano em campo OPCIONAL nao tinha como sair —
+                        dava para trocar, nunca para remover. Campo obrigatorio
+                        nao oferece (a validacao de salvar ja barra vazio). */}
                     {!campo.obrigatorio && valorAtual(campo.id) !== '' && (
                       <Button
                         type="button"

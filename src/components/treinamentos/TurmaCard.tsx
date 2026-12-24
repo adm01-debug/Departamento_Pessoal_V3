@@ -13,6 +13,7 @@ import { TrainingCover } from './TrainingCover';
 import { corAvatarColaborador, iniciaisColaborador } from './TreinamentoParticipantes';
 import { chaveModalidade } from './treinamentosDerivacoes';
 import { formatarDataTurma, type Turma } from './turmasDerivacoes';
+
 /**
  * ============================================================================
  * CARD DE TURMA — composição horizontal compacta.
@@ -22,9 +23,9 @@ import { formatarDataTurma, type Turma } from './turmasDerivacoes';
  *
  * CORPO: três grupos de metadados (data · horário · modalidade/local), cada um
  * com linha complementar apenas quando existe dado real:
- * • data → complemento temporal calculado (`Em 7 dias`, `Iniciada há…`);
- * • horário → intervalo somente se `data_fim` trouxer hora + carga real;
- * • local → modalidade e, abaixo, sala/plataforma.
+ *   • data      → complemento temporal calculado (`Em 7 dias`, `Iniciada há…`);
+ *   • horário   → intervalo somente se `data_fim` trouxer hora + carga real;
+ *   • local     → modalidade e, abaixo, sala/plataforma.
  * Depois: instrutor à esquerda (nome com até duas linhas) e ocupação à direita —
  * barra APENAS com contagem real de inscritos.
  *
@@ -40,6 +41,7 @@ export interface TurmaCardProps {
   turma: Turma;
   onAbrir: (turma: Turma) => void;
 }
+
 /**
  * Cor da barra de ocupação: verde na lotação completa, azul/ciano abaixo dela.
  * Sempre sobre o trilho navy (`--background` escurecido).
@@ -48,6 +50,7 @@ function corBarraOcupacao(turma: Turma, percentual: number): string {
   if (percentual >= 100) return 'bg-success';
   return turma.grupo === 'andamento' ? 'bg-[hsl(var(--aqua))]' : 'bg-info';
 }
+
 function MetaTurma({
   icone: Icone,
   principal,
@@ -73,23 +76,28 @@ function MetaTurma({
     </div>
   );
 }
+
 export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
   const tituloId = `turma-${turma.id}`;
   const online = chaveModalidade(turma.modalidade) === 'online';
   const local = turma.local ?? (online ? 'Online' : 'Não informado');
   const percentualBarra = turma.ocupacao ? Math.min(100, Math.max(0, turma.ocupacao.percentual)) : 0;
+
   /** Grupo 3: modalidade como linha principal e o local como complemento —
-   * sem repetir a mesma informação (online sem sala => só “Online”). */
+   *  sem repetir a mesma informação (online sem sala => só “Online”). */
   const localPrincipal = turma.modalidade ? turma.modalidadeRotulo : local;
   const localSecundario = turma.local && turma.local !== localPrincipal ? turma.local : null;
+
   /** Grupo 2: intervalo só quando a fonte tem hora de término; nunca deduzido. */
   const horarioPrincipal = turma.hora
     ? turma.horaFim
       ? `${turma.hora} – ${turma.horaFim}`
       : turma.hora
     : 'Não informado';
+
   /** Só há menu quando existe uma ação secundária distinta: abrir URL real. */
   const linkDoLocal = turma.local && /^https?:\/\//i.test(turma.local) ? turma.local : null;
+
   return (
     <article
       data-turma-card={turma.id}
@@ -98,7 +106,7 @@ export function TurmaCard({ turma, onAbrir }: TurmaCardProps) {
     >
       <div data-turma-header className="relative h-[104px] w-full shrink-0 overflow-hidden">
         {/* Capa herdada do CURSO (`turma.imagemUrl` vem de `catalogo_cursos`):
-uma identidade visual por curso, nunca uma geração por turma. */}
+            uma identidade visual por curso, nunca uma geração por turma. */}
         <TrainingCover
           tipo="training_session"
           nome={turma.cursoNome}
@@ -106,11 +114,14 @@ uma identidade visual por curso, nunca uma geração por turma. */}
           imagemUrl={turma.imagemUrl}
           formato="faixa"
         />
+
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+
         <TreinamentoStatusBadge
           status={turma.status}
           className="absolute left-2.5 top-2.5 border-white/15 bg-[hsl(216_48%_9%)]/75 shadow-sm backdrop-blur-md"
         />
+
         <div className="absolute inset-x-3 bottom-2 min-w-0">
           <h3
             id={tituloId}
@@ -125,6 +136,7 @@ uma identidade visual por curso, nunca uma geração por turma. */}
           </p>
         </div>
       </div>
+
       <div className="flex flex-1 flex-col gap-2 px-2.5 pb-2.5 pt-2">
         <dl
           data-turma-meta
@@ -164,6 +176,7 @@ uma identidade visual por curso, nunca uma geração por turma. */}
             </dd>
           </div>
         </dl>
+
         <div className="flex min-w-0 items-center justify-between gap-2">
           <div data-turma-instrutor className="flex min-w-0 flex-1 items-center gap-2">
             <Avatar className="h-7 w-7 shrink-0 border border-border/50">
@@ -193,6 +206,7 @@ uma identidade visual por curso, nunca uma geração por turma. */}
               ) : null}
             </div>
           </div>
+
           {turma.ocupacao ? (
             <div className="w-[42%] min-w-[104px] shrink-0">
               <p
@@ -235,6 +249,7 @@ uma identidade visual por curso, nunca uma geração por turma. */}
             </div>
           )}
         </div>
+
         <div data-turma-rodape className="mt-auto flex items-center gap-1.5 pt-0.5">
           <Button
             type="button"
@@ -246,6 +261,7 @@ uma identidade visual por curso, nunca uma geração por turma. */}
             <span className="truncate">Ver turma</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Button>
+
           {linkDoLocal ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

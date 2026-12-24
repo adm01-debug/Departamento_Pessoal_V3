@@ -12,9 +12,11 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { loggerService } from '@/services/loggerService';
+
 interface CNABDialogProps {
   folhaId: string;
 }
+
 const emptyConfig = (nomeEmpresa = ''): CNABConfig => ({
   banco_codigo: '001',
   agencia: '',
@@ -24,6 +26,7 @@ const emptyConfig = (nomeEmpresa = ''): CNABConfig => ({
   convenio: '',
   nome_empresa: nomeEmpresa,
 });
+
 export function CNABDialog({ folhaId }: CNABDialogProps) {
   const { empresaAtual } = useEmpresas();
   const [open, setOpen] = useState(false);
@@ -40,6 +43,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
   const openRef = useRef(false);
   const contextVersionRef = useRef(0);
   const operationVersionRef = useRef(0);
+
   useEffect(() => {
     if (empresaAtualIdRef.current !== empresaAtual?.id) {
       contextVersionRef.current += 1;
@@ -47,6 +51,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
     }
     empresaAtualIdRef.current = empresaAtual?.id;
   }, [empresaAtual?.id]);
+
   const loadConfig = useCallback(async (empresaId: string, razaoSocial?: string) => {
     const requestVersion = contextVersionRef.current;
     setLoadingConfig(true);
@@ -82,6 +87,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
         setLoadingConfig(false);
     }
   }, []);
+
   useEffect(() => {
     let cancelled = false;
     if (open && empresaAtual?.id) {
@@ -95,6 +101,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       cancelled = true;
     };
   }, [open, empresaAtual?.id, empresaAtual?.razao_social, loadConfig]);
+
   const handleOpenChange = (nextOpen: boolean) => {
     openRef.current = nextOpen;
     contextVersionRef.current += 1;
@@ -108,6 +115,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       setConfig(emptyConfig());
     }
   };
+
   const handleSaveConfig = async () => {
     if (!empresaAtual?.id) return;
     if (loadingConfig || configEmpresaId !== empresaAtual.id) {
@@ -131,6 +139,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       if (operationVersionRef.current === operationVersion) setSaving(false);
     }
   };
+
   /**
    * Remessa de salários nos dois layouts que os bancos aceitam.
    *
@@ -168,6 +177,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
         operationVersionRef.current !== operationVersion
       )
         return;
+
       // `cnab_remessas` não guarda o layout e a idempotência do serviço é por
       // (empresa, folha, banco): uma remessa 240 já "enviada" volta do cache
       // mesmo quando o pedido é 400. Sem esta conferência de colunas, o banco
@@ -180,6 +190,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
           );
         }
       }
+
       const blob = new Blob([content], { type: 'text/plain' });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -189,6 +200,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       a.click();
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
+
       toast.success(`Arquivo CNAB ${layout} (Remessa de Salários) gerado!`);
       handleOpenChange(false);
     } catch (err) {
@@ -199,6 +211,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       if (operationVersionRef.current === operationVersion) setLoading(false);
     }
   };
+
   const baixarArquivo = (content: string, nome: string, tipo: string) => {
     const blob = new Blob([content], { type: tipo });
     const url = window.URL.createObjectURL(blob);
@@ -210,6 +223,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
     window.URL.revokeObjectURL(url);
     document.body.removeChild(a);
   };
+
   /**
    * QA-070 — PIX pelo servidor: criar → aprovar (outra pessoa) → liberar o CSV.
    * Nunca baixa o arquivo antes da aprovação; sem isso o lote ficaria preso e
@@ -239,6 +253,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
     });
     toast.success('Lote PIX criado e enviado para aprovação de outro responsável.');
   };
+
   const handleAprovarPix = async () => {
     if (!empresaAtual?.id || !lotePix) return;
     setLoading(true);
@@ -262,6 +277,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       setLoading(false);
     }
   };
+
   async function carregarLotePix() {
     if (!empresaAtual?.id || !pagamentoViaEdge) return;
     try {
@@ -271,6 +287,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       setLotePix(null);
     }
   }
+
   const handleGeneratePIX = async () => {
     if (!empresaAtual?.id) return;
     if (saving || loadingConfig || configEmpresaId !== empresaAtual.id) {
@@ -306,11 +323,13 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       if (operationVersionRef.current === operationVersion) setLoading(false);
     }
   };
+
   // `carregarLotePix` lê o estado atual; incluí-la recarregaria a cada render.
   useEffect(() => {
     if (open && pagamentoViaEdge) void carregarLotePix();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, pagamentoViaEdge, empresaAtual?.id, folhaId]);
+
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
@@ -330,6 +349,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
             Pagamento de Salários (CNAB/PIX)
           </DialogTitle>
         </DialogHeader>
+
         <div className="space-y-4 py-4">
           <Card className="border border-border/30 shadow-none bg-muted/10">
             <CardContent className="p-4 space-y-4">
@@ -337,6 +357,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
                 <Settings2 className="h-4 w-4" />
                 Convênio e Conta Origem (Empresa)
               </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="cnab-codigo-do-banco" className="text-xs">
@@ -361,6 +382,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
                   />
                 </div>
               </div>
+
               <div className="grid grid-cols-4 gap-4">
                 <div className="col-span-3 space-y-2">
                   <Label htmlFor="cnab-agencia" className="text-xs">
@@ -385,6 +407,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
                   />
                 </div>
               </div>
+
               <div className="grid grid-cols-4 gap-4">
                 <div className="col-span-3 space-y-2">
                   <Label htmlFor="cnab-conta-corrente" className="text-xs">
@@ -409,6 +432,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
                   />
                 </div>
               </div>
+
               <Button
                 variant="ghost"
                 size="sm"
@@ -421,6 +445,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               </Button>
             </CardContent>
           </Card>
+
           {pagamentoViaEdge && lotePix && (
             <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 space-y-1">
               <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
@@ -434,10 +459,11 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               </p>
             </div>
           )}
+
           <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
             <Button
               onClick={() => handleGenerate('240')}
-              className="rounded-xl gap-2 shadow-lg bg-gradient-to-r from-primary to-primary-glow"
+              className="rounded-xl gap-2  shadow-lg bg-gradient-to-r from-primary to-primary-glow"
               disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5" />}
@@ -449,7 +475,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
             <Button
               onClick={() => handleGenerate('400')}
               variant="outline"
-              className="rounded-xl gap-2 border-primary/30 hover:bg-primary/5"
+              className="rounded-xl gap-2  border-primary/30 hover:bg-primary/5"
               data-testid="gerar-cnab-400"
               title={
                 pagamentoViaEdge
@@ -469,7 +495,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
             <Button
               onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
               variant="outline"
-              className="rounded-xl gap-2 border-primary/30 hover:bg-primary/5"
+              className="rounded-xl gap-2  border-primary/30 hover:bg-primary/5"
               disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
             >
               {loading ? (
@@ -487,6 +513,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               </div>
             </Button>
           </div>
+
           <div className="flex items-center gap-2 justify-center p-2 bg-success/5 rounded-lg border border-success/20">
             <ShieldCheck className="h-3.5 w-3.5 text-success" />
             <span className="text-[10px] text-success font-medium uppercase tracking-tighter">

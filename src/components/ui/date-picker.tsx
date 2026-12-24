@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { formatDateLocalISO, parseDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
+
 export interface DatePickerProps {
   /** Data no mesmo formato `YYYY-MM-DD` usado pelo restante do app (ver
    * `src/utils/dateLocal.ts`) — o mesmo contrato de um `<input type="date">`
@@ -24,6 +25,7 @@ export interface DatePickerProps {
   min?: string;
   max?: string;
 }
+
 /** DatePicker do Design System — substitui `<input type="date">` (calendário
  * nativo do navegador, claro, inconsistente entre SO/browser) por um popover
  * escuro reaproveitando os primitives já existentes (`Popover` + `Calendar`
@@ -37,6 +39,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     const selected = parseDateLocalISO(value);
     const minDate = parseDateLocalISO(min);
     const maxDate = parseDateLocalISO(max);
+
     return (
       <Popover
         open={open}

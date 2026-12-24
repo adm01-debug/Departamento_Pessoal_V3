@@ -4,11 +4,13 @@ import { RefreshCw, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+
 interface DashboardHeaderProps {
   greeting: string;
   isLoading: boolean;
   onRefresh: () => void;
 }
+
 export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHeaderProps) {
   return (
     <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-6">
@@ -21,12 +23,13 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
             Gestão centralizada e analítica do seu capital humano
           </p>
         </div>
+
         <div className="flex items-center gap-2">
           {/* "Sincronizar" com a onda de hover do Design System: mesmo
-componente do "Exportar" da Analytics (`ui/flow-hover-button`) e
-a mesma cor de onda (`before:bg-primary`), o que faz os dois
-botões animarem juntos — a regressão que garante isso é
-`recrutamento/__tests__/analyticsExportarAnimacao.test.tsx`. */}
+              componente do "Exportar" da Analytics (`ui/flow-hover-button`) e
+              a mesma cor de onda (`before:bg-primary`), o que faz os dois
+              botões animarem juntos — a regressão que garante isso é
+              `recrutamento/__tests__/analyticsExportarAnimacao.test.tsx`. */}
           <FlowHoverButton
             onClick={onRefresh}
             disabled={isLoading}
@@ -38,6 +41,7 @@ botões animarem juntos — a regressão que garante isso é
           >
             <span className="hidden sm:inline">Sincronizar</span>
           </FlowHoverButton>
+
           <Button
             variant="premium"
             size="sm"
@@ -48,6 +52,7 @@ botões animarem juntos — a regressão que garante isso é
           </Button>
         </div>
       </div>
+
       <div className="flex flex-col sm:flex-row gap-3 items-center">
         <div
           aria-label="Competência exibida"

@@ -40,8 +40,11 @@ import { formatDate, formatDateTime } from '@/utils/format';
 import { toast } from 'sonner';
 import { ESocialEventViewer } from '@/components/esocial/ESocialEventViewer';
 import type { ESocialEvento, ESocialConfig } from '@/services/esocialService';
+
 type AdicionarCertificadoPayload = Parameters<typeof import('@/services/esocialService').adicionarCertificado>[0];
+
 /* ============================ Logs de Transmissão ============================ */
+
 export interface ESocialLogItem {
   id: string;
   evento_id?: string | null;
@@ -52,11 +55,13 @@ export interface ESocialLogItem {
   response_xml?: string | null;
   created_at?: string | null;
 }
+
 export interface ESocialLogsTabProps {
   logs: ESocialLogItem[];
   eventos: ESocialEvento[];
   refreshLogs: () => void;
 }
+
 export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabProps) {
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
@@ -146,13 +151,16 @@ export function ESocialLogsTab({ logs, eventos, refreshLogs }: ESocialLogsTabPro
     </Card>
   );
 }
+
 /* ================================ Config Tab ================================ */
+
 export interface CertificadoItem {
   id: string;
   subject?: string | null;
   ativo?: boolean | null;
   valid_to?: string | null;
 }
+
 export interface ESocialConfigTabProps {
   certificados: CertificadoItem[];
   config: ESocialConfig | null | undefined;
@@ -164,6 +172,7 @@ export interface ESocialConfigTabProps {
   excluirCertificado?: (payload: { id: string }) => void;
   excluindoCertificado?: boolean;
 }
+
 export function ESocialConfigTab({
   certificados,
   config,
@@ -177,6 +186,7 @@ export function ESocialConfigTab({
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo6 = useId();
+
   // O envio passa por FileReader + edge com AAL2: sem fechar o dialogo o RH
   // clicava de novo e gerava outro Idempotency-Key (dois certificados).
   const [certOpen, setCertOpen] = useState(false);
@@ -224,7 +234,7 @@ export function ESocialConfigTab({
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-xs px-2 rounded-lg"
+                      className="text-xs  px-2 rounded-lg"
                       onClick={() =>
                         empresaAtual?.id &&
                         salvarConfig({
@@ -253,6 +263,7 @@ export function ESocialConfigTab({
               </div>
             ))
           )}
+
           <Dialog open={certOpen} onOpenChange={(v) => !enviandoCertificado && setCertOpen(v)}>
             <DialogTrigger asChild>
               <Button variant="outline" className="w-full rounded-xl border-dashed">
@@ -319,6 +330,7 @@ export function ESocialConfigTab({
           </Dialog>
         </CardContent>
       </Card>
+
       <Card className="border border-border/30 rounded-2xl overflow-hidden">
         <CardHeader>
           <CardTitle className="text-lg font-display flex items-center gap-2">
@@ -356,6 +368,7 @@ export function ESocialConfigTab({
                 Recomendado
               </Badge>
             </div>
+
             <div
               className={cn(
                 'flex items-center justify-between p-4 rounded-xl border transition-all cursor-pointer',
@@ -374,6 +387,7 @@ export function ESocialConfigTab({
               </Badge>
             </div>
           </RadioGroup>
+
           <div className="p-4 rounded-xl bg-muted/30 border border-border/10 flex gap-3 text-xs text-muted-foreground">
             <Info className="h-4 w-4 shrink-0 text-primary" />
             <p>
@@ -386,7 +400,9 @@ export function ESocialConfigTab({
     </div>
   );
 }
+
 /* =========================== Event Details Dialog =========================== */
+
 export interface ESocialEventDetailsDialogProps {
   selectedEvento: ESocialEvento | null;
   onClose: () => void;
@@ -394,6 +410,7 @@ export interface ESocialEventDetailsDialogProps {
   onExportXML: (evento: ESocialEvento) => void;
   onValidar: (evento: ESocialEvento) => void;
 }
+
 export function ESocialEventDetailsDialog({
   selectedEvento,
   onClose,
@@ -422,6 +439,7 @@ export function ESocialEventDetailsDialog({
             </div>
           </div>
         </DialogHeader>
+
         <ScrollArea className="flex-1 p-6 pt-2">
           <div className="grid grid-cols-2 gap-4 mb-6">
             <Card className="bg-muted/30 border-none shadow-none">
@@ -462,6 +480,7 @@ export function ESocialEventDetailsDialog({
               </CardContent>
             </Card>
           </div>
+
           <div className="space-y-4">
             <div className="p-4 bg-background rounded-xl border shadow-xs">
               <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-3 font-medium">
@@ -472,6 +491,7 @@ export function ESocialEventDetailsDialog({
                 dados={(selectedEvento?.dados || {}) as Record<string, unknown>}
               />
             </div>
+
             {selectedEvento?.erros && (
               <div className="p-4 rounded-xl border border-destructive/20 bg-destructive/5 text-destructive text-sm font-body">
                 <p className="font-bold flex items-center gap-1.5 mb-1">
@@ -480,6 +500,7 @@ export function ESocialEventDetailsDialog({
                 <pre className="text-xs whitespace-pre-wrap">{JSON.stringify(selectedEvento.erros, null, 2)}</pre>
               </div>
             )}
+
             <div>
               <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 font-medium">
                 Dados do Evento (JSON)
@@ -492,7 +513,7 @@ export function ESocialEventDetailsDialog({
                   variant="ghost"
                   size="icon"
                   aria-label="Copiar"
-                  className="absolute top-2 right-2 w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
+                  className="absolute top-2 right-2  w-7 opacity-0 group-hover/json:opacity-100 transition-opacity"
                   onClick={() => {
                     void navigator.clipboard.writeText(JSON.stringify(selectedEvento?.dados || {}, null, 2));
                     toast.success('JSON copiado');
@@ -502,6 +523,7 @@ export function ESocialEventDetailsDialog({
                 </Button>
               </div>
             </div>
+
             {selectedEvento?.xml && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex items-center justify-between mb-1.5">
@@ -519,6 +541,7 @@ export function ESocialEventDetailsDialog({
             )}
           </div>
         </ScrollArea>
+
         <div className="p-4 bg-muted/20 border-t border-border/20 flex justify-between items-center">
           <div className="flex gap-2">
             {selectedEvento?.xml && (

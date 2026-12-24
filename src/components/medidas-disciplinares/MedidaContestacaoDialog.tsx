@@ -23,6 +23,7 @@ import { MedidaWorkflowTimeline } from './MedidaWorkflowTimeline';
 import { AlertTriangle, Clock, Paperclip, Upload, Download, FileText, Check, X } from 'lucide-react';
 import { format, parseISO, formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+
 interface Props {
   medida: MedidaDisciplinarComColaborador | null;
   open: boolean;
@@ -30,6 +31,7 @@ interface Props {
   isRHOrAdmin: boolean;
   colaboradorUserId?: string | null;
 }
+
 export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmin, colaboradorUserId }: Props) {
   const qc = useQueryClient();
   const { user } = useAuth();
@@ -37,17 +39,20 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
   const [texto, setTexto] = useState('');
   const [resposta, setResposta] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
+
   const isOwner = colaboradorUserId && user?.id === colaboradorUserId;
   const prazoDate = medida?.contestacao_prazo_ate ? parseISO(medida.contestacao_prazo_ate) : null;
   const prazoExpirado = prazoDate ? now > prazoDate.getTime() : false;
   const podeContestar =
     !!medida && isOwner && medida.status_workflow === 'aplicada' && !prazoExpirado && !medida.contestacao_texto;
   const podeResponder = !!medida && isRHOrAdmin && medida.status_workflow === 'contestada';
+
   const { data: anexos = [] } = useQuery({
     queryKey: ['medida-contest-anexos', medida?.id],
     queryFn: () => medidasDisciplinaresService.listarAnexosContestacao(medida!.id),
     enabled: !!medida?.id && open,
   });
+
   const contestarMut = useMutation({
     mutationFn: () => medidasDisciplinaresService.contestar(medida!.id, texto),
     onSuccess: () => {
@@ -59,6 +64,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao contestar')),
   });
+
   const responderMut = useMutation({
     mutationFn: (aceita: boolean) => medidasDisciplinaresService.responderContestacao(medida!.id, resposta, aceita),
     onSuccess: (_d, aceita) => {
@@ -70,6 +76,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao responder')),
   });
+
   const uploadMut = useMutation({
     mutationFn: (file: File) =>
       medidasDisciplinaresService.uploadAnexoContestacao(medida!.id, medida!.empresa_id ?? '', file),
@@ -79,6 +86,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha no upload')),
   });
+
   async function baixarAnexo(path: string) {
     try {
       const url = await medidasDisciplinaresService.signedUrlAnexoContestacao(path);
@@ -87,7 +95,9 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
       toast.error(safeErrorMessage(e, 'Falha ao gerar link'));
     }
   }
+
   if (!medida) return null;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -103,6 +113,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
             </Badge>
           </DialogDescription>
         </DialogHeader>
+
         {/* Prazo */}
         {prazoDate && medida.status_workflow === 'aplicada' && (
           <Alert variant={prazoExpirado ? 'destructive' : 'default'}>
@@ -114,11 +125,13 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
             </AlertDescription>
           </Alert>
         )}
+
         {/* Descrição da medida */}
         <div className="rounded-md border border-border/40 bg-muted/20 p-3">
           <p className="text-xs text-muted-foreground mb-1">Descrição da ocorrência</p>
           <p className="text-sm">{medida.descricao}</p>
         </div>
+
         {/* Contestação existente */}
         {medida.contestacao_texto && (
           <div className="rounded-md border border-warning/30 bg-warning/5 p-3 space-y-1">
@@ -134,6 +147,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
             <p className="text-sm whitespace-pre-wrap">{medida.contestacao_texto}</p>
           </div>
         )}
+
         {/* Resposta existente */}
         {medida.contestacao_resposta && (
           <div
@@ -148,6 +162,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
             <p className="text-sm whitespace-pre-wrap">{medida.contestacao_resposta}</p>
           </div>
         )}
+
         {/* Anexos */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
@@ -199,6 +214,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
             </div>
           )}
         </div>
+
         {/* Form contestar */}
         {podeContestar && (
           <>
@@ -215,6 +231,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
             </div>
           </>
         )}
+
         {/* Form responder */}
         {podeResponder && (
           <>
@@ -231,8 +248,10 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
             </div>
           </>
         )}
+
         <Separator />
         <MedidaWorkflowTimeline medidaId={medida.id} />
+
         <DialogFooter className="gap-2">
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Fechar

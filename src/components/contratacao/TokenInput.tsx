@@ -6,10 +6,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+
 export function TokenInput({ onValidToken }: { onValidToken: (token: string) => void }) {
   const [token, setToken] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
   const handleSubmit = async () => {
     setLoading(true);
     setError('');
@@ -19,6 +21,7 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
       // tokens sem já conhecer um — ver 20260718220000_rls_remediacao_auditoria.sql.
       const { data, error: err } = await supabase.rpc('get_admissao_por_token', { _token: token });
       const row = Array.isArray(data) ? data[0] : data;
+
       if (err || !row?.token_row) {
         setError('Código inválido ou expirado.');
       } else if (new Date(row.token_row.data_expiracao) < new Date()) {
@@ -32,6 +35,7 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
       setLoading(false);
     }
   };
+
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
@@ -73,13 +77,14 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
               )}
             </div>
             <Button
-              className="w-full h-14 rounded-2xl text-lg font-bold shadow-glow hover:scale-[1.02] transition-all"
+              className="w-full  rounded-2xl text-lg font-bold shadow-glow hover:scale-[1.02] transition-all"
               onClick={handleSubmit}
               disabled={!token || loading}
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin mr-2" /> : null}
               Acessar Portal
             </Button>
+
             <div className="pt-4 flex items-center justify-center gap-2">
               <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter">
                 Powered by Lovable Cloud

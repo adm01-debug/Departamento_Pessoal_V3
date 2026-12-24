@@ -13,12 +13,15 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+
 // Mesmo canal de suporte do botão "Dar Feedback" da sidebar (AppSidebar.tsx).
 const SUPORTE_MAILTO =
   'mailto:suporte@promobrindes.com.br?subject=' + encodeURIComponent('Ajuda — Departamento Pessoal V3');
+
 interface UserProfileMenuProps {
   user?: { name: string; email: string; avatar?: string };
 }
+
 export function UserProfileMenu({ user }: UserProfileMenuProps) {
   const navigate = useNavigate();
   const { signOut } = useAuth();
@@ -30,6 +33,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
       .join('')
       .slice(0, 2)
       .toUpperCase() || 'US';
+
   const handleSignOut = async () => {
     setIsLoggingOut(true);
     try {
@@ -42,6 +46,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
       setIsLoggingOut(false);
     }
   };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -85,7 +90,9 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             </span>
           </div>
         </div>
+
         <DropdownMenuSeparator className="bg-border/30" />
+
         <DropdownMenuItem onClick={() => navigate('/perfil')} className="gap-3 py-2.5 rounded-lg cursor-pointer">
           <div className="p-1.5 rounded-lg bg-accent/80">
             <User className="h-3.5 w-3.5" />
@@ -95,6 +102,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             <p className="text-[11px] text-muted-foreground">Dados pessoais</p>
           </div>
         </DropdownMenuItem>
+
         <DropdownMenuItem onClick={() => navigate('/configuracoes')} className="gap-3 py-2.5 rounded-lg cursor-pointer">
           <div className="p-1.5 rounded-lg bg-accent/80">
             <Settings className="h-3.5 w-3.5" />
@@ -104,6 +112,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             <p className="text-[11px] text-muted-foreground">Preferências do sistema</p>
           </div>
         </DropdownMenuItem>
+
         <DropdownMenuItem onClick={() => navigate('/seguranca')} className="gap-3 py-2.5 rounded-lg cursor-pointer">
           <div className="p-1.5 rounded-lg bg-accent/80">
             <Shield className="h-3.5 w-3.5" />
@@ -113,6 +122,7 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             <p className="text-[11px] text-muted-foreground">Senha e autenticação</p>
           </div>
         </DropdownMenuItem>
+
         <DropdownMenuItem asChild className="gap-3 py-2.5 rounded-lg cursor-pointer">
           <a href={SUPORTE_MAILTO}>
             <div className="p-1.5 rounded-lg bg-accent/80">
@@ -124,7 +134,9 @@ export function UserProfileMenu({ user }: UserProfileMenuProps) {
             </div>
           </a>
         </DropdownMenuItem>
+
         <DropdownMenuSeparator className="bg-border/30" />
+
         <DropdownMenuItem
           onClick={handleSignOut}
           disabled={isLoggingOut}

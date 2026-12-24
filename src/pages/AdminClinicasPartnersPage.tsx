@@ -20,8 +20,11 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { ClinicaServicosHorariosDialog, type ClinicaResumo } from '@/components/clinicas/ClinicaServicosHorariosDialog';
+
 type Clinica = Tables<'clinicas_partners'>;
+
 type FormState = Partial<Clinica> & { especialidades_str?: string; tipos_exame_str?: string };
+
 const EMPTY_FORM: FormState = {
   razao_social: '',
   cnpj: '',
@@ -30,6 +33,7 @@ const EMPTY_FORM: FormState = {
   tipos_exame_str: '',
   aceita_convenio: false,
 };
+
 export default function AdminClinicasPartnersPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -51,6 +55,7 @@ export default function AdminClinicasPartnersPage() {
   const idCampo18 = useId();
   const idCampo19 = useId();
   const idCampo20 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [search, setSearch] = useState('');
@@ -59,7 +64,9 @@ export default function AdminClinicasPartnersPage() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [clinicaServicos, setClinicaServicos] = useState<ClinicaResumo | null>(null);
+
   const empresaId = empresaAtual?.id;
+
   const { data, isLoading } = useQuery({
     queryKey: ['clinicas-partners', empresaId, statusFilter],
     enabled: !!empresaId,
@@ -77,6 +84,7 @@ export default function AdminClinicasPartnersPage() {
       return data ?? [];
     },
   });
+
   const filtered = useMemo(() => {
     if (!data) return [];
     const s = search.trim().toLowerCase();
@@ -89,6 +97,7 @@ export default function AdminClinicasPartnersPage() {
         (c.nome_fantasia ?? '').toLowerCase().includes(s)
     );
   }, [data, search]);
+
   const kpis = useMemo(() => {
     const total = data?.length ?? 0;
     const ativas = data?.filter((c) => c.status === 'ativo').length ?? 0;
@@ -96,6 +105,7 @@ export default function AdminClinicasPartnersPage() {
     const comGeo = data?.filter((c) => c.geo_lat && c.geo_lng).length ?? 0;
     return { total, ativas, cidades, comGeo };
   }, [data]);
+
   const saveMutation = useMutation({
     mutationFn: async (payload: FormState) => {
       if (!empresaId) throw new Error('Empresa não selecionada');
@@ -154,6 +164,7 @@ export default function AdminClinicasPartnersPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao salvar clínica.')),
   });
+
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('clinicas_partners').delete().eq('id', id).eq('empresa_id', empresaId!);
@@ -165,6 +176,7 @@ export default function AdminClinicasPartnersPage() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao remover clínica.')),
   });
+
   const openEdit = (c: Clinica) => {
     setEditingId(c.id);
     setForm({
@@ -174,11 +186,13 @@ export default function AdminClinicasPartnersPage() {
     });
     setDialogOpen(true);
   };
+
   const openNew = () => {
     setEditingId(null);
     setForm(EMPTY_FORM);
     setDialogOpen(true);
   };
+
   return (
     <>
       <PageTitle title="Clínicas Credenciadas" description="Rede de clínicas parceiras para exames ocupacionais" />
@@ -222,6 +236,7 @@ export default function AdminClinicasPartnersPage() {
             </CardContent>
           </Card>
         </div>
+
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-2 flex-1 min-w-[240px]">
@@ -535,6 +550,7 @@ export default function AdminClinicasPartnersPage() {
             )}
           </CardContent>
         </Card>
+
         <ClinicaServicosHorariosDialog
           clinica={clinicaServicos}
           open={!!clinicaServicos}

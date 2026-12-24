@@ -14,6 +14,7 @@ import { TrilhaSequencia } from './TrilhaSequencia';
 import { catalogoCursoService } from '@/services';
 import { bloquearEscritaTreinamentos } from '@/mocks/treinamentosMock';
 import { ordenarVinculos } from './trilhasDerivacoes';
+
 /**
  * Jornada de aprendizagem de UMA trilha (vincular / desvincular).
  *
@@ -48,11 +49,13 @@ export function TrilhaCursosSection({
   const [addOpen, setAddOpen] = useState(false);
   const addCursoRef = useRef<HTMLButtonElement>(null);
   const [selCurso, setSelCurso] = useState('');
+
   const { data: vinculados = [], isLoading } = useQuery({
     queryKey: ['trilhas_cursos', trilhaId],
     queryFn: () => catalogoCursoService.listarTrilhasCursos(trilhaId),
     enabled: !!trilhaId,
   });
+
   const vincular = useMutation({
     mutationFn: () =>
       catalogoCursoService.vincularCursoTrilha({
@@ -68,6 +71,7 @@ export function TrilhaCursosSection({
     },
     onError: () => toast.error('Erro ao vincular'),
   });
+
   const desvincular = useMutation({
     mutationFn: (id: string) => catalogoCursoService.desvincularCursoTrilha(id, trilhaId),
     onSuccess: () => {
@@ -76,8 +80,10 @@ export function TrilhaCursosSection({
     },
     onError: () => toast.error('Erro ao desvincular curso'),
   });
+
   const vinculadosOrdenados = ordenarVinculos(vinculados);
   const cursosDisponiveis = cursos.filter((c) => !vinculados.some((v) => v.curso_id === c.id));
+
   return (
     <div className={className}>
       <motion.div variants={cascadeItemVariants}>
@@ -92,6 +98,7 @@ export function TrilhaCursosSection({
               </span>
             )}
           </h4>
+
           <Button
             ref={addCursoRef}
             variant="outline"
@@ -102,6 +109,7 @@ export function TrilhaCursosSection({
             <Plus className="h-3.5 w-3.5" />
             Adicionar curso
           </Button>
+
           <TreinamentosCascadeDialog
             open={addOpen}
             onOpenChange={setAddOpen}
@@ -157,6 +165,7 @@ export function TrilhaCursosSection({
           </TreinamentosCascadeDialog>
         </div>
       </motion.div>
+
       <TrilhaSequencia
         vinculos={vinculadosOrdenados}
         carregando={isLoading}
@@ -166,6 +175,7 @@ export function TrilhaCursosSection({
           desvincular.mutate(id);
         }}
       />
+
       {!isLoading && vinculadosOrdenados.length > 0 && (
         <motion.p
           variants={cascadeItemVariants}

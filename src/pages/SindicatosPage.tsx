@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+
 export default function SindicatosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -23,6 +24,7 @@ export default function SindicatosPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ nome: '', cnpj: '', telefone: '', email: '', data_base: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
+
   const { data: sindicatos = [], isLoading } = useQuery({
     queryKey: ['sindicatos', empresaAtual?.id],
     queryFn: async () => {
@@ -32,6 +34,7 @@ export default function SindicatosPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: async (d: { nome: string; cnpj: string; telefone: string; email: string; data_base: string }) => {
       const { data, error } = await supabase
@@ -49,6 +52,7 @@ export default function SindicatosPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar sindicato.')),
   });
+
   // sindicatos é tabela global (sem empresa_id); a RLS só permite UPDATE para admin.
   // Sem linha retornada = RLS bloqueou → erro explícito em vez de sucesso falso.
   const atualizar = useMutation({
@@ -71,6 +75,7 @@ export default function SindicatosPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar sindicato.')),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('sindicatos').delete().eq('id', id);
@@ -82,6 +87,7 @@ export default function SindicatosPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir sindicato.')),
   });
+
   const handleOpenChange = (o: boolean) => {
     setOpen(o);
     if (!o && editandoId) {
@@ -89,12 +95,14 @@ export default function SindicatosPage() {
       setForm({ nome: '', cnpj: '', telefone: '', email: '', data_base: '' });
     }
   };
+
   if (isLoading)
     return (
       <PageLayout title="Sindicatos">
         <Spinner />
       </PageLayout>
     );
+
   return (
     <>
       <PageTitle title="Sindicatos" description="Gestão de sindicatos" />

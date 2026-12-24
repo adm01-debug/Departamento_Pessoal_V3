@@ -19,6 +19,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { atualizarCentroCusto } from '@/services/tabelasReferenciaService';
+
 export default function CentrosCustoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -26,6 +27,7 @@ export default function CentrosCustoPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ nome: '', codigo: '', descricao: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
+
   const { data: centros = [], isLoading } = useQuery({
     queryKey: ['centros-custo', empresaAtual?.id],
     queryFn: async () => {
@@ -37,6 +39,7 @@ export default function CentrosCustoPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: async (d: { nome: string; codigo: string; descricao: string }) => {
       const { data, error } = await supabase
@@ -60,6 +63,7 @@ export default function CentrosCustoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar centro de custo.')),
   });
+
   const atualizar = useMutation({
     mutationFn: (d: { id: string; nome: string; codigo: string; descricao: string }) =>
       atualizarCentroCusto(d.id, { nome: d.nome, codigo: d.codigo, descricao: d.descricao }, empresaAtual!.id),
@@ -72,6 +76,7 @@ export default function CentrosCustoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar centro de custo.')),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('centros_custo').delete().eq('id', id).eq('empresa_id', empresaAtual!.id);
@@ -83,6 +88,7 @@ export default function CentrosCustoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir centro de custo.')),
   });
+
   const handleOpenChange = (o: boolean) => {
     setOpen(o);
     if (!o && editandoId) {
@@ -90,12 +96,14 @@ export default function CentrosCustoPage() {
       setForm({ nome: '', codigo: '', descricao: '' });
     }
   };
+
   if (isLoading)
     return (
       <PageLayout title="Centros de Custo">
         <Spinner />
       </PageLayout>
     );
+
   return (
     <>
       <PageTitle title="Centros de Custo" description="Gestão de centros de custo" />

@@ -27,12 +27,14 @@ import { useAssinaturas } from '@/hooks/useAssinaturas';
 import { useAdmissoes } from '@/hooks/useAdmissoes';
 import type { Tables } from '@/integrations/supabase/types';
 import { DetalhesAdmissaoDialog } from '@/components/admissoes/DetalhesAdmissaoDialog';
+
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'Pendente', color: 'bg-warning/10 text-warning border-warning/30', icon: Clock },
   assinado: { label: 'Assinado', color: 'bg-success/10 text-success border-success/30', icon: CheckCircle2 },
   expirado: { label: 'Expirado', color: 'bg-muted text-muted-foreground border-border', icon: AlertCircle },
   recusado: { label: 'Recusado', color: 'bg-destructive/10 text-destructive border-destructive/30', icon: XCircle },
 };
+
 export default function AssinaturasPage(): React.ReactElement {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<string>('todos');
@@ -43,6 +45,7 @@ export default function AssinaturasPage(): React.ReactElement {
   // existe em DetalhesAdmissaoDialog.
   const { admissoes, isLoading: loadingAdmissoes } = useAdmissoes();
   const [selectedAdmissao, setSelectedAdmissao] = useState<Tables<'admissoes'> | null>(null);
+
   const visualizar = (admissaoId: string) => {
     const admissao = admissoes.find((a) => a.id === admissaoId);
     if (!admissao) {
@@ -51,6 +54,7 @@ export default function AssinaturasPage(): React.ReactElement {
     }
     setSelectedAdmissao(admissao);
   };
+
   const filtered = documentos
     .filter((d) => filter === 'todos' || d.status === filter)
     .filter(
@@ -58,6 +62,7 @@ export default function AssinaturasPage(): React.ReactElement {
         d.titulo.toLowerCase().includes(search.toLowerCase()) ||
         d.colaborador.toLowerCase().includes(search.toLowerCase())
     );
+
   return (
     <>
       <PageTitle title="Assinaturas" description="Gestão de assinaturas digitais" />
@@ -99,6 +104,7 @@ export default function AssinaturasPage(): React.ReactElement {
             </Card>
           ))}
         </div>
+
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
@@ -124,6 +130,7 @@ export default function AssinaturasPage(): React.ReactElement {
             ))}
           </div>
         </div>
+
         {/* Loading state */}
         {isLoading && (
           <div className="space-y-3">
@@ -141,6 +148,7 @@ export default function AssinaturasPage(): React.ReactElement {
             ))}
           </div>
         )}
+
         {/* Documents */}
         {!isLoading && (
           <div className="space-y-3">
@@ -196,6 +204,7 @@ export default function AssinaturasPage(): React.ReactElement {
             })}
           </div>
         )}
+
         {!isLoading && filtered.length === 0 && (
           <div className="text-center py-12 text-muted-foreground">
             <PenTool className="w-12 h-12 mx-auto mb-3 opacity-30" />
@@ -203,6 +212,7 @@ export default function AssinaturasPage(): React.ReactElement {
           </div>
         )}
       </PageLayout>
+
       <DetalhesAdmissaoDialog
         admissao={selectedAdmissao}
         open={!!selectedAdmissao}

@@ -11,7 +11,9 @@ import { useOnboardingColaborador, usePeriodoExperiencia } from '@/hooks';
 import { formatDate } from '@/utils/format';
 import { ExperienciaTab } from '../ExperienciaTab';
 import { FalhaConsulta } from '../FalhaConsulta';
+
 const MotionCard = motion.create(Card);
+
 function MarcoLinha({
   icon: Icon,
   titulo,
@@ -62,10 +64,12 @@ function MarcoLinha({
     </div>
   );
 }
+
 const PERIODO_STATUS: Record<string, { label: string; variant: 'success' | 'warning' | 'secondary' }> = {
   efetivado: { label: 'Concluído', variant: 'success' },
   em_andamento: { label: 'Em andamento', variant: 'warning' },
 };
+
 /** Card "Jornada Interna" — marcos de Onboarding e Período de Experiência,
  * mesmos dados de useOnboardingColaborador/usePeriodoExperiencia (antes na
  * seção "Onboarding" empilhada e na aba dedicada "Período de Experiência").
@@ -75,15 +79,18 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
   const onboarding = useOnboardingColaborador(colaboradorId);
   const { data: periodo, isLoading: isLoadingPeriodo, isError: erroPeriodo } = usePeriodoExperiencia(colaboradorId);
   const [dialogOpen, setDialogOpen] = useState(false);
+
   const isLoading = onboarding.isLoading || isLoadingPeriodo;
   // o hook de onboarding já agrega o erro das duas consultas dele
   const isError = onboarding.isError || erroPeriodo;
+
   const onboardingConcluido = onboarding.progresso === 100;
   const ultimaTarefaConcluida = onboarding.concluidas
     .map((t) => t.data_conclusao)
     .filter(Boolean)
     .sort()
     .at(-1);
+
   const periodoRow = periodo as
     | {
         status?: string | null;
@@ -97,8 +104,10 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
     ? (PERIODO_STATUS[periodoRow.status ?? ''] ?? { label: periodoRow.status ?? '—', variant: 'secondary' as const })
     : { label: 'Sem registro', variant: 'secondary' as const };
   const periodoData = periodoRow?.segunda_etapa_fim || periodoRow?.primeira_etapa_fim || periodoRow?.data_inicio;
+
   const datasConhecidas = [ultimaTarefaConcluida, periodoData].filter(Boolean).sort();
   const ultimaAtualizacao = datasConhecidas.at(-1);
+
   return (
     <MotionCard
       custom={3}
@@ -115,6 +124,7 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
             <p className="text-[11px] text-muted-foreground mt-0.5">Marcos da jornada na empresa</p>
           </div>
         </div>
+
         {isLoading ? (
           <div className="flex justify-center py-4">
             <Spinner />
@@ -148,12 +158,14 @@ export function JornadaInternaCard({ colaboradorId }: { colaboradorId: string })
             />
           </div>
         )}
+
         {ultimaAtualizacao && (
           <p className="text-[10px] text-muted-foreground mt-3 pt-2 border-t border-border/20">
             Última atualização desta seção: {formatDate(ultimaAtualizacao)}
           </p>
         )}
       </CardContent>
+
       <AnimatedCascadeDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}

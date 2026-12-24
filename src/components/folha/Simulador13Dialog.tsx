@@ -7,13 +7,16 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Gift, Calculator, Loader2 } from 'lucide-react';
 import { useCalcular13Salario } from '@/hooks/useCalcular13Salario';
+
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
 }
+
 export function Simulador13Dialog() {
   const { calcular, loading, resultado } = useCalcular13Salario();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ salario: '', dataAdmissao: '', parcela: '1' as '1' | '2', dependentes: '0' });
+
   const handleCalc = async () => {
     await calcular({
       colaboradorId: 'simulacao',
@@ -27,6 +30,7 @@ export function Simulador13Dialog() {
       pensaoAlimenticia: 0,
     });
   };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>

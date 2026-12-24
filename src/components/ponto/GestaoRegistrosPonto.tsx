@@ -34,8 +34,10 @@ import { batidasPontoService } from '@/services/batidasPontoService';
 import { GestaoPontoAnalytics } from './GestaoPontoAnalytics';
 import { PontoGeoAnalytics } from './PontoGeoAnalytics';
 import { toast } from 'sonner';
+
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { todayLocalISO } from '@/utils/dateLocal';
+
 export function GestaoRegistrosPonto() {
   const { empresaAtual } = useEmpresas();
   const { user, isAdmin, hasRole } = useAuth();
@@ -68,6 +70,7 @@ export function GestaoRegistrosPonto() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: batidas = [] } = useQuery({
     queryKey: ['gestao-batidas-ponto-geo', empresaAtual?.id, filtroData, filtroFim],
     queryFn: async () => {
@@ -83,6 +86,7 @@ export function GestaoRegistrosPonto() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const aprovarLote = useMutation({
     mutationFn: async (ids: string[]) => {
       if (!empresaAtual?.id) throw new Error('Selecione uma empresa para aprovar registros.');
@@ -123,43 +127,52 @@ export function GestaoRegistrosPonto() {
       toast.error(safeErrorMessage(error, 'Erro ao aprovar registros em lote.'));
     },
   });
+
   const formatTime = (val: string | null | undefined) => {
     if (!val) return '--:--';
     const m = String(val).match(/(\d+):(\d+)/);
     return m ? `${m[1].padStart(2, '0')}:${m[2].padStart(2, '0')}` : '--:--';
   };
+
   const formatInterval = (val: string | null | undefined) => {
     if (!val) return '00:00';
     const m = String(val).match(/(\d+):(\d+)/);
     return m ? `${m[1].padStart(2, '0')}:${m[2].padStart(2, '0')}` : '00:00';
   };
+
   // Dias (colaborador|data) com batida vinda do relógio Henry/AtecSoft.
   const diasRelogio = new Set(
     batidas.filter((b) => b.origem === 'relogio').map((b) => `${b.colaborador_id}|${b.data}`)
   );
   const ehDoRelogio = (r: { colaborador_id: string | null; data: string }) =>
     diasRelogio.has(`${r.colaborador_id}|${r.data}`);
+
   const filtrados = registros.filter((r) => {
     const nome = r.colaborador?.nome_completo?.toLowerCase() || '';
     const cargo = r.colaborador?.cargo?.toLowerCase() || '';
     const depto = r.colaborador?.departamento?.toLowerCase() || '';
     const query = busca.toLowerCase();
+
     const origemMatch = filtroOrigem === 'todas' || (filtroOrigem === 'relogio' ? ehDoRelogio(r) : !ehDoRelogio(r));
     const buscaMatch =
       origemMatch && (!busca || nome.includes(query) || cargo.includes(query) || depto.includes(query));
+
     if (tipoExcecao === 'todas') return buscaMatch;
     if (tipoExcecao === 'atrasos') return buscaMatch && (r.atraso_minutos ?? 0) > 0;
     if (tipoExcecao === 'faltas') return buscaMatch && !r.entrada_1 && !r.saida_1;
     if (tipoExcecao === 'incompletos') return buscaMatch && r.entrada_1 && !r.saida_1;
+
     return buscaMatch;
   });
   // Só aprova o que está selecionado E visível com os filtros atuais.
   const selecionadosVisiveis = selecionados.filter((id) => filtrados.some((f) => f.id === id));
+
   const exportData = (format: 'csv' | 'pdf') => {
     if (filtrados.length === 0) {
       toast.error('Nenhum dado para exportar');
       return;
     }
+
     const dataToExport = filtrados.map((r) => ({
       colaborador: r.colaborador?.nome_completo,
       data: r.data,
@@ -170,6 +183,7 @@ export function GestaoRegistrosPonto() {
       horas_trabalhadas: formatInterval(r.horas_trabalhadas),
       horas_extras: formatInterval(r.horas_extras),
     }));
+
     void registrarAcessoPII('ponto_registros', 'export', {
       empresaId: empresaAtual?.id,
       registroCount: dataToExport.length,
@@ -188,6 +202,7 @@ export function GestaoRegistrosPonto() {
     }
     toast.success('Relatório gerado com sucesso!');
   };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
@@ -259,6 +274,7 @@ export function GestaoRegistrosPonto() {
                     </div>
                   </PopoverContent>
                 </Popover>
+
                 <div className="flex items-center border rounded-lg overflow-hidden h-8 shadow-xs bg-background">
                   <Button
                     variant="ghost"
@@ -304,6 +320,7 @@ export function GestaoRegistrosPonto() {
                   className="pl-9 h-9 rounded-xl border-border/40 bg-muted/20 focus:bg-background transition-colors"
                 />
               </div>
+
               <AnimatePresence>
                 {podeAprovar && selecionadosVisiveis.length > 0 && (
                   <motion.div
@@ -342,6 +359,7 @@ export function GestaoRegistrosPonto() {
                 </TabsTrigger>
               </TabsList>
             </div>
+
             <TabsContent value="lista">
               {isLoading ? (
                 <div className="flex items-center justify-center py-12">
@@ -357,6 +375,7 @@ export function GestaoRegistrosPonto() {
               ) : (
                 <>
                   <PontoInconsistencyPanel registros={registros} />
+
                   <div className="overflow-x-auto mt-6">
                     <Table>
                       <TableHeader>
@@ -384,6 +403,7 @@ export function GestaoRegistrosPonto() {
                           <TableHead className="font-display font-semibold text-right">Ações</TableHead>
                         </TableRow>
                       </TableHeader>
+
                       <TableBody>
                         {filtrados.map((r) => {
                           const trabalhadas = formatInterval(r.horas_trabalhadas);
@@ -391,6 +411,7 @@ export function GestaoRegistrosPonto() {
                           const temAtraso = (r.atraso_minutos ?? 0) > 0;
                           const temFalta = formatInterval(r.horas_falta) !== '00:00';
                           const aberto = !r.saida_1 && r.entrada_1;
+
                           return (
                             <TableRow
                               key={r.id}
@@ -498,6 +519,7 @@ export function GestaoRegistrosPonto() {
                                   )}
                                 </div>
                               </TableCell>
+
                               <TableCell className="text-right">
                                 {podeVerHistorico && (
                                   <Button
@@ -525,6 +547,7 @@ export function GestaoRegistrosPonto() {
                 </>
               )}
             </TabsContent>
+
             <TabsContent value="analytics" className="space-y-6">
               <GestaoPontoAnalytics registros={registros} />
               <PontoGeoAnalytics batidas={batidas} />
@@ -532,6 +555,7 @@ export function GestaoRegistrosPonto() {
           </Tabs>
         </CardContent>
       </Card>
+
       <Dialog open={!!historico} onOpenChange={(open) => !open && setHistorico(null)}>
         <DialogContent className="max-w-3xl">
           <DialogHeader>

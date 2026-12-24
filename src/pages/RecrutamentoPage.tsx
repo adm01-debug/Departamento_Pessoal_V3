@@ -62,6 +62,7 @@ import { OPCOES_TIPO_CONTRATO, type TipoContratoVaga } from '@/components/recrut
 import { NovaVagaDialog } from '@/components/recrutamento/NovaVagaDialog';
 import { montarPayloadVaga, type RascunhoVaga } from '@/components/recrutamento/novaVagaRascunho';
 import type { CandidaturaComRelacoes, VagaRow, CandidatoRow } from '@/types/recrutamento';
+
 const VAGA_FORM_VAZIO = {
   titulo: '',
   cargo: '',
@@ -75,7 +76,9 @@ const VAGA_FORM_VAZIO = {
   beneficios: '',
   requisitos: '',
 };
+
 const TIPO_CONTRATO_NAO_INFORMADO = 'nao-informado';
+
 /** Campo numérico opcional: texto vazio vira `null`; inválido ou negativo também. */
 function numeroOpcional(valor: string): number | null {
   const texto = valor.trim();
@@ -83,15 +86,18 @@ function numeroOpcional(valor: string): number | null {
   const numero = Number(texto);
   return Number.isFinite(numero) && numero >= 0 ? numero : null;
 }
+
 function textoOpcional(valor: string): string | null {
   return valor.trim() || null;
 }
+
 /** Prefill do formulário: aceita ids válidos e normaliza variações como “CLT”. */
 function tipoContratoSalvo(valor: string | null | undefined): string {
   const texto = (valor ?? '').trim();
   if (!texto) return '';
   return OPCOES_TIPO_CONTRATO.find((opcao) => opcao.valor === texto.toLowerCase())?.valor ?? texto;
 }
+
 /** Abas do módulo, na ordem fixa da navegação (uma por ícone). */
 const TABS_PIPELINE = [
   { value: 'pipeline', label: 'Pipeline', icone: LayoutGrid },
@@ -100,6 +106,7 @@ const TABS_PIPELINE = [
   { value: 'processos', label: 'Processos', icone: ListChecks },
   { value: 'analytics', label: 'Analytics', icone: BarChart3 },
 ] as const;
+
 export default function RecrutamentoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -125,6 +132,7 @@ export default function RecrutamentoPage() {
   const [candidatoEditando, setCandidatoEditando] = useState<CandidatoRow | null>(null);
   const [candidatoParaExcluir, setCandidatoParaExcluir] = useState<CandidatoRow | null>(null);
   const [vagaDaCandidatura, setVagaDaCandidatura] = useState('');
+
   const {
     data: vagas = [],
     isLoading: loadVagas,
@@ -136,6 +144,7 @@ export default function RecrutamentoPage() {
     queryFn: () => recrutamentoService.listarVagas(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const {
     data: candidaturas = [],
     isLoading: loadCandidaturas,
@@ -147,6 +156,7 @@ export default function RecrutamentoPage() {
       recrutamentoService.listarCandidaturas(empresaAtual!.id, selectedVagaId === 'all' ? undefined : selectedVagaId),
     enabled: !!empresaAtual?.id,
   });
+
   const {
     data: candidatos = [],
     isLoading: loadCandidatos,
@@ -156,6 +166,7 @@ export default function RecrutamentoPage() {
     queryFn: () => recrutamentoService.listarCandidatos(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   /**
    * Candidaturas SEM o filtro por vaga. O seletor do topo é o filtro do KANBAN
    * (só aparece na aba Pipeline); Vagas, Candidatos e Analytics são números de
@@ -173,6 +184,7 @@ export default function RecrutamentoPage() {
     queryFn: () => recrutamentoService.listarCandidaturas(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   // Atalho ⌘/Ctrl+K leva o foco à busca do pipeline (o mesmo hint do campo).
   useEffect(() => {
     const aoTeclar = (event: KeyboardEvent) => {
@@ -184,6 +196,7 @@ export default function RecrutamentoPage() {
     window.addEventListener('keydown', aoTeclar);
     return () => window.removeEventListener('keydown', aoTeclar);
   }, []);
+
   const updateEtapa = useMutation({
     mutationFn: ({ id, etapa }: { id: string; etapa: string }) =>
       recrutamentoService.atualizarCandidatura(id, { etapa }, empresaAtual!.id),
@@ -194,6 +207,7 @@ export default function RecrutamentoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar etapa.')),
   });
+
   const quantidadeVaga = Number.parseInt(vagaForm.quantidade, 10);
   /**
    * `vagas.tipo_contrato` é texto livre no banco: um valor fora do enum entra
@@ -218,11 +232,13 @@ export default function RecrutamentoPage() {
     quantidadeVaga >= 1 &&
     numerosValidos &&
     !faixaInvalida;
+
   const abrirNovaVaga = () => {
     setVagaEditandoId(null);
     setVagaForm(VAGA_FORM_VAZIO);
     setVagaDialogOpen(true);
   };
+
   const abrirEdicaoVaga = (vaga: VagaRow) => {
     setVagaEditandoId(vaga.id);
     setVagaForm({
@@ -240,6 +256,7 @@ export default function RecrutamentoPage() {
     });
     setVagaDialogOpen(true);
   };
+
   const salvarVaga = useMutation({
     mutationFn: (status: 'aberta' | 'rascunho' = 'aberta') => {
       const dados = {
@@ -268,6 +285,7 @@ export default function RecrutamentoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar vaga.')),
   });
+
   /**
    * Assistente de 3 etapas ("Anunciar nova vaga"). Ele coleta mais do que o
    * formulário simples e `montarPayloadVaga` é a única tradução para o contrato
@@ -290,6 +308,7 @@ export default function RecrutamentoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar vaga.')),
   });
+
   /** Departamentos já usados pelas vagas da empresa (sugestão do assistente). */
   const departamentosDaEmpresa = useMemo(
     () =>
@@ -298,6 +317,7 @@ export default function RecrutamentoPage() {
       ).sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [vagas]
   );
+
   const excluirVaga = useMutation({
     mutationFn: (id: string) => recrutamentoService.excluirVaga(id, empresaAtual!.id),
     onSuccess: (_data, id) => {
@@ -310,6 +330,7 @@ export default function RecrutamentoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir vaga.')),
   });
+
   const salvarCandidato = useMutation({
     mutationFn: (valores: CandidatoFormValores) =>
       candidatoEditando
@@ -325,6 +346,7 @@ export default function RecrutamentoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar candidato.')),
   });
+
   const excluirCandidato = useMutation({
     mutationFn: (id: string) => recrutamentoService.excluirCandidato(id, empresaAtual!.id),
     onSuccess: () => {
@@ -336,6 +358,7 @@ export default function RecrutamentoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir candidato.')),
   });
+
   const adicionarAVaga = useMutation({
     mutationFn: ({ candidatoId, vagaId }: { candidatoId: string; vagaId: string }) =>
       recrutamentoService.criarCandidatura({
@@ -352,11 +375,13 @@ export default function RecrutamentoPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao adicionar candidato.')),
   });
+
   /** Abre o dossiê do candidato (card do kanban e painel de processos). */
   const abrirDetalhes = (cand: CandidaturaComRelacoes) => {
     setSelectedCandidatura(cand);
     setDetalhesAbertos(true);
   };
+
   /**
    * Move a candidatura (menu do card E arrastar-e-soltar). Devolve `false`
    * quando a gravação falha, para o board desfazer o movimento otimista e
@@ -373,6 +398,7 @@ export default function RecrutamentoPage() {
       return false;
     }
   };
+
   /** "Avançar para Próxima Etapa" do dossiê do candidato. */
   const avancarEtapa = () => {
     const cand = selectedCandidatura;
@@ -392,7 +418,9 @@ export default function RecrutamentoPage() {
     updateEtapa.mutate({ id: cand.id, etapa: proxima.id });
     setSelectedCandidatura({ ...cand, etapa: proxima.id });
   };
+
   const isLoading = loadVagas || loadCandidaturas || loadCandidatos || loadCandidaturasTodas;
+
   /**
    * Analytics multiplica a MESMA base em funil, conversão, tempo de contratação
    * e taxa de aceitação: se qualquer uma das três leituras falhou, a aba recebe
@@ -402,6 +430,7 @@ export default function RecrutamentoPage() {
   const erroAnalytics = falhaBaseAnalytics
     ? safeErrorMessage(falhaBaseAnalytics, 'Não foi possível carregar a base do recrutamento.')
     : null;
+
   /**
    * Kanban: respeita o filtro de vaga (query) + a busca do topo (client-side).
    * As habilidades vêm das vagas já carregadas — o join de `listarCandidaturas`
@@ -417,6 +446,7 @@ export default function RecrutamentoPage() {
     }));
     return filtrarCandidaturas(enriquecidas, busca);
   }, [candidaturas, vagas, busca]);
+
   return (
     <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
       <PageTitle title="Recrutamento" description="Gestão de talentos e processos seletivos" />
@@ -585,19 +615,21 @@ export default function RecrutamentoPage() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
             {/* Tablist PADRONIZADA com a de Admissões — é o mesmo par de
-componentes, portanto a mesma altura, o mesmo raio, o mesmo fundo
-de container (`bg-muted/50 rounded-xl p-1 border border-border/30`),
-o mesmo trigger transparente com `text-primary` no estado ativo e
-o MESMO indicador deslizante (`rounded-lg bg-background
-shadow-xs`). Quem pinta a aba ativa é o indicador, nunca o botão.
-O que NÃO existe mais aqui (era só desta área): a linha Lime de
-2px no topo do trigger ativo, o fundo esverdeado
-`data-[state=active]:bg-primary/10`, a sombra interna Lime, o
-container `bg-card/35 p-1.5` e o `grid-cols-2 sm:grid-cols-4`.
-Mesma leitura responsiva da referência: `flex-1` mantém o
-`min-width: auto`, então em telas estreitas a aba para no tamanho
-natural do conteúdo em vez de cortar o rótulo, e o
-`overflow-x-auto` do container assume com scroll. */}
+                componentes, portanto a mesma altura, o mesmo raio, o mesmo fundo
+                de container (`bg-muted/50 rounded-xl p-1 border border-border/30`),
+                o mesmo trigger transparente com `text-primary` no estado ativo e
+                o MESMO indicador deslizante (`rounded-lg bg-background
+                shadow-xs`). Quem pinta a aba ativa é o indicador, nunca o botão.
+
+                O que NÃO existe mais aqui (era só desta área): a linha Lime de
+                2px no topo do trigger ativo, o fundo esverdeado
+                `data-[state=active]:bg-primary/10`, a sombra interna Lime, o
+                container `bg-card/35 p-1.5` e o `grid-cols-2 sm:grid-cols-4`.
+
+                Mesma leitura responsiva da referência: `flex-1` mantém o
+                `min-width: auto`, então em telas estreitas a aba para no tamanho
+                natural do conteúdo em vez de cortar o rótulo, e o
+                `overflow-x-auto` do container assume com scroll. */}
             <div className="w-full min-w-0 md:w-auto md:shrink-0">
               <AnimatedTabsList
                 value={activeTab}
@@ -615,6 +647,7 @@ natural do conteúdo em vez de cortar o rótulo, e o
                 })}
               </AnimatedTabsList>
             </div>
+
             {activeTab === 'pipeline' && (
               <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
                 <div className="relative min-w-0 md:w-80">
@@ -644,6 +677,7 @@ natural do conteúdo em vez de cortar o rótulo, e o
                     ⌘K
                   </kbd>
                 </div>
+
                 <div className="flex items-center gap-2 md:w-64">
                   <Filter className="h-4 w-4 text-muted-foreground" aria-hidden />
                   <Select value={selectedVagaId} onValueChange={setSelectedVagaId}>
@@ -663,9 +697,10 @@ natural do conteúdo em vez de cortar o rótulo, e o
               </div>
             )}
           </div>
+
           {/* Entrada em cascata das abas: `EntradaPresenca` dá o contexto de
-presença à subárvore sem renderizar DOM nem animar por conta
-própria — quem cascateia são os cards de cada aba. */}
+              presença à subárvore sem renderizar DOM nem animar por conta
+              própria — quem cascateia são os cards de cada aba. */}
           <EntradaPresenca>
             {isLoading ? (
               <div className="flex justify-center py-20">
@@ -694,6 +729,7 @@ própria — quem cascateia são os cards de cada aba. */}
                     }}
                   />
                 </TabsContent>
+
                 {/* VAGAS */}
                 <TabsContent value="vagas" className="mt-0">
                   <VagasPainel
@@ -710,6 +746,7 @@ própria — quem cascateia são os cards de cada aba. */}
                     onTentarNovamente={() => void recarregarVagas()}
                   />
                 </TabsContent>
+
                 {/* CANDIDATOS */}
                 <TabsContent value="candidatos" className="mt-0 space-y-3">
                   <div className="flex justify-end">
@@ -833,9 +870,10 @@ própria — quem cascateia são os cards de cada aba. */}
                     </CardContent>
                   </Card>
                 </TabsContent>
+
                 {/* PROCESSOS — candidaturas em andamento (filtros, seleção e
-paginação). A aba "Candidatos" continua sendo o CADASTRO:
-candidato sem candidatura só aparece (e só é inscrito) lá. */}
+                    paginação). A aba "Candidatos" continua sendo o CADASTRO:
+                    candidato sem candidatura só aparece (e só é inscrito) lá. */}
                 <TabsContent value="processos" className="mt-0">
                   <CandidatosPainel
                     candidaturas={candidaturasTodas}
@@ -846,6 +884,7 @@ candidato sem candidatura só aparece (e só é inscrito) lá. */}
                     onTentarNovamente={() => void recarregarCandidaturasTodas()}
                   />
                 </TabsContent>
+
                 {/* ANALYTICS */}
                 <TabsContent value="analytics" className="mt-0">
                   <AnalyticsRecrutamento
@@ -860,18 +899,20 @@ candidato sem candidatura só aparece (e só é inscrito) lá. */}
             )}
           </EntradaPresenca>
         </Tabs>
+
         {/* Detalhes do Candidato — o componente concentra a apresentação (e a
-máscara de PII); a página continua dona dos dados, do fechamento e
-de `avancarEtapa`. */}
+            máscara de PII); a página continua dona dos dados, do fechamento e
+            de `avancarEtapa`. */}
         <CandidatoDetalhesDialog
           open={detalhesAbertos}
           candidatura={selectedCandidatura}
           onClose={() => setDetalhesAbertos(false)}
           onAvancar={avancarEtapa}
         />
+
         {/* Anunciar nova vaga — assistente de 3 etapas (informações básicas,
-descrição/requisitos, revisão). Publicar e salvar rascunho passam
-pelo mesmo payload (`montarPayloadVaga`) do contrato da tabela. */}
+            descrição/requisitos, revisão). Publicar e salvar rascunho passam
+            pelo mesmo payload (`montarPayloadVaga`) do contrato da tabela. */}
         <NovaVagaDialog
           open={vagaDialogOpen && !vagaEditandoId}
           onOpenChange={(aberto) => {
@@ -883,6 +924,7 @@ pelo mesmo payload (`montarPayloadVaga`) do contrato da tabela. */}
           onPublicar={(rascunho) => vagaDoAssistente.mutate({ rascunho, status: 'aberta' })}
           onSalvarRascunho={(rascunho) => vagaDoAssistente.mutate({ rascunho, status: 'rascunho' })}
         />
+
         {/* Cadastro e edição de candidato */}
         <CandidatoFormDialog
           aberto={formCandidatoAberto}
@@ -894,6 +936,7 @@ pelo mesmo payload (`montarPayloadVaga`) do contrato da tabela. */}
           }}
           onSalvar={(valores) => salvarCandidato.mutate(valores)}
         />
+
         {/* Confirmação de exclusão de candidato */}
         <AlertDialog
           open={!!candidatoParaExcluir}
@@ -923,6 +966,7 @@ pelo mesmo payload (`montarPayloadVaga`) do contrato da tabela. */}
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+
         {/* Confirmação de exclusão de vaga */}
         <AlertDialog
           open={!!vagaParaExcluir}
@@ -951,6 +995,7 @@ pelo mesmo payload (`montarPayloadVaga`) do contrato da tabela. */}
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+
         {/* Adicionar candidato a uma vaga */}
         <Dialog
           open={!!candidatoParaVaga}

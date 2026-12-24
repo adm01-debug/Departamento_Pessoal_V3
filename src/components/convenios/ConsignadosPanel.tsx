@@ -31,13 +31,16 @@ import {
 import { formatCurrency, formatDate } from '@/utils/format';
 import { parseMoedaBR } from '@/utils/format';
 import { safeErrorMessage } from '@/utils/safeError';
+
 const VARIANTE_STATUS: Record<StatusConsignado, 'success' | 'secondary' | 'warning' | 'destructive'> = {
   ativo: 'success',
   quitado: 'secondary',
   suspenso: 'warning',
   cancelado: 'destructive',
 };
+
 const SEM_CONVENIO = '__sem_convenio__';
+
 const formVazio = {
   colaboradorId: '',
   convenioId: SEM_CONVENIO,
@@ -47,29 +50,35 @@ const formVazio = {
   prazo: '',
   observacoes: '',
 };
+
 interface ConsignadosPanelProps {
   empresaId: string;
   /** RH ou admin: sem isso a tela é só leitura (a policy da tabela já barraria a escrita). */
   podeGerir: boolean;
 }
+
 export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps) {
   const qc = useQueryClient();
   const [aberto, setAberto] = useState(false);
   const [form, setForm] = useState(formVazio);
+
   const consignados = useQuery({
     queryKey: ['consignados', empresaId],
     queryFn: () => listarConsignados(empresaId),
   });
+
   const colaboradores = useQuery({
     queryKey: ['consignados-colaboradores', empresaId],
     queryFn: () => listarColaboradoresParaConsignado(empresaId),
     enabled: aberto,
   });
+
   const convenios = useQuery({
     queryKey: ['consignados-convenios', empresaId],
     queryFn: () => listarConveniosAtivos(empresaId),
     enabled: aberto,
   });
+
   const colaboradorEscolhido = colaboradores.data?.find((c) => c.id === form.colaboradorId);
   const margem = useMemo(() => {
     if (!colaboradorEscolhido) return null;
@@ -77,10 +86,12 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
     const comprometida = margemComprometida(consignados.data ?? [], colaboradorEscolhido.id);
     return { maxima, comprometida, livre: Math.max(maxima - comprometida, 0) };
   }, [colaboradorEscolhido, consignados.data]);
+
   const fechar = (v: boolean) => {
     setAberto(v);
     if (!v) setForm(formVazio);
   };
+
   const contratar = useMutation({
     mutationFn: async () => {
       const valor = parseMoedaBR(form.valor);
@@ -91,6 +102,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
       if (!Number.isFinite(valor) || valor <= 0) throw new Error('Informe o valor emprestado.');
       if (!Number.isFinite(taxa) || taxa < 0 || taxa > 15) throw new Error('A taxa mensal deve ficar entre 0% e 15%.');
       if (!Number.isInteger(prazo) || prazo < 1 || prazo > 84) throw new Error('O prazo deve ser de 1 a 84 meses.');
+
       return edgeFunctionsService.contratarConsignado({
         empresaId,
         colaboradorId: form.colaboradorId,
@@ -111,6 +123,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Não foi possível registrar o empréstimo')),
   });
+
   const pagarParcela = useMutation({
     mutationFn: (c: ConsignadoComColaborador) => registrarParcelaPaga(c),
     onSuccess: () => {
@@ -119,6 +132,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Não foi possível registrar a parcela')),
   });
+
   const mudarStatus = useMutation({
     mutationFn: (p: { id: string; status: StatusConsignado }) => alterarStatusConsignado(p.id, p.status),
     onSuccess: () => {
@@ -127,6 +141,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Não foi possível atualizar a situação')),
   });
+
   if (consignados.isError) {
     return (
       <EstadoErroConsulta
@@ -138,9 +153,11 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
       />
     );
   }
+
   const lista = consignados.data ?? [];
   const totalAtivos = lista.filter((c) => c.status === 'ativo');
   const parcelaMensal = totalAtivos.reduce((acc, c) => acc + Number(c.valor_parcela ?? 0), 0);
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -192,12 +209,14 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                       </p>
                     )}
                   </div>
+
                   {margem && (
                     <p className="rounded-md bg-muted p-2 text-xs" data-testid="margem-consignado">
                       Margem de {MARGEM_CONSIGNAVEL_PCT}%: {formatCurrency(margem.maxima)} · comprometida{' '}
                       {formatCurrency(margem.comprometida)} · livre {formatCurrency(margem.livre)}
                     </p>
                   )}
+
                   <div>
                     <Label htmlFor="consignado-convenio">Convênio (opcional)</Label>
                     <Select value={form.convenioId} onValueChange={(v) => setForm((f) => ({ ...f, convenioId: v }))}>
@@ -214,6 +233,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                       </SelectContent>
                     </Select>
                   </div>
+
                   <div>
                     <Label htmlFor="consignado-instituicao">Instituição financeira</Label>
                     <Input
@@ -223,6 +243,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                       placeholder="Banco X"
                     />
                   </div>
+
                   <div className="grid grid-cols-3 gap-2">
                     <div>
                       <Label htmlFor="consignado-valor">Valor (R$)</Label>
@@ -252,6 +273,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                       />
                     </div>
                   </div>
+
                   <div>
                     <Label htmlFor="consignado-observacoes">Observações</Label>
                     <Textarea
@@ -261,10 +283,12 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                       rows={2}
                     />
                   </div>
+
                   <p className="text-xs text-muted-foreground">
                     A parcela e o valor total são calculados pelo servidor (Tabela Price em centavos). Contratação acima
                     da margem de {MARGEM_CONSIGNAVEL_PCT}% do salário é recusada.
                   </p>
+
                   <Button
                     className="w-full"
                     data-testid="confirmar-consignado"
@@ -279,6 +303,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
           )}
         </div>
       </div>
+
       {consignados.isLoading ? (
         <div className="flex justify-center py-8">
           <Spinner />

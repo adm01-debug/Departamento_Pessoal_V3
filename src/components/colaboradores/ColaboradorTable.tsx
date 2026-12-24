@@ -15,12 +15,14 @@ import { usePiiMask } from '@/hooks/usePiiMask';
 import type { Colaborador } from '@/types/entities';
 import type { VinculosResumo } from '@/services/vinculoService';
 import { cardVariants } from '@/components/dashboard/MetricCard';
+
 // Mesmas classes base que `TableRow` (ui/table.tsx) aplicaria — replicadas
 // aqui porque a linha usa `motion.tr` direto (não `motion.create(TableRow)`):
 // `useInView` precisa observar o `<tr>` real via um `ref` próprio por linha,
 // e um `ref` só chega ao DOM de forma inequívoca quando não passa por mais
 // nenhuma camada de wrapping/forwardRef no meio do caminho.
 const ROW_BASE_CLASSNAME = 'border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted';
+
 // Entrada baseada no "Animated List" do React Bits (AnimatedItem): cada linha
 // observa sua própria visibilidade (`useInView`, `once: false`) — anima ao
 // entrar no viewport, volta ao estado inicial ao sair de forma significativa
@@ -33,12 +35,14 @@ const ROW_DURATION = 0.28;
 // colaboradores levaria mais de 1s só pra última linha começar a entrar.
 const ROW_MAX_STAGGER_INDEX = 7;
 const ROW_STAGGER_STEP = 0.05;
+
 interface ColaboradorRowProps {
   index: number;
   className: string;
   onClick: () => void;
   children: ReactNode;
 }
+
 // Equivalente ao `AnimatedItem` do React Bits: ref + `useInView` próprios por
 // linha (por isso precisa ser um componente de verdade instanciado via JSX —
 // hooks não podem ser chamados dentro do `.map()` do componente pai).
@@ -46,6 +50,7 @@ function ColaboradorRow({ index, className, onClick, children }: ColaboradorRowP
   const ref = useRef<HTMLTableRowElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const isInView = useInView(ref, { amount: 0.3, once: false });
+
   return (
     <motion.tr
       ref={ref}
@@ -63,6 +68,7 @@ function ColaboradorRow({ index, className, onClick, children }: ColaboradorRowP
     </motion.tr>
   );
 }
+
 // Exportado para a página alimentar o esqueleto de carregamento do
 // EntityPageContainer com a MESMA contagem de colunas que esta tabela desenha
 // (mesmo padrão do `menuGroups` em AppSidebar.tsx).
@@ -75,6 +81,7 @@ export const COLABORADOR_TABLE_COLUMNS = [
   { header: 'Status', className: 'text-center' },
   { header: 'Ações', className: 'text-center', width: '96px' },
 ];
+
 function formatAdmissao(data?: string | null) {
   if (!data) return '—';
   try {
@@ -87,6 +94,7 @@ function formatAdmissao(data?: string | null) {
     return '—';
   }
 }
+
 interface ColaboradorTableProps {
   items: Colaborador[];
   isFetching?: boolean;
@@ -102,6 +110,7 @@ interface ColaboradorTableProps {
   excluindoId?: string | null;
   onExcluir?: (colaborador: Colaborador) => void;
 }
+
 // Tabela densa (6 colunas) — substitui a tabela embutida do
 // EntityPageContainer só nesta página, para controlar padding/linha sem
 // afetar Departamentos/Cargos/LocaisTrabalho (que continuam usando o
@@ -120,6 +129,7 @@ export function ColaboradorTable({
   // chamado AQUI dentro, e não recebido por prop, para que nenhum chamador
   // consiga renderizar a tabela sem máscara por esquecimento.
   const pii = usePiiMask();
+
   return (
     // Mesma animação de entrada dos cards do Dashboard principal (ver
     // `cardVariants` em `MetricCard.tsx`) — índice 6: continua o stagger da

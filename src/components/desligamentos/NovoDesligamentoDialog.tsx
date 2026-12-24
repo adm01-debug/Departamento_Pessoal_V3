@@ -17,11 +17,14 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Tables } from '@/integrations/supabase/database.types';
+
 type TipoDesligamento = Tables<'desligamentos'>['tipo'];
+
 interface Props {
   open: boolean;
   onClose: () => void;
 }
+
 export function NovoDesligamentoDialog({ open, onClose }: Props) {
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();
@@ -45,7 +48,9 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
     aviso_trabalhado: false,
     saldo_fgts: '',
   });
+
   const set = (k: string, v: unknown) => setForm((p) => ({ ...p, [k]: v }));
+
   // Load colaboradores when dialog opens
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const loadColaboradores = useCallback(async () => {
@@ -54,12 +59,14 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
     const { data } = await supabase
       .from('v_colaboradores_pii_projetada')
       .select('id, nome_completo, cargo, salario_proj')
+
       .eq('empresa_id', empresaAtual.id)
       .eq('status', 'ativo')
       .order('nome_completo');
     setColaboradores(data || []);
     setLoadingColab(false);
   }, [empresaAtual?.id]);
+
   // A carga da lista tem de reagir ao `open` que vem do PAI: este Dialog e
   // controlado por DesligamentosPage (`open={showNovo}`), e `onOpenChange` do
   // Radix so dispara quando o proprio Dialog pede a mudanca (fechar pelo X, pelo
@@ -70,14 +77,17 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- o setState da lista so ocorre depois do await: e sincronizacao com o banco, nao estado derivado de props.
     if (open) void loadColaboradores();
   }, [open, loadColaboradores]);
+
   const handleOpenChange = (v: boolean) => {
     if (!v) onClose();
   };
+
   const handleSubmit = async () => {
     if (!form.colaborador_id || !form.data_desligamento) {
       toast.error('Selecione o colaborador e a data de desligamento');
       return;
     }
+
     const colaborador = colaboradores.find((c) => c.id === form.colaborador_id);
     setLoading(true);
     try {
@@ -119,6 +129,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
       setLoading(false);
     }
   };
+
   return (
     <CascadeDialogFrame
       open={open}
@@ -138,6 +149,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
           </DialogDescription>
         </DialogHeader>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <div className="space-y-4 mt-2">
           <div>
@@ -157,6 +169,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
               </SelectContent>
             </Select>
           </div>
+
           <div className="grid grid-cols-2 gap-3">
             <div>
               <Label htmlFor="desl-data" className="font-body text-xs">
@@ -189,6 +202,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
               </Select>
             </div>
           </div>
+
           <div className="grid grid-cols-2 gap-3">
             <div>
               <Label htmlFor="desl-aviso-trabalhado" className="font-body text-xs">
@@ -216,6 +230,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
               />
             </div>
           </div>
+
           <div>
             <Label htmlFor="desl-aviso-previo" className="font-body text-xs">
               Data Aviso Prévio
@@ -228,6 +243,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
               className="rounded-xl"
             />
           </div>
+
           <div>
             <Label htmlFor="desl-motivo" className="font-body text-xs">
               Motivo
@@ -241,6 +257,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
               placeholder="Descreva o motivo do desligamento..."
             />
           </div>
+
           <div className="flex items-center justify-between">
             <Label htmlFor="desl-quebra" className="font-body text-xs">
               Quebra de contrato?
@@ -263,6 +280,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
           </div>
         </div>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <Button
           onClick={handleSubmit}

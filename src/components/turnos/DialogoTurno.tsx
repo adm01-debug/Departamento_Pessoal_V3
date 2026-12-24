@@ -248,12 +248,21 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
           <div className="flex items-center">
             {turno &&
               (confirmandoExclusao ? (
-                <Button variant="outline" size="sm" onClick={() => excluir.mutate()} disabled={excluir.isPending}>
+                <Button
+                  variant="outline"
+                  className=" gap-1.5 rounded-lg border-danger/45 bg-danger/12 px-3 text-[11px] font-semibold text-danger hover:bg-danger/20 hover:text-danger"
+                  onClick={() => excluir.mutate()}
+                  disabled={excluir.isPending}
+                >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden />
                   {excluir.isPending ? 'Excluindo…' : 'Confirmar exclusão'}
                 </Button>
               ) : (
-                <Button variant="ghost" size="sm" onClick={() => setConfirmandoExclusao(true)}>
+                <Button
+                  variant="ghost"
+                  className=" gap-1.5 rounded-lg px-3 text-[11px] font-medium text-danger transition-colors hover:bg-danger/12 hover:text-danger"
+                  onClick={() => setConfirmandoExclusao(true)}
+                >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden />
                   Excluir turno
                 </Button>
@@ -264,10 +273,18 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
               primária). Altura 40 px renderizados: o mesmo porte dos campos do
               formulário sem competir com eles. */}
           <div className="ml-auto flex items-center gap-2.5">
-            <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>
+            <Button
+              variant="outline"
+              className=" rounded-lg border-border/70 bg-secondary/40 px-[14px] text-[11px] font-medium text-foreground transition-colors hover:border-border hover:bg-secondary/70"
+              onClick={() => onOpenChange(false)}
+            >
               Cancelar
             </Button>
-            <Button size="sm" onClick={() => salvar.mutate()} disabled={!podeSalvar || salvar.isPending}>
+            <Button
+              className=" rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow-sm"
+              onClick={() => salvar.mutate()}
+              disabled={!podeSalvar || salvar.isPending}
+            >
               {salvar.isPending ? 'Salvando…' : turno ? 'Salvar turno' : 'Criar turno'}
             </Button>
           </div>

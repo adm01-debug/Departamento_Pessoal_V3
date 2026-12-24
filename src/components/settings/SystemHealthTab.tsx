@@ -9,9 +9,11 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useEmpresaStore } from '@/hooks/useEmpresas';
 import { Activity, Database, CheckCircle, XCircle, Trash2, Download, Loader2, Bell, Zap, Clock } from 'lucide-react';
+
 // P2-051 (batch 2026-07-26): tipos explícitos substituem useState untyped em todos
 // os estados do SystemHealthTab. Antes, qualquer typo em `result.foo` passava
 // silenciosamente pelo compilador — agora erros de campo são detectados.
+
 export interface HealthServiceStatus {
   status: 'ok' | 'error' | 'degraded' | 'unavailable';
   latency_ms?: number;
@@ -19,16 +21,19 @@ export interface HealthServiceStatus {
   records?: number | null;
   note?: string;
 }
+
 export interface HealthcheckResult {
   status: 'healthy' | 'degraded';
   timestamp: string;
   services: Record<string, HealthServiceStatus>;
   total_latency_ms: number;
 }
+
 export interface CleanupResult {
   total_cleaned: number;
   results: Record<string, number>;
 }
+
 export interface BackupResult {
   counts: Record<string, number>;
   path: string | null;
@@ -36,6 +41,7 @@ export interface BackupResult {
   sha256: string;
   integrity_verified: boolean;
 }
+
 export function SystemHealthTab() {
   const empresaAtualId = useEmpresaStore((state) => state.empresaAtualId);
   const [healthData, setHealthData] = useState<HealthcheckResult | null>(null);
@@ -43,6 +49,7 @@ export function SystemHealthTab() {
   const [cleanupResult, setCleanupResult] = useState<CleanupResult | null>(null);
   const [backupResult, setBackupResult] = useState<BackupResult | null>(null);
   const backupTotal = Object.values(backupResult?.counts ?? {}).reduce((acc, n) => acc + (n || 0), 0);
+
   const runHealthcheck = async () => {
     setLoading('health');
     try {
@@ -56,6 +63,7 @@ export function SystemHealthTab() {
       setLoading(null);
     }
   };
+
   const runCleanup = async () => {
     setLoading('cleanup');
     try {
@@ -69,6 +77,7 @@ export function SystemHealthTab() {
       setLoading(null);
     }
   };
+
   const runBackup = async () => {
     if (!empresaAtualId) {
       toast.error('Selecione uma empresa antes de gerar o backup.');
@@ -90,6 +99,7 @@ export function SystemHealthTab() {
       setLoading(null);
     }
   };
+
   const runAlertasDP = async () => {
     if (!empresaAtualId) {
       toast.error('Selecione uma empresa antes de disparar alertas.');
@@ -107,6 +117,7 @@ export function SystemHealthTab() {
       setLoading(null);
     }
   };
+
   const runAgendamentos = async () => {
     setLoading('agendamentos');
     try {
@@ -119,6 +130,7 @@ export function SystemHealthTab() {
       setLoading(null);
     }
   };
+
   const runLimparCache = async () => {
     setLoading('cache');
     try {
@@ -131,8 +143,10 @@ export function SystemHealthTab() {
       setLoading(null);
     }
   };
+
   const StatusIcon = ({ ok }: { ok: boolean }) =>
     ok ? <CheckCircle className="h-4 w-4 text-green-500" /> : <XCircle className="h-4 w-4 text-destructive" />;
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -188,6 +202,7 @@ export function SystemHealthTab() {
           </div>
         </CardContent>
       </Card>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Health Results */}
         {healthData && (
@@ -236,6 +251,7 @@ export function SystemHealthTab() {
             </CardContent>
           </Card>
         )}
+
         {/* Cleanup Results */}
         {cleanupResult && (
           <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
@@ -262,6 +278,7 @@ export function SystemHealthTab() {
             </CardContent>
           </Card>
         )}
+
         {/* Backup Results */}
         {backupResult && (
           <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit col-span-full">
@@ -313,6 +330,7 @@ export function SystemHealthTab() {
           </Card>
         )}
       </div>
+
       {!healthData && !cleanupResult && !backupResult && (
         <div className="flex flex-col items-center justify-center py-12 text-muted-foreground opacity-20 border-2 border-dashed rounded-[2.5rem] border-border/40">
           <Activity className="h-16 w-16 mb-4" />

@@ -120,7 +120,12 @@ export function PontoPendenciasCard({
           )}
 
           {onRevisar && (
-            <Button variant="outline" size="sm" onClick={onRevisar}>
+            <Button
+              size="sm"
+              variant="outline"
+              className="w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
+              onClick={onRevisar}
+            >
               Revisar pendências
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>

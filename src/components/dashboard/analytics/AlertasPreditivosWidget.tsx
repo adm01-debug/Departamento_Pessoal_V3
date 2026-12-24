@@ -18,16 +18,19 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { useEmpresaStore } from '@/hooks/useEmpresas';
 import { useAlertasPreditivos, type AlertaPreditivo, type NivelAlertaPreditivo } from '@/hooks/useAlertasPreditivos';
+
 const ESTILO_NIVEL: Record<NivelAlertaPreditivo, string> = {
   critica: 'bg-destructive/10 text-destructive border-destructive/30',
   alta: 'bg-warning/10 text-warning border-warning/30',
   media: 'bg-muted text-muted-foreground border-border',
 };
+
 const ROTULO_NIVEL: Record<NivelAlertaPreditivo, string> = {
   critica: 'Crítico',
   alta: 'Alto',
   media: 'Médio',
 };
+
 function Linha({ alerta, origem }: { alerta: AlertaPreditivo; origem: 'turnover' | 'absenteismo' }) {
   const Icone = origem === 'turnover' ? UserMinus : TrendingDown;
   return (
@@ -48,11 +51,14 @@ function Linha({ alerta, origem }: { alerta: AlertaPreditivo; origem: 'turnover'
     </li>
   );
 }
+
 export function AlertasPreditivosWidget() {
   const { hasRole, isAdmin } = useAuth();
   const { empresaAtualId, modo } = useEmpresaStore();
   const analise = useAlertasPreditivos();
+
   const podeAnalisar = isAdmin || hasRole('rh');
+
   const resultado = analise.data;
   const listas = useMemo(() => {
     const turnover = resultado?.alertasTurnover ?? [];
@@ -63,6 +69,7 @@ export function AlertasPreditivosWidget() {
       absenteismo: [...absenteismo].sort((a, b) => ordem[a.nivel] - ordem[b.nivel]),
     };
   }, [resultado]);
+
   if (!podeAnalisar) {
     return (
       <p className="text-sm text-muted-foreground" data-testid="preditivos-sem-permissao">
@@ -70,6 +77,7 @@ export function AlertasPreditivosWidget() {
       </p>
     );
   }
+
   if (modo === 'consolidado' || !empresaAtualId) {
     return (
       <p className="text-sm text-muted-foreground" data-testid="preditivos-sem-empresa">
@@ -77,6 +85,7 @@ export function AlertasPreditivosWidget() {
       </p>
     );
   }
+
   return (
     <div className="space-y-3" data-testid="alertas-preditivos">
       <div className="flex items-center justify-between gap-3">
@@ -94,6 +103,7 @@ export function AlertasPreditivosWidget() {
           {analise.isPending ? 'Analisando…' : resultado ? 'Analisar de novo' : 'Analisar'}
         </Button>
       </div>
+
       {analise.isPending && (
         <div className="space-y-2" data-testid="preditivos-carregando">
           <Skeleton className="h-4 w-3/4" />
@@ -101,12 +111,14 @@ export function AlertasPreditivosWidget() {
           <Skeleton className="h-4 w-1/2" />
         </div>
       )}
+
       {analise.isError && (
         <Alert variant="destructive" data-testid="preditivos-erro">
           <AlertTriangle className="h-4 w-4" aria-hidden="true" />
           <AlertDescription>Não foi possível concluir a análise: {analise.error.message}</AlertDescription>
         </Alert>
       )}
+
       {resultado && !analise.isPending && (
         <>
           {resultado.status === 'sem_colaboradores' ? (
@@ -132,11 +144,13 @@ export function AlertasPreditivosWidget() {
                   </span>
                 )}
               </div>
+
               {resultado.iaResumo && (
                 <p className="text-xs leading-relaxed bg-muted/50 rounded-lg p-2.5" data-testid="preditivos-resumo-ia">
                   {resultado.iaResumo}
                 </p>
               )}
+
               <ul className="max-h-72 overflow-y-auto pr-1">
                 {listas.turnover.map((a) => (
                   <Linha key={`t-${a.colaboradorId}-${a.sinal}`} alerta={a} origem="turnover" />

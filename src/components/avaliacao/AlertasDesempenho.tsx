@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { entradaCard } from './entradaCards';
+
 /**
  * ============================================================================
  * FAIXA DE ALERTAS — Gestão de Desempenho.
@@ -12,6 +13,7 @@ import { entradaCard } from './entradaCards';
  * números decorativos copiados do mockup.
  * ============================================================================
  */
+
 interface AlertasDesempenhoProps {
   metasAtrasadas: number;
   feedbacksPendentes: number;
@@ -20,6 +22,7 @@ interface AlertasDesempenhoProps {
   /** Posição na cascata de entrada (mesma régua do Dashboard Executivo). */
   indice?: number;
 }
+
 export function AlertasDesempenho({
   metasAtrasadas,
   feedbacksPendentes,
@@ -29,12 +32,14 @@ export function AlertasDesempenho({
 }: AlertasDesempenhoProps) {
   const total = metasAtrasadas + feedbacksPendentes + pdisAtrasados;
   if (total === 0) return null;
+
   const partes = [
     metasAtrasadas > 0 && `${metasAtrasadas} ${metasAtrasadas === 1 ? 'meta atrasada' : 'metas atrasadas'}`,
     feedbacksPendentes > 0 &&
       `${feedbacksPendentes} ${feedbacksPendentes === 1 ? 'feedback pendente' : 'feedbacks pendentes'}`,
     pdisAtrasados > 0 && `${pdisAtrasados} ${pdisAtrasados === 1 ? 'PDI atrasado' : 'PDIs atrasados'}`,
   ].filter(Boolean) as string[];
+
   // Destino contextual: a frente com mais pendências.
   const destino =
     metasAtrasadas >= feedbacksPendentes && metasAtrasadas >= pdisAtrasados
@@ -42,6 +47,7 @@ export function AlertasDesempenho({
       : feedbacksPendentes >= pdisAtrasados
         ? 'feedbacks'
         : 'pdis';
+
   return (
     <motion.div
       {...entradaCard(indice)}

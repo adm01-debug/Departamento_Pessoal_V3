@@ -14,10 +14,12 @@ import { Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+
 export interface ClinicaResumo {
   id: string;
   razao_social: string;
 }
+
 interface Servico {
   id: string;
   tipo_exame: string;
@@ -25,6 +27,7 @@ interface Servico {
   prazo_resultado_dias: number | null;
   ativo: boolean;
 }
+
 interface Horario {
   id: string;
   dia_semana: number;
@@ -34,23 +37,29 @@ interface Horario {
   capacidade_por_slot: number;
   ativo: boolean;
 }
+
 interface ClinicaServicosHorariosDialogProps {
   clinica: ClinicaResumo | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
+
 /** 0 = domingo, como o CHECK (dia_semana BETWEEN 0 AND 6) da tabela. */
 const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+
 const SERVICO_VAZIO = { tipo_exame: '', preco: '', prazo: '' };
 const HORARIO_VAZIO = { dia: '1', abertura: '', fechamento: '', intervalo: '30', capacidade: '1' };
+
 function formatPreco(v: number | null) {
   if (v == null) return '—';
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
+
 /** `07:00:00` do Postgres → `07:00` na tela. */
 function hhmm(hora: string) {
   return hora.slice(0, 5);
 }
+
 /**
  * Serviços (`clinicas_partners_servicos`) e horários de atendimento
  * (`clinicas_partners_horarios`) de uma clínica credenciada. As duas tabelas
@@ -66,6 +75,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
   const clinicaId = clinica?.id;
   const [novoServico, setNovoServico] = useState(SERVICO_VAZIO);
   const [novoHorario, setNovoHorario] = useState(HORARIO_VAZIO);
+
   const { data: servicos = [], isLoading: carregandoServicos } = useQuery({
     queryKey: ['clinica-servicos', clinicaId],
     enabled: !!clinicaId && open,
@@ -79,6 +89,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
       return (data ?? []) as Servico[];
     },
   });
+
   const { data: horarios = [], isLoading: carregandoHorarios } = useQuery({
     queryKey: ['clinica-horarios', clinicaId],
     enabled: !!clinicaId && open,
@@ -93,8 +104,10 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
       return (data ?? []) as Horario[];
     },
   });
+
   const invalidarServicos = () => qc.invalidateQueries({ queryKey: ['clinica-servicos', clinicaId] });
   const invalidarHorarios = () => qc.invalidateQueries({ queryKey: ['clinica-horarios', clinicaId] });
+
   const criarServico = useMutation({
     mutationFn: async () => {
       if (!clinicaId) throw new Error('Nenhuma clínica selecionada.');
@@ -120,6 +133,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao adicionar serviço.')),
   });
+
   const alternarServico = useMutation({
     mutationFn: async (servico: Servico) => {
       // `.select('id')` revela o no-op: a policy só aceita escrita de admin/rh,
@@ -140,6 +154,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar serviço.')),
   });
+
   const excluirServico = useMutation({
     mutationFn: async (id: string) => {
       const { data, error } = await supabase.from('clinicas_partners_servicos').delete().eq('id', id).select('id');
@@ -154,6 +169,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao remover serviço.')),
   });
+
   const criarHorario = useMutation({
     mutationFn: async () => {
       if (!clinicaId) throw new Error('Nenhuma clínica selecionada.');
@@ -186,6 +202,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao adicionar horário.')),
   });
+
   const alternarHorario = useMutation({
     mutationFn: async (horario: Horario) => {
       const { data, error } = await supabase
@@ -204,6 +221,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar horário.')),
   });
+
   const excluirHorario = useMutation({
     mutationFn: async (id: string) => {
       const { data, error } = await supabase.from('clinicas_partners_horarios').delete().eq('id', id).select('id');
@@ -218,11 +236,13 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao remover horário.')),
   });
+
   const servicoValido = novoServico.tipo_exame.trim().length > 0;
   // O CHECK da tabela exige fechamento > abertura; barrar aqui evita a ida ao
   // banco só para receber uma violação de constraint.
   const horarioValido =
     novoHorario.abertura !== '' && novoHorario.fechamento !== '' && novoHorario.fechamento > novoHorario.abertura;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
@@ -232,11 +252,13 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
             Exames que a clínica realiza, com preço e prazo de resultado, e a agenda de atendimento por dia da semana.
           </DialogDescription>
         </DialogHeader>
+
         <Tabs defaultValue="servicos">
           <TabsList className="mb-4">
             <TabsTrigger value="servicos">Serviços</TabsTrigger>
             <TabsTrigger value="horarios">Horários</TabsTrigger>
           </TabsList>
+
           <TabsContent value="servicos" className="space-y-4">
             <div className="grid gap-2 sm:grid-cols-[1fr_120px_120px_auto] items-end">
               <div className="space-y-1">
@@ -279,6 +301,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                 Adicionar
               </Button>
             </div>
+
             {carregandoServicos ? (
               <p className="text-muted-foreground text-center py-6">Carregando serviços...</p>
             ) : servicos.length === 0 ? (
@@ -331,6 +354,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
               </Table>
             )}
           </TabsContent>
+
           <TabsContent value="horarios" className="space-y-4">
             <div className="grid gap-2 sm:grid-cols-[1fr_110px_110px_90px_90px_auto] items-end">
               <div className="space-y-1">
@@ -397,6 +421,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
             {novoHorario.abertura !== '' && novoHorario.fechamento !== '' && !horarioValido && (
               <p className="text-sm text-destructive">O fechamento tem de ser depois da abertura.</p>
             )}
+
             {carregandoHorarios ? (
               <p className="text-muted-foreground text-center py-6">Carregando horários...</p>
             ) : horarios.length === 0 ? (

@@ -30,8 +30,11 @@ import type { Insertable } from '@/integrations/supabase/database.types';
 import { whatsappService } from '@/services/whatsappService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useAuth } from '@/contexts';
+
 type CnabRemessa = Awaited<ReturnType<typeof cnabService.getRemessas>>[number];
+
 const nomeArquivoRemessa = (r: CnabRemessa) => `REMESSA_${r.sequencial_arquivo ?? r.id.slice(0, 8)}.txt`;
+
 // Busca o conteúdo só no clique (a listagem não traz o arquivo). Retorna false se não há arquivo ou a busca falhou.
 async function baixarRemessa(empresaId: string, r: CnabRemessa): Promise<boolean> {
   try {
@@ -55,6 +58,7 @@ async function baixarRemessa(empresaId: string, r: CnabRemessa): Promise<boolean
     return false;
   }
 }
+
 export function CnabConfigPanel() {
   const [tab, setTab] = useState('remessas');
   const { empresaAtual } = useEmpresas();
@@ -77,6 +81,7 @@ export function CnabConfigPanel() {
     queryFn: () => cnabService.getRemessas(empresaId),
     enabled: !!empresaId,
   });
+
   const qc = useQueryClient();
   const [form, setForm] = useState({
     nome_empresa: '',
@@ -104,6 +109,7 @@ export function CnabConfigPanel() {
   }
   const setCampo = (campo: keyof typeof form) => (e: ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [campo]: e.target.value }));
+
   const salvarConfig = useMutation({
     mutationFn: () => {
       const d = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, v.trim()])) as typeof form;
@@ -123,6 +129,7 @@ export function CnabConfigPanel() {
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Erro ao salvar configuração bancária')),
   });
+
   return (
     <Tabs value={tab} onValueChange={setTab} className="flex-1 flex flex-col overflow-hidden">
       <div className="px-6 border-b border-border/20 bg-muted/20">
@@ -141,6 +148,7 @@ export function CnabConfigPanel() {
           </TabsTrigger>
         </TabsList>
       </div>
+
       <div className="flex-1 overflow-y-auto p-6">
         <TabsContent value="remessas" className="m-0">
           {isLoading ? (
@@ -203,6 +211,7 @@ export function CnabConfigPanel() {
             </Table>
           )}
         </TabsContent>
+
         <TabsContent value="config" className="m-0">
           <div className="grid gap-6 max-w-2xl">
             <div className="grid grid-cols-2 gap-4">
@@ -289,6 +298,7 @@ export function CnabConfigPanel() {
     </Tabs>
   );
 }
+
 export function WebhookConfigPanel() {
   const [tab, setTab] = useState('webhooks');
   const [formAberto, setFormAberto] = useState(false);
@@ -307,6 +317,7 @@ export function WebhookConfigPanel() {
     queryFn: () => webhookService.getLogs(empresaId),
     enabled: !!empresaId,
   });
+
   const qc = useQueryClient();
   const criarWebhook = useMutation({
     mutationFn: async () => {
@@ -341,6 +352,7 @@ export function WebhookConfigPanel() {
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Erro ao remover webhook')),
   });
+
   return (
     <Tabs value={tab} onValueChange={setTab} className="flex-1 flex flex-col overflow-hidden">
       <div className="px-6 border-b border-border/20 bg-muted/20">
@@ -359,6 +371,7 @@ export function WebhookConfigPanel() {
           </TabsTrigger>
         </TabsList>
       </div>
+
       <div className="flex-1 overflow-y-auto p-6">
         <TabsContent value="webhooks" className="m-0">
           <div className="flex justify-between items-center mb-6">
@@ -457,7 +470,7 @@ export function WebhookConfigPanel() {
                       </div>
                       <div className="flex items-center gap-3">
                         {/* O selo lê o registro: entrega só é "Ativa" quando há
-`ultimo_status` de sucesso; sem entrega registrada, diz isso. */}
+                            `ultimo_status` de sucesso; sem entrega registrada, diz isso. */}
                         <Badge
                           variant="outline"
                           data-testid="webhook-selo"
@@ -508,6 +521,7 @@ export function WebhookConfigPanel() {
             </div>
           )}
         </TabsContent>
+
         <TabsContent value="logs" className="m-0">
           {loadLogs ? (
             <Spinner />
@@ -562,6 +576,7 @@ export function WebhookConfigPanel() {
     </Tabs>
   );
 }
+
 export function WhatsAppConfigPanel() {
   const { empresaAtual } = useEmpresas();
   const { isAdmin, hasRole } = useAuth();
@@ -584,11 +599,13 @@ export function WhatsAppConfigPanel() {
     canal_mensagem: 'auto',
     permitir_whatsapp_pessoal: true,
   });
+
   const { data: existingConfig, isLoading } = useQuery({
     queryKey: ['whatsapp_config', empresaAtual?.id],
     queryFn: () => whatsappService.getConfig(empresaAtual!.id),
     enabled: !!empresaAtual?.id && podeGerir,
   });
+
   // Carrega a config existente. Precisa sincronizar com a query: no primeiro
   // render ela ainda não resolveu, então um `useState(() => ...)` nunca via os
   // dados. A api_key fica de fora: se entrasse no estado, o salvar reenviaria
@@ -599,9 +616,11 @@ export function WhatsAppConfigPanel() {
     const timer = setTimeout(() => setConfig({ ...existingConfig, api_key: '' }), 0);
     return () => clearTimeout(timer);
   }, [existingConfig]);
+
   // A api_key nunca volta do banco para a tela: mostramos só um sinal de que
   // existe chave salva e enviamos outra apenas quando o usuário digitar uma nova.
   const temApiKeySalva = !!existingConfig?.chave_configurada && !trocarApiKey;
+
   const salvar = async () => {
     if (!empresaAtual?.id) return;
     setLoading(true);
@@ -618,6 +637,7 @@ export function WhatsAppConfigPanel() {
       setLoading(false);
     }
   };
+
   // Sem o espelho no Zapp (colaborador por e-mail, grupo por chave) o envio
   // falha com "nenhum destinatario resolvido". O botao empurra o dado do DP
   // antes da primeira mensagem e sempre que colaborador ou time mudar.
@@ -640,6 +660,7 @@ export function WhatsAppConfigPanel() {
       setSincronizando(false);
     }
   };
+
   if (!podeGerir) {
     return (
       <div className="p-6" data-testid="whatsapp-sem-permissao">
@@ -649,7 +670,9 @@ export function WhatsAppConfigPanel() {
       </div>
     );
   }
+
   if (isLoading) return <Spinner />;
+
   return (
     <div className="p-6 space-y-6">
       <div className="grid gap-4 max-w-lg">
@@ -697,6 +720,7 @@ export function WhatsAppConfigPanel() {
             placeholder="default"
           />
         </div>
+
         <div className="pt-4 space-y-4">
           <h4 className="text-sm font-semibold border-b pb-2">Canal de mensagem ao colaborador</h4>
           <p className="text-xs text-muted-foreground">
@@ -748,6 +772,7 @@ export function WhatsAppConfigPanel() {
             </p>
           </div>
         </div>
+
         <div className="pt-4 space-y-4">
           <h4 className="text-sm font-semibold border-b pb-2">Notificações Automáticas</h4>
           <div className="flex items-center justify-between">
@@ -775,6 +800,7 @@ export function WhatsAppConfigPanel() {
             />
           </div>
         </div>
+
         <Button onClick={salvar} disabled={loading} className="w-full rounded-xl mt-4">
           {loading ? 'Salvando...' : 'Salvar e Ativar Integração'}
         </Button>

@@ -30,9 +30,11 @@ import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { useState } from 'react';
+
 import { useMorningBriefing } from './useMorningBriefing';
 import type { BriefingData } from './useMorningBriefing';
 import { mensagemDeEntrega } from './mensagemEntrega';
+
 function BriefingItem({
   icon: Icon,
   label,
@@ -68,10 +70,12 @@ function BriefingItem({
     </motion.button>
   );
 }
+
 export function MorningBriefing({ empresaId }: { empresaId?: string }) {
   const { data, isLoading, error } = useMorningBriefing(empresaId);
   const [runningAction, setRunningAction] = useState<string | null>(null);
   const navigate = useNavigate();
+
   const handleAction = async (id: string, fn: () => Promise<unknown>, successMsg: string) => {
     setRunningAction(id);
     try {
@@ -83,6 +87,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
       setRunningAction(null);
     }
   };
+
   const handleAlertas = async () => {
     if (!empresaId) {
       toast.error('Selecione uma empresa antes de disparar alertas.');
@@ -109,6 +114,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
     }
   };
   if (isLoading) return <CardSkeleton className="h-64" />;
+
   if (error) {
     return (
       <Card className="border-destructive/50 bg-destructive/5 shadow-none">
@@ -129,19 +135,25 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
       </Card>
     );
   }
+
   if (!data) return null;
+
   const hoje = new Date();
+
   const hasContent =
     data.aniversariantes.length > 0 ||
     data.feriasPeriodo.length > 0 ||
     data.afastadosHoje.length > 0 ||
     data.admissoesHoje.length > 0 ||
     data.vencimentosHoje.length > 0;
+
   const aniversariantesHoje = data.aniversariantes.filter((a) => a.dia === hoje.getDate());
+
   return (
     <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden relative">
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-primary-glow to-primary" />
       <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-primary/5 to-transparent rounded-full -translate-y-1/2 translate-x-1/4" />
+
       <CardHeader className="relative pb-2">
         <CardTitle className="flex items-center gap-3 text-h3 font-display">
           <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow shadow-glow">
@@ -155,6 +167,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
           </div>
         </CardTitle>
       </CardHeader>
+
       <CardContent className="relative space-y-3">
         {/* Quick status bar */}
         <div className="flex items-center gap-3 flex-wrap">
@@ -192,6 +205,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
             Conformidade eSocial: {data.esocialHealth === null ? 'sem eventos' : `${data.esocialHealth}%`}
           </Badge>
         </div>
+
         {/* Aniversariantes de hoje */}
         {aniversariantesHoje.length > 0 && (
           <motion.div
@@ -212,6 +226,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
             </div>
           </motion.div>
         )}
+
         {/* Briefing items */}
         <div className="grid gap-2 grid-cols-1 sm:grid-cols-2">
           <BriefingItem
@@ -250,6 +265,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
             onClick={() => navigate('/colaboradores')}
           />
         </div>
+
         <div className="pt-4 border-t border-border/20">
           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold mb-3">
             Manutenção do Sistema
@@ -315,6 +331,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
             </Button>
           </div>
         </div>
+
         {!hasContent && (
           <div className="flex flex-col items-center justify-center py-6 text-center">
             <div className="p-3 rounded-2xl bg-gradient-to-br from-success/20 to-finance/10 mb-3">

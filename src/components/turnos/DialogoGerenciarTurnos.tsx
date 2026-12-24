@@ -99,7 +99,7 @@ export function DialogoGerenciarTurnos({
         <div className="flex flex-wrap items-center gap-2">
           <SearchInput value={busca} onChange={setBusca} placeholder="Buscar turno…" className="min-w-[200px] flex-1" />
           {podeGerenciar && (
-            <Button size="sm" onClick={onNovo}>
+            <Button className="h-9 gap-2 rounded-xl px-3.5 text-[13px] font-semibold" onClick={onNovo}>
               <Plus className="h-4 w-4" aria-hidden />
               Novo turno
             </Button>
@@ -199,7 +199,11 @@ export function DialogoGerenciarTurnos({
                              edição é navegação, não criação — o lime da marca
                              fica reservado para "Novo turno". Hover = fundo
                              azul translúcido, como nas demais tabelas. */
-                          <Button variant="ghost" size="sm" onClick={() => onEditar(turno)}>
+                          <Button
+                            variant="ghost"
+                            className=" gap-1.5 rounded-lg px-2 text-[10px] font-medium text-info transition-colors hover:bg-info/12 hover:text-info"
+                            onClick={() => onEditar(turno)}
+                          >
                             <Pencil className="h-3 w-3" aria-hidden />
                             Editar
                           </Button>
@@ -221,7 +225,11 @@ export function DialogoGerenciarTurnos({
           <span className="mr-auto text-[10px] text-muted-foreground">
             Colaboradores contados nas escalas do período aberto.
           </span>
-          <Button variant="ghost" size="sm" onClick={() => onOpenChange(false)}>
+          <Button
+            variant="ghost"
+            className=" rounded-lg px-3 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+            onClick={() => onOpenChange(false)}
+          >
             Fechar
           </Button>
         </DialogFooter>

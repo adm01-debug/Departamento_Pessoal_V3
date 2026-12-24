@@ -2,8 +2,8 @@
  * ============================================================================
  * CABEÇALHO DA CENTRAL DE AUDITORIA — faixa compacta da aba.
  *
- * [ ícone ] Central de Auditoria [ 📅 Últimos 30 dias ] [ ⭳ Exportar Trilha ]
- * Histórico de operações, rastreabilidade e integridade dos registros.
+ *   [ ícone ]  Central de Auditoria          [ 📅 Últimos 30 dias ] [ ⭳ Exportar Trilha ]
+ *              Histórico de operações, rastreabilidade e integridade dos registros.
  *
  * Tipografia e medidas seguem a receita dos cabeçalhos compactos do módulo
  * (`CentralAjustesCabecalho`): ícone de 36 px com a tinta do `primary`, título
@@ -41,6 +41,7 @@ import {
   type PeriodoAuditoria,
   type RecortePersonalizado,
 } from './centralAuditoria';
+
 interface CentralAuditoriaCabecalhoProps {
   periodo: PeriodoAuditoria;
   personalizado: RecortePersonalizado;
@@ -48,8 +49,10 @@ interface CentralAuditoriaCabecalhoProps {
   onPersonalizado: (recorte: RecortePersonalizado) => void;
   onExportar: () => void;
 }
+
 /** Rótulo de campo do painel de datas — a mesma régua do painel de detalhes. */
 const ROTULO_CAMPO = 'block text-[10px] font-medium tracking-wide text-muted-foreground uppercase';
+
 export function CentralAuditoriaCabecalho({
   periodo,
   personalizado,
@@ -62,6 +65,7 @@ export function CentralAuditoriaCabecalho({
   const timerRef = useRef<number | null>(null);
   /** Marca que o painel de datas está a caminho (ver `onCloseAutoFocus`). */
   const pendenteRef = useRef(false);
+
   const abrirPainel = () => {
     pendenteRef.current = true;
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
@@ -70,6 +74,7 @@ export function CentralAuditoriaCabecalho({
       setPainelAberto(true);
     }, 0);
   };
+
   const trocarPeriodo = (valor: string) => {
     if (valor === 'personalizado') {
       onPeriodo('personalizado');
@@ -79,7 +84,9 @@ export function CentralAuditoriaCabecalho({
     onPeriodo(valor as PeriodoAuditoria);
     setPainelAberto(false);
   };
+
   const recorte = intervaloDoPeriodoAuditoria('personalizado', personalizado);
+
   return (
     <header className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-center gap-2.5">
@@ -95,6 +102,7 @@ export function CentralAuditoriaCabecalho({
           </p>
         </div>
       </div>
+
       <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:shrink-0">
         <Popover open={painelAberto} onOpenChange={setPainelAberto}>
           <PopoverAnchor asChild>
@@ -105,8 +113,8 @@ export function CentralAuditoriaCabecalho({
                   className="h-9 w-full gap-2 rounded-lg border-border/60 bg-background/70 px-2.5 text-[11.5px] font-medium sm:w-[176px]"
                 >
                   {/* O `div` é necessário: o trigger aplica `[&>span]:line-clamp-1`
-nos filhos diretos, e `line-clamp` grava `display:-webkit-box`
-(mata o `flex` do calendário + texto). */}
+                      nos filhos diretos, e `line-clamp` grava `display:-webkit-box`
+                      (mata o `flex` do calendário + texto). */}
                   <div className="flex min-w-0 items-center gap-2">
                     <CalendarDays className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <SelectValue className="whitespace-nowrap">
@@ -115,11 +123,11 @@ nos filhos diretos, e `line-clamp` grava `display:-webkit-box`
                   </div>
                 </SelectTrigger>
                 {/* O `Select` devolve o foco ao gatilho assim que fecha. Quando o
-painel de datas está a caminho, esse `focusin` cai FORA do
-painel recém-montado e o `DismissableLayer` do Radix lê como
-"interagiu fora": o painel abria e fechava sozinho meio
-segundo depois. Devolver o foco ao gatilho é o certo para os
-atalhos; no personalizado quem assume o foco é o painel. */}
+                    painel de datas está a caminho, esse `focusin` cai FORA do
+                    painel recém-montado e o `DismissableLayer` do Radix lê como
+                    "interagiu fora": o painel abria e fechava sozinho meio
+                    segundo depois. Devolver o foco ao gatilho é o certo para os
+                    atalhos; no personalizado quem assume o foco é o painel. */}
                 <SelectContent
                   onCloseAutoFocus={(evento) => {
                     if (pendenteRef.current) evento.preventDefault();
@@ -142,6 +150,7 @@ atalhos; no personalizado quem assume o foco é o painel. */}
               </Select>
             </div>
           </PopoverAnchor>
+
           <PopoverContent align="end" sideOffset={6} className="w-[248px] space-y-2 p-3">
             <p className="text-[11px] font-semibold">Período personalizado</p>
             <div className="space-y-1">
@@ -181,6 +190,7 @@ atalhos; no personalizado quem assume o foco é o painel. */}
             </Button>
           </PopoverContent>
         </Popover>
+
         <Button
           variant="outline"
           size="sm"

@@ -23,6 +23,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+
 const colorTokens = [
   { name: 'Primary', var: '--primary', class: 'bg-primary', text: 'text-primary' },
   { name: 'Primary Glow', var: '--primary-glow', class: 'bg-primary-glow', text: 'text-primary-glow' },
@@ -33,12 +34,14 @@ const colorTokens = [
   { name: 'Muted', var: '--muted', class: 'bg-muted', text: 'text-muted-foreground' },
   { name: 'Accent', var: '--accent', class: 'bg-accent', text: 'text-accent-foreground' },
 ];
+
 const gamificationColors = [
   { name: 'XP', class: 'bg-xp', glow: 'shadow-glow-xp' },
   { name: 'Coins', class: 'bg-coins', glow: 'shadow-glow-coins' },
   { name: 'Streak', class: 'bg-streak', glow: 'shadow-glow-streak' },
   { name: 'Level', class: 'bg-level', glow: 'shadow-glow-info' },
 ];
+
 const moduleGradients = [
   { name: 'Dashboard', gradient: 'from-primary to-primary-glow', icon: Zap },
   { name: 'Colaboradores', gradient: 'from-primary to-primary-glow', icon: Users },
@@ -47,6 +50,7 @@ const moduleGradients = [
   { name: 'Ponto', gradient: 'from-primary/60 to-primary/90', icon: Clock },
   { name: 'Benefícios', gradient: 'from-xp to-store', icon: Gift },
 ];
+
 const statuses = [
   'ativo',
   'inativo',
@@ -58,6 +62,7 @@ const statuses = [
   'rejeitado',
   'processando',
 ];
+
 function Section({
   title,
   icon: Icon,
@@ -84,8 +89,10 @@ function Section({
     </>
   );
 }
+
 export default function DesignSystemPage() {
   const navigate = useNavigate();
+
   return (
     <div className="space-y-10 max-w-[1200px] mx-auto">
       {/* Header */}
@@ -104,6 +111,7 @@ export default function DesignSystemPage() {
           <p className="text-muted-foreground font-body mt-1">Task Gifts — Living Styleguide</p>
         </div>
       </motion.div>
+
       {/* ═══ COLORS ═══ */}
       <Section title="Cores Semânticas" icon={Palette} delay={0.1}>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -118,6 +126,7 @@ export default function DesignSystemPage() {
           ))}
         </div>
       </Section>
+
       {/* Gamification Colors */}
       <Section title="Gamificação" icon={Star} delay={0.15}>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -129,6 +138,7 @@ export default function DesignSystemPage() {
           ))}
         </div>
       </Section>
+
       {/* Module Gradients */}
       <Section title="Gradientes de Módulos" icon={Layers} delay={0.2}>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -149,6 +159,7 @@ export default function DesignSystemPage() {
           })}
         </div>
       </Section>
+
       {/* ═══ TYPOGRAPHY ═══ */}
       <Section title="Tipografia" icon={Type} delay={0.25}>
         <Card variant="elevated">
@@ -177,6 +188,7 @@ export default function DesignSystemPage() {
           </CardContent>
         </Card>
       </Section>
+
       {/* ═══ BUTTONS ═══ */}
       <Section title="Botões" icon={Square} delay={0.3}>
         <Card variant="elevated">
@@ -216,6 +228,7 @@ export default function DesignSystemPage() {
           </CardContent>
         </Card>
       </Section>
+
       {/* ═══ CARDS ═══ */}
       <Section title="Cards" icon={Layers} delay={0.35}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -269,6 +282,7 @@ export default function DesignSystemPage() {
           </Card>
         </div>
       </Section>
+
       {/* ═══ BADGES ═══ */}
       <Section title="Badges" icon={Award} delay={0.4}>
         <Card variant="elevated">
@@ -306,6 +320,7 @@ export default function DesignSystemPage() {
           </CardContent>
         </Card>
       </Section>
+
       {/* ═══ STATUS BADGES ═══ */}
       <Section title="Status Badges" icon={Check} delay={0.45}>
         <Card variant="elevated">
@@ -318,6 +333,7 @@ export default function DesignSystemPage() {
           </CardContent>
         </Card>
       </Section>
+
       {/* ═══ SHADOWS ═══ */}
       <Section title="Sombras" icon={Layers} delay={0.5}>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -343,6 +359,7 @@ export default function DesignSystemPage() {
           ))}
         </div>
       </Section>
+
       {/* ═══ ANIMATIONS ═══ */}
       <Section title="Animações" icon={Flame} delay={0.55}>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">

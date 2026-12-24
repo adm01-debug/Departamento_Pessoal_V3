@@ -19,6 +19,7 @@ import {
   type SegmentoFeedback,
   type TipoFeedback,
 } from './feedbacksComum';
+
 /**
  * ============================================================================
  * BUSCA, FILTROS, SEGMENTAÇÃO E ORDENAÇÃO — aba "Feedbacks".
@@ -31,15 +32,17 @@ import {
  * copiada da referência.
  *
  * · linha 1 → busca + Tipo + Avaliador + "Mais filtros" (pendentes) +
- * "Limpar filtros" (só com filtro ativo) + "Ordenar por";
+ *   "Limpar filtros" (só com filtro ativo) + "Ordenar por";
  * · linha 2 → chips de segmentação, cada um com o contador derivado do dado.
  *
  * GEOMETRIA: alturas uniformes (`h-9`) para campo, selects e botões da linha 1
  * (mesma régua de `MetasFiltros`) e chips de `h-7` na linha 2.
  * ============================================================================
  */
+
 /** Sentinela dos selects: Radix não aceita `value=""` em `SelectItem`. */
 const TODOS = '__todos';
+
 /**
  * IDENTIDADE CROMÁTICA dos quatro chips de categoria.
  *
@@ -49,6 +52,7 @@ const TODOS = '__todos';
  * (`feedbacksComum`) + o componente único `ColoredFilterChip` — o MESMO da
  * Auditoria. Nenhuma pele local.
  */
+
 interface FeedbacksFiltrosProps {
   /** Posição na cascata de entrada (mesma régua do Dashboard Executivo). */
   indice?: number;
@@ -73,7 +77,7 @@ interface FeedbacksFiltrosProps {
   filtrosAtivos: number;
   onLimpar: () => void;
   /* ── Fila de aprovação do gestor (chip na MESMA linha dos segmentos) ───────
-Opcionais: sem eles a linha é exatamente a de antes. */
+     Opcionais: sem eles a linha é exatamente a de antes. */
   /** Contador DINÂMICO das avaliações aguardando o gestor. */
   aguardandoGestor?: number;
   /** O recorte exibido é a fila de aprovação (e não um segmento de tipo). */
@@ -84,6 +88,7 @@ Opcionais: sem eles a linha é exatamente a de antes. */
    */
   onVisaoAguardando?: (ativo: boolean) => void;
 }
+
 export function FeedbacksFiltros({
   indice = 1,
   busca,
@@ -112,6 +117,7 @@ export function FeedbacksFiltros({
    * tem a própria linha de chips).
    */
   const temFiltroAtivo = busca.trim() !== '' || tipo !== '' || avaliador !== '' || somentePendentes;
+
   return (
     <motion.div {...entradaCard(indice)} className="space-y-2">
       {/* ── Linha 1: busca + filtros + ordenação ─────────────────────────── */}
@@ -122,6 +128,7 @@ export function FeedbacksFiltros({
           placeholder="Buscar por colaborador, avaliador ou palavra-chave..."
           className="min-w-[220px] flex-1"
         />
+
         <Select value={tipo || TODOS} onValueChange={(v) => onTipo(v === TODOS ? '' : v)}>
           <SelectTrigger aria-label="Tipo" className="h-9 w-full rounded-lg sm:w-[160px]">
             <SelectValue placeholder="Tipo" />
@@ -129,7 +136,7 @@ export function FeedbacksFiltros({
           <SelectContent>
             <SelectItem value={TODOS}>Todos os tipos</SelectItem>
             {/* As QUATRO categorias oficiais do 360°, sempre disponíveis — mesmo
-com zero registros (a opção vazia é mostrada pelo estado vazio). */}
+                com zero registros (a opção vazia é mostrada pelo estado vazio). */}
             {TIPOS_FEEDBACK.map((t) => (
               <SelectItem key={t} value={t}>
                 {ROTULO_TIPO_FEEDBACK[t]}
@@ -137,6 +144,7 @@ com zero registros (a opção vazia é mostrada pelo estado vazio). */}
             ))}
           </SelectContent>
         </Select>
+
         <Select value={avaliador || TODOS} onValueChange={(v) => onAvaliador(v === TODOS ? '' : v)}>
           <SelectTrigger aria-label="Avaliador" className="h-9 w-full rounded-lg sm:w-[190px]">
             <SelectValue placeholder="Avaliador" />
@@ -150,8 +158,9 @@ com zero registros (a opção vazia é mostrada pelo estado vazio). */}
             ))}
           </SelectContent>
         </Select>
+
         {/* "Mais filtros" — hoje só o recorte de PENDENTES (campo real de
-`feedbacks_360.status`). O badge conta os filtros ativos além da busca. */}
+            `feedbacks_360.status`). O badge conta os filtros ativos além da busca. */}
         <Popover>
           <PopoverTrigger asChild>
             <Button
@@ -186,6 +195,7 @@ com zero registros (a opção vazia é mostrada pelo estado vazio). */}
             </button>
           </PopoverContent>
         </Popover>
+
         {/* Contextual: mesma pele das demais ações primárias do módulo. */}
         {temFiltroAtivo && (
           <Button
@@ -199,6 +209,7 @@ com zero registros (a opção vazia é mostrada pelo estado vazio). */}
             Limpar filtros
           </Button>
         )}
+
         {/* Ordenação — critérios suportados pelos campos reais. */}
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden whitespace-nowrap text-xs text-muted-foreground sm:inline">Ordenar por</span>
@@ -216,10 +227,11 @@ com zero registros (a opção vazia é mostrada pelo estado vazio). */}
           </Select>
         </div>
       </div>
+
       {/* ── Linha 2: chips coloridos de segmentação com contador ───────────
-MESMA anatomia e MESMA animação de glow dos chips da Auditoria: o
-desenho vive no componente único `ColoredFilterChip`; aqui só entra a
-cor de cada categoria (`TEMA_CHIP_FEEDBACKS`). */}
+          MESMA anatomia e MESMA animação de glow dos chips da Auditoria: o
+          desenho vive no componente único `ColoredFilterChip`; aqui só entra a
+          cor de cada categoria (`TEMA_CHIP_FEEDBACKS`). */}
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Segmentar por tipo de feedback">
         {SEGMENTOS.map((s) => (
           <ColoredFilterChip
@@ -234,11 +246,12 @@ cor de cada categoria (`TEMA_CHIP_FEEDBACKS`). */}
             }}
           />
         ))}
+
         {/* ── Fila de aprovação do gestor ─────────────────────────────────────
-MESMO componente, MESMA anatomia e MESMO glow dos segmentos, na
-MESMA linha e imediatamente após "Autoavaliação". Só a tinta muda:
-âmbar (`PALETAS_CHIP.amber`), a que o fluxo já usa para "exige
-atenção". O contador é DINÂMICO (vem de `contarAguardandoGestor`). */}
+            MESMO componente, MESMA anatomia e MESMO glow dos segmentos, na
+            MESMA linha e imediatamente após "Autoavaliação". Só a tinta muda:
+            âmbar (`PALETAS_CHIP.amber`), a que o fluxo já usa para "exige
+            atenção". O contador é DINÂMICO (vem de `contarAguardandoGestor`). */}
         <ColoredFilterChip
           label="Aguardando gestor"
           count={aguardandoGestor ?? 0}

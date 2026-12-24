@@ -20,6 +20,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 interface GerenciamentoPeriodosProps {
   colaboradorId?: string;
 }
+
 export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: GerenciamentoPeriodosProps) {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
@@ -34,16 +35,19 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
     status: 'aberto',
     numero_periodo: '1',
   });
+
   const { data: colaboradores } = useQuery({
     queryKey: ['colaboradores-ferias', empresaAtual?.id],
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: periodos, isLoading } = useQuery({
     queryKey: ['periodos-aquisitivos', selectedColabId, empresaAtual?.id],
     queryFn: () => feriasService.listPeriodosAquisitivos(selectedColabId, empresaAtual!.id),
     enabled: !!selectedColabId && !!empresaAtual?.id,
   });
+
   const createMutation = useMutation({
     mutationFn: (data: Insertable<'periodos_aquisitivos'>) => feriasService.criarPeriodoAquisitivo(data),
     onSuccess: () => {
@@ -52,6 +56,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
       setIsDialogOpen(false);
     },
   });
+
   const updateMutation = useMutation({
     mutationFn: ({ id, data }: { id: string; data: Updatable<'periodos_aquisitivos'> }) =>
       feriasService.atualizarPeriodoAquisitivo(id, data, empresaAtual!.id),
@@ -61,6 +66,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
       setIsDialogOpen(false);
     },
   });
+
   const deleteMutation = useMutation({
     mutationFn: (id: string) => feriasService.excluirPeriodoAquisitivo(id, empresaAtual!.id),
     onSuccess: () => {
@@ -68,6 +74,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
       toast.success('Período aquisitivo excluído');
     },
   });
+
   const handleSave = () => {
     const data = {
       ...form,
@@ -75,12 +82,14 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
       dias_direito: parseInt(form.dias_direito),
       numero_periodo: parseInt(form.numero_periodo),
     };
+
     if (editingPeriodo) {
       updateMutation.mutate({ id: editingPeriodo.id, data });
     } else {
       createMutation.mutate(data);
     }
   };
+
   const openCreate = () => {
     setEditingPeriodo(null);
     setForm({
@@ -92,6 +101,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
     });
     setIsDialogOpen(true);
   };
+
   const openEdit = (p: Tables<'periodos_aquisitivos'>) => {
     setEditingPeriodo(p);
     setForm({
@@ -103,6 +113,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
     });
     setIsDialogOpen(true);
   };
+
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'aberto':
@@ -130,12 +141,14 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
         return <Badge variant="secondary">{status}</Badge>;
     }
   };
+
   const filteredColaboradores = useMemo(() => {
     if (!colaboradores) return [];
     return colaboradores.filter(
       (c) => c.nome_completo.toLowerCase().includes(searchTerm.toLowerCase()) || c.cpf?.includes(searchTerm)
     );
   }, [colaboradores, searchTerm]);
+
   return (
     <div className="space-y-6">
       <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
@@ -193,6 +206,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
           </div>
         </CardContent>
       </Card>
+
       <Card className="border-border/40 shadow-xs rounded-2xl overflow-hidden">
         <CardHeader className="bg-muted/30 pb-4 flex flex-row items-center justify-between">
           <CardTitle className="text-lg font-display flex items-center gap-2">
@@ -290,6 +304,7 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
           </Table>
         </CardContent>
       </Card>
+
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="rounded-2xl">
           <DialogHeader>

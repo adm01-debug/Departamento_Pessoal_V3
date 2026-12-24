@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Download, Loader2, Mail, type LucideIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+
 export interface ReportDef {
   id: string;
   title: string;
@@ -11,6 +12,7 @@ export interface ReportDef {
   gradient: string;
   emailEnabled: boolean;
 }
+
 interface RelatoriosExportTabProps {
   relatorios: ReportDef[];
   exportFormat: string;
@@ -18,6 +20,7 @@ interface RelatoriosExportTabProps {
   onExport: (id: string) => void;
   onEmailOpen: (id: string) => void;
 }
+
 export function RelatoriosExportTab({
   relatorios,
   exportFormat,

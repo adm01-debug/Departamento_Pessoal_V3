@@ -30,6 +30,7 @@ export default function DesligamentosPage() {
   const { empresaAtual } = useEmpresas();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+
   useDataAccessLog('desligamentos', empresaAtual?.id, empresaAtual?.id);
   const [selectedDesligamento, setSelectedDesligamento] = useState<DesligamentoComColaborador | null>(null);
   const [showDetail, setShowDetail] = useState(false);
@@ -42,6 +43,7 @@ export default function DesligamentosPage() {
   // cada 24h e a página recarrega muito antes disso.
   const [hojeMs] = useState(() => Date.now());
   const atencao = useMemo(() => resumoAtencao(desligamentos || [], hojeMs), [desligamentos, hojeMs]);
+
   /**
    * IDs do recorte que `GestaoDesligamentos` está mostrando (busca, etapa, status,
    * tipo, departamento, período e a faixa de atenção). O filtro passou a morar
@@ -57,6 +59,7 @@ export default function DesligamentosPage() {
       anterior && anterior.length === ids.length && anterior.every((v, i) => v === ids[i]) ? anterior : ids
     );
   }, []);
+
   /** O que o botão "Exportar Excel" do cabeçalho leva: o recorte da tela. */
   const filtered = useMemo(() => {
     const base = desligamentos || [];
@@ -64,6 +67,7 @@ export default function DesligamentosPage() {
     const marcados = new Set(idsFiltrados);
     return base.filter((d) => marcados.has(String(d.id)));
   }, [desligamentos, idsFiltrados]);
+
   /** Exportação das linhas marcadas no checkbox da tabela. */
   const exportarSelecionados = useCallback(
     (ids: string[]) => {
@@ -78,10 +82,12 @@ export default function DesligamentosPage() {
     },
     [desligamentos, empresaAtual?.id]
   );
+
   const openDetail = (d: DesligamentoComColaborador) => {
     setSelectedDesligamento(d);
     setShowDetail(true);
   };
+
   const handleExcluir = async (id: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (!empresaAtual?.id) {
@@ -101,6 +107,7 @@ export default function DesligamentosPage() {
       toast.error('Erro ao excluir desligamento');
     }
   };
+
   return (
     <>
       <PageTitle title="Desligamentos" description="Gestão de desligamentos" />
@@ -156,6 +163,7 @@ export default function DesligamentosPage() {
               <History className="h-4 w-4" /> Trilha de Auditoria
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="lista" className="space-y-6">
             <div className="space-y-6">
               {/* KPIs */}
@@ -166,25 +174,29 @@ export default function DesligamentosPage() {
                   </motion.div>
                 )}
               </AnimatePresence>
+
               {/* Faixa de atenção — consome `resumoAtencao`, que existia em
-`desligamentosDerivacoes.ts` desde sempre e era chamada só
-pelo próprio teste: o RH nunca viu esses números. */}
+                  `desligamentosDerivacoes.ts` desde sempre e era chamada só
+                  pelo próprio teste: o RH nunca viu esses números. */}
               {!isLoading && Array.isArray(desligamentos) && desligamentos.length > 0 && (
                 <DesligamentoAtencaoBanner resumo={atencao} onVerProcessos={() => setSoAtencao((v) => !v)} index={1} />
               )}
+
               {/* Turnover Chart */}
               {!isLoading && Array.isArray(desligamentos) && (desligamentos?.length || 0) > 0 && showChart && (
                 <TurnoverChart desligamentos={desligamentos} />
               )}
+
               {/* Gestão de Desligamentos — barra de filtros, pills de etapa, tabela
-ou cards, ordenação e paginação. Resgatado da branch `muri`
-(PR #546, fechada sem merge): até aqui a tela renderizava a
-lista inteira de uma vez, sem paginar, sem ordenar e sem filtro
-rápido por etapa.
-`onOpenDetalhes` devolve o item como `DesligamentoLike` (o tipo
-mínimo que o componente consome); reencontrar o registro
-completo pelo id evita cast e mantém o `DetailSheet` com a
-linha inteira. */}
+                  ou cards, ordenação e paginação. Resgatado da branch `muri`
+                  (PR #546, fechada sem merge): até aqui a tela renderizava a
+                  lista inteira de uma vez, sem paginar, sem ordenar e sem filtro
+                  rápido por etapa.
+
+                  `onOpenDetalhes` devolve o item como `DesligamentoLike` (o tipo
+                  mínimo que o componente consome); reencontrar o registro
+                  completo pelo id evita cast e mantém o `DetailSheet` com a
+                  linha inteira. */}
               <GestaoDesligamentos
                 desligamentos={desligamentos || []}
                 isLoading={isLoading}
@@ -202,20 +214,23 @@ linha inteira. */}
               />
             </div>
           </TabsContent>
+
           <TabsContent value="auditoria">
             {/* Trilha da PROPRIA area, em vez da timeline generica de Ponto:
-filtros por periodo/usuario/categoria/nivel, resumo em linguagem
-humana e exportacao. PontoAuditTimeline segue servindo a area de
-Ponto, intocada. */}
+                filtros por periodo/usuario/categoria/nivel, resumo em linguagem
+                humana e exportacao. PontoAuditTimeline segue servindo a area de
+                Ponto, intocada. */}
             <TrilhaAuditoriaDesligamentos />
           </TabsContent>
         </Tabs>
+
         {/* Detail Sheet */}
         <DesligamentoDetailSheet
           desligamento={selectedDesligamento}
           open={showDetail}
           onClose={() => setShowDetail(false)}
         />
+
         {/* Novo Dialog */}
         <NovoDesligamentoDialog open={showNovo} onClose={() => setShowNovo(false)} />
       </PageLayout>

@@ -5,12 +5,14 @@ import { PenLine, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { rescisaoService } from '@/services/rescisaoService';
+
 interface Props {
   desligamentoId: string;
   empresaId: string;
   assinadoEmpresa: boolean;
   assinadoColaborador: boolean;
 }
+
 /**
  * rescisao-d-0003: `rescisaoService.assinarDigitalmente` (RPC
  * `assinar_desligamento`, hash SHA-256 no servidor, dupla-assinatura) não tinha
@@ -20,6 +22,7 @@ interface Props {
 export function AssinaturaRescisao({ desligamentoId, empresaId, assinadoEmpresa, assinadoColaborador }: Props) {
   const queryClient = useQueryClient();
   const [assinando, setAssinando] = useState<'empresa' | 'colaborador' | null>(null);
+
   const assinar = async (parte: 'empresa' | 'colaborador') => {
     setAssinando(parte);
     try {
@@ -34,6 +37,7 @@ export function AssinaturaRescisao({ desligamentoId, empresaId, assinadoEmpresa,
       setAssinando(null);
     }
   };
+
   const botao = (parte: 'empresa' | 'colaborador', assinado: boolean) => (
     <Button
       type="button"
@@ -53,6 +57,7 @@ export function AssinaturaRescisao({ desligamentoId, empresaId, assinadoEmpresa,
           : 'Assinar pelo colaborador'}
     </Button>
   );
+
   return (
     <div className="space-y-2 rounded-md border border-border/60 p-2.5">
       <p className="text-[11px] font-body text-muted-foreground">

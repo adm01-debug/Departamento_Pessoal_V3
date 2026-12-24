@@ -34,6 +34,7 @@ import { cn } from '@/lib/utils';
 import { useState, useEffect, useMemo } from 'react';
 import { useNotificacoes } from '@/hooks/useNotificacoes';
 import { validateTablePayload } from '@/schemas/validate';
+
 const tipoIcon: Record<string, React.ElementType> = {
   info: Info,
   alerta: AlertTriangle,
@@ -64,11 +65,13 @@ const tipoLabels: Record<string, string> = {
   sucesso: 'Sucesso',
   erro: 'Erro',
 };
+
 const nivelColors: Record<string, string> = {
   atencao: 'bg-warning/15 text-warning',
   critico: 'bg-destructive/15 text-destructive',
   info: 'bg-info/15 text-info',
 };
+
 export default function NotificacoesPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -83,6 +86,7 @@ export default function NotificacoesPage() {
     isGerando,
     limparAntigas,
   } = useNotificacoes();
+
   // Realtime subscription for instant notifications
   useEffect(() => {
     if (!user?.id) return;
@@ -100,6 +104,7 @@ export default function NotificacoesPage() {
       supabase.removeChannel(channel);
     };
   }, [user?.id, queryClient]);
+
   const { data: notificacoesDB, isLoading } = useQuery({
     queryKey: ['notificacoes-db', user?.id],
     enabled: !!user?.id,
@@ -114,7 +119,9 @@ export default function NotificacoesPage() {
       return data || [];
     },
   });
+
   const notificacoes = useMemo(() => notificacoesDB || notificacoesHook || [], [notificacoesDB, notificacoesHook]);
+
   const filtradas = useMemo(() => {
     return notificacoes.filter((n) => {
       if (filtroTipo !== 'todos' && n.tipo !== filtroTipo) return false;
@@ -129,6 +136,7 @@ export default function NotificacoesPage() {
       return true;
     });
   }, [notificacoes, filtroTipo, filtroStatus, busca]);
+
   const marcarLida = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase
@@ -143,6 +151,7 @@ export default function NotificacoesPage() {
       queryClient.invalidateQueries({ queryKey: ['notificacoes'] });
     },
   });
+
   const marcarTodasLidas = useMutation({
     mutationFn: async () => {
       const { error } = await supabase
@@ -158,6 +167,7 @@ export default function NotificacoesPage() {
       toast.success('Todas marcadas como lidas');
     },
   });
+
   const excluirNotificacao = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('notificacoes').delete().eq('id', id).eq('user_id', user!.id);
@@ -169,6 +179,7 @@ export default function NotificacoesPage() {
       toast.success('Notificação removida');
     },
   });
+
   const { data: historicoAlertas = [], isLoading: loadAlertas } = useQuery({
     queryKey: ['historico-alertas'],
     queryFn: async () => {
@@ -181,7 +192,9 @@ export default function NotificacoesPage() {
       return data || [];
     },
   });
+
   const tiposDisponiveis = [...new Set(notificacoes.map((n) => n.tipo))];
+
   return (
     <>
       <PageTitle title="Notificações" description="Central de notificações" />
@@ -225,6 +238,7 @@ export default function NotificacoesPage() {
           <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
           <span className="text-xs text-muted-foreground font-body">Atualização em tempo real ativa</span>
         </div>
+
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
           {[
@@ -254,6 +268,7 @@ export default function NotificacoesPage() {
             </motion.div>
           ))}
         </div>
+
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList className="mb-4">
             <TabsTrigger value="notificacoes">
@@ -265,6 +280,7 @@ export default function NotificacoesPage() {
               Histórico de Alertas
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="notificacoes">
             {/* Filters */}
             <div className="flex flex-wrap gap-3 mb-4">
@@ -302,6 +318,7 @@ export default function NotificacoesPage() {
                 </SelectContent>
               </Select>
             </div>
+
             {isLoading ? (
               <div className="flex justify-center p-8">
                 <Spinner size="lg" />
@@ -386,6 +403,7 @@ export default function NotificacoesPage() {
               </div>
             )}
           </TabsContent>
+
           <TabsContent value="historico">
             <Card>
               <CardContent className="p-0">

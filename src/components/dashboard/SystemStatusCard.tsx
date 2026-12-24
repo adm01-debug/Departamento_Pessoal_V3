@@ -22,6 +22,7 @@ import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
 import { dashboardTooltips } from '@/constants/tooltips';
+
 /** Uma linha de indicador do card, com o ícone circular do padrão do dashboard. */
 function StatusRow({
   icon: Icon,
@@ -51,6 +52,7 @@ function StatusRow({
     warning: 'text-warning',
     destructive: 'text-destructive',
   } as const;
+
   return (
     <div className="flex flex-1 items-center justify-between gap-2 border-t border-border/30 py-1 first:border-t-0">
       <span className="flex min-w-0 items-center gap-2">
@@ -68,6 +70,7 @@ function StatusRow({
     </div>
   );
 }
+
 /**
  * "Status do Sistema": leitura de saúde em tempo real + as rotinas de
  * manutenção (antes no rodapé do Painel de Comando, que virou um card compacto
@@ -87,6 +90,7 @@ export function SystemStatusCard() {
   const empresaAtualId = useEmpresaStore((state) => state.empresaAtualId);
   const [runningAction, setRunningAction] = useState<string | null>(null);
   const navigate = useNavigate();
+
   const handleAction = async (id: string, fn: () => Promise<unknown>, successMsg: string) => {
     setRunningAction(id);
     try {
@@ -98,6 +102,7 @@ export function SystemStatusCard() {
       setRunningAction(null);
     }
   };
+
   const statusBadge =
     status === 'online'
       ? { label: 'Normal', tone: 'primary' as const }
@@ -109,6 +114,7 @@ export function SystemStatusCard() {
     warning: 'bg-warning/10 text-warning',
     destructive: 'bg-destructive/10 text-destructive',
   } as const;
+
   const acoes = [
     {
       id: 'alertas',
@@ -146,6 +152,7 @@ export function SystemStatusCard() {
       tooltip: dashboardTooltips.systemStatus.acoes.saude,
     },
   ];
+
   return (
     <Card className="flex h-full min-h-[110px] flex-col overflow-hidden border border-border/60 rounded-xl">
       <CardHeader className="p-3 pb-1.5 space-y-0">
@@ -161,8 +168,8 @@ export function SystemStatusCard() {
             <InfoTooltip content="Saúde da infraestrutura em tempo real: tempo de resposta do banco e da API, taxa de sucesso das chamadas e falhas recentes." />
           </CardTitle>
           {/* Sem `cn()`: combinado com a classe de cor (bg + text) na mesma
-chamada, o tailwind-merge derrubava `text-overline` (mesmo bug
-corrigido no valor de StatusRow). */}
+              chamada, o tailwind-merge derrubava `text-overline` (mesmo bug
+              corrigido no valor de StatusRow). */}
           <span
             className={`shrink-0 rounded-full px-2 py-0.5 text-overline font-medium normal-case tracking-normal ${statusBadgeStyles[statusBadge.tone]}`}
           >
@@ -170,11 +177,12 @@ corrigido no valor de StatusRow). */}
           </span>
         </div>
       </CardHeader>
+
       <CardContent className="flex min-h-0 flex-1 flex-col p-3 pt-0">
         {/* `flex flex-1 flex-col`: as 4 linhas dividem igualmente o espaço
-vertical disponível (cada `StatusRow` também ganhou `flex-1`),
-em vez de empilharem compactas no topo e sobrar um vão vazio
-antes da barra de ações. */}
+            vertical disponível (cada `StatusRow` também ganhou `flex-1`),
+            em vez de empilharem compactas no topo e sobrar um vão vazio
+            antes da barra de ações. */}
         <div className="flex min-h-0 flex-1 flex-col">
           <StatusRow
             icon={Database}
@@ -204,9 +212,10 @@ antes da barra de ações. */}
             tooltip={dashboardTooltips.systemStatus.falhasRecentes}
           />
         </div>
+
         {/* `mt-auto`: mantém a barra de ações colada no rodapé do card —
-redundante com o `flex-1` das 4 linhas acima (que já consomem
-toda a folga), mas serve de rede de segurança. */}
+            redundante com o `flex-1` das 4 linhas acima (que já consomem
+            toda a folga), mas serve de rede de segurança. */}
         <div className="mt-auto flex shrink-0 items-center gap-1 border-t border-border/30 pt-1.5">
           {acoes.map((a) => (
             <InfoTooltip key={a.id} content={a.tooltip}>

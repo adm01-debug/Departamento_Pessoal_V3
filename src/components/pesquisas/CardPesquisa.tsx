@@ -5,17 +5,17 @@
  * Uma única peça desenha as TRÊS variantes do status, porque elas compartilham
  * a mesma moldura e mudam apenas o miolo:
  *
- * ┌ topo ─────────────────────────────────────────────────────────────────┐
- * │ tag do tipo · tag de status ···································· (…) │
- * │ título (2 linhas) │
- * │ descrição (2 linhas, truncada) │
- * │ calendário + período ···· anônima/identificada │
- * ├ miolo ────────────────────────────────────────────────────────────────┤
- * │ ativa/encerrada → barra de adesão + "154 de 215 respostas" │
- * │ rascunho → bloco "Ainda sem respostas. Publique…" │
- * ├ rodapé ───────────────────────────────────────────────────────────────┤
- * │ "Atualizado em 10 de jul. de 2026" ······ ação principal + (…) │
- * └───────────────────────────────────────────────────────────────────────┘
+ *  ┌ topo ─────────────────────────────────────────────────────────────────┐
+ *  │ tag do tipo · tag de status ···································· (…) │
+ *  │ título (2 linhas)                                                     │
+ *  │ descrição (2 linhas, truncada)                                         │
+ *  │ calendário + período ···· anônima/identificada                        │
+ *  ├ miolo ────────────────────────────────────────────────────────────────┤
+ *  │ ativa/encerrada → barra de adesão + "154 de 215 respostas"            │
+ *  │ rascunho        → bloco "Ainda sem respostas. Publique…"              │
+ *  ├ rodapé ───────────────────────────────────────────────────────────────┤
+ *  │ "Atualizado em 10 de jul. de 2026" ······ ação principal + (…)        │
+ *  └───────────────────────────────────────────────────────────────────────┘
  *
  * `mt-auto` no miolo cola o rodapé na base: os cartões da MESMA linha (com
  * título de 1 ou 2 linhas) ficam com a barra e os botões alinhados, que é o
@@ -61,6 +61,7 @@ import {
   temaTipo,
   type PesquisaListada,
 } from './pesquisasComum';
+
 export interface CardPesquisaProps {
   pesquisa: PesquisaListada;
   /** Índice na cascata de entrada da grade. */
@@ -73,6 +74,7 @@ export interface CardPesquisaProps {
   onEncerrar: (pesquisa: PesquisaListada) => void;
   onExcluir: (pesquisa: PesquisaListada) => void;
 }
+
 /** Tag do TIPO (tingida no tom da categoria, com o ícone do próprio tipo). */
 function TagTipo({ tipo }: { tipo: string }) {
   const tema = temaTipo(tipo);
@@ -89,6 +91,7 @@ function TagTipo({ tipo }: { tipo: string }) {
     </span>
   );
 }
+
 /** Tag oval de STATUS — ponto sólido + rótulo, no tom do status. */
 function TagStatus({ status }: { status: string }) {
   const tema = temaStatus(status);
@@ -104,6 +107,7 @@ function TagStatus({ status }: { status: string }) {
     </span>
   );
 }
+
 /**
  * Menu "…" — as ações RÁPIDAS do cartão, todas já existentes no serviço:
  * `pesquisaService.atualizar` (publicar / encerrar) e `excluir`. Os itens
@@ -124,6 +128,7 @@ function MenuAcoes({
 }) {
   const rascunho = pesquisa.status === 'rascunho';
   const encerrada = pesquisa.status === 'encerrada';
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -175,10 +180,12 @@ function MenuAcoes({
     </DropdownMenu>
   );
 }
+
 /** Linha de metadados: período (calendário) + identificação (escudo/pessoa). */
 function Metadados({ pesquisa }: { pesquisa: PesquisaListada }) {
   const identificacao = pesquisa.anonima ? 'Anônima' : 'Identificada';
   const IconeIdentificacao = pesquisa.anonima ? ShieldCheck : UserRound;
+
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
       <span className="inline-flex min-w-0 items-center gap-1.5">
@@ -194,6 +201,7 @@ function Metadados({ pesquisa }: { pesquisa: PesquisaListada }) {
     </div>
   );
 }
+
 export function CardPesquisa({
   pesquisa,
   indice = 0,
@@ -207,6 +215,7 @@ export function CardPesquisa({
   const rascunho = pesquisa.status === 'rascunho';
   const encerrada = pesquisa.status === 'encerrada';
   const adesao = adesaoDe(pesquisa);
+
   // Ação principal do rodapé — muda com o status, como na referência:
   // ativa → "Acompanhar", encerrada → "Ver resultados", rascunho → "Continuar edição".
   const acaoPrincipal = rascunho
@@ -214,21 +223,22 @@ export function CardPesquisa({
     : encerrada
       ? { rotulo: 'Ver resultados', onClick: () => onResultados(pesquisa) }
       : { rotulo: 'Acompanhar', onClick: () => onResultados(pesquisa) };
+
   return (
     <motion.div
       {...entradaCard(indice)}
       className="flex h-full min-w-0 flex-col gap-2.5 rounded-[14px] border border-border/50 bg-gradient-to-b from-card to-card/60 p-4 transition-colors hover:border-border"
     >
       {/* TOPO: tipo · status AGRUPADOS à esquerda — a tag de status perdeu o
-`mx-auto` (que a jogava para o centro, abrindo um vão largo dos dois
-lados) e ganhou `ml-3` = 0,75rem = 15px nesta base de 125%
-(`html { font-size: 125% }` em `index.css`), então lê como "par" da tag
-de tipo sem ficar colada nela. O menu "…" continua no extremo direito,
-agora por `ml-auto`: o espaço livre é todo dele, não do status.
-O `flex` no apoio do status não é decoração: sem ele o `<span>` de
-linha herda o line-height do texto e a pílula fica ~3px abaixo da tag
-de tipo (medido no Chromium); como flex container, o apoio tem a
-altura exata da pílula e `items-center` centraliza as duas. */}
+          `mx-auto` (que a jogava para o centro, abrindo um vão largo dos dois
+          lados) e ganhou `ml-3` = 0,75rem = 15px nesta base de 125%
+          (`html { font-size: 125% }` em `index.css`), então lê como "par" da tag
+          de tipo sem ficar colada nela. O menu "…" continua no extremo direito,
+          agora por `ml-auto`: o espaço livre é todo dele, não do status.
+          O `flex` no apoio do status não é decoração: sem ele o `<span>` de
+          linha herda o line-height do texto e a pílula fica ~3px abaixo da tag
+          de tipo (medido no Chromium); como flex container, o apoio tem a
+          altura exata da pílula e `items-center` centraliza as duas. */}
       <div className="flex min-w-0 items-center">
         <TagTipo tipo={pesquisa.tipo} />
         <span className="ml-3 flex">
@@ -245,13 +255,17 @@ altura exata da pílula e `items-center` centraliza as duas. */}
           className="ml-auto"
         />
       </div>
+
       <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-foreground" title={pesquisa.titulo}>
         {pesquisa.titulo}
       </h3>
+
       {pesquisa.descricao && (
         <p className="line-clamp-2 text-[12px] leading-relaxed text-muted-foreground">{pesquisa.descricao}</p>
       )}
+
       <Metadados pesquisa={pesquisa} />
+
       {rascunho ? (
         // RASCUNHO: não há adesão para medir — o miolo é o aviso do próximo passo.
         <div className="mt-auto flex items-start gap-2 rounded-[10px] border border-warning/25 bg-warning/10 px-2.5 py-2">
@@ -270,27 +284,29 @@ altura exata da pílula e `items-center` centraliza as duas. */}
             <>
               <div className="flex items-center gap-2">
                 {/* Preenchimento em degradê LIMA → VERDE: `from-primary` (o lime
-do sistema) na ponta esquerda e `to-success` (verde de
-sucesso) na direita — o mesmo par das barras de progresso do
-card de Desenvolvimento (`DesenvolvimentoProfissionalCard`),
-em vez do antigo `to-primary-glow` (lime → lime), que lia
-como cor chapada.
-MÁSCARA: `rounded-full` no PRÓPRIO preenchimento faz a cabeça
-da barra seguir o raio do trilho; o `overflow-hidden` +
-`rounded-full` do Root (`ui/progress.tsx`) recortam o degradê
-dentro da pílula, então nada escapa das bordas arredondadas.
-O preenchimento é `w-full` e anda por `translateX(-N%)`: em 0%
-ele fica inteiro fora da área visível (trilha vazia), em 100%
-encosta nas duas bordas — e a rampa do degradê acompanha o
-TRILHO, não a fração preenchida (barra curta lê mais lime,
-barra cheia lê lime → verde inteiro).
-MOVIMENTO: quem escreve esse `translateX` é a `BarraAdesao`
-(`./BarraAdesao`), com a MESMA régua do card "Amplitude de
-Liderança" (`./barraAdesaoAnim` → 1,2 s · `easeOut` · atraso
-de 0,15 s + índice × 0,1 s): o preenchimento parte do zero no
-commit em que o cartão monta (a grade só existe com
-`isLoading === false`) e cresce até o percentual real, em vez
-de aparecer pronto. Cor, altura, trilho e textos intactos. */}
+                    do sistema) na ponta esquerda e `to-success` (verde de
+                    sucesso) na direita — o mesmo par das barras de progresso do
+                    card de Desenvolvimento (`DesenvolvimentoProfissionalCard`),
+                    em vez do antigo `to-primary-glow` (lime → lime), que lia
+                    como cor chapada.
+
+                    MÁSCARA: `rounded-full` no PRÓPRIO preenchimento faz a cabeça
+                    da barra seguir o raio do trilho; o `overflow-hidden` +
+                    `rounded-full` do Root (`ui/progress.tsx`) recortam o degradê
+                    dentro da pílula, então nada escapa das bordas arredondadas.
+                    O preenchimento é `w-full` e anda por `translateX(-N%)`: em 0%
+                    ele fica inteiro fora da área visível (trilha vazia), em 100%
+                    encosta nas duas bordas — e a rampa do degradê acompanha o
+                    TRILHO, não a fração preenchida (barra curta lê mais lime,
+                    barra cheia lê lime → verde inteiro).
+
+                    MOVIMENTO: quem escreve esse `translateX` é a `BarraAdesao`
+                    (`./BarraAdesao`), com a MESMA régua do card "Amplitude de
+                    Liderança" (`./barraAdesaoAnim` → 1,2 s · `easeOut` · atraso
+                    de 0,15 s + índice × 0,1 s): o preenchimento parte do zero no
+                    commit em que o cartão monta (a grade só existe com
+                    `isLoading === false`) e cresce até o percentual real, em vez
+                    de aparecer pronto. Cor, altura, trilho e textos intactos. */}
                 <BarraAdesao
                   value={adesao.percentual}
                   indice={indice}
@@ -311,6 +327,7 @@ de aparecer pronto. Cor, altura, trilho e textos intactos. */}
           )}
         </div>
       )}
+
       <div className="mt-1 flex min-w-0 items-center justify-between gap-2 border-t border-border/40 pt-2.5">
         <span className="truncate text-[10px] text-muted-foreground" title={formatarAtualizacao(pesquisa.updated_at)}>
           {formatarAtualizacao(pesquisa.updated_at)}

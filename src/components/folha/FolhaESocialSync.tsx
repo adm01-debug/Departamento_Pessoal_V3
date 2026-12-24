@@ -12,6 +12,7 @@ import { useQuery } from '@tanstack/react-query';
 import { listarEventosPorCompetencia } from '@/services/esocialService';
 import { useEmpresas } from '@/hooks';
 import { safeErrorMessage } from '@/utils/safeError';
+
 interface ESocialEventStatus {
   event: string;
   type: string;
@@ -20,19 +21,23 @@ interface ESocialEventStatus {
   processed: number;
   lastUpdate?: string;
 }
+
 export function FolhaESocialSync({ competencia }: { competencia: string }) {
   const { empresaAtual } = useEmpresas();
   const [isSyncing, setIsSyncing] = useState(false);
   const [showConciliation, setShowConciliation] = useState(false);
+
   const compFormatada = useMemo(() => {
     const [mes, ano] = competencia.split('/');
     return `${ano}-${mes}`;
   }, [competencia]);
+
   const { data: eventosRaw, refetch } = useQuery({
     queryKey: ['esocial-events-sync', compFormatada, empresaAtual?.id],
     queryFn: () => listarEventosPorCompetencia(empresaAtual!.id, compFormatada),
     enabled: !!empresaAtual?.id,
   });
+
   const events = useMemo((): ESocialEventStatus[] => {
     if (!eventosRaw)
       return [
@@ -40,15 +45,18 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
         { event: 'S-1210 - Pagamentos', type: 'S-1210', status: 'pending', total: 0, processed: 0 },
         { event: 'S-1299 - Fechamento', type: 'S-1299', status: 'pending', total: 1, processed: 0 },
       ];
+
     const s1200 = eventosRaw.filter((e) => e.tipo_evento === 'S-1200');
     const s1210 = eventosRaw.filter((e) => e.tipo_evento === 'S-1210');
     const s1299 = eventosRaw.filter((e) => e.tipo_evento === 'S-1299');
+
     const getStatus = (evs: { status?: string | null }[]) => {
       if (evs.length === 0) return 'pending';
       if (evs.some((e) => e.status === 'erro')) return 'error';
       if (evs.every((e) => e.status === 'enviado')) return 'accepted';
       return 'sent';
     };
+
     return [
       {
         event: 'S-1200 - Remuneração',
@@ -76,6 +84,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
       },
     ];
   }, [eventosRaw]);
+
   const handleSync = async () => {
     setIsSyncing(true);
     try {
@@ -89,10 +98,12 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
       setIsSyncing(false);
     }
   };
+
   const overallProgress =
     events.reduce((acc, ev) => acc + ev.total, 0) > 0
       ? (events.reduce((acc, ev) => acc + ev.processed, 0) / events.reduce((acc, ev) => acc + ev.total, 0)) * 100
       : 0;
+
   return (
     <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
       <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
@@ -121,6 +132,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
           </div>
           <Progress value={overallProgress} className="h-1.5" />
         </div>
+
         <div className="space-y-3">
           {events.map((ev, i) => (
             <motion.div
@@ -151,6 +163,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
             </motion.div>
           ))}
         </div>
+
         <div className="flex gap-2">
           <Button
             variant="outline"
@@ -169,6 +182,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
             Conciliar
           </Button>
         </div>
+
         <AnimatePresence>
           {showConciliation && (
             <motion.div
@@ -178,7 +192,7 @@ export function FolhaESocialSync({ competencia }: { competencia: string }) {
               className="overflow-hidden border-t border-border/20 pt-4"
             >
               {/* Os totalizadores S-5001/S-5003 devolvidos pelo eSocial ainda não são importados pelo sistema;
-sem eles não há base real para apontar divergências ou conciliação. */}
+                  sem eles não há base real para apontar divergências ou conciliação. */}
               <EmptyState
                 icon={FileX}
                 title="Conciliação indisponível"
@@ -192,6 +206,7 @@ sem eles não há base real para apontar divergências ou conciliação. */}
     </Card>
   );
 }
+
 const getStatusIcon = (status: ESocialEventStatus['status']) => {
   switch (status) {
     case 'accepted':
@@ -204,6 +219,7 @@ const getStatusIcon = (status: ESocialEventStatus['status']) => {
       return <Send className="h-4 w-4 text-muted-foreground" />;
   }
 };
+
 const getStatusBadge = (status: ESocialEventStatus['status']) => {
   switch (status) {
     case 'accepted':

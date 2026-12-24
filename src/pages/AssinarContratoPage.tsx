@@ -13,6 +13,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { loggerService } from '@/services/loggerService';
 import { useNoReferrer } from '@/hooks/useNoReferrer';
 import { formatarCpfDigitacao } from '@/lib/masks';
+
 interface ContratoInfo {
   contrato_id: string;
   status: string;
@@ -22,22 +23,26 @@ interface ContratoInfo {
   requer_cpf: boolean;
   expira_em: string;
 }
+
 export default function AssinarContratoPage() {
   const params = useParams<{ token: string }>();
   const [sp] = useSearchParams();
   const token = params.token || sp.get('token') || '';
   // O token vai no caminho da URL: não pode vazar no Referer nem ser indexado.
   useNoReferrer();
+
   const [loading, setLoading] = useState(true);
   const [info, setInfo] = useState<ContratoInfo | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [erroTipo, setErroTipo] = useState<'revogado' | 'expirado' | 'usado' | 'invalido' | 'generico' | null>(null);
+
   const [cpf, setCpf] = useState('');
   const [nome, setNome] = useState('');
   const [aceite, setAceite] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [assinado, setAssinado] = useState<{ hash: string; em: string } | null>(null);
+
   async function handlePreview() {
     if (!token) return;
     setPreviewLoading(true);
@@ -56,6 +61,7 @@ export default function AssinarContratoPage() {
       setPreviewLoading(false);
     }
   }
+
   useEffect(() => {
     let cancel = false;
     void (async () => {
@@ -89,10 +95,12 @@ export default function AssinarContratoPage() {
       cancel = true;
     };
   }, [token]);
+
   const canSubmit = useMemo(
     () => aceite && nome.trim().length >= 5 && cpf.replace(/\D/g, '').length === 11,
     [aceite, nome, cpf]
   );
+
   async function handleAssinar() {
     if (!canSubmit) return;
     setSubmitting(true);
@@ -124,6 +132,7 @@ export default function AssinarContratoPage() {
       setSubmitting(false);
     }
   }
+
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
@@ -141,6 +150,7 @@ export default function AssinarContratoPage() {
       </div>
     );
   }
+
   if (erro) {
     const cfg = {
       revogado: {
@@ -197,6 +207,7 @@ export default function AssinarContratoPage() {
       </div>
     );
   }
+
   if (assinado) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
@@ -293,7 +304,9 @@ export default function AssinarContratoPage() {
       </div>
     );
   }
+
   if (!info) return <></>;
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <Card className="w-full max-w-xl">
@@ -331,10 +344,12 @@ export default function AssinarContratoPage() {
               {new Date(info.expira_em).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}
             </p>
           </div>
+
           <Button type="button" variant="outline" className="w-full" disabled={previewLoading} onClick={handlePreview}>
             <FileText className="h-4 w-4 mr-2" />
             {previewLoading ? 'Gerando prévia…' : 'Ler contrato completo (PDF)'}
           </Button>
+
           <div>
             <Label htmlFor="nome">Nome completo</Label>
             <Input
@@ -345,6 +360,7 @@ export default function AssinarContratoPage() {
               placeholder="Como consta no documento"
             />
           </div>
+
           <div>
             <Label htmlFor="cpf">CPF</Label>
             <Input
@@ -357,6 +373,7 @@ export default function AssinarContratoPage() {
               maxLength={14}
             />
           </div>
+
           <label className="flex items-start gap-2 text-sm cursor-pointer">
             <input type="checkbox" className="mt-1" checked={aceite} onChange={(e) => setAceite(e.target.checked)} />
             <span>
@@ -364,6 +381,7 @@ export default function AssinarContratoPage() {
               tem validade jurídica e que meu IP e navegador serão registrados para fins de auditoria.
             </span>
           </label>
+
           <Button className="w-full" disabled={!canSubmit || submitting} onClick={handleAssinar}>
             <ShieldCheck className="h-4 w-4 mr-2" />
             {submitting ? 'Assinando…' : 'Assinar contrato'}

@@ -616,11 +616,21 @@ export function ResultadoRescisao({
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Button type="button" variant="outline" onClick={onSalvar} disabled={saving} size="sm">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onSalvar}
+            disabled={saving}
+            className="h-9 rounded-xl font-display text-sm"
+          >
             {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
             Salvar simulação
           </Button>
-          <Button type="button" onClick={onGerarPDF} size="sm">
+          <Button
+            type="button"
+            onClick={onGerarPDF}
+            className="h-9 rounded-xl bg-primary font-display text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:bg-primary/90"
+          >
             <Download className="mr-2 h-4 w-4" />
             Gerar TRCT (PDF)
           </Button>

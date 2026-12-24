@@ -48,6 +48,7 @@ import {
   useEnsaioDr,
   type PassoRunbook,
 } from '@/hooks/useBackupRunbook';
+
 /** Minutos → texto curto em PT-BR ("sem objetivo", "45min", "4h"). */
 function formatarMinutos(minutos: number | null): string {
   if (minutos === null || minutos <= 0) return 'não definido';
@@ -56,10 +57,12 @@ function formatarMinutos(minutos: number | null): string {
   const resto = minutos % 60;
   return resto === 0 ? `${horas}h` : `${horas}h ${resto}min`;
 }
+
 function formatarDataHora(iso: string): string {
   const data = new Date(iso);
   return Number.isNaN(data.getTime()) ? iso : data.toLocaleString('pt-BR');
 }
+
 function CartaoAmbiente({
   ambiente,
   selecionado,
@@ -97,8 +100,10 @@ function CartaoAmbiente({
           <span>RPO {formatarMinutos(ambiente.rpo_minutes)}</span>
           {ambiente.supabase_ref && <span className="font-mono text-xs">{ambiente.supabase_ref}</span>}
         </p>
+
         {ambiente.description && <p className="font-body text-muted-foreground">{ambiente.description}</p>}
         {ambiente.notes && <p className="font-body text-xs text-muted-foreground">{ambiente.notes}</p>}
+
         {ambiente.rpo.estourou ? (
           <p
             role="alert"
@@ -127,6 +132,7 @@ function CartaoAmbiente({
         ) : (
           <p className="text-xs text-muted-foreground">Ambiente sem objetivo de RPO declarado.</p>
         )}
+
         {ensaioAtivo && (
           <Button
             type="button"
@@ -142,6 +148,7 @@ function CartaoAmbiente({
     </Card>
   );
 }
+
 export default function AmbientesDrPage() {
   const { user, isAdmin } = useAuth();
   const { empresaAtual } = useEmpresas();
@@ -149,6 +156,7 @@ export default function AmbientesDrPage() {
   const runbookQuery = useBackupRunbook();
   const ensaio = useEnsaioDr(empresaAtual?.id, { nome: user?.name, email: user?.email });
   const editarPasso = useEditarPassoRunbook(isAdmin);
+
   const [ensaioAtivo, setEnsaioAtivo] = useState(false);
   const [ambienteId, setAmbienteId] = useState<string | null>(null);
   const [passoEmConfirmacao, setPassoEmConfirmacao] = useState<{ passo: PassoRunbook; faseLiberada: boolean } | null>(
@@ -159,6 +167,7 @@ export default function AmbientesDrPage() {
   const [edicaoTitulo, setEdicaoTitulo] = useState('');
   const [edicaoComando, setEdicaoComando] = useState('');
   const [edicaoNotas, setEdicaoNotas] = useState('');
+
   const { grupos } = runbookQuery;
   const { concluidos, marcacoes } = ensaio;
   const liberadas = useMemo(() => fasesLiberadas(grupos, concluidos), [grupos, concluidos]);
@@ -166,6 +175,7 @@ export default function AmbientesDrPage() {
     () => ambientesQuery.ambientes.find((a) => a.id === ambienteId) ?? null,
     [ambientesQuery.ambientes, ambienteId]
   );
+
   const registrarPasso = async (passo: PassoRunbook, faseLiberada: boolean, confirmacao?: string) => {
     if (!ambienteSelecionado) {
       toast.error('Escolha o ambiente do ensaio antes de marcar um passo.');
@@ -185,12 +195,14 @@ export default function AmbientesDrPage() {
       toast.error(safeErrorMessage(err, 'Não foi possível registrar o passo.'));
     }
   };
+
   const abrirEdicao = (passo: PassoRunbook) => {
     setPassoEmEdicao(passo);
     setEdicaoTitulo(passo.step_title);
     setEdicaoComando(passo.step_command ?? '');
     setEdicaoNotas(passo.step_notes ?? '');
   };
+
   const salvarEdicao = async () => {
     if (!passoEmEdicao) return;
     try {
@@ -206,15 +218,18 @@ export default function AmbientesDrPage() {
       toast.error(safeErrorMessage(err, 'Não foi possível salvar o passo.'));
     }
   };
+
   const confirmacaoProducaoBloqueada =
     !!passoEmConfirmacao && !!ambienteSelecionado && ambienteSelecionado.is_production && !isAdmin;
   const confirmacaoValida =
     !!ambienteSelecionado && textoConfirmacao.trim() === ambienteSelecionado.env_name && !confirmacaoProducaoBloqueada;
+
   const renderPasso = (passo: PassoRunbook, faseLiberada: boolean) => {
     const marcacao = marcacoes.get(passo.id);
     const obrigatorio = passoObrigatorio(passo);
     const concluido = concluidos.has(passo.id);
     const bloqueioProducao = passo.is_destructive && !!ambienteSelecionado?.is_production && !isAdmin;
+
     return (
       <Collapsible key={passo.id} data-testid={`passo-${passo.step_number}`}>
         <div
@@ -243,6 +258,7 @@ export default function AmbientesDrPage() {
               )}
             </div>
           </div>
+
           <CollapsibleContent className="mt-3 space-y-3">
             {passo.is_destructive && (
               <p className="rounded-lg border border-destructive/50 bg-destructive/10 p-2 text-xs font-medium text-destructive">
@@ -250,6 +266,7 @@ export default function AmbientesDrPage() {
                 nenhum comando é executado por ela.
               </p>
             )}
+
             <div>
               <p className="font-body text-xs font-semibold uppercase text-muted-foreground">Comando</p>
               {passo.step_command ? (
@@ -260,6 +277,7 @@ export default function AmbientesDrPage() {
                 <p className="mt-1 text-xs text-muted-foreground">Passo sem comando: execução manual.</p>
               )}
             </div>
+
             <div>
               <p className="font-body text-xs font-semibold uppercase text-muted-foreground">
                 Resultado esperado e observações
@@ -268,6 +286,7 @@ export default function AmbientesDrPage() {
                 {passo.step_notes ?? 'Sem observações registradas no runbook.'}
               </p>
             </div>
+
             <div>
               <p className="font-body text-xs font-semibold uppercase text-muted-foreground">Dono do registro</p>
               {marcacao ? (
@@ -280,6 +299,7 @@ export default function AmbientesDrPage() {
                 <p className="mt-1 font-body text-xs text-muted-foreground">Ninguém marcou este passo ainda.</p>
               )}
             </div>
+
             <div className="flex flex-wrap items-center gap-2">
               {ensaioAtivo && !concluido && (
                 <Button
@@ -328,6 +348,7 @@ export default function AmbientesDrPage() {
       </Collapsible>
     );
   };
+
   return (
     <>
       <PageTitle title="Ambientes e DR" description="Ambientes, RTO/RPO e runbook de backup e recuperação" />
@@ -362,6 +383,7 @@ export default function AmbientesDrPage() {
             </p>
           </CardContent>
         </Card>
+
         <section className="mb-8">
           <h2 className="mb-3 font-display text-lg font-semibold">Ambientes</h2>
           {ambientesQuery.isLoading ? (
@@ -395,6 +417,7 @@ export default function AmbientesDrPage() {
             </div>
           )}
         </section>
+
         <section>
           <h2 className="mb-3 font-display text-lg font-semibold">Runbook de backup e recuperação</h2>
           {runbookQuery.isLoading ? (
@@ -444,6 +467,7 @@ export default function AmbientesDrPage() {
           )}
         </section>
       </PageLayout>
+
       <AlertDialog
         open={!!passoEmConfirmacao}
         onOpenChange={(aberto) => {
@@ -462,6 +486,7 @@ export default function AmbientesDrPage() {
                 : ''}
             </AlertDialogDescription>
           </AlertDialogHeader>
+
           {confirmacaoProducaoBloqueada ? (
             <p role="alert" className="text-sm font-medium text-destructive">
               Ambiente de produção: apenas administradores podem marcar passos destrutivos.
@@ -480,6 +505,7 @@ export default function AmbientesDrPage() {
               />
             </div>
           )}
+
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <Button
@@ -496,6 +522,7 @@ export default function AmbientesDrPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
       <Dialog
         open={!!passoEmEdicao}
         onOpenChange={(aberto) => {

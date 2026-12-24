@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { AlertTriangle, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { entradaCard } from './entradaCards';
 import { descricaoProblema, type MetaDerivada } from './metasComum';
+
 /**
  * ============================================================================
  * BANNER "FOCO AGORA" — Metas & OKRs.
@@ -21,6 +22,7 @@ import { descricaoProblema, type MetaDerivada } from './metasComum';
  * de alerta está sempre justificada pelo dado — não há estado decorativo.
  * ============================================================================
  */
+
 interface MetasCriticasBannerProps {
   /** Metas críticas já ordenadas (mais crítica primeiro). */
   criticas: MetaDerivada[];
@@ -29,17 +31,21 @@ interface MetasCriticasBannerProps {
   /** Aplica o filtro rápido da situação mais grave — ação real da aba. */
   onVerCriticas?: () => void;
 }
+
 export function MetasCriticasBanner({ criticas, indice = 0, onVerCriticas }: MetasCriticasBannerProps) {
   if (criticas.length === 0) return null;
+
   const atrasadas = criticas.filter((c) => c.situacao === 'atrasada').length;
   const risco = criticas.length - atrasadas;
   const prioritária = criticas[0];
+
   const resumo = [
     atrasadas > 0 && `${atrasadas} ${atrasadas === 1 ? 'atrasada' : 'atrasadas'}`,
     risco > 0 && `${risco} em risco`,
   ]
     .filter(Boolean)
-    .join(' • ');
+    .join('  •  ');
+
   return (
     <motion.div
       {...entradaCard(indice)}
@@ -58,7 +64,9 @@ export function MetasCriticasBanner({ criticas, indice = 0, onVerCriticas }: Met
           <p className="truncate text-[11px] leading-tight text-muted-foreground">{resumo}</p>
         </div>
       </div>
+
       <span className="hidden h-10 w-px shrink-0 bg-destructive-vivid/25 lg:block" />
+
       {/* Centro — meta prioritária */}
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-destructive-vivid/15 text-destructive-vivid">
@@ -69,6 +77,7 @@ export function MetasCriticasBanner({ criticas, indice = 0, onVerCriticas }: Met
           <p className="truncate text-[11px] leading-tight text-muted-foreground">{descricaoProblema(prioritária)}</p>
         </div>
       </div>
+
       {/* Direita — ação */}
       <Button
         variant="outline"

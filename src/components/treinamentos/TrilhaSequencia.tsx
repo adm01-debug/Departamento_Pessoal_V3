@@ -5,6 +5,7 @@ import { cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { cn } from '@/lib/utils';
 import { estiloCategoriaTreinamento } from './TreinamentoBadges';
 import { metaEtapa, ordenarVinculos, type TrilhaCursoVinculo } from './trilhasDerivacoes';
+
 /**
  * Sequência de aprendizagem da trilha — timeline vertical numerada.
  *
@@ -48,6 +49,7 @@ export function TrilhaSequencia({
       </motion.div>
     );
   }
+
   if (vinculos.length === 0) {
     return (
       <motion.div
@@ -61,7 +63,9 @@ export function TrilhaSequencia({
       </motion.div>
     );
   }
+
   const ordenados = ordenarVinculos(vinculos);
+
   return (
     <ol className={cn('mt-3 min-w-0', className)} aria-label="Jornada de aprendizagem">
       {ordenados.map((vinculo, index) => {
@@ -70,6 +74,7 @@ export function TrilhaSequencia({
         const categoria = categoriaPorCurso?.get(vinculo.curso_id) ?? null;
         const estilo = estiloCategoriaTreinamento(categoria);
         const Icone = estilo.icone;
+
         return (
           <motion.li
             key={vinculo.id}
@@ -85,6 +90,7 @@ export function TrilhaSequencia({
               </span>
               {!ultimo && <span aria-hidden data-conector className="mt-1 w-px flex-1 bg-border/60" />}
             </div>
+
             <div
               className={cn(
                 'min-w-0 rounded-xl border border-border/50 bg-muted/20 px-3.5 py-3',
@@ -98,10 +104,12 @@ export function TrilhaSequencia({
                 >
                   <Icone className="h-4 w-4" />
                 </span>
+
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-foreground">{nome}</p>
                   <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{metaEtapa(vinculo)}</p>
                 </div>
+
                 {onRemover && (
                   <Button
                     variant="ghost"
@@ -109,7 +117,7 @@ export function TrilhaSequencia({
                     aria-label={`Desvincular ${nome} da trilha`}
                     title={`Desvincular ${nome} da trilha`}
                     onClick={() => onRemover(vinculo.id)}
-                    className="mt-0.5 w-7 shrink-0 rounded-md text-muted-foreground/60 opacity-100 transition-[opacity,color,background-color] hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-focus-within:opacity-100 sm:text-muted-foreground/70 sm:opacity-0 sm:group-hover:opacity-100"
+                    className="mt-0.5  w-7 shrink-0 rounded-md text-muted-foreground/60 opacity-100 transition-[opacity,color,background-color] hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-focus-within:opacity-100 sm:text-muted-foreground/70 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>

@@ -25,27 +25,33 @@ import {
   type FuncionarioRelogio,
   type VinculoMetodo,
 } from '@/services/relogio/vinculosService';
+
 type Filtro = 'pendentes' | 'vinculados' | 'todos';
+
 const FILTROS: { valor: Filtro; rotulo: string }[] = [
   { valor: 'pendentes', rotulo: 'Pendentes' },
   { valor: 'vinculados', rotulo: 'Vinculados' },
   { valor: 'todos', rotulo: 'Todos' },
 ];
+
 const ROTULO_METODO: Record<VinculoMetodo, string> = {
   cpf: 'CPF',
   pis: 'PIS',
   matricula: 'Matrícula',
   manual: 'Manual',
 };
+
 function mensagemErro(err: unknown): string {
   return err instanceof Error ? err.message : 'Erro inesperado';
 }
+
 interface SeletorColaboradorProps {
   colaboradores: ColaboradorOpcao[];
   carregando: boolean;
   desabilitado: boolean;
   onEscolher: (colaboradorId: string) => void;
 }
+
 function SeletorColaborador({ colaboradores, carregando, desabilitado, onEscolher }: SeletorColaboradorProps) {
   const [aberto, setAberto] = useState(false);
   return (
@@ -86,11 +92,13 @@ function SeletorColaborador({ colaboradores, carregando, desabilitado, onEscolhe
     </Popover>
   );
 }
+
 export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
   const queryClient = useQueryClient();
   const [filtro, setFiltro] = useState<Filtro>('pendentes');
   const [desfazendo, setDesfazendo] = useState<FuncionarioRelogio | null>(null);
   const chaveFuncionarios = ['relogio', 'vinculos', empresaId] as const;
+
   const funcionariosQuery = useQuery({
     queryKey: chaveFuncionarios,
     queryFn: () => vinculosRelogioService.listarFuncionarios(empresaId),
@@ -101,6 +109,7 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
     queryFn: () => vinculosRelogioService.listarColaboradoresElegiveis(empresaId),
     enabled: Boolean(empresaId),
   });
+
   const aoConcluir = (mensagem: string) => {
     toast.success(mensagem);
     // HK-17: vincular/desvincular afeta tambem a lista de elegiveis; invalidar
@@ -121,12 +130,14 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
     },
     onError: (err) => toast.error(`Não foi possível desfazer: ${mensagemErro(err)}`),
   });
+
   const funcionarios = useMemo(() => funcionariosQuery.data ?? [], [funcionariosQuery.data]);
   const pendentes = funcionarios.filter((f) => !f.colaboradorId).length;
   const visiveis = funcionarios.filter((f: FuncionarioRelogio) =>
     filtro === 'todos' ? true : filtro === 'pendentes' ? !f.colaboradorId : Boolean(f.colaboradorId)
   );
   const ocupado = vincular.isPending || desvincular.isPending;
+
   if (funcionariosQuery.isLoading) {
     return (
       <div className="flex items-center gap-2 p-6 text-sm text-muted-foreground" role="status">
@@ -134,6 +145,7 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
       </div>
     );
   }
+
   if (funcionariosQuery.isError) {
     return (
       <div className="space-y-2 p-6 text-sm" role="alert">
@@ -146,6 +158,7 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
       </div>
     );
   }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -166,11 +179,13 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
           {pendentes} {pendentes === 1 ? 'pendente' : 'pendentes'}
         </Badge>
       </div>
+
       {colaboradoresQuery.isError && (
         <p className="text-sm text-destructive" role="alert">
           Não foi possível carregar os colaboradores para vínculo: {mensagemErro(colaboradoresQuery.error)}
         </p>
       )}
+
       {visiveis.length === 0 ? (
         <p className="p-6 text-center text-sm text-muted-foreground">
           {funcionarios.length === 0

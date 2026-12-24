@@ -10,19 +10,19 @@
  *
  * UM ÚNICO container (Card) com quatro faixas integradas:
  *
- * ┌───────────────────────────────────────────────────────────────┐
- * │ (ícone) Histórico de solicitações 20 registros │
- * │ Consulte todas as solicitações e seus status. │
- * ├───────────────────────────────────────────────────────────────┤
- * │ [ busca ] [departamento] [status] [ordenar por] [limpar] │
- * │ …quebra para outra linha quando o texto do filtro não cabe │
- * ├───────────────────────────────────────────────────────────────┤
- * │ COLABORADOR · DATA · REALIZAÇÃO · HORAS · MOTIVO · STATUS · AÇÕES │
- * ├───────────────────────────────────────────────────────────────┤
- * │ (linhas densas: avatar 26 px, texto compacto, ações à direita) │
- * ├───────────────────────────────────────────────────────────────┤
- * │ Mostrando X–Y de Z Linhas por página ‹ 1 › │
- * └───────────────────────────────────────────────────────────────┘
+ *   ┌───────────────────────────────────────────────────────────────┐
+ *   │ (ícone) Histórico de solicitações                20 registros  │
+ *   │         Consulte todas as solicitações e seus status.          │
+ *   ├───────────────────────────────────────────────────────────────┤
+ *   │ [ busca ] [departamento] [status] [ordenar por] [limpar]        │
+ *   │   …quebra para outra linha quando o texto do filtro não cabe      │
+ *   ├───────────────────────────────────────────────────────────────┤
+ *   │ COLABORADOR · DATA · REALIZAÇÃO · HORAS · MOTIVO · STATUS · AÇÕES │
+ *   ├───────────────────────────────────────────────────────────────┤
+ *   │ (linhas densas: avatar 26 px, texto compacto, ações à direita) │
+ *   ├───────────────────────────────────────────────────────────────┤
+ *   │ Mostrando X–Y de Z            Linhas por página ‹ 1 ›          │
+ *   └───────────────────────────────────────────────────────────────┘
  *
  * O CONTADOR DO CABEÇALHO (`20 registros`) substituiu o antigo botão "Ver todas
  * as solicitações": o conjunto completo agora está AQUI, então um botão que
@@ -31,61 +31,61 @@
  * paginação) e, com filtro ativo, mostra `4 de 20 registros`.
  *
  * IDENTIDADE (padrão do sistema):
- * - Os filtros seguem a régua dos demais controles (47,5 px de altura
- * renderizados) e uma superfície levemente destacada do cartão. A LARGURA
- * vem do conteúdo: cada select mostra o valor selecionado INTEIRO (piso por
- * filtro em `MEDIDA_FILTRO_*`), a busca absorve o espaço que sobra e a
- * barra quebra em outra linha quando não cabe tudo — nada de reticências
- * enquanto houver espaço.
- * - O STATUS é um VEREDITO: pill translúcido (fundo com alfa + borda sutil +
- * texto vibrante) via `seloStatus` — verde em “Aprovada”, vermelho em
- * “Rejeitada”, âmbar de atenção em “Pendente”. A cor nunca é sólida.
- * - AÇÕES é SEMPRE o mesmo par de ícones [ 👁 ] [ 🗑 ] (ver `AcoesDaLinha`),
- * em qualquer status: nenhuma linha ganha um terceiro controle. A decisão
- * (aprovar/rejeitar) mora nos controles do fluxo — cartões da fila de
- * pendentes e diálogo "Ver detalhes", que o olho abre — e a exclusão aqui
- * mantém a MESMA confirmação de antes.
- * - A LINHA responde ao mouse com UM único efeito: o FUNDO fica um tom mais
- * ESCURO que o cartão (`CLASSE_LINHA`, 200 ms). Texto, selos de status,
- * ícones e opacidade continuam intactos; nada de borda, sombra, deslocamento
- * ou mudança de altura. O efeito mora no `<tr>`, então cobre a largura
- * inteira — inclusive os vãos entre as colunas — e não é reaplicado célula a
- * célula.
+ *  - Os filtros seguem a régua dos demais controles (47,5 px de altura
+ *    renderizados) e uma superfície levemente destacada do cartão. A LARGURA
+ *    vem do conteúdo: cada select mostra o valor selecionado INTEIRO (piso por
+ *    filtro em `MEDIDA_FILTRO_*`), a busca absorve o espaço que sobra e a
+ *    barra quebra em outra linha quando não cabe tudo — nada de reticências
+ *    enquanto houver espaço.
+ *  - O STATUS é um VEREDITO: pill translúcido (fundo com alfa + borda sutil +
+ *    texto vibrante) via `seloStatus` — verde em “Aprovada”, vermelho em
+ *    “Rejeitada”, âmbar de atenção em “Pendente”. A cor nunca é sólida.
+ *  - AÇÕES é SEMPRE o mesmo par de ícones [ 👁 ] [ 🗑 ] (ver `AcoesDaLinha`),
+ *    em qualquer status: nenhuma linha ganha um terceiro controle. A decisão
+ *    (aprovar/rejeitar) mora nos controles do fluxo — cartões da fila de
+ *    pendentes e diálogo "Ver detalhes", que o olho abre — e a exclusão aqui
+ *    mantém a MESMA confirmação de antes.
+ *  - A LINHA responde ao mouse com UM único efeito: o FUNDO fica um tom mais
+ *    ESCURO que o cartão (`CLASSE_LINHA`, 200 ms). Texto, selos de status,
+ *    ícones e opacidade continuam intactos; nada de borda, sombra, deslocamento
+ *    ou mudança de altura. O efeito mora no `<tr>`, então cobre a largura
+ *    inteira — inclusive os vãos entre as colunas — e não é reaplicado célula a
+ *    célula.
  *
  * ENTRADA — duas camadas, nenhum número de movimento neste arquivo:
- * - O CARD entra pela BANDA DE CONTEÚDO da fila única (`ui/entradaGlobal.ts` →
- * `entradaConteudoGlobal`, o lado do zíper que preenche os vãos dos KPI
- * Cards): 14 px de subida, 520 ms, `ease-out`, no slot que a página reserva
- * DEPOIS dos cartões de aprovação.
- * - AS LINHAS entram em CASCATA com a MESMA revelação da tabela de Candidatos
- * de Recrutamento & Seleção: `ui/cascade-table` (`CascadeTableBody` +
- * `CascadeTableRow`) sobre os variants de `ui/table-row-reveal`
- * (`linhaTabelaVariants` — 10 px de subida, `scaleX` 0.94 → 1 nascendo do
- * centro, 800 ms, `ease [0.22, 1, 0.36, 1]`), com a MESMA onda de entrada:
- * 0,52 s de espera + 40 ms por linha. Os valores são os compartilhados, não
- * uma cópia: mexer em `table-row-reveal.ts` move Candidatos e Histórico
- * juntos.
- * - QUANDO a cascata toca: na apresentação da tabela e quando a LISTA troca de
- * identidade — página, ordenação, status, departamento ou linhas por página
- * (`chaveCascata`, a mesma régua do `chaveCascata` de `CandidatosPainel`).
- * A BUSCA fica FORA da chave de propósito: digitar não reinicia a sequência a
- * cada tecla (na referência é igual). Hover, abrir detalhe, excluir e
- * atualização de dados não mexem na chave, então não reanimam nada.
- * - `prefers-reduced-motion`: as linhas nascem prontas e sem cascata
- * (`linhaTabelaVariantsReduzido`), exatamente como em Candidatos.
- * - `data-entrada="cascata"` desliga o `.animate-squash` do `Card`.
+ *  - O CARD entra pela BANDA DE CONTEÚDO da fila única (`ui/entradaGlobal.ts` →
+ *    `entradaConteudoGlobal`, o lado do zíper que preenche os vãos dos KPI
+ *    Cards): 14 px de subida, 520 ms, `ease-out`, no slot que a página reserva
+ *    DEPOIS dos cartões de aprovação.
+ *  - AS LINHAS entram em CASCATA com a MESMA revelação da tabela de Candidatos
+ *    de Recrutamento & Seleção: `ui/cascade-table` (`CascadeTableBody` +
+ *    `CascadeTableRow`) sobre os variants de `ui/table-row-reveal`
+ *    (`linhaTabelaVariants` — 10 px de subida, `scaleX` 0.94 → 1 nascendo do
+ *    centro, 800 ms, `ease [0.22, 1, 0.36, 1]`), com a MESMA onda de entrada:
+ *    0,52 s de espera + 40 ms por linha. Os valores são os compartilhados, não
+ *    uma cópia: mexer em `table-row-reveal.ts` move Candidatos e Histórico
+ *    juntos.
+ *  - QUANDO a cascata toca: na apresentação da tabela e quando a LISTA troca de
+ *    identidade — página, ordenação, status, departamento ou linhas por página
+ *    (`chaveCascata`, a mesma régua do `chaveCascata` de `CandidatosPainel`).
+ *    A BUSCA fica FORA da chave de propósito: digitar não reinicia a sequência a
+ *    cada tecla (na referência é igual). Hover, abrir detalhe, excluir e
+ *    atualização de dados não mexem na chave, então não reanimam nada.
+ *  - `prefers-reduced-motion`: as linhas nascem prontas e sem cascata
+ *    (`linhaTabelaVariantsReduzido`), exatamente como em Candidatos.
+ *  - `data-entrada="cascata"` desliga o `.animate-squash` do `Card`.
  *
  * Divisão de responsabilidades (a mesma dos outros módulos do sistema):
- * - A PÁGINA é dona do período e das ações (aprovar/rejeitar/excluir/detalhe);
- * ela entrega as solicitações já recortadas por período.
- * - ESTE COMPONENTE é dono do ESTADO dos filtros da lista (busca,
- * departamento, status, ordenação, página) — nada disso vai ao servidor: é
- * refino local sobre o conjunto já carregado. A LÓGICA mora em
- * `horasExtrasComum` (`filtrarSolicitacoes`, `temFiltroAtivo`,
- * `classeBotaoLimpar`).
- * - O SERVIÇO (`horaExtraService`) continua dono do CRUD. Nenhuma escrita
- * nasce aqui: aprovar/rejeitar/excluir na tabela chama os handlers da
- * página, e KPIs, cartões e tabela se atualizam juntos.
+ *  - A PÁGINA é dona do período e das ações (aprovar/rejeitar/excluir/detalhe);
+ *    ela entrega as solicitações já recortadas por período.
+ *  - ESTE COMPONENTE é dono do ESTADO dos filtros da lista (busca,
+ *    departamento, status, ordenação, página) — nada disso vai ao servidor: é
+ *    refino local sobre o conjunto já carregado. A LÓGICA mora em
+ *    `horasExtrasComum` (`filtrarSolicitacoes`, `temFiltroAtivo`,
+ *    `classeBotaoLimpar`).
+ *  - O SERVIÇO (`horaExtraService`) continua dono do CRUD. Nenhuma escrita
+ *    nasce aqui: aprovar/rejeitar/excluir na tabela chama os handlers da
+ *    página, e KPIs, cartões e tabela se atualizam juntos.
  *
  * O filtro de status abre em "Aprovadas e rejeitadas" (as pendentes já estão na
  * fila de aprovação acima) e oferece "Todas as solicitações" para o conjunto
@@ -137,8 +137,10 @@ import {
 } from './horasExtrasComum';
 import { AcoesDaLinha } from './AcoesDaLinha';
 import { ConteudoFiltro } from './FiltroSelectConteudo';
+
 /** Tamanho de página inicial — o mesmo do seletor do `AppPagination`. */
 const POR_PAGINA_PADRAO = 10;
+
 export interface HistoricoSolicitacoesProps {
   /** Solicitações já recortadas pelo período da página. */
   solicitacoes: readonly SolicitacaoHoraExtra[];
@@ -150,14 +152,18 @@ export interface HistoricoSolicitacoesProps {
   /** Posição da seção na BANDA DE CONTEÚDO da fila única (depois dos cartões). */
   index?: number;
 }
+
 const OPCOES_POR_PAGINA = [10, 25, 50] as const;
+
 /**
  * Cabeçalho da tabela — 32 px de classe (40 px renderizados), rótulo discreto
  * mas legível (10 px → 12,5 px). `px-[10px]` alinha com as células.
  */
 const CLASSE_CABECALHO = 'h-[32px] px-[10px] text-[10px] font-semibold uppercase tracking-wide text-muted-foreground';
+
 /** Célula padrão: `py-[10px]` → linha de ~59 px renderizados com o conteúdo. */
 const CLASSE_CELULA = 'px-[10px] py-[10px]';
+
 /**
  * COLUNA AÇÕES — largura ESTÁVEL, a mesma nas sete linhas e em qualquer status.
  *
@@ -170,6 +176,7 @@ const CLASSE_CELULA = 'px-[10px] py-[10px]';
  * direita, e não é empurrado pelos textos das colunas vizinhas.
  */
 const CLASSE_COLUNA_ACOES = 'w-[1%] whitespace-nowrap';
+
 /**
  * HOVER DA LINHA — a régua do efeito vive em `ui/linha-tabela-hover.ts`
  * (`CLASSE_LINHA_HOVER`), a fonte única compartilhada com Recrutamento &
@@ -179,6 +186,7 @@ const CLASSE_COLUNA_ACOES = 'w-[1%] whitespace-nowrap';
  * `CLASSE_LINHA`, usado no `<tr>` da tabela.
  */
 const CLASSE_LINHA = CLASSE_LINHA_HOVER;
+
 export function HistoricoSolicitacoes({
   solicitacoes,
   isLoading,
@@ -203,14 +211,17 @@ export function HistoricoSolicitacoes({
   const [filtros, setFiltros] = useState<FiltrosHistorico>(FILTROS_PADRAO);
   const [pagina, setPagina] = useState(1);
   const [porPagina, setPorPagina] = useState<number>(POR_PAGINA_PADRAO);
+
   const departamentos = useMemo(() => departamentosDisponiveis(solicitacoes), [solicitacoes]);
   const filtradas = useMemo(() => filtrarSolicitacoes(solicitacoes, filtros), [solicitacoes, filtros]);
+
   const totalFiltrado = filtradas.length;
   const totalPaginas = Math.max(1, Math.ceil(totalFiltrado / Math.max(1, porPagina)));
   // Nunca exibe página inexistente (ex.: filtrar estando na página 3).
   const paginaAtual = Math.min(pagina, totalPaginas);
   const inicio = (paginaAtual - 1) * porPagina;
   const visiveis = filtradas.slice(inicio, inicio + porPagina);
+
   /**
    * ACESSIBILIDADE — com movimento reduzido, as linhas nascem visíveis e sem
    * cascata: é o mesmo opt-in da referência (`TabelaCandidatos`), e as duas
@@ -218,6 +229,7 @@ export function HistoricoSolicitacoes({
    */
   const movimentoReduzido = useMovimentoReduzido();
   const variantesLinha = movimentoReduzido ? linhaTabelaVariantsReduzido : linhaTabelaVariants;
+
   /**
    * IDENTIDADE DA LISTA — a MESMA régua do `chaveCascata` de `CandidatosPainel`:
    * página, ordenação, status, departamento e linhas por página. Quando a chave
@@ -228,29 +240,35 @@ export function HistoricoSolicitacoes({
    * abrir detalhe, excluir e a chegada de dados novos também não mexem aqui.
    */
   const chaveCascata = `${paginaAtual}|${filtros.ordem}|${filtros.status}|${filtros.departamento}|${porPagina}`;
+
   /**
    * "Limpar" NÃO tem estado próprio: o destaque sai de `classeBotaoLimpar`,
    * que lê os filtros reais (`temFiltroAtivo` — ordenação não conta).
    */
   const filtroAtivo = temFiltroAtivo(filtros);
+
   /** Toda mudança de filtro volta para a primeira página. */
   const aplicar = (parcial: Partial<FiltrosHistorico>) => {
     setFiltros((atual) => ({ ...atual, ...parcial }));
     setPagina(1);
   };
+
   /** Restaura os padrões e a listagem reage na mesma passada (página 1). */
   const limparFiltros = () => {
     setFiltros(FILTROS_PADRAO);
     setPagina(1);
   };
+
   /** Valor mostrado dentro de cada select (sempre o rótulo da opção ativa). */
   const rotuloFiltroStatus = STATUS_FILTRO_OPCOES.find((o) => o.value === filtros.status)?.label ?? 'Status';
   const rotuloFiltroOrdem = ORDEM_OPCOES.find((o) => o.value === filtros.ordem)?.label ?? 'Ordenar por';
   const rotuloFiltroDepartamento = filtros.departamento === TODOS_DEPARTAMENTOS ? 'Todos' : filtros.departamento;
+
   const rotuloPaginacao =
     totalFiltrado === 0
       ? 'Nenhuma solicitação'
       : `Mostrando ${inicio + 1}–${inicio + visiveis.length} de ${totalFiltrado}`;
+
   /**
    * Contador discreto do cabeçalho. Sai do MESMO `totalFiltrado` da paginação,
    * então os dois não podem divergir; quando o recorte realmente reduz a lista
@@ -263,14 +281,15 @@ export function HistoricoSolicitacoes({
     totalFiltrado === totalRegistros
       ? `${totalRegistros} ${plural(totalRegistros)}`
       : `${totalFiltrado} de ${totalRegistros} ${plural(totalRegistros)}`;
+
   return (
     <EntradaPresenca>
       <section aria-labelledby="horas-extras-historico" className="pt-[3px]">
         {/*
-UM ÚNICO container: cabeçalho + filtros + tabela + paginação. Antes
-eram dois cartões empilhados (cabeçalho solto e tabela), o que criava
-dois invólucros para a mesma seção.
-*/}
+          UM ÚNICO container: cabeçalho + filtros + tabela + paginação. Antes
+          eram dois cartões empilhados (cabeçalho solto e tabela), o que criava
+          dois invólucros para a mesma seção.
+        */}
         <MotionCard
           {...propsEntradaGlobal(posicaoEntrada, entradaConteudoGlobal)}
           data-entrada="cascata"
@@ -295,12 +314,12 @@ dois invólucros para a mesma seção.
               </div>
             </div>
             {/*
-CONTADOR em vez de ação: o conjunto completo já está nesta
-tabela (o filtro de status oferece "Todas as solicitações"),
-então um botão para outra vista seria redundante. Leitura
-discreta — texto pequeno, tabular, sem pílula nem borda — e num
-único nó de texto (o leitor de tela lê "20 registros" inteiro).
-*/}
+                CONTADOR em vez de ação: o conjunto completo já está nesta
+                tabela (o filtro de status oferece "Todas as solicitações"),
+                então um botão para outra vista seria redundante. Leitura
+                discreta — texto pequeno, tabular, sem pílula nem borda — e num
+                único nó de texto (o leitor de tela lê "20 registros" inteiro).
+              */}
             <p
               className="shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground"
               aria-live="polite"
@@ -309,21 +328,23 @@ discreta — texto pequeno, tabular, sem pílula nem borda — e num
               {rotuloContagem}
             </p>
           </div>
+
           {/* Barra de filtros: busca + departamento + status + ordenar + limpar,
-na MESMA linha sempre que couber. Os cinco controles são os MESMOS
-de antes, com 38 px de classe (47,5 px renderizados) de altura,
-raio de 10 px de classe (12,5 px) e respiro horizontal de 12 px
-(15 px) — a mesma régua dos demais controles do sistema. O realce
-vem de `CLASSE_CONTROLE_FILTRO`/`CLASSE_CAMPO_BUSCA`: superfície e
-borda próprias, sem mexer em altura nem tipografia.
-LARGURA: `flex-wrap` + controle dimensionado pelo CONTEÚDO
-(`sm:w-auto`/`sm:grow` + `MEDIDA_FILTRO_*`). Antes, o grid de
-`minmax(0,22fr)` espremia os três selects no mesmo espaço e o
-valor cedia ao `truncate` — "Aprovadas e rejeitadas" perdia a
-última letra em 1280 e um departamento de nome longo era cortado
-em QUALQUER largura. Agora cada select pede o que o seu texto
-precisa, a busca absorve a sobra e, se nem assim couber tudo, os
-controles descem para a linha seguinte. */}
+              na MESMA linha sempre que couber. Os cinco controles são os MESMOS
+              de antes, com 38 px de classe (47,5 px renderizados) de altura,
+              raio de 10 px de classe (12,5 px) e respiro horizontal de 12 px
+              (15 px) — a mesma régua dos demais controles do sistema. O realce
+              vem de `CLASSE_CONTROLE_FILTRO`/`CLASSE_CAMPO_BUSCA`: superfície e
+              borda próprias, sem mexer em altura nem tipografia.
+
+              LARGURA: `flex-wrap` + controle dimensionado pelo CONTEÚDO
+              (`sm:w-auto`/`sm:grow` + `MEDIDA_FILTRO_*`). Antes, o grid de
+              `minmax(0,22fr)` espremia os três selects no mesmo espaço e o
+              valor cedia ao `truncate` — "Aprovadas e rejeitadas" perdia a
+              última letra em 1280 e um departamento de nome longo era cortado
+              em QUALQUER largura. Agora cada select pede o que o seu texto
+              precisa, a busca absorve a sobra e, se nem assim couber tudo, os
+              controles descem para a linha seguinte. */}
           <div className="flex flex-wrap items-center gap-[10px] border-b border-border/40 px-[15px] pb-[12px] pt-[12px]">
             <div className="relative min-w-0 flex-[3_1_220px]">
               <Search
@@ -338,6 +359,7 @@ controles descem para a linha seguinte. */}
                 className={CLASSE_CAMPO_BUSCA}
               />
             </div>
+
             <Select value={filtros.departamento} onValueChange={(v) => aplicar({ departamento: v })}>
               <SelectTrigger
                 aria-label="Filtrar por departamento"
@@ -354,6 +376,7 @@ controles descem para a linha seguinte. */}
                 ))}
               </SelectContent>
             </Select>
+
             <Select value={filtros.status} onValueChange={(v) => aplicar({ status: v as FiltroStatus })}>
               <SelectTrigger
                 aria-label="Filtrar por status"
@@ -369,6 +392,7 @@ controles descem para a linha seguinte. */}
                 ))}
               </SelectContent>
             </Select>
+
             <Select value={filtros.ordem} onValueChange={(v) => aplicar({ ordem: v as OrdemHistorico })}>
               <SelectTrigger aria-label="Ordenar por" className={cn(CLASSE_CONTROLE_FILTRO, MEDIDA_FILTRO_ORDEM)}>
                 <ConteudoFiltro icone={ArrowUpDown} rotulo="Ordenar por" valor={rotuloFiltroOrdem} />
@@ -381,9 +405,10 @@ controles descem para a linha seguinte. */}
                 ))}
               </SelectContent>
             </Select>
+
             {/* `sm:ml-auto`: na linha completa não muda nada (os controles
-crescem e ocupam a sobra); quando o "Limpar" cai sozinho na
-última linha, ele fica alinhado à direita, como antes. */}
+                crescem e ocupam a sobra); quando o "Limpar" cai sozinho na
+                última linha, ele fica alinhado à direita, como antes. */}
             <Button
               variant="ghost"
               size="sm"
@@ -395,6 +420,7 @@ crescem e ocupam a sobra); quando o "Limpar" cai sozinho na
               Limpar
             </Button>
           </div>
+
           {isLoading ? (
             <p className="px-[15px] py-8 text-center text-[11px] text-muted-foreground">Carregando solicitações…</p>
           ) : filtradas.length === 0 ? (
@@ -479,8 +505,8 @@ crescem e ocupam a sobra); quando o "Limpar" cai sozinho na
                         </TableCell>
                         <TableCell className={CLASSE_CELULA}>
                           {/* Selo de veredito: fundo translúcido + borda sutil +
-texto vibrante — as cores vêm de `seloStatus`, que é
-a fonte única (tabela, card e diálogo). */}
+                              texto vibrante — as cores vêm de `seloStatus`, que é
+                              a fonte única (tabela, card e diálogo). */}
                           <Badge
                             variant="outline"
                             size="sm"
@@ -497,6 +523,7 @@ a fonte única (tabela, card e diálogo). */}
                   })}
                 </CascadeTableBody>
               </Table>
+
               {/* Paginação integrada ao rodapé da tabela */}
               <div className="border-t border-border/40 px-[15px] py-[6px]">
                 <AppPagination

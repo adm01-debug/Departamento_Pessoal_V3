@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import jsPDF from 'jspdf';
+
 const TEMPLATES = [
   {
     id: 'contrato_trabalho',
@@ -86,6 +87,7 @@ const TEMPLATES = [
     category: 'Desligamento',
   },
 ];
+
 function gerarPDF(
   template: string,
   colaborador:
@@ -100,16 +102,19 @@ function gerarPDF(
   const pageWidth = doc.internal.pageSize.getWidth();
   const margin = 20;
   let y = 25;
+
   // Header
   doc.setFontSize(10);
   doc.setTextColor(100);
   doc.text(empresa?.razao_social || 'Empresa', margin, y);
   doc.text(`CNPJ: ${empresa?.cnpj || '—'}`, margin, y + 5);
   y += 20;
+
   doc.setDrawColor(59, 130, 246);
   doc.setLineWidth(0.5);
   doc.line(margin, y, pageWidth - margin, y);
   y += 15;
+
   const nome = colaborador?.nome_completo || '____________________';
   const cpf = colaborador?.cpf_proj || '____________________';
   const cargo = colaborador?.cargo || '____________________';
@@ -120,7 +125,9 @@ function gerarPDF(
     ? new Date(colaborador.data_admissao).toLocaleDateString('pt-BR')
     : '____________________';
   const hoje = new Date().toLocaleDateString('pt-BR');
+
   doc.setTextColor(0);
+
   switch (template) {
     case 'contrato_trabalho': {
       doc.setFontSize(16);
@@ -166,6 +173,7 @@ function gerarPDF(
       });
       break;
     }
+
     case 'declaracao_vinculo': {
       doc.setFontSize(16);
       doc.setFont('helvetica', 'bold');
@@ -178,6 +186,7 @@ function gerarPDF(
       doc.text(declLines, margin, y);
       break;
     }
+
     case 'aviso_ferias': {
       doc.setFontSize(16);
       doc.setFont('helvetica', 'bold');
@@ -185,11 +194,12 @@ function gerarPDF(
       y += 20;
       doc.setFontSize(11);
       doc.setFont('helvetica', 'normal');
-      const feriasText = `Comunicamos ao(à) Sr(a). ${nome}, CPF ${cpf}, ocupante do cargo de ${cargo}, que suas férias foram programadas conforme abaixo:\n\nPeríodo Aquisitivo: ____/____/____ a ____/____/____\nPeríodo de Gozo: ____/____/____ a ____/____/____\nDias de Férias: 30 dias\nAbono Pecuniário: ( ) Sim ( ) Não\n\nSolicitamos que tome ciência e assine este documento.`;
+      const feriasText = `Comunicamos ao(à) Sr(a). ${nome}, CPF ${cpf}, ocupante do cargo de ${cargo}, que suas férias foram programadas conforme abaixo:\n\nPeríodo Aquisitivo: ____/____/____ a ____/____/____\nPeríodo de Gozo: ____/____/____ a ____/____/____\nDias de Férias: 30 dias\nAbono Pecuniário: ( ) Sim  ( ) Não\n\nSolicitamos que tome ciência e assine este documento.`;
       const feriasLines = doc.splitTextToSize(feriasText, pageWidth - 2 * margin);
       doc.text(feriasLines, margin, y);
       break;
     }
+
     default: {
       doc.setFontSize(16);
       doc.setFont('helvetica', 'bold');
@@ -222,6 +232,7 @@ function gerarPDF(
       break;
     }
   }
+
   // Footer with signatures
   y = 240;
   doc.setFontSize(10);
@@ -233,8 +244,10 @@ function gerarPDF(
   doc.setFontSize(9);
   doc.text('EMPREGADOR', margin + 35, y, { align: 'center' });
   doc.text('EMPREGADO(A)', pageWidth - margin - 35, y, { align: 'center' });
+
   return doc;
 }
+
 export default function GeradorDocumentosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
@@ -242,6 +255,7 @@ export default function GeradorDocumentosPage() {
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [selectedColaborador, setSelectedColaborador] = useState<string>('');
   const [generating, setGenerating] = useState(false);
+
   const { data: colaboradores = [], isLoading } = useQuery({
     queryKey: ['colaboradores_ativos', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
@@ -256,6 +270,7 @@ export default function GeradorDocumentosPage() {
       return data || [];
     },
   });
+
   const handleGenerate = async (action: 'download' | 'preview') => {
     if (!selectedColaborador) {
       toast.error('Selecione um colaborador');
@@ -266,6 +281,7 @@ export default function GeradorDocumentosPage() {
       const colaborador = colaboradores.find((c) => c.id === selectedColaborador);
       const pdf = gerarPDF(selectedTemplate!, colaborador, empresaAtual);
       const templateName = TEMPLATES.find((t) => t.id === selectedTemplate)?.title || 'documento';
+
       if (action === 'download') {
         pdf.save(`${templateName.replace(/\s/g, '_')}_${colaborador?.nome_completo?.replace(/\s/g, '_') || 'doc'}.pdf`);
         // Trilha LGPD — documento gerado carrega dados do colaborador.
@@ -285,7 +301,9 @@ export default function GeradorDocumentosPage() {
       setGenerating(false);
     }
   };
+
   const template = TEMPLATES.find((t) => t.id === selectedTemplate);
+
   return (
     <>
       <PageTitle title="Gerador de Documentos" description="Geração automática de documentos" />
@@ -307,6 +325,7 @@ export default function GeradorDocumentosPage() {
             </Badge>
           ))}
         </div>
+
         {/* Templates grid */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {TEMPLATES.map(({ id, title, description, icon: Icon, gradient, category }, i) => (
@@ -353,6 +372,7 @@ export default function GeradorDocumentosPage() {
             </motion.div>
           ))}
         </div>
+
         {/* Generation Dialog */}
         <Dialog open={!!selectedTemplate} onOpenChange={() => setSelectedTemplate(null)}>
           <DialogContent className="rounded-2xl max-w-md">

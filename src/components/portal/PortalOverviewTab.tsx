@@ -20,6 +20,7 @@ import {
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { format, parseISO } from 'date-fns';
+
 const quickActions = [
   {
     label: 'Registrar Ponto',
@@ -78,6 +79,7 @@ const quickActions = [
     desc: 'Avisos e mural',
   },
 ];
+
 interface PortalData {
   profile?: { cargo: string | null; departamento: string | null } | null;
   pontoHoje?: {
@@ -90,12 +92,14 @@ interface PortalData {
   feriasPendentes?: { data_inicio: string; data_fim: string; status: string | null }[] | null;
   comunicados?: { id: string; tipo: string | null; titulo: string; created_at: string | null }[] | null;
 }
+
 interface PortalOverviewTabProps {
   nome: string;
   data?: PortalData;
   completude: number;
   navigate: (path: string) => void;
 }
+
 export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOverviewTabProps) {
   return (
     <div className="space-y-6">
@@ -134,6 +138,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
           </CardContent>
         </Card>
       </motion.div>
+
       {/* Status Cards */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-3">
         {/* Ponto */}
@@ -188,6 +193,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
             </CardContent>
           </Card>
         </motion.div>
+
         {/* Notificações */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
@@ -230,6 +236,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
             </CardContent>
           </Card>
         </motion.div>
+
         {/* Férias */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
           <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
@@ -269,6 +276,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
           </Card>
         </motion.div>
       </div>
+
       {/* Comunicados */}
       {data?.comunicados && data.comunicados.length > 0 && (
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
@@ -299,6 +307,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
           </Card>
         </motion.div>
       )}
+
       {/* Quick Actions */}
       <div>
         <h2 className="text-h3 font-display font-bold mb-4">Acesso Rápido</h2>

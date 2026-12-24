@@ -33,9 +33,12 @@ import { CITACAO_ART_474, excedeTetoSuspensao } from '@/schemas/medidasIntegraca
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+
 type Status =
   'rascunho' | 'aguardando_gestor' | 'aguardando_rh' | 'aguardando_juridico' | 'aplicada' | 'rejeitada' | 'arquivada';
+
 type Medida = MedidaDisciplinarComColaborador;
+
 const STATUS_VALIDOS: readonly Status[] = [
   'rascunho',
   'aguardando_gestor',
@@ -45,11 +48,13 @@ const STATUS_VALIDOS: readonly Status[] = [
   'rejeitada',
   'arquivada',
 ];
+
 /** Normaliza o status vindo do banco (nullable/texto livre) para o domínio do Kanban. */
 function statusDe(m: Medida): Status {
   const s = m.status_workflow as Status | null;
   return s && STATUS_VALIDOS.includes(s) ? s : 'rascunho';
 }
+
 const COLUNAS: Array<{ id: Status; titulo: string; icon: typeof ClipboardList; cor: string }> = [
   { id: 'rascunho', titulo: 'Rascunho', icon: ClipboardList, cor: 'border-muted-foreground/30' },
   { id: 'aguardando_gestor', titulo: 'Gestor', icon: UserCheck, cor: 'border-blue-500/50' },
@@ -59,12 +64,14 @@ const COLUNAS: Array<{ id: Status; titulo: string; icon: typeof ClipboardList; c
   { id: 'rejeitada', titulo: 'Rejeitada', icon: X, cor: 'border-destructive/60' },
   { id: 'arquivada', titulo: 'Arquivada', icon: Archive, cor: 'border-muted-foreground/20' },
 ];
+
 const TIPO_LABEL: Record<string, string> = {
   advertencia_verbal: 'Adv. verbal',
   advertencia_escrita: 'Adv. escrita',
   suspensao: 'Suspensão',
   justa_causa: 'Justa causa',
 };
+
 function CardMedida({ medida }: { medida: Medida }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: medida.id });
   return (
@@ -98,6 +105,7 @@ function CardMedida({ medida }: { medida: Medida }) {
     </div>
   );
 }
+
 function Coluna({
   status,
   titulo,
@@ -140,18 +148,22 @@ function Coluna({
     </Card>
   );
 }
+
 export function MedidasKanban() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
+
   const [dragId, setDragId] = useState<string | null>(null);
   const [rejeitarOpen, setRejeitarOpen] = useState<string | null>(null);
   const [motivo, setMotivo] = useState('');
+
   const { data: medidas = [], isLoading } = useQuery<Medida[]>({
     queryKey: ['medidas-kanban', empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const grupos = useMemo(() => {
     const g: Record<Status, Medida[]> = {
       rascunho: [],
@@ -167,7 +179,9 @@ export function MedidasKanban() {
     }
     return g;
   }, [medidas]);
+
   const invalidar = () => qc.invalidateQueries({ queryKey: ['medidas-kanban', empresaAtual?.id] });
+
   const enviar = useMutation({
     mutationFn: (id: string) => medidasDisciplinaresService.enviarAprovacao(id),
     onSuccess: () => {
@@ -202,9 +216,11 @@ export function MedidasKanban() {
     },
     onError: (e: Error) => toast.error(e?.message ?? 'Erro ao arquivar'),
   });
+
   function onDragStart(e: DragStartEvent) {
     setDragId(String(e.active.id));
   }
+
   function onDragEnd(e: DragEndEvent) {
     setDragId(null);
     const id = String(e.active.id);
@@ -214,6 +230,7 @@ export function MedidasKanban() {
     if (!medida) return;
     const origem = statusDe(medida);
     if (origem === alvo) return;
+
     // Art. 474 da CLT: aplicar a medida dispara `trg_medida_aplicada_integrar`,
     // que engole a exceção `dias_suspensao_excede_clt` numa linha de integração
     // com status 'erro' — a medida ficaria aplicada e sem afastamento nenhum.
@@ -221,6 +238,7 @@ export function MedidasKanban() {
       toast.error(CITACAO_ART_474);
       return;
     }
+
     // Transições suportadas via drag
     if (origem === 'rascunho' && alvo === 'aguardando_gestor') return enviar.mutate(id);
     if (origem === 'aguardando_gestor' && alvo === 'aguardando_rh') return aprovar.mutate(id);
@@ -234,7 +252,9 @@ export function MedidasKanban() {
     }
     toast.error(`Transição inválida: ${origem} → ${alvo}`);
   }
+
   const draggedMedida = dragId ? medidas.find((m) => m.id === dragId) : null;
+
   if (!empresaAtual?.id) {
     return (
       <div className="flex items-center gap-2 rounded border border-border p-4 text-sm text-muted-foreground">
@@ -242,6 +262,7 @@ export function MedidasKanban() {
       </div>
     );
   }
+
   return (
     <>
       <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd}>
@@ -252,12 +273,15 @@ export function MedidasKanban() {
         </div>
         <DragOverlay>{draggedMedida ? <CardMedida medida={draggedMedida} /> : null}</DragOverlay>
       </DndContext>
+
       {isLoading && <p className="mt-2 text-xs text-muted-foreground">Carregando…</p>}
+
       <p className="mt-3 text-xs text-muted-foreground">
         Dica: arraste para <strong>Gestor → RH → Jurídico → Aplicada</strong>. Suspensões e casos graves/gravíssimos
         passam pelo Jurídico automaticamente. Arraste para <strong>Rejeitada</strong> para informar o motivo. Aplicadas
         ou rejeitadas podem ser <strong>Arquivadas</strong>.
       </p>
+
       <Dialog
         open={!!rejeitarOpen}
         onOpenChange={(o) => {

@@ -41,6 +41,7 @@ import {
 } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { validateTablePayload } from '@/schemas/validate';
+
 type Documento = {
   id: string;
   titulo: string;
@@ -51,6 +52,7 @@ type Documento = {
   publicado_em: string | null;
   created_at: string;
 };
+
 type Dashboard = {
   documento: { id: string; titulo: string; versao: number; publicado_em: string; hash: string } | null;
   total_colaboradores: number;
@@ -58,6 +60,7 @@ type Dashboard = {
   pendentes: number;
   adesao_pct: number;
 };
+
 type Pendente = {
   colaborador_id: string;
   nome: string;
@@ -67,6 +70,7 @@ type Pendente = {
   tem_usuario: boolean;
   ultima_notificacao: string | null;
 };
+
 const AdminRegimentoInternoPage = () => {
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
@@ -79,7 +83,9 @@ const AdminRegimentoInternoPage = () => {
   const [editTitulo, setEditTitulo] = useState('');
   const [editConteudo, setEditConteudo] = useState('');
   const [arquivando, setArquivando] = useState<Documento | null>(null);
+
   const empresaId = empresaAtual?.id;
+
   // Data fetching via React Query: chave por empresa (multi-tenant), sem efeito manual.
   const regimentoQuery = useQuery({
     queryKey: ['sst-regimento', empresaId],
@@ -104,6 +110,7 @@ const AdminRegimentoInternoPage = () => {
       };
     },
   });
+
   if (regimentoQuery.error) {
     loggerService.error(
       'Falha ao carregar Regimento Interno',
@@ -111,19 +118,23 @@ const AdminRegimentoInternoPage = () => {
       regimentoQuery.error instanceof Error ? regimentoQuery.error : new Error(String(regimentoQuery.error))
     );
   }
+
   const EMPTY_DOCS: Documento[] = useMemo(() => [], []);
   const EMPTY_PEND: Pendente[] = useMemo(() => [], []);
   const documentos = regimentoQuery.data?.documentos ?? EMPTY_DOCS;
   const dash = regimentoQuery.data?.dash ?? null;
   const pendentes = regimentoQuery.data?.pendentes ?? EMPTY_PEND;
   const loading = regimentoQuery.isPending && !!empresaId;
+
   const carregar = () => {
     void regimentoQuery.refetch();
   };
+
   const proximaVersao = useMemo(
     () => (documentos.length ? Math.max(...documentos.map((d) => d.versao)) + 1 : 1),
     [documentos]
   );
+
   const criarDocumento = async () => {
     if (!empresaAtual?.id) return;
     if (!novoTitulo.trim() || !novoConteudo.trim()) {
@@ -162,6 +173,7 @@ const AdminRegimentoInternoPage = () => {
       setSaving(false);
     }
   };
+
   const publicar = async (id: string) => {
     try {
       const { error } = await supabase.rpc('sst_regimento_publicar', { p_documento_id: id });
@@ -177,11 +189,13 @@ const AdminRegimentoInternoPage = () => {
       toast.error('Falha ao publicar');
     }
   };
+
   const abrirEdicao = (d: Documento) => {
     setEditando(d);
     setEditTitulo(d.titulo);
     setEditConteudo(d.conteudo_html);
   };
+
   // Só rascunhos são editáveis: o documento publicado tem hash SHA-256 que as assinaturas referenciam.
   const salvarEdicao = useMutation({
     mutationFn: async (doc: Documento) => {
@@ -215,6 +229,7 @@ const AdminRegimentoInternoPage = () => {
       toast.error(safeErrorMessage(err, 'Falha ao salvar o rascunho.'));
     },
   });
+
   const confirmarEdicao = () => {
     if (!editando || !empresaId) return;
     if (!editTitulo.trim() || !editConteudo.trim()) {
@@ -223,6 +238,7 @@ const AdminRegimentoInternoPage = () => {
     }
     salvarEdicao.mutate(editando);
   };
+
   // Arquivar o vigente encerra a coleta de assinaturas; o histórico e as assinaturas já feitas são mantidos.
   const arquivar = useMutation({
     mutationFn: async (doc: Documento) => {
@@ -256,6 +272,7 @@ const AdminRegimentoInternoPage = () => {
       toast.error(safeErrorMessage(err, 'Falha ao arquivar o documento.'));
     },
   });
+
   const notificarPendentes = async () => {
     if (!empresaAtual?.id || notificando) return;
     setNotificando(true);
@@ -283,6 +300,7 @@ const AdminRegimentoInternoPage = () => {
       setNotificando(false);
     }
   };
+
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-start justify-between gap-4 flex-wrap">
@@ -326,6 +344,7 @@ const AdminRegimentoInternoPage = () => {
           </DialogContent>
         </Dialog>
       </div>
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardHeader className="pb-2">
@@ -375,6 +394,7 @@ const AdminRegimentoInternoPage = () => {
           </CardContent>
         </Card>
       </div>
+
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2">
@@ -464,6 +484,7 @@ const AdminRegimentoInternoPage = () => {
           )}
         </CardContent>
       </Card>
+
       <Card>
         <CardHeader>
           <CardTitle>Versões</CardTitle>
@@ -516,6 +537,7 @@ const AdminRegimentoInternoPage = () => {
           )}
         </CardContent>
       </Card>
+
       <Dialog open={!!editando} onOpenChange={(open) => !open && setEditando(null)}>
         <DialogContent className="max-w-3xl">
           <DialogHeader>
@@ -548,6 +570,7 @@ const AdminRegimentoInternoPage = () => {
           </div>
         </DialogContent>
       </Dialog>
+
       <AlertDialog open={!!arquivando} onOpenChange={(open) => !open && setArquivando(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -577,4 +600,5 @@ const AdminRegimentoInternoPage = () => {
     </div>
   );
 };
+
 export default AdminRegimentoInternoPage;

@@ -11,6 +11,7 @@ import { Trophy, Plus, Trash2, Sparkles } from 'lucide-react';
 import { premiacoesService } from '@/services/premiacoesService';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
+
 const REGRAS_INICIAIS = [
   {
     titulo: 'Bônus de Batimento',
@@ -19,11 +20,13 @@ const REGRAS_INICIAIS = [
     configuracao: { condicao_metrica: 'atingimento_meta' },
   },
 ];
+
 interface CampaignWizardProps {
   isOpen: boolean;
   onClose: () => void;
   empresaId?: string;
 }
+
 export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardProps) {
   const queryClient = useQueryClient();
   const [step, setStep] = React.useState(1);
@@ -37,8 +40,10 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
     status: 'ativo',
   };
   const [formData, setFormData] = React.useState(formInicial);
+
   const [rules, setRules] = React.useState(REGRAS_INICIAIS);
   const [saving, setSaving] = React.useState(false);
+
   const fechar = () => {
     if (saving) return;
     setStep(1);
@@ -46,6 +51,7 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
     setRules(REGRAS_INICIAIS);
     onClose();
   };
+
   const handleSave = async (status: 'rascunho' | 'ativo') => {
     if (saving) return;
     if (!empresaId) {
@@ -69,12 +75,14 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
         empresa_id: empresaId,
       });
       campanhaCriada = true;
+
       for (const rule of rules) {
         await premiacoesService.criarRegra({
           ...rule,
           campanha_id: campanha.id,
         });
       }
+
       queryClient.invalidateQueries({ queryKey: ['premiacoes_campanhas'] });
       toast.success(status === 'rascunho' ? 'Rascunho da campanha salvo.' : 'Campanha estratégica criada com sucesso!');
       setStep(1);
@@ -92,11 +100,12 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
       setSaving(false);
     }
   };
+
   return (
     /* MESMA janela de "Pendências": a moldura `CascadeDialogFrame` é a fonte
-única da coreografia (véu, caixa de dentro para fora, cascata dos blocos
-e fechamento na ordem inversa). Só a largura e o conteúdo são deste
-formulário — nenhuma animação nova. */
+       única da coreografia (véu, caixa de dentro para fora, cascata dos blocos
+       e fechamento na ordem inversa). Só a largura e o conteúdo são deste
+       formulário — nenhuma animação nova. */
     <CascadeDialogFrame
       open={isOpen}
       onOpenChange={(aberto) => !aberto && fechar()}
@@ -112,6 +121,7 @@ formulário — nenhuma animação nova. */
           <DialogDescription>Defina o período, orçamento e as regras de cálculo para este ciclo.</DialogDescription>
         </DialogHeader>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <div className="grid gap-6 py-4">
           {step === 1 ? (
@@ -261,6 +271,7 @@ formulário — nenhuma animação nova. */
           )}
         </div>
       </motion.div>
+
       <motion.div variants={cascadeItemVariants}>
         <DialogFooter>
           {step === 1 ? (

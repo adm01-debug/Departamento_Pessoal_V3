@@ -13,6 +13,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDependentes, useCriarDependente, useExcluirDependente } from '@/hooks/useColaboradorDetalhes';
 import { usePiiMask } from '@/hooks/usePiiMask';
+
 const PARENTESCOS = [
   'Cônjuge',
   'Filho(a)',
@@ -24,6 +25,7 @@ const PARENTESCOS = [
   'Tutelado(a)',
   'Outro',
 ];
+
 const initialForm = {
   nome: '',
   parentesco: '',
@@ -33,17 +35,20 @@ const initialForm = {
   salario_familia: false,
   incapacidade_fisica_mental: false,
 };
+
 export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
+
   const pii = usePiiMask();
   const { data, isLoading } = useDependentes(colaboradorId);
   const criar = useCriarDependente();
   const excluir = useExcluirDependente(colaboradorId);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
+
   const handleSubmit = async () => {
     if (!form.nome.trim()) {
       toast.error('Nome é obrigatório');
@@ -62,6 +67,7 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
       toast.error('Erro ao adicionar dependente');
     }
   };
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">

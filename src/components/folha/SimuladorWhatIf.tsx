@@ -16,6 +16,7 @@ import { HistoricoSimulacoesDialog } from './HistoricoSimulacoesDialog';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
 }
+
 export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
   const { empresaAtual } = useEmpresas();
   const [open, setOpen] = useState(false);
@@ -32,7 +33,9 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
     valeAlimentacao: '600',
     planoSaude: '350',
   });
+
   const [resultado, setResultado] = useState<UiRecord | null>(null);
+
   const calcularImpacto = () => {
     setLoading(true);
     const salario = parseFloat(form.salario) || 0;
@@ -40,8 +43,10 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
     const fgts = salario * (parseFloat(form.percentualFgts) / 100);
     const rat = salario * (parseFloat(form.percentualRat) / 100);
     const terceiros = salario * (parseFloat(form.percentualTerceiros) / 100);
+
     const provisaoFerias = (salario * 1.3333) / 12;
     const provisao13 = salario / 12;
+
     const encargosProvisoes =
       (provisaoFerias + provisao13) *
       ((parseFloat(form.percentualInssPatronal) +
@@ -49,10 +54,13 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
         parseFloat(form.percentualRat) +
         parseFloat(form.percentualTerceiros)) /
         100);
+
     const beneficios = parseFloat(form.valeTransporte) + parseFloat(form.valeAlimentacao) + parseFloat(form.planoSaude);
+
     const totalEncargos = inss + fgts + rat + terceiros;
     const totalProvisoes = provisaoFerias + provisao13 + encargosProvisoes;
     const custoTotal = salario + totalEncargos + totalProvisoes + beneficios;
+
     setResultado({
       salario,
       totalEncargos,
@@ -72,6 +80,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
     });
     setLoading(false);
   };
+
   const salvarSimulacao = async () => {
     if (!empresaAtual?.id) return;
     setSaving(true);
@@ -97,6 +106,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
       setSaving(false);
     }
   };
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -116,6 +126,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
             Simulador "What-if" de Impacto Fiscal
           </DialogTitle>
         </DialogHeader>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
           <div className="space-y-4">
             <div className="space-y-2">
@@ -126,6 +137,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                 onChange={(e) => setForm((p) => ({ ...p, titulo: e.target.value }))}
               />
             </div>
+
             <div className="space-y-2">
               <Label htmlFor="whatif-salario-bruto-proposto-r">Salário Bruto Proposto (R$)</Label>
               <Input
@@ -135,6 +147,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                 onChange={(e) => setForm((p) => ({ ...p, salario: e.target.value }))}
               />
             </div>
+
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="whatif-inss-patronal" className="text-xs">
@@ -161,6 +174,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                 />
               </div>
             </div>
+
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
                 <Label htmlFor="whatif-rat-fap" className="text-xs">
@@ -187,6 +201,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                 />
               </div>
             </div>
+
             <div className="space-y-2">
               <Label htmlFor="whatif-beneficios-mensais-r" className="text-xs">
                 Benefícios Mensais (R$)
@@ -213,11 +228,13 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                 />
               </div>
             </div>
+
             <Button onClick={calcularImpacto} className="w-full rounded-xl gap-2 shadow-lg" disabled={loading}>
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Calculator className="h-4 w-4" />}
               Calcular Impacto Real
             </Button>
           </div>
+
           <div className="space-y-4">
             {resultado ? (
               <Card className="border-primary/20 bg-primary/5 rounded-2xl overflow-hidden">
@@ -233,6 +250,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                       Equivale a {resultado.multiplicador}x o salário nominal
                     </p>
                   </div>
+
                   <div className="space-y-2.5 text-sm">
                     <div className="flex justify-between items-center">
                       <span className="text-muted-foreground">Salário Nominal</span>
@@ -251,6 +269,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                       <span className="font-semibold">{formatCurrency(resultado.beneficios)}</span>
                     </div>
                   </div>
+
                   <div className="pt-4 flex gap-2">
                     <Button
                       variant="outline"

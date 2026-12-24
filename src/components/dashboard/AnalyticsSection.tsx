@@ -71,7 +71,9 @@ import { AlertasPreditivosWidget } from './analytics/AlertasPreditivosWidget';
 import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { validateTablePayload } from '@/schemas/validate';
 export type { PendenciaSummary } from './analytics/widgets';
+
 /* ─── Exports ─── */
+
 interface AnalyticsSectionProps {
   stats:
     | {
@@ -90,6 +92,7 @@ interface AnalyticsSectionProps {
   isEmptySystem: boolean;
   empresaId?: string;
 }
+
 export function AnalyticsSection({
   stats,
   pendencias,
@@ -105,16 +108,19 @@ export function AnalyticsSection({
   const [page, setPage] = useState(1);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const itemsPerPage = 5;
+
   const { data: dbPendencias, isLoading: isLoadingDB, updateStatus } = usePendencias(empresaId);
   const {
     solicitacoes: pontoSolicitacoes,
     isLoading: isLoadingPonto,
     responderSolicitacao,
   } = usePontoMelhorado(empresaId);
+
   // Real-time Subscriptions for Auto-refresh
   useRealTimeSubscription('solicitacoes_ajuste_ponto', ['solicitacoes-ajuste-ponto', empresaId], empresaId);
   useRealTimeSubscription('notificacoes', ['notificacoes', empresaId], empresaId);
   useRealTimeSubscription('pendencias', ['pendencias', empresaId], empresaId);
+
   // Notifications State & Logic
   // Etapa 104 do QA: a lista vem do hook (mesma chave do sino e da tela de
   // Notificacoes) em vez de uma terceira consulta com estado local. Era essa
@@ -123,6 +129,7 @@ export function AnalyticsSection({
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const { notificacoes: notificacoesHook, marcarComoLida, marcarTodasComoLidas } = useNotificacoes();
   const notifications: Notificacao[] = notificacoesHook;
+
   // Toast imediato para notificacao nova (o dado em si vem do hook, que tem
   // real-time pela chave ['notificacoes', empresaId]).
   useEffect(() => {
@@ -140,16 +147,20 @@ export function AnalyticsSection({
         }
       )
       .subscribe();
+
     return () => {
       supabase.removeChannel(channel);
     };
   }, [empresaId]);
+
   const markNotifRead = (id: string) => {
     marcarComoLida(id);
   };
+
   const markAllRead = () => {
     marcarTodasComoLidas();
   };
+
   // Real-time notifications for Ponto Logic
   useEffect(() => {
     if (!empresaId) return;
@@ -178,12 +189,15 @@ export function AnalyticsSection({
       supabase.removeChannel(channel);
     };
   }, [empresaId]);
+
   const filteredPendencias = useMemo(() => {
     const list: PendenciaListItem[] = [];
+
     // Add DB Pendencias
     if (dbPendencias) {
       dbPendencias.forEach((p) => list.push({ ...p, source: 'db' }));
     }
+
     // Add Ponto Solicitation as Pendencias
     if (pontoSolicitacoes) {
       pontoSolicitacoes
@@ -202,6 +216,7 @@ export function AnalyticsSection({
           });
         });
     }
+
     return list.filter((p) => {
       const matchesSearch =
         p.titulo.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -210,23 +225,29 @@ export function AnalyticsSection({
       return matchesSearch && matchesType;
     });
   }, [dbPendencias, pontoSolicitacoes, searchQuery, filterType]);
+
   const paginatedPendencias = useMemo(() => {
     const startIndex = (page - 1) * itemsPerPage;
     return filteredPendencias.slice(startIndex, startIndex + itemsPerPage);
   }, [filteredPendencias, page]);
+
   const totalPages = Math.ceil(filteredPendencias.length / itemsPerPage);
+
   const handleOpenDetail = (type?: string) => {
     if (type) setFilterType(type);
     setPage(1);
     setSelectedIds([]);
     setIsDetailOpen(true);
   };
+
   const handleBatchAction = async (status: 'aprovado' | 'recusado' | 'em_analise' | 'concluido') => {
     if (selectedIds.length === 0) return;
+
     const promise = Promise.all(
       selectedIds.map(async (id) => {
         const item = filteredPendencias.find((p) => p.id === id);
         if (!item) return;
+
         if (item.source === 'ponto') {
           const pStatus = status === 'aprovado' || status === 'recusado' ? status : 'recusado';
           await responderSolicitacao.mutateAsync({ id: item.id, status: pStatus });
@@ -236,17 +257,21 @@ export function AnalyticsSection({
         }
       })
     );
+
     toast.promise(promise, {
       loading: 'Processando ações em lote...',
       success: 'Ações executadas com sucesso!',
       error: 'Erro ao processar algumas ações.',
     });
+
     await promise;
     setSelectedIds([]);
   };
+
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
   };
+
   const toggleSelectAll = () => {
     if (selectedIds.length === paginatedPendencias.length) {
       setSelectedIds([]);
@@ -254,6 +279,7 @@ export function AnalyticsSection({
       setSelectedIds(paginatedPendencias.map((p) => p.id));
     }
   };
+
   return (
     <>
       {/* Quick Access Top Bar */}
@@ -319,6 +345,7 @@ export function AnalyticsSection({
           </div>
         </MotionCard>
       </div>
+
       {/* Row 1: 3-col analytics */}
       <div className="grid gap-4 grid-cols-1 lg:grid-cols-3">
         <MotionCard
@@ -371,6 +398,7 @@ export function AnalyticsSection({
             )}
           </CardContent>
         </MotionCard>
+
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -390,7 +418,7 @@ export function AnalyticsSection({
                   variant="ghost"
                   size="sm"
                   onClick={markAllRead}
-                  className="text-[10px] px-2 text-primary hover:bg-primary/5"
+                  className="text-[10px]  px-2 text-primary hover:bg-primary/5"
                 >
                   Lidas
                 </Button>
@@ -444,6 +472,7 @@ export function AnalyticsSection({
             </div>
           </CardContent>
         </MotionCard>
+
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -472,15 +501,16 @@ export function AnalyticsSection({
           </CardContent>
         </MotionCard>
       </div>
+
       {/* Row 1b: os dois widgets que existiam e NUNCA eram renderizados.
-`AlertasRHWidget` e `CadastroIncompletoWidget` estavam definidos em
-`analytics/widgets.tsx` e apenas RE-EXPORTADOS acima — nenhum arquivo
-do `src` os colocava em tela, então `vw_alertas_rh` e
-`vw_cadastro_incompleto` eram consultadas por componentes que nunca
-montavam. Medido em 18/11/2026 no banco de produção: 47 alertas (todos
-"Férias iniciada SEM pagamento — Art. 145 CLT", de 13/11 a 18/11) e 15
-cadastros incompletos, invisíveis ao RH. As duas views têm
-`security_invoker=true`, então cada usuário vê só a própria empresa. */}
+          `AlertasRHWidget` e `CadastroIncompletoWidget` estavam definidos em
+          `analytics/widgets.tsx` e apenas RE-EXPORTADOS acima — nenhum arquivo
+          do `src` os colocava em tela, então `vw_alertas_rh` e
+          `vw_cadastro_incompleto` eram consultadas por componentes que nunca
+          montavam. Medido em 18/11/2026 no banco de produção: 47 alertas (todos
+          "Férias iniciada SEM pagamento — Art. 145 CLT", de 13/11 a 18/11) e 15
+          cadastros incompletos, invisíveis ao RH. As duas views têm
+          `security_invoker=true`, então cada usuário vê só a própria empresa. */}
       <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
@@ -509,6 +539,7 @@ cadastros incompletos, invisíveis ao RH. As duas views têm
             <AlertasRHWidget />
           </CardContent>
         </MotionCard>
+
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
@@ -537,12 +568,13 @@ cadastros incompletos, invisíveis ao RH. As duas views têm
           </CardContent>
         </MotionCard>
       </div>
+
       {/* Row 1c: a edge `alertas-preditivos` (434 linhas, publicada em producao)
-nao tinha nenhuma porta de entrada na UI — nenhum arquivo do `src` a
-invocava, entao o RH nunca via os sinais de risco de saida e de
-absenteismo que ela calcula. Fica fora das rows automaticas de cima
-porque a edge GRAVA em `notificacoes` (index.ts:408): quem dispara e
-o usuario, no botao, nao o carregamento da tela. */}
+          nao tinha nenhuma porta de entrada na UI — nenhum arquivo do `src` a
+          invocava, entao o RH nunca via os sinais de risco de saida e de
+          absenteismo que ela calcula. Fica fora das rows automaticas de cima
+          porque a edge GRAVA em `notificacoes` (index.ts:408): quem dispara e
+          o usuario, no botao, nao o carregamento da tela. */}
       <div className="grid gap-4 grid-cols-1">
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
@@ -563,6 +595,7 @@ o usuario, no botao, nao o carregamento da tela. */}
           </CardContent>
         </MotionCard>
       </div>
+
       {/* Row 2: 4-col details */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {/* Passivo Trabalhista Widget */}
@@ -581,9 +614,9 @@ o usuario, no botao, nao o carregamento da tela. */}
               Passivo (Risco)
             </CardTitle>
             {/*
-Icone, nao botao: o card inteiro ja navega para /passivo-trabalhista
-e um Button sem handler aqui so promete um clique que nao existe.
-*/}
+              Icone, nao botao: o card inteiro ja navega para /passivo-trabalhista
+              e um Button sem handler aqui so promete um clique que nao existe.
+            */}
             <ChevronRight
               aria-hidden
               className="h-4 w-4 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -611,6 +644,7 @@ e um Button sem handler aqui so promete um clique que nao existe.
             </div>
           </CardContent>
         </MotionCard>
+
         {/* Movimentação */}
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
@@ -662,6 +696,7 @@ e um Button sem handler aqui so promete um clique que nao existe.
             )}
           </CardContent>
         </MotionCard>
+
         {/* Departamentos */}
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
@@ -701,6 +736,7 @@ e um Button sem handler aqui so promete um clique que nao existe.
             )}
           </CardContent>
         </MotionCard>
+
         {/* Indicadores */}
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
@@ -739,6 +775,7 @@ e um Button sem handler aqui so promete um clique que nao existe.
             )}
           </CardContent>
         </MotionCard>
+
         {/* Pendências */}
         <MotionCard
           initial={{ opacity: 0, y: 15 }}
@@ -785,6 +822,7 @@ e um Button sem handler aqui so promete um clique que nao existe.
           </CardContent>
         </MotionCard>
       </div>
+
       {/* Modal de Detalhes de Pendências */}
       <PendenciasDetailDialog
         open={isDetailOpen}
@@ -807,6 +845,7 @@ e um Button sem handler aqui so promete um clique que nao existe.
         onPontoRespond={(v) => responderSolicitacao.mutate(v)}
         onPendenciaStatus={(v) => updateStatus.mutate(v)}
       />
+
       {/* Central de Notificações Modal */}
       <NotificationsDialog
         open={isNotifOpen}

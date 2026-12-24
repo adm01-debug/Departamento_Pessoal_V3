@@ -6,6 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { entradaCard, EntradaPresenca } from './entradaCards';
+
 /**
  * ============================================================================
  * Checklist do Desligamento — lista operacional do drawer de detalhes.
@@ -22,6 +23,7 @@ import { entradaCard, EntradaPresenca } from './entradaCards';
  * trocar o número.
  * ============================================================================
  */
+
 const CHECKLIST_ITEMS = [
   {
     key: 'checklist_comunicacao',
@@ -64,7 +66,9 @@ const CHECKLIST_ITEMS = [
     descricao: 'Confirmar o pagamento das verbas rescisórias.',
   },
 ] as const;
+
 type FiltroChecklist = 'todos' | 'pendentes' | 'concluidas';
+
 interface ChecklistProps {
   desligamento: Tables<'desligamentos'>;
   onToggle?: (key: string, value: boolean) => void;
@@ -76,32 +80,39 @@ interface ChecklistProps {
   onConcluirPendencias?: (keys: string[]) => void;
   readOnly?: boolean;
 }
+
 export function DesligamentoChecklist({ desligamento, onToggle, onConcluirPendencias, readOnly }: ChecklistProps) {
   const [filtro, setFiltro] = useState<FiltroChecklist>('todos');
+
   const itens = useMemo(
     () => CHECKLIST_ITEMS.map((item) => ({ ...item, concluida: desligamento?.[item.key] === true })),
     [desligamento]
   );
+
   const concluidas = itens.filter((i) => i.concluida);
   const pendentes = itens.filter((i) => !i.concluida);
   const total = itens.length;
   const completed = concluidas.length;
   const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
+
   const filtros: { value: FiltroChecklist; label: string; count: number }[] = [
     { value: 'todos', label: 'Todos', count: total },
     { value: 'pendentes', label: 'Pendentes', count: pendentes.length },
     { value: 'concluidas', label: 'Concluídas', count: concluidas.length },
   ];
+
   const mostrarPendentes = filtro !== 'concluidas' && pendentes.length > 0;
   const mostrarConcluidas = filtro !== 'pendentes' && concluidas.length > 0;
+
   const alternar = (key: string, value: boolean) => {
     if (readOnly) return;
     onToggle?.(key, value);
   };
+
   return (
     /* `EntradaPresenca` (ver entradaCards.tsx): um contexto de presença novo
-devolve o keyframe `hidden` a TODOS os blocos do checklist de uma vez —
-sem ele, o `initial={false}` do PageTransition bloquearia a cascata. */
+       devolve o keyframe `hidden` a TODOS os blocos do checklist de uma vez —
+       sem ele, o `initial={false}` do PageTransition bloquearia a cascata. */
     <EntradaPresenca>
       <div className="space-y-4 font-body">
         {/* ── Cabeçalho da seção ─────────────────────────────────────────── */}
@@ -121,12 +132,13 @@ sem ele, o `initial={false}` do PageTransition bloquearia a cascata. */
             {`${completed}/${total}`}
           </span>
         </div>
+
         {/* ── Progresso geral ────────────────────────────────────────────── */}
         {/* Cards do checklist com a entrada de referência (a mesma dos KPI do
-Dashboard Executivo), em cascata pela ordem de leitura. As LINHAS de
-tarefa ficam de fora de propósito: ao marcar uma tarefa ela troca de
-grupo (remonta) e a entrada tocaria de novo a cada clique — o que a
-regra de "entrada única por apresentação" proíbe. */}
+          Dashboard Executivo), em cascata pela ordem de leitura. As LINHAS de
+          tarefa ficam de fora de propósito: ao marcar uma tarefa ela troca de
+          grupo (remonta) e a entrada tocaria de novo a cada clique — o que a
+          regra de "entrada única por apresentação" proíbe. */}
         <motion.div {...entradaCard(0)} className="rounded-2xl border border-border/40 bg-card/50 p-3.5">
           <div className="mb-2 flex items-baseline justify-between gap-2">
             <span className="font-display text-xs font-medium text-foreground">Progresso geral</span>
@@ -144,6 +156,7 @@ regra de "entrada única por apresentação" proíbe. */}
             <span className="tabular-nums">{`${progress}%`}</span>
           </div>
         </motion.div>
+
         {/* ── Filtros ────────────────────────────────────────────────────── */}
         <div className="flex items-center gap-1 rounded-xl border border-border/40 bg-card/40 p-1">
           {filtros.map((f) => {
@@ -165,6 +178,7 @@ regra de "entrada única por apresentação" proíbe. */}
             );
           })}
         </div>
+
         {/* ── Grupos ─────────────────────────────────────────────────────── */}
         <div className="space-y-3">
           {mostrarPendentes && (
@@ -175,6 +189,7 @@ regra de "entrada única por apresentação" proíbe. */}
               ))}
             </motion.div>
           )}
+
           {mostrarConcluidas && (
             <motion.div {...entradaCard(2)} className="space-y-2">
               <GrupoHeader titulo="Concluídas" count={concluidas.length} tom="concluida" />
@@ -183,12 +198,14 @@ regra de "entrada única por apresentação" proíbe. */}
               ))}
             </motion.div>
           )}
+
           {!mostrarPendentes && !mostrarConcluidas && (
             <p className="rounded-xl border border-border/40 bg-card/40 p-4 text-center text-[11px] text-muted-foreground">
               Nenhuma tarefa neste filtro.
             </p>
           )}
         </div>
+
         {/* ── Ação de fechamento ─────────────────────────────────────────── */}
         <motion.div
           {...entradaCard(3)}
@@ -214,7 +231,9 @@ regra de "entrada única por apresentação" proíbe. */}
     </EntradaPresenca>
   );
 }
+
 /* ─── Peças internas ───────────────────────────────────────────────────────── */
+
 function GrupoHeader({ titulo, count, tom }: { titulo: string; count: number; tom: 'pendente' | 'concluida' }) {
   return (
     <div className="flex items-center gap-2">
@@ -229,11 +248,13 @@ function GrupoHeader({ titulo, count, tom }: { titulo: string; count: number; to
     </div>
   );
 }
+
 interface ChecklistItemRowProps {
   item: { key: string; label: string; descricao: string; concluida: boolean };
   readOnly?: boolean;
   onAlternar: (key: string, value: boolean) => void;
 }
+
 function ChecklistItemRow({ item, readOnly, onAlternar }: ChecklistItemRowProps) {
   return (
     <button
@@ -260,10 +281,12 @@ function ChecklistItemRow({ item, readOnly, onAlternar }: ChecklistItemRowProps)
       >
         {item.concluida ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-2 w-2" />}
       </span>
+
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-medium leading-tight text-foreground">{item.label}</span>
         <span className="mt-0.5 block text-[10px] leading-snug text-muted-foreground">{item.descricao}</span>
       </span>
+
       {!readOnly && (
         <span
           className={cn(

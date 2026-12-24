@@ -27,7 +27,12 @@ export function LanguageSelector() {
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label="Mudar idioma">
+        <Button
+          variant="ghost"
+          size="sm"
+          className="gap-1.5 h-8 text-xs font-medium text-muted-foreground hover:text-foreground"
+          aria-label="Mudar idioma"
+        >
           <Globe className="h-4 w-4" />
           <span className="hidden sm:inline">
             {currentConfig.flag} {currentConfig.label.split(' ')[0]}

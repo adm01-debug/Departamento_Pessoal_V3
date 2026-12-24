@@ -20,8 +20,10 @@ import {
   useExcluirContaBancaria,
 } from '@/hooks/useTabelasReferencia';
 import { usePiiMask } from '@/hooks/usePiiMask';
+
 const TIPOS_CONTA = ['Corrente', 'Poupança', 'Salário'];
 const TIPOS_PIX = ['CPF', 'CNPJ', 'Email', 'Telefone', 'Chave aleatória'];
+
 const FORM_VAZIO = {
   banco_codigo: '',
   banco_nome: '',
@@ -32,6 +34,7 @@ const FORM_VAZIO = {
   pix_chave: '',
   principal: false,
 };
+
 /** Selo de identidade do banco — resgatado da branch `muri` (PR #546), sem os
  * assets de logo: a caixa mostra a sigla curta sobre a cor oficial, que é o
  * caminho que o próprio autor desenhou como fallback em `bankBrand.ts`. Banco
@@ -39,6 +42,7 @@ const FORM_VAZIO = {
  * de não trazer as imagens está medido no cabeçalho de src/lib/bankBrand.ts. */
 function BancoLogo({ codigo, nome }: { codigo?: string | null; nome?: string | null }) {
   const brand = resolveBankBrand(codigo, nome);
+
   if (!brand.isKnown) {
     return (
       <div
@@ -49,6 +53,7 @@ function BancoLogo({ codigo, nome }: { codigo?: string | null; nome?: string | n
       </div>
     );
   }
+
   return (
     <div
       className={cn(
@@ -62,6 +67,7 @@ function BancoLogo({ codigo, nome }: { codigo?: string | null; nome?: string | n
     </div>
   );
 }
+
 export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string }) {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -70,6 +76,7 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
   const idCampo5 = useId();
   const idCampo6 = useId();
   const idCampo7 = useId();
+
   const pii = usePiiMask();
   const { data, isLoading } = useContasBancarias(colaboradorId);
   const criar = useCriarContaBancaria();
@@ -79,11 +86,13 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
   /** id da conta em edição; `null` = o diálogo está cadastrando uma nova. */
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [form, setForm] = useState(FORM_VAZIO);
+
   const fechar = () => {
     setOpen(false);
     setEditandoId(null);
     setForm(FORM_VAZIO);
   };
+
   const handleSubmit = async () => {
     if (!form.banco_nome.trim()) {
       toast.error('Nome do banco é obrigatório');
@@ -114,6 +123,7 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
       );
     }
   };
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">

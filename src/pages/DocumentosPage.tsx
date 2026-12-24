@@ -63,6 +63,7 @@ const TIPOS_DOCUMENTO = [
   'Comprovante',
   'Outro',
 ];
+
 export default function DocumentosPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [searchParams] = useSearchParams();
@@ -96,12 +97,14 @@ export default function DocumentosPage() {
   const empresaId = empresaAtual?.id;
   const pii = usePiiMask();
   const queryClient = useQueryClient();
+
   const { data: documentos, isLoading } = useQuery({
     queryKey: ['documentos', empresaId, colaboradorFilter],
     queryFn: () =>
       documentoService.listarDocumentos(empresaId!, colaboradorFilter === 'todos' ? undefined : colaboradorFilter),
     enabled: !!empresaId,
   });
+
   const { data: colaboradoresRes } = useQuery({
     // Chave inclui a empresa: evita vazamento de cache entre tenants.
     queryKey: ['colaboradores-simples', empresaId],
@@ -109,6 +112,7 @@ export default function DocumentosPage() {
     queryFn: () => colaboradorService.listar({ pageSize: 1000, filters: { empresaId: empresaId! } }),
   });
   const colaboradores = colaboradoresRes?.data || [];
+
   const deleteMutation = useMutation({
     mutationFn: async (doc: DocumentoListItem) => {
       if (!empresaId) throw new Error('Empresa ativa não carregada.');
@@ -124,6 +128,7 @@ export default function DocumentosPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar documento.')),
   });
+
   const handleUpload = async () => {
     if (!file || !tipo || !empresaId) {
       toast.error('Selecione um arquivo e tipo');
@@ -135,12 +140,15 @@ export default function DocumentosPage() {
       toast.error(safeErrorMessage(e, 'Arquivo inválido.'));
       return;
     }
+
     setUploading(true);
     try {
       const ext = file.name.split('.').pop();
       const storagePath = `${empresaId}/${colaboradorId || 'empresa'}/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+
       const { error: uploadErr } = await supabase.storage.from(BUCKET).upload(storagePath, file);
       if (uploadErr) throw uploadErr;
+
       // Guarda só o caminho: a URL assinada é gerada sob demanda (e caduca em minutos).
       await documentoService.criar({
         nome: file.name,
@@ -152,6 +160,7 @@ export default function DocumentosPage() {
         storage_path: storagePath,
         colaborador_id: colaboradorId || undefined,
       });
+
       queryClient.invalidateQueries({ queryKey: ['documentos'] });
       toast.success('Documento enviado com sucesso');
       setShowUpload(false);
@@ -163,6 +172,7 @@ export default function DocumentosPage() {
       setUploading(false);
     }
   };
+
   const handleOCR = async (doc: DocumentoListItem) => {
     setSelectedDocForOcr(doc);
     setOcrResult(null);
@@ -186,6 +196,7 @@ export default function DocumentosPage() {
       setIsProcessingOcr(false);
     }
   };
+
   const handleDownload = async (doc: DocumentoListItem) => {
     try {
       const path = doc.storage_path || doc.url?.split(`${BUCKET}/`).pop();
@@ -193,8 +204,10 @@ export default function DocumentosPage() {
         toast.error('Arquivo não encontrado');
         return;
       }
+
       const { data, error } = await supabase.storage.from(BUCKET).download(path);
       if (error) throw error;
+
       const url = URL.createObjectURL(data);
       const a = document.createElement('a');
       a.href = url;
@@ -210,9 +223,11 @@ export default function DocumentosPage() {
       toast.error(safeErrorMessage(e, 'Erro ao processar documento.'));
     }
   };
+
   const handleView = async (doc: DocumentoListItem) => {
     setSelectedDocForPreview(doc);
   };
+
   /** Resolve o link de abertura: caminho no bucket é assinado na hora, URL antiga é usada como veio. */
   const linkDoDocumento = async (doc: DocumentoListItem): Promise<string | null> => {
     const path = doc.storage_path || doc.url?.split(`${BUCKET}/`).pop();
@@ -222,6 +237,7 @@ export default function DocumentosPage() {
     if (error) return null;
     return data?.signedUrl || null;
   };
+
   const abrirDocumento = async (doc: DocumentoListItem) => {
     try {
       const link = await linkDoDocumento(doc);
@@ -234,16 +250,19 @@ export default function DocumentosPage() {
       toast.error(safeErrorMessage(e, 'Erro ao processar documento.'));
     }
   };
+
   const toOcrDocumentType = (tipo: string | undefined): 'cpf' | 'rg' | 'ctps' | 'comprovante_endereco' | undefined => {
     const t = (tipo || '').toLowerCase();
     return t === 'cpf' || t === 'rg' || t === 'ctps' || t === 'comprovante_endereco' ? t : undefined;
   };
+
   const formatSize = (bytes: number | null | undefined) => {
     if (!bytes) return '-';
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
+
   const filtered = documentos?.filter((d) => {
     const searchMatch =
       !search ||
@@ -252,6 +271,7 @@ export default function DocumentosPage() {
     const tipoMatch = tipoFilter === 'todos' || d.tipo === tipoFilter;
     return searchMatch && tipoMatch;
   });
+
   return (
     <>
       <PageTitle title="Documentos" description="Gestão de documentos" />
@@ -295,6 +315,7 @@ export default function DocumentosPage() {
                 ))}
               </SelectContent>
             </Select>
+
             <Select value={colaboradorFilter} onValueChange={setColaboradorFilter}>
               <SelectTrigger className="w-[180px] rounded-xl border-border/40">
                 <SelectValue placeholder="Colaborador" />
@@ -308,6 +329,7 @@ export default function DocumentosPage() {
                 ))}
               </SelectContent>
             </Select>
+
             <Button
               variant="ghost"
               size="sm"
@@ -322,6 +344,7 @@ export default function DocumentosPage() {
             </Button>
           </div>
         </div>
+
         {isLoading ? (
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
@@ -446,6 +469,7 @@ export default function DocumentosPage() {
             </Table>
           </motion.div>
         )}
+
         {/* OCR Dialog */}
         <Dialog
           open={!!selectedDocForOcr}
@@ -466,6 +490,7 @@ export default function DocumentosPage() {
                 para extração automática de dados.
               </DialogDescription>
             </DialogHeader>
+
             <div className="py-6 min-h-[200px] flex flex-col items-center justify-center border rounded-2xl bg-muted/20">
               {isProcessingOcr ? (
                 <div className="text-center space-y-4">
@@ -515,6 +540,7 @@ export default function DocumentosPage() {
                 </div>
               )}
             </div>
+
             <DialogFooter>
               <Button variant="outline" onClick={() => setSelectedDocForOcr(null)} className="rounded-xl">
                 Fechar
@@ -522,6 +548,7 @@ export default function DocumentosPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
         {/* Timeline Dialog */}
         <Dialog
           open={!!selectedDocForTimeline}
@@ -541,12 +568,14 @@ export default function DocumentosPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
         {/* Preview Component */}
         <DocumentoPreview
           documento={selectedDocForPreview}
           isOpen={!!selectedDocForPreview}
           onClose={() => setSelectedDocForPreview(null)}
         />
+
         {/* Upload Dialog */}
         <Dialog open={showUpload} onOpenChange={setShowUpload}>
           <DialogContent className="rounded-2xl">

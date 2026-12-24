@@ -18,6 +18,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { RUBRICAS_PADRAO } from '@/constants/rubricas';
 import { useEmpresas } from '@/hooks/useEmpresas';
+
 export function RubricasDialog() {
   const { empresaAtual } = useEmpresas();
   const [isOpen, setIsOpen] = useState(false);
@@ -33,6 +34,7 @@ export function RubricasDialog() {
     ativo: true,
   });
   const queryClient = useQueryClient();
+
   const { data: rubricas, isLoading } = useQuery({
     queryKey: ['rubricas_folha'],
     queryFn: async () => {
@@ -41,6 +43,7 @@ export function RubricasDialog() {
       return data;
     },
   });
+
   const createMutation = useMutation({
     mutationFn: async (rubrica: typeof newRubrica) => {
       const validacao = validarRubricaESocial(rubrica);
@@ -48,6 +51,7 @@ export function RubricasDialog() {
         const errorMsg = validacao.errors.map((e) => e.mensagem).join(', ');
         throw new Error(`Divergência eSocial: ${errorMsg}`);
       }
+
       const { error } = await supabase
         .from('rubricas_folha')
         .insert(
@@ -78,6 +82,7 @@ export function RubricasDialog() {
       toast.error(safeErrorMessage(error, 'Erro ao criar rubrica.'));
     },
   });
+
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase
@@ -95,6 +100,7 @@ export function RubricasDialog() {
       toast.error(safeErrorMessage(error, 'Erro ao remover rubrica.'));
     },
   });
+
   const importarPadraoMutation = useMutation({
     mutationFn: async () => {
       const { data: existentes, error: selectError } = await supabase.from('rubricas_folha').select('codigo');
@@ -130,6 +136,7 @@ export function RubricasDialog() {
       toast.error(safeErrorMessage(error, 'Erro ao importar rubricas padrão.'));
     },
   });
+
   const corrigirMutation = useMutation({
     mutationFn: async ({
       id,
@@ -169,6 +176,7 @@ export function RubricasDialog() {
       toast.error(safeErrorMessage(error, 'Erro ao corrigir a rubrica.'));
     },
   });
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
@@ -210,6 +218,7 @@ export function RubricasDialog() {
             </div>
           </div>
         </DialogHeader>
+
         {isAdding && (
           <div className="mt-4 p-4 border rounded-xl bg-muted/30 space-y-4 animate-in fade-in slide-in-from-top-2 shadow-xs">
             <div className="grid grid-cols-2 gap-4">
@@ -293,6 +302,7 @@ export function RubricasDialog() {
             </div>
           </div>
         )}
+
         <div className="mt-4 border rounded-xl overflow-hidden">
           <Table>
             <TableHeader className="bg-muted/50">

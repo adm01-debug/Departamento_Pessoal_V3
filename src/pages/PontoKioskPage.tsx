@@ -19,9 +19,11 @@ import { useOnMount } from '@/hooks/useMountEffects';
 import { loggerService } from '@/services/loggerService';
 import type { UiRecord } from '@/types/uiRecord';
 import { useEmpresas } from '@/hooks/useEmpresas';
+
 // E-035/E50-33: ponto geográfico fixo de fallback (usado somente quando o
 // hardware do quiosque não expõe GPS).
 const KIOSK_GEO_FIXO = { latitude: -23.5505, longitude: -46.6333 } as const;
+
 // E50-33: cada terminal físico gera e persiste seu próprio identificador na
 // primeira execução — substitui o `KIOSK-01` hardcoded que fazia todo
 // registro parecer vir do mesmo dispositivo fantasma, sem rastreabilidade
@@ -39,6 +41,7 @@ function getKioskDeviceId(): string {
     return 'KIOSK-SEM-PERSISTENCIA';
   }
 }
+
 export default function PontoKioskPage() {
   const { empresaAtual } = useEmpresas();
   const [deviceId] = useState(getKioskDeviceId);
@@ -52,6 +55,7 @@ export default function PontoKioskPage() {
   // E50-33: segundo fator (PIN pessoal) — só exigido quando a empresa ativa
   // habilitou `exigir_pin_quiosque`. Matrícula sozinha nunca mais autentica.
   const [pinSeguranca, setPinSeguranca] = useState('');
+
   const handleSync = useCallback(async () => {
     if (isSyncing || !navigator.onLine) return;
     setIsSyncing(true);
@@ -76,9 +80,11 @@ export default function PontoKioskPage() {
       void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     }
   }, [isSyncing]);
+
   useOnMount(() => {
     void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
   });
+
   useEffect(() => {
     const interval = setInterval(() => {
       void pontoOfflineService.getQueueSize().then((tamanho) => {
@@ -88,10 +94,12 @@ export default function PontoKioskPage() {
     }, 10000);
     return () => clearInterval(interval);
   }, [isSyncing, handleSync]);
+
   useEffect(() => {
     const i = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(i);
   }, []);
+
   const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (pin.length < 1 || !empresaAtual?.id) return;
@@ -104,8 +112,10 @@ export default function PontoKioskPage() {
         .eq('matricula', pin)
         .eq('empresa_id', empresaAtual.id)
         .maybeSingle();
+
       if (error) throw error;
       if (!colab) throw new Error('Matrícula inválida para a empresa ativa');
+
       setSelectedColab(colab);
       const firstName = (colab.nome_completo ?? 'Colaborador').split(' ')[0];
       // D2: quem usa o relógio da unidade não bate no quiosque. Falha na
@@ -140,6 +150,7 @@ export default function PontoKioskPage() {
       setLoading(false);
     }
   };
+
   const handleSegundoFatorSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedColab || pinSeguranca.length < 4) return;
@@ -172,6 +183,7 @@ export default function PontoKioskPage() {
       setLoading(false);
     }
   };
+
   // E-035: geolocalização validada do quiosque (mesmo padrão do captureGeo
   // do PontoPage). Fallback para o ponto fixo apenas se o GPS estiver
   // indisponível ou a permissão for negada — origem sempre registrada.
@@ -198,6 +210,7 @@ export default function PontoKioskPage() {
         { enableHighAccuracy: true, timeout: 8000 }
       );
     });
+
   const registrar = async (tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida') => {
     setLoading(true);
     try {
@@ -212,6 +225,7 @@ export default function PontoKioskPage() {
         dispositivoId: deviceId,
         metadata: { origem_geo: geoReal.origem, canal: 'kiosk' },
       };
+
       if (!selectedColab) return;
       if (!navigator.onLine) {
         await pontoOfflineService.queueRegistro({
@@ -243,6 +257,7 @@ export default function PontoKioskPage() {
         });
         toast.success('Ponto registrado com sucesso!');
       }
+
       setStep('success');
       speak('Ponto registrado com sucesso. Bom trabalho!');
       setTimeout(() => {
@@ -258,6 +273,7 @@ export default function PontoKioskPage() {
       void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     }
   };
+
   const [speaking, setSpeaking] = useState(false);
   const speak = (text: string) => {
     if ('speechSynthesis' in window) {
@@ -269,6 +285,7 @@ export default function PontoKioskPage() {
       window.speechSynthesis.speak(utterance);
     }
   };
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 p-6 font-body">
       <div className="max-w-4xl mx-auto flex items-center justify-between mb-8">
@@ -283,6 +300,7 @@ export default function PontoKioskPage() {
             </p>
           </div>
         </div>
+
         <div className="flex items-center gap-2">
           {offlineQueueSize > 0 && (
             <Badge
@@ -300,6 +318,7 @@ export default function PontoKioskPage() {
           {navigator.onLine && isSyncing && <RefreshCw className="h-5 w-5 text-primary animate-spin" />}
         </div>
       </div>
+
       <AnimatePresence>
         {speaking && (
           <motion.div
@@ -324,6 +343,7 @@ export default function PontoKioskPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
       <div className="max-w-md mx-auto mt-12">
         <div className="text-center mb-12">
           <div className="text-7xl font-display font-bold tabular-nums mb-2">
@@ -333,6 +353,7 @@ export default function PontoKioskPage() {
             {time.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })}
           </p>
         </div>
+
         {step === 'pin' && (
           <Card className="shadow-2xl border-primary/20">
             <CardHeader className="text-center">
@@ -350,13 +371,14 @@ export default function PontoKioskPage() {
                   className="text-center text-4xl h-16 tracking-[1em]"
                   autoFocus
                 />
-                <Button className="w-full h-14 text-lg font-display rounded-xl" disabled={loading}>
+                <Button className="w-full  text-lg font-display rounded-xl" disabled={loading}>
                   {loading ? 'Verificando...' : 'Confirmar'}
                 </Button>
               </form>
             </CardContent>
           </Card>
         )}
+
         {step === 'segundo_fator' && selectedColab && (
           <Card className="shadow-2xl border-primary/20">
             <CardHeader className="text-center">
@@ -379,7 +401,7 @@ export default function PontoKioskPage() {
                   autoFocus
                 />
                 <Button
-                  className="w-full h-14 text-lg font-display rounded-xl"
+                  className="w-full  text-lg font-display rounded-xl"
                   disabled={loading || pinSeguranca.length < 4}
                 >
                   {loading ? 'Verificando...' : 'Confirmar PIN'}
@@ -400,6 +422,7 @@ export default function PontoKioskPage() {
             </CardContent>
           </Card>
         )}
+
         {step === 'action' && selectedColab && (
           <Card className="shadow-2xl border-primary/20">
             <CardHeader className="text-center">
@@ -452,6 +475,7 @@ export default function PontoKioskPage() {
             </CardContent>
           </Card>
         )}
+
         {step === 'relogio' && selectedColab && (
           <Card className="shadow-2xl border-primary/20">
             <CardHeader className="text-center">
@@ -477,6 +501,7 @@ export default function PontoKioskPage() {
             </CardContent>
           </Card>
         )}
+
         {step === 'success' && (
           <div className="text-center p-12 animate-in zoom-in duration-300">
             <div className="mx-auto w-24 h-24 bg-success/20 rounded-full flex items-center justify-center mb-6">

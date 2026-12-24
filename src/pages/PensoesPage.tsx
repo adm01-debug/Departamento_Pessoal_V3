@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import { Pencil, Plus, Scale, Trash2 } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
+
 const FORM_VAZIO = {
   colaborador_id: '',
   beneficiario: '',
@@ -32,6 +33,7 @@ const FORM_VAZIO = {
   agencia: '',
   conta: '',
 };
+
 function toPayload(d: typeof FORM_VAZIO) {
   return validateTablePayload(
     'pensoes',
@@ -51,6 +53,7 @@ function toPayload(d: typeof FORM_VAZIO) {
     'PensoesPage:pensoes'
   );
 }
+
 export default function PensoesPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -61,6 +64,7 @@ export default function PensoesPage() {
   const idCampo7 = useId();
   const idCampo8 = useId();
   const idCampo9 = useId();
+
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   // Editar/excluir só para RH/admin (mesmo critério do usePiiMask): o form de
@@ -71,7 +75,9 @@ export default function PensoesPage() {
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
   const [form, setForm] = useState(FORM_VAZIO);
+
   const empresaId = empresaAtual?.id;
+
   const { data, isLoading } = useQuery({
     queryKey: ['pensoes', empresaId],
     queryFn: async () => {
@@ -86,13 +92,16 @@ export default function PensoesPage() {
       if (error) throw error;
       return data || [];
     },
+
     enabled: !!empresaId,
   });
+
   const { data: colaboradores } = useQuery({
     queryKey: ['colaboradores', empresaId],
     queryFn: () => colaboradorService.list(empresaId!),
     enabled: !!empresaId,
   });
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const { error } = await supabase.from('pensoes').insert(toPayload(d));
@@ -105,6 +114,7 @@ export default function PensoesPage() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao cadastrar pensão.')),
   });
+
   const atualizar = useMutation({
     mutationFn: async ({ id, d }: { id: string; d: typeof form }) => {
       // Escopo de empresa garantido pela RLS tenant_pensoes (via colaborador).
@@ -120,6 +130,7 @@ export default function PensoesPage() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar pensão.')),
   });
+
   type PensaoRow = NonNullable<typeof data>[number];
   const abrirNova = () => {
     setEditId(null);
@@ -140,6 +151,7 @@ export default function PensoesPage() {
     });
     setOpen(true);
   };
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { data, error } = await supabase.from('pensoes').delete().eq('id', id).select('id');
@@ -152,6 +164,7 @@ export default function PensoesPage() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao excluir pensão.')),
   });
+
   return (
     <>
       <PageTitle title="Pensões" description="Gestão de pensões alimentícias" />

@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+
 export default function EmpresasPage() {
   const navigate = useNavigate();
   const { isAdmin } = useAuth();
@@ -39,9 +40,11 @@ export default function EmpresasPage() {
     reativarEmpresa,
     isEncerrando,
   } = useTodasEmpresas();
+
   // QA-154: encerrar pede o motivo e confirma; reativar desfaz o carimbo.
   const [empresaAEncerrar, setEmpresaAEncerrar] = useState<Empresa | null>(null);
   const [motivo, setMotivo] = useState('');
+
   const handleConfirmarEncerramento = useCallback(async () => {
     if (!empresaAEncerrar) return;
     try {
@@ -53,6 +56,7 @@ export default function EmpresasPage() {
       // para o administrador corrigir o motivo e tentar de novo.
     }
   }, [empresaAEncerrar, encerrarEmpresa, motivo]);
+
   const handleSearchChange = useCallback(
     (val: string) => {
       setSearch(val);
@@ -60,12 +64,14 @@ export default function EmpresasPage() {
     },
     [setSearch, setPage]
   );
+
   const handlePageChange = useCallback(
     (p: number) => {
       setPage(p);
     },
     [setPage]
   );
+
   return (
     <>
       <EntityGridPageContainer<Empresa>
@@ -115,7 +121,7 @@ export default function EmpresasPage() {
               <CardContent>
                 <div className="flex items-center justify-between">
                   {/* QA 168: a inativa precisa ficar visualmente distinta — ela some dos
-seletores, e sem o selo parece que a empresa foi apagada. */}
+                    seletores, e sem o selo parece que a empresa foi apagada. */}
                   <div
                     className={cn(
                       'flex items-center gap-1.5 text-sm font-body',
@@ -178,6 +184,7 @@ seletores, e sem o selo parece que a empresa foi apagada. */}
           </motion.div>
         )}
       />
+
       <Dialog
         open={!!empresaAEncerrar}
         onOpenChange={(aberto) => {

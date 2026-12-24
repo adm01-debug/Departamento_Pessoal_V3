@@ -15,6 +15,7 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight, Power, Trash2, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -22,18 +23,22 @@ import { BeneficiosDashboard } from '@/components/beneficios/BeneficiosDashboard
 import { CustoBeneficiosPorTipo } from '@/components/beneficios/CustoBeneficiosPorTipo';
 import { BeneficioHistorico } from '@/components/beneficios/BeneficioHistorico';
 import { AdesoesBeneficioDialog, type BeneficioResumo } from '@/components/beneficios/AdesoesBeneficioDialog';
+
 export default function BeneficiosPage() {
   const [search, setSearch] = useState('');
   const [adesoesDe, setAdesoesDe] = useState<BeneficioResumo | null>(null);
   const { empresaAtual } = useEmpresas();
   const navigate = useNavigate();
+
   const queryClient = useQueryClient();
   const empresaId = empresaAtual?.id;
+
   const { data: beneficios = [], isLoading } = useQuery({
     queryKey: ['beneficios-full', empresaId],
     queryFn: () => beneficioService.listComAdesao(empresaId!),
     enabled: !!empresaId,
   });
+
   const excluir = useMutation({
     mutationFn: (id: string) => beneficioService.excluir(id, empresaId),
     onSuccess: () => {
@@ -45,6 +50,7 @@ export default function BeneficiosPage() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao excluir benefício.')),
   });
+
   // Benefício com adesão não é apagado: `beneficios_colaboradores` guarda quem
   // recebe o quê, e apagar o plano levaria esse histórico junto. A tela inativa.
   // O interruptor alterna nos dois sentidos, então inativar é reversível.
@@ -62,8 +68,10 @@ export default function BeneficiosPage() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar benefício.')),
   });
+
   const filtered = beneficios.filter((b) => !search || b.nome.toLowerCase().includes(search.toLowerCase()));
   const formatCurrency = (v: number | null) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
   return (
     <>
       <PageTitle title="Benefícios Inteligentes" description="Gestão estratégica de benefícios e adesões" />
@@ -104,6 +112,7 @@ export default function BeneficiosPage() {
               <History className="h-4 w-4" /> Auditoria
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="dashboard" className="space-y-6">
             {isLoading ? (
               <div className="flex justify-center p-12">
@@ -113,14 +122,16 @@ export default function BeneficiosPage() {
               <>
                 <BeneficiosDashboard beneficios={beneficios} />
                 {/* O dashboard acima estima custo por `valor × adesões`; esta
-faixa traz o custo real da view, separando empresa de
-coparticipação do colaborador. */}
+                    faixa traz o custo real da view, separando empresa de
+                    coparticipação do colaborador. */}
                 <CustoBeneficiosPorTipo empresaId={empresaId} />
               </>
             )}
           </TabsContent>
+
           <TabsContent value="gestao" className="space-y-6">
             <DataTableToolbar search={search} onSearchChange={setSearch} searchPlaceholder="Buscar benefício..." />
+
             {isLoading ? (
               <div className="flex justify-center p-8">
                 <Spinner size="lg" />
@@ -254,6 +265,7 @@ coparticipação do colaborador. */}
               </motion.div>
             )}
           </TabsContent>
+
           <TabsContent value="auditoria" className="space-y-6">
             <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
@@ -264,7 +276,7 @@ coparticipação do colaborador. */}
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-[10px] gap-1"
+                    className="text-[10px]  gap-1"
                     onClick={() => navigate('/auditoria')}
                   >
                     Auditoria Global <ArrowRight className="h-3 w-3" />

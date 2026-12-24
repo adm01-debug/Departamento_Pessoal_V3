@@ -12,11 +12,13 @@ import { useAuth } from '@/hooks/useAuth';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useSystemHealth } from '@/hooks/useSystemHealth';
 import { Activity } from 'lucide-react';
+
 interface HeaderProps {
   onMenuClick?: () => void;
   user?: { name: string; email: string; avatar?: string };
   className?: string;
 }
+
 export function Header({ onMenuClick, user, className }: HeaderProps) {
   useAuth();
   const { empresaAtual, userEmpresas, temMultiplasEmpresas, trocarEmpresa } = useEmpresas();
@@ -24,6 +26,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
   const handleSearchClick = () => {
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true }));
   };
+
   return (
     <header
       role="banner"
@@ -43,12 +46,14 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
         >
           <Menu className="h-5 w-5" />
         </Button>
+
         {/* Navigation Control */}
         <div className="flex items-center gap-2">
           <BackButton />
           <div className="h-4 w-[1px] bg-border/40 mx-1 hidden md:block" />
           <Breadcrumbs className="md:flex" />
         </div>
+
         {/* Compact search trigger */}
         <button
           onClick={handleSearchClick}
@@ -64,6 +69,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
           </kbd>
         </button>
       </div>
+
       <div className="flex items-center gap-3">
         {/* Sync Status Badge */}
         <div
@@ -85,6 +91,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
             </span>
           )}
         </div>
+
         <div className="flex items-center gap-1.5">
           {/* Company badge in header (mobile-visible) */}
           <div className="lg:hidden">

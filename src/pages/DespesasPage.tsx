@@ -33,6 +33,7 @@ import {
   Send,
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/format';
+
 const statusColors: Record<DespesaStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
   rascunho: 'outline',
   pendente: 'secondary',
@@ -42,6 +43,7 @@ const statusColors: Record<DespesaStatus, 'default' | 'secondary' | 'destructive
   pago: 'default',
   cancelado: 'outline',
 };
+
 const statusLabels: Record<DespesaStatus, string> = {
   rascunho: 'Rascunho',
   pendente: 'Pendente',
@@ -51,6 +53,7 @@ const statusLabels: Record<DespesaStatus, string> = {
   pago: 'Pago',
   cancelado: 'Cancelado',
 };
+
 const tipoLabels: Record<DespesaTipo, string> = {
   reembolso: 'Reembolso',
   adiantamento: 'Adiantamento',
@@ -60,6 +63,7 @@ const tipoLabels: Record<DespesaTipo, string> = {
   transporte: 'Transporte',
   outro: 'Outro',
 };
+
 const emptyForm = {
   colaborador_id: '',
   tipo: 'reembolso' as DespesaTipo,
@@ -68,6 +72,7 @@ const emptyForm = {
   valor: '',
   data_despesa: '',
 };
+
 export default function DespesasPage() {
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -77,6 +82,7 @@ export default function DespesasPage() {
   const idCampo6 = useId();
   const idCampo7 = useId();
   const idCampo8 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -85,6 +91,7 @@ export default function DespesasPage() {
   const [rejectTarget, setRejectTarget] = useState<string | null>(null);
   const [rejectMotivo, setRejectMotivo] = useState('');
   const [integrando, setIntegrando] = useState<DespesaParaFolha | null>(null);
+
   const { data: despesas = [], isLoading } = useQuery({
     queryKey: ['despesas', empresaAtual?.id],
     queryFn: () => despesaService.listar(empresaAtual!.id),
@@ -103,6 +110,7 @@ export default function DespesasPage() {
     enabled: !!empresaAtual?.id,
   });
   const competenciaPorFolha = new Map(folhas.map((f) => [f.id, f.competencia]));
+
   const criar = useMutation({
     mutationFn: async () => {
       const created = await despesaService.criar({ ...form, valor: Number(form.valor), empresa_id: empresaAtual!.id });
@@ -120,6 +128,7 @@ export default function DespesasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar despesa.')),
   });
+
   const aprovar = useMutation({
     mutationFn: (id: string) => despesaService.aprovar(id, empresaAtual!.id),
     onSuccess: () => {
@@ -128,6 +137,7 @@ export default function DespesasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar despesa.')),
   });
+
   const rejeitar = useMutation({
     mutationFn: () => despesaService.rejeitar(rejectTarget!, empresaAtual!.id, rejectMotivo),
     onSuccess: () => {
@@ -138,6 +148,7 @@ export default function DespesasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar despesa.')),
   });
+
   const marcarPago = useMutation({
     mutationFn: (id: string) => despesaService.marcarPago(id, empresaAtual!.id),
     onSuccess: () => {
@@ -151,6 +162,7 @@ export default function DespesasPage() {
       toast.error(safeErrorMessage(e, 'Erro ao marcar a despesa como paga.'));
     },
   });
+
   const integrarFolha = useMutation({
     mutationFn: (p: { id: string; folhaId: string }) => despesaService.integrarFolha(p.id, p.folhaId, empresaAtual!.id),
     onSuccess: () => {
@@ -162,6 +174,7 @@ export default function DespesasPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao enviar a despesa para a folha.')),
   });
+
   const excluir = useMutation({
     mutationFn: (id: string) => despesaService.excluir(id, empresaAtual!.id),
     onSuccess: () => {
@@ -169,17 +182,20 @@ export default function DespesasPage() {
       toast.success('Excluída');
     },
   });
+
   const abrirComprovante = async (path: string) => {
     const url = await despesaService.getComprovanteUrl(path);
     if (url) window.open(safeHref(url), '_blank', 'noopener');
     else toast.error('Não foi possível gerar link do comprovante');
   };
+
   const totalPendente = despesas
     .filter((d) => d.status === 'pendente')
     .reduce((s: number, d) => s + Number(d.valor), 0);
   const totalAprovado = despesas
     .filter((d) => ['aprovado', 'integrado_folha', 'pago'].includes(d.status ?? ''))
     .reduce((s: number, d) => s + Number(d.valor), 0);
+
   return (
     <>
       <PageTitle title="Despesas e Reembolsos" description="Controle de despesas e reembolsos" />
@@ -222,6 +238,7 @@ export default function DespesasPage() {
             </CardContent>
           </Card>
         </div>
+
         <div className="flex justify-end mb-4">
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
@@ -342,6 +359,7 @@ export default function DespesasPage() {
             </DialogContent>
           </Dialog>
         </div>
+
         {isLoading ? (
           <Spinner />
         ) : (
@@ -479,6 +497,7 @@ export default function DespesasPage() {
             </Table>
           </Card>
         )}
+
         <Dialog
           open={!!rejectTarget}
           onOpenChange={(o) => {
@@ -522,6 +541,7 @@ export default function DespesasPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
         <EnviarParaFolhaDialog
           key={integrando?.id ?? 'sem-despesa'}
           despesa={integrando}

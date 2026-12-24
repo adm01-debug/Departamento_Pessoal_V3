@@ -23,18 +23,22 @@ import { usePiiMask } from '@/hooks/usePiiMask';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import type { Tables } from '@/integrations/supabase/database.types';
+
 type HoleriteRow = Tables<'folha_itens'> & {
   folha: Pick<Tables<'folhas_pagamento'>, 'competencia' | 'tipo'> | null;
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo' | 'cpf' | 'cargo'> | null;
 };
+
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
 }
+
 export default function HoleritesPage() {
   const pii = usePiiMask();
   const { empresaAtual, empresaAtualId } = useEmpresas();
   const [busca, setBusca] = useState('');
   const [mesFiltro, setMesFiltro] = useState(currentCompetenciaLocal());
+
   // O recorte por empresa é da RLS; o id na chave evita que o cache entregue
   // holerites da empresa anterior na primeira pintura após a troca.
   const {
@@ -54,10 +58,10 @@ export default function HoleritesPage() {
             .from('folha_itens')
             .select(
               `
-*,
-folha:folhas_pagamento(competencia, tipo),
-colaborador:colaboradores(nome_completo, cpf, cargo)
-`
+          *,
+          folha:folhas_pagamento(competencia, tipo),
+          colaborador:colaboradores(nome_completo, cpf, cargo)
+        `
             )
             .filter('folha.competencia', 'eq', mesFiltro)
             .order('created_at', { ascending: false })
@@ -67,6 +71,7 @@ colaborador:colaboradores(nome_completo, cpf, cargo)
       );
     },
   });
+
   const filtered = useMemo(() => {
     return (
       holerites?.filter((h) => {
@@ -75,6 +80,7 @@ colaborador:colaboradores(nome_completo, cpf, cargo)
       }) || []
     );
   }, [holerites, busca]);
+
   const totals = useMemo(() => {
     return filtered.reduce(
       (acc, h) => ({
@@ -85,10 +91,12 @@ colaborador:colaboradores(nome_completo, cpf, cargo)
       { proventos: 0, descontos: 0, liquido: 0 }
     );
   }, [filtered]);
+
   const handleDownload = (h: HoleriteRow) => {
     try {
       const colab = h.colaborador;
       const folha = h.folha;
+
       void registrarAcessoPII('folha_itens', 'download', {
         empresaId: empresaAtual?.id,
         registroId: h.id,
@@ -111,6 +119,7 @@ colaborador:colaboradores(nome_completo, cpf, cargo)
       toast.error('Erro ao gerar PDF do holerite.');
     }
   };
+
   return (
     <>
       <PageTitle title="Holerites Digitais" description="Consulta e emissão de demonstrativos de pagamento" />
@@ -154,6 +163,7 @@ colaborador:colaboradores(nome_completo, cpf, cargo)
               </div>
             </CardContent>
           </Card>
+
           {/* Main Content */}
           <div className="lg:col-span-3 space-y-6">
             {/* Summary KPIs */}
@@ -181,7 +191,9 @@ colaborador:colaboradores(nome_completo, cpf, cargo)
                 </motion.div>
               ))}
             </div>
+
             <DescontosDisciplinaresPendentesCard empresaId={empresaAtualId} competencia={mesFiltro} />
+
             {/* Holerites List */}
             <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated bg-card">
               <CardContent className="p-0">

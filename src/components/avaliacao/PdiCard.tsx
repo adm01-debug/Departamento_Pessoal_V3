@@ -22,6 +22,7 @@ import {
   TINTA_PRAZO,
   type PdiDerivado,
 } from './pdiComum';
+
 /**
  * ============================================================================
  * CARD DE PDI — aba "PDI".
@@ -29,14 +30,14 @@ import {
  * Card ANALÍTICO horizontal (nada de linha simples) com seis regiões fixas, na
  * ordem da referência:
  *
- * A · identificação — avatar + título do PDI + colaborador + cargo ·
- * departamento + badge da competência;
- * B · progresso — barra + leitura da execução;
- * C · ação — a ação de desenvolvimento registrada no plano;
- * D · prazo — data + dias restantes/em atraso;
- * E · status — badge do status REAL do plano + situação do prazo
- * (informação COMPLEMENTAR, nunca no lugar do status);
- * F · ações — "Ver PDI" + menu com as navegações reais.
+ *   A · identificação — avatar + título do PDI + colaborador + cargo ·
+ *       departamento + badge da competência;
+ *   B · progresso      — barra + leitura da execução;
+ *   C · ação           — a ação de desenvolvimento registrada no plano;
+ *   D · prazo          — data + dias restantes/em atraso;
+ *   E · status         — badge do status REAL do plano + situação do prazo
+ *       (informação COMPLEMENTAR, nunca no lugar do status);
+ *   F · ações          — "Ver PDI" + menu com as navegações reais.
  *
  * ── PROGRESSO HONESTO ───────────────────────────────────────────────────────
  * O percentual sai de `pdi_plano_desenvolvimento.progresso` (etapa 175 do QA).
@@ -66,6 +67,7 @@ import {
  * nada próprio no hover: só cor de fundo/borda/realce da ação).
  * ============================================================================
  */
+
 interface PdiCardProps {
   item: PdiDerivado;
   /** Posição na cascata de entrada (mesma régua do Dashboard Executivo). */
@@ -83,6 +85,7 @@ interface PdiCardProps {
   /** Grava o percentual informado no card (0–100). Sem isso, o card só lê. */
   onInformarProgresso?: (item: PdiDerivado, percentual: number) => void;
 }
+
 /** Avatar por categoria de status — a MESMA família do badge da região E. */
 const AVATAR_CATEGORIA: Record<string, string> = {
   em_andamento: 'bg-warning/15 text-warning ring-warning/20',
@@ -90,12 +93,14 @@ const AVATAR_CATEGORIA: Record<string, string> = {
   concluido: 'bg-success/15 text-success ring-success/20',
   todos: 'bg-muted/40 text-muted-foreground ring-border/60',
 };
+
 /** Faixa lateral: cor semântica da situação do prazo, em intensidade discreta. */
 const FAIXA_PRAZO: Record<string, string> = {
   vencido: 'bg-destructive-vivid/80',
   concluido: 'bg-success/80',
   em_dia: 'bg-primary/45',
 };
+
 export function PdiCard({
   item,
   indice = 0,
@@ -108,6 +113,7 @@ export function PdiCard({
 }: PdiCardProps) {
   const local = [item.cargo, item.departamento].filter(Boolean).join(' · ');
   const podeExcluir = Boolean(onExcluir && item.id);
+
   /**
    * Percentual REAL do plano (`progresso`, etapa 175 do QA). `null` quando o
    * plano nunca foi acompanhado — o trilho fica vazio e a leitura é textual.
@@ -115,10 +121,11 @@ export function PdiCard({
    */
   const percentual = item.progresso;
   /* MOCK VISUAL: só substitui quando o plano NÃO tem progresso real. Plano já
-acompanhado continua mostrando o número do banco — o mock nunca o esconde. */
+     acompanhado continua mostrando o número do banco — o mock nunca o esconde. */
   const mock = percentual === null ? getMockPdiProgress(item) : null;
   const exibido = mock ? mock.percent : percentual;
   const corBarra = mock ? mock.tone : percentual === null ? 'bg-muted-foreground/40' : 'bg-primary';
+
   return (
     <MotionCard
       {...entradaCard(indice)}
@@ -126,6 +133,7 @@ acompanhado continua mostrando o número do banco — o mock nunca o esconde. */
     >
       {/* Faixa lateral esquerda — semântica do prazo, discreta. */}
       <span aria-hidden className={cn('absolute inset-y-0 left-0 w-[3px]', FAIXA_PRAZO[item.situacao])} />
+
       <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,29fr)_minmax(0,20fr)_minmax(0,18fr)_minmax(0,12fr)_minmax(0,11fr)_minmax(0,10fr)] lg:items-center lg:gap-4">
         {/* ── A · Identificação ──────────────────────────────────────────── */}
         <div className="flex min-w-0 items-start gap-3">
@@ -146,6 +154,7 @@ acompanhado continua mostrando o número do banco — o mock nunca o esconde. */
               {iniciais(item.colaborador)}
             </span>
           )}
+
           <div className="min-w-0 space-y-1">
             <h3 className="font-display text-[13px] font-semibold leading-tight tracking-tight">{item.titulo}</h3>
             <p className="truncate text-[11px] leading-tight text-muted-foreground">{item.colaborador}</p>
@@ -158,8 +167,9 @@ acompanhado continua mostrando o número do banco — o mock nunca o esconde. */
             )}
           </div>
         </div>
+
         {/* Blocos B–E: grid de 2 colunas no mobile/tablet e itens do grid do
-card no desktop (`lg:contents` — o contêiner não cria caixa). */}
+            card no desktop (`lg:contents` — o contêiner não cria caixa). */}
         <div className="grid grid-cols-2 gap-3 lg:contents">
           {/* ── B · Progresso ────────────────────────────────────────────── */}
           <div className="min-w-0 space-y-1.5 lg:border-l lg:border-border/30 lg:pl-4">
@@ -207,6 +217,7 @@ card no desktop (`lg:contents` — o contêiner não cria caixa). */}
               <p className="text-[10px] leading-snug text-muted-foreground">{percentual}% de execução registrada</p>
             )}
           </div>
+
           {/* ── C · Ação de desenvolvimento ──────────────────────────────── */}
           <div className="min-w-0 space-y-1 lg:border-l lg:border-border/30 lg:pl-4">
             <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -217,6 +228,7 @@ card no desktop (`lg:contents` — o contêiner não cria caixa). */}
               <span className="line-clamp-3">{item.acao ?? 'Nenhuma ação registrada no plano.'}</span>
             </p>
           </div>
+
           {/* ── D · Prazo ────────────────────────────────────────────────── */}
           <div className="space-y-0.5 lg:border-l lg:border-border/30 lg:pl-4">
             <p className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -235,6 +247,7 @@ card no desktop (`lg:contents` — o contêiner não cria caixa). */}
               {item.prazoDescricao}
             </p>
           </div>
+
           {/* ── E · Status (do plano) + situação do prazo (complementar) ─── */}
           <div className="min-w-0 space-y-1 lg:border-l lg:border-border/30 lg:pl-4">
             <span className={cn(ETIQUETA_BASE, CLASSE_STATUS[item.categoria])}>{item.statusRotulo}</span>
@@ -243,6 +256,7 @@ card no desktop (`lg:contents` — o contêiner não cria caixa). */}
               {ROTULO_PRAZO[item.situacao]}
             </span>
           </div>
+
           {/* ── F · Ações (só o que o sistema realmente faz) ─────────────── */}
           <div className="flex items-center justify-end gap-1.5">
             {onVerPdi && (
@@ -256,6 +270,7 @@ card no desktop (`lg:contents` — o contêiner não cria caixa). */}
                 <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             )}
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -269,7 +284,7 @@ card no desktop (`lg:contents` — o contêiner não cria caixa). */}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 {/* Exportação em PDF que existia no botão da página antiga
-(`gerarPDIPDF`) — mesmos campos, mesma função. */}
+                        (`gerarPDIPDF`) — mesmos campos, mesma função. */}
                 <DropdownMenuItem
                   className="text-xs"
                   onClick={() =>

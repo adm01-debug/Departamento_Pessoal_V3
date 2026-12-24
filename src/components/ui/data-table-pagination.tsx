@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
+
 interface DataTablePaginationProps {
   currentPage: number;
   totalPages: number;
@@ -7,6 +8,7 @@ interface DataTablePaginationProps {
   pageSize: number;
   onPageChange: (page: number) => void;
 }
+
 export function DataTablePagination({
   currentPage,
   totalPages,
@@ -16,7 +18,9 @@ export function DataTablePagination({
 }: DataTablePaginationProps) {
   const start = (currentPage - 1) * pageSize + 1;
   const end = Math.min(currentPage * pageSize, totalItems);
+
   if (totalItems <= pageSize) return null;
+
   return (
     <div className="flex items-center justify-between px-4 py-3">
       <p className="text-sm text-muted-foreground font-body">
@@ -47,6 +51,7 @@ export function DataTablePagination({
         >
           <ChevronLeft className="h-4 w-4" />
         </Button>
+
         {/* Page numbers */}
         {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
           let page: number;
@@ -73,6 +78,7 @@ export function DataTablePagination({
             </Button>
           );
         })}
+
         <Button
           variant="ghost"
           size="icon"

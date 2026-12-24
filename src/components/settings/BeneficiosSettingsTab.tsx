@@ -17,14 +17,17 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { beneficioSchema } from '@/schemas/beneficio';
 import { useEmpresas } from '@/hooks/useEmpresas';
+
 export function BeneficiosSettingsTab() {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
+
   const qc = useQueryClient();
   const { empresaAtual } = useEmpresas();
   const [openNew, setOpenNew] = useState(false);
   const [form, setForm] = useState({ nome: '', tipo: '', valor: '' });
+
   // QA 158 (HK-08): sem filtro de empresa a RLS devolvia os planos das duas empresas.
   const { data: regras = [], isLoading } = useQuery({
     queryKey: ['configuracoes-beneficios', empresaAtual?.id],
@@ -42,6 +45,7 @@ export function BeneficiosSettingsTab() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
       const nome = d.nome.trim().slice(0, 100);
@@ -49,10 +53,12 @@ export function BeneficiosSettingsTab() {
       const valor = Number(d.valor);
       if (!nome) throw new Error('Nome do plano é obrigatório.');
       if (valor < 0 || valor > 99999.99 || isNaN(valor)) throw new Error('Valor inválido (entre 0 e 99.999,99).');
+
       // O gateway external-db-bridge recusa insert sem empresa_id em tabela
       // tenant-scoped com 403 TENANT_SCOPE_REQUIRED (external-db-bridge/
       // validation.ts:105-110). Sem esta guarda o botao falhava em producao.
       if (!empresaAtual?.id) throw new Error('Selecione uma empresa.');
+
       validateInput(beneficioSchema, { nome, tipo, valor }, 'BeneficiosSettingsTab:beneficios');
       const { error } = await supabase.from('beneficios').insert(
         validateTablePayload(
@@ -78,6 +84,7 @@ export function BeneficiosSettingsTab() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao criar regra de benefício.')),
   });
+
   const alternarStatus = useMutation({
     mutationFn: async ({ id, ativo }: { id: string; ativo: boolean }) => {
       const { error } = await supabase
@@ -94,6 +101,7 @@ export function BeneficiosSettingsTab() {
       toast.success('Status atualizado');
     },
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       if (!empresaAtual?.id) throw new Error('Selecione uma empresa.');
@@ -117,6 +125,7 @@ export function BeneficiosSettingsTab() {
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao excluir plano.')),
   });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
@@ -253,6 +262,7 @@ export function BeneficiosSettingsTab() {
           )}
         </CardContent>
       </Card>
+
       <Card className="border-warning/20 bg-warning/5 rounded-2xl">
         <CardContent className="p-4 flex items-center gap-3">
           <RefreshCw className="h-5 w-5 text-warning" />

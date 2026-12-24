@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { entradaCard } from './entradaCards';
+
 /**
  * ============================================================================
  * BANNER "FOCO AGORA" — Feedbacks.
@@ -16,6 +17,7 @@ import { entradaCard } from './entradaCards';
  * decorativa.
  * ============================================================================
  */
+
 interface FeedbacksFocoBannerProps {
   /** Quantidade real de feedbacks pendentes no ciclo. */
   pendentes: number;
@@ -26,8 +28,10 @@ interface FeedbacksFocoBannerProps {
   /** Ação real: liga o filtro "somente pendentes" da própria aba. */
   onVerPendentes?: () => void;
 }
+
 export function FeedbacksFocoBanner({ pendentes, prazo, indice = 0, onVerPendentes }: FeedbacksFocoBannerProps) {
   if (pendentes <= 0) return null;
+
   return (
     <motion.div
       {...entradaCard(indice)}
@@ -45,6 +49,7 @@ export function FeedbacksFocoBanner({ pendentes, prazo, indice = 0, onVerPendent
           <p className="text-[11px] leading-tight text-muted-foreground">{prazo}</p>
         </div>
       </div>
+
       <Button
         variant="outline"
         size="sm"

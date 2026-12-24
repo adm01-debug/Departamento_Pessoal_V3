@@ -6,27 +6,27 @@
  * (`<pre>{JSON.stringify(...)}</pre>`) como conteúdo principal. Agora é um painel
  * de conformidade, na mesma leitura de cima para baixo da referência da tela:
  *
- * 1. CABEÇALHO — FAIXA 1 em DOIS blocos, como a referência: informações
- * (ícone + título + descrição + contagem real de eventos/dias) · controles
- * principais à direita, na MESMA linha — período De/Até, busca e "Exportar
- * Trilha" imediatamente à direita da busca. "Mais filtros" NÃO fica aqui:
- * ele fecha a faixa de filtros (depois de "Todos os níveis"), e "Limpar"
- * não faz parte do cabeçalho (segue disponível no estado vazio).
- * 2. CHIPS — FAIXA 2: UMA barra horizontal única, que NUNCA quebra: os seis
- * atalhos por categoria COM contador (`FilterChip` compartilhado, o mesmo
- * da Auditoria de Admissões e da Jornada de Onboarding) seguidos, colados
- * na MESMA linha, dos seletores "Todos os usuários" e "Todos os níveis" e do
- * botão "Mais filtros". O painel de filtros avançados abre LOGO ABAIXO da
- * barra (fluxo normal do DOM, altura animada em 400ms), empurrando a
- * timeline. Faltando largura, a barra rola por dentro.
- * 3. TIMELINE — agrupada por DIA ("Hoje", "Ontem", "07 de outubro de 2026"),
- * com trilho vertical, horário e marcador colorido por categoria.
- * 4. EVENTO — REGISTRO em superfície própria, numa GRADE analítica de CINCO
- * colunas fixas: (B) ícone + título + descrição · (C) autor (avatar + nome +
- * e-mail + origem) · (D) metadado principal · (E) metadado complementar ·
- * (F) selo de resultado + botão "Ver detalhes". TODAS as linhas usam a MESMA
- * grade (`COLUNAS_RELATORIO`), então as colunas ficam alinhadas de evento a
- * evento mesmo quando o selo ou um dos metadados de um deles não existe.
+ *   1. CABEÇALHO — FAIXA 1 em DOIS blocos, como a referência: informações
+ *      (ícone + título + descrição + contagem real de eventos/dias) · controles
+ *      principais à direita, na MESMA linha — período De/Até, busca e "Exportar
+ *      Trilha" imediatamente à direita da busca. "Mais filtros" NÃO fica aqui:
+ *      ele fecha a faixa de filtros (depois de "Todos os níveis"), e "Limpar"
+ *      não faz parte do cabeçalho (segue disponível no estado vazio).
+ *   2. CHIPS     — FAIXA 2: UMA barra horizontal única, que NUNCA quebra: os seis
+ *      atalhos por categoria COM contador (`FilterChip` compartilhado, o mesmo
+ *      da Auditoria de Admissões e da Jornada de Onboarding) seguidos, colados
+ *      na MESMA linha, dos seletores "Todos os usuários" e "Todos os níveis" e do
+ *      botão "Mais filtros". O painel de filtros avançados abre LOGO ABAIXO da
+ *      barra (fluxo normal do DOM, altura animada em 400ms), empurrando a
+ *      timeline. Faltando largura, a barra rola por dentro.
+ *   3. TIMELINE  — agrupada por DIA ("Hoje", "Ontem", "07 de outubro de 2026"),
+ *      com trilho vertical, horário e marcador colorido por categoria.
+ *   4. EVENTO    — REGISTRO em superfície própria, numa GRADE analítica de CINCO
+ *      colunas fixas: (B) ícone + título + descrição · (C) autor (avatar + nome +
+ *      e-mail + origem) · (D) metadado principal · (E) metadado complementar ·
+ *      (F) selo de resultado + botão "Ver detalhes". TODAS as linhas usam a MESMA
+ *      grade (`COLUNAS_RELATORIO`), então as colunas ficam alinhadas de evento a
+ *      evento mesmo quando o selo ou um dos metadados de um deles não existe.
  *
  * DADOS: nenhuma query nova e nenhuma regra nova. A trilha vem do `audit_log`
  * (`tabela = 'desligamentos'`) e a MESMA chave de cache
@@ -129,14 +129,16 @@ import {
   type TrilhaLinhaCrua,
 } from './trilhaDerivacoes';
 import { TRILHA_EASE, TRILHA_SAIDA_DURACAO, coordenarTrilhaPorGrupo, trilhaRevealVariants } from './trilhaReveal';
+
 interface TrilhaAuditoriaProps {
   /** Entidade auditada — o módulo passa `desligamentos`. */
   tabela?: string;
 }
+
 /**
  * GRADE ANALÍTICA DO REGISTRO — as CINCO colunas à direita do trilho:
- * B evento · C responsável · D metadado principal · E metadado complementar ·
- * F ações.
+ *   B evento · C responsável · D metadado principal · E metadado complementar ·
+ *   F ações.
  *
  * TODAS as linhas usam exatamente esta grade, com os trilhos em `fr`, então o
  * alinhamento é idêntico de linha para linha independentemente do conteúdo. Na
@@ -163,6 +165,7 @@ const COLUNAS_RELATORIO =
   'grid grid-cols-2 gap-x-4 gap-y-3 ' +
   'xl:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_minmax(0,1.05fr)_minmax(0,1.05fr)_minmax(228px,1.5fr)] ' +
   'xl:items-start xl:gap-x-5 xl:gap-y-0';
+
 /**
  * SUPERFÍCIE DO REGISTRO — o "card" discreto de cada evento (colunas B–F), um
  * degrau mais escuro que o painel (`--background` sobre `--card`), com a borda
@@ -178,6 +181,7 @@ const SUPERFICIE_LINHA =
   'rounded-lg border border-border/30 bg-background/40 ' +
   'transition-colors duration-[220ms] ease-in-out ' +
   'group-hover:border-border/60 group-hover:bg-background/70';
+
 /**
  * TRANSIÇÃO DOS SEIS CHIPS DE CATEGORIA — 350ms com a curva
  * `cubic-bezier(0.22, 1, 0.36, 1)` (a mesma `REVEAL_OPEN_EASE` das expansões).
@@ -195,6 +199,7 @@ const SUPERFICIE_LINHA =
 const TRANSICAO_CHIPS_TRILHA =
   '[&_button]:duration-[350ms] [&_button]:ease-[cubic-bezier(0.22,1,0.36,1)] ' +
   '[&_span]:transition-colors [&_span]:duration-[350ms] [&_span]:ease-[cubic-bezier(0.22,1,0.36,1)]';
+
 /**
  * CHAVE ESTÁVEL de um evento — NÃO depende da posição na lista. O `id` do
  * `audit_log` sempre existe (mock e dado real); o fallback cobre só a linha
@@ -204,14 +209,18 @@ const TRANSICAO_CHIPS_TRILHA =
 function chaveEvento(evento: EventoTrilha): string {
   return evento.id || `${evento.criadoEm}|${evento.acao ?? ''}|${evento.registroId ?? ''}|${evento.userEmail ?? ''}`;
 }
+
 /** Trilha de Auditoria do módulo de Desligamentos. */
 /** Eventos por pagina da RPC (teto de `get_audit_trail` e 500). */
 const PAGINA_TRILHA = 500;
+
 /** Paginas no maximo — 2.000 eventos, o suficiente para a trilha de uma area. */
 const PAGINAS_TRILHA = 4;
+
 export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: TrilhaAuditoriaProps) {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
+
   /**
    * A trilha vem pelo caminho AUTORIZADO: `auditoriaService.listarTrilha`, que
    * chama a RPC `get_audit_trail` (presente na RPC_ALLOWLIST do gateway) com o
@@ -265,8 +274,10 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
     // tinha `refetchInterval: 30_000`).
     refetchInterval: 30_000,
   });
+
   /** Bateu no teto de paginas: o que esta na tela nao e a auditoria inteira. */
   const trilhaTruncada = logs.length >= PAGINA_TRILHA * PAGINAS_TRILHA;
+
   /**
    * `user_id → nome` vem do PROPRIO registro: a RPC devolve `user_nome` e
    * `user_email` ja resolvidos, entao a consulta extra a `profiles` que existia
@@ -279,6 +290,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
     });
     return mapa;
   }, [logs]);
+
   /* ─── Filtros ───────────────────────────────────────────────────────────── */
   const [busca, setBusca] = useState('');
   const [categoria, setCategoria] = useState<CategoriaTrilha | 'todos'>('todos');
@@ -290,7 +302,9 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
   const [ate, setAte] = useState('');
   const [painelAberto, setPainelAberto] = useState(false);
   const [detalhe, setDetalhe] = useState<EventoTrilha | null>(null);
+
   const hojeMs = useMemo(() => inicioDoDia(new Date()), []);
+
   const eventos = useMemo(
     // O registro da RPC tem campos fixos e `TrilhaLinhaCrua` e um indice aberto:
     // a conversao passa por `unknown` de proposito (o `normalizarEvento` le
@@ -301,12 +315,14 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
   const resumo = useMemo(() => resumoTrilha(eventos), [eventos]);
   const usuarios = useMemo(() => usuariosDaTrilha(eventos, nomePorId), [eventos, nomePorId]);
   const acoesDisponiveis = useMemo(() => acoesDaTrilha(eventos), [eventos]);
+
   const filtros = useMemo(
     () => ({ busca, categoria, usuario, nivel, acao: acaoSelecionada, registro, de, ate }),
     [busca, categoria, usuario, nivel, acaoSelecionada, registro, de, ate]
   );
   const filtrados = useMemo(() => filtrarTrilha(eventos, filtros, nomePorId), [eventos, filtros, nomePorId]);
   const grupos = useMemo(() => agruparPorDia(filtrados, hojeMs), [filtrados, hojeMs]);
+
   /**
    * COORDENAÇÃO SAIR→ENTRAR — por TEMPO, não por `mode="wait"`.
    *
@@ -352,6 +368,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
     });
     return { porEvento, porDia };
   }, [grupos, totalPorDia]);
+
   const temFiltro =
     busca.trim().length > 0 ||
     categoria !== 'todos' ||
@@ -361,6 +378,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
     registro.trim().length > 0 ||
     !!de ||
     !!ate;
+
   const limparFiltros = () => {
     setBusca('');
     setCategoria('todos');
@@ -371,6 +389,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
     setDe('');
     setAte('');
   };
+
   /** Exportação real da trilha FILTRADA (CSV, reusando o exportador do produto). */
   const handleExportar = () => {
     if (filtrados.length === 0) {
@@ -408,6 +427,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
       toast.error(erro instanceof Error ? erro.message : 'Falha ao exportar a trilha.');
     }
   };
+
   const copiarEvento = async (evento: EventoTrilha) => {
     try {
       await navigator.clipboard.writeText(textoDoEvento(evento));
@@ -416,6 +436,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
       toast.error('Não foi possível copiar os dados do evento.');
     }
   };
+
   /* ─── Sem empresa: a trilha é sempre de um escopo ───────────────────────── */
   if (!empresaId) {
     return (
@@ -431,34 +452,37 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
       </EntradaPresenca>
     );
   }
+
   return (
     <>
       {/* Painel principal da trilha: o `Card` de sempre, agora SEM entrada
-própria. O movimento de entrada desta aba é UM só — a expansão
-coordenada dos dias e dos eventos (ver `trilhaReveal.ts`) —, na mesma
-leitura do Organograma, onde a árvore não anima por fora: quem abre são
-os blocos. Deixar o container deslizando enquanto os eventos se abrem
-seria uma segunda animação ao mesmo tempo, competindo com a revelação
-(o oposto do que o ajuste veio fazer). `EntradaPresenca` continua: é
-ela que devolve o keyframe inicial que o `initial={false}` do
-`PageTransition` bloqueia — sem ela o `initial="collapsed"` dos blocos
-seria pulado e nada se expandiria. */}
+          própria. O movimento de entrada desta aba é UM só — a expansão
+          coordenada dos dias e dos eventos (ver `trilhaReveal.ts`) —, na mesma
+          leitura do Organograma, onde a árvore não anima por fora: quem abre são
+          os blocos. Deixar o container deslizando enquanto os eventos se abrem
+          seria uma segunda animação ao mesmo tempo, competindo com a revelação
+          (o oposto do que o ajuste veio fazer). `EntradaPresenca` continua: é
+          ela que devolve o keyframe inicial que o `initial={false}` do
+          `PageTransition` bloqueia — sem ela o `initial="collapsed"` dos blocos
+          seria pulado e nada se expandiria. */}
       <EntradaPresenca>
         <Card className="@container overflow-hidden rounded-2xl border border-border/30 shadow-elevated">
           <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
+
           {/* 1. FAIXA 1 — CABEÇALHO EM DOIS BLOCOS:
-A) INFORMAÇÕES — ícone + título + descrição + métricas (esquerda);
-B) CONTROLES — período (De/Até), busca e "Exportar Trilha" na
-MESMA linha, com "Exportar Trilha" imediatamente à direita da
-busca (8px). "Mais filtros" NÃO mora aqui: ele fecha a faixa de
-filtros da FAIXA 2, depois de "Todos os níveis".
-O botão "Limpar" fica FORA do cabeçalho, como no modelo.
-A decisão "1 linha × 2 linhas" vem da largura REAL do card
-(`@container`, não a viewport: com a navegação lateral aberta o card
-fica bem mais estreito que a tela). A coluna do texto tem PISO
-(`minmax(430px,1fr)`) para a descrição nunca quebrar; não cabendo os
-controles ao lado, o grupo INTEIRO desce para uma segunda linha —
-período e o par busca + "Exportar Trilha" viajam juntos. */}
+              A) INFORMAÇÕES — ícone + título + descrição + métricas (esquerda);
+              B) CONTROLES   — período (De/Até), busca e "Exportar Trilha" na
+                 MESMA linha, com "Exportar Trilha" imediatamente à direita da
+                 busca (8px). "Mais filtros" NÃO mora aqui: ele fecha a faixa de
+                 filtros da FAIXA 2, depois de "Todos os níveis".
+            O botão "Limpar" fica FORA do cabeçalho, como no modelo.
+
+            A decisão "1 linha × 2 linhas" vem da largura REAL do card
+            (`@container`, não a viewport: com a navegação lateral aberta o card
+            fica bem mais estreito que a tela). A coluna do texto tem PISO
+            (`minmax(430px,1fr)`) para a descrição nunca quebrar; não cabendo os
+            controles ao lado, o grupo INTEIRO desce para uma segunda linha —
+            período e o par busca + "Exportar Trilha" viajam juntos. */}
           <div className="grid grid-cols-1 gap-3 border-b border-border/30 px-4 py-3 @min-[1120px]:grid-cols-[minmax(430px,1fr)_auto] @min-[1120px]:items-center @min-[1120px]:gap-3">
             {/* BLOCO A — ícone + título + descrição + métricas */}
             <div className="flex min-w-0 items-start gap-2.5">
@@ -473,14 +497,14 @@ período e o par busca + "Exportar Trilha" viajam juntos. */}
                   Histórico completo de ações realizadas no módulo de desligamentos.
                 </p>
                 {/* `flex-wrap` (e não `truncate`): com pouca largura a linha de
-metadados QUEBRA — nenhuma informação secundária é cortada. */}
+                  metadados QUEBRA — nenhuma informação secundária é cortada. */}
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[10.5px] text-muted-foreground/80">
                   <span>
                     {resumo.total} eventos registrados
                     {/* A tela carrega no maximo PAGINA_TRILHA x PAGINAS_TRILHA
-eventos. Bater no teto nao pode passar por "historico
-completo": filtro de periodo, contadores e CSV valem
-sobre o que esta carregado. */}
+                        eventos. Bater no teto nao pode passar por "historico
+                        completo": filtro de periodo, contadores e CSV valem
+                        sobre o que esta carregado. */}
                     {trilhaTruncada && ' (mais antigos que estes nao estao nesta tela)'}
                   </span>
                   <span aria-hidden className="shrink-0">
@@ -496,9 +520,10 @@ sobre o que esta carregado. */}
                 </div>
               </div>
             </div>
+
             {/* BLOCO B — período (De/Até) + busca + "Exportar Trilha", tudo na
-MESMA linha. O par busca + "Exportar Trilha" é um sub-grupo
-inseparável: em telas estreitas eles descem JUNTOS. */}
+              MESMA linha. O par busca + "Exportar Trilha" é um sub-grupo
+              inseparável: em telas estreitas eles descem JUNTOS. */}
             <div className="flex min-w-0 flex-wrap items-center gap-2.5 @min-[1120px]:flex-nowrap @min-[1120px]:justify-end">
               {/* Período (De/Até) */}
               <div className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-border/40 bg-background/60 px-2">
@@ -521,6 +546,7 @@ inseparável: em telas estreitas eles descem JUNTOS. */}
                   aria-label="Data final do período"
                 />
               </div>
+
               {/* Par INSEPARÁVEL: busca + "Exportar Trilha" (8px entre eles). */}
               <div className="flex min-w-0 items-center gap-2">
                 <div className="relative min-w-[150px] flex-1 @min-[1120px]:w-[220px] @min-[1120px]:flex-none">
@@ -533,38 +559,40 @@ inseparável: em telas estreitas eles descem JUNTOS. */}
                     className="h-11 w-full rounded-xl border-border/40 bg-background/70 pl-8 text-xs"
                   />
                 </div>
+
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={handleExportar}
-                  className="h-11 sm:h-9 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
+                  className="h-9 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
                 >
                   <Download className="h-3.5 w-3.5" /> Exportar Trilha
                 </Button>
               </div>
             </div>
           </div>
+
           {/* 2. FAIXA 2 — UMA ÚNICA BARRA HORIZONTAL com os NOVE controles na
-sequência exata da referência: os seis chips de categoria (GRUPO A)
-e, logo depois de "Sistema", "Todos os usuários" + "Todos os níveis" +
-"Mais filtros" (GRUPO B). A barra NUNCA quebra linha (`flex-nowrap`),
-não usa `justify-between`, não tem `margin` artificial e a sobra à
-direita NÃO existe: a linha ocupa 100% da largura útil (`w-full`) e o
-GRUPO A é quem absorve a folga (`flex-1`), redistribuindo-a entre os
-chips (cada chip é `flex-1 min-w-fit`, então cresce por igual e nunca
-encolhe abaixo do próprio texto). O GRUPO B fica `shrink-0`: "Mais
-filtros" termina encostado na borda útil, sem faixa vazia no fim.
-Cada grupo é `min-w-fit`, então, quando o conjunto não cabe (telas
-estreitas), ninguém se sobrepõe: quem rola é a BARRA
-(`overflow-x-auto` + `.scroll-interno`, a barra fina do app, com
-`overscroll-behavior: contain`) e a página nunca rola na horizontal. */}
+            sequência exata da referência: os seis chips de categoria (GRUPO A)
+            e, logo depois de "Sistema", "Todos os usuários" + "Todos os níveis" +
+            "Mais filtros" (GRUPO B). A barra NUNCA quebra linha (`flex-nowrap`),
+            não usa `justify-between`, não tem `margin` artificial e a sobra à
+            direita NÃO existe: a linha ocupa 100% da largura útil (`w-full`) e o
+            GRUPO A é quem absorve a folga (`flex-1`), redistribuindo-a entre os
+            chips (cada chip é `flex-1 min-w-fit`, então cresce por igual e nunca
+            encolhe abaixo do próprio texto). O GRUPO B fica `shrink-0`: "Mais
+            filtros" termina encostado na borda útil, sem faixa vazia no fim.
+            Cada grupo é `min-w-fit`, então, quando o conjunto não cabe (telas
+            estreitas), ninguém se sobrepõe: quem rola é a BARRA
+            (`overflow-x-auto` + `.scroll-interno`, a barra fina do app, com
+            `overscroll-behavior: contain`) e a página nunca rola na horizontal. */}
           <div className="scroll-interno overflow-x-auto border-b border-border/30 px-4 py-3">
             <div className="flex w-full min-w-fit items-center gap-1.5">
               {/* GRUPO A — os seis chips de categoria (absorvem a folga da linha).
-`motion.div` é o MESMO nó `div` (mesmas classes de geometria), e a
-entrada é a de referência (`entradaCard`): o grupo entra como UM
-bloco, sem tocar na geometria dos chips (cada chip continua sendo
-um item `flex-1 min-w-fit` da própria faixa). */}
+                `motion.div` é o MESMO nó `div` (mesmas classes de geometria), e a
+                entrada é a de referência (`entradaCard`): o grupo entra como UM
+                bloco, sem tocar na geometria dos chips (cada chip continua sendo
+                um item `flex-1 min-w-fit` da própria faixa). */}
               <motion.div
                 {...entradaCard(0)}
                 className={cn('flex min-w-fit flex-1 items-center gap-1.5', TRANSICAO_CHIPS_TRILHA)}
@@ -588,9 +616,10 @@ um item `flex-1 min-w-fit` da própria faixa). */}
                   />
                 ))}
               </motion.div>
+
               {/* GRUPO B — os três controles complementares, colados no GRUPO A
-(entrada 1: o grupo entra depois dos chips, na ordem de leitura
-da barra). Os controles seguem com hover/foco próprios. */}
+                (entrada 1: o grupo entra depois dos chips, na ordem de leitura
+                da barra). Os controles seguem com hover/foco próprios. */}
               <motion.div {...entradaCard(1)} className="flex shrink-0 items-center gap-1.5">
                 <Select value={usuario} onValueChange={setUsuario}>
                   <SelectTrigger
@@ -608,6 +637,7 @@ da barra). Os controles seguem com hover/foco próprios. */}
                     ))}
                   </SelectContent>
                 </Select>
+
                 <Select value={nivel} onValueChange={(valor) => setNivel(valor as NivelTrilha | 'todos')}>
                   <SelectTrigger
                     aria-label="Filtrar por nível"
@@ -624,6 +654,7 @@ da barra). Os controles seguem com hover/foco próprios. */}
                     ))}
                   </SelectContent>
                 </Select>
+
                 <Button
                   variant="outline"
                   size="sm"
@@ -640,15 +671,16 @@ da barra). Os controles seguem com hover/foco próprios. */}
               </motion.div>
             </div>
           </div>
+
           {/* FILTROS AVANÇADOS ("Mais filtros") — o painel expande ABAIXO da
-barra principal (FAIXA 2) e ACIMA da timeline. Fica no FLUXO NORMAL
-do DOM (sem `position: absolute`, sem portal/popover), então a
-timeline desce suavemente conforme a altura do painel cresce e
-volta à posição original ao recolher. Altura `0 → auto` com a
-opacidade acompanhando, 400ms e ease `[0.22, 1, 0.36, 1]` — o MESMO
-Framer Motion do resto da trilha, sem uma segunda animação
-concorrente. O ícone (no botão da FAIXA 2) aponta para baixo quando
-fechado e gira 180° quando aberto. */}
+              barra principal (FAIXA 2) e ACIMA da timeline. Fica no FLUXO NORMAL
+              do DOM (sem `position: absolute`, sem portal/popover), então a
+              timeline desce suavemente conforme a altura do painel cresce e
+              volta à posição original ao recolher. Altura `0 → auto` com a
+              opacidade acompanhando, 400ms e ease `[0.22, 1, 0.36, 1]` — o MESMO
+              Framer Motion do resto da trilha, sem uma segunda animação
+              concorrente. O ícone (no botão da FAIXA 2) aponta para baixo quando
+              fechado e gira 180° quando aberto. */}
           <AnimatePresence initial={false}>
             {painelAberto && (
               <motion.div
@@ -696,6 +728,7 @@ fechado e gira 180° quando aberto. */}
               </motion.div>
             )}
           </AnimatePresence>
+
           {/* 3. TIMELINE AGRUPADA POR DIA */}
           <div className="p-4 sm:p-5">
             {error ? (
@@ -725,16 +758,16 @@ fechado e gira 180° quando aberto. */}
               <TooltipProvider delayDuration={200}>
                 <div className="space-y-5">
                   {/* `AnimatePresence` da TIMELINE: dá SAÍDA ao DIA INTEIRO que o
-filtro remove. Sem ele, um dia que deixa de ter eventos sairia
-de uma vez (o `<section>` desmonta seco) — o `AnimatePresence`
-de dentro só alcança os `<li>` de um dia que PERMANECE. O dia
-removido se recolhe como UM bloco (altura + opacidade, a MESMA
-saída de ~250ms de cada evento); o dia que ENTRA não ganha
-coreografia própria: quem anima são o cabeçalho e os eventos
-dentro dele (`trilhaRevealVariants`), na cascata de sempre.
-Não renderiza DOM — o `<section>` e o `space-y-5` seguem
-idênticos, e o `overflow-hidden` só recorta a altura durante o
-recolhimento (os tooltips são portal, não são cortados). */}
+                    filtro remove. Sem ele, um dia que deixa de ter eventos sairia
+                    de uma vez (o `<section>` desmonta seco) — o `AnimatePresence`
+                    de dentro só alcança os `<li>` de um dia que PERMANECE. O dia
+                    removido se recolhe como UM bloco (altura + opacidade, a MESMA
+                    saída de ~250ms de cada evento); o dia que ENTRA não ganha
+                    coreografia própria: quem anima são o cabeçalho e os eventos
+                    dentro dele (`trilhaRevealVariants`), na cascata de sempre.
+                    Não renderiza DOM — o `<section>` e o `space-y-5` seguem
+                    idênticos, e o `overflow-hidden` só recorta a altura durante o
+                    recolhimento (os tooltips são portal, não são cortados). */}
                   <AnimatePresence>
                     {grupos.map((grupo) => (
                       <motion.section
@@ -745,10 +778,10 @@ recolhimento (os tooltips são portal, não são cortados). */}
                         aria-label={grupo.rotulo}
                       >
                         {/* Cabeçalho do dia: nasce recolhido e se abre ANTES dos
-eventos dele — é o primeiro slot do grupo na fila do
-coordenador (`onda.porDia`). Mesmo preset dos eventos
-(`trilhaRevealVariants`): altura + opacidade, sem fade
-solto, sem deslocamento próprio. */}
+                          eventos dele — é o primeiro slot do grupo na fila do
+                          coordenador (`onda.porDia`). Mesmo preset dos eventos
+                          (`trilhaRevealVariants`): altura + opacidade, sem fade
+                          solto, sem deslocamento próprio. */}
                         <motion.header
                           initial="collapsed"
                           animate="expanded"
@@ -766,25 +799,25 @@ solto, sem deslocamento próprio. */}
                         </motion.header>
                         <ol className="space-y-1">
                           {/* `AnimatePresence` por DIA (`mode="sync"`, o padrão):
-os eventos que o filtro REMOVE saem com o recolhimento
-discreto de ~250ms e os que ENTRAM disparam a própria
-revelação em cascata (700ms por evento, 150ms de
-intervalo, com sobreposição). O `mode="wait"` NÃO é
-usado de propósito: ele só vale para UM filho; com
-vários (a lista deste dia) a lib desmontaria os
-eventos que PERMANECEM e os reanimaria — a piscada que
-não pode existir. A ordem "sair ANTES de entrar" vem
-do TEMPO: o atraso de entrada de um dia com evento
-excluído pelo filtro já chega somado de
-`TRILHA_SAIDA_DURACAO` pelo coordenador (`onda`), e quem
-só acrescenta entra na hora. Quem PERMANECE tem `key`
-estável (o `id` do evento) e não reanima. Sem
-`initial={false}`: o
-contexto novo (`initial` verdadeiro) devolve o
-keyframe `collapsed` a quem entra, que o
-`initial={false}` do `PageTransition` bloquearia. Não
-renderiza DOM — o `<ol>` e o `space-y-1` seguem
-idênticos e os `<li>` continuam filhos diretos. */}
+                            os eventos que o filtro REMOVE saem com o recolhimento
+                            discreto de ~250ms e os que ENTRAM disparam a própria
+                            revelação em cascata (700ms por evento, 150ms de
+                            intervalo, com sobreposição). O `mode="wait"` NÃO é
+                            usado de propósito: ele só vale para UM filho; com
+                            vários (a lista deste dia) a lib desmontaria os
+                            eventos que PERMANECEM e os reanimaria — a piscada que
+                            não pode existir. A ordem "sair ANTES de entrar" vem
+                            do TEMPO: o atraso de entrada de um dia com evento
+                            excluído pelo filtro já chega somado de
+                            `TRILHA_SAIDA_DURACAO` pelo coordenador (`onda`), e quem
+                            só acrescenta entra na hora. Quem PERMANECE tem `key`
+                            estável (o `id` do evento) e não reanima. Sem
+                            `initial={false}`: o
+                            contexto novo (`initial` verdadeiro) devolve o
+                            keyframe `collapsed` a quem entra, que o
+                            `initial={false}` do `PageTransition` bloquearia. Não
+                            renderiza DOM — o `<ol>` e o `space-y-1` seguem
+                            idênticos e os `<li>` continuam filhos diretos. */}
                           <AnimatePresence>
                             {grupo.eventos.map((evento, indice) => (
                               <LinhaTrilha
@@ -807,6 +840,7 @@ idênticos e os `<li>` continuam filhos diretos. */}
           </div>
         </Card>
       </EntradaPresenca>
+
       <DetalheEventoTrilha
         evento={detalhe}
         nomePorId={nomePorId}
@@ -818,7 +852,9 @@ idênticos e os `<li>` continuam filhos diretos. */}
     </>
   );
 }
+
 /* ─── Linha do evento (a peça densa da timeline) ──────────────────────────── */
+
 interface LinhaTrilhaProps {
   evento: EventoTrilha;
   nomePorId: Map<string, string>;
@@ -828,6 +864,7 @@ interface LinhaTrilhaProps {
   atraso: number;
   onVerDetalhes: () => void;
 }
+
 /**
  * Uma linha da trilha. Sempre com o MESMO conjunto de blocos — horário,
  * marcador, evento, autor, metadados e ação — para o olho descer a coluna
@@ -858,6 +895,7 @@ function LinhaTrilha({ evento, nomePorId, ultimo, atraso, onVerDetalhes }: Linha
   const nivel = NIVEIS_TRILHA.find((meta) => meta.chave === nivelDoEvento(evento));
   const moldura = acaoTrilhaMeta(evento.acao);
   const Icone = moldura.icon;
+
   return (
     <motion.li
       initial="collapsed"
@@ -893,11 +931,12 @@ function LinhaTrilha({ evento, nomePorId, ultimo, atraso, onVerDetalhes }: Linha
             <span className="mt-1.5 w-px flex-1 bg-border/40 transition-colors group-hover:bg-border/70" aria-hidden />
           )}
         </div>
+
         {/* B–F. REGISTRO — a superfície própria do evento e a GRADE analítica.
-O `pb-3` (ausente no último do dia) é o respiro ENTRE registros e fica
-DENTRO da linha da grade: o fio do trilho (coluna A, `flex-1`) estica
-até o próximo marcador e a timeline não abre buraco. Cada bloco ocupa
-sempre o MESMO trilho (B–F), com `col-span-2` apenas abaixo de `xl`. */}
+            O `pb-3` (ausente no último do dia) é o respiro ENTRE registros e fica
+            DENTRO da linha da grade: o fio do trilho (coluna A, `flex-1`) estica
+            até o próximo marcador e a timeline não abre buraco. Cada bloco ocupa
+            sempre o MESMO trilho (B–F), com `col-span-2` apenas abaixo de `xl`. */}
         <div className={cn('min-w-0', ultimo ? 'pb-0' : 'pb-3')}>
           <div className={cn(SUPERFICIE_LINHA, COLUNAS_RELATORIO, 'px-4 py-3.5')}>
             <EventoResumo
@@ -917,7 +956,9 @@ sempre o MESMO trilho (B–F), com `col-span-2` apenas abaixo de `xl`. */}
     </motion.li>
   );
 }
+
 /* ─── Blocos de uma linha ─────────────────────────────────────────────────── */
+
 /** B1 — ícone + título legível + descrição derivada do payload. */
 function EventoResumo({
   evento,
@@ -952,6 +993,7 @@ function EventoResumo({
     </div>
   );
 }
+
 /**
  * B2 — autor (avatar + nome + e-mail) e origem da sessão.
  *
@@ -1002,6 +1044,7 @@ function AutorEvento({
     </div>
   );
 }
+
 /**
  * Coluna de UM metadado — (D) principal e (E) complementar. A célula existe
  * SEMPRE (mesmo sem metadado renderiza o `<div>` vazio): os cinco trilhos da
@@ -1050,6 +1093,7 @@ function ColunaMetadado({ meta, className }: { meta?: MetaTrilha; className?: st
     </div>
   );
 }
+
 /**
  * B4 — coluna de AÇÕES: o selo de resultado (quando existe) e o botão secundário
  * "Ver detalhes".
@@ -1110,13 +1154,16 @@ function AcaoEvento({
     </div>
   );
 }
+
 /* ─── Detalhe do evento ("Ver detalhes") ──────────────────────────────────── */
+
 interface DetalheTrilhaProps {
   evento: EventoTrilha | null;
   nomePorId: Map<string, string>;
   onOpenChange: (aberto: boolean) => void;
   onCopiar: (evento: EventoTrilha) => void;
 }
+
 /**
  * Detalhe completo do evento na janela em cascata compartilhada
  * (`AnimatedCascadeDialog`) — a MESMA coreografia dos popups do sistema.
@@ -1127,12 +1174,14 @@ interface DetalheTrilhaProps {
  */
 function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: DetalheTrilhaProps) {
   const itens: React.ReactNode[] = [];
+
   if (evento) {
     const autor = responsavelDoEvento(evento, nomePorId);
     const origem = origemDoAutor(evento);
     const categoria = CATEGORIA_POR_CHAVE[categoriaDoEvento(evento)];
     const nivel = NIVEIS_TRILHA.find((meta) => meta.chave === nivelDoEvento(evento));
     const alteracoes = alteracoesDoEvento(evento);
+
     itens.push(
       <BlocoTrilha key="identificacao" titulo="Identificação" icone={Fingerprint}>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
@@ -1155,6 +1204,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
           )}
         </dl>
       </BlocoTrilha>,
+
       <BlocoTrilha key="autor" titulo="Autor" icone={User}>
         <div className="flex items-center gap-3">
           <span
@@ -1183,6 +1233,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
         )}
       </BlocoTrilha>
     );
+
     if (alteracoes.length > 0) {
       itens.push(
         <BlocoTrilha key="alteracoes" titulo={`Alterações (${alteracoes.length})`} icone={ArrowRightLeft}>
@@ -1208,6 +1259,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
         </BlocoTrilha>
       );
     }
+
     itens.push(
       <BlocoTrilha key="tecnico" titulo="Dados técnicos" icone={Braces}>
         <Button
@@ -1225,6 +1277,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
       </BlocoTrilha>
     );
   }
+
   return (
     <AnimatedCascadeDialog
       open={!!evento}
@@ -1237,6 +1290,7 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
     />
   );
 }
+
 /** Bloco do detalhe: rótulo com ícone + conteúdo. */
 function BlocoTrilha({
   titulo,
@@ -1256,6 +1310,7 @@ function BlocoTrilha({
     </section>
   );
 }
+
 /** Par rótulo/valor do detalhe. */
 function CampoTrilha({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
@@ -1265,6 +1320,7 @@ function CampoTrilha({ rotulo, children }: { rotulo: string; children: React.Rea
     </div>
   );
 }
+
 /** Payload bruto de um lado do evento (evidência técnica, dentro do detalhe). */
 function JsonTrilha({ titulo, valor }: { titulo: string; valor: Record<string, unknown> | null }) {
   return (

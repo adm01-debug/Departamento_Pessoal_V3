@@ -18,12 +18,14 @@ import { validateTablePayload } from '@/schemas/validate';
 import { useAuth } from '@/contexts/AuthContext';
 import { colaboradorService } from '@/services/colaboradorService';
 import { episService } from '@/services/episService';
+
 const TIPOS_MOVIMENTO = [
   { value: 'entrega', label: 'Entrega' },
   { value: 'devolucao', label: 'Devolução' },
   { value: 'substituicao', label: 'Substituição' },
   { value: 'recusa', label: 'Recusa' },
 ];
+
 // status_item segue o movimento (CHECK em_uso|devolvido|substituido|descartado).
 // Só 'em_uso' passa pelo trigger validate_epi_item_ca (CA vencido), então a
 // devolução de EPI com CA vencido continua permitida.
@@ -33,6 +35,7 @@ const STATUS_ITEM_POR_MOVIMENTO: Record<string, 'em_uso' | 'devolvido' | 'substi
   substituicao: 'substituido',
   recusa: 'descartado',
 };
+
 interface ItemForm {
   epi_id: string;
   descricao: string;
@@ -40,7 +43,9 @@ interface ItemForm {
   ca_validade: string;
   quantidade: string;
 }
+
 const itemVazio = (): ItemForm => ({ epi_id: '', descricao: '', ca: '', ca_validade: '', quantidade: '1' });
+
 async function sha256(text: string) {
   const buf = new TextEncoder().encode(text);
   const hash = await crypto.subtle.digest('SHA-256', buf);
@@ -48,6 +53,7 @@ async function sha256(text: string) {
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
 }
+
 export default function AdminEpisFichasPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -60,16 +66,19 @@ export default function AdminEpisFichasPage() {
   const [tipoMovimento, setTipoMovimento] = useState('entrega');
   const [responsavelNome, setResponsavelNome] = useState('');
   const [itens, setItens] = useState<ItemForm[]>([itemVazio()]);
+
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores', empresaAtual?.id],
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id && novaOpen,
   });
+
   const { data: epis = [] } = useQuery({
     queryKey: ['epis', empresaAtual?.id],
     queryFn: () => episService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id && novaOpen,
   });
+
   const abrirNova = (o: boolean) => {
     setNovaOpen(o);
     if (o) {
@@ -79,8 +88,10 @@ export default function AdminEpisFichasPage() {
       setItens([itemVazio()]);
     }
   };
+
   const atualizarItem = (idx: number, patch: Partial<ItemForm>) =>
     setItens((prev) => prev.map((it, i) => (i === idx ? { ...it, ...patch } : it)));
+
   const selecionarEpi = (idx: number, epiId: string) => {
     const epi = epis.find((e) => e.id === epiId);
     atualizarItem(idx, {
@@ -90,6 +101,7 @@ export default function AdminEpisFichasPage() {
       ca_validade: epi?.validade_ca ?? '',
     });
   };
+
   const criarFicha = async () => {
     if (!empresaAtual?.id) return;
     if (!colaboradorId) {
@@ -162,6 +174,7 @@ export default function AdminEpisFichasPage() {
       setSalvando(false);
     }
   };
+
   const { data: fichas = [], isLoading } = useQuery({
     queryKey: ['epis-fichas', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
@@ -179,12 +192,14 @@ export default function AdminEpisFichasPage() {
     },
     staleTime: 5 * 60_000,
   });
+
   const kpis = {
     total: fichas.length,
     pendentes: fichas.filter((f) => f.status === 'pendente').length,
     assinadas: fichas.filter((f) => f.status === 'assinada').length,
     recusas: fichas.filter((f) => f.status === 'recusada').length,
   };
+
   const assinar = async (fichaId: string, dataUrl: string) => {
     try {
       const hash = await sha256(dataUrl);
@@ -224,12 +239,14 @@ export default function AdminEpisFichasPage() {
       toast.error(safeErrorMessage(e, 'Falha ao assinar ficha de EPI.'));
     }
   };
+
   return (
     <div className="space-y-6 p-6">
       <PageHeader
         title="Fichas de EPI (NR-6)"
         description="Controle digital de entregas com evidência e assinatura eletrônica"
       />
+
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
           { label: 'Total', v: kpis.total, cls: '' },
@@ -245,6 +262,7 @@ export default function AdminEpisFichasPage() {
           </Card>
         ))}
       </div>
+
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Fichas emitidas</CardTitle>

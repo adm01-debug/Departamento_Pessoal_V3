@@ -20,6 +20,7 @@ import { pesquisaService } from '@/services';
 import { safeErrorMessage } from '@/utils/safeError';
 import { cn } from '@/lib/utils';
 import type { PesquisaListada } from './pesquisasComum';
+
 interface ResponderPesquisaDialogProps {
   pesquisa: PesquisaListada | null;
   open: boolean;
@@ -27,7 +28,9 @@ interface ResponderPesquisaDialogProps {
   /** Recarrega a lista/painel depois de gravar. */
   onRespondida: () => void;
 }
+
 const ESCALA = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
 /**
  * Responder uma pesquisa publicada — a metade que faltava do módulo de clima.
  *
@@ -46,11 +49,13 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
   const pesquisaId = pesquisa?.id;
   const identificada = pesquisa?.anonima === false;
   const [respostas, setRespostas] = useState<Record<string, string>>({});
+
   const { data: perguntas = [], isLoading } = useQuery({
     queryKey: ['pesquisa-perguntas-responder', pesquisaId],
     enabled: !!pesquisaId && open,
     queryFn: () => pesquisaService.listarPerguntas(pesquisaId!),
   });
+
   const { data: meuColaborador } = useQuery({
     queryKey: ['me-colaborador-pesquisa', user?.email],
     enabled: !!user?.email && open && identificada,
@@ -63,6 +68,7 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
       return data as { id: string; nome_completo: string | null } | null;
     },
   });
+
   const { data: jaRespondeu = false } = useQuery({
     queryKey: ['pesquisa-ja-respondeu', pesquisaId, meuColaborador?.id],
     enabled: !!pesquisaId && open && identificada && !!meuColaborador?.id,
@@ -77,11 +83,14 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
       return !!data?.length;
     },
   });
+
   const obrigatoriasPendentes = useMemo(
     () => perguntas.filter((p) => p.obrigatoria !== false && !(respostas[p.id] ?? '').trim()),
     [perguntas, respostas]
   );
+
   const semColaborador = identificada && !meuColaborador?.id;
+
   const enviar = useMutation({
     mutationFn: async () => {
       if (!pesquisaId) throw new Error('Nenhuma pesquisa selecionada.');
@@ -112,8 +121,10 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao registrar a resposta.')),
   });
+
   const podeEnviar =
     !!perguntas.length && !obrigatoriasPendentes.length && !semColaborador && !jaRespondeu && !enviar.isPending;
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
@@ -124,6 +135,7 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
             {pesquisa?.anonima === false ? ' · identificada' : ' · anônima'}
           </DialogDescription>
         </DialogHeader>
+
         {isLoading ? (
           <div className="flex justify-center py-8">
             <Spinner size="lg" />
@@ -153,6 +165,7 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
                     {i + 1}. {p.texto}
                     {p.obrigatoria !== false && <span className="text-destructive"> *</span>}
                   </Label>
+
                   {p.tipo === 'texto_livre' ? (
                     <Textarea
                       id={`pergunta-${p.id}`}
@@ -203,6 +216,7 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
             })}
           </div>
         )}
+
         <DialogFooter>
           <Button variant="outline" className="rounded-xl font-body" onClick={() => onOpenChange(false)}>
             Fechar

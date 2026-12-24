@@ -17,6 +17,7 @@ import { useEmpresa } from '@/contexts/EmpresaContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { safeErrorMessage } from '@/utils/safeError';
 import { SaudeSistemaPanel } from '@/components/seguranca/SaudeSistemaPanel';
+
 import {
   ShieldAlert,
   Lock,
@@ -42,6 +43,7 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+
 export default function SegurancaPage() {
   const qc = useQueryClient();
   const { empresaAtualId } = useEmpresa();
@@ -68,6 +70,7 @@ export default function SegurancaPage() {
       return data ?? [];
     },
   });
+
   // Chaves com o id da empresa: sem o discriminador o cache servia a tela de
   // uma empresa com os alertas/IPs tentativas da anterior.
   const { data: alerts, isLoading: loadAlerts } = useQuery({
@@ -86,6 +89,7 @@ export default function SegurancaPage() {
     queryKey: ['geo_blocked', empresaAtualId],
     queryFn: securityService.getGeoBlockedAttempts,
   });
+
   const unblockMutation = useMutation({
     mutationFn: securityService.unblockIp,
     onSuccess: () => {
@@ -94,6 +98,7 @@ export default function SegurancaPage() {
     },
     onError: () => toast.error('Erro ao desbloquear IP'),
   });
+
   // Tentativas de login por dia (dados reais da última janela de 100 registros).
   // Agrupa por data completa (yyyy-MM-dd) para não misturar anos na virada.
   const tentativasPorDia = useMemo(() => {
@@ -111,6 +116,7 @@ export default function SegurancaPage() {
     }
     return [...porDia.keys()].sort().map((k) => porDia.get(k)!);
   }, [loginAttempts]);
+
   const resolveAlertMutation = useMutation({
     mutationFn: ({ id }: { id: string }) => securityService.resolveAlert(id),
     onSuccess: () => {
@@ -118,6 +124,7 @@ export default function SegurancaPage() {
       toast.success('Alerta resolvido');
     },
   });
+
   const stats = [
     {
       label: 'Alertas Ativos',
@@ -136,6 +143,7 @@ export default function SegurancaPage() {
     },
     { label: 'Geo-Bloqueios', value: geoBlocked?.length || 0, icon: Globe, color: 'text-info', bg: 'bg-info/10' },
   ];
+
   return (
     <>
       <PageTitle
@@ -173,6 +181,7 @@ export default function SegurancaPage() {
             </motion.div>
           ))}
         </div>
+
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="bg-muted/50 p-1 border border-border/20 rounded-xl overflow-x-auto h-auto">
             <TabsTrigger value="overview" className="rounded-lg py-2">
@@ -199,6 +208,7 @@ export default function SegurancaPage() {
               Políticas RLS e Selos
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="overview">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <Card className="border-border/30 shadow-none">
@@ -247,8 +257,9 @@ export default function SegurancaPage() {
                   </div>
                 </CardContent>
               </Card>
+
               {/* seguranca--0056: encerrar as sessões abertas em outros
-dispositivos sem precisar trocar a senha. */}
+                  dispositivos sem precisar trocar a senha. */}
               <Card className="border-border/30 shadow-none">
                 <CardHeader>
                   <CardTitle className="text-lg font-display flex items-center gap-2">
@@ -304,6 +315,7 @@ dispositivos sem precisar trocar a senha. */}
                   </CardContent>
                 )}
               </Card>
+
               <Card className="border-border/30 shadow-none">
                 <CardHeader>
                   <CardTitle className="text-lg font-display flex items-center gap-2">
@@ -350,10 +362,12 @@ dispositivos sem precisar trocar a senha. */}
                 </CardContent>
               </Card>
             </div>
+
             <div className="mt-6">
               <SaudeSistemaPanel />
             </div>
           </TabsContent>
+
           <TabsContent value="alerts">
             <Card className="border-border/30">
               <Table>
@@ -423,6 +437,7 @@ dispositivos sem precisar trocar a senha. */}
               </Table>
             </Card>
           </TabsContent>
+
           <TabsContent value="logins">
             <Card className="border-border/30">
               <Table>
@@ -471,6 +486,7 @@ dispositivos sem precisar trocar a senha. */}
               </Table>
             </Card>
           </TabsContent>
+
           <TabsContent value="firewall">
             <Card className="border-border/30">
               <div className="p-4 flex justify-between items-center border-b border-border/20">
@@ -539,6 +555,7 @@ dispositivos sem precisar trocar a senha. */}
               </Table>
             </Card>
           </TabsContent>
+
           <TabsContent value="geo">
             <Card className="border-border/30">
               <Table>
@@ -583,6 +600,7 @@ dispositivos sem precisar trocar a senha. */}
               </Table>
             </Card>
           </TabsContent>
+
           <TabsContent value="policies" className="space-y-6">
             <PolicyAuditPanel />
             <SelosIntegridadePanel />

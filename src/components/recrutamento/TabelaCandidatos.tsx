@@ -21,6 +21,7 @@ import type { CandidaturaComRelacoes, VagaRow } from '@/types/recrutamento';
 import { ETAPAS, estiloAvatar, iniciaisDoNome, normalizarEtapa } from './pipelineEtapas';
 import { podeArrastarCandidatura } from './pipelineDragDrop';
 import { badgeEtapa, dadosVagaDaCandidatura, estiloOrigem, rotuloOrigem, ultimaAtividade } from './candidatosComum';
+
 /**
  * ============================================================================
  * TABELA DE CANDIDATOS — apresentação da referência (desktop) + cartões
@@ -50,6 +51,7 @@ export interface TabelaCandidatosProps {
    */
   cascadeKey: string;
 }
+
 export function TabelaCandidatos({
   candidaturas,
   vagasPorId,
@@ -66,7 +68,9 @@ export function TabelaCandidatos({
   // cascata. No modo normal, usa exatamente as variantes de Desligamentos.
   const movimentoReduzido = useMovimentoReduzido();
   if (candidaturas.length === 0) return null;
+
   const variantesLinha = movimentoReduzido ? linhaTabelaVariantsReduzido : linhaTabelaVariants;
+
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
@@ -167,6 +171,7 @@ export function TabelaCandidatos({
           </CascadeTableBody>
         </table>
       </div>
+
       <div className="divide-y divide-border/30 md:hidden">
         {candidaturas.map((cand, indice) => (
           <motion.div
@@ -214,6 +219,7 @@ export function TabelaCandidatos({
     </>
   );
 }
+
 const ICONES_ORIGEM: Record<string, typeof Globe> = {
   linkedin: Link2,
   indeed: Search,
@@ -222,6 +228,7 @@ const ICONES_ORIGEM: Record<string, typeof Globe> = {
   indicacao: UserPlus,
   gupy: Briefcase,
 };
+
 function BadgeOrigem({ cand }: { cand: CandidaturaComRelacoes }) {
   const rotulo = rotuloOrigem(cand);
   const Icone = ICONES_ORIGEM[normalizarChaveOrigem(rotulo)] ?? Tag;
@@ -238,6 +245,7 @@ function BadgeOrigem({ cand }: { cand: CandidaturaComRelacoes }) {
     </span>
   );
 }
+
 function normalizarChaveOrigem(valor: string): string {
   return valor
     .normalize('NFD')
@@ -245,6 +253,7 @@ function normalizarChaveOrigem(valor: string): string {
     .toLowerCase()
     .trim();
 }
+
 function IdentificacaoCandidato({ cand }: { cand: CandidaturaComRelacoes }) {
   const nome = cand.candidato?.nome?.trim() || 'Candidato sem nome';
   const estilo = estiloAvatar(nome);
@@ -268,6 +277,7 @@ function IdentificacaoCandidato({ cand }: { cand: CandidaturaComRelacoes }) {
     </div>
   );
 }
+
 function VagaProcesso({ cand, vaga }: { cand: CandidaturaComRelacoes; vaga?: VagaRow | null }) {
   const { titulo, detalhe } = dadosVagaDaCandidatura(cand, vaga);
   return (
@@ -281,6 +291,7 @@ function VagaProcesso({ cand, vaga }: { cand: CandidaturaComRelacoes; vaga?: Vag
     </div>
   );
 }
+
 function BadgeEtapaCandidato({ cand }: { cand: CandidaturaComRelacoes }) {
   const { label, classe } = badgeEtapa(cand);
   return (
@@ -296,6 +307,7 @@ function BadgeEtapaCandidato({ cand }: { cand: CandidaturaComRelacoes }) {
     </span>
   );
 }
+
 function Experiencia({ cand }: { cand: CandidaturaComRelacoes }) {
   const anos = cand.candidato?.experiencia_anos;
   const texto =
@@ -317,6 +329,7 @@ function Experiencia({ cand }: { cand: CandidaturaComRelacoes }) {
     </span>
   );
 }
+
 function Pretensao({ cand }: { cand: CandidaturaComRelacoes }) {
   const valor = cand.candidato?.pretensao_salarial;
   return (
@@ -330,6 +343,7 @@ function Pretensao({ cand }: { cand: CandidaturaComRelacoes }) {
     </span>
   );
 }
+
 function Avaliacao({ cand }: { cand: CandidaturaComRelacoes }) {
   const nota = cand.nota_geral;
   if (nota === null || nota === undefined) {
@@ -343,6 +357,7 @@ function Avaliacao({ cand }: { cand: CandidaturaComRelacoes }) {
     </span>
   );
 }
+
 function UltimaAtividade({ cand }: { cand: CandidaturaComRelacoes }) {
   const { data, descricao } = ultimaAtividade(cand);
   return (
@@ -357,6 +372,7 @@ function UltimaAtividade({ cand }: { cand: CandidaturaComRelacoes }) {
     </span>
   );
 }
+
 function AcoesCandidato({
   cand,
   onVerPerfil,
@@ -375,6 +391,7 @@ function AcoesCandidato({
   const etapaAtual = normalizarEtapa(cand.etapa);
   const outrasEtapas = ETAPAS.filter((etapa) => etapa.id !== etapaAtual);
   const temMenu = podeMover && outrasEtapas.length > 0;
+
   return (
     <div className={cn('flex items-center gap-1', !somenteMenu && 'justify-end')}>
       {!somenteMenu ? (
@@ -389,6 +406,7 @@ function AcoesCandidato({
           <ArrowRight className="h-3 w-3" aria-hidden />
         </Button>
       ) : null}
+
       {temMenu ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

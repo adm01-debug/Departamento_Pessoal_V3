@@ -18,6 +18,7 @@ import {
 import type { FeedbackDerivado } from './feedbacksComum';
 import type { EstadoAprovacao } from './aprovacaoGestor';
 import { FeedbackAcoesRodape, type ContextoAcoes, type PreviewAcoes, type ServicoAcoes } from './FeedbackAcoesRodape';
+
 /**
  * ============================================================================
  * DIALOG DE DETALHE DO FEEDBACK — ação "Ver avaliação".
@@ -28,17 +29,18 @@ import { FeedbackAcoesRodape, type ContextoAcoes, type PreviewAcoes, type Servic
  * acontece com o PDI e com o Gestor responsável.
  *
  * CAMPOS E ORIGENS (nada é inventado):
- * • Avaliado por → `feedbacks_360.avaliador` (relação) / `avaliador_id`;
- * • Gestor responsável → vínculo do colaborador (`supervisor_id`) via fila;
- * • Datas → `created_at` + `data_fim` do ciclo + `potencial`;
- * • Conteúdo → `pontos_fortes`, `pontos_melhoria`, `comentarios`;
- * • PDI → `competencia_foco` do PDI do avaliado;
- * • Ações → `FeedbackAcoesRodape` com `getFeedbackActions`.
+ *   • Avaliado por        → `feedbacks_360.avaliador` (relação) / `avaliador_id`;
+ *   • Gestor responsável  → vínculo do colaborador (`supervisor_id`) via fila;
+ *   • Datas               → `created_at` + `data_fim` do ciclo + `potencial`;
+ *   • Conteúdo            → `pontos_fortes`, `pontos_melhoria`, `comentarios`;
+ *   • PDI                 → `competencia_foco` do PDI do avaliado;
+ *   • Ações               → `FeedbackAcoesRodape` com `getFeedbackActions`.
  *
  * A moldura é a compartilhada (`CascadeDialogFrame`), a MESMA animação de
  * abertura/fechamento da janela "Pendências".
  * ============================================================================
  */
+
 export interface FeedbackDetalheDialogProps {
   /**
    * Modelo canônico (caminho normal da aba) OU registro apenas derivado
@@ -71,6 +73,7 @@ export interface FeedbackDetalheDialogProps {
    */
   contexto?: ContextoAcoes;
 }
+
 /** Bloco de texto longo (título + parágrafo) — SEMPRE renderizado. */
 function Bloco({
   icone,
@@ -84,6 +87,7 @@ function Bloco({
   tinta: string;
 }) {
   const conteudo = String(texto ?? '').trim();
+
   return (
     <div className="space-y-1.5 rounded-lg border border-border/50 bg-background/50 p-3">
       <p className={cn('flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider', tinta)}>
@@ -101,6 +105,7 @@ function Bloco({
     </div>
   );
 }
+
 /** Caixa de informação curta (rótulo + valor), com estado vazio padronizado. */
 function Caixa({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
@@ -110,6 +115,7 @@ function Caixa({ rotulo, children }: { rotulo: string; children: React.ReactNode
     </div>
   );
 }
+
 export function FeedbackDetalheDialog({
   item: entrada,
   aberto,
@@ -121,6 +127,7 @@ export function FeedbackDetalheDialog({
   contexto = 'avaliacoes',
 }: FeedbackDetalheDialogProps) {
   if (!entrada) return null;
+
   /**
    * ACEITA OS DOIS FORMATOS: o modelo canônico (caminho normal da aba) ou um
    * registro apenas derivado (chamadores antigos/testes). O diálogo normaliza
@@ -129,8 +136,10 @@ export function FeedbackDetalheDialog({
   const item: FeedbackCanonico = Array.isArray((entrada as FeedbackCanonico).acoes)
     ? (entrada as FeedbackCanonico)
     : normalizarFeedback(entrada as FeedbackDerivado);
+
   const local = [item.cargo, item.departamento].filter(Boolean).join(' · ');
   const temNota = item.desempenho.estado === 'informado' && item.desempenho.valor !== null;
+
   return (
     <CascadeDialogFrame
       open={aberto}
@@ -179,6 +188,7 @@ export function FeedbackDetalheDialog({
                 )}
               </div>
             </div>
+
             {/* Nota — número + estrelas + faixa textual (ou o estado vazio). */}
             <div className="flex shrink-0 flex-col items-end gap-1">
               <span
@@ -206,6 +216,7 @@ export function FeedbackDetalheDialog({
           </div>
         </DialogHeader>
       </motion.div>
+
       {/* ── Responsáveis e datas — campos reais, origens distintas ──────────── */}
       <motion.div variants={cascadeItemVariants} className="grid gap-3 sm:grid-cols-3">
         <Caixa rotulo="Avaliado por">
@@ -223,6 +234,7 @@ export function FeedbackDetalheDialog({
             </span>
           </div>
         </Caixa>
+
         <Caixa rotulo="Gestor responsável">
           <div className="flex min-w-0 items-center gap-2">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
@@ -248,6 +260,7 @@ export function FeedbackDetalheDialog({
             </span>
           </div>
         </Caixa>
+
         <Caixa rotulo="Datas">
           <p className="flex items-center gap-1.5 text-[12px]">
             <Calendar className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -259,6 +272,7 @@ export function FeedbackDetalheDialog({
           </p>
         </Caixa>
       </motion.div>
+
       {/* ── Conteúdo — as TRÊS seções existem em qualquer registro ──────────── */}
       <motion.div variants={cascadeItemVariants} className="space-y-2">
         <Bloco
@@ -280,6 +294,7 @@ export function FeedbackDetalheDialog({
           tinta="text-muted-foreground"
         />
       </motion.div>
+
       {/* ── Informações complementares: PDI (sempre presente) ───────────────── */}
       <motion.div variants={cascadeItemVariants}>
         <Caixa rotulo="Informações complementares · PDI">
@@ -291,6 +306,7 @@ export function FeedbackDetalheDialog({
           </p>
         </Caixa>
       </motion.div>
+
       {/* ── "Ver só deste colaborador" — posição FIXA em todos os contextos ─── */}
       <motion.div variants={cascadeItemVariants} className="flex justify-end">
         <Button
@@ -309,6 +325,7 @@ export function FeedbackDetalheDialog({
           Ver só deste colaborador
         </Button>
       </motion.div>
+
       {/* ── Rodapé operacional — badge à esquerda, Devolver/Aprovar à direita ── */}
       <motion.div variants={cascadeItemVariants}>
         <FeedbackAcoesRodape

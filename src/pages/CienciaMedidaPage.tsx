@@ -14,12 +14,14 @@ import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useNoReferrer } from '@/hooks/useNoReferrer';
+
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Advertência Verbal',
   advertencia_escrita: 'Advertência Escrita',
   suspensao: 'Suspensão',
   justa_causa: 'Justa Causa',
 };
+
 /** Payload retornado por `medida_consultar_por_token`. */
 interface MedidaCiencia {
   valid: boolean;
@@ -32,6 +34,7 @@ interface MedidaCiencia {
   empresa_nome?: string | null;
   colaborador_nome?: string | null;
 }
+
 /** Resultado de `medida_registrar_ciencia_publica`. */
 interface RegistroResultado {
   success: boolean;
@@ -40,7 +43,9 @@ interface RegistroResultado {
   hash?: string;
   registrado_em?: string;
 }
+
 const MOTIVO_MIN = 10;
+
 /**
  * Extrai a mensagem de um erro do Supabase.
  *
@@ -56,6 +61,7 @@ function mensagemErro(e: unknown): string {
   }
   return '';
 }
+
 function formatDate(value?: string | null) {
   if (!value) return '—';
   try {
@@ -64,6 +70,7 @@ function formatDate(value?: string | null) {
     return value;
   }
 }
+
 /**
  * Página pública de ciência de medida disciplinar (Art. 482 CLT).
  *
@@ -78,17 +85,21 @@ export default function CienciaMedidaPage() {
   const token = params.token || sp.get('token') || '';
   // O token vai no caminho da URL: não pode vazar no Referer nem ser indexado.
   useNoReferrer();
+
   const [loading, setLoading] = useState(true);
   const [medida, setMedida] = useState<MedidaCiencia | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [rateLimited, setRateLimited] = useState(false);
+
   const [acao, setAcao] = useState<'ciencia' | 'recusa'>('ciencia');
   const [motivoRecusa, setMotivoRecusa] = useState('');
   const [confirmado, setConfirmado] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [registrado, setRegistrado] = useState<RegistroResultado | null>(null);
+
   useEffect(() => {
     let cancelado = false;
+
     (async () => {
       // O token é 32 bytes em hex: descarta lixo antes de gastar rate limit.
       if (!token || token.length < 32) {
@@ -102,6 +113,7 @@ export default function CienciaMedidaPage() {
         });
         if (cancelado) return;
         if (error) throw error;
+
         const info = data as unknown as MedidaCiencia;
         if (!info?.valid) {
           setErro('Este link já foi utilizado ou expirou. Solicite um novo ao RH.');
@@ -121,12 +133,15 @@ export default function CienciaMedidaPage() {
         if (!cancelado) setLoading(false);
       }
     })();
+
     return () => {
       cancelado = true;
     };
   }, [token]);
+
   const motivoInsuficiente = acao === 'recusa' && motivoRecusa.trim().length < MOTIVO_MIN;
   const podeEnviar = confirmado && !motivoInsuficiente && !submitting;
+
   async function handleSubmit() {
     if (!podeEnviar) return;
     setSubmitting(true);
@@ -138,6 +153,7 @@ export default function CienciaMedidaPage() {
         p_user_agent: navigator.userAgent,
       });
       if (error) throw error;
+
       const res = data as unknown as RegistroResultado;
       if (!res?.success) {
         // Erro de negócio: o servidor responde 200 com success=false.
@@ -156,6 +172,7 @@ export default function CienciaMedidaPage() {
       setSubmitting(false);
     }
   }
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-2xl space-y-4">
@@ -163,6 +180,7 @@ export default function CienciaMedidaPage() {
           <Scale className="h-4 w-4" />
           <span className="font-display text-sm">Ciência de Medida Disciplinar</span>
         </div>
+
         {loading && (
           <Card>
             <CardHeader>
@@ -176,6 +194,7 @@ export default function CienciaMedidaPage() {
             </CardContent>
           </Card>
         )}
+
         {!loading && erro && (
           <Alert variant={rateLimited ? 'default' : 'destructive'}>
             {rateLimited ? <Clock className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}
@@ -183,6 +202,7 @@ export default function CienciaMedidaPage() {
             <AlertDescription>{erro}</AlertDescription>
           </Alert>
         )}
+
         {!loading && !erro && medida && registrado && (
           <Card className="border-primary/40">
             <CardHeader>
@@ -217,6 +237,7 @@ export default function CienciaMedidaPage() {
             </CardContent>
           </Card>
         )}
+
         {!loading && !erro && medida && !registrado && (
           <Card>
             <CardHeader>
@@ -249,6 +270,7 @@ export default function CienciaMedidaPage() {
                   {medida.descricao || '—'}
                 </p>
               </div>
+
               <Alert>
                 <ShieldCheck className="h-4 w-4" />
                 <AlertTitle>Dar ciência não é concordar</AlertTitle>
@@ -257,6 +279,7 @@ export default function CienciaMedidaPage() {
                   justificar — a recusa também é registrada e não gera prejuízo ao seu direito de contestar.
                 </AlertDescription>
               </Alert>
+
               <div className="space-y-2">
                 <Label className="text-xs text-muted-foreground" htmlFor={`sua-resposta-label-${uid}`}>
                   Sua resposta
@@ -280,6 +303,7 @@ export default function CienciaMedidaPage() {
                   </Button>
                 </div>
               </div>
+
               {acao === 'recusa' && (
                 <div className="space-y-2">
                   <Label htmlFor="motivo-recusa">Motivo da recusa</Label>
@@ -297,6 +321,7 @@ export default function CienciaMedidaPage() {
                   )}
                 </div>
               )}
+
               <div className="flex items-start gap-2">
                 <Checkbox id="confirmo" checked={confirmado} onCheckedChange={(v) => setConfirmado(v === true)} />
                 <Label htmlFor="confirmo" className="text-xs font-normal leading-relaxed">
@@ -304,6 +329,7 @@ export default function CienciaMedidaPage() {
                   hora e endereço IP como evidência deste ato.
                 </Label>
               </div>
+
               <Button onClick={handleSubmit} disabled={!podeEnviar} className="w-full">
                 {submitting ? 'Registrando…' : 'Registrar resposta'}
               </Button>

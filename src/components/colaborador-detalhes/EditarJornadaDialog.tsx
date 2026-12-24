@@ -17,6 +17,7 @@ import { todayLocalISO } from '@/utils/dateLocal';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { FalhaConsulta } from './FalhaConsulta';
+
 interface Jornada {
   id: string;
   horario_entrada?: string | null;
@@ -24,19 +25,21 @@ interface Jornada {
   intervalo_minutos?: number | null;
   carga_horaria_semanal?: number | null;
 }
+
 interface EditarJornadaDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   jornada: Jornada | null;
   empresaId: string;
   /** Quando informado, o modal também edita a escala de um dia específico
-   * (tabela `escalas_trabalho`) além da jornada contratual. */
+   *  (tabela `escalas_trabalho`) além da jornada contratual. */
   colaboradorId?: string;
   /** A consulta da jornada contratual FALHOU — `jornada` é null por erro, não
-   * por ausência. Sem isto o modal afirmaria "nenhuma jornada ativa" sem ter
-   * conseguido olhar. */
+   *  por ausência. Sem isto o modal afirmaria "nenhuma jornada ativa" sem ter
+   *  conseguido olhar. */
   jornadaIndisponivel?: boolean;
 }
+
 export function EditarJornadaDialog({
   open,
   onOpenChange,
@@ -48,12 +51,13 @@ export function EditarJornadaDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {/* max-h/overflow: com jornada contratual E escala do dia o conteudo passa
-da altura de um notebook, e o DialogContent e `fixed` centrado, sem
-rolagem propria — os botoes de salvar/remover saiam da tela. */}
+          da altura de um notebook, e o DialogContent e `fixed` centrado, sem
+          rolagem propria — os botoes de salvar/remover saiam da tela. */}
       <DialogContent className="max-w-sm max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Editar Jornada</DialogTitle>
         </DialogHeader>
+
         {!jornada &&
           (jornadaIndisponivel ? (
             <FalhaConsulta o="a jornada contratual" />
@@ -63,6 +67,7 @@ rolagem propria — os botoes de salvar/remover saiam da tela. */}
               saída, intervalo e carga semanal. A escala do dia abaixo pode ser ajustada mesmo assim.
             </p>
           ))}
+
         {jornada && (
           <EditarJornadaForm
             key={jornada.id}
@@ -71,14 +76,16 @@ rolagem propria — os botoes de salvar/remover saiam da tela. */}
             onDone={() => onOpenChange(false)}
           />
         )}
+
         {colaboradorId && empresaId && <EscalaDoDiaSection colaboradorId={colaboradorId} empresaId={empresaId} />}
       </DialogContent>
     </Dialog>
   );
 }
+
 /** Remontado (via `key={jornada.id}`) sempre que o modal abre para uma jornada
- * diferente — o estado inicial já nasce correto, sem precisar de um efeito
- * para sincronizar o form com a prop depois da montagem. */
+ *  diferente — o estado inicial já nasce correto, sem precisar de um efeito
+ *  para sincronizar o form com a prop depois da montagem. */
 function EditarJornadaForm({
   jornada,
   empresaId,
@@ -92,6 +99,7 @@ function EditarJornadaForm({
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
+
   const qc = useQueryClient();
   const [form, setForm] = useState({
     horario_entrada: (jornada.horario_entrada || '').slice(0, 5),
@@ -99,6 +107,7 @@ function EditarJornadaForm({
     intervalo_minutos: String(jornada.intervalo_minutos ?? ''),
     carga_horaria_semanal: String(jornada.carga_horaria_semanal ?? ''),
   });
+
   const salvar = useMutation({
     mutationFn: () =>
       jornadaService.atualizarJornada(
@@ -119,6 +128,7 @@ function EditarJornadaForm({
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Não foi possível atualizar a escala.')),
   });
+
   return (
     <>
       <div className="space-y-3">
@@ -162,6 +172,7 @@ function EditarJornadaForm({
             />
           </div>
         </div>
+
         <div className="flex items-start gap-2 p-3 rounded-xl bg-warning/10 border border-warning/20 text-xs text-warning">
           <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>
@@ -170,6 +181,7 @@ function EditarJornadaForm({
           </span>
         </div>
       </div>
+
       <DialogFooter>
         <Button variant="outline" onClick={onDone}>
           Cancelar
@@ -181,24 +193,29 @@ function EditarJornadaForm({
     </>
   );
 }
+
 /** Escala de UM dia (`escalas_trabalho`), separada da jornada contratual.
- * Carrega o que já existe no dia escolhido para que salvar corrija o registro
- * em vez de empilhar uma segunda escala no mesmo dia. */
+ *  Carrega o que já existe no dia escolhido para que salvar corrija o registro
+ *  em vez de empilhar uma segunda escala no mesmo dia. */
 function EscalaDoDiaSection({ colaboradorId, empresaId }: { colaboradorId: string; empresaId: string }) {
   const [data, setData] = useState(todayLocalISO());
+
   const turnos = useQuery({
     queryKey: ['turnos', empresaId],
     queryFn: () => turnoService.listarTurnos(empresaId),
     enabled: !!empresaId,
   });
+
   const escala = useQuery({
     queryKey: ['escalas', 'dia', colaboradorId, empresaId, data],
     queryFn: () => turnoService.obterEscalaDoDia(colaboradorId, empresaId, data),
     enabled: !!colaboradorId && !!empresaId && !!data,
   });
+
   return (
     <section className="space-y-3 border-t border-border/50 pt-4">
       <h3 className="text-sm font-semibold">Escala do dia</h3>
+
       <div>
         <Label htmlFor="escala-dia-data">Dia</Label>
         <DatePicker
@@ -209,6 +226,7 @@ function EscalaDoDiaSection({ colaboradorId, empresaId }: { colaboradorId: strin
           aria-label="Dia da escala"
         />
       </div>
+
       {!data ? (
         <p className="text-xs text-muted-foreground">Selecione um dia para ver a escala.</p>
       ) : escala.isLoading || turnos.isLoading ? (
@@ -234,8 +252,9 @@ function EscalaDoDiaSection({ colaboradorId, empresaId }: { colaboradorId: strin
     </section>
   );
 }
+
 /** Remontado por `key` quando muda o dia (ou a escala encontrada nele), pelo
- * mesmo motivo do form de jornada: o estado inicial já nasce do dado carregado. */
+ *  mesmo motivo do form de jornada: o estado inicial já nasce do dado carregado. */
 function EscalaDoDiaFields({
   colaboradorId,
   empresaId,
@@ -252,6 +271,7 @@ function EscalaDoDiaFields({
   const qc = useQueryClient();
   const [turnoId, setTurnoId] = useState(escala?.turno_id ?? '');
   const [observacoes, setObservacoes] = useState(escala?.observacoes ?? '');
+
   const salvar = useMutation({
     // Relê a escala do dia no instante do salvar: é essa leitura que decide
     // UPDATE x INSERT. Sem ela, salvar duas vezes para o mesmo dia criava uma
@@ -259,6 +279,7 @@ function EscalaDoDiaFields({
     mutationFn: async (): Promise<{ modo: 'update' | 'insert' }> => {
       const existente = await turnoService.obterEscalaDoDia(colaboradorId, empresaId, data);
       const observacoesLimpas = observacoes.trim() || null;
+
       if (existente) {
         await turnoService.atualizarEscala(
           existente.id,
@@ -267,6 +288,7 @@ function EscalaDoDiaFields({
         );
         return { modo: 'update' };
       }
+
       await turnoService.criarEscala({
         colaborador_id: colaboradorId,
         empresa_id: empresaId,
@@ -283,6 +305,7 @@ function EscalaDoDiaFields({
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Não foi possível salvar a escala do dia.')),
   });
+
   // Criar e corrigir sem poder remover deixa o dia errado gravado para sempre:
   // o formulário só troca turno e observações, nunca apaga o agendamento.
   const remover = useMutation({
@@ -300,6 +323,7 @@ function EscalaDoDiaFields({
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Não foi possível remover a escala do dia.')),
   });
+
   return (
     <div className="space-y-3">
       {turnos.length === 0 && (
@@ -307,6 +331,7 @@ function EscalaDoDiaFields({
           Nenhum turno cadastrado nesta empresa — cadastre um turno antes de montar a escala.
         </p>
       )}
+
       <div>
         <Label htmlFor="escala-dia-turno">Turno</Label>
         <Select value={turnoId || undefined} onValueChange={setTurnoId} disabled={turnos.length === 0}>
@@ -322,6 +347,7 @@ function EscalaDoDiaFields({
           </SelectContent>
         </Select>
       </div>
+
       <div>
         <Label htmlFor="escala-dia-observacoes">Observações</Label>
         <Textarea
@@ -331,16 +357,19 @@ function EscalaDoDiaFields({
           onChange={(e) => setObservacoes(e.target.value)}
         />
       </div>
+
       <p className="text-xs text-muted-foreground">
         {escala
           ? 'Já existe escala neste dia — salvar corrige o registro existente.'
           : 'Nenhuma escala registrada neste dia — salvar cria o registro.'}
       </p>
+
       {salvar.isError && (
         <p role="alert" className="text-xs text-[hsl(var(--destructive-vivid))]">
           {safeErrorMessage(salvar.error, 'Não foi possível salvar a escala do dia.')}
         </p>
       )}
+
       <Button
         className="w-full"
         onClick={() => salvar.mutate()}
@@ -348,6 +377,7 @@ function EscalaDoDiaFields({
       >
         {salvar.isPending ? 'Salvando…' : 'Salvar escala do dia'}
       </Button>
+
       {escala && (
         <>
           {remover.isError && (

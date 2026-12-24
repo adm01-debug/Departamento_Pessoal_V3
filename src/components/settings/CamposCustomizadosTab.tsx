@@ -19,6 +19,7 @@ import { Plus, Trash2, Edit2, CheckCircle, XCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+
 const TIPOS_CAMPO = [
   { value: 'texto', label: 'Texto' },
   { value: 'numero', label: 'Número' },
@@ -27,6 +28,7 @@ const TIPOS_CAMPO = [
   { value: 'checkbox', label: 'Checkbox' },
   { value: 'textarea', label: 'Texto Longo' },
 ];
+
 const SECOES = [
   { value: 'dados_pessoais', label: 'Dados Pessoais' },
   { value: 'dados_profissionais', label: 'Dados Profissionais' },
@@ -34,18 +36,22 @@ const SECOES = [
   { value: 'beneficios', label: 'Benefícios' },
   { value: 'outros', label: 'Outros' },
 ];
+
 const emptyForm = { nome: '', tipo: 'texto', secao: 'outros', obrigatorio: false, opcoes: '' };
+
 export function CamposCustomizadosTab() {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
   const idCampo5 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
+
   const { data: campos = [], isLoading } = useQuery({
     queryKey: ['campos-customizados', empresaAtual?.id],
     queryFn: async () => {
@@ -59,12 +65,14 @@ export function CamposCustomizadosTab() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const salvar = useMutation({
     mutationFn: async () => {
       const nome = form.nome.trim().slice(0, 100);
       if (!nome) throw new Error('Nome do campo é obrigatório.');
       if (!TIPOS_CAMPO.some((t) => t.value === form.tipo)) throw new Error('Tipo de campo inválido.');
       if (!SECOES.some((s) => s.value === form.secao)) throw new Error('Seção inválida.');
+
       const opcoes =
         form.tipo === 'selecao' && form.opcoes
           ? form.opcoes
@@ -73,6 +81,7 @@ export function CamposCustomizadosTab() {
               .filter(Boolean)
               .slice(0, 50)
           : null;
+
       const payload: TablesInsert<'campos_customizados'> = {
         nome,
         tipo: form.tipo,
@@ -81,6 +90,7 @@ export function CamposCustomizadosTab() {
         empresa_id: empresaAtual?.id,
         opcoes,
       };
+
       if (editId) {
         const { error } = await supabase
           .from('campos_customizados')
@@ -104,6 +114,7 @@ export function CamposCustomizadosTab() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao salvar campo customizado.')),
   });
+
   const toggleAtivo = useMutation({
     mutationFn: async ({ id, ativo }: { id: string; ativo: boolean }) => {
       const { error } = await supabase
@@ -114,6 +125,7 @@ export function CamposCustomizadosTab() {
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['campos-customizados'] }),
   });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('campos_customizados').delete().eq('id', id);
@@ -124,6 +136,7 @@ export function CamposCustomizadosTab() {
       toast.success('Campo removido');
     },
   });
+
   const handleEdit = (campo: Tables<'campos_customizados'>) => {
     setEditId(campo.id);
     setForm({
@@ -135,12 +148,14 @@ export function CamposCustomizadosTab() {
     });
     setOpen(true);
   };
+
   if (isLoading)
     return (
       <div className="flex justify-center p-8">
         <Spinner size="lg" />
       </div>
     );
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">

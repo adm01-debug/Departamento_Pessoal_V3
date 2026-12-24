@@ -5,18 +5,18 @@
  * Rota sugerida: `/admin/manutencao` (registrada pelo orquestrador).
  *
  * POR QUE PÁGINA NOVA, E NÃO EXTENSÃO DE UMA DAS QUATRO EXISTENTES
- * • `AdminOperacaoPage` já consolida 7 consultas de RPC mais duas seções
- * extraídas; as cinco seções daqui dobrariam o arquivo, contra a regra de
- * diff mínimo do AGENTS.md §2.4.
- * • `AdminSecurityPage` é o fluxo de resolver alerta de `security_alerts`
- * (tem escrita); `AdminTelemetriaPage` é `query_telemetry` (tabela própria,
- * com gráficos e export); `AuditoriaPage` é a trilha por empresa via RPC
- * `listar_auditoria`.
- * • O que une esta tela é outra coisa: objetos que só a chave de serviço
- * alcança, e a regra de que a trilha de auditoria não tem caminho de
- * escrita pela interface. Essa garantia é da PÁGINA (nenhum formulário,
- * nenhum botão de excluir), e seria perdida ao misturar com uma tela que
- * escreve.
+ *  • `AdminOperacaoPage` já consolida 7 consultas de RPC mais duas seções
+ *    extraídas; as cinco seções daqui dobrariam o arquivo, contra a regra de
+ *    diff mínimo do AGENTS.md §2.4.
+ *  • `AdminSecurityPage` é o fluxo de resolver alerta de `security_alerts`
+ *    (tem escrita); `AdminTelemetriaPage` é `query_telemetry` (tabela própria,
+ *    com gráficos e export); `AuditoriaPage` é a trilha por empresa via RPC
+ *    `listar_auditoria`.
+ *  • O que une esta tela é outra coisa: objetos que só a chave de serviço
+ *    alcança, e a regra de que a trilha de auditoria não tem caminho de
+ *    escrita pela interface. Essa garantia é da PÁGINA (nenhum formulário,
+ *    nenhum botão de excluir), e seria perdida ao misturar com uma tela que
+ *    escreve.
  */
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
@@ -56,16 +56,19 @@ import {
   recomendacaoAdvisor,
   rotuloSeveridade,
 } from '@/schemas/manutencaoObservabilidade';
+
 function dataHora(valor: string | null | undefined): string {
   if (!valor) return '—';
   const data = new Date(valor);
   return Number.isNaN(data.getTime()) ? '—' : data.toLocaleString('pt-BR');
 }
+
 function numero(valor: number | null | undefined, casas = 0): string {
   if (valor === null || valor === undefined) return '—';
   const n = Number(valor);
   return Number.isFinite(n) ? n.toFixed(casas) : '—';
 }
+
 function varianteSeveridade(severity: string | null): 'destructive' | 'default' | 'secondary' | 'outline' {
   const s = (severity ?? '').toUpperCase();
   if (s === 'HIGH') return 'destructive';
@@ -73,12 +76,14 @@ function varianteSeveridade(severity: string | null): 'destructive' | 'default' 
   if (s === 'LOW') return 'secondary';
   return 'outline';
 }
+
 export default function AdminManutencaoObservabilidadePage() {
   const rotinas = useManutencaoRotinas();
   const observabilidade = useObservabilidadeDp();
   const trilha = useTrilhaAuditoriaUnificada();
   const bancario = useAcessoBancarioAuditoria();
   const ninebox = useNineboxHomologacao();
+
   const atualizarTudo = () => {
     rotinas.refetch();
     observabilidade.refetch();
@@ -86,6 +91,7 @@ export default function AdminManutencaoObservabilidadePage() {
     ninebox.refetch();
     if (bancario.aberta) bancario.refetch();
   };
+
   return (
     <>
       <PageTitle
@@ -132,6 +138,7 @@ export default function AdminManutencaoObservabilidadePage() {
                   {observabilidade.gatilhoRls.texto}
                 </p>
               </div>
+
               {observabilidade.advisorsLoading ? (
                 <TableSkeleton rows={3} />
               ) : observabilidade.advisorsErro ? (
@@ -177,6 +184,7 @@ export default function AdminManutencaoObservabilidadePage() {
               )}
             </CardContent>
           </Card>
+
           {/* (b) Consultas lentas */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
@@ -229,6 +237,7 @@ export default function AdminManutencaoObservabilidadePage() {
               )}
             </CardContent>
           </Card>
+
           {/* (c) Trilha unificada de auditoria — somente leitura */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
@@ -300,6 +309,7 @@ export default function AdminManutencaoObservabilidadePage() {
                   Limpar filtros
                 </Button>
               </div>
+
               {trilha.problemaJanela && (
                 <p role="alert" className="text-sm text-destructive" data-testid="erro-janela-trilha">
                   {trilha.problemaJanela}
@@ -311,6 +321,7 @@ export default function AdminManutencaoObservabilidadePage() {
                   resto.
                 </p>
               )}
+
               {trilha.isLoading ? (
                 <TableSkeleton rows={4} />
               ) : trilha.isError ? (
@@ -360,6 +371,7 @@ export default function AdminManutencaoObservabilidadePage() {
               )}
             </CardContent>
           </Card>
+
           {/* (d) Trilha de acesso a dado bancário */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
@@ -436,6 +448,7 @@ export default function AdminManutencaoObservabilidadePage() {
               )}
             </CardContent>
           </Card>
+
           {/* (d.2) Homologação do Nine Box */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
@@ -494,6 +507,7 @@ export default function AdminManutencaoObservabilidadePage() {
               )}
             </CardContent>
           </Card>
+
           {/* (e) Rotinas de manutenção */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
@@ -534,6 +548,7 @@ export default function AdminManutencaoObservabilidadePage() {
                   {rotinas.ultimoResultado.mensagem}
                 </p>
               )}
+
               {rotinas.isLoading ? (
                 <Skeleton className="h-24" />
               ) : (

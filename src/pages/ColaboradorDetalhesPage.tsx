@@ -86,6 +86,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+
 export default function ColaboradorDetalhesPage() {
   const pii = usePiiMask();
   const { exportarPDF } = usePDFExport();
@@ -101,17 +102,22 @@ export default function ColaboradorDetalhesPage() {
   const [recontratarAberto, setRecontratarAberto] = useState(false);
   const [pendenciasAberto, setPendenciasAberto] = useState(false);
   const [eventosAberto, setEventosAberto] = useState(false);
+
   const { data: colaborador, isLoading } = useQuery({
     queryKey: ['colaborador', id, empresaAtual?.id],
     queryFn: () => colaboradorService.buscarPorId(id!, empresaAtual!.id),
     enabled: !!id && !!empresaAtual?.id,
   });
+
   useDataAccessLog('colaboradores', id, colaborador?.empresa_id);
+
   const proximosEventos = useProximosEventos(id!, empresaAtual?.id);
+
   // Pendencias do dossie — resgate da branch `muri`. O hook decide O QUE e
   // pendencia; a pagina decide o ICONE e PARA ONDE o "Resolver agora" leva,
   // porque so ela conhece as abas e as rotas.
   const { pendencias } = usePendenciasColaborador(id!, empresaAtual?.id);
+
   // Aplica o destino: aba principal E sub-aba. Os dois estados sao
   // independentes, por isso as duas trocas tem de acontecer juntas.
   const irPara = (d: DestinoDossie) => {
@@ -140,6 +146,7 @@ export default function ColaboradorDetalhesPage() {
     // Devin e do Codex na #641; o mesmo defeito veio da #639, corrigido aqui.
     onClick: () => irPara(destinoPendencia(p.chave)),
   }));
+
   // Proximos Eventos — o cartao da aba Geral era TEXTO FIXO ("Periodo vence em
   // 45 dias", "ASO em conformidade") mesmo com `useProximosEventos` ja
   // carregado na pagina e alimentando a timeline. Agora o cartao le os eventos
@@ -191,6 +198,7 @@ export default function ColaboradorDetalhesPage() {
     contexto: e.descricao ?? CONTEXTO_EVENTO[e.tipo] ?? '',
     onClick: () => irPara(destinoEvento(e.tipo)),
   }));
+
   if (isLoading)
     return (
       <div className="flex items-center justify-center h-64">
@@ -198,6 +206,7 @@ export default function ColaboradorDetalhesPage() {
       </div>
     );
   if (!colaborador) return <div className="p-6">Colaborador não encontrado</div>;
+
   return (
     <>
       <PageTitle title="Dossiê do Colaborador" description="Visão 360º do colaborador" />
@@ -289,6 +298,7 @@ export default function ColaboradorDetalhesPage() {
                   <ShieldCheck className="h-3 w-3 text-white" />
                 </div>
               </div>
+
               <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground">Status</p>
@@ -314,13 +324,14 @@ export default function ColaboradorDetalhesPage() {
             </div>
           </CardContent>
         </Card>
+
         {/* Master Tabs */}
         <Tabs value={activeMainTab} onValueChange={setActiveMainTab} className="space-y-6">
           {/* Indicador deslizante entre abas, resgatado da PR #546 (muri),
-AnimatedDossieTabs.tsx. A muri trazia um componente NOVO; a main já
-tem o mesmo recurso em ui/animated-tabs.tsx, usado por Avaliação e
-Premiações — então aqui se APLICA o que existe em vez de duplicar.
-Os 9 valores, ícones e rótulos são os mesmos de antes. */}
+              AnimatedDossieTabs.tsx. A muri trazia um componente NOVO; a main já
+              tem o mesmo recurso em ui/animated-tabs.tsx, usado por Avaliação e
+              Premiações — então aqui se APLICA o que existe em vez de duplicar.
+              Os 9 valores, ícones e rótulos são os mesmos de antes. */}
           <AnimatedTabsList
             value={activeMainTab}
             onValueChange={setActiveMainTab}
@@ -356,6 +367,7 @@ Os 9 valores, ícones e rótulos são os mesmos de antes. */}
               <GitCommitVertical className="h-4 w-4" /> Timeline
             </AnimatedTabsTrigger>
           </AnimatedTabsList>
+
           <TabsContent value="geral">
             {activeMainTab === 'geral' && (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -401,6 +413,7 @@ Os 9 valores, ícones e rótulos são os mesmos de antes. */}
                     </div>
                   </CardContent>
                 </Card>
+
                 {pendenciasDetalhadas.length > 0 && (
                   <Card className="border border-warning/30 rounded-2xl overflow-hidden shadow-elevated">
                     <CardContent className="p-6 space-y-4">
@@ -426,17 +439,18 @@ Os 9 valores, ícones e rótulos são os mesmos de antes. */}
                     </CardContent>
                   </Card>
                 )}
+
                 <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                   <CardContent className="p-6 space-y-6">
                     <div className="flex items-center gap-2 font-display font-bold text-lg">
                       <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
                     </div>
                     {/* Dados REAIS de `useProximosEventos`. Antes isto era texto fixo
-("Período vence em 45 dias", "ASO em conformidade") — dizia
-conformidade mesmo para quem tinha ASO vencido. O hook
-distingue lista vazia de falha de carga (`isError`), e o
-cartão respeita essa diferença: ver o comentário em
-`ProximosEventosResultado`. */}
+                        ("Período vence em 45 dias", "ASO em conformidade") — dizia
+                        conformidade mesmo para quem tinha ASO vencido. O hook
+                        distingue lista vazia de falha de carga (`isError`), e o
+                        cartão respeita essa diferença: ver o comentário em
+                        `ProximosEventosResultado`. */}
                     {proximosEventos.isError ? (
                       <p className="text-xs text-muted-foreground">
                         Não foi possível carregar os próximos eventos. A lista pode estar incompleta.
@@ -479,6 +493,7 @@ cartão respeita essa diferença: ver o comentário em
               </div>
             )}
           </TabsContent>
+
           <TabsContent value="pessoal">
             <Tabs value={activePessoalTab} onValueChange={setActivePessoalTab} className="space-y-4">
               <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
@@ -514,11 +529,11 @@ cartão respeita essa diferença: ver o comentário em
                 </TabsTrigger>
               </TabsList>
               {/* Resgatada da `muri`, onde mostrava CPF, RG, e-mail, telefone e
-endereço SEM máscara (0 usos de usePiiMask). Aqui cada campo
-passa pelo contrato de PII da main. Antes disso, nome social,
-RG, estado civil, e-mail pessoal, CEP, logradouro e
-complemento não apareciam em lugar nenhum do dossiê — só
-abrindo o formulário de edição. */}
+                  endereço SEM máscara (0 usos de usePiiMask). Aqui cada campo
+                  passa pelo contrato de PII da main. Antes disso, nome social,
+                  RG, estado civil, e-mail pessoal, CEP, logradouro e
+                  complemento não apareciam em lugar nenhum do dossiê — só
+                  abrindo o formulário de edição. */}
               <TabsContent value="identificacao">
                 {activePessoalTab === 'identificacao' && <DadosPessoaisTab colaborador={colaborador} />}
               </TabsContent>
@@ -534,6 +549,7 @@ abrindo o formulário de edição. */}
               </TabsContent>
             </Tabs>
           </TabsContent>
+
           <TabsContent value="profissional">
             <Tabs value={activeProfissionalTab} onValueChange={setActiveProfissionalTab} className="space-y-4">
               <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
@@ -610,6 +626,7 @@ abrindo o formulário de edição. */}
               </TabsContent>
             </Tabs>
           </TabsContent>
+
           <TabsContent value="jornada">
             <Tabs value={activeJornadaTab} onValueChange={setActiveJornadaTab} className="space-y-4">
               <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
@@ -634,24 +651,25 @@ abrindo o formulário de edição. */}
                   <div className="space-y-8">
                     <FeriasResumoTab colaboradorId={id!} />
                     {/* A sub-aba se chama "Ferias & Afastamentos" e mostrava SO
-ferias — o rotulo prometia afastamento e a tela nao
-entregava nenhum. Componente resgatado da `muri`. */}
+                        ferias — o rotulo prometia afastamento e a tela nao
+                        entregava nenhum. Componente resgatado da `muri`. */}
                     <AfastamentosTab colaboradorId={id!} />
                   </div>
                 )}
               </TabsContent>
             </Tabs>
           </TabsContent>
+
           <TabsContent value="financeiro">
             {/*
-Resumo cross-aba antes das sub-abas: ate aqui a aba Financeiro
-eram tres tabelas, e o RH nao via em lugar nenhum salario base,
-total de beneficios, desconto em folha, competencia do ultimo
-holerite nem o alerta de "nenhuma conta principal" / "mais de uma
-conta principal" — erro que hoje passa batido e vai parar na
-folha. Reusa as MESMAS query keys das sub-abas, entao o React
-Query dedupa: nenhuma chamada extra a rede.
-*/}
+              Resumo cross-aba antes das sub-abas: ate aqui a aba Financeiro
+              eram tres tabelas, e o RH nao via em lugar nenhum salario base,
+              total de beneficios, desconto em folha, competencia do ultimo
+              holerite nem o alerta de "nenhuma conta principal" / "mais de uma
+              conta principal" — erro que hoje passa batido e vai parar na
+              folha. Reusa as MESMAS query keys das sub-abas, entao o React
+              Query dedupa: nenhuma chamada extra a rede.
+            */}
             <div className="space-y-4 mb-4">
               <FinanceiroKpiRow colaboradorId={id!} colaborador={colaborador} />
               <div className="grid gap-4 lg:grid-cols-2">
@@ -692,6 +710,7 @@ Query dedupa: nenhuma chamada extra a rede.
               </TabsContent>
             </Tabs>
           </TabsContent>
+
           <TabsContent value="documentos">
             <Tabs value={activeDocumentosTab} onValueChange={setActiveDocumentosTab} className="space-y-4">
               <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start">
@@ -753,12 +772,15 @@ Query dedupa: nenhuma chamada extra a rede.
               </TabsContent>
             </Tabs>
           </TabsContent>
+
           <TabsContent value="beneficios">
             {activeMainTab === 'beneficios' && <BeneficiosTab colaboradorId={id!} />}
           </TabsContent>
+
           <TabsContent value="historico">
             {activeMainTab === 'historico' && <ColaboradorHistory colaboradorId={id!} />}
           </TabsContent>
+
           <TabsContent value="timeline">
             {activeMainTab === 'timeline' && (
               <HistoricoColaborador
@@ -770,12 +792,15 @@ Query dedupa: nenhuma chamada extra a rede.
           </TabsContent>
         </Tabs>
       </PageLayout>
+
       <RecontratarColaboradorDialog
         colaborador={colaborador}
         open={recontratarAberto}
         onOpenChange={setRecontratarAberto}
       />
+
       <PendenciasDialog open={pendenciasAberto} onOpenChange={setPendenciasAberto} pendencias={pendenciasDetalhadas} />
+
       <ProximosEventosDialog open={eventosAberto} onOpenChange={setEventosAberto} eventos={eventosDetalhados} />
     </>
   );

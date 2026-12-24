@@ -10,19 +10,23 @@ import { Badge } from '@/components/ui/badge';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Ferias } from '@/types/entities';
 import type { FeriasKpiStats, FeriasRelatorioFilters } from '@/utils/feriasPDF';
+
 interface FeriasRelatorioDialogProps {
   stats: FeriasKpiStats;
   data: Ferias[];
   filters?: FeriasRelatorioFilters;
 }
+
 export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioDialogProps) {
   const { empresaAtual } = useEmpresas();
   const [periodo, setPeriodo] = useState('6_meses');
   const [loading, setLoading] = useState(false);
   const [, setPreviewOpen] = useState(false);
+
   const getFilteredData = () => {
     const now = new Date();
     let filtered = [...data];
+
     if (periodo === '6_meses') {
       const sixMonthsAgo = subMonths(now, 6);
       filtered = data.filter((f) => isAfter(new Date(f.data_inicio), sixMonthsAgo));
@@ -34,8 +38,10 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
       const startOfYear = new Date(now.getFullYear(), 0, 1);
       filtered = data.filter((f) => isAfter(new Date(f.data_inicio), startOfYear));
     }
+
     return filtered;
   };
+
   const handleDownload = async () => {
     setLoading(true);
     try {
@@ -46,18 +52,22 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
           vencidos: 'Períodos Vencidos',
           ano_atual: 'Ano Atual',
         }[periodo] || 'Relatório Personalizado';
+
       // Mock update to stats based on filtered data for the PDF
       const localStats = {
         ...stats,
         total: filteredData.length,
         periodoLabel: periodLabel,
       };
+
       await feriasPDF.gerarRelatorioKPIs(localStats, filteredData, filters, empresaAtual);
     } finally {
       setLoading(false);
     }
   };
+
   const filtered = getFilteredData();
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -71,6 +81,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
             <FileDown className="h-5 w-5 text-primary" /> Gerar Relatório de Férias
           </DialogTitle>
         </DialogHeader>
+
         <div className="py-4 space-y-6">
           <div className="space-y-3">
             <Label htmlFor="ferias-relatorio-selecione-o-periodo" className="text-sm font-medium font-body">
@@ -88,6 +99,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
               </SelectContent>
             </Select>
           </div>
+
           <div className="p-4 rounded-xl bg-muted/30 border border-border/20 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
@@ -97,6 +109,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
                 {filtered.length} registros
               </Badge>
             </div>
+
             <div className="space-y-2 max-h-[150px] overflow-y-auto pr-2 custom-scrollbar" id="relatorio-preview-list">
               {filtered.slice(0, 5).map((item, idx) => (
                 <div
@@ -130,6 +143,7 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
             </div>
           </div>
         </div>
+
         <DialogFooter className="gap-2 sm:gap-0">
           <Button
             variant="ghost"

@@ -26,11 +26,13 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { AlertTriangle, Ban, FileDown, Gavel, RefreshCw, Repeat, ShieldAlert, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+
 const TOOLTIP_STYLE = {
   backgroundColor: 'hsl(var(--card))',
   border: '1px solid hsl(var(--border))',
   borderRadius: '12px',
 };
+
 const COLUNAS_EXPORT = [
   'Bloco',
   'Item',
@@ -42,31 +44,38 @@ const COLUNAS_EXPORT = [
   'Última medida',
   'Caso de atenção',
 ];
+
 /** Rótulo do tipo de medida — mesmo vocabulário do módulo de medidas. */
 function rotuloTipo(tipo: string): string {
   return tipoLabels[tipo] ?? tipo;
 }
+
 /** `YYYY-MM` → `mm/aaaa`. */
 function rotuloMes(mes: string): string {
   const [ano, mm] = mes.split('-');
   return `${mm}/${ano}`;
 }
+
 export default function MedidasAnalyticsPage() {
   const { empresaAtual, empresaAtualId, todasEmpresas } = useEmpresas();
   const { hasRole } = useAuth();
   const { exportarExcel } = useExcelExport();
+
   /**
    * Nome de colaborador é PII: só RH, gestor e admin veem o ranking nominal —
    * os demais ficam no agregado. Mesmo mecanismo de papel do resto do front
    * (`hasRole` do AuthContext, alimentado pela RPC `get_user_roles`).
    */
   const verNomes = hasRole('admin') || hasRole('rh') || hasRole('gestor');
+
   const [janela] = useState(() => janelaPadrao());
   const [inicio, setInicio] = useState(janela.inicio);
   const [fim, setFim] = useState(janela.fim);
   const [empresaFiltro, setEmpresaFiltro] = useState<string | null>(null);
+
   const empresaId = empresaFiltro ?? empresaAtualId;
   const empresas = useMemo(() => todasEmpresas ?? (empresaAtual ? [empresaAtual] : []), [todasEmpresas, empresaAtual]);
+
   const {
     aplicado,
     registrado,
@@ -79,26 +88,31 @@ export default function MedidasAnalyticsPage() {
     error,
     recarregar,
   } = useMedidasAnalytics({ empresaId, inicio, fim, verNomes });
+
   const resumo = aplicado?.resumo;
   const porColaborador = aplicado?.porColaborador ?? [];
   const porSetor = aplicado?.porSetor ?? [];
   const porGestor = aplicado?.porGestor ?? [];
   const casosAtencao = aplicado?.casosAtencao ?? 0;
+
   /** Eixo de tipos do heatmap: os quatro do módulo + qualquer tipo presente no dado. */
   const tiposHeatmap = useMemo(() => {
     const presentes = new Set((aplicado?.heatmap ?? []).map((c) => c.tipo));
     const base = Object.keys(tipoLabels);
     return [...base, ...Array.from(presentes).filter((t) => !base.includes(t))];
   }, [aplicado]);
+
   const celulas = useMemo(() => {
     const mapa = new Map<string, number>();
     for (const celula of aplicado?.heatmap ?? []) mapa.set(`${celula.mes}|${celula.tipo}`, celula.total);
     return mapa;
   }, [aplicado]);
+
   const maiorCelula = useMemo(
     () => (aplicado?.heatmap ?? []).reduce((maior, c) => Math.max(maior, c.total), 0),
     [aplicado]
   );
+
   const kpis = [
     {
       label: 'Medidas aplicadas',
@@ -152,6 +166,7 @@ export default function MedidasAnalyticsPage() {
       alerta: false,
     },
   ];
+
   /** Exportação do que está na tela: um registro por linha visível, por bloco. */
   const dadosExport = useMemo<Record<string, unknown>[]>(() => {
     const linhas: Record<string, unknown>[] = [];
@@ -216,7 +231,9 @@ export default function MedidasAnalyticsPage() {
     }
     return linhas;
   }, [aplicado, verNomes, inicio, fim]);
+
   const semDados = !isLoading && !isError && !periodoInvalido && (resumo?.total_medidas ?? 0) === 0;
+
   return (
     <>
       <PageTitle
@@ -308,6 +325,7 @@ export default function MedidasAnalyticsPage() {
             Últimos {JANELA_PADRAO_MESES} meses
           </Button>
         </div>
+
         {/* Critério das regras, escrito na tela */}
         <p className="text-xs text-muted-foreground font-body mb-4" data-testid="criterio-reincidencia">
           Critério: só entram medidas com status <strong>Aplicada</strong> — rascunho, em aprovação, rejeitada e
@@ -315,6 +333,7 @@ export default function MedidasAnalyticsPage() {
           <strong>{CASO_ATENCAO_MIN_MEDIDAS} ou mais</strong> medidas aplicadas na janela é destacado como caso de
           atenção. Janela padrão: últimos {JANELA_PADRAO_MESES} meses.
         </p>
+
         {periodoInvalido && (
           <EmptyState
             icon={AlertTriangle}
@@ -323,6 +342,7 @@ export default function MedidasAnalyticsPage() {
             className="mb-6"
           />
         )}
+
         {!periodoInvalido && !empresaId && (
           <EmptyState
             icon={Users}
@@ -331,6 +351,7 @@ export default function MedidasAnalyticsPage() {
             className="mb-6"
           />
         )}
+
         {isError && (
           <EmptyState
             icon={AlertTriangle}
@@ -340,6 +361,7 @@ export default function MedidasAnalyticsPage() {
             className="mb-6"
           />
         )}
+
         {!periodoInvalido && !isError && erroRegistrado && (
           <div
             className="mb-4 flex items-center gap-3 p-3 rounded-xl bg-warning/5 border border-warning/20 text-sm"
@@ -352,6 +374,7 @@ export default function MedidasAnalyticsPage() {
             </span>
           </div>
         )}
+
         {semDados && (
           <EmptyState
             icon={ShieldAlert}
@@ -360,6 +383,7 @@ export default function MedidasAnalyticsPage() {
             className="mb-6"
           />
         )}
+
         {/* Cartões com os totais */}
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 mb-6" data-testid="cards-resumo">
           {isLoading
@@ -388,6 +412,7 @@ export default function MedidasAnalyticsPage() {
                 </motion.div>
               ))}
         </div>
+
         {/* Ranking por colaborador */}
         <Card className="border border-border/30 rounded-2xl mb-4">
           <CardHeader className="flex flex-row items-center justify-between gap-2">
@@ -464,6 +489,7 @@ export default function MedidasAnalyticsPage() {
             )}
           </CardContent>
         </Card>
+
         {/* Rankings por setor e por gestor */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
           <Card className="border border-border/30 rounded-2xl">
@@ -496,6 +522,7 @@ export default function MedidasAnalyticsPage() {
               )}
             </CardContent>
           </Card>
+
           <Card className="border border-border/30 rounded-2xl">
             <CardHeader>
               <CardTitle className="text-sm font-display">Medidas aplicadas por gestor</CardTitle>
@@ -527,6 +554,7 @@ export default function MedidasAnalyticsPage() {
             </CardContent>
           </Card>
         </div>
+
         {/* Heatmap mensal */}
         <Card className="border border-border/30 rounded-2xl">
           <CardHeader>

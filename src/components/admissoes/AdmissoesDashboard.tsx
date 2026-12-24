@@ -2,13 +2,13 @@
  * Dashboard da área de Admissões (aba "Dashboard").
  *
  * Estrutura em três faixas, seguindo a linguagem visual do restante do produto:
- * 1. KPIs — `MetricCard` (mesmo card do Dashboard principal: ícone circular,
- * título, valor em destaque e linha de apoio com indicador +
- * frase completa, sem micro gráfico no canto direito);
- * 2. Analítico — dois painéis com cabeçalho próprio, subtítulo contextual e
- * seletor de período (tempo médio de admissão + funil por etapa);
- * 3. Widgets — quatro painéis escaneáveis (ações prioritárias, próximas
- * admissões, distribuição por área e SLA & alertas).
+ *   1. KPIs  — `MetricCard` (mesmo card do Dashboard principal: ícone circular,
+ *              título, valor em destaque e linha de apoio com indicador +
+ *              frase completa, sem micro gráfico no canto direito);
+ *   2. Analítico — dois painéis com cabeçalho próprio, subtítulo contextual e
+ *              seletor de período (tempo médio de admissão + funil por etapa);
+ *   3. Widgets — quatro painéis escaneáveis (ações prioritárias, próximas
+ *              admissões, distribuição por área e SLA & alertas).
  *
  * Nada aqui usa cor/ícone/fonte fora do design system: só tokens (`primary`,
  * `info`, `success`, `warning`, `destructive`, `muted`), ícones `lucide-react`
@@ -83,6 +83,7 @@ import {
   type PrioridadeDetalhe,
   type SlaSegmento,
 } from './admissoesDashboardModais';
+
 /** Registro mínimo que este dashboard lê (admissão real ou fictícia). */
 type AdmissaoLike = {
   id?: string | number;
@@ -115,7 +116,9 @@ type AdmissaoLike = {
   /** JSON livre da admissão — é dele que sai o `responsavel` do processo. */
   metadata?: { responsavel?: string | null } | null;
 };
+
 const DIA_MS = 24 * 60 * 60 * 1000;
+
 /**
  * Tom do KPI → degradê do `MetricCard` (a prop `gradient` é obrigatória e é o
  * que pinta ícone, borda superior e fundo do card).
@@ -127,16 +130,20 @@ const TONE_GRADIENT: Record<Tone, string> = {
   warning: 'from-warning to-warning/70',
   destructive: 'from-destructive to-destructive/70',
 };
+
 /* ─── Derivações puras (mesma entrada → mesma saída) ──────────────────────── */
+
 function dataValida(valor?: string | null): Date | null {
   if (!valor) return null;
   const data = new Date(valor);
   return Number.isNaN(data.getTime()) ? null : data;
 }
+
 /** Início do dia (comparações por data, sem ruído de hora). */
 function inicioDoDia(referencia: Date): number {
   return new Date(referencia.getFullYear(), referencia.getMonth(), referencia.getDate()).getTime();
 }
+
 /**
  * Recorte por período sobre `created_at`. Registros sem a coluna são mantidos
  * (não há como recortá-los) — no payload real a coluna sempre existe.
@@ -149,6 +156,7 @@ function recortarPorPeriodo<T extends AdmissaoLike>(lista: T[], meses: number, a
     return data ? data.getTime() >= limite : true;
   });
 }
+
 /** Contagem por etapa em ordem decrescente — leitura de funil. */
 function contarPorEtapa(lista: AdmissaoLike[]) {
   return Object.entries(ETAPA_LABELS)
@@ -156,6 +164,7 @@ function contarPorEtapa(lista: AdmissaoLike[]) {
     .filter((item) => item.total > 0)
     .sort((a, b) => b.total - a.total);
 }
+
 /**
  * Variação percentual dos últimos 30 dias contra os 30 anteriores.
  * Sem base anterior (`0`) não existe comparação honesta → `undefined`, e o card
@@ -165,6 +174,7 @@ function variacaoDePeriodo(lista: AdmissaoLike[], agora: Date): { value: number;
   const fim = agora.getTime();
   const inicioAtual = fim - 30 * DIA_MS;
   const inicioAnterior = inicioAtual - 30 * DIA_MS;
+
   let atual = 0;
   let anterior = 0;
   lista.forEach((item) => {
@@ -174,9 +184,11 @@ function variacaoDePeriodo(lista: AdmissaoLike[], agora: Date): { value: number;
     if (t >= inicioAtual && t < fim) atual += 1;
     else if (t >= inicioAnterior && t < inicioAtual) anterior += 1;
   });
+
   if (anterior === 0) return undefined;
   return { value: Math.round(((atual - anterior) / anterior) * 100), label: 'vs. período anterior' };
 }
+
 /**
  * Variação da TAXA de conclusão, em PONTOS PERCENTUAIS: taxa das admissões
  * abertas nos últimos 30 dias contra a das abertas nos 30 anteriores. Sem
@@ -189,6 +201,7 @@ function variacaoDaTaxaConclusao(lista: AdmissaoLike[], agora: Date): number | u
   const fim = agora.getTime();
   const inicioAtual = fim - 30 * DIA_MS;
   const inicioAnterior = inicioAtual - 30 * DIA_MS;
+
   let atualTotal = 0;
   let atualConcluidas = 0;
   let anteriorTotal = 0;
@@ -206,11 +219,14 @@ function variacaoDaTaxaConclusao(lista: AdmissaoLike[], agora: Date): number | u
       anteriorConcluidas += concluida;
     }
   });
+
   if (atualTotal === 0 || anteriorTotal === 0) return undefined;
   return percentual(atualConcluidas, atualTotal) - percentual(anteriorConcluidas, anteriorTotal);
 }
+
 /** Termos de `status_esocial` que indicam transmissão recusada ou com erro. */
 const STATUS_ESOCIAL_ERRO = ['erro', 'falha', 'rejeit'];
+
 /**
  * Transmissão do S-2200 confirmada? Reusa `esocialTransmitido` (fonte única da
  * regra: `status_esocial = 'enviado'`, protocolo ou data de transmissão) — aqui
@@ -226,6 +242,7 @@ function esocialJaTransmitido(a: AdmissaoLike): boolean {
     data_transmissao_esocial: a.data_transmissao_esocial ?? null,
   });
 }
+
 /**
  * Fila REAL do eSocial: processo parado na etapa `esocial` sem transmissão
  * confirmada, ou com `status_esocial` registrando erro/rejeição. Cancelamento
@@ -236,6 +253,7 @@ function esocialPendente(a: AdmissaoLike): boolean {
   if (STATUS_ESOCIAL_ERRO.some((termo) => status.includes(termo))) return true;
   return a.etapa === 'esocial' && !esocialJaTransmitido(a);
 }
+
 /** Iniciais do candidato (avatar textual dos widgets). */
 function iniciais(nome?: string | null): string {
   if (!nome) return '—';
@@ -244,9 +262,11 @@ function iniciais(nome?: string | null): string {
   const ultima = partes.length > 1 ? partes[partes.length - 1][0] : '';
   return `${primeira}${ultima}`.toUpperCase() || '—';
 }
+
 function percentual(parcial: number, total: number): number {
   return total > 0 ? Math.round((parcial / total) * 100) : 0;
 }
+
 /**
  * Ordena por `data_prevista` crescente (a mais próxima primeiro). Registros sem
  * data válida vão para o fim — o card não os exibe, mas a função também é usada
@@ -259,6 +279,7 @@ function ordenarPorDataPrevista<T extends AdmissaoLike>(itens: T[]): T[] {
     return da - db;
   });
 }
+
 /**
  * Dias entre a data prevista e o início de HOJE, arredondados para cima:
  * `> 0` ainda falta, `0` vence hoje, `< 0` atraso e `null` sem data cadastrada.
@@ -272,6 +293,7 @@ function diasAteHoje(valor: string | null | undefined, hoje: number): number | n
   if (!data) return null;
   return Math.ceil((data.getTime() - hoje) / DIA_MS);
 }
+
 /**
  * Mesma régua de prazo que o card usa: `atrasada` quando a data prevista já
  * passou do início de hoje, `risco` quando vence nos próximos 7 dias e `dentro`
@@ -284,6 +306,7 @@ function slaDaAdmissao(a: AdmissaoLike, hoje: number): SlaSegmento {
   if (t < hoje) return 'atrasada';
   return t < hoje + 7 * DIA_MS ? 'risco' : 'dentro';
 }
+
 /**
  * Checklist da admissão: quantos itens estão marcados e quais faltam.
  * Retorna `null` quando a base não traz nenhum dos sete campos (aí o modal
@@ -295,10 +318,11 @@ function checklistDaAdmissao(a: AdmissaoLike) {
   const faltantes = itens.filter((item) => a[item.campo] !== true).map((item) => item.label);
   return { total: itens.length, concluidos: itens.length - faltantes.length, faltantes };
 }
+
 /**
  * Progresso da admissão em 0-100, com a origem do número:
- * • checklist preenchido → itens concluídos ÷ total de itens do checklist;
- * • sem checklist na base → posição da etapa no fluxo de 8 etapas (aproximação).
+ *   • checklist preenchido → itens concluídos ÷ total de itens do checklist;
+ *   • sem checklist na base → posição da etapa no fluxo de 8 etapas (aproximação).
  * O rótulo da origem acompanha o valor para o modal nunca mostrar um percentual
  * sem dizer de onde ele veio.
  */
@@ -314,6 +338,7 @@ function progressoDaAdmissao(a: AdmissaoLike): { valor: number; base: string } {
   if (indice < 0) return { valor: 0, base: 'etapa não reconhecida no fluxo' };
   return { valor: percentual(indice + 1, ETAPA_FLUXO.length), base: `etapa ${indice + 1}/${ETAPA_FLUXO.length}` };
 }
+
 /**
  * Traduz uma admissão para o formato dos modais: os campos do banco como
  * vieram + os derivados (dias, SLA, progresso, pendências e responsável).
@@ -342,11 +367,14 @@ function detalharAdmissao(a: AdmissaoLike, hoje: number, indice: number): Admiss
     protocoloEsocial: a.protocolo_esocial ?? null,
   };
 }
+
 /** Detalha uma lista inteira na ordem em que ela veio. */
 function detalharLista(itens: AdmissaoLike[], hoje: number): AdmissaoDetalhe[] {
   return itens.map((item, indice) => detalharAdmissao(item, hoje, indice));
 }
+
 /* ─── Blocos de UI compartilhados ─────────────────────────────────────────── */
+
 /**
  * Mesma animação de entrada dos KPI Cards do Dashboard Executivo: fade + subida
  * de 20px, stagger de 0.08s por índice e 0.4s de duração — reaproveitada via
@@ -358,6 +386,7 @@ function detalharLista(itens: AdmissaoLike[], hoje: number): AdmissaoDetalhe[] {
  * exatamente os de antes.
  */
 const MotionCard = motion.create(Card);
+
 /**
  * Painel de conteúdo da área de Admissões: cabeçalho com ícone SOLTO, título,
  * subtítulo contextual e ação no canto direito. É o mesmo casco para os dois
@@ -422,6 +451,7 @@ function PanelCard({
   const gapTexto = compact ? 'gap-2' : 'gap-3';
   /** Folga entre o ícone do título e o texto (8px, igual à referência). */
   const gapIcone = 'gap-2';
+
   return (
     <MotionCard
       custom={index}
@@ -435,7 +465,7 @@ function PanelCard({
         <CardHeader className={cn('flex flex-col space-y-0', compact ? 'gap-1.5' : 'gap-2', paddingCabecalho)}>
           <div className="flex items-start justify-between gap-2">
             {/* `items-center`: o ícone centraliza na LINHA do título (aqui ele é
-o único vizinho do `<CardTitle>`), como na referência. */}
+                o único vizinho do `<CardTitle>`), como na referência. */}
             <div className={cn('flex min-w-0 items-center', gapIcone)}>
               {icone}
               {titulo}
@@ -447,9 +477,9 @@ o único vizinho do `<CardTitle>`), como na referência. */}
       ) : (
         <CardHeader className={cn('flex flex-row items-start justify-between space-y-0', gapTexto, paddingCabecalho)}>
           {/* Aqui o vizinho do ícone é a coluna título + subtítulo: `items-start`
-prende o ícone à primeira linha (o título) e mantém o subtítulo
-exatamente onde estava, alinhado sob o título — nenhum `px`
-adicional, nenhum recuo novo. */}
+              prende o ícone à primeira linha (o título) e mantém o subtítulo
+              exatamente onde estava, alinhado sob o título — nenhum `px`
+              adicional, nenhum recuo novo. */}
           <div className={cn('flex min-w-0 items-start', gapIcone)}>
             {icone}
             <div className="min-w-0">
@@ -461,8 +491,8 @@ adicional, nenhum recuo novo. */}
         </CardHeader>
       )}
       {/* `min-h-0` é o que permite ao miolo encolher abaixo do conteúdo: sem ele
-as listas dos widgets (card com altura fixa) estouram o card em vez de
-rolar dentro dele. */}
+          as listas dos widgets (card com altura fixa) estouram o card em vez de
+          rolar dentro dele. */}
       <CardContent
         className={cn('flex min-h-0 flex-1 flex-col pt-0', compact ? 'px-4 pb-4' : 'px-5 pb-5', contentClassName)}
       >
@@ -471,6 +501,7 @@ rolar dentro dele. */}
     </MotionCard>
   );
 }
+
 /** Ação secundária do cabeçalho ("Ver todas" / "Ver detalhes"). */
 function PanelAction({ label, onClick }: { label: string; onClick?: () => void }) {
   return (
@@ -486,6 +517,7 @@ function PanelAction({ label, onClick }: { label: string; onClick?: () => void }
     </Button>
   );
 }
+
 /** Seletor de período do cabeçalho analítico (recorta a série já carregada). */
 function PeriodoSelector({
   options,
@@ -529,6 +561,7 @@ function PeriodoSelector({
     </DropdownMenu>
   );
 }
+
 /**
  * Linha escaneável do widget "Ações Prioritárias": chip de ícone + conteúdo.
  *
@@ -554,6 +587,7 @@ function WidgetRow({ icon: Icon, tone, children }: { icon: React.ElementType; to
     </div>
   );
 }
+
 /** Estado vazio discreto dos painéis (mesma linguagem em todos). */
 function PanelEmpty({ children }: { children: React.ReactNode }) {
   return (
@@ -562,19 +596,24 @@ function PanelEmpty({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+
 /* ─── Dashboard ───────────────────────────────────────────────────────────── */
+
 const PERIODOS_TEMPO = [
   { value: '12', label: 'Últimos 12 meses' },
   { value: '6', label: 'Últimos 6 meses' },
   { value: '3', label: 'Últimos 3 meses' },
 ];
+
 const PERIODOS_FUNIL = [
   { value: '6', label: 'Últimos 6 meses' },
   { value: '12', label: 'Últimos 12 meses' },
   { value: '0', label: 'Todo o período' },
 ];
+
 /** Rótulo curto do mês (eixo X do gráfico de tempo médio). */
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
 /**
  * Altura fixa dos quatro widgets: as listas internas rolam (`overflow-y-auto`
  * + `scroll-interno`) e o card nunca cresce — os quatro ficam sempre com a
@@ -591,17 +630,18 @@ const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'O
  * O scroll é sempre do MIOLO, nunca do cabeçalho: o `<CardHeader>` do
  * `PanelCard` fica fora do container com `overflow-y-auto`. Quem recebe
  * `overflow-y-auto scroll-interno` são exatamente três containers:
- * • "Ações Prioritárias" — div das 4 contagens;
- * • "Próximas Admissões" — div dos colaboradores; o selo de etapa está
- * dentro da linha e rola junto com ela (nunca sobra para o selo sair do
- * card);
- * • "SLA & Alertas" — div dos 3 indicadores + o bloco "Taxa de conclusão",
- * que agora é o último filho DELA e rola junto (ver `ALTURA_LISTA_WIDGET`).
+ *   • "Ações Prioritárias" — div das 4 contagens;
+ *   • "Próximas Admissões" — div dos colaboradores; o selo de etapa está
+ *     dentro da linha e rola junto com ela (nunca sobra para o selo sair do
+ *     card);
+ *   • "SLA & Alertas" — div dos 3 indicadores + o bloco "Taxa de conclusão",
+ *     que agora é o último filho DELA e rola junto (ver `ALTURA_LISTA_WIDGET`).
  * A barra é fina e discreta (6px, tinta de `--muted-foreground`, só quando há
  * overflow) e cai na faixa de 8px que o `-mx-2` já deixa fora da área de texto
  * — por isso ela nunca encosta no nome nem no selo à direita.
  */
 const ALTURA_WIDGET = 'h-[256px]';
+
 /**
  * Altura fixa da VIEWPORT rolável das três listas: é ela — e não o `flex-1` —
  * que decide quanto conteúdo aparece antes do corte.
@@ -617,9 +657,9 @@ const ALTURA_WIDGET = 'h-[256px]';
  * 136px é a altura que exibe 3 linhas COMPLETAS (3×36 + 2 gaps de 2px = 112px)
  * e a maior parte da 4ª — a linha cortada fica sendo a dica de "há mais
  * abaixo":
- * • "Ações Prioritárias" / "Próximas Admissões" → 150 − 136 = 14px ocultos;
- * • "SLA & Alertas" → 155 − 136 = 19px ocultos (a "Taxa de conclusão" mostra
- * o topo e o restante vem pela roda do mouse/arrasto da barra).
+ *   • "Ações Prioritárias" / "Próximas Admissões" → 150 − 136 = 14px ocultos;
+ *   • "SLA & Alertas" → 155 − 136 = 19px ocultos (a "Taxa de conclusão" mostra
+ *     o topo e o restante vem pela roda do mouse/arrasto da barra).
  * Os ~30px que sobram no miolo (169,5 − 4 do `mt-1` − 136) são respiro antes do
  * `pb-4` do card; a altura EXTERNA (`h-[256px]`) não muda em nenhum dos três.
  * Como o container não é mais `flex-1`, ele mantém o `flex-shrink` padrão do
@@ -627,6 +667,7 @@ const ALTURA_WIDGET = 'h-[256px]';
  * viewport cede junto em vez de estourar o `overflow-hidden` do casco.
  */
 const ALTURA_LISTA_WIDGET = 'h-[136px]';
+
 /**
  * Hover das linhas internas dos três widgets — "Ações Prioritárias", "Próximas
  * Admissões" e "SLA & Alertas".
@@ -646,6 +687,7 @@ const ALTURA_LISTA_WIDGET = 'h-[136px]';
  * `cursor-pointer` (a referência também não tem: lá o realce é só leitura).
  */
 const HOVER_LINHA_WIDGET = 'hover:bg-background/70';
+
 /**
  * Tipografia da legenda do card "Distribuição por Área".
  *
@@ -678,6 +720,7 @@ const HOVER_LINHA_WIDGET = 'hover:bg-background/70';
  * referência em vez de encolher mais ou cortar nome.
  */
 const LEGENDA_AREA = 'text-[10px] leading-tight @max-[240px]:text-[9px]';
+
 /**
  * Abas internas de Admissões para onde os modais podem levar o RH. O módulo não
  * cria rota nova: as ações dos modais só existem quando há um destino REAL —
@@ -689,6 +732,7 @@ const LEGENDA_AREA = 'text-[10px] leading-tight @max-[240px]:text-[9px]';
  * botão "Jornada de Onboarding" do cabeçalho da página.
  */
 export type AbaAdmissoes = 'gestao' | 'kanban';
+
 export function AdmissoesDashboard({
   admissoes,
   onAbrirAba,
@@ -711,6 +755,7 @@ export function AdmissoesDashboard({
   const [proximasAbertas, setProximasAbertas] = useState(false);
   const [areasAbertas, setAreasAbertas] = useState(false);
   const [slaAberto, setSlaAberto] = useState(false);
+
   /**
    * Destino real de cada família de pendência (o "Resolver agora" do modal).
    * Documentos e contratos são resolvidos na aba "Gestão de Candidatos" — é lá
@@ -723,6 +768,7 @@ export function AdmissoesDashboard({
     if (!onAbrirAba) return undefined;
     return () => onAbrirAba('gestao');
   };
+
   const agora = useMemo(() => new Date(), []);
   const hoje = useMemo(() => inicioDoDia(agora), [agora]);
   // `metadata` chega como `Json` na linha gerada e aqui é lido como objeto com
@@ -731,10 +777,12 @@ export function AdmissoesDashboard({
     () => (Array.isArray(admissoes) ? (admissoes as unknown as AdmissaoLike[]) : []),
     [admissoes]
   );
+
   const stats = useMemo(() => {
     const concluidas = lista.filter((a) => a.etapa === 'concluida');
     const canceladas = lista.filter((a) => a.etapa === 'cancelada');
     const emAndamento = lista.filter((a) => a.etapa !== 'concluida' && a.etapa !== 'cancelada');
+
     const atrasadas = emAndamento.filter((a) => {
       const data = dataValida(a.data_prevista);
       return data ? data.getTime() < hoje : false;
@@ -745,10 +793,12 @@ export function AdmissoesDashboard({
       const t = data.getTime();
       return t >= hoje && t < hoje + 7 * DIA_MS;
     });
+
     // A fila ordenada é a MESMA para o card (que exibe as 4 primeiras) e para o
     // modal (que exibe todas) — o card só fatia o resultado, sem recalcular.
     const proximasOrdenadas = ordenarPorDataPrevista(emAndamento.filter((a) => dataValida(a.data_prevista)));
     const proximas = proximasOrdenadas.slice(0, 4);
+
     const porArea = (() => {
       const mapa = new Map<string, number>();
       lista.forEach((a) => {
@@ -762,6 +812,7 @@ export function AdmissoesDashboard({
       const resto = ordenado.slice(5).reduce((acc, item) => acc + item.count, 0);
       return [...ordenado.slice(0, 5), { nome: 'Outros', count: resto }];
     })();
+
     // As quatro FAMÍLIAS de pendência do card. Cada fila é derivada uma única
     // vez e alimenta tanto o número do card (`total`) quanto o detalhe do modal
     // — assim os dois nunca divergem. Os filtros são exatamente os de antes.
@@ -781,6 +832,7 @@ export function AdmissoesDashboard({
       contratos: filaContratos,
       esocial: filaEsocial,
     };
+
     const prioridades: Omit<PrioridadeDetalhe, 'candidatos'>[] = [
       {
         id: 'documentos',
@@ -811,12 +863,14 @@ export function AdmissoesDashboard({
         tone: 'destructive',
       },
     ];
+
     // Detalhe de cada família: a MESMA fila, ordenada pela data prevista mais
     // próxima (as vencidas primeiro) e traduzida para leitura no modal.
     const prioridadesDetalhe: PrioridadeDetalhe[] = prioridades.map((item) => ({
       ...item,
       candidatos: detalharLista(ordenarPorDataPrevista(filaPorPrioridade[item.id] ?? []), hoje),
     }));
+
     // As frases de apoio NÃO dizem "no período": os quatro KPIs são calculados
     // sobre a lista inteira (os dois seletores de período são locais aos cards
     // analíticos). `comTendencia` fica `false` onde a seta do `MetricCard`
@@ -874,6 +928,7 @@ export function AdmissoesDashboard({
       ...kpi,
       trend: kpi.comTendencia ? variacaoDePeriodo(kpi.amostra, agora) : undefined,
     }));
+
     /**
      * Lista de TODAS as áreas, sem o agrupamento em "Outros" que o card faz
      * acima de 6 fatias — é ela que o modal exibe. A ordenação (quantidade
@@ -897,10 +952,12 @@ export function AdmissoesDashboard({
         .sort((a, b) => b.count - a.count)
         .map((area, indice) => ({ ...area, posicao: indice + 1 }));
     })();
+
     // Partição exata de `emAndamento` pela régua de prazo: todo processo cai em
     // um — e só um — dos três grupos. `noSla` é derivado DELA (e não de uma
     // subtração) para o número do card e a lista do modal nunca divergirem.
     const dentroDoSla = emAndamento.filter((a) => slaDaAdmissao(a, hoje) === 'dentro');
+
     return {
       concluidas,
       canceladas,
@@ -925,6 +982,7 @@ export function AdmissoesDashboard({
       atrasadasDetalhe: detalharLista(atrasadas, hoje),
     };
   }, [lista, agora, hoje]);
+
   /**
    * Série do gráfico de tempo médio, CALCULADA do banco: dias entre a abertura
    * (`created_at`) e a última atualização do registro (`updated_at`) de cada
@@ -960,43 +1018,46 @@ export function AdmissoesDashboard({
         days: Math.round((soma / n) * 10) / 10,
       }));
   }, [lista, periodoTempo, agora]);
+
   /** Funil recortado pelo período escolhido no cabeçalho do painel. */
   const funil = useMemo(
     () => contarPorEtapa(recortarPorPeriodo(lista, Number(periodoFunil), agora)),
     [lista, periodoFunil, agora]
   );
+
   const maiorFunil = funil[0]?.total ?? 1;
   const totalFunil = funil.reduce((acc, item) => acc + item.total, 0);
+
   return (
     <div className="space-y-4">
       {/* `AnimatePresence` local, sem props: a rota de Admissões já vive dentro de
-<AnimatePresence initial={false}> (PageTransition.tsx) e esse contexto de
-presença é lido por QUALQUER `motion.*` descendente — com
-`initial={false}` a Motion pula o keyframe inicial e a cascata nem chega
-a tocar (é o mesmo caso já documentado e contornado em
-OrganogramaTree.tsx, HistoricoColaborador.tsx e
-HeadcountOverviewCard.tsx). Um contexto de presença novo aqui
-(initial=true por padrão) devolve o keyframe `hidden` a todos os cards
-desta tela de uma vez, sem repetir a blindagem card a card. Ele não
-renderiza DOM: layout, cores, tipografia, tamanhos e o scroll interno
-dos widgets seguem idênticos.
-A cascata é a MESMA dos KPI Cards do Dashboard Executivo e segue a
-ordem visual da página — KPIs (0-3, o `index` do `MetricCard`),
-analíticos (4-5) e widgets (6-9), na leitura esquerda → direita,
-linha de cima antes da de baixo. Como a animação é por
-`initial="hidden"` + `animate="visible"` com alvo constante, hover e
-re-render (trocar o período de um gráfico, por exemplo) NÃO
-reanimam: só a montagem da tela. */}
+          <AnimatePresence initial={false}> (PageTransition.tsx) e esse contexto de
+          presença é lido por QUALQUER `motion.*` descendente — com
+          `initial={false}` a Motion pula o keyframe inicial e a cascata nem chega
+          a tocar (é o mesmo caso já documentado e contornado em
+          OrganogramaTree.tsx, HistoricoColaborador.tsx e
+          HeadcountOverviewCard.tsx). Um contexto de presença novo aqui
+          (initial=true por padrão) devolve o keyframe `hidden` a todos os cards
+          desta tela de uma vez, sem repetir a blindagem card a card. Ele não
+          renderiza DOM: layout, cores, tipografia, tamanhos e o scroll interno
+          dos widgets seguem idênticos.
+          A cascata é a MESMA dos KPI Cards do Dashboard Executivo e segue a
+          ordem visual da página — KPIs (0-3, o `index` do `MetricCard`),
+          analíticos (4-5) e widgets (6-9), na leitura esquerda → direita,
+          linha de cima antes da de baixo. Como a animação é por
+          `initial="hidden"` + `animate="visible"` com alvo constante, hover e
+          re-render (trocar o período de um gráfico, por exemplo) NÃO
+          reanimam: só a montagem da tela. */}
       <AnimatePresence>
         {/* ── 1. KPIs ───────────────────────────────────────────────────────── */}
         {/* Sem `sparkline`: os KPI de Admissões não têm micro gráfico no canto
-direito — toda a largura do card fica com o ícone, o título, o valor e
-a frase de apoio, que assim aparece inteira (ver `MetricCard`).
-A entrada em cascata vem do próprio `MetricCard` (o `index` alimenta o
-`custom` do `cardVariants`, o mesmo do Dashboard Executivo): aqui o
-`index` do `.map` já entrega 0-3, os quatro primeiros da fila.
-O tom de cada KPI vira o `gradient` do card (`TONE_GRADIENT`), a única
-prop de cor que o `MetricCard` do app aceita. */}
+          direito — toda a largura do card fica com o ícone, o título, o valor e
+          a frase de apoio, que assim aparece inteira (ver `MetricCard`).
+          A entrada em cascata vem do próprio `MetricCard` (o `index` alimenta o
+          `custom` do `cardVariants`, o mesmo do Dashboard Executivo): aqui o
+          `index` do `.map` já entrega 0-3, os quatro primeiros da fila.
+          O tom de cada KPI vira o `gradient` do card (`TONE_GRADIENT`), a única
+          prop de cor que o `MetricCard` do app aceita. */}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {stats.kpis.map((kpi, index) => (
             <MetricCard
@@ -1011,6 +1072,7 @@ prop de cor que o `MetricCard` do app aceita. */}
             />
           ))}
         </div>
+
         {/* ── 2. Área analítica ─────────────────────────────────────────────── */}
         <div className="grid gap-4 xl:grid-cols-2">
           <PanelCard
@@ -1034,14 +1096,14 @@ prop de cor que o `MetricCard` do app aceita. */}
               </PanelEmpty>
             ) : (
               /* Sem cartão flutuante e sem rodapé de média: o gráfico ocupa a
-altura inteira do miolo (`flex-1`) e centraliza a série. */
+                 altura inteira do miolo (`flex-1`) e centraliza a série. */
               <div className="relative mt-1 min-h-[188px] w-full flex-1">
                 {/* `AnimatePresence` local (sem props): mesma técnica do card
-"Visão Geral da Empresa" (`HeadcountOverviewCard.tsx`) — blinda o
-`motion.rect` do clip-path abaixo contra o `initial={false}` de
-`PageTransition.tsx`, que se propagaria por contexto e bloquearia
-a animação de entrada quando /admissoes é a primeira rota da
-sessão (login novo, F5, restart). */}
+                    "Visão Geral da Empresa" (`HeadcountOverviewCard.tsx`) — blinda o
+                    `motion.rect` do clip-path abaixo contra o `initial={false}` de
+                    `PageTransition.tsx`, que se propagaria por contexto e bloquearia
+                    a animação de entrada quando /admissoes é a primeira rota da
+                    sessão (login novo, F5, restart). */}
                 <AnimatePresence>
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={serieTempo} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
@@ -1051,11 +1113,11 @@ sessão (login novo, F5, restart). */}
                           <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
                         </linearGradient>
                         {/* Clip-path animado (Framer Motion, não a animação nativa do
-Recharts): a linha e a área ficam escondidas além do limite
-direito deste retângulo, que cresce de 0 a 100% da largura —
-revelando o desenho da esquerda pra direita. Mesma técnica,
-mesma duração (2.5s) e mesmo easing (`easeInOut`) do card
-"Visão Geral da Empresa" (`HeadcountOverviewCard.tsx`). */}
+                          Recharts): a linha e a área ficam escondidas além do limite
+                          direito deste retângulo, que cresce de 0 a 100% da largura —
+                          revelando o desenho da esquerda pra direita. Mesma técnica,
+                          mesma duração (2.5s) e mesmo easing (`easeInOut`) do card
+                          "Visão Geral da Empresa" (`HeadcountOverviewCard.tsx`). */}
                         <clipPath id="adm-tempo-reveal-clip">
                           <motion.rect
                             key={serieTempo.length}
@@ -1112,6 +1174,7 @@ mesma duração (2.5s) e mesmo easing (`easeInOut`) do card
               </div>
             )}
           </PanelCard>
+
           <PanelCard
             icon={ShieldCheck}
             title="Funil de Onboarding por Etapa"
@@ -1141,12 +1204,12 @@ mesma duração (2.5s) e mesmo easing (`easeInOut`) do card
                     </span>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-muted/40">
                       {/* Preenchimento: degradê HORIZONTAL verde success → verde
-lime, direto dos tokens do design system (`--success` →
-`--primary` — o tema "Bombon Lime"; o mesmo par já usado
-em `PagamentoBancarioWizard.tsx` e
-`FGTSDigitalDashboard.tsx`). Trilho (`bg-muted/40`),
-altura (`h-2`), arredondamento (`rounded-full`) e a
-largura animada (logo abaixo) seguem intactos. */}
+                          lime, direto dos tokens do design system (`--success` →
+                          `--primary` — o tema "Bombon Lime"; o mesmo par já usado
+                          em `PagamentoBancarioWizard.tsx` e
+                          `FGTSDigitalDashboard.tsx`). Trilho (`bg-muted/40`),
+                          altura (`h-2`), arredondamento (`rounded-full`) e a
+                          largura animada (logo abaixo) seguem intactos. */}
                       <motion.div
                         className="h-full rounded-full bg-gradient-to-r from-success to-primary"
                         initial={{ width: 0 }}
@@ -1170,6 +1233,7 @@ largura animada (logo abaixo) seguem intactos. */}
             )}
           </PanelCard>
         </div>
+
         {/* ── 3. Widgets ────────────────────────────────────────────────────── */}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <PanelCard
@@ -1190,10 +1254,10 @@ largura animada (logo abaixo) seguem intactos. */}
                   <WidgetRow key={item.id} icon={item.icon} tone={item.tone}>
                     <div className="flex items-baseline gap-2">
                       {/* `shrink-0` no número: com os 22px que a antiga seta
-liberava, quem cresce é a label (`truncate` logo ao
-lado, agora com a largura útil inteira) e quem cede
-em card estreito também é ela — o número nunca é
-cortado nem comprimido. */}
+                          liberava, quem cresce é a label (`truncate` logo ao
+                          lado, agora com a largura útil inteira) e quem cede
+                          em card estreito também é ela — o número nunca é
+                          cortado nem comprimido. */}
                       <span
                         className={cn('shrink-0 font-display text-base font-medium tabular-nums', TONE_TEXT[item.tone])}
                       >
@@ -1206,6 +1270,7 @@ cortado nem comprimido. */}
               </div>
             )}
           </PanelCard>
+
           <PanelCard
             icon={Calendar}
             title="Próximas Admissões"
@@ -1251,6 +1316,7 @@ cortado nem comprimido. */}
               </div>
             )}
           </PanelCard>
+
           <PanelCard
             icon={PieChart}
             title="Distribuição por Área"
@@ -1270,24 +1336,24 @@ cortado nem comprimido. */}
             ) : (
               <div className="@container mt-2 flex min-h-0 flex-1 items-center gap-2">
                 {/* `@container` no invólucro (donut + legenda): é a largura desta
-linha que serve de referência para a variante de container de
-`LEGENDA_AREA` (fallback dos cards estreitos). O `gap-2` (8px,
-era `gap-0.5`/2px) é o respiro horizontal entre o anel e a
-lista. O `mt-2` (8px) é o recentro vertical do gráfico: o casco
-do card tem mais respiro embaixo (`pb-4`, 16px, do miolo) do
-que acima (`pb-2`, 8px, do cabeçalho), então sem essa folga o
-donut ficava ~4,5px acima do centro óptico. Com ela, o vão
-subtítulo→anel e o vão anel→base do card ficam praticamente
-iguais (33,7px acima × 34,8px abaixo em 1440; o ~1px que resta
-é a entrelinha do subtítulo), e o `items-center` mantém donut e
-legenda centrados entre si. */}
+                  linha que serve de referência para a variante de container de
+                  `LEGENDA_AREA` (fallback dos cards estreitos). O `gap-2` (8px,
+                  era `gap-0.5`/2px) é o respiro horizontal entre o anel e a
+                  lista. O `mt-2` (8px) é o recentro vertical do gráfico: o casco
+                  do card tem mais respiro embaixo (`pb-4`, 16px, do miolo) do
+                  que acima (`pb-2`, 8px, do cabeçalho), então sem essa folga o
+                  donut ficava ~4,5px acima do centro óptico. Com ela, o vão
+                  subtítulo→anel e o vão anel→base do card ficam praticamente
+                  iguais (33,7px acima × 34,8px abaixo em 1440; o ~1px que resta
+                  é a entrelinha do subtítulo), e o `items-center` mantém donut e
+                  legenda centrados entre si. */}
                 {/* Coluna esquerda: largura fixa do donut, ~10% menor que os
-124px/14px que este card usava antes (112px de diâmetro, anel
-de 13px — mesma ordem de espessura relativa do anel dos
-128px/14px de `DepartmentsCard`), para o gráfico continuar
-dominante mas com mais respiro até a legenda. O `shrink-0`
-garante que ele nunca encolhe: quem cede espaço é a legenda,
-que continua exibindo todos os nomes por inteiro. */}
+                  124px/14px que este card usava antes (112px de diâmetro, anel
+                  de 13px — mesma ordem de espessura relativa do anel dos
+                  128px/14px de `DepartmentsCard`), para o gráfico continuar
+                  dominante mas com mais respiro até a legenda. O `shrink-0`
+                  garante que ele nunca encolhe: quem cede espaço é a legenda,
+                  que continua exibindo todos os nomes por inteiro. */}
                 <DonutChart
                   segments={stats.porArea.map((area, index) => ({
                     label: area.nome,
@@ -1300,7 +1366,7 @@ que continua exibindo todos os nomes por inteiro. */}
                   className="shrink-0"
                 />
                 {/* Coluna direita: `flex-1 min-w-0` recebe toda a sobra (12px do
-donut menor, menos 6px do `gap` maior). */}
+                  donut menor, menos 6px do `gap` maior). */}
                 <ul className="grid min-w-0 flex-1 gap-1.5">
                   {stats.porArea.map((area, index) => (
                     <li
@@ -1318,10 +1384,10 @@ donut menor, menos 6px do `gap` maior). */}
                           aria-hidden
                         />
                         {/* Sem `truncate`/`text-ellipsis` e sem reticências: o
-nome é sempre exibido por inteiro e em uma única linha
-(`whitespace-nowrap`); o `tracking-tight` (mesmo do
-título do card) só aperta o espacejamento entre as
-letras, sem cortar nada. */}
+                          nome é sempre exibido por inteiro e em uma única linha
+                          (`whitespace-nowrap`); o `tracking-tight` (mesmo do
+                          título do card) só aperta o espacejamento entre as
+                          letras, sem cortar nada. */}
                         <span
                           className={cn(
                             'min-w-0 whitespace-nowrap font-body tracking-tight text-muted-foreground',
@@ -1335,7 +1401,7 @@ letras, sem cortar nada. */}
                         {percentual(area.count, lista.length)}%
                       </span>
                       {/* Sem `min-w`: `tabular-nums` + alinhamento à direita já
-alinham 1, 2 ou 3 dígitos na mesma coluna. */}
+                        alinham 1, 2 ou 3 dígitos na mesma coluna. */}
                       <span
                         className={cn('text-right font-display font-medium tabular-nums text-foreground', LEGENDA_AREA)}
                       >
@@ -1347,6 +1413,7 @@ alinham 1, 2 ou 3 dígitos na mesma coluna. */}
               </div>
             )}
           </PanelCard>
+
           <PanelCard
             icon={Gauge}
             title="SLA & Alertas"
@@ -1367,21 +1434,21 @@ alinham 1, 2 ou 3 dígitos na mesma coluna. */}
                 )}
               >
                 {/* Agora rola o MIOLO INTEIRO — os três indicadores e, no fim, o
-bloco "Taxa de conclusão": juntos somam ~155px (3×36 + os
-gaps + o rodapé), 19px a mais que os 136px da viewport
-(`ALTURA_LISTA_WIDGET`). É esse excedente que garante
-`scrollHeight > clientHeight` — sem ele a barra nem aparecia.
-Os filhos não encolhem (o `min-height: auto` do flexbox trava
-cada um no tamanho do próprio conteúdo), então o excesso vira
-rolagem em vez de achatamento.
-O `-mx-2` do container abre a faixa onde a barra corre e o
-`mx-2` do rodapé mantém o bloco dentro dela (medido: o rodapé
-termina 8px antes da barra) — sem esse `mx-2` a barra passaria
-por cima da borda arredondada da direita. O preço é o rodapé
-nascer com a largura do miolo já descontada a barra: os 10px
-do `scrollbar-width: thin` do Chromium, que ignora o
-`width: 6px` do `::-webkit-scrollbar` declarado em
-`src/index.css`. */}
+                  bloco "Taxa de conclusão": juntos somam ~155px (3×36 + os
+                  gaps + o rodapé), 19px a mais que os 136px da viewport
+                  (`ALTURA_LISTA_WIDGET`). É esse excedente que garante
+                  `scrollHeight > clientHeight` — sem ele a barra nem aparecia.
+                  Os filhos não encolhem (o `min-height: auto` do flexbox trava
+                  cada um no tamanho do próprio conteúdo), então o excesso vira
+                  rolagem em vez de achatamento.
+                  O `-mx-2` do container abre a faixa onde a barra corre e o
+                  `mx-2` do rodapé mantém o bloco dentro dela (medido: o rodapé
+                  termina 8px antes da barra) — sem esse `mx-2` a barra passaria
+                  por cima da borda arredondada da direita. O preço é o rodapé
+                  nascer com a largura do miolo já descontada a barra: os 10px
+                  do `scrollbar-width: thin` do Chromium, que ignora o
+                  `width: 6px` do `::-webkit-scrollbar` declarado em
+                  `src/index.css`. */}
                 <div className="space-y-0.5">
                   {[
                     {
@@ -1428,25 +1495,26 @@ do `scrollbar-width: thin` do Chromium, que ignora o
                     </div>
                   ))}
                 </div>
+
                 {/* Rodapé de RESUMO do card: é o único item de leitura POSITIVA
-dos quatro, então é o único pintado com a cor semântica de
-sucesso — ícone, rótulo e valor no mesmo tom, sobre o fundo
-`success/10` e a borda `success/20`. Nada de glow (o sistema
-não usa brilho em superfícies) e nada de verde neon: só o
-token `--success` já existente (142 71% 38% no claro /
-142 76% 40% no escuro). Contraste medido no browser: 5,4:1
-no tema dark — o "contraste alto" pedido — e 2,9:1 no claro,
-que é o teto do próprio token quando o texto é verde sobre
-tinta verde: `text-success` sobre o card branco já é 3,2:1,
-como no "27%" de "Dentro do SLA" e no delta "+x%" daqui.
-Geometria intacta: mesmo `rounded-xl`, mesmo `border` de
-1px, mesmos `px-2.5 py-2` e o mesmo `mx-2` de antes — mudou
-só a tinta, então nem o card, nem a altura (136px) da
-viewport de rolagem se movem. */}
+                    dos quatro, então é o único pintado com a cor semântica de
+                    sucesso — ícone, rótulo e valor no mesmo tom, sobre o fundo
+                    `success/10` e a borda `success/20`. Nada de glow (o sistema
+                    não usa brilho em superfícies) e nada de verde neon: só o
+                    token `--success` já existente (142 71% 38% no claro /
+                    142 76% 40% no escuro). Contraste medido no browser: 5,4:1
+                    no tema dark — o "contraste alto" pedido — e 2,9:1 no claro,
+                    que é o teto do próprio token quando o texto é verde sobre
+                    tinta verde: `text-success` sobre o card branco já é 3,2:1,
+                    como no "27%" de "Dentro do SLA" e no delta "+x%" daqui.
+                    Geometria intacta: mesmo `rounded-xl`, mesmo `border` de
+                    1px, mesmos `px-2.5 py-2` e o mesmo `mx-2` de antes — mudou
+                    só a tinta, então nem o card, nem a altura (136px) da
+                    viewport de rolagem se movem. */}
                 <div className="mx-2 flex shrink-0 items-center justify-between gap-2 rounded-xl border border-success/20 bg-success/10 px-2.5 py-2">
                   <span className="flex items-center gap-1.5 text-caption font-body text-success">
                     {/* O ícone não declara cor própria: herda o `text-success`
-do rótulo, para que os dois nunca saiam de sincronia. */}
+                        do rótulo, para que os dois nunca saiam de sincronia. */}
                     <TrendingUp className="h-3.5 w-3.5" />
                     Taxa de conclusão
                   </span>
@@ -1455,8 +1523,8 @@ do rótulo, para que os dois nunca saiam de sincronia. */}
                       {stats.taxaConclusao}%
                     </span>
                     {/* Delta da PRÓPRIA taxa, em pontos percentuais — antes era a
-variação da QUANTIDADE de concluídas, lida como se fosse
-a variação da taxa ao lado dela. */}
+                        variação da QUANTIDADE de concluídas, lida como se fosse
+                        a variação da taxa ao lado dela. */}
                     {stats.variacaoTaxaConclusao !== undefined && (
                       <span
                         className={cn(
@@ -1475,18 +1543,20 @@ a variação da taxa ao lado dela. */}
           </PanelCard>
         </div>
       </AnimatePresence>
+
       {/* ── Modais de detalhe dos quatro widgets ───────────────────────────────
-Cada atalho do cabeçalho ("Ver todas" / "Ver detalhes") abre o modal
-correspondente, construído sobre o MESMO `AnimatedCascadeDialog` do
-popup "Pendências" da área de Colaboradores — overlay, blur, botão X,
-tamanho, transição e scroll interno idênticos (nada de um segundo
-padrão de modal). Ficam FORA do `AnimatePresence` das faixas de cards
-porque não pertencem ao fluxo do layout: eles abrem em portal, por
-cima da tela, e não empurram nem medem nada dos cards.
-Os dados vêm do `stats` (o mesmo objeto que alimenta os cards), então
-o número exibido no card e a lista do modal nunca divergem. A única
-coisa montada aqui, no ato do render, é o destino do "Resolver agora",
-que depende da navegação (aba interna, `/exames` ou `/esocial`). */}
+          Cada atalho do cabeçalho ("Ver todas" / "Ver detalhes") abre o modal
+          correspondente, construído sobre o MESMO `AnimatedCascadeDialog` do
+          popup "Pendências" da área de Colaboradores — overlay, blur, botão X,
+          tamanho, transição e scroll interno idênticos (nada de um segundo
+          padrão de modal). Ficam FORA do `AnimatePresence` das faixas de cards
+          porque não pertencem ao fluxo do layout: eles abrem em portal, por
+          cima da tela, e não empurram nem medem nada dos cards.
+
+          Os dados vêm do `stats` (o mesmo objeto que alimenta os cards), então
+          o número exibido no card e a lista do modal nunca divergem. A única
+          coisa montada aqui, no ato do render, é o destino do "Resolver agora",
+          que depende da navegação (aba interna, `/exames` ou `/esocial`). */}
       <AcoesPrioritariasDialog
         open={acoesAbertas}
         onOpenChange={setAcoesAbertas}

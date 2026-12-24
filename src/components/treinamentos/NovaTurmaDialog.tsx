@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { TreinamentosCascadeDialog, TreinamentosCascadeItem } from './TreinamentosCascadeDialog';
 import type { ColaboradorTurma, CursoTurma } from './turmasDerivacoes';
+
 /**
  * TURMA — formulário real de criação e de edição.
  *
@@ -26,6 +27,7 @@ export interface NovaTurmaPayload {
   local_link: string | null;
   capacidade_maxima: number | null;
 }
+
 /**
  * Valores que abrem o formulário já preenchido (edição). `data` é o dia local
  * (`AAAA-MM-DD`) e `hora` o `HH:mm` — o par é remontado em `data_inicio` ao
@@ -39,6 +41,7 @@ export interface TurmaInicial {
   local_link: string | null;
   capacidade_maxima: number | null;
 }
+
 export interface NovaTurmaDialogProps {
   cursos: readonly CursoTurma[];
   colaboradores: readonly ColaboradorTurma[];
@@ -55,6 +58,7 @@ export interface NovaTurmaDialogProps {
   /** A leitura do catálogo falhou: a lista vazia não prova ausência de cursos. */
   erroCursos?: boolean;
 }
+
 export function NovaTurmaDialog({
   cursos,
   colaboradores,
@@ -71,6 +75,7 @@ export function NovaTurmaDialog({
   const [hora, setHora] = useState('');
   const [local, setLocal] = useState('');
   const [capacidade, setCapacidade] = useState('');
+
   // Reabrir carrega os valores de `inicial` (edição) ou começa limpo (criação),
   // como quando o modal era remontado pelo pai.
   useEffect(() => {
@@ -84,9 +89,11 @@ export function NovaTurmaDialog({
     setCapacidade(inicial?.capacidade_maxima != null ? String(inicial.capacidade_maxima) : '');
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [open, inicial]);
+
   const capacidadeNumero = capacidade.trim() ? Number(capacidade) : null;
   const capacidadeInvalida = capacidadeNumero !== null && (!Number.isFinite(capacidadeNumero) || capacidadeNumero <= 0);
   const podeSalvar = Boolean(cursoId && data && hora) && !capacidadeInvalida && !pendente;
+
   const salvar = () => {
     if (!podeSalvar) return;
     const inicio = new Date(`${data}T${hora}:00`);
@@ -102,6 +109,7 @@ export function NovaTurmaDialog({
       capacidade_maxima: capacidadeNumero,
     });
   };
+
   return (
     <TreinamentosCascadeDialog open={open} onOpenChange={onOpenChange} blocks={3} className="max-w-[500px]">
       <TreinamentosCascadeItem>
@@ -120,6 +128,7 @@ export function NovaTurmaDialog({
           </DialogDescription>
         </DialogHeader>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="grid gap-3">
           <div className="grid gap-1.5">
@@ -151,6 +160,7 @@ export function NovaTurmaDialog({
               )
             )}
           </div>
+
           <div className="grid gap-1.5">
             <Label htmlFor="nova-turma-instrutor">Instrutor</Label>
             <Select value={instrutorId} onValueChange={setInstrutorId}>
@@ -171,6 +181,7 @@ export function NovaTurmaDialog({
               </SelectContent>
             </Select>
           </div>
+
           <div className="grid grid-cols-2 gap-2">
             <div className="grid gap-1.5">
               <Label htmlFor="nova-turma-data" className="flex items-center gap-1">
@@ -197,6 +208,7 @@ export function NovaTurmaDialog({
               />
             </div>
           </div>
+
           <div className="grid grid-cols-2 gap-2">
             <div className="grid gap-1.5">
               <Label htmlFor="nova-turma-local" className="flex items-center gap-1">
@@ -230,6 +242,7 @@ export function NovaTurmaDialog({
           )}
         </div>
       </TreinamentosCascadeItem>
+
       <TreinamentosCascadeItem>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Button

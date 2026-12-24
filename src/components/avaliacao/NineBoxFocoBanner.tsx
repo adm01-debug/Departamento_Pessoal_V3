@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, ArrowRight } from 'lucide-react';
 import { entradaCard } from './entradaCards';
+
 /**
  * ============================================================================
  * BANNER "FOCO AGORA" — Nine-Box.
@@ -13,9 +14,9 @@ import { entradaCard } from './entradaCards';
  * ── OS NÚMEROS VÊM DO DADO ──────────────────────────────────────────────────
  * `total`/`emRisco`/`semPdi` chegam de `nineBoxComum.lerAtencao`, que só usa
  * critérios comprováveis:
- * • quadrante de atenção (Sub-performer — leitura que o componente ANTERIOR
- * desta aba já fazia com o rótulo "Atenção necessária");
- * • colaborador classificado sem PDI vinculado (relação real por id).
+ *   • quadrante de atenção (Sub-performer — leitura que o componente ANTERIOR
+ *     desta aba já fazia com o rótulo "Atenção necessária");
+ *   • colaborador classificado sem PDI vinculado (relação real por id).
  * A referência cita também "sem plano de sucesso": NÃO existe plano de sucesso
  * no banco (ver auditoria em `nineBoxComum`), então essa informação não aparece
  * aqui — em vez de ser inventada.
@@ -25,6 +26,7 @@ import { entradaCard } from './entradaCards';
  * potencial) entra apenas como AVISO, porque é ausência de dado, não risco.
  * ============================================================================
  */
+
 interface NineBoxFocoBannerProps {
   total: number;
   /** Quantos estão em quadrante de atenção (Sub-performer). */
@@ -48,6 +50,7 @@ interface NineBoxFocoBannerProps {
   /** Aplica/remove o filtro de atenção — ação real da aba. */
   onVerDetalhes?: () => void;
 }
+
 /** Lista curta de nomes no MESMO parágrafo do banner (sem novo componente). */
 function nomesCurto(nomes: string[] = []): string {
   const limpos = nomes.filter(Boolean);
@@ -55,6 +58,7 @@ function nomesCurto(nomes: string[] = []): string {
   if (limpos.length <= 3) return limpos.join(', ');
   return `${limpos.slice(0, 3).join(', ')} e mais ${limpos.length - 3}`;
 }
+
 export function NineBoxFocoBanner({
   total,
   emRisco,
@@ -71,11 +75,13 @@ export function NineBoxFocoBanner({
 }: NineBoxFocoBannerProps) {
   const pendenciaDeFluxo = aguardandoRh > 0 || aguardandoAprovacao > 0;
   if (total <= 0 && !pendenciaDeFluxo && semClassificacao <= 0) return null;
+
   const resumo = [emRisco > 0 && `${emRisco} em quadrante de atenção`, semPdi > 0 && `${semPdi} sem PDI vinculado`]
     .filter(Boolean)
-    .join(' • ');
+    .join('  •  ');
   const listaRh = nomesCurto(nomesAguardandoRh);
   const listaAprovacao = nomesCurto(nomesAguardandoAprovacao);
+
   return (
     <motion.div
       {...entradaCard(indice)}
@@ -119,6 +125,7 @@ export function NineBoxFocoBanner({
           )}
         </div>
       </div>
+
       {total > 0 && onVerDetalhes && (
         <Button
           variant="outline"

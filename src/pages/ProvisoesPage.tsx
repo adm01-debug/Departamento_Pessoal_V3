@@ -43,16 +43,19 @@ import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }
+
 export default function ProvisoesPage() {
   const [competencia, setCompetencia] = useState(currentCompetenciaLocal());
   const [selectedLog, setSelectedLog] = useState<Tables<'provisao_logs'> | null>(null);
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();
+
   const { data: provisoes, isLoading } = useQuery({
     queryKey: ['provisoes', empresaAtual?.id, competencia],
     queryFn: () => provisaoService.list(empresaAtual!.id, `${competencia}-01`),
     enabled: !!empresaAtual?.id,
   });
+
   const { data: inconsistencias } = useQuery({
     queryKey: ['provisao-inconsistencias', empresaAtual?.id],
     queryFn: async () => {
@@ -67,6 +70,7 @@ export default function ProvisoesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const mutation = useMutation({
     mutationFn: () => provisaoService.calcular(empresaAtual!.id, `${competencia}-01`),
     onSuccess: (data) => {
@@ -77,6 +81,7 @@ export default function ProvisoesPage() {
       toast.error(safeErrorMessage(error, 'Erro ao calcular provisões.'));
     },
   });
+
   const handleCalcular = () => {
     if (!empresaAtual?.id) {
       toast.error('Selecione uma empresa primeiro.');
@@ -84,6 +89,7 @@ export default function ProvisoesPage() {
     }
     mutation.mutate();
   };
+
   const totals = (provisoes || []).reduce(
     (acc, p) => ({
       principal: acc.principal + Number(p.valor_principal || 0),
@@ -93,15 +99,18 @@ export default function ProvisoesPage() {
     }),
     { principal: 0, inss: 0, fgts: 0, total: 0 }
   );
+
   const handleExport = (format: 'csv' | 'pdf') => {
     if (!provisoes || provisoes.length === 0) {
       toast.error('Não há dados para exportar.');
       return;
     }
+
     void registrarAcessoPII('provisoes_mensais', 'export', {
       empresaId: empresaAtual?.id,
       registroCount: provisoes.length,
     });
+
     const dataToExport = provisoes.map((p) => ({
       colaborador: p.colaborador?.nome_completo || 'N/A',
       tipo: p.tipo === 'ferias' ? 'Férias + 1/3' : '13º Salário',
@@ -110,6 +119,7 @@ export default function ProvisoesPage() {
       encargos_fgts: p.encargos_fgts,
       total: p.total,
     }));
+
     if (format === 'csv') {
       exportPontoCSV(dataToExport, `provisoes-${competencia}.csv`);
     } else {
@@ -126,6 +136,7 @@ export default function ProvisoesPage() {
     }
     toast.success('Relatório exportado com sucesso!');
   };
+
   const { data: auditLogs } = useQuery({
     queryKey: ['provisao-logs', empresaAtual?.id],
     queryFn: async () => {
@@ -140,6 +151,7 @@ export default function ProvisoesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   const { data: trendData } = useQuery({
     queryKey: ['provisao-trend', empresaAtual?.id],
     queryFn: async () => {
@@ -155,6 +167,7 @@ export default function ProvisoesPage() {
     },
     enabled: !!empresaAtual?.id,
   });
+
   return (
     <>
       <PageTitle title="Provisões Mensais" description="Gestão de provisões de férias e 13º salário" />
@@ -187,6 +200,7 @@ export default function ProvisoesPage() {
               Logs e Auditoria
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="relatorio" className="space-y-6">
             {inconsistencias && inconsistencias.length > 0 && (
               <Card className="border-warning/30 bg-warning/5 rounded-2xl overflow-hidden shadow-xs">
@@ -214,6 +228,7 @@ export default function ProvisoesPage() {
                 </CardContent>
               </Card>
             )}
+
             {!isLoading && provisoes && provisoes.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
@@ -261,6 +276,7 @@ export default function ProvisoesPage() {
                 ))}
               </div>
             )}
+
             <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-muted/20 p-4 rounded-2xl border border-border/30">
               <div className="flex items-center gap-3">
                 <span className="text-sm font-body font-medium text-muted-foreground whitespace-nowrap">
@@ -305,6 +321,7 @@ export default function ProvisoesPage() {
                 </TooltipProvider>
               </div>
             </div>
+
             {trendData && trendData.length > 1 && (
               <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs bg-muted/10">
                 <CardHeader className="pb-2">
@@ -347,6 +364,7 @@ export default function ProvisoesPage() {
                 </CardContent>
               </Card>
             )}
+
             {isLoading ? (
               <div className="flex justify-center p-12">
                 <Spinner size="lg" />
@@ -408,6 +426,7 @@ export default function ProvisoesPage() {
               </motion.div>
             )}
           </TabsContent>
+
           <TabsContent value="auditoria" className="space-y-6">
             <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
@@ -482,6 +501,7 @@ export default function ProvisoesPage() {
             </Card>
           </TabsContent>
         </Tabs>
+
         {selectedLog && (
           <div
             className="fixed inset-0 bg-background/80 backdrop-blur-xs z-50 flex items-center justify-center p-4"
@@ -523,6 +543,7 @@ export default function ProvisoesPage() {
                     <p className="text-sm font-mono">{selectedLog.duracao_ms || 0}ms</p>
                   </div>
                 </div>
+
                 <div className="space-y-2">
                   <p className="text-[10px] text-muted-foreground uppercase font-bold">
                     Rastreabilidade Técnica (JSON)
@@ -531,6 +552,7 @@ export default function ProvisoesPage() {
                     {JSON.stringify(selectedLog.metadados, null, 2)}
                   </pre>
                 </div>
+
                 <div className="flex items-center gap-2 text-[10px] text-muted-foreground bg-info/5 p-3 rounded-xl border border-info/10">
                   <Info className="h-3.5 w-3.5 text-info" />
                   <span>Este registro é imutável e serve como prova de execução para auditorias de conformidade.</span>

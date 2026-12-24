@@ -25,6 +25,7 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { CATEGORIAS_RISCO, useSstRiscos, type CategoriaRisco } from '@/hooks/useSstRiscos';
 import { useLocaisTrabalho } from '@/hooks/useLocaisTrabalho';
 import { toast } from 'sonner';
+
 interface FormRisco {
   categoria: CategoriaRisco;
   agente: string;
@@ -33,6 +34,7 @@ interface FormRisco {
   limite_tolerancia: string;
   tecnica_utilizada: string;
 }
+
 const FORM_VAZIO: FormRisco = {
   categoria: 'Físico',
   agente: '',
@@ -41,11 +43,14 @@ const FORM_VAZIO: FormRisco = {
   limite_tolerancia: '',
   tecnica_utilizada: '',
 };
+
 export function SSTRiscosTab() {
   const { empresaAtual } = useEmpresa();
   const { riscos, isLoading, error, refetch, criar, atualizar, excluir, isCreating, isUpdating, isDeleting } =
     useSstRiscos();
+
   const { locais } = useLocaisTrabalho({ pageSize: 100 });
+
   // Nome do local vem do join: o BaseService devolve a linha crua, com local_id.
   const { data: nomeLocais = {} } = useQuery({
     queryKey: ['sst_locais_nomes', empresaAtual?.id],
@@ -59,10 +64,12 @@ export function SSTRiscosTab() {
       return Object.fromEntries((data || []).map((l) => [l.id, l.nome])) as Record<string, string>;
     },
   });
+
   const [open, setOpen] = useState(false);
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [excluindoId, setExcluindoId] = useState<string | null>(null);
   const [form, setForm] = useState<FormRisco>(FORM_VAZIO);
+
   const getCor = (categoria: string) => {
     switch (categoria) {
       case 'Físico':
@@ -77,6 +84,7 @@ export function SSTRiscosTab() {
         return 'from-destructive to-destructive/70';
     }
   };
+
   const getIcon = (categoria: string) => {
     switch (categoria) {
       case 'Físico':
@@ -91,11 +99,13 @@ export function SSTRiscosTab() {
         return AlertTriangle;
     }
   };
+
   const abrirNovo = () => {
     setEditandoId(null);
     setForm(FORM_VAZIO);
     setOpen(true);
   };
+
   const abrirEdicao = (r: (typeof riscos)[number]) => {
     setEditandoId(r.id);
     setForm({
@@ -110,6 +120,7 @@ export function SSTRiscosTab() {
     });
     setOpen(true);
   };
+
   const salvar = async () => {
     if (!form.agente.trim()) {
       toast.error('Informe o agente de risco');
@@ -134,6 +145,7 @@ export function SSTRiscosTab() {
       // O hook já exibe o toast de erro; o diálogo fica aberto para não perder o formulário.
     }
   };
+
   const confirmarExclusao = async () => {
     if (!excluindoId) return;
     try {
@@ -142,6 +154,7 @@ export function SSTRiscosTab() {
       setExcluindoId(null);
     }
   };
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
@@ -156,6 +169,7 @@ export function SSTRiscosTab() {
           Novo risco
         </Button>
       </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {isLoading ? (
           <div className="col-span-full flex justify-center py-12">
@@ -175,6 +189,7 @@ export function SSTRiscosTab() {
             const Icon = getIcon(categoria);
             const cor = getCor(categoria);
             const agentes = riscos.filter((r) => r.categoria === categoria);
+
             return (
               <motion.div
                 key={categoria}
@@ -242,6 +257,7 @@ export function SSTRiscosTab() {
           })
         )}
       </div>
+
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
@@ -340,6 +356,7 @@ export function SSTRiscosTab() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
       <Dialog open={!!excluindoId} onOpenChange={(v) => !v && setExcluindoId(null)}>
         <DialogContent>
           <DialogHeader>

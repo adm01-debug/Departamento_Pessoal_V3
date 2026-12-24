@@ -6,21 +6,21 @@
  * a faixa de título/período/ciclo que existia aqui foi REMOVIDA (a tablist do hub
  * já identifica a seção), então os indicadores ficam imediatamente abaixo dela.
  *
- * PRINCIPAL (~80%) LATERAL (~20%)
- * 1 · Quatro indicadores financeiros 1 · Resumo Financeiro
- * 2 · Fluxo de pagamento (horizontal) 2 · Próximas ações
- * 3 · Barra de filtros 3 · Atividade recente
- * 4 · Tabela de pagamentos + rodapé
+ *   PRINCIPAL (~80%)                        LATERAL (~20%)
+ *   1 · Quatro indicadores financeiros      1 · Resumo Financeiro
+ *   2 · Fluxo de pagamento (horizontal)     2 · Próximas ações
+ *   3 · Barra de filtros                    3 · Atividade recente
+ *   4 · Tabela de pagamentos + rodapé
  *
  * O que mudou é a APRESENTAÇÃO. Nada de funcionalidade saiu:
- * · aprovar / avançar a cadeia, rejeitar e REINICIAR FLUXO (o antigo quadro de
- * quatro colunas virou as ações da tabela + o fluxo horizontal filtrável);
- * · conciliação MANUAL com a folha (diálogo + item de menu);
- * · os MESMOS serviços (`atualizarStatusPagamento`, `reconciliarFolha`) e o
- * MESMO `nextStageMap` da cadeia de estados;
- * · o filtro de período continua sendo LIDO dos pagamentos (nunca um mês fixo) e
- * segue valendo para indicadores, fluxo, resumo e tabela — apenas o controle de
- * seleção saiu junto do cabeçalho, com o período em "Todos os períodos".
+ *  · aprovar / avançar a cadeia, rejeitar e REINICIAR FLUXO (o antigo quadro de
+ *    quatro colunas virou as ações da tabela + o fluxo horizontal filtrável);
+ *  · conciliação MANUAL com a folha (diálogo + item de menu);
+ *  · os MESMOS serviços (`atualizarStatusPagamento`, `reconciliarFolha`) e o
+ *    MESMO `nextStageMap` da cadeia de estados;
+ *  · o filtro de período continua sendo LIDO dos pagamentos (nunca um mês fixo) e
+ *    segue valendo para indicadores, fluxo, resumo e tabela — apenas o controle de
+ *    seleção saiu junto do cabeçalho, com o período em "Todos os períodos".
  *
  * A conciliação AUTOMÁTICA não existe: `premiacoesService.autoConciliarComFolha`
  * foi removida do serviço (#485) porque passava a justificativa na posição do
@@ -77,12 +77,14 @@ import { PagamentosFluxo } from './PagamentosFluxo';
 import { PagamentosKpis } from './PagamentosKpis';
 import { PagamentosLateral } from './PagamentosLateral';
 import { PagamentosTabela } from './PagamentosTabela';
+
 /**
  * Pagamentos por página na tabela (paginação LOCAL — a API não pagina).
  * 6 é o padrão pedido para o Hub: deixa a tabela na altura da coluna lateral
  * (com os dois cards compactos) sem exigir esticamento artificial de nenhum card.
  */
 const POR_PAGINA = 6;
+
 interface PagamentosTabProps {
   pagamentos: PagamentoHub[];
   auditoria: AuditoriaHub[];
@@ -101,8 +103,10 @@ interface PagamentosTabProps {
   /** Repete a leitura (botão do aviso de falha). */
   onTentarNovamente?: () => void;
 }
+
 /** Chaves invalidadas por qualquer escrita da aba (pagamento + trilha). */
 const CHAVES = [['premiacoes_pagamentos'], ['premiacoes_auditoria']];
+
 export function PagamentosTab({
   pagamentos,
   auditoria,
@@ -114,6 +118,7 @@ export function PagamentosTab({
 }: PagamentosTabProps) {
   const queryClient = useQueryClient();
   const { empresaAtual } = useEmpresas();
+
   const [filtros, setFiltros] = useState<FiltrosPagamento>(FILTROS_PAGAMENTO_INICIAIS);
   const [pagina, setPagina] = useState(1);
   const [porPagina, setPorPagina] = useState(POR_PAGINA);
@@ -121,8 +126,11 @@ export function PagamentosTab({
   const [aprovacao, setAprovacao] = useState<AcaoPendente | null>(null);
   const [conciliacao, setConciliacao] = useState<PagamentoHub | null>(null);
   const [detalhes, setDetalhes] = useState<PagamentoHub | null>(null);
+
   const { periodo } = filtros;
+
   /* ─── Derivações (funções puras de `pagamentosComum`) ───────────────────── */
+
   // O PERÍODO recorta tudo (indicadores, fluxo, resumo, ações e tabela); os
   // demais filtros recortam só a TABELA — é o que mantém os totais coerentes com
   // a janela escolhida no cabeçalho, como na referência.
@@ -134,24 +142,30 @@ export function PagamentosTab({
       }),
     [pagamentos, periodo]
   );
+
   const kpis = useMemo(() => montarKpisPagamentos(noPeriodo), [noPeriodo]);
   const etapas = useMemo(() => contarEtapasPagamento(noPeriodo), [noPeriodo]);
   const resumo = useMemo(() => montarResumoFinanceiro(noPeriodo), [noPeriodo]);
   const acoes = useMemo(() => montarAcoesPagamentos(noPeriodo), [noPeriodo]);
+
   const filtrados = useMemo(() => filtrarEOrdenarPagamentos(noPeriodo, filtros), [noPeriodo, filtros]);
   const { pagina: paginaAtual, linhas } = paginarPagamentos(filtrados, pagina, porPagina);
+
   const periodoLabel = periodo === 'todos' ? 'Todos os períodos' : rotuloPeriodo(periodo);
   const campanhasDisponiveis = useMemo(() => opcoesCampanha(pagamentos), [pagamentos]);
   const statusDisponiveis = useMemo(() => opcoesStatus(pagamentos), [pagamentos]);
+
   // A trilha de auditoria é do hub inteiro (não é recortada pelo período da aba).
   const eventos = useMemo(
     () => montarAtividadeRecente(auditoria, campanhas, pagamentos, 4),
     [auditoria, campanhas, pagamentos]
   );
+
   const atualizarFiltros = (patch: Partial<FiltrosPagamento>) => {
     setFiltros((atual) => ({ ...atual, ...patch }));
     setPagina(1);
   };
+
   /**
    * Detecta QUALQUER filtro da barra fora do padrão — fonte única usada pelo
    * botão "Limpar filtros" e pelo próprio `limparFiltros` (sem duplicar regra):
@@ -164,6 +178,7 @@ export function PagamentosTab({
     filtros.etapa !== FILTROS_PAGAMENTO_INICIAIS.etapa ||
     filtros.campanha !== FILTROS_PAGAMENTO_INICIAIS.campanha ||
     filtros.status !== FILTROS_PAGAMENTO_INICIAIS.status;
+
   /**
    * LIMPAR FILTROS — devolve a barra ao estado inicial: busca vazia, etapa
    * "Todas as etapas" (o que também desfaz a seleção feita no Fluxo de
@@ -185,8 +200,11 @@ export function PagamentosTab({
     setSelecionados(new Set());
     setPagina(1);
   };
+
   /* ─── Escritas (MESMOS serviços do quadro de aprovação anterior) ─────────── */
+
   const invalidar = () => CHAVES.forEach((key) => queryClient.invalidateQueries({ queryKey: key }));
+
   const atualizarStatus = useMutation({
     mutationFn: (dados: { id: string; status: string; valor: number; comentario: string }) =>
       premiacoesService.atualizarStatusPagamento(
@@ -202,6 +220,7 @@ export function PagamentosTab({
     },
     onError: (e: unknown) => toast.error(safeErrorMessage(e, 'Não foi possível atualizar o pagamento.')),
   });
+
   const reconciliar = useMutation({
     mutationFn: (dados: { id: string; valor: number; justificativa: string }) =>
       premiacoesService.reconciliarFolha(dados.id, dados.valor, empresaAtual!.id, dados.justificativa),
@@ -211,8 +230,11 @@ export function PagamentosTab({
     },
     onError: (e: unknown) => toast.error(safeErrorMessage(e, 'Erro na conciliação.')),
   });
+
   /* ─── Ações da tabela e dos painéis ─────────────────────────────────────── */
+
   const abrirAprovacao = (pagamento: PagamentoHub, nextStatus: string) => setAprovacao({ pagamento, nextStatus });
+
   const executarPrincipal = (pagamento: PagamentoHub, tipo: TipoAcaoPagamento) => {
     if (tipo === 'detalhes') setDetalhes(pagamento);
     else if (tipo === 'conciliar') setConciliacao(pagamento);
@@ -222,10 +244,12 @@ export function PagamentosTab({
       if (proximo) abrirAprovacao(pagamento, proximo);
     }
   };
+
   const executarAcao = (pagamento: PagamentoHub, tipo: TipoAcaoPagamento | 'rejeitar') => {
     if (tipo === 'rejeitar') abrirAprovacao(pagamento, 'rejeitado');
     else executarPrincipal(pagamento, tipo);
   };
+
   const confirmarAprovacao = (comentario: string) => {
     if (!aprovacao) return;
     const { pagamento, nextStatus } = aprovacao;
@@ -245,6 +269,7 @@ export function PagamentosTab({
     });
     setAprovacao(null);
   };
+
   const confirmarConciliacao = (valorFolha: string, justificativa: string) => {
     if (!conciliacao) return;
     // Sem este guard um campo ilegível viraria `NaN` no valor gravado na folha.
@@ -256,6 +281,7 @@ export function PagamentosTab({
     reconciliar.mutate({ id: conciliacao.id, valor, justificativa });
     setConciliacao(null);
   };
+
   const alternarSelecao = (id: string) =>
     setSelecionados((atual) => {
       const novo = new Set(atual);
@@ -263,7 +289,9 @@ export function PagamentosTab({
       else novo.add(id);
       return novo;
     });
+
   const alternarTodos = (marcar: boolean) => setSelecionados(marcar ? new Set(linhas.map((l) => l.id)) : new Set());
+
   /**
    * Aprovação em lote: avança UM passo cada pagamento selecionado que tenha
    * próximo estágio na cadeia — a MESMA escrita individual aplicada a N itens
@@ -289,11 +317,14 @@ export function PagamentosTab({
     if (falhas === 0) toast.success(`${alvos.length} pagamento(s) aprovados e registrados na auditoria.`);
     else toast.warning(`${alvos.length - falhas} de ${alvos.length} aprovados; ${falhas} falharam.`);
   };
+
   /* ─── Rótulos de apoio ──────────────────────────────────────────────────── */
+
   const mensagemVazia =
     pagamentos.length === 0
       ? 'Nenhum pagamento registrado ainda.'
       : 'Nenhum pagamento corresponde aos filtros aplicados.';
+
   /**
    * Leitura falhou e nada chegou: NENHUM número é exibido. Mostrar R$ 0,00 nos
    * indicadores, 0 nos contadores do fluxo ou "Nenhum pagamento registrado
@@ -302,6 +333,7 @@ export function PagamentosTab({
    * continua operando e o aviso fica acima, sinalizando que pode estar velho.
    */
   const semLeitura = erro && pagamentos.length === 0;
+
   const aviso = erro ? (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-warning/35 bg-warning/10 px-3 py-2 text-[11px] text-warning">
       <span className="flex items-center gap-2">
@@ -322,14 +354,16 @@ export function PagamentosTab({
       )}
     </div>
   ) : null;
+
   if (semLeitura) {
     return <EntradaPresenca>{aviso}</EntradaPresenca>;
   }
+
   return (
     <EntradaPresenca>
       {aviso && <div className="mb-3.5">{aviso}</div>}
       {/* Grade principal: tabela e fluxo (~80%) + painéis laterais (~20%).
-Abaixo de `xl` as colunas empilham (a lateral desce inteira). */}
+          Abaixo de `xl` as colunas empilham (a lateral desce inteira). */}
       <div className="grid min-w-0 grid-cols-1 items-stretch gap-3.5 xl:grid-cols-[minmax(0,4.2fr)_minmax(212px,0.82fr)]">
         {/* ─── COLUNA PRINCIPAL ─────────────────────────────────────────────── */}
         <div className="flex min-w-0 flex-col gap-3.5">
@@ -351,6 +385,7 @@ Abaixo de `xl` as colunas empilham (a lateral desce inteira). */}
           ) : (
             <PagamentosKpis kpis={kpis} />
           )}
+
           {/* 3 · Fluxo de pagamento (horizontal, filtrável) */}
           {carregando ? (
             <div
@@ -375,6 +410,7 @@ Abaixo de `xl` as colunas empilham (a lateral desce inteira). */}
               onSelecionar={(etapa: FiltroEtapaFluxo) => atualizarFiltros({ etapa })}
             />
           )}
+
           {/* 4 · Barra de filtros */}
           <div className="flex min-h-[64px] min-w-0 flex-wrap items-center gap-3 rounded-[14px] border border-border/50 bg-card/60 px-4 py-3">
             <motion.div {...entradaCard(indiceEntrada('filtros', 0))} className="relative w-full min-w-[180px] flex-1">
@@ -387,11 +423,12 @@ Abaixo de `xl` as colunas empilham (a lateral desce inteira). */}
                 className="h-10 rounded-xl border-border/50 bg-background pl-10 text-[13px]"
               />
             </motion.div>
+
             {/* Larguras FIXAS nos selects: sem isso o controle cresce com o texto
-da opção escolhida, a barra estoura a largura disponível e o botão
-cai para uma segunda linha (proibido em desktop). O rótulo longo é
-limitado a uma linha pelo próprio `SelectTrigger` do DS, e a opção
-completa continua acessível na lista suspensa. */}
+                da opção escolhida, a barra estoura a largura disponível e o botão
+                cai para uma segunda linha (proibido em desktop). O rótulo longo é
+                limitado a uma linha pelo próprio `SelectTrigger` do DS, e a opção
+                completa continua acessível na lista suspensa. */}
             <motion.div {...entradaCard(indiceEntrada('filtros', 1))} className="w-[150px] shrink-0">
               <Select value={filtros.etapa} onValueChange={(v) => atualizarFiltros({ etapa: v as FiltroEtapaFluxo })}>
                 <SelectTrigger
@@ -418,6 +455,7 @@ completa continua acessível na lista suspensa. */}
                 </SelectContent>
               </Select>
             </motion.div>
+
             <motion.div {...entradaCard(indiceEntrada('filtros', 2))} className="w-[190px] shrink-0">
               <Select value={filtros.campanha} onValueChange={(v) => atualizarFiltros({ campanha: v })}>
                 <SelectTrigger
@@ -438,6 +476,7 @@ completa continua acessível na lista suspensa. */}
                 </SelectContent>
               </Select>
             </motion.div>
+
             <motion.div {...entradaCard(indiceEntrada('filtros', 3))} className="w-[160px] shrink-0">
               <Select value={filtros.status} onValueChange={(v) => atualizarFiltros({ status: v })}>
                 <SelectTrigger
@@ -458,6 +497,7 @@ completa continua acessível na lista suspensa. */}
                 </SelectContent>
               </Select>
             </motion.div>
+
             <motion.div {...entradaCard(indiceEntrada('filtros', 4))} className="w-[160px] shrink-0">
               <Select
                 value={filtros.ordenacao}
@@ -478,13 +518,14 @@ completa continua acessível na lista suspensa. */}
                 </SelectContent>
               </Select>
             </motion.div>
+
             {/* LIMPAR FILTROS — ao lado do seletor de ordenação, com a MESMA
-altura (40px), raio e cores dos outros controles, para não criar
-segunda linha nem crescer a barra. Estado NEUTRO (desabilitado)
-quando não há filtro ativo; com QUALQUER filtro aplicado recebe o
-verde-limão oficial do Design System (`--primary`), com fundo
-translúcido, borda e ícone na mesma tinta e hover mais intenso —
-o usuário vê de imediato que existe recorte aplicado. */}
+                altura (40px), raio e cores dos outros controles, para não criar
+                segunda linha nem crescer a barra. Estado NEUTRO (desabilitado)
+                quando não há filtro ativo; com QUALQUER filtro aplicado recebe o
+                verde-limão oficial do Design System (`--primary`), com fundo
+                translúcido, borda e ícone na mesma tinta e hover mais intenso —
+                o usuário vê de imediato que existe recorte aplicado. */}
             <motion.div {...entradaCard(indiceEntrada('filtros', 5))} className="shrink-0">
               <TooltipProvider delayDuration={200}>
                 <Tooltip>
@@ -514,8 +555,9 @@ o usuário vê de imediato que existe recorte aplicado. */}
               </TooltipProvider>
             </motion.div>
           </div>
+
           {/* Barra de lotes: só aparece com seleção REAL (as caixas marcam
-pagamentos de verdade e a ação usa o mesmo serviço de escrita). */}
+              pagamentos de verdade e a ação usa o mesmo serviço de escrita). */}
           {selecionados.size > 0 && (
             <motion.div
               {...entradaCard(indiceEntrada('filtros', 5))}
@@ -544,12 +586,13 @@ pagamentos de verdade e a ação usa o mesmo serviço de escrita). */}
               </div>
             </motion.div>
           )}
+
           {/* 5 · Tabela de pagamentos + rodapé de paginação.
-Os pagamentos REJEITADOS também vivem aqui (filtro de status e
-filtro "fora do fluxo"): a linha mostra o selo "Rejeitado" e a
-ação principal "Reiniciar fluxo" — a faixa antiga
-"PAGAMENTOS REJEITADOS (AUDITORIA NECESSÁRIA)" foi REMOVIDA da
-renderização, sem perder o dado nem a operação. */}
+              Os pagamentos REJEITADOS também vivem aqui (filtro de status e
+              filtro "fora do fluxo"): a linha mostra o selo "Rejeitado" e a
+              ação principal "Reiniciar fluxo" — a faixa antiga
+              "PAGAMENTOS REJEITADOS (AUDITORIA NECESSÁRIA)" foi REMOVIDA da
+              renderização, sem perder o dado nem a operação. */}
           {carregando ? (
             <div
               className="overflow-hidden rounded-[14px] border border-border/50 bg-card/60"
@@ -599,11 +642,12 @@ renderização, sem perder o dado nem a operação. */}
             />
           )}
         </div>
+
         {/* ─── COLUNA LATERAL ────────────────────────────────────────────────
-Sem `contain-size`: a LINHA passa a ser o MAIOR lado (tabela ou
-lateral), então as bases coincidem tanto quando a tabela é alta
-(a lateral estica e o espaço sobra ENTRE os cards) quanto quando um
-filtro encurta a tabela (o card da tabela estica e ancora o rodapé). */}
+            Sem `contain-size`: a LINHA passa a ser o MAIOR lado (tabela ou
+            lateral), então as bases coincidem tanto quando a tabela é alta
+            (a lateral estica e o espaço sobra ENTRE os cards) quanto quando um
+            filtro encurta a tabela (o card da tabela estica e ancora o rodapé). */}
         <div className="min-w-0">
           <PagamentosLateral
             resumo={resumo}
@@ -615,8 +659,9 @@ filtro encurta a tabela (o card da tabela estica e ancora o rodapé). */}
           />
         </div>
       </div>
+
       {/* Diálogos de escrita (aprovar/rejeitar/reiniciar + conciliação) e de
-leitura (detalhes). `salvando` desabilita a confirmação durante a gravação. */}
+          leitura (detalhes). `salvando` desabilita a confirmação durante a gravação. */}
       <PagamentosDialogs
         aprovacao={aprovacao}
         onFecharAprovacao={() => setAprovacao(null)}

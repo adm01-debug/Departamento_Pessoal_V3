@@ -15,11 +15,13 @@ import { toast } from 'sonner';
 import { centavos } from '@/lib/money';
 import { safeErrorMessage } from '@/utils/safeError';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
+
 interface DebitoForm {
   codigoReceita: string;
   descricao: string;
   valor: string;
 }
+
 interface GerarDctfWebDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -30,10 +32,13 @@ interface GerarDctfWebDialogProps {
   totalFgtsCompetencia?: number;
   onGerada: () => void;
 }
+
 const DEBITO_VAZIO: DebitoForm = { codigoReceita: '', descricao: '', valor: '' };
+
 function formatCurrency(v: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 }
+
 /**
  * Gera a declaração DCTFWeb da competência pela edge `dctfweb`, que valida a
  * competência (AAAA-MM, não futura, até 60 meses atrás), soma os débitos em
@@ -55,13 +60,16 @@ export function GerarDctfWebDialog({
   const [fgts, setFgts] = useState('');
   const [debitos, setDebitos] = useState<DebitoForm[]>([{ ...DEBITO_VAZIO }]);
   const [gerando, setGerando] = useState(false);
+
   const debitosValidos = debitos.filter(
     (d) => d.codigoReceita.trim().length >= 3 && d.descricao.trim().length > 0 && Number(d.valor) > 0
   );
   const totalDebitos = debitosValidos.reduce((acc, d) => acc + centavos(Number(d.valor)), 0);
+
   const alterarDebito = (indice: number, campo: keyof DebitoForm, valor: string) => {
     setDebitos((anteriores) => anteriores.map((d, i) => (i === indice ? { ...d, [campo]: valor } : d)));
   };
+
   const gerar = async () => {
     if (!empresaId) {
       toast.error('Selecione uma empresa');
@@ -104,6 +112,7 @@ export function GerarDctfWebDialog({
       setGerando(false);
     }
   };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-2xl max-w-2xl">
@@ -114,6 +123,7 @@ export function GerarDctfWebDialog({
             não pode ser futura nem anterior a 60 meses.
           </DialogDescription>
         </DialogHeader>
+
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
@@ -152,6 +162,7 @@ export function GerarDctfWebDialog({
               )}
             </div>
           </div>
+
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="font-body">Débitos</div>
@@ -226,6 +237,7 @@ export function GerarDctfWebDialog({
             </p>
           </div>
         </div>
+
         <DialogFooter>
           <Button variant="ghost" className="rounded-xl" onClick={() => onOpenChange(false)} disabled={gerando}>
             Cancelar

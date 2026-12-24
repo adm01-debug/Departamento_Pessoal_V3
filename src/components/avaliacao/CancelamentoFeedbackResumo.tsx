@@ -1,9 +1,12 @@
 import { Ban, History } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
+
 import type { FeedbackCanonico } from './feedbackCanonico';
 import { formatarDataHoraHistorico, resumoCancelamento } from './historicoFeedback';
 import { TextoExpansivel } from './TextoExpansivel';
 import { useHistoricoFeedback } from './useHistoricoFeedback';
+
 /**
  * Faixa compacta do card para feedback cancelado.
  *
@@ -25,6 +28,7 @@ export function CancelamentoFeedbackResumo({
   const motivo = resumo.motivo ?? (motivoRegistrado || 'Motivo não registrado');
   const responsavel = resumo.responsavel ?? 'Não registrado';
   const quando = formatarDataHoraHistorico(resumo.ocorridoEm);
+
   return (
     <div className="rounded-lg border border-destructive-vivid/25 bg-destructive-vivid/5 px-2.5 py-2">
       <div className="flex items-start gap-2">
@@ -42,7 +46,7 @@ export function CancelamentoFeedbackResumo({
         <Button
           variant="outline"
           size="sm"
-          className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[10px]"
+          className=" shrink-0 gap-1 rounded-lg px-2 text-[10px]"
           onClick={onVerHistorico}
         >
           <History className="h-3 w-3" />

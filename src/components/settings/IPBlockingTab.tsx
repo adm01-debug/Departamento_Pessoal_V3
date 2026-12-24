@@ -17,20 +17,25 @@ import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+
 const IP_V4_REGEX = /^((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$/;
 const IP_V4_CIDR_REGEX = /^((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)\/(3[0-2]|[12]?\d)$/;
+
 function isValidIP(value: string): boolean {
   const trimmed = value.trim();
   return IP_V4_REGEX.test(trimmed) || IP_V4_CIDR_REGEX.test(trimmed);
 }
+
 export function IPBlockingTab() {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
   const idCampo4 = useId();
+
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ ip_address: '', reason: '', permanent: true, hours: '24' });
+
   const { data: blockedIps = [], isLoading } = useQuery({
     queryKey: ['blocked-ips'],
     queryFn: async () => {
@@ -39,6 +44,7 @@ export function IPBlockingTab() {
       return data || [];
     },
   });
+
   const bloquear = useMutation({
     mutationFn: async () => {
       const ip = form.ip_address.trim();
@@ -46,6 +52,7 @@ export function IPBlockingTab() {
         throw new Error('Endereço IP inválido. Use formato IPv4 (ex: 192.168.1.1) ou CIDR (ex: 10.0.0.0/24).');
       const reason = form.reason.trim().slice(0, 200);
       const hours = Math.max(1, Math.min(8760, Number(form.hours) || 24));
+
       const payload: TablesInsert<'blocked_ips'> = {
         ip_address: ip,
         reason: reason || null,
@@ -70,6 +77,7 @@ export function IPBlockingTab() {
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao bloquear IP.')),
   });
+
   const desbloquear = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('blocked_ips').delete().eq('id', id);
@@ -80,14 +88,17 @@ export function IPBlockingTab() {
       toast.success('IP desbloqueado');
     },
   });
+
   const ativos = blockedIps.filter((ip) => ip.permanent || !ip.expires_at || new Date(ip.expires_at) > new Date());
   const expirados = blockedIps.length - ativos.length;
+
   if (isLoading)
     return (
       <div className="flex justify-center p-8">
         <Spinner size="lg" />
       </div>
     );
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
       {/* Stats */}
@@ -121,6 +132,7 @@ export function IPBlockingTab() {
           </Card>
         ))}
       </div>
+
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-destructive to-warning" />
         <CardHeader className="flex flex-row items-center justify-between">

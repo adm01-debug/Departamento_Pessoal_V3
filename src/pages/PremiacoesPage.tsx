@@ -83,9 +83,12 @@ import { exportPontoCSV, exportPontoPDF } from '@/services/exportService';
 import { safeErrorMessage } from '@/utils/safeError';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { toast } from 'sonner';
+
 /* ─── Parâmetros da tela ───────────────────────────────────────────────────── */
+
 /** Campanhas por página na tabela (paginação LOCAL — a API não pagina). */
 const POR_PAGINA = 8;
+
 /** Seções do hub, na ordem da barra superior. */
 const ABAS: { valor: string; label: string; icone: typeof Trophy }[] = [
   { valor: 'campanhas', label: 'Campanhas', icone: Trophy },
@@ -93,6 +96,7 @@ const ABAS: { valor: string; label: string; icone: typeof Trophy }[] = [
   { valor: 'simulador', label: 'Simulador ROI', icone: Calculator },
   { valor: 'auditoria', label: 'Auditoria', icone: ShieldCheck },
 ];
+
 /**
  * Pele das abas — a MESMA do módulo Gestão de Desempenho (`AvaliacaoPage`), para
  * que as tablists do produto sejam UM único padrão visual. Quem pinta a aba ativa
@@ -104,6 +108,7 @@ const CLASSE_ABA_ICONE =
   'h-3.5 w-3.5 shrink-0 text-muted-foreground transition-colors group-data-[state=active]:text-primary';
 const CLASSE_ABA_TEXTO =
   'min-w-0 truncate text-muted-foreground transition-colors group-data-[state=active]:text-foreground';
+
 /** Filtro de período da TABELA — todos os recortes usam as datas da campanha. */
 const OPCOES_PERIODO: { valor: FiltroPeriodoCampanha; label: string }[] = [
   { valor: 'todos', label: 'Todos' },
@@ -111,9 +116,11 @@ const OPCOES_PERIODO: { valor: FiltroPeriodoCampanha; label: string }[] = [
   { valor: 'ultimos_90', label: 'Últimos 90 dias' },
   { valor: 'ano_atual', label: 'Ano atual' },
 ];
+
 /** Snapshots da trilha só são objeto JSON (a coluna aceita qualquer `Json`). */
 const objetoJson = (valor: unknown): Record<string, unknown> | null =>
   valor !== null && typeof valor === 'object' && !Array.isArray(valor) ? (valor as Record<string, unknown>) : null;
+
 export default function PremiacoesPage() {
   const { empresaAtual } = useEmpresas();
   const { hasRole } = useAuth();
@@ -123,12 +130,14 @@ export default function PremiacoesPage() {
   const [activeTab, setActiveTab] = React.useState('campanhas');
   const [isWizardOpen, setIsWizardOpen] = React.useState(false);
   const [periodoFiltro, setPeriodoFiltro] = React.useState<{ ym: string; empresaId: string | undefined } | null>(null);
+
   // Estado da aba Campanhas: filtros (busca/status/período/ordenação), página
   // local e a campanha aberta no diálogo de detalhes.
   const [filtros, setFiltros] = React.useState<FiltrosHub>(FILTROS_HUB_INICIAIS);
   const [pagina, setPagina] = React.useState(1);
   const [detalhe, setDetalhe] = React.useState<MetricasCampanha | null>(null);
   const [visaoGeralExpandida, setVisaoGeralExpandida] = React.useState(false);
+
   /**
    * Cada ativação da aba Simulador ROI recebe um token novo: os KPIs do
    * simulador usam esse token para rodar a contagem UMA vez por acesso.
@@ -143,6 +152,7 @@ export default function PremiacoesPage() {
     }
     setActiveTab(valor);
   };
+
   const {
     data: campanhas = [],
     isLoading: loadCampanhas,
@@ -153,6 +163,7 @@ export default function PremiacoesPage() {
     queryFn: () => premiacoesService.listarCampanhas(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const {
     data: pagamentos = [],
     isLoading: loadPagamentos,
@@ -163,6 +174,7 @@ export default function PremiacoesPage() {
     queryFn: () => premiacoesService.listarPagamentos(undefined, empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   const {
     data: auditoria = [],
     isLoading: loadAuditoria,
@@ -173,6 +185,7 @@ export default function PremiacoesPage() {
     queryFn: () => premiacoesService.listarAuditoria(undefined, empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+
   // Opções de período derivadas dos dados reais (data_pagamento, 'YYYY-MM').
   // Pagamentos sem data entram como opção própria — ficariam invisíveis para
   // qualquer mês (data_pagamento é nullable e não é preenchida na aprovação).
@@ -193,6 +206,7 @@ export default function PremiacoesPage() {
     if (temSemData) entradas.push([PERIODO_SEM_DATA, 'Sem data de pagamento']);
     return entradas;
   }, [pagamentos]);
+
   // A trilha chega com `motivo`/`created_at` nulos e snapshots `Json`; o motor
   // puro trabalha com o formato normalizado.
   const auditoriaHub: AuditoriaHub[] = React.useMemo(
@@ -210,6 +224,7 @@ export default function PremiacoesPage() {
       })),
     [auditoria]
   );
+
   // A escolha pertence à empresa em que foi feita: trocar de empresa zera o
   // filtro mesmo quando a nova tem o mesmo mês, e a opção precisa existir nos
   // dados atuais. Estado derivado em vez de effect.
@@ -219,6 +234,7 @@ export default function PremiacoesPage() {
     periodosDisponiveis.some(([ym]) => ym === periodoFiltro.ym)
       ? periodoFiltro.ym
       : '';
+
   const lancarRascunho = useMutation({
     mutationFn: (id: string) => premiacoesService.lancarRascunhoCampanha(id, empresaAtual!.id),
     onSuccess: () => {
@@ -227,6 +243,7 @@ export default function PremiacoesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao lançar campanha.')),
   });
+
   const excluirRascunho = useMutation({
     mutationFn: (id: string) => premiacoesService.excluirRascunhoCampanha(id, empresaAtual!.id),
     onSuccess: () => {
@@ -236,6 +253,7 @@ export default function PremiacoesPage() {
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir rascunho.')),
   });
+
   // Filtros do Painel Gerencial de Auditoria & ROI, aba Auditoria. Vivem na
   // PÁGINA porque a exportação (que já existia) usa os mesmos critérios.
   const [painelPeriodo, setPainelPeriodo] = React.useState('');
@@ -244,6 +262,7 @@ export default function PremiacoesPage() {
   // Histórico de um pagamento aberto a partir do painel: é o MESMO diálogo da
   // aba Pagamentos (PagamentosDialogs), não uma segunda tela de histórico.
   const [pagamentoHistorico, setPagamentoHistorico] = React.useState<PagamentoHub | null>(null);
+
   /**
    * Linhas do painel gerencial: os pagamentos REAIS da empresa, recortados por
    * período (`data_pagamento`), campanha e status. O domínio de premiações não
@@ -265,6 +284,7 @@ export default function PremiacoesPage() {
       }),
     [pagamentos, painelPeriodo, painelCampanha, painelStatus]
   );
+
   const campanhasPainel = React.useMemo(() => {
     const ids = new Set(pagamentos.map((p) => p.campanha_id).filter(Boolean));
     return campanhas
@@ -272,12 +292,13 @@ export default function PremiacoesPage() {
       .map((c) => ({ valor: c.id, label: c.nome }))
       .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
   }, [pagamentos, campanhas]);
+
   const statusPainel = React.useMemo(
     () => [...new Set(pagamentos.map((p) => p.status).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [pagamentos]
   );
   /** `periodoExplicito` vem do Painel Gerencial (aba Auditoria): o mesmo
-   * export, recortado pelo filtro que a pessoa está vendo na tela. */
+   *  export, recortado pelo filtro que a pessoa está vendo na tela. */
   const handleExport = async (format: 'csv' | 'pdf', periodoExplicito?: string) => {
     const periodoExport = periodoExplicito || periodoEfetivo;
     toast.promise(
@@ -324,12 +345,14 @@ export default function PremiacoesPage() {
       }
     );
   };
+
   if (loadCampanhas)
     return (
       <div className="p-8">
         <Skeleton className="h-[400px] w-full" />
       </div>
     );
+
   // Toda a inteligência da aba Campanhas vem de `premiacoesComum` (funções
   // puras): "hoje" é fixado uma vez por render e nada é recalculado no JSX.
   const hoje = new Date(`${todayLocalISO()}T12:00:00`);
@@ -343,7 +366,9 @@ export default function PremiacoesPage() {
   const { pagina: paginaAtual, linhas: linhasVisiveis } = paginarCampanhas(campanhasFiltradas, pagina, POR_PAGINA);
   const acoesPendentes = montarAcoesPendentes(metricasCampanhas, pagamentosHub);
   const atividadeRecente = montarAtividadeRecente(auditoriaHub, campanhasHub, pagamentosHub, 4);
+
   /* ─── Indicadores (mesmas fontes de sempre, só reorganizadas) ───────────── */
+
   const stats = {
     totalAprovado: pagamentosHub.reduce((acc, p) => acc + numero(p.valor_aprovado), 0),
     divergencias: pagamentosHub.filter((p) => p.status_conciliacao === 'divergente').length,
@@ -359,6 +384,7 @@ export default function PremiacoesPage() {
   // base no mês anterior o motor devolve null e a variação não é exibida.
   const variacao = calcularVariacaoMensal(pagamentosHub, hoje);
   const variacaoMensal = variacao === null ? null : Math.round(variacao.percentual);
+
   const atualizarFiltros = (patch: Partial<FiltrosHub>) => {
     setFiltros((atual) => ({ ...atual, ...patch }));
     setPagina(1);
@@ -367,10 +393,12 @@ export default function PremiacoesPage() {
     setDetalhe(null);
     selecionarAba(destino);
   };
+
   const mensagemVazia =
     campanhasHub.length === 0
       ? 'Nenhuma campanha cadastrada ainda. Use “Nova Campanha” para criar a primeira.'
       : 'Nenhuma campanha corresponde aos filtros aplicados.';
+
   return (
     // Mesmo comportamento de movimento reduzido das telas que já usam a cascata
     // do Dashboard: com `prefers-reduced-motion` a Motion mantém o fade e
@@ -388,12 +416,12 @@ export default function PremiacoesPage() {
         className="max-w-none space-y-3.5"
       >
         {/* A cascata de entrada precisa deste `AnimatePresence` aninhado: o
-`initial={false}` do `PageTransition` bloquearia o keyframe `hidden`
-dos `motion.*` descendentes. Não renderiza DOM próprio. */}
+            `initial={false}` do `PageTransition` bloquearia o keyframe `hidden`
+            dos `motion.*` descendentes. Não renderiza DOM próprio. */}
         <EntradaPresenca>
           <Tabs value={activeTab} onValueChange={selecionarAba} className="space-y-3.5">
             {/* 1 · Navegação: a MESMA tablist de Gestão de Desempenho, mais a
-exportação (com trilha LGPD) e a criação de campanha. */}
+                exportação (com trilha LGPD) e a criação de campanha. */}
             <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center">
               <motion.div {...entradaCard(indiceEntrada('navegacao', 0))} className="min-w-0 lg:flex-1">
                 <AnimatedTabsList
@@ -411,9 +439,10 @@ exportação (com trilha LGPD) e a criação de campanha. */}
                   ))}
                 </AnimatedTabsList>
               </motion.div>
+
               {/* Exportação do relatório de pagamentos: o período vem das datas
-REAIS (`data_pagamento`), com entrada própria para quem não tem
-data, e o download registra o acesso a PII. */}
+                  REAIS (`data_pagamento`), com entrada própria para quem não tem
+                  data, e o download registra o acesso a PII. */}
               <motion.div
                 {...entradaCard(indiceEntrada('navegacao', 1))}
                 className="flex min-w-0 shrink-0 flex-wrap items-center gap-2"
@@ -440,32 +469,34 @@ data, e o download registra o acesso a PII. */}
                 </div>
                 <Button
                   variant="outline"
-                  className="h-11 sm:h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+                  className="h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
                   onClick={() => handleExport('csv')}
                 >
                   <Download className="h-3.5 w-3.5" /> CSV
                 </Button>
                 <Button
                   variant="outline"
-                  className="h-11 sm:h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
+                  className="h-9 gap-2 rounded-xl text-[11px] font-semibold uppercase"
                   onClick={() => handleExport('pdf')}
                 >
                   <FileText className="h-3.5 w-3.5" /> PDF
                 </Button>
               </motion.div>
+
               {podeGerirCampanhas && (
                 <motion.div {...entradaCard(indiceEntrada('navegacao', 2))} className="w-full shrink-0 lg:w-[200px]">
                   <Button
                     onClick={() => setIsWizardOpen(true)}
-                    className="h-11 sm:h-9 w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90"
+                    className="h-9 w-full shrink-0 gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground hover:bg-primary/90"
                   >
                     <Plus className="h-[18px] w-[18px]" /> Nova Campanha
                   </Button>
                 </motion.div>
               )}
             </div>
+
             {/* 2 · Indicadores + visão geral. Só nas abas que falam de CAMPANHAS:
-Pagamentos e Auditoria têm os indicadores próprios. */}
+                Pagamentos e Auditoria têm os indicadores próprios. */}
             {activeTab !== 'pagamentos' && activeTab !== 'auditoria' && (
               <div className="grid min-w-0 grid-cols-1 gap-3 min-[640px]:grid-cols-2 min-[1024px]:grid-cols-3 min-[1440px]:grid-cols-5">
                 <Indicador
@@ -498,6 +529,7 @@ Pagamentos e Auditoria têm os indicadores próprios. */}
                     )
                   }
                 />
+
                 <Indicador
                   indice={indiceEntrada('kpis', 1)}
                   titulo="Pendente de Aprovação"
@@ -513,6 +545,7 @@ Pagamentos e Auditoria têm os indicadores próprios. */}
                         : `${listaPendentes.length} pagamentos pendentes`
                   }
                 />
+
                 <Indicador
                   indice={indiceEntrada('kpis', 2)}
                   titulo="Campanhas Ativas"
@@ -528,6 +561,7 @@ Pagamentos e Auditoria têm os indicadores próprios. */}
                         : `${stats.colaboradoresPremiados} colaboradores premiados`
                   }
                 />
+
                 <Indicador
                   indice={indiceEntrada('kpis', 3)}
                   titulo="Conciliação (Divergências)"
@@ -550,8 +584,9 @@ Pagamentos e Auditoria têm os indicadores próprios. */}
                   }
                   destaque={!erroPagamentos && stats.divergencias > 0}
                 />
+
                 {/* Visão geral: mesmo formato dos demais indicadores — ícone à
-esquerda, título com o alternador e o detalhamento por status. */}
+                    esquerda, título com o alternador e o detalhamento por status. */}
                 <motion.div
                   {...entradaCard(indiceEntrada('kpis', 4))}
                   className="flex min-w-0 items-center gap-2.5 rounded-[14px] border border-border/50 bg-gradient-to-b from-card to-card/60 p-3"
@@ -578,6 +613,7 @@ esquerda, título com o alternador e o detalhamento por status. */}
                         />
                       </button>
                     </div>
+
                     {erroCampanhas || erroPagamentos ? (
                       <p className="text-[11px] leading-[17px] text-destructive">
                         Dados indisponíveis: a leitura do hub falhou.
@@ -592,6 +628,7 @@ esquerda, título com o alternador e o detalhamento por status. */}
                           {listaPendentes.length} {listaPendentes.length === 1 ? 'pendente' : 'pendentes'} ·{' '}
                           {stats.divergencias} {stats.divergencias === 1 ? 'divergência' : 'divergências'}
                         </p>
+
                         {visaoGeralExpandida && (
                           <ul className="mt-0.5 grid grid-cols-2 gap-x-3 gap-y-0.5 border-t border-border/30 pt-1.5 text-[11px] text-muted-foreground">
                             <li>Finalizadas: {contagens.finalizado}</li>
@@ -606,10 +643,11 @@ esquerda, título com o alternador e o detalhamento por status. */}
                 </motion.div>
               </div>
             )}
+
             <TabsContent value="campanhas" className="space-y-3.5">
               {/* 3 · Busca, filtros rápidos, ordenação e período. Com a leitura
-das campanhas falha a barra sai de cena: os contadores dos chips
-seriam zeros inventados. */}
+                  das campanhas falha a barra sai de cena: os contadores dos chips
+                  seriam zeros inventados. */}
               {!erroCampanhas && (
                 <div className="flex min-h-[64px] min-w-0 flex-col gap-3 rounded-[14px] border border-border/50 bg-card/60 px-4 py-3 xl:flex-row xl:items-center xl:gap-6">
                   <div className="flex min-w-0 flex-wrap items-center gap-3 lg:flex-nowrap xl:flex-1">
@@ -626,6 +664,7 @@ seriam zeros inventados. */}
                         className="h-10 rounded-xl border-border/50 bg-background pl-10 text-[13px]"
                       />
                     </motion.div>
+
                     {/* Chips de status: MESMO chip colorido da Gestão de Desempenho. */}
                     <div className="flex min-w-0 flex-wrap items-center gap-3">
                       {[
@@ -661,6 +700,7 @@ seriam zeros inventados. */}
                       ))}
                     </div>
                   </div>
+
                   <div className="flex min-w-0 flex-wrap items-center justify-end gap-3">
                     <motion.div
                       {...entradaCard(indiceEntrada('filtros', 5))}
@@ -688,6 +728,7 @@ seriam zeros inventados. */}
                         </SelectContent>
                       </Select>
                     </motion.div>
+
                     <motion.div
                       {...entradaCard(indiceEntrada('filtros', 6))}
                       className="flex h-10 items-center gap-2.5 rounded-xl border border-border/50 bg-background pl-3.5 pr-1"
@@ -715,6 +756,7 @@ seriam zeros inventados. */}
                   </div>
                 </div>
               )}
+
               {/* 4 · Área principal: tabela (~80%) + lateral (~20%, mín. 212px). */}
               <div className="grid min-w-0 grid-cols-1 items-stretch gap-3.5 xl:grid-cols-[minmax(0,4.2fr)_minmax(212px,0.82fr)]">
                 <CampanhaTabela
@@ -736,8 +778,9 @@ seriam zeros inventados. */}
                   erro={erroCampanhas}
                   onTentarNovamente={() => void recarregarCampanhas()}
                 />
+
                 {/* `xl:contain-size`: a coluna não contribui com a própria altura
-no cálculo da linha (só a tabela manda). */}
+                    no cálculo da linha (só a tabela manda). */}
                 <div className="min-w-0 xl:contain-size xl:min-h-0">
                   <CampanhaLateral
                     acoes={acoesPendentes}
@@ -754,9 +797,11 @@ no cálculo da linha (só a tabela manda). */}
                 </div>
               </div>
             </TabsContent>
+
             <TabsContent value="simulador" className="space-y-6">
               <RewardsSimulator />
             </TabsContent>
+
             <TabsContent value="pagamentos" className="space-y-6">
               <PagamentosTab
                 pagamentos={pagamentosHub}
@@ -768,6 +813,7 @@ no cálculo da linha (só a tabela manda). */}
                 onTentarNovamente={() => void recarregarPagamentos()}
               />
             </TabsContent>
+
             <TabsContent value="auditoria" className="space-y-6">
               <PainelAuditoriaRoi
                 pagamentos={pagamentosPainel}
@@ -795,6 +841,7 @@ no cálculo da linha (só a tabela manda). */}
             </TabsContent>
           </Tabs>
         </EntradaPresenca>
+
         <PagamentosDialogs
           aprovacao={null}
           onFecharAprovacao={() => undefined}
@@ -805,15 +852,18 @@ no cálculo da linha (só a tabela manda). */}
           detalhes={pagamentoHistorico}
           onFecharDetalhes={() => setPagamentoHistorico(null)}
         />
+
         {podeGerirCampanhas && (
           <CampaignWizard isOpen={isWizardOpen} onClose={() => setIsWizardOpen(false)} empresaId={empresaAtual?.id} />
         )}
+
         <CampanhaDetalhesDialog
           linha={detalhe}
           pagamentos={pagamentosHub}
           onClose={() => setDetalhe(null)}
           onVerPagamentos={() => irParaAba('pagamentos')}
         />
+
         <AlertDialog open={rascunhoExcluir !== null} onOpenChange={(o) => !o && setRascunhoExcluir(null)}>
           <AlertDialogContent>
             <AlertDialogHeader>

@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatCurrency } from '@/utils/format';
 import type { PagamentoHub } from './premiacoesComum';
+
 interface PainelAuditoriaRoiProps {
   pagamentos: PagamentoHub[];
   periodoFiltro: string;
@@ -37,17 +38,18 @@ interface PainelAuditoriaRoiProps {
   /** Exportação real (CSV/PDF) — o mesmo `handleExport` do módulo. */
   onExportar: (formato: 'csv' | 'pdf') => void;
   /** Períodos REAIS disponíveis (`data_pagamento`, 'AAAA-MM') — sem isto o
-   * seletor listaria meses inventados e exportaria outro período. */
+   *  seletor listaria meses inventados e exportaria outro período. */
   periodos: { valor: string; label: string }[];
   /** Campanhas REAIS carregadas (id -> nome) — o domínio de premiações não
-   * tem dimensão de unidade, então o recorte gerencial é por campanha. */
+   *  tem dimensão de unidade, então o recorte gerencial é por campanha. */
   campanhas: { valor: string; label: string }[];
   /** Status reais presentes nos pagamentos (premiacoes_pagamentos.status). */
   statusOpcoes: string[];
   /** Ação da coluna "Auditoria" — abre o histórico REAL daquele pagamento
-   * (`PagamentosDialogs.detalhes`). Não é para criar um segundo histórico. */
+   *  (`PagamentosDialogs.detalhes`). Não é para criar um segundo histórico. */
   onVerHistorico: (pagamento: PagamentoHub) => void;
 }
+
 export function PainelAuditoriaRoi({
   pagamentos,
   periodoFiltro,

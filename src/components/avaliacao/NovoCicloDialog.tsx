@@ -21,6 +21,7 @@ import {
   cascadeShellVariants,
 } from '@/components/ui/cascade-motion';
 import { Plus, X } from 'lucide-react';
+
 /**
  * ============================================================================
  * DIÁLOGO "NOVO CICLO" — Gestão de Desempenho.
@@ -49,13 +50,16 @@ import { Plus, X } from 'lucide-react';
  * contêiner da cascata) e o X continuam idênticos.
  * ============================================================================
  */
+
 /** Blocos que cascateiam: cabeçalho + corpo + rodapé. */
 const BLOCOS_CASCATA = 3;
 const SHELL_CASCATA = cascadeShellVariants(BLOCOS_CASCATA);
 const OVERLAY_CASCATA = cascadeOverlayVariants(BLOCOS_CASCATA);
+
 /** `DialogHeader`/`DialogFooter` animáveis — mesmo padrão de `NovaAdmissaoDialog`. */
 const MotionDialogHeader = motion.create(DialogHeader);
 const MotionDialogFooter = motion.create(DialogFooter);
+
 export interface NovoCicloDados {
   nome: string;
   descricao: string;
@@ -64,20 +68,24 @@ export interface NovoCicloDados {
   tipo: string;
   status: string;
 }
+
 const TIPOS = [
   { valor: 'semestral', rotulo: 'Semestral' },
   { valor: 'anual', rotulo: 'Anual' },
   { valor: 'trimestral', rotulo: 'Trimestral' },
   { valor: 'experiencia', rotulo: 'Experiência' },
 ];
+
 const STATUS_INICIAIS = [
   { valor: 'rascunho', rotulo: 'Rascunho' },
   { valor: 'ativo', rotulo: 'Ativo' },
 ];
+
 interface NovoCicloDialogProps {
   onSubmit: (dados: NovoCicloDados) => void;
   salvando?: boolean;
 }
+
 export function NovoCicloDialog({ onSubmit, salvando }: NovoCicloDialogProps) {
   const [aberto, setAberto] = useState(false);
   const [nome, setNome] = useState('');
@@ -86,7 +94,9 @@ export function NovoCicloDialog({ onSubmit, salvando }: NovoCicloDialogProps) {
   const [inicio, setInicio] = useState('');
   const [fim, setFim] = useState('');
   const [status, setStatus] = useState('rascunho');
+
   const valido = nome.trim().length > 0 && !!inicio && !!fim;
+
   const limpar = () => {
     setNome('');
     setDescricao('');
@@ -95,6 +105,7 @@ export function NovoCicloDialog({ onSubmit, salvando }: NovoCicloDialogProps) {
     setFim('');
     setStatus('rascunho');
   };
+
   const enviar = () => {
     if (!valido) return;
     onSubmit({
@@ -108,6 +119,7 @@ export function NovoCicloDialog({ onSubmit, salvando }: NovoCicloDialogProps) {
     limpar();
     setAberto(false);
   };
+
   return (
     <Dialog
       open={aberto}
@@ -119,13 +131,13 @@ export function NovoCicloDialog({ onSubmit, salvando }: NovoCicloDialogProps) {
       <DialogTrigger asChild>
         <Button
           size="sm"
-          className="h-11 sm:h-9 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
+          className="h-9 gap-1.5 rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm"
         >
           <Plus className="h-4 w-4" /> Novo Ciclo
         </Button>
       </DialogTrigger>
       {/* Mesma montagem da janela "Pendências" (`AnimatePresence` + `forceMount`
-mantêm a árvore viva no exit; variants de `ui/cascade-motion.ts`). */}
+          mantêm a árvore viva no exit; variants de `ui/cascade-motion.ts`). */}
       <AnimatePresence>
         {aberto && (
           <DialogPrimitive.Portal forceMount>
@@ -138,10 +150,11 @@ mantêm a árvore viva no exit; variants de `ui/cascade-motion.ts`). */}
                 exit="closed"
               />
             </DialogPrimitive.Overlay>
+
             <DialogPrimitive.Content asChild forceMount>
               {/* CASCO — o mesmo tamanho/look do `DialogContent` de antes
-(`max-w-[460px]` + `sm:max-w-[480px]`, borda, fundo, sombra);
-só o movimento é novo. */}
+                  (`max-w-[460px]` + `sm:max-w-[480px]`, borda, fundo, sombra);
+                  só o movimento é novo. */}
               <motion.div
                 className="fixed left-[50%] top-[50%] z-50 w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] overflow-hidden border bg-background shadow-lg sm:max-w-[480px] sm:rounded-lg"
                 style={{ transformOrigin: 'top center' }}
@@ -151,7 +164,7 @@ só o movimento é novo. */}
                 exit="closed"
               >
                 {/* CONTÊINER da cascata: carrega o `grid gap-3 p-5` que antes
-vivia no `DialogContent` — layout idêntico. */}
+                    vivia no `DialogContent` — layout idêntico. */}
                 <motion.div
                   className="grid gap-3 p-5"
                   variants={cascadeContainerVariants}
@@ -163,6 +176,7 @@ vivia no `DialogContent` — layout idêntico. */}
                     <DialogTitle>Novo Ciclo de Avaliação</DialogTitle>
                     <DialogDescription>Defina o período e o tipo do ciclo de desempenho.</DialogDescription>
                   </MotionDialogHeader>
+
                   <motion.div variants={cascadeItemVariants} className="space-y-3">
                     <div className="space-y-1.5">
                       <Label htmlFor="novo-ciclo-nome">Nome *</Label>
@@ -173,6 +187,7 @@ vivia no `DialogContent` — layout idêntico. */}
                         placeholder="Ex.: Ciclo S1 2027"
                       />
                     </div>
+
                     <div className="space-y-1.5">
                       <Label htmlFor="novo-ciclo-descricao">Descrição</Label>
                       <Textarea
@@ -183,6 +198,7 @@ vivia no `DialogContent` — layout idêntico. */}
                         rows={2}
                       />
                     </div>
+
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
                         <Label htmlFor="novo-ciclo-inicio">Início *</Label>
@@ -229,6 +245,7 @@ vivia no `DialogContent` — layout idêntico. */}
                       </div>
                     </div>
                   </motion.div>
+
                   <MotionDialogFooter variants={cascadeItemVariants}>
                     <Button variant="outline" onClick={() => setAberto(false)}>
                       Cancelar
@@ -238,6 +255,7 @@ vivia no `DialogContent` — layout idêntico. */}
                     </Button>
                   </MotionDialogFooter>
                 </motion.div>
+
                 <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>

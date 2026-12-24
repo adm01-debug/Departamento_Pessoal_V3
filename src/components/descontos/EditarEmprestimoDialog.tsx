@@ -13,6 +13,7 @@ import {
 } from './emprestimoEdicao';
 import { MargemConsignavelPainel } from './MargemConsignavelPainel';
 import type { ColaboradorResumoBasico, EmprestimoItem, EmprestimoPatch } from '@/types/descontos';
+
 interface EditarEmprestimoDialogProps {
   emprestimo: EmprestimoItem | null;
   parcelas: Array<{ id: string; colaborador_id: string; valor_parcela: number; status: string | null }>;
@@ -28,6 +29,7 @@ interface EditarEmprestimoDialogProps {
   ) => void;
   saving?: boolean;
 }
+
 /**
  * Corrige valor, prazo ou instituição de um empréstimo recém-lançado (QA 173).
  * Reaproveita o cálculo de margem consignável da tela de cadastro.
@@ -36,6 +38,7 @@ interface EditarEmprestimoDialogProps {
 export function EditarEmprestimoDialog(props: EditarEmprestimoDialogProps) {
   return <EditarEmprestimoDialogForm {...props} key={props.emprestimo?.id ?? 'vazio'} />;
 }
+
 function EditarEmprestimoDialogForm({
   emprestimo,
   parcelas,
@@ -47,7 +50,9 @@ function EditarEmprestimoDialogForm({
 }: EditarEmprestimoDialogProps) {
   const [form, setForm] = useState<EmprestimoFormState>(() => emprestimoParaForm(emprestimo ?? {}));
   const margem = useMargemConsignavel(form, parcelas, MARGEM_CONSIGNAVEL_TELA, emprestimo?.id ?? null);
+
   const permitido = !!emprestimo && podeEditarEmprestimo(emprestimo);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px]">
@@ -70,6 +75,7 @@ function EditarEmprestimoDialogForm({
               </SelectContent>
             </Select>
           </div>
+
           <div className="space-y-2">
             <Label htmlFor="edit-emprestimo-instituicao-financeira">Instituição Financeira</Label>
             <Input
@@ -79,6 +85,7 @@ function EditarEmprestimoDialogForm({
               placeholder="Ex: Banco do Brasil"
             />
           </div>
+
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="edit-emprestimo-valor-total-r">Valor Total (R$)</Label>
@@ -103,6 +110,7 @@ function EditarEmprestimoDialogForm({
               />
             </div>
           </div>
+
           {form.colaborador_id && (
             <div
               className={`p-3 rounded-lg border flex flex-col gap-2 ${margem.marginData.isValid ? 'bg-success/5 border-success/20' : 'bg-destructive/5 border-destructive/20'}`}
@@ -117,6 +125,7 @@ function EditarEmprestimoDialogForm({
               />
             </div>
           )}
+
           <div className="space-y-2">
             <Label htmlFor="edit-emprestimo-data-de-inicio">Data de Início</Label>
             <Input

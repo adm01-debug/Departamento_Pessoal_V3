@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Download, FilterX, ListFilter, SlidersHorizontal } from 'lucide-react';
 import { MODULOS_AUDITORIA, PERIODOS_AUDITORIA, type FiltrosAuditoria } from './auditoriaComum';
 import { entradaCard } from './entradaCards';
+
 /**
  * ============================================================================
  * AUDITORIA — BARRA DE FILTROS (topo da aba).
@@ -19,10 +20,13 @@ import { entradaCard } from './entradaCards';
  * recortes que o dado sustenta (registro e campo alterado).
  * ============================================================================
  */
+
 /** Sentinela dos selects: Radix não aceita `value=""` em `SelectItem`. */
 const TODOS = '__todos';
+
 const CLASSE_BOTAO_BARRA =
   'h-9 shrink-0 gap-1.5 rounded-lg border-border/40 px-2.5 text-[13px] font-normal text-muted-foreground transition-colors hover:text-foreground';
+
 /**
  * "Exportar" — veste a MESMA pele do botão "+ Novo Ciclo" da própria tela
  * (`NovoCicloDialog`): fundo verde-lima fluorescente com o gradiente
@@ -38,6 +42,7 @@ const CLASSE_BOTAO_BARRA =
 const CLASSE_BOTAO_EXPORTAR =
   'h-9 shrink-0 gap-1.5 rounded-lg border border-transparent px-3 text-[13px] font-medium ' +
   'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-sm';
+
 interface AuditoriaFiltrosProps {
   indice?: number;
   filtros: FiltrosAuditoria;
@@ -49,6 +54,7 @@ interface AuditoriaFiltrosProps {
   onExportar: () => void;
   exportando?: boolean;
 }
+
 export function AuditoriaFiltros({
   indice = 0,
   filtros,
@@ -61,6 +67,7 @@ export function AuditoriaFiltros({
   exportando = false,
 }: AuditoriaFiltrosProps) {
   const temFiltro = filtros.busca.trim() !== '' || ativos > 0;
+
   return (
     <motion.div {...entradaCard(indice)} className="flex flex-wrap items-center gap-2">
       <SearchInput
@@ -69,6 +76,7 @@ export function AuditoriaFiltros({
         placeholder="Buscar evento, colaborador ou registro..."
         className="min-w-[240px] flex-1"
       />
+
       <Select value={filtros.modulo || TODOS} onValueChange={(v) => onFiltros({ modulo: v === TODOS ? '' : v })}>
         <SelectTrigger aria-label="Módulo" className="h-9 w-full sm:w-[160px]">
           <SelectValue placeholder="Módulo" />
@@ -82,6 +90,7 @@ export function AuditoriaFiltros({
           ))}
         </SelectContent>
       </Select>
+
       <Select value={filtros.acao || TODOS} onValueChange={(v) => onFiltros({ acao: v === TODOS ? '' : v })}>
         <SelectTrigger aria-label="Ação" className="h-9 w-full sm:w-[140px]">
           <SelectValue placeholder="Ação" />
@@ -95,6 +104,7 @@ export function AuditoriaFiltros({
           ))}
         </SelectContent>
       </Select>
+
       <Select
         value={filtros.responsavel || TODOS}
         onValueChange={(v) => onFiltros({ responsavel: v === TODOS ? '' : v })}
@@ -111,6 +121,7 @@ export function AuditoriaFiltros({
           ))}
         </SelectContent>
       </Select>
+
       <Select value={filtros.periodo} onValueChange={(v) => onFiltros({ periodo: v as FiltrosAuditoria['periodo'] })}>
         <SelectTrigger aria-label="Período" className="h-9 w-full sm:w-[160px]">
           <SelectValue placeholder="Período" />
@@ -123,6 +134,7 @@ export function AuditoriaFiltros({
           ))}
         </SelectContent>
       </Select>
+
       <Popover>
         <PopoverTrigger asChild>
           <Button type="button" variant="outline" size="sm" className={CLASSE_BOTAO_BARRA}>
@@ -163,10 +175,12 @@ export function AuditoriaFiltros({
           </button>
         </PopoverContent>
       </Popover>
+
       <Button type="button" size="sm" onClick={onExportar} disabled={exportando} className={CLASSE_BOTAO_EXPORTAR}>
         <Download className="h-3.5 w-3.5 shrink-0" />
         Exportar
       </Button>
+
       {temFiltro && (
         <Button
           type="button"

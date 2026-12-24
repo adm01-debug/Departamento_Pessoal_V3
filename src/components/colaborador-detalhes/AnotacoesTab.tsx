@@ -12,16 +12,20 @@ import { Spinner } from '@/components/ui/spinner';
 import { Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAnotacoes, useCriarAnotacao, useExcluirAnotacao } from '@/hooks/useColaboradorDetalhes';
+
 const TIPOS = ['geral', 'advertencia', 'elogio', 'feedback', 'disciplinar', 'outro'];
+
 export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
+
   const { data, isLoading } = useAnotacoes(colaboradorId);
   const criar = useCriarAnotacao();
   const excluir = useExcluirAnotacao(colaboradorId);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ titulo: '', conteudo: '', tipo: 'geral' });
+
   const handleSubmit = async () => {
     if (!form.titulo.trim()) {
       toast.error('Título é obrigatório');
@@ -36,6 +40,7 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
       toast.error('Erro ao adicionar anotação');
     }
   };
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
