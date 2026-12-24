@@ -52,6 +52,15 @@ Deno.test('sem e-mail o colaborador fica fora do lote e e reportado', () => {
   assertEquals(semEmail, ['c2']);
 });
 
+Deno.test('numero de teste (11 99000-xxxx e 11 3333-xxxx) nunca vai ao Zapp, em nenhum campo', () => {
+  // como a base esta hoje: celular e fixo de exemplo -> nenhum telefone enviado.
+  assertEquals(montarEspelho({ ...base, whatsapp: null, celular: '(11) 99000-1005', telefone: '(11) 3333-1005' })?.phone, undefined);
+  assertEquals(montarEspelho({ ...base, whatsapp: null, celular: '(11) 99000-1234', telefone: '5511990001234' })?.phone, undefined);
+  assertEquals(montarEspelho({ ...base, whatsapp: '11 99000-0001', celular: null, telefone: null })?.phone, undefined);
+  // numero real em outro campo continua indo; o de teste e pulado.
+  assertEquals(montarEspelho({ ...base, whatsapp: '(11) 99000-1234', celular: '(11) 98765-4321', telefone: null })?.phone, '11987654321');
+});
+
 Deno.test('telefone invalido nao entra no espelho', () => {
   assertEquals(montarEspelho({ ...base, email_corporativo: 'a@b.com', whatsapp: '123', celular: '', telefone: '' })?.phone, undefined);
 });
