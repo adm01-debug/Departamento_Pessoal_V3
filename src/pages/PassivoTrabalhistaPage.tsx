@@ -46,7 +46,9 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+
 import { calcularPassivoColaborador } from '@/calculators/passivoTrabalhista';
+
 
 const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088FE', '#00C49F'];
 

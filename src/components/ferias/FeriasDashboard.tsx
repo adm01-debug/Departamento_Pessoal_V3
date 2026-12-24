@@ -7,7 +7,9 @@ import { Badge } from '@/components/ui/badge';
 import type { Ferias } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+
 import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
+
 
 interface FeriasDashboardProps {
   data: Ferias[];
