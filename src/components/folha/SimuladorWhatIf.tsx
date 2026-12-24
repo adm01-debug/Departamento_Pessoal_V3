@@ -121,7 +121,7 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
       </DialogTrigger>
       <DialogContent className="max-w-2xl overflow-y-auto max-h-[90vh]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 font-display">
             <Calculator className="h-5 w-5 text-primary" />
             Simulador "What-if" de Impacto Fiscal
           </DialogTitle>

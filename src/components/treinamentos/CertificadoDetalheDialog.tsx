@@ -74,7 +74,7 @@ export function CertificadoDetalheDialog({ certificado, onOpenChange }: Certific
             <CertificadoStatusBadge situacao={exibido.situacao} />
             <span className="text-[10px] text-muted-foreground">Prévia informativa</span>
           </div>
-          <DialogTitle className="mt-1 pr-6 text-left leading-snug">Prévia do certificado</DialogTitle>
+          <DialogTitle className="mt-1 pr-6 text-left text-base leading-snug">Prévia do certificado</DialogTitle>
           <DialogDescription className="text-left text-xs leading-relaxed">{exibido.cursoNome}</DialogDescription>
         </DialogHeader>
       </TreinamentosCascadeItem>

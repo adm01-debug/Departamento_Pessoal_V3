@@ -375,9 +375,9 @@ export default function GeradorDocumentosPage() {
 
         {/* Generation Dialog */}
         <Dialog open={!!selectedTemplate} onOpenChange={() => setSelectedTemplate(null)}>
-          <DialogContent className=" max-w-md">
+          <DialogContent className="rounded-2xl max-w-md">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
+              <DialogTitle className="font-display flex items-center gap-2">
                 {template && (
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', template.gradient)}>
                     <template.icon className="h-4 w-4 text-primary-foreground" />

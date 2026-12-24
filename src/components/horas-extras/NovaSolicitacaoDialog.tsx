@@ -124,7 +124,19 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
   };
 
   return (
-    <CascadeDialogFrame open={open} onOpenChange={onOpenChange} blocks={BLOCOS_CASCATA} // Geometria da janela PRESERVADA sobre a casca compartilhada: a base // (`max-w-[460px]`) é a mesma do antigo `DialogContent`, `sm:max-w-[520px]` // é o ajuste que esta modal já tinha e o raio continua o original // (`` no mobile, `sm:` daí para cima). A cor da // borda também é a de antes, e não a do véu padrão. className="border-border sm:max-w-[520px] sm:" // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro. contentClassName="grid gap-3 p-5">
+    <CascadeDialogFrame
+      open={open}
+      onOpenChange={onOpenChange}
+      blocks={BLOCOS_CASCATA}
+      // Geometria da janela PRESERVADA sobre a casca compartilhada: a base
+      // (`max-w-[460px]`) é a mesma do antigo `DialogContent`, `sm:max-w-[520px]`
+      // é o ajuste que esta modal já tinha e o raio continua o original
+      // (`` no mobile, `sm:` daí para cima). A cor da
+      // borda também é a de antes, e não a do véu padrão.
+      className="border-border sm:max-w-[520px] sm:"
+      // Mesmo corpo do `DialogContent`: coluna de 3 (12 px) com 5 (20 px) de respiro.
+      contentClassName="grid gap-3 p-5"
+    >
       {/*
         BLOCO 1 — cabeçalho. Os componentes são os mesmos de antes
         (`DialogHeader`/`DialogTitle`/`DialogDescription`), então o Radix

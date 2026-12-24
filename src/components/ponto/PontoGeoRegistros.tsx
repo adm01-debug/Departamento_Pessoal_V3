@@ -196,14 +196,21 @@ export function PontoGeoRegistros({
         )}
       </CardContent>
 
-      <CascadeDialogFrame open={aberto} onOpenChange={setAberto} blocks={3} perfilSaida={CASCADE_SAIDA_RAPIDA} className="max-w-[720px]" contentClassName="flex max-h-[80vh] flex-col gap-3 p-5" onCloseAutoFocus={(evento) => {
+      <CascadeDialogFrame
+        open={aberto}
+        onOpenChange={setAberto}
+        blocks={3}
+        perfilSaida={CASCADE_SAIDA_RAPIDA}
+        className="max-w-[720px]"
+        contentClassName="flex max-h-[80vh] flex-col gap-3 p-5"
+        onCloseAutoFocus={(evento) => {
           evento.preventDefault();
           gatilhoRef.current?.focus();
         }}
       >
         <motion.div variants={cascadeItemVariants}>
           <DialogHeader>
-            <DialogTitle>Registros do período</DialogTitle>
+            <DialogTitle className="text-base font-display">Registros do período</DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
               {rotuloPeriodo} · {todos.length}{' '}
               {todos.length === 1 ? 'registro geolocalizado' : 'registros geolocalizados'}

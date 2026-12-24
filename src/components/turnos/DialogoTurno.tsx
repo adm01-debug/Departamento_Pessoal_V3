@@ -129,7 +129,9 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
   });
 
   return (
-    <CascadeDialogFrame open={aberto} onOpenChange={(valor) => {
+    <CascadeDialogFrame
+      open={aberto}
+      onOpenChange={(valor) => {
         if (!valor) setConfirmandoExclusao(false);
         onOpenChange(valor);
       }}
@@ -139,7 +141,7 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-heading">
             <Clock className="h-4 w-4 text-primary" aria-hidden />
             {turno ? 'Editar turno' : 'Novo turno'}
           </DialogTitle>

@@ -64,7 +64,9 @@ export function CampanhaDetalhesDialog({ linha, pagamentos, onClose, onVerPagame
        (`CascadeDialogFrame`) entrega véu com blur, caixa que abre de dentro
        para fora, cascata dos quatro blocos e fechamento na ordem inversa.
        Apenas a largura e o scroll interno são deste conteúdo. */
-    <CascadeDialogFrame open={Boolean(linha)} onOpenChange={(aberto) => !aberto && onClose()}
+    <CascadeDialogFrame
+      open={Boolean(linha)}
+      onOpenChange={(aberto) => !aberto && onClose()}
       blocks={4}
       className="sm:max-w-[720px]"
       contentClassName="max-h-[85vh] overflow-y-auto p-5 space-y-3"
@@ -73,7 +75,7 @@ export function CampanhaDetalhesDialog({ linha, pagamentos, onClose, onVerPagame
         <>
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
-              <DialogTitle className="flex flex-wrap items-center gap-2">
+              <DialogTitle className="flex flex-wrap items-center gap-2 text-base">
                 {linha.campanha.nome}
                 <span
                   className={cn(

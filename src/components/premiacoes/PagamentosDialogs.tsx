@@ -111,7 +111,9 @@ export function PagamentosDialogs({
       {/* 1 · Aprovar / rejeitar / reiniciar — MESMA moldura de "Pendências"
           (`CascadeDialogFrame`): véu com blur, caixa de dentro para fora,
           cascata dos três blocos e saída na ordem inversa. */}
-      <CascadeDialogFrame open={!!aprovacao} onOpenChange={(aberto) => !aberto && fecharAprovacao()}
+      <CascadeDialogFrame
+        open={!!aprovacao}
+        onOpenChange={(aberto) => !aberto && fecharAprovacao()}
         blocks={3}
         className="sm:max-w-[425px]"
       >
@@ -173,7 +175,9 @@ export function PagamentosDialogs({
       </CascadeDialogFrame>
 
       {/* 2 · Conciliação com a folha — mesma moldura compartilhada. */}
-      <CascadeDialogFrame open={!!conciliacao} onOpenChange={(aberto) => !aberto && fecharConciliacao()}
+      <CascadeDialogFrame
+        open={!!conciliacao}
+        onOpenChange={(aberto) => !aberto && fecharConciliacao()}
         blocks={3}
         className="sm:max-w-[425px]"
       >
@@ -251,7 +255,9 @@ export function PagamentosDialogs({
       </CascadeDialogFrame>
 
       {/* 3 · Detalhes (leitura) — mesma moldura compartilhada. */}
-      <CascadeDialogFrame open={!!detalhes} onOpenChange={(aberto) => !aberto && onFecharDetalhes()}
+      <CascadeDialogFrame
+        open={!!detalhes}
+        onOpenChange={(aberto) => !aberto && onFecharDetalhes()}
         blocks={3}
         className="sm:max-w-[520px]"
       >

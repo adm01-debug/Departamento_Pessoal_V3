@@ -106,7 +106,9 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
        única da coreografia (véu, caixa de dentro para fora, cascata dos blocos
        e fechamento na ordem inversa). Só a largura e o conteúdo são deste
        formulário — nenhuma animação nova. */
-    <CascadeDialogFrame open={isOpen} onOpenChange={(aberto) => !aberto && fechar()}
+    <CascadeDialogFrame
+      open={isOpen}
+      onOpenChange={(aberto) => !aberto && fechar()}
       blocks={3}
       className="sm:max-w-[600px]"
     >

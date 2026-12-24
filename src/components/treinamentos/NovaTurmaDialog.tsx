@@ -114,7 +114,7 @@ export function NovaTurmaDialog({
     <TreinamentosCascadeDialog open={open} onOpenChange={onOpenChange} blocks={3} className="max-w-[500px]">
       <TreinamentosCascadeItem>
         <DialogHeader>
-          <DialogTitle className="text-left">{inicial ? 'Editar Turma' : 'Nova Turma'}</DialogTitle>
+          <DialogTitle className="text-left text-base">{inicial ? 'Editar Turma' : 'Nova Turma'}</DialogTitle>
           <DialogDescription className="text-left text-xs leading-relaxed">
             {inicial ? (
               <>

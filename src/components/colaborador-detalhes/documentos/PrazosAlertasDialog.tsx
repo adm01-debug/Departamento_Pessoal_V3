@@ -23,7 +23,15 @@ interface PrazosAlertasDialogProps {
  * (mesma constante `DIAS_ALERTA_VALIDADE` usada pelo card) antes da lista. */
 export function PrazosAlertasDialog({ open, onOpenChange, alertas, diasAlerta }: PrazosAlertasDialogProps) {
   return (
-    <AnimatedCascadeDialog open={open} onOpenChange={onOpenChange} title="Prazos e Alertas" titleIcon={CalendarClock} titleIconClassName="h-4 w-4 text-primary" emptyMessage="Nenhum documento com validade vencida ou próxima do vencimento." items={[ <p key="intro" className="text-xs text-muted-foreground leading-relaxed">
+    <AnimatedCascadeDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Prazos e Alertas"
+      titleIcon={CalendarClock}
+      titleIconClassName="h-4 w-4 text-primary"
+      emptyMessage="Nenhum documento com validade vencida ou próxima do vencimento."
+      items={[
+        <p key="intro" className="text-xs text-muted-foreground leading-relaxed">
           Documentos pessoais e arquivos digitais do colaborador que têm data de validade cadastrada (RG, CNH, ASO,
           contratos, etc.). Itens marcados <span className="text-destructive font-medium">Vencido</span> já passaram da
           validade e devem ser regularizados o quanto antes; itens{' '}

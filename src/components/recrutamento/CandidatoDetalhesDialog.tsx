@@ -91,7 +91,9 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
     : null;
 
   return (
-    <CascadeDialogFrame open={open} onOpenChange={(aberto) => {
+    <CascadeDialogFrame
+      open={open}
+      onOpenChange={(aberto) => {
         if (!aberto) onClose();
       }}
       blocks={BLOCOS_CASCATA}
@@ -116,7 +118,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   {iniciaisDoNome(nome)}
                 </span>
                 <div className="min-w-0">
-                  <DialogPrimitive.Title className="truncate text-foreground">
+                  <DialogPrimitive.Title className="truncate font-display text-[17px] font-semibold leading-tight tracking-tight text-foreground">
                     {nome}
                   </DialogPrimitive.Title>
                   <DialogPrimitive.Description className="sr-only">

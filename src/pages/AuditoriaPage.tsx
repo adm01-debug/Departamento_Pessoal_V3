@@ -271,14 +271,14 @@ export default function AuditoriaPage() {
         )}
 
         <Dialog open={!!selectedLog} onOpenChange={() => setSelectedLog(null)}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated ">
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated rounded-2xl">
             <DialogHeader className="p-6 pb-2">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-primary/10 rounded-xl">
                   <Shield className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <DialogTitle>Detalhes do Log</DialogTitle>
+                  <DialogTitle className="font-display text-xl">Detalhes do Log</DialogTitle>
                   <DialogDescription className="font-body">
                     Registro de alteração na tabela{' '}
                     <span className="font-semibold text-foreground">{selectedLog?.tabela}</span>

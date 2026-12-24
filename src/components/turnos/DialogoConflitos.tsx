@@ -48,10 +48,17 @@ export function DialogoConflitos({
   const turnosPorId = new Map(turnos.map((turno) => [turno.id, turno]));
 
   return (
-    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} blocks={BLOCOS_CASCATA} perfilSaida={CASCADE_SAIDA_RAPIDA} className=" sm:max-w-[600px] sm:" contentClassName="grid gap-3 p-5">
+    <CascadeDialogFrame
+      open={aberto}
+      onOpenChange={onOpenChange}
+      blocks={BLOCOS_CASCATA}
+      perfilSaida={CASCADE_SAIDA_RAPIDA}
+      className="sm:max-w-[600px] sm:"
+      contentClassName="grid gap-3 p-5"
+    >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-heading">
             <AlertTriangle className="h-4 w-4 text-destructive-vivid" aria-hidden />
             Conflitos de escala
           </DialogTitle>

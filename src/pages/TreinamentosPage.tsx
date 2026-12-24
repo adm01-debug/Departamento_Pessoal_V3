@@ -718,7 +718,11 @@ export default function TreinamentosPage() {
                 <Plus className="h-4 w-4" />
                 Nova Inscrição
               </Button>
-              <TreinamentosCascadeDialog open={openInsc} onOpenChange={setOpenInsc} blocks={2} onCloseAutoFocus={(event) => {
+              <TreinamentosCascadeDialog
+                open={openInsc}
+                onOpenChange={setOpenInsc}
+                blocks={2}
+                onCloseAutoFocus={(event) => {
                   event.preventDefault();
                   novaInscricaoRef.current?.focus();
                 }}
@@ -821,7 +825,11 @@ export default function TreinamentosPage() {
                   Novo Curso
                 </Button>
               )}
-              <TreinamentosCascadeDialog open={openTrein} onOpenChange={setOpenTrein} blocks={BLOCOS_CASCATA_NOVO_TREINAMENTO} onCloseAutoFocus={(event) => {
+              <TreinamentosCascadeDialog
+                open={openTrein}
+                onOpenChange={setOpenTrein}
+                blocks={BLOCOS_CASCATA_NOVO_TREINAMENTO}
+                onCloseAutoFocus={(event) => {
                   event.preventDefault();
                   novoTreinamentoRef.current?.focus();
                 }}
@@ -888,7 +896,9 @@ export default function TreinamentosPage() {
               {/* NOVO CURSO — ação PRÓPRIA do catálogo (`catalogo_cursos`), distinta
               de “Novo Treinamento”. O formulário e a mutation são os mesmos de
               antes; só mudou o lugar do gatilho. */}
-              <TreinamentosCascadeDialog open={openCurso} onOpenChange={(aberto) => {
+              <TreinamentosCascadeDialog
+                open={openCurso}
+                onOpenChange={(aberto) => {
                   setOpenCurso(aberto);
                   if (!aberto && cursoEditId) {
                     setCursoEditId(null);

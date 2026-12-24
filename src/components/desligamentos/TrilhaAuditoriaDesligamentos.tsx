@@ -490,7 +490,7 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                 <History className="h-[18px] w-[18px]" />
               </span>
               <div className="min-w-0">
-                <h2 className="text-heading text-foreground">
+                <h2 className="font-display text-[17px] font-semibold leading-tight tracking-tight text-foreground">
                   Trilha de Auditoria
                 </h2>
                 <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
@@ -1279,7 +1279,15 @@ function DetalheEventoTrilha({ evento, nomePorId, onOpenChange, onCopiar }: Deta
   }
 
   return (
-    <AnimatedCascadeDialog open={!!evento} onOpenChange={onOpenChange} title={evento ? tituloDoEvento(evento) : 'Detalhes do evento'} titleIcon={evento ? acaoTrilhaMeta(evento.acao).icon : History} emptyMessage="Nenhum evento selecionado." items={itens} className="max-w-2xl"/>
+    <AnimatedCascadeDialog
+      open={!!evento}
+      onOpenChange={onOpenChange}
+      title={evento ? tituloDoEvento(evento) : 'Detalhes do evento'}
+      titleIcon={evento ? acaoTrilhaMeta(evento.acao).icon : History}
+      emptyMessage="Nenhum evento selecionado."
+      items={itens}
+      className="max-w-2xl"
+    />
   );
 }
 

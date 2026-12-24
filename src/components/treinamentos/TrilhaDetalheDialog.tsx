@@ -87,7 +87,9 @@ export function TrilhaDetalheDialog({ trilha, cursos, inscricoes, onClose }: Tri
   const blocosCascata = 5 + vinculos.length;
 
   return (
-    <TreinamentosCascadeDialog open={!!trilha} onOpenChange={(aberto) => !aberto && onClose()}
+    <TreinamentosCascadeDialog
+      open={!!trilha}
+      onOpenChange={(aberto) => !aberto && onClose()}
       blocks={blocosCascata}
       className="max-h-[90dvh] w-[calc(100vw_-_2rem)] max-w-[720px] overflow-y-auto p-5 sm:rounded-xl sm:p-6"
     >
@@ -101,7 +103,7 @@ export function TrilhaDetalheDialog({ trilha, cursos, inscricoes, onClose }: Tri
               <Route className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">
-              <DialogTitle className="line-clamp-2 text-left leading-snug sm:">
+              <DialogTitle className="line-clamp-2 text-left text-[18px] font-semibold leading-snug sm:text-[19px]">
                 {titulo}
               </DialogTitle>
               <DialogDescription className="mt-1 line-clamp-2 text-left text-[12.5px] leading-relaxed">

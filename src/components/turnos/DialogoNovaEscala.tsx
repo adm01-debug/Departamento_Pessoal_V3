@@ -179,10 +179,16 @@ export function DialogoNovaEscala({
   });
 
   return (
-    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} blocks={BLOCOS_CASCATA} className=" sm:max-w-[540px] sm:" contentClassName="grid gap-3 p-5">
+    <CascadeDialogFrame
+      open={aberto}
+      onOpenChange={onOpenChange}
+      blocks={BLOCOS_CASCATA}
+      className="sm:max-w-[540px] sm:"
+      contentClassName="grid gap-3 p-5"
+    >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-heading">
             <CalendarPlus className="h-4 w-4 text-primary" aria-hidden />
             {edicao ? 'Trocar turno' : 'Nova escala'}
           </DialogTitle>

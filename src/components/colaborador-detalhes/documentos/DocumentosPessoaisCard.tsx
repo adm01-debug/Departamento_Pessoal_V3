@@ -203,7 +203,14 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
           </Button>
         </div>
 
-        <AnimatedCascadeDialog open={open} onOpenChange={setOpen} title="Novo Documento Pessoal" titleIcon={FileText} emptyMessage="" items={[ <div key="tipo" className="space-y-1">
+        <AnimatedCascadeDialog
+          open={open}
+          onOpenChange={setOpen}
+          title="Novo Documento Pessoal"
+          titleIcon={FileText}
+          emptyMessage=""
+          items={[
+            <div key="tipo" className="space-y-1">
               <Label htmlFor={idCampo1}>Tipo *</Label>
               <Select value={form.tipo_documento} onValueChange={(v) => setForm((f) => ({ ...f, tipo_documento: v }))}>
                 <SelectTrigger id={idCampo1}>

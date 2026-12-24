@@ -88,7 +88,9 @@ export function DialogoDetalhesEscala({
   const departamento = primeira?.colaborador?.departamento ?? null;
 
   return (
-    <CascadeDialogFrame open={aberto && Boolean(data)} onOpenChange={(valor) => {
+    <CascadeDialogFrame
+      open={aberto && Boolean(data)}
+      onOpenChange={(valor) => {
         if (!valor) setConfirmando(null);
         onOpenChange(valor);
       }}
@@ -98,7 +100,7 @@ export function DialogoDetalhesEscala({
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle>Detalhes da escala</DialogTitle>
+          <DialogTitle className="text-heading">Detalhes da escala</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {rotuloDiaSemanaCompleto(conteudo.data)}, {rotuloDataCompleta(conteudo.data)}
           </DialogDescription>

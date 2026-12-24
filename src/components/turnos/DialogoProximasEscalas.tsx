@@ -46,10 +46,17 @@ export function DialogoProximasEscalas({ aberto, onOpenChange, grupos, turnos, p
   const totalEscalas = grupos.reduce((soma, grupo) => soma + grupo.total, 0);
 
   return (
-    <CascadeDialogFrame open={aberto} onOpenChange={onOpenChange} blocks={BLOCOS_CASCATA} perfilSaida={CASCADE_SAIDA_RAPIDA} className=" sm:max-w-[620px] sm:" contentClassName="grid gap-3 p-5">
+    <CascadeDialogFrame
+      open={aberto}
+      onOpenChange={onOpenChange}
+      blocks={BLOCOS_CASCATA}
+      perfilSaida={CASCADE_SAIDA_RAPIDA}
+      className="sm:max-w-[620px] sm:"
+      contentClassName="grid gap-3 p-5"
+    >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-heading">
             <CalendarClock className="h-4 w-4 text-primary" aria-hidden />
             Próximas escalas
           </DialogTitle>

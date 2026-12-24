@@ -197,7 +197,12 @@ function CursoDetalhesDialog({
   const rotuloParticipantes = `${inscritos} ${inscritos === 1 ? 'participante vinculado' : 'participantes vinculados'}`;
 
   return (
-    <TreinamentosCascadeDialog open={aberto} onOpenChange={onOpenChange} blocks={4} className="max-h-[90dvh] w-[calc(100vw_-_2rem)] max-w-[440px] gap-3.5 overflow-y-auto p-5">
+    <TreinamentosCascadeDialog
+      open={aberto}
+      onOpenChange={onOpenChange}
+      blocks={4}
+      className="max-h-[90dvh] w-[calc(100vw_-_2rem)] max-w-[440px] gap-3.5 overflow-y-auto p-5"
+    >
       <TreinamentosCascadeItem>
         <div className="relative">
           <DialogHeader className="relative pr-8 text-left">
@@ -217,7 +222,7 @@ function CursoDetalhesDialog({
                 <IconeCurso className="relative h-[18px] w-[18px]" />
               </span>
               <div className="min-w-0 flex-1">
-                <DialogTitle className="line-clamp-2 text-left text-foreground">
+                <DialogTitle className="line-clamp-2 text-left text-[17px] font-semibold leading-snug tracking-tight text-foreground sm:text-[18px]">
                   {curso.nome}
                 </DialogTitle>
                 <DialogDescription

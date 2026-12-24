@@ -119,7 +119,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                   (max-w, borda, fundo, sombra, grid/gap) e o conteúdo seguem
                   IDÊNTICOS aos de antes. */}
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-[520px] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border bg-background shadow-elevated"
+                className="fixed left-[50%] top-[50%] z-50 w-full max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-hidden border bg-background shadow-lg sm:rounded-lg"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -127,7 +127,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                 exit="closed"
               >
                 <motion.div
-                  className="grid gap-4 [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem] p-[var(--espaco-janela)]"
+                  className="grid gap-3 p-5"
                   variants={cascadeContainerVariants}
                   initial="closed"
                   animate="open"
@@ -138,11 +138,11 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                     variants={cascadeItemVariants}
                     className="flex flex-col space-y-1 text-center sm:text-left"
                   >
-                    <DialogPrimitive.Title className="flex items-center gap-2">
+                    <DialogPrimitive.Title className="flex items-center gap-2 text-[17px] font-semibold leading-snug tracking-tight">
                       <Package className="h-5 w-5 text-primary" />
                       {kit ? `Editar ${kit.nome}` : 'Novo perfil de kit'}
                     </DialogPrimitive.Title>
-                    <DialogPrimitive.Description className="text-body text-muted-foreground">
+                    <DialogPrimitive.Description className="text-[13px] text-muted-foreground">
                       {kit
                         ? 'Ajuste os equipamentos vinculados a este perfil.'
                         : 'Defina os equipamentos e acessos do perfil.'}

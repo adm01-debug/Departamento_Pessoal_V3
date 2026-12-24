@@ -45,16 +45,22 @@ export function AnimatedCascadeDialog({
   const totalItens = items.length + 1;
 
   return (
-    <CascadeDialogFrame open={open} onOpenChange={onOpenChange} blocks={totalItens} className={className} perfilSaida={perfilSaida}>
+    <CascadeDialogFrame
+      open={open}
+      onOpenChange={onOpenChange}
+      blocks={totalItens}
+      className={className}
+      perfilSaida={perfilSaida}
+    >
       <motion.div variants={cascadeItemVariants}>
-        <DialogPrimitive.Title className="flex items-center gap-2">
+        <DialogPrimitive.Title className="flex items-center gap-2 font-display text-[17px] font-semibold leading-snug tracking-tight">
           <TitleIcon className={titleIconClassName ?? 'h-4 w-4 text-primary'} /> {title}
         </DialogPrimitive.Title>
       </motion.div>
 
       <div className="space-y-2.5 max-h-[65vh] overflow-y-auto pr-1">
         {items.length === 0 ? (
-          <motion.p variants={cascadeItemVariants} className="text-body text-muted-foreground">
+          <motion.p variants={cascadeItemVariants} className="text-[13px] text-muted-foreground">
             {emptyMessage}
           </motion.p>
         ) : (

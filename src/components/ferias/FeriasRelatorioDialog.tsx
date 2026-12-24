@@ -75,9 +75,9 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
           <FileDown className="h-4 w-4" /> Relatório PDF
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md ">
+      <DialogContent className="max-w-md rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 font-display">
             <FileDown className="h-5 w-5 text-primary" /> Gerar Relatório de Férias
           </DialogTitle>
         </DialogHeader>
