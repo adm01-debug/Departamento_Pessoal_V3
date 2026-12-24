@@ -412,83 +412,89 @@ export default function ColaboradorDetalhesPage() {
                     </div>
                   </CardContent>
                 </Card>
+                <div className="space-y-6">
+                  {pendenciasDetalhadas.length > 0 && (
+                    <Card className="border border-warning/30 rounded-2xl overflow-hidden shadow-elevated">
+                      <CardContent className="p-6 space-y-4">
+                        <div className="flex items-center gap-2 text-heading">
+                          <AlertTriangle className="h-5 w-5 text-warning" /> Pendências
+                          <Badge variant="warning" size="sm" className="ml-auto">
+                            {pendenciasDetalhadas.length}
+                          </Badge>
+                        </div>
+                        <ul className="space-y-2">
+                          {pendenciasDetalhadas.map((p) => (
+                            <li key={p.texto} className="flex items-center gap-3 text-sm">
+                              <p.icon
+                                className={`h-4 w-4 shrink-0 ${p.severidade === 'alta' ? 'text-destructive' : 'text-warning'}`}
+                              />
+                              <span className="min-w-0">{p.texto}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full"
+                          onClick={() => setPendenciasAberto(true)}
+                        >
+                          Ver detalhes
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  )}
 
-                {pendenciasDetalhadas.length > 0 && (
-                  <Card className="border border-warning/30 rounded-2xl overflow-hidden shadow-elevated">
-                    <CardContent className="p-6 space-y-4">
+                  <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+                    <CardContent className="p-6 space-y-6">
                       <div className="flex items-center gap-2 text-heading">
-                        <AlertTriangle className="h-5 w-5 text-warning" /> Pendências
-                        <Badge variant="warning" size="sm" className="ml-auto">
-                          {pendenciasDetalhadas.length}
-                        </Badge>
+                        <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
                       </div>
-                      <ul className="space-y-2">
-                        {pendenciasDetalhadas.map((p) => (
-                          <li key={p.texto} className="flex items-center gap-3 text-sm">
-                            <p.icon
-                              className={`h-4 w-4 shrink-0 ${p.severidade === 'alta' ? 'text-destructive' : 'text-warning'}`}
-                            />
-                            <span className="min-w-0">{p.texto}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <Button variant="outline" size="sm" className="w-full" onClick={() => setPendenciasAberto(true)}>
-                        Ver detalhes
-                      </Button>
-                    </CardContent>
-                  </Card>
-                )}
-
-                <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
-                  <CardContent className="p-6 space-y-6">
-                    <div className="flex items-center gap-2 text-heading">
-                      <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
-                    </div>
-                    {/* Dados REAIS de `useProximosEventos`. Antes isto era texto fixo
+                      {/* Dados REAIS de `useProximosEventos`. Antes isto era texto fixo
                         ("Período vence em 45 dias", "ASO em conformidade") — dizia
                         conformidade mesmo para quem tinha ASO vencido. O hook
                         distingue lista vazia de falha de carga (`isError`), e o
                         cartão respeita essa diferença: ver o comentário em
                         `ProximosEventosResultado`. */}
-                    {proximosEventos.isError ? (
-                      <p className="text-xs text-muted-foreground">
-                        Não foi possível carregar os próximos eventos. A lista pode estar incompleta.
-                      </p>
-                    ) : eventosDetalhados.length === 0 ? (
-                      <p className="text-xs text-muted-foreground">
-                        {proximosEventos.isLoading ? 'Carregando…' : 'Nenhum evento futuro identificado.'}
-                      </p>
-                    ) : (
-                      <div className="space-y-3">
-                        {eventosDetalhados.slice(0, 3).map((e) => (
-                          <div
-                            key={`${e.titulo}-${e.dataFormatada}`}
-                            className="flex items-center gap-3 p-3 rounded-xl border border-border/30 bg-muted/20"
-                          >
-                            <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                              <e.icon className="h-4 w-4 text-primary" />
+                      {proximosEventos.isError ? (
+                        <p className="text-xs text-muted-foreground">
+                          Não foi possível carregar os próximos eventos. A lista pode estar incompleta.
+                        </p>
+                      ) : eventosDetalhados.length === 0 ? (
+                        <p className="text-xs text-muted-foreground">
+                          {proximosEventos.isLoading ? 'Carregando…' : 'Nenhum evento futuro identificado.'}
+                        </p>
+                      ) : (
+                        <div className="space-y-3">
+                          {eventosDetalhados.slice(0, 3).map((e) => (
+                            <div
+                              key={`${e.titulo}-${e.dataFormatada}`}
+                              className="flex items-center gap-3 p-3 rounded-xl border border-border/30 bg-muted/20"
+                            >
+                              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                                <e.icon className="h-4 w-4 text-primary" />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-xs font-bold truncate">{e.titulo}</p>
+                                <p className="text-[10px] text-muted-foreground">
+                                  {e.dataFormatada}
+                                  {e.quandoLabel ? ` · ${e.quandoLabel}` : ''}
+                                </p>
+                              </div>
+                              <Badge variant={e.badge.tone} size="sm" className="shrink-0">
+                                {e.badge.label}
+                              </Badge>
                             </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold truncate">{e.titulo}</p>
-                              <p className="text-[10px] text-muted-foreground">
-                                {e.dataFormatada}
-                                {e.quandoLabel ? ` · ${e.quandoLabel}` : ''}
-                              </p>
-                            </div>
-                            <Badge variant={e.badge.tone} size="sm" className="shrink-0">
-                              {e.badge.label}
-                            </Badge>
-                          </div>
-                        ))}
-                        <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
-                          {eventosDetalhados.length > 3
-                            ? `Ver todos os ${eventosDetalhados.length} eventos`
-                            : 'Ver detalhes'}
-                        </Button>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
+                          ))}
+                          <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
+                            {eventosDetalhados.length > 3
+                              ? `Ver todos os ${eventosDetalhados.length} eventos`
+                              : 'Ver detalhes'}
+                          </Button>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
               </div>
             )}
           </TabsContent>
