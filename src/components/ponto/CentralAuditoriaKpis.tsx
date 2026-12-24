@@ -105,7 +105,7 @@ export function CentralAuditoriaKpis({ resumo, variacoes }: CentralAuditoriaKpis
               </p>
               <SeloVariacao variacao={variacoes[chave]} inverter={inverter} />
             </div>
-            <p className="text-numeric mt-1 text-[22px] leading-none font-semibold">{valor}</p>
+            <p className="text-data mt-1">{valor}</p>
           </div>
         </MotionCard>
       ))}

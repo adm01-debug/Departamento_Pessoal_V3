@@ -1017,7 +1017,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'text-\[(19|2[0-9])(\.5)?px\]' src --glob '!**/avaliacao/**' --glob '!**/**tests**/**' | rg -v ':\s*\*' = 0 (hoje 13). rg -n 'text-xl font-(display|bold|semibold)' src/components/turnos/TurnosKpiCards.tsx src/components/pcs/PcsEquidadeTab.tsx src/components/beneficios/BeneficiosDashboard.tsx src/components/relatorios/RelatoriosAnalyticsTab.tsx src/components/obrigacoes/DarfTab.tsx src/components/ponto/PontoStreakCard.tsx src/components/ponto/PontoGeoAnalytics.tsx src/components/auditoria/AtividadeUsuarioPanel.tsx src/pages/{DashboardExecutivo,Provisoes,ComunicacaoInterna,IndicadoresPessoal,Contabilidade,AdminIdempotencia}Page.tsx = 0 (hoje 19). rg -n 'text-3xl' src/components/ponto/PontoGeoAnalytics.tsx = 0 (hoje 1). Em 1366x768, os números dos cartões de /horas-extras, /banco-horas e /turnos medem 24px. Em 375, valor em R$ aparece inteiro. Em /ponto a 1366 e 375, o saldo de horas não encosta na borda e continua verde ou vermelho. Vitest de MetricCard, PontoDashboardCards e PontoGeoAnalytics passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E062 — Subir os itens do menu lateral de 13 para 14 px
 
