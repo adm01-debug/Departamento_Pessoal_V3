@@ -72,7 +72,10 @@ function PipelineStep({
       </div>
       <Badge
         variant="outline"
-        className={cn('text-badge shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
+        className={cn(
+          'text-[10px] shrink-0 rounded-full',
+          isDone ? 'bg-success/10 text-success border-success/30' : ''
+        )}
       >
         {st.label}
       </Badge>

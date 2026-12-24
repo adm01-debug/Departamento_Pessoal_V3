@@ -417,7 +417,7 @@ export default function FaltasPage() {
                 <TableRow className="bg-muted/30 hover:bg-muted/30">
                   <TableHead className="font-display font-semibold">Colaborador</TableHead>
                   <TableHead className="font-display font-semibold">Período</TableHead>
-                  <TableHead className="font-display font-semibold text-right">Dias</TableHead>
+                  <TableHead className="font-display font-semibold text-right tabular-nums">Dias</TableHead>
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
                   <TableHead className="font-display font-semibold">Status</TableHead>
                   <TableHead className="font-display font-semibold">CID</TableHead>
