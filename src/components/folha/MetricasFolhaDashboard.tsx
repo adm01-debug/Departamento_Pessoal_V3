@@ -157,7 +157,7 @@ function Kpi({ title, value, icon, hint }: { title: string; value: number; icon:
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-heading text-muted-foreground">{title}</CardTitle>
+        <p className="text-label text-muted-foreground">{title}</p>
         {icon}
       </CardHeader>
       <CardContent>

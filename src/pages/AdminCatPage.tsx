@@ -240,7 +240,7 @@ export default function AdminCatPage() {
   const kpi = (label: string, value: unknown, Icon: typeof AlertTriangle, tone: string) => (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-        <CardTitle className="text-heading text-muted-foreground">{label}</CardTitle>
+        <p className="text-label text-muted-foreground">{label}</p>
         <Icon className={`h-4 w-4 ${tone}`} />
       </CardHeader>
       <CardContent>
