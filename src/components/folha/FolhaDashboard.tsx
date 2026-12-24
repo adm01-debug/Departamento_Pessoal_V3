@@ -13,8 +13,8 @@ import {
   Cell,
   Legend,
 } from 'recharts';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { TrendingUp, Users, PieChart as PieIcon } from 'lucide-react';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
