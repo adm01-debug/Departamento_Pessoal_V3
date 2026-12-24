@@ -606,7 +606,7 @@ export default function DashboardExecutivoPage() {
                           <XAxis
                             dataKey="mes_ref"
                             tickFormatter={(v) => format(new Date(v), 'MMM/yy', { locale: ptBR })}
-                            fontSize={10}
+                            tick={EIXO_GRAFICO}
                           />
                           <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
                           <TooltipGrafico

@@ -282,7 +282,7 @@ export function PontoHorasSemanaCard({ registrosSemana = [], onVerRelatorio }: P
                     label={{
                       value: `Meta (${META_HORAS}h)`,
                       position: 'insideTopRight',
-                      fontSize: 9,
+                      fontSize: 12,
                       fill: 'hsl(var(--muted-foreground))',
                     }}
                   />

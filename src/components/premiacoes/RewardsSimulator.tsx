@@ -334,10 +334,10 @@ function TickCategoria({ x = 0, y = 0, payload }: { x?: number; y?: number; payl
   const [linha1, linha2] = String(payload?.value ?? '').split('|');
   return (
     <g transform={`translate(${x},${y})`}>
-      <text x={0} y={14} textAnchor="middle" fill="hsl(var(--foreground))" style={{ fontSize: 10.5, fontWeight: 600 }}>
+      <text x={0} y={14} textAnchor="middle" fill="hsl(var(--foreground))" style={{ fontSize: 12, fontWeight: 600 }}>
         {linha1}
       </text>
-      <text x={0} y={27} textAnchor="middle" fill="hsl(var(--muted-foreground))" style={{ fontSize: 9 }}>
+      <text x={0} y={27} textAnchor="middle" fill="hsl(var(--muted-foreground))" style={{ fontSize: 12 }}>
         {linha2}
       </text>
     </g>
@@ -1094,7 +1094,7 @@ export function RewardsSimulator() {
                               position="top"
                               offset={8}
                               formatter={(v: unknown) => formatarNaVisao(Number(v))}
-                              style={{ fontSize: 10.5, fontWeight: 600, fill: 'hsl(var(--foreground))' }}
+                              style={{ fontSize: 12, fontWeight: 600, fill: 'hsl(var(--foreground))' }}
                             />
                           </Bar>
                         </BarChart>
