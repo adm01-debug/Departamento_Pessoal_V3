@@ -175,7 +175,9 @@ export function WorkforceHealthScore({
           >
             {compositeScore}
           </motion.span>
+
           <span className="text-[10px] text-muted-foreground font-body uppercase tracking-wider">de 100</span>
+
         </div>
       </div>
 
@@ -190,7 +192,7 @@ export function WorkforceHealthScore({
                 sem a cor de status (verde/âmbar/vermelho). */}
             <span className={`text-h3 font-display font-medium truncate ${scoreInfo.color}`}>{scoreInfo.label}</span>
           </div>
-          <Badge variant="outline" className="shrink-0 text-[10px] font-medium border-primary/20 bg-primary/5">
+          <Badge variant="outline" className="shrink-0 text-badge font-medium border-primary/20 bg-primary/5">
             Saúde RH
           </Badge>
         </div>
@@ -206,6 +208,7 @@ export function WorkforceHealthScore({
         {/* Metric breakdown — coluna única no modo compacto: a grade de 2
             colunas dividia a largura já estreita da coluna de detalhes
             pela metade, cortando rótulos como "Absenteísmo" em "A...". */}
+
         <div className={cn('grid gap-2.5', isCompact ? 'grid-cols-1' : 'grid-cols-2')}>
           {metrics.map((m, i) => (
             <motion.button
@@ -232,6 +235,7 @@ export function WorkforceHealthScore({
             </motion.button>
           ))}
         </div>
+
       </div>
     </div>
   );
