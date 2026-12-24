@@ -326,7 +326,7 @@ export default function DashboardExecutivoPage() {
                       </div>
                       {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
                     </div>
-                    <p className="text-xl font-display font-bold">{formatValue(kpi.value, kpi.format)}</p>
+                    <p className="text-data">{formatValue(kpi.value, kpi.format)}</p>
                     <div className="flex items-center justify-between">
                       <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
                       {kpi.delta !== undefined && (

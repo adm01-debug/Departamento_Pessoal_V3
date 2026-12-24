@@ -146,7 +146,7 @@ export function AnalyticsFunil({
                     >
                       {ROTULO_CHEVRON[item.id] ?? item.label}
                     </span>
-                    <span className="mt-1 font-display text-[22px] font-semibold leading-none text-foreground">
+                    <span className="mt-1 text-data">
                       {item.total}
                     </span>
                     <span className="mt-1 text-[9px] leading-none text-muted-foreground">

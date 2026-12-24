@@ -230,7 +230,7 @@ export function CandidatosPainel({
                 <span className="block truncate text-[9px] font-semibold uppercase leading-tight tracking-[0.07em] text-muted-foreground">
                   {label}
                 </span>
-                <span className="block text-[19px] font-semibold leading-tight tabular-nums text-foreground">
+                <span className="block text-data">
                   {contagens[valor]}
                 </span>
               </span>

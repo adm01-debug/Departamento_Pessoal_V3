@@ -145,7 +145,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                     // de largura ÚTIL do painel (a container query mede a caixa de
                     // conteúdo, já sem o padding) sobe até 28px = 35px reais nos
                     // cards largos.
-                    'whitespace-nowrap text-center font-display text-[18px] font-semibold leading-none tabular-nums @[5rem]:text-[22px] @[6rem]:text-[25px] @[9rem]:text-[28px]',
+                    'whitespace-nowrap text-center text-heading leading-none tabular-nums @[6rem]:text-2xl @[6rem]:leading-none',
                     credor ? 'text-success' : VERMELHO_TEXTO
                   )}
                 >

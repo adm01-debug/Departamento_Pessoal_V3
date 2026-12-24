@@ -178,7 +178,7 @@ function StatCard({
           {loading ? (
             <Skeleton className="mt-1 h-6 w-20" />
           ) : (
-            <p className="text-xl font-semibold">{value}</p>
+            <p className="text-data">{value}</p>
           )}
         </div>
       </CardContent>

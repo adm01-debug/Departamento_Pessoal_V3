@@ -195,7 +195,7 @@ function Stat({ titulo, valor, destaque = false }: { titulo: string; valor: stri
     <Card className="border-border/30 rounded-2xl bg-card/50">
       <CardContent className="p-4">
         <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{titulo}</p>
-        <h3 className={`font-display text-xl font-bold ${destaque ? 'text-primary' : ''}`}>{valor}</h3>
+        <h3 className={`text-data ${destaque ? 'text-primary' : ''}`}>{valor}</h3>
       </CardContent>
     </Card>
   );

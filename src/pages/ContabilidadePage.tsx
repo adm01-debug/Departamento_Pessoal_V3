@@ -191,7 +191,7 @@ export default function ContabilidadePage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Contas Ativas</p>
-                  <p className="text-xl font-display font-bold">{planoContas.length}</p>
+                  <p className="text-data">{planoContas.length}</p>
                 </div>
               </CardContent>
             </Card>
@@ -202,7 +202,7 @@ export default function ContabilidadePage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Total Lançamentos</p>
-                  <p className="text-xl font-display font-bold">{lancamentos.length}</p>
+                  <p className="text-data">{lancamentos.length}</p>
                 </div>
               </CardContent>
             </Card>
@@ -213,7 +213,7 @@ export default function ContabilidadePage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Status SPED</p>
-                  <p className="text-xl font-display font-bold">Pronto para Envio</p>
+                  <p className="text-heading">Pronto para Envio</p>
                 </div>
               </CardContent>
             </Card>
