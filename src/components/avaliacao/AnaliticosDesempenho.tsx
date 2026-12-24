@@ -150,7 +150,7 @@ function CabecalhoCard({
 }) {
   return (
     <CardHeader className="flex flex-row items-center justify-between space-y-0 px-4 pb-1 pt-2">
-      <CardTitle className="flex items-center gap-2 text-sm font-display font-medium">
+      <CardTitle className="flex items-center gap-2 text-heading">
         <span className={cn('flex h-6 w-6 shrink-0 items-center justify-center', corIcone)}>{icone}</span>
         {titulo}
       </CardTitle>
