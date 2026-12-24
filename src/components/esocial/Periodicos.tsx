@@ -25,7 +25,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
             <User className="h-4 w-4 text-primary" />
             <div>
               <Label
-                className="text-[9px] uppercase text-muted-foreground font-bold"
+                className="text-overline text-muted-foreground"
                 htmlFor={`trabalhador-label-${uid}`}
               >
                 Trabalhador
@@ -41,7 +41,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
             <Calendar className="h-4 w-4 text-primary" />
             <div>
               <Label
-                className="text-[9px] uppercase text-muted-foreground font-bold"
+                className="text-overline text-muted-foreground"
                 htmlFor={`per-odo-apura-o-label-${uid}`}
               >
                 Período Apuração
@@ -59,7 +59,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
           <div className="bg-muted/50 px-4 py-2 border-b flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Hash className="h-3 w-3 text-muted-foreground" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <span className="text-overline text-muted-foreground">
                 Demonstrativo: {dm.ideDmDev}
               </span>
             </div>
@@ -70,8 +70,8 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
             <Table>
               <TableHeader className="bg-muted/20">
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-7 text-[9px] font-bold uppercase tracking-wider">Cód. Rubrica</TableHead>
-                  <TableHead className="h-7 text-[9px] font-bold uppercase tracking-wider text-right">
+                  <TableHead className="h-7 text-overline">Cód. Rubrica</TableHead>
+                  <TableHead className="h-7 text-overline text-right">
                     Valor Informado
                   </TableHead>
                 </TableRow>
@@ -79,8 +79,8 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
               <TableBody>
                 {dm.infoPerApur?.ideEstabLot?.[0]?.detVerbas?.map((v, vIdx) => (
                   <TableRow key={vIdx} className="hover:bg-muted/10 border-border/10">
-                    <TableCell className="py-2 text-[11px] font-mono font-bold text-primary">{v.codRubr}</TableCell>
-                    <TableCell className="py-2 text-[11px] text-right font-display font-bold">
+                    <TableCell className="py-2 text-body text-numeric font-mono font-bold text-primary">{v.codRubr}</TableCell>
+                    <TableCell className="py-2 text-body text-numeric text-right font-bold">
                       {formatCurrency(v.vrRubr ?? 0)}
                     </TableCell>
                   </TableRow>
@@ -117,14 +117,14 @@ export function S1210Pagamentos({ dados }: { dados: Record<string, unknown> }) {
                 </div>
                 <div>
                   <p className="text-sm font-bold font-display">Data de Pagamento: {p.dtPgto}</p>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">
+                  <p className="text-overline text-muted-foreground">
                     {p.tpPgto === '1' ? 'Ajuste Salarial' : 'Remuneração Mensal / Folha'}
                   </p>
                 </div>
               </div>
               <div className="flex flex-col items-end border-t sm:border-t-0 pt-2 sm:pt-0 border-dashed border-border/50">
                 <Label
-                  className="text-[9px] uppercase text-muted-foreground font-bold"
+                  className="text-overline text-muted-foreground"
                   htmlFor={`compet-ncia-tribut-ria-label-${uid}`}
                 >
                   Competência Tributária

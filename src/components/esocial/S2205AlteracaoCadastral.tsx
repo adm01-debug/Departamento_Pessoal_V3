@@ -27,7 +27,7 @@ export function S2205AlteracaoCadastral({ dados }: { dados: Record<string, unkno
             <User className="h-4 w-4 text-primary mt-1" />
             <div>
               <Label
-                className="text-[10px] uppercase text-muted-foreground font-bold tracking-wider"
+                className="text-overline text-muted-foreground"
                 htmlFor={`trabalhador-label-${uid}`}
               >
                 Trabalhador
@@ -35,7 +35,7 @@ export function S2205AlteracaoCadastral({ dados }: { dados: Record<string, unkno
               <p className="font-display font-bold text-sm" id={`trabalhador-label-${uid}`}>
                 {d.nmTrab || '-'}
               </p>
-              <p className="text-[10px] text-muted-foreground flex items-center gap-1 mt-1">
+              <p className="text-caption text-muted-foreground flex items-center gap-1 mt-1">
                 <Hash className="h-3 w-3" /> CPF: {pii.cpf(d.cpfTrab) || '-'}
               </p>
             </div>
@@ -47,7 +47,7 @@ export function S2205AlteracaoCadastral({ dados }: { dados: Record<string, unkno
             <Calendar className="h-4 w-4 text-primary mt-1" />
             <div>
               <Label
-                className="text-[10px] uppercase text-primary font-bold tracking-wider"
+                className="text-overline text-primary"
                 htmlFor={`data-da-altera-o-label-${uid}`}
               >
                 Data da Alteração
@@ -55,7 +55,7 @@ export function S2205AlteracaoCadastral({ dados }: { dados: Record<string, unkno
               <p className="font-display font-bold text-sm text-primary" id={`data-da-altera-o-label-${uid}`}>
                 {d.dtAlteracao || '-'}
               </p>
-              <p className="text-[10px] text-primary/70 italic">Início da vigência do novo cadastro</p>
+              <p className="text-caption text-primary/70 italic">Início da vigência do novo cadastro</p>
             </div>
           </CardContent>
         </Card>
@@ -66,7 +66,7 @@ export function S2205AlteracaoCadastral({ dados }: { dados: Record<string, unkno
           {d.alteracao?.dadosTrabalhador?.estadoCivil && (
             <div className="space-y-1">
               <Label
-                className="text-[10px] text-muted-foreground flex items-center gap-1"
+                className="text-caption text-muted-foreground flex items-center gap-1"
                 htmlFor={`estado-civil-${uid}`}
               >
                 <Heart className="h-3 w-3" /> Estado Civil
@@ -80,7 +80,7 @@ export function S2205AlteracaoCadastral({ dados }: { dados: Record<string, unkno
           {d.alteracao?.dadosTrabalhador?.grauInstr && (
             <div className="space-y-1">
               <Label
-                className="text-[10px] text-muted-foreground flex items-center gap-1"
+                className="text-caption text-muted-foreground flex items-center gap-1"
                 htmlFor={`escolaridade-${uid}`}
               >
                 <GraduationCap className="h-3 w-3" /> Escolaridade
@@ -94,7 +94,7 @@ export function S2205AlteracaoCadastral({ dados }: { dados: Record<string, unkno
           {d.alteracao?.dadosTrabalhador?.endereco?.brasil && (
             <div className="sm:col-span-2 space-y-1 border-t border-primary/10 pt-2">
               <Label
-                className="text-[10px] text-muted-foreground flex items-center gap-1"
+                className="text-caption text-muted-foreground flex items-center gap-1"
                 htmlFor={`novo-endere-o-${uid}`}
               >
                 <MapPin className="h-3 w-3" /> Novo Endereço
@@ -104,7 +104,7 @@ export function S2205AlteracaoCadastral({ dados }: { dados: Record<string, unkno
                 {d.alteracao.dadosTrabalhador.endereco.brasil.nrLograd} -
                 {d.alteracao.dadosTrabalhador.endereco.brasil.bairro}
               </p>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-caption text-muted-foreground">
                 {d.alteracao.dadosTrabalhador.endereco.brasil.nmCid} / {d.alteracao.dadosTrabalhador.endereco.brasil.uf}{' '}
                 - CEP: {d.alteracao.dadosTrabalhador.endereco.brasil.cep}
               </p>

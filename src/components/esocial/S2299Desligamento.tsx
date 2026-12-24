@@ -23,7 +23,7 @@ export function S2299Desligamento({ dados }: { dados: Record<string, unknown> })
             <User className="h-4 w-4 text-primary mt-1" />
             <div>
               <Label
-                className="text-[10px] uppercase text-muted-foreground font-bold tracking-wider"
+                className="text-overline text-muted-foreground"
                 htmlFor={`identifica-o-do-trabalhador-label-${uid}`}
               >
                 Identificação do Trabalhador
@@ -31,7 +31,7 @@ export function S2299Desligamento({ dados }: { dados: Record<string, unknown> })
               <p className="font-display font-bold text-sm" id={`identifica-o-do-trabalhador-label-${uid}`}>
                 CPF: {pii.cpf(d.cpfTrab)}
               </p>
-              <p className="text-[10px] text-muted-foreground italic">Matrícula: {d.matricula || '-'}</p>
+              <p className="text-caption text-muted-foreground italic">Matrícula: {d.matricula || '-'}</p>
             </div>
           </CardContent>
         </Card>
@@ -41,7 +41,7 @@ export function S2299Desligamento({ dados }: { dados: Record<string, unknown> })
             <LogOut className="h-4 w-4 text-destructive mt-1" />
             <div>
               <Label
-                className="text-[10px] uppercase text-destructive font-bold tracking-wider"
+                className="text-overline text-destructive"
                 htmlFor={`data-do-desligamento-label-${uid}`}
               >
                 Data do Desligamento
@@ -49,7 +49,7 @@ export function S2299Desligamento({ dados }: { dados: Record<string, unknown> })
               <p className="font-display font-bold text-sm text-destructive" id={`data-do-desligamento-label-${uid}`}>
                 {d.dtDeslig || '-'}
               </p>
-              <p className="text-[10px] text-destructive/70 italic">Encerramento do Vínculo</p>
+              <p className="text-caption text-destructive/70 italic">Encerramento do Vínculo</p>
             </div>
           </CardContent>
         </Card>
@@ -63,7 +63,7 @@ export function S2299Desligamento({ dados }: { dados: Record<string, unknown> })
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`motivo-do-desligamento-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`motivo-do-desligamento-label-${uid}`}>
               Motivo do Desligamento
             </Label>
             <p className="text-xs font-semibold" id={`motivo-do-desligamento-label-${uid}`}>
@@ -72,7 +72,7 @@ export function S2299Desligamento({ dados }: { dados: Record<string, unknown> })
           </div>
 
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`tipo-de-aviso-pr-vio-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`tipo-de-aviso-pr-vio-label-${uid}`}>
               Tipo de Aviso Prévio
             </Label>
             <p className="text-xs font-semibold" id={`tipo-de-aviso-pr-vio-label-${uid}`}>
@@ -81,7 +81,7 @@ export function S2299Desligamento({ dados }: { dados: Record<string, unknown> })
           </div>
 
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`verbas-rescis-rias-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`verbas-rescis-rias-label-${uid}`}>
               Verbas Rescisórias
             </Label>
             <div className="flex items-center gap-2" id={`verbas-rescis-rias-label-${uid}`}>

@@ -16,7 +16,7 @@ export function S2300TSVInicio({ dados }: { dados: Record<string, unknown> }) {
             <User className="h-4 w-4 text-primary mt-1" />
             <div>
               <Label
-                className="text-[10px] uppercase text-muted-foreground font-bold tracking-wider"
+                className="text-overline text-muted-foreground"
                 htmlFor={`identifica-o-do-trabalhador-label-${uid}`}
               >
                 Identificação do Trabalhador
@@ -24,7 +24,7 @@ export function S2300TSVInicio({ dados }: { dados: Record<string, unknown> }) {
               <p className="font-display font-bold text-sm" id={`identifica-o-do-trabalhador-label-${uid}`}>
                 {d.nmTrab || '-'}
               </p>
-              <p className="text-[10px] text-muted-foreground italic">CPF: {pii.cpf(d.cpfTrab) || '-'}</p>
+              <p className="text-caption text-muted-foreground italic">CPF: {pii.cpf(d.cpfTrab) || '-'}</p>
             </div>
           </CardContent>
         </Card>
@@ -34,7 +34,7 @@ export function S2300TSVInicio({ dados }: { dados: Record<string, unknown> }) {
             <Calendar className="h-4 w-4 text-primary mt-1" />
             <div>
               <Label
-                className="text-[10px] uppercase text-muted-foreground font-bold tracking-wider"
+                className="text-overline text-muted-foreground"
                 htmlFor={`data-de-in-cio-label-${uid}`}
               >
                 Data de Início
@@ -42,7 +42,7 @@ export function S2300TSVInicio({ dados }: { dados: Record<string, unknown> }) {
               <p className="font-display font-bold text-sm" id={`data-de-in-cio-label-${uid}`}>
                 {d.dtInicio || '-'}
               </p>
-              <p className="text-[10px] text-muted-foreground italic">Início da Prestação de Serviço</p>
+              <p className="text-caption text-muted-foreground italic">Início da Prestação de Serviço</p>
             </div>
           </CardContent>
         </Card>
@@ -58,7 +58,7 @@ export function S2300TSVInicio({ dados }: { dados: Record<string, unknown> }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`categoria-do-trabalhador-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`categoria-do-trabalhador-label-${uid}`}>
               Categoria do Trabalhador
             </Label>
             <div className="flex items-center gap-2" id={`categoria-do-trabalhador-label-${uid}`}>
@@ -68,7 +68,7 @@ export function S2300TSVInicio({ dados }: { dados: Record<string, unknown> }) {
           </div>
 
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`natureza-da-atividade-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`natureza-da-atividade-label-${uid}`}>
               Natureza da Atividade
             </Label>
             <p className="text-xs font-semibold" id={`natureza-da-atividade-label-${uid}`}>
