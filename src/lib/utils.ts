@@ -28,6 +28,9 @@ const twMerge = extendTailwindMerge<'texto-numerico'>({
     classGroups: {
       // text-numeric só define o estilo dos números; sem grupo próprio ele apagaria a cor vizinha.
       'texto-numerico': ['text-numeric'],
+      // Largura de janela nomeada: `max-w-modal-lg` precisa competir com
+      // `max-w-xl`/`max-w-[720px]` no mesmo grupo, sen?o o `cn()` mant?m os dois.
+      'max-w': [{ 'max-w': ['modal-sm', 'modal-md', 'modal-lg', 'modal-xl'] }],
     },
   },
 });

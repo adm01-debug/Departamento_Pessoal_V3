@@ -36,6 +36,17 @@
      registro o Tailwind v4 não gera `text-destructive-vivid` nem
      `bg-destructive-vivid/10` -- a classe saía no HTML sem pintar nada. */
   --color-destructive-vivid: hsl(var(--destructive-vivid));
+  /* LARGURAS NOMEADAS DE JANELA (fonte ?nica da geometria horizontal).
+     Cada janela declara a FAIXA (`<DialogContent size="md">`) em vez de repetir
+     um `max-w-[520px]` solto; a casca resolve a medida. Faixas: sm = janela
+     compacta (460 px, o padr?o), md = formul?rio simples (560 px), lg = duas
+     colunas / tabela curta (720 px), xl = tabela longa / detalhe denso
+     (960 px). A s?mua no `tailwind-merge` (`src/lib/utils.ts`) vem junto: sem
+     ela, `size="lg"` + `max-w-md` no mesmo `cn()` se anulariam em sil?ncio. */
+  --container-modal-sm: 28.75rem;
+  --container-modal-md: 35rem;
+  --container-modal-lg: 45rem;
+  --container-modal-xl: 60rem;
 }
 
 /* Marcador das barras que preenchem por CSS: o `prefers-reduced-motion`
