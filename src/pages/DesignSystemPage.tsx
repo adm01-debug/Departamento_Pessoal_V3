@@ -179,6 +179,7 @@ export default function DesignSystemPage() {
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
                 Texto — Plus Jakarta Sans (font-body / font-sans)
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
+                Body — Plus Jakarta Sans
               </p>
               <p className="text-base font-body">Body Regular — The quick brown fox jumps over the lazy dog.</p>
               <p className="text-base font-body font-medium">

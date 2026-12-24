@@ -80,6 +80,8 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
                 <Icon className="h-4 w-4 text-primary-foreground" />
               </div>
                 <p className="text-caption text-muted-foreground font-body">{label}</p>
+                <p className="text-lg font-bold font-display">{value}</p>
+                <p className="text-[10px] text-muted-foreground font-body">{label}</p>
               </div>
             </CardContent>
           </Card>

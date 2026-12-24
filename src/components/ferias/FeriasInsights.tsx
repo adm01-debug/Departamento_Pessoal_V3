@@ -185,6 +185,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                         size="sm"
                         className="px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
                         className="h-7 px-2 text-caption gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                        className="h-7 px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
                         onClick={() => {
                           handleLink('solicitacoes');
                           toast.info('Navegando para a lista de solicitações com trilha de auditoria completa.');
@@ -198,6 +199,10 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
+
+                <Button
+                  variant="ghost"
+                  size="sm"
                   className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
 
                 <Button

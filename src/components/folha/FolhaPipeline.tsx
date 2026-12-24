@@ -79,6 +79,10 @@ function PipelineStep({
         className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
         <span className="text-caption">{st.label}</span>
         className={cn('text-badge shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
+        className={cn(
+          'text-[10px] shrink-0 rounded-full',
+          isDone ? 'bg-success/10 text-success border-success/30' : ''
+        )}
       >
         {st.label}
       >

@@ -199,6 +199,7 @@ export default function CargosPage() {
             className="hover:bg-accent/20 transition-colors group border-b border-border last:border-0"
           >
             <TableCell className="pl-6">
+            <TableCell className=" pl-6">
               <div className="flex flex-col">
                 <span className="font-body font-bold text-sm text-foreground">{cargo.nome}</span>
                 {cargo.descricao && (

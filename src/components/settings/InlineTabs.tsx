@@ -534,6 +534,7 @@ export function AlertasKpiTab() {
                   {alertasConfig.map((a) => (
                     <TableRow key={a.id} className="hover:bg-accent/10 transition-colors group">
                       <TableCell className="font-body font-bold capitalize pl-6">
+                      <TableCell className="font-body font-bold capitalize pl-6 ">
                         {a.tipo?.replace(/_/g, ' ')}
                       </TableCell>
                       <TableCell>
@@ -700,6 +701,7 @@ export function IntegracoesTab() {
                   {integracoes.map((i) => (
                     <TableRow key={i.id} className="hover:bg-accent/10 transition-colors group">
                       <TableCell className="font-body font-bold pl-6">{i.nome}</TableCell>
+                      <TableCell className="font-body font-bold pl-6 ">{i.nome}</TableCell>
                       <TableCell className="text-xs text-muted-foreground font-mono">{i.tipo || '-'}</TableCell>
                       <TableCell className="text-center">
                         <Badge

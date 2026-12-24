@@ -138,6 +138,7 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                       Impacto {insight.impact}
                     </span>
                   </div>
+                  <p className="text-[10px] text-muted-foreground leading-relaxed">{insight.desc}</p>
                   <button
                     type="button"
                     onClick={() => onNavigate?.(insight.tab)}
