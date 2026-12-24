@@ -1488,7 +1488,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'font-bold text-lg|ShieldCheck' src/pages/ColaboradorDetalhesPage.tsx | wc -l` dá 0 (hoje 5). `rg -n 'text-sm whitespace-nowrap' src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx | wc -l` dá 0 (hoje 3). Em 1366x768: 5 campos numa linha, com matrícula e CPF, sem escudo verde. Com pendência, Próximos Eventos fica 24px abaixo de Pendências, na mesma coluna. Na aba Carreira nenhum valor sai do quadro. Em Financeiro e Benefícios os valores alinham à direita. Em 375 os campos ficam em 2 colunas.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E013, E042, E044, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E087 — Deixar as ações da folha visíveis e a linha com até 49px
 
