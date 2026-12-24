@@ -43,6 +43,7 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export default function SegurancaPage() {
   const qc = useQueryClient();
@@ -341,7 +342,11 @@ export default function SegurancaPage() {
                         <XAxis dataKey="dia" className="text-xs" />
                         <YAxis allowDecimals={false} className="text-xs" />
                         <RechartsTooltip />
-                        <Legend />
+                        <Legend
+                          wrapperStyle={LEGENDA_GRAFICO}
+                          iconSize={8}
+                          formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+                        />
                         <Bar
                           dataKey="sucesso"
                           name="Sucesso"

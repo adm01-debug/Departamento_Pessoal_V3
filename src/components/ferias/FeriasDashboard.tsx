@@ -6,6 +6,7 @@ import { User, Calendar, AlertCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { Ferias } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 interface FeriasDashboardProps {
   data: Ferias[];
@@ -64,14 +65,8 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.5} />
-              <XAxis
-                dataKey="name"
-                fontSize={11}
-                tickLine={false}
-                axisLine={false}
-                tick={{ fill: 'currentColor', opacity: 0.6 }}
-              />
-              <YAxis fontSize={11} tickLine={false} axisLine={false} tick={{ fill: 'currentColor', opacity: 0.6 }} />
+              <XAxis dataKey="name" tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
+              <YAxis tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <TooltipGrafico
                 contentStyle={{
                   borderRadius: '16px',
@@ -104,7 +99,13 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
               <TooltipGrafico
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
-              <Legend verticalAlign="bottom" height={36} />
+              <Legend
+                verticalAlign="bottom"
+                height={36}
+                wrapperStyle={LEGENDA_GRAFICO}
+                iconSize={8}
+                formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+              />
             </PieChart>
           </ResponsiveContainer>
         </CardContent>

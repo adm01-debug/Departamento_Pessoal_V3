@@ -48,6 +48,7 @@ import { Separator } from '@/components/ui/separator';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { TIPOS_AFASTAMENTO, rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export default function AfastamentosPage() {
   const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
@@ -429,16 +430,10 @@ export default function AfastamentosPage() {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                      <XAxis
-                        dataKey="name"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 9, fill: '#888' }}
-                        interval={1}
-                      />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={EIXO_GRAFICO} interval={1} />
                       <TooltipGrafico
                         contentStyle={{
-                          fontSize: '10px',
+                          fontSize: 12,
                           borderRadius: '8px',
                           border: 'none',
                           boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
