@@ -196,7 +196,7 @@ function rotuloQuantidade(qtd: number): string {
  * `Button`. Aprovar e Rejeitar não são tocados.
  */
 const CLASSE_BOTAO_DETALHES =
-  'h-[31px] gap-[5px] rounded-[8px] border-border/60 bg-muted/20 px-[6px] text-caption font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
+  'h-[31px] gap-[5px] rounded-[8px] border-border/60 bg-muted/20 px-[6px] text-control font-medium transition-colors duration-200 hover:border-primary/45 hover:bg-primary/10 hover:text-primary focus-visible:border-primary/45 focus-visible:bg-primary/10 focus-visible:text-primary';
 
 function CartaoPendente({
   solicitacao: s,
@@ -330,7 +330,7 @@ function CartaoPendente({
           variant="outline"
           disabled={decidindo !== null}
           onClick={() => decidir('aprovar', onAprovar)}
-          className="h-[31px] gap-[5px] rounded-[8px] border-success/40 bg-success/10 px-[6px] text-caption font-medium text-success hover:bg-success/15 hover:text-success"
+          className="h-[31px] gap-[5px] rounded-[8px] border-success/40 bg-success/10 px-[6px] text-control font-medium text-success hover:bg-success/15 hover:text-success"
         >
           {decidindo === 'aprovar' ? (
             <Spinner size="sm" className="h-[13px] w-[13px] text-success" />
@@ -346,7 +346,7 @@ function CartaoPendente({
           variant="outline"
           disabled={decidindo !== null}
           onClick={() => decidir('rejeitar', onRejeitar)}
-          className="h-[31px] gap-[5px] rounded-[8px] border-danger/45 bg-danger/10 px-[6px] text-caption font-medium text-danger hover:bg-danger/20 hover:text-danger-hover"
+          className="h-[31px] gap-[5px] rounded-[8px] border-danger/45 bg-danger/10 px-[6px] text-control font-medium text-danger hover:bg-danger/20 hover:text-danger-hover"
         >
           {decidindo === 'rejeitar' ? (
             <Spinner size="sm" className="h-[13px] w-[13px] text-danger" />
