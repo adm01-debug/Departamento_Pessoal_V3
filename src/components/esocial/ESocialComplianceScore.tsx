@@ -64,7 +64,7 @@ export function ESocialComplianceScore({
               <span className={`text-data ${hasScore ? getScoreColor(score) : 'text-muted-foreground'}`}>
                 {hasScore ? `${score}%` : '—'}
               </span>
-              <span className="text-[9px] text-muted-foreground font-bold uppercase">Integridade</span>
+              <span className="text-overline text-muted-foreground">Integridade</span>
             </div>
           </div>
 
@@ -86,10 +86,10 @@ export function ESocialComplianceScore({
               <AlertTriangle className="h-4 w-4 shrink-0 text-warning mt-0.5" />
             )}
             <div>
-              <p className={`text-[11px] font-bold ${getScoreColor(score)}`}>
+              <p className={`text-body text-numeric font-bold ${getScoreColor(score)}`}>
                 {!hasScore ? 'Sem eventos avaliados' : score >= 95 ? 'Eventos sem erro' : 'Riscos Detectados'}
               </p>
-              <p className="text-[10px] text-muted-foreground leading-tight">
+              <p className="text-caption text-muted-foreground leading-tight">
                 {!hasScore
                   ? 'Cadastre e valide eventos para calcular este indicador.'
                   : score >= 95
