@@ -80,7 +80,7 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
                         {format(new Date(log.created_at), 'dd/MM HH:mm', { locale: ptBR })}
                       </span>
                     </div>
-                    <p className="text-[11px] font-medium leading-snug">
+                    <p className="text-caption font-medium leading-snug">
                       {log.colaborador?.nome_completo || 'Sistema'}
                     </p>
                     {log.mensagem && (
