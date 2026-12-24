@@ -66,7 +66,7 @@ export const CONFIG_INTERACAO_CARD = {
 
 /**
  * Classes do CONTAINER do card. Entram em `cn(...)` junto do resto do desenho:
- * a borda de repouso (`border-border/XX`) continua sendo do call site — o que
+ * a borda de repouso (`border-border`) continua sendo do call site — o que
  * esta constante soma é a TRANSIÇÃO + a elevação (`.card-interacao`) e o
  * destino da borda no hover (`hover:border-primary/40`).
  *
