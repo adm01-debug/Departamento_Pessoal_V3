@@ -328,9 +328,9 @@ export default function DashboardExecutivoPage() {
                     </div>
                     <p className="text-xl font-display font-bold">{formatValue(kpi.value, kpi.format)}</p>
                     <div className="flex items-center justify-between">
-                      <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
+<p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
                       {kpi.delta !== undefined && (
-                        <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-[9px] px-1.5">
+<Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-badge px-1.5">
                           {kpi.delta >= 0 ? (
                             <ArrowUpRight className="h-3 w-3" />
                           ) : (
@@ -628,7 +628,7 @@ export default function DashboardExecutivoPage() {
                     </div>
                     <div className="mt-4 p-3 bg-info/5 rounded-xl border border-info/10 flex items-start gap-2">
                       <AlertTriangle className="h-4 w-4 text-info mt-0.5" />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+<p className="text-caption text-muted-foreground leading-tight">
                         A projeção considera a média das últimas folhas, provisões de férias/13º acumuladas e encargos
                         patronais (27,8%). Não considera admissões futuras não planejadas.
                       </p>
@@ -687,7 +687,7 @@ export default function DashboardExecutivoPage() {
                       </ResponsiveContainer>
                     </div>
                     {!strategic?.budgets?.length && (
-                      <p className="mt-2 text-[10px] text-muted-foreground">
+<p className="mt-2 text-caption text-muted-foreground">
                         Sem orçamento cadastrado para {new Date().getFullYear()}.
                       </p>
                     )}
@@ -700,11 +700,11 @@ export default function DashboardExecutivoPage() {
                       `0,15 s + índice × 0,1 s` (`ui/progressMotion.ts`). */}
                     <div className="mt-4 space-y-2">
                       {amplitudeLideranca.length === 0 ? (
-                        <p className="text-[10px] text-muted-foreground">Sem liderança cadastrada na estrutura.</p>
+<p className="text-caption text-muted-foreground">Sem liderança cadastrada na estrutura.</p>
                       ) : (
                         amplitudeLideranca.map((faixa, i) => (
                           <div key={faixa.nome} className="space-y-1">
-                            <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+<div className="flex items-center justify-between text-caption text-muted-foreground">
                               <span className="truncate">{faixa.nome}</span>
                               <span className="tabular-nums">
                                 {faixa.liderados} liderado{faixa.liderados === 1 ? '' : 's'}
@@ -730,15 +730,15 @@ export default function DashboardExecutivoPage() {
                       <div className="flex gap-4">
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-success" />
-                          <span className="text-[10px] text-muted-foreground">Em conformidade</span>
+<span className="text-caption text-muted-foreground">Em conformidade</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-destructive" />
-                          <span className="text-[10px] text-muted-foreground">Excesso orçamentário</span>
+<span className="text-caption text-muted-foreground">Excesso orçamentário</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-warning" />
-                          <span className="text-[10px] text-muted-foreground">Sem orçamento</span>
+<span className="text-caption text-muted-foreground">Sem orçamento</span>
                         </div>
                       </div>
                     </div>

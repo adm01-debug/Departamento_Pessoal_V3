@@ -93,7 +93,7 @@ export function ComplianceESocialCard({ dados, className }: ComplianceESocialCar
                 {aceitacao}%
               </span>
             </div>
-            <span className="mt-1 flex w-full items-center justify-center gap-1 text-center text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+<span className="mt-1 flex w-full items-center justify-center gap-1 text-center text-overline r text-muted-foreground">
               Aceitação
               <Button
                 type="button"
@@ -109,7 +109,7 @@ export function ComplianceESocialCard({ dados, className }: ComplianceESocialCar
 
           <ul className="flex-1 space-y-2">
             {linhas.map((linha) => (
-              <li key={linha.rotulo} className="flex items-center gap-2 text-[11px]">
+<li key={linha.rotulo} className="flex items-center gap-2 text-caption">
                 <span className={cn('h-2 w-2 shrink-0 rounded-full', linha.classe)} aria-hidden />
                 <span className="flex-1 text-muted-foreground">{linha.rotulo}</span>
                 <span className="font-bold tabular-nums">{linha.valor}</span>

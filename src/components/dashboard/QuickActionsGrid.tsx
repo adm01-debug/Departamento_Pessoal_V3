@@ -106,7 +106,7 @@ export function QuickActionsGrid() {
               </div>
               <div>
                 <p className="text-caption font-display font-semibold leading-tight">{a.label}</p>
-                <p className="text-[9px] text-muted-foreground/50 font-body mt-0.5 hidden sm:block">{a.desc}</p>
+<p className="text-caption text-muted-foreground/50 font-body mt-0.5 hidden sm:block">{a.desc}</p>
               </div>
             </motion.button>
           ))}

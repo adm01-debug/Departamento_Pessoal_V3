@@ -76,7 +76,7 @@ export function NotificationsDialog({
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-1">
                         <h4 className="font-bold text-sm">{n.titulo}</h4>
-                        <span className="text-[10px] text-muted-foreground">
+<span className="text-caption text-muted-foreground">
                           {format(new Date(n.created_at), 'dd/MM/yyyy HH:mm')}
                         </span>
                       </div>

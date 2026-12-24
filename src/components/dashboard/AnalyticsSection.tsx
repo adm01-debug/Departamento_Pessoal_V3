@@ -296,7 +296,7 @@ export function AnalyticsSection({
           </div>
           <div>
             <p className="text-sm font-bold font-display">Workflows</p>
-            <p className="text-[10px] text-muted-foreground">Otimização de processos</p>
+<p className="text-caption text-muted-foreground">Otimização de processos</p>
           </div>
         </MotionCard>
         <MotionCard
@@ -311,7 +311,7 @@ export function AnalyticsSection({
           </div>
           <div>
             <p className="text-sm font-bold font-display">BI e Metas</p>
-            <p className="text-[10px] text-muted-foreground">Indicadores estratégicos</p>
+<p className="text-caption text-muted-foreground">Indicadores estratégicos</p>
           </div>
         </MotionCard>
         <MotionCard
@@ -326,7 +326,7 @@ export function AnalyticsSection({
           </div>
           <div>
             <p className="text-sm font-bold font-display">Auditoria</p>
-            <p className="text-[10px] text-muted-foreground">Conformidade de dados</p>
+<p className="text-caption text-muted-foreground">Conformidade de dados</p>
           </div>
         </MotionCard>
         <MotionCard
@@ -341,7 +341,7 @@ export function AnalyticsSection({
           </div>
           <div>
             <p className="text-sm font-bold font-display">IA Insights</p>
-            <p className="text-[10px] text-muted-foreground">Análise preditiva</p>
+<p className="text-caption text-muted-foreground">Análise preditiva</p>
           </div>
         </MotionCard>
       </div>
@@ -418,7 +418,7 @@ export function AnalyticsSection({
                   variant="ghost"
                   size="sm"
                   onClick={markAllRead}
-                  className="text-[10px] h-7 px-2 text-primary hover:bg-primary/5"
+className="text-caption h-7 px-2 text-primary hover:bg-primary/5"
                 >
                   Lidas
                 </Button>
@@ -454,8 +454,8 @@ export function AnalyticsSection({
                       <Bell className="h-3 w-3" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[11px] font-bold truncate">{n.titulo}</p>
-                      <p className="text-[10px] text-muted-foreground line-clamp-1">{n.mensagem}</p>
+<p className="text-caption truncate">{n.titulo}</p>
+<p className="text-caption text-muted-foreground line-clamp-1">{n.mensagem}</p>
                     </div>
                     {!n.lida && (
                       <button onClick={() => markNotifRead(n.id)} className="p-1 hover:bg-muted rounded-full">
@@ -637,7 +637,7 @@ export function AnalyticsSection({
                     }
                   />
                 </p>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">
+<p className="text-overline text-muted-foreground st ">
                   Projeção Acumulada
                 </p>
               </div>

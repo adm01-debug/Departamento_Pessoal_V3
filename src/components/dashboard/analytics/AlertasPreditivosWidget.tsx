@@ -39,10 +39,10 @@ function Linha({ alerta, origem }: { alerta: AlertaPreditivo; origem: 'turnover'
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="font-medium text-sm truncate">{alerta.nome}</span>
-          <Badge variant="outline" className={cn('text-[11px] px-1.5 py-0', ESTILO_NIVEL[alerta.nivel])}>
+<Badge variant="outline" className={cn('text-badge px-1.5 py-0', ESTILO_NIVEL[alerta.nivel])}>
             {ROTULO_NIVEL[alerta.nivel]}
           </Badge>
-          <span className="text-[11px] text-muted-foreground">
+<span className="text-caption text-muted-foreground">
             {origem === 'turnover' ? 'risco de saída' : 'risco de absenteísmo'}
           </span>
         </div>

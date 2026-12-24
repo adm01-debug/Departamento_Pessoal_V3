@@ -191,7 +191,7 @@ export function WorkforceHealthScore({
             {compositeScore}
           </motion.span>
           {!bare && (
-            <span className="text-[10px] text-muted-foreground font-body uppercase tracking-wider">de 100</span>
+<span className="text-overline text-muted-foreground font-body r">de 100</span>
           )}
         </div>
       </div>
@@ -211,7 +211,7 @@ export function WorkforceHealthScore({
               {scoreInfo.label}
             </span>
           </div>
-          <Badge variant="outline" className="shrink-0 text-[10px] font-medium border-primary/20 bg-primary/5">
+<Badge variant="outline" className="shrink-0 text-badge font-medium border-primary/20 bg-primary/5">
             Saúde RH
           </Badge>
         </div>
@@ -244,7 +244,7 @@ export function WorkforceHealthScore({
                 onClick={() => navigate(m.route)}
                 className="flex items-center gap-2 p-2.5 rounded-lg hover:bg-accent/50 transition-colors text-left group"
               >
-                <span className={cn('text-[10px] font-medium px-1.5 py-0.5 rounded', statusColors[m.status])}>
+<span className={cn('text-caption font-medium px-1.5 py-0.5 rounded', statusColors[m.status])}>
                   {m.label === 'Cadastros'
                     ? `${m.value.toFixed(0)}%`
                     : m.label === 'Férias'

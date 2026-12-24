@@ -267,7 +267,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
         </div>
 
         <div className="pt-4 border-t border-border/20">
-          <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold mb-3">
+<p className="text-overline text-muted-foreground st mb-3">
             Manutenção do Sistema
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -276,7 +276,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               size="sm"
               disabled={!!runningAction || !empresaId}
               onClick={handleAlertas}
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-[10px] font-body"
+className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
             >
               {runningAction === 'alertas' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -292,7 +292,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               onClick={() =>
                 handleAction('cache', () => edgeFunctionsService.cache({ action: 'invalidate' }), 'Cache limpo!')
               }
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-[10px] font-body"
+className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
             >
               {runningAction === 'cache' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -306,7 +306,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               size="sm"
               disabled={!!runningAction}
               onClick={() => handleAction('limpeza', edgeFunctionsService.limpezaDados, 'Limpeza concluída!')}
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-[10px] font-body"
+className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
             >
               {runningAction === 'limpeza' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -320,7 +320,7 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
               size="sm"
               disabled={!!runningAction}
               onClick={() => handleAction('health', edgeFunctionsService.healthcheck, 'Sistema saudável!')}
-              className="rounded-xl h-auto py-2 flex-col gap-1 text-[10px] font-body"
+className="rounded-xl h-auto py-2 flex-col gap-1 text-caption font-body"
             >
               {runningAction === 'health' ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

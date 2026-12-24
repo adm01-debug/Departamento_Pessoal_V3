@@ -227,7 +227,7 @@ export function AlertasRHWidget() {
           <span className="flex-1 truncate text-body font-body text-xs font-medium">
             {a.titulo || a.mensagem || 'Alerta de sistema'}
           </span>
-          <Badge variant="outline" className="text-[9px] uppercase font-bold tracking-tight opacity-70">
+<Badge variant="outline" className="text-overline tracking-tight opacity-70">
             {a.tipo || 'Normal'}
           </Badge>
         </motion.div>
@@ -272,7 +272,7 @@ export function CadastroIncompletoWidget() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="truncate text-xs font-semibold font-display">{c.nome_completo || 'Colaborador'}</p>
-            <p className="text-[10px] text-muted-foreground truncate">
+<p className="text-caption text-muted-foreground truncate">
               {Array.isArray(c.campos_faltantes) ? c.campos_faltantes.join(', ') : 'Dados pendentes'}
             </p>
           </div>
@@ -293,13 +293,13 @@ export function ESocialMonitorWidget() {
           <ShieldCheck className="h-4 w-4 text-success" />
           <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Compliance eSocial</span>
         </div>
-        <Badge variant="outline" className="text-[10px] bg-success/5 text-success border-success/20">
+<Badge variant="outline" className="text-badge bg-success/5 text-success border-success/20">
           98% Aceitação
         </Badge>
       </div>
 
       <div className="p-3 rounded-xl bg-muted/20 border border-border/30 space-y-2">
-        <div className="flex justify-between text-[11px]">
+<div className="flex justify-between text-caption">
           <span>Eventos S-1200</span>
           <span className="font-bold">148/150</span>
         </div>
@@ -309,11 +309,11 @@ export function ESocialMonitorWidget() {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <div className="p-2 rounded-lg border border-border/10 bg-background/50 text-[10px]">
+<div className="p-2 rounded-lg border border-border/10 bg-background/50 text-caption">
           <p className="text-muted-foreground">Certificado</p>
           <p className="font-bold text-success">Válido (224d)</p>
         </div>
-        <div className="p-2 rounded-lg border border-border/10 bg-background/50 text-[10px]">
+<div className="p-2 rounded-lg border border-border/10 bg-background/50 text-caption">
           <p className="text-muted-foreground">Último Envio</p>
           <p className="font-bold">Hoje, 14:30</p>
         </div>
@@ -322,7 +322,7 @@ export function ESocialMonitorWidget() {
       <Button
         variant="outline"
         size="sm"
-        className="w-full rounded-xl text-[10px] h-8 gap-1.5"
+className="w-full rounded-xl text-caption h-8 gap-1.5"
         onClick={() => navigate('/esocial')}
       >
         <ExternalLink className="h-3 w-3" />
