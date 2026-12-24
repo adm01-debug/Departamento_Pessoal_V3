@@ -69,7 +69,9 @@ export function NotificationCenter() {
 
 
 
+
               className="text-xs  gap-1 text-muted-foreground hover:text-foreground"
+
 
 
 
@@ -148,7 +150,9 @@ export function NotificationCenter() {
 
 
 
+
                         className="w-6 opacity-0 group-hover:opacity-100 transition-opacity shrink-0 hover:bg-destructive/10 hover:text-destructive"
+
 
 
 

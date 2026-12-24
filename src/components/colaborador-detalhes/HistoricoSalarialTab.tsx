@@ -62,7 +62,7 @@ export function HistoricoSalarialTab({ colaboradorId }: { colaboradorId: string 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Histórico Salarial</CardTitle>
+        <CardTitle className="text-heading">Histórico Salarial</CardTitle>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button size="sm">

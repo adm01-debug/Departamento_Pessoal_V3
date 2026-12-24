@@ -77,7 +77,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
 
 
 
+
         justification: `Nenhum período aquisitivo vencido e ${stats.pendentes} solicitação(ões) pendente(s). O passivo trabalhista não é consultado aqui.`,
+
 
 
 
@@ -106,7 +108,7 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
   return (
     <Card className="border-primary/20 shadow-lg shadow-primary/5 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-primary/5">
       <CardHeader className="border-b border-primary/10 bg-primary/5 py-4">
-        <CardTitle className="text-xs font-display font-bold flex items-center justify-between text-primary uppercase tracking-widest">
+        <CardTitle className="text-heading font-display flex items-center justify-between text-primary uppercase tracking-widest">
           <div className="flex items-center gap-2">
             <BrainCircuit className="h-4 w-4" /> Resumo automático
           </div>
@@ -151,7 +153,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
 
 
 
+
                     Como chegamos aqui
+
 
 
 
@@ -176,10 +180,12 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
 
 
 
+
                         ? 'Solicitações Pendentes'
                         : insight.type === 'success'
                           ? 'Vencimentos e Pendências'
                           : 'Adesão ao Abono'}
+
 
 
 
@@ -201,7 +207,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
 
 
 
+
                         className="px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+
 
 
 
@@ -224,6 +232,8 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 <Button
                   variant="ghost"
                   size="sm"
+
+
 
 
 

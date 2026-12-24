@@ -188,7 +188,7 @@ export default function VinculosPromoPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Relacionamentos Ativos</CardTitle>
+              <CardTitle className="text-heading">Relacionamentos Ativos</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               <Table>

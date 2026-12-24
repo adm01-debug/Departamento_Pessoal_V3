@@ -153,7 +153,7 @@ export function TrilhaAcessoPiiTab() {
       ) : (suspeitos.data ?? []).length > 0 ? (
         <Card className="rounded-2xl border-2 border-dashed border-[hsl(var(--destructive-vivid)/0.4)]">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 font-display text-sm">
+            <CardTitle className="text-heading flex items-center gap-2 font-display">
               <AlertTriangle className="h-4 w-4 text-[hsl(var(--destructive-vivid))]" />
               Volume fora do padrão nas últimas 24 h
             </CardTitle>
@@ -180,7 +180,7 @@ export function TrilhaAcessoPiiTab() {
       ) : alertasHistoricos.length > 0 ? (
         <Card className="rounded-2xl border border-[hsl(var(--warning)/0.4)]">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 font-display text-sm">
+            <CardTitle className="text-heading flex items-center gap-2 font-display">
               <AlertTriangle className="h-4 w-4 text-[hsl(var(--warning))]" />
               Alertas já registrados nos últimos {DIAS_ALERTAS_PII} dias ({alertasHistoricos.length})
             </CardTitle>

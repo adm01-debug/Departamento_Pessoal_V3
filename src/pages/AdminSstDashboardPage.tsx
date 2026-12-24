@@ -66,7 +66,9 @@ export default function AdminSstDashboardPage() {
 
 
 
+
         <h1 className="text-data tracking-tight">Dashboard SST</h1>
+
 
 
 
@@ -77,6 +79,7 @@ export default function AdminSstDashboardPage() {
 
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
         <CardHeader className="pb-3">
+
           <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
             <Gauge className="h-4 w-4" />
             Conformidade ASO
@@ -88,6 +91,7 @@ export default function AdminSstDashboardPage() {
 
 
             <span className="text-data">{conformidade}%</span>
+
 
 
 
@@ -180,6 +184,7 @@ function KpiCard({ title, value, icon: Icon, tone = 'default', suffix }: KpiCard
   return (
     <Card>
       <CardHeader className="pb-2">
+
         <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
           <Icon className={`h-4 w-4 ${toneClass}`} />
           {title}
@@ -190,6 +195,7 @@ function KpiCard({ title, value, icon: Icon, tone = 'default', suffix }: KpiCard
 
 
         <div className={`text-data ${toneClass}`}>
+
 
 
 

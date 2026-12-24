@@ -82,7 +82,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="border rounded-2xl overflow-hidden shadow-xs">
           <CardHeader className="bg-muted/30 pb-2">
-            <CardTitle className="text-sm font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-primary" /> Adesão por Tipo de Benefício
             </CardTitle>
           </CardHeader>
@@ -117,7 +117,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
 
         <Card className="border rounded-2xl overflow-hidden shadow-xs">
           <CardHeader className="bg-muted/30 pb-2">
-            <CardTitle className="text-sm font-display flex items-center gap-2">
+            <CardTitle className="text-heading font-display flex items-center gap-2">
               <Wallet className="h-4 w-4 text-info" /> Custo Mensal por Benefício (Top 5)
             </CardTitle>
           </CardHeader>

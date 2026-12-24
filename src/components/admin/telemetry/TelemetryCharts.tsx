@@ -133,7 +133,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="md:col-span-2">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center gap-2">
+            <CardTitle className="text-heading flex items-center gap-2">
               <BarChart3 className="h-4 w-4" />
               Alertas ao Longo do Tempo
             </CardTitle>
@@ -163,7 +163,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center gap-2">
+            <CardTitle className="text-heading flex items-center gap-2">
               <PieChartIcon className="h-4 w-4" />
               Distribuição
             </CardTitle>
@@ -196,7 +196,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center gap-2">
+            <CardTitle className="text-heading flex items-center gap-2">
               <TrendingUp className="h-4 w-4" />
               Duração Média / Máxima
             </CardTitle>
@@ -245,7 +245,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center gap-2">
+            <CardTitle className="text-heading flex items-center gap-2">
               <Layers className="h-4 w-4" />
               Alertas por Tabela
             </CardTitle>

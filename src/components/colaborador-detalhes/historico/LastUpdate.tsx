@@ -26,7 +26,8 @@ export function LastUpdate({ latestEvent }: LastUpdateProps) {
       <Card className="rounded-xl">
         <CardHeader className="pt-4 pb-1.5">
 
-          <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
+          <CardTitle className="text-heading flex items-center gap-2.5">
+
             <Clock className="h-5 w-5 text-primary" /> Última atualização
           </CardTitle>
         </CardHeader>
@@ -45,7 +46,8 @@ export function LastUpdate({ latestEvent }: LastUpdateProps) {
     <Card className="rounded-xl">
       <CardHeader className="pt-4 pb-1.5">
 
-        <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
+        <CardTitle className="text-heading flex items-center gap-2.5">
+
           <Clock className="h-5 w-5 text-primary" /> Última atualização
         </CardTitle>
       </CardHeader>

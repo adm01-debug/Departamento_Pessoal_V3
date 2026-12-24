@@ -68,8 +68,10 @@ function CardLateral({
       variants={entradaConteudoGlobal}
       className={cn('overflow-hidden rounded-2xl border border-border', className)}
     >
-      <CardHeader className="flex flex-row items-center gap-1.5 space-y-0 p-4 pb-2">
-        <CardTitle className="min-w-0 flex-1 truncate text-[10px] font-semibold">{titulo}</CardTitle>
+
+      <CardHeader className="flex flex-row items-center gap-1.5 space-y-0 p-3 pb-2">
+        <CardTitle className="text-heading min-w-0 flex-1 truncate">{titulo}</CardTitle>
+
         {badge}
         {acao}
       </CardHeader>
@@ -183,8 +185,10 @@ function CardResumo({
       onAnimationComplete={aoConcluirEntrada}
       className="overflow-hidden rounded-2xl border border-border"
     >
-      <CardHeader className="flex flex-row items-center gap-2 space-y-0 p-4 pb-2">
-        <CardTitle className="min-w-0 flex-1 truncate text-[10px] font-semibold">{titulo}</CardTitle>
+
+      <CardHeader className="flex flex-row items-center gap-2 space-y-0 p-3 pb-2">
+        <CardTitle className="text-heading min-w-0 flex-1 truncate">{titulo}</CardTitle>
+
       </CardHeader>
       <CardContent className="p-2 pt-0">
         {semDados ? (

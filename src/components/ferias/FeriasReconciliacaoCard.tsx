@@ -57,7 +57,9 @@ export function FeriasReconciliacaoCard() {
 
 
 
+
                       {dataLocal(row.competencia).toLocaleDateString('pt-BR', { month: '2-digit', year: 'numeric' })}
+
 
 
 

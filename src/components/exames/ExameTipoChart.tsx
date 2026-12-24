@@ -39,7 +39,7 @@ export function ExameTipoChart({ data }: ExameTipoChartProps) {
   return (
     <Card className="border shadow-elevated rounded-2xl">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-display">Exames por Tipo</CardTitle>
+        <CardTitle className="text-heading font-display">Exames por Tipo</CardTitle>
       </CardHeader>
       <CardContent>
         <TooltipProvider>

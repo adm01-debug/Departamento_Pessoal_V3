@@ -355,7 +355,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
                 <TrendingUp className="h-4 w-4 text-primary-foreground" />
               </div>
@@ -406,8 +406,10 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-warning/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
-              <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning/70">
+
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
+              <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning-glow">
+
                 <Bell className="h-4 w-4 text-white" />
               </div>
               Notificações
@@ -482,7 +484,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-info/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-info to-info/70">
                 <ShieldCheck className="h-4 w-4 text-white" />
               </div>
@@ -521,7 +523,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-destructive to-destructive/70">
                 <AlertCircle className="h-4 w-4 text-white" />
               </div>
@@ -549,7 +551,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-warning/20 transition-all"
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning/70">
                 <Database className="h-4 w-4 text-white" />
               </div>
@@ -585,7 +587,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary/70">
                 <Brain className="h-4 w-4 text-white" />
               </div>
@@ -609,7 +611,7 @@ export function AnalyticsSection({
           onClick={() => navigate('/passivo-trabalhista')}
         >
           <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-destructive to-destructive/70">
                 <Scale className="h-4 w-4 text-white" />
               </div>
@@ -653,7 +655,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary-glow to-primary">
                 <Activity className="h-4 w-4 text-primary-foreground" />
               </div>
@@ -705,7 +707,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
                 <PieChart className="h-4 w-4 text-primary-foreground" />
               </div>
@@ -745,7 +747,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary/80 to-primary">
                 <TrendingUp className="h-4 w-4 text-primary-foreground" />
               </div>
@@ -784,7 +786,7 @@ export function AnalyticsSection({
           className="border border-border shadow-elevated rounded-2xl overflow-hidden"
         >
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+            <CardTitle className="text-heading flex items-center gap-2.5 font-display">
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary/60 to-primary/90">
                 <AlertCircle className="h-4 w-4 text-primary-foreground" />
               </div>

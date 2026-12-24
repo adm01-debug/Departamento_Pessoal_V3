@@ -27,7 +27,9 @@ const statusStyles: Record<string, { label: string }> = {
 
 
 
+
 function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; status: string; index: number }) {
+
 
 
 
@@ -52,9 +54,11 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
 
 
 
+
             'relative p-3 xl:p-2 rounded-2xl border-2 transition-all',
 
             isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border',
+
 
 
 
@@ -81,8 +85,10 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
 
 
 
+
       <div className="min-w-0 flex-1 xl:w-full xl:flex-none">
         <p className={`text-label font-display font-semibold ${isDone ? 'text-success' : 'text-foreground'}`}>
+
 
 
 
@@ -99,9 +105,11 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
 
 
 
+
         className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
       >
         <span className="text-caption">{st.label}</span>
+
 
 
 
@@ -121,7 +129,7 @@ export function FolhaPipeline({ status, competencia }: FolhaPipelineProps) {
   return (
     <Card className="border rounded-2xl overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+        <CardTitle className="text-heading flex items-center gap-2.5 font-display">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
             <ArrowRight className="h-4 w-4 text-primary-foreground" />
           </div>

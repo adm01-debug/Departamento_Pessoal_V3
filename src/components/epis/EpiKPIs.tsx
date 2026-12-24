@@ -94,6 +94,8 @@ export function EpiKPIs({ stats }: EpiKPIsProps) {
                     className={`border ${kpi.borderColor} ${kpi.bgColor} shadow-xs rounded-2xl cursor-default hover:shadow-md transition-shadow`}
                   >
 
+
+
                     <CardContent className="pt-4 pb-3 px-4">
 
                       <div className="flex items-center justify-between mb-2">

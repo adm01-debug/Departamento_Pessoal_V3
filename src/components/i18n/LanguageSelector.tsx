@@ -42,6 +42,8 @@ export function LanguageSelector() {
 
 
 
+
+
           <span className="hidden sm:inline">
             {currentConfig.flag} {currentConfig.label.split(' ')[0]}
           </span>

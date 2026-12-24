@@ -162,7 +162,7 @@ export default function FolhaCompliancePage() {
         <CardHeader className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-primary" />
-            <CardTitle className="text-base">Eventos auditados</CardTitle>
+            <CardTitle className="text-heading">Eventos auditados</CardTitle>
             <Badge variant="outline" className="ml-2">
               {filtered.length}
             </Badge>

@@ -12,7 +12,9 @@ export default function NotFoundPage() {
         <AlertTriangle className="h-16 w-16 text-muted-foreground mb-4" />
 
 
+
         <h1 className="text-6xl font-bold text-muted-foreground/30">404</h1>
+
 
 
         <h2 className="text-2xl font-bold mt-4">Página não encontrada</h2>

@@ -28,7 +28,9 @@ const kpis = [
 
 
 
+
     borderColor: 'border-border',
+
 
 
 
@@ -99,6 +101,8 @@ export function MedidasKPIs({ stats }: MedidasKPIsProps) {
                   <Card
                     className={`border ${kpi.borderColor} ${kpi.bgColor} shadow-xs rounded-2xl cursor-default hover:shadow-md transition-shadow`}
                   >
+
+
 
                     <CardContent className="pt-4 pb-3 px-4">
 

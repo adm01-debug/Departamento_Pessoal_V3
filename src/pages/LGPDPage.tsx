@@ -626,7 +626,7 @@ export default function LGPDPage() {
             <div className="space-y-4">
               <Card className="rounded-2xl">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <Eye className="h-4 w-4 text-primary" />
                     Score de Conformidade LGPD
                   </CardTitle>
@@ -707,7 +707,7 @@ export default function LGPDPage() {
               </Card>
               <Card className="rounded-2xl">
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <Download className="h-4 w-4 text-primary" />
                     Exportação auditada de dados
                   </CardTitle>

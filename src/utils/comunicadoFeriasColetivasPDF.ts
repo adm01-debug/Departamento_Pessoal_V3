@@ -58,7 +58,9 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
 
 
 
+
 const fmtDate = (d: string | Date) => format(dataLocal(d), 'dd/MM/yyyy', { locale: ptBR });
+
 
 
 

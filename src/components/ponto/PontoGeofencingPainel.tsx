@@ -287,7 +287,7 @@ export function PontoGeofencingPainel({ empresaId }: PontoGeofencingPainelProps)
         <Card className="flex min-w-0 flex-col overflow-hidden rounded-2xl border shadow-xs">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2 space-y-0 border-b border-border bg-muted/30 px-4 py-2.5">
             <div className="min-w-0 flex-1 basis-[230px]">
-              <CardTitle className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-display">
+              <CardTitle className="text-heading flex min-w-0 flex-wrap items-center gap-2 font-display">
                 <MapIcon className="h-4 w-4 shrink-0 text-primary" />
                 <span className="min-w-0">Distribuição Geográfica de Batidas</span>
                 {demonstracao && (
