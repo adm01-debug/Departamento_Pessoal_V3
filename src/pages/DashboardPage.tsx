@@ -526,7 +526,10 @@ export default function DashboardPage() {
       <DashboardHeader greeting={greeting} isLoading={loadingStats} onRefresh={() => refetchStats()} />
 
       {/* 2. KPIs Primários — métricas críticas no topo */}
-      <div {...propsGrupoEntradaDashboard('kpi')} className="grid shrink-0 gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div
+        {...propsGrupoEntradaDashboard('kpi')}
+        className="grid shrink-0 gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {loadingStats ? (
           Array(4)
             .fill(0)
@@ -578,8 +581,8 @@ export default function DashboardPage() {
 
       {/* 3. Painel de Comando + Saúde Organizacional */}
       {!isEmptySystem && (
-        <div className="grid gap-4 grid-cols-1 lg:grid-cols-5">
-          <div className="lg:col-span-3">
+        <div className="grid gap-4 grid-cols-1">
+          <div>
             <MorningBriefing empresaId={empresaAtualId || undefined} />
           </div>
         </div>
@@ -596,12 +599,6 @@ export default function DashboardPage() {
       {!isEmptySystem && (
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
           <SaudeResumoCard
-            turnover={stats?.turnover || 0}
-            absenteismo={stats?.absenteismo || 0}
-            cadastrosCompletos={stats?.colaboradoresAtivos || 0}
-            totalColaboradores={stats?.colaboradoresAtivos || 0}
-            feriasPendentes={stats?.feriasPendentes || 0}
-            passivoTotal={stats?.passivoTotal || 0}
             briefing={briefing}
             pendencias={pendencias}
             isLoading={loadingBriefing || loadingPendencias}
