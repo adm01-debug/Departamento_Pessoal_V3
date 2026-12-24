@@ -55,7 +55,6 @@ export function DashboardHeader({ greeting, isLoading, onRefresh }: DashboardHea
           </Button>
         </div>
       </div>
-
     </motion.div>
   );
 }

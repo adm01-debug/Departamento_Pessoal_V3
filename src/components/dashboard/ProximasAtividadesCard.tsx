@@ -81,13 +81,7 @@ export function ProximasAtividadesCard({
           // sem esse hover): dá respiro entre o ícone/texto e o contorno do
           // hover, e junto do `p-4` do `CardContent` abaixo evita que o glow
           // fique cortado pela borda do card/scroll.
-          <li
-            key={i}
-            className={cn(
-              'flex items-center gap-2.5 rounded-lg',
-              !bare && 'px-2 py-2'
-            )}
-          >
+          <li key={i} className={cn('flex items-center gap-2.5 rounded-lg', !bare && 'px-2 py-2')}>
             <div
               className={cn(
                 'grid shrink-0 place-items-center rounded-full',

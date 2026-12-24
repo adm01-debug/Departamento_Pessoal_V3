@@ -99,24 +99,20 @@ import { SaudeResumoCard, AlertasProximasCard } from '../dashboard/SaudeResumoCa
 
 describe('SaudeResumoCard', () => {
   const props = {
-    turnover: 3,
-    absenteismo: 1.5,
-    cadastrosCompletos: 40,
-    totalColaboradores: 42,
-    feriasPendentes: 2,
     briefing: undefined,
     pendencias: undefined,
   };
 
-  it('mantém os dois widgets juntos: Saúde RH e Resumo Operacional', () => {
+  // E084: a nota de saúde organizacional passou a aparecer UMA única vez, no
+  // card próprio de `WorkforceHealthScore` — o medidor repetido saiu daqui.
+  it('mantém o Resumo Operacional embutido e não repete a nota de saúde', () => {
     render(<SaudeResumoCard {...props} />);
-    expect(screen.getByTestId('saude-rh')).toBeInTheDocument();
+    expect(screen.queryByTestId('saude-rh')).not.toBeInTheDocument();
     expect(screen.getByTestId('resumo-operacional')).toBeInTheDocument();
   });
 
-  it('embute os widgets no modo bare, sem o card próprio de cada um', () => {
+  it('embute o widget no modo bare, sem o card próprio dele', () => {
     render(<SaudeResumoCard {...props} />);
-    expect(screen.getByTestId('saude-rh')).toHaveAttribute('data-bare', 'true');
     expect(screen.getByTestId('resumo-operacional')).toHaveAttribute('data-bare', 'true');
   });
 });
