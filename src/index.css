@@ -220,6 +220,19 @@
     --level: 199 89% 48%;
     --level-foreground: 0 0% 100%;
 
+    /* E043 — cores de TEXTO (text-*), legíveis sobre o fundo do cartão.
+       As cores de marca são vibrantes demais para texto: o limão rende 1,25:1
+       no fundo branco e o vermelho do tema escuro 1,99:1. Fundo e borda
+       continuam usando a cor vibrante; só o texto troca de token. */
+    --primary-text: 68 100% 22%;
+    --success-text: 142 71% 27%;
+    --warning-text: 38 92% 29%;
+    --info-text: 199 89% 33%;
+    --destructive-text: 0 72% 46%;
+    --coins-text: 45 93% 26%;
+    --streak-text: 24 95% 35%;
+    --xp-text: 262 83% 58%;
+
     /* Ranks */
     --rank-gold: 45 93% 48%;
     --rank-silver: 0 0% 65%;
@@ -275,6 +288,16 @@
     --aqua: 174 70% 46%;
     --success: 142 76% 40%;
     --success-foreground: 240 20% 6%;
+    /* E043 — no tema escuro quase todas as cores já passam AA sobre o card,
+       então o texto herda a cor base. Só duas precisam clarear. */
+    --primary-text: var(--primary);
+    --success-text: var(--success);
+    --warning-text: var(--warning);
+    --info-text: var(--info);
+    --coins-text: var(--coins);
+    --streak-text: var(--streak);
+    --destructive-text: 0 84% 63%;
+    --xp-text: 262 83% 69%;
     --warning: 38 92% 52%;
     --warning-foreground: 240 20% 6%;
     --info: 199 89% 50%;
