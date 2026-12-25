@@ -125,9 +125,14 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                     </SelectContent>
                   </Select>
                 </div>
-                <Button onClick={() => criar.mutate()} disabled={!form.nome}>
+                <MutationButton
+                  mutation={criar}
+                  onClick={() => criar.mutate()}
+                  disabled={!form.nome}
+                  pendingLabel="Incluindo…"
+                >
                   Incluir
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>
@@ -634,13 +639,15 @@ export default function PlanosSaudePage() {
                           />
                         </div>
                       </div>
-                      <Button
+                      <MutationButton
+                        mutation={criarSeguro}
                         className="w-full"
                         onClick={() => criarSeguro.mutate(formSeguro)}
                         disabled={!formSeguro.seguradora}
+                        pendingLabel="Salvando…"
                       >
                         Salvar
-                      </Button>
+                      </MutationButton>
                     </div>
                   </DialogContent>
                 </Dialog>

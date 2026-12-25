@@ -230,15 +230,17 @@ export default function NotificacoesPage() {
               pendente={limpandoAntigas}
             />
             {naoLidas > 0 && (
-              <Button
+              <MutationButton
+                mutation={marcarTodasLidas}
                 variant="outline"
                 size="sm"
                 onClick={() => marcarTodasLidas.mutate()}
                 className="rounded-xl font-body"
+                pendingLabel="Enviando…"
               >
                 <CheckCheck className="h-4 w-4 mr-1" />
                 Marcar Lidas
-              </Button>
+              </MutationButton>
             )}
           </div>
         }

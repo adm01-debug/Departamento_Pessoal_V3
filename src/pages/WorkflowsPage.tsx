@@ -712,15 +712,17 @@ export default function WorkflowsPage() {
                 Fechar Rastro
               </Button>
               {selectedExec?.status === 'pendente' && (
-                <Button
+                <MutationButton
+                  mutation={aprovar}
                   className="rounded-xl font-body"
                   onClick={() => {
                     aprovar.mutate(selectedExec.id!);
                     setShowLog(false);
                   }}
+                  pendingLabel="Enviando…"
                 >
                   Forçar Aprovação
-                </Button>
+                </MutationButton>
               )}
             </DialogFooter>
           </DialogContent>

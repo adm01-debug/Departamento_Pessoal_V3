@@ -389,6 +389,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                             size="sm"
                             data-testid={`suspender-${c.id}`}
                             onClick={() => mudarStatus.mutate({ id: c.id, status: 'suspenso' })}
+                            disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                           >
                             Suspender
                           </Button>
@@ -400,6 +401,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                           size="sm"
                           data-testid={`reativar-${c.id}`}
                           onClick={() => mudarStatus.mutate({ id: c.id, status: 'ativo' })}
+                          disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                         >
                           Reativar
                         </Button>
@@ -410,6 +412,7 @@ export function ConsignadosPanel({ empresaId, podeGerir }: ConsignadosPanelProps
                           size="sm"
                           data-testid={`cancelar-${c.id}`}
                           onClick={() => mudarStatus.mutate({ id: c.id, status: 'cancelado' })}
+                          disabled={mudarStatus.isPending && mudarStatus.variables?.id === c.id}
                         >
                           Cancelar
                         </Button>

@@ -186,13 +186,15 @@ export default function CanalEticaPage() {
                   />
                   <Label htmlFor={`denuncia-anonima-${uid}`}>Denúncia anônima</Label>
                 </div>
-                <Button
+                <MutationButton
+                  mutation={criar}
                   onClick={() => criar.mutate(form)}
                   disabled={!form.categoria || !form.descricao}
                   className="w-full"
+                  pendingLabel="Registrando…"
                 >
                   Registrar
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>

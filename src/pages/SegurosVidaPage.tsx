@@ -126,9 +126,14 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
                     id={idCampo4}
                   />
                 </div>
-                <Button onClick={() => criar.mutate()} disabled={!form.nome}>
+                <MutationButton
+                  mutation={criar}
+                  onClick={() => criar.mutate()}
+                  disabled={!form.nome}
+                  pendingLabel="Incluindo…"
+                >
                   Incluir
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>
@@ -663,13 +668,15 @@ export default function SegurosVidaPage() {
                       </SelectContent>
                     </Select>
                   </div>
-                  <Button
+                  <MutationButton
+                    mutation={vincular}
                     onClick={() => vincular.mutate()}
                     disabled={!vincForm.seguro_vida_id || !vincForm.colaborador_id}
                     className="w-full"
+                    pendingLabel="Vinculando…"
                   >
                     Vincular
-                  </Button>
+                  </MutationButton>
                 </div>
               </DialogContent>
             </Dialog>
@@ -703,6 +710,7 @@ export default function SegurosVidaPage() {
                             onClick={() =>
                               v.seguro_vida_id && desvincular.mutate({ id: v.id, seguroVidaId: v.seguro_vida_id })
                             }
+                            disabled={desvincular.isPending && desvincular.variables?.id === v.id}
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>

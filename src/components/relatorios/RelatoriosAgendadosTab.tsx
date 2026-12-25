@@ -245,13 +245,15 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                 <Button variant="outline" onClick={() => setOpen(false)} className="rounded-xl">
                   Cancelar
                 </Button>
-                <Button
+                <MutationButton
+                  mutation={criar}
                   onClick={() => criar.mutate(form)}
                   disabled={!form.nome || !form.email_destinatario}
                   className="rounded-xl bg-primary shadow-glow"
+                  pendingLabel="Agendando…"
                 >
                   Agendar
-                </Button>
+                </MutationButton>
               </DialogFooter>
             </div>
           </DialogContent>

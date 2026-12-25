@@ -247,7 +247,8 @@ export default function MedidasDisciplinaresPage() {
               <div className="space-y-3">
                 <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
 
-                <Button
+                <MutationButton
+                  mutation={criar}
                   className="w-full rounded-xl"
                   onClick={() => criar.mutate(form)}
                   disabled={
@@ -258,7 +259,7 @@ export default function MedidasDisciplinaresPage() {
                   }
                 >
                   Registrar Medida Disciplinar
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>

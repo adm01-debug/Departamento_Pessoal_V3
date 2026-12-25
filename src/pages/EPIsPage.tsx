@@ -467,13 +467,15 @@ export default function EPIsPage() {
                         id={idCampo11}
                       />
                     </div>
-                    <Button
+                    <MutationButton
+                      mutation={criarEntrega}
                       className="w-full rounded-xl"
                       onClick={() => criarEntrega.mutate(formEntrega)}
                       disabled={!formEntrega.epi_id || !formEntrega.colaborador_id || !formEntrega.data_entrega}
+                      pendingLabel="Registrando…"
                     >
                       Registrar Entrega
-                    </Button>
+                    </MutationButton>
                   </div>
                 </DialogContent>
               </Dialog>
