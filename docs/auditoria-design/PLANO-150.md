@@ -1578,7 +1578,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'from-info to-primary text|text-success font-body|text-warning font-body' src/pages/FinanceiroBancarioPage.tsx | wc -l` dá 0 (hoje 4). Em 1366x768, em /financeiro-bancario, sem competência escolhida: cartões de até 150px (hoje 182), aviso visível, 1 só botão preenchido na tela, primeira linha do histórico até y=580 (hoje 617) e números alinhados à direita. Em 375 os cartões empilham e os botões medem 44px.
 - **Impacto:** M · **Esforço:** P · **Risco:** B
 - **Depende de:** E027, E075, E077, E078, E081
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E091 — Trazer o registro de ponto para o topo e equilibrar os cartões
 
