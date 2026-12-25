@@ -259,16 +259,16 @@ export default function EscalasPage() {
                 <Spinner />
               </div>
             ) : (
-              <Table>
+              <Table cabecalhoFixo>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Nome</TableHead>
                     <TableHead>Tipo</TableHead>
-                    <TableHead>Dias Trab.</TableHead>
-                    <TableHead>Dias Folga</TableHead>
+                    <TableHead className="text-right tabular-nums">Dias Trab.</TableHead>
+                    <TableHead className="text-right tabular-nums">Dias Folga</TableHead>
                     <TableHead>Horário</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead></TableHead>
+                    <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -276,8 +276,8 @@ export default function EscalasPage() {
                     <TableRow key={r.id}>
                       <TableCell className="font-medium">{r.nome}</TableCell>
                       <TableCell>{r.tipo || '-'}</TableCell>
-                      <TableCell>{r.dias_trabalho ?? '-'}</TableCell>
-                      <TableCell>{r.dias_folga ?? '-'}</TableCell>
+                      <TableCell className="text-right tabular-nums">{r.dias_trabalho ?? '-'}</TableCell>
+                      <TableCell className="text-right tabular-nums">{r.dias_folga ?? '-'}</TableCell>
                       <TableCell>
                         {r.horario_entrada && r.horario_saida ? `${r.horario_entrada} - ${r.horario_saida}` : '-'}
                       </TableCell>
@@ -285,7 +285,7 @@ export default function EscalasPage() {
                         <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativa' : 'Inativa'}</Badge>
                       </TableCell>
                       <TableCell>
-                        <div className="flex gap-1">
+                        <div className="flex justify-end gap-1">
                           <Button
                             variant="ghost"
                             size="icon"
