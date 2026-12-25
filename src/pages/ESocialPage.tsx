@@ -231,7 +231,7 @@ export default function ESocialPage() {
       <PageTitle title="eSocial" description="Gestão de eventos eSocial" />
       <PageLayout
         title="Central eSocial"
-        description="Validação e gestão de eventos; a transmissão exige integração e homologação com o eSocial."
+        description="Valide e acompanhe eventos. Transmitir exige integração e homologação."
         icon={<FileCheck className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
@@ -267,8 +267,9 @@ export default function ESocialPage() {
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
+              variant="outline"
               size="sm"
-              className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
+              className="rounded-xl gap-1.5 border-primary/20 hover:bg-primary/5"
               disabled={isSending || enviandoLote || !empresaAtual}
               onClick={() => {
                 if (empresaAtual?.id) {
