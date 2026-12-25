@@ -224,9 +224,9 @@ export default function HoleritesPage() {
                     <TableHeader>
                       <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border">
                         <TableHead className="font-display font-bold h-12">Colaborador</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Proventos</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Descontos</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Líquido</TableHead>
+                        <TableHead className="font-display font-bold text-right">Proventos</TableHead>
+                        <TableHead className="font-display font-bold text-right">Descontos</TableHead>
+                        <TableHead className="font-display font-bold text-right">Líquido</TableHead>
                         <TableHead className="w-20 text-center font-display font-bold h-12">PDF</TableHead>
                       </TableRow>
                     </TableHeader>
