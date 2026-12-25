@@ -4,6 +4,7 @@ import { useNow } from '@/hooks/useNow';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -525,6 +526,7 @@ export default function WorkflowsPage() {
                                       e_ev.stopPropagation();
                                       aprovar.mutate(e.id);
                                     }}
+                                    disabled={aprovar.isPending && aprovar.variables === e.id}
                                   >
                                     <CheckCircle className="h-3 w-3 mr-1" />
                                     Aprovar
@@ -537,6 +539,7 @@ export default function WorkflowsPage() {
                                       e_ev.stopPropagation();
                                       rejeitar.mutate(e.id);
                                     }}
+                                    disabled={rejeitar.isPending && rejeitar.variables === e.id}
                                   >
                                     <XCircle className="h-3 w-3 mr-1" />
                                     Rejeitar
@@ -726,15 +729,17 @@ export default function WorkflowsPage() {
                 Fechar Rastro
               </Button>
               {selectedExec?.status === 'pendente' && (
-                <Button
+                <MutationButton
+                  mutation={aprovar}
                   className="rounded-xl font-body"
                   onClick={() => {
                     aprovar.mutate(selectedExec.id!);
                     setShowLog(false);
                   }}
+                  pendingLabel="Enviando…"
                 >
                   Forçar Aprovação
-                </Button>
+                </MutationButton>
               )}
             </DialogFooter>
           </DialogContent>

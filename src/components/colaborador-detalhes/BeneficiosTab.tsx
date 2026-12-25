@@ -40,7 +40,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
   });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const { register, handleSubmit, reset, watch, control } = useForm<VinculoForm>({
+  const { register, handleSubmit, reset, watch, control, formState } = useForm<VinculoForm>({
     defaultValues: {
       tipo_beneficio_id: '',
       valor: 0,
@@ -119,8 +119,13 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                 <FormField label="Data Início" type="date" {...register('data_inicio')} />
               </div>
 
-              <Button type="submit" className="w-full rounded-xl mt-4">
-                Vincular Agora
+              <Button
+                type="submit"
+                className="w-full rounded-xl mt-4"
+                disabled={formState.isSubmitting}
+                aria-busy={formState.isSubmitting || undefined}
+              >
+                {formState.isSubmitting ? 'Salvando…' : 'Vincular Agora'}
               </Button>
             </form>
           </DialogContent>
