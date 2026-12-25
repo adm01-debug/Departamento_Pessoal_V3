@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dc1bf016a66ead1144ae933bda35c5f381e2cad4",
+  "commit": "b66512652f5fb6fd15b26af12f5cc8359dd99035",
   "branch": "main",
-  "data_commit": "2026-12-25T00:33:25-03:00",
+  "data_commit": "2026-12-25T02:12:10-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b665126",
+    "data": "2026-12-25",
+    "assunto": "fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)"
+   },
    {
     "sha": "dc1bf01",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "59da92e",
     "data": "2026-12-22",
     "assunto": "chore(deps): bump react-day-picker (#1809)"
-   },
-   {
-    "sha": "faa65b6",
-    "data": "2026-12-22",
-    "assunto": "fix(seguranca): fecha 2 RPC SECURITY DEFINER sem prova de autorizacao (#1817)"
    }
   ],
-  "arquivos_mudados_7d": 271,
+  "arquivos_mudados_7d": 302,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 410
+    "mudancas": 411
    },
    {
     "pasta": "src/services/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 129
+    "mudancas": 128
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 103
+    "mudancas": 108
    },
    {
     "pasta": "src/components/avaliacao",
@@ -164,16 +164,16 @@
     "mudancas": 81
    },
    {
+    "pasta": "src/components/ponto",
+    "mudancas": 80
+   },
+   {
     "pasta": "src/components/colaborador-detalhes",
     "mudancas": 79
    },
    {
     "pasta": "src/components/recrutamento",
     "mudancas": 78
-   },
-   {
-    "pasta": "src/components/ponto",
-    "mudancas": 77
    },
    {
     "pasta": "src/components/treinamentos",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 41
+    "mudancas": 43
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -230,6 +230,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
@@ -240,10 +244,6 @@
    {
     "arquivo": "supabase/functions/external-db-bridge/tableCatalog.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/auditoria-design/PLANO-150.md",
-    "mudancas": 7
    },
    {
     "arquivo": "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5514,
   "arquivos_codigo": 3085,
-  "linhas_codigo": 592642,
+  "linhas_codigo": 592737,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/components": {
    "arquivos": 1335,
-   "linhas": 256792
+   "linhas": 256818
   },
   "src/constants": {
    "arquivos": 11,
@@ -1352,7 +1352,7 @@
   },
   "src/lib": {
    "arquivos": 50,
-   "linhas": 4844
+   "linhas": 4847
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1364,7 +1364,7 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65674
+   "linhas": 65740
   },
   "src/providers": {
    "arquivos": 6,

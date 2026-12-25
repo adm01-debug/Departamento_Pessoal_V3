@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dc1bf016a66ead1144ae933bda35c5f381e2cad4",
+  "sha": "b66512652f5fb6fd15b26af12f5cc8359dd99035",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-25 03:38 UTC",
+  "generated_at": "2026-12-25 05:19 UTC",
   "files_total": 5532,
   "code_files": 4795,
-  "code_lines": 708152
+  "code_lines": 708247
  },
  "version": "1.3.2",
- "facts_hash": "c2079771c638f452",
+ "facts_hash": "1d601cc27d46b5d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -119401,7 +119401,7 @@
   {
    "module": "src/components",
    "files": 1335,
-   "lines": 256792,
+   "lines": 256818,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -120028,7 +120028,7 @@
   {
    "module": "src/lib",
    "files": 50,
-   "lines": 4844,
+   "lines": 4847,
    "tables": [],
    "exports": [
     "avatarTons.ts: TONS_AVATAR, tomDoAvatar",
@@ -120207,7 +120207,7 @@
   {
    "module": "src/pages",
    "files": 192,
-   "lines": 65674,
+   "lines": 65740,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -336569,7 +336569,7 @@
   },
   "src/components/admissoes/KanbanCard.tsx": {
    "path": "src/components/admissoes/KanbanCard.tsx",
-   "lines": 282,
+   "lines": 281,
    "exports": [
     "interface KanbanAcoes",
     "interface KanbanCardProps",
@@ -346497,7 +346497,7 @@
   },
   "src/components/folha/FolhaPipeline.tsx": {
    "path": "src/components/folha/FolhaPipeline.tsx",
-   "lines": 101,
+   "lines": 122,
    "exports": [
     "function FolhaPipeline"
    ],
@@ -358737,7 +358737,7 @@
   },
   "src/components/ui/module-skeleton.tsx": {
    "path": "src/components/ui/module-skeleton.tsx",
-   "lines": 210,
+   "lines": 216,
    "exports": [
     "function KPICardSkeleton",
     "function TableRowSkeleton",
@@ -368452,7 +368452,7 @@
   },
   "src/lib/utils.ts": {
    "path": "src/lib/utils.ts",
-   "lines": 65,
+   "lines": 68,
    "exports": [
     "function cn",
     "function sleep",
@@ -374345,7 +374345,7 @@
   },
   "src/pages/DesignSystemPage.tsx": {
    "path": "src/pages/DesignSystemPage.tsx",
-   "lines": 313,
+   "lines": 379,
    "exports": [
     "function DesignSystemPage"
    ],
@@ -417528,10 +417528,53 @@
   }
  },
  "git": {
-  "sha": "dc1bf016a66ead1144ae933bda35c5f381e2cad4",
+  "sha": "b66512652f5fb6fd15b26af12f5cc8359dd99035",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b665126",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/ProtectedRoute.tsx",
+     "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
+     "src/components/admissoes/KanbanCard.tsx",
+     "src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
+     "src/components/colaboradores/ColaboradorDirectoryGrid.tsx",
+     "src/components/dashboard/BarChartWidget.tsx",
+     "src/components/dashboard/QuickActionsGrid.tsx",
+     "src/components/desligamentos/DesligamentoKPIs.tsx",
+     "src/components/folha/FolhaPipeline.tsx",
+     "src/components/horas-extras/AprovacoesPendentes.tsx",
+     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
+     "src/components/layout/MobileBottomNav.tsx",
+     "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
+     "src/components/lgpd/RetencaoLogsPanel.tsx",
+     "src/components/onboarding/GuidedTour.tsx",
+     "src/components/ponto/CentralAjustesCabecalho.tsx",
+     "src/components/ponto/CentralAuditoriaTimeline.tsx",
+     "src/components/ponto/acoesCabecalhoPonto.ts",
+     "src/components/turnos/CabecalhoTurnos.tsx",
+     "src/components/turnos/DialogoNovaEscala.tsx",
+     "src/components/turnos/DialogoTurno.tsx",
+     "src/components/ui/button.tsx",
+     "src/components/ui/card.tsx",
+     "src/components/ui/data-table-toolbar.tsx",
+     "src/components/ui/interacao-cards.ts",
+     "src/components/ui/module-skeleton.tsx",
+     "src/index.css",
+     "src/lib/utils.ts",
+     "src/pages/ColaboradorFormPage.tsx",
+     "src/pages/ColaboradoresPage.tsx",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/DesignSystemPage.tsx",
+     "src/pages/LoginPage.tsx",
+     "src/pages/PesquisasClimaPage.tsx"
+    ]
+   },
    {
     "sha": "dc1bf01",
     "date": "2026-12-25",
@@ -417870,22 +417913,12 @@
      ".gitleaksignore",
      "docs/auditoria/INCIDENTE_SERVICE_ROLE_HISTORICO_2026-12-13.md"
     ]
-   },
-   {
-    "sha": "18a3e7d",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore: regera grafo do Graphify (graphifyy 0.9.68) (#1831)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-design/PLANO-150.md",
-    7
+    8
    ],
    [
     "package-lock.json",
@@ -417900,67 +417933,67 @@
     3
    ],
    [
+    "src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
+    2
+   ],
+   [
+    "src/index.css",
+    2
+   ],
+   [
+    "src/lib/utils.ts",
+    2
+   ],
+   [
     "supabase/functions/external-db-bridge/index.ts",
     2
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
-    2
-   ],
-   [
-    "src/components/__tests__/PontoClockRegister.test.tsx",
+    "src/components/ProtectedRoute.tsx",
     1
    ],
    [
-    "src/components/ponto/PontoClockRegister.tsx",
+    "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
     1
    ],
    [
-    "src/components/afastamentos/AfastamentoForm.tsx",
+    "src/components/admissoes/KanbanCard.tsx",
     1
    ],
    [
-    "src/components/afastamentos/AfastamentoStats.tsx",
+    "src/components/colaboradores/ColaboradorDirectoryGrid.tsx",
     1
    ],
    [
-    "src/components/afastamentos/AfastamentoTable.tsx",
+    "src/components/dashboard/BarChartWidget.tsx",
     1
    ],
    [
-    "src/pages/AfastamentosPage.tsx",
+    "src/components/dashboard/QuickActionsGrid.tsx",
     1
    ],
    [
-    "scripts/.bundle-budget.json",
+    "src/components/desligamentos/DesligamentoKPIs.tsx",
     1
    ],
    [
-    "src/components/__tests__/BancoHorasCabecalho.test.tsx",
+    "src/components/folha/FolhaPipeline.tsx",
     1
    ],
    [
-    "src/components/banco-horas/CabecalhoBancoHoras.tsx",
+    "src/components/horas-extras/AprovacoesPendentes.tsx",
     1
    ],
    [
-    "src/components/banco-horas/ExtratoBancoHoras.tsx",
+    "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
     1
    ],
    [
-    "src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx",
+    "src/components/layout/MobileBottomNav.tsx",
     1
    ],
    [
-    "src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
-    1
-   ],
-   [
-    ".promo-tarefas.lock",
+    "src/components/lgpd/RetencaoAuditoriaPanel.tsx",
     1
    ]
   ]

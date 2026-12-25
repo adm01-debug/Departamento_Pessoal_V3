@@ -416,7 +416,7 @@
     "KanbanCardProps"
    ],
    "export_default": null,
-   "linhas": 282,
+   "linhas": 281,
    "dominio": "components/admissoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -4669,7 +4669,7 @@
     "FolhaPipeline"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 122,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [],
@@ -9671,7 +9671,7 @@
     "TableSkeleton"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 216,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -11223,7 +11223,7 @@
     "DesignSystemPage"
    ],
    "export_default": "DesignSystemPage",
-   "linhas": 313,
+   "linhas": 379,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

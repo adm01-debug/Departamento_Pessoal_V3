@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)",
    "fix: ponto não mostra \"Ponto Confirmado!\" quando a batida falha (#2018)",
    "fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)",
    "fix(design): E093 — Banco de Horas com um \\u00fanico prim\\u00e1rio e tabela leg\\u00edvel (#2009)",
-   "chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)",
-   "fix(zapp-sync): le status e data_desligamento do colaborador (#1991)"
+   "chore(eventos): kit promo-tarefas 0.15.5 -> 0.20.1 (teste de rota) (#1987)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
