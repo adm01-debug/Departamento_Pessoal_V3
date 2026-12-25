@@ -5893,6 +5893,9 @@
    "src/components/ui/select.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/ui/avatar.tsx": [
+   "src/lib/utils.ts"
+  ],
   "src/components/ui/badge.tsx": [
    "src/lib/utils.ts"
   ],
@@ -5925,6 +5928,9 @@
    "src/components/ui/input.tsx",
    "src/hooks/useToast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/ui/checkbox.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/cnpj-input.tsx": [
@@ -6047,6 +6053,9 @@
    "src/components/ui/date-picker.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/ui/label.tsx": [
+   "src/lib/utils.ts"
+  ],
   "src/components/ui/module-skeleton.tsx": [
    "src/lib/utils.ts"
   ],
@@ -6070,6 +6079,9 @@
   "src/components/ui/progress.tsx": [
    "src/lib/utils.ts"
   ],
+  "src/components/ui/radio-group.tsx": [
+   "src/lib/utils.ts"
+  ],
   "src/components/ui/scroll-area.tsx": [
    "src/lib/utils.ts"
   ],
@@ -6082,6 +6094,9 @@
   ],
   "src/components/ui/select.tsx": [
    "src/components/ui/motion-presets.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/ui/separator.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/sheet.tsx": [
@@ -6114,9 +6129,15 @@
    "src/components/ui/badge.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/ui/switch.tsx": [
+   "src/lib/utils.ts"
+  ],
   "src/components/ui/sync-error-state.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx"
+  ],
+  "src/components/ui/table.tsx": [
+   "src/lib/utils.ts"
   ],
   "src/components/ui/tabs.tsx": [
    "src/lib/utils.ts"

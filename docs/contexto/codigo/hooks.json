@@ -211,7 +211,7 @@
    "hooks_exportados": [
     "useGuidedTour"
    ],
-   "linhas": 239,
+   "linhas": 233,
    "dominio": "components/onboarding",
    "tabelas": [],
    "rpcs": [],
@@ -1299,7 +1299,7 @@
    "hooks_exportados": [
     "useBruteForceProtection"
    ],
-   "linhas": 140,
+   "linhas": 138,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1743,7 +1743,7 @@
    "hooks_exportados": [
     "useContratoTemplates"
    ],
-   "linhas": 60,
+   "linhas": 72,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1788,7 +1788,7 @@
    "hooks_exportados": [
     "useDataAccessLog"
    ],
-   "linhas": 44,
+   "linhas": 43,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -2181,7 +2181,7 @@
    "hooks_exportados": [
     "useESocialPendencias"
    ],
-   "linhas": 78,
+   "linhas": 79,
    "dominio": "hooks",
    "tabelas": [
     "afastamentos",
@@ -2459,7 +2459,7 @@
    "hooks_exportados": [
     "useGrupo"
    ],
-   "linhas": 114,
+   "linhas": 110,
    "dominio": "hooks",
    "tabelas": [
     "empresas"
@@ -2559,7 +2559,7 @@
    "hooks_exportados": [
     "useIdempotencyKey"
    ],
-   "linhas": 47,
+   "linhas": 48,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3105,7 +3105,7 @@
     "usePcsGrades",
     "usePcsPlanos"
    ],
-   "linhas": 225,
+   "linhas": 224,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3868,7 +3868,7 @@
    "hooks_exportados": [
     "useSystemHealthHistory"
    ],
-   "linhas": 65,
+   "linhas": 60,
    "dominio": "hooks",
    "tabelas": [
     "versao_banco"
@@ -4264,7 +4264,7 @@
    "hooks_exportados": [
     "useTheme"
    ],
-   "linhas": 21,
+   "linhas": 44,
    "dominio": "providers",
    "tabelas": [],
    "rpcs": [],

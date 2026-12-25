@@ -857,7 +857,7 @@
   {
    "arquivo": "src/calculators/__tests__/rescisao-paridade-117.test.ts",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 62,
    "testa": [
     "src/utils/rescisaoCalc.ts",
     "supabase/functions/calcular-rescisao/motor.ts"
@@ -2590,7 +2590,7 @@
   {
    "arquivo": "src/components/__tests__/FeriasForm.test.tsx",
    "tipo": "unit",
-   "linhas": 403,
+   "linhas": 402,
    "testa": [
     "src/components/ferias/FeriasForm.tsx"
    ],
@@ -3796,7 +3796,7 @@
   {
    "arquivo": "src/components/__tests__/PontoAcoesCards.test.tsx",
    "tipo": "unit",
-   "linhas": 270,
+   "linhas": 271,
    "testa": [
     "src/components/ponto/PontoBancoHorasCard.tsx",
     "src/components/ponto/PontoHorasSemanaCard.tsx",
@@ -4184,7 +4184,7 @@
   {
    "arquivo": "src/components/__tests__/ResultadoRescisao.test.tsx",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 102,
    "testa": [
     "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
     "src/components/calculadoraRescisao/rescisaoView.ts",
@@ -5602,7 +5602,7 @@
   {
    "arquivo": "src/components/seguranca/__tests__/PolicyAuditPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 60,
    "testa": [
     "src/components/seguranca/PolicyAuditPanel.tsx"
    ],
@@ -6099,7 +6099,7 @@
   {
    "arquivo": "src/constants/__tests__/regimes.test.ts",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 96,
    "testa": [
     "src/constants/regimes.ts"
    ],
@@ -6154,7 +6154,7 @@
   {
    "arquivo": "src/contexts/__tests__/NotificationContext.test.tsx",
    "tipo": "unit",
-   "linhas": 101,
+   "linhas": 123,
    "testa": [
     "src/contexts/NotificationContext.tsx"
    ],
@@ -6242,7 +6242,7 @@
   {
    "arquivo": "src/hooks/__tests__/useAfastamentos.test.ts",
    "tipo": "unit",
-   "linhas": 58,
+   "linhas": 60,
    "testa": [
     "src/hooks/useAfastamentos.ts"
    ],
@@ -6278,7 +6278,7 @@
   {
    "arquivo": "src/hooks/__tests__/useAuditConfig.test.ts",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 175,
    "testa": [
     "src/hooks/useAuditConfig.ts",
     "src/hooks/useDataCatalog.ts",
@@ -6289,7 +6289,7 @@
   {
    "arquivo": "src/hooks/__tests__/useBackGesture.test.ts",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 107,
    "testa": [
     "src/hooks/useBackGesture.ts"
    ],
@@ -6298,7 +6298,7 @@
   {
    "arquivo": "src/hooks/__tests__/useBackupRunbook.test.tsx",
    "tipo": "unit",
-   "linhas": 350,
+   "linhas": 361,
    "testa": [
     "src/hooks/useBackupRunbook.ts",
     "src/hooks/useEnvironments.ts"
@@ -6308,7 +6308,7 @@
   {
    "arquivo": "src/hooks/__tests__/useBeneficios.test.ts",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 65,
    "testa": [
     "src/hooks/useBeneficios.ts"
    ],
@@ -6389,7 +6389,7 @@
   {
    "arquivo": "src/hooks/__tests__/useColaboradores.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 74,
    "testa": [
     "src/hooks/useColaboradores.ts"
    ],
@@ -6479,7 +6479,7 @@
   {
    "arquivo": "src/hooks/__tests__/useContratoTokenTimeline.test.ts",
    "tipo": "unit",
-   "linhas": 69,
+   "linhas": 63,
    "testa": [
     "src/hooks/useContratoTokenTimeline.ts"
    ],
@@ -6497,7 +6497,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDataAccessLog.test.ts",
    "tipo": "unit",
-   "linhas": 84,
+   "linhas": 78,
    "testa": [
     "src/hooks/useDataAccessLog.ts"
    ],
@@ -6506,7 +6506,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDataCatalog.test.ts",
    "tipo": "unit",
-   "linhas": 247,
+   "linhas": 255,
    "testa": [
     "src/hooks/useDataCatalog.ts",
     "src/schemas/governancaDados.ts"
@@ -6516,7 +6516,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDebounce.test.ts",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 134,
    "testa": [
     "src/hooks/useDebounce.ts"
    ],
@@ -6552,7 +6552,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDesligamentos.test.ts",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 48,
    "testa": [
     "src/hooks/useDesligamentos.ts"
    ],
@@ -6579,7 +6579,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDpUserRoles.test.ts",
    "tipo": "unit",
-   "linhas": 301,
+   "linhas": 306,
    "testa": [
     "src/hooks/useDpUserRoles.ts",
     "src/schemas/papeisAcesso.ts"
@@ -6672,7 +6672,7 @@
   {
    "arquivo": "src/hooks/__tests__/useFeriasCursor.test.tsx",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 81,
    "testa": [
     "src/hooks/useFeriasCursor.ts"
    ],
@@ -6801,7 +6801,7 @@
   {
    "arquivo": "src/hooks/__tests__/useLocaisTrabalho.test.ts",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 48,
    "testa": [
     "src/hooks/useLocaisTrabalho.ts"
    ],
@@ -6810,7 +6810,7 @@
   {
    "arquivo": "src/hooks/__tests__/useLocalStorage.test.ts",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 131,
    "testa": [
     "src/hooks/useLocalStorage.ts"
    ],
@@ -6839,7 +6839,7 @@
   {
    "arquivo": "src/hooks/__tests__/useMediaQuery.test.ts",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 126,
    "testa": [
     "src/hooks/useMediaQuery.ts"
    ],
@@ -6941,7 +6941,7 @@
   {
    "arquivo": "src/hooks/__tests__/useNow.test.ts",
    "tipo": "unit",
-   "linhas": 88,
+   "linhas": 92,
    "testa": [
     "src/hooks/useNow.ts"
    ],
@@ -6978,7 +6978,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePDFExport.test.ts",
    "tipo": "unit",
-   "linhas": 88,
+   "linhas": 97,
    "testa": [
     "src/hooks/usePDFExport.ts"
    ],
@@ -7060,7 +7060,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePontosAbertos.test.ts",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 65,
    "testa": [
     "src/hooks/usePontosAbertos.ts"
    ],
@@ -7096,7 +7096,7 @@
   {
    "arquivo": "src/hooks/__tests__/useRealTimeSubscription.test.tsx",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 130,
    "testa": [
     "src/hooks/useRealTimeSubscription.ts"
    ],
@@ -7114,7 +7114,7 @@
   {
    "arquivo": "src/hooks/__tests__/useSecureVisibility.test.ts",
    "tipo": "unit",
-   "linhas": 76,
+   "linhas": 78,
    "testa": [
     "src/hooks/useSecureVisibility.ts"
    ],
@@ -7187,7 +7187,7 @@
   {
    "arquivo": "src/hooks/__tests__/useSyncedState.test.tsx",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 67,
    "testa": [
     "src/hooks/useSyncedState.ts"
    ],
@@ -7269,7 +7269,7 @@
   {
    "arquivo": "src/hooks/__tests__/useWebhooksAvancados.test.ts",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 63,
    "testa": [
     "src/hooks/useWebhooksAvancados.ts"
    ],
@@ -7305,7 +7305,7 @@
   {
    "arquivo": "src/hooks/ferias/__tests__/useAlertasPagamentoD2.test.ts",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 64,
    "testa": [
     "src/hooks/ferias/useAlertasPagamentoD2.ts"
    ],
@@ -7342,7 +7342,7 @@
   {
    "arquivo": "src/hooks/ferias/__tests__/useReconciliacaoFolha.test.ts",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 57,
    "testa": [
     "src/hooks/ferias/useReconciliacaoFolha.ts"
    ],
@@ -7351,7 +7351,7 @@
   {
    "arquivo": "src/hooks/ferias/__tests__/useReconciliacaoLogs.test.ts",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 67,
    "testa": [
     "src/hooks/ferias/useReconciliacaoLogs.ts"
    ],
@@ -7506,7 +7506,7 @@
   {
    "arquivo": "src/lib/__tests__/reciboAssinaturaPdf.test.ts",
    "tipo": "unit",
-   "linhas": 116,
+   "linhas": 119,
    "testa": [
     "src/lib/reciboAssinaturaPdf.ts"
    ],
@@ -7562,7 +7562,7 @@
   {
    "arquivo": "src/lib/__tests__/utils.test.ts",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 113,
    "testa": [
     "src/lib/utils.ts"
    ],
@@ -7580,7 +7580,7 @@
   {
    "arquivo": "src/lib/cursor.test.ts",
    "tipo": "unit",
-   "linhas": 183,
+   "linhas": 177,
    "testa": [
     "src/lib/cursor.ts"
    ],
@@ -7848,7 +7848,7 @@
   {
    "arquivo": "src/pages/__tests__/colaboradorRisco-136.test.ts",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 57,
    "testa": [
     "src/pages/colaboradorFormSchema.ts",
     "src/pages/colaboradorPayload.ts"
@@ -8377,7 +8377,7 @@
   {
    "arquivo": "src/schemas/esocial/__tests__/helpers.test.ts",
    "tipo": "unit",
-   "linhas": 243,
+   "linhas": 236,
    "testa": [
     "src/schemas/esocial/helpers.ts"
    ],
@@ -8490,7 +8490,7 @@
   {
    "arquivo": "src/services/__tests__/authService.test.ts",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 100,
    "testa": [
     "src/services/authService.ts"
    ],
@@ -9105,7 +9105,7 @@
   {
    "arquivo": "src/services/__tests__/medidasDisciplinaresService.test.ts",
    "tipo": "unit",
-   "linhas": 456,
+   "linhas": 455,
    "testa": [
     "src/services/medidasDisciplinaresService.ts"
    ],
@@ -9474,7 +9474,7 @@
   {
    "arquivo": "src/services/folha/__tests__/calculoLoteService.test.ts",
    "tipo": "unit",
-   "linhas": 440,
+   "linhas": 442,
    "testa": [
     "src/services/folha/calculoLoteService.ts",
     "src/utils/folhaCalc.ts"
@@ -9706,7 +9706,7 @@
   {
    "arquivo": "src/tests/e2e-seed-guards.test.ts",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 78,
    "testa": [],
    "casos": 4
   },
@@ -9879,7 +9879,7 @@
   {
    "arquivo": "src/utils/__tests__/esocialEventosSSTCompetencia.test.ts",
    "tipo": "unit",
-   "linhas": 167,
+   "linhas": 193,
    "testa": [
     "src/utils/esocialEventosSST.ts"
    ],
@@ -10144,7 +10144,7 @@
   {
    "arquivo": "src/utils/importacao/__tests__/parser.test.ts",
    "tipo": "unit",
-   "linhas": 120,
+   "linhas": 114,
    "testa": [
     "src/utils/importacao/columnMap.ts",
     "src/utils/importacao/parser.ts",

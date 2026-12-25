@@ -191,7 +191,7 @@
     "TelemetryTable"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 137,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1090,7 +1090,7 @@
     "NineBoxFiltros"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 216,
    "dominio": "components/avaliacao",
    "hooks_locais": [],
    "tabelas": [],
@@ -1164,7 +1164,7 @@
     "NineBoxQuadrante"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 105,
    "dominio": "components/avaliacao",
    "hooks_locais": [],
    "tabelas": [],
@@ -1637,7 +1637,7 @@
     "BeneficioHistorico"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 114,
    "dominio": "components/beneficios",
    "hooks_locais": [],
    "tabelas": [
@@ -2471,7 +2471,7 @@
     "HistoryToolbar"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 149,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [],
    "tabelas": [],
@@ -2872,7 +2872,7 @@
     "ContratosAssinaturaKPICard"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 207,
    "dominio": "components/contratos",
    "hooks_locais": [
     "useContratosAssinaturaKPI"
@@ -3685,7 +3685,7 @@
     "DocumentoTimeline"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 85,
    "dominio": "components/documents",
    "hooks_locais": [],
    "tabelas": [
@@ -3759,7 +3759,7 @@
     "EpiKPIs"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 136,
    "dominio": "components/epis",
    "hooks_locais": [],
    "tabelas": [],
@@ -3829,7 +3829,7 @@
     "ESocialPendenciasCard"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 148,
    "dominio": "components/esocial",
    "hooks_locais": [
     "useESocialPendencias"
@@ -4133,7 +4133,7 @@
     "FeriasItem"
    ],
    "export_default": null,
-   "linhas": 249,
+   "linhas": 262,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useFeriasCursor"
@@ -4186,7 +4186,7 @@
     "FeriasAlertasPagamentoCard"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 149,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useAlertasPagamentoD2",
@@ -4252,7 +4252,7 @@
     "FeriasForm"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 400,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useCalculoFeriasPreview",
@@ -4271,7 +4271,7 @@
     "FeriasInsights"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 207,
    "dominio": "components/ferias",
    "hooks_locais": [],
    "tabelas": [],
@@ -4285,7 +4285,7 @@
     "FeriasKPIs"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 108,
    "dominio": "components/ferias",
    "hooks_locais": [],
    "tabelas": [],
@@ -4299,7 +4299,7 @@
     "FeriasReconciliacaoCard"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 71,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useReconciliacaoFolha"
@@ -4315,7 +4315,7 @@
     "FeriasReconciliacaoHistoricoCard"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 108,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useReconciliacaoLogs"
@@ -4864,7 +4864,7 @@
     "FormSection"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 32,
    "dominio": "components/forms",
    "hooks_locais": [],
    "tabelas": [],
@@ -4892,7 +4892,7 @@
     "FormSwitch"
    ],
    "export_default": null,
-   "linhas": 29,
+   "linhas": 38,
    "dominio": "components/forms",
    "hooks_locais": [],
    "tabelas": [],
@@ -4938,7 +4938,7 @@
     "CabecalhoSolicitacoesProps"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 82,
    "dominio": "components/horas-extras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5029,7 +5029,7 @@
     "LanguageSelector"
    ],
    "export_default": null,
-   "linhas": 77,
+   "linhas": 76,
    "dominio": "components/i18n",
    "hooks_locais": [
     "useTranslation"
@@ -5098,7 +5098,7 @@
     "Breadcrumbs"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 132,
    "dominio": "components/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -5362,7 +5362,7 @@
     "GerarLinkCienciaDialog"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 125,
    "dominio": "components/medidas-disciplinares",
    "hooks_locais": [],
    "tabelas": [],
@@ -5486,7 +5486,7 @@
     "MedidasKPIs"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 134,
    "dominio": "components/medidas-disciplinares",
    "hooks_locais": [],
    "tabelas": [],
@@ -5590,7 +5590,7 @@
     "NotificationBell"
    ],
    "export_default": "NotificationBell",
-   "linhas": 81,
+   "linhas": 103,
    "dominio": "components/notifications",
    "hooks_locais": [
     "useNotificacoes"
@@ -5709,7 +5709,7 @@
     "ObrigacoesKPIs"
    ],
    "export_default": null,
-   "linhas": 39,
+   "linhas": 49,
    "dominio": "components/obrigacoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -5723,7 +5723,7 @@
     "GuidedTour"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 233,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useGuidedTour"
@@ -5921,7 +5921,7 @@
     "PcsGradesTab"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 136,
    "dominio": "components/pcs",
    "hooks_locais": [
     "usePcsGrades"
@@ -6657,7 +6657,7 @@
     "PontoGeoRegistrosProps"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 306,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -7006,7 +7006,7 @@
     "AuditoriaEventoDialog"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 175,
    "dominio": "components/premiacoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -7380,7 +7380,7 @@
     "AnalyticsRecrutamento"
    ],
    "export_default": null,
-   "linhas": 315,
+   "linhas": 307,
    "dominio": "components/recrutamento",
    "hooks_locais": [],
    "tabelas": [],
@@ -7737,7 +7737,7 @@
     "PolicyAuditRow"
    ],
    "export_default": "PolicyAuditPanel",
-   "linhas": 134,
+   "linhas": 125,
    "dominio": "components/seguranca",
    "hooks_locais": [],
    "tabelas": [],
@@ -7813,7 +7813,7 @@
     "CamposCustomizadosTab"
    ],
    "export_default": null,
-   "linhas": 351,
+   "linhas": 346,
    "dominio": "components/settings",
    "hooks_locais": [
     "useEmpresas"
@@ -8150,7 +8150,7 @@
     "SSTKPIs"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 159,
    "dominio": "components/sst",
    "hooks_locais": [
     "useEmpresa"
@@ -8391,7 +8391,7 @@
     "InscricoesPainelProps"
    ],
    "export_default": null,
-   "linhas": 770,
+   "linhas": 764,
    "dominio": "components/treinamentos",
    "hooks_locais": [
     "useMovimentoReduzido"
@@ -8893,7 +8893,7 @@
     "CelulaVazia"
    ],
    "export_default": null,
-   "linhas": 530,
+   "linhas": 528,
    "dominio": "components/turnos",
    "hooks_locais": [
     "useMovimentoReduzido"
@@ -9033,7 +9033,7 @@
     "ListaEscalasProps"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 215,
    "dominio": "components/turnos",
    "hooks_locais": [],
    "tabelas": [],
@@ -9048,7 +9048,7 @@
     "SeletorCorProps"
    ],
    "export_default": null,
-   "linhas": 493,
+   "linhas": 489,
    "dominio": "components/turnos",
    "hooks_locais": [],
    "tabelas": [],
@@ -9186,7 +9186,7 @@
     "AvatarImage"
    ],
    "export_default": null,
-   "linhas": 2,
+   "linhas": 34,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9216,7 +9216,7 @@
     "ButtonProps"
    ],
    "export_default": null,
-   "linhas": 57,
+   "linhas": 58,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9328,7 +9328,7 @@
     "Checkbox"
    ],
    "export_default": null,
-   "linhas": 2,
+   "linhas": 24,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9448,7 +9448,7 @@
     "DataTablePagination"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 106,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9649,7 +9649,7 @@
     "Label"
    ],
    "export_default": null,
-   "linhas": 2,
+   "linhas": 14,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9700,7 +9700,7 @@
     "NotificationCenter"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 165,
    "dominio": "components/ui",
    "hooks_locais": [
     "useNotificacoes"
@@ -9762,7 +9762,7 @@
     "RadioGroupItem"
    ],
    "export_default": null,
-   "linhas": 2,
+   "linhas": 31,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9793,7 +9793,7 @@
     "ScrollBar"
    ],
    "export_default": null,
-   "linhas": 10,
+   "linhas": 36,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9807,7 +9807,7 @@
     "SearchInput"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 75,
    "dominio": "components/ui",
    "hooks_locais": [
     "useDebounce",
@@ -9843,7 +9843,7 @@
     "Separator"
    ],
    "export_default": null,
-   "linhas": 2,
+   "linhas": 18,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9936,7 +9936,7 @@
     "Toaster"
    ],
    "export_default": null,
-   "linhas": 8,
+   "linhas": 22,
    "dominio": "components/ui",
    "hooks_locais": [
     "useTheme"
@@ -9954,7 +9954,7 @@
     "Spinner"
    ],
    "export_default": null,
-   "linhas": 44,
+   "linhas": 40,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9984,7 +9984,7 @@
     "StatusBadge"
    ],
    "export_default": null,
-   "linhas": 84,
+   "linhas": 103,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -9998,7 +9998,7 @@
     "Switch"
    ],
    "export_default": null,
-   "linhas": 2,
+   "linhas": 25,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -10032,7 +10032,7 @@
     "TableRow"
    ],
    "export_default": null,
-   "linhas": 2,
+   "linhas": 57,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -10078,7 +10078,7 @@
     "ThemeToggle"
    ],
    "export_default": null,
-   "linhas": 63,
+   "linhas": 78,
    "dominio": "components/ui",
    "hooks_locais": [
     "useTheme"
@@ -10100,7 +10100,7 @@
     "ToastViewport"
    ],
    "export_default": null,
-   "linhas": 24,
+   "linhas": 99,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -10114,7 +10114,7 @@
     "Toaster"
    ],
    "export_default": null,
-   "linhas": 15,
+   "linhas": 22,
    "dominio": "components/ui",
    "hooks_locais": [
     "useToast"
@@ -10443,7 +10443,7 @@
     "AdminIdempotenciaPage"
    ],
    "export_default": "AdminIdempotenciaPage",
-   "linhas": 188,
+   "linhas": 175,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -10494,7 +10494,7 @@
     "AdminOperacaoPage"
    ],
    "export_default": "AdminOperacaoPage",
-   "linhas": 478,
+   "linhas": 475,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -10563,7 +10563,7 @@
     "AdminSstDashboardPage"
    ],
    "export_default": "AdminSstDashboardPage",
-   "linhas": 132,
+   "linhas": 185,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -10649,7 +10649,7 @@
     "AssinarContratoPage"
    ],
    "export_default": "AssinarContratoPage",
-   "linhas": 395,
+   "linhas": 394,
    "dominio": "pages",
    "hooks_locais": [
     "useNoReferrer"
@@ -10816,7 +10816,7 @@
     "CalculadoraRescisaoPage"
    ],
    "export_default": "CalculadoraRescisaoPage",
-   "linhas": 937,
+   "linhas": 940,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11223,7 +11223,7 @@
     "DesignSystemPage"
    ],
    "export_default": "DesignSystemPage",
-   "linhas": 379,
+   "linhas": 359,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -11358,7 +11358,7 @@
     "ESocialPage"
    ],
    "export_default": "ESocialPage",
-   "linhas": 829,
+   "linhas": 825,
    "dominio": "pages",
    "hooks_locais": [
     "useESocial",
@@ -11521,7 +11521,7 @@
     "FolhaPage"
    ],
    "export_default": "FolhaPage",
-   "linhas": 319,
+   "linhas": 316,
    "dominio": "pages",
    "hooks_locais": [
     "useExcelExport",
@@ -11826,7 +11826,7 @@
     "NotFoundPage"
    ],
    "export_default": "NotFoundPage",
-   "linhas": 21,
+   "linhas": 32,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -11984,7 +11984,7 @@
     "PesquisasClimaPage"
    ],
    "export_default": "PesquisasClimaPage",
-   "linhas": 982,
+   "linhas": 977,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -12000,7 +12000,7 @@
     "PlanoCargosSalariosPage"
    ],
    "export_default": "PlanoCargosSalariosPage",
-   "linhas": 72,
+   "linhas": 87,
    "dominio": "pages",
    "hooks_locais": [
     "usePcsPlanos"
@@ -12144,7 +12144,7 @@
     "ProvisoesPage"
    ],
    "export_default": "ProvisoesPage",
-   "linhas": 573,
+   "linhas": 563,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -12485,7 +12485,7 @@
     "ThemeProvider"
    ],
    "export_default": null,
-   "linhas": 21,
+   "linhas": 44,
    "dominio": "providers",
    "hooks_locais": [],
    "tabelas": [],
@@ -12499,7 +12499,7 @@
     "ToastProvider"
    ],
    "export_default": null,
-   "linhas": 7,
+   "linhas": 13,
    "dominio": "providers",
    "hooks_locais": [],
    "tabelas": [],

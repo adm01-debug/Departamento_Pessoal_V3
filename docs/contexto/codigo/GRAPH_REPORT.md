@@ -1,7 +1,7 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-25)
 
 ## Corpus Check
-- 5400 files · ~6,310,143 words
+- 5400 files · ~6,310,294 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 47 file(s) not represented in the graph (top: (none) 17, .csv 7, .toml 6)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b6651265`
+- Built from commit: `110b2a3b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -5060,8 +5060,14 @@ Nodes (10): AREAS_SETE, CHECKLIST_COMPLETO, emDias(), LinhaAdmissao, MOCK_ADMISS
 
 ### Community 649 - "NotificationContext.tsx"
 Cohesion: 0.19
-Nodes (8): NotificacoesHook, NotificationContext, NotificationContextType, NotificationProvider(), useNotifications, { mockToastSuccess, mockToastError, mockToastWarning, mockToastInfo,
-  mockMarcarComoLida, mockMarcarTodasComoLidas }, wrapper(), Notificacao
+Nodes (8): NotificacoesHook, NotificationContext, NotificationContextType, NotificationProvider(), useNotifications, {
+  mockToastSuccess,
+  mockToastError,
+  mockToastWarning,
+  mockToastInfo,
+  mockMarcarComoLida,
+  mockMarcarTodasComoLidas,
+}, wrapper(), Notificacao
 
 ### Community 650 - "ordenarEtapas.test.ts"
 Cohesion: 0.23

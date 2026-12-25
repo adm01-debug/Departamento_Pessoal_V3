@@ -1201,7 +1201,7 @@
     "retryWithIdempotency"
    ],
    "export_default": null,
-   "linhas": 173,
+   "linhas": 185,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1375,7 +1375,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 343,
+   "usado_por": 350,
    "usado_por_modulos": [
     "components/admissao",
     "components/admissoes",
@@ -4070,7 +4070,7 @@
     "feriasService"
    ],
    "export_default": null,
-   "linhas": 340,
+   "linhas": 338,
    "tabelas": [
     "colaboradores",
     "ferias",
@@ -6669,7 +6669,7 @@
     "gerarComunicadoSindicato"
    ],
    "export_default": null,
-   "linhas": 257,
+   "linhas": 251,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6856,7 +6856,7 @@
     "gerarEventosSSTDaCompetencia"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 258,
    "tabelas": [
     "asos",
     "colaboradores",
@@ -7398,7 +7398,7 @@
     "validatePasswordFull"
    ],
    "export_default": null,
-   "linhas": 89,
+   "linhas": 87,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7848,7 +7848,7 @@
     "secureJsonParse"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 56,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

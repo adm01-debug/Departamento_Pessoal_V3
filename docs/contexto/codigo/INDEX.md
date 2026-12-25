@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b66512652f5fb6fd15b26af12f5cc8359dd99035` (2026-12-25T02:12:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `110b2a3b050bdc7b3e9a6ddd1e76d81360fe4d2c` (2026-12-25T06:07:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5514 |
 | arquivos_codigo | 3085 |
-| linhas_codigo | 592737 |
+| linhas_codigo | 593456 |
 | rotas | 125 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 38528 nós · 85728 arestas · 3508 comunidades · grafo do commit `b6651265`
+- 38528 nós · 85728 arestas · 3508 comunidades · grafo do commit `110b2a3b`
 - comunidades maiores: cn (659), react (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), @tanstack/react-query (491), card.tsx (440), App.tsx (389), ref_node_fs (382), vitest (378), useEmpresas (374), contract.ts (330), Plano Exaustivo de Correções e Melhorias — 100 Etapas (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), useMovimentoReduzido() (src/lib/motionMode.ts), usePiiMask() (src/hooks/usePiiMask.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -446,8 +446,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (13)
 - supabase/functions/external-db-bridge/validation.ts (11)
 - .github/workflows/ci.yml (10)
+- docs/auditoria-design/PLANO-150.md (9)
 - .github/workflows/security.yml (8)
-- docs/auditoria-design/PLANO-150.md (8)
 - src/integrations/supabase/types.ts (8)
 - src/schemas/tableColumns.ts (8)
 - supabase/functions/external-db-bridge/tableCatalog.ts (8)
@@ -716,6 +716,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-25 `110b2a3` fix(design): bordas com uma unica opacidade (E083) (#1990)
 - 2026-12-25 `b665126` fix(design): classes que nao geram estilo passam a tokens que existem (E048) (#1938)
 - 2026-12-25 `dc1bf01` fix: ponto não mostra "Ponto Confirmado!" quando a batida falha (#2018)
 - 2026-12-25 `4177b74` fix(design): E096 uniformiza afastamentos com o sistema visual (#2014)
@@ -730,7 +731,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `0994298` chore(auditoria): fecha a varredura de orfaos com o estado pos-merge (#1872)
 - 2026-12-23 `de7406d` fix(design): cn() deixa de apagar tamanho de texto e sombra do sistema (E042) (#1866)
 - 2026-12-23 `da34019` fix(design): abas rolam dentro da própria largura no celular (E002) (#1871)
-- 2026-12-23 `75df8bd` chore: reúne a auditoria de design completa em um só documento (#1867)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

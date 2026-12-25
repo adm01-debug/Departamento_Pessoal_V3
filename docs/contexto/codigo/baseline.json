@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b66512652f5fb6fd15b26af12f5cc8359dd99035",
+  "commit": "110b2a3b050bdc7b3e9a6ddd1e76d81360fe4d2c",
   "branch": "main",
-  "data_commit": "2026-12-25T02:12:10-03:00",
+  "data_commit": "2026-12-25T06:07:38Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "110b2a3",
+    "data": "2026-12-25",
+    "assunto": "fix(design): bordas com uma unica opacidade (E083) (#1990)"
+   },
    {
     "sha": "b665126",
     "data": "2026-12-25",
@@ -126,74 +131,69 @@
     "sha": "c39b6f2",
     "data": "2026-12-22",
     "assunto": "chore(deps): bump das actions + registra codeql v4.39.7 no catalogo de pins (#1854)"
-   },
-   {
-    "sha": "59da92e",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump react-day-picker (#1809)"
    }
   ],
-  "arquivos_mudados_7d": 302,
+  "arquivos_mudados_7d": 895,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 411
-   },
-   {
-    "pasta": "src/services/__tests__",
-    "mudancas": 133
+    "mudancas": 422
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 128
+    "mudancas": 152
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 141
+   },
+   {
+    "pasta": "src/services/__tests__",
+    "mudancas": 135
+   },
+   {
+    "pasta": "src/components/avaliacao",
+    "mudancas": 133
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 124
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 108
-   },
-   {
-    "pasta": "src/components/avaliacao",
-    "mudancas": 86
-   },
-   {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 81
-   },
-   {
     "pasta": "src/components/ponto",
-    "mudancas": 80
+    "mudancas": 122
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 79
+    "mudancas": 116
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 78
+    "mudancas": 102
    },
    {
     "pasta": "src/components/treinamentos",
-    "mudancas": 67
+    "mudancas": 102
+   },
+   {
+    "pasta": "src/pages/__tests__",
+    "mudancas": 86
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 62
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
     "mudancas": 60
    },
    {
-    "pasta": "src/utils/__tests__",
-    "mudancas": 47
+    "pasta": "src/components/folha",
+    "mudancas": 55
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 43
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 37
+    "pasta": "src/components/turnos",
+    "mudancas": 49
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -226,11 +226,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/security.yml",
-    "mudancas": 8
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "mudancas": 9
    },
    {
-    "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "arquivo": ".github/workflows/security.yml",
     "mudancas": 8
    },
    {
@@ -266,15 +266,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/audit-security-config.mjs",
+    "arquivo": "src/pages/FolhaPagamentoPage.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": ".github/workflows/ruleset-sync.yml",
     "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/audit-rls-tenant-open.mjs",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5514,
   "arquivos_codigo": 3085,
-  "linhas_codigo": 592737,
+  "linhas_codigo": 593456,
   "rotas": 125,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1324,19 +1324,19 @@
   },
   "src/calculators": {
    "arquivos": 30,
-   "linhas": 3117
+   "linhas": 3122
   },
   "src/components": {
    "arquivos": 1335,
-   "linhas": 256818
+   "linhas": 257332
   },
   "src/constants": {
    "arquivos": 11,
-   "linhas": 1278
+   "linhas": 1268
   },
   "src/contexts": {
    "arquivos": 7,
-   "linhas": 1114
+   "linhas": 1136
   },
   "src/errors": {
    "arquivos": 4,
@@ -1344,7 +1344,7 @@
   },
   "src/hooks": {
    "arquivos": 269,
-   "linhas": 33284
+   "linhas": 33356
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1352,7 +1352,7 @@
   },
   "src/lib": {
    "arquivos": 50,
-   "linhas": 4847
+   "linhas": 4864
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1364,19 +1364,19 @@
   },
   "src/pages": {
    "arquivos": 192,
-   "linhas": 65740
+   "linhas": 65764
   },
   "src/providers": {
    "arquivos": 6,
-   "linhas": 152
+   "linhas": 181
   },
   "src/schemas": {
    "arquivos": 43,
-   "linhas": 10632
+   "linhas": 10625
   },
   "src/services": {
    "arquivos": 250,
-   "linhas": 52224
+   "linhas": 52229
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1388,15 +1388,15 @@
   },
   "src/tests": {
    "arquivos": 5,
-   "linhas": 378
+   "linhas": 381
   },
   "src/types": {
    "arquivos": 14,
-   "linhas": 1058
+   "linhas": 1102
   },
   "src/utils": {
    "arquivos": 94,
-   "linhas": 11979
+   "linhas": 11980
   },
   "stylelint.config.js": {
    "arquivos": 1,

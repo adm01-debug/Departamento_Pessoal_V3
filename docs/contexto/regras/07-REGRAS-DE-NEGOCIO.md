@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b66512652f` · branch `main` · 2026-12-25 05:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `110b2a3b05` · branch `main` · 2026-12-25 06:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3187,7 +3187,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **FeedbacksFocoBanner({ pendentes, prazo, indice = 0, onVerPendentes }: FeedbacksFocoBannerProps)** — `src/components/avaliacao/FeedbacksFocoBanner.tsx`
   ```
-  if (pendentes <= 0) return null; return ( <motion.div {...entradaCard(indice)} className="flex flex-col gap-3 rounded-xl border border-destructive-vivid/30 bg-destructive-vivid/10 px-4 py-3 lg:flex-row lg:items-center lg:gap-4" > <div className="flex min-w-0 flex-1 items-center gap-3"> <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-destructive-vivid/15 text-destructive-vivid"> <AlertTriangle className="h-4.5 w-4.5" /> </span> <div className="min-w-0"> <p class …
+  if (pendentes <= 0) return null; return ( <motion.div {...entradaCard(indice)} className="flex flex-col gap-3 rounded-xl border border-destructive-vivid/30 bg-destructive-vivid/10 px-4 py-3 lg:flex-row lg:items-center lg:gap-4" > <div className="flex min-w-0 flex-1 items-center gap-3"> <span className="flex w-9 shrink-0 items-center justify-center rounded-full bg-destructive-vivid/15 text-destructive-vivid"> <AlertTriangle className="h-4.5 w-4.5" /> </span> <div className="min-w-0"> <p className …
   ```
 - **FeedbacksResumo({ distribuicao, media, delta, tipos, total, indiceBase = 2, reduzirMovimento = false, onNovoFeedback, }: FeedbacksResumo)** — `src/components/avaliacao/FeedbacksResumo.tsx`
   ```
@@ -3497,7 +3497,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (!Number.isInteger(v.dias)) return 'O prazo precisa ser um número inteiro de dias.'; if (v.dias < 1) return 'O prazo precisa ser de pelo menos 1 dia.'; if (v.dias > DIAS_MAXIMO) return `O prazo não pode passar de ${DIAS_MAXIMO} dias (10 anos).`; if (v.observacao !== null && v.observacao.length > 500) return 'A observação passa de 500 caracteres.'; return null;
   ```
-- **GerarLinkCienciaDialog({ medidaId, colaboradorNome, open, onOpenChange, }: GerarLinkCienciaDialogProps)** — `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx`
+- **GerarLinkCienciaDialog({ medidaId, colaboradorNome, open, onOpenChange }: GerarLinkCienciaDialogProps)** — `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx`
   ```
   const [gerando, setGerando] = useState(false); const [link, setLink] = useState<LinkGerado | null>(null); const [copiado, setCopiado] = useState(false); async function gerar() { if (!medidaId) return; setGerando(true); try { const { data, error } = await supabase.rpc('medida_gerar_link_ciencia', { p_medida_id: medidaId, }); if (error) throw error; const res = data as unknown as { success: boolean; token: string; url_path: string; expires_at: string }; if (!res?.success) throw new Error('Não foi …
   ```
@@ -4543,7 +4543,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **validatePasswordFull(password: string)** — `src/utils/passwordPolicy.ts`
   ```
-  const base = validatePassword(password); if (!base.valid) return base; const { breached, count } = await checkPasswordBreach(password); const warnings: string[] = []; if (breached) { warnings.push( `Esta senha apareceu em ${count.toLocaleString('pt-BR')} vazamentos de dados. Considere usar outra.` ); } return { ...base, warnings };
+  const base = validatePassword(password); if (!base.valid) return base; const { breached, count } = await checkPasswordBreach(password); const warnings: string[] = []; if (breached) { warnings.push(`Esta senha apareceu em ${count.toLocaleString('pt-BR')} vazamentos de dados. Considere usar outra.`); } return { ...base, warnings };
   ```
 - **iniciaisDoNome(nome: string | null | undefined, alternativa = '—')** — `src/utils/pontoGeofencing.ts`
   ```
@@ -5017,6 +5017,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transition={{ delay: i * 0.02 }}` | `src/components/medidas-disciplinares/MedidasTable.tsx` |
 | `transition={{ delay: i * 0.03 }}` | `src/components/medidas-disciplinares/MedidasTable.tsx` |
 | `transition={{ delay: i * 0.04 }}` | `src/components/medidas-disciplinares/MedidasTimeline.tsx` |
+| `transition={{ delay: i * 0.05 }}` | `src/components/obrigacoes/ObrigacoesKPIs.tsx` |
 | `* 100ms entre um item e o seguinte, contra os 50ms (`index * 0.05`) da` | `src/components/organograma/organogramaCascade.ts` |
 | `* • `delay: index * 0.1`: o atraso cresce com a posição do item na árvore` | `src/components/organograma/organogramaCascade.ts` |
 | `* Quanto do FIM de um passo o passo seguinte pode atropelar, em segundos: 30% da` | `src/components/organograma/organogramaReveal.ts` |
@@ -5141,8 +5142,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
 | `* em 100% (`initial={false}`), sem espera e sem varredura.` | `src/components/ui/revelacaoGrafico.tsx` |
 | `// Radix em si fica intocado (ref/seleção/teclado/Collection 100% originais)` | `src/components/ui/select.tsx` |
-| `100% Radix (posicionamento/Popper/scroll/collision, intocados).` | `src/components/ui/select.tsx` |
-| … +184 linhas — lista completa em `context.json` | |
+| … +185 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5282,6 +5282,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `MIN_CARACTERES_JUSTIFICATIVA` | `10` | `src/components/avaliacao/statusFeedback.ts` |
 | `CHAVE_HISTORICO_FEEDBACK` | `'historico_feedback'` | `src/components/avaliacao/useHistoricoFeedback.ts` |
 | `LIMITE_VISIVEL` | `3` | `src/components/banco-horas/AlertaSaldoNegativoCard.tsx` |
+| `CARTAO` | `'min-w-0 overflow-hidden rounded-[11px] border-border bg-card'` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `LINHA_CARTAO` | `'flex items-center gap-[10px] border p-[13px]'` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `COLUNA_TEXTO` | `'flex min-w-0 flex-1 flex-col items-start gap-[3px]'` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `POR_PAGINA_PADRAO` | `8` | `src/components/banco-horas/ExtratoBancoHoras.tsx` |
@@ -5328,7 +5329,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ANDAMENTO_GAP` | `0.22` | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | `ANDAMENTO_INICIO` | `0.6` | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | `COLUNAS_RELATORIO` | `'grid grid-cols-2 gap-x-4 gap-y-3 '` | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
-| `SUPERFICIE_LINHA` | `'rounded-lg border border-border/30 bg-background/40 '` | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
+| `SUPERFICIE_LINHA` | `'rounded-lg border border-border bg-background/40 '` | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
 | `PAGINA_TRILHA` | `500` | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
 | `PAGINAS_TRILHA` | `4` | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
 | `COR_TOTAL` | `'hsl(190 92% 52%)'` | `src/components/desligamentos/TurnoverChart.tsx` |
@@ -5449,8 +5450,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `JANELA_COMPARACAO_DIAS` | `45` | `src/components/recrutamento/analyticsComum.ts` |
 | `DIAS_ALERTA_ETAPA` | `21` | `src/components/recrutamento/analyticsComum.ts` |
 | `DIAS_ALERTA_VAGA` | `15` | `src/components/recrutamento/analyticsComum.ts` |
-| `DIA_MS` | `24` | `src/components/recrutamento/analyticsComum.ts` |
-| … +480 linhas — lista completa em `context.json` | | |
+| … +481 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
