@@ -1,3 +1,4 @@
+import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -63,7 +64,7 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
               const vencida = g.status !== 'paga' && g.data_vencimento && new Date(g.data_vencimento) < hoje;
               return (
                 <TableRow key={g.id} className="hover:bg-accent/30 transition-colors">
-                  <TableCell className="font-body font-medium">{g.competencia}</TableCell>
+                  <TableCell className="font-body font-medium">{competenciaTexto(g.competencia)}</TableCell>
                   <TableCell className="font-body font-semibold">
                     {g.valor_total ? formatCurrency(Number(g.valor_total)) : '—'}
                   </TableCell>

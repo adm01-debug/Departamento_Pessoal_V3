@@ -19,7 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { todayLocalISO } from '@/utils/dateLocal';
-import { formatDate } from '@/utils/format';
+import { competenciaTexto, formatDate } from '@/utils/format';
 /** Motivo dos botões de geração ficarem desabilitados antes de escolher a folha. */
 const AVISO_SEM_FOLHA = 'Escolha a competência para gerar';
 
@@ -288,7 +288,7 @@ export default function FinanceiroBancarioPage() {
                   <SelectContent>
                     {folhas.map((f) => (
                       <SelectItem key={f.id} value={f.id}>
-                        {f.competencia} - {f.tipo}
+                        {competenciaTexto(f.competencia)} - {f.tipo}
                       </SelectItem>
                     ))}
                   </SelectContent>

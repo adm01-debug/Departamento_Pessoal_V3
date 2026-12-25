@@ -13,7 +13,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { formatDate } from '@/utils/format';
+import { competenciaTexto, formatDate } from '@/utils/format';
 import { ProvisoesTab } from '@/components/contabilidade/ProvisoesTab';
 import { loggerService } from '@/services/loggerService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
@@ -156,7 +156,7 @@ export default function ContabilidadePage() {
                 <SelectContent>
                   {folhas.map((f) => (
                     <SelectItem key={f.id} value={f.id}>
-                      {f.competencia}
+                      {competenciaTexto(f.competencia)}
                     </SelectItem>
                   ))}
                 </SelectContent>

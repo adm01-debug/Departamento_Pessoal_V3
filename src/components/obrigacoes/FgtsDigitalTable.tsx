@@ -1,4 +1,5 @@
 ﻿import { Card } from '@/components/ui/card';
+import { competenciaTexto } from '@/utils/format';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -84,7 +85,7 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
               const vencida = g.status !== 'paga' && g.vencimento && new Date(g.vencimento) < hoje;
               return (
                 <TableRow key={g.id} className="hover:bg-accent/30 transition-colors">
-                  <TableCell className="font-body font-medium">{g.competencia}</TableCell>
+                  <TableCell className="font-body font-medium">{competenciaTexto(g.competencia)}</TableCell>
                   <TableCell className="font-body text-sm capitalize">{g.tipo}</TableCell>
                   <TableCell className="font-body font-semibold">
                     {g.valor_total ? formatCurrency(Number(g.valor_total)) : '—'}
