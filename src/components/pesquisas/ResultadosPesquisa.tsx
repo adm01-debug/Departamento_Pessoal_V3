@@ -99,7 +99,7 @@ export function ResultadosPesquisa({ pesquisaId, anonima }: ResultadosPesquisaPr
       </p>
 
       {resumos.map((r) => (
-        <div key={r.id} className="rounded-[10px] border border-border/40 px-2.5 py-2">
+        <div key={r.id} className="rounded-[10px] border border-border px-2.5 py-2">
           <p className="text-[11px] font-medium leading-snug text-foreground">{r.texto}</p>
           {r.total === 0 ? (
             <p className="text-[10px] text-muted-foreground">Sem resposta.</p>

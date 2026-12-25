@@ -52,7 +52,7 @@ export function TreinamentoCursoAcoes({
             size="icon"
             aria-label={`Ações do curso ${nome}`}
             className={cn(
-              'h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground',
+              ' w-7 rounded-lg text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground',
               className
             )}
           >

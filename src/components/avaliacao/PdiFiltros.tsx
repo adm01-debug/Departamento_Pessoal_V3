@@ -137,7 +137,7 @@ export function PdiFiltros({
         />
 
         <Select value={status} onValueChange={(v) => onStatus(v as CategoriaPdi)}>
-          <SelectTrigger aria-label="Status" className="h-9 w-full rounded-lg sm:w-[170px]">
+          <SelectTrigger aria-label="Status" className="w-full rounded-lg sm:w-[170px]">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -150,7 +150,7 @@ export function PdiFiltros({
         </Select>
 
         <Select value={competencia || TODOS} onValueChange={(v) => onCompetencia(v === TODOS ? '' : v)}>
-          <SelectTrigger aria-label="Competência" className="h-9 w-full rounded-lg sm:w-[190px]">
+          <SelectTrigger aria-label="Competência" className="w-full rounded-lg sm:w-[190px]">
             <SelectValue placeholder="Competência" />
           </SelectTrigger>
           <SelectContent>
@@ -164,7 +164,7 @@ export function PdiFiltros({
         </Select>
 
         <Select value={colaboradorId || TODOS} onValueChange={(v) => onColaboradorId(v === TODOS ? '' : v)}>
-          <SelectTrigger aria-label="Colaborador" className="h-9 w-full rounded-lg sm:w-[190px]">
+          <SelectTrigger aria-label="Colaborador" className="w-full rounded-lg sm:w-[190px]">
             <SelectValue placeholder="Colaborador" />
           </SelectTrigger>
           <SelectContent>
@@ -184,7 +184,7 @@ export function PdiFiltros({
             <Button
               variant="outline"
               size="sm"
-              className="h-9 shrink-0 gap-1.5 rounded-lg border-border/40 px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
+              className="shrink-0 gap-1.5 rounded-lg border-border px-2.5 text-[13px] font-normal text-muted-foreground hover:text-foreground"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               Mais filtros
@@ -201,7 +201,7 @@ export function PdiFiltros({
                 Situação do prazo
               </p>
               <Select value={prazo} onValueChange={(v) => onPrazo(v as FiltroPrazo)}>
-                <SelectTrigger aria-label="Situação do prazo" className="h-9 rounded-lg">
+                <SelectTrigger aria-label="Situação do prazo" className="rounded-lg">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -226,7 +226,7 @@ export function PdiFiltros({
             variant="outline"
             size="sm"
             onClick={onLimpar}
-            className="h-9 shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 hover:text-primary"
+            className="shrink-0 gap-1.5 rounded-lg border-primary/40 bg-primary/10 px-2.5 text-[13px] font-normal text-primary transition-colors duration-200 hover:border-primary/60 hover:bg-primary/20 hover:text-primary"
           >
             <FilterX className="h-3.5 w-3.5" />
             Limpar filtros
@@ -236,7 +236,7 @@ export function PdiFiltros({
         <div className="ml-auto flex items-center gap-2">
           <span className="hidden whitespace-nowrap text-xs text-muted-foreground sm:inline">Ordenar por</span>
           <Select value={ordem} onValueChange={(v) => onOrdem(v as CriterioOrdemPdi)}>
-            <SelectTrigger aria-label="Ordenar por" className="h-9 w-full rounded-lg sm:w-[170px]">
+            <SelectTrigger aria-label="Ordenar por" className="w-full rounded-lg sm:w-[170px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

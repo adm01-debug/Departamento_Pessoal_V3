@@ -177,7 +177,7 @@ export default function CargosPage() {
         actions={<div className="flex gap-2">{/* Outras ações específicas se necessário */}</div>}
         stats={
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
-            <Card className="border-border/30 rounded-2xl bg-card/50 shadow-xs">
+            <Card className="rounded-2xl bg-card/50 shadow-xs">
               <CardContent className="p-4">
                 <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Total Cargos</p>
                 <h3 className="text-2xl font-display font-bold">{total}</h3>
@@ -196,7 +196,7 @@ export default function CargosPage() {
         renderRow={(cargo) => (
           <TableRow
             key={cargo.id}
-            className="hover:bg-accent/20 transition-colors group border-b border-border/10 last:border-0"
+            className="hover:bg-accent/20 transition-colors group border-b border-border last:border-0"
           >
             <TableCell className="py-4 pl-6">
               <div className="flex flex-col">
@@ -208,7 +208,7 @@ export default function CargosPage() {
             </TableCell>
             <TableCell className="font-mono text-[11px] font-medium">{cargo.cbo || 'Não inf.'}</TableCell>
             <TableCell>
-              <Badge variant="outline" className="text-[10px] font-bold border-border/50 bg-muted/30">
+              <Badge variant="outline" className="text-[10px] font-bold border-border bg-muted/30">
                 Lvl {cargo.nivel_hierarquico || 1}
               </Badge>
             </TableCell>

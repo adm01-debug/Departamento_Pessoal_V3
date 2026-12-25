@@ -1,6 +1,40 @@
 // V15-490
 import { type ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+// Sem isto o cn() trata text-control (tamanho da escala) como cor e o apaga,
+// fazendo o botão padrão sair com os 16px do navegador em vez de 13px.
+const twMerge = extendTailwindMerge<'texto-numerico'>({
+  extend: {
+    theme: {
+      text: [
+        'display-xl',
+        'display',
+        'h1',
+        'h2',
+        'h3',
+        'heading',
+        'body',
+        'body-sm',
+        'control',
+        'caption',
+        'label',
+        'overline',
+        'badge',
+        'data',
+      ],
+      shadow: ['card', 'elevated', 'glass', 'glow', (v: string) => v.startsWith('glow-')],
+    },
+    classGroups: {
+      // text-numeric só define o estilo dos números; sem grupo próprio ele apagaria a cor vizinha.
+      'texto-numerico': ['text-numeric'],
+      // E048: `duration-base` é utilitário do index.css (não do tema do Tailwind); sem o
+      // grupo o cn() não sabe que ele é duração e não chega a substituir `duration-200`.
+      duration: [{ duration: ['base'] }],
+    },
+  },
+});
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

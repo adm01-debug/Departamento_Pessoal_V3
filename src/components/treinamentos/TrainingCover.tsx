@@ -57,7 +57,7 @@ function CapaQuadrada({ estilo, categoria }: { estilo: EstiloCategoriaTreinament
     <div
       aria-hidden
       className={cn(
-        'relative isolate flex h-full w-full flex-col justify-between overflow-hidden border border-border/40 p-2',
+        'relative isolate flex h-full w-full flex-col justify-between overflow-hidden border border-border p-2',
         estilo.capa
       )}
     >
