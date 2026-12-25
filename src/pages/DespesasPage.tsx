@@ -415,6 +415,7 @@ export default function DespesasPage() {
                             <Button
                               aria-label={`Ver comprovante de ${d.descricao}`}
                               size="icon"
+                              className="h-8 w-8"
                               variant="ghost"
                               title="Ver comprovante"
                               onClick={() => d.comprovante_url && abrirComprovante(d.comprovante_url)}
@@ -428,7 +429,7 @@ export default function DespesasPage() {
                                 aria-label={`Aprovar despesa ${d.descricao}`}
                                 size="icon"
                                 variant="ghost"
-                                className="text-success"
+                                className="text-success h-8 w-8"
                                 title="Aprovar"
                                 onClick={() => aprovar.mutate(d.id)}
                               >
@@ -438,7 +439,7 @@ export default function DespesasPage() {
                                 aria-label={`Rejeitar despesa ${d.descricao}`}
                                 size="icon"
                                 variant="ghost"
-                                className="text-destructive"
+                                className="text-destructive h-8 w-8"
                                 title="Rejeitar"
                                 onClick={() => setRejectTarget(d.id)}
                               >
@@ -451,7 +452,7 @@ export default function DespesasPage() {
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="text-primary"
+                                className="text-primary h-8 w-8"
                                 aria-label={`Enviar ${d.descricao} para a folha`}
                                 title="Enviar para a folha"
                                 onClick={() => setIntegrando(d)}
@@ -462,7 +463,7 @@ export default function DespesasPage() {
                                 aria-label={`Marcar despesa ${d.descricao} como paga`}
                                 size="icon"
                                 variant="ghost"
-                                className="text-primary"
+                                className="text-primary h-8 w-8"
                                 title="Marcar como pago"
                                 disabled={marcarPago.isPending}
                                 onClick={() => marcarPago.mutate(d.id)}
@@ -476,7 +477,7 @@ export default function DespesasPage() {
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="text-destructive"
+                                className="text-destructive h-8 w-8"
                                 aria-label={`Excluir despesa ${d.descricao}`}
                                 title={`Excluir despesa ${d.descricao}`}
                               >
