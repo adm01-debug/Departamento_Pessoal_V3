@@ -72,7 +72,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
         title: 'Excelência Operacional',
         description: 'Parabéns! Sua gestão de férias está em dia.',
 
+
         justification: `Nenhum período aquisitivo vencido e ${stats.pendentes} solicitação(ões) pendente(s). O passivo trabalhista não é consultado aqui.`,
+
 
         action: 'Ver Histórico',
         link: 'solicitacoes',
@@ -136,7 +138,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 <div className="flex items-center gap-1.5">
                   <Info className="h-3 w-3 text-muted-foreground" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+
                     Como chegamos aqui
+
                   </span>
                 </div>
                 <p className="text-[10px] text-muted-foreground/80 leading-relaxed italic border-l-2 border-primary/20 pl-2">
@@ -151,22 +155,26 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                     {insight.type === 'critical'
                       ? 'Taxa de Vencimento'
                       : insight.type === 'warning'
+
                         ? 'Solicitações Pendentes'
                         : insight.type === 'success'
                           ? 'Vencimentos e Pendências'
                           : 'Adesão ao Abono'}
+
                   </Badge>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between mt-1 pt-2 border-t border-current/5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-1 pt-2 border-t border-current/5">
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
                         variant="ghost"
                         size="sm"
+
                         className="px-2 text-[10px] gap-1 text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+
                         onClick={() => {
                           handleLink('solicitacoes');
                           toast.info('Navegando para a lista de solicitações com trilha de auditoria completa.');
@@ -184,7 +192,9 @@ export function FeriasInsights({ stats }: FeriasInsightsProps) {
                 <Button
                   variant="ghost"
                   size="sm"
+
                   className={`h-7 px-2 text-[10px] gap-1 font-bold ${insight.color} hover:${insight.bgColor} rounded-lg transition-all`}
+
                   onClick={() => handleLink(insight.link)}
                 >
                   {insight.action} <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
