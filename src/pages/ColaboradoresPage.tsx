@@ -325,7 +325,7 @@ export default function ColaboradoresPage() {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="h-11 rounded-xl gap-2 px-4 shadow-xs bg-card/50">
+                <Button variant="outline" className="h-9 rounded-xl gap-2 px-4 shadow-xs bg-card/50">
                   <Download className="h-4 w-4" />
                   <span>Exportar Dados</span>
                 </Button>
@@ -344,7 +344,7 @@ export default function ColaboradoresPage() {
 
             <Button
               onClick={() => navigate('/colaboradores/novo')}
-              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
+              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
             >
               <Users className="h-4 w-4" />
               Novo Colaborador

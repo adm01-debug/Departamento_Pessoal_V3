@@ -95,7 +95,11 @@ export function FeriasKPIs({ stats }: { stats: FeriasStats }) {
                   </CardContent>
                 </Card>
               </TooltipTrigger>
+<<<<<<< HEAD
               <TooltipContent side="bottom" className="bg-popover/95 backdrop-blur-xs border-border">
+=======
+              <TooltipContent side="bottom" className="bg-popover/95 backdrop-blur-xs border-border/40">
+>>>>>>> tmp-e075
                 <p className="text-xs font-body max-w-[180px]">{tooltip}</p>
               </TooltipContent>
             </Tooltip>

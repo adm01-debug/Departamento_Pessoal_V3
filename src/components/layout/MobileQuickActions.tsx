@@ -197,7 +197,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
 
             <Button
               variant="outline"
-              className="w-full h-12 rounded-2xl border-dashed border-primary/30 text-primary hover:bg-primary/5 mt-2"
+              className="w-full  rounded-2xl border-dashed border-primary/30 text-primary hover:bg-primary/5 mt-2"
               onClick={() => onOpenChange(false)}
             >
               Fechar Painel

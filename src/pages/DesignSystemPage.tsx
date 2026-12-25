@@ -171,7 +171,11 @@ export default function DesignSystemPage() {
               <h3 className="text-2xl font-display font-medium">Heading 3 — Display Medium</h3>
               <h4 className="text-xl font-display font-medium">Heading 4 — Display Medium</h4>
             </div>
+<<<<<<< HEAD
             <div className="border-t border-border pt-4 space-y-2">
+=======
+            <div className="border-t border-border/30 pt-4 space-y-2">
+>>>>>>> tmp-e075
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
                 Body — Plus Jakarta Sans
               </p>
@@ -341,15 +345,21 @@ export default function DesignSystemPage() {
             { name: 'card', class: 'shadow-card' },
             { name: 'elevated', class: 'shadow-elevated' },
             { name: 'glass', class: 'shadow-glass' },
-            { name: 'float', class: 'shadow-float' },
             { name: 'glow', class: 'shadow-glow' },
-            { name: 'glow-sm', class: 'shadow-glow-sm' },
-            { name: 'glow-lg', class: 'shadow-glow-lg' },
+            { name: 'glow-sm', class: 'shadow-glow' },
+            { name: 'glow-lg', class: 'shadow-glow' },
             { name: 'elegant', class: 'shadow-elegant' },
           ].map((s) => (
             <div
               key={s.name}
+<<<<<<< HEAD
               className={cn('h-24 rounded-2xl bg-card border border-border flex items-center justify-center', s.class)}
+=======
+              className={cn(
+                'h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center',
+                s.class
+              )}
+>>>>>>> tmp-e075
             >
               <p className="text-xs font-mono text-muted-foreground">{s.name}</p>
             </div>
@@ -362,7 +372,6 @@ export default function DesignSystemPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
             { name: 'fade-in', class: 'animate-fade-in' },
-            { name: 'slide-up', class: 'animate-slide-up' },
             { name: 'scale-in', class: 'animate-scale-in' },
             { name: 'bounce-in', class: 'animate-bounce-in' },
             { name: 'float', class: 'animate-float' },
@@ -372,7 +381,11 @@ export default function DesignSystemPage() {
           ].map((a) => (
             <div
               key={a.name}
+<<<<<<< HEAD
               className="h-24 rounded-2xl bg-card border border-border flex items-center justify-center"
+=======
+              className="h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center"
+>>>>>>> tmp-e075
             >
               <div className={cn('h-10 w-10 rounded-xl bg-primary', a.class)} />
               <p className="text-[10px] font-mono text-muted-foreground ml-2">{a.name}</p>

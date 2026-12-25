@@ -82,7 +82,7 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
             <Button
               size="icon"
               variant="outline"
-              className="h-7 w-7"
+              className=" w-7"
               aria-label="Nova anotação"
               onClick={() => setFormOpen(true)}
             >

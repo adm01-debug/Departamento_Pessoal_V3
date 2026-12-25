@@ -184,7 +184,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
       <Button
         size="sm"
         variant="outline"
-        className="mt-1 h-7 rounded-lg text-xs"
+        className="mt-1  rounded-lg text-xs"
         disabled={!decisaoFolha.permitido || integrarFolha.isPending}
         title={decisaoFolha.motivo}
         onClick={() => integrarFolha.mutate()}
@@ -205,7 +205,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
     <Button
       size="sm"
       variant="outline"
-      className="mt-1 h-7 rounded-lg text-xs"
+      className="mt-1  rounded-lg text-xs"
       disabled={!decisaoESocial.permitido || enfileirar.isPending}
       title={decisaoESocial.motivo}
       onClick={() => enfileirar.mutate()}
@@ -229,7 +229,7 @@ export function MedidaIntegracoesCard({ medida, isRHOrAdmin }: MedidaIntegracoes
           <Button
             size="sm"
             variant="ghost"
-            className="h-7 rounded-lg text-xs"
+            className=" rounded-lg text-xs"
             onClick={() => {
               void qc.invalidateQueries({ queryKey: chaveIntegracao(medida.id) });
               void qc.invalidateQueries({ queryKey: chaveEventoESocial(medida.id, empresaId) });

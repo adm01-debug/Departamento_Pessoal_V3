@@ -332,7 +332,7 @@ export function TodosCiclosTable({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-muted-foreground"
+                            className=" w-7 text-muted-foreground"
                             aria-label={`Ações do ciclo ${c.nome}`}
                           >
                             <MoreHorizontal className="h-4 w-4" />

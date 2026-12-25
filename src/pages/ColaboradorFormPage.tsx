@@ -166,13 +166,13 @@ export default function ColaboradorFormPage() {
             {isEditing && id && <DefinirPinQuiosqueDialog colaboradorId={id} />}
             <Button
               variant="outline"
-              className="h-11 rounded-xl px-4 shadow-xs bg-card/50"
+              className="h-9 rounded-xl px-4 shadow-xs bg-card/50"
               onClick={() => navigate('/colaboradores')}
             >
               Cancelar
             </Button>
             <Button
-              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow hover:shadow-glow-lg transition-all"
+              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
               onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending || !empresaAtual?.id}
             >

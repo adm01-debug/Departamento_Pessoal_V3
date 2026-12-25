@@ -29,7 +29,11 @@ export function ObrigacoesKPIs({ dctfCount, sefipCount, totalFgts, totalInss, gu
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
         >
+<<<<<<< HEAD
           <Card className="rounded-2xl overflow-hidden">
+=======
+          <Card className="border-border/30 rounded-2xl overflow-hidden">
+>>>>>>> tmp-e075
             <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
             <CardContent className="p-3 flex items-center gap-3">
               <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>

@@ -225,7 +225,7 @@ export default function LoginPage() {
               transition={{ duration: 0.4 }}
               className="flex items-center gap-3"
             >
-              <div className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center shadow-glow-lime">
+              <div className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center shadow-glow">
                 <Zap className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
@@ -362,7 +362,7 @@ export default function LoginPage() {
                     )}
                     <Button
                       type="submit"
-                      className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                      className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                       disabled={loading || totpCode.replace(/\s/g, '').length !== 6}
                     >
                       {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -458,7 +458,7 @@ export default function LoginPage() {
                           )}
                           <Button
                             type="submit"
-                            className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                            className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                             disabled={loading}
                           >
                             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -548,7 +548,7 @@ export default function LoginPage() {
                         )}
                         <Button
                           type="submit"
-                          className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                          className="w-full h-9 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                           disabled={loading || authLoading || lockState.isLocked}
                         >
                           {(loading || authLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -569,7 +569,11 @@ export default function LoginPage() {
                             <Button
                               type="button"
                               variant="outline"
+<<<<<<< HEAD
                               className="h-11 rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2"
+=======
+                              className="h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2"
+>>>>>>> tmp-e075
                               onClick={handleGoogleSignIn}
                               disabled={googleLoading}
                             >
@@ -604,7 +608,11 @@ export default function LoginPage() {
                           <Button
                             type="button"
                             variant="outline"
+<<<<<<< HEAD
                             className="h-11 rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
+=======
+                            className="h-9 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
+>>>>>>> tmp-e075
                             onClick={handleGovBrSignIn}
                             disabled={govBrLoading}
                           >

@@ -833,7 +833,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'shadow-(glow-sm|glow-lg|glow-lime|float|elegant)\b|duration-normal|p-card-space|p-section|space-y-section|font-heading|animate-(slide-up|bounce-in|float|glow-pulse|pop|wiggle)\b' src -g '!**/**tests**/**' -g '!**/avaliacao/**' = 0 (hoje 40). rg -n 'duration-(fast|slow|normal)\b' src -g '!**/**tests**/**' = 0 (hoje 13). rg -c 'transition-duration-base: 200ms' src/index.css = 1 (hoje nenhuma). Em 1366x768, na aba Banco de Horas, o botão do cabeçalho computa transition-duration de 0,2s. Vitest de BancoHorasCabecalho e PontoAcoesCabecalho passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E047
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E049 — Organizar as camadas de sobreposição em 5 níveis com nome
 
@@ -1289,7 +1289,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** Definir X=(-g '_.tsx' -g '!**/avaliacao/**' -g '!**/**tests**/**' -g '!**/PontoKioskPage.tsx' -g '!**/ContratacaoPage.tsx' -g '!**/TokenInput.tsx' -g '!**/LoginPage.tsx' -g '!**/PontoClockRegister.tsx' -g '!**/MobileQuickActions.tsx' -g '!**/app-pagination.tsx' -g '!**/data-table-toolbar.tsx' -g '!\**/treinamentos/*Filtros.tsx'). rg -U --count-matches --no-filename '<Button\b(?:=>|[^>])*?["'"'"' ]h-(5|6|7|12|14|\[)' src "${X[@]}" → nenhuma linha (hoje soma 216). rg -UP --count-matches --no-filename '<Button\b(?:=>|[^>])_?["'"'"' ]h-11(?! sm:h-)' src "${X[@]}" → nenhuma linha (hoje soma 28). Em 1366x768, os ícones da coluna Ações de /horas-extras medem 32x32 (hoje 29x29) e, em /premiacoes, as abas, o período, CSV, PDF e Nova Campanha medem 36 px na mesma linha. Em 375, os botões que eram de 44 px continuam com 44 px. npm run verificar:layout, npm run verificar:tipografia e os 5 testes citados passam.
 - **Impacto:** A · **Esforço:** G · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E076 — Remover o gradiente limão dos 45 botões que já são primários
 
@@ -1633,7 +1633,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'h-full w-full table-fixed|min-w-\[104px\]|h-\[22px\] w-\[22px\] rounded|w-\[34px\]" />' src/components/banco-horas/ExtratoBancoHoras.tsx` = 0 (hoje 4). `rg -n 'border-primary bg-primary' src/components/banco-horas/CabecalhoBancoHoras.tsx` = 0 (hoje 1). Em 1366x768: linhas de 48px (as 8 somam 384px, hoje 560px), texto da busca inteiro e só 'Lançar horas' em limão. O teste BancoHorasCabecalho passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E069, E075
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E094 — Encurtar o vazio de aprovações e alinhar a tabela de Horas Extras
 

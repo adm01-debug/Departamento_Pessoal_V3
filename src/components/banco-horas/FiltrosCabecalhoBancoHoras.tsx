@@ -62,15 +62,15 @@ import {
 } from './bancoHorasComum';
 
 /**
- * Geometria comum dos dois gatilhos — 34 px de classe (42,5 px renderizados pela
- * escala global de 125%), como o botão Exportar: os controles do recorte sobem
- * para a faixa confortável de toque (40–44 px) sem virar ação primária.
+ * Geometria comum dos dois gatilhos — `h-9` (36 px de classe), `rounded-lg` e
+ * `text-control` (12 px), como o botão Exportar: os três controles da faixa
+ * ficam na mesma régua, e só "Lançar horas" é preenchido.
  *
  * Só a GEOMETRIA e a transição moram aqui; cor/halo são de cada gatilho, porque
  * a hierarquia da faixa depende disso (ver `CLASSE_GATILHO_*` abaixo).
  */
 const CLASSE_GATILHO_BASE =
-  'h-[34px] shrink-0 gap-[8px] rounded-[10px] px-[13px] text-[12px] font-medium transition-all duration-fast';
+  'h-9 shrink-0 gap-[8px] rounded-lg px-[13px] text-control font-medium transition-all duration-fast';
 
 /**
  * Seletor de período — `SelectTrigger` do DS.
@@ -98,7 +98,7 @@ const CLASSE_GATILHO_PERIODO = cn(
  *   • `hover:shadow-glow` — halo lime de baixa opacidade (`0 0 20px -5px`,
  *     a régua de todos os glows do DS). `box-shadow` não entra no layout, então
  *     nada se desloca ao passar o mouse;
- *   • 220 ms (`duration-fast`), dentro da faixa pedida de 200–250 ms, e NENHUMA
+ *   • 200 ms (`duration-base`), dentro da faixa pedida de 200–250 ms, e NENHUMA
  *     animação em loop/pulso.
  *
  * Texto e ícone continuam em `--foreground` nos dois estados (o `hover:text-*`
@@ -119,7 +119,7 @@ const CLASSE_MAIS_FILTROS = cn(
 const CLASSE_MAIS_FILTROS_ATIVO = 'border-primary/50 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary';
 
 /** Geometria do `DatePicker` dentro dos painéis (mesma régua dos gatilhos). */
-const CLASSE_CAMPO_DATA = 'h-[31px] rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
+const CLASSE_CAMPO_DATA = 'h-8 rounded-[9px] bg-secondary/40 px-[9px] text-[11px]';
 
 /**
  * Atalhos do seletor. `personalizado` não é uma janela fixa: ele abre o painel

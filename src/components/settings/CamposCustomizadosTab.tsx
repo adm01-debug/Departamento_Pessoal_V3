@@ -315,19 +315,14 @@ export function CamposCustomizadosTab() {
                           size="icon"
                           variant="ghost"
                           aria-label="Editar"
-                          className="h-7 w-7"
+                          className=" w-7"
                           onClick={() => handleEdit(c)}
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
                         <ConfirmDialog
                           trigger={
-                            <Button
-                              size="icon"
-                              variant="ghost"
-                              aria-label="Excluir"
-                              className="h-7 w-7 text-destructive"
-                            >
+                            <Button size="icon" variant="ghost" aria-label="Excluir" className=" w-7 text-destructive">
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }

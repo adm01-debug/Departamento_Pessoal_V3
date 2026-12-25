@@ -564,7 +564,11 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   variant="outline"
                   size="sm"
                   onClick={handleExportar}
+<<<<<<< HEAD
                   className="h-11 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
+=======
+                  className="h-9 shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
+>>>>>>> tmp-e075
                 >
                   <Download className="h-3.5 w-3.5" /> Exportar Trilha
                 </Button>
@@ -661,8 +665,13 @@ export function TrilhaAuditoriaDesligamentos({ tabela = 'desligamentos' }: Trilh
                   onClick={() => setPainelAberto((aberto) => !aberto)}
                   aria-expanded={painelAberto}
                   className={cn(
+<<<<<<< HEAD
                     'h-[38px] shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs',
                     painelAberto ? 'border-primary/40 text-primary' : 'border-border'
+=======
+                    ' shrink-0 gap-1.5 whitespace-nowrap rounded-[10px] border px-2.5 text-xs',
+                    painelAberto ? 'border-primary/40 text-primary' : 'border-border/40'
+>>>>>>> tmp-e075
                   )}
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" /> Mais filtros
