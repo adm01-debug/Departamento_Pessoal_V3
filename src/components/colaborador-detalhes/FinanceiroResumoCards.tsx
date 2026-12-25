@@ -442,12 +442,12 @@ export function HoleritesPreviewCard({
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-6 px-3 text-[10px]">Competência</TableHead>
-                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Bruto</TableHead>
-                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Descontos</TableHead>
-                  <TableHead className="h-6 px-3 text-[10px] text-right tabular-nums">Líquido</TableHead>
-                  <TableHead className="h-6 px-3 text-[10px] text-center">Status</TableHead>
-                  <TableHead className="h-6 px-3 text-[10px] text-center">Ações</TableHead>
+                  <TableHead className="px-3 text-[10px]">Competência</TableHead>
+                  <TableHead className="px-3 text-[10px] text-right tabular-nums">Bruto</TableHead>
+                  <TableHead className="px-3 text-[10px] text-right tabular-nums">Descontos</TableHead>
+                  <TableHead className="px-3 text-[10px] text-right tabular-nums">Líquido</TableHead>
+                  <TableHead className="px-3 text-[10px] text-center">Status</TableHead>
+                  <TableHead className="px-3 text-[10px] text-center">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
