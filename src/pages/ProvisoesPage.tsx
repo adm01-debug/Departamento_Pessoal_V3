@@ -40,6 +40,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }
@@ -324,12 +325,8 @@ export default function ProvisoesPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={trendData}>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
-                        <XAxis dataKey="competencia" fontSize={10} tick={{ fill: 'hsl(var(--muted-foreground))' }} />
-                        <YAxis
-                          fontSize={10}
-                          tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                          tickFormatter={(v) => `R$${v / 1000}k`}
-                        />
+                        <XAxis dataKey="competencia" tick={EIXO_GRAFICO} />
+                        <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
                         <TooltipGrafico
                           formatter={(v) => formatCurrency(Number(v))}
                           contentStyle={{

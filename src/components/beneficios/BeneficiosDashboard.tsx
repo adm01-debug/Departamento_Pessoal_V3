@@ -5,6 +5,7 @@ import { Gift, Users, Wallet, TrendingUp, Info } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Tables } from '@/integrations/supabase/types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export type BeneficioComAdesao = Tables<'beneficios'> & { beneficios_colaboradores?: { count: number }[] | null };
 
@@ -103,7 +104,11 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                     ))}
                   </Pie>
                   <TooltipGrafico formatter={(v) => [`${v} adisões`, 'Total']} />
-                  <Legend />
+                  <Legend
+                    wrapperStyle={LEGENDA_GRAFICO}
+                    iconSize={8}
+                    formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+                  />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -122,7 +127,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                 <BarChart data={stats.costData} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="hsl(var(--muted))" />
                   <XAxis type="number" hide />
-                  <YAxis dataKey="name" type="category" fontSize={10} width={100} />
+                  <YAxis dataKey="name" type="category" tick={EIXO_GRAFICO} width={100} />
                   <TooltipGrafico formatter={(v) => formatCurrency(Number(v))} />
                   <Bar dataKey="custo" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                 </BarChart>

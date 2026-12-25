@@ -116,6 +116,7 @@ import {
   useCrescimentoBarras,
 } from '@/components/ui/crescimentoBarras';
 import { useMovimentoReduzido } from '@/lib/motionMode';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 // Régua do crescimento das barras deste card (fonte única: `ui/crescimentoBarras`).
 const BARRA_CRESCIMENTO_MS = CRESCIMENTO_BARRA_DURACAO_MS;
@@ -330,10 +331,10 @@ function TickCategoria({ x = 0, y = 0, payload }: { x?: number; y?: number; payl
   const [linha1, linha2] = String(payload?.value ?? '').split('|');
   return (
     <g transform={`translate(${x},${y})`}>
-      <text x={0} y={14} textAnchor="middle" fill="hsl(var(--foreground))" style={{ fontSize: 10.5, fontWeight: 600 }}>
+      <text x={0} y={14} textAnchor="middle" fill="hsl(var(--foreground))" style={{ fontSize: 12, fontWeight: 600 }}>
         {linha1}
       </text>
-      <text x={0} y={27} textAnchor="middle" fill="hsl(var(--muted-foreground))" style={{ fontSize: 9 }}>
+      <text x={0} y={27} textAnchor="middle" fill="hsl(var(--muted-foreground))" style={{ fontSize: 12 }}>
         {linha2}
       </text>
     </g>
@@ -1010,14 +1011,14 @@ export function RewardsSimulator() {
                             axisLine={false}
                             minTickGap={12}
                             height={28}
-                            tick={{ fontSize: 9.5, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <YAxis
                             tickFormatter={moedaEixo}
                             tickLine={false}
                             axisLine={false}
                             width={64}
-                            tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <TooltipGrafico content={<TooltipSerie />} cursor={{ stroke: 'hsl(var(--border))' }} />
                           <Area
@@ -1067,7 +1068,7 @@ export function RewardsSimulator() {
                             tickLine={false}
                             axisLine={false}
                             width={visao === 'retencao' ? 46 : 64}
-                            tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <TooltipGrafico
                             cursor={{ fill: 'hsl(var(--muted) / 0.35)' }}
@@ -1090,7 +1091,7 @@ export function RewardsSimulator() {
                               position="top"
                               offset={8}
                               formatter={(v: unknown) => formatarNaVisao(Number(v))}
-                              style={{ fontSize: 10.5, fontWeight: 600, fill: 'hsl(var(--foreground))' }}
+                              style={{ fontSize: 12, fontWeight: 600, fill: 'hsl(var(--foreground))' }}
                             />
                           </Bar>
                         </BarChart>

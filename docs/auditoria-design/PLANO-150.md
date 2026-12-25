@@ -1045,7 +1045,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg "fontSize(=\{|: ?)['\"]?(9|10|11)" src/components src/pages -g '!**/_.test._' | wc -l → 0 (hoje 79). rg '<Legend\b' src -g '!**/_.test._' | rg -v wrapperStyle | wc -l → 0 (hoje 13). Em 1366x768 e em 375, abrir /dashboard-executivo, /ponto, /folha e /banco-horas: eixos e legendas medem 12 px, sem rótulo sobreposto nem cortado. npm run lint:ci, npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E034, E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E064 — Eliminar texto abaixo de 12 px nos componentes base, na moldura e nas notificações
 
