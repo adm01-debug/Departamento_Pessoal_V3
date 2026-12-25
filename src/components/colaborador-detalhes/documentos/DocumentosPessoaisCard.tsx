@@ -298,7 +298,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-8 px-2 text-[11px] font-medium">Tipo</TableHead>
+                  <TableHead className="px-2 text-[11px] font-medium">Tipo</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Número</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Emissor</TableHead>
                   <TableHead className="px-2 text-[11px] font-medium text-center">Emissão</TableHead>
