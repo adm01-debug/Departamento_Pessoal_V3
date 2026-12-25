@@ -383,9 +383,9 @@ export default function AfastamentosPage() {
               <CardContent>
                 <div className="max-h-[400px] overflow-y-auto pr-4">
                   <div className="space-y-4">
-                    {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length === 0 ? (
+                    {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length === 0 && (
                       <p className="text-xs text-muted-foreground text-center py-4">Sem eventos agendados.</p>
-                    ) : null}
+                    )}
                     {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length > 0 &&
                       afastamentos
                         .filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0)
@@ -414,7 +414,7 @@ export default function AfastamentosPage() {
                         ))
                     )}
                   </div>
-                </ScrollArea>
+                </div>
               </CardContent>
             </Card>
 
