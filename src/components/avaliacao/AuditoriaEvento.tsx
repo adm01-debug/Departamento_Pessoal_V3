@@ -156,7 +156,7 @@ export function AuditoriaEvento({ derivado, responsavel, onDetalhes }: Auditoria
 
       {/* 8 · RESPONSÁVEL — avatar + nome + subtítulo */}
       <div className={cn(COLUNA_XL, 'min-w-0 items-center gap-2')}>
-        <Avatar className="h-7 w-7 shrink-0">
+        <Avatar className="w-7 shrink-0">
           {responsavel?.foto ? <AvatarImage src={responsavel.foto} alt={nomeExibido} /> : null}
           <AvatarFallback className="bg-muted text-[10px] font-medium">
             {ehSistema ? 'SYS' : iniciaisDe(identificacao)}
@@ -176,7 +176,7 @@ export function AuditoriaEvento({ derivado, responsavel, onDetalhes }: Auditoria
           variant="outline"
           size="sm"
           onClick={onDetalhes}
-          className="group/cta h-8 w-full gap-1.5 rounded-lg border-border/70 bg-muted/60 px-3 text-[11px] font-medium text-foreground shadow-xs transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+          className="group/cta h-8 w-full gap-1.5 rounded-lg border-border bg-muted/60 px-3 text-[11px] font-medium text-foreground shadow-xs transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
         >
           Ver detalhes
           <ArrowRight className="h-3 w-3 shrink-0 transition-transform group-hover/cta:translate-x-0.5" />

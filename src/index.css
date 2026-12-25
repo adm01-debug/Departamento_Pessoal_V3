@@ -6,14 +6,23 @@
 /* ============================================================================
    MOTION — RÉGUA GLOBAL DE DURAÇÃO.
 
-   O sistema nomeia os passos de duração (`duration-fast`, `duration-slow`,
-   `duration-slower`) em vez de repetir milissegundos soltos, e a onda do
-   `ui/flow-hover-button` (botão "Sincronizar"/"Exportar") lê `duration-slower`
-   — 500ms é o tempo em que o preenchimento é percebido, não um "piscar".
-   Aqui mora o passo usado hoje; os demais passos entram conforme forem
-   consumidos por componente, para não mudar o ritmo do que já está em produção.
+   O sistema nomeia os passos de duração (`duration-base`, `duration-slower`)
+   em vez de repetir milissegundos soltos. `duration-base` (200ms) é o ritmo
+   único de hover e de transição de cor/sombra — lido pela classe
+   `duration-base` e pelo CSS deste arquivo (E048); `duration-slower` (500ms)
+   é o tempo em que o preenchimento do `ui/flow-hover-button` é percebido,
+   não um "piscar".
    ========================================================================== */
+/**
+ * Duração padrão do sistema — hover e transição de cor/sombra (E048).
+ * Antes cada tela repetia 200/220/300/360ms à mão; agora só existe este passo.
+ */
+@utility duration-base {
+  transition-duration: 200ms;
+}
+
 @theme {
+  --transition-duration-base: 200ms;
   --transition-duration-slower: 500ms;
   /* RÉGUA DO PREENCHIMENTO DAS BARRAS DE PROGRESSO (fonte única).
      As barras existiam em três tempos diferentes (0,35 s / 0,6 s / 1,5 s) e o
@@ -88,7 +97,7 @@
     --secondary: 240 8% 92%;
     --secondary-foreground: 240 20% 10%;
     --muted: 240 8% 92%;
-    --muted-foreground: 240 10% 46%;
+    --muted-foreground: 240 10% 44%;
     --accent: 240 8% 92%;
     --accent-foreground: 240 20% 10%;
     --destructive: 0 72% 51%;
@@ -565,11 +574,11 @@
 
   /* Glassmorphism */
   .glass {
-    @apply bg-card/60 backdrop-blur-[16px] border border-border/50 shadow-glass;
+    @apply bg-card/60 backdrop-blur-[16px] border border-border shadow-glass;
   }
 
   .glass-dark {
-    @apply bg-card/30 backdrop-blur-[16px] border border-border/30 shadow-glass;
+    @apply bg-card/30 backdrop-blur-[16px] border border-border shadow-glass;
   }
 
   /* ─── Organograma: linhas de conexão (fonte única) ───
@@ -1195,8 +1204,8 @@
     0 0 0 3px hsl(var(--success) / 0.22),
     0 0 12px hsl(var(--success) / 0.55);
   transition:
-    transform var(--transition-duration-base, 220ms) ease-out,
-    box-shadow var(--transition-duration-base, 220ms) ease-out;
+    transform var(--transition-duration-base) ease-out,
+    box-shadow var(--transition-duration-base) ease-out;
   animation: geoMarcadorEntrada 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--geo-atraso, 0ms);
 }

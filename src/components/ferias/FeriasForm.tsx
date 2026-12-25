@@ -334,10 +334,7 @@ function FeriasFormBody({
           </p>
         )}
         {calculoPreview && (
-          <div
-            data-testid="preview-ferias"
-            className="rounded-xl border border-border/50 bg-muted/30 px-3 py-2.5 text-xs"
-          >
+          <div data-testid="preview-ferias" className="rounded-xl border border-border bg-muted/30 px-3 py-2.5 text-xs">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
               Estimativa do cálculo
             </p>
@@ -364,7 +361,7 @@ function FeriasFormBody({
                 <dt className="text-muted-foreground">IRRF</dt>
                 <dd className="font-medium tabular-nums">- {formatCurrency(calculoPreview.irrf)}</dd>
               </div>
-              <div className="col-span-2 mt-1 flex items-baseline justify-between gap-2 border-t border-border/40 pt-1.5">
+              <div className="col-span-2 mt-1 flex items-baseline justify-between gap-2 border-t border-border pt-1.5">
                 <dt className="font-semibold text-foreground">Líquido estimado</dt>
                 <dd className="font-display text-sm font-semibold tabular-nums text-primary">
                   {formatCurrency(calculoPreview.liquido)}
