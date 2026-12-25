@@ -188,7 +188,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                   {/* RODAPÉ — 3º bloco da cascata (mesmos botões/estilos). */}
                   <motion.div
                     variants={cascadeItemVariants}
-                    className="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 mt-1"
+                    className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 mt-1"
                   >
                     <Button variant="outline" size="sm" className="rounded-xl" onClick={() => onOpenChange(false)}>
                       Cancelar
