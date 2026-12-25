@@ -259,7 +259,7 @@ export function AdesoesBeneficioDialog({
             Nenhum colaborador neste plano ainda.
           </p>
         ) : (
-          <div className="rounded-xl border border-border/40 overflow-hidden">
+          <div className="rounded-xl border border-border overflow-hidden">
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/30 hover:bg-muted/30">

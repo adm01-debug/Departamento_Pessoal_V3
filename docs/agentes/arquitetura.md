@@ -97,7 +97,7 @@ O que acontece depois de mergear uma mudança em `supabase/functions/**` (medido
 POST-only gateway
 ├── JWT validation (getUser()) para writes
 ├── CSRF fail-closed (verifyCsrf) — `if (!csrf.ok) return csrf.response ?? jsonError(403, ...)`
-├── Rate limiting (30 writes/100 reads/20 anon por min) — writes retornam 503 sem SERVICE_ROLE_KEY
+├── Rate limiting (120 writes/600 reads por sessão e 120 anon por IP, por min) — writes retornam 503 sem SERVICE_ROLE_KEY
 ├── Tenant isolation (empresa_id scope)
 ├── TABLE_DENYLIST (27 tabelas, inclui supabase_migrations e pg_catalog sensíveis)
 ├── RPC_ALLOWLIST (97 RPCs — expandida a cada wave)

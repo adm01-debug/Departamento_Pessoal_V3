@@ -176,7 +176,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-xl border border-border/40 p-3">
+                    <div className="flex items-center justify-between rounded-xl border border-border p-3">
                       <div>
                         <p className="text-[13px] font-medium">Perfil ativo</p>
                         <p className="text-[11px] text-muted-foreground">Perfis inativos saem da grade da jornada.</p>
@@ -199,7 +199,7 @@ export function KitOnboardingDialog({ open, onOpenChange, kit, salvando, onSalva
                   </motion.div>
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>

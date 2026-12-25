@@ -258,7 +258,7 @@ export default function NotificacoesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
             >
-              <Card className="border border-border/30 rounded-2xl overflow-hidden">
+              <Card className="border rounded-2xl overflow-hidden">
                 <div className={cn('h-[2px] bg-gradient-to-r', s.gradient)} />
                 <CardContent className="p-4 text-center">
                   <p className="text-2xl font-display font-bold">{s.value}</p>
@@ -341,7 +341,7 @@ export default function NotificacoesPage() {
                       >
                         <Card
                           className={cn(
-                            'border border-border/30 rounded-xl transition-all hover:shadow-elevated group',
+                            'border border-border rounded-xl transition-all hover:shadow-elevated group',
                             !n.lida && 'border-l-4 border-l-primary bg-primary/[0.02]'
                           )}
                         >

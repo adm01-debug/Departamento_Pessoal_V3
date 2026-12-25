@@ -44,7 +44,7 @@ export function AlertasPiiPanel({ empresaId }: AlertasPiiPanelProps) {
   const exportacoes = alertas.filter((a) => a.acao === 'export').length;
 
   return (
-    <Card className="rounded-2xl border-border/30 shadow-elevated" data-testid="alertas-pii">
+    <Card className="rounded-2xl shadow-elevated" data-testid="alertas-pii">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 font-display text-base">
           <ShieldAlert className="h-4 w-4 text-destructive" />

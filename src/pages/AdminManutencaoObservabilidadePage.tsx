@@ -125,7 +125,7 @@ export default function AdminManutencaoObservabilidadePage() {
               </Badge>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="rounded-md border border-border/50 p-3 text-sm" data-testid="gatilho-rls-auto-enable">
+              <div className="rounded-md border border-border p-3 text-sm" data-testid="gatilho-rls-auto-enable">
                 <p className="font-medium">Gatilho de evento rls_auto_enable</p>
                 <p className="text-muted-foreground mt-1">
                   Não se executa: é gatilho de DDL, dispara a cada criação de tabela em <code>public</code> e liga a RLS
@@ -541,7 +541,7 @@ export default function AdminManutencaoObservabilidadePage() {
               )}
               {rotinas.ultimoResultado && (
                 <p
-                  className="rounded-md border border-border/50 bg-muted/40 p-3 text-sm"
+                  className="rounded-md border border-border bg-muted/40 p-3 text-sm"
                   role="status"
                   data-testid="resultado-execucao"
                 >
@@ -556,7 +556,7 @@ export default function AdminManutencaoObservabilidadePage() {
                   {rotinas.rotinas.map(({ definicao, estado }) => (
                     <div
                       key={definicao.id}
-                      className="rounded-md border border-border/50 p-3 space-y-2"
+                      className="rounded-md border border-border p-3 space-y-2"
                       data-testid={`rotina-${definicao.id}`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">

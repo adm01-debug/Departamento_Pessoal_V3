@@ -139,7 +139,7 @@ export function SituacaoSaldosCard({ situacao, isLoading, index = 0 }: SituacaoS
             divisória fina entre as linhas, como no "Tipo de Vínculo"; a lista é
             centralizada na altura da rosca para as três linhas não ficarem
             penduradas no topo. */}
-        <ul className="flex min-w-0 flex-1 flex-col justify-center divide-y divide-border/70">
+        <ul className="flex min-w-0 flex-1 flex-col justify-center divide-y divide-border">
           {fatias.map((fatia, indice) => {
             const percentual = total > 0 ? Math.round((fatia.value / total) * 100) : 0;
             return (
@@ -170,7 +170,7 @@ export function SituacaoSaldosCard({ situacao, isLoading, index = 0 }: SituacaoS
       </div>
 
       {/* Rodapé: o número que fecha a leitura da rosca — a soma dos saldos. */}
-      <div className="mt-[7px] flex items-center justify-between gap-[10px] border-t border-border/40 pt-[6px]">
+      <div className="mt-[7px] flex items-center justify-between gap-[10px] border-t border-border pt-[6px]">
         <p className="text-[11px] text-muted-foreground">Saldo atual somado</p>
         <p
           className={cn(

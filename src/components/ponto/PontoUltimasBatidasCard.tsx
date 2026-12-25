@@ -143,7 +143,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
 
   return (
     <motion.div custom={11} variants={cardVariants} initial="hidden" animate="visible" className="h-full">
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="p-3 pb-0 flex flex-1 flex-col gap-1.5">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-warning/15 text-warning">
@@ -170,7 +170,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
             <div className="-mx-3 overflow-x-auto">
               <Table className="text-[11px]">
                 <TableHeader>
-                  <TableRow className="border-border/40 hover:bg-transparent">
+                  <TableRow className="border-border hover:bg-transparent">
                     <TableHead className="h-[1.35rem] px-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
                       Colaborador
                     </TableHead>
@@ -197,7 +197,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
                     return (
                       <TableRow
                         key={batida.id ?? `${batida.colaborador_id ?? 'batida'}-${indice}`}
-                        className="h-[1.9rem] border-border/30 hover:bg-background/80 transition-colors"
+                        className="h-[1.9rem] border-border hover:bg-background/80 transition-colors"
                       >
                         <TableCell className="px-3 py-0 align-middle">
                           <span className="flex min-w-0 items-center gap-1.5">
@@ -247,7 +247,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
               </Table>
             </div>
           ) : (
-            <div className="flex items-center justify-center rounded-lg border border-dashed border-border/60 py-5">
+            <div className="flex items-center justify-center rounded-lg border border-dashed border-border py-5">
               <p className="text-[11px] text-muted-foreground font-body">Nenhuma batida registrada hoje.</p>
             </div>
           )}

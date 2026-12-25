@@ -139,7 +139,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
         </Card>
       </div>
 
-      <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
+      <Card className="border rounded-2xl overflow-hidden shadow-elevated">
         <CardContent className="p-0">
           <Table>
             <TableHeader>
