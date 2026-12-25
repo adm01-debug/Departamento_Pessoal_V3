@@ -225,7 +225,7 @@ export default function LoginPage() {
               transition={{ duration: 0.4 }}
               className="flex items-center gap-3"
             >
-              <div className="w-11 rounded-xl bg-primary flex items-center justify-center shadow-glow">
+              <div className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center shadow-glow">
                 <Zap className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
