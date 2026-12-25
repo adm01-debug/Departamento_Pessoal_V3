@@ -141,7 +141,7 @@ function CabecalhoCard({
       <Button
         variant="outline"
         size="sm"
-        className="px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+        className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
         onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
       >
         <Edit className="h-3 w-3 mr-1" /> Editar
@@ -283,7 +283,7 @@ function ItemHistorico({
         </motion.div>
       </div>
       <motion.div {...propsInfoTimeline(true, revealDelay)} className="min-w-0 sm:max-w-[12rem]">
-        <p className="text-[11px] text-muted-foreground">{label}</p>
+        <p className="text-caption text-muted-foreground">{label}</p>
         <div className="text-sm font-semibold mt-0.5 break-words">{valor}</div>
         {sub && <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>}
       </motion.div>
@@ -521,7 +521,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 variants={hierarquiaItemVariants}
                 className="sm:flex-1 rounded-xl border border-border bg-background/70 p-3 min-w-0"
               >
-                <p className="text-[11px] text-muted-foreground mb-2">Gestor direto</p>
+                <p className="text-caption text-muted-foreground mb-2">Gestor direto</p>
                 {gestorDetalhe ? (
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-11 rounded-full bg-muted overflow-hidden shrink-0 border border-border flex items-center justify-center">
@@ -562,7 +562,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 variants={hierarquiaItemVariants}
                 className="sm:flex-1 rounded-xl border border-violet-500/40 bg-violet-500/5 p-3 min-w-0"
               >
-                <p className="text-[11px] text-violet-400 mb-2">Colaborador atual</p>
+                <p className="text-caption text-violet-400 mb-2">Colaborador atual</p>
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-11 rounded-full bg-violet-500/15 overflow-hidden shrink-0 border border-violet-500/30 flex items-center justify-center">
                     {colaborador?.foto_url ? (
@@ -581,7 +581,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                   </div>
                 </div>
                 {colaborador?.departamento && (
-                  <p className="text-[11px] text-muted-foreground mt-2 flex items-center gap-1">
+                  <p className="text-caption text-muted-foreground mt-2 flex items-center gap-1">
                     <Building2 className="h-3 w-3 shrink-0" /> {colaborador.departamento}
                   </p>
                 )}
@@ -604,7 +604,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                 variants={hierarquiaItemVariants}
                 className="sm:flex-1 rounded-xl border border-border bg-background/70 p-3 min-w-0 flex flex-col items-center text-center"
               >
-                <p className="text-[11px] text-muted-foreground mb-2">Subordinados diretos</p>
+                <p className="text-caption text-muted-foreground mb-2">Subordinados diretos</p>
                 {qtdSubordinados === 0 ? (
                   <div className="flex flex-col items-center gap-1.5 min-w-0">
                     <div className="w-9 rounded-full bg-muted flex items-center justify-center shrink-0 border border-border">
@@ -634,7 +634,7 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
                       </button>
                     </PopoverTrigger>
                     <PopoverContent align="center" className="w-64 p-2">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground px-2 pb-2">
+                      <p className="text-overline text-muted-foreground px-2 pb-2">
                         {qtdSubordinados} {qtdSubordinados === 1 ? 'subordinado direto' : 'subordinados diretos'}
                       </p>
                       <div className="space-y-1 max-h-64 overflow-y-auto">

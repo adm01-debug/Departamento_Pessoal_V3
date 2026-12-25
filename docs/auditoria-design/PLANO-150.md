@@ -1200,7 +1200,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -o 'text-\[([0-9]|1[01])(\.[0-9]+)?px\]' src/components/{colaborador-detalhes,colaboradores} src/pages/{ColaboradorDetalhesPage,ColaboradorFormPage}.tsx -g '!**/_.test._' | wc -l → 0 (hoje 104). Em 1366x768, percorrer as abas da ficha e a lista /colaboradores: nenhum texto próprio abaixo de 12 px e nenhum selo cortado. Em 375, a página não rola para o lado. O teste TrabalhoHierarquiaTabTimeline passa.
 - **Impacto:** A · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E071 — Eliminar texto abaixo de 12 px nos painéis e relatórios
 
