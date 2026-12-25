@@ -126,7 +126,7 @@ export default function AssistenteIAPage() {
       >
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-4 h-[calc(100vh-220px)] min-h-[500px]">
           {/* Chat area */}
-          <Card className="lg:col-span-3 border border-border/30 shadow-elevated rounded-2xl overflow-hidden flex flex-col">
+          <Card className="lg:col-span-3 border shadow-elevated rounded-2xl overflow-hidden flex flex-col">
             <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
 
             {/* Messages */}
@@ -153,7 +153,7 @@ export default function AssistenteIAPage() {
                         transition={{ delay: 0.2 + i * 0.08 }}
                         whileHover={{ scale: 1.02 }}
                         onClick={() => sendMessage(text)}
-                        className="flex items-start gap-2 p-3 rounded-xl glass border border-border/30 hover:border-primary/30 text-left text-sm font-body transition-all"
+                        className="flex items-start gap-2 p-3 rounded-xl glass border border-border hover:border-primary/30 text-left text-sm font-body transition-all"
                       >
                         <Icon className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                         <span className="text-muted-foreground">{text}</span>
@@ -181,7 +181,7 @@ export default function AssistenteIAPage() {
                             'max-w-[75%] rounded-2xl px-4 py-3 text-body font-body',
                             msg.role === 'user'
                               ? 'bg-primary text-primary-foreground rounded-br-md'
-                              : 'bg-muted/50 border border-border/30 rounded-bl-md'
+                              : 'bg-muted/50 border border-border rounded-bl-md'
                           )}
                         >
                           <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
@@ -203,7 +203,7 @@ export default function AssistenteIAPage() {
                       <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow">
                         <Bot className="h-4 w-4 text-primary-foreground" />
                       </div>
-                      <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-muted/50 border border-border/30 rounded-bl-md">
+                      <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-muted/50 border border-border rounded-bl-md">
                         <Loader2 className="h-4 w-4 animate-spin text-primary" />
                         <span className="text-sm text-muted-foreground font-body">Pensando...</span>
                       </div>
@@ -214,7 +214,7 @@ export default function AssistenteIAPage() {
             </ScrollArea>
 
             {/* Input */}
-            <div className="border-t border-border/30 p-4">
+            <div className="border-t border-border p-4">
               <form onSubmit={handleSubmit} className="flex gap-2">
                 <Input
                   ref={inputRef}
@@ -222,14 +222,14 @@ export default function AssistenteIAPage() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Pergunte sobre CLT, cálculos, eSocial..."
                   disabled={loading}
-                  className="flex-1 h-11 rounded-xl border-border/50 focus:border-primary/50 font-body"
+                  className="flex-1 rounded-xl border-border focus:border-primary/50 font-body"
                 />
                 <Button
                   aria-label="Enviar mensagem"
                   title="Enviar mensagem"
                   type="submit"
                   disabled={loading || !input.trim()}
-                  className="h-11 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow"
+                  className="px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </Button>
@@ -239,7 +239,7 @@ export default function AssistenteIAPage() {
 
           {/* Sidebar - Suggestions */}
           <div className="hidden lg:flex flex-col gap-4">
-            <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+            <Card className="border shadow-elevated rounded-2xl overflow-hidden">
               <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary" />
               <CardContent className="p-4 space-y-3">
                 <h3 className="text-h3 font-display font-semibold flex items-center gap-2">
@@ -266,7 +266,7 @@ export default function AssistenteIAPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setMessages([])}
-                className="gap-2 rounded-xl border-border/50 font-body"
+                className="gap-2 rounded-xl border-border font-body"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Limpar conversa

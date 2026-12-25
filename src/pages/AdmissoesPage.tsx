@@ -118,7 +118,7 @@ export default function AdmissoesPage() {
               variant="outline"
               size="sm"
               onClick={() => navigate('/onboarding')}
-              className="h-9 gap-1.5 rounded-xl border-border/40 px-3 text-xs"
+              className="gap-1.5 rounded-xl border-border px-3 text-xs"
             >
               <ExternalLink className="h-3.5 w-3.5" /> Jornada de Onboarding
             </Button>
@@ -147,7 +147,7 @@ export default function AdmissoesPage() {
               role={semEmpresa ? 'status' : 'alert'}
               className={cn(
                 'flex flex-col items-center gap-3 rounded-2xl border p-8 text-center',
-                semEmpresa ? 'border-border/40' : 'border-destructive/20'
+                semEmpresa ? 'border-border' : 'border-destructive/20'
               )}
             >
               <AlertTriangle className={cn('h-6 w-6', semEmpresa ? 'text-muted-foreground' : 'text-destructive')} />

@@ -14,7 +14,16 @@ interface FormSwitchProps {
   className?: string;
 }
 
-export function FormSwitch({ id, name, label, description, checked, onCheckedChange, disabled, className }: FormSwitchProps) {
+export function FormSwitch({
+  id,
+  name,
+  label,
+  description,
+  checked,
+  onCheckedChange,
+  disabled,
+  className,
+}: FormSwitchProps) {
   const inputId = id || name;
   return (
     <div className={cn('flex items-center justify-between space-x-3', className)}>

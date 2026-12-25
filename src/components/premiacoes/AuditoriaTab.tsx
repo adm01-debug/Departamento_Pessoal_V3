@@ -149,7 +149,7 @@ const TOM_ICONE: Record<TomAuditoria, string> = {
   destructive: 'border-destructive/40 bg-destructive/12 text-destructive',
   info: 'border-info/40 bg-info/12 text-info',
   primary: 'border-primary/40 bg-primary/12 text-primary',
-  muted: 'border-border/50 bg-muted/40 text-muted-foreground',
+  muted: 'border-border bg-muted/40 text-muted-foreground',
 };
 
 const TOM_PONTO: Record<TomAuditoria, string> = {
@@ -167,7 +167,7 @@ const TOM_BADGE: Record<TomAuditoria, string> = {
   destructive: 'border-destructive/40 bg-destructive/10 text-destructive',
   info: 'border-info/35 bg-info/10 text-info',
   primary: 'border-primary/35 bg-primary/10 text-primary',
-  muted: 'border-border/50 bg-muted/40 text-muted-foreground',
+  muted: 'border-border bg-muted/40 text-muted-foreground',
 };
 
 function ValorEvento({ evento, compacto = false }: { evento: EventoAuditoria; compacto?: boolean }) {
@@ -208,7 +208,7 @@ function EntidadeEvento({ evento }: { evento: EventoAuditoria }) {
   const Icone = ICONE_ENTIDADE[evento.entidadeTipo] ?? FileText;
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border/40 bg-background/60 text-muted-foreground">
+      <span className="flex w-7 shrink-0 items-center justify-center rounded-md border border-border bg-background/60 text-muted-foreground">
         <Icone className="h-3 w-3" aria-hidden="true" />
       </span>
       <div className="min-w-0">
@@ -230,11 +230,11 @@ function ResponsavelEvento({ evento }: { evento: EventoAuditoria }) {
   return (
     <div className="flex min-w-0 items-center gap-2">
       {evento.responsavel.iniciais ? (
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[9px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
+        <span className="flex w-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[9px] font-semibold text-primary ring-1 ring-inset ring-primary/20">
           {evento.responsavel.iniciais}
         </span>
       ) : (
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border/40 bg-background/60 text-muted-foreground">
+        <span className="flex w-7 shrink-0 items-center justify-center rounded-full border border-border bg-background/60 text-muted-foreground">
           <UserRound className="h-3 w-3" aria-hidden="true" />
         </span>
       )}
@@ -257,7 +257,7 @@ function BadgesEvento({ evento }: { evento: EventoAuditoria }) {
       >
         {evento.categoriaRotulo}
       </span>
-      <span className="inline-flex items-center rounded-full border border-border/40 bg-muted/20 px-1.5 py-0.5 text-[9px] text-muted-foreground">
+      <span className="inline-flex items-center rounded-full border border-border bg-muted/20 px-1.5 py-0.5 text-[9px] text-muted-foreground">
         {evento.entidade.rotulo}
       </span>
     </div>
@@ -310,7 +310,7 @@ function LinhaEvento({
       variants={linhaAuditoriaVariants}
       initial={entradaImediata ? false : 'hidden'}
       animate="visible"
-      className="group origin-center border-b border-border/25 transition-colors duration-150 last:border-b-0 hover:bg-accent/[0.045] focus-within:bg-accent/[0.045]"
+      className="group origin-center border-b border-border transition-colors duration-150 last:border-b-0 hover:bg-accent/[0.045] focus-within:bg-accent/[0.045]"
     >
       <div className={cn('hidden min-h-[76px] lg:grid', GRID_EVENTO)}>
         <time
@@ -344,7 +344,7 @@ function LinhaEvento({
             type="button"
             variant="outline"
             size="sm"
-            className="h-8 w-[88px] gap-1 border-border/60 bg-secondary/30 px-1.5 text-[9px] font-medium hover:border-primary/40 hover:bg-primary/10 hover:text-primary xl:w-[104px] xl:px-2 xl:text-[10px]"
+            className="h-8 w-[88px] gap-1 border-border bg-secondary/30 px-1.5 text-[9px] font-medium hover:border-primary/40 hover:bg-primary/10 hover:text-primary xl:w-[104px] xl:px-2 xl:text-[10px]"
             onClick={(clique) => onDetalhe(clique.currentTarget)}
             aria-label={`Ver detalhes de ${evento.titulo}`}
           >
@@ -376,7 +376,7 @@ function LinhaEvento({
             <BadgesEvento evento={evento} />
           </div>
         </div>
-        <div className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-border/30 pt-2.5 sm:grid-cols-3">
+        <div className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-border pt-2.5 sm:grid-cols-3">
           <ValorEvento evento={evento} compacto />
           <EntidadeEvento evento={evento} />
           <div className="col-span-2 min-w-0 sm:col-span-1">
@@ -387,7 +387,7 @@ function LinhaEvento({
           type="button"
           variant="outline"
           size="sm"
-          className="mt-2.5 h-8 w-full gap-1 border-border/60 bg-secondary/30 text-[11px] hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+          className="mt-2.5 h-8 w-full gap-1 border-border bg-secondary/30 text-[11px] hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
           onClick={(clique) => onDetalhe(clique.currentTarget)}
         >
           Ver detalhes
@@ -418,7 +418,7 @@ function PaginacaoAuditoria({
   const rotulo = total === 0 ? 'Mostrando 0 de 0 eventos' : `Mostrando ${inicio}–${fim} de ${total} eventos`;
 
   return (
-    <div className="flex flex-col gap-2 border-t border-border/40 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2 border-t border-border px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-[10px] text-muted-foreground">{rotulo}</p>
       <div className="flex flex-wrap items-center justify-end gap-2">
         <div className="flex items-center gap-1.5">
@@ -426,7 +426,7 @@ function PaginacaoAuditoria({
           <Select value={String(porPagina)} onValueChange={(v) => onPorPagina(Number(v))}>
             <SelectTrigger
               aria-label="Itens por página"
-              className="h-7 w-[58px] rounded-lg border-border/40 bg-background text-[10px]"
+              className="w-[58px] rounded-lg border-border bg-background text-[10px]"
             >
               <SelectValue />
             </SelectTrigger>
@@ -443,7 +443,7 @@ function PaginacaoAuditoria({
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent"
             onClick={() => onPagina(paginaAtual - 1)}
             disabled={paginaAtual <= 1}
             aria-label="Página anterior"
@@ -477,7 +477,7 @@ function PaginacaoAuditoria({
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-accent"
+            className="w-7 rounded-lg text-muted-foreground hover:bg-accent"
             onClick={() => onPagina(paginaAtual + 1)}
             disabled={paginaAtual >= totalPaginas}
             aria-label="Próxima página"
@@ -625,7 +625,7 @@ export function AuditoriaTab({
               <Button
                 variant="outline"
                 size="sm"
-                className="h-7 border-warning/40 bg-transparent text-[10px] text-warning"
+                className="border-warning/40 bg-transparent text-[10px] text-warning"
                 onClick={onTentarNovamente}
               >
                 Tentar novamente
@@ -641,7 +641,7 @@ export function AuditoriaTab({
             As badges de categoria contam como UMA unidade (evita cascata longa). */}
         {!ocultarFiltros && (
           <section
-            className="rounded-xl border border-border/40 bg-card/40 p-3 shadow-xs"
+            className="rounded-xl border border-border bg-card/40 p-3 shadow-xs"
             aria-label="Filtros da auditoria"
           >
             <div className="grid min-w-0 gap-2.5 xl:grid-cols-[minmax(0,30%)_minmax(0,1fr)] xl:items-center">
@@ -655,7 +655,7 @@ export function AuditoriaTab({
                   onChange={(event) => atualizar({ busca: event.target.value })}
                   placeholder="Buscar evento, campanha, colaborador ou valor..."
                   aria-label="Buscar evento, campanha, colaborador ou valor"
-                  className="h-10 rounded-lg border-border/50 bg-background/70 pl-9 text-[11px]"
+                  className="h-10 rounded-lg border-border bg-background/70 pl-9 text-[11px]"
                 />
               </motion.div>
               <div className="grid min-w-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.18fr)_minmax(0,1fr)_minmax(0,1.42fr)]">
@@ -663,7 +663,7 @@ export function AuditoriaTab({
                   <MotionSelectTrigger
                     {...entradaControle(1)}
                     aria-label="Tipo de evento"
-                    className="h-10 rounded-lg border-border/50 bg-background/70 text-[11px]"
+                    className="h-10 rounded-lg border-border bg-background/70 text-[11px]"
                   >
                     <SelectValue placeholder="Todos os tipos" />
                   </MotionSelectTrigger>
@@ -681,7 +681,7 @@ export function AuditoriaTab({
                   <MotionSelectTrigger
                     {...entradaControle(2)}
                     aria-label="Entidade"
-                    className="h-10 rounded-lg border-border/50 bg-background/70 text-[11px]"
+                    className="h-10 rounded-lg border-border bg-background/70 text-[11px]"
                   >
                     <SelectValue placeholder="Todas as entidades" />
                   </MotionSelectTrigger>
@@ -699,7 +699,7 @@ export function AuditoriaTab({
                   <MotionSelectTrigger
                     {...entradaControle(3)}
                     aria-label="Usuário"
-                    className="h-10 rounded-lg border-border/50 bg-background/70 text-[11px]"
+                    className="h-10 rounded-lg border-border bg-background/70 text-[11px]"
                   >
                     <SelectValue placeholder="Todos os usuários" />
                   </MotionSelectTrigger>
@@ -720,7 +720,7 @@ export function AuditoriaTab({
                   <MotionSelectTrigger
                     {...entradaControle(4)}
                     aria-label="Período"
-                    className="h-10 min-w-0 gap-1.5 rounded-lg border-border/50 bg-background/70 text-[10px]"
+                    className="h-10 min-w-0 gap-1.5 rounded-lg border-border bg-background/70 text-[10px]"
                   >
                     <CalendarDays className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <span className="min-w-0 truncate">{rotuloIntervalo(intervalo)}</span>
@@ -786,7 +786,7 @@ export function AuditoriaTab({
                   >
                     <SelectTrigger
                       aria-label="Ordenar por"
-                      className="h-8 shrink-0 gap-1 rounded-lg border-border/40 bg-background/70 px-2 text-[10px] max-[1599px]:w-[118px] max-[1599px]:px-1"
+                      className="h-8 shrink-0 gap-1 rounded-lg border-border bg-background/70 px-2 text-[10px] max-[1599px]:w-[118px] max-[1599px]:px-1"
                     >
                       <ArrowDownUp className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
                       <SelectValue />
@@ -847,8 +847,8 @@ export function AuditoriaTab({
         {carregando ? (
           <div className="space-y-3" aria-busy="true" aria-label="Carregando auditoria">
             {[0, 1, 2].map((grupo) => (
-              <section key={grupo} className="overflow-hidden rounded-xl border border-border/40 bg-card/30">
-                <div className="flex h-8 items-center justify-between border-b border-border/30 bg-muted/20 px-3">
+              <section key={grupo} className="overflow-hidden rounded-xl border border-border bg-card/30">
+                <div className="flex h-8 items-center justify-between border-b border-border bg-muted/20 px-3">
                   <Skeleton className="h-3 w-44" />
                   <Skeleton className="h-4 w-16 rounded-full" />
                 </div>
@@ -861,7 +861,7 @@ export function AuditoriaTab({
                         <Skeleton className="h-2.5 w-1/2" />
                       </div>
                       <Skeleton className="h-3 w-20" />
-                      <Skeleton className="h-7 w-24" />
+                      <Skeleton className="w-24" />
                     </div>
                   ))}
                 </div>
@@ -888,7 +888,7 @@ export function AuditoriaTab({
             )}
           </div>
         ) : grupos.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border/50 px-6 py-12 text-center">
+          <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border px-6 py-12 text-center">
             <FileSearch className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
             <p className="text-[13px] font-medium">Nenhum evento encontrado</p>
             <p className="text-[11px] text-muted-foreground">Ajuste os filtros ou selecione outro período.</p>
@@ -904,7 +904,7 @@ export function AuditoriaTab({
             {grupos.map((grupo) => (
               <section
                 key={grupo.chave}
-                className="overflow-hidden rounded-xl border border-border/40 bg-card/30"
+                className="overflow-hidden rounded-xl border border-border bg-card/30"
                 aria-label={grupo.rotulo}
               >
                 <motion.div
@@ -914,12 +914,12 @@ export function AuditoriaTab({
                   variants={linhaAuditoriaVariants}
                   initial={movimentoReduzido ? false : 'hidden'}
                   animate="visible"
-                  className="flex h-8 items-center justify-between border-b border-border/30 bg-muted/20 px-3"
+                  className="flex h-8 items-center justify-between border-b border-border bg-muted/20 px-3"
                 >
                   <h3 className="truncate text-[11px] font-semibold">{grupo.rotulo}</h3>
                   <Badge
                     variant="outline"
-                    className="h-5 rounded-full border-border/40 bg-background/50 px-2 text-[9px] font-normal text-muted-foreground"
+                    className="h-5 rounded-full border-border bg-background/50 px-2 text-[9px] font-normal text-muted-foreground"
                   >
                     {grupo.eventos.length} {grupo.eventos.length === 1 ? 'evento' : 'eventos'}
                   </Badge>
@@ -950,7 +950,7 @@ export function AuditoriaTab({
         )}
 
         {!carregando && !falhaSemEventos && (
-          <div className="overflow-hidden rounded-xl border border-border/40 bg-card/30">
+          <div className="overflow-hidden rounded-xl border border-border bg-card/30">
             <PaginacaoAuditoria
               pagina={paginaAtual}
               total={filtrados.length}

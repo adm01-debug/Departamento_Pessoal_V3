@@ -290,7 +290,7 @@ export function PontoClockRegister({
 
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary/90" />
         <CardHeader>
           <CardTitle className="flex items-center gap-2.5 font-display">
@@ -312,7 +312,7 @@ export function PontoClockRegister({
                 title="Sincronizar registros pendentes"
                 variant="ghost"
                 size="icon"
-                className="h-6 w-6 ml-1"
+                className=" w-6 ml-1"
                 onClick={handleSync}
                 disabled={isSyncing}
               >
@@ -343,7 +343,7 @@ export function PontoClockRegister({
                   onClick={() => startScan(tipo)}
                   disabled={loading !== null}
                   className={cn(
-                    'h-12 rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
+                    ' rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
                     gradient
                   )}
                 >
@@ -404,7 +404,7 @@ export function PontoClockRegister({
           </AnimatePresence>
 
           {ultimoRegistro && (
-            <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border/20 flex items-center justify-between">
+            <div className="mt-4 p-3 rounded-xl bg-muted/30 border border-border flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-full bg-success/20 text-success">
                   <CheckCircle2 className="h-3.5 w-3.5" />

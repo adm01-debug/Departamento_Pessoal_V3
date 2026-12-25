@@ -481,7 +481,7 @@ export default function PesquisasClimaPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar pesquisas..."
                     aria-label="Buscar pesquisas"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
+                    className="rounded-[10px] border-border bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
                   />
                   {busca ? (
                     <button
@@ -493,7 +493,7 @@ export default function PesquisasClimaPage() {
                       <X className="h-3.5 w-3.5" />
                     </button>
                   ) : null}
-                  <kbd className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded border border-border/60 bg-muted/40 px-1.5 text-[9px] font-medium text-muted-foreground sm:flex">
+                  <kbd className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded border border-border bg-muted/40 px-1.5 text-[9px] font-medium text-muted-foreground sm:flex">
                     ⌘K
                   </kbd>
                 </div>
@@ -501,7 +501,7 @@ export default function PesquisasClimaPage() {
                 <Select value={tipo} onValueChange={(valor) => setTipo(valor as TipoPesquisa | 'todos')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de pesquisa"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -520,7 +520,7 @@ export default function PesquisasClimaPage() {
                 >
                   <SelectTrigger
                     aria-label="Filtrar por status"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -536,7 +536,7 @@ export default function PesquisasClimaPage() {
                 <Select value={periodo} onValueChange={(valor) => setPeriodo(valor as PeriodoFiltro)}>
                   <SelectTrigger
                     aria-label="Filtrar por período"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -557,7 +557,7 @@ export default function PesquisasClimaPage() {
                   <Select value={ordenacao} onValueChange={(valor) => setOrdenacao(valor as Ordenacao)}>
                     <SelectTrigger
                       aria-label="Ordenar pesquisas"
-                      className="h-9 rounded-[10px] border-border/50 bg-card/60 pl-8 text-[12px]"
+                      className="rounded-[10px] border-border bg-card/60 pl-8 text-[12px]"
                     >
                       <SelectValue />
                     </SelectTrigger>
@@ -603,17 +603,12 @@ export default function PesquisasClimaPage() {
           ) : (
             <>
               {pesquisasFiltradas.length === 0 && (
-                <div className="flex flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-border/50 bg-card/20 px-6 py-10 text-center">
+                <div className="flex flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-border bg-card/20 px-6 py-10 text-center">
                   <SearchX className="h-6 w-6 text-muted-foreground" aria-hidden />
                   <p className="text-[13px] font-medium text-foreground">Nenhuma pesquisa encontrada</p>
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
                   {temFiltroAtivo && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={limparFiltros}
-                      className="mt-1 h-7 rounded-lg text-[11px]"
-                    >
+                    <Button variant="outline" size="sm" onClick={limparFiltros} className="mt-1 rounded-lg text-[11px]">
                       Limpar filtros
                     </Button>
                   )}
@@ -745,7 +740,7 @@ export default function PesquisasClimaPage() {
               </div>
 
               {editando ? (
-                <div className="space-y-2 rounded-xl border border-border/40 bg-muted/30 p-3">
+                <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-3">
                   <div className="flex items-baseline justify-between">
                     <Label htmlFor={`perguntas-label-${uid}`}>Perguntas</Label>
                     <span className="font-body text-[11px] text-muted-foreground" id={`perguntas-label-${uid}`}>
@@ -777,7 +772,7 @@ export default function PesquisasClimaPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-7 w-7 shrink-0"
+                                className="w-7 shrink-0"
                                 aria-label={`Remover pergunta ${indice + 1}`}
                                 disabled={removerPergunta.isPending}
                               >

@@ -274,7 +274,7 @@ export default function FinanceiroBancarioPage() {
             </div>
             <div className="flex items-center gap-3">
               <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                <SelectTrigger className="w-[250px] rounded-xl border-border/40">
+                <SelectTrigger className="w-[250px] rounded-xl border-border">
                   <SelectValue placeholder="Selecione a competência" />
                 </SelectTrigger>
                 <SelectContent>
@@ -287,7 +287,7 @@ export default function FinanceiroBancarioPage() {
               </Select>
               <Dialog open={configDialogOpen} onOpenChange={setConfigDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" className="rounded-xl gap-2 font-body border-border/40">
+                  <Button variant="outline" className="rounded-xl gap-2 font-body border-border">
                     <Settings className="h-4 w-4" /> Configurar Banco
                   </Button>
                 </DialogTrigger>
@@ -381,7 +381,7 @@ export default function FinanceiroBancarioPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
-            <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-info to-primary" />
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -396,7 +396,7 @@ export default function FinanceiroBancarioPage() {
                 <Button
                   onClick={generateCNAB}
                   disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body h-11"
+                  className="w-full rounded-xl bg-gradient-to-r from-info to-primary text-primary-foreground font-body"
                 >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -409,7 +409,7 @@ export default function FinanceiroBancarioPage() {
               </CardContent>
             </Card>
 
-            <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -425,7 +425,7 @@ export default function FinanceiroBancarioPage() {
                   onClick={generatePix}
                   variant="outline"
                   disabled={generating || !selectedFolha}
-                  className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body h-11"
+                  className="w-full rounded-xl border-success/30 hover:bg-success/5 text-success font-body"
                 >
                   {generating ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -438,7 +438,7 @@ export default function FinanceiroBancarioPage() {
               </CardContent>
             </Card>
 
-            <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+            <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
               <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -460,7 +460,7 @@ export default function FinanceiroBancarioPage() {
                   />
                   <Button
                     variant="outline"
-                    className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body h-11 pointer-events-none"
+                    className="w-full rounded-xl border-warning/30 hover:bg-warning/5 text-warning font-body pointer-events-none"
                   >
                     {processingRetorno ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
@@ -481,7 +481,7 @@ export default function FinanceiroBancarioPage() {
               <TabsTrigger value="pix">Lotes PIX</TabsTrigger>
             </TabsList>
             <TabsContent value="remessas">
-              <Card className="border border-border/30 rounded-2xl overflow-hidden">
+              <Card className="border rounded-2xl overflow-hidden">
                 <CardHeader>
                   <CardTitle className="text-sm font-display flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" /> Histórico de Remessas
@@ -528,7 +528,7 @@ export default function FinanceiroBancarioPage() {
               </Card>
             </TabsContent>
             <TabsContent value="pix">
-              <Card className="border border-border/30 rounded-2xl overflow-hidden">
+              <Card className="border rounded-2xl overflow-hidden">
                 <CardHeader>
                   <CardTitle className="text-sm font-display flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" /> Histórico de Lotes PIX

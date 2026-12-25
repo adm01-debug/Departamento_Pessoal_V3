@@ -27,7 +27,7 @@ export function KPICardSkeleton({ index = 0 }: { index?: number }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
-      className="relative overflow-hidden border border-border/30 rounded-2xl p-4 sm:p-6"
+      className="relative overflow-hidden border border-border rounded-2xl p-4 sm:p-6"
     >
       <div className="absolute top-0 left-0 right-0 h-[2px]">
         <ShimmerBar className="h-full rounded-none" />
@@ -57,7 +57,7 @@ export function TableRowSkeleton({ columns = 5, index = 0 }: { columns?: number;
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: index * 0.05 }}
-      className="border-b border-border/20"
+      className="border-b border-border"
     >
       {Array(columns)
         .fill(0)
@@ -73,7 +73,7 @@ export function TableRowSkeleton({ columns = 5, index = 0 }: { columns?: number;
 /* ─── Table Skeleton ─── */
 export function TableSkeleton({ rows = 5, columns = 5 }: { rows?: number; columns?: number }) {
   return (
-    <div className="rounded-2xl border border-border/30 overflow-hidden">
+    <div className="rounded-2xl border border-border overflow-hidden">
       <div className="bg-muted/30 px-4 py-3 flex gap-6">
         {Array(columns)
           .fill(0)
@@ -97,7 +97,7 @@ export function TableSkeleton({ rows = 5, columns = 5 }: { rows?: number; column
 /* ─── Card Skeleton ─── */
 export function CardSkeleton({ className }: { className?: string }) {
   return (
-    <div className={cn('border border-border/30 rounded-2xl p-4 sm:p-6 space-y-4', className)}>
+    <div className={cn('border border-border rounded-2xl p-4 sm:p-6 space-y-4', className)}>
       <div className="flex items-center gap-3">
         <ShimmerBar className="h-10 w-10 rounded-xl" />
         <div className="space-y-2 flex-1">
@@ -121,10 +121,10 @@ export function DashboardSkeleton() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-2">
-          <ShimmerBar className="h-9 w-48" />
+          <ShimmerBar className="w-48" />
           <ShimmerBar className="h-4 w-72" />
         </div>
-        <ShimmerBar className="h-9 w-32 rounded-xl" />
+        <ShimmerBar className="w-32 rounded-xl" />
       </div>
 
       {/* KPIs */}
@@ -166,8 +166,8 @@ export function ListPageSkeleton() {
 /* ─── Stat Card Skeleton ─── */
 export function StatCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-border/30 p-4 text-center space-y-2">
-      <ShimmerBar className="h-7 w-12 mx-auto" />
+    <div className="rounded-2xl border border-border p-4 text-center space-y-2">
+      <ShimmerBar className="w-12 mx-auto" />
       <ShimmerBar className="h-3 w-16 mx-auto" />
     </div>
   );
@@ -176,7 +176,7 @@ export function StatCardSkeleton() {
 /* ─── Grid Card Skeleton (Empresas) ─── */
 export function GridCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-border/30 p-5 space-y-4">
+    <div className="rounded-2xl border border-border p-5 space-y-4">
       <div className="flex items-center gap-4">
         <ShimmerBar className="h-10 w-10 rounded-xl" />
         <div className="space-y-2 flex-1">

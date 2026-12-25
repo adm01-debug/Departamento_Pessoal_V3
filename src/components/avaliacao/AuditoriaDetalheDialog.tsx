@@ -45,7 +45,7 @@ function BlocoJson({ titulo, valor }: { titulo: string; valor: unknown }) {
   return (
     <div className="space-y-1.5">
       <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">{titulo}</p>
-      <pre className="max-h-[220px] overflow-auto rounded-lg border border-border/40 bg-muted/30 p-3 text-[11px] leading-relaxed">
+      <pre className="max-h-[220px] overflow-auto rounded-lg border border-border bg-muted/30 p-3 text-[11px] leading-relaxed">
         {texto}
       </pre>
     </div>
@@ -83,7 +83,7 @@ function BotaoCopiarId({ id }: { id: string }) {
       size="icon"
       aria-label="Copiar ID do registro"
       onClick={copiar}
-      className="h-6 w-6 shrink-0 text-muted-foreground hover:text-foreground"
+      className=" w-6 shrink-0 text-muted-foreground hover:text-foreground"
     >
       {copiado ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
     </Button>
@@ -148,7 +148,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
           </Badge>
           <Badge
             variant="outline"
-            className="h-5 rounded-md border-border/40 px-1.5 text-[10px] font-normal text-muted-foreground"
+            className="h-5 rounded-md border-border px-1.5 text-[10px] font-normal text-muted-foreground"
           >
             {rotuloAcao}
           </Badge>
@@ -170,7 +170,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
 
         <motion.div
           variants={cascadeItemVariants}
-          className="space-y-2 rounded-lg border border-border/40 bg-background/40 p-3"
+          className="space-y-2 rounded-lg border border-border bg-background/40 p-3"
         >
           <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
             <User className="h-3.5 w-3.5" />
@@ -183,7 +183,7 @@ export function AuditoriaDetalheDialog({ derivado, aberto, onOpenChange }: Audit
 
         <motion.div
           variants={cascadeItemVariants}
-          className="space-y-2 rounded-lg border border-border/40 bg-background/40 p-3"
+          className="space-y-2 rounded-lg border border-border bg-background/40 p-3"
         >
           <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
             <Database className="h-3.5 w-3.5" />

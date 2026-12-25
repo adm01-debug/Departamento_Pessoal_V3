@@ -456,7 +456,7 @@ function LinhaCampanha({
                   size="sm"
                   disabled={rascunhoOcupado}
                   onClick={() => onExcluirRascunho(campanha.id, campanha.nome)}
-                  className="h-9 whitespace-nowrap rounded-xl border-destructive/40 px-2 text-[10px] font-medium text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  className="whitespace-nowrap rounded-xl border-destructive/40 px-2 text-[10px] font-medium text-destructive hover:bg-destructive/10 hover:text-destructive"
                 >
                   Excluir rascunho
                 </Button>
@@ -465,7 +465,7 @@ function LinhaCampanha({
                 size="sm"
                 disabled={rascunhoOcupado}
                 onClick={() => onLancarRascunho(campanha.id)}
-                className="h-9 whitespace-nowrap rounded-xl px-3 text-[10px] font-medium"
+                className="whitespace-nowrap rounded-xl px-3 text-[10px] font-medium"
               >
                 Lançar
               </Button>
@@ -529,7 +529,7 @@ export function CampanhaTabela({
   return (
     <motion.section
       {...entradaCard(indiceEntrada('tabela', 0))}
-      className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border/50 bg-card/60"
+      className="flex min-w-0 flex-col overflow-hidden rounded-[14px] border border-border bg-card/60"
     >
       {/* Rolagem horizontal LOCALIZADA: em telas estreitas o grid rola por
           dentro em vez de esmagar as colunas; a página não rola na horizontal. */}
@@ -540,7 +540,7 @@ export function CampanhaTabela({
           <div role="rowgroup">
             <div
               role="row"
-              className="grid items-center border-b border-border/40 bg-muted/20"
+              className="grid items-center border-b border-border bg-muted/20"
               style={{ gridTemplateColumns: GRID_COLUNAS }}
             >
               {COLUNAS.map((coluna) => (
@@ -575,14 +575,14 @@ export function CampanhaTabela({
               (Processos/Desligamentos): `AnimatePresence` local + `key` que muda
               quando a lista troca de identidade (página, ordenação, filtros). */}
           <AnimatePresence>
-            <div key={chaveCascata} role="rowgroup" className="divide-y divide-border/25">
+            <div key={chaveCascata} role="rowgroup" className="divide-y divide-border">
               {/* Falha de leitura NÃO é lista vazia: em vez de "nenhuma campanha",
                   a tabela avisa o erro e oferece a releitura. */}
               {erro && (
                 <div role="row" style={{ gridTemplateColumns: GRID_COLUNAS }} className="grid">
                   <div role="cell" style={{ gridColumn: '1 / -1' }} className="px-4 py-12 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center gap-2">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+                      <span className="flex w-9 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
                         <AlertTriangle className="h-4 w-4" />
                       </span>
                       <p className="text-xs font-medium">Não foi possível carregar as campanhas.</p>
@@ -630,7 +630,7 @@ export function CampanhaTabela({
                 >
                   <div role="cell" style={{ gridColumn: '1 / -1' }} className="px-4 py-12 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center gap-1.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
+                      <span className="flex w-9 items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
                         <Trophy className="h-4 w-4" />
                       </span>
                       <p className="text-xs font-medium">{mensagemVazia}</p>
@@ -653,7 +653,7 @@ export function CampanhaTabela({
       {!erro && (
         <motion.footer
           {...entradaCard(linhas.length)}
-          className="flex h-[56px] items-center border-t border-border/40 px-4"
+          className="flex h-[56px] items-center border-t border-border px-4"
         >
           <AppPagination
             className="w-full"

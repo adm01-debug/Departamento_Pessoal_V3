@@ -104,7 +104,7 @@ export function PontoFechamentoCard({
       onAnimationComplete={aoConcluirEntrada}
       className="h-full"
     >
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="p-3 flex flex-1 flex-col justify-between">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-success/15 text-success">
@@ -121,7 +121,7 @@ export function PontoFechamentoCard({
           {/* Período de apuração: ícone em quadrado à esquerda, legenda curta
               em cima e as duas datas embaixo, com a seta entre elas. Respiro
               moderado (12,5px reais) — sem faixa alta nem folga sobrando. */}
-          <div className="mt-2.5 flex min-w-0 items-center gap-2 rounded-lg border border-border/40 bg-background/50 px-3 py-2.5">
+          <div className="mt-2.5 flex min-w-0 items-center gap-2 rounded-lg border border-border bg-background/50 px-3 py-2.5">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground">
               <CalendarRange className="h-3.5 w-3.5" />
             </span>

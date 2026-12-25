@@ -46,7 +46,7 @@ async function buscarAtividade(userId: string): Promise<EventoAtividadeUsuario[]
 
 function Contador({ rotulo, valor }: { rotulo: string; valor: number }) {
   return (
-    <div className="rounded-xl border border-border/30 bg-muted/20 p-3">
+    <div className="rounded-xl border border-border bg-muted/20 p-3">
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</div>
       <div className="font-display text-xl font-semibold">{valor}</div>
     </div>
@@ -74,7 +74,7 @@ export function AtividadeUsuarioPanel({ usuarios }: { usuarios: UsuarioDaTrilha[
   const noLimite = (brutos?.length ?? 0) >= LIMITE_ATIVIDADE_USUARIO;
 
   return (
-    <Card className="mb-6 border-border/30">
+    <Card className="mb-6">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 font-display text-lg">
           <UserSearch className="h-5 w-5 text-primary" />
@@ -129,7 +129,7 @@ export function AtividadeUsuarioPanel({ usuarios }: { usuarios: UsuarioDaTrilha[
               </p>
             ) : (
               <>
-                <div className="max-h-[420px] overflow-auto rounded-xl border border-border/30">
+                <div className="max-h-[420px] overflow-auto rounded-xl border border-border">
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-muted/30 hover:bg-muted/30">

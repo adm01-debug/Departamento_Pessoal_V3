@@ -123,7 +123,7 @@ export function AppPagination({
               <SelectTrigger
                 aria-label={linhasPorPaginaLabel}
                 disabled={isLoading}
-                className="h-7 w-[64px] rounded-lg border-border/40 bg-background text-xs tabular-nums"
+                className="h-7 w-[64px] rounded-lg border-border bg-background text-xs tabular-nums"
               >
                 <SelectValue />
               </SelectTrigger>

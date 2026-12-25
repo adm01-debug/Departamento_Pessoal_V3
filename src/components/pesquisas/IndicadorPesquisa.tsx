@@ -82,7 +82,7 @@ export function IndicadorPesquisa({
   return (
     <motion.div
       {...entradaCard(indice)}
-      className="grid h-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1.5 rounded-[12px] border border-border/50 bg-gradient-to-b from-card to-card/60 p-3"
+      className="grid h-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1.5 rounded-[12px] border border-border bg-gradient-to-b from-card to-card/60 p-3"
     >
       <span className={cn('row-span-2 grid h-9 w-9 shrink-0 place-items-center rounded-full', caixa)}>
         <Icone className="h-4 w-4" aria-hidden />

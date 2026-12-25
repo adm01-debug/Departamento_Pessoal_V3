@@ -6,11 +6,11 @@ const cardVariants = cva('rounded-2xl border bg-card text-card-foreground transi
   variants: {
     variant: {
       default: 'shadow-card',
-      elevated: 'shadow-elevated hover:shadow-glow border-border/30',
+      elevated: 'shadow-elevated hover:shadow-glow border-border',
       glass: 'glass',
-      flat: 'border-border/20 shadow-none',
+      flat: 'shadow-none',
       interactive: 'shadow-card hover:shadow-elevated hover:-translate-y-0.5 hover:border-primary/20 cursor-pointer',
-      gradient: 'border-border/30 shadow-elevated overflow-hidden relative',
+      gradient: 'shadow-elevated overflow-hidden relative',
     },
   },
   defaultVariants: {

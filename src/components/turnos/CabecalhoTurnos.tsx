@@ -85,11 +85,11 @@ export function CabecalhoTurnos({
               visível): antes ele era quase invisível ao lado dos botões. Os
               setas têm 35 px de alvo (h-7 w-7) dentro de um p-1, então o grupo
               inteiro fecha nos 45 px dos demais controles. */}
-          <div className="flex h-9 items-center gap-1 rounded-xl border border-border/70 bg-secondary/40 p-1">
+          <div className="flex items-center gap-1 rounded-xl border border-border bg-secondary/40 p-1">
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+              className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
               onClick={onAnterior}
               aria-label="Período anterior"
             >
@@ -101,7 +101,7 @@ export function CabecalhoTurnos({
             <Button
               variant="ghost"
               size="icon"
-              className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+              className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
               onClick={onProximo}
               aria-label="Próximo período"
             >
@@ -111,7 +111,7 @@ export function CabecalhoTurnos({
 
           <Button
             variant="outline"
-            className="h-9 rounded-lg border-border/70 bg-secondary/40 px-3 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-secondary/70"
+            className="rounded-lg border-border bg-secondary/40 px-3 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-secondary/70"
             onClick={onHoje}
           >
             Hoje
@@ -121,7 +121,7 @@ export function CabecalhoTurnos({
               Ativo em lime (texto) com o contorno lime do indicador; inativo com
               contraste suficiente (`muted-foreground` → `foreground` no hover)
               e `transition-colors` para a troca não "piscar". */}
-          <div className="relative grid h-9 grid-cols-3 rounded-xl border border-border/70 bg-secondary/40 p-1">
+          <div className="relative grid grid-cols-3 rounded-xl border border-border bg-secondary/40 p-1">
             <SlidingIndicator atual={indiceAtivo} total={VISUALIZACOES.length} />
             {VISUALIZACOES.map((item) => {
               const ativo = item.valor === visualizacao;
@@ -157,7 +157,7 @@ export function CabecalhoTurnos({
                   é um segundo botão lime: o lime aqui só acende o contorno. */}
               <Button
                 variant="outline"
-                className="group h-9 gap-2 rounded-lg border-border/80 bg-secondary/50 px-3 text-[11px] font-medium text-foreground shadow-xs transition-all duration-200 hover:border-primary/50 hover:bg-secondary/80 hover:text-foreground hover:shadow-glow"
+                className="group gap-2 rounded-lg border-border bg-secondary/50 px-3 text-[11px] font-medium text-foreground shadow-xs transition-all duration-200 hover:border-primary/50 hover:bg-secondary/80 hover:text-foreground hover:shadow-glow"
                 onClick={onNovoTurno}
               >
                 <Plus

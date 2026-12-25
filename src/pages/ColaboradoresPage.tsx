@@ -320,12 +320,12 @@ export default function ColaboradoresPage() {
               entityType="colaboradores"
               currentFilters={{ search, status, departamento, cargo }}
               onApplyFilter={aplicarFiltroSalvo}
-              className="h-11 rounded-xl px-4 shadow-xs bg-card/50"
+              className="rounded-xl px-4 shadow-xs bg-card/50"
             />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" className="h-11 rounded-xl gap-2 px-4 shadow-xs bg-card/50">
+                <Button variant="outline" className="rounded-xl gap-2 px-4 shadow-xs bg-card/50">
                   <Download className="h-4 w-4" />
                   <span>Exportar Dados</span>
                 </Button>
