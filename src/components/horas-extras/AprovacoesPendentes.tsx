@@ -187,7 +187,7 @@ function rotuloQuantidade(qtd: number): string {
  *
  * `transition-colors duration-200`: a troca é só de COR e leva 200 ms — dentro
  * da faixa 180–200 ms pedida, um passo abaixo dos 220 ms de
- * `--transition-duration-fast` (a régua de hover do `index.css`). Sair do
+ * `--transition-duration-base` (a régua de hover do `index.css`). Sair do
  * `transition-all` do `Button` é intencional: nenhuma outra propriedade muda
  * aqui, então nada pode "arrastar" junto no hover.
  *

@@ -343,7 +343,7 @@ export function DialogoNovaEscala({
             Cancelar
           </Button>
           <Button
-            className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow-sm"
+            className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow"
             onClick={() => salvar.mutate()}
             disabled={!podeSalvar || salvar.isPending}
           >

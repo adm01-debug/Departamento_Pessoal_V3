@@ -160,7 +160,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
                 opacity: [0.5, 1, 0.5],
               }}
               transition={{ duration: 2, repeat: Infinity }}
-              className="absolute -top-2 -right-2 p-2 rounded-lg bg-primary shadow-glow-sm"
+              className="absolute -top-2 -right-2 p-2 rounded-lg bg-primary shadow-glow"
             >
               <Lock className="w-4 h-4 text-primary-foreground" />
             </motion.div>

@@ -4,21 +4,15 @@ import { motion } from 'framer-motion';
 /* ─── Shimmer Skeleton ─── */
 function ShimmerBar({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <div 
-      className={cn(
-        'relative overflow-hidden rounded-xl bg-muted/60',
-        className
-      )}
-      style={style}
-    >
+    <div className={cn('relative overflow-hidden rounded-xl bg-muted/60', className)} style={style}>
       <motion.div
-        animate={{ 
+        animate={{
           x: ['-100%', '100%'],
         }}
-        transition={{ 
-          duration: 1.5, 
-          repeat: Infinity, 
-          ease: "linear" 
+        transition={{
+          duration: 1.5,
+          repeat: Infinity,
+          ease: 'linear',
         }}
         className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/5 to-transparent"
       />
@@ -33,7 +27,7 @@ export function KPICardSkeleton({ index = 0 }: { index?: number }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
-      className="relative overflow-hidden border border-border/30 rounded-2xl p-card-space"
+      className="relative overflow-hidden border border-border/30 rounded-2xl p-4 sm:p-6"
     >
       <div className="absolute top-0 left-0 right-0 h-[2px]">
         <ShimmerBar className="h-full rounded-none" />
@@ -65,11 +59,13 @@ export function TableRowSkeleton({ columns = 5, index = 0 }: { columns?: number;
       transition={{ delay: index * 0.05 }}
       className="border-b border-border/20"
     >
-      {Array(columns).fill(0).map((_, i) => (
-        <td key={i} className="px-4 py-3">
-          <ShimmerBar className={cn('h-4', i === 0 ? 'w-32' : i === columns - 1 ? 'w-16' : 'w-24')} />
-        </td>
-      ))}
+      {Array(columns)
+        .fill(0)
+        .map((_, i) => (
+          <td key={i} className="px-4 py-3">
+            <ShimmerBar className={cn('h-4', i === 0 ? 'w-32' : i === columns - 1 ? 'w-16' : 'w-24')} />
+          </td>
+        ))}
     </motion.tr>
   );
 }
@@ -79,15 +75,19 @@ export function TableSkeleton({ rows = 5, columns = 5 }: { rows?: number; column
   return (
     <div className="rounded-2xl border border-border/30 overflow-hidden">
       <div className="bg-muted/30 px-4 py-3 flex gap-6">
-        {Array(columns).fill(0).map((_, i) => (
-          <ShimmerBar key={i} className={cn('h-3', i === 0 ? 'w-20' : 'w-16')} />
-        ))}
+        {Array(columns)
+          .fill(0)
+          .map((_, i) => (
+            <ShimmerBar key={i} className={cn('h-3', i === 0 ? 'w-20' : 'w-16')} />
+          ))}
       </div>
       <table className="w-full">
         <tbody>
-          {Array(rows).fill(0).map((_, i) => (
-            <TableRowSkeleton key={i} columns={columns} index={i} />
-          ))}
+          {Array(rows)
+            .fill(0)
+            .map((_, i) => (
+              <TableRowSkeleton key={i} columns={columns} index={i} />
+            ))}
         </tbody>
       </table>
     </div>
@@ -97,7 +97,7 @@ export function TableSkeleton({ rows = 5, columns = 5 }: { rows?: number; column
 /* ─── Card Skeleton ─── */
 export function CardSkeleton({ className }: { className?: string }) {
   return (
-    <div className={cn('border border-border/30 rounded-2xl p-card-space space-y-4', className)}>
+    <div className={cn('border border-border/30 rounded-2xl p-4 sm:p-6 space-y-4', className)}>
       <div className="flex items-center gap-3">
         <ShimmerBar className="h-10 w-10 rounded-xl" />
         <div className="space-y-2 flex-1">
@@ -117,7 +117,7 @@ export function CardSkeleton({ className }: { className?: string }) {
 /* ─── Dashboard Full Skeleton ─── */
 export function DashboardSkeleton() {
   return (
-    <div className="space-y-section max-w-[1400px] mx-auto">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-2">
@@ -129,16 +129,20 @@ export function DashboardSkeleton() {
 
       {/* KPIs */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        {Array(4).fill(0).map((_, i) => (
-          <KPICardSkeleton key={i} index={i} />
-        ))}
+        {Array(4)
+          .fill(0)
+          .map((_, i) => (
+            <KPICardSkeleton key={i} index={i} />
+          ))}
       </div>
 
       {/* Second row */}
       <div className="grid gap-4 grid-cols-1 lg:grid-cols-4">
-        {Array(4).fill(0).map((_, i) => (
-          <CardSkeleton key={i} />
-        ))}
+        {Array(4)
+          .fill(0)
+          .map((_, i) => (
+            <CardSkeleton key={i} />
+          ))}
       </div>
     </div>
   );
@@ -147,7 +151,7 @@ export function DashboardSkeleton() {
 /* ─── List Page Skeleton ─── */
 export function ListPageSkeleton() {
   return (
-    <div className="space-y-section">
+    <div className="space-y-6">
       {/* Toolbar */}
       <div className="flex items-center gap-3">
         <ShimmerBar className="h-10 flex-1 max-w-sm" />
@@ -195,14 +199,16 @@ export function ChartSkeleton({ height = 300 }: { height?: number }) {
       <div className="flex items-end justify-between gap-2" style={{ height: `${height}px` }}>
         {[40, 70, 45, 90, 65, 30, 80, 55, 95, 40, 60, 75].map((h, i) => (
           <div key={i} className="flex-1">
-            <ShimmerBar className={cn("w-full rounded-t-md")} style={{ height: `${h}%` }} />
+            <ShimmerBar className={cn('w-full rounded-t-md')} style={{ height: `${h}%` }} />
           </div>
         ))}
       </div>
       <div className="flex justify-between">
-        {Array(6).fill(0).map((_, i) => (
-          <ShimmerBar key={i} className="h-3 w-10" />
-        ))}
+        {Array(6)
+          .fill(0)
+          .map((_, i) => (
+            <ShimmerBar key={i} className="h-3 w-10" />
+          ))}
       </div>
     </div>
   );
