@@ -131,7 +131,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
         <Card className="border-info/20 bg-info/5 rounded-2xl md:col-span-3">
           <CardContent className="p-4 flex items-center gap-3">
             <Info className="h-5 w-5 text-info" />
-            <p className="text-xs text-info-foreground font-body">
+            <p className="text-xs text-info font-body">
               Os valores de desconto em folha são calculados automaticamente com base nas regras de cada benefício e no
               salário base do colaborador.
             </p>
