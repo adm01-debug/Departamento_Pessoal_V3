@@ -55,7 +55,7 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated"
+      className="rounded-2xl border border-border overflow-hidden shadow-elevated"
     >
       <Table>
         <TableHeader>
@@ -77,11 +77,11 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.02 }}
-              className="hover:bg-accent/30 transition-colors border-b border-border/20"
+              className="hover:bg-accent/30 transition-colors border-b border-border"
             >
               <TableCell className="font-body font-medium">
                 <div className="flex items-center gap-3">
-                  <Avatar className="h-8 w-8 border border-border/50">
+                  <Avatar className="h-8 w-8 border border-border">
                     <AvatarImage src={s.colaborador?.foto_url ?? undefined} />
                     <AvatarFallback className="bg-primary/5 text-primary text-[10px]">
                       {s.colaborador?.nome_completo
@@ -105,7 +105,7 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
                 </div>
               </TableCell>
               <TableCell className="text-center">
-                <span className="inline-flex items-center justify-center h-7 w-7 rounded-lg bg-primary/10 text-primary font-display font-bold text-sm">
+                <span className="inline-flex items-center justify-center w-7 rounded-lg bg-primary/10 text-primary font-display font-bold text-sm">
                   {s.dias_gozo || s.dias_ferias || '-'}
                 </span>
               </TableCell>
@@ -167,13 +167,13 @@ export function FeriasTable({ data, ...actions }: FeriasTableProps) {
               <TableCell>
                 <div className="flex gap-1">
                   {s.abono_pecuniario && (
-                    <Badge variant="outline" className="text-xs gap-1 border-border/30">
+                    <Badge variant="outline" className="text-xs gap-1 border-border">
                       <DollarSign className="h-3 w-3" />
                       Abono
                     </Badge>
                   )}
                   {s.adiantamento_13 && (
-                    <Badge variant="outline" className="text-xs border-border/30">
+                    <Badge variant="outline" className="text-xs border-border">
                       13°
                     </Badge>
                   )}

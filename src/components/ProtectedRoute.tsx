@@ -151,7 +151,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
               transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
               className="absolute inset-0 rounded-full border-2 border-primary/20 border-t-primary"
             />
-            <div className="p-8 rounded-full bg-card shadow-glass border border-border/50 relative m-2">
+            <div className="p-8 rounded-full bg-card shadow-glass border border-border relative m-2">
               <ShieldCheck className="w-12 h-12 text-primary" />
             </div>
             <motion.div
@@ -160,7 +160,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
                 opacity: [0.5, 1, 0.5],
               }}
               transition={{ duration: 2, repeat: Infinity }}
-              className="absolute -top-2 -right-2 p-2 rounded-lg bg-primary shadow-glow-sm"
+              className="absolute -top-2 -right-2 p-2 rounded-lg bg-primary shadow-glow"
             >
               <Lock className="w-4 h-4 text-primary-foreground" />
             </motion.div>

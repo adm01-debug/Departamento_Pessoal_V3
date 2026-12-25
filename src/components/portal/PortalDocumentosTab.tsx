@@ -290,7 +290,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
         {quickLinks.map(({ label, path, icon: Icon, desc }) => (
           <Card
             key={path}
-            className="border border-border/30 rounded-2xl cursor-pointer hover:shadow-elevated transition-all group overflow-hidden"
+            className="border rounded-2xl cursor-pointer hover:shadow-elevated transition-all group overflow-hidden"
             onClick={() => navigate(path)}
           >
             <div className="h-[2px] bg-gradient-to-r from-warning to-primary opacity-50 group-hover:opacity-100" />
@@ -309,8 +309,8 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       </div>
 
       {/* Documentos Recentes */}
-      <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
-        <CardHeader className="bg-muted/30 border-b border-border/20 py-4 px-6">
+      <Card className="border rounded-2xl overflow-hidden shadow-elevated">
+        <CardHeader className="bg-muted/30 border-b border-border py-4 px-6">
           <CardTitle className="text-sm font-display flex items-center gap-2">
             <FileText className="h-4 w-4 text-primary" />
             Meus Arquivos Recentes
@@ -327,7 +327,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               <p className="text-sm">Você ainda não enviou nenhum documento.</p>
             </div>
           ) : (
-            <div className="divide-y divide-border/20">
+            <div className="divide-y divide-border">
               {documentos.map((doc) => (
                 <div
                   key={doc.id}
@@ -425,7 +425,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               <div className="font-body text-xs">Arquivo</div>
               <div
                 onClick={() => fileRef.current?.click()}
-                className="border-2 border-dashed border-border/50 rounded-xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors bg-muted/20"
+                className="border-2 border-dashed border-border rounded-xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors bg-muted/20"
               >
                 {file ? (
                   <div className="flex flex-col items-center gap-2">
@@ -448,7 +448,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               />
             </div>
             <Button
-              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary h-11"
+              className="w-full rounded-xl bg-gradient-to-r from-warning to-primary  h-9"
               onClick={handleUpload}
               disabled={uploading || !file || !tipo}
             >
